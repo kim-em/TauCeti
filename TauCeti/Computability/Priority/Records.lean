@@ -59,10 +59,12 @@ stabilization stage. Stabilization of a record is not satisfaction of its requir
 ## References
 
 * R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.
-* Ported from `cameronfreer/computable-model-theory` at commit
-  `a1fe76155a98f03933f7de0811e03b2473dd2e21`:
-  `ComputableModelTheory/Computability/FiniteInjury.lean` and its audit
-  `FiniteInjuryAudit.lean`.
+* Ported from
+  [cameronfreer/computable-model-theory](https://github.com/cameronfreer/computable-model-theory) at
+  commit
+  [a1fe76155a98f03933f7de0811e03b2473dd2e21](https://github.com/cameronfreer/computable-model-theory/commit/a1fe76155a98f03933f7de0811e03b2473dd2e21):
+  [ComputableModelTheory/Computability/FiniteInjury.lean](https://github.com/cameronfreer/computable-model-theory/blob/a1fe76155a98f03933f7de0811e03b2473dd2e21/ComputableModelTheory/Computability/FiniteInjury.lean)
+  and its audit FiniteInjuryAudit.lean.
 * Divergences from that source: records are a plain {name}`List` rather than a wrapper structure;
   truncation of lower-priority records is called a reset (initialization), not an injury; attention
   is counted by the sets {forward (full := TauCeti.Priority.attentionStages)}`attentionStages` of a
@@ -181,10 +183,12 @@ theorem run_succ_of_eq_some {sched : ℕ → Option (Update α)} {init : List α
 
 /-! ### Attention and stabilization
 
-A priority schedule `action : ℕ → Option ℕ` records which requirement, if any, receives attention at
-each stage. The update scheduled at stage $`s` has been applied in the records
-`run sched init (s + 1)`, so attention is counted by these run indices $`s + 1`. A schedule of
-updates gives the priority schedule `fun s => (sched s).map Update.prio`. -/
+A priority schedule $`\operatorname{action}` of type {lean}`ℕ → Option ℕ` records which requirement,
+if any, receives attention at each stage. The update scheduled at stage $`s` has been applied in the
+records {forward}`TauCeti.Priority.run` applied to $`\mathit{sched}`, $`\mathit{init}` and $`s + 1`,
+so attention is counted by these run indices $`s + 1`. A schedule of updates gives the priority
+schedule the map sending $`s` to the image of $`\mathit{sched}(s)` under
+{forward}`TauCeti.Priority.Update.prio`. -/
 
 /-- The run indices $`s + 1` after which an update of priority {lean}`e`, scheduled at stage $`s`,
 has been applied. -/

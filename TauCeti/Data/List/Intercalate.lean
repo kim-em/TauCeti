@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lists joined by a separator
 
-`sep.intercalate L` joins the lists of `L` with the list `sep` between any two of them. This file
-gives its length (`List.length_intercalate`) and its image under `List.flatMap`
-(`List.flatMap_intercalate`): substituting lists for the entries substitutes into the separator and
-into each joined list. Together with `List.splitOn_intercalate`, which recovers a nonempty list of
-joined lists when the separator is a single entry occurring in none of them, these are what is
-needed to encode finitely many equations between lists as one equation, the separator marking the
-boundaries.
+{name}`List.intercalate` of $`\mathrm{sep}` and $`L` joins the lists of $`L` with the list
+$`\mathrm{sep}` between any two of them. This file gives its length
+({forward}`List.length_intercalate`) and its image under {name}`List.flatMap`
+({forward}`List.flatMap_intercalate`): substituting lists for the entries substitutes into the
+separator and into each joined list. Together with {name}`List.splitOn_intercalate`, which recovers
+a nonempty list of joined lists when the separator is a single entry occurring in none of them,
+these are what is needed to encode finitely many equations between lists as one equation, the
+separator marking the boundaries.
 
 ## References
 
-* L. Ciobanu, V. Diekert, M. Elder, *Solution sets for equations over free groups are EDT0L
-  languages*, Internat. J. Algebra Comput. 26 (2016), 843–886, §2, (1)–(2) (a system of word
-  equations as one equation with a separator `#`).
+* L. Ciobanu, V. Diekert, M. Elder, _Solution sets for equations over free groups are EDT0L
+  languages_, Internat. J. Algebra Comput. 26 (2016), 843–886, §2, (1)–(2) (a system of word
+  equations as one equation with a separator $`\#`).
 -/
 
 public section

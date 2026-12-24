@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign factors of integers
 
-The factor `if x < 0 then -1 else 1` is the sign of a nonzero integer `x`, occurring for instance in
-the Kronecker symbol at the denominator `-1`. For `|a| < M`, the signs of `a - m * M` and of `m`
-cancel except at `m = 0`.
+The factor {forward_lean}`if x < 0 then -1 else 1` is the sign of a nonzero integer $`x`, occurring
+for instance in the Kronecker symbol at the denominator $`-1`. For $`|a| < M`, the signs of
+$`a - m \cdot M` and of $`m` cancel except at $`m = 0`.
 
 ## Main statements
 
-* `Int.ite_lt_zero_eq_sign`: for `x ≠ 0`, `(if x < 0 then -1 else 1) = x.sign`.
-* `Int.sign_sub_mul_add_sign`: for `|a| < M`, the signs of `a - m * M` and `m` cancel, except
-  at `m = 0`, where their sum is `a.sign`.
+* {forward}`Int.ite_lt_zero_eq_sign`: for $`x \ne 0`,
+  {lean}`∀ x : ℤ, (if x < 0 then -1 else 1) = x.sign`.
+* {forward}`Int.sign_sub_mul_add_sign`: for $`|a| < M`, the signs of $`a - m \cdot M` and $`m`
+  cancel, except at $`m = 0`, where their sum is {name}`Int.sign` of $`a`.
 -/
 
 public section
@@ -31,15 +35,15 @@ namespace Int
 theorem sign_mul_sign_of_ne_zero {x : ℤ} (hx : x ≠ 0) : x.sign * x.sign = 1 := by
   rw [← abs_mul_abs_self, abs_sign_of_ne_zero hx, one_mul]
 
-/-- For `x ≠ 0`, the sign factor `if x < 0 then -1 else 1` is the sign of `x`. -/
+/-- For $`x \ne 0`, the sign factor {lean}`if x < 0 then -1 else 1` is the sign of {lean}`x`. -/
 theorem ite_lt_zero_eq_sign {x : ℤ} (hx : x ≠ 0) :
     (if x < 0 then -1 else 1 : ℤ) = x.sign := by
   rcases hx.lt_or_gt with h | h
   · rw [Int.sign_eq_neg_one_of_neg h, ite_eq_left h]
   · rw [Int.sign_eq_one_of_pos h, ite_eq_right h.not_gt]
 
-/-- For `|a| < M`, the signs of `a - m * M` and of `m` cancel, except at `m = 0`, where their
-sum is `a.sign`. -/
+/-- For $`|a| < M`, the signs of $`a - m \cdot M` and of {lean}`m` cancel, except at $`m = 0`, where
+their sum is {lean}`a.sign`. -/
 theorem sign_sub_mul_add_sign {a M : ℤ} (h : |a| < M) (m : ℤ) :
     (a - m * M).sign + m.sign = if m = 0 then a.sign else 0 := by
   rw [abs_lt] at h

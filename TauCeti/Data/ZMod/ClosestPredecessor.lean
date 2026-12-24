@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Finset.Lattice.Fold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closest predecessors on a cycle
 
-In `ZMod n`, the forward distance from `x` to `y` is `(y - x).val`. In a nonempty finite
-set of marked positions, the closest predecessor of `y` is `y` minus the least such distance.
-For `n ≠ 0` it is the mark minimizing that distance; this includes wrap-around and permits `y`
-itself when it is marked. The definition makes sense for every `n`, but for `n = 0`
-(`ZMod 0 = ℤ`) the result need not be marked, so the lemmas assume `[NeZero n]`.
+In {forward_lean}`ZMod n`, the forward distance from $`x` to $`y` is
+{forward_lean}`((y : ZMod n) - (x : ZMod n)).val`. In a nonempty finite set of marked positions, the
+closest predecessor of $`y` is $`y` minus the least such distance. For $`n \ne 0` it is the mark
+minimizing that distance; this includes wrap-around and permits $`y` itself when it is marked. The
+definition makes sense for every $`n`, but for $`n = 0` ({lean}`ZMod 0 = ℤ`) the result need not be
+marked, so the lemmas assume {forward_lean}`NeZero (n : ℕ)`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- The point `y` minus the least forward distance `(y - x).val` from a mark `x ∈ s` to `y`.
-For `n ≠ 0` this is the first position in `s` reached by moving backwards from `y`, starting at
-`y` itself (`closestPredecessor_mem`, `closestPredecessor_eq_iff`); for `n = 0` it need not lie
-in `s`. -/
+/-- The point {lean}`y` minus the least forward distance
+{forward_lean}`((y : ZMod n) - (x : ZMod n)).val` from a mark $`x \in s` to {lean}`y`. For
+$`n \ne 0` this is the first position in {lean}`s` reached by moving backwards from {lean}`y`,
+starting at {lean}`y` itself ({forward}`closestPredecessor_mem`,
+{forward}`closestPredecessor_eq_iff`); for $`n = 0` it need not lie in {lean}`s`. -/
 def closestPredecessor {n : ℕ} (y : ZMod n) (s : Finset (ZMod n))
     (hs : s.Nonempty) : ZMod n :=
   y - (s.inf' hs fun x ↦ (y - x).val : ℕ)
@@ -41,7 +46,7 @@ lemma closestPredecessor_def {n : ℕ} (y : ZMod n) (s : Finset (ZMod n))
   obtain ⟨x, hx, he⟩ := s.exists_mem_eq_inf' hs (fun x ↦ (y - x).val)
   simpa only [closestPredecessor_def, he, natCast_zmod_val, sub_sub_cancel] using hx
 
-/-- The closest predecessor minimizes the forward distance to `y` among the marks. -/
+/-- The closest predecessor minimizes the forward distance to {lean}`y` among the marks. -/
 theorem val_sub_closestPredecessor_le {n : ℕ} [NeZero n] (y : ZMod n)
     {s : Finset (ZMod n)} (hs : s.Nonempty) {x : ZMod n} (hx : x ∈ s) :
     (y - y.closestPredecessor s hs).val ≤ (y - x).val := by

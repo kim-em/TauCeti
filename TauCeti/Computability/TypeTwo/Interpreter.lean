@@ -8,32 +8,36 @@ module
 public import TauCeti.Computability.TypeTwo.AdviceTable
 public import TauCeti.Computability.TypeTwo.Computable
 import TauCeti.Computability.TypeTwo.PrefixSearch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed interpreter and the characterization of continuity
 
-**One program computes every continuous map on Baire space from its advice table.** The program
-is chosen before the map, and only the advice depends on `F`:
-`∃ e, ∀ F, Continuous F → ComputesIn (adviceTable F) e F`. The program is the prefix search, which
-on input `n` looks along the prefixes of `x` for the first positive entry of the advice table.
-That entry is `F x n + 1`, and some prefix has a positive entry because, for continuous `F`, the
-value `F x n` is determined by a finite prefix of `x`.
+*One program computes every continuous map on Baire space from its advice table.* The program is
+chosen before the map, and only the advice depends on $`F`:
+$`\exists e, \forall F, \operatorname{Continuous}(F) \to \operatorname{ComputesIn}(\operatorname{adviceTable}(F), e, F)`.
+The program is the prefix search, which on input $`n` looks along the prefixes of $`x` for the first
+positive entry of the advice table. That entry is $`F(x)(n) + 1`, and some prefix has a positive
+entry because, for continuous $`F`, the value $`F(x)(n)` is determined by a finite prefix of $`x`.
 
-Together with the continuity of relatively computable maps (`Type2ComputableIn.continuous`),
-this characterizes continuity: a map `F : (ℕ → ℕ) → ℕ → ℕ` is continuous exactly when it is
-computable relative to some advice stream (Moschovakis, Exercise 3D.21, stated there for his
-recursive functions on product spaces).
+Together with the continuity of relatively computable maps
+({name (full := TauCeti.TypeTwo.Type2ComputableIn.continuous)}`Type2ComputableIn.continuous`), this
+characterizes continuity: a map $`F : (\mathbb{N} \to \mathbb{N}) \to \mathbb{N} \to \mathbb{N}` is
+continuous exactly when it is computable relative to some advice stream (Moschovakis, Exercise
+3D.21, stated there for his recursive functions on product spaces).
 
 ## Main results
 
-* `TauCeti.TypeTwo.exists_interpreter`: one program computes every continuous map from its advice
-  table.
-* `TauCeti.TypeTwo.continuous_iff_exists_type2ComputableIn`: a map on Baire space is continuous
-  exactly when it is computable relative to some advice stream.
+* {forward}`TauCeti.TypeTwo.exists_interpreter`: one program computes every continuous map from its
+  advice table.
+* {forward}`TauCeti.TypeTwo.continuous_iff_exists_type2ComputableIn`: a map on Baire space is
+  continuous exactly when it is computable relative to some advice stream.
 
 ## References
 
-* Y. N. Moschovakis, *Descriptive Set Theory*, 2nd ed., AMS, 2009, Exercise 3D.21, p. 117.
+* Y. N. Moschovakis, _Descriptive Set Theory_, 2nd ed., AMS, 2009, Exercise 3D.21, p. 117.
 -/
 
 public section
@@ -42,7 +46,7 @@ open TauCeti.Oracle.Single
 
 namespace TauCeti.TypeTwo
 
-/-- **The fixed interpreter.** One program computes every continuous map on Baire space from its
+/-- *The fixed interpreter.* One program computes every continuous map on Baire space from its
 advice table. -/
 theorem exists_interpreter :
     ∃ e : Code, ∀ F : (ℕ → ℕ) → ℕ → ℕ, Continuous F → ComputesIn (adviceTable F) e F := by
@@ -58,7 +62,7 @@ theorem exists_interpreter :
       (fun i hi => Nat.eq_zero_of_not_pos (Nat.find_min hex hi)),
     adviceTable_pair_prefixCode, ite_eq_left hfind, Nat.add_sub_cancel]
 
-/-- **Continuity is relative computability** (Moschovakis, Exercise 3D.21): a map on Baire space
+/-- *Continuity is relative computability* (Moschovakis, Exercise 3D.21): a map on Baire space
 is continuous exactly when it is computable relative to some advice stream. -/
 theorem continuous_iff_exists_type2ComputableIn {F : (ℕ → ℕ) → ℕ → ℕ} :
     Continuous F ↔ ∃ p, Type2ComputableIn p F := by

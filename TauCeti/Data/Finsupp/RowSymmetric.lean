@@ -9,49 +9,54 @@ public import Mathlib.Algebra.Order.Group.Defs
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
 public import TauCeti.Algebra.Order.Monoid.Units
 public import TauCeti.Data.Finsupp.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Margins of arrays with rows symmetric about the diagonal
 
-Let `a : ι × ι →₀ M` be a finitely supported array indexed by a linearly ordered additive
-commutative group `ι` (for instance `ℤ`), with values in a cancellative additive commutative
-monoid `M` without nonzero additive units (for instance `ℕ`). Its row margin is
-`a.mapDomain Prod.fst`, whose value at `i` is `∑ k, a (i, k)`, and its column margin is
-`a.mapDomain Prod.snd`, whose value at `k` is `∑ i, a (i, k)`.
+Let $`a \colon \iota \times \iota \to M` (finitely supported, a term of {name}`Finsupp`) be a
+finitely supported array indexed by a linearly ordered additive commutative group $`\iota` (for
+instance $`\mathbb{Z}`), with values in a cancellative additive commutative monoid $`M` without
+nonzero additive units (for instance $`\mathbb{N}`). Its row margin is {name}`Finsupp.mapDomain` of
+$`a` along {name}`Prod.fst`, whose value at $`i` is $`\sum_k a(i, k)`, and its column margin is
+{name}`Finsupp.mapDomain` of $`a` along {name}`Prod.snd`, whose value at $`k` is $`\sum_i a(i, k)`.
 
-Call the rows of `a` symmetric about the diagonal when `a (i, i + j) = a (i, i - j)` for all
-`i` and `j`. For such an array the two margins agree only in the trivial case: either `a` is
-supported on the diagonal, and then the margins are equal, or, when `M` is partially ordered with
-least element `0` and strictly monotone addition, at the greatest index where the margins differ
+Call the rows of $`a` symmetric about the diagonal when $`a(i, i + j) = a(i, i - j)` for all
+$`i` and $`j`. For such an array the two margins agree only in the trivial case: either $`a` is
+supported on the diagonal, and then the margins are equal, or, when $`M` is partially ordered with
+least element $`0` and strictly monotone addition, at the greatest index where the margins differ
 the column margin is strictly larger. This is Property A of Ciubotaru and Harris.
 
-The source of such arrays is the weight–monodromy theory of a lisse sheaf `L` with integer
-weights on an open subcurve at a missing place `u`: if `a (i, k)` is the multiplicity of the
-Frobenius weight `k` at `u` on the `i`-th graded piece of the weight filtration of `L`, then purity
-of the local Weil–Deligne representation on each graded piece makes the rows symmetric about the
-diagonal. The row margin is then the global weight pattern and the column margin the weight
-multiplicities at `u`, and Property A compares the two; the array is supported on the diagonal
-exactly when every local monodromy operator on the graded pieces vanishes.
+The source of such arrays is the weight–monodromy theory of a lisse sheaf $`L` with integer weights
+on an open subcurve at a missing place $`u`: if $`a(i, k)` is the multiplicity of the Frobenius
+weight $`k` at $`u` on the $`i`-th graded piece of the weight filtration of $`L`, then purity of the
+local Weil–Deligne representation on each graded piece makes the rows symmetric about the diagonal.
+The row margin is then the global weight pattern and the column margin the weight multiplicities at
+$`u`, and Property A compares the two; the array is supported on the diagonal exactly when every
+local monodromy operator on the graded pieces vanishes.
 
 ## Main results
 
-* `Finsupp.mapDomain_fst_eq_mapDomain_snd_iff`: an array with rows symmetric about the diagonal has
-  equal margins exactly when it is supported on the diagonal. This needs no order on `M`.
-* `Finsupp.support_subset_diagonal_or_exists_mapDomain_fst_lt_mapDomain_snd` (Property A): an
-  array with rows symmetric about the diagonal is supported on the diagonal, or there is an index
-  `i₀` above which its margins agree and at which the row margin is smaller than the column
+* {forward}`Finsupp.mapDomain_fst_eq_mapDomain_snd_iff`: an array with rows symmetric about the
+  diagonal has equal margins exactly when it is supported on the diagonal. This needs no order on
+  $`M`.
+* {forward}`Finsupp.support_subset_diagonal_or_exists_mapDomain_fst_lt_mapDomain_snd` (Property A):
+  an array with rows symmetric about the diagonal is supported on the diagonal, or there is an index
+  $`i_0` above which its margins agree and at which the row margin is smaller than the column
   margin.
-* `Finsupp.mapDomain_fst_apply_le_mapDomain_snd_apply`: for such an array, at every index above
-  which the margins agree, the row margin is at most the column margin.
-* `Finsupp.mapDomain_fst_lt_mapDomain_snd_of_isGreatest`: at the greatest index where the margins
-  of such an array differ, the row margin is smaller than the column margin.
+* {forward}`Finsupp.mapDomain_fst_apply_le_mapDomain_snd_apply`: for such an array, at every index
+  above which the margins agree, the row margin is at most the column margin.
+* {forward}`Finsupp.mapDomain_fst_lt_mapDomain_snd_of_isGreatest`: at the greatest index where the
+  margins of such an array differ, the row margin is smaller than the column margin.
 
 ## Implementation notes
 
-The greatest discrepancy is the column index `m` greatest among the off-diagonal entries of the
-support: by the symmetry of the rows, every row index of an off-diagonal entry is smaller than
-`m`, so the off-diagonal part contributes nothing to the row margin from `m` on, and nothing to the
-column margin above `m`, but something to the column margin at `m`.
+The greatest discrepancy is the column index $`m` greatest among the off-diagonal entries of the
+support: by the symmetry of the rows, every row index of an off-diagonal entry is smaller than $`m`,
+so the off-diagonal part contributes nothing to the row margin from $`m` on, and nothing to the
+column margin above $`m`, but something to the column margin at $`m`.
 
 ## References
 
@@ -115,8 +120,8 @@ private theorem exists_mapDomain_fst_eq_zero_of_ne_zero [Subsingleton (AddUnits 
   · rw [← mem_support_iff, mapDomain_support_of_subsingletonAddUnits]
     exact (a.support.image Prod.snd).max'_mem hs
 
-/-- If the rows of `a` are symmetric about the diagonal, then either `a` is supported on the
-diagonal, or there is an index at which the column margin is the row margin plus a nonzero term,
+/-- If the rows of {lean}`a` are symmetric about the diagonal, then either {lean}`a` is supported on
+the diagonal, or there is an index at which the column margin is the row margin plus a nonzero term,
 and above which the margins agree. -/
 private theorem support_subset_diagonal_or_exists_mapDomain_snd_eq_add
     [Subsingleton (AddUnits M)] (h : ∀ i j, a (i, i + j) = a (i, i - j)) :
@@ -156,11 +161,11 @@ theorem mapDomain_fst_eq_mapDomain_snd_iff [Subsingleton (AddUnits M)] [IsCancel
 
 variable [PartialOrder M] [IsBotZeroClass M] [AddLeftStrictMono M]
 
-/-- **Property A.** If the rows of a finitely supported array `a` are symmetric about the
-diagonal, then either `a` is supported on the diagonal, or there is an index `i₀` such that the
-row and column margins of `a` agree at every index above `i₀`, while the row margin at `i₀` is
-strictly smaller than the column margin. Such an `i₀` is the greatest index at which the margins
-differ. -/
+/-- *Property A.* If the rows of a finitely supported array {lean}`a` are symmetric about the
+diagonal, then either {lean}`a` is supported on the diagonal, or there is an index $`i_0` such that
+the row and column margins of {lean}`a` agree at every index above $`i_0`, while the row margin at
+$`i_0` is strictly smaller than the column margin. Such an $`i_0` is the greatest index at which the
+margins differ. -/
 theorem support_subset_diagonal_or_exists_mapDomain_fst_lt_mapDomain_snd
     (h : ∀ i j, a (i, i + j) = a (i, i - j)) :
     (a.support : Set (ι × ι)) ⊆ Set.diagonal ι ∨
@@ -173,7 +178,7 @@ theorem support_subset_diagonal_or_exists_mapDomain_fst_lt_mapDomain_snd
   exact ⟨m, hm ▸ lt_add_of_pos_right _ (pos_iff_ne_zero.mpr hc), hgt⟩
 
 /-- If the rows of a finitely supported array are symmetric about the diagonal, then at every
-index `i₀` above which its row and column margins agree, the row margin is at most the column
+index {lean}`i₀` above which its row and column margins agree, the row margin is at most the column
 margin. -/
 theorem mapDomain_fst_apply_le_mapDomain_snd_apply (h : ∀ i j, a (i, i + j) = a (i, i - j))
     {i₀ : ι} (hi₀ : ∀ i, i₀ < i → a.mapDomain Prod.fst i = a.mapDomain Prod.snd i) :
@@ -186,7 +191,7 @@ theorem mapDomain_fst_apply_le_mapDomain_snd_apply (h : ∀ i j, a (i, i + j) = 
   · exact hm.le
   · exact (hgt i₀ hgt').le
 
-/-- **Property A**, at the greatest discrepancy. At the greatest index `i₀` where the row and
+/-- *Property A*, at the greatest discrepancy. At the greatest index {lean}`i₀` where the row and
 column margins of a finitely supported array with rows symmetric about the diagonal differ, the
 row margin is strictly smaller than the column margin. -/
 theorem mapDomain_fst_lt_mapDomain_snd_of_isGreatest (h : ∀ i j, a (i, i + j) = a (i, i - j))

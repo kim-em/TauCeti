@@ -9,21 +9,25 @@ public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Set.Countable
 
 import Mathlib.Data.Set.FiniteExhaustion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monotone `Finset` exhaustions of countable sets and types
+# Monotone {name}`Finset` exhaustions of countable sets and types
 
-Mathlib's `Set.Countable.finiteExhaustion` exhausts a countable set by an increasing sequence of
-finite sets. This file packages the corresponding existence statements in `Finset` form for any
-countable set (`Set.Countable.exists_monotone_finset_exhaustion`) and any countable type
-(`Countable.exists_monotone_finset_exhaustion`).
+Mathlib's {name}`Set.Countable.finiteExhaustion` exhausts a countable set by an increasing sequence
+of finite sets. This file packages the corresponding existence statements in {name}`Finset` form for
+any countable set ({forward}`Set.Countable.exists_monotone_finset_exhaustion`) and any countable
+type ({forward}`Countable.exists_monotone_finset_exhaustion`).
 -/
 
 public section
 
 namespace Set.Countable
 
-/-- Every countable set `s` is covered by a monotone sequence of `Finset`s contained in `s`. -/
+/-- Every countable set {lean}`s` is covered by a monotone sequence of {name}`Finset`s contained in
+{lean}`s`. -/
 theorem exists_monotone_finset_exhaustion {α : Type*} {s : Set α} (hs : s.Countable) :
     ∃ S : ℕ → Finset α, Monotone S ∧ (∀ n, (S n : Set α) ⊆ s) ∧ ∀ a ∈ s, ∃ n, a ∈ S n := by
   classical
@@ -39,7 +43,7 @@ end Set.Countable
 
 namespace Countable
 
-/-- Every countable type is covered by a monotone sequence of `Finset`s. -/
+/-- Every countable type is covered by a monotone sequence of {name}`Finset`s. -/
 theorem exists_monotone_finset_exhaustion (α : Type*) [Countable α] :
     ∃ S : ℕ → Finset α, Monotone S ∧ ∀ a, ∃ n, a ∈ S n := by
   obtain ⟨S, hS, _, hcov⟩ := (Set.countable_univ (α := α)).exists_monotone_finset_exhaustion

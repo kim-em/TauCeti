@@ -8,6 +8,8 @@ module
 public import TauCeti.Data.Fintype.Fiber
 public import Mathlib.Data.Matrix.Mul
 
+set_option doc.verso true
+
 /-! # Moment equations for finite occurrence counts
 
 For a finite family of observations, injective candidate columns which cover

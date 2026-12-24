@@ -6,38 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nearest multiples of an integer
 
-Every integer `t` lies within `|μ| / 2` of a multiple of a nonzero integer `μ`. It is stated
-without division, as `2 · |t - c μ| ≤ |μ|`. The multiple comes from Lean's balanced division
-`Int.bdiv`, whose remainder `Int.bmod t m` lies in `[-(m / 2), (m + 1) / 2)` for `0 < m`. Within
-`|t - c μ| < |μ|` (and in particular within `2 · |t - c μ| ≤ |μ|`), the distance `|t - c μ|`
-vanishes if and only if `μ` divides `t`. Moreover, `t` lies strictly closer than `|μ| / 2` to
-some multiple of `μ` if and only if `μ ∣ 2 t` implies `μ ∣ t`, isolating the midpoint case of
-odd multiples of `μ / 2` for even `μ`.
+Every integer $`t` lies within $`|\mu| / 2` of a multiple of a nonzero integer $`\mu`. It is stated
+without division, as $`2 \cdot |t - c \mu| \le |\mu|`. The multiple comes from Lean's balanced
+division {name}`Int.bdiv`, whose remainder {forward_lean}`Int.bmod t m` lies in
+$`[-(m / 2), (m + 1) / 2)` for $`0 < m`. Within $`|t - c \mu| < |\mu|` (and in particular within
+$`2 \cdot |t - c \mu| \le |\mu|`), the distance $`|t - c \mu|` vanishes if and only if $`\mu`
+divides $`t`. Moreover, $`t` lies strictly closer than $`|\mu| / 2` to some multiple of $`\mu` if
+and only if $`\mu \mid 2 t` implies $`\mu \mid t`, isolating the midpoint case of odd multiples of
+$`\mu / 2` for even $`\mu`.
 
-For natural numbers `n` and `m ≠ 0`, both the nearest-multiple index `i` and the distance `j`
-can be chosen in `ℕ`, giving `2 * j ≤ m` and `(n : ℤ) = (i : ℤ) * m ± j`.
+For natural numbers $`n` and $`m \ne 0`, both the nearest-multiple index $`i` and the distance $`j`
+can be chosen in $`\mathbb{N}`, giving $`2 \cdot j \le m` and
+$`(n : \mathbb{Z}) = (i : \mathbb{Z}) \cdot m \pm j`.
 
 ## Main results
 
-* `Int.exists_two_mul_abs_sub_mul_le` : `∃ c, 2 * |t - c * μ| ≤ |μ|` for `μ ≠ 0`.
-* `Int.abs_sub_mul_eq_zero_iff_dvd_of_lt` : `|t - c * μ| = 0 ↔ μ ∣ t` when `|t - c * μ| < |μ|`.
-* `Int.abs_sub_mul_eq_zero_iff_dvd_of_two_mul_le` : `|t - c * μ| = 0 ↔ μ ∣ t` when
-  `2 * |t - c * μ| ≤ |μ|`.
-* `Int.exists_two_mul_abs_sub_mul_lt_iff` : for `μ ≠ 0`,
-  `(∃ c, 2 * |t - c * μ| < |μ|) ↔ (μ ∣ 2 * t → μ ∣ t)`.
-* `Nat.exists_two_mul_le_and_natCast_eq_mul_add_or_mul_sub` : `∃ i j : ℕ, 2 * j ≤ m` with
-  `(n : ℤ) = (i : ℤ) * m + j ∨ (n : ℤ) = (i : ℤ) * m - j` for `m ≠ 0`.
+* {forward}`Int.exists_two_mul_abs_sub_mul_le` :
+  {forward_lean (ns := Int)}`∃ c : ℤ, 2 * |t - c * μ| ≤ |μ|` for $`\mu \ne 0`.
+* {forward}`Int.abs_sub_mul_eq_zero_iff_dvd_of_lt` :
+  $`|t - c \cdot \mu| = 0 \leftrightarrow \mu \mid t` when $`|t - c \cdot \mu| < |\mu|`.
+* {forward}`Int.abs_sub_mul_eq_zero_iff_dvd_of_two_mul_le` :
+  $`|t - c \cdot \mu| = 0 \leftrightarrow \mu \mid t` when $`2 \cdot |t - c \cdot \mu| \le |\mu|`.
+* {forward}`Int.exists_two_mul_abs_sub_mul_lt_iff` : for $`\mu \ne 0`,
+  {forward_lean (ns := Int)}`(∃ c : ℤ, 2 * |t - c * μ| < |μ|) ↔ (μ ∣ 2 * t → μ ∣ t)`.
+* {forward}`Nat.exists_two_mul_le_and_natCast_eq_mul_add_or_mul_sub` :
+  {forward_lean}`∃ i j : ℕ, 2 * j ≤ m` with
+  $`(n : \mathbb{Z}) = (i : \mathbb{Z}) \cdot m + j \lor (n : \mathbb{Z}) = (i : \mathbb{Z}) \cdot m - j`
+  for $`m \ne 0`.
 -/
 
 public section
 
 namespace Int
 
-/-- Every integer lies within `|μ| / 2` of a multiple of a nonzero integer `μ`. -/
+/-- Every integer lies within $`|\mu| / 2` of a multiple of a nonzero integer {lean}`μ`. -/
 theorem exists_two_mul_abs_sub_mul_le (t : ℤ) {μ : ℤ} (hμ : μ ≠ 0) :
     ∃ c : ℤ, 2 * |t - c * μ| ≤ |μ| := by
   have hm : 0 < μ.natAbs := natAbs_pos.mpr hμ
@@ -48,8 +57,8 @@ theorem exists_two_mul_abs_sub_mul_le (t : ℤ) {μ : ℤ} (hμ : μ ≠ 0) :
   rw [mul_assoc, sign_mul_self, abs_eq_natAbs, abs_eq_natAbs]
   omega
 
-/-- If `t` lies strictly within `|μ|` of `c * μ`, then `|t - c * μ|` vanishes if and only if `μ`
-divides `t`. -/
+/-- If {lean}`t` lies strictly within $`|\mu|` of $`c \cdot \mu`, then $`|t - c \cdot \mu|` vanishes
+if and only if {lean}`μ` divides {lean}`t`. -/
 theorem abs_sub_mul_eq_zero_iff_dvd_of_lt {t c μ : ℤ} (h : |t - c * μ| < |μ|) :
     |t - c * μ| = 0 ↔ μ ∣ t := by
   rw [abs_eq_zero]
@@ -58,8 +67,9 @@ theorem abs_sub_mul_eq_zero_iff_dvd_of_lt {t c μ : ℤ} (h : |t - c * μ| < |μ
   rw [abs_eq_natAbs μ] at h
   exact eq_zero_of_abs_lt_dvd (natAbs_dvd.mpr ⟨k - c, by rw [mul_comm c, ← mul_sub]⟩) h
 
-/-- If `t` lies within `|μ| / 2` of `c * μ`, in the form `2 * |t - c * μ| ≤ |μ|`, then
-`|t - c * μ|` vanishes if and only if `μ` divides `t`. -/
+/-- If {lean}`t` lies within $`|\mu| / 2` of $`c \cdot \mu`, in the form
+$`2 \cdot |t - c \cdot \mu| \le |\mu|`, then $`|t - c \cdot \mu|` vanishes if and only if {lean}`μ`
+divides {lean}`t`. -/
 theorem abs_sub_mul_eq_zero_iff_dvd_of_two_mul_le {t c μ : ℤ} (h : 2 * |t - c * μ| ≤ |μ|) :
     |t - c * μ| = 0 ↔ μ ∣ t := by
   rcases eq_or_ne μ 0 with rfl | hμ
@@ -71,9 +81,9 @@ theorem abs_sub_mul_eq_zero_iff_dvd_of_two_mul_le {t c μ : ℤ} (h : 2 * |t - c
     rw [abs_eq_natAbs, abs_eq_natAbs] at h ⊢
     omega
 
-/-- For `μ ≠ 0`, an integer `t` lies strictly closer than `|μ| / 2` to some multiple of `μ` if
-and only if `μ ∣ 2 * t` implies `μ ∣ t`. Thus the only integers with no strict nearest multiple
-are the odd multiples of `μ / 2` when `μ` is even. -/
+/-- For $`\mu \ne 0`, an integer {lean}`t` lies strictly closer than $`|\mu| / 2` to some multiple
+of {lean}`μ` if and only if $`\mu \mid 2 \cdot t` implies $`\mu \mid t`. Thus the only integers with
+no strict nearest multiple are the odd multiples of $`\mu / 2` when {lean}`μ` is even. -/
 theorem exists_two_mul_abs_sub_mul_lt_iff {t μ : ℤ} (hμ : μ ≠ 0) :
     (∃ c : ℤ, 2 * |t - c * μ| < |μ|) ↔ (μ ∣ 2 * t → μ ∣ t) := by
   constructor
@@ -111,8 +121,9 @@ end Int
 
 namespace Nat
 
-/-- Every natural number `n` lies within `m / 2` of a natural multiple `i * m` of a nonzero
-natural number `m`, with signed decomposition `(n : ℤ) = (i : ℤ) * m ± j` and `2 * j ≤ m`. -/
+/-- Every natural number {lean}`n` lies within $`m / 2` of a natural multiple $`i \cdot m` of a
+nonzero natural number {lean}`m`, with signed decomposition
+$`(n : \mathbb{Z}) = (i : \mathbb{Z}) \cdot m \pm j` and $`2 \cdot j \le m`. -/
 theorem exists_two_mul_le_and_natCast_eq_mul_add_or_mul_sub (n : ℕ) {m : ℕ} (hm : m ≠ 0) :
     ∃ i j : ℕ, 2 * j ≤ m ∧
       ((n : ℤ) = (i : ℤ) * m + j ∨ (n : ℤ) = (i : ℤ) * m - j) := by

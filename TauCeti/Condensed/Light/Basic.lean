@@ -11,6 +11,8 @@ import Mathlib.CategoryTheory.EffectiveEpi.Extensive
 import Mathlib.Topology.Category.LightProfinite.EffectiveEpi
 import Mathlib.CategoryTheory.Sites.Coherent.CoherentTopology
 
+set_option doc.verso true
+
 /-!
 # Sections of light condensed modules
 
@@ -42,8 +44,8 @@ lemma hom_app_sub_apply {R : Type u} [Ring R] {M N : LightCondMod R} (f g : M �
 variable {R : Type u} [Ring R] (M : LightCondMod R)
 
 /-- Restricting a section twice is restricting it along the composite. This is
-`Functor.map_comp_apply` for restriction along opposite morphisms, with the composite taken in
-`LightProfinite` so that no separate `op_comp` step is needed. -/
+{name}`Functor.map_comp_apply` for restriction along opposite morphisms, with the composite taken in
+{name}`LightProfinite` so that no separate {name}`op_comp` step is needed. -/
 lemma map_map {S T U : LightProfinite.{u}} (f : T ⟶ S) (g : U ⟶ T) (x : M.obj.obj (op S)) :
     M.obj.map g.op (M.obj.map f.op x) = M.obj.map (g ≫ f).op x := by
   rw [op_comp, Functor.map_comp_apply]

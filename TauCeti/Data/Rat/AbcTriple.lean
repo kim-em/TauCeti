@@ -7,45 +7,54 @@ module
 
 public import Mathlib.Algebra.Order.Field.Rat
 public import TauCeti.Data.Rat.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abc triple of a rational number
 
-Writing a rational `q` in lowest terms as `a / c` with `a = q.num` and `c = q.den`, and setting
-`b = c - a`, gives integers with `a + b = c`, pairwise coprime since `a` and `c` are
-(`Rat.isCoprime_num_den`). This is how an abc triple is read off a rational number, as for the
-`j`-invariant of an elliptic curve over `ℚ` divided by `1728`. The three integers are nonzero
-exactly when `q ≠ 0` and `q ≠ 1`: `a = 0` means `q = 0` (`Rat.num_ne_zero`), `c` is a
-denominator, and `b = 0` means `q = 1`. For `0 < q < 1` all three are positive, so `q` has the
-form `m / (m + n)` for positive natural numbers `m` and `n`. The middle term is the numerator of
-`1 - q`, whose denominator is `q.den`, so the abc triple of `q` is `(q.num, (1 - q).num, q.den)`.
+Writing a rational $`q` in lowest terms as $`a / c` with $`a` the numerator {name}`Rat.num` of $`q`
+and $`c` the denominator {name}`Rat.den` of $`q`, and setting $`b = c - a`, gives integers with
+$`a + b = c`, pairwise coprime since $`a` and $`c` are
+({name (scope := "Mathlib.RingTheory.Coprime.Lemmas")}`Rat.isCoprime_num_den`). This is how an abc
+triple is read off a rational number, as for the $`j`-invariant of an elliptic curve over
+$`\mathbb{Q}` divided by $`1728`. The three integers are nonzero exactly when $`q \ne 0` and
+$`q \ne 1`: $`a = 0` means $`q = 0` ({name}`Rat.num_ne_zero`), $`c` is a denominator, and $`b = 0`
+means $`q = 1`. For $`0 < q < 1` all three are positive, so $`q` has the form $`m / (m + n)` for
+positive natural numbers $`m` and $`n`. The middle term is the numerator of $`1 - q`, whose
+denominator is {name}`Rat.den` of $`q`, so the abc triple of $`q` is
+$`(\operatorname{num}(q), \operatorname{num}(1 - q), \operatorname{den}(q))`.
 
 ## Main results
 
-* `Rat.num_one_sub`: the numerator of `1 - q` is `q.den - q.num`.
-* `Rat.den_sub_num_ne_zero`: `q.den - q.num ≠ 0` if and only if `q ≠ 1`.
-* `Rat.pos_and_lt_one_iff_exists_eq_div_add`: a rational lies strictly between `0` and `1` if and
-  only if it is `m / (m + n)` for positive natural numbers `m` and `n`.
+* {forward}`Rat.num_one_sub`: the numerator of $`1 - q` is
+  $`\operatorname{den}(q) - \operatorname{num}(q)`.
+* {forward}`Rat.den_sub_num_ne_zero`: $`\operatorname{den}(q) - \operatorname{num}(q) \ne 0` if and
+  only if $`q \ne 1`.
+* {forward}`Rat.pos_and_lt_one_iff_exists_eq_div_add`: a rational lies strictly between $`0` and
+  $`1` if and only if it is $`m / (m + n)` for positive natural numbers $`m` and $`n`.
 -/
 
 public section
 
 namespace Rat
 
-/-- The numerator of `1 - q` is the middle term `q.den - q.num` of the abc triple of `q`: the
-fraction `(q.den - q.num) / q.den` is already in lowest terms. -/
+/-- The numerator of $`1 - q` is the middle term {lean}`q.den - q.num` of the abc triple of
+{lean}`q`: the fraction {lean}`(q.den - q.num) / q.den` is already in lowest terms. -/
 @[simp]
 theorem num_one_sub (q : ℚ) : (1 - q).num = q.den - q.num := by
   simpa [neg_add_eq_sub] using add_intCast_num (-q) 1
 
-/-- The middle term `q.den - q.num` of the abc triple of `q` is nonzero if and only if `q ≠ 1`. -/
+/-- The middle term {lean}`q.den - q.num` of the abc triple of {lean}`q` is nonzero if and only if
+$`q \ne 1`. -/
 @[simp]
 theorem den_sub_num_ne_zero (q : ℚ) : (q.den : ℤ) - q.num ≠ 0 ↔ q ≠ 1 := by
   rw [← num_one_sub, num_ne_zero, sub_ne_zero, ne_comm]
 
-/-- A rational number lies strictly between `0` and `1` if and only if it has the form
-`m / (m + n)` for positive natural numbers `m` and `n`; for such `q` one can take `m = q.num` and
-`n = q.den - q.num`. -/
+/-- A rational number lies strictly between $`0` and $`1` if and only if it has the form
+$`m / (m + n)` for positive natural numbers $`m` and $`n`; for such {lean}`q` one can take
+$`m =` {lean}`q.num` and $`n =` {lean}`q.den - q.num`. -/
 theorem pos_and_lt_one_iff_exists_eq_div_add {q : ℚ} :
     0 < q ∧ q < 1 ↔ ∃ m n : ℕ, m ≠ 0 ∧ n ≠ 0 ∧ q = (m : ℚ) / (m + n) := by
   refine ⟨fun ⟨h0, h1⟩ => ?_, ?_⟩

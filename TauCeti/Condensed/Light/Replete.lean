@@ -9,20 +9,22 @@ public import Mathlib.CategoryTheory.Sites.Coherent.SequentialLimit
 public import Mathlib.Condensed.Light.Epi
 public import TauCeti.CategoryTheory.Limits.Replete
 
+set_option doc.verso true
+
 /-!
 # Light condensed sets and modules are replete
 
 Sequential limits of epimorphisms of light condensed sets, and of light condensed modules, are
-epimorphisms. In the language of `TauCeti.IsReplete`, these categories are replete. Unlike the
+epimorphisms. In the language of {name}`TauCeti.IsReplete`, these categories are replete. Unlike the
 category of types, epimorphisms here are only locally surjective, so this is a genuine statement
 about the topos of sheaves on light profinite sets: it rests on Mathlib's theorems
-`CategoryTheory.coherentTopology.epi_π_app_zero_of_epi` and
-`LightCondensed.epi_π_app_zero_of_epi`, which reduce it to the fact that a sequential limit of
+{name}`CategoryTheory.coherentTopology.epi_π_app_zero_of_epi` and
+{name}`LightCondensed.epi_π_app_zero_of_epi`, which reduce it to the fact that a sequential limit of
 surjections of light profinite sets is surjective.
 
 ## References
 
-* B. Bhatt and P. Scholze, *The pro-étale topology for schemes*, Astérisque 369 (2015),
+* B. Bhatt and P. Scholze, _The pro-étale topology for schemes_, Astérisque 369 (2015),
   Definition 3.1.1, for repleteness.
 -/
 

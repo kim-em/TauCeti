@@ -9,43 +9,51 @@ public import Mathlib.Data.Finsupp.PWO
 public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RingTheory.PowerSeries.InvOneSubPow
 import TauCeti.Order.WellFounded.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert series of upper and lower sets of exponents
 
-Let `ι` be a finite type with `d` elements. For a set `U` of exponents `c : ι →₀ ℕ`, count the
-exponents of `U` of each total degree `n`, and collect these counts into the power series
-`∑ₙ #{c ∈ U | deg c = n} Tⁿ`. When `U` is an upper set for the componentwise order, this is the
-Hilbert series of the monomial ideal spanned by the monomials `X^c`, `c ∈ U`. When `U` is a lower
-set it is the Hilbert series of the quotient by the complementary monomial ideal, as for the
-standard monomials of an ideal with respect to a monomial order. In both cases the series is
-rational, of the form `p / (1 - T)ᵈ` for a polynomial `p`.
+Let $`\iota` be a finite type with $`d` elements. For a set $`U` of exponents
+$`c \colon \iota \to_0 \mathbb{N}`, count the exponents of $`U` of each total degree $`n`, and
+collect these counts into the power series $`\sum_n \#\{c \in U \mid \deg c = n\} T^n`. When $`U` is
+an upper set for the componentwise order, this is the Hilbert series of the monomial ideal spanned
+by the monomials $`X^c`, $`c \in U`. When $`U` is a lower set it is the Hilbert series of the
+quotient by the complementary monomial ideal, as for the standard monomials of an ideal with respect
+to a monomial order. In both cases the series is rational, of the form $`p / (1 - T)^d` for a
+polynomial $`p`.
 
-The proof is combinatorial. There are `d.multichoose n` exponents of degree `n`
-(`Finsupp.ncard_setOf_degree_eq`), whose series is `(1 - T)⁻ᵈ`
-(`PowerSeries.mk_multichoose_eq_invOneSubPow`), and the exponents above a fixed
-`m` contribute `T^(deg m) (1 - T)⁻ᵈ`. By Dickson's lemma an upper set is the union of the sets of
+The proof is combinatorial. There are {lean}`fun (d n : ℕ) => d.multichoose n` exponents of degree
+$`n` ({name}`Finsupp.ncard_setOf_degree_eq`), whose series is $`(1 - T)^{-d}`
+({name}`PowerSeries.mk_multichoose_eq_invOneSubPow`), and the exponents above a fixed $`m`
+contribute $`T^{\deg m} (1 - T)^{-d}`. By Dickson's lemma an upper set is the union of the sets of
 exponents above each of its finitely many minimal elements, and inclusion–exclusion, through
-`Ici m ∩ Ici m' = Ici (m ⊔ m')`, assembles its series.
+$`\operatorname{Ici}(m) \cap \operatorname{Ici}(m') = \operatorname{Ici}(m \sqcup m')`, assembles
+its series.
 
-The coefficients of the series may lie in any commutative ring, so taking them in `ℤ` or `ℚ`
-retains the counts. With coefficients in a field of characteristic zero, Mathlib's
-`Polynomial.hilbertPoly p d` then agrees with the counts in all degrees above the degree of `p`
-(`Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval`).
+The coefficients of the series may lie in any commutative ring, so taking them in $`\mathbb{Z}` or
+$`\mathbb{Q}` retains the counts. With coefficients in a field of characteristic zero, Mathlib's
+Hilbert polynomial
+{name (scope := "Mathlib.RingTheory.Polynomial.HilbertPoly")}`Polynomial.hilbertPoly` of $`p`
+and $`d` then agrees with the counts in all degrees above the degree of $`p`
+({name (scope := "Mathlib.RingTheory.Polynomial.HilbertPoly")}`Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval`).
 
 ## Main results
 
-* `Finsupp.mk_ncard_setOf_degree_eq_invOneSubPow`: the series counting all exponents by degree is
-  `(1 - T)⁻ᵈ`.
-* `Finsupp.mk_ncard_Ici_inter_setOf_degree_eq_X_pow_mul_invOneSubPow`: the series of the
-  exponents above `m` is `T^(deg m) (1 - T)⁻ᵈ`.
-* `IsUpperSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow`: the series of an upper set
-  of exponents is `p / (1 - T)ᵈ` for a polynomial `p`.
-* `IsLowerSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow`: the same for a lower set.
+* {forward}`Finsupp.mk_ncard_setOf_degree_eq_invOneSubPow`: the series counting all exponents by
+  degree is $`(1 - T)^{-d}`.
+* {forward}`Finsupp.mk_ncard_Ici_inter_setOf_degree_eq_X_pow_mul_invOneSubPow`: the series of the
+  exponents above $`m` is $`T^{\deg m} (1 - T)^{-d}`.
+* {forward}`IsUpperSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow`: the series of an
+  upper set of exponents is $`p / (1 - T)^d` for a polynomial $`p`.
+* {forward}`IsLowerSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow`: the same for a lower
+  set.
 
 ## References
 
-* D. Cox, J. Little, D. O'Shea, *Ideals, Varieties, and Algorithms*, 4th ed., Springer, 2015,
+* D. Cox, J. Little, D. O'Shea, _Ideals, Varieties, and Algorithms_, 4th ed., Springer, 2015,
   Chapter 9, §2.
 -/
 
@@ -58,16 +66,16 @@ namespace Finsupp
 
 variable {ι : Type*} [Fintype ι] (R : Type*) [CommRing R]
 
-/-- The series counting the exponents `c : ι →₀ ℕ` by total degree is `(1 - T)⁻ᵈ`, where
-`d = card ι`. -/
+/-- The series counting the exponents {lean}`fun (c : ι →₀ ℕ) => c` by total degree is
+$`(1 - T)^{-d}`, where $`d = \operatorname{card} \iota`. -/
 theorem mk_ncard_setOf_degree_eq_invOneSubPow :
     PowerSeries.mk (fun n ↦ ({c : ι →₀ ℕ | c.degree = n}.ncard : R)) =
       invOneSubPow R (Fintype.card ι) := by
   simp_rw [ncard_setOf_degree_eq]
   exact mk_multichoose_eq_invOneSubPow R _
 
-/-- The series counting the exponents `c ≥ m` by total degree is `T^(deg m) (1 - T)⁻ᵈ`, where
-`d = card ι`. -/
+/-- The series counting the exponents $`c \ge m` by total degree is $`T^{\deg m} (1 - T)^{-d}`,
+where $`d = \operatorname{card} \iota`. -/
 theorem mk_ncard_Ici_inter_setOf_degree_eq_X_pow_mul_invOneSubPow (m : ι →₀ ℕ) :
     PowerSeries.mk (fun n ↦ ((Ici m ∩ {c : ι →₀ ℕ | c.degree = n}).ncard : R)) =
       (X : R⟦X⟧) ^ m.degree * invOneSubPow R (Fintype.card ι) := by
@@ -91,7 +99,7 @@ theorem mk_ncard_Ici_inter_setOf_degree_eq_X_pow_mul_invOneSubPow (m : ι →₀
     simp [this]
 
 omit [Fintype ι] in
-/-- Inclusion–exclusion for the exponents of degree `n` in a union of two sets. -/
+/-- Inclusion–exclusion for the exponents of degree {lean}`n` in a union of two sets. -/
 private theorem ncard_union_inter_setOf_degree_eq [Finite ι] (A B : Set (ι →₀ ℕ)) (n : ℕ) :
     (((A ∪ B) ∩ {c : ι →₀ ℕ | c.degree = n}).ncard : R) =
       (A ∩ {c : ι →₀ ℕ | c.degree = n}).ncard + (B ∩ {c : ι →₀ ℕ | c.degree = n}).ncard -
@@ -103,8 +111,8 @@ private theorem ncard_union_inter_setOf_degree_eq [Finite ι] (A B : Set (ι →
   rw [eq_sub_iff_add_eq]
   simpa using congrArg (Nat.cast : ℕ → R) h
 
-/-- The exponents lying above some element of a finite set `F` have series `p / (1 - T)ᵈ` for a
-polynomial `p`, where `d = card ι`. -/
+/-- The exponents lying above some element of a finite set {lean}`F` have series $`p / (1 - T)^d`
+for a polynomial $`p`, where $`d = \operatorname{card} \iota`. -/
 private theorem exists_mk_ncard_setOf_exists_le_inter_setOf_degree_eq (F : Finset (ι →₀ ℕ)) :
     ∃ p : R[X], PowerSeries.mk (fun n ↦
       (({c | ∃ f ∈ F, f ≤ c} ∩ {c : ι →₀ ℕ | c.degree = n}).ncard : R)) =
@@ -150,9 +158,9 @@ open Finsupp
 
 variable {ι : Type*} [Fintype ι] (R : Type*) [CommRing R]
 
-/-- **Rationality of the Hilbert series of a monomial ideal.** For an upper set `U` of exponents
-`c : ι →₀ ℕ`, the series counting the elements of `U` by total degree is `p / (1 - T)ᵈ` for a
-polynomial `p`, where `d = card ι`. -/
+/-- *Rationality of the Hilbert series of a monomial ideal.* For an upper set {lean}`U` of exponents
+{lean}`fun (c : ι →₀ ℕ) => c`, the series counting the elements of {lean}`U` by total degree is
+$`p / (1 - T)^d` for a polynomial $`p`, where $`d = \operatorname{card} \iota`. -/
 theorem IsUpperSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow {U : Set (ι →₀ ℕ)}
     (hU : IsUpperSet U) :
     ∃ p : R[X], PowerSeries.mk (fun n ↦ ((U ∩ {c : ι →₀ ℕ | c.degree = n}).ncard : R)) =
@@ -167,10 +175,10 @@ theorem IsUpperSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow {U : S
   rw [← hU']
   exact exists_mk_ncard_setOf_exists_le_inter_setOf_degree_eq R t
 
-/-- **Rationality of the Hilbert series of a monomial quotient.** For a lower set `L` of exponents
-`c : ι →₀ ℕ`, such as the standard monomials of an ideal for a monomial order, the series
-counting the elements of `L` by total degree is `p / (1 - T)ᵈ` for a polynomial `p`, where
-`d = card ι`. -/
+/-- *Rationality of the Hilbert series of a monomial quotient.* For a lower set {lean}`L` of
+exponents {lean}`fun (c : ι →₀ ℕ) => c`, such as the standard monomials of an ideal for a monomial
+order, the series counting the elements of {lean}`L` by total degree is $`p / (1 - T)^d` for a
+polynomial $`p`, where $`d = \operatorname{card} \iota`. -/
 theorem IsLowerSet.exists_mk_ncard_inter_setOf_degree_eq_mul_invOneSubPow {L : Set (ι →₀ ℕ)}
     (hL : IsLowerSet L) :
     ∃ p : R[X], PowerSeries.mk (fun n ↦ ((L ∩ {c : ι →₀ ℕ | c.degree = n}).ncard : R)) =

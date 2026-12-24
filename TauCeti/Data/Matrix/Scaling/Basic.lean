@@ -16,120 +16,139 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Data.Matrix.Basis
 -- The scaling proofs construct and project the two sum equalities of HasMarginals directly.
 import all TauCeti.Data.Matrix.Marginals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The entropy minimiser with prescribed marginals and the Sinkhorn–Knopp theorem
 
-Let `ι` and `κ` be finite types, let `a : ι → ℝ` and `b : κ → ℝ` be the row and the column sums,
-and let `S` be the set of the nonnegative matrices `P : ι × κ → ℝ` whose row sums are `a` and
-whose column sums are `b`. Against a fixed matrix `K : ι × κ → ℝ`, the relative entropy of `P`
-attains a minimum on `S` as soon as `S` is nonempty, and for strictly positive marginals of equal
-total mass every minimiser has strictly positive entries.
+Let $`\iota` and $`\kappa` be finite types, let $`a : \iota \to \mathbb{R}` and
+$`b : \kappa \to \mathbb{R}` be the row and the column sums, and let $`S` be the set of the
+nonnegative matrices $`P : \iota \times \kappa \to \mathbb{R}` whose row sums are $`a` and whose
+column sums are $`b`. Against a fixed matrix $`K : \iota \times \kappa \to \mathbb{R}`, the relative
+entropy of $`P` attains a minimum on $`S` as soon as $`S` is nonempty, and for strictly positive
+marginals of equal total mass every minimiser has strictly positive entries.
 
-On a convex set of nonnegative matrices, a minimiser of the relative entropy has the largest
-support (Csiszár's support property), which gives the positivity above. For a nonnegative `K` the
-minimiser among the matrices vanishing wherever `K` does is a diagonal scaling
-`P i j = u i * K i j * v j` of `K` by strictly positive factors, as soon as some competitor has the
-zero pattern of `K`. At such a minimiser the relative entropy is differentiable along every
-direction that preserves the marginals and vanishes off the support of `P`, and its derivative
-vanishes there; a matrix orthogonal to all these directions is a function of the row plus a function
-of the column on that support, and this splits `log (P i j) - log (K i j)`. A strictly positive `K`
-is the case without zero entries. Conversely, Gibbs' inequality and the Pythagorean identity
-`relEntropy Q K = relEntropy Q P + relEntropy P K` show that every such scaling with marginals `a`
-and `b` is the minimiser. This gives the Sinkhorn–Knopp theorem for a strictly positive kernel:
-strictly positive marginals of equal total mass are the row and column sums of a diagonal scaling
-of `K`, the scaled matrix is unique, and its factors are unique up to one common scalar.
+On a convex set of nonnegative matrices, a minimiser of the relative entropy has the largest support
+(Csiszár's support property), which gives the positivity above. For a nonnegative $`K` the minimiser
+among the matrices vanishing wherever $`K` does is a diagonal scaling
+$`P(i, j) = u(i) \cdot K(i, j) \cdot v(j)` of $`K` by strictly positive factors, as soon as some
+competitor has the zero pattern of $`K`. At such a minimiser the relative entropy is differentiable
+along every direction that preserves the marginals and vanishes off the support of $`P`, and its
+derivative vanishes there; a matrix orthogonal to all these directions is a function of the row plus
+a function of the column on that support, and this splits $`\log(P(i, j)) - \log(K(i, j))`. A
+strictly positive $`K` is the case without zero entries. Conversely, Gibbs' inequality and the
+Pythagorean identity
+$`\operatorname{relEntropy}(Q, K) = \operatorname{relEntropy}(Q, P) + \operatorname{relEntropy}(P, K)`
+show that every such scaling with marginals $`a` and $`b` is the minimiser. This gives the
+Sinkhorn–Knopp theorem for a strictly positive kernel: strictly positive marginals of equal total
+mass are the row and column sums of a diagonal scaling of $`K`, the scaled matrix is unique, and its
+factors are unique up to one common scalar.
 
 The same decomposition of the relative entropy through a diagonal scaling computes the duality gap
-of the Lagrangian dual objective `Matrix.relEntropyDual` of the minimisation: every dual value is at
-most every primal value, and at the logarithms of the factors of the minimiser the two agree.
+of the Lagrangian dual objective {forward}`Matrix.relEntropyDual` of the minimisation: every dual
+value is at most every primal value, and at the logarithms of the factors of the minimiser the two
+agree.
 
 Nothing here uses the ordinal structure of the row and column types: the results are stated for
-arbitrary finite `ι` and `κ`, and the diagonal scaling of a kernel between two enumerated finite
-sets is the specialisation of `Matrix.IsDiagonalScaling` to `Fin n` and `Fin m`.
+arbitrary finite $`\iota` and $`\kappa`, and the diagonal scaling of a kernel between two enumerated
+finite sets is the specialisation of {forward}`Matrix.IsDiagonalScaling` to {forward_lean}`Fin n`
+and {forward_lean}`Fin m`.
 
-The relative entropy `Matrix.relEntropy P K` below is the formula
-`∑ i, ∑ j, (P i j * log (P i j) - P i j * log (K i j))`; for a nonnegative `P` and a strictly
-positive `K` it is the relative entropy of `P` against `K`. Existence and positivity of the
-minimiser hold for every `K`; nonnegativity of `K` and a competitor with its zero pattern are
-needed only to identify the minimiser with a diagonal scaling of `K`. The resulting scaling
-criterion for a kernel with zero entries is in `TauCeti.Data.Matrix.Scaling.Support`.
+The relative entropy {forward}`Matrix.relEntropy` of $`P` and $`K` below is the formula
+$`\sum_i \sum_j (P(i, j) \cdot \log(P(i, j)) - P(i, j) \cdot \log(K(i, j)))`; for a nonnegative $`P`
+and a strictly positive $`K` it is the relative entropy of $`P` against $`K`. Existence and
+positivity of the minimiser hold for every $`K`; nonnegativity of $`K` and a competitor with its
+zero pattern are needed only to identify the minimiser with a diagonal scaling of $`K`. The
+resulting scaling criterion for a kernel with zero entries is in
+{module -checked}`TauCeti.Data.Matrix.Scaling.Support`.
 
-`Matrix.IsDiagonalScaling P K u v` records the shape of the minimiser:
-`P i j = u i * K i j * v j` for row factors `u` and column factors `v`, that is a diagonal scaling
-of `K`.
+{forward_lean}`Matrix.IsDiagonalScaling P K u v` records the shape of the minimiser:
+$`P(i, j) = u(i) \cdot K(i, j) \cdot v(j)` for row factors $`u` and column factors $`v`, that is a
+diagonal scaling of $`K`.
 
-The marginals here are arbitrary vectors of equal total mass, not probability distributions, and
-the matrices are real: this is the setting of a diagonal scaling of a kernel, where the scaled
-matrix has total mass `∑ i, a i` and is compared against the real kernel `K`. A probability-valued
-plan with `PMF` marginals is `TauCeti.TransportMatrix`.
+The marginals here are arbitrary vectors of equal total mass, not probability distributions, and the
+matrices are real: this is the setting of a diagonal scaling of a kernel, where the scaled matrix
+has total mass $`\sum_i a(i)` and is compared against the real kernel $`K`. A probability-valued
+plan with probability mass function marginals is
+{name (scope := "TauCeti.MeasureTheory.OptimalTransport.Finite.TransportMatrix")}`TauCeti.TransportMatrix`.
 
 ## Main definitions
 
-* `Matrix.HasMarginals P a b`: the row sums of `P` are `a` and its column sums are `b`.
-* `Matrix.IsDiagonalScaling P K u v`: `P i j = u i * K i j * v j` for all `i` and `j`.
-* `Matrix.relEntropy P K`: the sum over `i`, `j` of `P i j * (log (P i j) - log (K i j))`.
-* `Matrix.relEntropyDual K a b f g`: the dual objective of the entropy minimisation with marginals
-  `a` and `b` against `K`, at the potentials `f` and `g`.
+* {forward}`Matrix.HasMarginals` of $`P`, $`a` and $`b`: the row sums of $`P` are $`a` and its
+  column sums are $`b`.
+* {forward_lean}`Matrix.IsDiagonalScaling P K u v`: $`P(i, j) = u(i) \cdot K(i, j) \cdot v(j)` for
+  all $`i` and $`j`.
+* {forward_lean}`Matrix.relEntropy P K`: the sum over $`i`, $`j` of
+  $`P(i, j) \cdot (\log(P(i, j)) - \log(K(i, j)))`.
+* {forward}`Matrix.relEntropyDual` of $`K`, $`a`, $`b`, $`f` and $`g`: the dual objective of the
+  entropy minimisation with marginals $`a` and $`b` against $`K`, at the potentials $`f` and $`g`.
 
 ## Main results
 
-* `Matrix.isCompact_setOf_nonneg_hasMarginals`: the nonnegative matrices with row sums `a` and
-  column sums `b` form a compact set.
-* `Matrix.hasMarginals_mul_mul_inv`: the product coupling `a i * (b j * (∑ k, a k)⁻¹)` has row
-  sums `a` and column sums `b` when these have the same nonzero total mass.
-* `Matrix.exists_relEntropy_minOn`: a minimiser of `Matrix.relEntropy` against `K` among the
-  nonnegative matrices with row sums `a` and column sums `b` exists, as soon as there is one such
-  matrix.
-* `Matrix.exists_relEntropy_minOn_of_pos`: the same, for strictly positive marginals `a` and `b` of
-  equal total mass.
-* `Matrix.convex_setOf_nonneg_hasMarginals`: these matrices form a convex set.
-* `Matrix.pos_of_isMinOn_relEntropy`: a minimiser of the relative entropy over a convex set is
-  positive wherever some nonnegative member of the set is.
-* `Matrix.pos_of_relEntropy_minOn`: every minimiser with strictly positive marginals has strictly
-  positive entries; `Matrix.pos_of_relEntropy_minOn_support` is the version among the matrices
-  vanishing wherever `K` does.
-* `Matrix.HasMarginals.add_vecMulVec_of_sum_eq_zero`: the row and column sums of a matrix are
-  preserved by an outer product of a row weight and a column weight, each of total sum `0`.
-* `Matrix.relEntropy_nonneg` and `Matrix.relEntropy_eq_zero_iff`: Gibbs' inequality for matrices
-  of equal total mass, with its equality case; `Matrix.relEntropy_nonneg_of_nonneg` allows a
-  reference with zero entries, on which the other matrix vanishes.
-* `Matrix.hasDerivAt_relEntropy_add_smul`,
-  `Matrix.sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn_support` and
-  `Matrix.sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn`: the derivative of the relative
-  entropy along a direction, and the first-order condition at a minimiser on its own support and at
-  a positive minimiser.
-* `Matrix.exists_forall_mem_eq_add_iff`: on a set `s` of cells, a matrix is `f i + g j` exactly
-  when it is orthogonal to every matrix vanishing off `s` with zero row and column sums.
-* `Matrix.exists_isDiagonalScaling_of_relEntropy_minOn_support`: for a nonnegative `K`, if some
-  competitor has the zero pattern of `K`, the minimiser among the matrices vanishing wherever `K`
-  does is a diagonal scaling of `K` by strictly positive factors.
-* `Matrix.exists_isDiagonalScaling_of_relEntropy_minOn`: for a strictly positive `K`, every
-  minimiser is a diagonal scaling of `K` by strictly positive factors;
-  `Matrix.relEntropy_minOn_iff_exists_isDiagonalScaling` is the resulting characterisation.
-* `Matrix.IsDiagonalScaling.relEntropy_eq_relEntropy_add_sum_sum_mul` and
-  `Matrix.IsDiagonalScaling.relEntropy_eq_relEntropy_add`: the decomposition of the relative entropy
-  against `K` through a diagonal scaling of `K`, and the resulting Pythagorean identity.
-* `Matrix.IsDiagonalScaling.relEntropy_sub_relEntropyDual`: the duality gap at the potentials of a
-  diagonal scaling `R` of `K` is the relative entropy against `R` plus the mass excess of `R`.
-* `Matrix.relEntropyDual_le_relEntropy` and `Matrix.IsDiagonalScaling.relEntropyDual_eq_relEntropy`:
-  weak duality, and strong duality with attainment at the Sinkhorn–Knopp scaling.
-* `Matrix.exists_sinkhorn_scaling`: **the Sinkhorn–Knopp theorem** for a strictly positive kernel.
-* `Matrix.IsDiagonalScaling.eq_of_hasMarginals` and
-  `Matrix.IsDiagonalScaling.exists_eq_rescale_factors`: the scaled matrix is unique, and its
-  factors are unique up to a common scalar.
-* `Matrix.IsDiagonalScaling.apply_le_exp_hilbertProjectiveDist_mul`: two diagonal scalings of a
-  strictly positive kernel with the same row sums agree entrywise up to the factor `exp d`, where
-  `d` is the Hilbert projective distance between their column factors.
+* {forward}`Matrix.isCompact_setOf_nonneg_hasMarginals`: the nonnegative matrices with row sums $`a`
+  and column sums $`b` form a compact set.
+* {forward}`Matrix.hasMarginals_mul_mul_inv`: the product coupling
+  $`a(i) \cdot (b(j) \cdot (\sum_k a(k))^{-1})` has row sums $`a` and column sums $`b` when these
+  have the same nonzero total mass.
+* {forward}`Matrix.exists_relEntropy_minOn`: a minimiser of {forward}`Matrix.relEntropy` against
+  $`K` among the nonnegative matrices with row sums $`a` and column sums $`b` exists, as soon as
+  there is one such matrix.
+* {forward}`Matrix.exists_relEntropy_minOn_of_pos`: the same, for strictly positive marginals $`a`
+  and $`b` of equal total mass.
+* {forward}`Matrix.convex_setOf_nonneg_hasMarginals`: these matrices form a convex set.
+* {forward}`Matrix.pos_of_isMinOn_relEntropy`: a minimiser of the relative entropy over a convex set
+  is positive wherever some nonnegative member of the set is.
+* {forward}`Matrix.pos_of_relEntropy_minOn`: every minimiser with strictly positive marginals has
+  strictly positive entries; {forward}`Matrix.pos_of_relEntropy_minOn_support` is the version among
+  the matrices vanishing wherever $`K` does.
+* {forward}`Matrix.HasMarginals.add_vecMulVec_of_sum_eq_zero`: the row and column sums of a matrix
+  are preserved by an outer product of a row weight and a column weight, each of total sum $`0`.
+* {forward}`Matrix.relEntropy_nonneg` and {forward}`Matrix.relEntropy_eq_zero_iff`: Gibbs'
+  inequality for matrices of equal total mass, with its equality case;
+  {forward}`Matrix.relEntropy_nonneg_of_nonneg` allows a reference with zero entries, on which the
+  other matrix vanishes.
+* {forward}`Matrix.hasDerivAt_relEntropy_add_smul`,
+  {forward}`Matrix.sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn_support` and
+  {forward}`Matrix.sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn`: the derivative of the
+  relative entropy along a direction, and the first-order condition at a minimiser on its own
+  support and at a positive minimiser.
+* {forward}`Matrix.exists_forall_mem_eq_add_iff`: on a set $`s` of cells, a matrix is $`f(i) + g(j)`
+  exactly when it is orthogonal to every matrix vanishing off $`s` with zero row and column sums.
+* {forward}`Matrix.exists_isDiagonalScaling_of_relEntropy_minOn_support`: for a nonnegative $`K`, if
+  some competitor has the zero pattern of $`K`, the minimiser among the matrices vanishing wherever
+  $`K` does is a diagonal scaling of $`K` by strictly positive factors.
+* {forward}`Matrix.exists_isDiagonalScaling_of_relEntropy_minOn`: for a strictly positive $`K`,
+  every minimiser is a diagonal scaling of $`K` by strictly positive factors;
+  {forward}`Matrix.relEntropy_minOn_iff_exists_isDiagonalScaling` is the resulting characterisation.
+* {forward}`Matrix.IsDiagonalScaling.relEntropy_eq_relEntropy_add_sum_sum_mul` and
+  {forward}`Matrix.IsDiagonalScaling.relEntropy_eq_relEntropy_add`: the decomposition of the
+  relative entropy against $`K` through a diagonal scaling of $`K`, and the resulting Pythagorean
+  identity.
+* {forward}`Matrix.IsDiagonalScaling.relEntropy_sub_relEntropyDual`: the duality gap at the
+  potentials of a diagonal scaling $`R` of $`K` is the relative entropy against $`R` plus the mass
+  excess of $`R`.
+* {forward}`Matrix.relEntropyDual_le_relEntropy` and
+  {forward}`Matrix.IsDiagonalScaling.relEntropyDual_eq_relEntropy`: weak duality, and strong duality
+  with attainment at the Sinkhorn–Knopp scaling.
+* {forward}`Matrix.exists_sinkhorn_scaling`: *the Sinkhorn–Knopp theorem* for a strictly positive
+  kernel.
+* {forward}`Matrix.IsDiagonalScaling.eq_of_hasMarginals` and
+  {forward}`Matrix.IsDiagonalScaling.exists_eq_rescale_factors`: the scaled matrix is unique, and
+  its factors are unique up to a common scalar.
+* {forward}`Matrix.IsDiagonalScaling.apply_le_exp_hilbertProjectiveDist_mul`: two diagonal scalings
+  of a strictly positive kernel with the same row sums agree entrywise up to the factor $`\exp d`,
+  where $`d` is the Hilbert projective distance between their column factors.
 
 ## References
 
-* R. Sinkhorn and P. Knopp, *Concerning nonnegative matrices and doubly stochastic matrices*,
+* R. Sinkhorn and P. Knopp, _Concerning nonnegative matrices and doubly stochastic matrices_,
   Pacific J. Math. 21 (1967), 343--348.
-* I. Csiszár, *I-divergence geometry of probability distributions and minimization problems*,
+* I. Csiszár, _I-divergence geometry of probability distributions and minimization problems_,
   Ann. Probab. 3 (1975), 146--158, for the Pythagorean identity of the relative entropy and the
   support of a relative-entropy minimiser.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11 (2019),
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11 (2019),
   Proposition 4.3, for the characterisation of the entropic minimiser as a diagonal scaling, and
   Section 4.4, for the dual of the entropic problem.
 -/
@@ -143,8 +162,8 @@ variable {ι κ : Type*}
 
 /-! ### Diagonal scalings -/
 
-/-- `P` is the diagonal scaling of `K` by the row factors `u` and the column factors `v`, that is
-`P i j = u i * K i j * v j` for all `i` and `j`. -/
+/-- {lean}`P` is the diagonal scaling of {lean}`K` by the row factors {lean}`u` and the column
+factors {lean}`v`, that is $`P(i, j) = u(i) \cdot K(i, j) \cdot v(j)` for all $`i` and $`j`. -/
 def IsDiagonalScaling (P : Matrix ι κ ℝ) (K : Matrix ι κ ℝ)
     (u : ι → ℝ) (v : κ → ℝ) : Prop :=
   ∀ i j, P i j = u i * K i j * v j
@@ -153,9 +172,9 @@ def IsDiagonalScaling (P : Matrix ι κ ℝ) (K : Matrix ι κ ℝ)
     IsDiagonalScaling P K u v ↔ ∀ i j, P i j = u i * K i j * v j := Iff.rfl
 
 variable [Fintype ι] [Fintype κ] in
-/-- The row and column sums of a diagonal scaling are the row and column sums of its factors, so
-the stated sums of `u i * K i j * v j` over the columns and over the rows transfer through
-`IsDiagonalScaling` to `HasMarginals P a b`. -/
+/-- The row and column sums of a diagonal scaling are the row and column sums of its factors, so the
+stated sums of $`u(i) \cdot K(i, j) \cdot v(j)` over the columns and over the rows transfer through
+{name}`IsDiagonalScaling` to {lean}`HasMarginals P a b`. -/
 theorem IsDiagonalScaling.hasMarginals {P K : Matrix ι κ ℝ} {u : ι → ℝ} {v : κ → ℝ}
     (h : IsDiagonalScaling P K u v) (a : ι → ℝ) (b : κ → ℝ)
     (ha : ∀ i, (∑ j, u i * K i j * v j) = a i) (hb : ∀ j, (∑ i, u i * K i j * v j) = b j) :
@@ -169,8 +188,8 @@ theorem IsDiagonalScaling.hasMarginals {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     rw [hP]
     exact hb j
 
-/-- A diagonal scaling is not unique: rescaling the row factors by `r` and the column factors by
-`r ⁻¹`, for a nonzero `r`, leaves the scaled matrix `P` unchanged. -/
+/-- A diagonal scaling is not unique: rescaling the row factors by {lean}`r` and the column factors
+by {lean}`r ⁻¹`, for a nonzero {lean}`r`, leaves the scaled matrix {lean}`P` unchanged. -/
 theorem IsDiagonalScaling.rescale_factors {P K : Matrix ι κ ℝ} {u : ι → ℝ} {v : κ → ℝ}
     (h : IsDiagonalScaling P K u v) {r : ℝ} (hr : r ≠ 0) :
     IsDiagonalScaling P K (fun i => r * u i) (fun j => r⁻¹ * v j) := by
@@ -180,7 +199,7 @@ theorem IsDiagonalScaling.rescale_factors {P K : Matrix ι κ ℝ} {u : ι → �
     _ = (u i * K i j * v j) * (r * r⁻¹) := by rw [hrr]; ring
     _ = r * u i * K i j * (r⁻¹ * v j) := by ring
 
-/-- A diagonal scaling of a strictly positive `K` by strictly positive factors is strictly
+/-- A diagonal scaling of a strictly positive {lean}`K` by strictly positive factors is strictly
 positive. -/
 theorem IsDiagonalScaling.pos {P K : Matrix ι κ ℝ} {u : ι → ℝ} {v : κ → ℝ}
     (h : IsDiagonalScaling P K u v) (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i)
@@ -254,9 +273,9 @@ theorem IsDiagonalScaling.row_marginal_pos [Nonempty κ] {P K : Matrix ι κ ℝ
 
 end MarginalPositivity
 
-/-- Transposing a diagonal scaling exchanges the roles of the row and the column factors: if `P` is
-the diagonal scaling of `K` by `u` and `v`, then `Pᵀ` is the diagonal scaling of `Kᵀ` by `v` and
-`u`. -/
+/-- Transposing a diagonal scaling exchanges the roles of the row and the column factors: if
+{lean}`P` is the diagonal scaling of {lean}`K` by {lean}`u` and {lean}`v`, then $`P^T` is the
+diagonal scaling of $`K^T` by {lean}`v` and {lean}`u`. -/
 theorem IsDiagonalScaling.transpose {P K : Matrix ι κ ℝ} {u : ι → ℝ} {v : κ → ℝ}
     (h : IsDiagonalScaling P K u v) : IsDiagonalScaling Pᵀ Kᵀ v u := fun j i => by
   rw [transpose_apply, transpose_apply, h i j]
@@ -268,20 +287,20 @@ variable [Fintype ι] [Fintype κ]
 
 /-! ### The relative entropy of a matrix against a kernel -/
 
-/-- `Matrix.relEntropy P K` is the real number
-`∑ i, ∑ j, (P i j * Real.log (P i j) - P i j * Real.log (K i j))`, with the convention
-`0 * log 0 = 0`.
+/-- {lean}`Matrix.relEntropy P K` is the real number
+{lean}`∑ i, ∑ j, (P i j * Real.log (P i j) - P i j * Real.log (K i j))`, with the convention
+$`0 \cdot \log 0 = 0`.
 
-The formula is defined for arbitrary real matrices `P` and `K`. For a nonnegative `P` and a strictly
-positive `K` it is the relative entropy of `P` against `K`; the nonnegativity of `P` and the
-strict positivity of `K` are hypotheses of the results that use this interpretation, not part of
-the definition.
+The formula is defined for arbitrary real matrices {lean}`P` and {lean}`K`. For a nonnegative
+{lean}`P` and a strictly positive {lean}`K` it is the relative entropy of {lean}`P` against
+{lean}`K`; the nonnegativity of {lean}`P` and the strict positivity of {lean}`K` are hypotheses of
+the results that use this interpretation, not part of the definition.
 
-Writing `A = ∑ i j, P i j` and `B = ∑ i j, K i j`, for a nonnegative `P` of positive total mass
-and a strictly positive `K` it is `A` times the relative entropy of the probability distributions
-`P i j / A` and `K i j / B`, up to the additive constant `A * (log A - log B)`. Two matrices of
-equal total mass that differ by that constant are compared the same way by an optimisation against
-`K`. -/
+Writing $`A = \sum_{i, j} P(i, j)` and $`B = \sum_{i, j} K(i, j)`, for a nonnegative {lean}`P` of
+positive total mass and a strictly positive {lean}`K` it is $`A` times the relative entropy of the
+probability distributions $`P(i, j) / A` and $`K(i, j) / B`, up to the additive constant
+$`A \cdot (\log A - \log B)`. Two matrices of equal total mass that differ by that constant are
+compared the same way by an optimisation against {lean}`K`. -/
 noncomputable def relEntropy (P K : Matrix ι κ ℝ) : ℝ :=
   ∑ i, ∑ j, (P i j * Real.log (P i j) - P i j * Real.log (K i j))
 
@@ -302,10 +321,10 @@ theorem continuous_relEntropy (K : Matrix ι κ ℝ) : Continuous (relEntropy ·
 
 /-! ### A minimiser of the relative entropy -/
 
-/-- The nonnegative matrices with row sums `a` and column sums `b` form a compact set.
+/-- The nonnegative matrices with row sums {lean}`a` and column sums {lean}`b` form a compact set.
 
-The set is closed, and every entry of such a matrix is at most `∑ i, a i`, so it is a closed subset
-of a compact box. -/
+The set is closed, and every entry of such a matrix is at most {lean}`∑ i, a i`, so it is a closed
+subset of a compact box. -/
 theorem isCompact_setOf_nonneg_hasMarginals (a : ι → ℝ) (b : κ → ℝ) :
     IsCompact {P : Matrix ι κ ℝ | (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b} := by
   set A : ℝ := ∑ i, a i with hA
@@ -354,10 +373,10 @@ theorem isCompact_setOf_nonneg_hasMarginals (a : ι → ℝ) (b : κ → ℝ) :
   exact IsCompact.of_isClosed_subset hbox hclosed
     fun P hP => fun i j => ⟨hP.1 i j, hbound P hP.1 hP.2 i j⟩
 
-/-- The relative entropy against `K` attains a minimum on the nonnegative matrices with row sums `a`
-and column sums `b`, as soon as there is one such matrix.
+/-- The relative entropy against {lean}`K` attains a minimum on the nonnegative matrices with row
+sums {lean}`a` and column sums {lean}`b`, as soon as there is one such matrix.
 
-The set of these matrices is compact by `Matrix.isCompact_setOf_nonneg_hasMarginals`, and the
+The set of these matrices is compact by {name}`Matrix.isCompact_setOf_nonneg_hasMarginals`, and the
 relative entropy is continuous. -/
 theorem exists_relEntropy_minOn (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (hfeas : ∃ P : Matrix ι κ ℝ, (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b) :
@@ -369,8 +388,9 @@ theorem exists_relEntropy_minOn (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ 
       hfeas (continuous_relEntropy K).continuousOn
   exact ⟨P, hP0, hPa, fun Q hQ0 hQa => (isMinOn_iff.mp hPmin) Q ⟨hQ0, hQa⟩⟩
 
-/-- For row sums `a` and column sums `b` of the same nonzero total mass `A = ∑ i, a i`, the product
-coupling `a i * (b j * A⁻¹)` has row sums `a` and column sums `b`. -/
+/-- For row sums {lean}`a` and column sums {lean}`b` of the same nonzero total mass
+$`A = \sum_i a(i)`, the product coupling $`a(i) \cdot (b(j) \cdot A^{-1})` has row sums {lean}`a`
+and column sums {lean}`b`. -/
 theorem hasMarginals_mul_mul_inv {a : ι → ℝ} {b : κ → ℝ} (hmass : (∑ i, a i) = ∑ j, b j)
     (hA : (∑ i, a i) ≠ 0) : HasMarginals (fun i j => a i * (b j * (∑ k, a k)⁻¹)) a b := by
   constructor
@@ -379,12 +399,13 @@ theorem hasMarginals_mul_mul_inv {a : ι → ℝ} {b : κ → ℝ} (hmass : (∑
   · intro j
     rw [← Finset.sum_mul, mul_left_comm, mul_inv_cancel₀ hA, mul_one]
 
-/-- The relative entropy against `K` attains a minimum on the nonnegative matrices with row sums
-`a` and column sums `b` whenever `a` and `b` are nonnegative and of equal total mass.
+/-- The relative entropy against {lean}`K` attains a minimum on the nonnegative matrices with row
+sums {lean}`a` and column sums {lean}`b` whenever {lean}`a` and {lean}`b` are nonnegative and of
+equal total mass.
 
-Such a matrix is always available: the product coupling `P i j = a i * b j / ∑ k, a k` has the
-prescribed marginals when the total mass is positive, and when the total mass is zero both marginals
-vanish identically, so the zero matrix has them. -/
+Such a matrix is always available: the product coupling $`P(i, j) = a(i) \cdot b(j) / \sum_k a(k)`
+has the prescribed marginals when the total mass is positive, and when the total mass is zero both
+marginals vanish identically, so the zero matrix has them. -/
 theorem exists_relEntropy_minOn_of_nonneg (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j) (hmass : (∑ i, a i) = ∑ j, b j) :
     ∃ P : Matrix ι κ ℝ, (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b ∧
@@ -416,13 +437,14 @@ theorem exists_relEntropy_minOn_of_nonneg (K : Matrix ι κ ℝ) (a : ι → ℝ
   obtain ⟨P, hP, hPa⟩ := hfeas
   exact exists_relEntropy_minOn K a b ⟨P, hP, hPa⟩
 
-/-- For strictly positive marginals `a` and `b` of equal total mass, the relative entropy against
-`K` attains a minimum on the nonnegative matrices with row sums `a` and column sums `b`.
+/-- For strictly positive marginals {lean}`a` and {lean}`b` of equal total mass, the relative
+entropy against {lean}`K` attains a minimum on the nonnegative matrices with row sums {lean}`a` and
+column sums {lean}`b`.
 
-This is the case of nonnegative marginals of `exists_relEntropy_minOn_of_nonneg`; it is stated
+This is the case of nonnegative marginals of {name}`exists_relEntropy_minOn_of_nonneg`; it is stated
 separately because strictly positive marginals are the setting of
-`Matrix.exists_isDiagonalScaling_of_relEntropy_minOn`, which identifies the minimiser with a
-diagonal scaling of `K`. -/
+{forward}`Matrix.exists_isDiagonalScaling_of_relEntropy_minOn`, which identifies the minimiser with
+a diagonal scaling of {lean}`K`. -/
 theorem exists_relEntropy_minOn_of_pos (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hmass : (∑ i, a i) = ∑ j, b j) :
     ∃ P : Matrix ι κ ℝ, (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b ∧
@@ -445,9 +467,10 @@ theorem HasMarginals.smul {P : Matrix ι κ ℝ} {a : ι → ℝ} {b : κ → �
     (t : ℝ) : HasMarginals (t • P) (t • a) (t • b) :=
   ⟨fun i => by simp [← Finset.mul_sum, hP.1 i], fun j => by simp [← Finset.mul_sum, hP.2 j]⟩
 
-/-- Adding the outer product `Matrix.vecMulVec (t * r) c` of a row weight `r` and a column weight
-`c`, both of total sum `0`, preserves the row sums and the column sums: the row of `x` gains
-`t * r x * (∑ y, c y)` and the column of `y` gains `t * (∑ x, r x) * c y`, and both are zero. -/
+/-- Adding the outer product $`\operatorname{vecMulVec}(t \cdot r, c)` of a row weight {lean}`r` and
+a column weight {lean}`c`, both of total sum $`0`, preserves the row sums and the column sums: the
+row of $`x` gains $`t \cdot r(x) \cdot (\sum_y c(y))` and the column of $`y` gains
+$`t \cdot (\sum_x r(x)) \cdot c(y)`, and both are zero. -/
 theorem HasMarginals.add_vecMulVec_of_sum_eq_zero (a : ι → ℝ) (b : κ → ℝ) (P : Matrix ι κ ℝ)
     (hP : HasMarginals P a b) (r : ι → ℝ) (c : κ → ℝ) (hr : ∑ x, r x = 0)
     (hc : ∑ y, c y = 0) (t : ℝ) : HasMarginals (P + Matrix.vecMulVec (fun x => t * r x) c) a b := by
@@ -477,9 +500,10 @@ theorem HasMarginals.add_vecMulVec_of_sum_eq_zero (a : ι → ℝ) (b : κ → �
     have h := congrFun hcol y
     simpa only [Matrix.vecMul_apply_eq_sum, one_mul] using h
 
-/-- Row sums `h` and column sums `k` of the same total, with entries bounded by `δ`, are the
-marginals of a matrix with entries bounded by `3 * δ`, independently of the sizes of `ι` and `κ`:
-the matrix `h i / card κ + k j / card ι - (∑ i, h i) / (card ι * card κ)`.
+/-- Row sums {lean}`h` and column sums {lean}`k` of the same total, with entries bounded by
+{lean}`δ`, are the marginals of a matrix with entries bounded by $`3 \cdot \delta`, independently of
+the sizes of {lean}`ι` and {lean}`κ`: the matrix
+$`h(i) / \operatorname{card}(\kappa) + k(j) / \operatorname{card}(\iota) - (\sum_i h(i)) / (\operatorname{card}(\iota) \cdot \operatorname{card}(\kappa))`.
 
 This is how a perturbation of the marginals of a strictly positive plan is followed by a
 perturbation of the plan that stays nonnegative. -/
@@ -524,7 +548,7 @@ theorem exists_hasMarginals_abs_le [Nonempty ι] [Nonempty κ] {h : ι → ℝ} 
 
 /-! ### The minimiser has the largest support -/
 
-/-- The nonnegative matrices with row sums `a` and column sums `b` form a convex set. -/
+/-- The nonnegative matrices with row sums {lean}`a` and column sums {lean}`b` form a convex set. -/
 theorem convex_setOf_nonneg_hasMarginals (a : ι → ℝ) (b : κ → ℝ) :
     Convex ℝ {P : Matrix ι κ ℝ | (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b} := by
   rintro M ⟨hM0, hMa⟩ N ⟨hN0, hNa⟩ s t hs ht hst
@@ -533,10 +557,11 @@ theorem convex_setOf_nonneg_hasMarginals (a : ι → ℝ) (b : κ → ℝ) :
     exact add_nonneg (mul_nonneg hs (hM0 i j)) (mul_nonneg ht (hN0 i j))
   · simpa only [Convex.combo_self hst] using (hMa.smul s).add (hNa.smul t)
 
-/-- Moving from `P` towards `Q` by `t ∈ (0, 1]` changes `x * log x` at an entry where `P` vanishes
-and `Q` is positive by `t * Q i j * log (t * Q i j)`, and at every other entry by at most `t` times
-the change from `P` to `Q`, by convexity. This bounds the change of the relative entropy against
-`K` along the segment. -/
+/-- Moving from {lean}`P` towards {lean}`Q` by $`t \in (0, 1]` changes $`x \cdot \log x` at an entry
+where {lean}`P` vanishes and {lean}`Q` is positive by
+$`t \cdot Q(i, j) \cdot \log(t \cdot Q(i, j))`, and at every other entry by at most {lean}`t` times
+the change from {lean}`P` to {lean}`Q`, by convexity. This bounds the change of the relative entropy
+against {lean}`K` along the segment. -/
 private theorem relEntropy_convex_comb_sub_le {K P Q : Matrix ι κ ℝ} (hP0 : ∀ i j, 0 ≤ P i j)
     (hQ0 : ∀ i j, 0 ≤ Q i j) {i : ι} {j : κ} (hPij : P i j = 0) (hQ : 0 < Q i j) {t : ℝ}
     (ht0 : 0 < t) (ht1 : t ≤ 1) :
@@ -584,10 +609,10 @@ private theorem relEntropy_convex_comb_sub_le {K P Q : Matrix ι κ ℝ} (hP0 : 
   rw [hsplit, hA]
   linarith
 
-/-- A minimiser `P` of the relative entropy against `K` over a convex set `C` of matrices has the
-largest support among the nonnegative members of `C`: if `P` and some `Q ∈ C` are nonnegative,
-then every entry at which `Q` is positive is a positive entry of `P`. There is no hypothesis on
-`K`. -/
+/-- A minimiser {lean}`P` of the relative entropy against {lean}`K` over a convex set {lean}`C` of
+matrices has the largest support among the nonnegative members of {lean}`C`: if {lean}`P` and some
+$`Q \in C` are nonnegative, then every entry at which {lean}`Q` is positive is a positive entry of
+{lean}`P`. There is no hypothesis on {lean}`K`. -/
 theorem pos_of_isMinOn_relEntropy {K : Matrix ι κ ℝ} {C : Set (Matrix ι κ ℝ)} (hC : Convex ℝ C)
     {P Q : Matrix ι κ ℝ} (hP0 : ∀ i j, 0 ≤ P i j) (hQ0 : ∀ i j, 0 ≤ Q i j) (hPC : P ∈ C)
     (hmin : IsMinOn (relEntropy · K) C P) (hQC : Q ∈ C) {i : ι} {j : κ} (hQ : 0 < Q i j) :
@@ -616,10 +641,11 @@ theorem pos_of_isMinOn_relEntropy {K : Matrix ι κ ℝ} {C : Set (Matrix ι κ 
   have hle : relEntropy P K ≤ relEntropy ((1 - t) • P + t • Q) K := isMinOn_iff.mp hmin _ hRC
   linarith
 
-/-- A minimiser of the relative entropy against `K` among the nonnegative matrices with strictly
-positive row sums `a` and column sums `b` has no zero entry, for every matrix `K`: the product
-coupling `a i * b j / ∑ k, a k` is a strictly positive competitor, so this is the case of
-`Matrix.pos_of_isMinOn_relEntropy` for the convex set of these matrices. -/
+/-- A minimiser of the relative entropy against {lean}`K` among the nonnegative matrices with
+strictly positive row sums {lean}`a` and column sums {lean}`b` has no zero entry, for every matrix
+{lean}`K`: the product coupling {lean}`a i * b j / ∑ k, a k` is a strictly positive competitor, so
+this is the case of {name}`Matrix.pos_of_isMinOn_relEntropy` for the convex set of these matrices.
+-/
 theorem pos_of_relEntropy_minOn (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) {P : Matrix ι κ ℝ} (hP : ∀ i j, 0 ≤ P i j)
     (hPa : HasMarginals P a b)
@@ -635,9 +661,9 @@ theorem pos_of_relEntropy_minOn (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ 
     (isMinOn_iff.mpr fun M hM => hmin M hM.1 hM.2) ⟨hQ0, hasMarginals_mul_mul_inv hmass hA.ne'⟩
     (mul_pos (ha i) (mul_pos (hb j) (inv_pos.mpr hA)))
 
-/-- A minimiser of the relative entropy against `K` among the nonnegative matrices with row sums
-`a` and column sums `b` that vanish wherever `K` does is positive at every entry where some such
-matrix is positive. -/
+/-- A minimiser of the relative entropy against {lean}`K` among the nonnegative matrices with row
+sums {lean}`a` and column sums {lean}`b` that vanish wherever {lean}`K` does is positive at every
+entry where some such matrix is positive. -/
 theorem pos_of_relEntropy_minOn_support {K : Matrix ι κ ℝ} {a : ι → ℝ} {b : κ → ℝ}
     {P Q : Matrix ι κ ℝ} (hP : ∀ i j, 0 ≤ P i j) (hPa : HasMarginals P a b)
     (hPK : ∀ i j, K i j = 0 → P i j = 0)
@@ -652,7 +678,7 @@ theorem pos_of_relEntropy_minOn_support {K : Matrix ι κ ℝ} {a : ι → ℝ} 
   exact pos_of_isMinOn_relEntropy hC hP hQ ⟨⟨hP, hPa⟩, hPK⟩
     (isMinOn_iff.mpr fun M hM => hmin M hM.1.1 hM.1.2 hM.2) ⟨⟨hQ, hQa⟩, hQK⟩ hQij
 
-/-- The total mass of a matrix with row sums `a` is `∑ i, a i`. -/
+/-- The total mass of a matrix with row sums {lean}`a` is {lean}`∑ i, a i`. -/
 theorem HasMarginals.sum_sum_eq {Q : Matrix ι κ ℝ} {a : ι → ℝ} {b : κ → ℝ}
     (hQ : HasMarginals Q a b) : ∑ i, ∑ j, Q i j = ∑ i, a i :=
   Finset.sum_congr rfl fun i _ => hQ.1 i
@@ -669,9 +695,9 @@ theorem HasMarginals.nonempty_of_row_sum_ne_zero {Q : Matrix ι κ ℝ} {a : ι 
 
 /-! ### Gibbs' inequality -/
 
-/-- Gibbs' inequality in its quantitative form: the relative entropy of a nonnegative matrix `Q`
-against a strictly positive matrix `P` of the same total mass dominates the squared Hellinger
-distance `∑ i, ∑ j, (√(Q i j) - √(P i j)) ^ 2`. -/
+/-- Gibbs' inequality in its quantitative form: the relative entropy of a nonnegative matrix
+{lean}`Q` against a strictly positive matrix {lean}`P` of the same total mass dominates the squared
+Hellinger distance {lean}`∑ i, ∑ j, (√(Q i j) - √(P i j)) ^ 2`. -/
 theorem sum_sum_sq_sqrt_sub_sqrt_le_relEntropy {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 ≤ Q i j)
     (hP : ∀ i j, 0 < P i j) (hmass : ∑ i, ∑ j, Q i j = ∑ i, ∑ j, P i j) :
     ∑ i, ∑ j, (√(Q i j) - √(P i j)) ^ 2 ≤ relEntropy Q P := by
@@ -691,8 +717,8 @@ theorem sum_sum_sq_sqrt_sub_sqrt_le_relEntropy {P Q : Matrix ι κ ℝ} (hQ : �
     TauCeti.sq_sqrt_sub_sqrt_le_mul_log_sub_mul_log_sub (hP i j) (hQ i j)
 
 /-- Gibbs' inequality against a reference with zero entries: the relative entropy of a nonnegative
-matrix `Q` against a nonnegative matrix `P` of the same total mass is nonnegative, provided `Q`
-vanishes wherever `P` does. -/
+matrix {lean}`Q` against a nonnegative matrix {lean}`P` of the same total mass is nonnegative,
+provided {lean}`Q` vanishes wherever {lean}`P` does. -/
 theorem relEntropy_nonneg_of_nonneg {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 ≤ Q i j)
     (hP : ∀ i j, 0 ≤ P i j) (hQP : ∀ i j, P i j = 0 → Q i j = 0)
     (hmass : ∑ i, ∑ j, Q i j = ∑ i, ∑ j, P i j) : 0 ≤ relEntropy Q P := by
@@ -707,15 +733,16 @@ theorem relEntropy_nonneg_of_nonneg {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 �
       rw [relEntropy_def]
       exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hcell i j
 
-/-- Gibbs' inequality: the relative entropy of a nonnegative matrix `Q` against a strictly positive
-matrix `P` of the same total mass is nonnegative. -/
+/-- Gibbs' inequality: the relative entropy of a nonnegative matrix {lean}`Q` against a strictly
+positive matrix {lean}`P` of the same total mass is nonnegative. -/
 theorem relEntropy_nonneg {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 ≤ Q i j) (hP : ∀ i j, 0 < P i j)
     (hmass : ∑ i, ∑ j, Q i j = ∑ i, ∑ j, P i j) : 0 ≤ relEntropy Q P :=
   relEntropy_nonneg_of_nonneg hQ (fun i j => (hP i j).le) (fun i j h => absurd h (hP i j).ne')
     hmass
 
-/-- The equality case of Gibbs' inequality: the relative entropy of a nonnegative matrix `Q` against
-a strictly positive matrix `P` of the same total mass vanishes exactly when `Q = P`. -/
+/-- The equality case of Gibbs' inequality: the relative entropy of a nonnegative matrix {lean}`Q`
+against a strictly positive matrix {lean}`P` of the same total mass vanishes exactly when $`Q = P`.
+-/
 theorem relEntropy_eq_zero_iff {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 ≤ Q i j)
     (hP : ∀ i j, 0 < P i j) (hmass : ∑ i, ∑ j, Q i j = ∑ i, ∑ j, P i j) :
     relEntropy Q P = 0 ↔ Q = P := by
@@ -734,9 +761,9 @@ theorem relEntropy_eq_zero_iff {P Q : Matrix ι κ ℝ} (hQ : ∀ i j, 0 ≤ Q i
 
 /-! ### The first-order condition at a minimiser -/
 
-/-- The relative entropy against `K` of the matrix `P + t • D` has derivative
-`∑ i, ∑ j, D i j * (log (P i j) + 1 - log (K i j))` in `t` at `t = 0`, as soon as `D` vanishes
-wherever `P` does. -/
+/-- The relative entropy against {lean}`K` of the matrix $`P + t \cdot D` has derivative
+{lean}`∑ i, ∑ j, D i j * (Real.log (P i j) + 1 - Real.log (K i j))` in $`t` at $`t = 0`, as soon as
+{lean}`D` vanishes wherever {lean}`P` does. -/
 theorem hasDerivAt_relEntropy_add_smul (K P D : Matrix ι κ ℝ)
     (hDP : ∀ i j, P i j = 0 → D i j = 0) :
     HasDerivAt (fun t : ℝ => relEntropy (P + t • D) K)
@@ -754,10 +781,11 @@ theorem hasDerivAt_relEntropy_add_smul (K P D : Matrix ι κ ℝ)
   refine ((hlog.comp 0 hlin).sub (hlin.mul_const (Real.log (K i j)))).congr_deriv ?_
   ring
 
-/-- The first-order condition at a minimiser on its own support: if `P` minimises the relative
-entropy against `K` among the nonnegative matrices with row sums `a` and column sums `b` that
-vanish wherever `P` does, then the matrix `log (P i j) - log (K i j)` is orthogonal to every
-direction `D` whose row and column sums vanish and which vanishes wherever `P` does. -/
+/-- The first-order condition at a minimiser on its own support: if {lean}`P` minimises the relative
+entropy against {lean}`K` among the nonnegative matrices with row sums {lean}`a` and column sums
+{lean}`b` that vanish wherever {lean}`P` does, then the matrix $`\log(P(i, j)) - \log(K(i, j))` is
+orthogonal to every direction {lean}`D` whose row and column sums vanish and which vanishes wherever
+{lean}`P` does. -/
 theorem sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn_support (K : Matrix ι κ ℝ)
     {a : ι → ℝ} {b : κ → ℝ} {P D : Matrix ι κ ℝ} (hP : ∀ i j, 0 ≤ P i j)
     (hPa : HasMarginals P a b)
@@ -794,10 +822,11 @@ theorem sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn_support (K : Matrix 
     ring
   linarith
 
-/-- The first-order condition at a minimiser with positive entries: if `P` minimises the relative
-entropy against `K` among the nonnegative matrices with row sums `a` and column sums `b`, and
-every entry of `P` is positive, then the matrix `log (P i j) - log (K i j)` is orthogonal to every
-direction `D` whose row and column sums vanish. -/
+/-- The first-order condition at a minimiser with positive entries: if {lean}`P` minimises the
+relative entropy against {lean}`K` among the nonnegative matrices with row sums {lean}`a` and column
+sums {lean}`b`, and every entry of {lean}`P` is positive, then the matrix
+$`\log(P(i, j)) - \log(K(i, j))` is orthogonal to every direction {lean}`D` whose row and column
+sums vanish. -/
 theorem sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn (K : Matrix ι κ ℝ) {a : ι → ℝ}
     {b : κ → ℝ} {P D : Matrix ι κ ℝ} (hP : ∀ i j, 0 < P i j) (hPa : HasMarginals P a b)
     (hmin : ∀ Q : Matrix ι κ ℝ, (∀ i j, 0 ≤ Q i j) → HasMarginals Q a b →
@@ -809,9 +838,9 @@ theorem sum_sum_mul_log_sub_log_eq_zero_of_relEntropy_minOn (K : Matrix ι κ �
 
 /-! ### Matrices orthogonal to the zero-marginal directions on a support -/
 
-/-- On a set `s` of cells, a matrix `H` is the sum `f i + g j` of a function of the row and a
-function of the column when `∑ i, ∑ j, D i j * H i j = 0` for every matrix `D` that vanishes off
-`s` and has zero row and column sums. -/
+/-- On a set {lean}`s` of cells, a matrix {lean}`H` is the sum $`f(i) + g(j)` of a function of the
+row and a function of the column when $`\sum_i \sum_j D(i, j) \cdot H(i, j) = 0` for every matrix
+$`D` that vanishes off {lean}`s` and has zero row and column sums. -/
 private theorem exists_forall_mem_eq_add_of_forall_sum_eq_zero (H : Matrix ι κ ℝ)
     (s : Set (ι × κ))
     (hH : ∀ D : Matrix ι κ ℝ, (∀ i j, (i, j) ∉ s → D i j = 0) → HasMarginals D 0 0 →
@@ -865,9 +894,9 @@ private theorem exists_forall_mem_eq_add_of_forall_sum_eq_zero (H : Matrix ι κ
     ite_eq_left_iff.2 fun h' => absurd hij h'] at h
   exact h.symm
 
-/-- On a set `s` of cells, a matrix `H` is the sum `f i + g j` of a function of the row and a
-function of the column exactly when `∑ i, ∑ j, D i j * H i j = 0` for every matrix `D` that
-vanishes off `s` and has zero row and column sums. -/
+/-- On a set {lean}`s` of cells, a matrix {lean}`H` is the sum $`f(i) + g(j)` of a function of the
+row and a function of the column exactly when $`\sum_i \sum_j D(i, j) \cdot H(i, j) = 0` for every
+matrix $`D` that vanishes off {lean}`s` and has zero row and column sums. -/
 theorem exists_forall_mem_eq_add_iff (H : Matrix ι κ ℝ) (s : Set (ι × κ)) :
     (∃ (f : ι → ℝ) (g : κ → ℝ), ∀ i j, (i, j) ∈ s → H i j = f i + g j) ↔
       ∀ D : Matrix ι κ ℝ, (∀ i j, (i, j) ∉ s → D i j = 0) → HasMarginals D 0 0 →
@@ -885,10 +914,10 @@ theorem exists_forall_mem_eq_add_iff (H : Matrix ι κ ℝ) (s : Set (ι × κ))
 
 /-! ### The minimiser is a diagonal scaling -/
 
-/-- If some nonnegative matrix with row sums `a` and column sums `b` has the zero pattern of the
-nonnegative kernel `K`, then every minimiser of the relative entropy against `K` among the
-nonnegative matrices with these row and column sums that vanish wherever `K` does is a diagonal
-scaling of `K` by strictly positive row and column factors. -/
+/-- If some nonnegative matrix with row sums {lean}`a` and column sums {lean}`b` has the zero
+pattern of the nonnegative kernel {lean}`K`, then every minimiser of the relative entropy against
+{lean}`K` among the nonnegative matrices with these row and column sums that vanish wherever
+{lean}`K` does is a diagonal scaling of {lean}`K` by strictly positive row and column factors. -/
 theorem exists_isDiagonalScaling_of_relEntropy_minOn_support {K : Matrix ι κ ℝ}
     (hK : ∀ i j, 0 ≤ K i j) {a : ι → ℝ} {b : κ → ℝ} {P Q : Matrix ι κ ℝ}
     (hP : ∀ i j, 0 ≤ P i j) (hPa : HasMarginals P a b) (hPK : ∀ i j, K i j = 0 → P i j = 0)
@@ -921,12 +950,14 @@ theorem exists_isDiagonalScaling_of_relEntropy_minOn_support {K : Matrix ι κ �
         rw [hfg i j hKij, Real.exp_add]
         ring
 
-/-- For a strictly positive kernel `K` and strictly positive marginals `a` and `b`, every minimiser
-`P` of the relative entropy against `K` among the nonnegative matrices with row sums `a` and column
-sums `b` is a diagonal scaling of `K` by strictly positive row and column factors.
+/-- For a strictly positive kernel {lean}`K` and strictly positive marginals {lean}`a` and
+{lean}`b`, every minimiser {lean}`P` of the relative entropy against {lean}`K` among the nonnegative
+matrices with row sums {lean}`a` and column sums {lean}`b` is a diagonal scaling of {lean}`K` by
+strictly positive row and column factors.
 
-This is the case of `Matrix.exists_isDiagonalScaling_of_relEntropy_minOn_support` in which `K` has
-no zero entry: `P` itself has no zero entry by `Matrix.pos_of_relEntropy_minOn`. -/
+This is the case of {name}`Matrix.exists_isDiagonalScaling_of_relEntropy_minOn_support` in which
+{lean}`K` has no zero entry: {lean}`P` itself has no zero entry by
+{name}`Matrix.pos_of_relEntropy_minOn`. -/
 theorem exists_isDiagonalScaling_of_relEntropy_minOn {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} {b : κ → ℝ} (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) {P : Matrix ι κ ℝ}
     (hP : ∀ i j, 0 ≤ P i j) (hPa : HasMarginals P a b)
@@ -938,12 +969,13 @@ theorem exists_isDiagonalScaling_of_relEntropy_minOn {K : Matrix ι κ ℝ} (hK 
     (fun i j h => absurd h (hK i j).ne') (fun Q hQ hQa _ => hmin Q hQ hQa) hP hPa
     fun i j => ⟨fun h => absurd h (hPpos i j).ne', fun h => absurd h (hK i j).ne'⟩
 
-/-- **The Sinkhorn–Knopp theorem** for a strictly positive kernel: a strictly positive matrix `K`
-and strictly positive row sums `a` and column sums `b` of equal total mass admit strictly positive
-row factors `u` and column factors `v` such that the diagonal scaling `u i * K i j * v j` has row
-sums `a` and column sums `b`.
+/-- *The Sinkhorn–Knopp theorem* for a strictly positive kernel: a strictly positive matrix
+{lean}`K` and strictly positive row sums {lean}`a` and column sums {lean}`b` of equal total mass
+admit strictly positive row factors $`u` and column factors $`v` such that the diagonal scaling
+$`u(i) \cdot K(i, j) \cdot v(j)` has row sums {lean}`a` and column sums {lean}`b`.
 
-The scaled matrix is the minimiser of the relative entropy against `K` with these marginals. -/
+The scaled matrix is the minimiser of the relative entropy against {lean}`K` with these marginals.
+-/
 theorem exists_sinkhorn_scaling {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j) {a : ι → ℝ}
     {b : κ → ℝ} (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hmass : ∑ i, a i = ∑ j, b j) :
     ∃ (u : ι → ℝ) (v : κ → ℝ), (∀ i, 0 < u i) ∧ (∀ j, 0 < v j) ∧
@@ -957,9 +989,9 @@ theorem exists_sinkhorn_scaling {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
   · rw [← hPa.2 j]
     exact Finset.sum_congr rfl fun i _ => (hPuv i j).symm
 
-/-- Against a diagonal scaling `R` of `K` whose kernel and factors have no zero entries, the
-relative entropy of every matrix `Q` against `K` is its relative entropy against `R` plus its sum
-against the potentials `log (u i) + log (v j)`. -/
+/-- Against a diagonal scaling {lean}`R` of {lean}`K` whose kernel and factors have no zero entries,
+the relative entropy of every matrix {lean}`Q` against {lean}`K` is its relative entropy against
+{lean}`R` plus its sum against the potentials $`\log(u(i)) + \log(v(j))`. -/
 theorem IsDiagonalScaling.relEntropy_eq_relEntropy_add_sum_sum_mul {R K : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (h : IsDiagonalScaling R K u v) (hK : ∀ i j, K i j ≠ 0)
     (hu : ∀ i, u i ≠ 0) (hv : ∀ j, v j ≠ 0) (Q : Matrix ι κ ℝ) :
@@ -976,9 +1008,9 @@ theorem IsDiagonalScaling.relEntropy_eq_relEntropy_add_sum_sum_mul {R K : Matrix
   rw [hlog]
   ring
 
-/-- The Pythagorean identity of the relative entropy at a diagonal scaling: if `K` and the scaling
-factors have no zero entries, then for every matrix `Q` with the row and column sums of `P`,
-`relEntropy Q K = relEntropy Q P + relEntropy P K`. -/
+/-- The Pythagorean identity of the relative entropy at a diagonal scaling: if {lean}`K` and the
+scaling factors have no zero entries, then for every matrix {lean}`Q` with the row and column sums
+of {lean}`P`, {lean}`relEntropy Q K = relEntropy Q P + relEntropy P K`. -/
 theorem IsDiagonalScaling.relEntropy_eq_relEntropy_add {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (h : IsDiagonalScaling P K u v) (hK : ∀ i j, K i j ≠ 0) (hu : ∀ i, u i ≠ 0)
     (hv : ∀ j, v j ≠ 0) {a : ι → ℝ} {b : κ → ℝ} (hP : HasMarginals P a b) {Q : Matrix ι κ ℝ}
@@ -988,8 +1020,8 @@ theorem IsDiagonalScaling.relEntropy_eq_relEntropy_add {P K : Matrix ι κ ℝ} 
     h.relEntropy_eq_relEntropy_add_sum_sum_mul hK hu hv P, relEntropy_self, zero_add,
     hQ.sum_sum_mul_add, hP.sum_sum_mul_add]
 
-/-- A diagonal scaling of a strictly positive `K` by strictly positive factors minimises the
-relative entropy against `K` among the nonnegative matrices with its row and column sums. -/
+/-- A diagonal scaling of a strictly positive {lean}`K` by strictly positive factors minimises the
+relative entropy against {lean}`K` among the nonnegative matrices with its row and column sums. -/
 theorem IsDiagonalScaling.relEntropy_le {P K : Matrix ι κ ℝ} {u : ι → ℝ} {v : κ → ℝ}
     (h : IsDiagonalScaling P K u v) (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i)
     (hv : ∀ j, 0 < v j) {a : ι → ℝ} {b : κ → ℝ} (hP : HasMarginals P a b) {Q : Matrix ι κ ℝ}
@@ -1003,14 +1035,15 @@ theorem IsDiagonalScaling.relEntropy_le {P K : Matrix ι κ ℝ} {u : ι → ℝ
 
 /-! ### Duality -/
 
-/-- The dual objective of the minimisation of `Matrix.relEntropy · K` over the nonnegative matrices
-with row sums `a` and column sums `b`, at the row potentials `f` and the column potentials `g`:
-`∑ i, a i * f i + ∑ j, b j * g j + ∑ i, a i - ∑ i, ∑ j, exp (f i) * K i j * exp (g j)`.
+/-- The dual objective of the minimisation of {lean}`(Matrix.relEntropy · K)` over the nonnegative
+matrices with row sums {lean}`a` and column sums {lean}`b`, at the row potentials {lean}`f` and the
+column potentials {lean}`g`:
+{lean}`∑ i, a i * f i + ∑ j, b j * g j + ∑ i, a i - ∑ i, ∑ j, Real.exp (f i) * K i j * Real.exp (g j)`.
 
 This is the Lagrangian dual of the minimisation, with the potentials shifted by one so that the
-optimal potentials of a diagonal scaling `u i * K i j * v j` are `log u` and `log v`. It is at most
-every primal value (`Matrix.relEntropyDual_le_relEntropy`), with equality at the minimiser
-(`Matrix.IsDiagonalScaling.relEntropyDual_eq_relEntropy`). -/
+optimal potentials of a diagonal scaling $`u(i) \cdot K(i, j) \cdot v(j)` are $`\log u` and
+$`\log v`. It is at most every primal value ({forward}`Matrix.relEntropyDual_le_relEntropy`), with
+equality at the minimiser ({forward}`Matrix.IsDiagonalScaling.relEntropyDual_eq_relEntropy`). -/
 noncomputable def relEntropyDual (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ) (f : ι → ℝ)
     (g : κ → ℝ) : ℝ :=
   ∑ i, a i * f i + ∑ j, b j * g j + ∑ i, a i -
@@ -1023,11 +1056,11 @@ theorem relEntropyDual_def (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → �
         ∑ i, ∑ j, Real.exp (f i) * K i j * Real.exp (g j) :=
   (rfl)
 
-/-- **The duality gap at a diagonal scaling**: if `R` is the diagonal scaling of a kernel `K` with
-no zero entries by strictly positive factors `u` and `v`, then for every `Q` with row sums `a` and
-column sums `b`, the gap between `relEntropy Q K` and the dual objective at the potentials `log u`
-and `log v` is `relEntropy Q R` plus the excess `∑ i, ∑ j, R i j - ∑ i, a i` of the mass of `R`
-over that of `Q`. -/
+/-- *The duality gap at a diagonal scaling*: if {lean}`R` is the diagonal scaling of a kernel
+{lean}`K` with no zero entries by strictly positive factors {lean}`u` and {lean}`v`, then for every
+{lean}`Q` with row sums {lean}`a` and column sums {lean}`b`, the gap between {lean}`relEntropy Q K`
+and the dual objective at the potentials $`\log u` and $`\log v` is {lean}`relEntropy Q R` plus the
+excess {lean}`∑ i, ∑ j, R i j - ∑ i, a i` of the mass of {lean}`R` over that of {lean}`Q`. -/
 theorem IsDiagonalScaling.relEntropy_sub_relEntropyDual {R K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (hR : IsDiagonalScaling R K u v) (hK : ∀ i j, K i j ≠ 0) (hu : ∀ i, 0 < u i)
     (hv : ∀ j, 0 < v j) {a : ι → ℝ} {b : κ → ℝ} {Q : Matrix ι κ ℝ} (hQ : HasMarginals Q a b) :
@@ -1040,9 +1073,9 @@ theorem IsDiagonalScaling.relEntropy_sub_relEntropyDual {R K : Matrix ι κ ℝ}
     (fun i => (hu i).ne') (fun j => (hv j).ne') Q, hQ.sum_sum_mul_add]
   ring
 
-/-- **Weak duality** for the entropy minimisation: against a strictly positive `K`, the dual
-objective at any potentials `f` and `g` is at most the relative entropy of every nonnegative `Q`
-with row sums `a` and column sums `b`. -/
+/-- *Weak duality* for the entropy minimisation: against a strictly positive {lean}`K`, the dual
+objective at any potentials {lean}`f` and {lean}`g` is at most the relative entropy of every
+nonnegative {lean}`Q` with row sums {lean}`a` and column sums {lean}`b`. -/
 theorem relEntropyDual_le_relEntropy {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j) {a : ι → ℝ}
     {b : κ → ℝ} {Q : Matrix ι κ ℝ} (hQ0 : ∀ i j, 0 ≤ Q i j) (hQ : HasMarginals Q a b)
     (f : ι → ℝ) (g : κ → ℝ) : K.relEntropyDual a b f g ≤ relEntropy Q K := by
@@ -1062,12 +1095,12 @@ theorem relEntropyDual_le_relEntropy {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K
   simp only [Finset.sum_sub_distrib, hQ.sum_sum_eq] at hcell
   linarith
 
-/-- **Strong duality** for the entropy minimisation: if `P` is the diagonal scaling of a kernel `K`
-by strictly positive factors `u` and `v`, with row sums `a` and column sums `b`, the dual objective
-at the potentials `log u` and `log v` is `relEntropy P K`. No entry of `K` need be nonzero: `P`
-vanishes where `K` does. With `Matrix.relEntropyDual_le_relEntropy`, for a strictly positive `K`
-these potentials maximise the dual objective, and its maximum is the minimum of the relative
-entropy. -/
+/-- *Strong duality* for the entropy minimisation: if {lean}`P` is the diagonal scaling of a kernel
+{lean}`K` by strictly positive factors {lean}`u` and {lean}`v`, with row sums {lean}`a` and column
+sums {lean}`b`, the dual objective at the potentials $`\log u` and $`\log v` is
+{lean}`relEntropy P K`. No entry of {lean}`K` need be nonzero: {lean}`P` vanishes where {lean}`K`
+does. With {name}`Matrix.relEntropyDual_le_relEntropy`, for a strictly positive {lean}`K` these
+potentials maximise the dual objective, and its maximum is the minimum of the relative entropy. -/
 theorem IsDiagonalScaling.relEntropyDual_eq_relEntropy {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hu : ∀ i, 0 < u i)
     (hv : ∀ j, 0 < v j) {a : ι → ℝ} {b : κ → ℝ} (hPm : HasMarginals P a b) :
@@ -1087,9 +1120,10 @@ theorem IsDiagonalScaling.relEntropyDual_eq_relEntropy {P K : Matrix ι κ ℝ} 
   rw [relEntropyDual_def, hPsum, hrel, hPm.sum_sum_mul_add]
   linarith [hPm.sum_sum_eq]
 
-/-- For a strictly positive kernel `K` and strictly positive marginals `a` and `b`, a nonnegative
-matrix with row sums `a` and column sums `b` minimises the relative entropy against `K` among all
-such matrices exactly when it is a diagonal scaling of `K` by strictly positive factors. -/
+/-- For a strictly positive kernel {lean}`K` and strictly positive marginals {lean}`a` and
+{lean}`b`, a nonnegative matrix with row sums {lean}`a` and column sums {lean}`b` minimises the
+relative entropy against {lean}`K` among all such matrices exactly when it is a diagonal scaling of
+{lean}`K` by strictly positive factors. -/
 theorem relEntropy_minOn_iff_exists_isDiagonalScaling {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} {b : κ → ℝ} (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) {P : Matrix ι κ ℝ}
     (hP : ∀ i j, 0 ≤ P i j) (hPa : HasMarginals P a b) :
@@ -1099,8 +1133,9 @@ theorem relEntropy_minOn_iff_exists_isDiagonalScaling {K : Matrix ι κ ℝ} (hK
   ⟨exists_isDiagonalScaling_of_relEntropy_minOn hK ha hb hP hPa,
     fun ⟨_, _, hu, hv, h⟩ _ hQ0 hQ => h.relEntropy_le hK hu hv hPa hQ0 hQ⟩
 
-/-- Two diagonal scalings of a strictly positive `K` by strictly positive factors that have the same
-row and column sums are equal: the scaled matrix of the Sinkhorn–Knopp theorem is unique. -/
+/-- Two diagonal scalings of a strictly positive {lean}`K` by strictly positive factors that have
+the same row and column sums are equal: the scaled matrix of the Sinkhorn–Knopp theorem is unique.
+-/
 theorem IsDiagonalScaling.eq_of_hasMarginals {P P' K : Matrix ι κ ℝ} {u u' : ι → ℝ}
     {v v' : κ → ℝ} (h : IsDiagonalScaling P K u v) (h' : IsDiagonalScaling P' K u' v')
     (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i) (hv : ∀ j, 0 < v j) (hu' : ∀ i, 0 < u' i)
@@ -1122,9 +1157,10 @@ theorem IsDiagonalScaling.eq_of_hasMarginals {P P' K : Matrix ι κ ℝ} {u u' :
 end RelEntropy
 
 /-- Up to a common scalar, the factors of a diagonal scaling of a kernel with no zero entry are
-unique: if `P` is the diagonal scaling of `K` both by `u`, `v` and by `u'`, `v'`, with nonzero
-`u'` and `v'`, then `u = r * u'` and `v = r⁻¹ * v'` for a nonzero scalar `r`. This is the converse
-of `Matrix.IsDiagonalScaling.rescale_factors`. -/
+unique: if {lean}`P` is the diagonal scaling of {lean}`K` both by {lean}`u`, {lean}`v` and by
+{lean}`u'`, {lean}`v'`, with nonzero {lean}`u'` and {lean}`v'`, then $`u = r \cdot u'` and
+$`v = r^{-1} \cdot v'` for a nonzero scalar $`r`. This is the converse of
+{name}`Matrix.IsDiagonalScaling.rescale_factors`. -/
 theorem IsDiagonalScaling.exists_eq_rescale_factors [Nonempty ι] [Nonempty κ]
     {P K : Matrix ι κ ℝ} {u u' : ι → ℝ} {v v' : κ → ℝ} (h : IsDiagonalScaling P K u v)
     (h' : IsDiagonalScaling P K u' v') (hK : ∀ i j, K i j ≠ 0) (hu' : ∀ i, u' i ≠ 0)
@@ -1149,11 +1185,11 @@ theorem IsDiagonalScaling.exists_eq_rescale_factors [Nonempty ι] [Nonempty κ]
 
 variable [Fintype κ] in
 open Real TauCeti in
-/-- Two diagonal scalings whose kernel is strictly positive in row `i`, with the same `i`-th row
-sum, agree on that row up to the factor `exp d`, where `d` is the Hilbert projective distance
-between their column factors: if `P` is the diagonal scaling of `K` by `u` and `v > 0`, with
-`u i ≥ 0`, and `Q` that by `u'` and `v' > 0`, then
-`P i j ≤ exp (hilbertProjectiveDist v v') * Q i j`. -/
+/-- Two diagonal scalings whose kernel is strictly positive in row {lean}`i`, with the same
+{lean}`i`-th row sum, agree on that row up to the factor $`\exp d`, where $`d` is the Hilbert
+projective distance between their column factors: if {lean}`P` is the diagonal scaling of {lean}`K`
+by {lean}`u` and $`v > 0`, with {lean}`u i ≥ 0`, and {lean}`Q` that by {lean}`u'` and $`v' > 0`,
+then {lean}`P i j ≤ exp (hilbertProjectiveDist v v') * Q i j`. -/
 theorem IsDiagonalScaling.apply_le_exp_hilbertProjectiveDist_mul {P Q K : Matrix ι κ ℝ}
     {u u' : ι → ℝ} {v v' : κ → ℝ} (hP : IsDiagonalScaling P K u v)
     (hQ : IsDiagonalScaling Q K u' v') {i : ι} (hK : ∀ j, 0 < K i j) (hu : 0 ≤ u i)

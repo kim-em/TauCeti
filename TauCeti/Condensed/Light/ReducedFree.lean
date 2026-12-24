@@ -8,6 +8,8 @@ module
 public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.Condensed.Light.Free
 
+set_option doc.verso true
+
 /-!
 # Reduced free light condensed modules
 

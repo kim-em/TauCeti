@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.RecursiveIn
 public import TauCeti.Computability.Staged.Race
 
+set_option doc.verso true
+
 /-!
 # Relative computability of finite races
 

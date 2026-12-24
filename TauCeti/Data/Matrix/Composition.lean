@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening block matrices: products and elementary perturbations of the identity
 
-Mathlib's `Matrix.comp` flattens an `m × m` matrix whose entries are `ι × ι` matrices to an
-`(m × ι) × (m × ι)` matrix. This file records that flattening is multiplicative also for
-rectangular outer matrices, where Mathlib's `Matrix.compRingEquiv` covers only square ones, and how
-it acts on the identity plus a single block entry that is itself a single entry:
-`1 + (r Eₐᵦ) Eᵢⱼ` flattens to `1 + r E₍ᵢ,ₐ₎₍ⱼ,ᵦ₎`.
+Mathlib's {name}`Matrix.comp` flattens an $`m \times m` matrix whose entries are
+$`\iota \times \iota` matrices to an $`(m \times \iota) \times (m \times \iota)` matrix. This file
+records that flattening is multiplicative also for rectangular outer matrices, where Mathlib's
+{name}`Matrix.compRingEquiv` covers only square ones, and how it acts on the identity plus a single
+block entry that is itself a single entry: $`1 + (r E_{ab}) E_{ij}` flattens to
+$`1 + r E_{(i,a)(j,b)}`.
 
 ## Main results
 
-* `Matrix.comp_mul`: `Matrix.comp` of a product of rectangular block matrices.
-* `TauCeti.Matrix.comp_one_add_single_single`: `Matrix.comp` of `1 + (r Eₐᵦ) Eᵢⱼ`.
+* {forward}`Matrix.comp_mul`: {name}`Matrix.comp` of a product of rectangular block matrices.
+* {forward}`TauCeti.Matrix.comp_one_add_single_single`: {name}`Matrix.comp` of
+  $`1 + (r E_{ab}) E_{ij}`.
 -/
 
 public section
@@ -30,8 +35,8 @@ namespace Matrix
 
 variable {R : Type*} {I J L M : Type*} [Fintype J] [Fintype L]
 
-/-- Flattening `M_{I×J}(M_L(R)) → M_{(I×L)×(J×L)}(R)` is multiplicative, also for rectangular
-outer matrices. -/
+/-- Flattening $`M_{I\times J}(M_L(R)) \to M_{(I\times L)\times(J\times L)}(R)` is multiplicative,
+also for rectangular outer matrices. -/
 theorem comp_mul [NonUnitalNonAssocSemiring R] (A : Matrix I J (Matrix L L R))
     (B : Matrix J M (Matrix L L R)) :
     comp I M L L R (A * B) = comp I J L L R A * comp J M L L R B := by
@@ -44,7 +49,7 @@ namespace TauCeti.Matrix
 
 variable {m ι R : Type*} [DecidableEq m] [DecidableEq ι] [Semiring R]
 
-/-- `Matrix.comp` flattens `1 + (r Eₐᵦ) Eᵢⱼ` to `1 + r E₍ᵢ,ₐ₎₍ⱼ,ᵦ₎`. -/
+/-- {name}`Matrix.comp` flattens $`1 + (r E_{ab}) E_{ij}` to $`1 + r E_{(i,a)(j,b)}`. -/
 theorem comp_one_add_single_single (i j : m) (a b : ι) (r : R) :
     comp m m ι ι R (1 + single i j (single a b r)) = 1 + single (i, a) (j, b) r := by
   rw [← compAddEquiv_apply, map_add, compAddEquiv_apply, compAddEquiv_apply, comp_one,

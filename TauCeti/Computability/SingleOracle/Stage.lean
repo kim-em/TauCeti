@@ -8,13 +8,16 @@ module
 public import TauCeti.Computability.SingleOracle.Primrec
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stage-bounded oracle evaluation
 
-`TauCeti.Oracle.Single.Code.evalStage` normalizes raw bounded evaluation to the stage convention
-of Soare, III.1.7: a successful computation at stage `s` has program index, input and output
-strictly below `s`, and use at most `s`. Stage zero has no successful computations.
+{forward}`TauCeti.Oracle.Single.Code.evalStage` normalizes raw bounded evaluation to the stage
+convention of Soare, III.1.7: a successful computation at stage $`s` has program index, input and
+output strictly below $`s`, and use at most $`s`. Stage zero has no successful computations.
 
 Raw fuel and normalized stages are different: an oracle can return an arbitrarily large number
 even at small fuel. Normalization delays such a result until the output and program index fit
@@ -32,7 +35,7 @@ stage observations for constructions using oracle computations and restraints.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.1.7–9.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.1.7–9.
 * [PR #44791](https://github.com/TauCetiProject/TauCeti/pull/44791) gave the common-fuel
   construction for finite families of raw runs that the common-stage result extends.
 -/
@@ -49,15 +52,15 @@ def normalizeStage (s : ℕ) (c : Code) (run : Option Halt) : Option Halt :=
     run.bind fun d => if d.output < s then some d else none
   else none
 
-/-- Oracle evaluation at stage `s` runs with fuel `s` and retains computations whose program
-index and output are below `s`. Raw evaluation already bounds the input and the use.
-Failure is `none`, distinct from a successful computation with use zero. -/
+/-- Oracle evaluation at stage {lean}`s` runs with fuel {lean}`s` and retains computations whose
+program index and output are below {lean}`s`. Raw evaluation already bounds the input and the use.
+Failure is {name}`none`, distinct from a successful computation with use zero. -/
 def evalStage (σ : ℕ → Option ℕ) (s : ℕ) (c : Code) (n : ℕ) : Option Halt :=
   normalizeStage s c (evaln σ s c n)
 
 variable {σ τ : ℕ → Option ℕ} {s t k n : ℕ} {c : Code} {d : Halt}
 
-/-- Normalized stage evaluation applies the stage bounds to the raw run with fuel `s`. -/
+/-- Normalized stage evaluation applies the stage bounds to the raw run with fuel {lean}`s`. -/
 theorem evalStage_def :
     evalStage σ s c n = normalizeStage s c (evaln σ s c n) := (rfl)
 
@@ -140,8 +143,8 @@ theorem evalStage_eq_some_of_eqOn (h : evalStage σ s c n = some d)
   exact evalStage_eq_some_of_evaln (evaln_eq_some_of_eqOn h hστ) hst
     (hc.trans_le hst) (hd.trans_le hst)
 
-/-- Agreement of oracle answers below `s` preserves stage evaluation at stage `s`, including
-failure as well as output and use. -/
+/-- Agreement of oracle answers below {lean}`s` preserves stage evaluation at stage {lean}`s`,
+including failure as well as output and use. -/
 theorem evalStage_eq_of_eqOn (hστ : Set.EqOn σ τ (Set.Iio s)) :
     evalStage σ s c n = evalStage τ s c n := by
   apply Option.ext
@@ -152,7 +155,8 @@ theorem evalStage_eq_of_eqOn (hστ : Set.EqOn σ τ (Set.Iio s)) :
   · exact evalStage_eq_some_of_eqOn hd
       (hστ.symm.mono fun _ hz => hz.trans_le (evalStage_use_le hd)) le_rfl
 
-/-- Stage evaluation at stage `s` against a total oracle depends only on its first `s` answers. -/
+/-- Stage evaluation at stage {lean}`s` against a total oracle depends only on its first {lean}`s`
+answers. -/
 theorem evalStage_range_map (O : ℕ → ℕ) (s : ℕ) (c : Code) (n : ℕ) :
     evalStage (fun z => ((List.range s).map O)[z]?) s c n =
       evalStage (fun z => some (O z)) s c n := by

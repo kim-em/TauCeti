@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.FieldTheory.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A consequence of Fermat's little theorem for integers
 
-For a prime `p` and integers `a` and `b` with `p ∤ b`, Fermat's little theorem gives
-`b ^ (p - 1) ≡ 1` and `a ^ p ≡ a` modulo `p`, so `p` divides `a * b ^ (p - 1) - a ^ p`. This is
-the integrality statement behind the value `(t - t ^ p) / p` of the additive `p`-derivation of `ℚ`
-at a rational `t = a / b` with `p ∤ b`: that value is `(a * b ^ (p - 1) - a ^ p) / (p * b ^ p)`.
+For a prime $`p` and integers $`a` and $`b` with $`p \nmid b`, Fermat's little theorem gives
+$`b^{p - 1} \equiv 1` and $`a^p \equiv a` modulo $`p`, so $`p` divides $`a \cdot b^{p - 1} - a^p`.
+This is the integrality statement behind the value $`(t - t^p) / p` of the additive $`p`-derivation
+of $`\mathbb{Q}` at a rational $`t = a / b` with $`p \nmid b`: that value is
+$`(a \cdot b^{p - 1} - a^p) / (p \cdot b^p)`.
 
 ## Main results
 
-* `TauCeti.Int.natCast_dvd_mul_pow_sub_pow`: `p ∣ a * b ^ (p - 1) - a ^ p` when `p ∤ b`.
+* {forward}`TauCeti.Int.natCast_dvd_mul_pow_sub_pow`: $`p \mid a \cdot b^{p - 1} - a^p` when
+  $`p \nmid b`.
 -/
 
 public section
 
 namespace TauCeti.Int
 
-/-- If the prime `p` does not divide the integer `b`, then `p` divides `a * b ^ (p - 1) - a ^ p`,
-by Fermat's little theorem. -/
+/-- If the prime {lean}`p` does not divide the integer {lean}`b`, then {lean}`p` divides
+$`a \cdot b^{p - 1} - a^p`, by Fermat's little theorem. -/
 theorem natCast_dvd_mul_pow_sub_pow {p : ℕ} [Fact p.Prime] {a b : ℤ} (hb : ¬ (p : ℤ) ∣ b) :
     (p : ℤ) ∣ a * b ^ (p - 1) - a ^ p := by
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]

@@ -9,40 +9,49 @@ public import Mathlib.Data.Stream.Init
 public import Mathlib.Logic.Encodable.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
 import TauCeti.Topology.Instances.CantorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baire space: joins, prefix codes and the continuity criterion
 
-Type-2 computability studies maps `F : (ℕ → ℕ) → ℕ → ℕ` on Baire space, with Mathlib's product
-topology over the discrete `ℕ`. A map is computed by an oracle program that reads an advice stream
-`p` and the input `x` through one oracle, their **join** `join p x`: the advice sits at the even
-addresses and the input at the odd ones. The join is Mathlib's interleaving of streams,
-`Stream'.interleave`. Streams agreeing below `m` have joins agreeing below `2 m`.
+Type-2 computability studies maps $`F : (\mathbb{N} \to \mathbb{N}) \to \mathbb{N} \to \mathbb{N}`
+on Baire space, with Mathlib's product topology over the discrete $`\mathbb{N}`. A map is computed
+by an oracle program that reads an advice stream $`p` and the input $`x` through one oracle, their
+*join* {forward_lean (ns := TauCeti.TypeTwo)}`join p x`: the advice sits at the even addresses and
+the input at the odd ones. The join is Mathlib's interleaving of streams,
+{name}`Stream'.interleave`. Streams agreeing below $`m` have joins agreeing below $`2m`.
 
-The **prefix code** `prefixCode x m` is the code of the list `PiNat.res x m` of the first `m`
-entries of `x`. Two streams have the same length-`m` prefix code exactly when they agree below `m`,
-and prefixes of different lengths have different codes. Every natural number is a prefix code.
+The *prefix code* {forward_lean (ns := TauCeti.TypeTwo)}`prefixCode x m` is the code of the list
+{forward_lean}`PiNat.res x m` of the first $`m` entries of $`x`. Two streams have the same
+length-$`m` prefix code exactly when they agree below $`m`, and prefixes of different lengths have
+different codes. Every natural number is a prefix code.
 
 A map into Baire space is continuous exactly when each output coordinate is determined by a finite
 prefix of the input. The length of the prefix depends on both the input and the output coordinate:
-for `F x n = x (x 0)`, the input `x` needs a prefix of length `max 1 (x 0 + 1)`, which no single
-length bounds.
+for $`F(x, n) = x(x(0))`, the input $`x` needs a prefix of length $`\max(1, x(0) + 1)`, which no
+single length bounds.
 
 ## Main definitions
 
-* `TauCeti.TypeTwo.join p x`: the join of two streams, reading `p` at even addresses and `x` at
-  odd addresses.
-* `TauCeti.TypeTwo.prefixCode x m`: the code of the length-`m` prefix of `x`.
+* {forward_lean}`TauCeti.TypeTwo.join p x`: the join of two streams, reading $`p` at even addresses
+  and $`x` at odd addresses.
+* {forward_lean}`TauCeti.TypeTwo.prefixCode x m`: the code of the length-$`m` prefix of $`x`.
 
 ## Main results
 
-* `TauCeti.TypeTwo.join_mem_cylinder`: streams agreeing below `m` have joins agreeing below `2 m`.
-* `TauCeti.TypeTwo.le_prefixCode`: a prefix code of length `m` is at least `m`.
-* `TauCeti.TypeTwo.prefixCode_eq_iff`: equal length-`m` prefix codes are agreement below `m`.
-* `TauCeti.TypeTwo.eq_and_mem_cylinder_of_prefixCode_eq`: equal prefix codes have equal lengths.
-* `TauCeti.TypeTwo.exists_prefixCode_eq`: every natural number is a prefix code.
-* `TauCeti.TypeTwo.continuous_iff_forall_exists_cylinder`: a map into Baire space is continuous
-  exactly when each output coordinate at each input is determined by a finite prefix of the input.
+* {forward}`TauCeti.TypeTwo.join_mem_cylinder`: streams agreeing below $`m` have joins agreeing
+  below $`2m`.
+* {forward}`TauCeti.TypeTwo.le_prefixCode`: a prefix code of length $`m` is at least $`m`.
+* {forward}`TauCeti.TypeTwo.prefixCode_eq_iff`: equal length-$`m` prefix codes are agreement below
+  $`m`.
+* {forward}`TauCeti.TypeTwo.eq_and_mem_cylinder_of_prefixCode_eq`: equal prefix codes have equal
+  lengths.
+* {forward}`TauCeti.TypeTwo.exists_prefixCode_eq`: every natural number is a prefix code.
+* {forward}`TauCeti.TypeTwo.continuous_iff_forall_exists_cylinder`: a map into Baire space is
+  continuous exactly when each output coordinate at each input is determined by a finite prefix of
+  the input.
 -/
 
 public section
@@ -51,8 +60,8 @@ open Topology
 
 namespace TauCeti.TypeTwo
 
-/-- The **join** of the streams `p` and `x`: it reads `p` at even addresses and `x` at odd
-addresses. It is Mathlib's interleaving `Stream'.interleave`. -/
+/-- The *join* of the streams {lean}`p` and {lean}`x`: it reads {lean}`p` at even addresses and
+{lean}`x` at odd addresses. It is Mathlib's interleaving {name}`Stream'.interleave`. -/
 def join (p x : ℕ → ℕ) : ℕ → ℕ :=
   Stream'.interleave p x
 
@@ -66,7 +75,7 @@ theorem join_two_mul (p x : ℕ → ℕ) (k : ℕ) : join p x (2 * k) = p k :=
 theorem join_two_mul_add_one (p x : ℕ → ℕ) (k : ℕ) : join p x (2 * k + 1) = x k :=
   Stream'.get_interleave_right k p x
 
-/-- The join read by parity: even addresses read `p`, odd addresses read `x`. -/
+/-- The join read by parity: even addresses read {lean}`p`, odd addresses read {lean}`x`. -/
 theorem join_apply (p x : ℕ → ℕ) (z : ℕ) :
     join p x z = if z % 2 = 0 then p (z / 2) else x (z / 2) := by
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' z
@@ -74,7 +83,8 @@ theorem join_apply (p x : ℕ → ℕ) (z : ℕ) :
   · have hdiv : (2 * k + 1) / 2 = k := by omega
     simp [hdiv]
 
-/-- Streams agreeing below `m` have joins, with the same first stream, agreeing below `2 m`. -/
+/-- Streams agreeing below {lean}`m` have joins, with the same first stream, agreeing below $`2m`.
+-/
 theorem join_mem_cylinder {p x y : ℕ → ℕ} {m : ℕ} (h : y ∈ PiNat.cylinder x m) :
     join p y ∈ PiNat.cylinder (join p x) (2 * m) := by
   rw [PiNat.mem_cylinder_iff] at h ⊢
@@ -83,21 +93,22 @@ theorem join_mem_cylinder {p x y : ℕ → ℕ} {m : ℕ} (h : y ∈ PiNat.cylin
   · rw [join_two_mul, join_two_mul]
   · rw [join_two_mul_add_one, join_two_mul_add_one, h k (by omega)]
 
-/-- The **prefix code** of `x` of length `m`: the code of the list `PiNat.res x m` of the first `m`
-entries of `x`. -/
+/-- The *prefix code* of {lean}`x` of length {lean}`m`: the code of the list {lean}`PiNat.res x m`
+of the first {lean}`m` entries of {lean}`x`. -/
 def prefixCode (x : ℕ → ℕ) (m : ℕ) : ℕ :=
   Encodable.encode (PiNat.res x m)
 
-/-- The prefix code is the code of the list of the first `m` entries. -/
+/-- The prefix code is the code of the list of the first {lean}`m` entries. -/
 theorem prefixCode_def (x : ℕ → ℕ) (m : ℕ) : prefixCode x m = Encodable.encode (PiNat.res x m) :=
   (rfl)
 
-/-- A prefix code of length `m` is at least `m`. -/
+/-- A prefix code of length {lean}`m` is at least {lean}`m`. -/
 theorem le_prefixCode (x : ℕ → ℕ) (m : ℕ) : m ≤ prefixCode x m :=
   calc m = (PiNat.res x m).length := (PiNat.res_length x m).symm
     _ ≤ Encodable.encode (PiNat.res x m) := Encodable.length_le_encode _
 
-/-- Two streams have the same length-`m` prefix code exactly when they agree below `m`. -/
+/-- Two streams have the same length-{lean}`m` prefix code exactly when they agree below {lean}`m`.
+-/
 theorem prefixCode_eq_iff {x y : ℕ → ℕ} {m : ℕ} :
     prefixCode y m = prefixCode x m ↔ y ∈ PiNat.cylinder x m := by
   rw [prefixCode, prefixCode, Encodable.encode_inj, PiNat.cylinder_eq_res]
@@ -116,8 +127,8 @@ theorem exists_prefixCode_eq (k : ℕ) : ∃ (x : ℕ → ℕ) (m : ℕ), prefix
   obtain ⟨x, hx⟩ := PiNat.exists_res_eq (Denumerable.ofNat (List ℕ) k)
   exact ⟨x, _, by rw [prefixCode, hx, Denumerable.encode_ofNat]⟩
 
-/-- **The continuity criterion.** A map into Baire space is continuous exactly when, at each input
-`x` and output coordinate `n`, the value `F x n` is determined by a finite prefix of `x`. -/
+/-- *The continuity criterion.* A map into Baire space is continuous exactly when, at each input
+$`x` and output coordinate $`n`, the value $`F(x, n)` is determined by a finite prefix of $`x`. -/
 theorem continuous_iff_forall_exists_cylinder {F : (ℕ → ℕ) → ℕ → ℕ} :
     Continuous F ↔ ∀ x n, ∃ m, ∀ y ∈ PiNat.cylinder x m, F y n = F x n := by
   have hb := PiNat.isTopologicalBasis_cylinders (fun _ : ℕ => ℕ)

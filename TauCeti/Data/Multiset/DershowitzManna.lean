@@ -8,44 +8,48 @@ module
 public import Mathlib.Data.Multiset.DershowitzManna
 public import Mathlib.Logic.Hydra
 public import TauCeti.Logic.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dershowitz–Manna extension of an arbitrary relation
 
-For a relation `r` on `α`, the multiset `M` lies below the multiset `N` in the Dershowitz–Manna
-extension `Multiset.DershowitzManna r` when `M` arises from `N` by replacing a nonempty
-submultiset `Z` by a multiset `Y` each of whose members lies below some member of `Z`
-(Dershowitz and Manna, *Proving termination with multiset orderings*, Comm. ACM 22 (1979)).
-Mathlib's `Multiset.IsDershowitzMannaLT` is the case of the strict order of a preorder
-(`Multiset.isDershowitzMannaLT_iff_dershowitzManna`), and Mathlib proves it well-founded for a
-well-founded preorder.
+For a relation $`r` on $`\alpha`, the multiset $`M` lies below the multiset $`N` in the
+Dershowitz–Manna extension {forward_lean}`Multiset.DershowitzManna r` when $`M` arises from $`N` by
+replacing a nonempty submultiset $`Z` by a multiset $`Y` each of whose members lies below some
+member of $`Z` (Dershowitz and Manna, _Proving termination with multiset orderings_, Comm. ACM 22
+(1979)). Mathlib's {name}`Multiset.IsDershowitzMannaLT` is the case of the strict order of a
+preorder ({forward}`Multiset.isDershowitzMannaLT_iff_dershowitzManna`), and Mathlib proves it
+well-founded for a well-founded preorder.
 
-Here `r` is arbitrary, in particular not assumed transitive. This is the generality needed to
+Here $`r` is arbitrary, in particular not assumed transitive. This is the generality needed to
 compare the arguments of two terms in the recursive (multiset) path order on first-order terms,
 whose well-foundedness is proved by an accessibility argument that does not use transitivity.
 
 ## Main results
 
-* `Multiset.DershowitzManna.transGen_cutExpand`: one Dershowitz–Manna step is a chain of steps of
-  Mathlib's `Relation.CutExpand r`, each replacing a single member by members below it; for an
-  irreflexive `r` the two relations have the same transitive closure
-  (`Multiset.transGen_dershowitzManna_iff`).
-* `Multiset.acc_dershowitzManna`: a multiset all of whose members are accessible for `r` is
-  accessible for `Multiset.DershowitzManna r`.
-* `WellFounded.dershowitzManna`: the Dershowitz–Manna extension of a well-founded relation is
-  well-founded.
+* {forward}`Multiset.DershowitzManna.transGen_cutExpand`: one Dershowitz–Manna step is a chain of
+  steps of Mathlib's {forward_lean}`Relation.CutExpand r`, each replacing a single member by members
+  below it; for an irreflexive $`r` the two relations have the same transitive closure
+  ({forward}`Multiset.transGen_dershowitzManna_iff`).
+* {forward}`Multiset.acc_dershowitzManna`: a multiset all of whose members are accessible for $`r`
+  is accessible for {forward_lean}`Multiset.DershowitzManna r`.
+* {forward}`WellFounded.dershowitzManna`: the Dershowitz–Manna extension of a well-founded relation
+  is well-founded.
 
-The proofs reduce to Mathlib's accessibility results for `Relation.CutExpand`
-(`Acc.cutExpand`, `Relation.acc_of_singleton`), the multiset form of the hydra game, through the
-general fact `Relation.reflTransGen_cutExpand_add` proved here, which replaces the members of a
-multiset one at a time by members below them, and `Acc.not_rel_self` from
-`TauCeti.Logic.Relation`, that an accessible element is not related to itself.
+The proofs reduce to Mathlib's accessibility results for {name}`Relation.CutExpand`
+({name}`Acc.cutExpand`, {name}`Relation.acc_of_singleton`), the multiset form of the hydra game,
+through the general fact {forward}`Relation.reflTransGen_cutExpand_add` proved here, which replaces
+the members of a multiset one at a time by members below them, and {name}`Acc.not_rel_self` from
+{module}`TauCeti.Logic.Relation`, that an accessible element is not related to itself.
 
 The decomposition of a Dershowitz–Manna step into single-member steps (induction on the replaced
-submultiset, splitting off the members below its head with `Multiset.filter`), and the converse
-for the transitive closures, adapt the proof of `Multiset.wellFounded_isDershowitzMannaLT` in
-Mathlib's `Mathlib/Data/Multiset/DershowitzManna.lean` by Haitian Wang and Malvin Gattinger, which
-is in turn inspired by the theorem `mOrd_wf` of the Coq library CoLoR.
+submultiset, splitting off the members below its head with {name}`Multiset.filter`), and the
+converse for the transitive closures, adapt the proof of
+{name}`Multiset.wellFounded_isDershowitzMannaLT` in Mathlib's
+{module}`Mathlib.Data.Multiset.DershowitzManna` by Haitian Wang and Malvin Gattinger, which is in
+turn inspired by the Coq library CoLoR's well-foundedness theorem for the multiset order.
 -/
 
 public section
@@ -56,10 +60,11 @@ namespace Multiset
 
 variable {α : Type*} {r s : α → α → Prop} {M N : Multiset α}
 
-/-- The Dershowitz–Manna extension of a relation `r` on `α` to multisets over `α`: `M` lies below
-`N` when `M = X + Y` and `N = X + Z` for multisets `X`, `Y`, `Z` with `Z ≠ 0` and every member of
-`Y` below some member of `Z` in `r`. Nothing is assumed of `r`; for the strict order of a preorder
-this is Mathlib's `Multiset.IsDershowitzMannaLT`. -/
+/-- The Dershowitz–Manna extension of a relation {lean}`r` on {lean}`α` to multisets over {lean}`α`:
+{lean}`M` lies below {lean}`N` when $`M = X + Y` and $`N = X + Z` for multisets $`X`, $`Y`, $`Z`
+with $`Z \ne 0` and every member of $`Y` below some member of $`Z` in {lean}`r`. Nothing is assumed
+of {lean}`r`; for the strict order of a preorder this is Mathlib's
+{name}`Multiset.IsDershowitzMannaLT`. -/
 def DershowitzManna (r : α → α → Prop) (M N : Multiset α) : Prop :=
   ∃ X Y Z, Z ≠ 0 ∧ M = X + Y ∧ N = X + Z ∧ ∀ y ∈ Y, ∃ z ∈ Z, r y z
 
@@ -78,8 +83,9 @@ theorem DershowitzManna.mono (h : r ≤ s) (hMN : DershowitzManna r M N) :
   obtain ⟨X, Y, Z, hZ, rfl, rfl, hYZ⟩ := hMN
   exact ⟨X, Y, Z, hZ, rfl, rfl, fun y hy ↦ (hYZ y hy).imp fun z ↦ And.imp_right (h y z)⟩
 
-/-- The first `CutExpand` step of a Dershowitz–Manna step from `X + a ::ₘ Z`: it replaces `a` by
-the members of `Y` lying below `a`, and leaves the other members of `Y` to members of `Z`. -/
+/-- The first {name}`CutExpand` step of a Dershowitz–Manna step from {lean}`X + a ::ₘ Z`: it
+replaces {lean}`a` by the members of {lean}`Y` lying below {lean}`a`, and leaves the other members
+of {lean}`Y` to members of {lean}`Z`. -/
 private theorem exists_cutExpand_add_cons (a : α) (X Y Z : Multiset α)
     (hY : ∀ y ∈ Y, ∃ z ∈ a ::ₘ Z, r y z) :
     ∃ Y₁ Y₂, Y = Y₁ + Y₂ ∧ (∀ y ∈ Y₂, ∃ z ∈ Z, r y z) ∧
@@ -96,9 +102,9 @@ private theorem exists_cutExpand_add_cons (a : α) (X Y Z : Multiset α)
     rw [← singleton_add]
     convert (cutExpand_add_left (X + Z)).2 this using 1 <;> ac_rfl
 
-/-- If every member of `Y` lies below some member of `Z`, replacing the members of `Z` one at a
-time by members of `Y` below them leads from `X + Z` to `X + Y`; with `Z = 0` this takes no
-step. -/
+/-- If every member of {lean}`Y` lies below some member of {lean}`Z`, replacing the members of
+{lean}`Z` one at a time by members of {lean}`Y` below them leads from $`X + Z` to $`X + Y`; with
+$`Z = 0` this takes no step. -/
 theorem _root_.Relation.reflTransGen_cutExpand_add {X Y Z : Multiset α}
     (h : ∀ y ∈ Y, ∃ z ∈ Z, r y z) : ReflTransGen (CutExpand r) (X + Y) (X + Z) := by
   induction Z using Multiset.induction generalizing X Y with
@@ -109,8 +115,8 @@ theorem _root_.Relation.reflTransGen_cutExpand_add {X Y Z : Multiset α}
     obtain ⟨Y₁, Y₂, rfl, hY₂, step⟩ := exists_cutExpand_add_cons a X Y Z h
     exact .tail (by simpa [add_assoc] using ih (X := X + Y₁) hY₂) step
 
-/-- A Dershowitz–Manna step is a chain of `CutExpand` steps, each replacing one member of the
-larger multiset by members below it. No hypothesis on `r` is needed. -/
+/-- A Dershowitz–Manna step is a chain of {name}`CutExpand` steps, each replacing one member of the
+larger multiset by members below it. No hypothesis on {lean}`r` is needed. -/
 theorem DershowitzManna.transGen_cutExpand (h : DershowitzManna r M N) :
     TransGen (CutExpand r) M N := by
   obtain ⟨X, Y, Z, hZ, rfl, rfl, hYZ⟩ := h
@@ -119,8 +125,8 @@ theorem DershowitzManna.transGen_cutExpand (h : DershowitzManna r M N) :
   obtain ⟨Y₁, Y₂, rfl, hY₂, step⟩ := exists_cutExpand_add_cons a X Y Z hYZ
   exact .tail' (by simpa [add_assoc] using reflTransGen_cutExpand_add (X := X + Y₁) hY₂) step
 
-/-- For an irreflexive relation, a `CutExpand` step is a Dershowitz–Manna step, replacing a single
-member. -/
+/-- For an irreflexive relation, a {name}`CutExpand` step is a Dershowitz–Manna step, replacing a
+single member. -/
 theorem _root_.Relation.CutExpand.dershowitzManna [Std.Irrefl r] (h : CutExpand r M N) :
     DershowitzManna r M N := by
   classical
@@ -128,15 +134,15 @@ theorem _root_.Relation.CutExpand.dershowitzManna [Std.Irrefl r] (h : CutExpand 
   refine ⟨N.erase a, t, {a}, singleton_ne_zero a, rfl, ?_, by simpa using hr⟩
   rw [add_comm, singleton_add, cons_erase ha]
 
-/-- For an irreflexive relation, the Dershowitz–Manna extension and `CutExpand` have the same
+/-- For an irreflexive relation, the Dershowitz–Manna extension and {name}`CutExpand` have the same
 transitive closure. -/
 theorem transGen_dershowitzManna_iff [Std.Irrefl r] :
     TransGen (DershowitzManna r) M N ↔ TransGen (CutExpand r) M N :=
   ⟨fun h ↦ h.trans_induction_on (fun h ↦ h.transGen_cutExpand) fun _ _ ↦ .trans,
     TransGen.mono (fun _ _ ↦ CutExpand.dershowitzManna) M N⟩
 
-/-- A multiset all of whose members are accessible for `r` is accessible for the
-Dershowitz–Manna extension of `r`. -/
+/-- A multiset all of whose members are accessible for {lean}`r` is accessible for the
+Dershowitz–Manna extension of {lean}`r`. -/
 theorem acc_dershowitzManna (h : ∀ x ∈ N, Acc r x) : Acc (DershowitzManna r) N := by
   -- Restricted to pairs with an accessible upper member, `r` becomes irreflexive, so Mathlib's
   -- accessibility results for `CutExpand` apply to it.
@@ -159,7 +165,7 @@ theorem acc_dershowitzManna (h : ∀ x ∈ N, Acc r x) : Acc (DershowitzManna r)
       exact (h z (.inr hz)).inv hxz
 
 /-- The Dershowitz–Manna extension of a well-founded relation is well-founded. Mathlib's
-`Multiset.wellFounded_isDershowitzMannaLT` is the case of the strict order of a preorder. -/
+{name}`Multiset.wellFounded_isDershowitzMannaLT` is the case of the strict order of a preorder. -/
 theorem _root_.WellFounded.dershowitzManna (hr : WellFounded r) :
     WellFounded (DershowitzManna r) :=
   ⟨fun _ ↦ acc_dershowitzManna fun x _ ↦ hr.apply x⟩

@@ -11,38 +11,42 @@ public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import Mathlib.CategoryTheory.ObjectProperty.Local
 public import Mathlib.Condensed.Solid
 public import TauCeti.Topology.Category.Profinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solid condensed modules are closed under limits
 
-Mathlib defines a condensed `R`-module `A` to be solid, `CondensedMod.IsSolid R A`, when for
-every profinite set `S` precomposition with the solidification map
-`Condensed.profiniteSolidification R : R[S] ⟶ R[S]^solid` is a bijection
-`(R[S]^solid ⟶ A) ≃ (R[S] ⟶ A)`. In other words, the objects satisfying this predicate are exactly
-the ones that are local with respect to the solidification maps, in the sense of
-`CategoryTheory.MorphismProperty.isLocal`. As Mathlib's docstring of `CondensedMod.IsSolid`
-warns, this predicate is not the correct notion of solid `R`-module for a general ring `R`; the
-docstring uses it only for finite type `ℤ`-algebras `R` (such as `ℤ`), so the statements below
-concern the predicate. This file records that identification and its formal consequences:
+Mathlib defines a condensed $`R`-module $`A` to be solid, {name}`CondensedMod.IsSolid` $`R` $`A`,
+when for every profinite set $`S` precomposition with the solidification map
+$`\operatorname{profiniteSolidification}(R) : R[S] \longrightarrow R[S]^{\mathrm{solid}}` is a
+bijection $`(R[S]^{\mathrm{solid}} \longrightarrow A) \simeq (R[S] \longrightarrow A)`. In other
+words, the objects satisfying this predicate are exactly the ones that are local with respect to the
+solidification maps, in the sense of {name}`CategoryTheory.MorphismProperty.isLocal`. As Mathlib's
+docstring of {name}`CondensedMod.IsSolid` warns, this predicate is not the correct notion of solid
+$`R`-module for a general ring $`R`; the docstring uses it only for finite type
+$`\mathbb{Z}`-algebras $`R` (such as $`\mathbb{Z}`), so the statements below concern the predicate.
+This file records that identification and its formal consequences:
 
-* the extension of maps along a solidification map, `CondensedMod.IsSolid.desc`, with its
+* the extension of maps along a solidification map, {forward}`CondensedMod.IsSolid.desc`, with its
   factorization and uniqueness;
 * the solid condensed modules are closed under isomorphisms, under limits of every shape
   (in particular products and kernels), and contain the zero objects;
-* hence the full subcategory of solid condensed `R`-modules, and in particular the category
-  `TauCeti.SolidAb` of solid condensed abelian groups, has all the limits that condensed
+* hence the full subcategory of solid condensed $`R`-modules, and in particular the category
+  {forward}`TauCeti.SolidAb` of solid condensed abelian groups, has all the limits that condensed
   modules have, created by its inclusion, together with kernels and a zero object;
-* for a finite profinite set `S`, the solidification map `R[S] ⟶ R[S]^solid` is an
-  isomorphism, because `R[S]^solid` is a right Kan extension along the fully faithful
-  functor `FintypeCat.toProfinite`.
+* for a finite profinite set $`S`, the solidification map
+  $`R[S] \longrightarrow R[S]^{\mathrm{solid}}` is an isomorphism, because $`R[S]^{\mathrm{solid}}`
+  is a right Kan extension along the fully faithful functor {name}`FintypeCat.toProfinite`.
 
 These are the parts of the structure theory of solid abelian groups that do not depend on the
-computation of `ℤ[S]^solid` as a product of copies of `ℤ`: closure under colimits and
-extensions, and the solidification reflection, need that computation.
+computation of $`\mathbb{Z}[S]^{\mathrm{solid}}` as a product of copies of $`\mathbb{Z}`: closure
+under colimits and extensions, and the solidification reflection, need that computation.
 
 ## References
 
-* D. Clausen and P. Scholze, *Lectures on condensed mathematics*, Lecture V, Definition 5.1
+* D. Clausen and P. Scholze, _Lectures on condensed mathematics_, Lecture V, Definition 5.1
   and Theorem 5.8.
 -/
 
@@ -56,8 +60,9 @@ namespace CondensedMod
 
 variable {R : Type (u + 1)} [Ring R]
 
-/-- A condensed module is solid if and only if, for every profinite set `S`, precomposition
-with the solidification map `R[S] ⟶ R[S]^solid` is a bijection on morphisms into it. -/
+/-- A condensed module is solid if and only if, for every profinite set $`S`, precomposition with
+the solidification map $`R[S] \longrightarrow R[S]^{\mathrm{solid}}` is a bijection on morphisms
+into it. -/
 theorem isSolid_iff_bijective (A : CondensedMod.{u} R) :
     A.IsSolid ↔ ∀ S : Profinite.{u}, Function.Bijective
       (fun g : (profiniteSolid R).obj S ⟶ A ↦ (profiniteSolidification R).app S ≫ g) :=
@@ -65,7 +70,8 @@ theorem isSolid_iff_bijective (A : CondensedMod.{u} R) :
     fun h ↦ ⟨fun S ↦ (isIso_iff_bijective _).2 (h S)⟩⟩
 
 /-- The solid condensed modules are exactly the objects that are local with respect to the
-solidification maps `R[S] ⟶ R[S]^solid`, for `S` ranging over profinite sets. -/
+solidification maps $`R[S] \longrightarrow R[S]^{\mathrm{solid}}`, for $`S` ranging over profinite
+sets. -/
 theorem isSolid_eq_isLocal :
     (IsSolid R : ObjectProperty (CondensedMod.{u} R)) =
       (MorphismProperty.ofHoms (profiniteSolidification.{u} R).app).isLocal := by
@@ -78,8 +84,8 @@ namespace IsSolid
 
 variable {A : CondensedMod.{u} R} [A.IsSolid] {S : Profinite.{u}}
 
-/-- The extension of a morphism `R[S] ⟶ A` into a solid condensed module along the
-solidification map `R[S] ⟶ R[S]^solid`. -/
+/-- The extension of a morphism $`R[S] \longrightarrow A` into a solid condensed module along the
+solidification map $`R[S] \longrightarrow R[S]^{\mathrm{solid}}`. -/
 noncomputable def desc (f : (profiniteFree R).obj S ⟶ A) : (profiniteSolid R).obj S ⟶ A :=
   ((isSolid_iff_bijective A).1 inferInstance S).2 f |>.choose
 
@@ -88,8 +94,8 @@ theorem solidification_desc (f : (profiniteFree R).obj S ⟶ A) :
     (profiniteSolidification R).app S ≫ desc f = f :=
   ((isSolid_iff_bijective A).1 inferInstance S).2 f |>.choose_spec
 
-/-- Two morphisms from `R[S]^solid` into a solid condensed module agree as soon as they agree
-after precomposition with the solidification map. -/
+/-- Two morphisms from $`R[S]^{\mathrm{solid}}` into a solid condensed module agree as soon as they
+agree after precomposition with the solidification map. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : (profiniteSolid R).obj S ⟶ A}
     (h : (profiniteSolidification R).app S ≫ g₁ = (profiniteSolidification R).app S ≫ g₂) :
@@ -145,8 +151,8 @@ instance isSolid_kernel {A B : CondensedMod.{u} R} (f : A ⟶ B) [A.IsSolid] [B.
     (kernel f).IsSolid :=
   ObjectProperty.prop_kernel _ f ‹_› ‹_›
 
-/-- The full subcategory of solid condensed `R`-modules has every size of limit that condensed
-`R`-modules have; these limits are created by the inclusion into `CondensedMod R`. -/
+/-- The full subcategory of solid condensed {lean}`R`-modules has every size of limit that condensed
+{lean}`R`-modules have; these limits are created by the inclusion into {lean}`CondensedMod R`. -/
 instance hasLimitsOfSize_fullSubcategory_isSolid
     [HasLimitsOfSize.{v, w} (CondensedMod.{u} R)] :
     HasLimitsOfSize.{v, w} (ObjectProperty.FullSubcategory (IsSolid R)) where
@@ -162,23 +168,24 @@ namespace Condensed
 
 variable (R : Type (u + 1)) [Ring R]
 
-/-- On finite sets, `R[-]^solid` agrees with `R[-]`: the counit of the right Kan extension
-`profiniteSolid R` of `finFree R` along the fully faithful functor `FintypeCat.toProfinite`
-is an isomorphism. -/
+/-- On finite sets, $`R[-]^{\mathrm{solid}}` agrees with $`R[-]`: the counit of the right Kan
+extension {lean}`profiniteSolid R` of {lean}`finFree R` along the fully faithful functor
+{name}`FintypeCat.toProfinite` is an isomorphism. -/
 instance isIso_profiniteSolidCounit : IsIso (profiniteSolidCounit.{u} R) :=
   (profiniteSolidIsPointwiseRightKanExtension R).isIso_hom
 
-/-- For a finite set `T`, the solidification map `R[T] ⟶ R[T]^solid` followed by the counit
-`R[T]^solid ⟶ R[T]` of the right Kan extension `profiniteSolid R` is the identity. -/
+/-- For a finite set {lean}`T`, the solidification map $`R[T] \longrightarrow R[T]^{\mathrm{solid}}`
+followed by the counit $`R[T]^{\mathrm{solid}} \longrightarrow R[T]` of the right Kan extension
+{lean}`profiniteSolid R` is the identity. -/
 @[reassoc (attr := simp)]
 theorem profiniteSolidification_app_comp_profiniteSolidCounit_app (T : FintypeCat.{u}) :
     (profiniteSolidification R).app (FintypeCat.toProfinite.obj T) ≫
       (profiniteSolidCounit R).app T = 𝟙 _ :=
   (profiniteSolid R).liftOfIsRightKanExtension_fac_app (profiniteSolidCounit R) _ (𝟙 _) T
 
-/-- The solidification map `R[T] ⟶ R[T]^solid` of a finite set `T` is an isomorphism; its
-inverse is the counit `profiniteSolidCounit R`, see
-`Condensed.inv_profiniteSolidification_app_toProfinite`. -/
+/-- The solidification map $`R[T] \longrightarrow R[T]^{\mathrm{solid}}` of a finite set {lean}`T`
+is an isomorphism; its inverse is the counit {lean}`profiniteSolidCounit R`, see
+{forward}`Condensed.inv_profiniteSolidification_app_toProfinite`. -/
 instance isIso_profiniteSolidification_app_toProfinite (T : FintypeCat.{u}) :
     IsIso ((profiniteSolidification R).app (FintypeCat.toProfinite.obj T)) := by
   have : IsIso ((profiniteSolidification R).app (FintypeCat.toProfinite.obj T) ≫
@@ -187,16 +194,16 @@ instance isIso_profiniteSolidification_app_toProfinite (T : FintypeCat.{u}) :
     infer_instance
   exact IsIso.of_isIso_comp_right _ ((profiniteSolidCounit R).app T)
 
-/-- The inverse of the solidification map `R[T] ⟶ R[T]^solid` of a finite set `T` is the
-counit `profiniteSolidCounit R` of the right Kan extension. -/
+/-- The inverse of the solidification map $`R[T] \longrightarrow R[T]^{\mathrm{solid}}` of a finite
+set {lean}`T` is the counit {lean}`profiniteSolidCounit R` of the right Kan extension. -/
 @[simp]
 theorem inv_profiniteSolidification_app_toProfinite (T : FintypeCat.{u}) :
     inv ((profiniteSolidification R).app (FintypeCat.toProfinite.obj T)) =
       (profiniteSolidCounit R).app T :=
   IsIso.inv_eq_of_hom_inv_id (profiniteSolidification_app_comp_profiniteSolidCounit_app R T)
 
-/-- For a finite profinite set `S`, the solidification map `R[S] ⟶ R[S]^solid` is an
-isomorphism. -/
+/-- For a finite profinite set {lean}`S`, the solidification map
+$`R[S] \longrightarrow R[S]^{\mathrm{solid}}` is an isomorphism. -/
 instance isIso_profiniteSolidification_app (S : Profinite.{u}) [Finite S] :
     IsIso ((profiniteSolidification R).app S) := by
   have := Fintype.ofFinite S
@@ -212,8 +219,8 @@ end Condensed
 
 namespace TauCeti
 
-/-- The category of solid condensed abelian groups: the full subcategory of `CondensedAb` on
-the condensed abelian groups that are solid in the sense of `CondensedMod.IsSolid`. -/
+/-- The category of solid condensed abelian groups: the full subcategory of {name}`CondensedAb` on
+the condensed abelian groups that are solid in the sense of {name}`CondensedMod.IsSolid`. -/
 abbrev SolidAb : Type (u + 2) :=
   ObjectProperty.FullSubcategory (CondensedMod.IsSolid (ULift.{u + 1} ℤ))
 

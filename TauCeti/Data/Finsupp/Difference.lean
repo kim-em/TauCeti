@@ -9,6 +9,8 @@ public import Mathlib.Data.Finsupp.Basic
 
 import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Finite differences of finitely supported sequences
 
@@ -26,13 +28,14 @@ variable {A : Type*}
 noncomputable def tailSum [AddCommMonoid A] (f : ℕ →₀ A) : ℕ →₀ A :=
   f.sum (fun i a ↦ ∑ j ∈ Finset.Iic i, Finsupp.single j a)
 
-/-- The tail at `n` sums the coefficients at all supported indices `i ≥ n`, including `n`. -/
+/-- The tail at {lean}`n` sums the coefficients at all supported indices $`i \ge n`, including
+{lean}`n`. -/
 @[simp]
 theorem tailSum_apply [AddCommMonoid A] (f : ℕ →₀ A) (n : ℕ) :
     tailSum f n = f.sum (fun i a ↦ if n ≤ i then a else 0) := by
   simp [tailSum, Finsupp.sum_apply, sum_apply, Finsupp.single_apply]
 
-/-- Identity minus the left shift, sending `f` to the sequence `n ↦ f n - f (n + 1)`. -/
+/-- Identity minus the left shift, sending $`f` to the sequence $`n \mapsto f n - f (n + 1)`. -/
 noncomputable def oneSubShift [AddCommGroup A] : (ℕ →₀ A) →+ (ℕ →₀ A) :=
   AddMonoidHom.id _ - comapDomain.addMonoidHom Nat.succ_injective
 

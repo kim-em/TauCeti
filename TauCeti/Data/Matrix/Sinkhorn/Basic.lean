@@ -8,71 +8,79 @@ module
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Data.Matrix.BirkhoffContraction
 public import TauCeti.Data.Matrix.Scaling.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear convergence of the Sinkhorn iteration
 
-Let `K : Matrix ι κ ℝ` be a kernel with strictly positive entries, and let `a : ι → ℝ` and
-`b : κ → ℝ` be strictly positive row and column sums. The Sinkhorn iteration (iterative
-proportional fitting) looks for the diagonal scaling `u i * K i j * v j` of `K` with these row and
-column sums by alternately enforcing them: from row factors `u` it takes the column factors
-`v = b / Kᵀ u` that give the column sums `b`, and then the row factors `a / K v` that give the row
-sums `a`.
+Let $`K : \operatorname{Matrix}(\iota, \kappa, \mathbb{R})` be a kernel with strictly positive
+entries, and let $`a : \iota \to \mathbb{R}` and $`b : \kappa \to \mathbb{R}` be strictly positive
+row and column sums. The Sinkhorn iteration (iterative proportional fitting) looks for the diagonal
+scaling $`u(i) \cdot K(i, j) \cdot v(j)` of $`K` with these row and column sums by alternately
+enforcing them: from row factors $`u` it takes the column factors $`v = b / K^T u` that give the
+column sums $`b`, and then the row factors $`a / K v` that give the row sums $`a`.
 
-Both half-steps have the form `x ↦ c / (A *ᵥ x)` for a positive matrix `A`, which is a contraction
-for Hilbert's projective metric: rescaling by `c` and taking reciprocals are Hilbert isometries,
-and `A` contracts by the factor `tanh (Δ(A) / 4)` by Birkhoff's theorem. A matrix and its transpose
-have the same projective diameter, so a full Sinkhorn step contracts Hilbert's projective metric
-between row factors by `tanh (Δ(K) / 4) ^ 2`. The factors of the Sinkhorn–Knopp scaling are a fixed
-point, so the row factors of the iteration converge to them linearly in Hilbert's projective
-metric, and so, one half-step later, do the column factors.
+Both half-steps have the form $`x \mapsto c / (A x)` for a positive matrix $`A`, which is a
+contraction for Hilbert's projective metric: rescaling by $`c` and taking reciprocals are Hilbert
+isometries, and $`A` contracts by the factor $`\operatorname{tanh}(\Delta(A) / 4)` by Birkhoff's
+theorem. A matrix and its transpose have the same projective diameter, so a full Sinkhorn step
+contracts Hilbert's projective metric between row factors by
+$`\operatorname{tanh}(\Delta(K) / 4)^2`. The factors of the Sinkhorn–Knopp scaling are a fixed
+point, so the row factors of the iteration converge to them linearly in Hilbert's projective metric,
+and so, one half-step later, do the column factors.
 
-Two diagonal scalings of `K` with the same row sums differ entrywise at most by the factor
-`exp d`, where `d` is the Hilbert distance between their column factors
-(`Matrix.IsDiagonalScaling.apply_le_exp_hilbertProjectiveDist_mul`). The matrices produced by
+Two diagonal scalings of $`K` with the same row sums differ entrywise at most by the factor
+$`\exp d`, where $`d` is the Hilbert distance between their column factors
+({name}`Matrix.IsDiagonalScaling.apply_le_exp_hilbertProjectiveDist_mul`). The matrices produced by
 the iteration therefore converge linearly, in the ratio of every entry, to the Sinkhorn–Knopp
-scaling, and their column sums converge to `b` at the same rate; their row sums are exactly `a`.
+scaling, and their column sums converge to $`b` at the same rate; their row sums are exactly $`a`.
 
 Since the Hilbert distance between strictly positive vectors is the oscillation
-`max (log x - log y) - min (log x - log y)`, the convergence of the factors in Hilbert's projective
-metric is the convergence of the dual potentials `log u` and `log v` modulo additive constants.
+$`\max(\log x - \log y) - \min(\log x - \log y)`, the convergence of the factors in Hilbert's
+projective metric is the convergence of the dual potentials $`\log u` and $`\log v` modulo additive
+constants.
 
 ## Main definitions
 
-* `Matrix.sinkhornUpdate K a v`: the row factors `a / (K *ᵥ v)` that give the diagonal scaling of
-  `K` by `v` the row sums `a`; `Kᵀ.sinkhornUpdate b u` is the column update.
-* `Matrix.sinkhornStep K a b u`: one full Sinkhorn step, a column update followed by a row update.
-* `Matrix.sinkhornPlan K a b u`: the diagonal scaling of `K` produced by the Sinkhorn step from
-  `u`, whose row sums are `a`.
+* {forward}`Matrix.sinkhornUpdate` $`K`, $`a`, $`v`: the row factors $`a / (K v)` that give the
+  diagonal scaling of $`K` by $`v` the row sums $`a`;
+  {forward_lean (ns := Matrix)}`Kᵀ.sinkhornUpdate b u` is the column update.
+* {forward}`Matrix.sinkhornStep` $`K`, $`a`, $`b`, $`u`: one full Sinkhorn step, a column update
+  followed by a row update.
+* {forward}`Matrix.sinkhornPlan` $`K`, $`a`, $`b`, $`u`: the diagonal scaling of $`K` produced by
+  the Sinkhorn step from $`u`, whose row sums are $`a`.
 
 ## Main results
 
-* `Matrix.hilbertProjectiveDist_sinkhornUpdate_le` and
-  `Matrix.hilbertProjectiveDist_sinkhornStep_le`: each half-step contracts Hilbert's projective
-  metric by `tanh (Δ(K) / 4)`, and a full step by its square.
-* `Matrix.hilbertProjectiveDist_sinkhornUpdate_le_projectiveDiameter`: any two half-steps land
-  within `Δ(K)` of each other.
-* `Matrix.IsDiagonalScaling.sinkhornStep_eq`: the row factors of a diagonal scaling with the
-  prescribed row and column sums are a fixed point of the Sinkhorn step.
-* `Matrix.IsDiagonalScaling.hilbertProjectiveDist_sinkhornStep_iterate_le` and
-  `Matrix.IsDiagonalScaling.hilbertProjectiveDist_sinkhornUpdate_iterate_le`: the linear
+* {forward}`Matrix.hilbertProjectiveDist_sinkhornUpdate_le` and
+  {forward}`Matrix.hilbertProjectiveDist_sinkhornStep_le`: each half-step contracts Hilbert's
+  projective metric by $`\operatorname{tanh}(\Delta(K) / 4)`, and a full step by its square.
+* {forward}`Matrix.hilbertProjectiveDist_sinkhornUpdate_le_projectiveDiameter`: any two half-steps
+  land within $`\Delta(K)` of each other.
+* {forward}`Matrix.IsDiagonalScaling.sinkhornStep_eq`: the row factors of a diagonal scaling with
+  the prescribed row and column sums are a fixed point of the Sinkhorn step.
+* {forward}`Matrix.IsDiagonalScaling.hilbertProjectiveDist_sinkhornStep_iterate_le` and
+  {forward}`Matrix.IsDiagonalScaling.hilbertProjectiveDist_sinkhornUpdate_iterate_le`: the linear
   convergence of the row and the column factors to those of the Sinkhorn–Knopp scaling.
-* `Matrix.IsDiagonalScaling.sinkhornPlan_apply_le_exp_mul` and
-  `Matrix.IsDiagonalScaling.le_exp_mul_sinkhornPlan_apply`: a Sinkhorn plan and a diagonal scaling
-  with the same row sums agree entrywise up to `exp d`, for `d` the Hilbert distance between their
-  column factors.
-* `Matrix.sinkhornPlan_iterate_apply_le_exp_mul`, `Matrix.le_exp_mul_sinkhornPlan_iterate_apply`
-  and the column-sum bounds `Matrix.sum_sinkhornPlan_iterate_apply_le_exp_mul` and
-  `Matrix.le_exp_mul_sum_sinkhornPlan_iterate_apply`: linear convergence of the matrices and of
-  their column sums.
-* `Matrix.tendsto_sinkhornPlan_iterate`: the Sinkhorn iteration converges to the Sinkhorn–Knopp
-  scaling from every strictly positive initial vector.
+* {forward}`Matrix.IsDiagonalScaling.sinkhornPlan_apply_le_exp_mul` and
+  {forward}`Matrix.IsDiagonalScaling.le_exp_mul_sinkhornPlan_apply`: a Sinkhorn plan and a diagonal
+  scaling with the same row sums agree entrywise up to $`\exp d`, for $`d` the Hilbert distance
+  between their column factors.
+* {forward}`Matrix.sinkhornPlan_iterate_apply_le_exp_mul`,
+  {forward}`Matrix.le_exp_mul_sinkhornPlan_iterate_apply` and the column-sum bounds
+  {forward}`Matrix.sum_sinkhornPlan_iterate_apply_le_exp_mul` and
+  {forward}`Matrix.le_exp_mul_sum_sinkhornPlan_iterate_apply`: linear convergence of the matrices
+  and of their column sums.
+* {forward}`Matrix.tendsto_sinkhornPlan_iterate`: the Sinkhorn iteration converges to the
+  Sinkhorn–Knopp scaling from every strictly positive initial vector.
 
 ## References
 
-* J. Franklin and J. Lorenz, *On the scaling of multidimensional matrices*, Linear Algebra Appl.
+* J. Franklin and J. Lorenz, _On the scaling of multidimensional matrices_, Linear Algebra Appl.
   114/115 (1989), 717--735.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11 (2019),
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11 (2019),
   Section 4.2 and Theorem 4.2.
 -/
 
@@ -86,10 +94,12 @@ variable {ι κ : Type*} [Fintype κ]
 
 /-! ### The half-step -/
 
-/-- The row update of the Sinkhorn iteration: the row factors `a i / ∑ j, K i j * v j`, which give
-the diagonal scaling `u i * K i j * v j` of `K` the row sums `a`.
+/-- The row update of the Sinkhorn iteration: the row factors
+{lean}`fun i => a i / ∑ j, K i j * v j`, which give the diagonal scaling
+$`u(i) \cdot K(i, j) \cdot v(j)` of {lean}`K` the row sums {lean}`a`.
 
-The column update of the iteration is the row update of the transpose, `Kᵀ.sinkhornUpdate b u`. -/
+The column update of the iteration is the row update of the transpose,
+{forward_lean}`Kᵀ.sinkhornUpdate b u`. -/
 noncomputable def sinkhornUpdate (K : Matrix ι κ ℝ) (a : ι → ℝ) (v : κ → ℝ) : ι → ℝ :=
   a / (K *ᵥ v)
 
@@ -112,8 +122,9 @@ theorem sinkhornUpdate_pos [Nonempty κ] {K : Matrix ι κ ℝ} (hK : ∀ i j, 0
   rw [sinkhornUpdate_apply, mulVec_apply_eq_sum]
   exact div_pos (ha i) (Finset.sum_pos (fun j _ ↦ mul_pos (hK i j) (hv j)) Finset.univ_nonempty)
 
-/-- The row update enforces the row sums: the diagonal scaling of `K` by the row factors
-`K.sinkhornUpdate a v` and the column factors `v` has row sum `a i` wherever `(K *ᵥ v) i ≠ 0`. -/
+/-- The row update enforces the row sums: the diagonal scaling of {lean}`K` by the row factors
+{lean}`K.sinkhornUpdate a v` and the column factors {lean}`v` has row sum {lean}`a i` wherever
+{lean}`(K *ᵥ v) i ≠ 0`. -/
 theorem sum_sinkhornUpdate_mul_mul (K : Matrix ι κ ℝ) (a : ι → ℝ) (v : κ → ℝ) {i : ι}
     (h : (K *ᵥ v) i ≠ 0) : ∑ j, K.sinkhornUpdate a v i * K i j * v j = a i := by
   simp_rw [mul_assoc, ← Finset.mul_sum]
@@ -130,9 +141,9 @@ theorem IsDiagonalScaling.sinkhornUpdate_eq {P K : Matrix ι κ ℝ} {u : ι →
   rw [sinkhornUpdate_apply, div_eq_iff (hKv i), ← ha i, mulVec_apply_eq_sum]
   simp only [hP i, mul_assoc, ← Finset.mul_sum]
 
-/-- **Each half-step of the Sinkhorn iteration is a contraction**: the row update by a strictly
-positive kernel `K` contracts Hilbert's projective metric between strictly positive column factors
-by the factor `tanh (K.projectiveDiameter / 4)`. -/
+/-- *Each half-step of the Sinkhorn iteration is a contraction*: the row update by a strictly
+positive kernel {lean}`K` contracts Hilbert's projective metric between strictly positive column
+factors by the factor {lean}`tanh (K.projectiveDiameter / 4)`. -/
 theorem hilbertProjectiveDist_sinkhornUpdate_le [Finite ι] {K : Matrix ι κ ℝ}
     (hK : ∀ i j, 0 < K i j) (a : ι → ℝ) {x y : κ → ℝ} (hx : ∀ j, 0 < x j)
     (hy : ∀ j, 0 < y j) :
@@ -143,8 +154,8 @@ theorem hilbertProjectiveDist_sinkhornUpdate_le [Finite ι] {K : Matrix ι κ �
   rw [hilbertProjectiveDist_inv]
   exact hilbertProjectiveDist_mulVec_le hK hx hy
 
-/-- Whatever the nonnegative column factors, any two row updates by a strictly positive kernel `K`
-lie within its projective diameter of each other in Hilbert's projective metric. -/
+/-- Whatever the nonnegative column factors, any two row updates by a strictly positive kernel
+{lean}`K` lie within its projective diameter of each other in Hilbert's projective metric. -/
 theorem hilbertProjectiveDist_sinkhornUpdate_le_projectiveDiameter [Finite ι]
     {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j) (a : ι → ℝ) {x y : κ → ℝ}
     (hx : ∀ j, 0 ≤ x j) (hy : ∀ j, 0 ≤ y j) :
@@ -159,9 +170,9 @@ theorem hilbertProjectiveDist_sinkhornUpdate_le_projectiveDiameter [Finite ι]
 
 variable [Fintype ι]
 
-/-- One full step of the Sinkhorn iteration from the row factors `u`: the column update
-`Kᵀ.sinkhornUpdate b u` towards the column sums `b`, followed by the row update towards the row
-sums `a`. -/
+/-- One full step of the Sinkhorn iteration from the row factors {lean}`u`: the column update
+{lean}`Kᵀ.sinkhornUpdate b u` towards the column sums {lean}`b`, followed by the row update towards
+the row sums {lean}`a`. -/
 noncomputable def sinkhornStep (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ) (u : ι → ℝ) : ι → ℝ :=
   K.sinkhornUpdate a (Kᵀ.sinkhornUpdate b u)
 
@@ -187,8 +198,8 @@ theorem sinkhornStep_iterate_pos [Nonempty κ] {K : Matrix ι κ ℝ} (hK : ∀ 
     rw [Function.iterate_succ_apply']
     exact sinkhornStep_pos hK ha hb ih i
 
-/-- **A full Sinkhorn step is a contraction**: it contracts Hilbert's projective metric between
-strictly positive row factors by the factor `tanh (K.projectiveDiameter / 4) ^ 2`. -/
+/-- *A full Sinkhorn step is a contraction*: it contracts Hilbert's projective metric between
+strictly positive row factors by the factor {lean}`tanh (K.projectiveDiameter / 4) ^ 2`. -/
 theorem hilbertProjectiveDist_sinkhornStep_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     (a : ι → ℝ) {b : κ → ℝ} (hb : ∀ j, 0 < b j) {x y : ι → ℝ}
     (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 < y i) :
@@ -209,8 +220,9 @@ theorem hilbertProjectiveDist_sinkhornStep_le {K : Matrix ι κ ℝ} (hK : ∀ i
         mul_le_mul_of_nonneg_left hcol (tanh_projectiveDiameter_div_four_nonneg K)
     _ = tanh (K.projectiveDiameter / 4) ^ 2 * hilbertProjectiveDist x y := by ring
 
-/-- The `n`-th iterates of the Sinkhorn step from two strictly positive vectors approach each other
-in Hilbert's projective metric at the linear rate `tanh (K.projectiveDiameter / 4) ^ (2 * n)`. -/
+/-- The {lean}`n`-th iterates of the Sinkhorn step from two strictly positive vectors approach each
+other in Hilbert's projective metric at the linear rate
+{lean}`tanh (K.projectiveDiameter / 4) ^ (2 * n)`. -/
 theorem hilbertProjectiveDist_sinkhornStep_iterate_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} (hb : ∀ j, 0 < b j) {x y : ι → ℝ}
     (hx : ∀ i, 0 < x i) (hy : ∀ i, 0 < y i) (n : ℕ) :
@@ -242,8 +254,8 @@ theorem hilbertProjectiveDist_sinkhornStep_iterate_le {K : Matrix ι κ ℝ} (hK
 /-! ### The fixed point -/
 
 omit [Fintype κ] in
-/-- The column factors of a diagonal scaling of a strictly positive kernel with column sums `b` and
-strictly positive row factors are the column update of its row factors. -/
+/-- The column factors of a diagonal scaling of a strictly positive kernel with column sums
+{lean}`b` and strictly positive row factors are the column update of its row factors. -/
 theorem IsDiagonalScaling.sinkhornUpdate_transpose_eq [Nonempty ι] {P K : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) {b : κ → ℝ}
     (hb : ∀ j, ∑ i, P i j = b j) (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i) :
@@ -253,7 +265,8 @@ theorem IsDiagonalScaling.sinkhornUpdate_transpose_eq [Nonempty ι] {P K : Matri
       (Finset.sum_pos (fun i _ ↦ mul_pos (hK i j) (hu i)) Finset.univ_nonempty).ne'
 
 /-- The row factors of a diagonal scaling of a strictly positive kernel by strictly positive
-factors, with row sums `a` and column sums `b`, are a fixed point of the Sinkhorn step. -/
+factors, with row sums {lean}`a` and column sums {lean}`b`, are a fixed point of the Sinkhorn step.
+-/
 theorem IsDiagonalScaling.sinkhornStep_eq [Nonempty κ] {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) {a : ι → ℝ} {b : κ → ℝ}
     (hPm : HasMarginals P a b) (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i) (hv : ∀ j, 0 < v j) :
@@ -266,12 +279,12 @@ theorem IsDiagonalScaling.sinkhornStep_eq [Nonempty κ] {P K : Matrix ι κ ℝ}
   rw [mulVec_apply_eq_sum]
   exact (Finset.sum_pos (fun j _ ↦ mul_pos (hK i j) (hv j)) Finset.univ_nonempty).ne'
 
-/-- **Linear convergence of the row factors** of the Sinkhorn iteration: if `P` is a diagonal
-scaling of a strictly positive kernel `K` by row factors `u` and strictly positive column factors
-`v`, with strictly positive row sums `a` and column sums `b`, then the `n`-th iterate of the
-Sinkhorn step from a strictly positive `u₀` is within
-`tanh (K.projectiveDiameter / 4) ^ (2 * n)` times the initial distance of `u` in Hilbert's
-projective metric. -/
+/-- *Linear convergence of the row factors* of the Sinkhorn iteration: if {lean}`P` is a diagonal
+scaling of a strictly positive kernel {lean}`K` by row factors {lean}`u` and strictly positive
+column factors {lean}`v`, with strictly positive row sums {lean}`a` and column sums {lean}`b`, then
+the {lean}`n`-th iterate of the Sinkhorn step from a strictly positive {lean}`u₀` is within
+{lean}`tanh (K.projectiveDiameter / 4) ^ (2 * n)` times the initial distance of {lean}`u` in
+Hilbert's projective metric. -/
 theorem IsDiagonalScaling.hilbertProjectiveDist_sinkhornStep_iterate_le {P K : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) {a : ι → ℝ} {b : κ → ℝ}
     (hPm : HasMarginals P a b) (hK : ∀ i j, 0 < K i j) (ha : ∀ i, 0 < a i)
@@ -288,13 +301,13 @@ theorem IsDiagonalScaling.hilbertProjectiveDist_sinkhornStep_iterate_le {P K : M
   have h := Matrix.hilbertProjectiveDist_sinkhornStep_iterate_le hK ha hb hu₀ hu n
   rwa [Function.iterate_fixed (hP.sinkhornStep_eq hPm hK hu hv)] at h
 
-/-- **Linear convergence of the column factors** of the Sinkhorn iteration: if `P` is a diagonal
-scaling of a strictly positive kernel `K` by row factors `u` and strictly positive column factors
-`v`, with strictly positive row sums `a` and column sums `b`, then the column update of the `n`-th
-iterate of the Sinkhorn step from a strictly positive `u₀` is within
-`tanh (K.projectiveDiameter / 4) ^ (2 * n + 1)` times `hilbertProjectiveDist u₀ u` of `v` in
-Hilbert's projective metric, that is the rate times the initial distance of the row factors `u₀`
-from `u`. -/
+/-- *Linear convergence of the column factors* of the Sinkhorn iteration: if {lean}`P` is a diagonal
+scaling of a strictly positive kernel {lean}`K` by row factors {lean}`u` and strictly positive
+column factors {lean}`v`, with strictly positive row sums {lean}`a` and column sums {lean}`b`, then
+the column update of the {lean}`n`-th iterate of the Sinkhorn step from a strictly positive
+{lean}`u₀` is within {lean}`tanh (K.projectiveDiameter / 4) ^ (2 * n + 1)` times
+{lean}`hilbertProjectiveDist u₀ u` of {lean}`v` in Hilbert's projective metric, that is the rate
+times the initial distance of the row factors {lean}`u₀` from {lean}`u`. -/
 theorem IsDiagonalScaling.hilbertProjectiveDist_sinkhornUpdate_iterate_le {P K : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) {a : ι → ℝ} {b : κ → ℝ}
     (hPm : HasMarginals P a b) (hK : ∀ i j, 0 < K i j) (ha : ∀ i, 0 < a i)
@@ -330,10 +343,11 @@ theorem IsDiagonalScaling.hilbertProjectiveDist_sinkhornUpdate_iterate_le {P K :
 
 /-! ### Convergence of the scaled matrices -/
 
-/-- The matrix produced by the Sinkhorn step from the row factors `u`: the diagonal scaling of `K`
-by the column factors `Kᵀ.sinkhornUpdate b u` and the row factors `K.sinkhornStep a b u` obtained
-from them. Its row sums are `a` (`Matrix.sum_sinkhornPlan_apply`), and along the iteration its
-column sums converge to `b`. -/
+/-- The matrix produced by the Sinkhorn step from the row factors {lean}`u`: the diagonal scaling of
+{lean}`K` by the column factors {lean}`Kᵀ.sinkhornUpdate b u` and the row factors
+{lean}`K.sinkhornStep a b u` obtained from them. Its row sums are {lean}`a`
+({forward}`Matrix.sum_sinkhornPlan_apply`), and along the iteration its column sums converge to
+{lean}`b`. -/
 noncomputable def sinkhornPlan (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ) (u : ι → ℝ) :
     Matrix ι κ ℝ :=
   of fun i j ↦ K.sinkhornStep a b u i * K i j * Kᵀ.sinkhornUpdate b u j
@@ -345,13 +359,13 @@ theorem sinkhornPlan_apply (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → �
     K.sinkhornPlan a b u i j = K.sinkhornStep a b u i * K i j * Kᵀ.sinkhornUpdate b u j :=
   (rfl)
 
-/-- The Sinkhorn plan is the diagonal scaling of `K` by the factors of the Sinkhorn step. -/
+/-- The Sinkhorn plan is the diagonal scaling of {lean}`K` by the factors of the Sinkhorn step. -/
 theorem isDiagonalScaling_sinkhornPlan (K : Matrix ι κ ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (u : ι → ℝ) :
     IsDiagonalScaling (K.sinkhornPlan a b u) K (K.sinkhornStep a b u) (Kᵀ.sinkhornUpdate b u) :=
   (isDiagonalScaling_def _ _ _ _).2 (sinkhornPlan_apply K a b u)
 
-/-- The Sinkhorn plan from strictly positive row factors has row sums `a`. -/
+/-- The Sinkhorn plan from strictly positive row factors has row sums {lean}`a`. -/
 theorem sum_sinkhornPlan_apply [Nonempty κ] {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     (a : ι → ℝ) {b : κ → ℝ} (hb : ∀ j, 0 < b j) {u : ι → ℝ} (hu : ∀ i, 0 < u i) (i : ι) :
     ∑ j, K.sinkhornPlan a b u i j = a i := by
@@ -362,10 +376,10 @@ theorem sum_sinkhornPlan_apply [Nonempty κ] {K : Matrix ι κ ℝ} (hK : ∀ i 
   exact (Finset.sum_pos (fun j _ ↦ mul_pos (hK i j)
     (sinkhornUpdate_pos (fun j i ↦ by simpa using hK i j) hb hu j)) Finset.univ_nonempty).ne'
 
-/-- The Sinkhorn plan from strictly positive row factors `x` is entrywise at most `exp d` times a
-diagonal scaling `P` of `K` with row sums `a` and strictly positive column factors `v`, where `d` is
-the Hilbert projective distance between the column factors `Kᵀ.sinkhornUpdate b x` of the plan
-and `v`. -/
+/-- The Sinkhorn plan from strictly positive row factors {lean}`x` is entrywise at most $`\exp d`
+times a diagonal scaling {lean}`P` of {lean}`K` with row sums {lean}`a` and strictly positive column
+factors {lean}`v`, where $`d` is the Hilbert projective distance between the column factors
+{lean}`Kᵀ.sinkhornUpdate b x` of the plan and {lean}`v`. -/
 theorem IsDiagonalScaling.sinkhornPlan_apply_le_exp_mul {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hK : ∀ i j, 0 < K i j) {a : ι → ℝ}
     (ha : ∀ i, 0 ≤ a i) {b : κ → ℝ} (hb : ∀ j, 0 < b j) (hPa : ∀ i, ∑ j, P i j = a i)
@@ -380,10 +394,10 @@ theorem IsDiagonalScaling.sinkhornPlan_apply_le_exp_mul {P K : Matrix ι κ ℝ}
   exact (isDiagonalScaling_sinkhornPlan K a b x).apply_le_exp_hilbertProjectiveDist_mul hP (hK i)
     hrow hw hv ((sum_sinkhornPlan_apply hK a hb hx i).trans (hPa i).symm) j
 
-/-- A diagonal scaling `P` of `K` with row sums `a` and nonnegative row and strictly positive column
-factors `u` and `v` is entrywise at most `exp d` times the Sinkhorn plan from strictly positive row
-factors `x`, where `d` is the Hilbert projective distance between the column factors
-`Kᵀ.sinkhornUpdate b x` of the plan and `v`. -/
+/-- A diagonal scaling {lean}`P` of {lean}`K` with row sums {lean}`a` and nonnegative row and
+strictly positive column factors {lean}`u` and {lean}`v` is entrywise at most $`\exp d` times the
+Sinkhorn plan from strictly positive row factors {lean}`x`, where $`d` is the Hilbert projective
+distance between the column factors {lean}`Kᵀ.sinkhornUpdate b x` of the plan and {lean}`v`. -/
 theorem IsDiagonalScaling.le_exp_mul_sinkhornPlan_apply {P K : Matrix ι κ ℝ} {u : ι → ℝ}
     {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hK : ∀ i j, 0 < K i j) {a : ι → ℝ}
     {b : κ → ℝ} (hb : ∀ j, 0 < b j) (hPa : ∀ i, ∑ j, P i j = a i) (hu : ∀ i, 0 ≤ u i)
@@ -396,12 +410,12 @@ theorem IsDiagonalScaling.le_exp_mul_sinkhornPlan_apply {P K : Matrix ι κ ℝ}
     (hu i) hv (sinkhornUpdate_pos (fun j i ↦ by simpa using hK i j) hb hx)
     ((hPa i).trans (sum_sinkhornPlan_apply hK a hb hx i).symm) j
 
-/-- **Linear convergence of the Sinkhorn iteration**, upper bound: if `P` is a diagonal scaling of a
-strictly positive kernel `K` by row factors `u` and strictly positive column factors `v`, with
-strictly positive row sums `a` and column sums `b`, then every entry of the Sinkhorn plan after `n`
-steps from a strictly positive `u₀` is at most
-`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
-corresponding entry of `P`. -/
+/-- *Linear convergence of the Sinkhorn iteration*, upper bound: if {lean}`P` is a diagonal scaling
+of a strictly positive kernel {lean}`K` by row factors {lean}`u` and strictly positive column
+factors {lean}`v`, with strictly positive row sums {lean}`a` and column sums {lean}`b`, then every
+entry of the Sinkhorn plan after {lean}`n` steps from a strictly positive {lean}`u₀` is at most
+{lean}`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
+corresponding entry of {lean}`P`. -/
 theorem sinkhornPlan_iterate_apply_le_exp_mul {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} {P : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hPm : HasMarginals P a b)
@@ -421,10 +435,10 @@ theorem sinkhornPlan_iterate_apply_le_exp_mul {K : Matrix ι κ ℝ} (hK : ∀ i
     (exp_le_exp.2 (hP.hilbertProjectiveDist_sinkhornUpdate_iterate_le hPm hK ha hv hu₀ n))
     (hP.pos hK hu hv i j).le
 
-/-- **Linear convergence of the Sinkhorn iteration**, lower bound: in the setting of
-`Matrix.sinkhornPlan_iterate_apply_le_exp_mul`, every entry of `P` is at most
-`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
-corresponding entry of the Sinkhorn plan after `n` steps. -/
+/-- *Linear convergence of the Sinkhorn iteration*, lower bound: in the setting of
+{name}`Matrix.sinkhornPlan_iterate_apply_le_exp_mul`, every entry of {lean}`P` is at most
+{lean}`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
+corresponding entry of the Sinkhorn plan after {lean}`n` steps. -/
 theorem le_exp_mul_sinkhornPlan_iterate_apply {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} {P : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hPm : HasMarginals P a b)
@@ -446,9 +460,9 @@ theorem le_exp_mul_sinkhornPlan_iterate_apply {K : Matrix ι κ ℝ} (hK : ∀ i
     ((isDiagonalScaling_sinkhornPlan K a b _).pos hK (sinkhornStep_pos hK ha hb hun)
       (sinkhornUpdate_pos (fun j i ↦ by simpa using hK i j) hb hun) i j).le
 
-/-- The column sums of the Sinkhorn plan after `n` steps are at most
-`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
-prescribed column sums `b`. -/
+/-- The column sums of the Sinkhorn plan after {lean}`n` steps are at most
+{lean}`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
+prescribed column sums {lean}`b`. -/
 theorem sum_sinkhornPlan_iterate_apply_le_exp_mul {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} {P : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hPm : HasMarginals P a b)
@@ -460,9 +474,9 @@ theorem sum_sinkhornPlan_iterate_apply_le_exp_mul {K : Matrix ι κ ℝ} (hK : �
   exact Finset.sum_le_sum fun i _ ↦
     sinkhornPlan_iterate_apply_le_exp_mul hK ha hP hPm hv hu₀ n i j
 
-/-- The prescribed column sums `b` are at most
-`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
-column sums of the Sinkhorn plan after `n` steps. -/
+/-- The prescribed column sums {lean}`b` are at most
+{lean}`exp (tanh (K.projectiveDiameter / 4) ^ (2 * n + 1) * hilbertProjectiveDist u₀ u)` times the
+column sums of the Sinkhorn plan after {lean}`n` steps. -/
 theorem le_exp_mul_sum_sinkhornPlan_iterate_apply {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} {P : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hPm : HasMarginals P a b)
@@ -474,12 +488,12 @@ theorem le_exp_mul_sum_sinkhornPlan_iterate_apply {K : Matrix ι κ ℝ} (hK : �
   exact Finset.sum_le_sum fun i _ ↦
     le_exp_mul_sinkhornPlan_iterate_apply hK ha hP hPm hv hu₀ n i j
 
-/-- **Convergence of the Sinkhorn iteration**: for a strictly positive kernel `K`, if `P` is a
-diagonal scaling of `K` by row factors and strictly positive column factors, with row sums `a > 0`
-and column sums `b` (for instance the Sinkhorn–Knopp scaling, which exists by
-`Matrix.exists_sinkhorn_scaling` when `a > 0` and `b > 0` have the same total mass), then the
-Sinkhorn plans along the iteration from any strictly positive initial row factors converge to
-`P`. -/
+/-- *Convergence of the Sinkhorn iteration*: for a strictly positive kernel {lean}`K`, if {lean}`P`
+is a diagonal scaling of {lean}`K` by row factors and strictly positive column factors, with row
+sums $`a > 0` and column sums {lean}`b` (for instance the Sinkhorn–Knopp scaling, which exists by
+{name}`Matrix.exists_sinkhorn_scaling` when $`a > 0` and $`b > 0` have the same total mass), then
+the Sinkhorn plans along the iteration from any strictly positive initial row factors converge to
+{lean}`P`. -/
 theorem tendsto_sinkhornPlan_iterate {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) {b : κ → ℝ} {P : Matrix ι κ ℝ}
     {u : ι → ℝ} {v : κ → ℝ} (hP : IsDiagonalScaling P K u v) (hPm : HasMarginals P a b)

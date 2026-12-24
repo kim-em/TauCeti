@@ -15,23 +15,25 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.Factorial.DoubleFactorial
 
+set_option doc.verso true
+
 /-!
 # Central binomial bounds for coefficient estimates
 
-The largest binomial coefficient in row `k`, multiplied by `√(k + 1)`, is at most
-`2 ^ k`. Together with the supermultiplicativity of the middle coefficients, this
+The largest binomial coefficient in row $`k`, multiplied by $`\sqrt{k + 1}`, is at most
+$`2^k`. Together with the supermultiplicativity of the middle coefficients, this
 combines the coefficient-to-Mahler and Landau bounds without an extra degree factor.
 
-In the other direction, `(4 ^ n) ^ 2 ≤ 4 n C(2n,n) ^ 2`, that is `4 ^ n ≤ 2 √n C(2n,n)`, for
-`n ≠ 0`, so the normalized central binomial coefficient `C(2n,n) / 4 ^ n`, the probability that
-`2n` fair signs sum to `0`, is at least `1 / (2 √n)`. Since `(2n)! = 2 ^ n n! (2n - 1)‼`, the
-weaker bound `4 ^ n ≤ 2 n C(2n,n)` also reads `2 ^ n n! ≤ 2 n (2n - 1)‼` for the odd double
-factorial `(2n - 1)‼ = 1 · 3 ⋯ (2n - 1)`.
+In the other direction, $`(4^n)^2 \le 4 n C(2n,n)^2`, that is $`4^n \le 2 \sqrt{n} C(2n,n)`, for
+$`n \ne 0`, so the normalized central binomial coefficient $`C(2n,n) / 4^n`, the probability that
+$`2n` fair signs sum to $`0`, is at least $`1 / (2 \sqrt{n})`. Since $`(2n)! = 2^n n! (2n - 1)!!`,
+the weaker bound $`4^n \le 2 n C(2n,n)` also reads $`2^n n! \le 2 n (2n - 1)!!` for the odd double
+factorial $`(2n - 1)!! = 1 \cdot 3 \cdots (2n - 1)`.
 
 ## References
 
-* Xiaorun Wu, *Diophantine geometry, week 08: arithmetic heights* (2023), Lemma 3.5.
-* Lukas Pottmeyer, *Diophantine Approximation* (2022), Lemmas 3.2.8 and 3.2.9.
+* Xiaorun Wu, _Diophantine geometry, week 08: arithmetic heights_ (2023), Lemma 3.5.
+* Lukas Pottmeyer, _Diophantine Approximation_ (2022), Lemmas 3.2.8 and 3.2.9.
 -/
 
 public section
@@ -39,7 +41,7 @@ public section
 namespace Nat
 
 /-- The central binomial coefficient satisfies the square-root upper bound
-`C(2n,n) √(2n+1) ≤ 4^n`. -/
+$`C(2n,n) \sqrt{2n+1} \le 4^n`. -/
 theorem centralBinom_mul_sqrt_le_four_pow (n : ℕ) :
     (n.centralBinom : ℝ) * √(2 * n + 1) ≤ 4 ^ n := by
   have hsq : (n.centralBinom : ℝ) ^ 2 * (2 * n + 1) ≤ 16 ^ n := by
@@ -58,7 +60,7 @@ theorem centralBinom_mul_sqrt_le_four_pow (n : ℕ) :
   norm_num [hsq]
 
 /-- The central binomial coefficient satisfies the squared lower bound
-`(4^n)^2 ≤ 4 n C(2n,n)^2` for `n ≠ 0`. -/
+$`(4^n)^2 \le 4 n C(2n,n)^2` for $`n \ne 0`. -/
 theorem four_pow_sq_le_four_mul_self_mul_centralBinom_sq {n : ℕ} (hn : n ≠ 0) :
     (4 ^ n) ^ 2 ≤ 4 * n * n.centralBinom ^ 2 := by
   obtain ⟨n, rfl⟩ := exists_eq_add_one_of_ne_zero hn
@@ -74,7 +76,7 @@ theorem four_pow_sq_le_four_mul_self_mul_centralBinom_sq {n : ℕ} (hn : n ≠ 0
       Nat.zero_le ((n + 1).centralBinom ^ 2), congrArg (· ^ 2) hrec]
 
 /-- The central binomial coefficient satisfies the square-root lower bound
-`4^n ≤ 2 √n C(2n,n)` for `n ≠ 0`. -/
+$`4^n \le 2 \sqrt{n} C(2n,n)` for $`n \ne 0`. -/
 theorem four_pow_le_two_mul_sqrt_mul_centralBinom {n : ℕ} (hn : n ≠ 0) :
     (4 : ℝ) ^ n ≤ 2 * √n * n.centralBinom := by
   have h : ((4 : ℝ) ^ n) ^ 2 ≤ 4 * n * n.centralBinom ^ 2 := by
@@ -82,14 +84,14 @@ theorem four_pow_le_two_mul_sqrt_mul_centralBinom {n : ℕ} (hn : n ≠ 0) :
   rw [← sq_le_sq₀ (by positivity) (by positivity), mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
   exact h.trans_eq (by norm_num)
 
-/-- The central binomial coefficient times `n! n!` is `(2n)!`. -/
+/-- The central binomial coefficient times {lean}`n ! * n !` is $`(2n)!`. -/
 theorem centralBinom_mul_factorial_mul_factorial (n : ℕ) :
     n.centralBinom * n ! * n ! = (2 * n)! := by
   have h := choose_mul_factorial_mul_factorial (le_mul_of_one_le_left n.zero_le one_le_two)
   rwa [show 2 * n - n = n by omega, ← centralBinom_eq_two_mul_choose] at h
 
-/-- The odd double factorial `(2n - 1)‼ = 1 · 3 ⋯ (2n - 1)` satisfies `2 ^ n n! ≤ 2 n (2n - 1)‼`
-for `n ≠ 0`. -/
+/-- The odd double factorial $`(2n - 1)!! = 1 \cdot 3 \cdots (2n - 1)` satisfies
+$`2^n n! \le 2 n (2n - 1)!!` for $`n \ne 0`. -/
 theorem two_pow_mul_factorial_le_two_mul_mul_doubleFactorial {n : ℕ} (hn : n ≠ 0) :
     2 ^ n * n ! ≤ 2 * n * (2 * n - 1)‼ := by
   obtain ⟨k, rfl⟩ := exists_eq_add_one_of_ne_zero hn
@@ -107,13 +109,13 @@ theorem two_pow_mul_factorial_le_two_mul_mul_doubleFactorial {n : ℕ} (hn : n �
     _ = 2 * (k + 1) * ((k + 1).centralBinom * (k + 1)! * (k + 1)!) := by ring
     _ = 2 ^ (k + 1) * (k + 1)! * (2 * (k + 1) * (2 * k + 1)‼) := by rw [hc]; ring
 
-/-- The central binomial coefficient `C(2n + 2, n + 1)` is twice the middle coefficient
-`C(2n + 1, n)` of the odd row `2n + 1`. -/
+/-- The central binomial coefficient $`C(2n + 2, n + 1)` is twice the middle coefficient
+$`C(2n + 1, n)` of the odd row $`2n + 1`. -/
 theorem centralBinom_succ_eq_two_mul_choose (n : ℕ) :
     (n + 1).centralBinom = 2 * (2 * n + 1).choose n := by
   rw [centralBinom, mul_add_one, choose_succ_succ', choose_symm_half, ← two_mul]
 
-/-- The largest binomial coefficient in row `k`, times `√(k+1)`, is at most `2^k`. -/
+/-- The largest binomial coefficient in row {lean}`k`, times $`\sqrt{k+1}`, is at most $`2^k`. -/
 theorem choose_middle_mul_sqrt_le_two_pow (k : ℕ) :
     (k.choose (k / 2) : ℝ) * √(k + 1) ≤ 2 ^ k := by
   obtain ⟨n, rfl | rfl⟩ := k.even_or_odd'

@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Sigma.Basic
 import Mathlib.Basic.Unique
 
+set_option doc.verso true
+
 /-!
 # Subsingleton dependent sums
 

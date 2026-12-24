@@ -9,13 +9,15 @@ public import TauCeti.Computability.Primrec.FiniteSet
 public import TauCeti.Computability.Primrec.List
 public import TauCeti.Computability.Priority.Injury.Basic
 
+set_option doc.verso true
+
 /-!
 # The finite routing transition for Sacks splitting
 
-Requirements are ordered by `2 * e + i`, where the parity `i` is the side they protect.
+Requirements are ordered by $`2 \cdot e + i`, where the parity $`i` is the side they protect.
 A finite list records the current numerical restraints; every unrecorded restraint is zero.
 Route each fresh number to the side opposite the least requirement it threatens, using the
-inclusive test `x ≤ r`. If nothing is threatened, route to side zero.
+inclusive test $`x \le r`. If nothing is threatened, route to side zero.
 
 The search includes the first unrecorded requirement. This is necessary for zero: even an
 unrecorded restraint protects zero. Positive numbers threaten only recorded requirements.
@@ -29,7 +31,7 @@ are the finite algorithms used to split a c.e. enumeration; no decidability of i
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987,
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987,
   Theorem VII.3.2, the routing rule on p. 125.
 -/
 
@@ -91,7 +93,7 @@ theorem route_of_leastThreat_eq_some {r : List ℕ} {x k : ℕ}
     (h : leastThreat r x = some k) : route r x = !k.bodd := by simp [route, h]
 
 /-- Every threatened requirement injured by the destination has a strictly higher-priority
-threatened requirement on the other side. This includes the boundary `x = r[k]`. -/
+threatened requirement on the other side. This includes the boundary $`x = r[k]`. -/
 theorem exists_higher_priority_of_route_eq {r : List ℕ} {x k : ℕ}
     (hx : x ≤ r[k]?.getD 0) (hside : route r x = k.bodd) :
     ∃ j < k, x ≤ r[j]?.getD 0 ∧ j.bodd = !k.bodd := by
@@ -101,7 +103,7 @@ theorem exists_higher_priority_of_route_eq {r : List ℕ} {x k : ℕ}
   refine ⟨j, lt_of_le_of_ne hjk hne, (leastThreat_eq_some_iff.1 hj).1, ?_⟩
   cases hjb : j.bodd <;> cases hkb : k.bodd <;> simp_all
 
-/-- The part of a batch routed to side `b`, using the pre-transition restraints. -/
+/-- The part of a batch routed to side {lean}`b`, using the pre-transition restraints. -/
 def routedBatch (r : List ℕ) (D : Finset ℕ) (b : Bool) : Finset ℕ :=
   D.filter fun x => route r x = b
 
@@ -187,8 +189,8 @@ theorem disjoint_step {r : List ℕ} {A : Finset ℕ × Finset ℕ} {D : Finset 
 
 open Priority Enumeration
 
-/-- For stages related by a routing transition, each actual injury on side `k.bodd` is caused
-by a threatened priority strictly below `k` on the opposite side. -/
+/-- For stages related by a routing transition, each actual injury on side {lean}`k.bodd` is caused
+by a threatened priority strictly below {lean}`k` on the opposite side. -/
 theorem exists_higher_priority_of_mem_injuriesAt
     {A : Bool → ℕ → Finset ℕ} {r : ℕ → List ℕ} {D : ℕ → Finset ℕ} {s k x : ℕ}
     (hstep : step (r s) (A false s, A true s) (D s) =
@@ -209,10 +211,10 @@ theorem exists_higher_priority_of_mem_injuriesAt
     rw [hk, ← hsecond, mem_step_snd_iff] at hx₁
     exact (hx₁.resolve_left hx₀).2.2
 
-/-- If every higher-priority restraint is eventually bounded, a routed monotone enumeration
-injures `k` only finitely often. Neither a bound on the number of injuries nor stabilization of
-`k`'s own restraint is assumed. This is the combinatorial step of priority induction for
-Sacks splitting. -/
+/-- If every higher-priority restraint is eventually bounded, a routed monotone enumeration injures
+{lean}`k` only finitely often. Neither a bound on the number of injuries nor stabilization of
+{lean}`k`'s own restraint is assumed. This is the combinatorial step of priority induction for Sacks
+splitting. -/
 theorem finite_injurySet_of_bounded_higher_priority
     {A : Bool → ℕ → Finset ℕ} {r : ℕ → List ℕ} {D : ℕ → Finset ℕ} {k s₀ R : ℕ}
     (hstep : ∀ s, step (r s) (A false s, A true s) (D s) =

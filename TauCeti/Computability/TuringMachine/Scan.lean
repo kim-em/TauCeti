@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Computability.TuringMachine.StructuredProgram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scanning a TM2 stack
@@ -23,16 +26,17 @@ open Function Turing.TM2
 variable {K : Type} {Γ : K → Type} {σ : Type} [DecidableEq K]
 
 /-- Pop a letter into the control state, then run the body followed by another pop while
-`more` holds. The specification `eval_scan` consumes the original source word when
-`more` detects a successful pop and the body preserves the unread source. -/
+{lean}`more` holds. The specification {forward}`eval_scan` consumes the original source word when
+{lean}`more` detects a successful pop and the body preserves the unread source. -/
 def scan (src : K) (set : σ → Option (Γ src) → σ) (more : σ → Bool)
     (body : Program Γ σ) : Program Γ σ :=
   let read := .instruction (.pop src set .halt)
   .seq read (.while more (.seq body read))
 
 /-- If the scan body implements a fold step taking at most c steps per letter, the scan
-implements the entire fold in at most (c + 2) * length + 2 steps. The relation R describes
-the control state and stacks at the beginning of each iteration, before popping its letter. -/
+implements the entire fold in at most $`(c + 2) \cdot \mathrm{length} + 2` steps. The relation R
+describes the control state and stacks at the beginning of each iteration, before popping its
+letter. -/
 theorem eval_scan {α : Type} (src : K) (set : σ → Option (Γ src) → σ)
     (more : σ → Bool)
     (body : Program Γ σ) (f : α → Γ src → α) (c : ℕ)
@@ -154,8 +158,8 @@ theorem eval_clear (src : K) (v : σ) (r : Option (Γ src)) (S : ∀ k, List (Γ
     _ (fun a _ => a) 1 R (fun _ _ _ _ => rfl) hsrc hbody (a := ()) hstart
   exact ⟨n, hn, by simpa only [clear, ht.1, ht.2] using h⟩
 
-/-- Clearing a previously empty stack after writing `xs` to it restores its original contents
-and preserves a subsequent write of `ys` to a distinct stack. The two stacks may use different
+/-- Clearing a previously empty stack after writing {lean}`xs` to it restores its original contents
+and preserves a subsequent write of {lean}`ys` to a distinct stack. The two stacks may use different
 alphabets. -/
 theorem eval_clear_update (S : ∀ k, List (Γ k)) {src dst : K} (hne : src ≠ dst)
     (hs : S src = []) (v : σ) (r : Option (Γ src)) (xs : List (Γ src)) (ys : List (Γ dst)) :

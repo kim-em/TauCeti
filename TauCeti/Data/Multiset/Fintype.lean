@@ -6,37 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Multiset.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multisets and finite types
 
-Mathlib coerces a multiset `m` to the type of its elements, where an element is a value of `m`
-together with an occurrence index below its multiplicity. When `m` has no duplicates every value
-occurs once, so an element is determined by its value: this file records that the coercion to
-the ambient type is injective exactly when `m` has no duplicates
-(`Multiset.nodup_iff_injective_coe`). It also records that the occurrence index of an element is
-below the multiplicity of its value.
+Mathlib coerces a multiset $`m` to the type of its elements, where an element is a value of $`m`
+together with an occurrence index below its multiplicity. When $`m` has no duplicates every value
+occurs once, so an element is determined by its value: this file records that the coercion to the
+ambient type is injective exactly when $`m` has no duplicates
+({forward}`Multiset.nodup_iff_injective_coe`). It also records that the occurrence index of an
+element is below the multiplicity of its value.
 
 The file also records that reindexing a family along a bijection preserves the multiset of its
-values (`Multiset.map_univ_val_eq_of_equiv`), and that every multiset of cardinality `n` is the
-multiset of values of a family indexed by `Fin n` (`Multiset.exists_fin_univ_val_map_eq`).
+values ({forward}`Multiset.map_univ_val_eq_of_equiv`), and that every multiset of cardinality $`n`
+is the multiset of values of a family indexed by {forward_lean}`Fin n`
+({forward}`Multiset.exists_fin_univ_val_map_eq`).
 -/
 
 public section
 
 namespace Multiset
 
-/-- **Reindexing preserves the multiset of values.** If an equivalence `e : α ≃ β` matches the
-values of `f : α → γ` with those of `g : β → γ`, then the multisets of values of `f` and `g`
-agree. -/
+/-- *Reindexing preserves the multiset of values.* If an equivalence $`e : \alpha \simeq \beta`
+matches the values of $`f : \alpha \to \gamma` with those of $`g : \beta \to \gamma`, then the
+multisets of values of {lean}`f` and {lean}`g` agree. -/
 theorem map_univ_val_eq_of_equiv {α β γ : Type*} [Fintype α] [Fintype β]
     {f : α → γ} {g : β → γ} (e : α ≃ β) (h : ∀ a, f a = g (e a)) :
     Finset.univ.val.map f = Finset.univ.val.map g := by
   have hf : f = g ∘ e := funext h
   rw [hf, ← Multiset.map_map, Multiset.map_univ_val_equiv]
 
-/-- **Every multiset is the multiset of values of a `Fin`-indexed family.** A multiset of
-cardinality `n` is the multiset of values of some `b : Fin n → α`. -/
+/-- *Every multiset is the multiset of values of a {name}`Fin`-indexed family.* A multiset of
+cardinality {lean}`n` is the multiset of values of some $`b` of type {lean}`Fin n → α`. -/
 theorem exists_fin_univ_val_map_eq {α : Type*} {s : Multiset α} {n : ℕ} (hs : card s = n) :
     ∃ b : Fin n → α, Finset.univ.val.map b = s := by
   induction s using Quotient.inductionOn with | h l => ?_
@@ -46,8 +50,8 @@ theorem exists_fin_univ_val_map_eq {α : Type*} {s : Multiset α} {n : ℕ} (hs 
 
 variable {α : Type*} [DecidableEq α] {m : Multiset α}
 
-/-- The occurrence index `j` of an element `⟨a, j⟩` of a multiset is below the multiplicity of
-`a`. -/
+/-- The occurrence index $`j` of an element $`\langle a, j\rangle` of a multiset is below the
+multiplicity of $`a`. -/
 theorem ToType.add_one_le_count (i : m.ToType) : (i.2 : ℕ) + 1 ≤ m.count i.1 :=
   Nat.succ_le_of_lt i.2.isLt
 

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.TuringMachine.Scan
 
+set_option doc.verso true
+
 /-!
 # Emitting data from a preserved stack
 

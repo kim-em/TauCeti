@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Int.CharZero
 
+set_option doc.verso true
+
 /-!
 # Divisibility and integer-valued functions after division
 
@@ -19,8 +21,8 @@ public section
 
 namespace Int
 
-/-- Dividing an integer family not all divisible by `N` by `N` cannot give an integer family
-in a characteristic-zero division ring. -/
+/-- Dividing an integer family not all divisible by {lean}`N` by {lean}`N` cannot give an integer
+family in a characteristic-zero division ring. -/
 theorem fun_cast_div_natCast_ne_fun_cast {ι K : Type*} [DivisionRing K] [CharZero K]
     {N : ℕ} [NeZero N]
     {a : ι → ℤ} (ha : ¬ ∀ j, (N : ℤ) ∣ a j) (t : ι → ℤ) :

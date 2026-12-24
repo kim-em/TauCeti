@@ -12,19 +12,25 @@ public import TauCeti.Order.Preorder.Finite
 import Mathlib.Data.Fintype.Fin
 import TauCeti.Data.Fin.Tuple.Sort
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks of the entries of a finite tuple
 
-The rank of the entry `x i` of a tuple `x : ι → α` in a preorder is the number of entries
-at most `x i`, `rank x i = #{j | x j ≤ x i}`. For an entry `x i` that occurs only once in a tuple
-`x : Fin n → α` in a linear order it is the one-based position of `x i` in the sorted tuple,
-`rank x i = ((Tuple.sort x).symm i : ℕ) + 1`. With ties every tied entry gets the largest of the
-tied positions: the ranks of `(0.3, 0.3)` are `(2, 2)`. The absolute rank `absRank x i` is the
-rank of `|x i|` among the absolute values of the entries. The strict rank
-`strictRank x i = #{j | x j < x i}` (`TauCeti.strictRank`, from `TauCeti.Order.Preorder.Finite`)
-counts the entries strictly below `x i`; for an entry that occurs only once in a tuple in a
-partial order it is `rank x i - 1`.
+The rank of the entry $`x(i)` of a tuple $`x : \iota \to \alpha` in a preorder is the number of
+entries at most $`x(i)`, $`\operatorname{rank}(x, i) = \#\{j \mid x(j) \le x(i)\}`. For an entry
+$`x(i)` that occurs only once in a tuple $`x : \operatorname{Fin}(n) \to \alpha` in a linear order
+it is the one-based position of $`x(i)` in the sorted tuple,
+$`\operatorname{rank}(x, i) = (\operatorname{Tuple.sort}(x))^{-1}(i) + 1`. With ties every tied
+entry gets the largest of the tied positions: the ranks of $`(0.3, 0.3)` are $`(2, 2)`. The
+absolute rank $`\operatorname{absRank}(x, i)` is the rank of $`|x(i)|` among the absolute values
+of the entries.
+The strict rank $`\operatorname{strictRank}(x, i) = \#\{j \mid x(j) < x(i)\}`
+({name}`TauCeti.strictRank`, from {module}`TauCeti.Order.Preorder.Finite`) counts the entries
+strictly below $`x(i)`; for an entry that occurs only once in a tuple in a partial order it is
+$`\operatorname{rank}(x, i) - 1`.
 
 For entries in a linear order, ranks only see the relative order of the entries, so they are
 invariant under strictly increasing maps. In any preorder they are equivariant under relabelling
@@ -32,40 +38,44 @@ of the coordinates.
 
 ## Main definitions
 
-* `TauCeti.rank` — the rank `#{j | x j ≤ x i}` of an entry of a finite tuple;
-* `TauCeti.absRank` — the rank of `|x i|` among the absolute values of the entries.
+* {forward}`TauCeti.rank` — the rank $`\#\{j \mid x(j) \le x(i)\}` of an entry of a finite tuple;
+* {forward}`TauCeti.absRank` — the rank of $`|x(i)|` among the absolute values of the entries.
 
 ## Main results
 
-* `TauCeti.rank_le_rank_iff`, `TauCeti.rank_lt_rank_iff`, `TauCeti.rank_eq_rank_iff` — in a
-  linear order, ranks order the entries as the entries themselves are ordered;
-* `TauCeti.rank_comp_of_strictMono`, `TauCeti.rank_comp_equiv` — invariance under strictly
-  increasing maps of entries in a linear order, and equivariance under relabelling in any
+* {forward}`TauCeti.rank_le_rank_iff`, {forward}`TauCeti.rank_lt_rank_iff`,
+  {forward}`TauCeti.rank_eq_rank_iff` — in a linear order, ranks order the entries as the entries
+  themselves are ordered;
+* {forward}`TauCeti.rank_comp_of_strictMono`, {forward}`TauCeti.rank_comp_equiv` — invariance under
+  strictly increasing maps of entries in a linear order, and equivariance under relabelling in any
   preorder;
-* `TauCeti.rank_eq_strictRank_add_one` — for an entry that occurs only once in a tuple in a
-  partial order, `rank x i = strictRank x i + 1`;
-* `TauCeti.rank_eq_sort_symm_add_one` — for an entry `x i` that occurs only once in a tuple
-  `x : Fin n → α`, `rank x i = ((Tuple.sort x).symm i : ℕ) + 1`;
-* `TauCeti.forall_rank_eq_iff_sort_eq_symm` — for distinct entries, the ranks are `σ + 1`
-  exactly when `Tuple.sort x = σ.symm`;
-* `TauCeti.absRank_le_absRank_iff`, `TauCeti.absRank_lt_absRank_iff`,
-  `TauCeti.absRank_eq_absRank_iff` — absolute ranks order the entries as their absolute values are
-  ordered;
-* `TauCeti.absRank_pos`, `TauCeti.absRank_le_card`, `TauCeti.absRank_comp_equiv` — the bounds
-  and the relabelling rule for absolute ranks;
-* `TauCeti.measurable_rank`, `TauCeti.measurable_ranks`, `TauCeti.measurable_absRank`,
-  `TauCeti.measurable_absRanks` — measurability of each rank and of the rank vector;
-* `TauCeti.strictRank_le_strictRank_iff`, `TauCeti.strictRank_lt_strictRank_iff`,
-  `TauCeti.strictRank_eq_strictRank_iff`, `TauCeti.strictRank_comp_of_strictMono`,
-  `TauCeti.strictRank_comp_equiv`, `TauCeti.measurable_strictRank`,
-  `TauCeti.measurable_strictRanks` — the strict-rank counterparts of the rank results;
-* `TauCeti.le_card_strictRank_lt`, `TauCeti.card_strictRank_lt_of_injective` — at least `k`
-  entries of a tuple with at least `k` entries have strict rank below `k`, and exactly `k` for
-  distinct entries in a linear order.
+* {forward}`TauCeti.rank_eq_strictRank_add_one` — for an entry that occurs only once in a tuple in a
+  partial order, $`\operatorname{rank}(x, i) = \operatorname{strictRank}(x, i) + 1`;
+* {forward}`TauCeti.rank_eq_sort_symm_add_one` — for an entry $`x(i)` that occurs only once in a
+  tuple $`x : \operatorname{Fin}(n) \to \alpha`,
+  $`\operatorname{rank}(x, i) = (\operatorname{Tuple.sort}(x))^{-1}(i) + 1`;
+* {forward}`TauCeti.forall_rank_eq_iff_sort_eq_symm` — for distinct entries, the ranks are
+  $`\sigma + 1` exactly when $`\operatorname{Tuple.sort}(x) = \sigma^{-1}`;
+* {forward}`TauCeti.absRank_le_absRank_iff`, {forward}`TauCeti.absRank_lt_absRank_iff`,
+  {forward}`TauCeti.absRank_eq_absRank_iff` — absolute ranks order the entries as their absolute
+  values are ordered;
+* {forward}`TauCeti.absRank_pos`, {forward}`TauCeti.absRank_le_card`,
+  {forward}`TauCeti.absRank_comp_equiv` — the bounds and the relabelling rule for absolute ranks;
+* {forward}`TauCeti.measurable_rank`, {forward}`TauCeti.measurable_ranks`,
+  {forward}`TauCeti.measurable_absRank`, {forward}`TauCeti.measurable_absRanks` — measurability of
+  each rank and of the rank vector;
+* {forward}`TauCeti.strictRank_le_strictRank_iff`, {forward}`TauCeti.strictRank_lt_strictRank_iff`,
+  {forward}`TauCeti.strictRank_eq_strictRank_iff`, {forward}`TauCeti.strictRank_comp_of_strictMono`,
+  {forward}`TauCeti.strictRank_comp_equiv`, {forward}`TauCeti.measurable_strictRank`,
+  {forward}`TauCeti.measurable_strictRanks` — the strict-rank counterparts of the rank results;
+* {forward}`TauCeti.le_card_strictRank_lt`, {forward}`TauCeti.card_strictRank_lt_of_injective` — at
+  least $`k` entries of a tuple with at least $`k` entries have strict rank below $`k`, and exactly
+  $`k` for distinct entries in a linear order.
 
-The strict-rank counting results follow `le_card_conformalRank_lt` and
-`card_conformalRank_lt_of_injective` in `CKSD/Learning/Generalization/Conformal.lean` of the
-lean-CKSD project, https://github.com/bjbraams/lean-CKSD.
+The strict-rank counting results follow the source's lemma bounding below the number of conformal
+ranks under a threshold and its counterpart for injective tuples in the file
+CKSD/Learning/Generalization/Conformal.lean of the lean-CKSD project,
+https://github.com/bjbraams/lean-CKSD.
 -/
 
 public section
@@ -89,8 +99,8 @@ theorem strictRank_comp_equiv {κ : Type*} [Fintype κ] (x : ι → α) (e : κ 
   simp only [strictRank_def, comp_apply]
   exact card_equiv e fun j ↦ by simp
 
-/-- At least `k` entries of a tuple with at least `k` entries have strict rank below `k`,
-whatever the ties. -/
+/-- At least {lean}`k` entries of a tuple with at least {lean}`k` entries have strict rank below
+{lean}`k`, whatever the ties. -/
 theorem le_card_strictRank_lt (x : ι → α) {k : ℕ} (hk : k ≤ Fintype.card ι) :
     k ≤ #{i | strictRank x i < k} := by
   classical
@@ -126,12 +136,13 @@ theorem measurable_strictRank (i : ι) : Measurable fun x : ι → α ↦ strict
   ext x
   simp [lt_iff_le_not_ge]
 
-/-- The events `{strictRank x i < k}` are measurable. -/
+/-- The events {lean}`{x : ι → α | strictRank x i < k}` are measurable. -/
 theorem measurableSet_strictRank_lt (i : ι) (k : ℕ) :
     MeasurableSet {x : ι → α | strictRank x i < k} :=
   measurable_strictRank i measurableSet_Iio
 
-/-- The number of coordinates of strict rank below `k` is a measurable function of the tuple. -/
+/-- The number of coordinates of strict rank below {lean}`k` is a measurable function of the tuple.
+-/
 @[fun_prop]
 theorem measurable_card_strictRank_lt (k : ℕ) :
     Measurable fun x : ι → α ↦ #{i | strictRank x i < k} := by
@@ -178,8 +189,8 @@ theorem strictRank_comp_of_strictMono {β : Type*} [Preorder β] [DecidableLT β
   ext i
   simp only [strictRank_def, comp_apply, hf.lt_iff_lt]
 
-/-- For distinct entries in a linear order and `k ≤ Fintype.card ι`, exactly `k` coordinates
-have strict rank below `k`. -/
+/-- For distinct entries in a linear order and {lean}`k ≤ Fintype.card ι`, exactly {lean}`k`
+coordinates have strict rank below {lean}`k`. -/
 theorem card_strictRank_lt_of_injective {x : ι → α} (hx : Injective x) {k : ℕ}
     (hk : k ≤ Fintype.card ι) : #{i | strictRank x i < k} = k := by
   classical
@@ -210,15 +221,15 @@ section Preorder
 
 variable [Preorder α] [DecidableLE α]
 
-/-- The **rank** of the entry `x i` of a finite tuple: the number `#{j | x j ≤ x i}` of entries
-at most `x i`. For distinct entries in a linear order it is the one-based position of `x i` in the
-sorted tuple; tied entries all get the largest of their positions. -/
+/-- The *rank* of the entry {lean}`x i` of a finite tuple: the number {lean}`#{j | x j ≤ x i}` of
+entries at most {lean}`x i`. For distinct entries in a linear order it is the one-based position of
+{lean}`x i` in the sorted tuple; tied entries all get the largest of their positions. -/
 def rank (x : ι → α) (i : ι) : ℕ :=
   #{j | x j ≤ x i}
 
 theorem rank_def (x : ι → α) (i : ι) : rank x i = #{j | x j ≤ x i} := (rfl)
 
-/-- Every rank is positive, since `x i` is at most itself. -/
+/-- Every rank is positive, since {lean}`x i` is at most itself. -/
 @[simp]
 theorem rank_pos (x : ι → α) (i : ι) : 0 < rank x i :=
   card_pos.2 ⟨i, by simp⟩
@@ -271,8 +282,8 @@ section PartialOrder
 
 variable [PartialOrder α] [DecidableLE α]
 
-/-- The rank of an entry `x i` that occurs only once in the tuple is one more than its strict
-rank, the number `#{j | x j < x i}` of entries below `x i`. -/
+/-- The rank of an entry {lean}`x i` that occurs only once in the tuple is one more than its strict
+rank, the number {lean}`#{j | x j < x i}` of entries below {lean}`x i`. -/
 theorem rank_eq_strictRank_add_one [DecidableLT α] {x : ι → α} {i : ι}
     (hi : ∀ j, x j = x i → j = i) : rank x i = strictRank x i + 1 := by
   classical
@@ -311,15 +322,15 @@ theorem rank_comp_of_strictMono {β : Type*} [Preorder β] [DecidableLE β] {f :
   ext i
   simp only [rank_def, comp_apply, hf.le_iff_le]
 
-/-- For an entry `x i` that occurs only once in a tuple `x : Fin n → α`, for instance an entry of
-an injective tuple, the rank of `x i` is one more than its position in the sorted tuple:
-`rank x i = ((Tuple.sort x).symm i : ℕ) + 1`. -/
+/-- For an entry {lean}`x i` that occurs only once in a tuple {lean}`x : Fin n → α`, for instance an
+entry of an injective tuple, the rank of {lean}`x i` is one more than its position in the sorted
+tuple: {lean}`rank x i = ((Tuple.sort x).symm i : ℕ) + 1`. -/
 theorem rank_eq_sort_symm_add_one {n : ℕ} (x : Fin n → α) (i : Fin n)
     (hi : ∀ j, x j = x i → j = i) : rank x i = ((Tuple.sort x).symm i : ℕ) + 1 := by
   rw [rank_eq_strictRank_add_one hi, strictRank_def, Tuple.val_sort_symm_apply hi]
 
-/-- For distinct entries, the ranks are the permutation `σ` shifted by one exactly when the
-sorting permutation is `σ.symm`. -/
+/-- For distinct entries, the ranks are the permutation {lean}`σ` shifted by one exactly when the
+sorting permutation is {lean}`σ.symm`. -/
 theorem forall_rank_eq_iff_sort_eq_symm {n : ℕ} {x : Fin n → α} (hx : Injective x)
     (σ : Equiv.Perm (Fin n)) :
     (∀ i, rank x i = (σ i : ℕ) + 1) ↔ Tuple.sort x = σ.symm := by
@@ -335,8 +346,8 @@ section absRank
 
 variable {ι α : Type*} [Fintype ι] [LinearOrder α] [AddGroup α]
 
-/-- The **absolute rank** of the entry `x i` of a finite tuple: the rank of `|x i|` among the
-absolute values `|x j|`, that is the number `#{j | |x j| ≤ |x i|}`. -/
+/-- The *absolute rank* of the entry {lean}`x i` of a finite tuple: the rank of {lean}`|x i|` among
+the absolute values $`|x(j)|`, that is the number {lean}`#{j | |x j| ≤ |x i|}`. -/
 def absRank (x : ι → α) (i : ι) : ℕ :=
   rank (fun j ↦ |x j|) i
 

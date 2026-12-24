@@ -16,39 +16,46 @@ import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.Order.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shephard's lemma
 
-Let `u` be a utility on the nonnegative orthant of `ι → ℝ` and `ū` a utility level. Shephard's
-lemma says that for `u` upper semicontinuous on the orthant and prices `p` with positive
-coordinates, if the Hicksian demand at `(p, ū)` is a single bundle `h`, then the expenditure
-function `q ↦ expenditure u q ū` is differentiable in the prices at `p` with gradient the Hicksian
-demand: `∂e/∂pᵢ = hᵢ`.
+Let $`u` be a utility on the nonnegative orthant of $`\iota \to \mathbb{R}` and {forward_lean}`ū` a
+utility level. Shephard's lemma says that for $`u` upper semicontinuous on the orthant and prices
+$`p` with positive coordinates, if the Hicksian demand at {forward_lean}`(p, ū)` is a single bundle
+$`h`, then the expenditure function $`q \mapsto \operatorname{expenditure}(u, q, ū)` is
+differentiable in the prices at $`p` with gradient the Hicksian demand:
+$`\partial e/\partial p_i = h_i`.
 
 ## Main results
 
-* `hasFDerivAt_expenditure`: for `u` upper semicontinuous on the orthant and prices `p` with
-  positive coordinates, if the Hicksian demand at `(p, ū)` is `{h}`, then the expenditure function
-  has at `p` the derivative `q ↦ q ⬝ᵥ h`.
-* `fderiv_expenditure_of_mem_hicksianDemand`: conversely, for every `u`, where the expenditure
-  function is differentiable at prices with positive coordinates, its derivative is `q ↦ q ⬝ᵥ x`
-  for every bundle `x` in the Hicksian demand;
-  `fderiv_expenditure_apply_single_of_mem_hicksianDemand` states this as `∂e/∂pᵢ = xᵢ`.
-* `subsingleton_hicksianDemand_of_differentiableAt`: hence there the Hicksian demand has at most one
-  element.
+* {forward (full := TauCeti.ConsumerTheoryDuality.hasFDerivAt_expenditure)}`hasFDerivAt_expenditure`:
+  for $`u` upper semicontinuous on the orthant and prices $`p` with positive coordinates, if the
+  Hicksian demand at {forward_lean}`(p, ū)` is $`\{h\}`, then the expenditure function has at $`p`
+  the derivative $`q \mapsto q \cdot h`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.fderiv_expenditure_of_mem_hicksianDemand)}`fderiv_expenditure_of_mem_hicksianDemand`:
+  conversely, for every $`u`, where the expenditure function is differentiable at prices with
+  positive coordinates, its derivative is $`q \mapsto q \cdot x` for every bundle $`x` in the
+  Hicksian demand;
+  {forward (full := TauCeti.ConsumerTheoryDuality.fderiv_expenditure_apply_single_of_mem_hicksianDemand)}`fderiv_expenditure_apply_single_of_mem_hicksianDemand`
+  states this as $`\partial e/\partial p_i = x_i`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.subsingleton_hicksianDemand_of_differentiableAt)}`subsingleton_hicksianDemand_of_differentiableAt`:
+  hence there the Hicksian demand has at most one element.
 
-No differentiability, monotonicity or convexity of `u` is assumed, and the upper contour sets need
+No differentiability, monotonicity or convexity of $`u` is assumed, and the upper contour sets need
 be neither convex nor compact. The proof is the direct envelope argument: the expenditure is at most
-`q ⬝ᵥ h`, with equality at `p`, and at least `e(p) + (q - p) ⬝ᵥ x_q` for a Hicksian bundle `x_q` at
-`q`; the bundles `x_q` tend to `h` as `q → p`, by compactness and uniqueness of `h`. The
-derivatives are written in coordinates as `∑ i, h i • proj i`, which is `q ↦ h ⬝ᵥ q` by
-`TauCeti.sum_smul_proj_apply`.
+$`q \cdot h`, with equality at $`p`, and at least $`e(p) + (q - p) \cdot x_q` for a Hicksian bundle
+$`x_q` at $`q`; the bundles $`x_q` tend to $`h` as $`q \to p`, by compactness and uniqueness of
+$`h`. The derivatives are written in coordinates as $`\sum_i h_i \cdot \operatorname{proj}_i`, which
+is $`q \mapsto h \cdot q` by {name}`TauCeti.sum_smul_proj_apply`.
 
 ## References
 
-* Kim C. Border, *Duality Approach to Demand Properties*, Caltech lecture notes (2020), p. 2.
-* Kim C. Border, *Convex analysis and profit/cost/support functions*, Caltech lecture notes
+* Kim C. Border, _Duality Approach to Demand Properties_, Caltech lecture notes (2020), p. 2.
+* Kim C. Border, _Convex analysis and profit/cost/support functions_, Caltech lecture notes
   (2016), Comparative statics.
 -/
 
@@ -60,8 +67,8 @@ namespace TauCeti.ConsumerTheoryDuality
 
 variable {ι : Type*} [Fintype ι] {u : (ι → ℝ) → ℝ} {p : ι → ℝ} {ū : ℝ}
 
-/-- If the Hicksian demand at `(p, ū)` is a single bundle `h`, then bundles in the Hicksian demand
-at prices `q` tend to `h` as `q` tends to `p`. -/
+/-- If the Hicksian demand at {lean}`(p, ū)` is a single bundle {lean}`h`, then bundles in the
+Hicksian demand at prices $`q` tend to {lean}`h` as $`q` tends to {lean}`p`. -/
 private theorem tendsto_of_hicksianDemand_eq_singleton (hu : UpperSemicontinuousOn u (Ici 0))
     (hp : ∀ i, 0 < p i) {h : ι → ℝ} (hh : hicksianDemand u p ū = {h})
     {x : (ι → ℝ) → ι → ℝ} (hx : ∀ᶠ q in 𝓝 p, x q ∈ hicksianDemand u q ū) :
@@ -94,9 +101,10 @@ private theorem tendsto_of_hicksianDemand_eq_singleton (hu : UpperSemicontinuous
       mem_hicksianDemand_iff.2 ⟨hy.1, hy.2.1, fun z hz hzu => hyh.trans (hhmin z hz hzu)⟩
     rwa [hh] at hyD
 
-/-- **Shephard's lemma.** For a utility upper semicontinuous on the orthant and prices with
-positive coordinates, if the Hicksian demand at `(p, ū)` is a single bundle `h`, then the
-expenditure function is differentiable in the prices at `p` with derivative `q ↦ q ⬝ᵥ h`. -/
+/-- *Shephard's lemma.* For a utility upper semicontinuous on the orthant and prices with positive
+coordinates, if the Hicksian demand at {lean}`(p, ū)` is a single bundle {lean}`h`, then the
+expenditure function is differentiable in the prices at {lean}`p` with derivative
+$`q \mapsto q \cdot h`. -/
 theorem hasFDerivAt_expenditure (hu : UpperSemicontinuousOn u (Ici 0)) (hp : ∀ i, 0 < p i)
     {h : ι → ℝ} (hh : hicksianDemand u p ū = {h}) :
     HasFDerivAt (fun q => expenditure u q ū)
@@ -137,7 +145,8 @@ theorem hasFDerivAt_expenditure (hu : UpperSemicontinuousOn u (Ici 0)) (hp : ∀
   linarith
 
 /-- For every utility and prices with positive coordinates, where the expenditure function is
-differentiable, its derivative is `q ↦ q ⬝ᵥ x` for every bundle `x` in the Hicksian demand. -/
+differentiable, its derivative is $`q \mapsto q \cdot x` for every bundle {lean}`x` in the Hicksian
+demand. -/
 theorem fderiv_expenditure_of_mem_hicksianDemand (hp : ∀ i, 0 < p i)
     (hd : DifferentiableAt ℝ (fun q => expenditure u q ū) p) {x : ι → ℝ}
     (hx : x ∈ hicksianDemand u p ū) :
@@ -159,7 +168,8 @@ theorem fderiv_expenditure_of_mem_hicksianDemand (hp : ∀ i, 0 < p i)
   exact (sub_eq_zero.1 (hmin.hasFDerivAt_eq_zero (hL.sub hd.hasFDerivAt))).symm
 
 /-- For every utility and prices with positive coordinates, where the expenditure function is
-differentiable, every bundle in the Hicksian demand is its gradient: `∂e/∂pᵢ = xᵢ`. -/
+differentiable, every bundle in the Hicksian demand is its gradient:
+$`\partial e/\partial p_i = x_i`. -/
 theorem fderiv_expenditure_apply_single_of_mem_hicksianDemand [DecidableEq ι] (hp : ∀ i, 0 < p i)
     (hd : DifferentiableAt ℝ (fun q => expenditure u q ū) p) {x : ι → ℝ}
     (hx : x ∈ hicksianDemand u p ū) (i : ι) :

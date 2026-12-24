@@ -8,35 +8,38 @@ module
 public import Mathlib.Data.Nat.Bitwise
 public import Mathlib.Data.Set.Operations
 public import Mathlib.Order.Interval.Set.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bits of a bitwise operation accumulated over a list
 
-A natural number assembled by folding a bitwise operation over a list, as a mask of chosen bits
-is, can be read bit by bit: `Nat.testBit_foldl_or` says that a bit of the inclusive-or of an
-initial value and the terms `f i`, for `i` in a list, is set exactly when it is set in the initial
-value or in one of the terms.
+A natural number assembled by folding a bitwise operation over a list, as a mask of chosen bits is,
+can be read bit by bit: {forward}`Nat.testBit_foldl_or` says that a bit of the inclusive-or of an
+initial value and the terms $`f(i)`, for $`i` in a list, is set exactly when it is set in the
+initial value or in one of the terms.
 
-`Nat.setBits?` accumulates the mask of the bits named by a list of natural numbers and fails when
-a bit is named twice, so that evaluating it tests in one pass whether the list has a repeated
-entry (`Nat.setBits?_eq_some_iff`, `Nat.testBit_of_setBits?_eq_some`).
+{forward}`Nat.setBits?` accumulates the mask of the bits named by a list of natural numbers and
+fails when a bit is named twice, so that evaluating it tests in one pass whether the list has a
+repeated entry ({forward}`Nat.setBits?_eq_some_iff`, {forward}`Nat.testBit_of_setBits?_eq_some`).
 
-A map `f : ℕ → ℕ` that commutes with exclusive or is determined by its values at the powers of
-two. If it sends `2 ^ i` to `2 ^ σ i` for every `i < n`, with `σ` injective on these `i`, then it
-moves bit `i` of every `x < 2 ^ n` to bit `σ i` (`Nat.testBit_apply_eq_true_iff_of_map_xor`,
-`Nat.testBit_apply_of_map_xor`).
+A map $`f : \mathbb{N} \to \mathbb{N}` that commutes with exclusive or is determined by its values
+at the powers of two. If it sends $`2^i` to $`2^{\sigma} i` for every $`i < n`, with $`\sigma`
+injective on these $`i`, then it moves bit $`i` of every $`x < 2^n` to bit $`\sigma i`
+({forward}`Nat.testBit_apply_eq_true_iff_of_map_xor`, {forward}`Nat.testBit_apply_of_map_xor`).
 
 A single bit can be tested by a shift and a mask applied without notation, which costs the kernel
-fewer reduction steps than `Nat.testBit`; `Nat.land_one_shiftRight` and
-`Nat.beq_land_one_shiftRight_zero` turn that spelling back into `Nat.testBit`. In the same way a
-mask can be accumulated over the numbers below `n` by `Nat.rec` with the operations `Nat.lor` and
-`Nat.land` themselves; `Nat.testBit_rec_lor` and `Nat.testBit_rec_land` read the bits of the
-result.
+fewer reduction steps than {name}`Nat.testBit`; {forward}`Nat.land_one_shiftRight` and
+{forward}`Nat.beq_land_one_shiftRight_zero` turn that spelling back into {name}`Nat.testBit`. In the
+same way a mask can be accumulated over the numbers below $`n` by {name}`Nat.rec` with the
+operations {name}`Nat.lor` and {name}`Nat.land` themselves; {forward}`Nat.testBit_rec_lor` and
+{forward}`Nat.testBit_rec_land` read the bits of the result.
 
-A natural number is nonzero exactly when one of its bits is set (`Nat.ne_zero_iff_exists_testBit`),
-which reads a test that a mask is nonzero as the existence of a point of the set it encodes;
-`Nat.not_beq_zero_eq_true_iff_exists_testBit` is the same statement for the test `!Nat.beq n 0`
-that the kernel evaluates.
+A natural number is nonzero exactly when one of its bits is set
+({forward}`Nat.ne_zero_iff_exists_testBit`), which reads a test that a mask is nonzero as the
+existence of a point of the set it encodes; {forward}`Nat.not_beq_zero_eq_true_iff_exists_testBit`
+is the same statement for the test {forward_lean}`!Nat.beq n 0` that the kernel evaluates.
 -/
 
 public section
@@ -49,8 +52,8 @@ variable {α : Type*}
 theorem ne_zero_iff_exists_testBit {n : ℕ} : n ≠ 0 ↔ ∃ i, n.testBit i = true :=
   ⟨exists_testBit_of_ne_zero, fun ⟨i, hi⟩ hn ↦ by simp [hn] at hi⟩
 
-/-- The test `!Nat.beq n 0` that `n` is nonzero, in the form the kernel evaluates in the fewest
-reduction steps, holds exactly when one of the bits of `n` is set. -/
+/-- The test {lean}`!Nat.beq n 0` that {lean}`n` is nonzero, in the form the kernel evaluates in the
+fewest reduction steps, holds exactly when one of the bits of {lean}`n` is set. -/
 theorem not_beq_zero_eq_true_iff_exists_testBit {n : ℕ} :
     (!Nat.beq n 0) = true ↔ ∃ i, n.testBit i = true := by
   rw [Bool.not_eq_true', ← Bool.not_eq_true, Nat.beq_eq]
@@ -65,11 +68,11 @@ theorem testBit_foldl_or (f : α → ℕ) (l : List α) (a p : ℕ) :
   | nil => simp
   | cons x l ih => rw [List.foldl_cons, ih, testBit_or, List.any_cons, Bool.or_assoc]
 
-/-! ### Setting the bits named by a list -/
+/-! ## Setting the bits named by a list -/
 
-/-- **The mask `m` with the bits named by the list `l` set**, or `none` if one of them is set
-already, in `m` or by an earlier entry of `l`. Evaluating `Nat.setBits? 0 l` tests in one pass
-whether `l` has a repeated entry. -/
+/-- *The mask $`m` with the bits named by the list $`l` set*, or {name}`none` if one of them is set
+already, in $`m` or by an earlier entry of $`l`. Evaluating {forward_lean}`Nat.setBits? 0 l` tests
+in one pass whether $`l` has a repeated entry. -/
 @[expose]
 def setBits? : ℕ → List ℕ → Option ℕ
   | m, [] => some m
@@ -84,8 +87,8 @@ theorem setBits?_cons (m p : ℕ) (l : List ℕ) :
     m.setBits? (p :: l) = if m.testBit p then none else (m ||| 1 <<< p).setBits? l := by
   rw [setBits?]
 
-/-- `Nat.setBits?` succeeds exactly when the list has no repeated entry and names no bit of the
-initial mask, and its value is then the inclusive-or of the initial mask and the named bits. -/
+/-- {name}`Nat.setBits?` succeeds exactly when the list has no repeated entry and names no bit of
+the initial mask, and its value is then the inclusive-or of the initial mask and the named bits. -/
 theorem setBits?_eq_some_iff {m m' : ℕ} {l : List ℕ} :
     m.setBits? l = some m' ↔ l.Nodup ∧ (∀ p ∈ l, m.testBit p = false) ∧
       m' = l.foldl (fun acc p ↦ acc ||| 1 <<< p) m := by
@@ -101,8 +104,8 @@ theorem setBits?_eq_some_iff {m m' : ℕ} {l : List ℕ} :
         List.foldl_cons, forall_eq_or_imp]
       grind
 
-/-- If `Nat.setBits?` succeeds, a bit of its value is set exactly when it is set in the initial
-mask or named by the list. -/
+/-- If {name}`Nat.setBits?` succeeds, a bit of its value is set exactly when it is set in the
+initial mask or named by the list. -/
 theorem testBit_of_setBits?_eq_some {m m' : ℕ} {l : List ℕ} (h : m.setBits? l = some m')
     (p : ℕ) : m'.testBit p = (m.testBit p || decide (p ∈ l)) := by
   rw [(setBits?_eq_some_iff.mp h).2.2, testBit_foldl_or]
@@ -110,11 +113,12 @@ theorem testBit_of_setBits?_eq_some {m m' : ℕ} {l : List ℕ} (h : m.setBits? 
 
 /-! ### Maps that commute with exclusive or -/
 
-/-- A map that commutes with exclusive or sends `0` to `0`. -/
+/-- A map that commutes with exclusive or sends $`0` to $`0`. -/
 theorem map_zero_of_map_xor {f : ℕ → ℕ} (hf : ∀ x y, f (x ^^^ y) = f x ^^^ f y) : f 0 = 0 := by
   simpa using hf 0 0
 
-/-- The remainder modulo `2 ^ (n + 1)` is the remainder modulo `2 ^ n` with the bit `n` added. -/
+/-- The remainder modulo $`2^{n + 1}` is the remainder modulo $`2^n` with the bit {lean}`n` added.
+-/
 theorem mod_two_pow_succ_eq_xor (x n : ℕ) :
     x % 2 ^ (n + 1) = x % 2 ^ n ^^^ bif x.testBit n then 2 ^ n else 0 := by
   refine eq_of_testBit_eq fun k ↦ ?_
@@ -127,9 +131,9 @@ theorem mod_two_pow_succ_eq_xor (x n : ℕ) :
     have hk' : ¬k < n + 1 := by omega
     cases x.testBit n <;> simp [Nat.lt_asymm hk, hk', hne]
 
-/-- **The bits of the value of a map that commutes with exclusive or.** If `f` sends `2 ^ i` to
-`2 ^ σ i` for every `i < n`, with `σ` injective on these `i`, then for `x < 2 ^ n` the bits set in
-`f x` are the images under `σ` of the bits set in `x`. -/
+/-- *The bits of the value of a map that commutes with exclusive or.* If {lean}`f` sends $`2^i` to
+$`2^{\sigma} i` for every $`i < n`, with {lean}`σ` injective on these $`i`, then for $`x < 2^n` the
+bits set in {lean}`f x` are the images under {lean}`σ` of the bits set in {lean}`x`. -/
 theorem testBit_apply_eq_true_iff_of_map_xor {f : ℕ → ℕ}
     (hf : ∀ x y, f (x ^^^ y) = f x ^^^ f y) {σ : ℕ → ℕ} {n : ℕ} (hσ : Set.InjOn σ (Set.Iio n))
     (h : ∀ i < n, f (2 ^ i) = 2 ^ σ i) {x : ℕ} (hx : x < 2 ^ n) (j : ℕ) :
@@ -174,9 +178,9 @@ theorem testBit_apply_eq_true_iff_of_map_xor {f : ℕ → ℕ}
         have hne : i ≠ n := fun e ↦ hjn (e ▸ hij)
         exact ⟨by omega, hij, by omega, hxi⟩
 
-/-- **A map that commutes with exclusive or permutes bits as it permutes powers of two.** If `f`
-sends `2 ^ i` to `2 ^ σ i` for every `i < n`, with `σ` injective on these `i`, then bit `σ i` of
-`f x` is bit `i` of `x`, for `x < 2 ^ n` and `i < n`. -/
+/-- *A map that commutes with exclusive or permutes bits as it permutes powers of two.* If {lean}`f`
+sends $`2^i` to {lean}`2 ^ σ i` for every $`i < n`, with {lean}`σ` injective on these {lean}`i`,
+then bit {lean}`σ i` of {lean}`f x` is bit {lean}`i` of {lean}`x`, for $`x < 2^n` and $`i < n`. -/
 theorem testBit_apply_of_map_xor {f : ℕ → ℕ} (hf : ∀ x y, f (x ^^^ y) = f x ^^^ f y) {σ : ℕ → ℕ}
     {n : ℕ} (hσ : Set.InjOn σ (Set.Iio n)) (h : ∀ i < n, f (2 ^ i) = 2 ^ σ i) {x : ℕ}
     (hx : x < 2 ^ n) {i : ℕ} (hi : i < n) : (f x).testBit (σ i) = x.testBit i := by
@@ -188,23 +192,24 @@ theorem testBit_apply_of_map_xor {f : ℕ → ℕ} (hf : ∀ x y, f (x ^^^ y) = 
 
 /-! ### Bit tests evaluated by the kernel -/
 
-/-- Bit `p` of `m`, read by a shift and a mask applied without notation, is `m.testBit p` as a
-natural number. The kernel evaluates the left-hand side in fewer reduction steps than
-`Nat.testBit`, which makes it the form to use in terms the kernel evaluates. -/
+/-- Bit {lean}`p` of {lean}`m`, read by a shift and a mask applied without notation, is
+{lean}`m.testBit p` as a natural number. The kernel evaluates the left-hand side in fewer reduction
+steps than {name}`Nat.testBit`, which makes it the form to use in terms the kernel evaluates. -/
 theorem land_one_shiftRight (m p : ℕ) :
     Nat.land 1 (Nat.shiftRight m p) = (m.testBit p).toNat := by
   rw [Nat.land_eq, Nat.shiftRight_eq', toNat_testBit, one_and_eq_mod_two, shiftRight_eq_div_pow]
 
-/-- Bit `p` of `m`, read by a shift and a mask applied without notation, is zero exactly when
-`m.testBit p` is false. -/
+/-- Bit {lean}`p` of {lean}`m`, read by a shift and a mask applied without notation, is zero exactly
+when {lean}`m.testBit p` is false. -/
 theorem beq_land_one_shiftRight_zero (m p : ℕ) :
     Nat.beq (Nat.land 1 (Nat.shiftRight m p)) 0 = !m.testBit p := by
   rw [land_one_shiftRight]
   cases m.testBit p <;> rfl
 
-/-- A bit of an inclusive-or accumulated over the numbers below `n` by `Nat.rec` is set exactly
-when it is set in the initial value or in one of the terms. This is `Nat.testBit_foldl_or` for
-the form of the accumulation that costs the kernel the fewest reduction steps. -/
+/-- A bit of an inclusive-or accumulated over the numbers below {lean}`n` by {name}`Nat.rec` is set
+exactly when it is set in the initial value or in one of the terms. This is
+{name}`Nat.testBit_foldl_or` for the form of the accumulation that costs the kernel the fewest
+reduction steps. -/
 theorem testBit_rec_lor (f : ℕ → ℕ) (a n m : ℕ) :
     (Nat.rec (motive := fun _ ↦ ℕ) a (fun j acc ↦ Nat.lor acc (f j)) n).testBit m = true ↔
       a.testBit m = true ∨ ∃ j < n, (f j).testBit m = true := by
@@ -215,10 +220,10 @@ theorem testBit_rec_lor (f : ℕ → ℕ) (a n m : ℕ) :
     change (Nat.lor _ (f n)).testBit m = true ↔ _
     rw [Nat.lor_eq, testBit_or, Bool.or_eq_true, ih, Nat.exists_lt_succ_right, or_assoc]
 
-/-- A bit of a conjunction accumulated over the numbers below `n` by `Nat.rec` is set exactly
-when it is set in the initial value and in every term. With the terms `Nat.shiftRight m (g j)`
-and the initial value `1`, bit `0` of the result tells whether the bits `g 0, …, g (n - 1)` of
-`m` are all set. -/
+/-- A bit of a conjunction accumulated over the numbers below {lean}`n` by {name}`Nat.rec` is set
+exactly when it is set in the initial value and in every term. With the terms
+$`\operatorname{shiftRight}(m, g(j))` and the initial value $`1`, bit $`0` of the result tells
+whether the bits $`g 0, \ldots, g (n - 1)` of {lean}`m` are all set. -/
 theorem testBit_rec_land (f : ℕ → ℕ) (a n m : ℕ) :
     (Nat.rec (motive := fun _ ↦ ℕ) a (fun j acc ↦ Nat.land acc (f j)) n).testBit m = true ↔
       a.testBit m = true ∧ ∀ j < n, (f j).testBit m = true := by

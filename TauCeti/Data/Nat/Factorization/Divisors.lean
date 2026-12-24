@@ -9,22 +9,27 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.NumberTheory.Divisors
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import Mathlib.Order.RelIso.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisors as a product of finite chains
 
-For a nonzero natural number `m`, taking prime exponents identifies the divisors of `m`,
-ordered by divisibility, with the product of chains `Fin (m.factorization p + 1)` over
-`p : m.primeFactors`. The inverse multiplies the corresponding prime powers.
+For a nonzero natural number $`m`, taking prime exponents identifies the divisors of $`m`, ordered
+by divisibility, with the product of chains {lean}`fun (m p : ℕ) => Fin (m.factorization p + 1)`
+over $`p` in {name}`Nat.primeFactors` of $`m`. The inverse multiplies the corresponding prime
+powers.
 
-`Nat.divisorsFactorizationRelIso` bundles this identification as a relation isomorphism:
-the relation on divisors is divisibility, rather than the numerical order inherited from `ℕ`.
-Thus no alternative order instance on a subtype of `ℕ` is needed. The isomorphism preserves
-rank: the number of prime factors with multiplicity is the sum of the coordinates. This
-allows chain and antichain statements for products of chains to be transferred to divisors.
+{forward}`Nat.divisorsFactorizationRelIso` bundles this identification as a relation isomorphism:
+the relation on divisors is divisibility, rather than the numerical order inherited from
+$`\mathbb{N}`. Thus no alternative order instance on a subtype of $`\mathbb{N}` is needed. The
+isomorphism preserves rank: the number of prime factors with multiplicity is the sum of the
+coordinates. This allows chain and antichain statements for products of chains to be transferred to
+divisors.
 
-The construction uses Mathlib's `Nat.factorization_le_iff_dvd` to compare exponents and
-`Nat.prod_primeFactors_coe_pow_factorization` to reconstruct a number.
+The construction uses Mathlib's {name}`Nat.factorization_le_iff_dvd` to compare exponents and
+{name}`Nat.prod_primeFactors_coe_pow_factorization` to reconstruct a number.
 -/
 
 public section
@@ -103,7 +108,7 @@ def divisorsFactorizationRelIso (m : ℕ) (hm : m ≠ 0) :
         (pos_of_mem_divisors d.property).ne'
         (pos_of_mem_divisors e.property).ne').mpr h p
 
-/-- The coordinate at `p` is the exponent of `p` in the divisor. -/
+/-- The coordinate at {lean}`p` is the exponent of {lean}`p` in the divisor. -/
 @[simp] theorem divisorsFactorizationRelIso_apply (m : ℕ) (hm : m ≠ 0)
     (d : m.divisors) (p : m.primeFactors) :
     ((divisorsFactorizationRelIso m hm d p : Fin (m.factorization p + 1)) : ℕ) =

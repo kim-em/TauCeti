@@ -15,45 +15,56 @@ import TauCeti.Computability.Primrec.List
 import TauCeti.Computability.SingleOracle.Primrec
 import TauCeti.Computability.SingleOracle.Staged.Search
 import TauCeti.Data.List.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cantor space: the uniform modulus of a computation
 
-Cantor space `ℕ → Bool` sits inside Baire space through `toBaire x n = (x n).toNat`. A map
-`F : (ℕ → Bool) → ℕ → Bool` is **computable relative to an advice stream** `p` when one oracle
-program `e` computes it from the joined oracle `join p (toBaire x)`: on input `n` it halts with
-output `(F x n).toNat`, for every input `x` and every `n`.
+Cantor space {lean}`ℕ → Bool` sits inside Baire space through
+{forward_lean (ns := TauCeti.TypeTwo.CantorComputableIn)}`toBaire x n = (x n).toNat`. A map
+{forward_lean}`(F : (ℕ → Bool) → ℕ → Bool)` is *computable relative to an advice stream* $`p` when
+one oracle program $`e` computes it from the joined oracle
+{forward_lean (ns := TauCeti.TypeTwo.CantorComputableIn)}`join p (toBaire x)`: on input $`n` it
+halts with output {forward_lean}`((F : (ℕ → Bool) → ℕ → Bool) x n).toNat`, for every input $`x` and
+every $`n`.
 
-On Cantor space such a computation has a **uniform modulus** recursive in the advice: there is
-`μ : ℕ → ℕ`, recursive in `p`, such that `F x n` is determined by the input below `μ n`, for every
-input at once. The modulus `μ n` is the least `m` such that, for every binary word `w` of length
-`m`, the run of `e` on input `n` at fuel `m` succeeds against the answers that interleave
-`p 0, …, p (m - 1)` with `w`. Each such run is primitive recursive, so the search is recursive in
-`p`. It terminates by compactness: every input has a fuel at which its run succeeds, and a run
-reads only the input below its use, so the cylinders on which some run succeeds cover Cantor space
-and a finite subcover bounds the fuel. A run at fuel `m` reads only addresses below `m`, which
-gives the modulus.
+On Cantor space such a computation has a *uniform modulus* recursive in the advice: there is
+$`\mu : \mathbb{N} \to \mathbb{N}`, recursive in $`p`, such that $`F(x, n)` is determined by the
+input below $`\mu n`, for every input at once. The modulus $`\mu n` is the least $`m` such that, for
+every binary word $`w` of length $`m`, the run of $`e` on input $`n` at fuel $`m` succeeds against
+the answers that interleave $`p 0, \ldots, p (m - 1)` with $`w`. Each such run is primitive
+recursive, so the search is recursive in $`p`. It terminates by compactness: every input has a fuel
+at which its run succeeds, and a run reads only the input below its use, so the cylinders on which
+some run succeeds cover Cantor space and a finite subcover bounds the fuel. A run at fuel $`m` reads
+only addresses below $`m`, which gives the modulus.
 
 Compactness is what makes the modulus uniform. On Baire space the continuous map
-`x ↦ (n ↦ x (x 0))` has no prefix length serving every input, as a regression example in
-`TauCeti/Examples/Computability/TypeTwo/Basic.lean` checks.
+$`x \mapsto (n \mapsto x (x 0))` has no prefix length serving every input, as a regression example
+in {module -checked}`TauCeti.Examples.Computability.TypeTwo.Basic` checks.
 
 ## Main definitions
 
-* `TauCeti.TypeTwo.toBaire`: Cantor space inside Baire space.
-* `TauCeti.TypeTwo.CantorComputableIn p F`: `F` is computable relative to `p` on Cantor space.
+* {forward}`TauCeti.TypeTwo.toBaire`: Cantor space inside Baire space.
+* {forward_lean}`TauCeti.TypeTwo.CantorComputableIn p F`: $`F` is computable relative to $`p` on
+  Cantor space.
 
 ## Main results
 
-* `TauCeti.TypeTwo.CantorComputableIn.exists_modulus`: a map on Cantor space computable relative
-  to `p` has a modulus recursive in `p`, uniform over all inputs.
+* {forward}`TauCeti.TypeTwo.CantorComputableIn.exists_modulus`: a map on Cantor space computable
+  relative to $`p` has a modulus recursive in $`p`, uniform over all inputs.
 
 ## References
 
-* C. Freer, `computable-analysis`, commit `8e75bb7`,
-  <https://github.com/cameronfreer/computable-analysis/tree/8e75bb7b52>,
-  `ComputableAnalysis/TypeTwo/PrefixTable.lean`: related work, the unrelativized uniform prefix
-  search `uniformPrefixTableSearch`.
+* C. Freer, [computable-analysis](https://github.com/cameronfreer/computable-analysis), commit
+  [8e75bb7][computableanalysis-8e75bb7],
+  {url}`https://github.com/cameronfreer/computable-analysis/tree/8e75bb7b52`,
+  [ComputableAnalysis/TypeTwo/PrefixTable.lean][PrefixTable]: related work, the unrelativized
+  uniform prefix search of that repository.
+
+[computableanalysis-8e75bb7]: https://github.com/cameronfreer/computable-analysis/tree/8e75bb7b52b096d041f237768e6d2d14fffafec7
+[PrefixTable]: https://github.com/cameronfreer/computable-analysis/blob/8e75bb7b52b096d041f237768e6d2d14fffafec7/ComputableAnalysis/TypeTwo/PrefixTable.lean
 -/
 
 public section
@@ -62,7 +73,8 @@ open TauCeti.Oracle.Single
 
 namespace TauCeti.TypeTwo
 
-/-- **Cantor space inside Baire space**: `false ↦ 0` and `true ↦ 1`, coordinatewise. -/
+/-- *Cantor space inside Baire space*: {lean}`false` $`\mapsto 0` and {lean}`true` $`\mapsto 1`,
+coordinatewise. -/
 def toBaire (x : ℕ → Bool) : ℕ → ℕ := fun n => (x n).toNat
 
 /-- The embedding of Cantor space, coordinatewise. -/
@@ -70,8 +82,9 @@ def toBaire (x : ℕ → Bool) : ℕ → ℕ := fun n => (x n).toNat
 theorem toBaire_apply (x : ℕ → Bool) (n : ℕ) : toBaire x n = (x n).toNat :=
   (rfl)
 
-/-- `F` on Cantor space is **computable relative to the advice** `p`: one program computes
-`(F x n).toNat` from the oracle `join p (toBaire x)`, for every `x` and `n`. -/
+/-- {lean}`F` on Cantor space is *computable relative to the advice* {lean}`p`: one program computes
+{forward_lean}`((F : (ℕ → Bool) → ℕ → Bool) x n).toNat` from the oracle
+{forward_lean}`join p (toBaire x)`, for every $`x` and $`n`. -/
 def CantorComputableIn (p : ℕ → ℕ) (F : (ℕ → Bool) → ℕ → Bool) : Prop :=
   ∃ e : Code, ∀ x n, Code.eval (join p (toBaire x) : ℕ →. ℕ) e n = Part.some (F x n).toNat
 
@@ -81,22 +94,23 @@ theorem cantorComputableIn_iff {p : ℕ → ℕ} {F : (ℕ → Bool) → ℕ →
       ∃ e : Code, ∀ x n, Code.eval (join p (toBaire x) : ℕ →. ℕ) e n = Part.some (F x n).toNat :=
   Iff.rfl
 
-/-- The answers of the joined oracle below `m`, for the advice values `P` and the word `w`. -/
+/-- The answers of the joined oracle below {lean}`m`, for the advice values {lean}`P` and the word
+{lean}`w`. -/
 private def answers (P : List ℕ) (w : List Bool) (m : ℕ) : List ℕ :=
   (List.range m).map fun z => if z % 2 = 0 then P.getD (z / 2) 0 else (w.getD (z / 2) false).toNat
 
-/-- The test at length `m`: on every binary word of length `m`, the sections of `m` copies of
-`[false, true]`, the run at fuel `m` succeeds. -/
+/-- The test at length {lean}`m`: on every binary word of length {lean}`m`, the sections of
+{lean}`m` copies of {lean}`[false, true]`, the run at fuel {lean}`m` succeeds. -/
 private def test (e : Code) (n m : ℕ) (P : List ℕ) : Bool :=
   (List.replicate m [false, true]).sections.all fun w =>
     (Code.evaln (fun z => (answers P w m)[z]?) m e n).isSome
 
-/-- The search stage: `m` if the test at length `m` passes. -/
+/-- The search stage: $`m` if the test at length $`m` passes. -/
 private def searchStage (e : Code) (q : ℕ × ℕ × List ℕ) : Option ℕ :=
   if test e q.1 q.2.1 q.2.2 then some q.2.1 else none
 
-/-- Below `m`, the answers for the advice prefix and a word are those of the joined oracle on any
-stream extending the word. -/
+/-- Below {lean}`m`, the answers for the advice prefix and a word are those of the joined oracle on
+any stream extending the word. -/
 private theorem answers_getElem? {p : ℕ → ℕ} {w : List Bool} {x : ℕ → Bool} {m z : ℕ}
     (hz : z < m) (hx : ∀ i < m, w.getD i false = x i) :
     (answers ((List.range m).map p) w m)[z]? = some (join p (toBaire x) z) := by
@@ -107,8 +121,8 @@ private theorem answers_getElem? {p : ℕ → ℕ} {w : List Bool} {x : ℕ → 
   · simp [List.getD_eq_getElem?_getD, hzm]
   · rw [hx _ hzm, toBaire_apply]
 
-/-- **Soundness of the test.** If the test at length `m` passes, the `n`-th output is determined
-by the input below `m`. -/
+/-- *Soundness of the test.* If the test at length {lean}`m` passes, the {lean}`n`-th output is
+determined by the input below {lean}`m`. -/
 private theorem eq_of_test {p : ℕ → ℕ} {F : (ℕ → Bool) → ℕ → Bool} {e : Code}
     (he : ∀ x n, Code.eval (join p (toBaire x) : ℕ →. ℕ) e n = Part.some (F x n).toNat)
     {n m : ℕ} (ht : test e n m ((List.range m).map p) = true) {x y : ℕ → Bool}
@@ -133,7 +147,7 @@ private theorem eq_of_test {p : ℕ → ℕ} {F : (ℕ → Bool) → ℕ → Boo
   revert h
   cases F x n <;> cases F y n <;> simp
 
-/-- **Termination of the search.** By compactness of Cantor space, some length passes the test. -/
+/-- *Termination of the search.* By compactness of Cantor space, some length passes the test. -/
 private theorem exists_test {p : ℕ → ℕ} {F : (ℕ → Bool) → ℕ → Bool} {e : Code}
     (he : ∀ x n, Code.eval (join p (toBaire x) : ℕ →. ℕ) e n = Part.some (F x n).toNat) (n : ℕ) :
     ∃ m, test e n m ((List.range m).map p) = true := by
@@ -196,9 +210,9 @@ private theorem primrec_searchStage (e : Code) : Primrec (searchStage e) :=
     unfold searchStage
     cases test e q.1 q.2.1 q.2.2 <;> rfl
 
-/-- **The uniform modulus on Cantor space.** A map computable relative to `p` has a modulus
-recursive in `p`: each output coordinate `n` is determined by the input below `μ n`, for every
-input at once. -/
+/-- *The uniform modulus on Cantor space.* A map computable relative to {lean}`p` has a modulus
+recursive in {lean}`p`: each output coordinate $`n` is determined by the input below $`\mu n`, for
+every input at once. -/
 theorem CantorComputableIn.exists_modulus {p : ℕ → ℕ} {F : (ℕ → Bool) → ℕ → Bool}
     (hF : CantorComputableIn p F) :
     ∃ μ : ℕ → ℕ, Nat.RecursiveIn {(p : ℕ →. ℕ)} (μ : ℕ →. ℕ) ∧

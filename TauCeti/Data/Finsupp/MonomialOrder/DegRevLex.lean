@@ -7,46 +7,52 @@ module
 
 public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 public import TauCeti.Data.Finsupp.Colex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded reverse lexicographic monomial ordering
 
-This file constructs the graded reverse lexicographic order (grevlex) on `σ →₀ ℕ` as a
-`MonomialOrder`, alongside Mathlib's `MonomialOrder.lex` and `MonomialOrder.degLex`.
+This file constructs the graded reverse lexicographic order (grevlex) on {forward_lean}`σ →₀ ℕ` as a
+{name}`MonomialOrder`, alongside Mathlib's {name}`MonomialOrder.lex` and
+{name}`MonomialOrder.degLex`.
 
-Monomials are first compared by total degree. Two monomials of the same degree are compared
-at the *largest* index of `σ` where their exponents differ: the larger monomial is the one with
-the *smaller* exponent there. With the antitone variable convention of `MonomialOrder.degLex`,
-the largest index is the smallest variable, so this is the usual textbook rule: for variables
-`X 0 > X 1 > ⋯ > X n`, the larger of two monomials of equal degree is the one whose rightmost
-nonzero entry of the exponent difference is negative. On `Fin 3`, for instance,
-`X 0 * X 2 < X 1 ^ 2` for grevlex, whereas `X 1 ^ 2 < X 0 * X 2` for deglex.
+Monomials are first compared by total degree. Two monomials of the same degree are compared at the
+_largest_ index of $`\sigma` where their exponents differ: the larger monomial is the one with the
+_smaller_ exponent there. With the antitone variable convention of {name}`MonomialOrder.degLex`, the
+largest index is the smallest variable, so this is the usual textbook rule: for variables
+$`X 0 > X 1 > \cdots > X n`, the larger of two monomials of equal degree is the one whose rightmost
+nonzero entry of the exponent difference is negative. On {lean}`Fin 3`, for instance,
+$`X(0) \cdot X(2) < X(1)^2` for grevlex, whereas $`X(1)^2 < X(0) \cdot X(2)` for deglex.
 
-Equal-degree comparison is the reverse of the colexicographic order `Colex (σ →₀ ℕ)`.
-Well-foundedness therefore rests on `Finsupp.wellFoundedOn_setOf_degree_le_toColex_gt`: when
-`σ` has no infinite ascending chains, there is no infinite strictly increasing colexicographic
+Equal-degree comparison is the reverse of the colexicographic order {forward_lean}`Colex (σ →₀ ℕ)`.
+Well-foundedness therefore rests on {name}`Finsupp.wellFoundedOn_setOf_degree_le_toColex_gt`: when
+$`\sigma` has no infinite ascending chains, there is no infinite strictly increasing colexicographic
 chain of exponents of bounded degree. The bound on the degree is necessary, since
-`X 0, X 0 ^ 2, X 0 ^ 3, …` is colexicographically increasing.
+$`X 0, X 0^2, X 0^3, \ldots` is colexicographically increasing.
 
 ## Main declarations
 
-* `TauCeti.DegRevLex`: a type synonym carrying the graded reverse lexicographic order.
-* `TauCeti.DegRevLex.lt_iff`, `TauCeti.DegRevLex.le_iff`: the order in terms of the degree and
-  `Colex (σ →₀ ℕ)`.
-* `TauCeti.DegRevLex.lt_iff_exists`: the textbook description by the largest differing index.
-* `TauCeti.MonomialOrder.degRevLex`: the graded reverse lexicographic `MonomialOrder σ`, for
-  `σ` linearly ordered with `WellFoundedGT σ` (automatic when `σ` is finite).
-* `TauCeti.MonomialOrder.degRevLex_single_le_iff`: variables are ordered antitonely,
-  `X i ≤ X j ↔ j ≤ i`, as for `MonomialOrder.degLex`.
+* {forward}`TauCeti.DegRevLex`: a type synonym carrying the graded reverse lexicographic order.
+* {forward}`TauCeti.DegRevLex.lt_iff`, {forward}`TauCeti.DegRevLex.le_iff`: the order in terms of
+  the degree and {forward_lean}`Colex (σ →₀ ℕ)`.
+* {forward}`TauCeti.DegRevLex.lt_iff_exists`: the textbook description by the largest differing
+  index.
+* {forward}`TauCeti.MonomialOrder.degRevLex`: the graded reverse lexicographic
+  {forward_lean}`MonomialOrder σ`, for $`\sigma` linearly ordered with
+  {forward_lean}`WellFoundedGT σ` (automatic when $`\sigma` is finite).
+* {forward}`TauCeti.MonomialOrder.degRevLex_single_le_iff`: variables are ordered antitonely,
+  $`X i \le X j \leftrightarrow j \le i`, as for {name}`MonomialOrder.degLex`.
 
 ## References
 
-* [Cox, Little and O'Shea, *Ideals, varieties, and algorithms*][coxlittleoshea1997], Chapter 2,
-  §2, Definition 6 (graded reverse lex order).
-* [Becker and Weispfenning, *Gröbner bases*][Becker-Weispfenning1993]
+* {cite "coxlittleoshea1997"}[Cox, Little and O'Shea, _Ideals, varieties, and algorithms_],
+  Chapter 2, §2, Definition 6 (graded reverse lex order).
+* {cite "Becker-Weispfenning1993"}[Becker and Weispfenning, _Gröbner bases_]
 
-The type-synonym interface follows Mathlib's `DegLex` (`Mathlib/Data/Finsupp/MonomialOrder/DegLex`,
-by Antoine Chambert-Loir).
+The type-synonym interface follows Mathlib's {name}`DegLex`
+({module}`Mathlib.Data.Finsupp.MonomialOrder.DegLex`, by Antoine Chambert-Loir).
 -/
 
 @[expose] public section
@@ -58,14 +64,14 @@ def DegRevLex (α : Type*) := α
 
 variable {α : Type*}
 
-/-- `toDegRevLex` is the identity function to the `DegRevLex` of a type. -/
+/-- {name}`toDegRevLex` is the identity function to the {name}`DegRevLex` of a type. -/
 @[match_pattern] def toDegRevLex : α ≃ DegRevLex α := Equiv.refl _
 
 theorem toDegRevLex_injective : Function.Injective (toDegRevLex (α := α)) := fun _ _ ↦ _root_.id
 
 theorem toDegRevLex_inj {a b : α} : toDegRevLex a = toDegRevLex b ↔ a = b := Iff.rfl
 
-/-- `ofDegRevLex` is the identity function from the `DegRevLex` of a type. -/
+/-- {name}`ofDegRevLex` is the identity function from the {name}`DegRevLex` of a type. -/
 @[match_pattern] def ofDegRevLex : DegRevLex α ≃ α := Equiv.refl _
 
 theorem ofDegRevLex_injective : Function.Injective (ofDegRevLex (α := α)) := fun _ _ ↦ _root_.id
@@ -80,7 +86,7 @@ theorem ofDegRevLex_inj {a b : DegRevLex α} : ofDegRevLex a = ofDegRevLex b ↔
 
 @[simp] theorem toDegRevLex_ofDegRevLex (a : DegRevLex α) : toDegRevLex (ofDegRevLex a) = a := rfl
 
-/-- A recursor for `DegRevLex`. Use as `induction x`. -/
+/-- A recursor for {name}`DegRevLex`. Use as {tactic}`induction x`. -/
 @[elab_as_elim, induction_eliminator, cases_eliminator]
 protected def DegRevLex.rec {β : DegRevLex α → Sort*} (h : ∀ a, β (toDegRevLex a)) :
     ∀ a, β a := fun a ↦ h (ofDegRevLex a)
@@ -114,7 +120,7 @@ open Finsupp
 
 variable [LinearOrder α]
 
-/-- The graded reverse lexicographic order on `α →₀ ℕ`: compare total degrees, then compare
+/-- The graded reverse lexicographic order on {lean}`α →₀ ℕ`: compare total degrees, then compare
 monomials of equal degree by the reverse of the colexicographic order. -/
 noncomputable instance : LinearOrder (DegRevLex (α →₀ ℕ)) :=
   LinearOrder.lift'
@@ -129,7 +135,7 @@ theorem lt_iff {a b : DegRevLex (α →₀ ℕ)} :
         toColex (ofDegRevLex b) < toColex (ofDegRevLex a) :=
   Prod.Lex.toLex_lt_toLex
 
-/-- The non-strict form of `TauCeti.DegRevLex.lt_iff`. -/
+/-- The non-strict form of {name}`TauCeti.DegRevLex.lt_iff`. -/
 theorem le_iff {a b : DegRevLex (α →₀ ℕ)} :
     a ≤ b ↔ (ofDegRevLex a).degree < (ofDegRevLex b).degree ∨
       (ofDegRevLex a).degree = (ofDegRevLex b).degree ∧
@@ -137,7 +143,7 @@ theorem le_iff {a b : DegRevLex (α →₀ ℕ)} :
   Prod.Lex.toLex_le_toLex
 
 /-- The textbook description of the graded reverse lexicographic order: among monomials of equal
-degree, `a < b` when `a` has the larger exponent at the largest index where they differ. -/
+degree, $`a < b` when {lean}`a` has the larger exponent at the largest index where they differ. -/
 theorem lt_iff_exists {a b : DegRevLex (α →₀ ℕ)} :
     a < b ↔ (ofDegRevLex a).degree < (ofDegRevLex b).degree ∨
       (ofDegRevLex a).degree = (ofDegRevLex b).degree ∧
@@ -173,8 +179,9 @@ theorem single_le_iff {a b : α} :
     toDegRevLex (single b 1) ≤ toDegRevLex (single a 1) ↔ a ≤ b :=
   single_strictAnti.le_iff_ge
 
-/-- Between two quadratic monomials, if `max a b < max c d`, then `single c 1 + single d 1`
-strictly precedes `single a 1 + single b 1` in the graded reverse lexicographic order. -/
+/-- Between two quadratic monomials, if {lean}`max a b < max c d`, then
+{lean}`single c 1 + single d 1` strictly precedes {lean}`single a 1 + single b 1` in the graded
+reverse lexicographic order. -/
 theorem single_add_single_lt_of_max_lt {a b c d : α} (h : max a b < max c d) :
     toDegRevLex (single c 1 + single d 1) < toDegRevLex (single a 1 + single b 1) := by
   refine lt_iff_exists.2 <| Or.inr ⟨by simp, max c d, fun j hj ↦ ?_, ?_⟩
@@ -210,8 +217,9 @@ open Finsupp DegRevLex
 
 variable {σ : Type*} [LinearOrder σ] [WellFoundedGT σ]
 
-/-- The graded reverse lexicographic order on `σ →₀ ℕ`, as a `MonomialOrder`. Variables are
-ordered antitonely, `X i ≤ X j ↔ j ≤ i`, so on `Fin n` the variable `X 0` is the largest. -/
+/-- The graded reverse lexicographic order on {lean}`σ →₀ ℕ`, as a {name}`MonomialOrder`. Variables
+are ordered antitonely, $`X i \le X j \leftrightarrow j \le i`, so on {forward_lean}`Fin n` the
+variable $`X 0` is the largest. -/
 noncomputable def degRevLex : MonomialOrder σ where
   syn := DegRevLex (σ →₀ ℕ)
   toSyn := { toEquiv := toDegRevLex, map_add' := toDegRevLex_add }
@@ -242,8 +250,9 @@ theorem degRevLex_single_lt_iff {a b : σ} :
     single a 1 ≺[degRevLex] single b 1 ↔ b < a := by
   rw [degRevLex_lt_iff, DegRevLex.single_lt_iff]
 
-/-- Between two quadratic monomials, if `max a b < max c d`, then `single c 1 + single d 1` is
-strictly smaller than `single a 1 + single b 1` in `degRevLex`. -/
+/-- Between two quadratic monomials, if {lean}`max a b < max c d`, then
+{lean}`single c 1 + single d 1` is strictly smaller than {lean}`single a 1 + single b 1` in
+{name}`degRevLex`. -/
 theorem degRevLex_single_add_single_lt_of_max_lt {a b c d : σ} (h : max a b < max c d) :
     single c 1 + single d 1 ≺[degRevLex] single a 1 + single b 1 :=
   DegRevLex.single_add_single_lt_of_max_lt h

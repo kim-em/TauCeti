@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Basic.ENNReal.Inv
 public import Mathlib.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factorial quotients in `ℝ≥0∞`
+# Factorial quotients in $`\mathbb{R}\ge0\infty`
 
-`ENNReal.div_factorial_succ_mul` cancels the last factor of a factorial denominator, and
-`ENNReal.inv_pow_mul_factorial_mul_choose` splits the normalization `1 / (a ^ n n!)` of a count
-of labelled objects of size `n`, multiplied by the binomial coefficient `C(n, k)`, into the
-normalizations in sizes `k` and `n - k`.
+{forward}`ENNReal.div_factorial_succ_mul` cancels the last factor of a factorial denominator, and
+{forward}`ENNReal.inv_pow_mul_factorial_mul_choose` splits the normalization $`1 / (a^n n!)` of a
+count of labelled objects of size $`n`, multiplied by the binomial coefficient $`C(n, k)`, into the
+normalizations in sizes $`k` and $`n - k`.
 -/
 
 public section
@@ -23,14 +26,14 @@ open scoped ENNReal
 
 namespace ENNReal
 
-/-- Multiplying a quotient by `n + 1` cancels the last factor of its factorial denominator. -/
+/-- Multiplying a quotient by $`n + 1` cancels the last factor of its factorial denominator. -/
 theorem div_factorial_succ_mul (c : ℝ≥0∞) (n : ℕ) :
     c / ((n + 1).factorial : ℝ≥0∞) * (n + 1 : ℝ≥0∞) = c / n.factorial := by
   rw [← ENNReal.mul_div_right_comm, mul_comm c, Nat.factorial_succ, Nat.cast_mul,
     Nat.cast_add_one, ENNReal.mul_div_mul_left _ _ (by positivity) (by simp)]
 
-/-- `(1 / (a ^ n n!)) · C(n, k)` splits into the normalizations `1 / (a ^ k k!)` and
-`1 / (a ^ (n - k) (n - k)!)` in sizes `k` and `n - k`. -/
+/-- $`(1 / (a^n n!)) \cdot C(n, k)` splits into the normalizations $`1 / (a^k k!)` and
+$`1 / (a^{n - k} (n - k)!)` in sizes {lean}`k` and $`n - k`. -/
 theorem inv_pow_mul_factorial_mul_choose (a : ℕ) {n k : ℕ} (hk : k ≤ n) :
     ((a : ℝ≥0∞) ^ n * n.factorial)⁻¹ * n.choose k =
       ((a : ℝ≥0∞) ^ k * k.factorial)⁻¹ * ((a : ℝ≥0∞) ^ (n - k) * (n - k).factorial)⁻¹ := by

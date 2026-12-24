@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Data.Finsupp.Antidiagonal
 import Mathlib.Data.Finsupp.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Antidiagonals of `α →₀ ℕ` shifted by a single variable
+# Antidiagonals of {forward_lean}`α →₀ ℕ` shifted by a single variable
 
-For `n : α →₀ ℕ` and a variable `i`, the pairs `(a, b)` in the antidiagonal of `n + single i 1`
-with `b i ≠ 0` are exactly the pairs `(a, b' + single i 1)` with `(a, b')` in the antidiagonal of
-`n`. Weighting by the exponent `b i` therefore reindexes a sum (or product) over the larger
-antidiagonal as one over the smaller antidiagonal
-(`Finsupp.sum_antidiagonal_add_single_nsmul_snd`, `Finsupp.prod_antidiagonal_add_single_pow_snd`),
-and symmetrically for the first component. This is the bookkeeping behind the product rule for
-partial derivatives of formal power series, where differentiating `x^a x^b` in the variable `i`
-produces the factors `a i` and `b i`.
+For {forward_lean (ns := Finsupp)}`(n : α →₀ ℕ)` and a variable $`i`, the pairs $`(a, b)` in the
+antidiagonal of {forward_lean (ns := Finsupp.sum_antidiagonal_sum_single_one)}`n + single i 1` with
+$`b i \ne 0` are exactly the pairs
+{forward_lean (ns := Finsupp.sum_antidiagonal_sum_single_one)}`(a, b' + single i 1)` with $`(a, b')`
+in the antidiagonal of $`n`. Weighting by the exponent $`b(i)` therefore reindexes a sum (or
+product) over the larger antidiagonal as one over the smaller antidiagonal
+({forward}`Finsupp.sum_antidiagonal_add_single_nsmul_snd`,
+{forward}`Finsupp.prod_antidiagonal_add_single_pow_snd`), and symmetrically for the first component.
+This is the bookkeeping behind the product rule for partial derivatives of formal power series,
+where differentiating $`x^a x^b` in the variable $`i` produces the factors $`a(i)` and $`b(i)`.
 
-The antidiagonal of the indicator `∑ i ∈ s, single i 1` of a finite set `s` consists of the pairs
-of indicators of a subset `t ⊆ s` and of its complement `s \ t`
-(`Finsupp.prod_antidiagonal_sum_single_one`): this is how the coefficient of a squarefree monomial
-in a product of two polynomials splits over the subsets of its variables.
+The antidiagonal of the indicator
+{forward_lean (ns := Finsupp.sum_antidiagonal_sum_single_one)}`∑ i ∈ s, single i 1` of a finite set
+$`s` consists of the pairs of indicators of a subset $`t \subseteq s` and of its complement
+$`s \setminus t` ({forward}`Finsupp.prod_antidiagonal_sum_single_one`): this is how the coefficient
+of a squarefree monomial in a product of two polynomials splits over the subsets of its variables.
 
-For finite `α`, a pair in the antidiagonal of `n` is a family of pairs in the antidiagonals of the
-`n i`, so a product over `i` of sums over the antidiagonals of the `n i` expands to a sum over the
-antidiagonal of `n` (`Finsupp.prod_univ_sum_antidiagonal`).
+For finite $`\alpha`, a pair in the antidiagonal of $`n` is a family of pairs in the antidiagonals
+of the $`n(i)`, so a product over $`i` of sums over the antidiagonals of the $`n(i)` expands to a
+sum over the antidiagonal of $`n` ({forward}`Finsupp.prod_univ_sum_antidiagonal`).
 -/
 
 public section
@@ -38,10 +44,10 @@ namespace Finsupp
 
 variable {α M : Type*} [DecidableEq α] [CommMonoid M]
 
-/-- A product over the antidiagonal of `n + single i 1`, with the factor at `(a, b)` raised to the
-power `b i`, is a product over the antidiagonal of `n`. -/
-@[to_additive /-- A sum over the antidiagonal of `n + single i 1`, with the term at `(a, b)`
-weighted by `b i`, is a sum over the antidiagonal of `n`. -/]
+/-- A product over the antidiagonal of {lean}`n + single i 1`, with the factor at $`(a, b)` raised
+to the power $`b(i)`, is a product over the antidiagonal of {lean}`n`. -/
+@[to_additive /-- A sum over the antidiagonal of {lean}`n + single i 1`, with the term at $`(a, b)`
+weighted by $`b(i)`, is a sum over the antidiagonal of {lean}`n`. -/]
 theorem prod_antidiagonal_add_single_pow_snd (n : α →₀ ℕ) (i : α)
     (f : (α →₀ ℕ) → (α →₀ ℕ) → M) :
     ∏ p ∈ antidiagonal (n + single i 1), f p.1 p.2 ^ p.2 i =
@@ -64,10 +70,10 @@ theorem prod_antidiagonal_add_single_pow_snd (n : α →₀ ℕ) (i : α)
   · rintro ⟨a, b⟩ - -
     simp
 
-/-- A product over the antidiagonal of `n + single i 1`, with the factor at `(a, b)` raised to the
-power `a i`, is a product over the antidiagonal of `n`. -/
-@[to_additive /-- A sum over the antidiagonal of `n + single i 1`, with the term at `(a, b)`
-weighted by `a i`, is a sum over the antidiagonal of `n`. -/]
+/-- A product over the antidiagonal of {lean}`n + single i 1`, with the factor at $`(a, b)` raised
+to the power $`a(i)`, is a product over the antidiagonal of {lean}`n`. -/
+@[to_additive /-- A sum over the antidiagonal of {lean}`n + single i 1`, with the term at $`(a, b)`
+weighted by $`a(i)`, is a sum over the antidiagonal of {lean}`n`. -/]
 theorem prod_antidiagonal_add_single_pow_fst (n : α →₀ ℕ) (i : α)
     (f : (α →₀ ℕ) → (α →₀ ℕ) → M) :
     ∏ p ∈ antidiagonal (n + single i 1), f p.1 p.2 ^ p.1 i =
@@ -76,12 +82,12 @@ theorem prod_antidiagonal_add_single_pow_fst (n : α →₀ ℕ) (i : α)
   have h₂ := prod_antidiagonal_swap n fun a b => f (a + single i 1) b ^ (a i + 1)
   exact h₁.trans ((prod_antidiagonal_add_single_pow_snd n i fun a b => f b a).trans h₂.symm)
 
-/-- A product over the antidiagonal of the indicator `∑ i ∈ s, single i 1` of a finite set `s` is a
-product over the subsets `t ⊆ s`, the factor at `t` being the one at the indicators of `t` and of
-`s \ t`. -/
+/-- A product over the antidiagonal of the indicator {lean}`∑ i ∈ s, single i 1` of a finite set
+{lean}`s` is a product over the subsets $`t \subseteq s`, the factor at $`t` being the one at the
+indicators of $`t` and of $`s \setminus t`. -/
 @[to_additive sum_antidiagonal_sum_single_one /-- A sum over the antidiagonal of the indicator
-`∑ i ∈ s, single i 1` of a finite set `s` is a sum over the subsets `t ⊆ s`, the term at `t` being
-the one at the indicators of `t` and of `s \ t`. -/]
+{lean}`∑ i ∈ s, single i 1` of a finite set {lean}`s` is a sum over the subsets $`t \subseteq s`,
+the term at $`t` being the one at the indicators of $`t` and of $`s \setminus t`. -/]
 theorem prod_antidiagonal_sum_single_one (s : Finset α) (f : (α →₀ ℕ) × (α →₀ ℕ) → M) :
     ∏ p ∈ antidiagonal (∑ i ∈ s, single i 1), f p =
       ∏ t ∈ s.powerset, f (∑ i ∈ t, single i 1, ∑ i ∈ s \ t, single i 1) := by
@@ -106,8 +112,8 @@ theorem prod_antidiagonal_sum_single_one (s : Finset α) (f : (α →₀ ℕ) ×
     simp
   · ext i <;> have := hsplit hp i <;> rw [hind] <;> grind
 
-/-- **Expanding a product of sums over antidiagonals**: for finite `α`, the product over `i` of the
-sums over the antidiagonals of the `n i` is a sum over the antidiagonal of `n`. -/
+/-- *Expanding a product of sums over antidiagonals*: for finite {lean}`α`, the product over $`i` of
+the sums over the antidiagonals of the $`n(i)` is a sum over the antidiagonal of {lean}`n`. -/
 theorem prod_univ_sum_antidiagonal {R : Type*} [CommSemiring R] [Fintype α] (n : α →₀ ℕ)
     (f : α → ℕ × ℕ → R) :
     ∏ i, ∑ p ∈ antidiagonal (n i), f i p = ∑ p ∈ antidiagonal n, ∏ i, f i (p.1 i, p.2 i) := by

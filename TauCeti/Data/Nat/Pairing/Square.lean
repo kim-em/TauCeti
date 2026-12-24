@@ -8,17 +8,21 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Nat.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square shells of the natural-number pairing function
 
-`Nat.pair` lists `ℕ × ℕ` square shell by square shell: the pairs with both coordinates below `n`
-are exactly those sent below `n ^ 2` (`Nat.pair_lt_sq_iff`). Thus the square corner
-`Fin n × Fin n` of an array indexed by `ℕ × ℕ` is the initial segment of length `n ^ 2` of its
-`Nat.unpair` enumeration, and a sum over the corner is a sum over that initial segment
-(`Nat.sum_fin_prod_fin_eq_sum_range_sq`). This turns statements about the averages of a sequence,
-such as the strong law of large numbers, into statements about the averages over the square
-corners of an array.
+{name}`Nat.pair` lists $`\mathbb{N} \times \mathbb{N}` square shell by square shell: the pairs with
+both coordinates below $`n` are exactly those sent below $`n^2` ({forward}`Nat.pair_lt_sq_iff`).
+Thus the square corner {forward_lean}`Fin n × Fin n` of an array indexed by
+$`\mathbb{N} \times \mathbb{N}` is the initial segment of length $`n^2` of its {name}`Nat.unpair`
+enumeration, and a sum over the corner is a sum over that initial segment
+({forward}`Nat.sum_fin_prod_fin_eq_sum_range_sq`). This turns statements about the averages of a
+sequence, such as the strong law of large numbers, into statements about the averages over the
+square corners of an array.
 -/
 
 public section
@@ -27,8 +31,8 @@ open Finset
 
 namespace Nat
 
-/-- `Nat.pair` enumerates `ℕ × ℕ` square shell by square shell: a pair is sent below `n ^ 2`
-exactly when both of its coordinates are below `n`. -/
+/-- {name}`Nat.pair` enumerates $`\mathbb{N} \times \mathbb{N}` square shell by square shell: a pair
+is sent below $`n^2` exactly when both of its coordinates are below {lean}`n`. -/
 @[simp]
 theorem pair_lt_sq_iff {a b n : ℕ} : pair a b < n ^ 2 ↔ a < n ∧ b < n := by
   rw [← max_lt_iff]
@@ -36,8 +40,9 @@ theorem pair_lt_sq_iff {a b n : ℕ} : pair a b < n ^ 2 ↔ a < n ∧ b < n := b
   · exact ((Nat.le_add_right _ _).trans (max_sq_add_min_le_pair a b)).trans_lt h
   · exact (pair_lt_max_add_one_sq a b).trans_le (Nat.pow_le_pow_left h 2)
 
-/-- A sum over the square corner `Fin n × Fin n` of `ℕ × ℕ` is the sum over the first `n ^ 2`
-positions of the enumeration `Nat.unpair`, which lists `ℕ × ℕ` square shell by square shell. -/
+/-- A sum over the square corner {lean}`Fin n × Fin n` of $`\mathbb{N} \times \mathbb{N}` is the sum
+over the first $`n^2` positions of the enumeration {name}`Nat.unpair`, which lists
+$`\mathbb{N} \times \mathbb{N}` square shell by square shell. -/
 theorem sum_fin_prod_fin_eq_sum_range_sq {E : Type*} [AddCommMonoid E] (n : ℕ)
     (f : ℕ × ℕ → E) :
     ∑ ij : Fin n × Fin n, f (ij.1, ij.2) = ∑ k ∈ range (n ^ 2), f k.unpair := by

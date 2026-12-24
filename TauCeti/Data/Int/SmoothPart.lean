@@ -8,6 +8,8 @@ module
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import TauCeti.Data.Nat.Factorization.SmoothPart
 
+set_option doc.verso true
+
 /-!
 # Signed powers after removing the smooth part
 
@@ -16,9 +18,9 @@ An odd power can absorb the sign of an integer when the complementary prime powe
 
 public section
 
-/-- If the valuations of `t` at primes at least `k` are divisible by the odd exponent `ℓ`,
-then `t` is the smooth part of its absolute value times an `ℓ`-th power. The signed root has
-no prime factor below `k`. -/
+/-- If the valuations of {lean}`t` at primes at least {lean}`k` are divisible by the odd exponent
+{lean}`ℓ`, then {lean}`t` is the smooth part of its absolute value times an {lean}`ℓ`-th power. The
+signed root has no prime factor below {lean}`k`. -/
 theorem Int.exists_eq_smoothPart_mul_pow {t : ℤ} {k ℓ : ℕ} (hℓ : Odd ℓ)
     (hval : ∀ p, p.Prime → k ≤ p → ℓ ∣ padicValInt p t) :
     ∃ z : ℤ, t = (t.natAbs.smoothPart k : ℤ) * z ^ ℓ ∧

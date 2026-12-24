@@ -9,18 +9,21 @@ public import Mathlib.Data.List.GetD
 public import Mathlib.Order.Defs.PartialOrder
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entries of a list read with a default
 
-An entry of a list read with `List.getD` is an entry of the list or the default. So a list that
-does not contain the default is determined by its entries read with `List.getD`. A list of lists,
-read with `List.getD` and the empty list as default, has every entry of each of its rows among the
-entries of its flattening.
+An entry of a list read with {name}`List.getD` is an entry of the list or the default. So a list
+that does not contain the default is determined by its entries read with {name}`List.getD`. A list
+of lists, read with {name}`List.getD` and the empty list as default, has every entry of each of its
+rows among the entries of its flattening.
 
-In a list sorted in decreasing order and read with a default `d`, the entry at index `k` is at
-least a level `r` with `¬ r ≤ d` exactly when more than `k` entries are at least `r`
-(`List.le_getD_iff_lt_length_filter`).
+In a list sorted in decreasing order and read with a default $`d`, the entry at index $`k` is at
+least a level $`r` with $`\neg r \le d` exactly when more than $`k` entries are at least $`r`
+({forward}`List.le_getD_iff_lt_length_filter`).
 -/
 
 public section
@@ -29,14 +32,15 @@ namespace List
 
 variable {α : Type*}
 
-/-- The entry `l.getD i d` is an entry of `l`, or the default `d` when `i` is past the end. -/
+/-- The entry {lean}`l.getD i d` is an entry of {lean}`l`, or the default {lean}`d` when {lean}`i`
+is past the end. -/
 theorem getD_mem_or_eq_default (l : List α) (i : ℕ) (d : α) : l.getD i d ∈ l ∨ l.getD i d = d := by
   rcases Nat.lt_or_ge i l.length with hi | hi
   · exact .inl (getD_eq_getElem l d hi ▸ getElem_mem hi)
   · exact .inr (getD_eq_default l d hi)
 
-/-- Two lists that do not contain the default `d` are equal as soon as they have the same entries
-read with `List.getD`. No hypothesis on their lengths is needed. -/
+/-- Two lists that do not contain the default {lean}`d` are equal as soon as they have the same
+entries read with {name}`List.getD`. No hypothesis on their lengths is needed. -/
 theorem eq_of_forall_getD_eq {l₁ l₂ : List α} {d : α} (h₁ : d ∉ l₁) (h₂ : d ∉ l₂)
     (h : ∀ i, l₁.getD i d = l₂.getD i d) : l₁ = l₂ := by
   refine ext_getElem? fun i => ?_
@@ -50,8 +54,8 @@ theorem eq_of_forall_getD_eq {l₁ l₂ : List α} {d : α} (h₁ : d ∉ l₁) 
   · exact absurd (hi ▸ mem_of_getElem? ha) h₁
   · rw [hi]
 
-/-- An entry of row `i` of a list of rows is an entry of the list. Rows beyond the last one are
-read as empty. -/
+/-- An entry of row {lean}`i` of a list of rows is an entry of the list. Rows beyond the last one
+are read as empty. -/
 theorem mem_flatten_of_mem_getD {rows : List (List α)} {i : ℕ} {x : α}
     (hx : x ∈ rows.getD i []) : x ∈ rows.flatten := by
   rw [getD_eq_getElem?_getD] at hx
@@ -59,8 +63,9 @@ theorem mem_flatten_of_mem_getD {rows : List (List α)} {i : ℕ} {x : α}
   | none => simp [hi] at hx
   | some row => exact mem_flatten.mpr ⟨row, mem_of_getElem? hi, by simpa [hi] using hx⟩
 
-/-- In a list sorted in decreasing order, read with a default `d` with `¬ r ≤ d`, the entry at
-index `k` is at least `r` exactly when more than `k` entries are at least `r`. -/
+/-- In a list sorted in decreasing order, read with a default {lean}`d` with $`\neg r \le d`, the
+entry at index {lean}`k` is at least {lean}`r` exactly when more than {lean}`k` entries are at least
+{lean}`r`. -/
 theorem le_getD_iff_lt_length_filter [Preorder α] [DecidableLE α] {l : List α}
     (hl : l.Pairwise (· ≥ ·)) {d r : α} (hd : ¬ r ≤ d) (k : ℕ) :
     r ≤ l.getD k d ↔ k < (l.filter (r ≤ ·)).length := by

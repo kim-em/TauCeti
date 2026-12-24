@@ -8,13 +8,15 @@ module
 public import TauCeti.Condensed.Light.NullSequence.Discrete.Families
 public import TauCeti.Condensed.Light.Solid.Basic
 
+set_option doc.verso true
+
 /-!
 # Discrete light condensed modules are solid
 
 Compactness makes a family of null sequences with discrete coefficients uniformly finitely
 supported. The inverse of one minus the shift is consequently the finite tail sum.
 
-This generalizes the integer case of Juan Esteban Rodríguez Camargo, *Notes on Solid Geometry*,
+This generalizes the integer case of Juan Esteban Rodríguez Camargo, _Notes on Solid Geometry_,
 [Theorem 3.2.4(1) and its proof in Proposition 3.2.5](https://arxiv.org/abs/2603.03012v1),
 Section 3.2, to discrete modules over any commutative ring.
 -/

@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function defined by a functional graph
 
-A set `G ⊆ X × Y` with injective first projection defines a function on `Prod.fst '' G`.
-`Set.InjOn.graphValue` names that function without extending it outside its domain and without
-requiring `Y` to be nonempty. Its values are characterized by membership in `G`.
+A set $`G \subseteq X \times Y` with injective first projection defines a function on
+{forward_lean}`Prod.fst '' G`. {forward}`Set.InjOn.graphValue` names that function without extending
+it outside its domain and without requiring $`Y` to be nonempty. Its values are characterized by
+membership in $`G`.
 
-The construction uses the inverse of `Set.BijOn.equiv` for the first projection. In measurable
+The construction uses the inverse of {name}`Set.BijOn.equiv` for the first projection. In measurable
 spaces, this description allows Lusin–Souslin to prove measurability of the resulting function.
 -/
 
@@ -27,7 +31,7 @@ namespace Set.InjOn
 variable {X Y : Type*} {G : Set (X × Y)}
 
 /-- The function on the domain of a graph with injective first projection. No value outside
-`Prod.fst '' G` is chosen. -/
+{lean}`Prod.fst '' G` is chosen. -/
 noncomputable def graphValue (hG : InjOn Prod.fst G) (x : Prod.fst '' G) : Y :=
   ((hG.bijOn_image.equiv Prod.fst).symm x).val.2
 

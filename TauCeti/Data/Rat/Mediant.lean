@@ -13,49 +13,59 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Rat.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mediant of two rational numbers
 
-The *mediant* of two rational numbers `x = a / b` and `y = c / d`, written in lowest terms with
-positive denominators, is `(a + c) / (b + d)`. It is defined through the reduced forms
-(`Rat.num`, `Rat.den`), which is the convention of the Farey sequences and of the Stern–Brocot
-tree; it is not a function of the two fractions as formal quotients, and it is not the arithmetic
-mean.
+The _mediant_ of two rational numbers $`x = a / b` and $`y = c / d`, written in lowest terms with
+positive denominators, is $`(a + c) / (b + d)`. It is defined through the reduced forms
+({name}`Rat.num`, {name}`Rat.den`), which is the convention of the Farey sequences and of the
+Stern–Brocot tree; it is not a function of the two fractions as formal quotients, and it is not the
+arithmetic mean.
 
-The mediant lies strictly between two distinct rationals. If `b c - a d = 1`, then `a + c` and
-`b + d` are coprime, so they are the numerator and the denominator of the mediant.
-In that case every rational strictly between `a / b` and `c / d` has denominator at least `b + d`,
-and the mediant is the only one of denominator `b + d`: for such a rational `p / q` in lowest
-terms, `q = d (p b - a q) + b (c q - p d)` with both differences at least `1`.
+The mediant lies strictly between two distinct rationals. If $`bc - ad = 1`, then $`a + c` and
+$`b + d` are coprime, so they are the numerator and the denominator of the mediant. In that case
+every rational strictly between $`a / b` and $`c / d` has denominator at least $`b + d`, and the
+mediant is the only one of denominator $`b + d`: for such a rational $`p / q` in lowest terms,
+$`q = d(pb - aq) + b(cq - pd)` with both differences at least $`1`.
 
-The mediant of `a / b` and `e / f` is a third rational `c / d` exactly when the cross differences
-`b c - a d` and `d e - c f` agree. This recovers the middle one of three consecutive terms of a
+The mediant of $`a / b` and $`e / f` is a third rational $`c / d` exactly when the cross differences
+$`bc - ad` and $`de - cf` agree. This recovers the middle one of three consecutive terms of a
 Farey sequence from its two neighbours.
 
 ## Main definitions
 
-* `Rat.mediant x y`: the rational number `(x.num + y.num) / (x.den + y.den)`.
+* {forward_lean}`Rat.mediant x y`: the rational number
+  $`(\operatorname{num}(x) + \operatorname{num}(y)) / (\operatorname{den}(x) + \operatorname{den}(y))`.
 
 ## Main results
 
-* `Rat.lt_mediant_iff`, `Rat.mediant_lt_iff`: `x < mediant x y ↔ x < y` and
-  `mediant x y < y ↔ x < y`.
-* `Rat.mediant_self`, `Rat.mediant_comm`: `mediant x x = x` and symmetry.
-* `Rat.num_mediant_of_coprime`, `Rat.den_mediant_of_coprime`: if `x.num + y.num` and
-  `x.den + y.den` are coprime, they are the numerator and the denominator of the mediant.
-* `Rat.num_mediant`, `Rat.den_mediant`: the same when `y.num * x.den - x.num * y.den = 1`, which
-  forces the coprimality (`Rat.coprime_natAbs_num_add_num_den_add_den`).
-* `Rat.mediant_eq_iff`: the mediant of `a / b` and `e / f` is `c / d` exactly when
-  `b c - a d = d e - c f`.
-* `Rat.den_add_den_le_den_of_mem_Ioo`: if `y.num * x.den - x.num * y.den = 1`, every rational
-  strictly between `x` and `y` has denominator at least `x.den + y.den`.
-* `Rat.eq_mediant_iff_den_eq_of_mem_Ioo`: among those rationals, the mediant is the only one of
-  denominator `x.den + y.den`.
+* {forward}`Rat.lt_mediant_iff`, {forward}`Rat.mediant_lt_iff`:
+  {forward_lean (ns := Rat)}`x < mediant x y ↔ x < y` and
+  {forward_lean (ns := Rat)}`mediant x y < y ↔ x < y`.
+* {forward}`Rat.mediant_self`, {forward}`Rat.mediant_comm`:
+  {forward_lean (ns := Rat)}`mediant x x = x` and symmetry.
+* {forward}`Rat.num_mediant_of_coprime`, {forward}`Rat.den_mediant_of_coprime`: if
+  $`\operatorname{num}(x) + \operatorname{num}(y)` and
+  $`\operatorname{den}(x) + \operatorname{den}(y)` are coprime, they are the numerator and the
+  denominator of the mediant.
+* {forward}`Rat.num_mediant`, {forward}`Rat.den_mediant`: the same when
+  $`\operatorname{num}(y) \cdot \operatorname{den}(x) - \operatorname{num}(x) \cdot \operatorname{den}(y) = 1`,
+  which forces the coprimality ({forward}`Rat.coprime_natAbs_num_add_num_den_add_den`).
+* {forward}`Rat.mediant_eq_iff`: the mediant of $`a / b` and $`e / f` is $`c / d` exactly when
+  $`bc - ad = de - cf`.
+* {forward}`Rat.den_add_den_le_den_of_mem_Ioo`: if
+  {forward_lean (ns := Rat)}`num y * den x - num x * den y = 1`, every rational strictly between
+  $`x` and $`y` has denominator at least {forward_lean (ns := Rat)}`den x + den y`.
+* {forward}`Rat.eq_mediant_iff_den_eq_of_mem_Ioo`: among those rationals, the mediant is the only
+  one of denominator {forward_lean (ns := Rat)}`den x + den y`.
 
 ## References
 
-* A. Hatcher, *Topology of Numbers*, Section 1.1, and Section 1.2 for the fractions between two
+* A. Hatcher, _Topology of Numbers_, Section 1.1, and Section 1.2 for the fractions between two
   neighbours.
 -/
 
@@ -65,7 +75,7 @@ namespace Rat
 
 variable {x y : ℚ}
 
-/-- The mediant `(a + c) / (b + d)` of two rational numbers `x = a / b` and `y = c / d` in lowest
+/-- The mediant $`(a + c) / (b + d)` of two rational numbers $`x = a / b` and $`y = c / d` in lowest
 terms. -/
 def mediant (x y : ℚ) : ℚ :=
   Rat.divInt (x.num + y.num) (x.den + y.den : ℕ)
@@ -139,24 +149,25 @@ theorem mediant_le_iff : mediant x y ≤ y ↔ x ≤ y := by
 theorem mediant_mem_Ioo (h : x < y) : mediant x y ∈ Set.Ioo x y :=
   ⟨lt_mediant_iff.2 h, mediant_lt_iff.2 h⟩
 
-/-- If `x.num + y.num` and `x.den + y.den` are coprime, the mediant of `x` and `y` has numerator
-`x.num + y.num`. -/
+/-- If {lean}`x.num + y.num` and {lean}`x.den + y.den` are coprime, the mediant of {lean}`x` and
+{lean}`y` has numerator {lean}`x.num + y.num`. -/
 theorem num_mediant_of_coprime (h : (x.num + y.num).natAbs.Coprime (x.den + y.den)) :
     (mediant x y).num = x.num + y.num := by
   have hpos : (0 : ℤ) < ((x.den + y.den : ℕ) : ℤ) := by positivity
   rw [mediant, Rat.divInt_eq_div]
   exact Rat.num_div_eq_of_coprime hpos (by rwa [Int.natAbs_natCast])
 
-/-- If `x.num + y.num` and `x.den + y.den` are coprime, the mediant of `x` and `y` has
-denominator `x.den + y.den`. -/
+/-- If {lean}`x.num + y.num` and {lean}`x.den + y.den` are coprime, the mediant of {lean}`x` and
+{lean}`y` has denominator {lean}`x.den + y.den`. -/
 theorem den_mediant_of_coprime (h : (x.num + y.num).natAbs.Coprime (x.den + y.den)) :
     (mediant x y).den = x.den + y.den := by
   have hpos : (0 : ℤ) < ((x.den + y.den : ℕ) : ℤ) := by positivity
   rw [mediant, Rat.divInt_eq_div]
   exact_mod_cast Rat.den_div_eq_of_coprime hpos (by rwa [Int.natAbs_natCast])
 
-/-- If `y.num * x.den - x.num * y.den = 1`, then `x.num + y.num` and `x.den + y.den` are
-coprime: a common divisor divides `x.den * (x.num + y.num) - x.num * (x.den + y.den) = 1`. -/
+/-- If {lean}`y.num * x.den - x.num * y.den = 1`, then {lean}`x.num + y.num` and
+{lean}`x.den + y.den` are coprime: a common divisor divides
+{lean}`x.den * (x.num + y.num) - x.num * (x.den + y.den) = 1`. -/
 theorem coprime_natAbs_num_add_num_den_add_den (h : y.num * x.den - x.num * y.den = 1) :
     (x.num + y.num).natAbs.Coprime (x.den + y.den) := by
   have hcop : IsCoprime (x.num + y.num) ((x.den + y.den : ℕ) : ℤ) :=
@@ -164,20 +175,20 @@ theorem coprime_natAbs_num_add_num_den_add_den (h : y.num * x.den - x.num * y.de
   have hgcd := Int.isCoprime_iff_gcd_eq_one.1 hcop
   rwa [Int.gcd_eq_natAbs_gcd_natAbs, Int.natAbs_natCast] at hgcd
 
-/-- If `y.num * x.den - x.num * y.den = 1`, the mediant of `x` and `y` has numerator
-`x.num + y.num`. -/
+/-- If {lean}`y.num * x.den - x.num * y.den = 1`, the mediant of {lean}`x` and {lean}`y` has
+numerator {lean}`x.num + y.num`. -/
 theorem num_mediant (h : y.num * x.den - x.num * y.den = 1) :
     (mediant x y).num = x.num + y.num :=
   num_mediant_of_coprime (coprime_natAbs_num_add_num_den_add_den h)
 
-/-- If `y.num * x.den - x.num * y.den = 1`, the mediant of `x` and `y` has denominator
-`x.den + y.den`. -/
+/-- If {lean}`y.num * x.den - x.num * y.den = 1`, the mediant of {lean}`x` and {lean}`y` has
+denominator {lean}`x.den + y.den`. -/
 theorem den_mediant (h : y.num * x.den - x.num * y.den = 1) :
     (mediant x y).den = x.den + y.den :=
   den_mediant_of_coprime (coprime_natAbs_num_add_num_den_add_den h)
 
-/-- The mediant of `x = a / b` and `z = e / f` equals `y = c / d` exactly when the cross
-differences `b c - a d` and `d e - c f` agree, since `c (b + f) - d (a + e)` is their
+/-- The mediant of $`x = a / b` and $`z = e / f` equals $`y = c / d` exactly when the cross
+differences $`bc - ad` and $`de - cf` agree, since $`c(b + f) - d(a + e)` is their
 difference. -/
 theorem mediant_eq_iff {z : ℚ} :
     mediant x z = y ↔ y.num * x.den - x.num * y.den = z.num * y.den - y.num * z.den := by
@@ -187,11 +198,12 @@ theorem mediant_eq_iff {z : ℚ} :
   push_cast
   constructor <;> intro h <;> linear_combination -h - (x.den + z.den : ℚ) * hy
 
-/-! ### Fractions between two neighbours -/
+/-! ## Fractions between two neighbours -/
 
-/-- If `y.num * x.den - x.num * y.den = 1` and `z` lies strictly between `x` and `y`, then the
-two cross differences `z.num * x.den - x.num * z.den` and `y.num * z.den - z.num * y.den` are
-positive and `z.den` is their combination with coefficients `y.den` and `x.den`. -/
+/-- If {lean}`y.num * x.den - x.num * y.den = 1` and {lean}`z` lies strictly between {lean}`x` and
+{lean}`y`, then the two cross differences {lean}`z.num * x.den - x.num * z.den` and
+{lean}`y.num * z.den - z.num * y.den` are positive and {lean}`z.den` is their combination with
+coefficients {lean}`y.den` and {lean}`x.den`. -/
 private theorem den_eq_and_cross_pos (h : y.num * x.den - x.num * y.den = 1) {z : ℚ}
     (hz : z ∈ Set.Ioo x y) :
     (z.den : ℤ) = y.den * (z.num * x.den - x.num * z.den) +
@@ -201,9 +213,9 @@ private theorem den_eq_and_cross_pos (h : y.num * x.den - x.num * y.den = 1) {z 
   have h2 := (Rat.lt_iff z y).1 hz.2
   exact ⟨by linear_combination (-(z.den : ℤ)) * h, by omega, by omega⟩
 
-/-- **Fractions between two neighbours.** If `x = a / b` and `y = c / d` in lowest terms satisfy
-`b c - a d = 1`, then every rational `z` strictly between `x` and `y` has denominator at least
-`b + d`. -/
+/-- *Fractions between two neighbours.* If $`x = a / b` and $`y = c / d` in lowest terms satisfy
+$`bc - ad = 1`, then every rational {lean}`z` strictly between {lean}`x` and {lean}`y` has
+denominator at least $`b + d`. -/
 theorem den_add_den_le_den_of_mem_Ioo (h : y.num * x.den - x.num * y.den = 1) {z : ℚ}
     (hz : z ∈ Set.Ioo x y) : x.den + y.den ≤ z.den := by
   obtain ⟨hden, hu, hv⟩ := den_eq_and_cross_pos h hz
@@ -213,8 +225,8 @@ theorem den_add_den_le_den_of_mem_Ioo (h : y.num * x.den - x.num * y.den = 1) {z
     nlinarith [mul_le_mul_of_nonneg_left hu hd, mul_le_mul_of_nonneg_left hv hb]
   exact_mod_cast key
 
-/-- If `x = a / b` and `y = c / d` in lowest terms satisfy `b c - a d = 1`, then the mediant of
-`x` and `y` is the only rational strictly between them of denominator `b + d`. -/
+/-- If $`x = a / b` and $`y = c / d` in lowest terms satisfy $`bc - ad = 1`, then the mediant of
+{lean}`x` and {lean}`y` is the only rational strictly between them of denominator $`b + d`. -/
 theorem eq_mediant_iff_den_eq_of_mem_Ioo (h : y.num * x.den - x.num * y.den = 1) {z : ℚ}
     (hz : z ∈ Set.Ioo x y) : z = mediant x y ↔ z.den = x.den + y.den := by
   refine ⟨fun hzm ↦ hzm ▸ den_mediant h, fun hzden ↦ ?_⟩
@@ -235,7 +247,7 @@ theorem eq_mediant_iff_den_eq_of_mem_Ioo (h : y.num * x.den - x.num * y.den = 1)
   push_cast
   ring
 
-/-! ### Examples -/
+/-! ## Examples -/
 
 /-- The mediant of `0 / 1` and `1 / 1` is `1 / 2`. -/
 example : mediant 0 1 = 1 / 2 := by

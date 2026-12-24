@@ -9,26 +9,31 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.Basic.Real.Star
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of a bit
 
-The values of a Boolean function are often replaced by signs: the bit `true` becomes `-1` and the
-bit `false` becomes `1`. This turns counting into summation: the sum of the signs of a family of
-bits is the number of `false` bits minus the number of `true` bits, and the sign of an exclusive or
-is the product of the signs. In communication complexity, discrepancy and the sign matrix of the
-inner product function are stated in these terms; the `{±1}` spin variables `TauCeti.spin` of
-Ising models are the signs of the coordinates of a configuration.
+The values of a Boolean function are often replaced by signs: the bit {name}`true` becomes $`-1` and
+the bit {name}`false` becomes $`1`. This turns counting into summation: the sum of the signs of a
+family of bits is the number of {name}`false` bits minus the number of {name}`true` bits, and the
+sign of an exclusive or is the product of the signs. In communication complexity, discrepancy and
+the sign matrix of the inner product function are stated in these terms; the $`\{\pm 1\}` spin
+variables {name (scope := "TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic")}`TauCeti.spin`
+of Ising models are the signs of the coordinates of a configuration.
 
 ## Main definitions
 
-* `TauCeti.boolSign b`: the real number `-1` for `true` and `1` for `false`.
+* {forward_lean}`TauCeti.boolSign b`: the real number $`-1` for {name}`true` and $`1` for
+  {name}`false`.
 
 ## Main results
 
-* `TauCeti.boolSign_xor`: the sign of `xor a b` is the product of the signs.
-* `TauCeti.prod_boolSign`: a product of signs is `(-1) ^ k`, with `k` the number of factors whose
-  bit is `true`.
+* {forward}`TauCeti.boolSign_xor`: the sign of {forward_lean}`xor a b` is the product of the signs.
+* {forward}`TauCeti.prod_boolSign`: a product of signs is $`(-1)^k`, with $`k` the number of factors
+  whose bit is {name}`true`.
 -/
 
 public section
@@ -37,7 +42,7 @@ open Finset
 
 namespace TauCeti
 
-/-- The sign `±1` of a bit: `-1` for `true` and `1` for `false`. -/
+/-- The sign $`\pm1` of a bit: $`-1` for {name}`true` and $`1` for {name}`false`. -/
 def boolSign (b : Bool) : ℝ :=
   if b then -1 else 1
 
@@ -80,18 +85,18 @@ theorem boolSign_inj {a b : Bool} : boolSign a = boolSign b ↔ a = b :=
 theorem abs_boolSign (b : Bool) : |boolSign b| = 1 := by
   cases b <;> simp
 
-/-- A sign is a unitary element of `ℝ`, so a matrix of signs has unitary entries. -/
+/-- A sign is a unitary element of $`\mathbb{R}`, so a matrix of signs has unitary entries. -/
 theorem boolSign_mem_unitary (b : Bool) : boolSign b ∈ unitary ℝ := by
   rw [Unitary.mem_iff_self_mul_star, star_trivial, boolSign_mul_self]
 
-/-- The sign of the parity of `k` is `(-1) ^ k`. -/
+/-- The sign of the parity of {lean}`k` is $`(-1)^k`. -/
 @[simp]
 theorem boolSign_decide_odd (k : ℕ) : boolSign (decide (Odd k)) = (-1) ^ k := by
   rcases Nat.even_or_odd k with hk | hk
   · simp [hk.neg_one_pow, Nat.not_odd_iff_even.2 hk]
   · simp [hk.neg_one_pow, hk]
 
-/-- A product of signs is `(-1) ^ k`, where `k` counts the factors whose bit is `true`. -/
+/-- A product of signs is $`(-1)^k`, where $`k` counts the factors whose bit is {name}`true`. -/
 theorem prod_boolSign {ι : Type*} (s : Finset ι) (f : ι → Bool) :
     ∏ i ∈ s, boolSign (f i) = (-1) ^ #{i ∈ s | f i = true} := by
   rw [← prod_const, prod_filter]

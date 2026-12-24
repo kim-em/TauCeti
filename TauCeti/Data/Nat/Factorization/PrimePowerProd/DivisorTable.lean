@@ -10,49 +10,58 @@ public import TauCeti.Data.Nat.Factorization.PrimePowerProd.Basic
 public import Mathlib.Data.Finset.NatDivisors
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor multiplication table of a prime-power-multiplicative family
 
-Fix a commutative semiring `R` and two block maps `D S : ℕ → ℕ → R`, and assemble each over a
-prime factorisation with `TauCeti.Nat.primePowerProd`. Suppose the assembled `D` obeys the
-*per-prime* table: for a prime `p` and `r ≤ s`,
+Fix a commutative semiring $`R` and two block maps $`D S : \mathbb{N} \to \mathbb{N} \to R`, and
+assemble each over a prime factorisation with {name}`TauCeti.Nat.primePowerProd`. Suppose the
+assembled $`D` obeys the _per-prime_ table: for a prime $`p` and $`r \le s`,
 
-`D_{p^r} · D_{p^s} = ∑_{i ≤ r} pⁱ • (S_{pⁱ} · D_{p^{r+s−2i}})`.
+$`D_{p^r} \cdot D_{p^s} = \sum_{i \le r} p^i \bullet (S_{p^i} \cdot D_{p^{r+s-2i}})`.
 
-Then it obeys the *global* one, over every pair of nonzero arguments at once:
+Then it obeys the _global_ one, over every pair of nonzero arguments at once:
 
-`D_m · D_n = ∑_{d ∣ gcd m n} d • (S_d · D_{mn/d²})`.
+$`D_m \cdot D_n = \sum_{d \mid \gcd m n} d \cdot (S_d \cdot D_{mn/d^2})`.
 
 ## Main results
 
-* `TauCeti.Nat.primePowerProd_mul_eq_sum_divisors_gcd`: the global table, deduced from the
+* {forward}`TauCeti.Nat.primePowerProd_mul_eq_sum_divisors_gcd`: the global table, deduced from the
   per-prime one.
 
 The scalars are natural numbers and no subtraction occurs, so a commutative semiring is enough;
-the Hecke-ring consumer is a ring and converts to its `ℤ`-scalars at the point of use.
+the Hecke-ring consumer is a ring and converts to its $`\mathbb{Z}`-scalars at the point of use.
 
 ## Relation to Mathlib
 
-Mathlib's `ArithmeticFunction.IsMultiplicative` describes families multiplicative on *coprime*
-arguments, and `ArithmeticFunction.mul` gives them a Dirichlet convolution. Neither expresses this
-table: the right-hand side is not a convolution of two arithmetic functions — the index `mn/d²` is
-quadratic in the divisor, and the `S`-factor is evaluated at `d` while the `D`-factor is evaluated
-at `mn/d²`. The statement is also not about a function `ℕ → R` but about the *assembled* family, so
-the per-prime table is the input rather than multiplicativity.
+Mathlib's
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.Defs")}`ArithmeticFunction.IsMultiplicative`
+describes families multiplicative on _coprime_ arguments, and
+{name (scope := "Mathlib.NumberTheory.ArithmeticFunction.Defs")}`ArithmeticFunction.mul` gives them
+a Dirichlet convolution. Neither expresses this table: the right-hand side is not a convolution of
+two arithmetic functions — the index $`mn/d^2` is quadratic in the divisor, and the $`S`-factor is
+evaluated at $`d` while the $`D`-factor is evaluated at $`mn/d^2`. The statement is also not about a
+function $`\mathbb{N} \to R` but about the _assembled_ family, so the per-prime table is the input
+rather than multiplicativity.
 
 ## References
 
-* [G. Shimura, *Introduction to the arithmetic theory of automorphic functions*][shimura1971],
-  §3.3 — Theorem 3.24, whose Hecke-ring instance is the intended consumer.
+* {cite "shimura1971"}[G. Shimura, _Introduction to the arithmetic theory of automorphic
+  functions_], §3.3 — Theorem 3.24, whose Hecke-ring instance is the intended consumer.
 * Ported from [AINTLIB](https://github.com/CBirkbeck/AINTLIB), Apache-2.0, Chris Birkbeck, commit
-  `2baa76f742bdb4fb8ee323fabba41203bd390e08`,
-  `projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean`,
-  section `FormalTable` (lines 186-438). Two differences in the statement: the sum is taken over
-  `Nat.divisors` rather than its `Finset.attach`, the summand never inspecting a membership
-  proof, and the index is `d ^ 2` rather than the source's `d * d`. The source's `peelProd` is
-  this repository's `TauCeti.Nat.primePowerProd`, and the gcd splitting it needs is
-  `TauCeti.Data.Nat.Factorization.GcdSplit`.
+  [2baa76f742bdb4fb8ee323fabba41203bd390e08][AINTLIB-2baa76f],
+  file [Gamma0RingDn.lean][Gamma0RingDn],
+  section FormalTable (lines 186-438). Two differences in the statement: the sum is taken over
+  {name}`Nat.divisors` rather than its {name}`Finset.attach`, the summand never inspecting a
+  membership proof, and the index is $`d^2` rather than the source's $`d \cdot d`. The source's
+  peelProd is this repository's {name}`TauCeti.Nat.primePowerProd`, and the gcd splitting it needs
+  is {module}`TauCeti.Data.Nat.Factorization.GcdSplit`.
+
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[Gamma0RingDn]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/Unified/Gamma0RingDn.lean
 -/
 
 public section
@@ -71,8 +80,9 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R] (D S : ℕ → ℕ → R)
 
-/-- At the divisor `p ^ j · d'` of `gcd m n`, the two summands multiply to the target summand:
-`p^j • (S_{p^j}·D_{p^{…}}) * d' • (S_{d'}·D_{m'n'/d'²}) = (p^j·d') • (S_{p^j·d'}·D_{mn/(p^j·d')²})`.
+/-- At the divisor $`p^j \cdot d'` of $`\gcd(m, n)`, the two summands multiply to the target
+summand:
+$`p^j \bullet (S_{p^j} \cdot D_{p^{\dots}}) \cdot d' \bullet (S_{d'} \cdot D_{m'n'/d'^2}) = (p^j \cdot d') \bullet (S_{p^j \cdot d'} \cdot D_{mn/(p^j \cdot d')^2})`.
 -/
 private theorem primePowerProd_smul_mul_smul_of_not_dvd {p a b m' n' m n d' j : ℕ}
     (hp : p.Prime) (hm_eq : m = p ^ a * m') (hn_eq : n = p ^ b * n') (hm' : ¬p ∣ m')
@@ -102,8 +112,9 @@ private theorem primePowerProd_smul_mul_smul_of_not_dvd {p a b m' n' m n d' j : 
     primePowerProd_mul_of_coprime D hcopD fun _ _ _ _ _ ↦ Commute.all _ _,
     primePowerProd_mul_of_coprime S hcopS fun _ _ _ _ _ ↦ Commute.all _ _, mul_mul_mul_comm]
 
-/-- When `gcd m n = gcd m' n' · p^{min a b}`, the product of the prime-power sum over
-`j ≤ min a b` with the divisor sum over `gcd m' n'` is the divisor sum over `gcd m n`. -/
+/-- When $`\gcd m n = \gcd m' n' \cdot p^{\min a b}`, the product of the prime-power sum over
+$`j \le \min a b` with the divisor sum over $`\gcd(m', n')` is the divisor sum over $`\gcd(m, n)`.
+-/
 private theorem primePowerProd_sum_mul_sum_eq_sum_divisors {p a b m' n' m n : ℕ} (hp : p.Prime)
     (hm' : ¬p ∣ m') (hn' : ¬p ∣ n') (hm_eq : m = p ^ a * m')
     (hn_eq : n = p ^ b * n') (hgcd : Nat.gcd m n = Nat.gcd m' n' * p ^ min a b) :
@@ -124,13 +135,15 @@ private theorem primePowerProd_sum_mul_sum_eq_sum_divisors {p a b m' n' m n : �
   exact primePowerProd_smul_mul_smul_of_not_dvd D S hp hm_eq hn_eq hm' hn'
     (Nat.dvd_of_mem_divisors hd') (Finset.mem_range_succ_iff.1 hj)
 
-/-- **The divisor multiplication table.** A family assembled over prime factorisations obeying the
-per-prime table `D_{p^r}·D_{p^s} = ∑_{i ≤ r} pⁱ • (S_{pⁱ}·D_{p^{r+s−2i}})` obeys the global one
+/-- *The divisor multiplication table.* A family assembled over prime factorisations obeying the
+per-prime table $`D_{p^r} \cdot D_{p^s} = \sum_{i \le r} p^i \bullet (S_{p^i} \cdot D_{p^{r+s-2i}})`
+obeys the global one
 
-`D_m · D_n = ∑_{d ∣ gcd m n} d • (S_d · D_{mn/d²})`.
+$`D_m \cdot D_n = \sum_{d \mid \gcd m n} d \cdot (S_d \cdot D_{mn/d^2})`.
 
-Both arguments must be nonzero: `primePowerProd` sends `0` to the empty product, and `gcd 0 0 = 0`
-has no divisors, so at `m = n = 0` the left side is `1` and the right an empty sum. -/
+Both arguments must be nonzero: {name}`primePowerProd` sends $`0` to the empty product, and
+$`\gcd(0, 0) = 0` has no divisors, so at $`m = n = 0` the left side is $`1` and the right an empty
+sum. -/
 theorem primePowerProd_mul_eq_sum_divisors_gcd
     (hppow : ∀ p : ℕ, p.Prime → ∀ r s : ℕ, r ≤ s →
       primePowerProd D (p ^ r) * primePowerProd D (p ^ s) =

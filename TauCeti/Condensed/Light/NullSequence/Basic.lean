@@ -8,14 +8,16 @@ module
 public import TauCeti.Topology.Category.LightProfinite.Sequence
 public import TauCeti.Condensed.Light.ReducedFree
 
+set_option doc.verso true
+
 /-!
 # The marked convergent sequence in light condensed modules
 
 The reduced free module on the convergent sequence, marked at infinity, represents null
 sequences. Precomposition with its successor drops the first term of a null sequence.
 
-The marked sequence follows Rodríguez Camargo, *Notes on Solid Geometry*, Definition 3.2.1,
-and Wagner, *q-de Rham cohomology and topological Hochschild homology over ku*, §2.1.
+The marked sequence follows Rodríguez Camargo, _Notes on Solid Geometry_, Definition 3.2.1,
+and Wagner, _q-de Rham cohomology and topological Hochschild homology over ku_, §2.1.
 -/
 
 public section

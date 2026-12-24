@@ -13,45 +13,49 @@ import Mathlib.Data.Int.Interval
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Data.Set.Finite.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite subsets of a set as finsets of the subtype
 
-A finite set `s ⊆ S` is the image under `Subtype.val` of a finset of the subtype `↥S` with the same
-number of elements (`Set.Finite.exists_finset_subtype_image_val_eq`). This is the reading of a
-finite set of elements of a subgroup, a submodule or any other set-like structure as a `Finset` of
-that structure, which is the form the generation and rank statements over a `Finset` of a subgroup
+A finite set $`s \subseteq S` is the image under {name}`Subtype.val` of a finset of the subtype
+$`\uparrow S` with the same number of elements
+({forward}`Set.Finite.exists_finset_subtype_image_val_eq`). This is the reading of a finite set of
+elements of a subgroup, a submodule or any other set-like structure as a {name}`Finset` of that
+structure, which is the form the generation and rank statements over a {name}`Finset` of a subgroup
 take.
 
-A finite family of finite sets has its index-element pairs enumerated by some `Fin m`
-(`Set.exists_enumeration_finite_family`), and a function on a finite type factors as an injective
-enumeration of its values after a surjection (`TauCeti.exists_embedding_fin_comp_eq`).
-A map from a finite type with the same range as an injective map is injective
-(`Function.Injective.of_range_eq`).
+A finite family of finite sets has its index-element pairs enumerated by some {forward_lean}`Fin m`
+({forward}`Set.exists_enumeration_finite_family`), and a function on a finite type factors as an
+injective enumeration of its values after a surjection
+({forward}`TauCeti.exists_embedding_fin_comp_eq`). A map from a finite type with the same range as
+an injective map is injective ({forward}`Function.Injective.of_range_eq`).
 
-If only finitely many points of a set have values of `f` below some cutoff, then `f` is bounded
-below on that set (`Set.Finite.bddBelow_image_of_setOf_lt`); the dual statement bounds `f` above
-(`Set.Finite.bddAbove_image_of_setOf_gt`). If this holds for every cutoff and for two functions
-`f` and `g`, it also holds for `f x + g y` on pairs
-(`Set.Finite.setOf_and_add_lt`).
+If only finitely many points of a set have values of $`f` below some cutoff, then $`f` is bounded
+below on that set ({forward}`Set.Finite.bddBelow_image_of_setOf_lt`); the dual statement bounds $`f`
+above ({forward}`Set.Finite.bddAbove_image_of_setOf_gt`). If this holds for every cutoff and for two
+functions $`f` and $`g`, it also holds for $`f(x) + g(y)` on pairs
+({forward}`Set.Finite.setOf_and_add_lt`).
 
 Finitely many upward-closed predicates on a nonempty directed preorder, each holding somewhere,
-hold together at one point (`Set.Finite.exists_forall_of_forall_exists`).
+hold together at one point ({forward}`Set.Finite.exists_forall_of_forall_exists`).
 
 A set of integers is finite if its pullback to each residue class modulo a nonzero integer is
-finite (`Set.Finite.of_finite_residue_classes`).
+finite ({forward}`Set.Finite.of_finite_residue_classes`).
 
-A finite, nonempty strict superlevel set gives an attained maximum with finitely many maximizers
-and a gap to the remaining values (`Set.exists_isGreatest_image_and_gap_of_finite_superlevel`).
+A finite, nonempty strict superlevel set gives an attained maximum with finitely many maximizers and
+a gap to the remaining values ({forward}`Set.exists_isGreatest_image_and_gap_of_finite_superlevel`).
 -/
 
 public section
 
 namespace Set
 
-/-- If only finitely many points of `s` have values of `f` strictly above `a`, and at least one
-does, then `f` attains a maximum `M` at finitely many points of `s`. All remaining values on `s`
-are bounded by some `r` with `a ≤ r < M`. -/
+/-- If only finitely many points of {lean}`s` have values of {lean}`f` strictly above {lean}`a`, and
+at least one does, then {lean}`f` attains a maximum $`M` at finitely many points of {lean}`s`. All
+remaining values on {lean}`s` are bounded by some $`r` with $`a \le r < M`. -/
 theorem exists_isGreatest_image_and_gap_of_finite_superlevel {α β : Type*} [LinearOrder β]
     (s : Set α) (f : α → β) {a : β} (hfin : {x ∈ s | a < f x}.Finite)
     (hex : ∃ x ∈ s, a < f x) :
@@ -80,8 +84,8 @@ namespace Set.Finite
 
 variable {α : Type*} {S s : Set α}
 
-/-- A finite set `s ⊆ S` is the image of a finset of the subtype `↥S` with `Nat.card s`
-elements. -/
+/-- A finite set $`s \subseteq S` is the image of a finset of the subtype {lean}`↥S` with
+{lean}`Nat.card s` elements. -/
 theorem exists_finset_subtype_image_val_eq (hs : s.Finite) (hsub : s ⊆ S) :
     ∃ t : Finset S, t.card = Nat.card s ∧ Subtype.val '' (t : Set S) = s := by
   lift s to Set S using hsub
@@ -90,10 +94,10 @@ theorem exists_finset_subtype_image_val_eq (hs : s.Finite) (hsub : s ⊆ S) :
 
 variable {β γ : Type*}
 
-/-- If only finitely many points `x` with `p x` have `f x` below a cutoff `C`, then `f` is bounded
-below on these points. -/
-@[to_dual bddAbove_image_of_setOf_gt /-- If only finitely many points `x` with `p x`
-have `f x` above a cutoff `C`, then `f` is bounded above on these points. -/]
+/-- If only finitely many points $`x` with $`p(x)` have $`f(x)` below a cutoff {lean}`C`, then
+{lean}`f` is bounded below on these points. -/
+@[to_dual bddAbove_image_of_setOf_gt /-- If only finitely many points $`x` with $`p(x)`
+have $`f(x)` above a cutoff {lean}`C`, then {lean}`f` is bounded above on these points. -/]
 theorem bddBelow_image_of_setOf_lt [LinearOrder γ] {p : α → Prop} {f : α → γ} {C : γ}
     (hf : {x | p x ∧ f x < C}.Finite) : BddBelow (f '' {x | p x}) := by
   have : Nonempty γ := ⟨C⟩
@@ -104,8 +108,10 @@ theorem bddBelow_image_of_setOf_lt [LinearOrder γ] {p : α → Prop} {f : α �
   · exact (min_le_left _ _).trans (hm ⟨x, ⟨hx, hC⟩, rfl⟩)
   · exact (min_le_right _ _).trans hC
 
-/-- If `f` and `g` have only finitely many values below each cutoff on the points satisfying `p`
-and `q`, then so does `f x + g y` on the pairs `(x, y)` satisfying both. -/
+/-- If {lean}`f` and {lean}`g` have only finitely many values below each cutoff on the points
+satisfying {lean}`p` and {lean}`q`, then so does $`f(x) + g(y)` on the pairs $`(x, y)` satisfying
+both.
+-/
 theorem setOf_and_add_lt [AddCommGroup γ] [LinearOrder γ] [IsOrderedAddMonoid γ] {p : α → Prop}
     {q : β → Prop} {f : α → γ} {g : β → γ} (hf : ∀ C, {x | p x ∧ f x < C}.Finite)
     (hg : ∀ C, {y | q y ∧ g y < C}.Finite) (C : γ) :
@@ -118,10 +124,12 @@ theorem setOf_and_add_lt [AddCommGroup γ] [LinearOrder γ] [IsOrderedAddMonoid 
   exact ⟨⟨hp, lt_sub_iff_add_lt.2 ((add_le_add le_rfl h₂).trans_lt hC)⟩,
     ⟨hq, lt_sub_iff_add_lt'.2 ((add_le_add h₁ le_rfl).trans_lt hC)⟩⟩
 
-/-- If each of finitely many upward-closed predicates `p i` on a nonempty directed preorder holds
+/-- If each of finitely many upward-closed predicates $`p(i)` on a nonempty directed preorder holds
 somewhere, then they all hold at one common point. For instance, a bound for each of finitely many
 quantities gives one bound for all of them. Over a compact set, with witnesses valid near each
-point, the analogue is `IsCompact.exists_forall_of_forall_exists_eventually`. -/
+point, the analogue is
+{name (scope := "TauCeti.Topology.Compactness.Compact")}`IsCompact.exists_forall_of_forall_exists_eventually`.
+-/
 theorem exists_forall_of_forall_exists [Preorder β] [IsDirectedOrder β] [Nonempty β]
     (hs : s.Finite) {p : α → β → Prop} (hp : ∀ i ∈ s, Monotone (p i))
     (h : ∀ i ∈ s, ∃ b, p i b) : ∃ b, ∀ i ∈ s, p i b := by
@@ -131,7 +139,7 @@ theorem exists_forall_of_forall_exists [Preorder β] [IsDirectedOrder β] [Nonem
   exact ⟨b, fun i hi ↦ hp i hi (hb (mem_image_of_mem f hi)) (hf i hi)⟩
 
 /-- A set of integers is finite if its pullback along each residue-class parametrization
-`q ↦ r + N * q` modulo a nonzero integer `N` is finite. -/
+$`q \mapsto r + N \cdot q` modulo a nonzero integer {lean}`N` is finite. -/
 theorem of_finite_residue_classes {N : ℤ} (hN : N ≠ 0) {s : Set ℤ}
     (h : ∀ r, {q : ℤ | r + N * q ∈ s}.Finite) : s.Finite := by
   refine ((Set.finite_iUnion fun r : Finset.Ico (0 : ℤ) N.natAbs ↦
@@ -165,8 +173,8 @@ theorem Function.Injective.of_range_eq {ι β : Type*} [Finite ι] {f g : ι →
 
 namespace TauCeti
 
-/-- A function `h` from a finite type factors as an injective enumeration `b : Fin m ↪ γ` of its
-values after a surjection `g` onto `Fin m`. -/
+/-- A function {lean}`h` from a finite type factors as an injective enumeration
+{forward_lean}`(b : Fin m ↪ γ)` of its values after a surjection $`g` onto {forward_lean}`Fin m`. -/
 theorem exists_embedding_fin_comp_eq {δ γ : Type*} [Finite δ] (h : δ → γ) :
     ∃ (m : ℕ) (b : Fin m ↪ γ) (g : δ → Fin m), b ∘ g = h ∧ g.Surjective := by
   obtain ⟨m, ⟨e⟩⟩ := Finite.exists_equiv_fin (Set.range h)

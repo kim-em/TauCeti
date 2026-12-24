@@ -12,6 +12,8 @@ public import Mathlib.Condensed.Light.Module
 
 import TauCeti.CategoryTheory.Sites.FreeYoneda
 
+set_option doc.verso true
+
 /-!
 # Free light condensed modules on test spaces
 
@@ -60,8 +62,8 @@ lemma freeModuleHomEquiv_apply (S : LightProfinite.{u})
   exact congrArg (fun f => f.app (Opposite.op S) (𝟙 S))
     (freeForgetAdjunction_homEquiv_hom S g).symm
 
-/-- Precomposing with the free map induced by `f : S ⟶ T` restricts a section on `T`
-to `S` along `f`. -/
+/-- Precomposing with the free map induced by $`f : S \longrightarrow T` restricts a section on
+{lean}`T` to {lean}`S` along {lean}`f`. -/
 @[simp↓] -- Prefer restriction to coefficient naturality on this composite.
 lemma freeModuleHomEquiv_comp {S T : LightProfinite.{u}} (f : S ⟶ T)
     (g : (free R).obj T.toCondensed ⟶ M) :

@@ -11,38 +11,41 @@ public import Mathlib.Data.ZMod.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal residue families modulo eight
 
-The units of `ℤ/8` are `1, 3, 5, 7`, each squaring to `1`. Fix a unit `y`. Suppose two families `dᵢ`
-and `vᵢ` of the same length `N` have residues in `{y, 5y}` and `{-y, -5y}` respectively. Their
-products and sums agree only when `4 ∣ N`, so nonempty such families have `N ≥ 4`. A unit
-diagonal of a dyadic form is read modulo `8` through its product (the determinant square class) and
-its sum (the oddity). So this counting statement shows that a target diagonal whose entries all have
-the opposite residue modulo `4` forces rank at least four.
+The units of $`\mathbb{Z}/8` are $`1, 3, 5, 7`, each squaring to $`1`. Fix a unit $`y`. Suppose two
+families $`d_i` and $`v_i` of the same length $`N` have residues in $`\{y, 5y\}` and $`\{-y, -5y\}`
+respectively. Their products and sums agree only when $`4 \mid N`, so nonempty such families have
+$`N \ge 4`. A unit diagonal of a dyadic form is read modulo $`8` through its product (the
+determinant square class) and its sum (the oddity). So this counting statement shows that a target
+diagonal whose entries all have the opposite residue modulo $`4` forces rank at least four.
 
 ## Main results
 
-* `ZMod.four_dvd_card_of_forall_eq_or_eq`: finite families in `{y, 5y}` and `{-y, -5y}` modulo
-  `8` with the same product and the same sum have a multiple of four members.
-* `ZMod.add_add_eq_neg_or_eq_neg_five_mul`: the sum of three residues from `{y, 5y}` lies in
-  `{-y, -5y}` modulo `8`.
-* `ZMod.four_mul_natCast`: `(4 : ZMod (2 ^ 3)) * k` equals `4` when `k` is odd and `0` when `k`
-  is even.
-* `ZMod.intCast_sq_eq_one_of_odd_eight`, `ZMod.natCast_sq_eq_one_of_odd_eight`: an odd square is
-  `1` in `ZMod 8`.
+* {forward}`ZMod.four_dvd_card_of_forall_eq_or_eq`: finite families in $`\{y, 5y\}` and
+  $`\{-y, -5y\}` modulo $`8` with the same product and the same sum have a multiple of four members.
+* {forward}`ZMod.add_add_eq_neg_or_eq_neg_five_mul`: the sum of three residues from $`\{y, 5y\}`
+  lies in $`\{-y, -5y\}` modulo $`8`.
+* {forward}`ZMod.four_mul_natCast`: {forward_lean}`(4 : ZMod (2 ^ 3)) * k` equals $`4` when $`k` is
+  odd and $`0` when $`k` is even.
+* {forward}`ZMod.intCast_sq_eq_one_of_odd_eight`, {forward}`ZMod.natCast_sq_eq_one_of_odd_eight`: an
+  odd square is $`1` in {lean}`ZMod 8`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- **The determinant class and oddity of a diagonal force a multiple of four entries.** Let the
-residues `dᵢ` all lie in `{y, 5y}` and the residues `vᵢ` all lie in `{-y, -5y}` modulo `8`, for `i`
-ranging over a finset `s`. If the two families have the same product and the same sum over `s`,
-then the number of elements of `s` is divisible by four; in particular it is at least four when
-`s` is nonempty. -/
+/-- *The determinant class and oddity of a diagonal force a multiple of four entries.* Let the
+residues $`d_i` all lie in $`\{y, 5y\}` and the residues $`v_i` all lie in $`\{-y, -5y\}` modulo
+$`8`, for $`i` ranging over a finset {lean}`s`. If the two families have the same product and the
+same sum over {lean}`s`, then the number of elements of {lean}`s` is divisible by four; in
+particular it is at least four when {lean}`s` is nonempty. -/
 theorem four_dvd_card_of_forall_eq_or_eq {ι : Type*} {s : Finset ι}
     {y : ZMod (2 ^ 3)} (hy : y * y = 1) {d v : ι → ZMod (2 ^ 3)}
     (hd : ∀ i ∈ s, d i = y ∨ d i = 5 * y) (hv : ∀ i ∈ s, v i = -y ∨ v i = -(5 * y))
@@ -94,7 +97,7 @@ theorem four_dvd_card_of_forall_eq_or_eq {ι : Type*} {s : Finset ι}
     have key : ∀ x z : ZMod (2 ^ 3), 2 * x = 0 → 2 * z = 0 → -(1 + x) ≠ 1 + z := by decide
     exact (key _ _ hE hF hpf).elim
 
-/-- Modulo `8`, the sum of three residues from `{y, 5 y}` lies in `{-y, -5 y}`. -/
+/-- Modulo $`8`, the sum of three residues from $`\{y, 5 y\}` lies in $`\{-y, -5 y\}`. -/
 theorem add_add_eq_neg_or_eq_neg_five_mul {y a b c : ZMod (2 ^ 3)}
     (ha : a = y ∨ a = 5 * y) (hb : b = y ∨ b = 5 * y) (hc : c = y ∨ c = 5 * y) :
     a + b + c = -y ∨ a + b + c = -(5 * y) := by
@@ -104,8 +107,8 @@ theorem add_add_eq_neg_or_eq_neg_five_mul {y a b c : ZMod (2 ^ 3)}
       (c = y ∨ c = 5 * y) → (s + c = -y ∨ s + c = -(5 * y)) := by decide
   exact key₃ y _ _ (key₂ y _ _ ha hb) hc
 
-/-- Multiplying `4 : ZMod 8` by a natural number `k` gives `4` if `k` is odd and `0` if `k` is
-even. -/
+/-- Multiplying {lean}`4 : ZMod 8` by a natural number {lean}`k` gives $`4` if {lean}`k` is odd and
+$`0` if {lean}`k` is even. -/
 theorem four_mul_natCast (k : ℕ) :
     (4 : ZMod (2 ^ 3)) * k = if k % 2 = 1 then 4 else 0 := by
   induction k with
@@ -115,7 +118,7 @@ theorem four_mul_natCast (k : ℕ) :
     rcases Nat.mod_two_eq_zero_or_one k with hk | hk <;>
       (rw [Nat.add_mod, hk]; decide)
 
-/-- The square of an odd integer is `1` modulo eight. -/
+/-- The square of an odd integer is $`1` modulo eight. -/
 theorem intCast_sq_eq_one_of_odd_eight {c : ℤ} (hc : Odd c) : (c : ZMod 8) ^ 2 = 1 := by
   obtain ⟨u, rfl⟩ := hc
   push_cast
@@ -123,7 +126,7 @@ theorem intCast_sq_eq_one_of_odd_eight {c : ℤ} (hc : Odd c) : (c : ZMod 8) ^ 2
   revert U
   decide
 
-/-- The square of an odd natural number is `1` modulo eight. -/
+/-- The square of an odd natural number is $`1` modulo eight. -/
 theorem natCast_sq_eq_one_of_odd_eight {n : ℕ} (hn : Odd n) : (n : ZMod 8) ^ 2 = 1 := by
   exact_mod_cast intCast_sq_eq_one_of_odd_eight (by exact_mod_cast hn : Odd (n : ℤ))
 

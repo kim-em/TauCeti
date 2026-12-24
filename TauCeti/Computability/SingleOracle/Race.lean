@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Computability.Staged.Race
 public import TauCeti.Computability.SingleOracle.Stage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Racing fixed-oracle computations
 
-`TauCeti.Oracle.Single.Code.raceStage` races the normalized stage evaluations of two programs.
-The first discovered successful run wins, with a left tie rule. The winning tag, output and use
-then persist. It is not the left-preferred choice between the two *current* stage evaluations:
-that choice can change sides after a later discovery.
+{forward}`TauCeti.Oracle.Single.Code.raceStage` races the normalized stage evaluations of two
+programs. The first discovered successful run wins, with a left tie rule. The winning tag, output
+and use then persist. It is not the left-preferred choice between the two _current_ stage
+evaluations: that choice can change sides after a later discovery.
 
 Soundness and completeness connect this race to the existing partial evaluator. For a fixed
 oracle supplying exactly the given answers, the race eventually succeeds if and only if one of
@@ -26,7 +29,7 @@ programs, input and stage. No computable bound on discovery time is asserted.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.1
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.1
   (bounded oracle computations and effective searches).
 -/
 

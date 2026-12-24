@@ -8,14 +8,17 @@ module
 public import Mathlib.Data.List.Basic
 public import Mathlib.Data.List.GetD
 
+set_option doc.verso true
+
 /-!
 # The row of an entry in a list of rows
 
-The index of the first row containing an entry, `rows.findIdx? (fun row => a ∈ row)`, does not
-change when every entry is relabelled by an injective map. Similarly, the first occurrence index
-of a member of a list is preserved by a map that is injective on the list. If at most one entry of
-a list satisfies a predicate, then the first index whose entry satisfies it is the only one. For
-instance, in a list of pairwise disjoint rows, the first row containing an entry is the only one.
+The index of the first row containing an entry,
+$`\operatorname{findIdx?}(\mathrm{rows}, \mathrm{row} \mapsto a \in \mathrm{row})`, does not change
+when every entry is relabelled by an injective map. Similarly, the first occurrence index of a
+member of a list is preserved by a map that is injective on the list. If at most one entry of a list
+satisfies a predicate, then the first index whose entry satisfies it is the only one. For instance,
+in a list of pairwise disjoint rows, the first row containing an entry is the only one.
 -/
 
 public section
@@ -54,10 +57,11 @@ theorem findIdx?_mem_map_map {f : α → β} (hf : Function.Injective f) (rows :
   simp [mem_map_of_injective hf]
 
 omit [DecidableEq α] in
-/-- If at most one entry of a list satisfies the predicate `p`, and the default value `d` does not
-satisfy it, then entry `i`, read with default `d`, satisfies `p` exactly when `i` is the index of
-the first entry satisfying `p`. For instance, if `a` lies in at most one row of a list of rows,
-then it lies in row `i` exactly when row `i` is the first row containing it. -/
+/-- If at most one entry of a list satisfies the predicate {lean}`p`, and the default value
+{lean}`d` does not satisfy it, then entry {lean}`i`, read with default {lean}`d`, satisfies
+{lean}`p` exactly when {lean}`i` is the index of the first entry satisfying {lean}`p`. For instance,
+if $`a` lies in at most one row of a list of rows, then it lies in row {lean}`i` exactly when row
+{lean}`i` is the first row containing it. -/
 theorem apply_getD_iff_findIdx?_eq_some {l : List α} {p : α → Bool} {d : α}
     (h : l.Pairwise fun x y => p x → ¬ p y) (hd : ¬ p d) {i : ℕ} :
     p (l.getD i d) ↔ l.findIdx? p = some i := by

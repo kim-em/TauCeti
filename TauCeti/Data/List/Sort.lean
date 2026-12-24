@@ -12,6 +12,9 @@ public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Order.Interval.Set.Defs
 public import TauCeti.Data.List.GetD
 import Mathlib.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly increasing lists under appending an entry, and insertion sort
@@ -20,32 +23,32 @@ A weakly increasing list stays weakly increasing after appending an entry exactl
 entry, if any, is at most the new one.
 
 For a linear order, inserting two entries into a list in either order gives the same list
-(`List.orderedInsert_comm`), and two lists which are permutations of each other have the same
-insertion sort (`List.Perm.insertionSort_eq`). A decreasing list is lexicographically at least
-every subpermutation of itself (`List.SortedGE.lex_le_of_subperm`).
+({forward}`List.orderedInsert_comm`), and two lists which are permutations of each other have the
+same insertion sort ({forward}`List.Perm.insertionSort_eq`). A decreasing list is lexicographically
+at least every subpermutation of itself ({forward}`List.SortedGE.lex_le_of_subperm`).
 
 ## Consecutive entries of a sorted list
 
 In a strictly increasing list the next entry is the least entry above the current one
-(`List.SortedLT.isLeast_inter_Ioi_getElem_succ`), and in a weakly increasing list the last
-entry is the greatest (`List.SortedLE.isGreatest_getElem_of_not_succ_lt`).
+({forward}`List.SortedLT.isLeast_inter_Ioi_getElem_succ`), and in a weakly increasing list the last
+entry is the greatest ({forward}`List.SortedLE.isGreatest_getElem_of_not_succ_lt`).
 
 ## Lists of weakly increasing rows
 
 A list of nonempty weakly increasing rows, for instance the rows of a semistandard tableau, is
-determined by the entries of each row, counted with multiplicity (`List.eq_of_forall_getD_perm`).
-If no row has repeated entries, then the set of entries of each row suffices
-(`List.eq_of_forall_mem_getD`).
+determined by the entries of each row, counted with multiplicity
+({forward}`List.eq_of_forall_getD_perm`). If no row has repeated entries, then the set of entries of
+each row suffices ({forward}`List.eq_of_forall_mem_getD`).
 
 ## Insertion sort for a relation that is not transitive
 
-If any two entries of a list are related in one direction or the other, then the insertion sort
-of the list is a chain (`List.Pairwise.isChain_insertionSort`), so some permutation of the list is
-a chain (`List.Pairwise.exists_perm_isChain`). The construction is Mathlib's `List.orderedInsert`
-and `List.insertionSort` from `Mathlib.Data.List.Sort`, with the permutation
-`List.perm_insertionSort`; no transitivity of the relation is needed. In particular, every list
-can be rearranged so that its image under a map to a total preorder is weakly increasing
-(`List.exists_perm_sortedLE_map`).
+If any two entries of a list are related in one direction or the other, then the insertion sort of
+the list is a chain ({forward}`List.Pairwise.isChain_insertionSort`), so some permutation of the
+list is a chain ({forward}`List.Pairwise.exists_perm_isChain`). The construction is Mathlib's
+{name}`List.orderedInsert` and {name}`List.insertionSort` from {module}`Mathlib.Data.List.Sort`,
+with the permutation {name}`List.perm_insertionSort`; no transitivity of the relation is needed. In
+particular, every list can be rearranged so that its image under a map to a total preorder is weakly
+increasing ({forward}`List.exists_perm_sortedLE_map`).
 -/
 
 public section
@@ -116,7 +119,7 @@ section Entries
 
 variable {l : List α}
 
-/-- In a strictly increasing list, the entry after `l[i]` is the least entry above `l[i]`. -/
+/-- In a strictly increasing list, the entry after $`l[i]` is the least entry above $`l[i]`. -/
 theorem SortedLT.isLeast_inter_Ioi_getElem_succ (hl : l.SortedLT) {i : ℕ}
     (h : i + 1 < l.length) : IsLeast ({x | x ∈ l} ∩ Set.Ioi l[i]) l[i + 1] := by
   refine ⟨⟨getElem_mem _, Set.mem_Ioi.2 (hl.getElem_lt_getElem_of_lt (Nat.lt_succ_self i))⟩,
@@ -168,8 +171,8 @@ section Chain
 
 variable {γ : Type*} {R : γ → γ → Prop}
 
-/-- Inserting `x` with `List.orderedInsert` into a chain whose entries are each related to `x` in
-one direction or the other gives a chain. -/
+/-- Inserting {lean}`x` with {name}`List.orderedInsert` into a chain whose entries are each related
+to {lean}`x` in one direction or the other gives a chain. -/
 theorem IsChain.orderedInsert [DecidableRel R] {x : γ} {l : List γ} (hl : l.IsChain R)
     (h : ∀ a ∈ l, R x a ∨ R a x) : (l.orderedInsert R x).IsChain R := by
   induction l with
@@ -190,8 +193,8 @@ theorem IsChain.orderedInsert [DecidableRel R] {x : γ} {l : List γ} (hl : l.Is
         · simpa using hax
         · simpa using (List.isChain_cons.1 hl).1
 
-/-- If any two entries of a list are related by `R` in one direction or the other, then the
-insertion sort of the list for `R` is a chain for `R`. -/
+/-- If any two entries of a list are related by {lean}`R` in one direction or the other, then the
+insertion sort of the list for {lean}`R` is a chain for {lean}`R`. -/
 theorem Pairwise.isChain_insertionSort [DecidableRel R] {l : List γ}
     (hl : l.Pairwise fun a b => R a b ∨ R b a) : (l.insertionSort R).IsChain R := by
   induction hl with
@@ -202,16 +205,16 @@ theorem Pairwise.isChain_insertionSort [DecidableRel R] {l : List γ}
     rw [insertionSort_cons]
     exact ih.orderedInsert fun a ha => hx a ((perm_insertionSort R t).subset ha)
 
-/-- If any two entries of a list are related by `R` in one direction or the other, then some
-permutation of the list is a chain for `R`. -/
+/-- If any two entries of a list are related by {lean}`R` in one direction or the other, then some
+permutation of the list is a chain for {lean}`R`. -/
 theorem Pairwise.exists_perm_isChain {l : List γ} (hl : l.Pairwise fun a b => R a b ∨ R b a) :
     ∃ l', l' ~ l ∧ l'.IsChain R := by
   classical
   exact ⟨l.insertionSort R, perm_insertionSort R l, hl.isChain_insertionSort⟩
 
-/-- Every list can be rearranged so that its image under a map `f` to a total preorder is weakly
-increasing. For instance, taking `f = toLex`, the entries of a list of pairs can be listed in
-lexicographic order. -/
+/-- Every list can be rearranged so that its image under a map {lean}`f` to a total preorder is
+weakly increasing. For instance, taking {forward_lean}`f = toLex`, the entries of a list of pairs
+can be listed in lexicographic order. -/
 theorem exists_perm_sortedLE_map {δ : Type*} [Preorder δ] [@Std.Total δ (· ≤ ·)] (f : γ → δ)
     (l : List γ) :
     ∃ l', l' ~ l ∧ (l'.map f).SortedLE := by

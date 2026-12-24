@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational numbers of bounded denominator in a bounded set
 
-A bounded set in a normed division algebra over `ℝ` (such as `ℝ` itself, or `ℂ`) contains only
-finitely many rational numbers whose denominator is at most a given bound `N`: such a rational
-`r` is determined by the pair `(r.num, r.den)`, and both coordinates are bounded. This is the
-finiteness behind the fact that infinitely many rational approximations to a real number must
-have unbounded denominators.
+A bounded set in a normed division algebra over $`\mathbb{R}` (such as $`\mathbb{R}` itself, or
+$`\mathbb{C}`) contains only finitely many rational numbers whose denominator is at most a given
+bound $`N`: such a rational $`r` is determined by the pair
+{forward_lean}`((r : ℚ).num, (r : ℚ).den)`, and both coordinates are bounded. This is the finiteness
+behind the fact that infinitely many rational approximations to a real number must have unbounded
+denominators.
 
 ## Main results
 
-* `Bornology.IsBounded.finite_setOf_rat_den_le`: for a bounded set `s` in a normed division ring
-  `K` that is a normed `ℝ`-algebra, and `N : ℕ`, the rationals `r` with `r.den ≤ N` and
-  `(r : K) ∈ s` form a finite set.
+* {forward}`Bornology.IsBounded.finite_setOf_rat_den_le`: for a bounded set $`s` in a normed
+  division ring $`K` that is a normed $`\mathbb{R}`-algebra, and $`N : \mathbb{N}`, the rationals
+  $`r` with {forward_lean}`(r : ℚ).den ≤ N` and $`(r : K) \in s` form a finite set.
 -/
 
 public section
 
 namespace Bornology.IsBounded
 
-/-- A bounded set in a normed division algebra over `ℝ` (for instance a bounded set of real or
-complex numbers) contains only finitely many rational numbers of denominator at most `N`. -/
+/-- A bounded set in a normed division algebra over $`\mathbb{R}` (for instance a bounded set of
+real or complex numbers) contains only finitely many rational numbers of denominator at most
+{lean}`N`. -/
 theorem finite_setOf_rat_den_le {K : Type*} [NormedDivisionRing K] [NormedAlgebra ℝ K]
     {s : Set K} (hs : Bornology.IsBounded s) (N : ℕ) :
     {r : ℚ | r.den ≤ N ∧ (r : K) ∈ s}.Finite := by

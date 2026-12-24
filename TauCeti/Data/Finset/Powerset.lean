@@ -7,19 +7,25 @@ module
 
 public import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Finset.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting subsets by intersection size
 
-`Finset.card_filter_powersetCard_card_inter` counts the subsets of a fixed size meeting a
+{forward}`Finset.card_filter_powersetCard_card_inter` counts the subsets of a fixed size meeting a
 marked set in exactly a prescribed number of points. Splitting a subset into its marked and
 unmarked parts gives the product of binomial coefficients used in sampling without replacement.
 
-For `S ∈ powersetCard a U`, `Finset.card_sdiff_of_mem_powersetCard` computes the size of the
-complement `U \ S` when `#U = a + b`. A subset `S` of `U` meets the complement in `U` of any other
-set `T` with at most as many elements (`Finset.inter_sdiff_nonempty_of_card_le`); in particular
-`Finset.inter_sdiff_nonempty_of_mem_powersetCard` says that `S ∈ powersetCard a U` meets the
-complement in `U` of any other `T ∈ powersetCard a U`.
+For {forward_lean (ns := Finset)}`S ∈ powersetCard a U`,
+{forward}`Finset.card_sdiff_of_mem_powersetCard` computes the size of the complement
+$`U \setminus S` when {forward_lean (ns := Finset)}`#U = a + b`. A subset $`S` of $`U` meets the
+complement in $`U` of any other set $`T` with at most as many elements
+({forward}`Finset.inter_sdiff_nonempty_of_card_le`); in particular
+{forward}`Finset.inter_sdiff_nonempty_of_mem_powersetCard` says that
+{forward_lean (ns := Finset)}`S ∈ powersetCard a U` meets the complement in $`U` of any other
+{forward_lean (ns := Finset)}`T ∈ powersetCard a U`.
 -/
 
 public section
@@ -28,9 +34,9 @@ namespace Finset
 
 variable {α : Type*} [DecidableEq α]
 
-/-- The number of `n`-element subsets of `s` having exactly `k` elements in `t` is the product
-of the numbers of choices for the marked and unmarked parts, provided `k ≤ n`. The marked set
-need not be contained in the population. -/
+/-- The number of {lean}`n`-element subsets of {lean}`s` having exactly {lean}`k` elements in
+{lean}`t` is the product of the numbers of choices for the marked and unmarked parts, provided
+$`k \le n`. The marked set need not be contained in the population. -/
 theorem card_filter_powersetCard_card_inter (s t : Finset α) {n k : ℕ} (hkn : k ≤ n) :
     #((s.powersetCard n).filter fun u ↦ #(u ∩ t) = k) =
       (#(s ∩ t)).choose k * (#(s \ t)).choose (n - k) := by
@@ -69,21 +75,22 @@ theorem card_filter_powersetCard_card_inter (s t : Finset α) {n k : ℕ} (hkn :
         grind [disjoint_left.mp hbt]
   simpa only [card_product, card_powersetCard] using hcard
 
-/-- The complement in a set `U` of `a + b` elements of an `a`-element subset has `b` elements. -/
+/-- The complement in a set {lean}`U` of $`a + b` elements of an {lean}`a`-element subset has
+{lean}`b` elements. -/
 theorem card_sdiff_of_mem_powersetCard {U S : Finset α} {a b : ℕ} (hU : #U = a + b)
     (hS : S ∈ powersetCard a U) : #(U \ S) = b := by
   rw [mem_powersetCard] at hS
   rw [card_sdiff_of_subset hS.1, hS.2, hU, Nat.add_sub_cancel_left]
 
-/-- A subset `S` of `U` is not contained in a different set `T` with at most as many elements,
-so `S` meets the complement of `T` in `U`. -/
+/-- A subset {lean}`S` of {lean}`U` is not contained in a different set {lean}`T` with at most as
+many elements, so {lean}`S` meets the complement of {lean}`T` in {lean}`U`. -/
 theorem inter_sdiff_nonempty_of_card_le {U S T : Finset α} (hSU : S ⊆ U) (hTS : #T ≤ #S)
     (hST : S ≠ T) : (S ∩ (U \ T)).Nonempty := by
   obtain ⟨x, hxS, hxT⟩ := not_subset.mp fun h ↦ hST (eq_of_subset_of_card_le h hTS)
   exact ⟨x, mem_inter.mpr ⟨hxS, mem_sdiff.mpr ⟨hSU hxS, hxT⟩⟩⟩
 
-/-- Two distinct subsets of `U` with the same number of elements are not contained in one
-another, so the first meets the complement of the second in `U`. -/
+/-- Two distinct subsets of {lean}`U` with the same number of elements are not contained in one
+another, so the first meets the complement of the second in {lean}`U`. -/
 theorem inter_sdiff_nonempty_of_mem_powersetCard {U S T : Finset α} {a : ℕ}
     (hS : S ∈ powersetCard a U) (hT : T ∈ powersetCard a U) (hST : S ≠ T) :
     (S ∩ (U \ T)).Nonempty := by

@@ -9,15 +9,19 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A point of an interval far from a finite set
 
-For a finite set `S` of reals and `a ≤ b`, some `x ∈ [a, b]` is at distance at least
-`(b - a) / (2 (#S + 1))` from every point of `S`
-(`TauCeti.exists_mem_Icc_forall_le_abs_sub`). Among the `#S + 1` points
-`a + (2k + 1) δ`, `k = 0, …, #S`, with `δ = (b - a) / (2 (#S + 1))`, each point of `S` is within
-less than `δ` of at most one, so one of them is within less than `δ` of none.
+For a finite set $`S` of reals and $`a \le b`, some $`x \in [a, b]` is at distance at least
+$`(b - a) / (2 (\#S + 1))` from every point of $`S`
+({forward}`TauCeti.exists_mem_Icc_forall_le_abs_sub`). Among the $`\#S + 1` points
+$`a + (2k + 1) \delta`, $`k = 0, \ldots, \#S`, with $`\delta = (b - a) / (2 (\#S + 1))`, each point
+of $`S` is within less than $`\delta` of at most one, so one of them is within less than $`\delta`
+of none.
 -/
 
 public section
@@ -26,8 +30,8 @@ open Set
 
 namespace TauCeti
 
-/-- **Pigeonhole for a finite set of reals.** For a finite set `S` of reals and `a ≤ b`, some
-`x ∈ [a, b]` satisfies `(b - a) / (2 (#S + 1)) ≤ |x - γ|` for every `γ ∈ S`. -/
+/-- *Pigeonhole for a finite set of reals.* For a finite set {lean}`S` of reals and $`a \le b`, some
+$`x \in [a, b]` satisfies $`(b - a) / (2 (\#S + 1)) \le |x - \gamma|` for every $`\gamma \in S`. -/
 theorem exists_mem_Icc_forall_le_abs_sub (S : Finset ℝ) {a b : ℝ} (hab : a ≤ b) :
     ∃ x ∈ Icc a b, ∀ γ ∈ S, (b - a) / (2 * (S.card + 1)) ≤ |x - γ| := by
   set δ := (b - a) / (2 * (S.card + 1)) with hδdef

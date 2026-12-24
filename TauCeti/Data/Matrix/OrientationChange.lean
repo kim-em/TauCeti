@@ -9,29 +9,36 @@ public import Mathlib.Algebra.Ring.Int.Units
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.GroupTheory.GroupAction.Ring
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing orientations of the generators of a matrix
 
-A square matrix `D : Matrix ι ι α`, read by rows, is the differential of a complex with the
-generators `ι`. Reversing the orientations of the generators `i` with `ε i = -1`, for signs
-`ε : ι → ℤˣ`, multiplies the entry `D i k` by `ε i * ε k`. This is `Matrix.orientationChange`. It
-is the conjugation of `D` by the diagonal matrix of signs
-(`Matrix.orientationChange_eq_diagonal_mul_mul_diagonal`), so it is an involution and keeps the
-square of `D` zero.
+A square matrix $`D`, a {name}`Matrix` with rows and columns indexed by $`\iota` and entries in
+$`\alpha`, read by rows, is the differential of a complex with the generators $`\iota`. Reversing
+the orientations of the generators $`i` with $`\varepsilon i = -1`, for signs
+$`\varepsilon : \iota \to \mathbb{Z}^x`, multiplies the entry $`D(i, k)` by
+$`\varepsilon(i) \cdot \varepsilon(k)`. This is {forward}`Matrix.orientationChange`. It is the
+conjugation of $`D` by the diagonal matrix of signs
+({forward}`Matrix.orientationChange_eq_diagonal_mul_mul_diagonal`), so it is an involution and keeps
+the square of $`D` zero.
 
 ## Main definitions
 
-* `Matrix.orientationChange D ε`: the matrix with entries `(ε i * ε k) • D i k`.
+* {forward_lean}`Matrix.orientationChange D ε`: the matrix with entries
+  $`(\varepsilon(i) \cdot \varepsilon(k)) \cdot D(i, k)`.
 
 ## Main results
 
-* `Matrix.orientationChange_one`, `Matrix.orientationChange_orientationChange`: the trivial signs
-  change nothing, and reversing the same orientations twice gives back `D`.
-* `Matrix.orientationChange_eq_diagonal_mul_mul_diagonal`: the orientation change is the product
-  `diagonal ε * D * diagonal ε`.
-* `Matrix.orientationChange_mul_self_eq_zero`: reversing orientations keeps the square of `D`
-  zero.
+* {forward}`Matrix.orientationChange_one`, {forward}`Matrix.orientationChange_orientationChange`:
+  the trivial signs change nothing, and reversing the same orientations twice gives back $`D`.
+* {forward}`Matrix.orientationChange_eq_diagonal_mul_mul_diagonal`: the orientation change is the
+  product
+  $`\operatorname{diagonal}(\varepsilon) \cdot D \cdot \operatorname{diagonal}(\varepsilon)`.
+* {forward}`Matrix.orientationChange_mul_self_eq_zero`: reversing orientations keeps the square of
+  $`D` zero.
 -/
 
 public section
@@ -44,8 +51,8 @@ section AddGroup
 
 variable [AddGroup α]
 
-/-- Reversing the orientations of the generators `i` with `ε i = -1` multiplies the entry `D i k`
-of a matrix read by rows by the sign `ε i * ε k`. -/
+/-- Reversing the orientations of the generators $`i` with $`\varepsilon i = -1` multiplies the
+entry $`D(i, k)` of a matrix read by rows by the sign $`\varepsilon(i) \cdot \varepsilon(k)`. -/
 def orientationChange (D : Matrix ι ι α) (ε : ι → ℤˣ) : Matrix ι ι α :=
   of fun i k ↦ ((ε i * ε k : ℤˣ) : ℤ) • D i k
 
@@ -80,7 +87,7 @@ theorem orientationChange_eq_diagonal_mul_mul_diagonal [Ring α] [Fintype ι] [D
   -- The integer sign `ε k` commutes with `D i k`.
   rw [(Int.cast_commute _ (D i k)).eq]
 
-/-- Reversing orientations keeps the square of `D` zero. -/
+/-- Reversing orientations keeps the square of {lean}`D` zero. -/
 theorem orientationChange_mul_self_eq_zero [NonUnitalNonAssocRing α] [Fintype ι]
     {D : Matrix ι ι α} (hDD : D * D = 0) (ε : ι → ℤˣ) :
     D.orientationChange ε * D.orientationChange ε = 0 := by

@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of natural numbers
 
-The successor function misses exactly `0`: `(Set.range Nat.succ)ᶜ = {0}`
-(`Nat.compl_range_succ`), the complement form of Mathlib's `Nat.zero_union_range_succ`.
-The lemma `Nat.forall_ge_succ_iff` shifts a universal quantifier over a tail of the naturals
-using `Nat.and_forall_add_one`.
+The successor function misses exactly $`0`: {lean}`(Set.range Nat.succ)ᶜ = {0}`
+({forward}`Nat.compl_range_succ`), the complement form of Mathlib's
+{name}`Nat.zero_union_range_succ`. The lemma {forward}`Nat.forall_ge_succ_iff` shifts a universal
+quantifier over a tail of the naturals using {name}`Nat.and_forall_add_one`.
 -/
 
 public section
 
 namespace Nat
 
-/-- The successor function misses exactly `0`. -/
+/-- The successor function misses exactly $`0`. -/
 theorem compl_range_succ : (Set.range succ)ᶜ = {0} := by
   ext n
   cases n <;> simp
 
-/-- A predicate holds from `n + 1` onward if its successor shift holds from `n` onward. -/
+/-- A predicate holds from $`n + 1` onward if its successor shift holds from {lean}`n` onward. -/
 theorem forall_ge_succ_iff (n : ℕ) (p : ℕ → Prop) :
     (∀ i, n + 1 ≤ i → p i) ↔ ∀ i, n ≤ i → p (i + 1) := by
   rw [← Nat.and_forall_add_one (p := fun i ↦ n + 1 ≤ i → p i)]

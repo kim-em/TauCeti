@@ -7,13 +7,17 @@ module
 
 public import TauCeti.Computability.SingleOracle.Stage.Relative
 public import TauCeti.Computability.Staged.Partial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Staged presentations of fixed-oracle computations
 
-For fixed answers, each code gives a staged partial function of its input. A successful
-observation records the output and use in a `Halt`. If the answers are exactly those of
-the oracle, projecting the recorded output gives the partial evaluation of the code.
+For fixed answers, each code gives a staged partial function of its input. A successful observation
+records the output and use in a {forward_lean (ns := TauCeti.Oracle.Single.Code)}`Halt`. If the
+answers are exactly those of the oracle, projecting the recorded output gives the partial evaluation
+of the code.
 
 For a total oracle, normalized stage evaluation is computable in that oracle. This gives an
 effective staged presentation for every partial function recursive in a fixed total oracle.
@@ -22,7 +26,7 @@ recursive in the same oracle.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.1.
 -/
 
 public section

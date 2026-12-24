@@ -14,18 +14,20 @@ import Mathlib.CategoryTheory.Presentable.OrthogonalReflection
 import Mathlib.CategoryTheory.Presentable.Retracts
 import TauCeti.CategoryTheory.ObjectProperty.ColimitsOfShape
 
+set_option doc.verso true
+
 /-!
 # Light solidification
 
-Each null-sequence test map is an endomorphism of a retract of a free module on
-a light profinite test space. These retracts are finitely presentable. Mathlib's
-orthogonal reflection (`MorphismProperty.isRightAdjoint_ι_isLocal`) gives the left adjoint
-to the inclusion of light solid modules. This left adjoint is a localization at the
-maps inducing bijections into all solid objects. The local-object theorem gives closure under
-filtered colimits. Closure under finite and filtered colimits gives closure under all
-small colimits, and filtered exactness and reflection yield the Grothendieck structure.
+Each null-sequence test map is an endomorphism of a retract of a free module on a light profinite
+test space. These retracts are finitely presentable. Mathlib's orthogonal reflection
+({name (full := CategoryTheory.MorphismProperty.isRightAdjoint_ι_isLocal)}`MorphismProperty.isRightAdjoint_ι_isLocal`)
+gives the left adjoint to the inclusion of light solid modules. This left adjoint is a localization
+at the maps inducing bijections into all solid objects. The local-object theorem gives closure under
+filtered colimits. Closure under finite and filtered colimits gives closure under all small
+colimits, and filtered exactness and reflection yield the Grothendieck structure.
 
-The summability test and reflection follow Rodríguez Camargo, *Notes on Solid Geometry*,
+The summability test and reflection follow Rodríguez Camargo, _Notes on Solid Geometry_,
 Definition 3.2.1 and Theorem 3.2.4
 ([arXiv:2603.03012v1](https://arxiv.org/abs/2603.03012v1)).
 -/

@@ -10,6 +10,8 @@ public import TauCeti.Computability.TuringMachine.Emit
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Basic.Finite.Sum
 
+set_option doc.verso true
+
 /-!
 # Polynomial-time bit printers
 
@@ -98,7 +100,8 @@ private def Layout.withArgs (l : Layout V W K) (e : U → V) : Layout U W K wher
 def push (out : K) (bits : List Bool) : Code K :=
   .instruction (bits.foldr (fun b q => .push out (fun _ => b) q) .halt)
 
-/-- In one TM2 step, `push` prepends `bits.reverse` to the output and preserves all other stacks. -/
+/-- In one TM2 step, {name}`push` prepends {lean}`bits.reverse` to the output and preserves all
+other stacks. -/
 theorem eval_push (out : K) (bits : List Bool) (S : K → List Bool) (r : Option Bool) :
     Program.Eval (push out bits) (((), r), S) 1
       (((), r), update S out (bits.reverse ++ S out)) := by
@@ -231,7 +234,7 @@ variable {A : Type} (l : Layout V W K) (extra : A → W) (e : U ↪ W) (h : ∀ 
 /-- Adding read-only arguments preserves the output address. -/
 @[simp] theorem Layout.withExtraArgs_out : (l.withExtraArgs extra e h).out = l.out := (rfl)
 
-/-- The subprogram uses the temporary stacks selected by `e`. -/
+/-- The subprogram uses the temporary stacks selected by {lean}`e`. -/
 @[simp] theorem Layout.withExtraArgs_work :
     (l.withExtraArgs extra e h).work = e.trans l.work := (rfl)
 

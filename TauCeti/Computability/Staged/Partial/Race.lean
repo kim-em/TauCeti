@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.Staged.Partial
 public import TauCeti.Computability.Staged.Race.Relative
 
+set_option doc.verso true
+
 /-!
 # Earliest-discovery races of staged partial functions
 

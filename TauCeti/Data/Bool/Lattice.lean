@@ -6,12 +6,16 @@ Authors: Jin Cheng Guu
 module
 
 public import Mathlib.Data.Fintype.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise infima of Boolean-valued functions
 
-For any set `T` of Boolean-valued functions, `Pi.sInf_apply_eq_true_iff` and
-`Pi.sInf_apply_eq_false_iff` characterize when `sInf T v` is respectively true or false.
+For any set $`T` of Boolean-valued functions, {forward}`Pi.sInf_apply_eq_true_iff` and
+{forward}`Pi.sInf_apply_eq_false_iff` characterize when $`\operatorname{sInf}(T, v)` is respectively
+true or false.
 -/
 
 public section

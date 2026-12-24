@@ -8,19 +8,21 @@ module
 public import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Data.Nat.Factorization.Basic
 
+set_option doc.verso true
+
 /-!
 # Divisibility of powers from prime divisors
 
-If `0 < n ≤ 2 ^ j`, then every prime in `n` occurs to exponent at most `j`.
-Thus `n` divides `m ^ j` whenever each prime dividing `n` divides `m`.
+If $`0 < n \le 2^j`, then every prime in $`n` occurs to exponent at most $`j`.
+Thus $`n` divides $`m^j` whenever each prime dividing $`n` divides $`m`.
 -/
 
 public section
 
 namespace Nat
 
-/-- If `n` is nonzero and at most `2 ^ j`, and every prime dividing `n` divides `m`,
-then `n` divides `m ^ j`. -/
+/-- If {lean}`n` is nonzero and at most $`2^j`, and every prime dividing {lean}`n` divides
+{lean}`m`, then {lean}`n` divides $`m^j`. -/
 theorem dvd_pow_of_le_two_pow_of_forall_prime_dvd (n : ℕ) {m j : ℕ} (hn : n ≠ 0)
     (hj : n ≤ 2 ^ j) (h : ∀ p : ℕ, p.Prime → p ∣ n → p ∣ m) : n ∣ m ^ j := by
   refine (dvd_iff_prime_pow_dvd_dvd _ _).mpr fun p k hp hpk ↦ ?_

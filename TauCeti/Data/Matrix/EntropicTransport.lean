@@ -11,115 +11,131 @@ public import TauCeti.Data.Matrix.Scaling.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 -- The proofs below construct and project the two conditions of transportPolytope directly.
 import all TauCeti.Data.Matrix.Marginals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality and the envelope formulas for finite entropic optimal transport
 
-Let `ι` and `κ` be finite types, let `a : ι → ℝ` and `b : κ → ℝ` be strictly positive marginals of
-equal total mass, and let `ε > 0` be a temperature. For a real cost matrix `C : Matrix ι κ ℝ`, the
-entropically regularised transport problem minimises
+Let $`\iota` and $`\kappa` be finite types, let $`a : \iota \to \mathbb{R}` and
+$`b : \kappa \to \mathbb{R}` be strictly positive marginals of equal total mass, and let
+$`\varepsilon > 0` be a temperature. For a real cost matrix
+$`C : \operatorname{Matrix}(\iota, \kappa, \mathbb{R})`, the entropically regularised transport
+problem minimises
 
-`∑ i, ∑ j, C i j * P i j + ε * relEntropy P (vecMulVec a b)`
+$`\sum_i \sum_j C(i, j) \cdot P(i, j) + \varepsilon \cdot \operatorname{relEntropy}(P, \operatorname{vecMulVec}(a, b))`
 
-over the transport polytope of the nonnegative matrices `P` with row sums `a` and column sums `b`,
-where the relative entropy is taken against the product `a ⊗ b` of the marginals. For probability
-vectors `a` and `b` this is the Kullback–Leibler divergence of the plan from `a ⊗ b`; for other
-masses it differs from the finite-measure divergence by a constant independent of `P` and `C`. Its
-value
-`Matrix.entropicTransportValue C ε a b` is a function of the cost, and this file proves that it is
-differentiable, with the optimal plan as its gradient:
+over the transport polytope of the nonnegative matrices $`P` with row sums $`a` and column sums
+$`b`, where the relative entropy is taken against the product $`a \otimes b` of the marginals. For
+probability vectors $`a` and $`b` this is the Kullback–Leibler divergence of the plan from
+$`a \otimes b`; for other masses it differs from the finite-measure divergence by a constant
+independent of $`P` and $`C`. Its value {forward_lean}`Matrix.entropicTransportValue C ε a b` is
+a function of the cost, and this file proves that it is differentiable, with the optimal plan as
+its gradient:
 
-`D_C OT_ε(C)[H] = ∑ i, ∑ j, P i j * H i j`,
+$`D_C \operatorname{OT}_\varepsilon(C)[H] = \sum_i \sum_j P(i, j) \cdot H(i, j)`,
 
-where `P` is the optimal plan for the cost `C`. This is a genuine derivative and not only a
+where $`P` is the optimal plan for the cost $`C`. This is a genuine derivative and not only a
 one-sided one, because the regularised problem has a unique optimal plan.
 
-The regularised objective is `ε` times the relative entropy against the Gibbs kernel
-`a i * b j * exp (-C i j / ε)`, so its minimiser is the entropy minimiser of
-`TauCeti/Data/Matrix/Scaling/Basic.lean`, which exists and has strictly positive entries. The proof
-of the derivative is quantitative. At a positive minimiser `P` for the cost `C`, the first-order
-condition says that `C + ε log P` integrates to `0` against every matrix with zero row and column
-sums. Comparing the conditions at the minimisers `P` and `Q` for two costs `C` and `C'` gives
+The regularised objective is $`\varepsilon` times the relative entropy against the Gibbs kernel
+$`a(i) \cdot b(j) \cdot \exp(-C(i, j) / \varepsilon)`, so its minimiser is the entropy minimiser of
+{module}`TauCeti.Data.Matrix.Scaling.Basic`, which exists and has strictly positive entries. The
+proof of the derivative is quantitative. At a positive minimiser $`P` for the cost $`C`, the
+first-order condition says that $`C + \varepsilon \log P` integrates to $`0` against every matrix
+with zero row and column sums. Comparing the conditions at the minimisers $`P` and $`Q` for two
+costs $`C` and $`C'` gives
 
-`ε * ∑ i, ∑ j, (P i j - Q i j) * (log (P i j) - log (Q i j)) = ⟪P - Q, C' - C⟫`.
+$`\varepsilon \cdot \sum_i \sum_j (P(i, j) - Q(i, j)) \cdot (\log(P(i, j)) - \log(Q(i, j))) = \langle P - Q, C' - C \rangle`.
 
-Since the entries are at most the total mass `m = ∑ i, a i`, strong monotonicity of the logarithm
-on `(0, m]` bounds the left side below by `ε / m * ‖P - Q‖ ^ 2`, in the Frobenius norm. So the
-optimal plan is an `m / ε`-Lipschitz function of the cost. The value is the minimum of functions
-that are affine in the cost, which squeezes its first-order remainder between `0` and
-`⟪Q - P, C' - C⟫`, hence `|OT_ε(C') - OT_ε(C) - ⟪P, C' - C⟫| ≤ m / ε * ‖C' - C‖ ^ 2`.
+Since the entries are at most the total mass $`m = \sum_i a(i)`, strong monotonicity of the
+logarithm on $`(0, m]` bounds the left side below by $`\varepsilon / m \cdot \|P - Q\|^2`, in the
+Frobenius norm. So the optimal plan is an $`m / \varepsilon`-Lipschitz function of the cost. The
+value is the minimum of functions that are affine in the cost, which squeezes its first-order
+remainder between $`0` and $`\langle Q - P, C' - C \rangle`, hence
+$`|\operatorname{OT}_\varepsilon(C') - \operatorname{OT}_\varepsilon(C) - \langle P, C' - C \rangle| \le m / \varepsilon \cdot \|C' - C\|^2`.
 
 The norm and inner product on matrices are the Frobenius ones of
-`open scoped Matrix.Norms.Frobenius`, with `⟪A, B⟫ = ∑ i, ∑ j, A i j * B i j`. Any norm on the
-finite-dimensional space of matrices gives the same derivative, and in the Frobenius norm the
-Lipschitz constant `m / ε` of the plan does not depend on the sizes of `ι` and `κ`.
+{syntax command}`open scoped Matrix.Norms.Frobenius`, with
+$`\langle A, B \rangle = \sum_i \sum_j A(i, j) \cdot B(i, j)`. Any norm on the finite-dimensional
+space of matrices gives the same derivative, and in the Frobenius norm the Lipschitz constant
+$`m / \varepsilon` of the plan does not depend on the sizes of $`\iota` and $`\kappa`.
 
 The value is also differentiable in the marginals, with the dual potentials as its gradient. Any
-potentials `f : ι → ℝ` and `g : κ → ℝ` bound the objective of every plan below (weak duality),
+potentials $`f : \iota \to \mathbb{R}` and $`g : \kappa \to \mathbb{R}` bound the objective of every
+plan below (weak duality),
 
-`∑ i, a i * f i + ∑ j, b j * g j + ε * (∑ i, a i - ∑ i, ∑ j, a i * b j * E i j) ≤ OT_ε(a, b)`,
-where `E i j = exp ((f i + g j - C i j) / ε)`,
+$`\sum_i a(i) \cdot f(i) + \sum_j b(j) \cdot g(j) + \varepsilon \cdot (\sum_i a(i) - \sum_i \sum_j a(i) \cdot b(j) \cdot E(i, j)) \le \operatorname{OT}_\varepsilon(a, b)`,
+where $`E i j = \exp ((f i + g j - C i j) / \varepsilon)`,
 
-by the supporting line of `u ↦ u * log u` at the Gibbs density `a i * b j * E i j`. A plan of the
-Gibbs form `P i j = a i * b j * E i j` with marginals `a` and `b` makes this an equality, so it is
-optimal and `OT_ε(a, b) = ∑ i, a i * f i + ∑ j, b j * g j` (strong duality). Conversely the optimal
-plan is a diagonal scaling of the Gibbs kernel, so it has this form: the potentials `f` and `g`,
-the Schrödinger potentials of the problem, exist for strictly positive marginals and are the
-logarithms of the scaling factors, times `ε`.
+by the supporting line of $`u \mapsto u \cdot \log u` at the Gibbs density
+$`a(i) \cdot b(j) \cdot E(i, j)`. A plan of the Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot E(i, j)` with marginals $`a` and $`b` makes this an equality, so
+it is optimal and
+$`\operatorname{OT}_\varepsilon(a, b) = \sum_i a(i) \cdot f(i) + \sum_j b(j) \cdot g(j)` (strong
+duality). Conversely the optimal plan is a diagonal scaling of the Gibbs kernel, so it has this
+form: the potentials $`f` and $`g`, the Schrödinger potentials of the problem, exist for strictly
+positive marginals and are the logarithms of the scaling factors, times $`\varepsilon`.
 
-The potentials of `P` at `(a, b)` then give the expansion of the value at nearby marginals
-`(a', b')` of equal total mass. Weak duality at `(a', b')` with the same potentials bounds the
+The potentials of $`P` at $`(a, b)` then give the expansion of the value at nearby marginals
+$`(a', b')` of equal total mass. Weak duality at $`(a', b')` with the same potentials bounds the
 value below by its first-order approximation, up to the bilinear remainder
-`-ε * ∑ i, ∑ j, (a' i - a i) * (b' j - b j) * E i j`. Above, a matrix `D` with marginals
-`a' - a` and `b' - b` moves `P` to a plan of `(a', b')`, whose objective exceeds the first-order
-approximation by at most `ε * ∑ i, ∑ j, D i j ^ 2 / P i j`, from the quadratic upper bound on
-`u ↦ u * log u` at `P i j`. Since `P` is strictly positive, both remainders are
-`O(‖(a', b') - (a, b)‖ ^ 2)`, and on the perturbations `(h, k)` of fixed total masses
+$`-\varepsilon \cdot \sum_i \sum_j (a'(i) - a(i)) \cdot (b'(j) - b(j)) \cdot E(i, j)`. Above, a
+matrix $`D` with marginals $`a' - a` and $`b' - b` moves $`P` to a plan of $`(a', b')`, whose
+objective exceeds the first-order approximation by at most
+$`\varepsilon \cdot \sum_i \sum_j D(i, j)^2 / P(i, j)`, from the quadratic upper bound on
+$`u \mapsto u \cdot \log u` at $`P(i, j)`. Since $`P` is strictly positive, both remainders are
+$`O(\|(a', b') - (a, b)\|^2)`, and on the perturbations $`(h, k)` of fixed total masses
 
-`D_{a,b} OT_ε[(h, k)] = ∑ i, f i * h i + ∑ j, g j * k j`.
+$`D_{a,b} \operatorname{OT}_\varepsilon[(h, k)] = \sum_i f(i) \cdot h(i) + \sum_j g(j) \cdot k(j)`.
 
-The reference measure `a ⊗ b` moves with the marginals, so along a change of total mass the
-derivative acquires the term `-ε * ∑ j, k j`.
+The reference measure $`a \otimes b` moves with the marginals, so along a change of total mass the
+derivative acquires the term $`-\varepsilon \cdot \sum_j k(j)`.
 
 ## Main definitions
 
-* `Matrix.transportPolytope a b`: the nonnegative matrices with row sums `a` and column sums `b`.
-* `Matrix.entropicTransportObjective C ε a b P`: the regularised transport objective of a plan.
-* `Matrix.entropicTransportValue C ε a b`: its infimum over the transport polytope.
+* {forward}`Matrix.transportPolytope` of $`a` and $`b`: the nonnegative matrices with row sums $`a`
+  and column sums $`b`.
+* {forward_lean}`Matrix.entropicTransportObjective C ε a b P`: the regularised transport
+  objective of a plan.
+* {forward_lean}`Matrix.entropicTransportValue C ε a b`: its infimum over the transport polytope.
 
 ## Main results
 
-* `Matrix.entropicTransportObjective_eq_mul_relEntropy`: the objective is `ε` times the relative
-  entropy against the Gibbs kernel `a i * b j * exp (-C i j / ε)`.
-* `Matrix.exists_isMinOn_entropicTransportObjective`: an optimal plan exists whenever the
-  transport polytope is nonempty, and `Matrix.pos_of_isMinOn_entropicTransportObjective`: for a
-  positive temperature and strictly positive marginals, every optimal plan has strictly positive
-  entries.
-* `Matrix.norm_sub_le_of_isMinOn_entropicTransportObjective`: the optimal plan is a
-  `(∑ i, a i) / ε`-Lipschitz function of the cost, and
-  `Matrix.eq_of_isMinOn_entropicTransportObjective`: it is unique.
-* `Matrix.abs_entropicTransportValue_sub_sub_inner_le`: the second-order bound on the first-order
-  remainder of the value.
-* `Matrix.hasGradientAt_entropicTransportValue`: **the envelope formula**, the gradient of the
-  value with respect to the cost is the optimal plan.
-* `Matrix.le_entropicTransportObjective` and `Matrix.le_entropicTransportValue`: weak duality.
-* `Matrix.isMinOn_entropicTransportObjective_iff`: a plan is optimal exactly when it has the Gibbs
-  form `a i * b j * exp ((f i + g j - C i j) / ε)`, and
-  `Matrix.entropicTransportValue_eq_of_eq_mul_exp`: strong duality for its potentials.
-* `Matrix.isBigO_entropicTransportValue_sub_sub`: the quadratic remainder of the first-order
-  expansion of the value in the marginals.
-* `Matrix.hasFDerivWithinAt_entropicTransportValue_marginals` and
-  `Matrix.hasFDerivWithinAt_entropicTransportValue_marginals_fixedMass`: **the envelope formula in
-  the marginals**, along marginals of equal total mass and along fixed total masses.
+* {forward}`Matrix.entropicTransportObjective_eq_mul_relEntropy`: the objective is $`\varepsilon`
+  times the relative entropy against the Gibbs kernel
+  $`a(i) \cdot b(j) \cdot \exp(-C(i, j) / \varepsilon)`.
+* {forward}`Matrix.exists_isMinOn_entropicTransportObjective`: an optimal plan exists whenever the
+  transport polytope is nonempty, and {forward}`Matrix.pos_of_isMinOn_entropicTransportObjective`:
+  for a positive temperature and strictly positive marginals, every optimal plan has strictly
+  positive entries.
+* {forward}`Matrix.norm_sub_le_of_isMinOn_entropicTransportObjective`: the optimal plan is a
+  $`(\sum_i a(i)) / \varepsilon`-Lipschitz function of the cost, and
+  {forward}`Matrix.eq_of_isMinOn_entropicTransportObjective`: it is unique.
+* {forward}`Matrix.abs_entropicTransportValue_sub_sub_inner_le`: the second-order bound on the
+  first-order remainder of the value.
+* {forward}`Matrix.hasGradientAt_entropicTransportValue`: *the envelope formula*, the gradient of
+  the value with respect to the cost is the optimal plan.
+* {forward}`Matrix.le_entropicTransportObjective` and {forward}`Matrix.le_entropicTransportValue`:
+  weak duality.
+* {forward}`Matrix.isMinOn_entropicTransportObjective_iff`: a plan is optimal exactly when it has
+  the Gibbs form $`a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)`, and
+  {forward}`Matrix.entropicTransportValue_eq_of_eq_mul_exp`: strong duality for its potentials.
+* {forward}`Matrix.isBigO_entropicTransportValue_sub_sub`: the quadratic remainder of the
+  first-order expansion of the value in the marginals.
+* {forward}`Matrix.hasFDerivWithinAt_entropicTransportValue_marginals` and
+  {forward}`Matrix.hasFDerivWithinAt_entropicTransportValue_marginals_fixedMass`: *the envelope
+  formula in the marginals*, along marginals of equal total mass and along fixed total masses.
 
 ## References
 
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11 (2019),
-  Section 4.1 and Proposition 4.3, for the regularised problem with reference `a ⊗ b`, its Gibbs
-  kernel and its unique minimiser, Chapter 4 for its dual problem and the scaling form of its
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11 (2019),
+  Section 4.1 and Proposition 4.3, for the regularised problem with reference $`a \otimes b`, its
+  Gibbs kernel and its unique minimiser, Chapter 4 for its dual problem and the scaling form of its
   potentials, and Section 9.1 for the derivatives of the regularised value through Danskin's
   theorem.
-* J. M. Danskin, *The theory of max-min, with applications*, SIAM J. Appl. Math. 14 (1966),
+* J. M. Danskin, _The theory of max-min, with applications_, SIAM J. Appl. Math. 14 (1966),
   641--664, for the differentiation of an optimal value through its optimal solution.
 -/
 
@@ -137,9 +153,9 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-! ### The transport polytope and the regularised problem -/
 
-/-- The entropically regularised transport objective of a plan `P` for the cost `C` at temperature
-`ε`: the transport cost `∑ i, ∑ j, C i j * P i j` plus `ε` times the relative entropy of `P`
-against the product `a ⊗ b` of the marginals. -/
+/-- The entropically regularised transport objective of a plan {lean}`P` for the cost {lean}`C` at
+temperature {lean}`ε`: the transport cost {lean}`∑ i, ∑ j, C i j * P i j` plus {lean}`ε` times the
+relative entropy of {lean}`P` against the product $`a \otimes b` of the marginals. -/
 def entropicTransportObjective (C : Matrix ι κ ℝ) (ε : ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (P : Matrix ι κ ℝ) : ℝ :=
   ∑ i, ∑ j, C i j * P i j + ε * relEntropy P (vecMulVec a b)
@@ -151,7 +167,8 @@ theorem entropicTransportObjective_def (C : Matrix ι κ ℝ) (ε : ℝ) (a : ι
   (rfl)
 
 /-- The value of the entropically regularised transport problem: the infimum of
-`Matrix.entropicTransportObjective C ε a b` over the transport polytope of `a` and `b`. -/
+{lean}`Matrix.entropicTransportObjective C ε a b` over the transport polytope of {lean}`a` and
+{lean}`b`. -/
 def entropicTransportValue (C : Matrix ι κ ℝ) (ε : ℝ) (a : ι → ℝ) (b : κ → ℝ) : ℝ :=
   sInf (C.entropicTransportObjective ε a b '' transportPolytope a b)
 
@@ -169,8 +186,8 @@ theorem entropicTransportValue_eq_of_isMinOn
     rintro _ ⟨Q, hQ, rfl⟩
     exact isMinOn_iff.1 hmin Q hQ⟩
 
-/-- The objective is affine in the cost: changing the cost by `H` changes the objective of `P` by
-`⟪H, P⟫`. -/
+/-- The objective is affine in the cost: changing the cost by {lean}`H` changes the objective of
+{lean}`P` by {lean}`⟪H, P⟫`. -/
 theorem entropicTransportObjective_add (C H : Matrix ι κ ℝ) (ε : ℝ) (a : ι → ℝ) (b : κ → ℝ)
     (P : Matrix ι κ ℝ) :
     (C + H).entropicTransportObjective ε a b P = C.entropicTransportObjective ε a b P + ⟪H, P⟫ := by
@@ -178,9 +195,9 @@ theorem entropicTransportObjective_add (C H : Matrix ι κ ℝ) (ε : ℝ) (a : 
     frobenius_real_inner_eq_sum_mul, add_mul]
   ring
 
-/-- **The Gibbs reformulation.** For nonzero marginals and a nonzero temperature, the regularised
-objective is `ε` times the relative entropy against the Gibbs kernel
-`a i * b j * exp (-C i j / ε)`. -/
+/-- *The Gibbs reformulation.* For nonzero marginals and a nonzero temperature, the regularised
+objective is {lean}`ε` times the relative entropy against the Gibbs kernel
+$`a(i) \cdot b(j) \cdot \exp(-C(i, j) / \varepsilon)`. -/
 theorem entropicTransportObjective_eq_mul_relEntropy (C : Matrix ι κ ℝ) (hε : ε ≠ 0)
     (ha : ∀ i, a i ≠ 0) (hb : ∀ j, b j ≠ 0) (P : Matrix ι κ ℝ) :
     C.entropicTransportObjective ε a b P =
@@ -201,7 +218,7 @@ theorem entropicTransportObjective_eq_mul_relEntropy (C : Matrix ι κ ℝ) (hε
 
 /-- For a positive temperature, a minimiser of the regularised objective over the transport
 polytope minimises the relative entropy against the Gibbs kernel, in the form used by
-`TauCeti/Data/Matrix/Scaling/Basic.lean`. -/
+{Lean.Doc.module}`TauCeti.Data.Matrix.Scaling.Basic`. -/
 private theorem relEntropy_le_of_isMinOn (hε : 0 < ε) (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j)
     (hmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P) :
     ∀ Q : Matrix ι κ ℝ, (∀ i j, 0 ≤ Q i j) → HasMarginals Q a b →
@@ -234,8 +251,8 @@ theorem pos_of_isMinOn_entropicTransportObjective (hε : 0 < ε) (ha : ∀ i, 0 
     ∀ i j, 0 < P i j :=
   pos_of_relEntropy_minOn _ a b ha hb hP.1 hP.2 (relEntropy_le_of_isMinOn hε ha hb hmin)
 
-/-- The first-order condition at an optimal plan `P`: the function `C + ε log P` integrates to `0`
-against every matrix `D` with zero row and column sums. -/
+/-- The first-order condition at an optimal plan {lean}`P`: the function $`C + \varepsilon \log P`
+integrates to $`0` against every matrix {lean}`D` with zero row and column sums. -/
 private theorem sum_sum_mul_add_mul_log_eq_zero (hε : 0 < ε) (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P)
@@ -265,8 +282,8 @@ private theorem sum_sum_mul_add_mul_log_eq_zero (hε : 0 < ε) (ha : ∀ i, 0 < 
   rw [hsplit, hD.sum_sum_mul_add] at h
   simpa [hε.ne'] using h
 
-/-- Comparison of the optimal plans `P` and `Q` for the costs `C` and `C'`:
-`ε * ∑ i, ∑ j, (P i j - Q i j) * (log (P i j) - log (Q i j)) = ⟪P - Q, C' - C⟫`. -/
+/-- Comparison of the optimal plans {lean}`P` and {lean}`Q` for the costs {lean}`C` and {lean}`C'`:
+{lean}`ε * ∑ i, ∑ j, (P i j - Q i j) * (log (P i j) - log (Q i j)) = ⟪P - Q, C' - C⟫`. -/
 private theorem mul_sum_sum_sub_mul_log_sub_log_eq (hε : 0 < ε) (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P)
@@ -293,9 +310,10 @@ private theorem mul_sum_sum_sub_mul_log_sub_log_eq (hε : 0 < ε) (ha : ∀ i, 0
   rw [frobenius_real_inner_eq_sum_mul]
   linarith
 
-/-- **The optimal plan is a Lipschitz function of the cost.** For a positive temperature and
-strictly positive marginals, the optimal plans `P` and `Q` of the regularised problems for the costs
-`C` and `C'` satisfy `‖P - Q‖ ≤ (∑ i, a i) / ε * ‖C - C'‖` in the Frobenius norm. -/
+/-- *The optimal plan is a Lipschitz function of the cost.* For a positive temperature and strictly
+positive marginals, the optimal plans {lean}`P` and {lean}`Q` of the regularised problems for the
+costs {lean}`C` and {lean}`C'` satisfy {lean}`‖P - Q‖ ≤ (∑ i, a i) / ε * ‖C - C'‖` in the Frobenius
+norm. -/
 theorem norm_sub_le_of_isMinOn_entropicTransportObjective (hε : 0 < ε) (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P)
@@ -348,9 +366,10 @@ theorem eq_of_isMinOn_entropicTransportObjective (hε : 0 < ε) (ha : ∀ i, 0 <
 
 /-! ### The envelope formula -/
 
-/-- **The second-order bound on the value.** If `P` is the optimal plan for the cost `C`, then for
-every cost `C'`,
-`|OT_ε(C') - OT_ε(C) - ⟪P, C' - C⟫| ≤ (∑ i, a i) / ε * ‖C' - C‖ ^ 2`. -/
+/-- *The second-order bound on the value.* If {lean}`P` is the optimal plan for the cost {lean}`C`,
+then for every cost {lean}`C'`,
+$`|\operatorname{OT}_\varepsilon(C') - \operatorname{OT}_\varepsilon(C) - \langle P, C' - C \rangle| \le (\sum_i a(i)) / \varepsilon \cdot \|C' - C\|^2`.
+-/
 theorem abs_entropicTransportValue_sub_sub_inner_le (C' : Matrix ι κ ℝ) (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P) :
@@ -380,10 +399,10 @@ theorem abs_entropicTransportValue_sub_sub_inner_le (C' : Matrix ι κ ℝ) (hε
   rw [← real_inner_comm P (C' - C), abs_le]
   constructor <;> linarith [hQP.1, hQP.2]
 
-/-- **The envelope formula.** For a positive temperature and strictly positive marginals, the
-value of the regularised transport problem is differentiable in the cost, and its gradient at `C`,
-for the Frobenius inner product, is the optimal plan `P` for `C`:
-`D_C OT_ε(C)[H] = ∑ i, ∑ j, P i j * H i j`. -/
+/-- *The envelope formula.* For a positive temperature and strictly positive marginals, the value of
+the regularised transport problem is differentiable in the cost, and its gradient at {lean}`C`, for
+the Frobenius inner product, is the optimal plan {lean}`P` for {lean}`C`:
+$`D_C \operatorname{OT}_\varepsilon(C)[H] = \sum_i \sum_j P(i, j) \cdot H(i, j)`. -/
 theorem hasGradientAt_entropicTransportValue (hε : 0 < ε) (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hmin : IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P) :
@@ -406,11 +425,11 @@ theorem entropicTransportValue_le_entropicTransportObjective (hQ : Q ∈ transpo
   rw [entropicTransportValue_eq_of_isMinOn hP hmin]
   exact isMinOn_iff.1 hmin Q hQ
 
-/-- **Weak duality** for the regularised problem. For a positive temperature, any potentials `f`
-and `g` give the lower bound
-`∑ i, a i * f i + ∑ j, b j * g j + ε * (∑ i, a i - ∑ i, ∑ j, a i * b j * E i j)`, where
-`E i j = exp ((f i + g j - C i j) / ε)`, on the objective of every plan with marginals `a` and
-`b`. -/
+/-- *Weak duality* for the regularised problem. For a positive temperature, any potentials {lean}`f`
+and {lean}`g` give the lower bound
+$`\sum_i a(i) \cdot f(i) + \sum_j b(j) \cdot g(j) + \varepsilon \cdot (\sum_i a(i) - \sum_i \sum_j a(i) \cdot b(j) \cdot E(i, j))`,
+where $`E i j = \exp ((f i + g j - C i j) / \varepsilon)`, on the objective of every plan with
+marginals {lean}`a` and {lean}`b`. -/
 theorem le_entropicTransportObjective (hε : 0 < ε) (hQ : Q ∈ transportPolytope a b)
     (f : ι → ℝ) (g : κ → ℝ) :
     ∑ i, a i * f i + ∑ j, b j * g j +
@@ -452,7 +471,7 @@ theorem le_entropicTransportObjective (hε : 0 < ε) (hQ : Q ∈ transportPolyto
         simp only [entropicTransportObjective_def, relEntropy_def, Finset.mul_sum,
           Finset.sum_add_distrib]
 
-/-- **Weak duality** for the value of the regularised problem: for a positive temperature and
+/-- *Weak duality* for the value of the regularised problem: for a positive temperature and
 a nonempty transport polytope, every pair of potentials gives a lower bound on the value. -/
 theorem le_entropicTransportValue (hε : 0 < ε) (h : (transportPolytope a b).Nonempty)
     (f : ι → ℝ) (g : κ → ℝ) :
@@ -463,8 +482,9 @@ theorem le_entropicTransportValue (hε : 0 < ε) (h : (transportPolytope a b).No
     rintro _ ⟨Q, hQ, rfl⟩
     exact le_entropicTransportObjective hε hQ f g)
 
-/-- The objective of a plan of the Gibbs form `a i * b j * exp ((f i + g j - C i j) / ε)` is
-`∑ i, a i * f i + ∑ j, b j * g j`. -/
+/-- The objective of a plan of the Gibbs form
+$`a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` is
+{lean}`∑ i, a i * f i + ∑ j, b j * g j`. -/
 private theorem entropicTransportObjective_eq_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ}
     (hε : ε ≠ 0) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :
@@ -484,8 +504,9 @@ private theorem entropicTransportObjective_eq_of_eq_mul_exp {f : ι → ℝ} {g 
     ← Finset.sum_add_distrib]
   simp only [Finset.mul_sum, ← Finset.sum_add_distrib, hcell]
 
-/-- A plan of the Gibbs form `P i j = a i * b j * exp ((f i + g j - C i j) / ε)` is optimal: the
-potentials `f` and `g` certify it, since weak duality is an equality for them. -/
+/-- A plan of the Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` is optimal: the
+potentials {lean}`f` and {lean}`g` certify it, since weak duality is an equality for them. -/
 theorem isMinOn_entropicTransportObjective_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ}
     (hε : 0 < ε) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :
@@ -499,10 +520,10 @@ theorem isMinOn_entropicTransportObjective_of_eq_mul_exp {f : ι → ℝ} {g : �
   rwa [hmass, sub_self, mul_zero, add_zero,
     ← entropicTransportObjective_eq_of_eq_mul_exp hε.ne' hP hPfg] at h
 
-/-- **Strong duality** at a plan of Gibbs form: if
-`P i j = a i * b j * exp ((f i + g j - C i j) / ε)` lies in the transport polytope, the value of
-the regularised problem is `∑ i, a i * f i + ∑ j, b j * g j`, the dual value of the potentials
-`f` and `g`. -/
+/-- *Strong duality* at a plan of Gibbs form: if
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` lies in the transport
+polytope, the value of the regularised problem is {lean}`∑ i, a i * f i + ∑ j, b j * g j`, the dual
+value of the potentials {lean}`f` and {lean}`g`. -/
 theorem entropicTransportValue_eq_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :
@@ -511,9 +532,10 @@ theorem entropicTransportValue_eq_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ
     (isMinOn_entropicTransportObjective_of_eq_mul_exp hε hP hPfg)).trans
     (entropicTransportObjective_eq_of_eq_mul_exp hε.ne' hP hPfg)
 
-/-- **The Schrödinger potentials.** For a positive temperature and strictly positive marginals, a
-plan in the transport polytope is optimal for the regularised problem exactly when it has the
-Gibbs form `P i j = a i * b j * exp ((f i + g j - C i j) / ε)` for some potentials `f` and `g`. -/
+/-- *The Schrödinger potentials.* For a positive temperature and strictly positive marginals, a plan
+in the transport polytope is optimal for the regularised problem exactly when it has the Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` for some potentials
+$`f` and $`g`. -/
 theorem isMinOn_entropicTransportObjective_iff (hε : 0 < ε) (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b) :
     IsMinOn (C.entropicTransportObjective ε a b) (transportPolytope a b) P ↔
@@ -535,8 +557,8 @@ theorem isMinOn_entropicTransportObjective_iff (hε : 0 < ε) (ha : ∀ i, 0 < a
 /-! ### The derivative of the value in the marginals -/
 
 /-- On the transport polytope, the regularised objective is
-`∑ i, ∑ j, (C i j * Q i j + ε * (Q i j * log (Q i j)))` minus `ε` times the sum of the two
-marginal terms `∑ i, a i * log (a i)` and `∑ j, b j * log (b j)`. -/
+{lean}`∑ i, ∑ j, (C i j * Q i j + ε * (Q i j * log (Q i j)))` minus {lean}`ε` times the sum of the
+two marginal terms {lean}`∑ i, a i * log (a i)` and {lean}`∑ j, b j * log (b j)`. -/
 private theorem entropicTransportObjective_eq_sum_sub (hQ : Q ∈ transportPolytope a b) :
     C.entropicTransportObjective ε a b Q =
       ∑ i, ∑ j, (C i j * Q i j + ε * (Q i j * log (Q i j))) -
@@ -558,7 +580,7 @@ private theorem entropicTransportObjective_eq_sum_sub (hQ : Q ∈ transportPolyt
   ring
 
 omit [Fintype ι] [Fintype κ] in
-/-- A plan of Gibbs form `a i * b j * exp ((f i + g j - C i j) / ε)` for strictly positive
+/-- A plan of Gibbs form {lean}`a i * b j * exp ((f i + g j - C i j) / ε)` for strictly positive
 marginals has strictly positive entries. -/
 private theorem pos_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ} (ha : ∀ i, 0 < a i)
     (hb : ∀ j, 0 < b j) (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε))
@@ -566,10 +588,11 @@ private theorem pos_of_eq_mul_exp {f : ι → ℝ} {g : κ → ℝ} (ha : ∀ i,
   rw [hPfg]
   exact mul_pos (mul_pos (ha i) (hb j)) (exp_pos _)
 
-/-- The first-order term of the expansion in the marginals: on a plan `P` of Gibbs form,
-`C + ε * log P + ε` is the row term `f i + ε * log (a i) + ε` plus the column term
-`g j + ε * log (b j)`, so it integrates against a matrix `D` with marginals `h` and `k` to the sum
-of their integrals against `h` and `k`. -/
+/-- The first-order term of the expansion in the marginals: on a plan {lean}`P` of Gibbs form,
+$`C + \varepsilon \cdot \log P + \varepsilon` is the row term
+$`f(i) + \varepsilon \cdot \log(a(i)) + \varepsilon` plus the column term
+$`g(j) + \varepsilon \cdot \log(b(j))`, so it integrates against a matrix {lean}`D` with marginals
+{lean}`h` and {lean}`k` to the sum of their integrals against {lean}`h` and {lean}`k`. -/
 private theorem sum_sum_mul_add_mul_log_add_eq {f : ι → ℝ} {g : κ → ℝ} (hε : ε ≠ 0)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) {D : Matrix ι κ ℝ}
@@ -585,10 +608,10 @@ private theorem sum_sum_mul_add_mul_log_add_eq {f : ι → ℝ} {g : κ → ℝ}
   simp only [hlog]
   exact hD.sum_sum_mul_add (fun i ↦ f i + ε * log (a i) + ε) fun j ↦ g j + ε * log (b j)
 
-/-- The upper half of the expansion of the value in the marginals: moving the optimal plan `P` of
-Gibbs form by a matrix `D` with marginals `a' - a` and `b' - b` that keeps it nonnegative, the
-value at `a'` and `b'` exceeds its first-order approximation at `a` and `b` by at most
-`ε * ∑ i, ∑ j, D i j ^ 2 / P i j`. -/
+/-- The upper half of the expansion of the value in the marginals: moving the optimal plan {lean}`P`
+of Gibbs form by a matrix {lean}`D` with marginals $`a' - a` and $`b' - b` that keeps it
+nonnegative, the value at {lean}`a'` and {lean}`b'` exceeds its first-order approximation at
+{lean}`a` and {lean}`b` by at most {lean}`ε * ∑ i, ∑ j, D i j ^ 2 / P i j`. -/
 private theorem entropicTransportValue_sub_sub_le {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) {a' : ι → ℝ} {b' : κ → ℝ}
@@ -642,7 +665,7 @@ private theorem entropicTransportValue_sub_sub_le {f : ι → ℝ} {g : κ → �
   linarith [mul_le_mul_of_nonneg_left hrow hε.le, mul_le_mul_of_nonneg_left hcol hε.le]
 
 /-- The lower half of the expansion of the value in the marginals, by weak duality with the
-potentials `f` and `g` of the optimal plan at `a` and `b`. -/
+potentials {lean}`f` and {lean}`g` of the optimal plan at {lean}`a` and {lean}`b`. -/
 private theorem le_entropicTransportValue_sub_sub {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) {a' : ι → ℝ} {b' : κ → ℝ}
@@ -688,9 +711,9 @@ private theorem le_entropicTransportValue_sub_sub {f : ι → ℝ} {g : κ → �
   rw [e1, e2, e3] at hw
   linarith
 
-/-- The cell bounds behind the quadratic remainder in the marginals: if `|x|, |y| ≤ δ` and
-`|d| ≤ 3 * δ`, then `x * y * e` and `d ^ 2 / p` are both at most `(e + 9 / p) * δ ^ 2`, for
-positive `p` and `e`. -/
+/-- The cell bounds behind the quadratic remainder in the marginals: if $`|x|, |y| \le \delta` and
+$`|d| \le 3 \cdot \delta`, then $`x \cdot y \cdot e` and $`d^2 / p` are both at most
+$`(e + 9 / p) \cdot \delta^2`, for positive {lean}`p` and {lean}`e`. -/
 private theorem mul_mul_le_and_sq_div_le {x y d p e δ : ℝ} (hp : 0 < p) (he : 0 < e)
     (hx : |x| ≤ δ) (hy : |y| ≤ δ) (hd : |d| ≤ 3 * δ) :
     x * y * e ≤ (e + 9 / p) * δ ^ 2 ∧ d ^ 2 / p ≤ (e + 9 / p) * δ ^ 2 := by
@@ -708,10 +731,10 @@ private theorem mul_mul_le_and_sq_div_le {x y d p e δ : ℝ} (hp : 0 < p) (he :
       _ = 9 / p * δ ^ 2 := by ring
       _ ≤ (e + 9 / p) * δ ^ 2 := by nlinarith [mul_nonneg he.le (sq_nonneg δ)]
 
-/-- The quantitative expansion of the value in the marginals: for marginals `(a', b')` of equal
-total mass, within a third of the smallest entry of the optimal plan `P` of Gibbs form from
-`(a, b)` in the sup norm, the first-order remainder is at most
-`ε * ∑ i, ∑ j, (exp ((f i + g j - C i j) / ε) + 9 / P i j)` times the squared distance. -/
+/-- The quantitative expansion of the value in the marginals: for marginals $`(a', b')` of equal
+total mass, within a third of the smallest entry of the optimal plan {lean}`P` of Gibbs form from
+$`(a, b)` in the sup norm, the first-order remainder is at most
+{lean}`ε * ∑ i, ∑ j, (exp ((f i + g j - C i j) / ε) + 9 / P i j)` times the squared distance. -/
 private theorem abs_entropicTransportValue_sub_sub_le {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε))
@@ -754,13 +777,13 @@ private theorem abs_entropicTransportValue_sub_sub_le {f : ι → ℝ} {g : κ �
   rw [abs_le]
   constructor <;> linarith
 
-/-- **The quadratic expansion of the value in the marginals.** Let `P` be a plan of Gibbs form
-`P i j = a i * b j * exp ((f i + g j - C i j) / ε)` for strictly positive marginals `a` and `b`
-and a positive temperature, so that `P` is optimal and `f`, `g` are its Schrödinger potentials.
-Along pairs of marginals `(a', b')` of equal total mass, the value at `(a', b')` differs from its
-first-order approximation
-`OT_ε(a, b) + ∑ i, f i * (a' i - a i) + ∑ j, (g j - ε) * (b' j - b j)` by
-`O(‖(a', b') - (a, b)‖ ^ 2)`. -/
+/-- *The quadratic expansion of the value in the marginals.* Let {lean}`P` be a plan of Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` for strictly positive
+marginals {lean}`a` and {lean}`b` and a positive temperature, so that {lean}`P` is optimal and
+{lean}`f`, {lean}`g` are its Schrödinger potentials. Along pairs of marginals $`(a', b')` of equal
+total mass, the value at $`(a', b')` differs from its first-order approximation
+$`\operatorname{OT}_\varepsilon(a, b) + \sum_i f(i) \cdot (a'(i) - a(i)) + \sum_j (g(j) - \varepsilon) \cdot (b'(j) - b(j))`
+by $`O(\|(a', b') - (a, b)\|^2)`. -/
 theorem isBigO_entropicTransportValue_sub_sub {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :
@@ -783,17 +806,19 @@ theorem isBigO_entropicTransportValue_sub_sub {f : ι → ℝ} {g : κ → ℝ} 
   rw [Real.norm_eq_abs, norm_pow, norm_norm]
   exact abs_entropicTransportValue_sub_sub_le hε ha hb hP hPfg hpS hpP
 
-/-- **The envelope formula in the marginals.** Let `P` be a plan of Gibbs form
-`P i j = a i * b j * exp ((f i + g j - C i j) / ε)` for strictly positive marginals `a` and `b`
-and a positive temperature, so that `P` is optimal and `f`, `g` are its Schrödinger potentials.
-Within the pairs of marginals of equal total mass, the value is differentiable at `(a, b)` with
-derivative `(h, k) ↦ ∑ i, f i * h i + ∑ j, (g j - ε) * k j`.
+/-- *The envelope formula in the marginals.* Let {lean}`P` be a plan of Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` for strictly positive
+marginals {lean}`a` and {lean}`b` and a positive temperature, so that {lean}`P` is optimal and
+{lean}`f`, {lean}`g` are its Schrödinger potentials. Within the pairs of marginals of equal total
+mass, the value is differentiable at $`(a, b)` with derivative
+$`(h, k) \mapsto \sum_i f(i) \cdot h(i) + \sum_j (g(j) - \varepsilon) \cdot k(j)`.
 
-The term `-ε * ∑ j, k j` comes from the reference measure `a ⊗ b`, which moves with the
-marginals; it vanishes on the perturbations that keep both total masses fixed, where
-`Matrix.hasFDerivWithinAt_entropicTransportValue_marginals_fixedMass` gives the derivative
-`(h, k) ↦ ∑ i, f i * h i + ∑ j, g j * k j`. Replacing `f` and `g` by `f + c` and `g - c` keeps
-the Gibbs form and changes the derivative only off the equal-mass directions. -/
+The term $`-\varepsilon \cdot \sum_j k(j)` comes from the reference measure $`a \otimes b`, which
+moves with the marginals; it vanishes on the perturbations that keep both total masses fixed, where
+{forward}`Matrix.hasFDerivWithinAt_entropicTransportValue_marginals_fixedMass` gives the derivative
+$`(h, k) \mapsto \sum_i f(i) \cdot h(i) + \sum_j g(j) \cdot k(j)`. Replacing {lean}`f` and {lean}`g`
+by $`f + c` and $`g - c` keeps the Gibbs form and changes the derivative only off the equal-mass
+directions. -/
 theorem hasFDerivWithinAt_entropicTransportValue_marginals {f : ι → ℝ} {g : κ → ℝ} (hε : 0 < ε)
     (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :
@@ -811,12 +836,12 @@ theorem hasFDerivWithinAt_entropicTransportValue_marginals {f : ι → ℝ} {g :
     fun p ↦ ?_
   simp [smul_eq_mul]
 
-/-- **The envelope formula along fixed total masses.** Let `P` be a plan of Gibbs form
-`P i j = a i * b j * exp ((f i + g j - C i j) / ε)` for strictly positive marginals `a` and `b`
-and a positive temperature. Within the pairs of marginals with the total masses of `a` and `b`,
-the value is differentiable at `(a, b)` with derivative
-`(h, k) ↦ ∑ i, f i * h i + ∑ j, g j * k j`: the gradient of the value in the marginals is the pair
-of Schrödinger potentials. -/
+/-- *The envelope formula along fixed total masses.* Let {lean}`P` be a plan of Gibbs form
+$`P(i, j) = a(i) \cdot b(j) \cdot \exp((f(i) + g(j) - C(i, j)) / \varepsilon)` for strictly positive
+marginals {lean}`a` and {lean}`b` and a positive temperature. Within the pairs of marginals with the
+total masses of {lean}`a` and {lean}`b`, the value is differentiable at $`(a, b)` with derivative
+$`(h, k) \mapsto \sum_i f(i) \cdot h(i) + \sum_j g(j) \cdot k(j)`: the gradient of the value in the
+marginals is the pair of Schrödinger potentials. -/
 theorem hasFDerivWithinAt_entropicTransportValue_marginals_fixedMass {f : ι → ℝ} {g : κ → ℝ}
     (hε : 0 < ε) (ha : ∀ i, 0 < a i) (hb : ∀ j, 0 < b j) (hP : P ∈ transportPolytope a b)
     (hPfg : ∀ i j, P i j = a i * b j * exp ((f i + g j - C i j) / ε)) :

@@ -8,6 +8,9 @@ module
 public import TauCeti.Computability.SingleOracle.Code
 import TauCeti.Computability.Partrec.Search
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compiling the search of a stage table
@@ -15,30 +18,31 @@ import TauCeti.Data.PFun.Basic
 A program that computes finite observations on paired inputs can be compiled into a program
 that searches those observations in order. The transformation is primitive recursive on code
 syntax and is independent of the oracle. The compiler uses Mathlib's encoding of optional
-natural numbers, with zero for an absent observation and `y + 1` for an observation of `y`.
+natural numbers, with zero for an absent observation and $`y + 1` for an observation of $`y`.
 
 The exact semantics also cover a program that fails to return an observation: if it diverges
 before the first success, the search cannot reach that success. For a total stage program this
-specializes to Mathlib's `Nat.rfindOpt`, and for a persistent stage table it computes the
+specializes to Mathlib's {name}`Nat.rfindOpt`, and for a persistent stage table it computes the
 presented partial function.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.exists_code_answers_apply`: a single oracle program applies any
-  primitive recursive function to `(n, k)` and the finite oracle prefix `O 0, …, O (k - 1)`,
-  uniformly for every total oracle `O`.
-* `TauCeti.Oracle.Single.Code.exists_code_rfindOpt_answers`: a single oracle program evaluates to
-  the option-valued least search `Nat.rfindOpt` of a primitive recursive function on `(n, k)` and
-  `O 0, …, O (k - 1)`, uniformly for every total oracle `O`.
-* `TauCeti.Oracle.Single.Code.exists_code_rfind_answers`: a single oracle program evaluates to the
-  least witness `k` satisfying a primitive recursive predicate on `(n, k)` and
-  `O 0, …, O (k - 1)`, uniformly for every total oracle `O`.
-* `TauCeti.Oracle.Single.Code.exists_code_dom_iff_exists_answers`: domain characterization of
-  `exists_code_rfind_answers`.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code_answers_apply`: a single oracle program applies
+  any primitive recursive function to $`(n, k)` and the finite oracle prefix
+  $`O 0, \ldots, O (k - 1)`, uniformly for every total oracle $`O`.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code_rfindOpt_answers`: a single oracle program
+  evaluates to the option-valued least search {name}`Nat.rfindOpt` of a primitive recursive function
+  on $`(n, k)` and $`O 0, \ldots, O (k - 1)`, uniformly for every total oracle $`O`.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code_rfind_answers`: a single oracle program evaluates
+  to the least witness $`k` satisfying a primitive recursive predicate on $`(n, k)` and
+  $`O 0, \ldots, O (k - 1)`, uniformly for every total oracle $`O`.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code_dom_iff_exists_answers`: domain characterization
+  of
+  {forward (full := TauCeti.Oracle.Single.Code.exists_code_rfind_answers)}`exists_code_rfind_answers`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter I.3
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter I.3
   (least-number search) and Chapter III.1 (relativization).
 -/
 
@@ -73,9 +77,9 @@ private theorem eval_stageSearchOutput (n : ℕ) :
   | zero => simp
   | succ n ih => simp [eval_prec_succ, ih]
 
-/-- Compile a program on paired inputs `Nat.pair x s` returning encoded optional observations.
-The compiled program on `x` returns the first present value when every earlier stage explicitly
-returns encoded `none`. -/
+/-- Compile a program on paired inputs {forward_lean}`Nat.pair x s` returning encoded optional
+observations. The compiled program on $`x` returns the first present value when every earlier stage
+explicitly returns encoded {name}`none`. -/
 def searchStages (c : Code) : Code :=
   comp (comp stageSearchOutput c)
     (pair (pair left right) (comp (rfind' (comp stageSearchTest c)) (pair (pair left right) zero)))
@@ -113,8 +117,8 @@ private theorem eval_searchStages_bind (c : Code) (x : ℕ) :
   funext s
   rw [eval_comp, hout, Part.bind_eq_bind, Part.bind_some_eq_map]
 
-/-- The compiled search returns `y` precisely when the source program reports `y` at some
-stage and explicitly reports an absent observation at every earlier stage. This holds for
+/-- The compiled search returns {lean}`y` precisely when the source program reports {lean}`y` at
+some stage and explicitly reports an absent observation at every earlier stage. This holds for
 partial oracles and for source programs that themselves may diverge. -/
 theorem mem_eval_searchStages {c : Code} {x y : ℕ} :
     y ∈ eval O (c.searchStages) x ↔
@@ -153,8 +157,8 @@ theorem eval_searchStages {c : Code} {A : ℕ → Option ℕ} {x : ℕ}
 
 /-! ### Uniform prefix search over total oracles -/
 
-/-- A program sending `Nat.pair a k` to the code of the string `O 0, …, O (k - 1)`, relative to
-every total oracle `O`. -/
+/-- A program sending {forward_lean}`Nat.pair a k` to the code of the string
+$`O 0, \ldots, O (k - 1)`, relative to every total oracle $`O`. -/
 private theorem exists_code_answers : ∃ c : Code, ∀ (O : ℕ → ℕ) a k,
     eval (O : ℕ →. ℕ) c (Nat.pair a k) =
       Part.some (encode ((List.range k).map O)) := by
@@ -171,8 +175,9 @@ private theorem exists_code_answers : ∃ c : Code, ∀ (O : ℕ → ℕ) a k,
     rw [eval_prec_succ, ih]
     simp [hcs, Seq.seq, List.range_succ]
 
-/-- A program applying a primitive recursive function `g` to `(n, k, [O 0, …, O (k - 1)])` on the
-input `Nat.pair n k`, relative to every total oracle `O`. -/
+/-- A program applying a primitive recursive function {lean}`g` to
+$`(n, k, [O 0, \ldots, O (k - 1)])` on the input {forward_lean}`Nat.pair n k`, relative to every
+total oracle $`O`. -/
 theorem exists_code_answers_apply {g : ℕ × ℕ × List ℕ → ℕ} (hg : Primrec g) :
     ∃ c : Code, ∀ (O : ℕ → ℕ) n k, eval (O : ℕ →. ℕ) c (Nat.pair n k) =
       Part.some (g (n, k, (List.range k).map O)) := by
@@ -187,9 +192,9 @@ theorem exists_code_answers_apply {g : ℕ × ℕ × List ℕ → ℕ} (hg : Pri
   rw [eval_comp, eval_pair, eval_pair_left_right, hca]
   simp [hcg, Seq.seq]
 
-/-- A single program whose evaluation on `n`, relative to every total oracle `O`, is the
-option-valued least search `Nat.rfindOpt` of a primitive recursive function `g` on `(n, k)` and
-the finite oracle string `O 0, …, O (k - 1)`. -/
+/-- A single program whose evaluation on $`n`, relative to every total oracle $`O`, is the
+option-valued least search {name}`Nat.rfindOpt` of a primitive recursive function {lean}`g` on
+$`(n, k)` and the finite oracle string $`O 0, \ldots, O (k - 1)`. -/
 theorem exists_code_rfindOpt_answers {g : ℕ × ℕ × List ℕ → Option ℕ} (hg : Primrec g) :
     ∃ c : Code, ∀ (O : ℕ → ℕ) n,
       eval (O : ℕ →. ℕ) c n =
@@ -198,9 +203,9 @@ theorem exists_code_rfindOpt_answers {g : ℕ × ℕ × List ℕ → Option ℕ}
     (Primrec.encode.comp hg)
   exact ⟨t.searchStages, fun O n => eval_searchStages (ht O n)⟩
 
-/-- A single program whose evaluation on `n`, relative to every total oracle `O`, is the least
-witness `k` at which a primitive recursive predicate holds of `(n, k)` and the finite oracle string
-`O 0, …, O (k - 1)`. -/
+/-- A single program whose evaluation on $`n`, relative to every total oracle $`O`, is the least
+witness $`k` at which a primitive recursive predicate holds of $`(n, k)` and the finite oracle
+string $`O 0, \ldots, O (k - 1)`. -/
 theorem exists_code_rfind_answers {p : ℕ × ℕ × List ℕ → Bool} (hp : Primrec p) :
     ∃ c : Code, ∀ (O : ℕ → ℕ) n,
       eval (O : ℕ →. ℕ) c n =
@@ -216,9 +221,9 @@ theorem exists_code_rfind_answers {p : ℕ × ℕ × List ℕ → Bool} (hp : Pr
     Nat.mem_rfind (p := fun k => (Part.some (p (n, k, (List.range k).map O)) : Part Bool))]
   simp
 
-/-- A single program whose domain on `n`, relative to every total oracle `O`, is the set of inputs
-admitting a witness `k` at which a primitive recursive predicate holds of `(n, k)` and the finite
-oracle string `O 0, …, O (k - 1)`. -/
+/-- A single program whose domain on $`n`, relative to every total oracle $`O`, is the set of inputs
+admitting a witness $`k` at which a primitive recursive predicate holds of $`(n, k)` and the finite
+oracle string $`O 0, \ldots, O (k - 1)`. -/
 theorem exists_code_dom_iff_exists_answers {p : ℕ × ℕ × List ℕ → Bool} (hp : Primrec p) :
     ∃ c : Code, ∀ (O : ℕ → ℕ) n,
       (eval (O : ℕ →. ℕ) c n).Dom ↔ ∃ k, p (n, k, (List.range k).map O) = true := by

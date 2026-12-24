@@ -6,28 +6,33 @@ Authors: Mfweb
 module
 
 public import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-width bit reversal on natural numbers
 
-`Nat.bitReverse t k` reverses the low `t` digits of `k` using `BitVec.reverse`. Its finite-sum
-formula records the contribution of each set bit. Reversing twice gives `k % 2 ^ t`, and splitting
-the width into two blocks swaps their positions and reverses the digits within each block.
+{forward_lean}`Nat.bitReverse t k` reverses the low $`t` digits of $`k` using
+{name}`BitVec.reverse`. Its finite-sum formula records the contribution of each set bit. Reversing
+twice gives {forward_lean}`k % 2 ^ t`, and splitting the width into two blocks swaps their positions
+and reverses the digits within each block.
 
-Bit `i` of `Nat.bitReverse t k` is bit `t - 1 - i` of `k` for `i < t`, and is clear above the
-width. The equations `Nat.bitReverse_def` and `BitVec.toNat_reverse` pass between this
-natural-number view and the bit-vector view of `BitVec.reverse`, in both directions.
+Bit $`i` of {forward_lean}`Nat.bitReverse t k` is bit $`t - 1 - i` of $`k` for $`i < t`, and is
+clear above the width. The equations {forward}`Nat.bitReverse_def` and
+{forward}`BitVec.toNat_reverse` pass between this natural-number view and the bit-vector view of
+{name}`BitVec.reverse`, in both directions.
 
-On the grid `k < 2 ^ t` of a transform of length `2 ^ t`, `Nat.bitReverse_lt` and
-`Nat.bitReverse_bitReverse` say that bit reversal maps the grid to itself and is an involution
-there [PPST, Lemma 5.1]. This is the reordering of the radix-two fast Fourier transform
-[SB, (2.3.2.8)].
+On the grid $`k < 2^t` of a transform of length $`2^t`, {forward}`Nat.bitReverse_lt` and
+{forward}`Nat.bitReverse_bitReverse` say that bit reversal maps the grid to itself and is an
+involution there \[PPST, Lemma 5.1\]. This is the reordering of the radix-two fast Fourier transform
+\[SB, (2.3.2.8)\].
 
 ## References
 
-* [PPST] G. Plonka, D. Potts, G. Steidl and M. Tasche, *Numerical Fourier Analysis*,
+* \[PPST\] G. Plonka, D. Potts, G. Steidl and M. Tasche, _Numerical Fourier Analysis_,
   Birkhäuser, 2018, Lemma 5.1, p. 238.
-* [SB] J. Stoer and R. Bulirsch, *Introduction to Numerical Analysis*, 3rd ed., Springer, 2002,
+* \[SB\] J. Stoer and R. Bulirsch, _Introduction to Numerical Analysis_, 3rd ed., Springer, 2002,
   (2.3.2.8), p. 85.
 -/
 
@@ -37,17 +42,17 @@ open Finset
 
 namespace Nat
 
-/-- Reverse the low `t` bits of `k`, counting leading zeros as digits. -/
+/-- Reverse the low {lean}`t` bits of {lean}`k`, counting leading zeros as digits. -/
 def bitReverse (t k : ℕ) : ℕ := (BitVec.ofNat t k).reverse.toNat
 
-/-- Bit reversal of a natural number is `BitVec.reverse` of its `t`-bit vector. -/
+/-- Bit reversal of a natural number is {name}`BitVec.reverse` of its {lean}`t`-bit vector. -/
 theorem bitReverse_def (t k : ℕ) : bitReverse t k = (BitVec.ofNat t k).reverse.toNat := (rfl)
 
-/-- The result of reversing `t` bits fits in `t` bits. -/
+/-- The result of reversing {lean}`t` bits fits in {lean}`t` bits. -/
 theorem bitReverse_lt (t k : ℕ) : bitReverse t k < 2 ^ t :=
   (BitVec.ofNat t k).reverse.isLt
 
-/-- Two reversals recover the low `t` bits, including for inputs outside the FFT grid. -/
+/-- Two reversals recover the low {lean}`t` bits, including for inputs outside the FFT grid. -/
 @[simp] theorem bitReverse_bitReverse (t k : ℕ) :
     bitReverse t (bitReverse t k) = k % 2 ^ t := by
   simp only [bitReverse, BitVec.ofNat_toNat, BitVec.setWidth_eq, BitVec.reverse_reverse_eq,
@@ -57,7 +62,8 @@ theorem bitReverse_lt (t k : ℕ) : bitReverse t k < 2 ^ t :=
 @[simp] theorem bitReverse_mod (t k : ℕ) : bitReverse t (k % 2 ^ t) = bitReverse t k := by
   rw [← bitReverse_bitReverse t k, bitReverse_bitReverse, mod_eq_of_lt (bitReverse_lt t k)]
 
-/-- Bit `i` of the reversal is bit `t - 1 - i` of the input when `i < t`, and is clear otherwise. -/
+/-- Bit {lean}`i` of the reversal is bit $`t - 1 - i` of the input when $`i < t`, and is clear
+otherwise. -/
 @[simp] theorem testBit_bitReverse (t k i : ℕ) :
     (bitReverse t k).testBit i = (decide (i < t) && k.testBit (t - 1 - i)) := by
   simp only [bitReverse_def, BitVec.testBit_toNat, BitVec.getLsbD_reverse,
@@ -83,7 +89,7 @@ theorem bitReverse_succ (t k : ℕ) :
     Nat.add_one_sub_one, BitVec.getLsbD_ofNat, bitReverse]
   simp only [Nat.lt_succ_self, decide_true, Bool.true_and]
 
-/-- In the FFT index sum, the bit at position `i` contributes at position `t - 1 - i`. -/
+/-- In the FFT index sum, the bit at position $`i` contributes at position $`t - 1 - i`. -/
 theorem bitReverse_eq_sum (t k : ℕ) :
     bitReverse t k = ∑ i ∈ range t, if k.testBit i then 2 ^ (t - 1 - i) else 0 := by
   induction t with
@@ -99,7 +105,7 @@ theorem bitReverse_eq_sum (t k : ℕ) :
       split <;> simp
     · cases k.testBit t <;> simp
 
-/-- Reversal across a block boundary. The low `v` bits move above the high `u` bits. -/
+/-- Reversal across a block boundary. The low {lean}`v` bits move above the high {lean}`u` bits. -/
 theorem bitReverse_add (u v k : ℕ) :
     bitReverse (u + v) k = bitReverse v k * 2 ^ u + bitReverse u (k / 2 ^ v) := by
   have h : BitVec.ofNat (u + v) k =

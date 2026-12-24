@@ -7,13 +7,18 @@ module
 
 public import Mathlib.Data.Option.Basic
 public import Mathlib.Data.Set.CoeSort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting partial maps to subsets
 
-A partial map `g : α → Option β` that sends the elements of `s : Set α` on which it is defined into
-`t : Set β` restricts to a partial map `s → Option t`, `Set.optionRestrict`. It is the partial-map
-analogue of `Set.MapsTo.restrict`, and is defined and undefined exactly where `g` is.
+A partial map {forward_lean}`(g : α → Option β)` that sends the elements of
+{forward_lean}`(s : Set α)` on which it is defined into {forward_lean}`(t : Set β)` restricts to a
+partial map {forward_lean}`s → Option t`, {forward}`Set.optionRestrict`. It is the partial-map
+analogue of {name (scope := "Mathlib.Data.Set.Operations")}`Set.MapsTo.restrict`, and is defined
+and undefined exactly where $`g` is.
 -/
 
 public section
@@ -22,7 +27,7 @@ namespace Set
 
 variable {α β : Type*} (s : Set α) (t : Set β)
 
-/-- A partial map sending `s` into `t`, as a partial map from `s` to `t`. -/
+/-- A partial map sending {lean}`s` into {lean}`t`, as a partial map from {lean}`s` to {lean}`t`. -/
 def optionRestrict (g : α → Option β) (hg : ∀ ⦃x y⦄, g x = some y → x ∈ s → y ∈ t) (x : s) :
     Option t :=
   (g x).pmap (fun y hy => ⟨y, hg hy x.property⟩) fun _ h => h

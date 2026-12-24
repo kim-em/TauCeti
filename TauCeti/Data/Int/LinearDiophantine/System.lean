@@ -13,29 +13,32 @@ import TauCeti.Computability.Primrec.Bitwise
 import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small solutions of linear Diophantine systems over the natural numbers
 
-Below every solution `x` in natural numbers of a system `A *ᵥ x = b` of linear equations with
+Below every solution $`x` in natural numbers of a system $`A x = b` of linear equations with
 integer coefficients lies a solution whose entries are bounded by a primitive-recursive function
-of a common bound `M` for the number of unknowns, the absolute values of the coefficients and
+of a common bound $`M` for the number of unknowns, the absolute values of the coefficients and
 the absolute values of the right-hand sides. The number of equations does not matter: the rows
-of a matrix with at most `M` columns and entries in `[-M, M]` take at most `(2 * M + 1) ^ M`
+of a matrix with at most $`M` columns and entries in $`[-M, M]` take at most $`(2 \cdot M + 1)^M`
 values. Only the primitive recursiveness of the bounds is asserted, not a particular formula.
 
 The bound for a homogeneous system is proved by induction on the number of distinct equations,
-starting from the bound `TauCeti.exists_le_sum_mul_eq_zero` for one equation: every solution of
-one equation is a combination, with coefficients in `ℕ`, of its nonzero solutions of total size
-at most `2 * M + 1`, and the remaining equations become a system with one equation fewer in the
-multiplicities. An inhomogeneous system is made homogeneous by one further unknown.
+starting from the bound {name}`TauCeti.exists_le_sum_mul_eq_zero` for one equation: every solution
+of one equation is a combination, with coefficients in $`\mathbb{N}`, of its nonzero solutions of
+total size at most $`2 \cdot M + 1`, and the remaining equations become a system with one equation
+fewer in the multiplicities. An inhomogeneous system is made homogeneous by one further unknown.
 
 ## Main results
 
-* `TauCeti.exists_primrec_bound_le_mulVec_eq_zero`: a nonzero solution of a homogeneous system
-  lies above a nonzero solution of primitive-recursively bounded total size.
-* `TauCeti.exists_primrec_bound_le_mulVec_eq`: a solution of `A *ᵥ x = b` lies above a solution
-  with primitive-recursively bounded entries.
+* {forward}`TauCeti.exists_primrec_bound_le_mulVec_eq_zero`: a nonzero solution of a homogeneous
+  system lies above a nonzero solution of primitive-recursively bounded total size.
+* {forward}`TauCeti.exists_primrec_bound_le_mulVec_eq`: a solution of $`A x = b` lies above a
+  solution with primitive-recursively bounded entries.
 
 ## References
 
@@ -276,10 +279,10 @@ private lemma exists_le_mulVec_eq_of_homogenization {m n : Type*} [Fintype n] (A
     refine ⟨fun j => y (some j), fun j => hyx (some j), by simpa using hy, fun j => ?_⟩
     exact (single_le_sum (fun o _ => Nat.zero_le (y o)) (mem_univ (some j))).trans hyB
 
-/-- A nonzero solution in natural numbers of a homogeneous linear system with integer
-coefficients lies coordinatewise above a nonzero solution whose entries add up to at most
-`β M`, where `β` is primitive recursive and `M` bounds the number of unknowns and the absolute
-values of the coefficients; the equations may be indexed by any type. -/
+/-- A nonzero solution in natural numbers of a homogeneous linear system with integer coefficients
+lies coordinatewise above a nonzero solution whose entries add up to at most $`\beta M`, where
+$`\beta` is primitive recursive and $`M` bounds the number of unknowns and the absolute values of
+the coefficients; the equations may be indexed by any type. -/
 theorem exists_primrec_bound_le_mulVec_eq_zero :
     ∃ β : ℕ → ℕ, Primrec β ∧ ∀ {m : Type u} {n : Type v} [Fintype n] (M : ℕ) (A : Matrix m n ℤ),
       Fintype.card n ≤ M → (∀ i j, |A i j| ≤ M) → ∀ x : n → ℕ, A *ᵥ (fun j => (x j : ℤ)) = 0 →
@@ -290,10 +293,10 @@ theorem exists_primrec_bound_le_mulVec_eq_zero :
     exists_le_forall_sum_mul_eq_zero _ M 1 R hn hcard hRM x ((hR x).mp hx) hx0
   exact ⟨y, hy0, hyx, (hR y).mpr hyR, by simpa [homogeneousBound] using hy⟩
 
-/-- **Small solutions of linear Diophantine systems.** There is a primitive-recursive function
-`δ` such that below every solution in natural numbers of a system `A *ᵥ x = b` with integer
-coefficients, at most `M` unknowns, coefficients and right-hand sides of absolute value at most
-`M`, and any number of equations, lies a solution with all entries at most `δ M`. -/
+/-- *Small solutions of linear Diophantine systems.* There is a primitive-recursive function
+$`\delta` such that below every solution in natural numbers of a system $`A x = b` with integer
+coefficients, at most $`M` unknowns, coefficients and right-hand sides of absolute value at most
+$`M`, and any number of equations, lies a solution with all entries at most $`\delta M`. -/
 theorem exists_primrec_bound_le_mulVec_eq :
     ∃ δ : ℕ → ℕ, Primrec δ ∧ ∀ {m : Type u} {n : Type v} [Fintype n] (M : ℕ) (A : Matrix m n ℤ)
       (b : m → ℤ), Fintype.card n ≤ M → (∀ i j, |A i j| ≤ M) → (∀ i, |b i| ≤ M) → ∀ x : n → ℕ,

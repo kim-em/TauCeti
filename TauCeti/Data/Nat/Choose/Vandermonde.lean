@@ -9,42 +9,48 @@ public import Mathlib.Algebra.Order.Antidiag.Pi
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Data.Nat.Choose.Vandermonde
 import TauCeti.Algebra.Order.Antidiag.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vandermonde's identity for finitely many groups
 
-Choosing `n` objects from a disjoint union of groups of sizes `K i`, for `i ∈ s`, amounts to
-choosing `k i` objects from each group, for some function `k` whose values sum to `n`.  Counting
+Choosing $`n` objects from a disjoint union of groups of sizes $`K(i)`, for $`i \in s`, amounts to
+choosing $`k(i)` objects from each group, for some function $`k` whose values sum to $`n`.  Counting
 both ways gives the multivariate Vandermonde identity
 
-```text
-  ∑ k ∈ s.piAntidiag n, ∏ i ∈ s, choose (K i) (k i) = choose (∑ i ∈ s, K i) n.
+```leanTerm
+fun (ι : Type) [DecidableEq ι] (s : Finset ι) (K : ι → ℕ) (n : ℕ) =>
+  ∑ k ∈ s.piAntidiag n, ∏ i ∈ s, Nat.choose (K i) (k i) = Nat.choose (∑ i ∈ s, K i) n
 ```
 
-Restricting to the choices with a prescribed number `m` of objects from one group `i` leaves
-`choose (K i) m` choices there, times the Vandermonde count for the remaining groups. These
-identities normalize the multivariate hypergeometric distribution and compute its coordinate
-marginals.  Grouping the categories along a map `f` and prescribing the number of objects drawn
-from each group gives a product of Vandermonde counts, one for each group; this is the
+Restricting to the choices with a prescribed number $`m` of objects from one group $`i` leaves
+$`\operatorname{choose}(K(i), m)` choices there, times the Vandermonde count for the remaining
+groups. These identities normalize the multivariate hypergeometric distribution and compute its
+coordinate marginals. Grouping the categories along a map $`f` and prescribing the number of objects
+drawn from each group gives a product of Vandermonde counts, one for each group; this is the
 aggregation property of the multivariate hypergeometric distribution.
 
-Ordering the `n` chosen objects multiplies both sides by `n!`: the multinomial coefficients times
-the falling factorials `(K i).descFactorial (k i)` sum to the falling factorial
-`(∑ i ∈ s, K i).descFactorial n`.
+Ordering the $`n` chosen objects multiplies both sides by $`n!`: the multinomial coefficients times
+the falling factorials $`\operatorname{descFactorial}(K(i), k(i))` sum to the falling factorial
+$`\operatorname{descFactorial}\left(\sum_{i \in s} K(i), n\right)`.
 
 ## Main results
 
-* `Finset.sum_piAntidiag_prod_choose`: the multivariate Vandermonde identity, generalizing
-  Mathlib's `Nat.add_choose_eq`.
-* `Finset.sum_piAntidiag_multinomial_mul_prod_descFactorial`: its falling-factorial form,
-  `∑ k ∈ s.piAntidiag n, multinomial s k * ∏ i ∈ s, (K i)_(k i) = (∑ i ∈ s, K i)_n`.
-* `Finset.sum_filter_piAntidiag_prod_choose`: the same count with one coordinate prescribed.
-* `Finset.sum_filter_piAntidiag_prod_choose_fiberwise`: the same count with the totals over the
-  fibres of a map prescribed.
-* `Finset.sum_filter_antidiagonal_choose`: Vandermonde's identity summed over pairs in
-  `antidiagonal m ×ˢ antidiagonal n` with fixed coordinatewise sum `(a, b)`.
-* `Nat.sum_range_neg_one_pow_mul_choose_mul_choose`: the alternating convolution
-  `∑_j (-1)ʲ C(n, j) C(k + m - j, k) = C(k + m - n, m)` for `n ≤ k + m`, in any ring.
+* {forward}`Finset.sum_piAntidiag_prod_choose`: the multivariate Vandermonde identity, generalizing
+  Mathlib's {name}`Nat.add_choose_eq`.
+* {forward}`Finset.sum_piAntidiag_multinomial_mul_prod_descFactorial`: its falling-factorial form,
+  $`\sum_{k \in \operatorname{piAntidiag}(s, n)} \operatorname{multinomial}(s, k) \cdot \prod_{i \in s} (K(i))_{k(i)} = \left(\sum_{i \in s} K(i)\right)_n`.
+* {forward}`Finset.sum_filter_piAntidiag_prod_choose`: the same count with one coordinate
+  prescribed.
+* {forward}`Finset.sum_filter_piAntidiag_prod_choose_fiberwise`: the same count with the totals over
+  the fibres of a map prescribed.
+* {forward}`Finset.sum_filter_antidiagonal_choose`: Vandermonde's identity summed over pairs in
+  $`\operatorname{antidiagonal}(m) \times \operatorname{antidiagonal}(n)` with fixed coordinatewise
+  sum $`(a, b)`.
+* {forward}`Nat.sum_range_neg_one_pow_mul_choose_mul_choose`: the alternating convolution
+  $`\sum_j (-1)^j C(n, j) C(k + m - j, k) = C(k + m - n, m)` for $`n \le k + m`, in any ring.
 -/
 
 public section
@@ -53,8 +59,8 @@ namespace Finset
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- **Vandermonde's identity** for finitely many groups: the ways of choosing `n` objects from
-groups of sizes `K i`, `i ∈ s`, sorted by how many come from each group. -/
+/-- *Vandermonde's identity* for finitely many groups: the ways of choosing {lean}`n` objects from
+groups of sizes $`K(i)`, $`i \in s`, sorted by how many come from each group. -/
 theorem sum_piAntidiag_prod_choose (s : Finset ι) (K : ι → ℕ) (n : ℕ) :
     ∑ k ∈ s.piAntidiag n, ∏ i ∈ s, (K i).choose (k i) = (∑ i ∈ s, K i).choose n := by
   induction s using Finset.cons_induction generalizing n with
@@ -72,9 +78,9 @@ theorem sum_piAntidiag_prod_choose (s : Finset ι) (K : ι → ℕ) (n : ℕ) :
       have hia : i ≠ a := ne_of_mem_of_not_mem hi has
       simp [hia]
 
-/-- **Vandermonde's identity** for falling factorials: the ways of choosing an ordered list of
-`n` objects from groups of sizes `K i`, `i ∈ s`, sorted by how many come from each group. This is
-`n!` times `Finset.sum_piAntidiag_prod_choose`. -/
+/-- *Vandermonde's identity* for falling factorials: the ways of choosing an ordered list of
+{lean}`n` objects from groups of sizes $`K(i)`, $`i \in s`, sorted by how many come from each group.
+This is $`n!` times {name}`Finset.sum_piAntidiag_prod_choose`. -/
 theorem sum_piAntidiag_multinomial_mul_prod_descFactorial (s : Finset ι) (K : ι → ℕ) (n : ℕ) :
     ∑ k ∈ s.piAntidiag n, Nat.multinomial s k * ∏ i ∈ s, (K i).descFactorial (k i) =
       (∑ i ∈ s, K i).descFactorial n := by
@@ -83,9 +89,9 @@ theorem sum_piAntidiag_multinomial_mul_prod_descFactorial (s : Finset ι) (K : �
   simp_rw [Nat.descFactorial_eq_factorial_mul_choose, prod_mul_distrib, ← mul_assoc,
     mul_comm (Nat.multinomial s k), Nat.multinomial_spec, (mem_piAntidiag.1 hk).1]
 
-/-- The ways of choosing `n` objects from groups of sizes `K j`, `j ∈ s`, with exactly `m`
-objects from the group `i ∈ s`: there are `choose (K i) m` choices in that group, times the
-Vandermonde count for the other groups. -/
+/-- The ways of choosing {lean}`n` objects from groups of sizes $`K(j)`, $`j \in s`, with exactly
+{lean}`m` objects from the group $`i \in s`: there are $`\operatorname{choose}(K(i), m)` choices in
+that group, times the Vandermonde count for the other groups. -/
 theorem sum_filter_piAntidiag_prod_choose {s : Finset ι} {i : ι} (hi : i ∈ s) (K : ι → ℕ)
     (n m : ℕ) :
     ∑ k ∈ s.piAntidiag n with k i = m, ∏ j ∈ s, (K j).choose (k j) =
@@ -126,10 +132,10 @@ theorem sum_filter_piAntidiag_prod_choose {s : Finset ι} {i : ι} (hi : i ∈ s
       omega
     simp [ha]
 
-/-- **Vandermonde's identity** grouped along a map `f : ι → κ`: the ways of choosing objects from
-groups of sizes `K i` so that, for every `j`, exactly `m j` objects come from the groups in the
-fibre of `f` over `j`.  Merging the groups of each fibre into one group of size
-`∑ i with f i = j, K i` counts these choices as a product of binomial coefficients. -/
+/-- *Vandermonde's identity* grouped along a map $`f : \iota \to \kappa`: the ways of choosing
+objects from groups of sizes $`K(i)` so that, for every $`j`, exactly $`m(j)` objects come from the
+groups in the fibre of {lean}`f` over $`j`. Merging the groups of each fibre into one group of size
+$`\sum_{i,\ f(i) = j} K(i)` counts these choices as a product of binomial coefficients. -/
 theorem sum_filter_piAntidiag_prod_choose_fiberwise {κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq κ] (f : ι → κ) (K : ι → ℕ) (m : κ → ℕ) :
     ∑ k ∈ (univ : Finset ι).piAntidiag (∑ j, m j) with ∀ j, ∑ i with f i = j, k i = m j,
@@ -164,9 +170,10 @@ theorem sum_filter_piAntidiag_prod_choose_fiberwise {κ : Type*} [Fintype ι] [F
     rw [← prod_fiberwise univ f]
     exact prod_congr rfl fun j _ ↦ prod_congr rfl fun i hi ↦ by simp [(mem_filter.mp hi).2]
 
-/-- **Vandermonde's identity** filtered by coordinatewise sums: for `a + b = m + n`, summing
-`a.choose pq.1.1 * b.choose pq.1.2` over pairs `pq ∈ antidiagonal m ×ˢ antidiagonal n` whose
-coordinatewise sums equal `(a, b)` gives `(m + n).choose m`. -/
+/-- *Vandermonde's identity* filtered by coordinatewise sums: for $`a + b = m + n`, summing
+{lean}`fun pq : (ℕ × ℕ) × (ℕ × ℕ) => a.choose pq.1.1 * b.choose pq.1.2` over pairs
+$`pq \in \operatorname{antidiagonal}(m) \times \operatorname{antidiagonal}(n)` whose coordinatewise
+sums equal $`(a, b)` gives {lean}`(m + n).choose m`. -/
 theorem sum_filter_antidiagonal_choose (m n a b : ℕ) (hab : a + b = m + n) :
     ∑ pq ∈ (antidiagonal m ×ˢ antidiagonal n).filter
         (fun pq ↦ (pq.1.1 + pq.2.1, pq.1.2 + pq.2.2) = (a, b)),
@@ -195,8 +202,8 @@ end Finset
 namespace Nat
 
 open Polynomial in
-/-- The alternating convolution `∑_{j ≤ n} (-1)ʲ C(n, j) C(k + m - j, k) = C(k + m - n, m)` for
-`n ≤ k + m`, in any ring. -/
+/-- The alternating convolution $`\sum_{j \le n} (-1)^j C(n, j) C(k + m - j, k) = C(k + m - n, m)`
+for $`n \le k + m`, in any ring. -/
 theorem sum_range_neg_one_pow_mul_choose_mul_choose {R : Type*} [Ring R] {k m n : ℕ}
     (hn : n ≤ k + m) :
     ∑ j ∈ Finset.range (n + 1), ((-1) ^ j * n.choose j * (k + m - j).choose k : R) =

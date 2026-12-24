@@ -13,52 +13,58 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Data.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multisets compared through their counts
 
-In a partial order, the number of elements of a multiset at most `a` splits into the multiplicity
-of `a` and the number of elements below `a` (`Multiset.countP_le_eq_count_add_countP_lt`), and
-dually above `a` (`Multiset.countP_ge_eq_count_add_countP_gt`). A multiset is determined by the
-numbers of its elements at least `a`, for `a` ranging over its elements
-(`Multiset.eq_of_forall_mem_countP_ge_eq`).
+In a partial order, the number of elements of a multiset at most $`a` splits into the multiplicity
+of $`a` and the number of elements below $`a`
+({forward}`Multiset.countP_le_eq_count_add_countP_lt`), and dually above $`a`
+({forward}`Multiset.countP_ge_eq_count_add_countP_gt`). A multiset is determined by the numbers of
+its elements at least $`a`, for $`a` ranging over its elements
+({forward}`Multiset.eq_of_forall_mem_countP_ge_eq`).
 
-In particular, a multiset `s` of natural numbers is determined by its *initial counts*
-`countP (· ≤ n) s`, the numbers of its elements of size at most `n`
-(`Multiset.ext_countP_le`). Its sum is read off the complementary counts:
-`s.sum = ∑_{k < B} countP (k < ·) s` for every bound `B` on the elements of `s`
-(`Multiset.sum_eq_sum_range_countP_lt`), each element `x` being counted once for every `k < x`.
+In particular, a multiset $`s` of natural numbers is determined by its _initial counts_
+$`\operatorname{countP}(\cdot \le n, s)`, the numbers of its elements of size at most $`n`
+({forward}`Multiset.ext_countP_le`). Its sum is read off the complementary counts:
+$`\operatorname{sum}(s) = \sum_{k < B} \operatorname{countP}(k < \cdot, s)` for every bound $`B` on
+the elements of $`s` ({forward}`Multiset.sum_eq_sum_range_countP_lt`), each element $`x` being
+counted once for every $`k < x`.
 
-Suppose that `s` and `t` have the same cardinality and that, for every `n`, `t` has at least as many
-elements of size at most `n` as `s` does. Then `t` is pointwise smaller than `s` after sorting, so
-`t.sum ≤ s.sum`, and equality of the sums forces `s = t`
-(`Multiset.eq_of_forall_countP_le_le_of_sum_le`).
+Suppose that $`s` and $`t` have the same cardinality and that, for every $`n`, $`t` has at least as
+many elements of size at most $`n` as $`s` does. Then $`t` is pointwise smaller than $`s` after
+sorting, so {forward_lean}`(t : Multiset ℕ).sum ≤ (s : Multiset ℕ).sum`, and equality of the sums
+forces $`s = t` ({forward}`Multiset.eq_of_forall_countP_le_le_of_sum_le`).
 
 This is the combinatorial step in comparing the degrees of homogeneous generators of two graded
-polynomial algebras `A ⊆ B` of the same dimension: algebraic independence bounds the number of
-generators of `A` of degree at most `n` by the corresponding number for `B`, and an independent
-computation of the sums of the degrees then shows that the two multisets of degrees coincide
-(`Multiset.eq_of_forall_countP_le_le_of_sum_le`). The same initial-count comparison also shows that
-any multiset `s : Multiset ℕ` with `s.sum ≤ s.card * (s.card - 1) / 2` and
-`s ≠ Multiset.range s.card` has strictly more than `k` elements below some `k`
-(`Multiset.exists_lt_countP_lt_of_sum_le_of_ne_range`).
+polynomial algebras $`A \subseteq B` of the same dimension: algebraic independence bounds the number
+of generators of $`A` of degree at most $`n` by the corresponding number for $`B`, and an
+independent computation of the sums of the degrees then shows that the two multisets of degrees
+coincide ({forward}`Multiset.eq_of_forall_countP_le_le_of_sum_le`). The same initial-count
+comparison also shows that any multiset {forward_lean}`(s : Multiset ℕ)` with
+{forward_lean}`(s : Multiset ℕ).sum ≤ s.card * (s.card - 1) / 2` and
+{forward_lean}`s ≠ Multiset.range s.card` has strictly more than $`k` elements below some $`k`
+({forward}`Multiset.exists_lt_countP_lt_of_sum_le_of_ne_range`).
 
-The counts `countP (j < ·)` also describe shifting by one. They satisfy the recursion
-`countP (j < ·) s = count (j + 1) s + countP (j + 1 < ·) s`
-(`Multiset.countP_lt_eq_count_add_one_add_countP_add_one_lt`), and for multisets `D`, `H` of
-positive integers, `D + H` is `H` shifted up by one together with `card D` copies of `1` exactly
-when each `j ≥ 1` occurs in `H` as often as there are members of `D` above `j`
-(`Multiset.add_eq_replicate_one_add_map_add_one_iff`). This is the counting step in reading the
-heights of the roots of a root system off the factors `1 + t + ⋯ + t^{d - 1}` of the Poincaré
-polynomial of its Weyl group.
+The counts $`\operatorname{countP}(j < \cdot)` also describe shifting by one. They satisfy the
+recursion {forward_lean (ns := Multiset)}`countP (j < ·) s = count (j + 1) s + countP (j + 1 < ·) s`
+({forward}`Multiset.countP_lt_eq_count_add_one_add_countP_add_one_lt`), and for multisets $`D`, $`H`
+of positive integers, $`D + H` is $`H` shifted up by one together with $`\operatorname{card} D`
+copies of $`1` exactly when each $`j \ge 1` occurs in $`H` as often as there are members of $`D`
+above $`j` ({forward}`Multiset.add_eq_replicate_one_add_map_add_one_iff`). This is the counting step
+in reading the heights of the roots of a root system off the factors $`1 + t + \cdots + t^{d - 1}`
+of the Poincaré polynomial of its Weyl group.
 -/
 
 public section
 
 namespace Multiset
 
-/-- The number of elements at most `a` is the multiplicity of `a` plus the number of elements
-smaller than `a`. -/
+/-- The number of elements at most {lean}`a` is the multiplicity of {lean}`a` plus the number of
+elements smaller than {lean}`a`. -/
 theorem countP_le_eq_count_add_countP_lt {α : Type*} [PartialOrder α] [DecidableEq α]
     [DecidableLE α] [DecidableLT α] (s : Multiset α) (a : α) :
     s.countP (· ≤ a) = s.count a + s.countP (· < a) := by
@@ -70,16 +76,16 @@ theorem countP_le_eq_count_add_countP_lt {α : Type*} [PartialOrder α] [Decidab
     · have hle : b ≤ a ↔ b < a := ⟨fun h ↦ h.lt_of_ne hba, le_of_lt⟩
       simp only [countP_cons, count_cons_of_ne hba.symm, ih, hle, add_assoc]
 
-/-- The number of elements at least `a` is the multiplicity of `a` plus the number of elements
-larger than `a`. -/
+/-- The number of elements at least {lean}`a` is the multiplicity of {lean}`a` plus the number of
+elements larger than {lean}`a`. -/
 theorem countP_ge_eq_count_add_countP_gt {α : Type*} [PartialOrder α] [DecidableEq α]
     [DecidableLE α] [DecidableLT α] (s : Multiset α) (a : α) :
     s.countP (a ≤ ·) = s.count a + s.countP (a < ·) :=
   countP_le_eq_count_add_countP_lt (α := αᵒᵈ) s a
 
-/-- **A multiset in a linear order is determined by its upper counts.** If, for every element `a`
-of `s` or `t`, the multisets `s` and `t` have the same number of elements at least `a`, then
-`s = t`. -/
+/-- *A multiset in a linear order is determined by its upper counts.* If, for every element $`a` of
+{lean}`s` or {lean}`t`, the multisets {lean}`s` and {lean}`t` have the same number of elements at
+least $`a`, then $`s = t`. -/
 theorem eq_of_forall_mem_countP_ge_eq {α : Type*} [LinearOrder α] {s t : Multiset α}
     (h : ∀ a ∈ s + t, s.countP (a ≤ ·) = t.countP (a ≤ ·)) : s = t := by
   ext a
@@ -104,8 +110,8 @@ theorem eq_of_forall_mem_countP_ge_eq {α : Type*} [LinearOrder α] {s t : Multi
   · rw [count_eq_zero.2 fun has ↦ ha (mem_add.2 (Or.inl has)),
       count_eq_zero.2 fun hat ↦ ha (mem_add.2 (Or.inr hat))]
 
-/-- The number of elements larger than `a` is the multiplicity of `a + 1` plus the number of
-elements larger than `a + 1`. -/
+/-- The number of elements larger than {lean}`a` is the multiplicity of $`a + 1` plus the number of
+elements larger than $`a + 1`. -/
 theorem countP_lt_eq_count_add_one_add_countP_add_one_lt (s : Multiset ℕ) (a : ℕ) :
     s.countP (a < ·) = s.count (a + 1) + s.countP (a + 1 < ·) := by
   induction s using Multiset.induction_on with
@@ -114,14 +120,16 @@ theorem countP_lt_eq_count_add_one_add_countP_add_one_lt (s : Multiset ℕ) (a :
     simp only [countP_cons, count_cons, ih]
     split_ifs <;> omega
 
-/-- **A multiset of natural numbers is determined by its initial counts.** If, for every `n`, the
-multisets `s` and `t` have the same number of elements of size at most `n`, then `s = t`. -/
+/-- *A multiset of natural numbers is determined by its initial counts.* If, for every $`n`, the
+multisets {lean}`s` and {lean}`t` have the same number of elements of size at most $`n`, then
+$`s = t`. -/
 theorem ext_countP_le {s t : Multiset ℕ}
     (h : ∀ n, s.countP (· ≤ n) = t.countP (· ≤ n)) : s = t :=
   eq_of_forall_mem_countP_ge_eq (α := ℕᵒᵈ) fun n _ ↦ h n
 
-/-- **The sum of a multiset of natural numbers from its counts.** If every element of `s` is at
-most `B`, then `s.sum` is the sum over `k < B` of the number of elements of `s` larger than `k`. -/
+/-- *The sum of a multiset of natural numbers from its counts.* If every element of {lean}`s` is at
+most {lean}`B`, then {lean}`s.sum` is the sum over $`k < B` of the number of elements of {lean}`s`
+larger than $`k`. -/
 theorem sum_eq_sum_range_countP_lt {s : Multiset ℕ} {B : ℕ} (hs : ∀ x ∈ s, x ≤ B) :
     s.sum = ∑ k ∈ Finset.range B, s.countP (k < ·) := by
   induction s using Multiset.induction_on with
@@ -136,9 +144,10 @@ theorem sum_eq_sum_range_countP_lt {s : Multiset ℕ} {B : ℕ} (hs : ∀ x ∈ 
       omega
     rw [this, Finset.card_range, add_comm]
 
-/-- **Equal sums and dominated initial counts force equality.** Let `s` and `t` be multisets of
-natural numbers of the same cardinality such that, for every `n`, `t` has at least as many
-elements of size at most `n` as `s`. If `s.sum ≤ t.sum`, then `s = t`. -/
+/-- *Equal sums and dominated initial counts force equality.* Let {lean}`s` and {lean}`t` be
+multisets of natural numbers of the same cardinality such that, for every $`n`, {lean}`t` has at
+least as many elements of size at most $`n` as {lean}`s`. If {lean}`s.sum ≤ t.sum`, then $`s = t`.
+-/
 theorem eq_of_forall_countP_le_le_of_sum_le {s t : Multiset ℕ} (hcard : card s = card t)
     (h : ∀ n, s.countP (· ≤ n) ≤ t.countP (· ≤ n)) (hsum : s.sum ≤ t.sum) : s = t := by
   -- The number of elements larger than `k` is the cardinality minus the initial count.
@@ -166,9 +175,9 @@ theorem eq_of_forall_countP_le_le_of_sum_le {s t : Multiset ℕ} (hcard : card s
   · rw [countP_eq_card.2 fun x hx ↦ (hsB x hx).trans hk,
       countP_eq_card.2 fun x hx ↦ (htB x hx).trans hk, hcard]
 
-/-- If a multiset `s : Multiset ℕ` has sum at most `s.card * (s.card - 1) / 2` and is not
-`Multiset.range s.card`, then some `k : ℕ` has strictly more than `k` elements of `s` below
-`k`. -/
+/-- If a multiset {lean}`s : Multiset ℕ` has sum at most {lean}`s.card * (s.card - 1) / 2` and is
+not {lean}`Multiset.range s.card`, then some $`k : \mathbb{N}` has strictly more than $`k` elements
+of {lean}`s` below $`k`. -/
 theorem exists_lt_countP_lt_of_sum_le_of_ne_range {s : Multiset ℕ}
     (hsum : s.sum ≤ s.card * (s.card - 1) / 2) (hne : s ≠ Multiset.range s.card) :
     ∃ k : ℕ, k < s.countP (· < k) := by
@@ -189,9 +198,10 @@ theorem exists_lt_countP_lt_of_sum_le_of_ne_range {s : Multiset ℕ}
     rw [hsr, Finset.sum_range_id]
     exact hsum
 
-/-- **Shifting a multiset of positive integers by one.** For multisets `D` and `H` of positive
-integers, `D + H` is `H` shifted up by one together with `card D` copies of `1` exactly when every
-`j ≥ 1` occurs in `H` as often as there are members of `D` above `j`. -/
+/-- *Shifting a multiset of positive integers by one.* For multisets {lean}`D` and {lean}`H` of
+positive integers, $`D + H` is {lean}`H` shifted up by one together with {lean}`card D` copies of
+$`1` exactly when every $`j \ge 1` occurs in {lean}`H` as often as there are members of {lean}`D`
+above $`j`. -/
 theorem add_eq_replicate_one_add_map_add_one_iff {D H : Multiset ℕ} (hD : 0 ∉ D) (hH : 0 ∉ H) :
     D + H = replicate (card D) 1 + H.map (· + 1) ↔
       ∀ j, 1 ≤ j → H.count j = D.countP (j < ·) := by

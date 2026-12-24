@@ -10,25 +10,29 @@ public import TauCeti.Computability.Enumeration.Stage
 public import TauCeti.Computability.TuringDegree
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Length of agreement and its restraint
 
-Run a program `c` with fuel `k` against oracle answers `σ`, and compare it with a target function
-`g : ℕ → ℕ`. The run **agrees** with `g` at `x` when it succeeds there with output `g x`. The
-**length of agreement** is the first argument at which the run does not agree with `g`: either it
-fails there, or it succeeds with another output. A run at fuel `k` fails on every input at or above
-`k`, so the length of agreement is at most `k`.
+Run a program $`c` with fuel $`k` against oracle answers $`\sigma`, and compare it with a target
+function $`g : \mathbb{N} \to \mathbb{N}`. The run *agrees* with $`g` at $`x` when it succeeds there
+with output $`g(x)`. The *length of agreement* is the first argument at which the run does not agree
+with $`g`: either it fails there, or it succeeds with another output. A run at fuel $`k` fails on
+every input at or above $`k`, so the length of agreement is at most $`k`.
 
-The **agreement restraint** is the largest stage use (`TauCeti.Oracle.Single.Code.stageUse`) of the
-runs at the arguments up to *and including* the length of agreement, a failed run counting as use
-`0`. Including the first disagreement protects a run that succeeds there with a wrong output, as
-well as the agreeing runs below it.
+The *agreement restraint* is the largest stage use ({name}`TauCeti.Oracle.Single.Code.stageUse`) of
+the runs at the arguments up to _and including_ the length of agreement, a failed run counting as
+use $`0`. Including the first disagreement protects a run that succeeds there with a wrong output,
+as well as the agreeing runs below it.
 
-In Sacks's constructions the answers are those of the stage `A s` of a set being built, the fuel is
-the stage `s`, and the target is the characteristic function of the stage `C s` of a c.e. set.
-Then the length of agreement and the agreement restraint are Soare's `ℓ(e, s)` and `r(e, s)` for
-the requirement `C ≠ Φ_e^A`, and the restraint protects the numbers up to `r(e, s)`, inclusive.
+In Sacks's constructions the answers are those of the stage $`A(s)` of a set being built, the fuel
+is the stage $`s`, and the target is the characteristic function of the stage $`C(s)` of a c.e. set.
+Then the length of agreement and the agreement restraint are Soare's $`\mathcal{l}(e, s)` and
+$`r(e, s)` for the requirement $`C \ne \Phi_e^A`, and the restraint protects the numbers up to
+$`r(e, s)`, inclusive.
 
 ## Preservation
 
@@ -41,66 +45,67 @@ step, the computations, the length of agreement and the restraint therefore all 
 
 Absence of injury alone is not enough to iterate: a change of the target at a small argument can
 shorten the length of agreement, so that the next restraint no longer covers the use of a
-computation at a larger argument. What does iterate is a fixed prefix: if the target does not
-change below `n` and `n` is at most the length of agreement, then it stays so, and the computations
-up to and including `n` persist.
+computation at a larger argument. What does iterate is a fixed prefix: if the target does not change
+below $`n` and $`n` is at most the length of agreement, then it stays so, and the computations up to
+and including $`n` persist.
 
 ## Effectivity
 
 The length of agreement and the agreement restraint are primitive recursive in the fuel and the
-program, uniformly in a parameter on which the answers and the target depend primitive
-recursively. In particular they are primitive recursive in the binary codes of a finite stage
-`A s` and a finite target stage `C s`, which makes them usable in computable stage constructions.
+program, uniformly in a parameter on which the answers and the target depend primitive recursively.
+In particular they are primitive recursive in the binary codes of a finite stage $`A(s)` and a
+finite target stage $`C(s)`, which makes them usable in computable stage constructions.
 
 ## Limits of stages
 
-When the answers and the target are the stages `A s` and `C s` of monotone enumerations, run with
-fuel `s`, and the program computes the limit of `C` relative to the limit of `A` below `n`, the use
-principle makes the length of agreement eventually at least `n`.
+When the answers and the target are the stages $`A(s)` and $`C(s)` of monotone enumerations, run
+with fuel $`s`, and the program computes the limit of $`C` relative to the limit of $`A` below $`n`,
+the use principle makes the length of agreement eventually at least $`n`.
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code.AgreesAt`: a run succeeds with the target value.
-* `TauCeti.Oracle.Single.Code.agreementLength`: the first argument without agreement.
-* `TauCeti.Oracle.Single.Code.agreementRestraint`: the largest stage use up to and including the
-  length of agreement.
+* {forward}`TauCeti.Oracle.Single.Code.AgreesAt`: a run succeeds with the target value.
+* {forward}`TauCeti.Oracle.Single.Code.agreementLength`: the first argument without agreement.
+* {forward}`TauCeti.Oracle.Single.Code.agreementRestraint`: the largest stage use up to and
+  including the length of agreement.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.agreementLength_eq_iff`,
-  `TauCeti.Oracle.Single.Code.le_agreementLength_iff`,
-  `TauCeti.Oracle.Single.Code.agreementLength_le`: the length of agreement is the first argument
-  without agreement, and is at most the fuel.
-* `TauCeti.Oracle.Single.Code.agreementRestraint_le_iff`,
-  `TauCeti.Oracle.Single.Code.use_le_agreementRestraint`: the restraint is the least bound of the
-  stage uses up to and including the length of agreement.
-* `TauCeti.Oracle.Single.Code.evaln_eq_some_of_eqOn_agreementRestraint`: **preservation of
-  computations** under a change of answers above the restraint.
-* `TauCeti.Oracle.Single.Code.agreesAt_of_eqOn_agreementRestraint`,
-  `TauCeti.Oracle.Single.Code.agreementLength_le_of_eqOn_agreementRestraint`,
-  `TauCeti.Oracle.Single.Code.agreementRestraint_le_of_eqOn_agreementRestraint`: preservation of
-  agreement, of the length of agreement and of the restraint when the target is also unchanged.
-* `TauCeti.Oracle.Single.Code.evaln_eq_some_of_forall_Ico`,
-  `TauCeti.Oracle.Single.Code.agreementLength_le_of_forall_Ico`,
-  `TauCeti.Oracle.Single.Code.agreementRestraint_le_of_forall_Ico`: the same along an interval of
-  stages.
-* `TauCeti.Oracle.Single.Code.le_agreementLength_of_forall_Ico`,
-  `TauCeti.Oracle.Single.Code.evaln_eq_some_of_forall_Ico_of_le`: persistence of a prefix of
-  agreement, and of the computations up to and including it, along an interval of stages where the
-  target does not change below the prefix.
-* `TauCeti.Oracle.Single.Code.primrec_agreementLength`,
-  `TauCeti.Oracle.Single.Code.primrec_agreementRestraint`, and their specializations
-  `TauCeti.Oracle.Single.Code.primrec_agreementLength_equivBitIndices`,
-  `TauCeti.Oracle.Single.Code.primrec_agreementRestraint_equivBitIndices` to binary-coded finite
-  sets: the length of agreement and the restraint are primitive recursive.
-* `TauCeti.Oracle.Single.Code.eventually_le_agreementLength_of_eval_eq`: if, relative to the limit
-  of monotone stages `A`, the program computes the limit of monotone stages `C` below `n`, then
-  the length of agreement against the stages is eventually at least `n`.
+* {forward}`TauCeti.Oracle.Single.Code.agreementLength_eq_iff`,
+  {forward}`TauCeti.Oracle.Single.Code.le_agreementLength_iff`,
+  {forward}`TauCeti.Oracle.Single.Code.agreementLength_le`: the length of agreement is the first
+  argument without agreement, and is at most the fuel.
+* {forward}`TauCeti.Oracle.Single.Code.agreementRestraint_le_iff`,
+  {forward}`TauCeti.Oracle.Single.Code.use_le_agreementRestraint`: the restraint is the least bound
+  of the stage uses up to and including the length of agreement.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_eq_some_of_eqOn_agreementRestraint`: *preservation of
+  computations* under a change of answers above the restraint.
+* {forward}`TauCeti.Oracle.Single.Code.agreesAt_of_eqOn_agreementRestraint`,
+  {forward}`TauCeti.Oracle.Single.Code.agreementLength_le_of_eqOn_agreementRestraint`,
+  {forward}`TauCeti.Oracle.Single.Code.agreementRestraint_le_of_eqOn_agreementRestraint`:
+  preservation of agreement, of the length of agreement and of the restraint when the target is also
+  unchanged.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_eq_some_of_forall_Ico`,
+  {forward}`TauCeti.Oracle.Single.Code.agreementLength_le_of_forall_Ico`,
+  {forward}`TauCeti.Oracle.Single.Code.agreementRestraint_le_of_forall_Ico`: the same along an
+  interval of stages.
+* {forward}`TauCeti.Oracle.Single.Code.le_agreementLength_of_forall_Ico`,
+  {forward}`TauCeti.Oracle.Single.Code.evaln_eq_some_of_forall_Ico_of_le`: persistence of a prefix
+  of agreement, and of the computations up to and including it, along an interval of stages where
+  the target does not change below the prefix.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_agreementLength`,
+  {forward}`TauCeti.Oracle.Single.Code.primrec_agreementRestraint`, and their specializations
+  {forward}`TauCeti.Oracle.Single.Code.primrec_agreementLength_equivBitIndices`,
+  {forward}`TauCeti.Oracle.Single.Code.primrec_agreementRestraint_equivBitIndices` to binary-coded
+  finite sets: the length of agreement and the restraint are primitive recursive.
+* {forward}`TauCeti.Oracle.Single.Code.eventually_le_agreementLength_of_eval_eq`: if, relative to
+  the limit of monotone stages $`A`, the program computes the limit of monotone stages $`C` below
+  $`n`, then the length of agreement against the stages is eventually at least $`n`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII.3, in
-  particular the definitions of `ℓ(e, s)` and `r(e, s)` and the Remark on p. 122.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII.3, in
+  particular the definitions of $`\mathcal{l}(e, s)` and $`r(e, s)` and the Remark on p. 122.
 -/
 
 public section
@@ -113,8 +118,8 @@ variable {σ τ : ℕ → Option ℕ} {k k' : ℕ} {c : Code} {g g' : ℕ → �
 
 /-! ### Agreement and its length -/
 
-/-- The run of `c` on `x` with fuel `k` against the answers `σ` **agrees** with the target `g` at
-`x` when it succeeds with output `g x`. -/
+/-- The run of {lean}`c` on {lean}`x` with fuel {lean}`k` against the answers {lean}`σ` *agrees*
+with the target {lean}`g` at {lean}`x` when it succeeds with output {lean}`g x`. -/
 def AgreesAt (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (g : ℕ → ℕ) (x : ℕ) : Prop :=
   (evaln σ k c x).map Halt.output = some (g x)
 
@@ -138,8 +143,8 @@ theorem not_agreesAt_of_evaln_eq_none (h : evaln σ k c x = none) : ¬AgreesAt �
 theorem not_agreesAt_of_le (h : k ≤ x) : ¬AgreesAt σ k c g x :=
   not_agreesAt_of_evaln_eq_none (evaln_eq_none_of_le h)
 
-/-- The **length of agreement**: the first argument at which the run of `c` with fuel `k` against
-the answers `σ` does not agree with the target `g`. It is at most `k`. -/
+/-- The *length of agreement*: the first argument at which the run of {lean}`c` with fuel {lean}`k`
+against the answers {lean}`σ` does not agree with the target {lean}`g`. It is at most {lean}`k`. -/
 def agreementLength (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (g : ℕ → ℕ) : ℕ :=
   Nat.find (⟨k, not_agreesAt_of_le le_rfl⟩ : ∃ x, ¬AgreesAt σ k c g x)
 
@@ -148,7 +153,7 @@ theorem agreementLength_eq_iff {n : ℕ} :
     agreementLength σ k c g = n ↔ ¬AgreesAt σ k c g n ∧ ∀ x < n, AgreesAt σ k c g x := by
   simp [agreementLength, Nat.find_eq_iff]
 
-/-- The run agrees with the target below `n` exactly when `n` is at most the length of
+/-- The run agrees with the target below {lean}`n` exactly when {lean}`n` is at most the length of
 agreement. -/
 theorem le_agreementLength_iff {n : ℕ} :
     n ≤ agreementLength σ k c g ↔ ∀ x < n, AgreesAt σ k c g x := by
@@ -168,9 +173,9 @@ theorem agreementLength_le : agreementLength σ k c g ≤ k :=
 
 /-! ### The agreement restraint -/
 
-/-- The **agreement restraint**: the largest stage use of the runs of `c` with fuel `k` against
-the answers `σ` at the arguments up to and including the length of agreement with `g`. A failed
-run counts as use `0`. -/
+/-- The *agreement restraint*: the largest stage use of the runs of {lean}`c` with fuel {lean}`k`
+against the answers {lean}`σ` at the arguments up to and including the length of agreement with
+{lean}`g`. A failed run counts as use $`0`. -/
 def agreementRestraint (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (g : ℕ → ℕ) : ℕ :=
   (Finset.range (agreementLength σ k c g + 1)).sup (stageUse σ k c)
 
@@ -192,8 +197,8 @@ theorem agreementRestraint_eq_of_evaln_eq
   intro x hx
   exact stageUse_congr (hruns x (Nat.le_of_lt_succ (Finset.mem_range.1 hx)))
 
-/-- The agreement restraint is at most `b` exactly when every stage use up to and including the
-length of agreement is. -/
+/-- The agreement restraint is at most {lean}`b` exactly when every stage use up to and including
+the length of agreement is. -/
 theorem agreementRestraint_le_iff {b : ℕ} :
     agreementRestraint σ k c g ≤ b ↔ ∀ x ≤ agreementLength σ k c g, stageUse σ k c x ≤ b := by
   simp [agreementRestraint]
@@ -216,18 +221,18 @@ theorem agreementRestraint_le : agreementRestraint σ k c g ≤ k :=
 
 /-! ### Preservation -/
 
-/-- **Preservation of computations.** A successful run at an argument up to and including the
-length of agreement succeeds with the same output and use at any larger fuel, against any answers
-that agree with `σ` at and below the agreement restraint. Nothing is assumed about the target. -/
+/-- *Preservation of computations.* A successful run at an argument up to and including the length
+of agreement succeeds with the same output and use at any larger fuel, against any answers that
+agree with {lean}`σ` at and below the agreement restraint. Nothing is assumed about the target. -/
 theorem evaln_eq_some_of_eqOn_agreementRestraint (hk : k ≤ k')
     (hστ : EqOn σ τ (Iic (agreementRestraint σ k c g))) (hx : x ≤ agreementLength σ k c g)
     (hd : evaln σ k c x = some d) : evaln τ k' c x = some d :=
   evaln_mono hk <| evaln_eq_some_of_eqOn hd <| hστ.mono fun _ hz =>
     (mem_Iio.1 hz).le.trans (use_le_agreementRestraint hx hd)
 
-/-- **Preservation of agreement.** Under the hypotheses of
-`evaln_eq_some_of_eqOn_agreementRestraint`, agreement below the length of agreement persists when
-the target value there does not change. -/
+/-- *Preservation of agreement.* Under the hypotheses of
+{name}`evaln_eq_some_of_eqOn_agreementRestraint`, agreement below the length of agreement persists
+when the target value there does not change. -/
 theorem agreesAt_of_eqOn_agreementRestraint (hk : k ≤ k')
     (hστ : EqOn σ τ (Iic (agreementRestraint σ k c g))) (hx : x < agreementLength σ k c g)
     (hg : g' x = g x) : AgreesAt τ k' c g' x := by
@@ -244,7 +249,7 @@ theorem agreementLength_le_of_eqOn_agreementRestraint (hk : k ≤ k')
     agreementLength σ k c g ≤ agreementLength τ k' c g' :=
   le_agreementLength_iff.2 fun x hx => agreesAt_of_eqOn_agreementRestraint hk hστ hx (hg x hx)
 
-/-- Under the hypotheses of `agreementLength_le_of_eqOn_agreementRestraint`, the agreement
+/-- Under the hypotheses of {name}`agreementLength_le_of_eqOn_agreementRestraint`, the agreement
 restraint does not decrease either: every run it accounts for is preserved, at an argument still
 up to and including the new length of agreement. -/
 theorem agreementRestraint_le_of_eqOn_agreementRestraint (hk : k ≤ k')
@@ -266,8 +271,8 @@ section Interval
 
 variable {σ : ℕ → ℕ → Option ℕ} {g : ℕ → ℕ → ℕ} {s t : ℕ}
 
-/-- Along stages `σ u`, `g u` run with fuel `u`, the length of agreement does not decrease on an
-interval of stages where, at every step, the answers do not change at or below the agreement
+/-- Along stages $`\sigma u`, $`g(u)` run with fuel $`u`, the length of agreement does not decrease
+on an interval of stages where, at every step, the answers do not change at or below the agreement
 restraint and the target does not change below the length of agreement. -/
 theorem agreementLength_le_of_forall_Ico (hst : s ≤ t)
     (h : ∀ u ∈ Ico s t, EqOn (σ u) (σ (u + 1)) (Iic (agreementRestraint (σ u) u c (g u))) ∧
@@ -280,8 +285,8 @@ theorem agreementLength_le_of_forall_Ico (hst : s ≤ t)
     exact (ih fun u hu => h u ⟨hu.1, hu.2.trans t.lt_succ_self⟩).trans
       (agreementLength_le_of_eqOn_agreementRestraint t.le_succ hστ hg)
 
-/-- Under the hypotheses of `agreementLength_le_of_forall_Ico`, the agreement restraint does not
-decrease on the interval. -/
+/-- Under the hypotheses of {name}`agreementLength_le_of_forall_Ico`, the agreement restraint does
+not decrease on the interval. -/
 theorem agreementRestraint_le_of_forall_Ico (hst : s ≤ t)
     (h : ∀ u ∈ Ico s t, EqOn (σ u) (σ (u + 1)) (Iic (agreementRestraint (σ u) u c (g u))) ∧
       ∀ x < agreementLength (σ u) u c (g u), g (u + 1) x = g u x) :
@@ -293,10 +298,10 @@ theorem agreementRestraint_le_of_forall_Ico (hst : s ≤ t)
     exact (ih fun u hu => h u ⟨hu.1, hu.2.trans t.lt_succ_self⟩).trans
       (agreementRestraint_le_of_eqOn_agreementRestraint t.le_succ hστ hg)
 
-/-- **Persistence of a prefix of agreement.** Along stages `σ u`, `g u` run with fuel `u`, if the
-run agrees with the target below `n` at stage `s`, it still does at stage `t`, provided that at
-every step in between the answers do not change at or below the agreement restraint and the target
-does not change below `n`. The target may change at and above `n`. -/
+/-- *Persistence of a prefix of agreement.* Along stages $`\sigma u`, $`g(u)` run with fuel $`u`, if
+the run agrees with the target below {lean}`n` at stage {lean}`s`, it still does at stage {lean}`t`,
+provided that at every step in between the answers do not change at or below the agreement restraint
+and the target does not change below {lean}`n`. The target may change at and above {lean}`n`. -/
 theorem le_agreementLength_of_forall_Ico {n : ℕ} (hst : s ≤ t)
     (h : ∀ u ∈ Ico s t, EqOn (σ u) (σ (u + 1)) (Iic (agreementRestraint (σ u) u c (g u))) ∧
       ∀ x < n, g (u + 1) x = g u x)
@@ -309,9 +314,9 @@ theorem le_agreementLength_of_forall_Ico {n : ℕ} (hst : s ≤ t)
     exact le_agreementLength_iff.2 fun x hx =>
       agreesAt_of_eqOn_agreementRestraint t.le_succ hστ (hx.trans_le ih) (hg x hx)
 
-/-- **Preservation on an interval of stages, below a fixed prefix.** Under the hypotheses of
-`le_agreementLength_of_forall_Ico`, a successful run at stage `s` at an argument up to and
-including `n` is a successful run at stage `t`, with the same output and use. -/
+/-- *Preservation on an interval of stages, below a fixed prefix.* Under the hypotheses of
+{name}`le_agreementLength_of_forall_Ico`, a successful run at stage {lean}`s` at an argument up to
+and including {lean}`n` is a successful run at stage {lean}`t`, with the same output and use. -/
 theorem evaln_eq_some_of_forall_Ico_of_le {n : ℕ} (hst : s ≤ t)
     (h : ∀ u ∈ Ico s t, EqOn (σ u) (σ (u + 1)) (Iic (agreementRestraint (σ u) u c (g u))) ∧
       ∀ x < n, g (u + 1) x = g u x)
@@ -324,10 +329,10 @@ theorem evaln_eq_some_of_forall_Ico_of_le {n : ℕ} (hst : s ≤ t)
     exact evaln_eq_some_of_eqOn_agreementRestraint t.le_succ (h t ⟨hst, t.lt_succ_self⟩).1
       (hx.trans (le_agreementLength_of_forall_Ico hst h' hn)) (ih h')
 
-/-- **Preservation on an interval of stages.** Under the hypotheses of
-`agreementLength_le_of_forall_Ico`, a successful run at stage `s` at an argument up to and
-including the length of agreement is a successful run at stage `t`, with the same output and
-use. -/
+/-- *Preservation on an interval of stages.* Under the hypotheses of
+{name}`agreementLength_le_of_forall_Ico`, a successful run at stage {lean}`s` at an argument up to
+and including the length of agreement is a successful run at stage {lean}`t`, with the same output
+and use. -/
 theorem evaln_eq_some_of_forall_Ico (hst : s ≤ t)
     (h : ∀ u ∈ Ico s t, EqOn (σ u) (σ (u + 1)) (Iic (agreementRestraint (σ u) u c (g u))) ∧
       ∀ x < agreementLength (σ u) u c (g u), g (u + 1) x = g u x)
@@ -348,8 +353,9 @@ open Primrec
 
 variable {α : Type*} [Primcodable α] {σ : α → ℕ → Option ℕ} {g : α → ℕ → ℕ}
 
-/-- Agreement is primitive recursive, uniformly in a parameter `a` on which the answers `σ a` and
-the target `g a` depend primitive recursively, and in the fuel, the program and the argument. -/
+/-- Agreement is primitive recursive, uniformly in a parameter $`a` on which the answers $`\sigma a`
+and the target $`g(a)` depend primitive recursively, and in the fuel, the program and the argument.
+-/
 theorem primrecPred_agreesAt (hσ : Primrec₂ σ) (hg : Primrec₂ g) :
     PrimrecPred fun p : (α × ℕ × Code) × ℕ => AgreesAt (σ p.1.1) p.1.2.1 p.1.2.2 (g p.1.1) p.2 :=
   Primrec.eq.comp (option_map ((primrec_evaln hσ).comp
@@ -357,8 +363,8 @@ theorem primrecPred_agreesAt (hσ : Primrec₂ σ) (hg : Primrec₂ g) :
       (Halt.primrec_output.comp snd).to₂)
     (option_some.comp (hg.comp (fst.comp fst) snd)) |>.of_eq fun _ => by simp [AgreesAt]
 
-/-- The length of agreement is primitive recursive, uniformly in a parameter `a` on which the
-answers `σ a` and the target `g a` depend primitive recursively, and in the fuel and the
+/-- The length of agreement is primitive recursive, uniformly in a parameter $`a` on which the
+answers $`\sigma a` and the target $`g(a)` depend primitive recursively, and in the fuel and the
 program. -/
 theorem primrec_agreementLength (hσ : Primrec₂ σ) (hg : Primrec₂ g) :
     Primrec fun p : α × ℕ × Code => agreementLength (σ p.1) p.2.1 p.2.2 (g p.1) := by
@@ -375,8 +381,8 @@ theorem primrec_agreementLength (hσ : Primrec₂ σ) (hg : Primrec₂ g) :
     (hgraph.of_eq fun p n => by simp [agreementLength_eq_iff])
   simpa using agreementLength_le
 
-/-- The agreement restraint is primitive recursive, uniformly in a parameter `a` on which the
-answers `σ a` and the target `g a` depend primitive recursively, and in the fuel and the
+/-- The agreement restraint is primitive recursive, uniformly in a parameter $`a` on which the
+answers $`\sigma a` and the target $`g(a)` depend primitive recursively, and in the fuel and the
 program. -/
 theorem primrec_agreementRestraint (hσ : Primrec₂ σ) (hg : Primrec₂ g) :
     Primrec fun p : α × ℕ × Code => agreementRestraint (σ p.1) p.2.1 p.2.2 (g p.1) := by
@@ -420,10 +426,10 @@ open Filter TauCeti.Enumeration
 
 variable {A C : ℕ → Finset ℕ}
 
-/-- **Agreement eventually covers every prefix.** If the program `c`, relative to the limit of
-monotone stages `A`, computes the characteristic function of the limit of monotone stages `C` below
-`n`, then the length of agreement of `c` against `A s` with target `C s` and fuel `s` is eventually
-at least `n`. -/
+/-- *Agreement eventually covers every prefix.* If the program {lean}`c`, relative to the limit of
+monotone stages {lean}`A`, computes the characteristic function of the limit of monotone stages
+{lean}`C` below {lean}`n`, then the length of agreement of {lean}`c` against $`A(s)` with target
+$`C(s)` and fuel $`s` is eventually at least {lean}`n`. -/
 theorem eventually_le_agreementLength_of_eval_eq (hA : Monotone A) (hC : Monotone C) {n : ℕ}
     (heval : ∀ x < n, eval (stageLimit A).oracle c x = (stageLimit C).oracle x) :
     ∀ᶠ s in atTop, n ≤ agreementLength (setAnswers (A s)) s c ((C s : Set ℕ).indicator 1) := by

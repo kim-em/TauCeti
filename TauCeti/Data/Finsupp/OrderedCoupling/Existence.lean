@@ -9,19 +9,21 @@ public import Mathlib.Order.Preorder.Chain
 public import TauCeti.Data.Finsupp.Order
 import Mathlib.Data.Finset.Max
 
+set_option doc.verso true
+
 /-!
 # Existence of staircase couplings
 
 Two nonnegative finitely supported functions on linear orders with equal total mass admit
-nonnegative joint weights supported on a chain in the coordinatewise product order. This is
-the barycentric existence argument for the staircase triangulation of a product of simplices.
-The index orders are arbitrary, and the coefficients may lie in any linearly ordered
-cancellative additive monoid in which `x ≤ y` gives some `z` with `y = x + z`, such as an
-ordered additive group, `ℕ` or `ℝ≥0`. Normalization to mass one is unnecessary.
+nonnegative joint weights supported on a chain in the coordinatewise product order. This is the
+barycentric existence argument for the staircase triangulation of a product of simplices. The index
+orders are arbitrary, and the coefficients may lie in any linearly ordered cancellative additive
+monoid in which $`x \le y` gives some $`z` with $`y = x + z`, such as an ordered additive group,
+$`\mathbb{N}` or $`\mathbb{R}\ge0`. Normalization to mass one is unnecessary.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2
   (triangulating products of polyhedra).
 -/
 
@@ -36,7 +38,7 @@ variable {α β R : Type*} [LinearOrder α] [LinearOrder β]
 
 omit [LinearOrder α] [LinearOrder β] [LinearOrder R] [IsOrderedCancelAddMonoid R]
   [ExistsAddOfLE R] in
-/-- Adding the least pair `(a, b)` with weight `c` to a staircase coupling of the residual
+/-- Adding the least pair $`(a, b)` with weight {lean}`c` to a staircase coupling of the residual
 marginals gives a staircase coupling of the original marginals. -/
 theorem exists_nonneg_isChain_mapDomain_of_residual [Preorder α] [Preorder β] [PartialOrder R]
     [IsOrderedAddMonoid R]
@@ -69,7 +71,7 @@ theorem exists_nonneg_isChain_mapDomain_of_residual [Preorder α] [Preorder β] 
   · simpa [mapDomain_add, hwg] using hgr
 
 /-- Nonnegative finite weights of equal total mass have a nonnegative coupling supported
-on a staircase. The two `mapDomain` equations specify its marginals. -/
+on a staircase. The two {name}`mapDomain` equations specify its marginals. -/
 theorem exists_nonneg_isChain_mapDomain (f : α →₀ R) (g : β →₀ R)
     (hf : 0 ≤ f) (hg : 0 ≤ g) (hmass : f.sum (fun _ r => r) = g.sum (fun _ r => r)) :
     ∃ w : (α × β) →₀ R, 0 ≤ w ∧ IsChain (· ≤ ·) (w.support : Set (α × β)) ∧

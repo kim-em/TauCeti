@@ -6,37 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Group.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ordered pairs of distinct elements of `Fin n`, by their difference
+# Ordered pairs of distinct elements of {forward_lean}`Fin n`, by their difference
 
-An ordered pair `(a, b)` of distinct elements of `Fin n` is determined by its source `a` and its
-nonzero cyclic difference `b - a`. Shifting the difference down by one gives an equivalence
-`{p : Fin n × Fin n // p.1 ≠ p.2} ≃ Fin (n - 1) × Fin n`. Composed with `finProdFinEquiv`, it lists
-the pairs of difference `1` first, then those of difference `2`, and so on, each group by its
-source. The root systems of types `Aₙ` and `Dₙ` enumerate their roots this way, so that the pairs
-`(a, a + 1)` behind the simple roots come first.
+An ordered pair $`(a, b)` of distinct elements of {forward_lean}`Fin n` is determined by its source
+$`a` and its nonzero cyclic difference $`b - a`. Shifting the difference down by one gives an
+equivalence {forward_lean}`{p : Fin n × Fin n // p.1 ≠ p.2} ≃ Fin (n - 1) × Fin n`. Composed with
+{name (scope := "Mathlib.Logic.Equiv.Fin.Basic")}`finProdFinEquiv`, it lists the pairs of
+difference $`1` first, then those of difference $`2`, and so on, each group by its source. The
+root systems of types $`A_n` and $`D_n` enumerate their roots this way,
+so that the pairs $`(a, a + 1)` behind the simple roots come first.
 
 ## Main definitions
 
-* `TauCeti.finDistinctPairsEquiv`: the equivalence, with the evaluation lemmas
-  `TauCeti.finDistinctPairsEquiv_apply_fst_val`, `TauCeti.finDistinctPairsEquiv_apply_snd` and
-  `TauCeti.finDistinctPairsEquiv_symm_apply_coe`.
-* `TauCeti.finDistinctPairsRevSwap`: the involution `(a, b) ↦ (rev b, rev a)` of the pairs, the
-  diagram automorphism of type `A` read on root indices. It is its own inverse
-  (`finDistinctPairsRevSwap_symm`, `finDistinctPairsRevSwap_finDistinctPairsRevSwap`),
-  `finDistinctPairsRevSwap_eq_self_iff` describes its fixed pairs, and
-  `finDistinctPairsRevSwap_val_fst_add_val_snd` and
-  `finDistinctPairsRevSwap_val_fst_add_val_snd_lt_iff` relate the index sums of a pair and its
-  image.
+* {forward}`TauCeti.finDistinctPairsEquiv`: the equivalence, with the evaluation lemmas
+  {forward}`TauCeti.finDistinctPairsEquiv_apply_fst_val`,
+  {forward}`TauCeti.finDistinctPairsEquiv_apply_snd` and
+  {forward}`TauCeti.finDistinctPairsEquiv_symm_apply_coe`.
+* {forward}`TauCeti.finDistinctPairsRevSwap`: the involution
+  $`(a, b) \mapsto (\operatorname{rev}(b), \operatorname{rev}(a))` of the pairs, the diagram
+  automorphism of type $`A` read on root indices. It is its own inverse
+  ({forward (full := TauCeti.finDistinctPairsRevSwap_symm)}`finDistinctPairsRevSwap_symm`,
+  {forward (full := TauCeti.finDistinctPairsRevSwap_finDistinctPairsRevSwap)}`finDistinctPairsRevSwap_finDistinctPairsRevSwap`),
+  {forward (full := TauCeti.finDistinctPairsRevSwap_eq_self_iff)}`finDistinctPairsRevSwap_eq_self_iff`
+  describes its fixed pairs, and
+  {forward (full := TauCeti.finDistinctPairsRevSwap_val_fst_add_val_snd)}`finDistinctPairsRevSwap_val_fst_add_val_snd`
+  and
+  {forward (full := TauCeti.finDistinctPairsRevSwap_val_fst_add_val_snd_lt_iff)}`finDistinctPairsRevSwap_val_fst_add_val_snd_lt_iff`
+  relate the index sums of a pair and its image.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The ordered pairs of distinct elements of `Fin n`, by their nonzero cyclic difference `b - a`
-shifted down to `Fin (n - 1)`, and their source `a`. -/
+/-- The ordered pairs of distinct elements of {lean}`Fin n`, by their nonzero cyclic difference
+$`b - a` shifted down to {lean}`Fin (n - 1)`, and their source $`a`. -/
 def finDistinctPairsEquiv (n : ℕ) : {p : Fin n × Fin n // p.1 ≠ p.2} ≃ Fin (n - 1) × Fin n where
   toFun p := (⟨((p.val.2 - p.val.1 : Fin n) : ℕ) - 1, by grind⟩, p.val.1)
   invFun q := ⟨(q.2, q.2 + (⟨(q.1 : ℕ) + 1, by omega⟩ : Fin n)), by
@@ -50,29 +59,30 @@ def finDistinctPairsEquiv (n : ℕ) : {p : Fin n × Fin n // p.1 ≠ p.2} ≃ Fi
     have : NeZero n := ⟨Nat.ne_zero_of_lt q.2.isLt⟩
     simp
 
-/-- The first coordinate of `finDistinctPairsEquiv` is the cyclic difference minus one. -/
+/-- The first coordinate of {name}`finDistinctPairsEquiv` is the cyclic difference minus one. -/
 @[simp]
 theorem finDistinctPairsEquiv_apply_fst_val {n : ℕ} (p : {p : Fin n × Fin n // p.1 ≠ p.2}) :
     ((finDistinctPairsEquiv n p).1 : ℕ) = ((p.val.2 - p.val.1 : Fin n) : ℕ) - 1 :=
   (rfl)
 
-/-- The second coordinate of `finDistinctPairsEquiv` is the source. -/
+/-- The second coordinate of {name}`finDistinctPairsEquiv` is the source. -/
 @[simp]
 theorem finDistinctPairsEquiv_apply_snd {n : ℕ} (p : {p : Fin n × Fin n // p.1 ≠ p.2}) :
     (finDistinctPairsEquiv n p).2 = p.val.1 :=
   (rfl)
 
-/-- The inverse of `finDistinctPairsEquiv` sends a difference index `i` and a source `a` to the
-pair `(a, a + (i + 1))`. -/
+/-- The inverse of {name}`finDistinctPairsEquiv` sends a difference index $`i` and a source $`a` to
+the pair $`(a, a + (i + 1))`. -/
 @[simp]
 theorem finDistinctPairsEquiv_symm_apply_coe {n : ℕ} (q : Fin (n - 1) × Fin n) :
     ((finDistinctPairsEquiv n).symm q : Fin n × Fin n) =
       (q.2, q.2 + (⟨(q.1 : ℕ) + 1, by omega⟩ : Fin n)) :=
   (rfl)
 
-/-- Reversing both entries of a pair of distinct elements of `Fin n` and exchanging them,
-`(a, b) ↦ (rev b, rev a)`. On the index pairs of the type `A` root system this is the diagram
-automorphism, the effect of `e_a ↦ -e_{rev a}` on the root `e_a - e_b`. -/
+/-- Reversing both entries of a pair of distinct elements of {lean}`Fin n` and exchanging them,
+$`(a, b) \mapsto (\operatorname{rev}(b), \operatorname{rev}(a))`. On the index pairs of the type
+$`A` root system this is the diagram automorphism, the effect of
+$`e_a \mapsto -e_{\operatorname{rev}(a)}` on the root $`e_a - e_b`. -/
 def finDistinctPairsRevSwap (n : ℕ) : Equiv.Perm {p : Fin n × Fin n // p.1 ≠ p.2} :=
   Function.Involutive.toPerm
     (fun p ↦ ⟨(p.val.2.rev, p.val.1.rev), Fin.rev_injective.ne p.property.symm⟩)
@@ -97,7 +107,7 @@ theorem finDistinctPairsRevSwap_finDistinctPairsRevSwap {n : ℕ}
     finDistinctPairsRevSwap n (finDistinctPairsRevSwap n p) = p :=
   Function.Involutive.toPerm_involutive _ p
 
-/-- The reversed exchange fixes exactly the pairs whose entries sum to `n - 1`. -/
+/-- The reversed exchange fixes exactly the pairs whose entries sum to $`n - 1`. -/
 theorem finDistinctPairsRevSwap_eq_self_iff {n : ℕ} (p : {p : Fin n × Fin n // p.1 ≠ p.2}) :
     finDistinctPairsRevSwap n p = p ↔ p.val.1.val + p.val.2.val + 1 = n := by
   rw [Subtype.ext_iff, finDistinctPairsRevSwap_apply_val, Prod.ext_iff]
@@ -106,7 +116,7 @@ theorem finDistinctPairsRevSwap_eq_self_iff {n : ℕ} (p : {p : Fin n × Fin n /
   have hj := p.val.2.isLt
   omega
 
-/-- The index sums of a pair and of its reversed exchange add up to `2 * (n - 1)`. -/
+/-- The index sums of a pair and of its reversed exchange add up to $`2 \cdot (n - 1)`. -/
 theorem finDistinctPairsRevSwap_val_fst_add_val_snd {n : ℕ}
     (p : {p : Fin n × Fin n // p.1 ≠ p.2}) :
     (finDistinctPairsRevSwap n p).val.1.val + (finDistinctPairsRevSwap n p).val.2.val +
@@ -116,8 +126,8 @@ theorem finDistinctPairsRevSwap_val_fst_add_val_snd {n : ℕ}
   have hj := p.val.2.isLt
   omega
 
-/-- The reversed exchange sends a pair to one whose index sum is below `n - 1` exactly when the
-pair's own index sum exceeds `n - 1`. -/
+/-- The reversed exchange sends a pair to one whose index sum is below $`n - 1` exactly when the
+pair's own index sum exceeds $`n - 1`. -/
 theorem finDistinctPairsRevSwap_val_fst_add_val_snd_lt_iff {n : ℕ}
     (p : {p : Fin n × Fin n // p.1 ≠ p.2}) :
     (finDistinctPairsRevSwap n p).val.1.val + (finDistinctPairsRevSwap n p).val.2.val < n - 1 ↔

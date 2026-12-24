@@ -14,28 +14,32 @@ import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.LinearAlgebra.Span.Defs
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Int.AddMulPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortening a positive integer vector along a lattice
 
-Let `L` be a subgroup of `ℤ^ι`, `ι` finite, and let `ℓ` be a vector of positive integers. Moving
-`ℓ` by `c φ`, `φ ∈ L`, for a fixed step `c > 0`, one can keep every coordinate positive while
-making the coordinates of a set `R` at most `B c`, for a bound `B` depending only on `L`, in such
-a way that no nonzero element of `L` vanishes on `R`: every nonzero move along `L` changes some
-coordinate in `R`.
+Let $`L` be a subgroup of $`\mathbb{Z}^{\iota}`, $`\iota` finite, and let $`\mathcal{l}` be a vector
+of positive integers. Moving $`\mathcal{l}` by $`c \varphi`, $`\varphi \in L`, for a fixed step
+$`c > 0`, one can keep every coordinate positive while making the coordinates of a set $`R` at most
+$`B c`, for a bound $`B` depending only on $`L`, in such a way that no nonzero element of $`L`
+vanishes on $`R`: every nonzero move along $`L` changes some coordinate in $`R`.
 
 This is the reduction step of Kharlampovich–Myasnikov's Lemma 27 (implicit function theorem over
-free groups, §5.4.3): there `ℓ` records the lengths of the items of a periodic structure, `c` the
-length of the period, and `L` the admissible twists; one item after another is made short by
-taking a remainder, until the structure becomes rigid relative to the short items.
+free groups, §5.4.3): there $`\mathcal{l}` records the lengths of the items of a periodic structure,
+$`c` the length of the period, and $`L` the admissible twists; one item after another is made short
+by taking a remainder, until the structure becomes rigid relative to the short items.
 
 ## Main results
 
-* `Submodule.exists_rigid_short_translate`: the bound `B`, the move `φ` and the set `R`.
+* {forward}`Submodule.exists_rigid_short_translate`: the bound $`B`, the move $`\varphi` and the set
+  $`R`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.4.3, Lemma 27 and its proof.
 -/
 
@@ -95,10 +99,11 @@ private lemma exists_rigid_short_translate_of_bound [Finite ι] {L : Submodule �
     · nlinarith [hψB i]
     · simpa [hψR i hi] using hR i hi
 
-/-- **Shortening along a lattice.** For a subgroup `L` of `ℤ^ι`, `ι` finite, there is `B` such
-that for every vector `ℓ` of positive integers and every step `c > 0` some `φ ∈ L` and some set
-`R` of coordinates satisfy: `ℓ + c φ` is positive, its coordinates in `R` are at most `B c`, and
-no nonzero element of `L` vanishes on `R`. -/
+/-- *Shortening along a lattice.* For a subgroup {lean}`L` of $`\mathbb{Z}^{\iota}`, {lean}`ι`
+finite, there is $`B` such that for every vector $`\mathcal{l}` of positive integers and every step
+$`c > 0` some $`\varphi \in L` and some set $`R` of coordinates satisfy: $`\mathcal{l} + c \varphi`
+is positive, its coordinates in $`R` are at most $`B c`, and no nonzero element of {lean}`L`
+vanishes on $`R`. -/
 theorem exists_rigid_short_translate [Finite ι] (L : Submodule ℤ (ι → ℤ)) :
     ∃ B : ℕ, ∀ ℓ : ι → ℤ, (∀ i, 0 < ℓ i) → ∀ c : ℕ, 0 < c →
       ∃ φ ∈ L, ∃ R : Finset ι, (∀ i, 0 < ℓ i + c * φ i) ∧ (∀ i ∈ R, ℓ i + c * φ i ≤ B * c) ∧

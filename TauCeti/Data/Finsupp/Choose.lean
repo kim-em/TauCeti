@@ -9,21 +9,28 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Data.Nat.Choose.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multi-index binomial coefficients
 
-For multi-indices `d m : σ →₀ ℕ`, the multi-index binomial coefficient is
-`d.prod fun j k ↦ (m j).choose k = ∏ⱼ (mⱼ choose dⱼ)`. It is the coefficient by which the Hasse
-derivative `∂^d` scales the monomial `X^m`.
+For multi-indices $`d, m` (finitely supported functions from $`\sigma` to $`\mathbb{N}`), the
+multi-index binomial coefficient is
+$`\prod_{j \in \operatorname{supp}(d)} \binom{m(j)}{d(j)} = \prod_j \binom{m_j}{d_j}`. It is the
+coefficient by which the Hasse derivative $`\partial^d` scales the monomial $`X^m`.
 
 ## Main results
 
-* `Finsupp.prod_choose_eq_zero_iff`: the coefficient vanishes if and only if `¬d ≤ m`.
-* `Finsupp.prod_choose_add_single`: Pascal's rule in a single coordinate `i`.
-* `Finsupp.prod_choose_add_comm`: `∏ⱼ (aⱼ + bⱼ choose aⱼ)` is symmetric in `a` and `b`.
-* `Finsupp.prod_factorial_add`: `(a + b)! = a! * b! * ∏ⱼ (aⱼ + bⱼ choose aⱼ)`.
-* `Finsupp.prod_choose_le_two_pow_degree`: the coefficient is at most `2 ^ |m|`.
+* {forward}`Finsupp.prod_choose_eq_zero_iff`: the coefficient vanishes if and only if
+  $`\neg d \le m`.
+* {forward}`Finsupp.prod_choose_add_single`: Pascal's rule in a single coordinate $`i`.
+* {forward}`Finsupp.prod_choose_add_comm`: $`\prod_j \binom{a_j + b_j}{a_j}` is symmetric in $`a`
+  and $`b`.
+* {forward}`Finsupp.prod_factorial_add`:
+  $`(a + b)! = a! \cdot b! \cdot \prod_j \binom{a_j + b_j}{a_j}`.
+* {forward}`Finsupp.prod_choose_le_two_pow_degree`: the coefficient is at most $`2^{|m|}`.
 -/
 
 public section
@@ -32,16 +39,16 @@ namespace Finsupp
 
 variable {σ : Type*}
 
-/-- The multi-index binomial coefficient `∏ⱼ (mⱼ choose dⱼ)` vanishes if and only if
-`¬d ≤ m`. -/
+/-- The multi-index binomial coefficient $`\prod_j \binom{m_j}{d_j}` vanishes if and only if
+$`\neg d \le m`. -/
 theorem prod_choose_eq_zero_iff {d m : σ →₀ ℕ} :
     (d.prod fun j k ↦ (m j).choose k) = 0 ↔ ¬d ≤ m := by
   simp only [prod_eq_zero_iff, mem_support_iff, Nat.choose_eq_zero_iff, le_def, not_forall,
     not_le]
   exact ⟨fun ⟨j, _, hj⟩ ↦ ⟨j, hj⟩, fun ⟨j, hj⟩ ↦ ⟨j, by omega, hj⟩⟩
 
-/-- Pascal's rule for the multi-index binomial coefficient, in the coordinate `i`:
-raising `nᵢ` by one adds the coefficient with `dᵢ` lowered by one, when `dᵢ ≠ 0`. -/
+/-- Pascal's rule for the multi-index binomial coefficient, in the coordinate {lean}`i`:
+raising $`n_i` by one adds the coefficient with $`d_i` lowered by one, when $`d_i \ne 0`. -/
 theorem prod_choose_add_single (n d : σ →₀ ℕ) (i : σ) :
     (d.prod fun j k ↦ ((n + single i 1 : σ →₀ ℕ) j).choose k) =
       (d.prod fun j k ↦ (n j).choose k) +
@@ -70,7 +77,8 @@ theorem prod_choose_add_single (n d : σ →₀ ℕ) (i : σ) :
     -- at `i`, this is Pascal's rule `(nᵢ + 1).choose (k + 1) = nᵢ.choose k + nᵢ.choose (k + 1)`
     simpa [hk, add_comm] using Nat.choose_succ_succ' (n i) k
 
-/-- The multi-index binomial coefficient `∏ⱼ (aⱼ + bⱼ choose aⱼ)` is symmetric in `a` and `b`. -/
+/-- The multi-index binomial coefficient $`\prod_j \binom{a_j + b_j}{a_j}` is symmetric in {lean}`a`
+and {lean}`b`. -/
 theorem prod_choose_add_comm (a b : σ →₀ ℕ) :
     (a.prod fun j k ↦ (k + b j).choose k) = b.prod fun j k ↦ (k + a j).choose k := by
   classical
@@ -80,8 +88,8 @@ theorem prod_choose_add_comm (a b : σ →₀ ℕ) :
       (fun j k ↦ (k + a j).choose k) (fun _ _ ↦ Nat.choose_zero_right _)]
   exact Finset.prod_congr rfl fun j _ ↦ by rw [Nat.choose_symm_add, add_comm]
 
-/-- The multi-index factorial `d! = ∏ⱼ dⱼ!` of a sum factors through the multi-index binomial
-coefficient: `(a + b)! = a! * b! * ∏ⱼ (aⱼ + bⱼ choose aⱼ)`. -/
+/-- The multi-index factorial $`d! = \prod_j d_j!` of a sum factors through the multi-index binomial
+coefficient: $`(a + b)! = a! \cdot b! \cdot \prod_j \binom{a_j + b_j}{a_j}`. -/
 theorem prod_factorial_add (a b : σ →₀ ℕ) :
     ((a + b).prod fun _ k ↦ k.factorial) =
       (a.prod fun _ k ↦ k.factorial) * (b.prod fun _ k ↦ k.factorial) *
@@ -100,8 +108,8 @@ theorem prod_factorial_add (a b : σ →₀ ℕ) :
   rw [add_apply, add_comm (a j), ← Nat.add_choose_mul_factorial_mul_factorial (b j) (a j)]
   ac_rfl
 
-/-- The multi-index binomial coefficient `∏ⱼ (mⱼ choose dⱼ)` is at most `2 ^ |m|`, where
-`|m| = ∑ⱼ mⱼ` is the degree of `m`. -/
+/-- The multi-index binomial coefficient $`\prod_j \binom{m_j}{d_j}` is at most $`2^{|m|}`, where
+$`|m| = \sum_j m_j` is the degree of {lean}`m`. -/
 theorem prod_choose_le_two_pow_degree (d m : σ →₀ ℕ) :
     (d.prod fun j k ↦ (m j).choose k) ≤ 2 ^ m.degree :=
   calc (d.prod fun j k ↦ (m j).choose k)

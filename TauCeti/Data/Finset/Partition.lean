@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finset.Sum
 
+set_option doc.verso true
+
 /-!
 # Tagging a partition of a finite set
 
@@ -22,7 +24,7 @@ public section
 namespace TauCeti
 
 /-- Embed a type into its disjoint sum with itself, tagging elements on the left when they
-satisfy `p` and on the right otherwise. -/
+satisfy {lean}`p` and on the right otherwise. -/
 def partitionEmbedding {α : Type*} (p : α → Prop) [DecidablePred p] : α ↪ α ⊕ α where
   toFun x := if p x then Sum.inl x else Sum.inr x
   inj' := Function.LeftInverse.injective (g := Sum.elim id id) fun x => by

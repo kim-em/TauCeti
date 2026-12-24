@@ -12,61 +12,69 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Order.Filter.AtTopBot.ModEq
 import Mathlib.Order.Filter.Cofinite
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-number congruences
 
-Two residues `a, b < p` differ by a multiple of `p` only if they are equal: if `b ≤ p * m + a`,
-so that the natural subtraction does not truncate, `p` divides `p * m + a - b` exactly when
-`a = b`. This is the arithmetic behind the uniqueness of the decomposition of an exponent as
-`p • μ + ν` with `ν i < p`. Likewise, since `(p - 1) a ≡ -a` modulo `p`, two residues `a, b < p`
-satisfy `p ∣ (p - 1) a + b` exactly when they are equal.
+Two residues $`a, b < p` differ by a multiple of $`p` only if they are equal: if
+$`b \le p \cdot m + a`, so that the natural subtraction does not truncate, $`p` divides
+$`p \cdot m + a - b` exactly when $`a = b`. This is the arithmetic behind the uniqueness of the
+decomposition of an exponent as $`p \cdot \mu + \nu` with $`\nu i < p`. Likewise, since
+$`(p - 1) a \equiv -a` modulo $`p`, two residues $`a, b < p` satisfy $`p \mid (p - 1) a + b` exactly
+when they are equal.
 
-A finite set `H` of natural numbers misses some residue class modulo `p > 0` exactly when the set
-of its residues `h % p` has fewer than `p` elements.
+A finite set $`H` of natural numbers misses some residue class modulo $`p > 0` exactly when the set
+of its residues $`h \bmod p` has fewer than $`p` elements.
 
 ## Main results
 
-* `Nat.dvd_mul_add_sub_iff_eq`: for `a, b < p` with `b ≤ p * m + a`, `p` divides
-  `p * m + a - b` if and only if `a = b`.
-* `Nat.mul_add_eq_mul_add_iff_of_lt`, `Nat.mul_add_le_mul_add_iff_of_lt`: uniqueness and
-  lexicographic order for `n * q + r` with `r < n`.
-* `Nat.mul_add_mul_eq_mul_add_mul_iff_of_coprime`: for `d` prime to `n` and `k, l < n`,
-  `n * a + k * d = n * b + l * d` if and only if `a = b` and `k = l`.
-* `Nat.dvd_sub_one_mul_add_iff_eq`: for residues `a, b < p`, `p ∣ (p - 1) * a + b` if and only if
-  `b = a`.
-* `Nat.modEq_div_two_sub_one_iff`: for even `q ≠ 0`, `d ≡ q / 2 - 1 (mod q)` if and only if
-  `q ∣ 2 (d + 1)` and `q ∤ d + 1`.
-* `Nat.coprime_div_two_sub_one_iff`, `Nat.coprime_div_two_sub_one_of_four_dvd`: for a positive
-  even `q`, the class `q / 2 - 1` is reduced exactly when `4 ∣ q`.
-* `Nat.modEq_sub_one_iff_dvd_add_one`: for `M > 0`, `n ≡ M - 1 (mod M)` if and only if
-  `M ∣ n + 1`.
-* `Nat.eq_and_eq_of_modEq_of_add_modEq`: for `j < gcd(r, r')` and `k < lcm(r, r')`, the residue
-  pairs `(k mod r, (k + j) mod r')` are pairwise distinct.
-* `Nat.bijective_mul_add_mod`: for `0 < l`, `(i, j) ↦ (m * j + i) % l` is a bijection from
-  `Fin (gcd m l) × Fin (l / gcd m l)` to `Fin l`: two such values agree modulo `gcd (m, l)` only
-  if the `i` agree, and then `m * j ≡ m * j' [MOD l]` forces `j = j'`.
-* `Nat.not_dvd_sub_one_of_dvd_add_one`: a number `t > 2` dividing `q + 1` does not divide
-  `q - 1`.
-* `Nat.sub_one_modEq_sub_one_iff_dvd`: for positive `n` and `m`, `n - 1 ≡ m - 1 (mod m)` if and
-  only if `m ∣ n`; this reduces the class `q / 2 - 1` modulo a divisor of `q / 2`.
-* `Nat.exists_forall_not_modEq_iff_card_image_mod_lt`: for `p > 0`, a finite set of natural
-  numbers misses a residue class modulo `p` exactly when its residues modulo `p` number fewer
-  than `p`.
-* `Set.Finite.encard_biUnion_natModEq_le`: if a union of residue classes is a finite set, it has
-  at most as many elements as representative-modulus pairs indexing it.
-* `Nat.pow_mod_four_eq_one_iff_even`: for `p ≡ 3 (mod 4)`, `p ^ f ≡ 1 (mod 4)` if and only if `f`
-  is even.
-* `TauCeti.sq_sub_one_eq_four_mul_of_mod_four_eq_three`: for `q ≡ 3 (mod 4)`, factor `q² - 1`
-  with the factor `4` made explicit.
+* {forward}`Nat.dvd_mul_add_sub_iff_eq`: for $`a, b < p` with $`b \le p \cdot m + a`, $`p` divides
+  $`p \cdot m + a - b` if and only if $`a = b`.
+* {forward}`Nat.mul_add_eq_mul_add_iff_of_lt`, {forward}`Nat.mul_add_le_mul_add_iff_of_lt`:
+  uniqueness and lexicographic order for $`n \cdot q + r` with $`r < n`.
+* {forward}`Nat.mul_add_mul_eq_mul_add_mul_iff_of_coprime`: for $`d` prime to $`n` and $`k, l < n`,
+  $`n \cdot a + k \cdot d = n \cdot b + l \cdot d` if and only if $`a = b` and $`k = l`.
+* {forward}`Nat.dvd_sub_one_mul_add_iff_eq`: for residues $`a, b < p`, $`p \mid (p - 1) \cdot a + b`
+  if and only if $`b = a`.
+* {forward}`Nat.modEq_div_two_sub_one_iff`: for even $`q \ne 0`,
+  $`d \equiv q / 2 - 1 (\operatorname{mod}(q))` if and only if $`q \mid 2 (d + 1)` and
+  $`q \nmid d + 1`.
+* {forward}`Nat.coprime_div_two_sub_one_iff`, {forward}`Nat.coprime_div_two_sub_one_of_four_dvd`:
+  for a positive even $`q`, the class $`q / 2 - 1` is reduced exactly when $`4 \mid q`.
+* {forward}`Nat.modEq_sub_one_iff_dvd_add_one`: for $`M > 0`,
+  $`n \equiv M - 1 (\operatorname{mod}(M))` if and only if $`M \mid n + 1`.
+* {forward}`Nat.eq_and_eq_of_modEq_of_add_modEq`: for $`j < \gcd(r, r')` and
+  $`k < \operatorname{lcm}(r, r')`, the residue pairs $`(k \bmod r, (k + j) \bmod r')` are pairwise
+  distinct.
+* {forward}`Nat.bijective_mul_add_mod`: for $`0 < l`, $`(i, j) \mapsto (m \cdot j + i) \bmod l` is a
+  bijection from {forward_lean (ns := Nat)}`Fin (gcd m l) × Fin (l / gcd m l)` to
+  {forward_lean}`Fin l`: two such values agree modulo $`\gcd (m, l)` only if the $`i` agree, and
+  then {forward_lean}`m * j ≡ m * j' [MOD l]` forces $`j = j'`.
+* {forward}`Nat.not_dvd_sub_one_of_dvd_add_one`: a number $`t > 2` dividing $`q + 1` does not divide
+  $`q - 1`.
+* {forward}`Nat.sub_one_modEq_sub_one_iff_dvd`: for positive $`n` and $`m`,
+  $`n - 1 \equiv m - 1 (\operatorname{mod}(m))` if and only if $`m \mid n`; this reduces the class
+  $`q / 2 - 1` modulo a divisor of $`q / 2`.
+* {forward}`Nat.exists_forall_not_modEq_iff_card_image_mod_lt`: for $`p > 0`, a finite set of
+  natural numbers misses a residue class modulo $`p` exactly when its residues modulo $`p` number
+  fewer than $`p`.
+* {forward}`Set.Finite.encard_biUnion_natModEq_le`: if a union of residue classes is a finite set,
+  it has at most as many elements as representative-modulus pairs indexing it.
+* {forward}`Nat.pow_mod_four_eq_one_iff_even`: for $`p \equiv 3 (\operatorname{mod}(4))`,
+  $`p^f \equiv 1 (\operatorname{mod}(4))` if and only if $`f` is even.
+* {forward}`TauCeti.sq_sub_one_eq_four_mul_of_mod_four_eq_three`: for
+  $`q \equiv 3 (\operatorname{mod}(4))`, factor $`q^2 - 1` with the factor $`4` made explicit.
 -/
 
 public section
 
 namespace Nat
 
-/-- A quotient-remainder expression `n * q₁ + r₁` (`r₁, r₂ < n`) is at most `n * q₂ + r₂` if
-and only if `(q₁, r₁) ≤ (q₂, r₂)` lexicographically. -/
+/-- A quotient-remainder expression $`n \cdot q_1 + r_1` ($`r_1, r_2 < n`) is at most
+$`n \cdot q_2 + r_2` if and only if $`(q_1, r_1) \le (q_2, r_2)` lexicographically. -/
 theorem mul_add_le_mul_add_iff_of_lt {n q₁ r₁ q₂ r₂ : ℕ}
     (hr₁ : r₁ < n) (hr₂ : r₂ < n) :
     n * q₁ + r₁ ≤ n * q₂ + r₂ ↔ q₁ < q₂ ∨ (q₁ = q₂ ∧ r₁ ≤ r₂) := by
@@ -86,16 +94,17 @@ theorem mul_add_le_mul_add_iff_of_lt {n q₁ r₁ q₂ r₂ : ℕ}
       omega
     · omega
 
-/-- Uniqueness of quotient and remainder: `n * q₁ + r₁ = n * q₂ + r₂` with `r₁, r₂ < n` holds
-exactly when `q₁ = q₂` and `r₁ = r₂`. -/
+/-- Uniqueness of quotient and remainder: $`n \cdot q_1 + r_1 = n \cdot q_2 + r_2` with
+$`r_1, r_2 < n` holds exactly when $`q_1 = q_2` and $`r_1 = r_2`. -/
 theorem mul_add_eq_mul_add_iff_of_lt {n q₁ r₁ q₂ r₂ : ℕ}
     (hr₁ : r₁ < n) (hr₂ : r₂ < n) :
     n * q₁ + r₁ = n * q₂ + r₂ ↔ q₁ = q₂ ∧ r₁ = r₂ := by
   rw [le_antisymm_iff, mul_add_le_mul_add_iff_of_lt hr₁ hr₂, mul_add_le_mul_add_iff_of_lt hr₂ hr₁]
   omega
 
-/-- Weighted sums `n * a + k * d` with `d` prime to `n` and `k < n` are pairwise distinct:
-`n * a + k * d = n * b + l * d` with `k, l < n` holds exactly when `a = b` and `k = l`. -/
+/-- Weighted sums $`n \cdot a + k \cdot d` with {lean}`d` prime to {lean}`n` and $`k < n` are
+pairwise distinct: $`n \cdot a + k \cdot d = n \cdot b + l \cdot d` with $`k, l < n` holds exactly
+when $`a = b` and $`k = l`. -/
 theorem mul_add_mul_eq_mul_add_mul_iff_of_coprime {n d a b k l : ℕ} (hcop : n.Coprime d)
     (hk : k < n) (hl : l < n) : n * a + k * d = n * b + l * d ↔ a = b ∧ k = l := by
   refine ⟨fun h ↦ ?_, fun ⟨hab, hkl⟩ ↦ hab ▸ hkl ▸ rfl⟩
@@ -105,23 +114,23 @@ theorem mul_add_mul_eq_mul_add_mul_iff_of_coprime {n d a b k l : ℕ} (hcop : n.
   obtain rfl := (hmod.cancel_right_of_coprime hcop).eq_of_lt_of_lt hk hl
   exact ⟨Nat.eq_of_mul_eq_mul_left (by omega) (Nat.add_right_cancel h), rfl⟩
 
-/-- Two residues `a, b < p` differ by a multiple of `p` only if they are equal: when
-`b ≤ p * m + a`, `p` divides `p * m + a - b` if and only if `a = b`. -/
+/-- Two residues $`a, b < p` differ by a multiple of {lean}`p` only if they are equal: when
+$`b \le p \cdot m + a`, {lean}`p` divides $`p \cdot m + a - b` if and only if $`a = b`. -/
 theorem dvd_mul_add_sub_iff_eq {p m a b : ℕ} (ha : a < p) (hb : b < p)
     (hle : b ≤ p * m + a) : p ∣ p * m + a - b ↔ a = b := by
   rw [← modEq_iff_dvd' hle, ModEq, mul_add_mod_self_left, mod_eq_of_lt ha, mod_eq_of_lt hb,
     eq_comm]
 
-/-- Two residues `a, b < p` satisfy `p ∣ (p - 1) * a + b` if and only if they are equal, since
-`(p - 1) * a ≡ -a` modulo `p`. -/
+/-- Two residues $`a, b < p` satisfy $`p \mid (p - 1) \cdot a + b` if and only if they are equal,
+since $`(p - 1) \cdot a \equiv -a` modulo {lean}`p`. -/
 theorem dvd_sub_one_mul_add_iff_eq {p a b : ℕ} (ha : a < p) (hb : b < p) :
     p ∣ (p - 1) * a + b ↔ b = a := by
   have hle : a ≤ p * a := Nat.le_mul_of_pos_left a (by omega)
   rw [Nat.sub_one_mul, show p * a - a + b = p * a + b - a by omega,
     dvd_mul_add_sub_iff_eq hb ha (by omega)]
 
-/-- For an even `q ≠ 0`, `d ≡ q / 2 - 1 (mod q)` holds exactly when `q` divides `2 (d + 1)` but
-not `d + 1`. -/
+/-- For an even $`q \ne 0`, $`d \equiv q / 2 - 1 (\operatorname{mod}(q))` holds exactly when
+{lean}`q` divides {lean}`2 * (d + 1)` but not $`d + 1`. -/
 theorem modEq_div_two_sub_one_iff {q d : ℕ} (hq : Even q) (hq₀ : q ≠ 0) :
     d ≡ q / 2 - 1 [MOD q] ↔ q ∣ 2 * (d + 1) ∧ ¬ q ∣ d + 1 := by
   obtain ⟨m, rfl⟩ := hq
@@ -154,8 +163,8 @@ theorem modEq_div_two_sub_one_iff {q d : ℕ} (hq : Even q) (hq₀ : q ≠ 0) :
     Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hr]
   omega
 
-/-- For a positive even modulus `q`, the residue `q / 2 - 1` is prime to `q` exactly when
-`q` is divisible by four. -/
+/-- For a positive even modulus {lean}`q`, the residue $`q / 2 - 1` is prime to {lean}`q` exactly
+when {lean}`q` is divisible by four. -/
 theorem coprime_div_two_sub_one_iff {q : ℕ} (hq : Even q) (hq₀ : q ≠ 0) :
     (q / 2 - 1).Coprime q ↔ 4 ∣ q := by
   obtain ⟨m, rfl⟩ := hq
@@ -165,12 +174,13 @@ theorem coprime_div_two_sub_one_iff {q : ℕ} (hq : Even q) (hq₀ : q ≠ 0) :
   rw [hdiv, ← two_mul, coprime_mul_iff_right, and_iff_left hc, coprime_two_right, odd_iff]
   omega
 
-/-- For a positive multiple `q` of `4`, the residue `q / 2 - 1` is prime to `q`. -/
+/-- For a positive multiple {lean}`q` of $`4`, the residue $`q / 2 - 1` is prime to {lean}`q`. -/
 theorem coprime_div_two_sub_one_of_four_dvd {q : ℕ} (hq₀ : q ≠ 0) (hq : 4 ∣ q) :
     (q / 2 - 1).Coprime q :=
   (coprime_div_two_sub_one_iff (even_iff_two_dvd.mpr ((by decide : 2 ∣ 4).trans hq)) hq₀).mpr hq
 
-/-- Modulo `M > 0`, the residue class of `M - 1` consists of the `n` with `M ∣ n + 1`. -/
+/-- Modulo $`M > 0`, the residue class of $`M - 1` consists of the {lean}`n` with $`M \mid n + 1`.
+-/
 theorem modEq_sub_one_iff_dvd_add_one {n M : ℕ} (hM : 0 < M) :
     n ≡ M - 1 [MOD M] ↔ M ∣ n + 1 := by
   have hpred : M - 1 + 1 = M := Nat.sub_add_cancel hM
@@ -186,21 +196,22 @@ theorem modEq_sub_one_iff_dvd_add_one {n M : ℕ} (hM : 0 < M) :
     rw [hpred]
     exact h.trans hz.symm
 
-/-- A number `t > 2` dividing `q + 1` does not divide `q - 1`: it would divide their
-difference, which is `2` (or `1` when `q = 0`). -/
+/-- A number $`t > 2` dividing $`q + 1` does not divide $`q - 1`: it would divide their
+difference, which is $`2` (or $`1` when $`q = 0`). -/
 theorem not_dvd_sub_one_of_dvd_add_one {t q : ℕ} (ht : 2 < t) (htq : t ∣ q + 1) :
     ¬ t ∣ q - 1 := fun h ↦ by
   have := Nat.le_of_dvd (by omega) (Nat.dvd_sub htq h)
   omega
 
-/-- For positive `n` and `m`, `n - 1 ≡ m - 1 (mod m)` holds exactly when `m ∣ n`. -/
+/-- For positive {lean}`n` and {lean}`m`, $`n - 1 \equiv m - 1 (\operatorname{mod}(m))` holds
+exactly when $`m \mid n`. -/
 theorem sub_one_modEq_sub_one_iff_dvd {n m : ℕ} (hn : n ≠ 0) (hm : m ≠ 0) :
     n - 1 ≡ m - 1 [MOD m] ↔ m ∣ n := by
   rw [modEq_sub_one_iff_dvd_add_one (pos_of_ne_zero hm),
     Nat.sub_add_cancel (one_le_iff_ne_zero.2 hn)]
 
-/-- For `p > 0`, a finite set `H` misses a residue class modulo `p` exactly when its residues
-modulo `p` number fewer than `p`. -/
+/-- For $`p > 0`, a finite set {lean}`H` misses a residue class modulo {lean}`p` exactly when its
+residues modulo {lean}`p` number fewer than {lean}`p`. -/
 theorem exists_forall_not_modEq_iff_card_image_mod_lt {p : ℕ} (hp : 0 < p) (H : Finset ℕ) :
     (∃ a : ℕ, ∀ h ∈ H, ¬h ≡ a [MOD p]) ↔ (H.image (· % p)).card < p := by
   have hsub : H.image (· % p) ⊆ Finset.range p := fun r hr ↦ by
@@ -222,9 +233,10 @@ theorem exists_forall_not_modEq_iff_card_image_mod_lt {p : ℕ} (hp : 0 < p) (H 
     rw [← mod_eq_of_lt (Finset.mem_range.1 ha)]
     exact hmod
 
-/-- Let `g = gcd(r, r')` and `m = lcm(r, r')`. For `j, j' < g` and `k, k' < m`, if
-`k ≡ k' (mod r)` and `k + j ≡ k' + j' (mod r')` then `j = j'` and `k = k'`. So the `g * m = r * r'`
-pairs `(k mod r, (k + j) mod r')` are pairwise distinct, and hence exhaust all pairs of residues. -/
+/-- Let $`g = \gcd(r, r')` and $`m = \operatorname{lcm}(r, r')`. For $`j, j' < g` and $`k, k' < m`,
+if $`k \equiv k'(\operatorname{mod}(r))` and $`k + j \equiv k' + j'(\operatorname{mod}(r'))` then
+$`j = j'` and $`k = k'`. So the $`g \cdot m = r \cdot r'` pairs $`(k \bmod r, (k + j) \bmod r')` are
+pairwise distinct, and hence exhaust all pairs of residues. -/
 theorem eq_and_eq_of_modEq_of_add_modEq {r r' j j' k k' : ℕ} (hj : j < r.gcd r')
     (hj' : j' < r.gcd r') (hk : k < r.lcm r') (hk' : k' < r.lcm r') (h : k ≡ k' [MOD r])
     (h' : k + j ≡ k' + j' [MOD r']) : j = j' ∧ k = k' := by
@@ -233,8 +245,8 @@ theorem eq_and_eq_of_modEq_of_add_modEq {r r' j j' k k' : ℕ} (hj : j < r.gcd r
   subst hjj'
   exact ⟨rfl, (modEq_and_modEq_iff_modEq_lcm.1 ⟨h, h'.add_right_cancel' j⟩).eq_of_lt_of_lt hk hk'⟩
 
-/-- For `0 < l`, the pairs `(i, j)` with `i < gcd(m, l)` and `j < l / gcd(m, l)` are in bijection
-with the residues modulo `l` through `(i, j) ↦ (m * j + i) mod l`. -/
+/-- For $`0 < l`, the pairs $`(i, j)` with $`i < \gcd(m, l)` and $`j < l / \gcd(m, l)` are in
+bijection with the residues modulo {lean}`l` through $`(i, j) \mapsto (m \cdot j + i) \bmod l`. -/
 theorem bijective_mul_add_mod {m l : ℕ} (hl : 0 < l) :
     Function.Bijective fun p : Fin (m.gcd l) × Fin (l / m.gcd l) ↦
       (⟨(m * p.2.val + p.1.val) % l, Nat.mod_lt _ hl⟩ : Fin l) := by
@@ -252,7 +264,8 @@ theorem bijective_mul_add_mod {m l : ℕ} (hl : 0 < l) :
     exact Prod.ext (Fin.ext hi) (Fin.ext (Nat.ModEq.eq_of_lt_of_lt hj j.isLt j'.isLt))
   · simp [Nat.mul_div_cancel' (Nat.gcd_dvd_right m l)]
 
-/-- For `p ≡ 3 (mod 4)`, `p ^ f ≡ 1 (mod 4)` holds exactly when `f` is even. -/
+/-- For $`p \equiv 3 (\operatorname{mod}(4))`, $`p^f \equiv 1 (\operatorname{mod}(4))` holds exactly
+when {lean}`f` is even. -/
 theorem pow_mod_four_eq_one_iff_even {p f : ℕ} (hp : p % 4 = 3) : p ^ f % 4 = 1 ↔ Even f := by
   rw [Nat.pow_mod, hp]
   obtain ⟨k, rfl | rfl⟩ := Nat.even_or_odd' f <;>
@@ -279,7 +292,8 @@ end Set
 
 namespace TauCeti
 
-/-- For `q ≡ 3 (mod 4)`, factor `q² - 1` with the factor `4` made explicit. -/
+/-- For $`q \equiv 3 (\operatorname{mod}(4))`, factor $`q^2 - 1` with the factor $`4` made explicit.
+-/
 theorem sq_sub_one_eq_four_mul_of_mod_four_eq_three {q : ℕ} (hq : q % 4 = 3) :
     q ^ 2 - 1 = (4 * (q - 1)) * ((q + 1) / 4) := by
   rw [← Nat.one_pow 2, Nat.sq_sub_sq, Nat.one_pow]

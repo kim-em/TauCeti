@@ -10,13 +10,16 @@ public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Algebra.Order.Monoid.Prod
 public import Mathlib.Algebra.Group.Submonoid.Operations
 public import Mathlib.Algebra.Order.Group.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight refinements of monomial orders
 
 A nonnegative integral weight compares exponents only partially: distinct monomials can
-have the same weight. `MonomialOrder.weightRefinement` breaks these ties with a given
-monomial order. The resulting order is again a native `MonomialOrder`, even with zero
+have the same weight. {forward}`MonomialOrder.weightRefinement` breaks these ties with a given
+monomial order. The resulting order is again a native {name}`MonomialOrder`, even with zero
 weights and infinitely many variables. It can therefore be used with polynomial division
 and Gröbner bases, while retaining the maximal-weight convention for initial forms.
 
@@ -25,7 +28,7 @@ original ordered exponent. Both factors are well ordered.
 
 ## References
 
-* Sturmfels, *Gröbner Bases and Convex Polytopes*, Chapter 1.
+* Sturmfels, _Gröbner Bases and Convex Polytopes_, Chapter 1.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace MonomialOrder
 
 variable {σ : Type*}
 
-/-- Compare nonnegative integral weights first, breaking ties using `m`. -/
+/-- Compare nonnegative integral weights first, breaking ties using {lean}`m`. -/
 noncomputable def weightRefinement (m : MonomialOrder σ) (w : σ → ℕ) : MonomialOrder σ := by
   let f : (σ →₀ ℕ) →+ (ℕ ×ₗ m.syn) :=
     (toLexAddEquiv (ℕ × m.syn)).toAddMonoidHom.comp
@@ -107,7 +110,7 @@ theorem weightRefinement_zero_lt_iff (m : MonomialOrder σ) {a b : σ →₀ ℕ
     a ≺[m.weightRefinement 0] b ↔ a ≺[m] b := by
   simp [weightRefinement_lt_iff, weight_apply]
 
-/-- The refined order compares variables by weight, retaining `m` to break ties. -/
+/-- The refined order compares variables by weight, retaining {lean}`m` to break ties. -/
 theorem weightRefinement_single_le_iff (m : MonomialOrder σ) (w : σ → ℕ) {i j : σ} :
     single i 1 ≼[m.weightRefinement w] single j 1 ↔
       w i < w j ∨ w i = w j ∧ single i 1 ≼[m] single j 1 := by

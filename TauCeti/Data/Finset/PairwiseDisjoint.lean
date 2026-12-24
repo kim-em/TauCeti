@@ -10,22 +10,25 @@ public import Mathlib.Data.Set.Pairwise.Lattice
 public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Order.Preorder.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise disjoint families of finite sets
 
 Filtering one member of a pairwise disjoint family by membership in the union of chosen subsets
-recovers its own chosen subset (`Finset.filter_exists_mem_eq_of_pairwise_disjoint`).
+recovers its own chosen subset ({forward}`Finset.filter_exists_mem_eq_of_pairwise_disjoint`).
 
-If a property of finite subsets of `ℕ` can be satisfied outside every finite excluded set,
+If a property of finite subsets of $`\mathbb{N}` can be satisfied outside every finite excluded set,
 it can be satisfied by blocks in successive intervals with strictly increasing endpoints
-(`Finset.exists_strictMono_blocks_of_forall_exists_disjoint`).
+({forward}`Finset.exists_strictMono_blocks_of_forall_exists_disjoint`).
 
 A finite family of finite sets has a subfamily of pairwise disjoint members that is maximal:
 every member of the family that is disjoint from all members of the subfamily belongs to it
-(`Finset.exists_subset_pairwiseDisjoint_forall_disjoint_biUnion_mem`). The union of such a
+({forward}`Finset.exists_subset_pairwiseDisjoint_forall_disjoint_biUnion_mem`). The union of such a
 subfamily meets every nonempty member of the family
-(`Finset.not_disjoint_biUnion_of_forall_disjoint_biUnion_mem`), which is how it is used in
+({forward}`Finset.not_disjoint_biUnion_of_forall_disjoint_biUnion_mem`), which is how it is used in
 covering and pigeonhole arguments.
 -/
 
@@ -77,8 +80,8 @@ theorem exists_strictMono_blocks_of_forall_exists_disjoint {P : Finset ℕ → P
 variable {β : Type*} [DecidableEq β]
 
 /-- Every finite family of finite sets has a maximal subfamily of pairwise disjoint members:
-a pairwise disjoint subfamily `D` such that every member of the family that is disjoint from the
-union of `D` already belongs to `D`. -/
+a pairwise disjoint subfamily $`D` such that every member of the family that is disjoint from the
+union of $`D` already belongs to $`D`. -/
 theorem exists_subset_pairwiseDisjoint_forall_disjoint_biUnion_mem (F : Finset (Finset β)) :
     ∃ D ⊆ F, (D : Set (Finset β)).PairwiseDisjoint id ∧
       ∀ A ∈ F, Disjoint A (D.biUnion id) → A ∈ D := by
@@ -93,9 +96,9 @@ theorem exists_subset_pairwiseDisjoint_forall_disjoint_biUnion_mem (F : Finset (
   refine ⟨insert_subset hA hD'.1, hD'.2.insert fun B hB _ ↦ ?_⟩
   exact hAD.mono_right (subset_biUnion_of_mem id hB)
 
-/-- The union of a maximal subfamily of pairwise disjoint members meets every nonempty member of
-the family: if every member of `F` that is disjoint from the union of `D` belongs to `D`, then no
-nonempty member of `F` is disjoint from the union of `D`. -/
+/-- The union of a maximal subfamily of pairwise disjoint members meets every nonempty member of the
+family: if every member of {lean}`F` that is disjoint from the union of {lean}`D` belongs to
+{lean}`D`, then no nonempty member of {lean}`F` is disjoint from the union of {lean}`D`. -/
 theorem not_disjoint_biUnion_of_forall_disjoint_biUnion_mem {F D : Finset (Finset β)}
     (hD : ∀ A ∈ F, Disjoint A (D.biUnion id) → A ∈ D) {A : Finset β} (hA : A ∈ F)
     (hA0 : A.Nonempty) : ¬Disjoint A (D.biUnion id) := fun hAD ↦

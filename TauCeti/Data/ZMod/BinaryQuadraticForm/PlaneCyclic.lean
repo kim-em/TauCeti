@@ -10,27 +10,30 @@ public import TauCeti.Data.ZMod.UnitSquare
 
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic vectors and hyperbolic plane complements over dyadic residues
 
-The binary polynomial `θt²(2x+y)² + x² + xy + y²` admits hyperbolic
-coordinates when `θt²` is a unit. For an odd integer coefficient `θ`, a unit
-square supplies `u` with
-`θu² + 4 = 5θ`, an inverse `t` with `θut = 1`, and coefficients expressing the
-complement's quadratic polynomial as `mn`. These arithmetic results provide
+The binary polynomial $`\theta t^2(2x+y)^2 + x^2 + xy + y^2` admits hyperbolic
+coordinates when $`\theta t^2` is a unit. For an odd integer coefficient $`\theta`, a unit
+square supplies $`u` with
+$`\theta u^2 + 4 = 5\theta`, an inverse $`t` with $`\theta u t = 1`, and coefficients expressing the
+complement's quadratic polynomial as $`mn`. These arithmetic results provide
 coordinates for mixed dyadic plane and cyclic discriminant relations.
 
 ## Main declarations
 
-* `ZMod.BinaryQuadraticForm.exists_hyperbolic_complement_of_isUnit`:
+* {forward}`ZMod.BinaryQuadraticForm.exists_hyperbolic_complement_of_isUnit`:
   hyperbolic coordinates for the restricted plane norm.
-* `ZMod.BinaryQuadraticForm.exists_plane_cyclic_coefficients_of_odd`:
+* {forward}`ZMod.BinaryQuadraticForm.exists_plane_cyclic_coefficients_of_odd`:
   rotation, inverse, and complement coordinates modulo every positive dyadic power.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(e), (f).
 -/
 
@@ -38,8 +41,8 @@ public section
 
 namespace ZMod.BinaryQuadraticForm
 
-/-- Coordinates expressing `θt²(2x+y)² + x² + xy + y²` as the hyperbolic
-polynomial `mn` when `θt²` is a unit. -/
+/-- Coordinates expressing $`\theta t^2(2x+y)^2 + x^2 + xy + y^2` as the hyperbolic
+polynomial $`mn` when $`\theta t^2` is a unit. -/
 theorem exists_hyperbolic_complement_of_isUnit (k : ℕ)
     {θ t : ZMod (2 ^ (k + 1))} (hq : IsUnit (θ * t ^ 2)) :
     ∃ a b c d : ZMod (2 ^ (k + 1)), ∀ m n,

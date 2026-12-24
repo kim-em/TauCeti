@@ -10,21 +10,26 @@ public import Mathlib.Data.Nat.Totient
 
 import Mathlib.Algebra.Group.TypeTags.Finite
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Automorphisms of cyclic groups modulo `m`
+# Automorphisms of cyclic groups modulo $`m`
 
-`ZMod.natCard_addEquiv` counts the additive automorphisms of `ZMod m` for nonzero `m`
-by `m.totient`. `Nat.Prime.natCard_addEquiv_zmod_prime_pow_succ` evaluates this count
-as `p ^ (n + 1) - p ^ n`, giving the cyclic case of automorphism counts for finite
-abelian `p`-groups used in Cohen–Lenstra mass calculations.
+{forward}`ZMod.natCard_addEquiv` counts the additive automorphisms of {forward_lean}`ZMod m` for
+nonzero $`m` by {name}`Nat.totient` of $`m`.
+{forward}`Nat.Prime.natCard_addEquiv_zmod_prime_pow_succ` evaluates this count as
+$`p^{n + 1} - p^n`, giving the cyclic case of automorphism counts for finite abelian $`p`-groups
+used in Cohen–Lenstra mass calculations.
 -/
 
 public section
 
 namespace ZMod
 
-/-- For nonzero `m`, the number of additive automorphisms of `ZMod m` is `m.totient`. -/
+/-- For nonzero {lean}`m`, the number of additive automorphisms of {lean}`ZMod m` is
+{lean}`m.totient`. -/
 theorem natCard_addEquiv (m : ℕ) [NeZero m] : Nat.card (ZMod m ≃+ ZMod m) = m.totient := by
   calc
     Nat.card (ZMod m ≃+ ZMod m) = Nat.card (MulAut (Multiplicative (ZMod m))) :=
@@ -36,8 +41,8 @@ end ZMod
 
 namespace Nat.Prime
 
-/-- For a prime `p`, the additive automorphisms of `ZMod (p ^ (n + 1))` number
-`p ^ (n + 1) - p ^ n`. -/
+/-- For a prime {lean}`p`, the additive automorphisms of {lean}`ZMod (p ^ (n + 1))` number
+$`p^{n + 1} - p^n`. -/
 theorem natCard_addEquiv_zmod_prime_pow_succ {p : ℕ} (hp : p.Prime) (n : ℕ) :
     Nat.card (ZMod (p ^ (n + 1)) ≃+ ZMod (p ^ (n + 1))) = p ^ (n + 1) - p ^ n := by
   have : NeZero (p ^ (n + 1)) := ⟨pow_ne_zero _ hp.ne_zero⟩

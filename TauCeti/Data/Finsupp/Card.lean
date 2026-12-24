@@ -7,20 +7,25 @@ module
 
 public import Mathlib.Data.Finsupp.Defs
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinalities of level sets of finitely supported functions
 
-On an infinite index type a finitely supported function takes the value `0` infinitely often, so
-`Set.ncard` counts its zeros as `0`. A nonnegative function takes a value that is not positive
-either never or, for `0`, infinitely often, so `Set.ncard` counts both cases as `0`.
+On an infinite index type a finitely supported function takes the value $`0` infinitely often, so
+{name}`Set.ncard` counts its zeros as $`0`. A nonnegative function takes a value that is not
+positive either never or, for $`0`, infinitely often, so {name}`Set.ncard` counts both cases as
+$`0`.
 
 ## Main declarations
 
-* `Finsupp.ncard_ofPred_eq_zero_of_infinite`: a finitely supported function on an infinite type
-  takes the value `0` infinitely often, so `Set.ncard` counts its zeros as `0`.
-* `Finsupp.ncard_ofPred_eq_zero_of_nonneg_of_not_pos`: `Set.ncard` counts every value that is not
-  positive as taken `0` times by a nonnegative finitely supported function on an infinite type.
+* {forward}`Finsupp.ncard_ofPred_eq_zero_of_infinite`: a finitely supported function on an infinite
+  type takes the value $`0` infinitely often, so {name}`Set.ncard` counts its zeros as $`0`.
+* {forward}`Finsupp.ncard_ofPred_eq_zero_of_nonneg_of_not_pos`: {name}`Set.ncard` counts every value
+  that is not positive as taken $`0` times by a nonnegative finitely supported function on an
+  infinite type.
 -/
 
 public section
@@ -29,15 +34,15 @@ namespace Finsupp
 
 variable {α ι : Type*} [Zero α] [Infinite ι]
 
-/-- A finitely supported function on an infinite type takes the value `0` infinitely often, so
-`Set.ncard` counts its zeros as `0`. -/
+/-- A finitely supported function on an infinite type takes the value $`0` infinitely often, so
+{name}`Set.ncard` counts its zeros as $`0`. -/
 @[simp]
 theorem ncard_ofPred_eq_zero_of_infinite (f : ι →₀ α) : {i | f i = 0}.ncard = 0 :=
   Set.Infinite.ncard <| f.support.finite_toSet.infinite_compl.mono fun i hi ↦ by simpa using hi
 
-/-- A nonnegative finitely supported function on an infinite type takes a value `a` that is not
-positive either never or, for `a = 0`, infinitely often, so `Set.ncard` counts it as taken `0`
-times. -/
+/-- A nonnegative finitely supported function on an infinite type takes a value {lean}`a` that is
+not positive either never or, for $`a = 0`, infinitely often, so {name}`Set.ncard` counts it as
+taken $`0` times. -/
 theorem ncard_ofPred_eq_zero_of_nonneg_of_not_pos [PartialOrder α] {f : ι →₀ α}
     (hf : ∀ i, 0 ≤ f i) {a : α} (ha : ¬ 0 < a) : {i | f i = a}.ncard = 0 := by
   rcases eq_or_ne a 0 with rfl | ha0

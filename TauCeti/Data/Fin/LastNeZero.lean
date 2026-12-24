@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Data.Fin.Basic
 public import Mathlib.Algebra.Group.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shortening tuples to a nonzero last entry
 
-A nonzero tuple `c : Fin (N + 1) → M` can be shortened, by repeatedly dropping a vanishing last
-entry, to a tuple whose last entry is nonzero. When a property of tuples survives dropping a
-vanishing last entry, the shortened tuple keeps it. This turns a nontrivial linear relation or
-recurrence into one with nonzero leading coefficient.
+A nonzero tuple {forward_lean}`(c : Fin (N + 1) → M)` can be shortened, by repeatedly dropping a
+vanishing last entry, to a tuple whose last entry is nonzero. When a property of tuples survives
+dropping a vanishing last entry, the shortened tuple keeps it. This turns a nontrivial linear
+relation or recurrence into one with nonzero leading coefficient.
 
 ## Main results
 
-* `TauCeti.exists_last_ne_zero_of_ne_zero`: a nonzero tuple with a property stable under dropping
-  a vanishing last entry can be replaced by one with nonzero last entry and the same property.
+* {forward}`TauCeti.exists_last_ne_zero_of_ne_zero`: a nonzero tuple with a property stable under
+  dropping a vanishing last entry can be replaced by one with nonzero last entry and the same
+  property.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If a property of families `Fin (N + 1) → M` survives dropping a vanishing last entry, then a
-nonzero family with the property can be shortened to one with nonzero last entry. -/
+/-- If a property of families {lean}`Fin (N + 1) → M` survives dropping a vanishing last entry, then
+a nonzero family with the property can be shortened to one with nonzero last entry. -/
 theorem exists_last_ne_zero_of_ne_zero {M : Type*} [Zero M]
     {P : ∀ N : ℕ, (Fin (N + 1) → M) → Prop}
     (hP : ∀ N c, c (Fin.last (N + 1)) = 0 → P (N + 1) c → P N fun i ↦ c i.castSucc)

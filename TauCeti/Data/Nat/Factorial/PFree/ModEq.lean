@@ -13,40 +13,47 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Finset.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Luo–Zhu congruence for `p`-free factorials
+# The Luo–Zhu congruence for $`p`-free factorials
 
-Let `f_p(N)` be the `p`-free factorial (`Nat.pFreeFactorial p N`), the product of the integers
-`1 ≤ i ≤ N` not divisible by `p`. Luo and Zhu proved that for a prime `p` and `α ≥ 1`, with `p`
-odd or `α ≥ 2`,
+Let $`f_p(N)` be the $`p`-free factorial ({forward_lean}`Nat.pFreeFactorial p N`), the product of
+the integers $`1 \le i \le N` not divisible by $`p`. Luo and Zhu proved that for a prime $`p` and
+$`\alpha \ge 1`, with $`p` odd or $`\alpha \ge 2`,
 
-`f_p(p ^ α * N) ≡ f_p(p ^ α) ^ N (mod p ^ (2 * α))`,
+$`f_p(p^{\alpha} \cdot N) \equiv f_p(p^{\alpha})^N \pmod{p^{2 \cdot \alpha}}`,
 
-and that in the excluded case `f_2(2 * N) ≡ (-1) ^ ⌊N / 2⌋ (mod 4)`.
+and that in the excluded case $`f_2(2 \cdot N) \equiv (-1)^{\lfloor N / 2 \rfloor} \pmod{4}`.
 
-The first congruence is proved here for every natural number `p`, with `p ^ α` replaced by any
-block length `q` that is a multiple of `p` and is odd or a multiple of `2 * p`; the modulus is
-`q ^ 2`:
+The first congruence is proved here for every natural number $`p`, with $`p^{\alpha}` replaced by
+any block length $`q` that is a multiple of $`p` and is odd or a multiple of $`2 \cdot p`; the
+modulus is $`q^2`:
 
-`f_p(q * N) ≡ f_p(q) ^ N (mod q ^ 2)`.
+$`f_p(q \cdot N) \equiv f_p(q)^N \pmod{q^2}`.
 
 ## Main results
 
-In the first two, `q` is a multiple of `p` that is odd or a multiple of `2 * p`.
+In the first two, $`q` is a multiple of $`p` that is odd or a multiple of $`2 \cdot p`.
 
-* `Nat.prod_filter_not_dvd_add_modEq_pFreeFactorial`: for such `p`, `q` and `q ∣ M`, the product
-  of the `M + j` over the `1 ≤ j ≤ q` not divisible by `p` is congruent to `f_p(q)` modulo `q ^ 2`.
-* `Nat.pFreeFactorial_mul_modEq`: for such `p` and `q`, `f_p(q * N) ≡ f_p(q) ^ N (mod q ^ 2)`.
-* `Nat.pFreeFactorial_pow_mul_modEq`: `f_p(p ^ α * N) ≡ f_p(p ^ α) ^ N (mod p ^ (2 * α))` when
-  `p = 0`, `p` is odd or `α ≠ 1`.
-* `Nat.natCast_pFreeFactorial_two_two_mul_modEq`: `f_2(2 * N) ≡ (-1) ^ (N / 2) (mod 4)`.
+* {forward}`Nat.prod_filter_not_dvd_add_modEq_pFreeFactorial`: for such $`p`, $`q` and $`q \mid M`,
+  the product of the $`M + j` over the $`1 \le j \le q` not divisible by $`p` is congruent to
+  $`f_p(q)` modulo $`q^2`.
+* {forward}`Nat.pFreeFactorial_mul_modEq`: for such $`p` and $`q`,
+  $`f_p(q \cdot N) \equiv f_p(q)^N \pmod{q^2}`.
+* {forward}`Nat.pFreeFactorial_pow_mul_modEq`:
+  $`f_p(p^{\alpha} \cdot N) \equiv f_p(p^{\alpha})^N \pmod{p^{2 \cdot \alpha}}` when $`p = 0`, $`p`
+  is odd or $`\alpha \ne 1`.
+* {forward}`Nat.natCast_pFreeFactorial_two_two_mul_modEq`:
+  $`f_2(2 \cdot N) \equiv (-1)^{N / 2} \pmod{4}`.
 
 ## References
 
-* W. Luo and S. Zhu, *Integrality of the LMOV invariants for framed unknot*, §3, Lemma 3.1,
+* W. Luo and S. Zhu, _Integrality of the LMOV invariants for framed unknot_, §3, Lemma 3.1,
   pp. 6–7 (arXiv:2106.02882v1).
-* H. Yu, *Comptage des systèmes locaux ℓ-adiques sur une courbe*, §7.2.2, p. 71 (arXiv v5).
+* H. Yu, _Comptage des systèmes locaux ℓ-adiques sur une courbe_, §7.2.2, p. 71 (arXiv v5).
 -/
 
 public section
@@ -57,9 +64,9 @@ namespace Nat
 
 variable {p q : ℕ}
 
-/-- **The block congruence.** Let `q` be a multiple of `p` that is odd or a multiple of `2 * p`.
-For `q ∣ M`, the product of the `M + j` over the `1 ≤ j ≤ q` not divisible by `p` is congruent
-to `f_p(q)` modulo `q ^ 2`. -/
+/-- *The block congruence.* Let {lean}`q` be a multiple of {lean}`p` that is odd or a multiple of
+$`2 \cdot p`. For $`q \mid M`, the product of the $`M + j` over the $`1 \le j \le q` not divisible
+by {lean}`p` is congruent to $`f_p(q)` modulo $`q^2`. -/
 theorem prod_filter_not_dvd_add_modEq_pFreeFactorial (hpq : p ∣ q) (h : Odd q ∨ 2 * p ∣ q) {M : ℕ}
     (hM : q ∣ M) :
     ∏ j ∈ (Icc 1 q).filter (fun j ↦ ¬p ∣ j), (M + j) ≡ pFreeFactorial p q [MOD q ^ 2] := by
@@ -87,8 +94,9 @@ theorem prod_filter_not_dvd_add_modEq_pFreeFactorial (hpq : p ∣ q) (h : Odd q 
     push_cast [Nat.cast_sub hjq]
     linear_combination ((k : ZMod (q ^ 2)) ^ 2 + k) * hq2
 
-/-- **The Luo–Zhu congruence, for a general modulus.** Let `q` be a multiple of `p` that is odd
-or a multiple of `2 * p`. Then `f_p(q * N) ≡ f_p(q) ^ N (mod q ^ 2)` for every `N`. -/
+/-- *The Luo–Zhu congruence, for a general modulus.* Let {lean}`q` be a multiple of {lean}`p` that
+is odd or a multiple of $`2 \cdot p`. Then $`f_p(q \cdot N) \equiv f_p(q)^N \pmod{q^2}` for every
+{lean}`N`. -/
 theorem pFreeFactorial_mul_modEq (hpq : p ∣ q) (h : Odd q ∨ 2 * p ∣ q) (N : ℕ) :
     pFreeFactorial p (q * N) ≡ pFreeFactorial p q ^ N [MOD q ^ 2] := by
   induction N with
@@ -97,8 +105,9 @@ theorem pFreeFactorial_mul_modEq (hpq : p ∣ q) (h : Odd q ∨ 2 * p ∣ q) (N 
     rw [mul_add_one, pFreeFactorial_add_of_dvd (hpq.mul_right N), pow_succ]
     exact ih.mul (prod_filter_not_dvd_add_modEq_pFreeFactorial hpq h (dvd_mul_right q N))
 
-/-- **The Luo–Zhu congruence.** If `p = 0`, `p` is odd or `α ≠ 1`, then
-`f_p(p ^ α * N) ≡ f_p(p ^ α) ^ N (mod p ^ (2 * α))` for every `N`. -/
+/-- *The Luo–Zhu congruence.* If $`p = 0`, {lean}`p` is odd or $`\alpha \ne 1`, then
+$`f_p(p^{\alpha} \cdot N) \equiv f_p(p^{\alpha})^N \pmod{p^{2 \cdot \alpha}}` for every {lean}`N`.
+-/
 theorem pFreeFactorial_pow_mul_modEq {α : ℕ} (h : p = 0 ∨ Odd p ∨ α ≠ 1) (N : ℕ) :
     pFreeFactorial p (p ^ α * N) ≡ pFreeFactorial p (p ^ α) ^ N [MOD p ^ (2 * α)] := by
   rcases eq_or_ne α 0 with rfl | hα
@@ -119,7 +128,8 @@ theorem pFreeFactorial_pow_mul_modEq {α : ℕ} (h : p = 0 ∨ Odd p ∨ α ≠ 
       exact Or.inr (mul_dvd_mul (hp.two_dvd.trans (dvd_pow_self p β.succ_ne_zero)) dvd_rfl)
     · exact Or.inl hp.pow
 
-/-- **The Luo–Zhu congruence for `p = 2`, `α = 1`.** `f_2(2 * N) ≡ (-1) ^ ⌊N / 2⌋ (mod 4)`. -/
+/-- *The Luo–Zhu congruence for $`p = 2`, $`\alpha = 1`.*
+$`f_2(2 \cdot N) \equiv (-1)^{\lfloor N / 2 \rfloor} \pmod{4}`. -/
 theorem natCast_pFreeFactorial_two_two_mul_modEq (N : ℕ) :
     (pFreeFactorial 2 (2 * N) : ℤ) ≡ (-1) ^ (N / 2) [ZMOD 4] := by
   have h4 : pFreeFactorial 2 4 = 3 := by

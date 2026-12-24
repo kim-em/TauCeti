@@ -10,89 +10,102 @@ public import Mathlib.Computability.TuringDegree
 public import Mathlib.Data.Set.Countable
 import TauCeti.Computability.RecursiveIn
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Programs with one oracle
 
-This file defines `TauCeti.Oracle.Single.Code`, the programs of partial recursive functions with
-access to a single oracle. They are Mathlib's codes `Nat.Partrec.Code` with one more basic
-instruction, `oracle`, which queries the oracle at its input. Programs are numbered by an explicit
-bijection with `ℕ`, and `TauCeti.Oracle.Single.Code.eval O c` interprets the program `c` as a
-partial function relative to an oracle `O : ℕ →. ℕ`. A total oracle `O : ℕ → ℕ` is the case
-`fun n => Part.some (O n)`, and a set oracle is the case of its characteristic function.
+This file defines {forward}`TauCeti.Oracle.Single.Code`, the programs of partial recursive functions
+with access to a single oracle. They are Mathlib's codes {name}`Nat.Partrec.Code` with one more
+basic instruction, {forward (full := TauCeti.Oracle.Single.Code.oracle)}`oracle`, which queries the
+oracle at its input. Programs are numbered by an explicit bijection with $`\mathbb{N}`, and
+{forward_lean}`TauCeti.Oracle.Single.Code.eval O c` interprets the program $`c` as a partial
+function relative to an oracle {forward_lean}`(O : ℕ →. ℕ)`. A total oracle
+$`O : \mathbb{N} \to \mathbb{N}` is the case {forward_lean}`fun n => Part.some ((O : ℕ → ℕ) n)`,
+and a set oracle is the case of its characteristic function.
 
-The main result is **adequacy**: for every oracle `O`, the partial functions computed by programs
-relative to `O` are exactly Mathlib's `Nat.RecursiveIn {O}` functions. The direction from
-programs to `Nat.RecursiveIn` transfers algorithms written as programs to Mathlib's notion; the
-direction from `Nat.RecursiveIn` to programs transfers statements quantifying over all programs,
-such as non-reducibility, back to Mathlib's notion. In particular `f` is Turing reducible to `g`
-exactly when some program computes `f` relative to `g`.
+The main result is *adequacy*: for every oracle $`O`, the partial functions computed by programs
+relative to $`O` are exactly Mathlib's {forward_lean}`Nat.RecursiveIn {O}` functions. The direction
+from programs to {name}`Nat.RecursiveIn` transfers algorithms written as programs to Mathlib's
+notion; the direction from {name}`Nat.RecursiveIn` to programs transfers statements quantifying over
+all programs, such as non-reducibility, back to Mathlib's notion. In particular $`f` is Turing
+reducible to $`g` exactly when some program computes $`f` relative to $`g`.
 
 This adequacy is extensional: it is a statement about one fixed oracle, and does not choose a
 program uniformly in the oracle.
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code`: programs with one oracle.
-* `TauCeti.Oracle.Single.Code.encodeCode`, `TauCeti.Oracle.Single.Code.ofNatCode`: the numbering
-  of programs and its inverse, packaged as a `Denumerable` instance.
-* `TauCeti.Oracle.Single.Code.eval`: the partial function computed by a program relative to an
-  oracle.
-* `TauCeti.Oracle.Single.Code.interList`, `TauCeti.Oracle.Single.Code.restrictId`: direct
-  domain combinators valid relative to every partial oracle.
-* `Nat.Partrec.Code.toSingleOracleCode`: the query-free program of an ordinary Mathlib code.
-* `TauCeti.Oracle.Single.Code.toPartrecCode`: the ordinary Mathlib code obtained by replacing every
-  `oracle` instruction by `zero`.
-* `TauCeti.Oracle.Single.Code.curry`: the program that specializes the first input of a program
-  to a parameter.
-* `TauCeti.Oracle.Single.Code.fixInput`: the program that runs a program on a fixed input,
+* {forward}`TauCeti.Oracle.Single.Code`: programs with one oracle.
+* {forward}`TauCeti.Oracle.Single.Code.encodeCode`, {forward}`TauCeti.Oracle.Single.Code.ofNatCode`:
+  the numbering of programs and its inverse, packaged as a {name}`Denumerable` instance.
+* {forward}`TauCeti.Oracle.Single.Code.eval`: the partial function computed by a program relative to
+  an oracle.
+* {forward}`TauCeti.Oracle.Single.Code.interList`, {forward}`TauCeti.Oracle.Single.Code.restrictId`:
+  direct domain combinators valid relative to every partial oracle.
+* {forward}`Nat.Partrec.Code.toSingleOracleCode`: the query-free program of an ordinary Mathlib
+  code.
+* {forward}`TauCeti.Oracle.Single.Code.toPartrecCode`: the ordinary Mathlib code obtained by
+  replacing every {forward (full := TauCeti.Oracle.Single.Code.oracle)}`oracle` instruction by
+  {forward (full := TauCeti.Oracle.Single.Code.zero)}`zero`.
+* {forward}`TauCeti.Oracle.Single.Code.curry`: the program that specializes the first input of a
+  program to a parameter.
+* {forward}`TauCeti.Oracle.Single.Code.fixInput`: the program that runs a program on a fixed input,
   ignoring its own input.
-* `TauCeti.Oracle.Single.Code.haltingIndex`: the number of such a fixed-input program.
+* {forward}`TauCeti.Oracle.Single.Code.haltingIndex`: the number of such a fixed-input program.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.encode_zero`, `TauCeti.Oracle.Single.Code.encode_pair`,
-  `TauCeti.Oracle.Single.Code.ofNat_zero`,
-  `TauCeti.Oracle.Single.Code.ofNat_four_mul_pair_add_five` and their neighbours: explicit
-  encoding and decoding equations for every constructor of `Code`.
-* `TauCeti.Oracle.Single.Code.primrec₂_pair` and its neighbours: the program constructors are
-  primitive recursive on numbers of programs.
-* `TauCeti.Oracle.Single.Code.encode_lt_pair` and its neighbours: the components of a compound
-  program have smaller numbers.
-* `TauCeti.Oracle.Single.Code.primrec_casesOn`: case analysis on programs is primitive recursive.
-* `TauCeti.Oracle.Single.Code.mem_eval_pair`, `TauCeti.Oracle.Single.Code.mem_eval_rfind'`: the
-  values of a pairing, and one step of a search.
-* `TauCeti.Oracle.Single.Code.eval_toSingleOracleCode`: a query-free program computes the same
-  function as the ordinary code it comes from, relative to every oracle.
-* `TauCeti.Oracle.Single.Code.eval_toPartrecCode`,
-  `TauCeti.Oracle.Single.Code.eval_toPartrecCode_zero`,
-  `TauCeti.Oracle.Single.Code.primrec_toPartrecCode`: specializing an oracle program to an
+* {forward}`TauCeti.Oracle.Single.Code.encode_zero`,
+  {forward}`TauCeti.Oracle.Single.Code.encode_pair`,
+  {forward}`TauCeti.Oracle.Single.Code.ofNat_zero`,
+  {forward}`TauCeti.Oracle.Single.Code.ofNat_four_mul_pair_add_five` and their neighbours: explicit
+  encoding and decoding equations for every constructor of
+  {forward (full := TauCeti.Oracle.Single.Code)}`Code`.
+* {forward}`TauCeti.Oracle.Single.Code.primrec₂_pair` and its neighbours: the program constructors
+  are primitive recursive on numbers of programs.
+* {forward}`TauCeti.Oracle.Single.Code.encode_lt_pair` and its neighbours: the components of a
+  compound program have smaller numbers.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_casesOn`: case analysis on programs is primitive
+  recursive.
+* {forward}`TauCeti.Oracle.Single.Code.mem_eval_pair`,
+  {forward}`TauCeti.Oracle.Single.Code.mem_eval_rfind'`: the values of a pairing, and one step of a
+  search.
+* {forward}`TauCeti.Oracle.Single.Code.eval_toSingleOracleCode`: a query-free program computes the
+  same function as the ordinary code it comes from, relative to every oracle.
+* {forward}`TauCeti.Oracle.Single.Code.eval_toPartrecCode`,
+  {forward}`TauCeti.Oracle.Single.Code.eval_toPartrecCode_zero`,
+  {forward}`TauCeti.Oracle.Single.Code.primrec_toPartrecCode`: specializing an oracle program to an
   always-zero oracle is primitive recursive and preserves evaluation.
-* `TauCeti.Oracle.Single.Code.eval_curry`, `TauCeti.Oracle.Single.Code.eval_fixInput`:
-  specialization and fixing an input preserve evaluation, relative to every oracle.
-* `TauCeti.Oracle.Single.Code.curry_inj`, `TauCeti.Oracle.Single.Code.fixInput_inj`,
-  `TauCeti.Oracle.Single.Code.haltingIndex_inj`: these compilers retain both the source program and
-  the parameter or input.
-* `TauCeti.Oracle.Single.Code.exists_forall_eval_eq_of_partrec`: every partial recursive function
-  is computed by one program relative to every oracle.
-* `TauCeti.Oracle.Single.Code.exists_code_of_computable`,
-  `TauCeti.Oracle.Single.Code.exists_code_of_computable₂`: in particular, every computable function
-  is computed by one program relative to every oracle.
-* `TauCeti.Oracle.Single.Code.exists_code`,
-  `TauCeti.Oracle.Single.Code.recursiveIn_decode_restrict`: adequacy for `Nat.RecursiveIn {O}`
-  and restricting partial decoding to a program's domain.
-* `TauCeti.Oracle.Single.Code.turingReducible_iff_exists_code`: the same for Turing
+* {forward}`TauCeti.Oracle.Single.Code.eval_curry`,
+  {forward}`TauCeti.Oracle.Single.Code.eval_fixInput`: specialization and fixing an input preserve
+  evaluation, relative to every oracle.
+* {forward}`TauCeti.Oracle.Single.Code.curry_inj`,
+  {forward}`TauCeti.Oracle.Single.Code.fixInput_inj`,
+  {forward}`TauCeti.Oracle.Single.Code.haltingIndex_inj`: these compilers retain both the source
+  program and the parameter or input.
+* {forward}`TauCeti.Oracle.Single.Code.exists_forall_eval_eq_of_partrec`: every partial recursive
+  function is computed by one program relative to every oracle.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code_of_computable`,
+  {forward}`TauCeti.Oracle.Single.Code.exists_code_of_computable₂`: in particular, every computable
+  function is computed by one program relative to every oracle.
+* {forward}`TauCeti.Oracle.Single.Code.exists_code`,
+  {forward}`TauCeti.Oracle.Single.Code.recursiveIn_decode_restrict`: adequacy for
+  {forward_lean}`Nat.RecursiveIn {O}` and restricting partial decoding to a program's domain.
+* {forward}`TauCeti.Oracle.Single.Code.turingReducible_iff_exists_code`: the same for Turing
   reducibility.
-* `PFun.countable_setOf_turingReducible`: only countably many partial functions are Turing
+* {forward}`PFun.countable_setOf_turingReducible`: only countably many partial functions are Turing
   reducible to a given oracle.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.1.
-* M. Carneiro, *Formalizing computability theory via partial recursive functions*, ITP 2019. The
-  numbering, the evaluation and the adequacy proof follow Mathlib's `Nat.Partrec.Code`,
-  `Nat.Partrec.Code.eval` and `Nat.Partrec.Code.exists_code`, extended by the oracle instruction.
-  Parameter specialization follows Mathlib's `Nat.Partrec.Code.curry`.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.1.
+* M. Carneiro, _Formalizing computability theory via partial recursive functions_, ITP 2019. The
+  numbering, the evaluation and the adequacy proof follow Mathlib's {name}`Nat.Partrec.Code`,
+  {name}`Nat.Partrec.Code.eval` and {name}`Nat.Partrec.Code.exists_code`, extended by the oracle
+  instruction. Parameter specialization follows Mathlib's {name}`Nat.Partrec.Code.curry`.
 * The namespace and constructors follow the shape of the single-oracle code proposed by Edwin Park
   in Mathlib pull request 38973.
 -/
@@ -106,8 +119,9 @@ namespace TauCeti
 namespace Oracle.Single
 
 /-- Programs of partial recursive functions with access to one oracle. They are Mathlib's codes
-`Nat.Partrec.Code` together with the instruction `oracle`, which queries the oracle at its input.
-See `TauCeti.Oracle.Single.Code.eval` for the interpretation of the constructors. -/
+{name}`Nat.Partrec.Code` together with the instruction
+{forward (full := TauCeti.Oracle.Single.Code.oracle)}`oracle`, which queries the oracle at its
+input. See {forward}`TauCeti.Oracle.Single.Code.eval` for the interpretation of the constructors. -/
 inductive Code : Type
   | zero : Code
   | succ : Code
@@ -127,8 +141,8 @@ instance : Inhabited Code :=
 
 /-! ### Numbering programs -/
 
-/-- The number of a program: the five basic instructions are `0, …, 4`, and a compound program is
-`4 * k + i + 5`, where `k` codes its components and `i < 4` its constructor. -/
+/-- The number of a program: the five basic instructions are $`0, \ldots, 4`, and a compound program
+is $`4 \cdot k + i + 5`, where $`k` codes its components and $`i < 4` its constructor. -/
 def encodeCode : Code → ℕ
   | zero => 0
   | succ => 1
@@ -140,7 +154,8 @@ def encodeCode : Code → ℕ
   | prec cf cg => 4 * Nat.pair (encodeCode cf) (encodeCode cg) + 2 + 5
   | rfind' cf => 4 * encodeCode cf + 3 + 5
 
-/-- The program with a given number, the inverse of `TauCeti.Oracle.Single.Code.encodeCode`. -/
+/-- The program with a given number, the inverse of {name}`TauCeti.Oracle.Single.Code.encodeCode`.
+-/
 def ofNatCode : ℕ → Code
   | 0 => zero
   | 1 => succ
@@ -185,97 +200,98 @@ instance : Denumerable Code :=
       left_inv := ofNatCode_encodeCode
       right_inv := encodeCode_ofNatCode }
 
-/-- The `Denumerable` encoding of programs is `TauCeti.Oracle.Single.Code.encodeCode`. -/
+/-- The {name}`Denumerable` encoding of programs is {name}`TauCeti.Oracle.Single.Code.encodeCode`.
+-/
 theorem encodeCode_eq : encode = encodeCode :=
   rfl
 
-/-- The `Denumerable` decoding of programs is `TauCeti.Oracle.Single.Code.ofNatCode`. -/
+/-- The {name}`Denumerable` decoding of programs is {name}`TauCeti.Oracle.Single.Code.ofNatCode`. -/
 theorem ofNatCode_eq : ofNat Code = ofNatCode :=
   rfl
 
-/-- The `zero` instruction has number `0`. -/
+/-- The {name}`zero` instruction has number $`0`. -/
 theorem encode_zero : encode zero = 0 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The `succ` instruction has number `1`. -/
+/-- The {name}`succ` instruction has number $`1`. -/
 theorem encode_succ : encode succ = 1 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The `left` instruction has number `2`. -/
+/-- The {name}`left` instruction has number $`2`. -/
 theorem encode_left : encode left = 2 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The `right` instruction has number `3`. -/
+/-- The {name}`right` instruction has number $`3`. -/
 theorem encode_right : encode right = 3 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The `oracle` instruction has number `4`. -/
+/-- The {name}`oracle` instruction has number $`4`. -/
 theorem encode_oracle : encode oracle = 4 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The number of `pair cf cg` is `4 * Nat.pair (encode cf) (encode cg) + 5`. -/
+/-- The number of {lean}`pair cf cg` is {lean}`4 * Nat.pair (encode cf) (encode cg) + 5`. -/
 theorem encode_pair (cf cg : Code) :
     encode (pair cf cg) = 4 * Nat.pair (encode cf) (encode cg) + 5 := by
   simp only [encodeCode_eq, encodeCode]
 
-/-- The number of `comp cf cg` is `4 * Nat.pair (encode cf) (encode cg) + 6`. -/
+/-- The number of {lean}`comp cf cg` is {lean}`4 * Nat.pair (encode cf) (encode cg) + 6`. -/
 theorem encode_comp (cf cg : Code) :
     encode (comp cf cg) = 4 * Nat.pair (encode cf) (encode cg) + 6 := by
   simp only [encodeCode_eq, encodeCode, Nat.add_assoc]
 
-/-- The number of `prec cf cg` is `4 * Nat.pair (encode cf) (encode cg) + 7`. -/
+/-- The number of {lean}`prec cf cg` is {lean}`4 * Nat.pair (encode cf) (encode cg) + 7`. -/
 theorem encode_prec (cf cg : Code) :
     encode (prec cf cg) = 4 * Nat.pair (encode cf) (encode cg) + 7 := by
   simp only [encodeCode_eq, encodeCode, Nat.add_assoc]
 
-/-- The number of `rfind' cf` is `4 * encode cf + 8`. -/
+/-- The number of {lean}`rfind' cf` is {lean}`4 * encode cf + 8`. -/
 theorem encode_rfind' (cf : Code) : encode (rfind' cf) = 4 * encode cf + 8 := by
   simp only [encodeCode_eq, encodeCode, Nat.add_assoc]
 
-/-- Decoding `0` gives `zero`. -/
+/-- Decoding $`0` gives {name}`zero`. -/
 @[simp]
 theorem ofNat_zero : ofNat Code 0 = zero := by
   simpa [encode_zero] using ofNat_encode zero
 
-/-- Decoding `1` gives `succ`. -/
+/-- Decoding $`1` gives {name}`succ`. -/
 @[simp]
 theorem ofNat_one : ofNat Code 1 = succ := by
   simpa [encode_succ] using ofNat_encode succ
 
-/-- Decoding `2` gives `left`. -/
+/-- Decoding $`2` gives {name}`left`. -/
 @[simp]
 theorem ofNat_two : ofNat Code 2 = left := by
   simpa [encode_left] using ofNat_encode left
 
-/-- Decoding `3` gives `right`. -/
+/-- Decoding $`3` gives {name}`right`. -/
 @[simp]
 theorem ofNat_three : ofNat Code 3 = right := by
   simpa [encode_right] using ofNat_encode right
 
-/-- Decoding `4` gives `oracle`. -/
+/-- Decoding $`4` gives {name}`oracle`. -/
 @[simp]
 theorem ofNat_four : ofNat Code 4 = oracle := by
   simpa [encode_oracle] using ofNat_encode oracle
 
-/-- Decoding `4 * Nat.pair ef eg + 5` gives `pair (ofNat Code ef) (ofNat Code eg)`. -/
+/-- Decoding {lean}`4 * Nat.pair ef eg + 5` gives {lean}`pair (ofNat Code ef) (ofNat Code eg)`. -/
 @[simp]
 theorem ofNat_four_mul_pair_add_five (ef eg : ℕ) :
     ofNat Code (4 * Nat.pair ef eg + 5) = pair (ofNat Code ef) (ofNat Code eg) := by
   simpa [encode_pair] using ofNat_encode (pair (ofNat Code ef) (ofNat Code eg))
 
-/-- Decoding `4 * Nat.pair ef eg + 6` gives `comp (ofNat Code ef) (ofNat Code eg)`. -/
+/-- Decoding {lean}`4 * Nat.pair ef eg + 6` gives {lean}`comp (ofNat Code ef) (ofNat Code eg)`. -/
 @[simp]
 theorem ofNat_four_mul_pair_add_six (ef eg : ℕ) :
     ofNat Code (4 * Nat.pair ef eg + 6) = comp (ofNat Code ef) (ofNat Code eg) := by
   simpa [encode_comp] using ofNat_encode (comp (ofNat Code ef) (ofNat Code eg))
 
-/-- Decoding `4 * Nat.pair ef eg + 7` gives `prec (ofNat Code ef) (ofNat Code eg)`. -/
+/-- Decoding {lean}`4 * Nat.pair ef eg + 7` gives {lean}`prec (ofNat Code ef) (ofNat Code eg)`. -/
 @[simp]
 theorem ofNat_four_mul_pair_add_seven (ef eg : ℕ) :
     ofNat Code (4 * Nat.pair ef eg + 7) = prec (ofNat Code ef) (ofNat Code eg) := by
   simpa [encode_prec] using ofNat_encode (prec (ofNat Code ef) (ofNat Code eg))
 
-/-- Decoding `4 * ef + 8` gives `rfind' (ofNat Code ef)`. -/
+/-- Decoding {lean}`4 * ef + 8` gives {lean}`rfind' (ofNat Code ef)`. -/
 @[simp]
 theorem ofNat_four_mul_add_eight (ef : ℕ) :
     ofNat Code (4 * ef + 8) = rfind' (ofNat Code ef) := by
@@ -316,8 +332,8 @@ section Primrec
 
 open Primrec
 
-/-- Four times the `Nat.pair` of the numbers of two programs, given by their numbers, is primitive
-recursive. -/
+/-- Four times the {name}`Nat.pair` of the numbers of two programs, given by their numbers, is
+primitive recursive. -/
 private theorem primrec_four_mul_pair :
     Primrec fun p : ℕ × ℕ => 4 * Nat.pair (encode (ofNat Code p.1)) (encode (ofNat Code p.2)) :=
   nat_mul.comp (const 4) <| Primrec₂.natPair.comp
@@ -343,7 +359,7 @@ theorem primrec_rfind' : Primrec rfind' :=
     nat_add.comp (nat_add.comp (nat_mul.comp (const 4) <| encode_iff.2 <| Primrec.ofNat Code)
       (const 3)) (const 5)
 
-/-- **Case analysis on programs is primitive recursive**, uniformly in a parameter: the branch
+/-- *Case analysis on programs is primitive recursive*, uniformly in a parameter: the branch
 taken is read off the number of the program, and the branches receive its components. -/
 theorem primrec_casesOn {α σ : Type*} [Primcodable α] [Primcodable σ] {c : α → Code}
     (hc : Primrec c) {z s l r o : α → σ} (hz : Primrec z) (hs : Primrec s) (hl : Primrec l)
@@ -385,17 +401,19 @@ end Primrec
 
 /-! ### Evaluation -/
 
-/-- The partial function computed by a program relative to the oracle `O`.
-* `zero`, `succ`, `left`, `right`: zero, successor, and the two components of `Nat.unpair`.
-* `oracle`: the oracle `O` itself, queried at the input.
-* `pair cf cg`: pairs the outputs of `cf` and `cg` with `Nat.pair`.
-* `comp cf cg`: runs `cg`, then `cf` on its output.
-* `prec cf cg`: primitive recursion. On input `Nat.pair a 0` it returns the output of `cf` on `a`,
-  and on `Nat.pair a (k + 1)` the output of `cg` on `Nat.pair a (Nat.pair k i)`, where `i` is the
-  output of `prec cf cg` on `Nat.pair a k`.
-* `rfind' cf`: search from a start. On input `Nat.pair a m` it returns the least `n ≥ m` with
-  output `0` from `cf` on `Nat.pair a n`, provided `cf` halts on `Nat.pair a k` for every `k` from
-  `m` to `n`. -/
+/-- The partial function computed by a program relative to the oracle {lean}`O`.
+* {name}`zero`, {name}`succ`, {name}`left`, {name}`right`: zero, successor, and the two components
+  of {name}`Nat.unpair`.
+* {name}`oracle`: the oracle {lean}`O` itself, queried at the input.
+* {name}`pair` $`cf` $`cg`: pairs the outputs of $`cf` and $`cg` with {name}`Nat.pair`.
+* {name}`comp` $`cf` $`cg`: runs $`cg`, then $`cf` on its output.
+* {name}`prec` $`cf` $`cg`: primitive recursion. On input {forward_lean}`Nat.pair a 0` it returns
+  the output of $`cf` on $`a`, and on {forward_lean}`Nat.pair a (k + 1)` the output of $`cg` on
+  {forward_lean}`Nat.pair a (Nat.pair k i)`, where $`i` is the output of {name}`prec` $`cf` $`cg` on
+  {forward_lean}`Nat.pair a k`.
+* {name}`rfind'` $`cf`: search from a start. On input {forward_lean}`Nat.pair a m` it returns the
+  least $`n \ge m` with output $`0` from $`cf` on {forward_lean}`Nat.pair a n`, provided $`cf` halts
+  on {forward_lean}`Nat.pair a k` for every $`k` from $`m` to $`n`. -/
 def eval (O : ℕ →. ℕ) : Code → ℕ →. ℕ
   | zero => pure 0
   | succ => Nat.succ
@@ -415,44 +433,45 @@ def eval (O : ℕ →. ℕ) : Code → ℕ →. ℕ
 
 variable {O : ℕ →. ℕ}
 
-/-- The `zero` instruction returns `0`. -/
+/-- The {name}`zero` instruction returns $`0`. -/
 @[simp]
 theorem eval_zero (n : ℕ) : eval O zero n = Part.some 0 :=
   (rfl)
 
-/-- The `succ` instruction returns the successor of its input. -/
+/-- The {name}`succ` instruction returns the successor of its input. -/
 @[simp]
 theorem eval_succ (n : ℕ) : eval O succ n = Part.some (n + 1) :=
   (rfl)
 
-/-- The `left` instruction returns the first component of its unpaired input. -/
+/-- The {name}`left` instruction returns the first component of its unpaired input. -/
 @[simp]
 theorem eval_left (n : ℕ) : eval O left n = Part.some n.unpair.1 :=
   (rfl)
 
-/-- The `right` instruction returns the second component of its unpaired input. -/
+/-- The {name}`right` instruction returns the second component of its unpaired input. -/
 @[simp]
 theorem eval_right (n : ℕ) : eval O right n = Part.some n.unpair.2 :=
   (rfl)
 
-/-- The `oracle` instruction computes the oracle. -/
+/-- The {name}`oracle` instruction computes the oracle. -/
 @[simp]
 theorem eval_oracle : eval O oracle = O :=
   (rfl)
 
-/-- `pair cf cg` pairs the outputs of `cf` and `cg`. -/
+/-- {lean}`pair cf cg` pairs the outputs of {lean}`cf` and {lean}`cg`. -/
 @[simp]
 theorem eval_pair (cf cg : Code) (n : ℕ) :
     eval O (pair cf cg) n = Nat.pair <$> eval O cf n <*> eval O cg n :=
   (rfl)
 
-/-- The outputs of `pair cf cg` are the pairings of outputs of `cf` and `cg`. -/
+/-- The outputs of {lean}`pair cf cg` are the pairings of outputs of {lean}`cf` and {lean}`cg`. -/
 theorem mem_eval_pair {cf cg : Code} {n y : ℕ} :
     y ∈ eval O (pair cf cg) n ↔ ∃ y₁ ∈ eval O cf n, ∃ y₂ ∈ eval O cg n, Nat.pair y₁ y₂ = y := by
   simp only [eval_pair, Seq.seq, Part.map_eq_map, Part.bind_map, Part.mem_bind_iff,
     Part.mem_map_iff]
 
-/-- If the left evaluation returns `a`, pair `a` with the result of the right evaluation. -/
+/-- If the left evaluation returns {lean}`a`, pair {lean}`a` with the result of the right
+evaluation. -/
 theorem eval_pair_of_left_eq_some {cf cg : Code} {n a : ℕ}
     (h : eval O cf n = Part.some a) :
     eval O (pair cf cg) n = (eval O cg n).map (Nat.pair a) := by
@@ -477,14 +496,14 @@ theorem eval_pair_left_right_zero (n : ℕ) :
     eval O (pair (pair left right) zero) n = Part.some (Nat.pair n 0) := by
   rw [eval_pair_of_left_eq_some (eval_pair_left_right n), eval_zero, Part.map_some]
 
-/-- `comp cf cg` runs `cg`, then `cf` on its output. -/
+/-- {lean}`comp cf cg` runs {lean}`cg`, then {lean}`cf` on its output. -/
 @[simp]
 theorem eval_comp (cf cg : Code) (n : ℕ) :
     eval O (comp cf cg) n = eval O cg n >>= eval O cf :=
   (rfl)
 
-/-- A query after a program: if `c` returns `a` on input `n`, then `comp oracle c` returns the
-oracle's answer at `a`. -/
+/-- A query after a program: if {lean}`c` returns {lean}`a` on input {lean}`n`, then
+{lean}`comp oracle c` returns the oracle's answer at {lean}`a`. -/
 theorem eval_comp_oracle {c : Code} {n a : ℕ} (h : eval O c n = Part.some a) :
     eval O (comp oracle c) n = O a := by
   rw [eval_comp, h, PFun.some_bind, eval_oracle]
@@ -513,7 +532,7 @@ theorem dom_eval_comp (O : ℕ →. ℕ) (cf cg : Code) :
 def interList (cs : List Code) : Code :=
   cs.foldr pair zero
 
-/-- The empty intersection is the everywhere-defined program `zero`. -/
+/-- The empty intersection is the everywhere-defined program {name}`zero`. -/
 @[simp]
 theorem interList_nil : interList [] = zero :=
   (rfl)
@@ -532,8 +551,8 @@ theorem primrec_interList : Primrec interList :=
         (Primrec.snd.comp Primrec.snd))).of_eq
     fun _ => rfl
 
-/-- The domain of `interList cs` is the intersection of the domains of its entries, relative to
-every partial oracle. -/
+/-- The domain of {lean}`interList cs` is the intersection of the domains of its entries, relative
+to every partial oracle. -/
 @[simp]
 theorem dom_eval_interList (O : ℕ →. ℕ) (cs : List Code) :
     (eval O (interList cs)).Dom = ⋂ c ∈ cs, (eval O c).Dom := by
@@ -544,11 +563,11 @@ theorem dom_eval_interList (O : ℕ →. ℕ) (cs : List Code) :
   | cons c cs ih =>
     simp [ih]
 
-/-- Restrict the identity function on `ℕ` to the domain of `c`. -/
+/-- Restrict the identity function on $`\mathbb{N}` to the domain of {lean}`c`. -/
 def restrictId (c : Code) : Code :=
   comp left (pair (pair left right) c)
 
-/-- Unfolding equation for `restrictId`. -/
+/-- Unfolding equation for {name}`restrictId`. -/
 theorem restrictId_def (c : Code) :
     restrictId c = comp left (pair (pair left right) c) :=
   (rfl)
@@ -558,8 +577,8 @@ theorem primrec_restrictId : Primrec restrictId :=
   primrec₂_comp.comp (Primrec.const left)
     (primrec₂_pair.comp (Primrec.const (pair left right)) Primrec.id)
 
-/-- `restrictId c` outputs its input `x` whenever `c` halts on `x`, and diverges otherwise,
-relative to every partial oracle. -/
+/-- {lean}`restrictId c` outputs its input {lean}`x` whenever {lean}`c` halts on {lean}`x`, and
+diverges otherwise, relative to every partial oracle. -/
 @[simp]
 theorem eval_restrictId (O : ℕ →. ℕ) (c : Code) (x : ℕ) :
     eval O (restrictId c) x = (eval O c x).map fun _ => x := by
@@ -567,14 +586,15 @@ theorem eval_restrictId (O : ℕ →. ℕ) (c : Code) (x : ℕ) :
   rw [restrictId, eval_comp, eval_pair_of_left_eq_some (eval_pair_left_right x), hleft]
   simp [Part.bind_some_eq_map, Part.map_map, Function.comp_def]
 
-/-- `restrictId c` has the same domain as `c`, relative to every partial oracle. -/
+/-- {lean}`restrictId c` has the same domain as {lean}`c`, relative to every partial oracle. -/
 @[simp]
 theorem dom_eval_restrictId (O : ℕ →. ℕ) (c : Code) :
     (eval O (restrictId c)).Dom = (eval O c).Dom := by
   ext x
   simp [PFun.Dom]
 
-/-- The range of `restrictId c` is the domain of `c`, relative to every partial oracle. -/
+/-- The range of {lean}`restrictId c` is the domain of {lean}`c`, relative to every partial oracle.
+-/
 @[simp]
 theorem ran_eval_restrictId (O : ℕ →. ℕ) (c : Code) :
     (eval O (restrictId c)).ran = (eval O c).Dom := by
@@ -595,16 +615,17 @@ theorem eval_prec_succ (cf cg : Code) (a k : ℕ) :
   rw [eval, Nat.unpaired, Nat.unpair_pair]
   simp [Nat.unpaired]
 
-/-- `rfind' cf` on `Nat.pair a m` searches for the least `n ≥ m` with output `0` from `cf` on
-`Nat.pair a n`. -/
+/-- {lean}`rfind' cf` on {lean}`Nat.pair a m` searches for the least $`n \ge m` with output $`0`
+from {lean}`cf` on {forward_lean}`Nat.pair a n`. -/
 @[simp]
 theorem eval_rfind' (cf : Code) (a m : ℕ) :
     eval O (rfind' cf) (Nat.pair a m) =
       (Nat.rfind fun n => (fun m => m = 0) <$> eval O cf (Nat.pair a (n + m))).map (· + m) := by
   rw [eval, Nat.unpaired, Nat.unpair_pair]
 
-/-- One step of the search of `rfind' cf` from `m`: the search returns `m` when `cf` outputs `0`
-at `m`, and otherwise, when `cf` halts at `m` with a nonzero output, continues from `m + 1`. -/
+/-- One step of the search of {lean}`rfind' cf` from {lean}`m`: the search returns {lean}`m` when
+{lean}`cf` outputs $`0` at {lean}`m`, and otherwise, when {lean}`cf` halts at {lean}`m` with a
+nonzero output, continues from $`m + 1`. -/
 theorem mem_eval_rfind' {cf : Code} {a m y : ℕ} :
     y ∈ eval O (rfind' cf) (Nat.pair a m) ↔ ∃ x ∈ eval O cf (Nat.pair a m),
       x = 0 ∧ y = m ∨ x ≠ 0 ∧ y ∈ eval O (rfind' cf) (Nat.pair a (m + 1)) := by
@@ -636,7 +657,7 @@ theorem mem_eval_rfind' {cf : Code} {a m y : ℕ} :
         obtain ⟨w, hw, hw0⟩ := hlt (Nat.lt_of_succ_lt_succ hi)
         exact ⟨w, by simpa [Nat.add_right_comm, Nat.add_assoc] using hw, hw0⟩
 
-/-- The search of `rfind' cf` from `m` returns a number at least `m`. -/
+/-- The search of {lean}`rfind' cf` from {lean}`m` returns a number at least {lean}`m`. -/
 theorem le_of_mem_eval_rfind' {cf : Code} {a m y : ℕ}
     (h : y ∈ eval O (rfind' cf) (Nat.pair a m)) : m ≤ y := by
   rw [eval_rfind', Part.mem_map_iff] at h
@@ -659,7 +680,7 @@ theorem recursiveIn_eval (O : ℕ →. ℕ) (c : Code) : Nat.RecursiveIn {O} (ev
   | prec cf cg ihf ihg => exact ihf.prec ihg
   | rfind' cf ihf => exact ihf.rfind'
 
-/-- Every function recursive in `O` is computed by a program relative to `O`. -/
+/-- Every function recursive in {lean}`O` is computed by a program relative to {lean}`O`. -/
 theorem exists_code_of_recursiveIn {f : ℕ →. ℕ} (hf : Nat.RecursiveIn {O} f) :
     ∃ c, eval O c = f := by
   -- each constructor of `Nat.RecursiveIn` is the function of the matching clause of `eval`
@@ -690,13 +711,13 @@ theorem exists_code_of_recursiveIn {f : ℕ →. ℕ} (hf : Nat.RecursiveIn {O} 
     rw [eval_comp, eval_pair_left_right_zero, PFun.some_bind, eval_rfind']
     simp [Part.map_id']
 
-/-- **Adequacy.** For every oracle `O`, a partial function is recursive in `O` exactly when some
-program computes it relative to `O`. -/
+/-- *Adequacy.* For every oracle {lean}`O`, a partial function is recursive in {lean}`O` exactly
+when some program computes it relative to {lean}`O`. -/
 theorem exists_code {f : ℕ →. ℕ} : Nat.RecursiveIn {O} f ↔ ∃ c, eval O c = f :=
   ⟨exists_code_of_recursiveIn, fun ⟨c, hc⟩ => hc ▸ recursiveIn_eval O c⟩
 
-/-- **Adequacy for Turing reducibility.** `f` is Turing reducible to `g` exactly when some program
-computes `f` relative to the oracle `g`. -/
+/-- *Adequacy for Turing reducibility.* {lean}`f` is Turing reducible to {lean}`g` exactly when some
+program computes {lean}`f` relative to the oracle {lean}`g`. -/
 theorem turingReducible_iff_exists_code {f g : ℕ →. ℕ} :
     TuringReducible f g ↔ ∃ c, eval g c = f := by
   rw [TuringReducible, RecursiveIn.iff_nat, exists_code]
@@ -707,8 +728,8 @@ theorem _root_.PFun.countable_setOf_turingReducible (g : ℕ →. ℕ) :
     {f | TuringReducible f g}.Countable :=
   (Set.countable_range (eval g)).mono fun _ hf => turingReducible_iff_exists_code.1 hf
 
-/-- Restricting partial decoding `ℕ →. α` to the domain of an oracle program `c` on encoded
-inputs is recursive in the oracle. -/
+/-- Restricting partial decoding {lean}`ℕ →. α` to the domain of an oracle program {lean}`c` on
+encoded inputs is recursive in the oracle. -/
 theorem recursiveIn_decode_restrict {α : Type*} [Primcodable α] (O : ℕ →. ℕ) (c : Code) :
     RecursiveIn {O} fun n =>
       (Part.ofOption (decode (α := α) n)).bind fun x =>
@@ -738,7 +759,8 @@ end TauCeti
 
 namespace Nat.Partrec.Code
 
-/-- The query-free program of an ordinary Mathlib code: the same code, never using `oracle`. -/
+/-- The query-free program of an ordinary Mathlib code: the same code, never using
+{name (full := TauCeti.Oracle.Single.Code.oracle)}`oracle`. -/
 def toSingleOracleCode : Nat.Partrec.Code → TauCeti.Oracle.Single.Code
   | zero => .zero
   | succ => .succ
@@ -762,43 +784,43 @@ theorem toSingleOracleCode_def (c : Nat.Partrec.Code) :
       | rfind' cf => .rfind' cf.toSingleOracleCode := by
   cases c <;> rfl
 
-/-- `toSingleOracleCode` maps `Nat.Partrec.Code.zero` to `zero`. -/
+/-- {name}`toSingleOracleCode` maps {name}`Nat.Partrec.Code.zero` to {name}`zero`. -/
 @[simp] theorem toSingleOracleCode_zero : toSingleOracleCode .zero = .zero := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` maps `Nat.Partrec.Code.succ` to `succ`. -/
+/-- {name}`toSingleOracleCode` maps {name}`Nat.Partrec.Code.succ` to {name}`succ`. -/
 @[simp] theorem toSingleOracleCode_succ : toSingleOracleCode .succ = .succ := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` maps `Nat.Partrec.Code.left` to `left`. -/
+/-- {name}`toSingleOracleCode` maps {name}`Nat.Partrec.Code.left` to {name}`left`. -/
 @[simp] theorem toSingleOracleCode_left : toSingleOracleCode .left = .left := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` maps `Nat.Partrec.Code.right` to `right`. -/
+/-- {name}`toSingleOracleCode` maps {name}`Nat.Partrec.Code.right` to {name}`right`. -/
 @[simp] theorem toSingleOracleCode_right : toSingleOracleCode .right = .right := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` distributes over `pair`. -/
+/-- {name}`toSingleOracleCode` distributes over {name}`pair`. -/
 @[simp] theorem toSingleOracleCode_pair (cf cg : Nat.Partrec.Code) :
     toSingleOracleCode (.pair cf cg) = .pair cf.toSingleOracleCode cg.toSingleOracleCode := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` distributes over `comp`. -/
+/-- {name}`toSingleOracleCode` distributes over {name}`comp`. -/
 @[simp] theorem toSingleOracleCode_comp (cf cg : Nat.Partrec.Code) :
     toSingleOracleCode (.comp cf cg) = .comp cf.toSingleOracleCode cg.toSingleOracleCode := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` distributes over `prec`. -/
+/-- {name}`toSingleOracleCode` distributes over {name}`prec`. -/
 @[simp] theorem toSingleOracleCode_prec (cf cg : Nat.Partrec.Code) :
     toSingleOracleCode (.prec cf cg) = .prec cf.toSingleOracleCode cg.toSingleOracleCode := by
   rw [toSingleOracleCode]
 
-/-- `toSingleOracleCode` distributes over `rfind'`. -/
+/-- {name}`toSingleOracleCode` distributes over {name}`rfind'`. -/
 @[simp] theorem toSingleOracleCode_rfind' (cf : Nat.Partrec.Code) :
     toSingleOracleCode (.rfind' cf) = .rfind' cf.toSingleOracleCode := by
   rw [toSingleOracleCode]
 
-/-- `Nat.Partrec.Code.toSingleOracleCode` is injective: distinct ordinary codes give distinct
+/-- {name}`Nat.Partrec.Code.toSingleOracleCode` is injective: distinct ordinary codes give distinct
 programs. -/
 theorem toSingleOracleCode_injective : Function.Injective toSingleOracleCode := by
   intro c
@@ -831,8 +853,8 @@ end Nat.Partrec.Code
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- **Query-free programs.** Relative to every oracle, the program `c.toSingleOracleCode` computes
-the same function as the ordinary code `c`. -/
+/-- *Query-free programs.* Relative to every oracle, the program {lean}`c.toSingleOracleCode`
+computes the same function as the ordinary code {lean}`c`. -/
 @[simp]
 theorem eval_toSingleOracleCode (O : ℕ →. ℕ) (c : Nat.Partrec.Code) :
     eval O c.toSingleOracleCode = c.eval := by
@@ -846,7 +868,7 @@ theorem eval_toSingleOracleCode (O : ℕ →. ℕ) (c : Nat.Partrec.Code) :
     rw [Nat.Partrec.Code.toSingleOracleCode, eval, Nat.Partrec.Code.eval, ihf, ihg]
   | rfind' cf ihf => rw [Nat.Partrec.Code.toSingleOracleCode, eval, Nat.Partrec.Code.eval, ihf]
 
-/-- Specialize a program's first input to `a`, leaving the second input free. -/
+/-- Specialize a program's first input to {lean}`a`, leaving the second input free. -/
 def curry (c : Code) (a : ℕ) : Code :=
   comp c (pair (Nat.Partrec.Code.const a).toSingleOracleCode (pair left right))
 
@@ -880,7 +902,7 @@ theorem curry_inj {c d : Code} {a b : ℕ} : c.curry a = d.curry b ↔ c = d ∧
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- Run `c` on the fixed input `x`, ignoring the input of the compiled program. -/
+/-- Run {lean}`c` on the fixed input {lean}`x`, ignoring the input of the compiled program. -/
 def fixInput (c : Code) (x : ℕ) : Code :=
   comp c (Nat.Partrec.Code.const x).toSingleOracleCode
 
@@ -913,7 +935,8 @@ theorem eval_fixInput (O : ℕ →. ℕ) (c : Code) (x y : ℕ) :
   rw [fixInput, eval_comp, eval_toSingleOracleCode, Nat.Partrec.Code.eval_const]
   exact Part.bind_some x (fun n => eval O c n)
 
-/-- The index of a program that runs `c` on the fixed input `x`, ignoring its own input. -/
+/-- The index of a program that runs {lean}`c` on the fixed input {lean}`x`, ignoring its own input.
+-/
 def haltingIndex (c : Code) (x : ℕ) : ℕ :=
   encode (c.fixInput x)
 
@@ -955,9 +978,9 @@ theorem exists_code_of_computable₂ {α β σ : Type*} [Primcodable α] [Primco
 
 /-! ### Specializing oracle programs to the constant-zero oracle -/
 
-/-- Replace every `oracle` instruction by `zero`, turning an oracle program into an ordinary
-Mathlib code. Relative to the constant-zero oracle (in particular the empty set oracle), the
-resulting ordinary code computes the same partial function. -/
+/-- Replace every {name}`oracle` instruction by {name}`zero`, turning an oracle program into an
+ordinary Mathlib code. Relative to the constant-zero oracle (in particular the empty set oracle),
+the resulting ordinary code computes the same partial function. -/
 def toPartrecCode : Code → Nat.Partrec.Code
   | zero => .zero
   | succ => .succ
@@ -969,34 +992,34 @@ def toPartrecCode : Code → Nat.Partrec.Code
   | prec cf cg => .prec cf.toPartrecCode cg.toPartrecCode
   | rfind' cf => .rfind' cf.toPartrecCode
 
-/-- `toPartrecCode` maps `zero` to `Nat.Partrec.Code.zero`. -/
+/-- {name}`toPartrecCode` maps {name}`zero` to {name}`Nat.Partrec.Code.zero`. -/
 @[simp] theorem toPartrecCode_zero : toPartrecCode zero = .zero := by rw [toPartrecCode]
 
-/-- `toPartrecCode` maps `succ` to `Nat.Partrec.Code.succ`. -/
+/-- {name}`toPartrecCode` maps {name}`succ` to {name}`Nat.Partrec.Code.succ`. -/
 @[simp] theorem toPartrecCode_succ : toPartrecCode succ = .succ := by rw [toPartrecCode]
 
-/-- `toPartrecCode` maps `left` to `Nat.Partrec.Code.left`. -/
+/-- {name}`toPartrecCode` maps {name}`left` to {name}`Nat.Partrec.Code.left`. -/
 @[simp] theorem toPartrecCode_left : toPartrecCode left = .left := by rw [toPartrecCode]
 
-/-- `toPartrecCode` maps `right` to `Nat.Partrec.Code.right`. -/
+/-- {name}`toPartrecCode` maps {name}`right` to {name}`Nat.Partrec.Code.right`. -/
 @[simp] theorem toPartrecCode_right : toPartrecCode right = .right := by rw [toPartrecCode]
 
-/-- `toPartrecCode` replaces `oracle` by `Nat.Partrec.Code.zero`. -/
+/-- {name}`toPartrecCode` replaces {name}`oracle` by {name}`Nat.Partrec.Code.zero`. -/
 @[simp] theorem toPartrecCode_oracle : toPartrecCode oracle = .zero := by rw [toPartrecCode]
 
-/-- `toPartrecCode` distributes over `pair`. -/
+/-- {name}`toPartrecCode` distributes over {name}`pair`. -/
 @[simp] theorem toPartrecCode_pair (cf cg : Code) :
     toPartrecCode (pair cf cg) = .pair cf.toPartrecCode cg.toPartrecCode := by rw [toPartrecCode]
 
-/-- `toPartrecCode` distributes over `comp`. -/
+/-- {name}`toPartrecCode` distributes over {name}`comp`. -/
 @[simp] theorem toPartrecCode_comp (cf cg : Code) :
     toPartrecCode (comp cf cg) = .comp cf.toPartrecCode cg.toPartrecCode := by rw [toPartrecCode]
 
-/-- `toPartrecCode` distributes over `prec`. -/
+/-- {name}`toPartrecCode` distributes over {name}`prec`. -/
 @[simp] theorem toPartrecCode_prec (cf cg : Code) :
     toPartrecCode (prec cf cg) = .prec cf.toPartrecCode cg.toPartrecCode := by rw [toPartrecCode]
 
-/-- `toPartrecCode` distributes over `rfind'`. -/
+/-- {name}`toPartrecCode` distributes over {name}`rfind'`. -/
 @[simp] theorem toPartrecCode_rfind' (cf : Code) :
     toPartrecCode (rfind' cf) = .rfind' cf.toPartrecCode := by rw [toPartrecCode]
 
@@ -1006,8 +1029,8 @@ theorem toPartrecCode_toSingleOracleCode (c : Nat.Partrec.Code) :
     c.toSingleOracleCode.toPartrecCode = c := by
   induction c <;> simp [Nat.Partrec.Code.toSingleOracleCode, *]
 
-/-- Relative to any oracle that always answers `0` (such as the empty set oracle), every oracle
-program computes the same partial function as its ordinary specialization `toPartrecCode`. -/
+/-- Relative to any oracle that always answers $`0` (such as the empty set oracle), every oracle
+program computes the same partial function as its ordinary specialization {name}`toPartrecCode`. -/
 theorem eval_toPartrecCode {O : ℕ →. ℕ} (hO : ∀ n, O n = Part.some 0) (c : Code) :
     eval O c = c.toPartrecCode.eval := by
   induction c with
@@ -1018,15 +1041,15 @@ theorem eval_toPartrecCode {O : ℕ →. ℕ} (hO : ∀ n, O n = Part.some 0) (c
   | prec cf cg ihf ihg => rw [toPartrecCode, eval, Nat.Partrec.Code.eval, ihf, ihg]
   | rfind' cf ihf => rw [toPartrecCode, eval, Nat.Partrec.Code.eval, ihf]
 
-/-- An ordinary specialization `c.toPartrecCode` computes the same partial function as `c`
-relative to the constant-zero oracle. -/
+/-- An ordinary specialization {lean}`c.toPartrecCode` computes the same partial function as
+{lean}`c` relative to the constant-zero oracle. -/
 @[simp]
 theorem eval_toPartrecCode_zero (c : Code) :
     c.toPartrecCode.eval = eval (((fun _ : ℕ => 0) : ℕ → ℕ) : ℕ →. ℕ) c :=
   (eval_toPartrecCode (fun n => PFun.coe_val (fun _ : ℕ => 0) n) c).symm
 
-/-- One strong-recursion step for `toPartrecCode`, building the ordinary code of
-`ofNat Code L.length` from the table `L` of already-translated smaller codes. -/
+/-- One strong-recursion step for {name}`toPartrecCode`, building the ordinary code of
+{lean}`ofNat Code L.length` from the table {lean}`L` of already-translated smaller codes. -/
 private def toPartrecCodeStep (L : List Nat.Partrec.Code) : Nat.Partrec.Code :=
   let lup (c : Code) : Nat.Partrec.Code := (L[encode c]?).getD .zero
   Code.casesOn (motive := fun _ => Nat.Partrec.Code) (ofNat Code L.length)

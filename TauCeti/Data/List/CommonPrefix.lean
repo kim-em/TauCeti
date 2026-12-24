@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Infix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The length of the longest common prefix of two lists
 
-`List.commonPrefixLength l₁ l₂` is the length of the longest list that is a prefix of both `l₁`
-and `l₂`. It is characterized by `List.le_commonPrefixLength_iff`: a number `n` is at most the
-common prefix length exactly when the first `n` entries of the two lists exist and agree.
+{forward_lean}`List.commonPrefixLength (l₁ : List ℕ) l₂` is the length of the longest list that is a
+prefix of both $`l_1` and $`l_2`. It is characterized by {forward}`List.le_commonPrefixLength_iff`:
+a number $`n` is at most the common prefix length exactly when the first $`n` entries of the two
+lists exist and agree.
 
 Common prefix lengths satisfy the ultrametric inequality
-`min (commonPrefixLength l₁ l₂) (commonPrefixLength l₂ l₃) ≤ commonPrefixLength l₁ l₃`.
-For reduced words in a free group, the common prefix length is the Gromov product of word
-length, and this inequality is what makes word length a Lyndon length function.
+$`\min(\operatorname{commonPrefixLength}(l_1, l_2), \operatorname{commonPrefixLength}(l_2, l_3)) \le \operatorname{commonPrefixLength}(l_1, l_3)`.
+For reduced words in a free group, the common prefix length is the Gromov product of word length,
+and this inequality is what makes word length a Lyndon length function.
 -/
 
 public section
@@ -45,8 +49,8 @@ theorem commonPrefixLength_cons_cons (a b : α) (l₁ l₂ : List α) :
       if a = b then commonPrefixLength l₁ l₂ + 1 else 0 := by
   rw [commonPrefixLength]
 
-/-- A number `n` is at most the common prefix length of two lists exactly when both lists have at
-least `n` entries and their first `n` entries agree. -/
+/-- A number {lean}`n` is at most the common prefix length of two lists exactly when both lists have
+at least {lean}`n` entries and their first {lean}`n` entries agree. -/
 theorem le_commonPrefixLength_iff {l₁ l₂ : List α} {n : ℕ} :
     n ≤ commonPrefixLength l₁ l₂ ↔
       n ≤ l₁.length ∧ n ≤ l₂.length ∧ l₁.take n = l₂.take n := by
@@ -96,8 +100,8 @@ theorem take_commonPrefixLength_eq (l₁ l₂ : List α) :
     l₁.take (commonPrefixLength l₁ l₂) = l₂.take (commonPrefixLength l₁ l₂) :=
   (le_commonPrefixLength_iff.1 le_rfl).2.2
 
-/-- The common prefix length of `l₁.take n` and `l₂` is the minimum of `n` and the common prefix
-length of `l₁` and `l₂`. -/
+/-- The common prefix length of {lean}`l₁.take n` and {lean}`l₂` is the minimum of {lean}`n` and the
+common prefix length of {lean}`l₁` and {lean}`l₂`. -/
 @[simp, grind =]
 theorem commonPrefixLength_take_left (n : ℕ) (l₁ l₂ : List α) :
     commonPrefixLength (l₁.take n) l₂ = min n (commonPrefixLength l₁ l₂) := by
@@ -105,8 +109,8 @@ theorem commonPrefixLength_take_left (n : ℕ) (l₁ l₂ : List α) :
   simp only [le_commonPrefixLength_iff, le_min_iff, length_take, take_take]
   by_cases hkn : k ≤ n <;> simp [hkn]
 
-/-- The common prefix length of `l₁` and `l₂.take n` is the minimum of `n` and the common prefix
-length of `l₁` and `l₂`. -/
+/-- The common prefix length of {lean}`l₁` and {lean}`l₂.take n` is the minimum of {lean}`n` and the
+common prefix length of {lean}`l₁` and {lean}`l₂`. -/
 @[simp, grind =]
 theorem commonPrefixLength_take_right (n : ℕ) (l₁ l₂ : List α) :
     commonPrefixLength l₁ (l₂.take n) = min n (commonPrefixLength l₁ l₂) := by

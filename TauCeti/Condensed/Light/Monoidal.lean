@@ -14,6 +14,8 @@ import TauCeti.CategoryTheory.Monoidal.Closed.Preadditive
 import TauCeti.CategoryTheory.Monoidal.FunctorCategory
 import TauCeti.CategoryTheory.Sites.Linear
 
+set_option doc.verso true
+
 /-!
 # Additivity and linearity of light condensed tensor products
 

@@ -9,20 +9,24 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Card
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Words of a given length that avoid a finite set of prefixes
 
-Let `α` be a finite alphabet with `D` letters. A word `u` of length at most `m` is a prefix of
-`D ^ (m - u.length)` words of length `m`, and a longer word is a prefix of no word of length `m`.
-So, for a finite set `S` of words with `∑ u ∈ S with u.length ≤ m, D ^ (m - u.length) < D ^ m`,
-some word of length `m` has no prefix in `S`.
+Let $`\alpha` be a finite alphabet with $`D` letters. A word $`u` of length at most $`m` is a prefix
+of $`D^{m - \operatorname{length}(u)}` words of length $`m`, and a longer word is a prefix of no
+word of length $`m`. So, for a finite set $`S` of words with
+$`\sum_{u \in S,\ \operatorname{length}(u) \le m} D^{m - \operatorname{length}(u)} < D^m`, some word
+of length $`m` has no prefix in $`S`.
 
 ## Main statements
 
-* `TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_card_pow`: if
-  `∑ u ∈ S with u.length ≤ m, D ^ (m - u.length) < D ^ m`, then some word of length `m` has no
-  prefix in `S`.
+* {forward}`TauCeti.exists_length_eq_forall_not_prefix_of_sum_lt_card_pow`: if
+  $`\sum_{u \in S,\ \operatorname{length}(u) \le m} D^{m - \operatorname{length}(u)} < D^m`, then
+  some word of length $`m` has no prefix in $`S`.
 -/
 
 public section
@@ -31,9 +35,10 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α]
 
-/-- Let `D` be the number of letters of the finite alphabet `α`. If a finite set `S` of words
-satisfies `∑ u ∈ S with u.length ≤ m, D ^ (m - u.length) < D ^ m`, then some word of length `m`
-has no prefix in `S`. -/
+/-- Let $`D` be the number of letters of the finite alphabet {lean}`α`. If a finite set {lean}`S` of
+words satisfies
+$`\sum_{u \in S,\ \operatorname{length}(u) \le m} D^{m - \operatorname{length}(u)} < D^m`, then some
+word of length {lean}`m` has no prefix in {lean}`S`. -/
 theorem exists_length_eq_forall_not_prefix_of_sum_lt_card_pow {S : Finset (List α)} {m : ℕ}
     (h : ∑ u ∈ S with u.length ≤ m, Fintype.card α ^ (m - u.length) < Fintype.card α ^ m) :
     ∃ w : List α, w.length = m ∧ ∀ u ∈ S, ¬u <+: w := by

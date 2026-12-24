@@ -10,6 +10,8 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Data.Sym.Disjoint
 import Mathlib.Basic.Finite.Sigma
 
+set_option doc.verso true
+
 /-!
 # Unordered tuples with one point in each member of a family
 
@@ -23,7 +25,7 @@ The case to keep in mind is the pair of tori `T_α = α₁ × ⋯ × α_g` and `
 the symmetric power `Sym^g(Σ)` of a Heegaard surface, attached to the two systems of attaching
 curves of a Heegaard diagram (Ozsváth--Szabó, *Holomorphic disks and topological invariants for
 closed three-manifolds*, §2.1). The main result here describes their intersection: a point of
-`T_α ∩ T_β` is exactly a **matching**, a bijection `σ` of the index set together with a point of
+`T_α ∩ T_β` is exactly a *matching*, a bijection `σ` of the index set together with a point of
 `α_i ∩ β_{σ i}` for each `i`. Consequently `T_α ∩ T_β` is finite as soon as the curves meet
 finitely often, and its cardinality is the permanent of the matrix of intersection numbers
 `#(α_i ∩ β_j)`; these are the points that generate the Heegaard Floer chain complex. For a
@@ -59,8 +61,8 @@ statements about `Sym.pi A` as a subspace of the topological symmetric power are
 ## References
 
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
-  three-manifolds*, Ann. of Math. **159** (2004), [arXiv:math/0101206](
-  https://arxiv.org/abs/math/0101206), §2.1.
+  three-manifolds*, Ann. of Math. *159* (2004),
+  [arXiv:math/0101206](https://arxiv.org/abs/math/0101206), §2.1.
 -/
 
 public section
@@ -69,22 +71,24 @@ namespace Sym
 
 variable {α : Type*} {n : ℕ} {A B : Fin n → Set α}
 
-/-! ### One point in each member of a family -/
+/-! # One point in each member of a family -/
 
-/-- The unordered `n`-tuples having one point in each member of a family `A : Fin n → Set α` of
-subsets, presented as the range of the parametrization by ordered tuples.
+/-- The unordered {lean}`n`-tuples having one point in each member of a family
+{lean}`A : Fin n → Set α` of subsets, presented as the range of the parametrization by ordered
+tuples.
 
-For the `g` attaching curves `α₁, …, α_g` of a Heegaard diagram on a surface `Σ` this is the torus
-`T_α ⊆ Sym^g(Σ)`; the name follows `Set.pi`, of which it is the unordered analogue. -/
+For the $`g` attaching curves $`\alpha_1, \ldots, \alpha_g` of a Heegaard diagram on a surface
+$`\Sigma` this is the torus $`T_{\alpha} \subseteq \operatorname{Sym}^g(\Sigma)`; the name follows
+{name}`Set.pi`, of which it is the unordered analogue. -/
 def pi (A : Fin n → Set α) : Set (Sym α n) :=
   Set.range fun x : ∀ i, ↥(A i) => ofFn fun i => (x i : α)
 
-/-- `Sym.pi A` is by definition the range of the parametrization by ordered tuples. -/
+/-- {lean}`Sym.pi A` is by definition the range of the parametrization by ordered tuples. -/
 theorem pi_eq_range (A : Fin n → Set α) :
     pi A = Set.range fun x : ∀ i, ↥(A i) => ofFn fun i => (x i : α) := (rfl)
 
 /-- An unordered tuple has one point in each member of the family exactly when it is presented by
-an ordered tuple whose `i`-th entry lies in `A i`. -/
+an ordered tuple whose $`i`-th entry lies in $`A(i)`. -/
 @[simp]
 theorem mem_pi_iff {s : Sym α n} :
     s ∈ pi A ↔ ∃ x : Fin n → α, (∀ i, x i ∈ A i) ∧ ofFn x = s := by
@@ -95,20 +99,20 @@ theorem mem_pi_iff {s : Sym α n} :
   · rintro ⟨x, hx, rfl⟩
     exact ⟨fun i => ⟨x i, hx i⟩, rfl⟩
 
-/-- An ordered tuple whose `i`-th entry lies in `A i` presents an unordered tuple with one point in
-each member of the family. -/
+/-- An ordered tuple whose $`i`-th entry lies in $`A(i)` presents an unordered tuple with one point
+in each member of the family. -/
 theorem ofFn_mem_pi {x : Fin n → α} (hx : ∀ i, x i ∈ A i) : ofFn x ∈ pi A :=
   mem_pi_iff.2 ⟨x, hx, rfl⟩
 
-/-- Adjoining a point of `A 0` to an unordered tuple with one point in each `A i.succ` gives an
-unordered tuple with one point in each `A i`. -/
+/-- Adjoining a point of {lean}`A 0` to an unordered tuple with one point in each
+$`A(\operatorname{succ}(i))` gives an unordered tuple with one point in each $`A(i)`. -/
 theorem cons_mem_pi {A : Fin (n + 1) → Set α} {a : α} {s : Sym α n} (ha : a ∈ A 0)
     (hs : s ∈ pi fun i => A i.succ) : a ::ₛ s ∈ pi A := by
   obtain ⟨x, hx, rfl⟩ := mem_pi_iff.1 hs
   rw [← ofFn_cons]
   exact ofFn_mem_pi (Fin.cases (by simpa using ha) fun i => by simpa using hx i)
 
-/-- `Sym.pi A` only depends on the family up to reindexing: permuting the index set
+/-- {lean}`Sym.pi A` only depends on the family up to reindexing: permuting the index set
 permutes the entries of an ordered presentation, which leaves the unordered tuple it presents
 unchanged. -/
 @[simp]
@@ -133,23 +137,24 @@ theorem pi_nonempty_iff : (pi A).Nonempty ↔ ∀ i, (A i).Nonempty := by
     choose x hx using hA
     exact ⟨ofFn x, ofFn_mem_pi hx⟩
 
-/-- `Sym.pi A` is the image of the product `Set.pi` of the family under the quotient map
+/-- {lean}`Sym.pi A` is the image of the product {name}`Set.pi` of the family under the quotient map
 from ordered tuples. -/
 theorem pi_eq_image_univ_pi (A : Fin n → Set α) : pi A = ofFn '' Set.univ.pi A := by
   ext s
   simp [mem_pi_iff, Set.mem_image]
 
-/-- The unordered tuples presented by ordered tuples mapped pointwise by maps `f i` are those with
-one point in the range of each `f i`. -/
+/-- The unordered tuples presented by ordered tuples mapped pointwise by maps $`f(i)` are those with
+one point in the range of each $`f(i)`. -/
 theorem range_ofFn_map {X : Fin n → Type*} (f : ∀ i, X i → α) :
     Set.range (fun x : ∀ i, X i => ofFn fun i => f i (x i)) = pi fun i => Set.range (f i) := by
   -- The map is `ofFn ∘ Pi.map f`, whose range is the image of the range of `Pi.map f`.
   rw [pi_eq_image_univ_pi, ← Set.range_piMap, ← Set.range_comp]
   rfl
 
-/-- The unordered tuples containing a point `a` that lies in no member of the family are disjoint
-from `Sym.pi A`. For a basepoint `z` of a Heegaard diagram, chosen off the attaching curves,
-this says that the divisor `{z} × Sym^{g-1}(Σ)` misses the torus `T_α`. -/
+/-- The unordered tuples containing a point {lean}`a` that lies in no member of the family are
+disjoint from {lean}`Sym.pi A`. For a basepoint $`z` of a Heegaard diagram, chosen off the attaching
+curves, this says that the divisor $`\{z\} \times \operatorname{Sym}^{g-1}(\Sigma)` misses the torus
+$`T_{\alpha}`. -/
 theorem disjoint_basepointDivisor_pi {a : α} (ha : ∀ i, a ∉ A i) :
     Disjoint (basepointDivisor a : Set (Sym α n)) (pi A) :=
   Set.disjoint_left.2 fun s has hs => by
@@ -157,7 +162,7 @@ theorem disjoint_basepointDivisor_pi {a : α} (ha : ∀ i, a ∉ A i) :
     obtain ⟨i, rfl⟩ := mem_ofFn.1 (mem_basepointDivisor.1 has)
     exact ha i (hx i)
 
-/-! ### Pairwise disjoint families -/
+/-! # Pairwise disjoint families -/
 
 /-- The members of the family are the ranges of their subtype coercions, so a pairwise disjoint
 family is a family with pairwise disjoint ranges. -/
@@ -165,14 +170,14 @@ private theorem pairwise_disjoint_range_val (h : Pairwise (Function.onFun Disjoi
     Pairwise (Function.onFun Disjoint fun i => Set.range (Subtype.val : ↥(A i) → α)) := by
   simpa only [Subtype.range_coe] using h
 
-/-- For a pairwise disjoint family, the ordered tuple with `i`-th entry in `A i` presenting a given
-unordered tuple is unique: no point can be attributed to two different members. -/
+/-- For a pairwise disjoint family, the ordered tuple with $`i`-th entry in $`A(i)` presenting a
+given unordered tuple is unique: no point can be attributed to two different members. -/
 theorem ofFn_subtypeVal_injective (h : Pairwise (Function.onFun Disjoint A)) :
     Function.Injective fun x : ∀ i, ↥(A i) => ofFn fun i => (x i : α) :=
   ofFn_map_injective _ (fun _ => Subtype.val_injective) (pairwise_disjoint_range_val h)
 
-/-- The `Set.InjOn` form of `Sym.ofFn_subtypeVal_injective`: for a pairwise disjoint
-family, two ordered tuples with `i`-th entry in `A i` presenting the same unordered tuple are
+/-- The {name}`Set.InjOn` form of {name}`Sym.ofFn_subtypeVal_injective`: for a pairwise disjoint
+family, two ordered tuples with $`i`-th entry in $`A(i)` presenting the same unordered tuple are
 equal. -/
 theorem ofFn_injOn_univ_pi (h : Pairwise (Function.onFun Disjoint A)) :
     Set.InjOn (ofFn : (Fin n → α) → Sym α n) (Set.univ.pi A) := by
@@ -186,8 +191,8 @@ section Counting
 
 attribute [local instance] Classical.propDecidable
 
-/-- For a pairwise disjoint family, membership in `Sym.pi A` is the condition that
-**exactly one** point of the unordered tuple lies in each member of the family. -/
+/-- For a pairwise disjoint family, membership in {lean}`Sym.pi A` is the condition that
+*exactly one* point of the unordered tuple lies in each member of the family. -/
 theorem mem_pi_iff_card_filter (h : Pairwise (Function.onFun Disjoint A)) {s : Sym α n} :
     s ∈ pi A ↔ ∀ i, Multiset.card (Multiset.filter (· ∈ A i) (s : Multiset α)) = 1 := by
   rw [pi_eq_range]
@@ -197,9 +202,9 @@ theorem mem_pi_iff_card_filter (h : Pairwise (Function.onFun Disjoint A)) {s : S
 
 end Counting
 
-/-- **The unordered tuples with one point in each member of a pairwise disjoint family are the
-product of its members.** For the attaching curves of a Heegaard diagram this identifies `T_α`
-with `α₁ × ⋯ × α_g`. -/
+/-- *The unordered tuples with one point in each member of a pairwise disjoint family are the
+product of its members.* For the attaching curves of a Heegaard diagram this identifies
+$`T_{\alpha}` with $`\alpha_1 \times \cdots \times \alpha_g`. -/
 noncomputable def piEquiv (h : Pairwise (Function.onFun Disjoint A)) :
     (∀ i, ↥(A i)) ≃ ↥(pi A) :=
   Equiv.ofBijective (fun x => ⟨ofFn fun i => (x i : α), ofFn_mem_pi fun i => (x i).property⟩)
@@ -208,23 +213,23 @@ noncomputable def piEquiv (h : Pairwise (Function.onFun Disjoint A)) :
       obtain ⟨x, hx, rfl⟩ := mem_pi_iff.1 hs
       exact ⟨fun i => ⟨x i, hx i⟩, rfl⟩⟩
 
-/-- The parametrization underlying `Sym.piEquiv` is the one by ordered tuples. -/
+/-- The parametrization underlying {name}`Sym.piEquiv` is the one by ordered tuples. -/
 @[simp]
 theorem coe_piEquiv_apply (h : Pairwise (Function.onFun Disjoint A)) (x : ∀ i, ↥(A i)) :
     (piEquiv h x : Sym α n) = ofFn fun i => (x i : α) := by
   simp [piEquiv, Equiv.ofBijective]
 
-/-! ### Matchings between two families -/
+/-! # Matchings between two families -/
 
-/-- An unordered tuple lies in both `Sym.pi A` and `Sym.pi B` as soon as it is
-presented by an ordered tuple with `i`-th entry in `A i` and in `B (σ i)`, for a permutation `σ` of
-the index set. -/
+/-- An unordered tuple lies in both {lean}`Sym.pi A` and {lean}`Sym.pi B` as soon as it is presented
+by an ordered tuple with $`i`-th entry in $`A(i)` and in $`B(\sigma(i))`, for a permutation
+{lean}`σ` of the index set. -/
 theorem ofFn_mem_pi_inter_pi {σ : Equiv.Perm (Fin n)} {x : Fin n → α} (hA : ∀ i, x i ∈ A i)
     (hB : ∀ i, x i ∈ B (σ i)) : ofFn x ∈ pi A ∩ pi B :=
   ⟨ofFn_mem_pi hA, mem_pi_iff.2 ⟨x ∘ σ.symm, fun j => by simpa using hB (σ.symm j),
     ofFn_comp_perm σ.symm x⟩⟩
 
-/-- Conversely, an unordered tuple lying in both `Sym.pi A` and `Sym.pi B` is
+/-- Conversely, an unordered tuple lying in both {lean}`Sym.pi A` and {lean}`Sym.pi B` is
 presented by such an ordered tuple: the two presentations of it differ by a permutation. -/
 theorem exists_perm_of_mem_pi_inter_pi {s : Sym α n} (hs : s ∈ pi A ∩ pi B) :
     ∃ (σ : Equiv.Perm (Fin n)) (x : Fin n → α),
@@ -235,9 +240,9 @@ theorem exists_perm_of_mem_pi_inter_pi {s : Sym α n} (hs : s ∈ pi A ∩ pi B)
   refine ⟨τ.symm, x, hx, fun i => ?_, rfl⟩
   simpa using hy (τ.symm i)
 
-/-- **The unordered tuple of a matching.** A permutation `σ` of the index set together with a point
-of `A i ∩ B (σ i)` for each `i` determines an unordered tuple lying in both `Sym.pi A` and
-`Sym.pi B`. -/
+/-- *The unordered tuple of a matching.* A permutation $`\sigma` of the index set together with a
+point of $`A(i) \cap B(\sigma(i))` for each $`i` determines an unordered tuple lying in both
+{lean}`Sym.pi A` and {lean}`Sym.pi B`. -/
 def matchingTuple (p : (σ : Equiv.Perm (Fin n)) × ∀ i, ↥(A i ∩ B (σ i))) : ↥(pi A ∩ pi B) :=
   ⟨ofFn fun i => ((p.2 i : α)),
     ofFn_mem_pi_inter_pi (fun i => (p.2 i).property.1) fun i => (p.2 i).property.2⟩
@@ -247,7 +252,7 @@ def matchingTuple (p : (σ : Equiv.Perm (Fin n)) × ∀ i, ↥(A i ∩ B (σ i))
 theorem coe_matchingTuple_apply (p : (σ : Equiv.Perm (Fin n)) × ∀ i, ↥(A i ∩ B (σ i))) :
     (matchingTuple p : Sym α n) = ofFn fun i => ((p.2 i : α)) := (rfl)
 
-/-- Every unordered tuple lying in both `Sym.pi A` and `Sym.pi B` comes from a
+/-- Every unordered tuple lying in both {lean}`Sym.pi A` and {lean}`Sym.pi B` comes from a
 matching. -/
 theorem matchingTuple_surjective :
     Function.Surjective (matchingTuple (A := A) (B := B)) := by
@@ -255,7 +260,8 @@ theorem matchingTuple_surjective :
   obtain ⟨σ, x, hA, hB, rfl⟩ := exists_perm_of_mem_pi_inter_pi hs
   exact ⟨⟨σ, fun i => ⟨x i, hA i, hB i⟩⟩, rfl⟩
 
-/-- Two matchings with the same chosen points are equal when the `B`-family is pairwise disjoint. -/
+/-- Two matchings with the same chosen points are equal when the {lean}`B`-family is pairwise
+disjoint. -/
 theorem matching_ext (hB : Pairwise (Function.onFun Disjoint B))
     {p q : Sigma (fun σ : Equiv.Perm (Fin n) => ∀ i, ↥(A i ∩ B (σ i)))}
     (h : ∀ i, (p.2 i : α) = q.2 i) : p = q := by
@@ -284,25 +290,25 @@ theorem matchingTuple_injective (hA : Pairwise (Function.onFun Disjoint A))
   apply matching_ext hB
   exact fun i => congrFun hpts i
 
-/-- **The points common to two tori are the matchings.** For a pair of pairwise disjoint families,
-the unordered tuples with one point in each `A i` and one point in each `B j` correspond to the
-data of a permutation `σ` of the index set and a point of `A i ∩ B (σ i)` for each `i`.
+/-- *The points common to two tori are the matchings.* For a pair of pairwise disjoint families, the
+unordered tuples with one point in each $`A(i)` and one point in each $`B(j)` correspond to the data
+of a permutation $`\sigma` of the index set and a point of $`A(i) \cap B(\sigma(i))` for each $`i`.
 
-For the attaching curves of a Heegaard diagram this is the description of `T_α ∩ T_β`, whose points
-generate the Heegaard Floer chain complex. -/
+For the attaching curves of a Heegaard diagram this is the description of
+$`T_{\alpha} \cap T_{\beta}`, whose points generate the Heegaard Floer chain complex. -/
 noncomputable def piInterEquiv (hA : Pairwise (Function.onFun Disjoint A))
     (hB : Pairwise (Function.onFun Disjoint B)) :
     ((σ : Equiv.Perm (Fin n)) × ∀ i, ↥(A i ∩ B (σ i))) ≃ ↥(pi A ∩ pi B) :=
   Equiv.ofBijective matchingTuple ⟨matchingTuple_injective hA hB, matchingTuple_surjective⟩
 
-/-- `Sym.piInterEquiv` sends a matching to its unordered tuple. -/
+/-- {name}`Sym.piInterEquiv` sends a matching to its unordered tuple. -/
 @[simp]
 theorem piInterEquiv_apply (hA : Pairwise (Function.onFun Disjoint A))
     (hB : Pairwise (Function.onFun Disjoint B))
     (p : (σ : Equiv.Perm (Fin n)) × ∀ i, ↥(A i ∩ B (σ i))) :
     piInterEquiv hA hB p = matchingTuple p := (rfl)
 
-/-! ### Counting the common points -/
+/-! # Counting the common points -/
 
 /-- Two tori meet in a finite set as soon as the members of the two families meet pairwise in
 finite sets: every common point is a matching, and there are finitely many of those. -/
@@ -310,8 +316,8 @@ theorem finite_pi_inter_pi (hfin : ∀ i j, (A i ∩ B j).Finite) : (pi A ∩ pi
   have hfib (i j : Fin n) : Finite ↥(A i ∩ B j) := (hfin i j).to_subtype
   exact Set.finite_coe_iff.1 (Finite.of_surjective _ matchingTuple_surjective)
 
-/-- **The number of common points of two tori is the permanent of the matrix of intersection
-numbers.** Summing over the matchings groups the common points by the permutation matching the
+/-- *The number of common points of two tori is the permanent of the matrix of intersection
+numbers.* Summing over the matchings groups the common points by the permutation matching the
 members of the first family to those of the second.
 
 For the attaching curves of a Heegaard diagram this counts the generators of the Heegaard Floer
@@ -327,7 +333,8 @@ theorem natCard_pi_inter_pi (hA : Pairwise (Function.onFun Disjoint A))
 
 /-- For a single pair of sets the permanent count degenerates to the number of common points: the
 generator count of a genus-one Heegaard diagram, carrying one attaching curve on each side. No
-finiteness is needed, the two sides being `0` together when the two curves meet infinitely often. -/
+finiteness is needed, the two sides being $`0` together when the two curves meet infinitely often.
+-/
 theorem natCard_pi_inter_pi_fin_one {A B : Fin 1 → Set α} :
     Nat.card ↥(pi A ∩ pi B) = Nat.card ↥(A 0 ∩ B 0) :=
   Nat.card_congr <| (piInterEquiv (A := A) (B := B) Subsingleton.pairwise

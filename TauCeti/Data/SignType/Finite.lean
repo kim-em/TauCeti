@@ -8,10 +8,12 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Basic.Sign.Basic
 
+set_option doc.verso true
+
 /-!
 # Products and sums indexed by signs
 
-A family indexed by `SignType` is equivalent to a triple in positive, zero and negative order.
+A family indexed by {name}`SignType` is equivalent to a triple in positive, zero and negative order.
 A sum over signs can be written as the sum of those three entries.
 -/
 

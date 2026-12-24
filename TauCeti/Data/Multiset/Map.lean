@@ -8,19 +8,23 @@ module
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Multiset.MapFold
 import Mathlib.Data.Multiset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Submultisets of an image
 
-A submultiset of the image `s.map f` of a multiset is itself the image of a submultiset of `s`
-(`Multiset.le_map_iff`). This is the multiset form of `List.sublist_map_iff`: occurrences of
-`s.map f` are selected by selecting the occurrences of `s` they come from, even when several of
-them have the same image.
+A submultiset of the image $`\operatorname{map}(f, s)` of a multiset is itself the image of a
+submultiset of $`s` ({forward}`Multiset.le_map_iff`). This is the multiset form of
+{name}`List.sublist_map_iff`: occurrences of $`\operatorname{map}(f, s)` are selected by selecting
+the occurrences of $`s` they come from, even when several of them have the same image.
 
-When the multiset is a finite set `s`, its two-element submultisets are the pairs of distinct
-elements, so the two-element submultisets of `s.val.map f` are the pairs of values of `f` at two
-distinct indices in `s` (`Multiset.cons_le_map_val_iff`). A condition on ordered pairs of entries
-at distinct indices therefore depends only on the multiset of values of the family.
+When the multiset is a finite set $`s`, its two-element submultisets are the pairs of distinct
+elements, so the two-element submultisets of $`\operatorname{map}(f, s)` are the pairs of values of
+$`f` at two distinct indices in $`s` ({forward}`Multiset.cons_le_map_val_iff`). A condition on
+ordered pairs of entries at distinct indices therefore depends only on the multiset of values of the
+family.
 -/
 
 public section
@@ -29,7 +33,7 @@ namespace Multiset
 
 variable {α β : Type*}
 
-/-- A submultiset of `s.map f` is the image of a submultiset of `s`. -/
+/-- A submultiset of {lean}`s.map f` is the image of a submultiset of {lean}`s`. -/
 theorem le_map_iff {f : α → β} {s : Multiset α} {t : Multiset β} :
     t ≤ s.map f ↔ ∃ u ≤ s, t = u.map f := by
   classical
@@ -47,9 +51,10 @@ theorem le_map_iff {f : α → β} {s : Multiset α} {t : Multiset β} :
     · obtain ⟨u, hu, rfl⟩ := ih ((le_cons_of_notMem ha).1 ht)
       exact ⟨u, hu.trans (le_cons_self _ _), rfl⟩
 
-/-- **Pairs of entries at distinct indices.** For a family `f` and a finite set of indices `s`,
-the two-element multiset `{a, b}` lies below the multiset of values of `f` on `s` exactly when `a`
-and `b` are the values of `f` at two distinct indices in `s`. -/
+/-- *Pairs of entries at distinct indices.* For a family {lean}`f` and a finite set of indices
+{lean}`s`, the two-element multiset {lean}`({a, b} : Multiset β)` lies below the multiset of values
+of {lean}`f` on {lean}`s` exactly when {lean}`a` and {lean}`b` are the values of {lean}`f` at two
+distinct indices in {lean}`s`. -/
 theorem cons_le_map_val_iff {ι : Type*} {s : Finset ι} {f : ι → β} {a b : β} :
     a ::ₘ {b} ≤ s.val.map f ↔ ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ f i = a ∧ f j = b := by
   classical

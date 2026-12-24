@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Multiset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorting multisets
@@ -16,20 +19,21 @@ A list is the sorted form of a multiset exactly when it is sorted and has that m
 underlying multiset. This is how a stored list of numbers is checked against the sorting of a
 multiset of computed values.
 
-If every element of a multiset `s` precedes every element of a multiset `t`, then sorting `s + t`
-lists the sorted elements of `s` followed by the sorted elements of `t`. This is how an ordered
+If every element of a multiset $`s` precedes every element of a multiset $`t`, then sorting $`s + t`
+lists the sorted elements of $`s` followed by the sorted elements of $`t`. This is how an ordered
 monomial over an ordered disjoint union of index sets splits into a product of ordered monomials
 over the two pieces.
 
-Sorting `a ::ₘ s` inserts `a` into the sorted list of `s` at its place. This is how a generator
-multiplied onto an ordered monomial moves into position.
+Sorting {forward_lean}`a ::ₘ s` inserts $`a` into the sorted list of $`s` at its place. This is how
+a generator multiplied onto an ordered monomial moves into position.
 
 In a commutative monoid, a product over the sorted list of a multiset, possibly filtered, is the
 product over the multiset itself.
 
-For a multiset without duplicates, a product (or sum) over its increasing enumeration except at
-one index is the product (or sum) over the multiset with the corresponding element erased
-(`Multiset.Nodup.prod_erase_orderEmbOfFin`, `Multiset.Nodup.sum_erase_orderEmbOfFin`).
+For a multiset without duplicates, a product (or sum) over its increasing enumeration except at one
+index is the product (or sum) over the multiset with the corresponding element erased
+({forward}`Multiset.Nodup.prod_erase_orderEmbOfFin`,
+{forward}`Multiset.Nodup.sum_erase_orderEmbOfFin`).
 
 Mapping a sorted multiset by a function preserving its sorting relation on the multiset gives
 the sorted image, even when distinct elements merge. In particular, a monotone function maps an

@@ -9,6 +9,8 @@ public import TauCeti.Computability.TuringMachine.Configuration
 import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Set.Finite.List
 
+set_option doc.verso true
+
 /-!
 # Finite local windows of a stack machine
 
@@ -20,7 +22,7 @@ a transition and bound stack growth, including for infinite ambient work-stack a
 
 public section
 
-/-! ### Locality of one transition -/
+/-! ## Locality of one transition -/
 
 namespace Turing.TM2
 

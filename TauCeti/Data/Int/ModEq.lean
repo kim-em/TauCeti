@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Int.ModEq
 public import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Restricting unions of integer residue classes
 

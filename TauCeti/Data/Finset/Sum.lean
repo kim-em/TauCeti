@@ -7,36 +7,43 @@ module
 
 public import Mathlib.Data.Finset.Pi
 public import Mathlib.Data.Finset.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images and erasures of finite sets on sum types, and families indexed by them
 
 These identities compute the image of a disjoint sum, the two projections of an image under
-`Sum.map`, of a filtered set, and after erasing an element of either summand. They are used to
+{name}`Sum.map`, of a filtered set, and after erasing an element of either summand. They are used to
 calculate joins of simplicial complexes factor by factor.
 
-A family indexed by a finite set `s` of `α ⊕ β` is the pair of its restrictions to the sets of
-left and right indices of `s`, such as the left part `s.toLeft` and the right part `s.toRight`
-(`Equiv.piFinsetSum`), the finite-set analogue of `Equiv.sumPiEquivProdPi`; this splitting commutes
-with restriction to a smaller finite set.
+A family indexed by a finite set $`s` of $`\alpha \oplus \beta` is the pair of its restrictions to
+the sets of left and right indices of $`s`, such as the left part {name}`Finset.toLeft` of $`s` and
+the right part {name}`Finset.toRight` of $`s` ({forward}`Equiv.piFinsetSum`), the finite-set
+analogue of {name}`Equiv.sumPiEquivProdPi`; this splitting commutes with restriction to a smaller
+finite set.
 
 ## Main definitions
 
-* `Equiv.piFinsetSum`: a family on a finite `s ⊆ α ⊕ β` is a pair of families on its sets of left
-  and right indices, such as `s.toLeft` and `s.toRight`.
+* {forward}`Equiv.piFinsetSum`: a family on a finite $`s \subseteq \alpha \oplus \beta` is a pair of
+  families on its sets of left and right indices, such as {name}`Finset.toLeft` of $`s` and
+  {name}`Finset.toRight` of $`s`.
 
 ## Main results
 
-* `Finset.image_sumMap_disjSum`: mapping the summands commutes with disjoint union.
-* `Finset.toLeft_image_sumMap` and `Finset.toRight_image_sumMap`: projections of an image
-  under `Sum.map`.
-* `Finset.toLeft_erase_inl`, `Finset.toRight_erase_inl`, `Finset.toLeft_erase_inr` and
-  `Finset.toRight_erase_inr`: projections after erasing an element of either summand.
-* `Finset.toLeft_empty` and `Finset.toRight_empty`: projections of the empty set.
-* `Finset.toLeft_filter` and `Finset.toRight_filter`: projections of a filtered set.
-* `Finset.disjoint_disjSum_iff`: disjointness from a disjoint sum is characterized by disjointness
-  from its two projections.
-* `Equiv.piFinsetSum_restrict₂`: splitting a family commutes with restriction.
+* {forward}`Finset.image_sumMap_disjSum`: mapping the summands commutes with disjoint union.
+* {forward}`Finset.toLeft_image_sumMap` and {forward}`Finset.toRight_image_sumMap`: projections of
+  an image under {name}`Sum.map`.
+* {forward}`Finset.toLeft_erase_inl`, {forward}`Finset.toRight_erase_inl`,
+  {forward}`Finset.toLeft_erase_inr` and {forward}`Finset.toRight_erase_inr`: projections after
+  erasing an element of either summand.
+* {forward}`Finset.toLeft_empty` and {forward}`Finset.toRight_empty`: projections of the empty set.
+* {forward}`Finset.toLeft_filter` and {forward}`Finset.toRight_filter`: projections of a filtered
+  set.
+* {forward}`Finset.disjoint_disjSum_iff`: disjointness from a disjoint sum is characterized by
+  disjointness from its two projections.
+* {forward}`Equiv.piFinsetSum_restrict₂`: splitting a family commutes with restriction.
 -/
 
 public section
@@ -141,13 +148,16 @@ namespace Equiv
 
 variable {α β : Type*} (π : α ⊕ β → Type*)
 
-/-- A family on a finite set `s` of `α ⊕ β` is the pair of its restrictions to the finite sets
-`l ⊆ α` and `r ⊆ β` of left and right indices of `s`. Taking `l = s.toLeft` and
-`r = s.toRight`, this is the finite-set analogue of `Equiv.sumPiEquivProdPi`; other choices, such
-as `l = t.toLeft \ s.toLeft` for `t \ s`, keep the indices themselves and only change the proofs
-of their membership, so the evaluation lemmas hold by definition. The membership conditions are
-discharged by `simp` when omitted; since they are explicit arguments, apply the equivalence to a
-family `f` as `(Equiv.piFinsetSum π s l r) f`. -/
+/-- A family on a finite set {lean}`s` of $`\alpha \oplus \beta` is the pair of its restrictions to
+the finite sets $`l \subseteq \alpha` and $`r \subseteq \beta` of left and right indices of
+{lean}`s`. Taking {lean}`l = s.toLeft` and {lean}`r = s.toRight`, this is the finite-set analogue of
+{name}`Equiv.sumPiEquivProdPi`; other choices, such as
+$`l = \operatorname{toLeft}(t) \setminus \operatorname{toLeft}(s)` for $`t \setminus s`, keep the
+indices themselves and only change the proofs of their membership, so the evaluation lemmas hold by
+definition. The membership conditions are discharged by {tactic}`simp` when omitted; since they are
+explicit arguments, apply the equivalence to a family $`f` as {forward}`Equiv.piFinsetSum` applied
+to {lean}`π`, {lean}`s`, {lean}`l` and {lean}`r`, then to $`f`.
+-/
 @[expose] def piFinsetSum (s : Finset (α ⊕ β)) (l : Finset α) (r : Finset β)
     (hl : ∀ a, .inl a ∈ s ↔ a ∈ l := by simp) (hr : ∀ b, .inr b ∈ s ↔ b ∈ r := by simp) :
     ((i : s) → π i) ≃ ((a : l) → π (.inl a)) × ((b : r) → π (.inr b)) where
@@ -165,13 +175,13 @@ section General
 variable (s : Finset (α ⊕ β)) (l : Finset α) (r : Finset β) (hl : ∀ a, .inl a ∈ s ↔ a ∈ l)
   (hr : ∀ b, .inr b ∈ s ↔ b ∈ r)
 
-/-- The left part of a split family is its restriction to `l`. -/
+/-- The left part of a split family is its restriction to {lean}`l`. -/
 @[simp]
 theorem piFinsetSum_apply_fst (f : (i : s) → π i) (a : l) :
     (piFinsetSum π s l r hl hr f).1 a = f ⟨.inl a, (hl a).2 a.property⟩ :=
   (rfl)
 
-/-- The right part of a split family is its restriction to `r`. -/
+/-- The right part of a split family is its restriction to {lean}`r`. -/
 @[simp]
 theorem piFinsetSum_apply_snd (f : (i : s) → π i) (b : r) :
     (piFinsetSum π s l r hl hr f).2 b = f ⟨.inr b, (hr b).2 b.property⟩ :=
@@ -191,8 +201,8 @@ theorem piFinsetSum_symm_apply_inr (p : ((a : l) → π (.inl a)) × ((b : r) �
 
 end General
 
-/-- Splitting a family on `t ⊆ α ⊕ β` into its parts on `t.toLeft` and `t.toRight` commutes with
-restriction to `s ⊆ t`. -/
+/-- Splitting a family on $`t \subseteq \alpha \oplus \beta` into its parts on {lean}`t.toLeft` and
+{lean}`t.toRight` commutes with restriction to $`s \subseteq t`. -/
 theorem piFinsetSum_restrict₂ {s t : Finset (α ⊕ β)} (h : s ⊆ t) (f : (i : t) → π i) :
     (piFinsetSum π s s.toLeft s.toRight) (restrict₂ h f) =
       (restrict₂ (π := fun a ↦ π (.inl a)) (toLeft_subset_toLeft h)

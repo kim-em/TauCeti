@@ -11,55 +11,65 @@ public import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Data.Nat.Factors
 import Mathlib.Data.Nat.Prime.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Prime natural numbers: the `Fact` instance on the subtype, the primes prime to `6`, and
+# Prime natural numbers: the {name}`Fact` instance on the subtype, the primes prime to $`6`, and
 gcd and lcm with a multiple by a prime
 
-Mathlib's `Nat.Primes` is the subtype of prime natural numbers. Much of the prime-indexed API
-(`ZMod p` as a field, the `p`-adic integers `ℤ_[p]`, Sylow theory) takes its prime as a natural
-number `p : ℕ` together with an instance `[Fact p.Prime]`, so a family indexed by `Nat.Primes`, such
-as `∀ p : Nat.Primes, ℤ_[p]`, can only be written once the primality of `(p : ℕ)` is available to
-instance search. Mathlib supplies it only as a local instance
-(`Mathlib/NumberTheory/Padics/HeightOneSpectrum.lean`); this module makes it global.
+Mathlib's {name}`Nat.Primes` is the subtype of prime natural numbers. Much of the prime-indexed API
+($`\operatorname{ZMod}(p)` as a field, the $`p`-adic integers $`\mathbb{Z}_p`, Sylow theory) takes
+its prime as a natural number $`p : \mathbb{N}` together with an instance
+{forward_lean (ns := Nat)}`Fact (Nat.Prime p)`, so a family indexed by {name}`Nat.Primes`, such as
+the product $`\prod_{p} \mathbb{Z}_p` of the $`p`-adic integers over all primes, can only
+be written once the primality of $`(p : \mathbb{N})` is available to instance search.
+Mathlib supplies it only as a local instance
+({module -checked}`Mathlib.NumberTheory.Padics.HeightOneSpectrum`); this module makes it global.
 
-Arguments that treat the primes `2` and `3` separately, as for Weierstrass equations, need the
-complementary fact that every other prime, that is, every prime `p ≥ 5`, does not divide `6`;
-likewise an odd prime divides no power of `2`.
-Dually, the only prime that a prime `p` divides is `p` itself, so the primes divisible by `p`
-form the set `{p}`.
+Arguments that treat the primes $`2` and $`3` separately, as for Weierstrass equations, need the
+complementary fact that every other prime, that is, every prime $`p \ge 5`, does not divide $`6`;
+likewise an odd prime divides no power of $`2`.
+Dually, the only prime that a prime $`p` divides is $`p` itself, so the primes divisible by $`p`
+form the set $`\{p\}`.
 
-If `n ∣ m` but `q * n ∤ m` for a prime `q`, then `m` and `n` have the same `q`-part, hence so do
-`q * m` and `q * n`; this pins down the gcd and lcm of `m` and `q * n`, which are used to compare
-a level `q * n` with a multiple `q * m` of the same `q`-part, as for congruence subgroups.
+If $`n \mid m` but $`q \cdot n \nmid m` for a prime $`q`, then $`m` and $`n` have the same
+$`q`-part, hence so do $`q \cdot m` and $`q \cdot n`; this pins down the gcd and lcm of $`m` and
+$`q \cdot n`, which are used to compare a level $`q \cdot n` with a multiple $`q \cdot m` of the
+same $`q`-part, as for congruence subgroups.
 
-For coprime natural bases `b ≤ a`, a prime dividing `a ^ n - b ^ n` with `n > 0` divides
+For coprime natural bases $`b \le a`, a prime dividing $`a^n - b^n` with $`n > 0` divides
 neither base; this ensures that their ratio modulo the prime is a unit.
 
-Every `m ≥ 3` is divisible by a prime power `p ^ k ≥ 3`, which reduces congruences modulo `m`
+Every $`m \ge 3` is divisible by a prime power $`p^k \ge 3`, which reduces congruences modulo $`m`
 to congruences modulo a prime power, as in Serre's and Minkowski's lemmas on elements of finite
-order congruent to `1`.
+order congruent to $`1`.
 
 ## Main declarations
 
-* `Nat.Prime.le_of_dvd_multiset_prod_of_forall_dvd_le`: a prime dividing a nonzero multiset
+* {forward}`Nat.Prime.le_of_dvd_multiset_prod_of_forall_dvd_le`: a prime dividing a nonzero multiset
   product is at most any common upper bound on the factors it divides.
-* `Nat.Primes.instFactPrime`: for `p : Nat.Primes`, the instance `Fact (p : ℕ).Prime`.
-* `Nat.Prime.not_dvd_six_of_five_le`: a prime `p ≥ 5` does not divide `6`.
-* `Nat.Prime.not_dvd_two_pow`: an odd prime does not divide a power of `2`.
-* `Nat.Prime.prime_and_dvd_iff_eq`: the only prime divisible by a prime `p` is `p` itself.
-* `Nat.Prime.gcd_mul_eq_of_dvd_of_not_mul_dvd`, `Nat.Prime.lcm_mul_eq_of_dvd_of_not_mul_dvd`:
-  if `n ∣ m` and `q * n ∤ m`, then `gcd m (q * n) = n` and `lcm m (q * n) = q * m`.
-* `Nat.Prime.dvd_gcd_of_dvd_pow_sub_pow_of_dvd_mul`: a prime dividing both
-  `a ^ n - b ^ n` and `a * b`, with `b ≤ a` and `n > 0`, divides `a.gcd b`.
-* `Nat.Coprime.not_dvd_mul_of_dvd_pow_sub_pow`: for coprime natural bases `b ≤ a`, prime
-  divisors of `a ^ n - b ^ n` with `n > 0` do not divide the product of the bases.
-* `Nat.ne_zero_of_forall_prime_dvd`: if `m ≠ 0` and every prime divisor of `n` divides `m`, then
-  `n ≠ 0`.
-* `Nat.pow_sub_one_pos_of_forall_prime_dvd`: if `1 < q` and every prime divisor of `n` divides
-  `q - 1`, then `0 < q ^ n - 1`.
-* `Nat.exists_prime_pow_dvd_of_three_le`: every `m ≥ 3` is divisible by a prime power
-  `p ^ k ≥ 3`.
+* {forward}`Nat.Primes.instFactPrime`: for $`p` in {name}`Nat.Primes`, the instance
+  {forward_lean}`Fact (p : ℕ).Prime`.
+* {forward}`Nat.Prime.not_dvd_six_of_five_le`: a prime $`p \ge 5` does not divide $`6`.
+* {forward}`Nat.Prime.not_dvd_two_pow`: an odd prime does not divide a power of $`2`.
+* {forward}`Nat.Prime.prime_and_dvd_iff_eq`: the only prime divisible by a prime $`p` is $`p`
+  itself.
+* {forward}`Nat.Prime.gcd_mul_eq_of_dvd_of_not_mul_dvd`,
+  {forward}`Nat.Prime.lcm_mul_eq_of_dvd_of_not_mul_dvd`: if $`n \mid m` and $`q \cdot n \nmid m`,
+  then {forward_lean (ns := Nat.Prime)}`gcd m (q * n) = n` and
+  {forward_lean (ns := Nat.Prime)}`lcm m (q * n) = q * m`.
+* {forward}`Nat.Prime.dvd_gcd_of_dvd_pow_sub_pow_of_dvd_mul`: a prime dividing both $`a^n - b^n` and
+  $`a \cdot b`, with $`b \le a` and $`n > 0`, divides {forward_lean (ns := Nat)}`(a : ℕ).gcd b`.
+* {forward}`Nat.Coprime.not_dvd_mul_of_dvd_pow_sub_pow`: for coprime natural bases $`b \le a`, prime
+  divisors of $`a^n - b^n` with $`n > 0` do not divide the product of the bases.
+* {forward}`Nat.ne_zero_of_forall_prime_dvd`: if $`m \ne 0` and every prime divisor of $`n` divides
+  $`m`, then $`n \ne 0`.
+* {forward}`Nat.pow_sub_one_pos_of_forall_prime_dvd`: if $`1 < q` and every prime divisor of $`n`
+  divides $`q - 1`, then $`0 < q^n - 1`.
+* {forward}`Nat.exists_prime_pow_dvd_of_three_le`: every $`m \ge 3` is divisible by a prime power
+  $`p^k \ge 3`.
 -/
 
 public section
@@ -74,12 +84,13 @@ theorem Nat.Prime.le_of_dvd_multiset_prod_of_forall_dvd_le {n p : ℕ} {A : Mult
     exact hprod (Multiset.prod_eq_zero ha)
   exact (Nat.le_of_dvd (Nat.pos_of_ne_zero ha0) hpa).trans (hbound a ha hpa)
 
-/-- A prime, as an element of the subtype `Nat.Primes`, is prime: the `Fact` instance under which
-the prime-indexed API, for instance the `p`-adic integers `ℤ_[p]`, can be used for `p : Nat.Primes`.
+/-- A prime, as an element of the subtype {name}`Nat.Primes`, is prime: the {name}`Fact` instance
+under which the prime-indexed API, for instance the {lean}`p`-adic integers $`\mathbb{Z}_p`, can be
+used for {lean}`p : Nat.Primes`.
 -/
 instance Nat.Primes.instFactPrime (p : Nat.Primes) : Fact (p : ℕ).Prime := ⟨p.property⟩
 
-/-- **A prime at least `5` does not divide `6`**: the primes dividing `6` are `2` and `3`. -/
+/-- *A prime at least $`5` does not divide $`6`*: the primes dividing $`6` are $`2` and $`3`. -/
 theorem Nat.Prime.not_dvd_six_of_five_le {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p) : ¬ p ∣ 6 :=
   fun h => by
     have := Nat.le_of_dvd (by decide) h
@@ -87,16 +98,17 @@ theorem Nat.Prime.not_dvd_six_of_five_le {p : ℕ} (hp : p.Prime) (h5 : 5 ≤ p)
     · omega
     · exact absurd hp (by decide)
 
-/-- An odd prime does not divide a power of `2`. -/
+/-- An odd prime does not divide a power of $`2`. -/
 theorem Nat.Prime.not_dvd_two_pow {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (m : ℕ) : ¬ p ∣ 2 ^ m :=
   fun h ↦ hp2 (Nat.prime_eq_prime_of_dvd_pow hp Nat.prime_two h)
 
-/-- The only prime divisible by a prime `p` is `p` itself. -/
+/-- The only prime divisible by a prime {lean}`p` is {lean}`p` itself. -/
 theorem Nat.Prime.prime_and_dvd_iff_eq {p q : ℕ} (hp : p.Prime) : q.Prime ∧ p ∣ q ↔ q = p :=
   ⟨fun ⟨hq, hpq⟩ ↦ ((Nat.prime_dvd_prime_iff_eq hp hq).mp hpq).symm,
     by rintro rfl; exact ⟨hp, dvd_rfl⟩⟩
 
-/-- If `n ∣ m` and `q * n ∤ m` for a prime `q`, then `gcd m (q * n) = n`. -/
+/-- If $`n \mid m` and $`q \cdot n \nmid m` for a prime {lean}`q`, then
+{forward_lean (ns := Nat.Prime)}`gcd m (q * n) = n`. -/
 theorem Nat.Prime.gcd_mul_eq_of_dvd_of_not_mul_dvd {q n m : ℕ} (hq : q.Prime) (hnm : n ∣ m)
     (hqnm : ¬q * n ∣ m) : Nat.gcd m (q * n) = n := by
   obtain ⟨t, rfl⟩ := hnm
@@ -104,7 +116,8 @@ theorem Nat.Prime.gcd_mul_eq_of_dvd_of_not_mul_dvd {q n m : ℕ} (hq : q.Prime) 
     fun h ↦ hqnm (by rw [mul_comm q n]; exact mul_dvd_mul_left n h)
   rw [mul_comm q n, Nat.gcd_mul_left, hqt.gcd_eq_one, mul_one]
 
-/-- If `n ∣ m` and `q * n ∤ m` for a prime `q`, then `lcm m (q * n) = q * m`. -/
+/-- If $`n \mid m` and $`q \cdot n \nmid m` for a prime {lean}`q`, then
+{forward_lean (ns := Nat.Prime)}`lcm m (q * n) = q * m`. -/
 theorem Nat.Prime.lcm_mul_eq_of_dvd_of_not_mul_dvd {q n m : ℕ} (hq : q.Prime) (hnm : n ∣ m)
     (hqnm : ¬q * n ∣ m) : Nat.lcm m (q * n) = q * m := by
   have hn : n ≠ 0 := by
@@ -139,7 +152,7 @@ theorem Coprime.not_dvd_mul_of_dvd_pow_sub_pow {a b n p : ℕ} (hab : a.Coprime 
   rw [hab.gcd_eq_one] at h
   exact hp.not_dvd_one h
 
-/-- If `m ≠ 0` and every prime divisor of `n` divides `m`, then `n ≠ 0`. -/
+/-- If $`m \ne 0` and every prime divisor of {lean}`n` divides {lean}`m`, then $`n \ne 0`. -/
 theorem ne_zero_of_forall_prime_dvd {m n : ℕ} (hm : m ≠ 0)
     (h : ∀ r, r.Prime → r ∣ n → r ∣ m) : n ≠ 0 := by
   rintro rfl
@@ -147,14 +160,14 @@ theorem ne_zero_of_forall_prime_dvd {m n : ℕ} (hm : m ≠ 0)
   have := Nat.le_of_dvd (Nat.pos_of_ne_zero hm) (h r hrp (dvd_zero r))
   omega
 
-/-- If `1 < q` and every prime divisor of `n` divides `q - 1`, then `0 < q ^ n - 1`. -/
+/-- If $`1 < q` and every prime divisor of {lean}`n` divides $`q - 1`, then $`0 < q^n - 1`. -/
 theorem pow_sub_one_pos_of_forall_prime_dvd {q n : ℕ} (hq : 1 < q)
     (hdvd : ∀ r, r.Prime → r ∣ n → r ∣ q - 1) : 0 < q ^ n - 1 :=
   Nat.sub_pos_of_lt
     (Nat.one_lt_pow (ne_zero_of_forall_prime_dvd (Nat.sub_ne_zero_of_lt hq) hdvd) hq)
 
-/-- Every natural number `m ≥ 3` is divisible by a prime power `p ^ k ≥ 3`: `m` itself if it is
-a power of `2`, and an odd prime factor of `m` otherwise. -/
+/-- Every natural number $`m \ge 3` is divisible by a prime power $`p^k \ge 3`: {lean}`m` itself if
+it is a power of $`2`, and an odd prime factor of {lean}`m` otherwise. -/
 theorem exists_prime_pow_dvd_of_three_le {m : ℕ} (hm : 3 ≤ m) :
     ∃ p k : ℕ, p.Prime ∧ 3 ≤ p ^ k ∧ p ^ k ∣ m := by
   rcases m.eq_two_pow_or_exists_odd_prime_and_dvd with ⟨k, rfl⟩ | ⟨p, hp, hd, ho⟩

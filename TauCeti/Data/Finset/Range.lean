@@ -8,13 +8,17 @@ module
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Order.UpperLower.Basic
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Initial segments of the natural numbers
 
-A finite set closed under predecessors is a range (`Finset.eq_range_card_iff`); so is a finite
-lower set of naturals (`Finset.mem_iff_lt_card_of_isLowerSet`).
-Filtering `range h` by `c * s ≤ m` truncates the range at `m / c + 1` when `c > 0`.
+A finite set closed under predecessors is a range ({forward}`Finset.eq_range_card_iff`); so is a
+finite lower set of naturals ({forward}`Finset.mem_iff_lt_card_of_isLowerSet`). Filtering
+{forward_lean (ns := Finset)}`range h` by $`c \cdot s \le m` truncates the range at $`m / c + 1`
+when $`c > 0`.
 -/
 
 public section
@@ -38,21 +42,22 @@ theorem eq_range_card_iff (s : Finset ℕ) :
       rw [← Nat.Iio_eq_range, ← coe_inj, coe_Iio, hn]
     rw [hs, card_range]
 
-/-- A finite set `S` of naturals closed under going down consists of the naturals below `#S`. -/
+/-- A finite set {lean}`S` of naturals closed under going down consists of the naturals below
+{lean}`#S`. -/
 theorem mem_iff_lt_card_of_isLowerSet {S : Finset ℕ} (hS : IsLowerSet (S : Set ℕ)) {i : ℕ} :
     i ∈ S ↔ i < #S :=
   (Finset.ext_iff.1 ((eq_range_card_iff S).2 fun k hk ↦ hS (Nat.le_succ k) hk) i).trans mem_range
 
-/-- For `c > 0`, filtering `range h` by `c * s ≤ m` yields
-`range (min h (m / c + 1))`. -/
+/-- For $`c > 0`, filtering {lean}`range h` by $`c \cdot s \le m` yields
+{lean}`range (min h (m / c + 1))`. -/
 theorem filter_range_mul_le {h c m : ℕ} (hc : 0 < c) :
     (range h).filter (fun s ↦ c * s ≤ m) = range (min h (m / c + 1)) := by
   ext s
   simp only [mem_filter, mem_range, lt_min_iff, Nat.lt_succ_iff,
     Nat.le_div_iff_mul_le hc, Nat.mul_comm c]
 
-/-- If `m / c < h` and `c > 0`, filtering `range h` by `c * s ≤ m` yields
-`range (m / c + 1)`. -/
+/-- If $`m / c < h` and $`c > 0`, filtering {lean}`range h` by $`c \cdot s \le m` yields
+{lean}`range (m / c + 1)`. -/
 theorem filter_range_mul_le_of_div_lt {h c m : ℕ} (hc : 0 < c) (hm : m / c < h) :
     (range h).filter (fun s ↦ c * s ≤ m) = range (m / c + 1) := by
   rw [filter_range_mul_le hc, min_eq_right hm]

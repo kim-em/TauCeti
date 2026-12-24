@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a list at matches of a Boolean predicate
 
-A list with at least one entry satisfying a Boolean predicate `p` splits at the first such entry
-(`List.exists_split_of_countP_pos`), and a list with at least two such entries splits at its first
-two matches (`List.exists_two_split_of_two_le_countP`).
+A list with at least one entry satisfying a Boolean predicate $`p` splits at the first such entry
+({forward}`List.exists_split_of_countP_pos`), and a list with at least two such entries splits at
+its first two matches ({forward}`List.exists_two_split_of_two_le_countP`).
 -/
 
 public section
 
 namespace List
 
-/-- A list in which at least one entry satisfies `p` splits at its first matching entry. -/
+/-- A list in which at least one entry satisfies {lean}`p` splits at its first matching entry. -/
 theorem exists_split_of_countP_pos {α : Type*} {p : α → Bool} {l : List α} (h : 0 < l.countP p) :
     ∃ l₁ a l₂, l = l₁ ++ a :: l₂ ∧ p a = true ∧ l₁.countP p = 0 := by
   have ⟨x, hx, hpx⟩ := List.countP_pos_iff.1 h
@@ -27,7 +30,8 @@ theorem exists_split_of_countP_pos {α : Type*} {p : α → Bool} {l : List α} 
   obtain ⟨hpa, l₁, l₂, rfl, hl₁⟩ := List.find?_eq_some_iff_append.1 ha
   exact ⟨l₁, a, l₂, rfl, hpa, List.countP_eq_zero.2 fun y hy => by simpa using hl₁ y hy⟩
 
-/-- A list in which at least two entries satisfy `p` splits at its first two matching entries. -/
+/-- A list in which at least two entries satisfy {lean}`p` splits at its first two matching entries.
+-/
 theorem exists_two_split_of_two_le_countP {α : Type*} {p : α → Bool} {l : List α}
     (h : 2 ≤ l.countP p) :
     ∃ l₁ a₁ l₂ a₂ l₃, l = l₁ ++ a₁ :: (l₂ ++ a₂ :: l₃) ∧

@@ -8,25 +8,30 @@ module
 public import Mathlib.Data.Int.Basic
 public import Mathlib.Logic.Equiv.Defs
 import Mathlib.Tactic.SplitIfs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity reindexing of integer pairs
 
-`TauCeti.parityEquivProd` partitions `ℤ × ℤ` by the parity of the sum of the coordinates.
-The two copies of `ℤ × ℤ` parametrize the even and odd parts by sum and difference.
-This reindexes double sums by sum and difference, as in Watson's theta identities.
+{forward}`TauCeti.parityEquivProd` partitions $`\mathbb{Z} \times \mathbb{Z}` by the parity of the
+sum of the coordinates. The two copies of $`\mathbb{Z} \times \mathbb{Z}` parametrize the even and
+odd parts by sum and difference. This reindexes double sums by sum and difference, as in Watson's
+theta identities.
 
-The equivalence is adapted from `parityEquivProd` in
-`DLMF/Theta/Identities/AdditionAndLanden.lean` of B. Braams' lean-DLMF
-(<https://github.com/bjbraams/lean-DLMF>, Apache-2.0).
+The equivalence is adapted from {forward (full := TauCeti.parityEquivProd)}`parityEquivProd` in
+the file DLMF/Theta/Identities/AdditionAndLanden.lean of B. Braams' lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`, Apache-2.0).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The parity splitting `(ℤ × ℤ) ⊕ (ℤ × ℤ) ≃ ℤ × ℤ`, sending `(j, k)` on the left to
-`(j + k, j − k)` and on the right to `(j + k + 1, j − k)`. -/
+/-- The parity splitting
+$`(\mathbb{Z} \times \mathbb{Z}) \oplus (\mathbb{Z} \times \mathbb{Z}) \simeq \mathbb{Z} \times \mathbb{Z}`,
+sending $`(j, k)` on the left to $`(j + k, j - k)` and on the right to $`(j + k + 1, j - k)`. -/
 def parityEquivProd : (ℤ × ℤ) ⊕ (ℤ × ℤ) ≃ ℤ × ℤ where
   toFun := Sum.elim (fun p => (p.1 + p.2, p.1 - p.2)) (fun p => (p.1 + p.2 + 1, p.1 - p.2))
   invFun p := if (p.1 + p.2) % 2 = 0 then Sum.inl ((p.1 + p.2) / 2, (p.1 - p.2) / 2)

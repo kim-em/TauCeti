@@ -8,46 +8,51 @@ module
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import TauCeti.Data.Nat.Bit.Field
 import TauCeti.Data.Nat.Bitwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marking the cycles of a function on the natural numbers
 
-To check that every number below `n` is a periodic point of period `p` of a function
-`f : ℕ → ℕ`, it is not necessary to iterate `f` from each of them, which evaluates `f` at `p * n`
-arguments. This file walks along the cycles instead. A set of numbers is held as a bit mask.
-`Nat.markCycle` follows `f` from one number `x` for `p` steps and, if it comes back to `x`, marks
-the numbers it has passed. `Nat.markCycles` does this for every number below `n` that is not
-marked yet, and skips the numbers that are marked already. Starting from the empty mask `0`, a
-number is marked in the end exactly when it lies on the first `p` steps from a periodic point of
-period `p` below `n`, and every marked number is itself a periodic point of period `p`. Starting
-from another mask `m`, a number is marked in the end exactly when it is marked in `m` or lies on
-such a walk, provided that `m` is closed under the walks: every number marked in `m` has the first
-`p` numbers of its walk marked in `m`. Without this the walk from a number marked in `m` is
-skipped although its cycle may not be marked. The function `f` is evaluated at `p` arguments for
-each walk, so once at each number when `f` permutes the numbers below `n` in cycles of length `p`
-and the initial mask is empty.
+To check that every number below $`n` is a periodic point of period $`p` of a function
+$`f : \mathbb{N} \to \mathbb{N}`, it is not necessary to iterate $`f` from each of them, which
+evaluates $`f` at $`p \cdot n` arguments. This file walks along the cycles instead. A set of numbers
+is held as a bit mask. {forward}`Nat.markCycle` follows $`f` from one number $`x` for $`p` steps
+and, if it comes back to $`x`, marks the numbers it has passed. {forward}`Nat.markCycles` does this
+for every number below $`n` that is not marked yet, and skips the numbers that are marked already.
+Starting from the empty mask $`0`, a number is marked in the end exactly when it lies on the first
+$`p` steps from a periodic point of period $`p` below $`n`, and every marked number is itself a
+periodic point of period $`p`. Starting from another mask $`m`, a number is marked in the end
+exactly when it is marked in $`m` or lies on such a walk, provided that $`m` is closed under the
+walks: every number marked in $`m` has the first $`p` numbers of its walk marked in $`m`. Without
+this the walk from a number marked in $`m` is skipped although its cycle may not be marked. The
+function $`f` is evaluated at $`p` arguments for each walk, so once at each number when $`f`
+permutes the numbers below $`n` in cycles of length $`p` and the initial mask is empty.
 
-Both functions are written for the kernel: with the operations of `ℕ` applied without notation,
-and with every intermediate number passed through `Nat.force`, so that the kernel reduces it to a
-numeral before it continues. The intended use is to certify a power relation of an element of a
-large permutation group from its images.
+Both functions are written for the kernel: with the operations of $`\mathbb{N}` applied without
+notation, and with every intermediate number passed through {name}`Nat.force`, so that the kernel
+reduces it to a numeral before it continues. The intended use is to certify a power relation of an
+element of a large permutation group from its images.
 
 ## Main definitions
 
-* `Nat.markCycle`: the mask `m` with the first `p` numbers on the walk along `f` from `x` marked,
-  if the walk returns to `x` after `p` steps.
-* `Nat.markCycles`: the mask obtained by walking from every number below `n` that is not marked.
+* {forward}`Nat.markCycle`: the mask $`m` with the first $`p` numbers on the walk along $`f` from
+  $`x` marked, if the walk returns to $`x` after $`p` steps.
+* {forward}`Nat.markCycles`: the mask obtained by walking from every number below $`n` that is not
+  marked.
 
 ## Main results
 
-* `Nat.testBit_markCycle_iff`: the bits of `Nat.markCycle f p x m`.
-* `Nat.testBit_markCycles_iff`, `Nat.testBit_markCycles_zero_iff`: the bits of
-  `Nat.markCycles f p n m`, for a mask `m` closed under the walks and for the empty mask.
-* `Nat.isPeriodicPt_of_testBit_markCycles`: every number marked in `Nat.markCycles f p n 0` is a
-  periodic point of `f` of period `p`.
-* `Nat.isPeriodicPt_of_markCycles_add_one_eq_two_pow`: if `Nat.markCycles f p n 0` is `2 ^ n - 1`,
-  the mask of all the numbers below `n`, then every number below `n` is a periodic point of `f` of
-  period `p`.
+* {forward}`Nat.testBit_markCycle_iff`: the bits of {forward_lean}`Nat.markCycle f p x m`.
+* {forward}`Nat.testBit_markCycles_iff`, {forward}`Nat.testBit_markCycles_zero_iff`: the bits of
+  {forward_lean}`Nat.markCycles f p n m`, for a mask $`m` closed under the walks and for the empty
+  mask.
+* {forward}`Nat.isPeriodicPt_of_testBit_markCycles`: every number marked in
+  {forward_lean}`Nat.markCycles f p n 0` is a periodic point of $`f` of period $`p`.
+* {forward}`Nat.isPeriodicPt_of_markCycles_add_one_eq_two_pow`: if
+  {forward_lean}`Nat.markCycles f p n 0` is $`2^n - 1`, the mask of all the numbers below $`n`, then
+  every number below $`n` is a periodic point of $`f` of period $`p`.
 -/
 
 public section
@@ -56,17 +61,19 @@ namespace Nat
 
 variable {f : ℕ → ℕ} {p : ℕ}
 
-/-- **The mask `m` with one cycle of `f` marked.** `Nat.markCycle f p x m` walks from `x` along
-`f` for `p` steps. If the walk ends at `x`, the result is `m` with the bits of the numbers
-`x, f x, …, f^[p - 1] x` set; otherwise it is `m` (`Nat.testBit_markCycle_iff`). -/
+/-- *The mask {lean}`m` with one cycle of {lean}`f` marked.* {lean}`Nat.markCycle f p x m` walks
+from {lean}`x` along {lean}`f` for {lean}`p` steps. If the walk ends at {lean}`x`, the result is
+{lean}`m` with the bits of the numbers $`x, f(x), \ldots, f^{[p - 1]}(x)` set; otherwise it is
+{lean}`m` ({forward}`Nat.testBit_markCycle_iff`). -/
 @[expose]
 def markCycle (f : ℕ → ℕ) (p x m : ℕ) : ℕ :=
   Nat.rec (motive := fun _ ↦ ℕ → ℕ → ℕ) (fun y m' ↦ bif Nat.beq y x then m' else m)
     (fun _ loop y m' ↦ force (f y) fun z ↦ force (Nat.lor m' (Nat.shiftLeft 1 y)) (loop z)) p x m
 
-/-- The walk of `Nat.markCycle` from an arbitrary number `y` with an arbitrary mask `m'` of the
-numbers passed so far: after `k` steps it returns `m'` with `y, f y, …, f^[k - 1] y` marked if
-it has arrived at `x`, and the initial mask `m` otherwise. -/
+/-- The walk of {name}`Nat.markCycle` from an arbitrary number {lean}`y` with an arbitrary mask
+{lean}`m'` of the numbers passed so far: after {lean}`k` steps it returns {lean}`m'` with
+$`y, f(y), \ldots, f^{[k - 1]}(y)` marked if it has arrived at {lean}`x`, and the initial mask
+{lean}`m` otherwise. -/
 private theorem testBit_markCycle_loop_iff (f : ℕ → ℕ) (x m z : ℕ) (k y m' : ℕ) :
     (Nat.rec (motive := fun _ ↦ ℕ → ℕ → ℕ) (fun y m' ↦ bif Nat.beq y x then m' else m)
       (fun _ loop y m' ↦ force (f y) fun z ↦ force (Nat.lor m' (Nat.shiftLeft 1 y)) (loop z))
@@ -82,23 +89,23 @@ private theorem testBit_markCycle_loop_iff (f : ℕ → ℕ) (x m z : ℕ) (k y 
       Nat.testBit_or, Nat.testBit_two_pow, Bool.or_eq_true, decide_eq_true_eq,
       Nat.exists_lt_succ_left, Function.iterate_zero, id_eq, or_assoc]
 
-/-- **The bits of `Nat.markCycle`.** A number is marked in `Nat.markCycle f p x m` exactly when
-it is marked in `m`, or `x` is a periodic point of `f` of period `p` and the number is one of
-`x, f x, …, f^[p - 1] x`. -/
+/-- *The bits of {name}`Nat.markCycle`.* A number is marked in {lean}`Nat.markCycle f p x m` exactly
+when it is marked in {lean}`m`, or {lean}`x` is a periodic point of {lean}`f` of period {lean}`p`
+and the number is one of $`x, f(x), \ldots, f^{[p - 1]}(x)`. -/
 theorem testBit_markCycle_iff {x m z : ℕ} :
     (markCycle f p x m).testBit z ↔
       m.testBit z ∨ Function.IsPeriodicPt f p x ∧ ∃ i < p, f^[i] x = z := by
   rw [markCycle, testBit_markCycle_loop_iff]
   split_ifs with h <;> simp [Function.IsPeriodicPt, Function.IsFixedPt, h]
 
-/-- **The mask `m` after the walks along `f` from the unmarked numbers below `n`.** For
-`x = n - 1, …, 0` in turn, `Nat.markCycles f p n m` replaces the mask by its `Nat.markCycle` at
-`x`, and skips `x` if it is marked already. A number marked in `m` is therefore never a starting
-point, and the result need not contain the other numbers of its cycle. If every number marked in
-`m` has the first `p` numbers of its walk marked in `m`, the numbers marked in the end are those
-of `m` and those on the first `p` steps from the periodic points of `f` of period `p` below `n`
-(`Nat.testBit_markCycles_iff`). In particular this holds for the empty mask `0`
-(`Nat.testBit_markCycles_zero_iff`). -/
+/-- *The mask $`m` after the walks along {lean}`f` from the unmarked numbers below $`n`.* For
+$`x = n - 1, \ldots, 0` in turn, {forward_lean}`Nat.markCycles f p n m` replaces the mask by its
+{name}`Nat.markCycle` at $`x`, and skips $`x` if it is marked already. A number marked in $`m` is
+therefore never a starting point, and the result need not contain the other numbers of its cycle. If
+every number marked in $`m` has the first {lean}`p` numbers of its walk marked in $`m`, the numbers
+marked in the end are those of $`m` and those on the first {lean}`p` steps from the periodic points
+of {lean}`f` of period {lean}`p` below $`n` ({forward}`Nat.testBit_markCycles_iff`). In particular
+this holds for the empty mask $`0` ({forward}`Nat.testBit_markCycles_zero_iff`). -/
 @[expose]
 def markCycles (f : ℕ → ℕ) (p : ℕ) : ℕ → ℕ → ℕ
   | 0, m => m
@@ -116,10 +123,10 @@ theorem markCycles_succ (f : ℕ → ℕ) (p n m : ℕ) :
   rw [markCycles, force_eq, beq_land_one_shiftRight_zero]
   cases m.testBit n <;> simp
 
-/-- **The bits of `Nat.markCycles`.** Let `m` be a mask in which every marked number has the
-first `p` numbers of its walk marked. A number is marked in `Nat.markCycles f p n m` exactly when
-it is marked in `m` or is one of `x, f x, …, f^[p - 1] x` for a periodic point `x` of `f` of
-period `p` below `n`. -/
+/-- *The bits of {name}`Nat.markCycles`.* Let {lean}`m` be a mask in which every marked number has
+the first {lean}`p` numbers of its walk marked. A number is marked in {lean}`Nat.markCycles f p n m`
+exactly when it is marked in {lean}`m` or is one of $`x, f(x), \ldots, f^{[p - 1]}(x)` for a
+periodic point $`x` of {lean}`f` of period {lean}`p` below {lean}`n`. -/
 theorem testBit_markCycles_iff {n m : ℕ}
     (hm : ∀ z, m.testBit z → ∀ i < p, m.testBit (f^[i] z)) {z : ℕ} :
     (markCycles f p n m).testBit z ↔
@@ -143,25 +150,27 @@ theorem testBit_markCycles_iff {n m : ℕ}
             Nat.mod_lt _ (Nat.zero_lt_of_lt hi), ?_⟩)
           rw [hpn.iterate_mod_apply, Function.iterate_add_apply]
 
-/-- **The bits of `Nat.markCycles` on the empty mask.** A number is marked in
-`Nat.markCycles f p n 0` exactly when it is one of `x, f x, …, f^[p - 1] x` for a periodic point
-`x` of `f` of period `p` below `n`. -/
+/-- *The bits of {name}`Nat.markCycles` on the empty mask.* A number is marked in
+{lean}`Nat.markCycles f p n 0` exactly when it is one of $`x, f(x), \ldots, f^{[p - 1]}(x)` for a
+periodic point $`x` of {lean}`f` of period {lean}`p` below {lean}`n`. -/
 theorem testBit_markCycles_zero_iff {n z : ℕ} :
     (markCycles f p n 0).testBit z ↔
       ∃ x < n, Function.IsPeriodicPt f p x ∧ ∃ i < p, f^[i] x = z := by
   simpa using testBit_markCycles_iff (f := f) (p := p) (n := n) (m := 0) (by simp) (z := z)
 
-/-- Every number marked in `Nat.markCycles f p n 0` is a periodic point of `f` of period `p`. -/
+/-- Every number marked in {lean}`Nat.markCycles f p n 0` is a periodic point of {lean}`f` of period
+{lean}`p`. -/
 theorem isPeriodicPt_of_testBit_markCycles {n z : ℕ} (h : (markCycles f p n 0).testBit z) :
     Function.IsPeriodicPt f p z := by
   obtain ⟨x, -, hx, i, -, rfl⟩ := testBit_markCycles_zero_iff.mp h
   exact hx.apply_iterate i
 
-/-- **A certificate that the numbers below `n` are periodic points of period `p`.** If
-`Nat.markCycles f p n 0` is `2 ^ n - 1`, the mask of all the numbers below `n`, then each of them
-is a periodic point of `f` of period `p`. When `p` and `n` are numerals and the kernel reduces
-`f` to a numeral at every number the walks visit, the hypothesis is an equation between numerals
-that the kernel decides, evaluating `f` at `p` arguments for each walk. -/
+/-- *A certificate that the numbers below {lean}`n` are periodic points of period {lean}`p`.* If
+{lean}`Nat.markCycles f p n 0` is $`2^n - 1`, the mask of all the numbers below {lean}`n`, then each
+of them is a periodic point of {lean}`f` of period {lean}`p`. When {lean}`p` and {lean}`n` are
+numerals and the kernel reduces {lean}`f` to a numeral at every number the walks visit, the
+hypothesis is an equation between numerals that the kernel decides, evaluating {lean}`f` at
+{lean}`p` arguments for each walk. -/
 theorem isPeriodicPt_of_markCycles_add_one_eq_two_pow {n x : ℕ}
     (h : markCycles f p n 0 + 1 = 2 ^ n) (hx : x < n) : Function.IsPeriodicPt f p x := by
   refine isPeriodicPt_of_testBit_markCycles (n := n) ?_

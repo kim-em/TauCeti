@@ -9,6 +9,8 @@ public import TauCeti.Computability.TuringMachine.BitPrinter.Basic
 import Mathlib.Basic.Finite.Sum
 import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso true
+
 /-!
 # Indexed loops for bit printers
 
@@ -57,11 +59,12 @@ def concatIndexed (f : ℕ → Bool → List Bool → List Bool) (i : ℕ) : Lis
 @[simp] theorem concatIndexed_nil (f : ℕ → Bool → List Bool → List Bool) (i : ℕ) :
     concatIndexed f i [] = [] := (rfl)
 
-/-- The first chunk sees the unread suffix, whose first position has index `i + 1`. -/
+/-- The first chunk sees the unread suffix, whose first position has index $`i + 1`. -/
 @[simp] theorem concatIndexed_cons (f : ℕ → Bool → List Bool → List Bool) (i : ℕ) (b : Bool)
     (bs : List Bool) : concatIndexed f i (b :: bs) = f i b bs ++ concatIndexed f (i + 1) bs := (rfl)
 
-/-- A loop body that ignores the unread suffix concatenates one chunk per bit, indexed from `i`. -/
+/-- A loop body that ignores the unread suffix concatenates one chunk per bit, indexed from
+{lean}`i`. -/
 theorem concatIndexed_eq_flatMap_zipIdx (f : ℕ → Bool → List Bool)
     (i : ℕ) (bs : List Bool) :
     concatIndexed (fun j b _ => f j b) i bs = (bs.zipIdx i).flatMap fun p => f p.2 p.1 := by

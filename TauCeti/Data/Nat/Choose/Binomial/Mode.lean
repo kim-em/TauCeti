@@ -13,32 +13,35 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.SuccPred.Nat
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mode of the binomial law
 
-The binomial probabilities `b_j = p ^ j (1 - p) ^ (n - j) C(n, j)` of `j` successes in `n` trials
-of rate `p` sum to `1` (`add_pow`). Consecutive probabilities satisfy
-`b_{j+1} (j + 1) (1 - p) = b_j (n - j) p` (`TauCeti.binomial_succ_right_mul`), so for `j < n` and a
-rate in `(0, 1)` the probability does not decrease from `j` to `j + 1` exactly when
-`j + 1 ≤ (n + 1) p`. At the rate `0` the law is the point mass at `0`, and at the rate `1` the
-point mass at `n`. Hence for `s ≤ n` with `s ≤ (n + 1) p ≤ s + 1`, that is at a **mode** `s`,
-the probability `b_s` is the largest, and then `1 ≤ (n + 1) b_s`: the largest of `n + 1` numbers
-summing to `1` is at least their average.
+The binomial probabilities $`b_j = p^j (1 - p)^{n - j} C(n, j)` of $`j` successes in $`n` trials of
+rate $`p` sum to $`1` ({name}`add_pow`). Consecutive probabilities satisfy
+$`b_{j+1} (j + 1) (1 - p) = b_j (n - j) p` ({name}`TauCeti.binomial_succ_right_mul`), so for
+$`j < n` and a rate in $`(0, 1)` the probability does not decrease from $`j` to $`j + 1` exactly
+when $`j + 1 \le (n + 1) p`. At the rate $`0` the law is the point mass at $`0`, and at the rate
+$`1` the point mass at $`n`. Hence for $`s \le n` with $`s \le (n + 1) p \le s + 1`, that is at a
+*mode* $`s`, the probability $`b_s` is the largest, and then $`1 \le (n + 1) b_s`: the largest of
+$`n + 1` numbers summing to $`1` is at least their average.
 
-When `n p` is a natural number `s ≤ n`, for instance when `0 < n` and `p = s / n` with `s ≤ n`,
-the number `s` is a mode; with no trials, `n = 0`, the mode is `s = 0` at every rate. In these
-forms the bound compares sampling a fixed number of elements with independent sampling:
-conditioning independent sampling at rate `p` on having `s` elements costs at most a factor
-`n + 1`.
+When $`n p` is a natural number $`s \le n`, for instance when $`0 < n` and $`p = s / n` with
+$`s \le n`, the number $`s` is a mode; with no trials, $`n = 0`, the mode is $`s = 0` at every rate.
+In these forms the bound compares sampling a fixed number of elements with independent sampling:
+conditioning independent sampling at rate $`p` on having $`s` elements costs at most a factor
+$`n + 1`.
 
 ## Main results
 
-* `TauCeti.binomial_le_binomial_of_mem_Icc`: if `s ≤ n` and `(n + 1) p` lies between `s` and
-  `s + 1`, the binomial probability is largest at `s`.
-* `TauCeti.add_one_mul_mem_Icc_of_mul_eq`: an integral mean `n p = s` is a mode.
-* `TauCeti.one_le_add_one_mul_binomial_of_mem_Icc`: if `s ≤ n` and `(n + 1) p` lies between `s`
-  and `s + 1`, the binomial probability at `s` is at least `1 / (n + 1)`.
+* {forward}`TauCeti.binomial_le_binomial_of_mem_Icc`: if $`s \le n` and $`(n + 1) p` lies between
+  $`s` and $`s + 1`, the binomial probability is largest at $`s`.
+* {forward}`TauCeti.add_one_mul_mem_Icc_of_mul_eq`: an integral mean $`n p = s` is a mode.
+* {forward}`TauCeti.one_le_add_one_mul_binomial_of_mem_Icc`: if $`s \le n` and $`(n + 1) p` lies
+  between $`s` and $`s + 1`, the binomial probability at $`s` is at least $`1 / (n + 1)`.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **The mode of the binomial law.** If `(n + 1) p` lies between `s` and `s + 1`, for `s ≤ n`,
-the binomial probability `p ^ j (1 - p) ^ (n - j) C(n, j)` is largest at `j = s`. -/
+/-- *The mode of the binomial law.* If $`(n + 1) p` lies between {lean}`s` and $`s + 1`, for
+$`s \le n`, the binomial probability $`p^j (1 - p)^{n - j} C(n, j)` is largest at $`j = s`. -/
 theorem binomial_le_binomial_of_mem_Icc {n s : ℕ} {p : R} (hsn : s ≤ n)
     (hmode : ((n : R) + 1) * p ∈ Set.Icc (s : R) (s + 1)) (j : ℕ) :
     p ^ j * (1 - p) ^ (n - j) * n.choose j ≤ p ^ s * (1 - p) ^ (n - s) * n.choose s := by
@@ -83,17 +86,17 @@ theorem binomial_le_binomial_of_mem_Icc {n s : ℕ} {p : R} (hsn : s ≤ n)
     · simp [zero_pow (Nat.sub_ne_zero_of_lt hjs)]
     · exact le_rfl
 
-/-- **An integral mean is a mode.** If `n p = s` for a rate `p` in `[0, 1]`, then `(n + 1) p`
-lies between `s` and `s + 1`. -/
+/-- *An integral mean is a mode.* If $`n p = s` for a rate {lean}`p` in $`[0, 1]`, then $`(n + 1) p`
+lies between {lean}`s` and $`s + 1`. -/
 theorem add_one_mul_mem_Icc_of_mul_eq {S : Type*} [Semiring S] [PartialOrder S]
     [IsOrderedAddMonoid S] {n s : ℕ} {p : S} (h : (n : S) * p = s) (hp : 0 ≤ p) (hp1 : p ≤ 1) :
     ((n : S) + 1) * p ∈ Set.Icc (s : S) (s + 1) := by
   rw [add_mul, one_mul, h]
   exact Set.mem_Icc.2 ⟨le_add_of_nonneg_right hp, add_le_add_right hp1 _⟩
 
-/-- **The binomial probability at a mode.** If `(n + 1) p` lies between `s` and `s + 1`, for
-`s ≤ n`, the probability `p ^ s (1 - p) ^ (n - s) C(n, s)` of `s` successes is at least
-`1 / (n + 1)`: it is the largest of the `n + 1` binomial probabilities, which sum to `1`. -/
+/-- *The binomial probability at a mode.* If $`(n + 1) p` lies between {lean}`s` and $`s + 1`, for
+$`s \le n`, the probability $`p^s (1 - p)^{n - s} C(n, s)` of {lean}`s` successes is at least
+$`1 / (n + 1)`: it is the largest of the $`n + 1` binomial probabilities, which sum to $`1`. -/
 theorem one_le_add_one_mul_binomial_of_mem_Icc {n s : ℕ} {p : R} (hsn : s ≤ n)
     (hmode : ((n : R) + 1) * p ∈ Set.Icc (s : R) (s + 1)) :
     1 ≤ ((n : R) + 1) * (p ^ s * (1 - p) ^ (n - s) * n.choose s) := by

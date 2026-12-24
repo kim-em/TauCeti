@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Vector.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vectors whose underlying list is a cons
 
-A vector of length `n + 1` has underlying list `a :: l` exactly when its head is `a` and the
-underlying list of its tail is `l` (`List.Vector.toList_eq_cons_iff`).
+A vector of length $`n + 1` has underlying list $`a :: l` exactly when its head is $`a` and the
+underlying list of its tail is $`l` ({forward}`List.Vector.toList_eq_cons_iff`).
 -/
 
 public section
@@ -20,8 +23,8 @@ namespace List.Vector
 
 variable {α : Type*} {n : ℕ}
 
-/-- The underlying list of a nonempty vector is `a :: l` iff its head is `a` and its tail has
-underlying list `l`. -/
+/-- The underlying list of a nonempty vector is $`a :: l` iff its head is {lean}`a` and its tail has
+underlying list {lean}`l`. -/
 theorem toList_eq_cons_iff {v : List.Vector α (n + 1)} {a : α} {l : List α} :
     v.toList = a :: l ↔ v.head = a ∧ v.tail.toList = l := by
   conv_lhs => rw [← cons_head_tail v, toList_cons]

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.Order.Setoid.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalence relations below a fixed one
 
-An equivalence relation `s ≤ π` on `α` is the same as a family of equivalence relations, one on
-each class of `π`: restrict `s` to each class, and conversely relate two elements of one class
-`c` of `π` when the relation on `c` relates them. This identifies the lower set `Set.Iic π` of
-the lattice `Setoid α` with the product of the lattices of equivalence relations on the classes
-of `π`. Counting classes, the restriction of `σ ≤ π` to a class `c` of `π` has as many classes as
-there are classes of `σ` contained in `c`.
+An equivalence relation $`s \le \pi` on $`\alpha` is the same as a family of equivalence relations,
+one on each class of $`\pi`: restrict $`s` to each class, and conversely relate two elements of one
+class $`c` of $`\pi` when the relation on $`c` relates them. This identifies the lower set
+{forward_lean}`Set.Iic (π : Setoid α)` of the lattice {forward_lean}`Setoid α` with the product of
+the lattices of equivalence relations on the classes of $`\pi`. Counting classes, the restriction of
+$`\sigma \le \pi` to a class $`c` of $`\pi` has as many classes as there are classes of $`\sigma`
+contained in $`c`.
 
 ## Main declarations
 
-* `Setoid.iicEquivPi`: the order isomorphism
-  `Set.Iic π ≃o ∀ c : Quotient π, Setoid {x // Quotient.mk π x = c}`.
-* `Setoid.iicEquivPi_apply`: it restricts `s` to each class of `π`.
-* `Setoid.iicEquivPi_symm_apply_rel`: the relation assembled from a family of relations on the
-  classes of `π`.
-* `Setoid.iicEquivPi_symm_comap`: assembling the restrictions of `σ ≤ π` gives back `σ`.
-* `Setoid.coe_quotientEquivClasses_apply`: Mathlib's `Setoid.quotientEquivClasses` sends a
-  point `c` of `α ⧸ π` to the fibre of `Quotient.mk π` over `c`.
-* `Setoid.card_quotient_comap_of_le`: the restriction of `σ ≤ π` to a class `c` of `π` has as
-  many classes as there are classes of `σ` contained in `c`.
+* {forward}`Setoid.iicEquivPi`: the order isomorphism
+  {forward_lean}`Set.Iic π ≃o ∀ c : Quotient π, Setoid {x // Quotient.mk π x = c}`.
+* {forward}`Setoid.iicEquivPi_apply`: it restricts $`s` to each class of $`\pi`.
+* {forward}`Setoid.iicEquivPi_symm_apply_rel`: the relation assembled from a family of relations on
+  the classes of $`\pi`.
+* {forward}`Setoid.iicEquivPi_symm_comap`: assembling the restrictions of $`\sigma \le \pi` gives
+  back $`\sigma`.
+* {forward}`Setoid.coe_quotientEquivClasses_apply`: Mathlib's {name}`Setoid.quotientEquivClasses`
+  sends a point $`c` of $`\alpha / \pi` to the fibre of {forward_lean}`Quotient.mk π` over $`c`.
+* {forward}`Setoid.card_quotient_comap_of_le`: the restriction of $`\sigma \le \pi` to a class $`c`
+  of $`\pi` has as many classes as there are classes of $`\sigma` contained in $`c`.
 -/
 
 public section
@@ -38,10 +43,10 @@ namespace Setoid
 
 variable {α : Type*}
 
-/-- The equivalence relations below `π` correspond to the families of equivalence relations on
-the classes of `π`: a relation `s ≤ π` is sent to its restrictions to the classes of `π`, and a
-family is sent to the relation that relates two elements of one class `c` of `π` when the
-relation on `c` relates them. -/
+/-- The equivalence relations below {lean}`π` correspond to the families of equivalence relations on
+the classes of {lean}`π`: a relation $`s \le \pi` is sent to its restrictions to the classes of
+{lean}`π`, and a family is sent to the relation that relates two elements of one class $`c` of
+{lean}`π` when the relation on $`c` relates them. -/
 def iicEquivPi (π : Setoid α) :
     Set.Iic π ≃o ∀ c : Quotient π, Setoid {x // Quotient.mk π x = c} where
   toFun s _ := (s : Setoid α).comap Subtype.val
@@ -73,14 +78,15 @@ def iicEquivPi (π : Setoid α) :
     · intro h c x y hxy
       exact h hxy
 
-/-- `Setoid.iicEquivPi` restricts a relation `s ≤ π` to each class of `π`. -/
+/-- {name}`Setoid.iicEquivPi` restricts a relation $`s \le \pi` to each class of {lean}`π`. -/
 @[simp]
 theorem iicEquivPi_apply (π : Setoid α) (s : Set.Iic π) (c : Quotient π) :
     iicEquivPi π s c = (s : Setoid α).comap Subtype.val := by
   rfl
 
-/-- The relation assembled by `(Setoid.iicEquivPi π).symm` from a family `r` of relations on the
-classes of `π` relates `x` and `y` when they lie in one class `c` of `π` and `r c` relates them. -/
+/-- The relation assembled by {lean}`(Setoid.iicEquivPi π).symm` from a family {name}`r` of
+relations on the classes of {lean}`π` relates {lean}`x` and {lean}`y` when they lie in one class
+$`c` of {lean}`π` and {lean}`r` at $`c` relates them. -/
 @[simp]
 theorem iicEquivPi_symm_apply_rel (π : Setoid α) (r : ∀ c : Quotient π,
     Setoid {x // Quotient.mk π x = c}) (x y : α) :
@@ -88,13 +94,14 @@ theorem iicEquivPi_symm_apply_rel (π : Setoid α) (r : ∀ c : Quotient π,
       ∃ c, ∃ hx : Quotient.mk π x = c, ∃ hy : Quotient.mk π y = c, r c ⟨x, hx⟩ ⟨y, hy⟩ := by
   rfl
 
-/-- Assembling the restrictions of `σ ≤ π` to the classes of `π` gives back `σ`. -/
+/-- Assembling the restrictions of $`\sigma \le \pi` to the classes of {lean}`π` gives back
+{lean}`σ`. -/
 theorem iicEquivPi_symm_comap {σ π : Setoid α} (h : σ ≤ π) :
     (iicEquivPi π).symm (fun _ => σ.comap Subtype.val) = ⟨σ, h⟩ :=
   (iicEquivPi π).symm_apply_eq.2 (funext fun c => (iicEquivPi_apply π ⟨σ, h⟩ c).symm)
 
-/-- The class that `Setoid.quotientEquivClasses` attaches to a point `c` of `α ⧸ π` is the fibre
-of `Quotient.mk π` over `c`. -/
+/-- The class that {name}`Setoid.quotientEquivClasses` attaches to a point {lean}`c` of
+$`\alpha / \pi` is the fibre of {lean}`Quotient.mk π` over {lean}`c`. -/
 theorem coe_quotientEquivClasses_apply (π : Setoid α) (c : Quotient π) :
     (π.quotientEquivClasses c : Set α) = {x | Quotient.mk π x = c} := by
   induction c using Quotient.inductionOn with
@@ -102,8 +109,8 @@ theorem coe_quotientEquivClasses_apply (π : Setoid α) (c : Quotient π) :
     rw [quotientEquivClasses_mk_eq]
     exact Set.ext fun _ => Quotient.eq.symm
 
-/-- For `σ ≤ π`, the classes of the restriction of `σ` to the class `c` of `π` correspond to the
-classes of `σ` contained in `c`. -/
+/-- For $`\sigma \le \pi`, the classes of the restriction of {lean}`σ` to the class {lean}`c` of
+{lean}`π` correspond to the classes of {lean}`σ` contained in {lean}`c`. -/
 theorem card_quotient_comap_of_le {σ π : Setoid α} (h : σ ≤ π) (c : Quotient π) :
     Nat.card (Quotient (σ.comap (Subtype.val : {x // Quotient.mk π x = c} → α))) =
       {C ∈ σ.classes | C ⊆ {x | Quotient.mk π x = c}}.ncard := by

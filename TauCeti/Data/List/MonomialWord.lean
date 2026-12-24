@@ -7,30 +7,38 @@ module
 
 public import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.List.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered monomial words
 
-The ordered monomial word `1^{α₁} 2^{α₂} ⋯ m^{α_m}` of an exponent vector `α : Fin m → ℕ` is the
-sorted list in which the letter `i` occurs `α i` times. Ordered monomial words index ordered PBW
-monomials and the Sobolev seminorms of a Lie group representation. The exponent vectors of total
-degree at most `k` form the finite type `SobolevIndex m k`, and the sorted words of length at most
-`k` are exactly their ordered monomial words.
+The ordered monomial word $`1^{\alpha_1} 2^{\alpha_2} \cdots m^{\alpha_m}` of an exponent vector
+$`\alpha` of type {forward_lean}`Fin m → ℕ` is the sorted list in which the letter $`i` occurs
+$`\alpha i` times. Ordered monomial words index ordered PBW monomials and the Sobolev seminorms of a
+Lie group representation. The exponent vectors of total degree at most $`k` form the finite type
+{forward_lean (ns := TauCeti.SobolevIndex)}`SobolevIndex m k`, and the sorted words of length at
+most $`k` are exactly their ordered monomial words.
 
 ## Main definitions
 
-* `TauCeti.monomialWord α`: the ordered monomial word of an exponent vector.
-* `TauCeti.SobolevIndex m k`: the exponent vectors `α : Fin m → ℕ` with `|α| ≤ k`.
+* {forward_lean}`TauCeti.monomialWord α`: the ordered monomial word of an exponent vector.
+* {forward_lean}`TauCeti.SobolevIndex m k`: the exponent vectors $`\alpha` of type
+  {forward_lean}`Fin m → ℕ` with $`|\alpha| \le k`.
 
 ## Main results
 
-* `TauCeti.length_monomialWord`, `TauCeti.count_monomialWord`: its length is `|α|` and the letter
-  `i` occurs `α i` times.
-* `TauCeti.monomialWord_eq_nil_iff`: the ordered monomial word is empty only for `α = 0`.
-* `TauCeti.pairwise_monomialWord`: ordered monomial words are sorted.
-* `TauCeti.monomialWord_count`: a sorted word is the ordered monomial word of its letter counts.
-* `TauCeti.exists_sobolevIndex_monomialWord_eq`: a sorted word of length at most `k` is the
-  ordered monomial word of an index in `SobolevIndex m k`.
+* {forward}`TauCeti.length_monomialWord`, {forward}`TauCeti.count_monomialWord`: its length is
+  $`|\alpha|` and the letter $`i` occurs $`\alpha i` times.
+* {forward}`TauCeti.monomialWord_eq_nil_iff`: the ordered monomial word is empty only for
+  $`\alpha = 0`.
+* {forward}`TauCeti.pairwise_monomialWord`: ordered monomial words are sorted.
+* {forward}`TauCeti.monomialWord_count`: a sorted word is the ordered monomial word of its letter
+  counts.
+* {forward}`TauCeti.exists_sobolevIndex_monomialWord_eq`: a sorted word of length at most $`k` is
+  the ordered monomial word of an index in
+  {forward_lean (ns := TauCeti.SobolevIndex)}`SobolevIndex m k`.
 -/
 
 public section
@@ -39,22 +47,23 @@ namespace TauCeti
 
 variable {m : ℕ}
 
-/-- The ordered monomial word `1^{α₁} 2^{α₂} ⋯ m^{α_m}` of an exponent vector `α`. -/
+/-- The ordered monomial word $`1^{\alpha_1} 2^{\alpha_2} \cdots m^{\alpha_m}` of an exponent vector
+{lean}`α`. -/
 def monomialWord (α : Fin m → ℕ) : List (Fin m) :=
   (List.finRange m).flatMap fun i ↦ List.replicate (α i) i
 
-/-- The ordered monomial word of `α` lists the letters `1, …, m` in order, with `i` repeated
-`α i` times. -/
+/-- The ordered monomial word of {lean}`α` lists the letters $`1, \ldots, m` in order, with $`i`
+repeated $`\alpha i` times. -/
 theorem monomialWord_def (α : Fin m → ℕ) :
     monomialWord α = (List.finRange m).flatMap fun i ↦ List.replicate (α i) i :=
   (rfl)
 
-/-- The ordered monomial word of `α` has length `|α|`. -/
+/-- The ordered monomial word of {lean}`α` has length $`|\alpha|`. -/
 @[simp]
 theorem length_monomialWord (α : Fin m → ℕ) : (monomialWord α).length = ∑ i, α i := by
   simp [monomialWord, List.length_flatMap, Fin.sum_univ_def]
 
-/-- The letter `i` occurs `α i` times in the ordered monomial word of `α`. -/
+/-- The letter {lean}`i` occurs {lean}`α i` times in the ordered monomial word of {lean}`α`. -/
 @[simp]
 theorem count_monomialWord (α : Fin m → ℕ) (i : Fin m) : (monomialWord α).count i = α i := by
   rw [monomialWord, List.count_flatMap, ← Fin.sum_univ_def]
@@ -64,13 +73,13 @@ theorem count_monomialWord (α : Fin m → ℕ) (i : Fin m) : (monomialWord α).
 theorem monomialWord_injective : Function.Injective (monomialWord (m := m)) := fun α β h ↦
   funext fun i ↦ by rw [← count_monomialWord α i, ← count_monomialWord β i, h]
 
-/-- The ordered monomial word of `α` is empty exactly for the zero exponent vector. -/
+/-- The ordered monomial word of {lean}`α` is empty exactly for the zero exponent vector. -/
 @[simp]
 theorem monomialWord_eq_nil_iff {α : Fin m → ℕ} : monomialWord α = [] ↔ α = 0 := by
   rw [← List.length_eq_zero_iff, length_monomialWord, Finset.sum_eq_zero_iff, funext_iff]
   simp
 
-/-- **Ordered monomial words are sorted.** -/
+/-- *Ordered monomial words are sorted.* -/
 theorem pairwise_monomialWord (α : Fin m → ℕ) : (monomialWord α).Pairwise (· ≤ ·) := by
   rw [monomialWord, List.pairwise_flatMap]
   refine ⟨fun i _ ↦ List.pairwise_replicate.2 (Or.inr le_rfl), ?_⟩
@@ -78,7 +87,7 @@ theorem pairwise_monomialWord (α : Fin m → ℕ) : (monomialWord α).Pairwise 
   rw [List.eq_of_mem_replicate hx, List.eq_of_mem_replicate hy]
   exact hij
 
-/-- **A sorted word is the ordered monomial word of its letter counts.** -/
+/-- *A sorted word is the ordered monomial word of its letter counts.* -/
 theorem monomialWord_count {w : List (Fin m)} (hw : w.Pairwise (· ≤ ·)) :
     monomialWord (fun i ↦ w.count i) = w :=
   List.Perm.eq_of_pairwise' (pairwise_monomialWord _) hw
@@ -86,28 +95,29 @@ theorem monomialWord_count {w : List (Fin m)} (hw : w.Pairwise (· ≤ ·)) :
 
 /-! ### Exponent vectors of bounded degree -/
 
-/-- The exponent vectors `α : Fin m → ℕ` of total degree `|α| = ∑ i, α i ≤ k`, with entries
-recorded in `Fin (k + 1)` so that they form a finite type. -/
+/-- The exponent vectors $`\alpha : \operatorname{Fin}(m) \to \mathbb{N}` of total degree
+$`|\alpha| = \sum_i \alpha(i) \le k`, with entries recorded in {lean}`Fin (k + 1)` so that they form
+a finite type. -/
 abbrev SobolevIndex (m k : ℕ) : Type :=
   {α : Fin m → Fin (k + 1) // ∑ i, (α i : ℕ) ≤ k}
 
-/-- The exponent vector in `ℕ` of an index in `SobolevIndex m k`. -/
+/-- The exponent vector in $`\mathbb{N}` of an index in {lean}`SobolevIndex m k`. -/
 def SobolevIndex.exponent {k : ℕ} (α : SobolevIndex m k) (i : Fin m) : ℕ :=
   α.val i
 
-/-- The `i`-th entry of the exponent vector of `α`. -/
+/-- The {lean}`i`-th entry of the exponent vector of {lean}`α`. -/
 @[simp]
 theorem SobolevIndex.exponent_apply {k : ℕ} (α : SobolevIndex m k) (i : Fin m) :
     α.exponent i = α.val i :=
   (rfl)
 
-/-- An index in `SobolevIndex m k` is determined by its exponent vector. -/
+/-- An index in {lean}`SobolevIndex m k` is determined by its exponent vector. -/
 theorem SobolevIndex.exponent_injective {k : ℕ} :
     Function.Injective (SobolevIndex.exponent (m := m) (k := k)) := fun _ _ h ↦
   Subtype.ext (funext fun i ↦ Fin.ext (congrFun h i))
 
-/-- A sorted word of length at most `k` is the ordered monomial word of an index in
-`SobolevIndex m k`. -/
+/-- A sorted word of length at most {lean}`k` is the ordered monomial word of an index in
+{lean}`SobolevIndex m k`. -/
 theorem exists_sobolevIndex_monomialWord_eq {k : ℕ} {w : List (Fin m)}
     (hw : w.Pairwise (· ≤ ·)) (hk : w.length ≤ k) :
     ∃ α : SobolevIndex m k, monomialWord α.exponent = w := by

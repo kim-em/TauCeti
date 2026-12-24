@@ -9,6 +9,9 @@ public import Mathlib.Data.Matrix.Block
 public import Mathlib.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.Logic.Function.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of matrices by zero
@@ -18,9 +21,9 @@ indices. Entries on the embedded rectangle are unchanged; a row or column outsid
 rectangle vanishes. No finiteness, algebraic operations beyond zero, or decidable equality
 of the index types are required.
 
-A square matrix with no entries from the coordinates satisfying `p` to the others acts on the
+A square matrix with no entries from the coordinates satisfying $`p` to the others acts on the
 extension by zero of a vector on those coordinates through its block on them
-(`Matrix.mulVec_extend_val_zero_of_apply_eq_zero`).
+({forward}`Matrix.mulVec_extend_val_zero_of_apply_eq_zero`).
 -/
 
 public section
@@ -147,9 +150,9 @@ theorem extendByZero_sum {A S : Type*} [AddCommMonoid S] (s : Finset A)
   | empty => simp only [Finset.sum_empty, extendByZero_zero]
   | @insert a s ha ih => simp only [Finset.sum_insert ha, extendByZero_add, ih]
 
-/-- If a square matrix `M` has no entries in the rows outside `p` and the columns in `p`, then
-it acts on the extension by zero of a vector `v` on the coordinates in `p` through its block on
-them. -/
+/-- If a square matrix {lean}`M` has no entries in the rows outside {lean}`p` and the columns in
+{lean}`p`, then it acts on the extension by zero of a vector {lean}`v` on the coordinates in
+{lean}`p` through its block on them. -/
 theorem mulVec_extend_val_zero_of_apply_eq_zero {n S : Type*} [Fintype n]
     [NonUnitalNonAssocSemiring S] {p : n → Prop} [DecidablePred p] {M : Matrix n n S}
     (hM : ∀ i j, ¬ p i → p j → M i j = 0) (v : {i // p i} → S) :

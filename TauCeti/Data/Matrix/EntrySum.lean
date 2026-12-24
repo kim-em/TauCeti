@@ -12,6 +12,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SplitIfs
 
+set_option doc.verso true
+
 /-!
 # Coefficient sums of square matrices
 
@@ -28,7 +30,7 @@ public section
 
 namespace Matrix
 
-/-- Expand the sum of squared entries of `A + B - c • 1`. -/
+/-- Expand the sum of squared entries of $`A + B - c \cdot 1`. -/
 theorem sum_sq_add_sub_smul_one {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
     (A B : Matrix ι ι R) (c : R) :
     (∑ i, ∑ j, ((A + B - c • 1) i j) ^ 2) =

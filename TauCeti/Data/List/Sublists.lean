@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Data.List.Sublists
 
+set_option doc.verso true
+
 /-!
 # Complementary pairs of sublists
 
-`l.sublists'.revzip` lists the `2 ^ l.length` pairs of complementary sublists of `l`, the ways of
-distributing the entries of `l` between two lists while keeping their relative order (Mathlib's
-`List.revzip_sublists'`). These pairs index the terms of the general Leibniz rule: the iterated
-derivative of a product along a word of directions is the sum, over these pairs, of the product of
-the derivatives of the two factors along the two parts.
+{forward_lean}`(l : List α).sublists'.revzip` lists the {forward_lean}`2 ^ (l : List α).length`
+pairs of complementary sublists of $`l`, the ways of distributing the entries of $`l` between two
+lists while keeping their relative order (Mathlib's {name}`List.revzip_sublists'`). These pairs
+index the terms of the general Leibniz rule: the iterated derivative of a product along a word of
+directions is the sum, over these pairs, of the product of the derivatives of the two factors along
+the two parts.
 
-This file records how the pairs of `a :: l` arise from those of `l`, the recursion behind inductive
-proofs over them.
+This file records how the pairs of $`a :: l` arise from those of $`l`, the recursion behind
+inductive proofs over them.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace List
 
 variable {α : Type*}
 
-/-- The complementary pairs of sublists of `a :: l`: those with `a` in the second part, followed
-by those with `a` in the first part. -/
+/-- The complementary pairs of sublists of $`a :: l`: those with {lean}`a` in the second part,
+followed by those with {lean}`a` in the first part. -/
 theorem revzip_sublists'_cons (a : α) (l : List α) :
     (a :: l).sublists'.revzip =
       l.sublists'.revzip.map (Prod.map id (cons a)) ++

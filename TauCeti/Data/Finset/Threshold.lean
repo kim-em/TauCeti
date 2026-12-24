@@ -6,39 +6,46 @@ Authors: Bastiaan J Braams
 module
 
 public import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the elements of a finite set of naturals above a threshold
 
-For a finite set `A` of natural numbers, the number `#{x ∈ A | t ≤ x}` of its elements that are at
-least `t` is antitone in `t`, drops by at most `t' - t` from `t` to `t' ≥ t`, and drops from `x`
-to `x + 1` exactly when `x ∈ A`. In particular these counts determine `A`.
+For a finite set $`A` of natural numbers, the number
+{forward_lean (ns := Finset)}`#{x ∈ (A : Finset ℕ) | (t : ℕ) ≤ x}` of its elements that are at least
+$`t` is antitone in $`t`, drops by at most $`t' - t` from $`t` to $`t' \ge t`, and drops from $`x`
+to $`x + 1` exactly when $`x \in A`. In particular these counts determine $`A`.
 
 ## Main results
 
-* `Finset.card_filter_le_le_card_filter_le_add`: at most `t' - t` elements of `A` lie in `[t, t')`.
-* `Finset.lt_card_and_le_sup_of_lt_card_filter_le`: a count above `m` at the threshold `t` gives
-  `m < #A` and `t ≤ A.sup id`.
-* `Finset.card_filter_le_succ_lt_iff`: the count drops from `x` to `x + 1` exactly when `x ∈ A`.
-* `Finset.eq_of_forall_card_filter_le_eq`: the counts determine the set.
+* {forward}`Finset.card_filter_le_le_card_filter_le_add`: at most $`t' - t` elements of $`A` lie in
+  $`[t, t')`.
+* {forward}`Finset.lt_card_and_le_sup_of_lt_card_filter_le`: a count above $`m` at the threshold
+  $`t` gives {forward_lean (ns := Finset)}`(m : ℕ) < #(A : Finset ℕ)` and
+  {forward_lean (ns := Finset)}`(t : ℕ) ≤ (A : Finset ℕ).sup id`.
+* {forward}`Finset.card_filter_le_succ_lt_iff`: the count drops from $`x` to $`x + 1` exactly when
+  $`x \in A`.
+* {forward}`Finset.eq_of_forall_card_filter_le_eq`: the counts determine the set.
 
 ## References
 
 These counting lemmas come from the construction of a self-conjugate Young diagram from its
-arms, adapted from B. Braams, `lean-COMB` (<https://github.com/bjbraams/lean-COMB>), file
-`COMB/Partitions/SelfConjugate.lean`.
+arms, adapted from B. Braams, lean-COMB ({url}`https://github.com/bjbraams/lean-COMB`), file
+COMB/Partitions/SelfConjugate.lean.
 -/
 
 public section
 
 namespace Finset
 
-/-- The number of elements of `A` that are at least `t` is antitone in `t`. -/
+/-- The number of elements of {lean}`A` that are at least $`t` is antitone in $`t`. -/
 theorem antitone_card_filter_le {α : Type*} [Preorder α] [DecidableLE α] (A : Finset α) :
     Antitone fun t ↦ #{x ∈ A | t ≤ x} :=
   fun _ _ h ↦ card_le_card (monotone_filter_right _ fun _ _ hx ↦ h.trans hx)
 
-/-- At most `t' - t` elements of `A` lie in `[t, t')`. -/
+/-- At most $`t' - t` elements of {lean}`A` lie in $`[t, t')`. -/
 theorem card_filter_le_le_card_filter_le_add (A : Finset ℕ) (t t' : ℕ) :
     #{x ∈ A | t ≤ x} ≤ #{x ∈ A | t' ≤ x} + (t' - t) := by
   have hsub : {x ∈ A | t ≤ x} ⊆ {x ∈ A | t' ≤ x} ∪ Ico t t' := fun x hx ↦ by
@@ -48,8 +55,8 @@ theorem card_filter_le_le_card_filter_le_add (A : Finset ℕ) (t t' : ℕ) :
     · exact Or.inr ⟨hx.2, h'⟩
   exact (card_le_card hsub).trans ((card_union_le _ _).trans (by simp))
 
-/-- If more than `m` elements of `A` are at least `t`, then `A` has more than `m` elements and
-`t` is at most its supremum. -/
+/-- If more than {lean}`m` elements of {lean}`A` are at least {lean}`t`, then {lean}`A` has more
+than {lean}`m` elements and {lean}`t` is at most its supremum. -/
 theorem lt_card_and_le_sup_of_lt_card_filter_le {α : Type*} [SemilatticeSup α] [OrderBot α]
     [DecidableLE α] {A : Finset α} {t : α} {m : ℕ}
     (h : m < #{x ∈ A | t ≤ x}) : m < #A ∧ t ≤ A.sup id := by
@@ -58,8 +65,8 @@ theorem lt_card_and_le_sup_of_lt_card_filter_le {α : Type*} [SemilatticeSup α]
   rw [mem_filter] at hx
   exact hx.2.trans (le_sup (f := id) hx.1)
 
-/-- The number of elements of `A` that are at least `x` drops from `x` to `x + 1` exactly when
-`x ∈ A`. -/
+/-- The number of elements of {lean}`A` that are at least {lean}`x` drops from {lean}`x` to $`x + 1`
+exactly when $`x \in A`. -/
 theorem card_filter_le_succ_lt_iff (A : Finset ℕ) (x : ℕ) :
     #{y ∈ A | x + 1 ≤ y} < #{y ∈ A | x ≤ y} ↔ x ∈ A := by
   refine ⟨fun h ↦ ?_, fun hx ↦ card_lt_card ⟨monotone_filter_right _ fun _ _ hy ↦

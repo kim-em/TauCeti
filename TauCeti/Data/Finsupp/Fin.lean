@@ -9,28 +9,35 @@ public import Mathlib.Data.Finsupp.Fin
 public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Order.Fin.Tuple
 import TauCeti.Order.Fin.Tuple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Finsupp.cons`, `Finsupp.snoc` and their lexicographic comparison
+# {name}`Finsupp.cons`, {forward}`Finsupp.snoc` and their lexicographic comparison
 
-`Finsupp.cons x s : Fin (n + 1) →₀ M` puts `x` in front of `s`, and `s.mapDomain Fin.succ` is
-`Finsupp.cons 0 s`. Adding or componentwise comparing two `Finsupp.cons` vectors operates on heads
-and tails separately. The lexicographic order compares the entries at `0` first, so two of them are
-compared by their heads, and then by their tails.
+{name}`Finsupp.cons` puts $`x` in front of $`s`, giving an element of
+$`\mathrm{Fin}(n + 1) \to_0 M`, and {name}`Finsupp.mapDomain` along {name}`Fin.succ` of $`s` is
+{forward_lean}`Finsupp.cons 0 s`. Adding or componentwise comparing two {name}`Finsupp.cons` vectors
+operates on heads and tails separately. The lexicographic order compares the entries at $`0` first,
+so two of them are compared by their heads, and then by their tails.
 
-Dually, `Finsupp.snoc s x : Fin (n + 1) →₀ M` appends `x` after `s`, and `Finsupp.init t` forgets
-the last entry of `t`; these are the `Finsupp` versions of `Fin.snoc` and `Fin.init`. Adding or
-componentwise comparing two such vectors operates on initial parts and last entries separately. Two
-such vectors are compared lexicographically by their initial parts first, and then by their last
-entries.
+Dually, {forward}`Finsupp.snoc` appends $`x` after $`s`, again giving an element of
+$`\mathrm{Fin}(n + 1) \to_0 M`, and {forward}`Finsupp.init` $`t` forgets the last entry of $`t`;
+these are the {name}`Finsupp` versions of {name}`Fin.snoc` and {name}`Fin.init`. Adding or
+componentwise comparing two such vectors operates on initial parts and
+last entries separately. Two such vectors are compared lexicographically by their initial parts
+first, and then by their last entries.
 
-Finally, `Finsupp.ext_iff_of_fin_three` says that a finitely supported function on `Fin 3` is
-determined by its values at any three distinct points, in whatever order they are listed.
+Finally, {forward}`Finsupp.ext_iff_of_fin_three` says that a finitely supported function on
+{lean}`Fin 3` is determined by its values at any three distinct points, in whatever order they are
+listed.
 
-A finitely supported function on `ℕ` lives on an initial segment: when its support lies in
-`Finset.range n`, it is the extension by zero along `Fin.valEmbedding` of a function on `Fin n`
-(`Finsupp.exists_embDomain_finValEmbedding_eq_of_support_subset_range`), and some `n` always works
-(`Finsupp.exists_embDomain_finValEmbedding_eq`).
+A finitely supported function on $`\mathbb{N}` lives on an initial segment: when its support lies in
+{forward_lean}`Finset.range n`, it is the extension by zero along {name}`Fin.valEmbedding` of a
+function on {forward_lean}`Fin n`
+({forward}`Finsupp.exists_embDomain_finValEmbedding_eq_of_support_subset_range`), and some $`n`
+always works ({forward}`Finsupp.exists_embDomain_finValEmbedding_eq`).
 -/
 
 public section
@@ -44,10 +51,13 @@ theorem cons_add_cons [AddZeroClass M] (x y : M) (s t : Fin n →₀ M) :
   ext i
   cases i using Fin.cases <;> simp
 
-/-- Pushing forward along `Fin.succ` prepends `0` at coordinate `0`. Not tagged `@[simp]` because
-rewriting `mapDomain Fin.succ` to `cons 0` shadows `Finsupp.degree_mapDomain`,
-`Finsupp.sum_mapDomain_index_addMonoidHom`, and `MvPolynomial.coeff_rename_mapDomain`, and is
-non-confluent with `Finsupp.mapDomain_single`. -/
+/-- Pushing forward along {name}`Fin.succ` prepends $`0` at coordinate $`0`. Not tagged
+{attr}`@[simp]` because rewriting {lean}`mapDomain (M := M) (Fin.succ : Fin n → Fin (n + 1))` to
+{lean}`cons 0` shadows {name (scope := "Mathlib.Data.Finsupp.Weight")}`Finsupp.degree_mapDomain`,
+{name}`Finsupp.sum_mapDomain_index_addMonoidHom`, and
+{name (scope := "Mathlib.Algebra.MvPolynomial.Rename")}`MvPolynomial.coeff_rename_mapDomain`, and is
+non-confluent with {name}`Finsupp.mapDomain_single`.
+-/
 theorem mapDomain_finSucc [AddCommMonoid M] (s : Fin n →₀ M) :
     s.mapDomain Fin.succ = cons 0 s := by
   ext k
@@ -55,18 +65,19 @@ theorem mapDomain_finSucc [AddCommMonoid M] (s : Fin n →₀ M) :
   | zero => exact (mapDomain_of_notMem_range s 0 (by simp)).trans (cons_zero 0 s).symm
   | succ i => rw [cons_succ, mapDomain_apply_of_injective (Fin.succ_injective n)]
 
-/-- Componentwise comparison of `Finsupp.cons` compares heads and tails separately. -/
+/-- Componentwise comparison of {name}`Finsupp.cons` compares heads and tails separately. -/
 @[simp]
 theorem cons_le_cons_iff [Zero M] [LE M] {x y : M} {s t : Fin n →₀ M} :
     cons x s ≤ cons y t ↔ x ≤ y ∧ s ≤ t := by
   simp [Finsupp.le_def, Fin.forall_fin_succ]
 
-/-- If `α : Fin (n + 1) →₀ M` vanishes at `0`, prepending `0` to `α.tail` recovers `α`. -/
+/-- If {lean}`α : Fin (n + 1) →₀ M` vanishes at $`0`, prepending $`0` to {lean}`α.tail` recovers
+{lean}`α`. -/
 theorem cons_zero_tail [Zero M] {α : Fin (n + 1) →₀ M} (h : α 0 = 0) :
     cons 0 α.tail = α := by
   rw [← h, cons_tail]
 
-/-- Strict lexicographic comparison of `Finsupp.cons` compares the heads first and compares
+/-- Strict lexicographic comparison of {name}`Finsupp.cons` compares the heads first and compares
 the tails when the heads are equal. -/
 theorem toLex_cons_lt_toLex_cons_iff [Zero M] [LT M] {x y : M} {s t : Fin n →₀ M} :
     toLex (cons x s) < toLex (cons y t) ↔ x < y ∨ x = y ∧ toLex s < toLex t := by
@@ -77,11 +88,13 @@ section Snoc
 
 variable [Zero M]
 
-/-- `Finsupp.snoc s y : Fin (n + 1) →₀ M` appends `y` after `s`. See `Fin.snoc`. -/
+/-- {lean}`Finsupp.snoc s y : Fin (n + 1) →₀ M` appends {lean}`y` after {lean}`s`. See
+{name}`Fin.snoc`. -/
 noncomputable def snoc (s : Fin n →₀ M) (y : M) : Fin (n + 1) →₀ M :=
   equivFunOnFinite.symm (Fin.snoc (s : Fin n → M) y)
 
-/-- `Finsupp.init t : Fin n →₀ M` forgets the last entry of `t`. See `Fin.init`. -/
+/-- {lean}`Finsupp.init t : Fin n →₀ M` forgets the last entry of {lean}`t`. See {name}`Fin.init`.
+-/
 noncomputable def init (t : Fin (n + 1) →₀ M) : Fin n →₀ M :=
   equivFunOnFinite.symm (Fin.init t)
 
@@ -130,14 +143,14 @@ theorem eq_snoc_iff {t : Fin (n + 1) →₀ M} {s : Fin n →₀ M} {y : M} :
   conv_lhs => rw [← snoc_init_self t]
   exact snoc_inj
 
-/-- Componentwise comparison of `Finsupp.snoc` compares initial parts and last entries
+/-- Componentwise comparison of {name}`Finsupp.snoc` compares initial parts and last entries
 separately. -/
 @[simp]
 theorem snoc_le_snoc_iff [LE M] {s t : Fin n →₀ M} {x y : M} :
     snoc s x ≤ snoc t y ↔ s ≤ t ∧ x ≤ y := by
   simp [Finsupp.le_def, Fin.forall_fin_succ']
 
-/-- Strict lexicographic comparison of `Finsupp.snoc` compares the initial parts first and
+/-- Strict lexicographic comparison of {name}`Finsupp.snoc` compares the initial parts first and
 compares the last entries when the initial parts are equal. -/
 theorem toLex_snoc_lt_toLex_snoc_iff [LT M] {x y : M} {s t : Fin n →₀ M} :
     toLex (snoc s x) < toLex (snoc t y) ↔ toLex s < toLex t ∨ s = t ∧ x < y := by
@@ -151,27 +164,27 @@ theorem snoc_add_snoc [AddZeroClass M] (s t : Fin n →₀ M) (x y : M) :
   ext i
   cases i using Fin.lastCases <;> simp
 
-/-- A finitely supported function on `Fin 3` is determined by its values at three distinct
-points `a, b, c`. -/
+/-- A finitely supported function on {lean}`Fin 3` is determined by its values at three distinct
+points $`a, b, c`. -/
 theorem ext_iff_of_fin_three [Zero M] {a b c : Fin 3} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     {d d' : Fin 3 →₀ M} : d = d' ↔ d a = d' a ∧ d b = d' b ∧ d c = d' c := by
   refine ⟨by rintro rfl; simp, fun ⟨h₁, h₂, h₃⟩ => Finsupp.ext fun x => ?_⟩
   rcases (by omega : x = a ∨ x = b ∨ x = c) with rfl | rfl | rfl <;> assumption
 
-/-- A finitely supported function on `ℕ` supported in `{0, …, n - 1}` is the extension by zero of
-a finitely supported function on `Fin n`. -/
+/-- A finitely supported function on $`\mathbb{N}` supported in $`\{0, \ldots, n - 1\}` is the
+extension by zero of a finitely supported function on {lean}`Fin n`. -/
 theorem exists_embDomain_finValEmbedding_eq_of_support_subset_range [Zero M] {s : ℕ →₀ M}
     (hs : s.support ⊆ Finset.range n) : ∃ t : Fin n →₀ M, t.embDomain Fin.valEmbedding = s :=
   ⟨_, embDomain_comapDomain fun i hi => ⟨⟨i, Finset.mem_range.mp (hs hi)⟩, rfl⟩⟩
 
-/-- Every finitely supported function on `ℕ` is the extension by zero of a finitely supported
-function on some initial segment `Fin n`. -/
+/-- Every finitely supported function on $`\mathbb{N}` is the extension by zero of a finitely
+supported function on some initial segment {forward_lean}`Fin n`. -/
 theorem exists_embDomain_finValEmbedding_eq [Zero M] (s : ℕ →₀ M) :
     ∃ n, ∃ t : Fin n →₀ M, t.embDomain Fin.valEmbedding = s :=
   let ⟨n, hn⟩ := Finset.exists_nat_subset_range s.support
   ⟨n, exists_embDomain_finValEmbedding_eq_of_support_subset_range hn⟩
 
-/-- A natural-valued finitely supported function on `Fin 2` with both values less than `2` is
+/-- A natural-valued finitely supported function on {lean}`Fin 2` with both values less than $`2` is
 zero, one of the two unit vectors, or their sum. -/
 theorem mem_zero_single_single_add_single_of_fin_two_lt_two {c : Fin 2 →₀ ℕ}
     (h0 : c 0 < 2) (h1 : c 1 < 2) :

@@ -11,25 +11,29 @@ public import Mathlib.Condensed.Limits
 public import TauCeti.CategoryTheory.Sites.Coherent.Colimits
 public import TauCeti.CategoryTheory.Sites.EpiMono
 public import TauCeti.Condensed.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of condensed sets
 
-Condensed sets have all small colimits (`CondensedSet.hasColimits`): this is an instance of
+Condensed sets have all small colimits ({forward}`CondensedSet.hasColimits`): this is an instance of
 Mathlib's construction of colimits of sheaves by sheafification, recorded directly for
-`CondensedSet` because the generic search for it is slow.
+{name}`CondensedSet` because the generic search for it is slow.
 
 Filtered colimits of condensed sets are computed sectionwise: the inclusion into presheaves
-preserves them (`CondensedSet.preservesColimitsOfShape_sheafToPresheaf`), because on the
+preserves them ({forward}`CondensedSet.preservesColimitsOfShape_sheafToPresheaf`), because on the
 coherent site of compact Hausdorff spaces the sheaf condition is a finite limit condition, and
 filtered colimits of sets commute with finite limits. Consequently a morphism from a compact
 Hausdorff space to a filtered colimit of condensed sets factors through some stage
-(`CondensedSet.exists_comp_ι_app_eq_of_isColimit`), and along monomorphic transition maps the
-stages are subobjects of the colimit (`CondensedSet.mono_ι_app_of_isColimit`). Writing a
-coproduct as the filtered colimit of its finite subcoproducts, every section over a compact
-Hausdorff space `S` of a coproduct `∐ Y` of condensed sets comes from the coproduct of finitely
-many of the `Y i` (`CondensedSet.exists_sigmaDesc_app_eq`). This is the compactness of `S`
-that makes the condensed sets represented by compact Hausdorff spaces quasicompact.
+({forward}`CondensedSet.exists_comp_ι_app_eq_of_isColimit`), and along monomorphic transition maps
+the stages are subobjects of the colimit ({forward}`CondensedSet.mono_ι_app_of_isColimit`). Writing
+a coproduct as the filtered colimit of its finite subcoproducts, every section over a compact
+Hausdorff space $`S` of a coproduct $`\coprod Y` of condensed sets comes from the coproduct of
+finitely many of the $`Y(i)` ({forward}`CondensedSet.exists_sigmaDesc_app_eq`). This is the
+compactness of $`S` that makes the condensed sets represented by compact Hausdorff spaces
+quasicompact.
 -/
 
 public section

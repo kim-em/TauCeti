@@ -8,23 +8,26 @@ module
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.Common
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rounding a natural number up to a multiple
 
-* `Nat.exists_dvd_between_of_pos`: rounding `M` up to a multiple of a positive `q` overshoots by
-  less than `q`.
-* `Nat.mul_sub_one_div`: the floor quotient just below a multiple of a positive divisor.
-* `Nat.mul_ceil_mul_div_le`: a ceiling bound for rounding a scaled input up to a multiple.
-* `Nat.ceil_sub_one_mul_div_eq_zero_of_nonpos`: the ceiling of `(p - 1) * x / p` vanishes for
-  `x ≤ 0`.
+* {forward}`Nat.exists_dvd_between_of_pos`: rounding $`M` up to a multiple of a positive $`q`
+  overshoots by less than $`q`.
+* {forward}`Nat.mul_sub_one_div`: the floor quotient just below a multiple of a positive divisor.
+* {forward}`Nat.mul_ceil_mul_div_le`: a ceiling bound for rounding a scaled input up to a multiple.
+* {forward}`Nat.ceil_sub_one_mul_div_eq_zero_of_nonpos`: the ceiling of $`(p - 1) \cdot x / p`
+  vanishes for $`x \le 0`.
 -/
 
 public section
 
 namespace Nat
 
-/-- Rounding `M` up to a multiple of `q` overshoots by less than `q`. -/
+/-- Rounding {lean}`M` up to a multiple of {lean}`q` overshoots by less than {lean}`q`. -/
 theorem exists_dvd_between_of_pos {q : ℕ} (hq : 0 < q) (M : ℕ) :
     ∃ m, q ∣ m ∧ M ≤ m ∧ m < M + q := by
   refine ⟨q * ((M + q - 1) / q), ⟨_, rfl⟩, ?_, ?_⟩
@@ -34,14 +37,15 @@ theorem exists_dvd_between_of_pos {q : ℕ} (hq : 0 < q) (M : ℕ) :
   · have := Nat.mul_div_le (M + q - 1) q
     omega
 
-/-- For positive `n`, the floor quotient of `i * n - 1` by `n` is `i - 1`. -/
+/-- For positive {lean}`n`, the floor quotient of $`i \cdot n - 1` by {lean}`n` is $`i - 1`. -/
 theorem mul_sub_one_div {n i : ℕ} (hn : 0 < n) : (i * n - 1) / n = i - 1 := by
   rcases Nat.eq_zero_or_pos i with rfl | hi
   · simp
   simpa only [Nat.zero_add, Nat.zero_div, Nat.mul_comm n i] using
     Nat.mul_sub_div 0 n i (Nat.mul_pos hn hi)
 
-/-- The natural ceiling of `m * x / p`, scaled by `p`, is at most `m * ⌈x⌉₊ + (p - 1)`. -/
+/-- The natural ceiling of $`m \cdot x / p`, scaled by {lean}`p`, is at most
+$`m \cdot \lceil x\rceil_+ + (p - 1)`. -/
 theorem mul_ceil_mul_div_le {R : Type*} [DivisionSemiring R] [LinearOrder R] [IsStrictOrderedRing R]
     [FloorSemiring R] (m p : ℕ) (x : R) :
     p * ⌈(m : R) * x / p⌉₊ ≤ m * ⌈x⌉₊ + (p - 1) := by
@@ -59,7 +63,7 @@ theorem mul_ceil_mul_div_le {R : Type*} [DivisionSemiring R] [LinearOrder R] [Is
     _ ≤ p * k := by gcongr
     _ ≤ _ := by omega
 
-/-- The natural ceiling of `(p - 1) * x / p` vanishes for `x ≤ 0`. -/
+/-- The natural ceiling of $`(p - 1) \cdot x / p` vanishes for $`x \le 0`. -/
 theorem ceil_sub_one_mul_div_eq_zero_of_nonpos {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [FloorSemiring R] (p : ℕ) {x : R} (hx : x ≤ 0) :
     ⌈((p : R) - 1) * x / p⌉₊ = 0 := by

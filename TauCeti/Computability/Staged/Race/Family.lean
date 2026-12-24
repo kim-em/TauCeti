@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.Primrec.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Earliest-discovery races of finite families
 
-Given finitely many streams of optional observations, `raceFamily` keeps the first discovery
-in stage order, breaking ties by the least stream index. Its output retains the winning index
-and the full observation. The winner persists even for streams that can subsequently change.
-For persistent streams, absence of a winner at a given stage is equivalent to absence of any
-observation at that stage.
+Given finitely many streams of optional observations,
+{forward (full := TauCeti.Staged.raceFamily)}`raceFamily` keeps the first discovery in stage order,
+breaking ties by the least stream index. Its output retains the winning index and the full
+observation. The winner persists even for streams that can subsequently change. For persistent
+streams, absence of a winner at a given stage is equivalent to absence of any observation at that
+stage.
 
 The race is uniformly computable in any oracle family in which the observations are uniformly
 computable. The search only reads stages up to and including the specified stage.
 
 ## References
 
-* C. Freer, `Computability/StagedRace.lean` in `computable-model-theory`, for two-stream
-  earliest-discovery racing.
+* C. Freer, the file Computability/StagedRace.lean in the computable-model-theory project, for
+  two-stream earliest-discovery racing.
 -/
 
 public section
@@ -70,7 +74,7 @@ private theorem firstAt_eq_some_iff {D : Fin k → ℕ → Option α} {t : ℕ} 
   · rintro ⟨ha, hbefore⟩
     exact ⟨i, hfind.2 ⟨by simp [ha], hbefore⟩, a, ha, rfl, rfl⟩
 
-/-- Race a finite family of streams through stage `s`, including stage zero. Retain the first
+/-- Race a finite family of streams through stage {lean}`s`, including stage zero. Retain the first
 discovery, breaking ties by the least stream index at its discovery stage. -/
 def raceFamily (D : Fin k → ℕ → Option α) (s : ℕ) : Option (Fin k × α) :=
   (List.range (s + 1)).findSome? (firstAt D)

@@ -7,27 +7,33 @@ module
 
 public import Mathlib.Data.Finset.NoncommProd
 import Mathlib.GroupTheory.Submonoid.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing and regrouping products of commuting elements
 
-Mathlib's `Finset.noncommProd` multiplies a finite commuting family in an arbitrary
+Mathlib's {name}`Finset.noncommProd` multiplies a finite commuting family in an arbitrary
 monoid. Here finite bijections reindex these products, fibers regroup them,
 adjoining identity factors preserves them, inversion in a group inverts each
 factor, and a homomorphism that permutes the factors fixes the product.
-Regrouping uses `Finset.prod_fiberwise_of_maps_to` in the commutative
-submonoid supplied by `Submonoid.isMulCommutative_closure`; finite bijections use
-`Multiset.map_eq_map_of_bij_of_nodup`. These formulas allow unordered
+Regrouping uses {name}`Finset.prod_fiberwise_of_maps_to` in the commutative
+submonoid supplied by {name}`Submonoid.isMulCommutative_closure`; finite bijections use
+{name}`Multiset.map_eq_map_of_bij_of_nodup`. These formulas allow unordered
 simultaneous wall crossings to be restricted, transported and reversed without
 choosing an order on the walls.
 
 ## Attribution
 
-Adapted in full from `Mei/Data/Finset/NoncommProd.lean` in
+Adapted in full from [Mei/Data/Finset/NoncommProd.lean][NoncommProd] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
-Original author credit is retained. The lemma `Finset.map_noncommProd_eq_of_injOn` was added
-here and is not part of that file.
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0). Original author credit is
+retained. The lemma {forward}`Finset.map_noncommProd_eq_of_injOn` was added here and is not part of
+that file.
+
+[NoncommProd]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/Data/Finset/NoncommProd.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section
@@ -70,8 +76,8 @@ theorem noncommProd_bij [Monoid G] {s : Finset α} {t : Finset β}
   simp only [noncommProd, he]
 
 /-- A monoid homomorphism that permutes the factors of a commuting product fixes the product: if
-`φ (f a) = f (e a)` for every `a ∈ s`, where `e` maps `s` injectively into itself, then `φ` fixes
-`s.noncommProd f`. -/
+$`\varphi(f(a)) = f(e(a))` for every $`a \in s`, where {lean}`e` maps {lean}`s` injectively into
+itself, then {lean}`φ` fixes {lean}`s.noncommProd f`. -/
 theorem map_noncommProd_eq_of_injOn [Monoid G] {F : Type*} [FunLike F G G]
     [MonoidHomClass F G G] (φ : F) (s : Finset α) (f : α → G) (comm) {e : α → α}
     (he : Set.MapsTo e s s) (hinj : Set.InjOn e s) (hf : ∀ a ∈ s, φ (f a) = f (e a)) :

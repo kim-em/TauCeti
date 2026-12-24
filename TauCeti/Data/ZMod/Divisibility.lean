@@ -8,59 +8,72 @@ module
 public import Mathlib.Algebra.Group.Pi.Units
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.Data.ZMod.QuotientRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisibility read off congruences modulo `n`
+# Divisibility read off congruences modulo $`n`
 
-Facts about integers read off congruences in `ZMod n`, the Chinese remainder theorem for `ZMod n`
-and `(ZMod n)ˣ`, and divisibility inside the ring `ZMod n` itself.
+Facts about integers read off congruences in {forward_lean}`ZMod n`, the Chinese remainder theorem
+for {forward_lean}`ZMod n` and {forward_lean}`(ZMod n)ˣ`, and divisibility inside the ring
+{forward_lean}`ZMod n` itself.
 
-A linear congruence with unit coefficient is solvable: if `b` is a unit modulo `n`, then some
-residue `j : ZMod n` satisfies `n ∣ a - j.val * b` over `ℤ`. The solution is `j = a b⁻¹`, and it
-is returned as a residue class together with its canonical representative `j.val`, which is the
-form a coset representative indexed by `Fin n` needs.
+A linear congruence with unit coefficient is solvable: if $`b` is a unit modulo $`n`, then some
+residue `j : ZMod n` satisfies `n ∣ a - j.val * b` over $`\mathbb{Z}`. The solution is
+$`j = a b^{-1}`, and it is returned as a residue class together with its canonical representative
+`j.val`, which is the form a coset representative indexed by {forward_lean}`Fin n` needs.
 
-`ZMod.exists_dvd_sub_val_mul` is adapted from the AINTLIB `LeanModularForms` project
-(`LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean`, Chris Birkbeck, Apache-2.0).
-`ZMod.natCast_dvd_val_sub_of_unitsMap_eq` is adapted from the same project (Chris Birkbeck,
-`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `2baa76f74`, file
-`projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean`, declaration
-`natCast_val_sub_dvd_of_unitsMap_eq` (:665), generalized to an arbitrary divisor `d ∣ N` without
-`[NeZero N]`.
+{forward}`ZMod.exists_dvd_sub_val_mul` is adapted from the AINTLIB `LeanModularForms` project
+([LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean][CongruenceIndex], Chris Birkbeck,
+Apache-2.0). {forward}`ZMod.natCast_dvd_val_sub_of_unitsMap_eq` is adapted from the same project
+(Chris Birkbeck, [github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[2baa76f74][AINTLIB-2baa76f], file
+[projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean][ConductorTheorem],
+declaration `natCast_val_sub_dvd_of_unitsMap_eq` (:665), generalized to an arbitrary divisor
+$`d \mid N` without `[NeZero N]`.
 
 ## Main definitions
 
-* `ZMod.unitsEquivPi`: the Chinese remainder isomorphism for units,
+* {forward}`ZMod.unitsEquivPi`: the Chinese remainder isomorphism for units,
   `(ℤ/n)ˣ ≃* Π p ∣ n, (ℤ/p ^ v_p(n))ˣ`.
 
 ## Main results
 
-* `ZMod.natCast_eq_neg_iff_dvd_add`: `(a : ZMod n) = -b` if and only if `n ∣ a + b`.
-* `ZMod.dvd_val_intCast_iff`: divisibility of an integer by a divisor of the modulus can be read
-  off the representative of its residue.
-* `ZMod.natCast_dvd_iff_dvd_val`: for a divisor `d` of the modulus, divisibility by `d` in
-  `ZMod n` can be read off the canonical representative.
-* `ZMod.natCast_dvd_intCast_iff`: for a divisor `d` of the modulus, the residue of an integer is
-  divisible by `d` in `ZMod n` exactly when the integer is.
-* `ZMod.natCast_val_div_eq_intCast_div`: division of a residue representative agrees with
+* {forward}`ZMod.natCast_eq_neg_iff_dvd_add`: {forward_lean}`(a : ZMod n) = -b` if and only if
+  $`n \mid a + b`.
+* {forward}`ZMod.dvd_val_intCast_iff`: divisibility of an integer by a divisor of the modulus can be
+  read off the representative of its residue.
+* {forward}`ZMod.natCast_dvd_iff_dvd_val`: for a divisor $`d` of the modulus, divisibility by $`d`
+  in {forward_lean}`ZMod n` can be read off the canonical representative.
+* {forward}`ZMod.natCast_dvd_intCast_iff`: for a divisor $`d` of the modulus, the residue of an
+  integer is divisible by $`d` in {forward_lean}`ZMod n` exactly when the integer is.
+* {forward}`ZMod.natCast_val_div_eq_intCast_div`: division of a residue representative agrees with
   division of the original integer modulo the corresponding divisor of the residue modulus.
-* `ZMod.exists_dvd_sub_val_mul`: the congruence `j b ≡ a (mod n)` has a solution `j : ZMod n`
-  whenever `b` is a unit modulo `n`.
-* `ZMod.natCast_dvd_val_sub_of_unitsMap_eq`: two units with the same image under `ZMod.unitsMap`
-  along `d ∣ N` have `ZMod.val`s congruent modulo `d`, as integers.
-* `ZMod.intCast_eq_intCast_lcm_iff`: two integers agree modulo `lcm a b` if and only if they agree
-  modulo both `a` and `b`.
-* `ZMod.eq_of_castHom_eq_of_castHom_eq`: a residue modulo `lcm a b` is determined by its
-  reductions modulo `a` and `b`.
-* `ZMod.eq_of_forall_cast_eq_of_prime_pow_dvd`: a residue modulo `n` is determined by its
-  reductions modulo the prime powers dividing `n`.
-* `ZMod.units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd`: the same for units, through
-  `ZMod.unitsMap`.
-* `ZMod.equivPi_apply`: the components of Mathlib's Chinese remainder isomorphism `ZMod.equivPi`
-  are the reductions modulo the prime powers exactly dividing `n`.
-* `ZMod.unitsEquivPi_apply`, `ZMod.unitsMap_unitsEquivPi_symm`: the same for `ZMod.unitsEquivPi`.
-* `ZMod.dvd_iff_forall_mul_eq_zero`: divisibility inside `ZMod n` (`n ≠ 0`) from annihilators:
-  `d ∣ x` if and only if every `r` with `r d = 0` has `r x = 0`.
+* {forward}`ZMod.exists_dvd_sub_val_mul`: the congruence $`j(b) \equiv a(\operatorname{mod}(n))` has
+  a solution `j : ZMod n` whenever $`b` is a unit modulo $`n`.
+* {forward}`ZMod.natCast_dvd_val_sub_of_unitsMap_eq`: two units with the same image under
+  {name}`ZMod.unitsMap` along $`d \mid N` have {name}`ZMod.val`s congruent modulo $`d`, as integers.
+* {forward}`ZMod.intCast_eq_intCast_lcm_iff`: two integers agree modulo `lcm a b` if and only if
+  they agree modulo both $`a` and $`b`.
+* {forward}`ZMod.eq_of_castHom_eq_of_castHom_eq`: a residue modulo `lcm a b` is determined by its
+  reductions modulo $`a` and $`b`.
+* {forward}`ZMod.eq_of_forall_cast_eq_of_prime_pow_dvd`: a residue modulo $`n` is determined by its
+  reductions modulo the prime powers dividing $`n`.
+* {forward}`ZMod.units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd`: the same for units, through
+  {name}`ZMod.unitsMap`.
+* {forward}`ZMod.equivPi_apply`: the components of Mathlib's Chinese remainder isomorphism
+  {name}`ZMod.equivPi` are the reductions modulo the prime powers exactly dividing $`n`.
+* {forward}`ZMod.unitsEquivPi_apply`, {forward}`ZMod.unitsMap_unitsEquivPi_symm`: the same for
+  {forward}`ZMod.unitsEquivPi`.
+* {forward}`ZMod.dvd_iff_forall_mul_eq_zero`: divisibility inside {forward_lean}`ZMod n`
+  ($`n \ne 0`) from annihilators: $`d \mid x` if and only if every $`r` with `r d = 0` has
+  `r x = 0`.
+
+[CongruenceIndex]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/HeckeRIngs/GL2/CongruenceIndex.lean
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-2baa76f]: https://github.com/CBirkbeck/AINTLIB/tree/2baa76f742bdb4fb8ee323fabba41203bd390e08
+[ConductorTheorem]: https://github.com/CBirkbeck/AINTLIB/blob/2baa76f742bdb4fb8ee323fabba41203bd390e08/projects/LeanModularForms/LeanModularForms/Eigenforms/ConductorTheorem.lean
 -/
 
 public section
@@ -69,12 +82,13 @@ namespace ZMod
 
 /-! ### Divisibility and linear congruences -/
 
-/-- Two natural numbers cast to opposites in `ZMod n` if and only if `n` divides their sum. -/
+/-- Two natural numbers cast to opposites in {lean}`ZMod n` if and only if {lean}`n` divides their
+sum. -/
 theorem natCast_eq_neg_iff_dvd_add {n a b : ℕ} : (a : ZMod n) = -b ↔ n ∣ a + b := by
   rw [eq_neg_iff_add_eq_zero, ← Nat.cast_add, natCast_eq_zero_iff]
 
-/-- Divisibility of an integer `x` by a divisor `d` of the modulus `N` can be read off the
-representative of its residue modulo `N`. -/
+/-- Divisibility of an integer {lean}`x` by a divisor {lean}`d` of the modulus {lean}`N` can be read
+off the representative of its residue modulo {lean}`N`. -/
 theorem dvd_val_intCast_iff {N d : ℕ} (hd : d ∣ N) (x : ℤ) :
     d ∣ (x : ZMod N).val ↔ (d : ℤ) ∣ x := by
   rcases eq_or_ne N 0 with rfl | hN
@@ -83,8 +97,9 @@ theorem dvd_val_intCast_iff {N d : ℕ} (hd : d ∣ N) (x : ℤ) :
     rw [← Int.natCast_dvd_natCast, ZMod.val_intCast, Int.emod_def,
       dvd_sub_left (dvd_mul_of_dvd_left (Int.natCast_dvd_natCast.mpr hd) _)]
 
-/-- For a divisor `d` of the modulus `n`, a residue is divisible by `d` in `ZMod n` exactly when
-its canonical representative `ZMod.val` is divisible by `d`. -/
+/-- For a divisor {lean}`d` of the modulus {lean}`n`, a residue is divisible by {lean}`d` in
+{lean}`ZMod n` exactly when its canonical representative {name}`ZMod.val` is divisible by {lean}`d`.
+-/
 theorem natCast_dvd_iff_dvd_val {n d : ℕ} (hd : d ∣ n) (x : ZMod n) :
     (d : ZMod n) ∣ x ↔ d ∣ x.val := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -100,14 +115,14 @@ theorem natCast_dvd_iff_dvd_val {n d : ℕ} (hd : d ∣ n) (x : ZMod n) :
   · rintro ⟨k, hk⟩
     exact ⟨k, by rw [← natCast_zmod_val x, hk, Nat.cast_mul]⟩
 
-/-- For a divisor `d` of the modulus `n`, the residue of an integer `z` is divisible by `d` in
-`ZMod n` exactly when `d` divides `z`. -/
+/-- For a divisor {lean}`d` of the modulus {lean}`n`, the residue of an integer {lean}`z` is
+divisible by {lean}`d` in {lean}`ZMod n` exactly when {lean}`d` divides {lean}`z`. -/
 theorem natCast_dvd_intCast_iff {n d : ℕ} (hd : d ∣ n) (z : ℤ) :
     (d : ZMod n) ∣ (z : ZMod n) ↔ (d : ℤ) ∣ z := by
   rw [natCast_dvd_iff_dvd_val hd, dvd_val_intCast_iff hd]
 
-/-- Dividing a residue representative by `d` agrees modulo `m` with dividing the original
-integer, when `m * d` divides the residue modulus. -/
+/-- Dividing a residue representative by {lean}`d` agrees modulo {lean}`m` with dividing the
+original integer, when $`m \cdot d` divides the residue modulus. -/
 theorem natCast_val_div_eq_intCast_div {N m d : ℕ} [NeZero N] (hmd : m * d ∣ N) (x : ℤ) :
     (((x : ZMod N).val / d : ℕ) : ZMod m) = ((x / d : ℤ) : ZMod m) := by
   have hd0 : (d : ℤ) ≠ 0 :=
@@ -119,8 +134,8 @@ theorem natCast_val_div_eq_intCast_div {N m d : ℕ} [NeZero N] (hmd : m * d ∣
     intCast_eq_intCast_iff_dvd_sub]
   exact ⟨-k, by ring⟩
 
-/-- **A linear congruence with unit coefficient is solvable.** If `b` is a unit modulo `n`, then
-`n ∣ a - j.val * b` for some `j : ZMod n`, namely `j = a b⁻¹`. -/
+/-- *A linear congruence with unit coefficient is solvable.* If {lean}`b` is a unit modulo
+{lean}`n`, then `n ∣ a - j.val * b` for some `j : ZMod n`, namely $`j = a b^{-1}`. -/
 theorem exists_dvd_sub_val_mul (n : ℕ) [NeZero n] (a b : ℤ) (hb : IsUnit (b : ZMod n)) :
     ∃ j : ZMod n, (n : ℤ) ∣ a - (j.val : ℤ) * b := by
   obtain ⟨u, hu⟩ := hb
@@ -128,9 +143,10 @@ theorem exists_dvd_sub_val_mul (n : ℕ) [NeZero n] (a b : ℤ) (hb : IsUnit (b 
   rw [← intCast_zmod_eq_zero_iff_dvd]
   simp [← hu, mul_assoc]
 
-/-- **From equal reductions to an integer congruence.** Two units with the same image under the
-reduction `(ZMod N)ˣ → (ZMod d)ˣ` along `d ∣ N` have `ZMod.val`s congruent modulo `d`, as integers
-(canonical representatives when `N ≠ 0`, absolute values when `N = 0`). -/
+/-- *From equal reductions to an integer congruence.* Two units with the same image under the
+reduction {lean}`(ZMod N)ˣ → (ZMod d)ˣ` along $`d \mid N` have {name}`ZMod.val`s congruent modulo
+{lean}`d`, as integers (canonical representatives when $`N \ne 0`, absolute values when $`N = 0`).
+-/
 theorem natCast_dvd_val_sub_of_unitsMap_eq {N d : ℕ} {hd : d ∣ N}
     {u u' : (ZMod N)ˣ} (h_eq : unitsMap hd u = unitsMap hd u') :
     (d : ℤ) ∣ (((u : ZMod N).val : ℤ) - ((u' : ZMod N).val : ℤ)) := by
@@ -145,17 +161,18 @@ theorem natCast_dvd_val_sub_of_unitsMap_eq {N d : ℕ} {hd : d ∣ N}
 
 /-! ### Chinese remainder theorem -/
 
-/-- Two integers agree modulo `lcm a b` if and only if they agree modulo both `a` and `b`:
-`Int.modEq_and_modEq_iff_modEq_lcm` read in `ZMod`. -/
+/-- Two integers agree modulo {lean}`lcm a b` if and only if they agree modulo both {lean}`a` and
+{lean}`b`: {name}`Int.modEq_and_modEq_iff_modEq_lcm` read in {name}`ZMod`. -/
 theorem intCast_eq_intCast_lcm_iff {a b : ℕ} {x y : ℤ} :
     (x : ZMod (Nat.lcm a b)) = y ↔ (x : ZMod a) = y ∧ (x : ZMod b) = y := by
   rw [intCast_eq_intCast_iff, intCast_eq_intCast_iff, intCast_eq_intCast_iff,
     Int.modEq_and_modEq_iff_modEq_lcm]
   simp [Int.lcm]
 
-/-- **A residue modulo `lcm a b` is determined by its reductions modulo `a` and `b`.** Two residues
-modulo `N = lcm a b` that agree modulo `a` and modulo `b` are equal. The modulus is any `N` with
-`a ∣ N`, `b ∣ N` and `N ∣ lcm a b`, so it need not be syntactically `Nat.lcm a b`. -/
+/-- *A residue modulo {lean}`lcm a b` is determined by its reductions modulo {lean}`a` and
+{lean}`b`.* Two residues modulo {lean}`N = lcm a b` that agree modulo {lean}`a` and modulo {lean}`b`
+are equal. The modulus is any {lean}`N` with $`a \mid N`, $`b \mid N` and {lean}`N ∣ lcm a b`, so it
+need not be syntactically {lean}`Nat.lcm a b`. -/
 theorem eq_of_castHom_eq_of_castHom_eq {N a b : ℕ} (ha : a ∣ N) (hb : b ∣ N)
     (hN : N ∣ Nat.lcm a b) {x y : ZMod N} (hxa : castHom ha (ZMod a) x = castHom ha (ZMod a) y)
     (hxb : castHom hb (ZMod b) x = castHom hb (ZMod b) y) : x = y := by
@@ -165,10 +182,11 @@ theorem eq_of_castHom_eq_of_castHom_eq {N a b : ℕ} (ha : a ∣ N) (hb : b ∣ 
   have h := congrArg (castHom hN (ZMod N)) (intCast_eq_intCast_lcm_iff.mpr ⟨hxa, hxb⟩)
   rwa [map_intCast, map_intCast] at h
 
-/-- **A residue is determined by its reductions modulo prime powers.** Two residues modulo `n`
-whose reductions modulo every prime power `p ^ k` dividing `n` agree are equal: the Chinese
-remainder theorem in its uniqueness form, along the prime factorization of `n`, when `n ≠ 0`.
-For `n = 0`, it says that an integer is determined by its reductions modulo all prime powers. -/
+/-- *A residue is determined by its reductions modulo prime powers.* Two residues modulo {lean}`n`
+whose reductions modulo every prime power $`p^k` dividing {lean}`n` agree are equal: the Chinese
+remainder theorem in its uniqueness form, along the prime factorization of {lean}`n`, when
+$`n \ne 0`. For $`n = 0`, it says that an integer is determined by its reductions modulo all prime
+powers. -/
 theorem eq_of_forall_cast_eq_of_prime_pow_dvd {n : ℕ} {x y : ZMod n}
     (h : ∀ p k : ℕ, p.Prime → k ≠ 0 → p ^ k ∣ n → (cast x : ZMod (p ^ k)) = cast y) : x = y := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -192,16 +210,17 @@ theorem eq_of_forall_cast_eq_of_prime_pow_dvd {n : ℕ} {x y : ZMod n}
   · simp
   rw [← natCast_eq_zero_iff, natCast_val, cast_sub hpk, h p k hp hk hpk, sub_self]
 
-/-- **A unit is determined by its reductions modulo prime powers.** Two units modulo `n` whose
-images under `ZMod.unitsMap` agree for every prime power `p ^ k` dividing `n` are equal. -/
+/-- *A unit is determined by its reductions modulo prime powers.* Two units modulo {lean}`n` whose
+images under {name}`ZMod.unitsMap` agree for every prime power $`p^k` dividing {lean}`n` are equal.
+-/
 theorem units_eq_of_forall_unitsMap_eq_of_prime_pow_dvd {n : ℕ} {u v : (ZMod n)ˣ}
     (h : ∀ p k : ℕ, p.Prime → k ≠ 0 → (hpk : p ^ k ∣ n) → unitsMap hpk u = unitsMap hpk v) :
     u = v :=
   Units.ext <| eq_of_forall_cast_eq_of_prime_pow_dvd fun p k hp hk hpk ↦
     congr_arg Units.val (h p k hp hk hpk)
 
-/-- The component at `p` of the Chinese remainder isomorphism `ZMod.equivPi` is reduction modulo
-`p ^ n.factorization p`. -/
+/-- The component at {lean}`p` of the Chinese remainder isomorphism {name}`ZMod.equivPi` is
+reduction modulo `p ^ n.factorization p`. -/
 @[simp]
 theorem equivPi_apply (n : ℕ) (hn : n ≠ 0) (x : ZMod n) (p : n.primeFactors) :
     equivPi n hn x p = castHom (Nat.ordProj_dvd n p) (ZMod (p ^ n.factorization p)) x :=
@@ -209,30 +228,31 @@ theorem equivPi_apply (n : ℕ) (hn : n ≠ 0) (x : ZMod n) (p : n.primeFactors)
     (Subsingleton.elim ((Pi.evalRingHom _ p).comp (equivPi n hn).toRingHom)
       (castHom (Nat.ordProj_dvd n p) (ZMod (p ^ n.factorization p)))) x
 
-/-- **The Chinese remainder theorem for units**: `(ℤ/n)ˣ` is the product of the unit groups
-modulo the prime powers exactly dividing `n`. -/
+/-- *The Chinese remainder theorem for units*: $`(\mathbb{Z}/n)^x` is the product of the unit groups
+modulo the prime powers exactly dividing {lean}`n`. -/
 noncomputable def unitsEquivPi {n : ℕ} (hn : n ≠ 0) :
     (ZMod n)ˣ ≃* Π p : n.primeFactors, (ZMod (p ^ n.factorization p))ˣ :=
   (Units.mapEquiv (equivPi n hn).toMulEquiv).trans MulEquiv.piUnits
 
-/-- The component at `p` of `ZMod.unitsEquivPi` is reduction modulo `p ^ v_p(n)`. -/
+/-- The component at {lean}`p` of {name}`ZMod.unitsEquivPi` is reduction modulo $`p^v_p(n)`. -/
 @[simp]
 theorem unitsEquivPi_apply {n : ℕ} (hn : n ≠ 0) (u : (ZMod n)ˣ) (p : n.primeFactors) :
     unitsEquivPi hn u p = unitsMap (Nat.ordProj_dvd n p) u := by
   ext
   simp [unitsEquivPi, MulEquiv.piUnits, unitsMap_def]
 
-/-- The unit of `ℤ/n` with components `v` reduces to `v p` modulo `p ^ v_p(n)`. -/
+/-- The unit of $`\mathbb{Z}/n` with components {lean}`v` reduces to {lean}`v p` modulo $`p^v_p(n)`.
+-/
 @[simp]
 theorem unitsMap_unitsEquivPi_symm {n : ℕ} (hn : n ≠ 0)
     (v : Π p : n.primeFactors, (ZMod (p ^ n.factorization p))ˣ) (p : n.primeFactors) :
     unitsMap (Nat.ordProj_dvd n p) ((unitsEquivPi hn).symm v) = v p := by
   rw [← unitsEquivPi_apply hn, MulEquiv.apply_symm_apply]
 
-/-! ### Divisibility inside `ZMod n` -/
+/-! ### Divisibility inside {forward_lean}`ZMod n` -/
 
-/-- **Divisibility in `ℤ/nℤ` from annihilators.** For `n ≠ 0`, `d ∣ x` in `ZMod n` if and only if
-every annihilator of `d` also annihilates `x`. -/
+/-- *Divisibility in `ℤ/nℤ` from annihilators.* For $`n \ne 0`, $`d \mid x` in {lean}`ZMod n` if and
+only if every annihilator of {lean}`d` also annihilates {lean}`x`. -/
 theorem dvd_iff_forall_mul_eq_zero {n : ℕ} [NeZero n] {d x : ZMod n} :
     d ∣ x ↔ ∀ r : ZMod n, r * d = 0 → r * x = 0 := by
   refine ⟨by rintro ⟨c, rfl⟩ r hr; rw [← mul_assoc, hr, zero_mul], fun h ↦ ?_⟩

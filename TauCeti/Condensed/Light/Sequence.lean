@@ -14,6 +14,8 @@ public import TauCeti.Topology.Compactification.OnePoint.SecondCountable
 
 import all Mathlib.Condensed.Light.Sequence
 
+set_option doc.verso true
+
 /-!
 # Internal projectivity of countable discrete one-point compactifications
 
@@ -22,8 +24,8 @@ module on a countable discrete one-point compactification preserves epimorphisms
 In particular this applies to the native lifted convergent sequence.
 
 The proof generalizes the categorical descent argument of Jonas van der Schaaf and Dagur
-Asgeirsson in `Mathlib.Condensed.Light.Sequence`, reusing its generic topological helpers.
-The mathematical reference is Rodríguez Camargo, *Notes on Solid Geometry*,
+Asgeirsson in {module}`Mathlib.Condensed.Light.Sequence`, reusing its generic topological helpers.
+The mathematical reference is Rodríguez Camargo, _Notes on Solid Geometry_,
 Theorem 2.3.3(3).
 -/
 
@@ -47,8 +49,8 @@ private abbrev sequence (α : Type u) [TopologicalSpace α] [DiscreteTopology α
 variable (R : Type u) [CommRing R]
 
 /-- The map from the diagonal and the kernel pair restricted to the infinity fibre.
-It is a cover after `refineSequenceCover`, when each fibre over a pair `(s, n)` with
-finite `n` is a singleton. -/
+It is a cover after {name}`refineSequenceCover`, when each fibre over a pair $`(s, n)` with
+finite $`n` is a singleton. -/
 private def kernelPairCover {S T : LightProfinite} (π : T ⟶ S ⊗ (sequence α)) :
     (of _ (T ⊕ (CompHausLike.pullback
       (LightProfinite.fibreIncl ∞ (π ≫ snd S (sequence α)) ≫ π)

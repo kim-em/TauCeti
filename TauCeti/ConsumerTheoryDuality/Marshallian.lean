@@ -8,18 +8,29 @@ module
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.ConsumerTheoryDuality.Budget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marshallian demand and indirect utility
 
-The set `marshallianDemand` selects the maximizers of utility on `budgetSet`.
-The theorem `nonempty_marshallianDemand` uses compactness of `budgetSet` and upper
+The set {forward (full := TauCeti.ConsumerTheoryDuality.marshallianDemand)}`marshallianDemand`
+selects the maximizers of utility on
+{name (full := TauCeti.ConsumerTheoryDuality.budgetSet)}`budgetSet`. The theorem
+{forward (full := TauCeti.ConsumerTheoryDuality.nonempty_marshallianDemand)}`nonempty_marshallianDemand`
+uses compactness of {name (full := TauCeti.ConsumerTheoryDuality.budgetSet)}`budgetSet` and upper
 semicontinuity to give a demanded bundle. Every demanded bundle attains the supremum
-`indirectUtility`, by `indirectUtility_eq_of_mem_marshallianDemand`.
-The lemmas `le_indirectUtility` and `indirectUtility_le` bound it without a demanded bundle.
-At strictly positive prices, `indirectUtility_zero_income` computes this value at zero income.
-The theorem `dotProduct_eq_of_mem_marshallianDemand` uses `LocallyNonsatiated` to show that
-every demanded bundle spends the entire income, without any restriction on prices.
+{forward (full := TauCeti.ConsumerTheoryDuality.indirectUtility)}`indirectUtility`, by
+{forward (full := TauCeti.ConsumerTheoryDuality.indirectUtility_eq_of_mem_marshallianDemand)}`indirectUtility_eq_of_mem_marshallianDemand`.
+The lemmas {forward (full := TauCeti.ConsumerTheoryDuality.le_indirectUtility)}`le_indirectUtility`
+and {forward (full := TauCeti.ConsumerTheoryDuality.indirectUtility_le)}`indirectUtility_le` bound
+it without a demanded bundle. At strictly positive prices,
+{forward (full := TauCeti.ConsumerTheoryDuality.indirectUtility_zero_income)}`indirectUtility_zero_income`
+computes this value at zero income. The theorem
+{forward (full := TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand)}`dotProduct_eq_of_mem_marshallianDemand`
+uses {name (full := TauCeti.ConsumerTheoryDuality.LocallyNonsatiated)}`LocallyNonsatiated` to show
+that every demanded bundle spends the entire income, without any restriction on prices.
 -/
 
 public section
@@ -28,25 +39,25 @@ namespace TauCeti.ConsumerTheoryDuality
 
 variable {ι : Type*} [Fintype ι]
 
-/-- At prices `p` and income `m`, Marshallian demand consists of the bundles in
-`budgetSet p m` that maximize utility `u` on that set. -/
+/-- At prices {lean}`p` and income {lean}`m`, Marshallian demand consists of the bundles in
+{lean}`budgetSet p m` that maximize utility {lean}`u` on that set. -/
 def marshallianDemand (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (m : ℝ) : Set (ι → ℝ) :=
   {x | x ∈ budgetSet p m ∧ IsMaxOn u (budgetSet p m) x}
 
-/-- A bundle belongs to `marshallianDemand u p m` exactly when it is in `budgetSet p m`
-and maximizes `u` on that set. -/
+/-- A bundle belongs to {lean}`marshallianDemand u p m` exactly when it is in {lean}`budgetSet p m`
+and maximizes {lean}`u` on that set. -/
 @[simp] theorem mem_marshallianDemand_iff {u : (ι → ℝ) → ℝ} {p x : ι → ℝ} {m : ℝ} :
     x ∈ marshallianDemand u p m ↔ x ∈ budgetSet p m ∧ IsMaxOn u (budgetSet p m) x :=
   Iff.rfl
 
-/-- The indirect utility at prices `p` and income `m` is the supremum of `u` on
-`budgetSet p m` when the set is nonempty and `u` is bounded above there. Otherwise it is
-`0`, the default value of `sSup` on `ℝ` in these cases. The theorem
-`indirectUtility_eq_of_mem_marshallianDemand` identifies an attained maximum. -/
+/-- The indirect utility at prices {lean}`p` and income {lean}`m` is the supremum of {lean}`u` on
+{lean}`budgetSet p m` when the set is nonempty and {lean}`u` is bounded above there. Otherwise it is
+$`0`, the default value of {name}`sSup` on $`\mathbb{R}` in these cases. The theorem
+{forward}`indirectUtility_eq_of_mem_marshallianDemand` identifies an attained maximum. -/
 noncomputable def indirectUtility (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (m : ℝ) : ℝ :=
   sSup (u '' budgetSet p m)
 
-/-- Indirect utility is computed by applying `sSup` to the utility image of the budget set. -/
+/-- Indirect utility is computed by applying {name}`sSup` to the utility image of the budget set. -/
 theorem indirectUtility_def (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (m : ℝ) :
     indirectUtility u p m = sSup (u '' budgetSet p m) := (rfl)
 
@@ -67,8 +78,8 @@ theorem indirectUtility_le {u : (ι → ℝ) → ℝ} {p : ι → ℝ} {m c : �
   rintro _ ⟨x, hx, rfl⟩
   exact h x hx
 
-/-- If `u` is upper semicontinuous on the nonnegative orthant, prices are strictly positive,
-and income is nonnegative, then `marshallianDemand u p m` is nonempty. -/
+/-- If {lean}`u` is upper semicontinuous on the nonnegative orthant, prices are strictly positive,
+and income is nonnegative, then {lean}`marshallianDemand u p m` is nonempty. -/
 theorem nonempty_marshallianDemand {u : (ι → ℝ) → ℝ} {p : ι → ℝ} {m : ℝ}
     (hu : UpperSemicontinuousOn u (Set.Ici 0)) (hp : ∀ i, 0 < p i) (hm : 0 ≤ m) :
     (marshallianDemand u p m).Nonempty := by
@@ -76,8 +87,8 @@ theorem nonempty_marshallianDemand {u : (ι → ℝ) → ℝ} {p : ι → ℝ} {
     (nonempty_budgetSet p hm) (isCompact_budgetSet hp m)
   exact ⟨x, mem_marshallianDemand_iff.mpr ⟨hx, hmax⟩⟩
 
-/-- A bundle `x` in `marshallianDemand u p m` attains `indirectUtility u p m`, without any
-semicontinuity or price assumptions. -/
+/-- A bundle {lean}`x` in {lean}`marshallianDemand u p m` attains {lean}`indirectUtility u p m`,
+without any semicontinuity or price assumptions. -/
 theorem indirectUtility_eq_of_mem_marshallianDemand {u : (ι → ℝ) → ℝ} {p x : ι → ℝ} {m : ℝ}
     (hx : x ∈ marshallianDemand u p m) : indirectUtility u p m = u x := by
   obtain ⟨hxb, hmax⟩ := mem_marshallianDemand_iff.mp hx
@@ -87,14 +98,14 @@ theorem indirectUtility_eq_of_mem_marshallianDemand {u : (ι → ℝ) → ℝ} {
     exact hmax hy
   exact hgreatest.csSup_eq
 
-/-- At strictly positive prices and zero income, `indirectUtility` equals utility at the zero
+/-- At strictly positive prices and zero income, {name}`indirectUtility` equals utility at the zero
 bundle. -/
 @[simp] theorem indirectUtility_zero_income (u : (ι → ℝ) → ℝ) {p : ι → ℝ}
     (hp : ∀ i, 0 < p i) : indirectUtility u p 0 = u 0 := by
   rw [indirectUtility_def, budgetSet_zero_income hp, Set.image_singleton, csSup_singleton]
 
-/-- Under `LocallyNonsatiated u`, a bundle `x` in `marshallianDemand u p m` costs
-exactly `m` (Border, *Traditional Derivation*, Lemma 1). -/
+/-- Under {lean}`LocallyNonsatiated u`, a bundle {lean}`x` in {lean}`marshallianDemand u p m` costs
+exactly {lean}`m` (Border, _Traditional Derivation_, Lemma 1). -/
 theorem dotProduct_eq_of_mem_marshallianDemand {u : (ι → ℝ) → ℝ} {p x : ι → ℝ} {m : ℝ}
     (hlns : LocallyNonsatiated u) (hx : x ∈ marshallianDemand u p m) :
     p ⬝ᵥ x = m := by

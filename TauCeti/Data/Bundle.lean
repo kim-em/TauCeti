@@ -6,18 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Bundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre-preserving maps of total spaces
 
-A map of total spaces `Bundle.TotalSpace F₁ E₁ → Bundle.TotalSpace F₂ E₂` covering the identity of
-the base is determined by its fibre maps `E₁ x → E₂ x`. It is bijective exactly when each of
-its fibre maps is (`TauCeti.bijective_totalSpace_map_iff`).
+A map of total spaces {forward_lean}`Bundle.TotalSpace F₁ E₁ → Bundle.TotalSpace F₂ E₂` covering the
+identity of the base is determined by its fibre maps $`E_1 x \to E_2 x`. It is bijective exactly
+when each of its fibre maps is ({forward}`TauCeti.bijective_totalSpace_map_iff`).
 
-A family of fibre maps `V (τ x) → V x` indexed by their target points, over an involution `τ` of
-the base, induces a map of total spaces covering `τ` (`TauCeti.bundleReflectionMap`). It sends
-the graph of a section `σ` composed with `τ` to the graph of the section `x ↦ L x (σ (τ x))`
-(`TauCeti.bundleReflectionMap_comp_section`). No topology or linear structure is involved.
+A family of fibre maps $`V(\tau(x)) \to V(x)` indexed by their target points, over an involution
+$`\tau` of the base, induces a map of total spaces covering $`\tau`
+({forward}`TauCeti.bundleReflectionMap`). It sends the graph of a section $`\sigma` composed with
+$`\tau` to the graph of the section $`x \mapsto L(x, \sigma(\tau(x)))`
+({forward}`TauCeti.bundleReflectionMap_comp_section`). No topology or linear structure is involved.
 -/
 
 public section
@@ -76,7 +80,7 @@ theorem bundleReflectionMap_mk (τ : M → M) (hτ : Function.Involutive τ)
   exact h _ (hτ x)
 
 /-- The lift of the graph of a section precomposed with the involution is the graph of the
-reflected section `x ↦ L x (σ (τ x))`. -/
+reflected section $`x \mapsto L(x, \sigma(\tau(x)))`. -/
 theorem bundleReflectionMap_comp_section (τ : M → M) (hτ : Function.Involutive τ)
     (L : ∀ x, V (τ x) → V x) (σ : ∀ x, V x) :
     bundleReflectionMap F τ hτ L ∘ (fun x ↦ TotalSpace.mk' F x (σ x)) ∘ τ =

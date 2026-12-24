@@ -13,34 +13,39 @@ import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Data.Finset.Sort
 import TauCeti.Data.Set.Finite
 import TauCeti.Order.Monotone.FiberCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorted tuples
 
-For an injective tuple `b` in a linear order, the increasing rearrangement `b ∘ Tuple.sort b` is
-the increasing enumeration of the set of entries of `b`, so it only depends on that set. The entry
-`b k` sits at position `(Tuple.sort b).symm k`, the number of entries below `b k`. For every tuple,
-deleting the entry at `k` from `b` deletes the entry at that position from the rearrangement.
-Since `Tuple.sort` is stable, sorting the first coordinates of pairs whose second coordinates are
-weakly increasing wherever the first ones agree lists the pairs in lexicographic order.
+For an injective tuple $`b` in a linear order, the increasing rearrangement $`b \circ \sigma`, where
+$`\sigma` is the sorting permutation {name}`Tuple.sort` of $`b`, is the increasing enumeration of
+the set of entries of $`b`, so it only depends on that set. The entry $`b(k)` sits at position
+$`\sigma^{-1}(k)`, the number of entries below $`b(k)`. For every
+tuple, deleting the entry at $`k` from $`b` deletes the entry at that position from the
+rearrangement. Since {name}`Tuple.sort` is stable, sorting the first coordinates of pairs whose
+second coordinates are weakly increasing wherever the first ones agree lists the pairs in
+lexicographic order.
 
 ## Main results
 
-* `Tuple.comp_sort_eq_comp_sort_of_range_eq`: injective tuples with the same set of entries have
-  the same increasing rearrangement.
-* `Tuple.val_sort_symm_apply`: the position of an entry `b k` that occurs only once in the
-  increasing rearrangement of `b` is the number of entries below `b k`.
-* `Tuple.comp_succAbove_comp_sort`: deleting an entry of a tuple commutes with the increasing
-  rearrangement.
-* `Tuple.sort_comp_swap`, `Tuple.sign_sort_comp_swap`: exchanging two adjacent entries with
-  different values composes the sorting permutation with their transposition, so it changes the
-  sign of the sorting permutation.
-* `Tuple.isStable_sort_of_le`: if `v` is weakly increasing on each fibre of `u`, then the stable
-  sort of `v` keeps the positions in each fibre of `u` in increasing order.
-* `Tuple.monotone_toLex_sort`: if `u` is weakly increasing on each fibre of `v`, then the stable
-  sort of `v` lists the pairs `(v k, u k)` in lexicographic order.
-* `Tuple.monotone_sortReading`: following the sorting permutation for a fixed number of steps
-  gives lexicographically ordered lists as the starting rank increases.
+* {forward}`Tuple.comp_sort_eq_comp_sort_of_range_eq`: injective tuples with the same set of entries
+  have the same increasing rearrangement.
+* {forward}`Tuple.val_sort_symm_apply`: the position of an entry $`b(k)` that occurs only once in
+  the increasing rearrangement of $`b` is the number of entries below $`b(k)`.
+* {forward}`Tuple.comp_succAbove_comp_sort`: deleting an entry of a tuple commutes with the
+  increasing rearrangement.
+* {forward}`Tuple.sort_comp_swap`, {forward}`Tuple.sign_sort_comp_swap`: exchanging two adjacent
+  entries with different values composes the sorting permutation with their transposition, so it
+  changes the sign of the sorting permutation.
+* {forward}`Tuple.isStable_sort_of_le`: if $`v` is weakly increasing on each fibre of $`u`, then the
+  stable sort of $`v` keeps the positions in each fibre of $`u` in increasing order.
+* {forward}`Tuple.monotone_toLex_sort`: if $`u` is weakly increasing on each fibre of $`v`, then the
+  stable sort of $`v` lists the pairs $`(v(k), u(k))` in lexicographic order.
+* {forward}`Tuple.monotone_sortReading`: following the sorting permutation for a fixed number of
+  steps gives lexicographically ordered lists as the starting rank increases.
 -/
 
 public section
@@ -88,9 +93,9 @@ theorem comp_sort_eq_orderEmbOfFin {b : Fin m → β} (hb : Function.Injective b
     b ∘ sort b = (univ.image b).orderEmbOfFin (by rw [card_image_of_injective _ hb, card_fin]) :=
   orderEmbOfFin_unique _ (fun _ ↦ mem_image_of_mem _ (mem_univ _)) (strictMono_comp_sort hb)
 
-/-- The position of an entry `b k` that occurs only once in a tuple `b`, for instance an entry of
-an injective tuple, in the increasing rearrangement of `b` is the number of entries smaller than
-`b k`. -/
+/-- The position of an entry {lean}`b k` that occurs only once in a tuple {lean}`b`, for instance an
+entry of an injective tuple, in the increasing rearrangement of {lean}`b` is the number of entries
+smaller than {lean}`b k`. -/
 theorem val_sort_symm_apply {b : Fin m → β} {k : Fin m} (hk : ∀ i, b i = b k → i = k) :
     ((sort b).symm k : ℕ) = #{i | b i < b k} := by
   set p := (sort b).symm k
@@ -104,8 +109,8 @@ theorem val_sort_symm_apply {b : Fin m → β} {k : Fin m} (hk : ∀ i, b i = b 
   rw [← Fin.card_Iio p]
   exact card_equiv (sort b) fun q ↦ by simp [hlt]
 
-/-- Deleting the entry at `k` from a tuple `b` deletes the entry at `(sort b).symm k` from its
-increasing rearrangement. -/
+/-- Deleting the entry at {lean}`k` from a tuple {lean}`b` deletes the entry at
+{lean}`(sort b).symm k` from its increasing rearrangement. -/
 theorem comp_succAbove_comp_sort {n : ℕ} {b : Fin (n + 1) → β} (k : Fin (n + 1)) :
     (b ∘ k.succAbove) ∘ sort (b ∘ k.succAbove) = (b ∘ sort b) ∘ ((sort b).symm k).succAbove := by
   refine Monotone.eq_of_card_filter_eq (monotone_sort _)
@@ -154,9 +159,11 @@ section Stable
 
 variable {α : Type*} {u : Fin m → α} {v : Fin m → β}
 
-/-- If `v` is weakly increasing on each fibre of `u`, for instance if the pairs `(u k, v k)` are in
-lexicographic order, then `Tuple.sort v`, which is stable for `v`, is also stable for `u`: it lists
-the positions in each fibre of `u` in increasing order. -/
+/-- If {lean}`v` is weakly increasing on each fibre of {lean}`u`, for instance if the pairs
+$`(u(k), v(k))` are in lexicographic order, then {lean}`Tuple.sort v`, which is stable for
+{lean}`v`, is also stable for {lean}`u`: it lists the positions in each fibre of {lean}`u` in
+increasing order.
+-/
 theorem isStable_sort_of_le (h : ∀ ⦃i j⦄, i ≤ j → u i = u j → v i ≤ v j) :
     IsStable u (sort v) := by
   intro i j hij huij
@@ -166,9 +173,9 @@ theorem isStable_sort_of_le (h : ∀ ⦃i j⦄, i ≤ j → u i = u j → v i �
   -- stability of the sort contradicts `sort v j < sort v i`.
   exact hlt.not_ge (isStable_sort v hij (le_antisymm (monotone_sort v hij) (h hlt.le huij.symm)))
 
-/-- If `u` is weakly increasing on each fibre of `v`, for instance if `u` is weakly increasing,
-then the pairs `(v k, u k)`, rearranged by the stable sort `Tuple.sort v` of their first
-coordinates, are in lexicographic order. -/
+/-- If {lean}`u` is weakly increasing on each fibre of {lean}`v`, for instance if {lean}`u` is
+weakly increasing, then the pairs $`(v(k), u(k))`, rearranged by the stable sort
+{lean}`Tuple.sort v` of their first coordinates, are in lexicographic order. -/
 theorem monotone_toLex_sort [Preorder α] (h : ∀ ⦃i j⦄, i ≤ j → v i = v j → u i ≤ u j) :
     Monotone fun j => toLex (v (sort v j), u (sort v j)) := by
   intro i j hij
@@ -178,8 +185,8 @@ theorem monotone_toLex_sort [Preorder α] (h : ∀ ⦃i j⦄, i ≤ j → v i = 
 
 end Stable
 
-/-- The next `k` entries of `i` obtained by iterating the stable sorting permutation
-from `x`, beginning at `sort i x`. -/
+/-- The next {lean}`k` entries of {lean}`i` obtained by iterating the stable sorting permutation
+from {lean}`x`, beginning at {lean}`sort i x`. -/
 def sortReading (i : Fin m → β) (k : ℕ) (x : Fin m) : List β :=
   (List.iterate (sort i) x k).map (i ∘ sort i)
 
@@ -188,7 +195,7 @@ def sortReading (i : Fin m → β) (k : ℕ) (x : Fin m) : List β :=
     (sortReading i k x).length = k := by
   rw [sortReading, List.length_map, List.length_iterate]
 
-/-- Entry `j` is the letter visited on step `j + 1`. -/
+/-- Entry {lean}`j` is the letter visited on step $`j + 1`. -/
 @[simp] theorem getElem_sortReading (i : Fin m → β) (k : ℕ) (x : Fin m) (j : ℕ)
     (h : j < (sortReading i k x).length) :
     (sortReading i k x)[j] = i (sort i ((sort i ^ j) x)) := by
@@ -200,7 +207,7 @@ theorem sortReading_def (i : Fin m → β) (k : ℕ) (x : Fin m) :
     sortReading i k x = List.ofFn fun j : Fin k ↦ i (sort i ((sort i ^ (j : ℕ)) x)) := by
   apply List.ext_getElem <;> simp
 
-/-- A reading contains exactly the entries visited in the first `k` steps. -/
+/-- A reading contains exactly the entries visited in the first {lean}`k` steps. -/
 @[simp] theorem mem_sortReading_iff {i : Fin m → β} {k : ℕ} {x : Fin m} {a : β} :
     a ∈ sortReading i k x ↔ ∃ j : Fin k, i (sort i ((sort i ^ (j : ℕ)) x)) = a := by
   rw [sortReading_def, List.mem_ofFn]

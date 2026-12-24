@@ -13,18 +13,21 @@ public import TauCeti.Condensed.Light.Solid.Reflection
 import TauCeti.CategoryTheory.Localization.Monoidal.Closed
 import TauCeti.Condensed.Light.Solid.Discrete
 
+set_option doc.verso true
+
 /-!
 # Closed symmetric monoidal reflection of light solid modules
 
 Internal Hom into a light solid module is solid. Consequently the morphisms inverted by
-solidification are stable under tensoring, and Mathlib's `LocalizedMonoidal` equips the full
-subcategory with a symmetric monoidal structure. Solidification is strong braided monoidal,
-and `CategoryTheory.Monoidal.Reflective.monoidalClosed` supplies its closed structure.
+solidification are stable under tensoring, and Mathlib's
+{name (full := CategoryTheory.LocalizedMonoidal)}`LocalizedMonoidal` equips the full subcategory
+with a symmetric monoidal structure. Solidification is strong braided monoidal, and
+{name}`CategoryTheory.Monoidal.Reflective.monoidalClosed` supplies its closed structure.
 
 This extends the light solid tensor product of Clausen and Scholze,
-[*Analytic Stacks*, Lecture 5](https://www.youtube.com/watch?v=bdQ-_CZ5tl8), to commutative
+[_Analytic Stacks_, Lecture 5](https://www.youtube.com/watch?v=bdQ-_CZ5tl8), to commutative
 coefficients. The argument follows Rodríguez Camargo's account in
-[*Notes on Solid Geometry*](https://arxiv.org/abs/2603.03012v1), Theorem 3.2.4(3) and
+[_Notes on Solid Geometry_](https://arxiv.org/abs/2603.03012v1), Theorem 3.2.4(3) and
 Proposition 3.2.5. The solid tensor product is the solidification of the ambient tensor
 product. Its unit is the discrete coefficient ring, and internal Hom is the ambient internal Hom.
 -/
@@ -74,8 +77,8 @@ noncomputable instance isLightSolidMonoidalCategory :
     (LocalizedMonoidal (L := (IsLightSolid (R := R)).ι.leftAdjoint)
       (W := (IsLightSolid (R := R)).isLocal) (lightSolidUnitIso R)))
 
-/-- `Localization.Monoidal.monoidalCategoryStruct` takes the target of `lightSolidUnitIso` as
-its tensor unit. -/
+/-- {name}`Localization.Monoidal.monoidalCategoryStruct` takes the target of
+{name}`lightSolidUnitIso` as its tensor unit. -/
 private lemma lightSolid_tensorUnit_eq :
     𝟙_ (IsLightSolid (R := R)).FullSubcategory =
       ⟨(LightCondensed.discrete (ModuleCat R)).obj (ModuleCat.of R R),

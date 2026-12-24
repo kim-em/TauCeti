@@ -8,47 +8,52 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Basic.Real.Basic
 import TauCeti.Data.Multiset.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded equal-part merging
 
-A multiset `b` of natural numbers is a `y`-merging of a multiset `a` when the occurrences of `a`
-can be grouped into nonempty blocks of equal entries, each block having at most `y` entries, and
-`b` lists the sums of the blocks. For instance `{1, 1, 2, 2, 2, 3}` merges at bound `2` into
-`{1, 1, 2, 3, 4}`, by combining two of the three occurrences of `2`.
+A multiset $`b` of natural numbers is a $`y`-merging of a multiset $`a` when the occurrences of $`a`
+can be grouped into nonempty blocks of equal entries, each block having at most $`y` entries, and
+$`b` lists the sums of the blocks. For instance {lean}`({1, 1, 2, 2, 2, 3} : Multiset ℕ)` merges at
+bound $`2` into {lean}`({1, 1, 2, 3, 4} : Multiset ℕ)`, by combining two of the three occurrences of
+$`2`.
 
-This is the relation by which the cycle type of a Frobenius element at a ramified prime is
-compared with the degrees of the irreducible factors of a polynomial modulo that prime: a factor
-of degree `d` occurring with exponent `m` contributes `m` occurrences of `d`, which the cycles of
-the Frobenius element may merge into blocks of at most `m` of them (Bary-Soroker, Koukoulopoulos
-and Kozma, *Irreducibility of random polynomials: general measures*, Definition 11.2 and
-Lemma 12.9).
+This is the relation by which the cycle type of a Frobenius element at a ramified prime is compared
+with the degrees of the irreducible factors of a polynomial modulo that prime: a factor of degree
+$`d` occurring with exponent $`m` contributes $`m` occurrences of $`d`, which the cycles of the
+Frobenius element may merge into blocks of at most $`m` of them (Bary-Soroker, Koukoulopoulos and
+Kozma, _Irreducibility of random polynomials: general measures_, Definition 11.2 and Lemma 12.9).
 
-A nonempty block of equal entries is determined by its cardinality `m` and its entry `k`, so a
-merging is recorded by a multiset of pairs `(m, k)`: the block is `Multiset.replicate m k` and
-its sum is `m * k`. `TauCeti.equalPartMerging_iff_exists_blocks` restates the definition with the
-blocks as multisets.
+A nonempty block of equal entries is determined by its cardinality $`m` and its entry $`k`, so a
+merging is recorded by a multiset of pairs $`(m, k)`: the block is
+{forward_lean}`Multiset.replicate m k` and its sum is $`m \cdot k`.
+{forward}`TauCeti.equalPartMerging_iff_exists_blocks` restates the definition with the blocks as
+multisets.
 
 ## Main definitions
 
-* `TauCeti.EqualPartMerging y a b`: `b` is a merging of `a` by equal-entry blocks of at most `y`
-  entries.
+* {forward_lean}`TauCeti.EqualPartMerging y a b`: $`b` is a merging of $`a` by equal-entry blocks of
+  at most $`y` entries.
 
 ## Main results
 
-* `TauCeti.equalPartMerging_iff_exists_blocks`: the definition in terms of a multiset of
-  equal-entry blocks whose flattening is `a` and whose block sums are `b`.
-* `TauCeti.equalPartMerging_zero`, `TauCeti.equalPartMerging_replicate_singleton`,
-  `TauCeti.EqualPartMerging.add`, `TauCeti.equalPartMerging_sum`: mergings are generated from
-  single blocks by addition.
-* `TauCeti.equalPartMerging_self`: for `1 ≤ y`, every multiset merges into itself.
-* `TauCeti.EqualPartMerging.mono`: enlarging the bound preserves mergings.
-* `TauCeti.EqualPartMerging.sum_eq`: a merging conserves the total sum.
-* `TauCeti.EqualPartMerging.eq_of_lt_two`, `TauCeti.equalPartMerging_iff_eq_of_lt_two`: below
-  bound `2` every block is a single occurrence, so a merging is an equality.
-* `TauCeti.EqualPartMerging.exists_le_of_le`: the occurrence blocks producing a submultiset
-  `v ≤ b` flatten to a submultiset `u ≤ a`, which merges into `v`, while `a - u` merges into
-  `b - v`; in particular `u.sum = v.sum`.
+* {forward}`TauCeti.equalPartMerging_iff_exists_blocks`: the definition in terms of a multiset of
+  equal-entry blocks whose flattening is $`a` and whose block sums are $`b`.
+* {forward}`TauCeti.equalPartMerging_zero`, {forward}`TauCeti.equalPartMerging_replicate_singleton`,
+  {forward}`TauCeti.EqualPartMerging.add`, {forward}`TauCeti.equalPartMerging_sum`: mergings are
+  generated from single blocks by addition.
+* {forward}`TauCeti.equalPartMerging_self`: for $`1 \le y`, every multiset merges into itself.
+* {forward}`TauCeti.EqualPartMerging.mono`: enlarging the bound preserves mergings.
+* {forward}`TauCeti.EqualPartMerging.sum_eq`: a merging conserves the total sum.
+* {forward}`TauCeti.EqualPartMerging.eq_of_lt_two`,
+  {forward}`TauCeti.equalPartMerging_iff_eq_of_lt_two`: below bound $`2` every block is a single
+  occurrence, so a merging is an equality.
+* {forward}`TauCeti.EqualPartMerging.exists_le_of_le`: the occurrence blocks producing a submultiset
+  $`v \le b` flatten to a submultiset $`u \le a`, which merges into $`v`, while $`a - u` merges into
+  $`b - v`; in particular $`\operatorname{sum}(u) = \operatorname{sum}(v)`.
 -/
 
 public section
@@ -57,14 +62,14 @@ open Multiset
 
 namespace TauCeti
 
-/-- `EqualPartMerging y a b` says that `b` is obtained from `a` by grouping the occurrences of
-`a` into nonempty blocks of equal entries, each with at most `y` entries, and replacing every
-block by its sum.
+/-- {lean}`EqualPartMerging y a b` says that {lean}`b` is obtained from {lean}`a` by grouping the
+occurrences of {lean}`a` into nonempty blocks of equal entries, each with at most {lean}`y` entries,
+and replacing every block by its sum.
 
-A block of `m` copies of `k` is recorded by the pair `(m, k)`: it is the multiset
-`Multiset.replicate m k` and contributes the part `m * k` to `b`. The multiset of these pairs is
-the witness. `TauCeti.equalPartMerging_iff_exists_blocks` gives the equivalent form with the
-blocks themselves as multisets. -/
+A block of $`m` copies of $`k` is recorded by the pair $`(m, k)`: it is the multiset
+{forward_lean}`Multiset.replicate m k` and contributes the part $`m \cdot k` to {lean}`b`. The
+multiset of these pairs is the witness. {forward}`TauCeti.equalPartMerging_iff_exists_blocks` gives
+the equivalent form with the blocks themselves as multisets. -/
 def EqualPartMerging (y : ℝ) (a b : Multiset ℕ) : Prop :=
   ∃ blocks : Multiset (ℕ × ℕ), (∀ p ∈ blocks, 0 < p.1 ∧ (p.1 : ℝ) ≤ y) ∧
     (blocks.map fun p => replicate p.1 p.2).sum = a ∧ blocks.map (fun p => p.1 * p.2) = b
@@ -72,7 +77,7 @@ def EqualPartMerging (y : ℝ) (a b : Multiset ℕ) : Prop :=
 variable {y z : ℝ} {a b a' b' : Multiset ℕ}
 
 /-- A multiset of nonempty blocks with equal entries is the image of the multiset of pairs
-(cardinality, entry) under `Multiset.replicate`. -/
+(cardinality, entry) under {name}`Multiset.replicate`. -/
 private theorem exists_pairs_of_blocks (blocks : Multiset (Multiset ℕ))
     (h : ∀ B ∈ blocks, B ≠ 0 ∧ (card B : ℝ) ≤ y ∧ ∀ u ∈ B, ∀ v ∈ B, u = v) :
     ∃ pairs : Multiset (ℕ × ℕ), (∀ p ∈ pairs, 0 < p.1 ∧ (p.1 : ℝ) ≤ y) ∧
@@ -88,9 +93,9 @@ private theorem exists_pairs_of_blocks (blocks : Multiset (Multiset ℕ))
       exact ⟨⟨card_pos.2 hB0, hBy⟩, hpairs⟩
     · rw [map_cons, hmap, ← eq_replicate_card.2 fun u hu => hBeq u hu k hk]
 
-/-- **Blocks form of equal-part merging.** `b` is a `y`-merging of `a` exactly when some
-multiset of nonempty blocks with equal entries and at most `y` entries each flattens to `a` and
-has block sums `b`. -/
+/-- *Blocks form of equal-part merging.* {lean}`b` is a {lean}`y`-merging of {lean}`a` exactly when
+some multiset of nonempty blocks with equal entries and at most {lean}`y` entries each flattens to
+{lean}`a` and has block sums {lean}`b`. -/
 theorem equalPartMerging_iff_exists_blocks :
     EqualPartMerging y a b ↔ ∃ blocks : Multiset (Multiset ℕ), blocks.sum = a ∧
       blocks.map Multiset.sum = b ∧
@@ -116,8 +121,8 @@ theorem equalPartMerging_iff_exists_blocks :
 theorem equalPartMerging_zero (y : ℝ) : EqualPartMerging y 0 0 :=
   ⟨0, by simp, by simp, by simp⟩
 
-/-- A single block of `m` copies of `k`, with `0 < m ≤ y`, merges into the single part
-`m * k`. -/
+/-- A single block of {lean}`m` copies of {lean}`k`, with $`0 < m \le y`, merges into the single
+part $`m \cdot k`. -/
 theorem equalPartMerging_replicate_singleton {m : ℕ} (hm : 0 < m) (hmy : (m : ℝ) ≤ y) (k : ℕ) :
     EqualPartMerging y (replicate m k) {m * k} :=
   ⟨{(m, k)}, by simpa using ⟨hm, hmy⟩, by simp, by simp⟩
@@ -145,7 +150,7 @@ theorem equalPartMerging_sum {ι : Type*} (s : Finset ι) {f g : ι → Multiset
 
 /-! ### Basic properties -/
 
-/-- For `1 ≤ y`, every multiset merges into itself, by singleton blocks. -/
+/-- For $`1 \le y`, every multiset merges into itself, by singleton blocks. -/
 theorem equalPartMerging_self (hy : 1 ≤ y) (a : Multiset ℕ) : EqualPartMerging y a a :=
   ⟨a.map fun k => (1, k), by simp [hy], by simp [Function.comp_def, sum_map_singleton],
     by simp⟩
@@ -163,7 +168,7 @@ theorem EqualPartMerging.sum_eq (h : EqualPartMerging y a b) : a.sum = b.sum := 
   | empty => simp
   | cons p P ih => simp [ih, sum_replicate]
 
-/-- Below bound `2` every nonempty block is a single occurrence, so a merging is an equality.
+/-- Below bound $`2` every nonempty block is a single occurrence, so a merging is an equality.
 No positivity of the entries is needed. -/
 theorem EqualPartMerging.eq_of_lt_two (h : EqualPartMerging y a b) (hy : y < 2) : a = b := by
   obtain ⟨P, hP, rfl, rfl⟩ := h
@@ -178,15 +183,16 @@ theorem EqualPartMerging.eq_of_lt_two (h : EqualPartMerging y a b) (hy : y < 2) 
     map_congr rfl fun p hp => by rw [h1 p hp, one_mul]
   rw [e1, e2, ← sum_map_singleton (P.map Prod.snd), map_map, Function.comp_def]
 
-/-- For `1 ≤ y < 2`, `b` is a `y`-merging of `a` exactly when `b = a`. -/
+/-- For $`1 \le y < 2`, {lean}`b` is a {lean}`y`-merging of {lean}`a` exactly when $`b = a`. -/
 theorem equalPartMerging_iff_eq_of_lt_two (hy₁ : 1 ≤ y) (hy₂ : y < 2) :
     EqualPartMerging y a b ↔ a = b :=
   ⟨fun h => h.eq_of_lt_two hy₂, by rintro rfl; exact equalPartMerging_self hy₁ a⟩
 
-/-- **Selecting occurrence blocks.** If `b` is a `y`-merging of `a` and `v ≤ b`, then the blocks
-producing the occurrences of `v` flatten to some `u ≤ a` which merges into `v`, and the remaining
-blocks merge `a - u` into `b - v`. Occurrences are retained even when several block sums are
-equal. In particular `u.sum = v.sum`, by `TauCeti.EqualPartMerging.sum_eq`. -/
+/-- *Selecting occurrence blocks.* If {lean}`b` is a {lean}`y`-merging of {lean}`a` and $`v \le b`,
+then the blocks producing the occurrences of {lean}`v` flatten to some $`u \le a` which merges into
+{lean}`v`, and the remaining blocks merge $`a - u` into $`b - v`. Occurrences are retained even when
+several block sums are equal. In particular $`\operatorname{sum}(u) = \operatorname{sum}(v)`, by
+{name}`TauCeti.EqualPartMerging.sum_eq`. -/
 theorem EqualPartMerging.exists_le_of_le (h : EqualPartMerging y a b) {v : Multiset ℕ}
     (hv : v ≤ b) :
     ∃ u ≤ a, EqualPartMerging y u v ∧ EqualPartMerging y (a - u) (b - v) := by

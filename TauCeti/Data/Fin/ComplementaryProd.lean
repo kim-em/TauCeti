@@ -11,38 +11,47 @@ public import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Group.Fin.Basic
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nested products and sums over complementary `Fin` heights
+# Nested products and sums over complementary {name}`Fin` heights
 
-Given two column-count profiles `c, c' : ℕ → ℕ` that are complementary on `1 ≤ h < N` in the sense
-that `c' h = c (N - h)`, negation on `Fin N` pairs each positive height `h` with `N - h` while
-fixing `0`. Consequently, a double product `∏ h : Fin N, ∏ j : Fin (c h), f h j` equals
-`∏ h : Fin N, ∏ j : Fin (c' h), f' h j` whenever matching factors at complementary heights agree
-and factors at height `0` are `1`, with the corresponding additive statement for sums.
+Given two column-count profiles $`c, c' : \mathbb{N} \to \mathbb{N}` that are complementary on
+$`1 \le h < N` in the sense that $`c'(h) = c(N - h)`, negation on {forward_lean}`Fin N` pairs each
+positive height $`h` with $`N - h` while fixing $`0`. Consequently, a double product
+$`\prod_{h : \operatorname{Fin} N} \prod_{j : \operatorname{Fin}(c(h))} f(h, j)` equals
+$`\prod_{h : \operatorname{Fin} N} \prod_{j : \operatorname{Fin}(c'(h))} f'(h, j)` whenever matching
+factors at complementary heights agree and factors at height $`0` are $`1`, with the corresponding
+additive statement for sums.
 
 ## Main results
 
-* `TauCeti.prod_fin_complementary_eq`: equality of nested products over complementary `Fin N`
-  profiles.
-* `TauCeti.sum_fin_complementary_eq`: the additive counterpart for nested sums.
+* {forward}`TauCeti.prod_fin_complementary_eq`: equality of nested products over complementary
+  {forward_lean}`Fin N` profiles.
+* {forward}`TauCeti.sum_fin_complementary_eq`: the additive counterpart for nested sums.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/GLn/Dual.lean` (`New.GL.prod_columns_eq_prod_complementary`), equipped with
-`@[to_additive]` for both multiplicative and additive commutative monoids.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/GLn/Dual.lean][Dual] (the source's theorem equating products over columns with
+products over the complementary profile), equipped with {attr}`@[to_additive]` for both
+multiplicative and additive commutative monoids.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Dual]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Dual.lean
 -/
 
 @[expose] public section
 
 namespace TauCeti
 
-/-- A nested product over `h : Fin N` and `j : Fin (c h)` equals the corresponding product for a
-complementary profile `c'` satisfying `c' h = c (N - h)` on `1 ≤ h < N`, provided factors at
-complementary heights `h + h' = N` with equal inner index agree and factors at height `0` are
-`1`. -/
+/-- A nested product over $`h` in {lean}`Fin N` and $`j : \operatorname{Fin}(c(h))` equals the
+corresponding product for a complementary profile {lean}`c'` satisfying $`c'(h) = c(N - h)` on
+$`1 \le h < N`, provided factors at complementary heights $`h + h' = N` with equal inner index agree
+and factors at height $`0` are $`1`. -/
 @[to_additive
   /-- A nested sum over `h : Fin N` and `j : Fin (c h)` equals the corresponding sum for a
   complementary profile `c'` satisfying `c' h = c (N - h)` on `1 ≤ h < N`, provided terms at

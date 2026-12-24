@@ -13,81 +13,91 @@ import Mathlib.Logic.Equiv.Fintype
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Data.Finset.Card
 import TauCeti.Data.Fintype.Card.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps, coercions and enumerations of fixed-cardinality subsets
 
-`Set.powersetCard.map_injective` shows that embeddings induce injective maps on
-fixed-cardinality subsets. `Set.powersetCard.map_refl` and `Set.powersetCard.map_map` show that
-these induced maps respect identities and composition of embeddings, and
-`Set.powersetCard.card_filter_map_equiv` shows that mapping along an equivalence of the ground types
-does not change how many `n`-element subsets have a given property, and
-`Set.powersetCard.card_filter_val` counts the `n`-element subsets whose underlying finite sets have
-a property inside `Finset.univ.powersetCard n`.
+{forward}`Set.powersetCard.map_injective` shows that embeddings induce injective maps on
+fixed-cardinality subsets. {forward}`Set.powersetCard.map_refl` and
+{forward}`Set.powersetCard.map_map` show that these induced maps respect identities and composition
+of embeddings, and {forward}`Set.powersetCard.card_filter_map_equiv` shows that mapping along an
+equivalence of the ground types does not change how many $`n`-element subsets have a given property,
+and {forward}`Set.powersetCard.card_filter_val` counts the $`n`-element subsets whose underlying
+finite sets have a property inside $`\operatorname{powersetCard}(n, \operatorname{univ})`.
 
-`Set.powersetCard.card_filter_exists_eq_insert_erase`: for a `k`-subset `t`, `A ⊆ t` and `B`
-disjoint from `t`, exactly `#A * #B` of the `k`-subsets arise from `t` by exchanging an element
-of `A`
-for an element of `B`.
+{forward}`Set.powersetCard.card_filter_exists_eq_insert_erase`: for a $`k`-subset $`t`,
+$`A \subseteq t` and $`B` disjoint from $`t`, exactly $`\#A \cdot \#B` of the $`k`-subsets arise
+from $`t` by exchanging an element of $`A` for an element of $`B`.
 
-`Set.powersetCard.coe_ofSingleton`, `Set.powersetCard.mem_ofSingleton`, and
-`Set.powersetCard.map_ofSingleton` relate the singleton equivalence to finite sets and embeddings,
-`Set.powersetCard.map_compl_equiv` commutes `map` along an equivalence with `compl`,
-`Set.powersetCard.disjoint_map` and `Set.powersetCard.map_disjUnion` relate `map` along an
-embedding to disjointness and `disjUnion`, `Set.powersetCard.le_card` and
-`Set.powersetCard.sub_add_eq_card` record the cardinality bound witnessed by an `r`-element subset
-of a finite type, and `Set.powersetCard.subsingleton_of_card_eq` together with the
-`Unique`/`Subsingleton` instances witness uniqueness at cardinalities `0` and `Fintype.card α`.
-For `p + 1 = Fintype.card α`, `Set.powersetCard.omitOne` is the equivalence sending `a : α` to the
-`p`-element subset `Finset.univ.erase a` omitting `a`.
+{forward}`Set.powersetCard.coe_ofSingleton`, {forward}`Set.powersetCard.mem_ofSingleton`, and
+{forward}`Set.powersetCard.map_ofSingleton` relate the singleton equivalence to finite sets and
+embeddings, {forward}`Set.powersetCard.map_compl_equiv` commutes
+{forward_lean (ns := Set.powersetCard)}`map` along an equivalence with {name}`compl`,
+{forward}`Set.powersetCard.disjoint_map` and {forward}`Set.powersetCard.map_disjUnion` relate
+{forward_lean (ns := Set.powersetCard)}`map` along an embedding to disjointness and
+{forward_lean (ns := Set.powersetCard)}`disjUnion`, {forward}`Set.powersetCard.le_card` and
+{forward}`Set.powersetCard.sub_add_eq_card` record the cardinality bound witnessed by an
+$`r`-element subset of a finite type, and {forward}`Set.powersetCard.subsingleton_of_card_eq`
+together with the {name}`Unique`/{name}`Subsingleton` instances witness uniqueness at cardinalities
+$`0` and $`\operatorname{card}(\alpha)`. For $`p + 1 = \operatorname{card}(\alpha)`,
+{forward}`Set.powersetCard.omitOne` is the equivalence sending $`a : \alpha` to the $`p`-element
+subset $`\operatorname{univ} \setminus \{a\}` omitting $`a`.
 
-Two distinct `n`-element subsets meet in fewer than `n` points
-(`Set.powersetCard.card_inter_lt_of_ne`).
+Two distinct $`n`-element subsets meet in fewer than $`n` points
+({forward}`Set.powersetCard.card_inter_lt_of_ne`).
 
-`Set.powersetCard.val_ofFinEmb_fin_three` lists the three elements of the subset enumerated by an
-embedding of `Fin 3`.
+{forward}`Set.powersetCard.val_ofFinEmb_fin_three` lists the three elements of the subset enumerated
+by an embedding of {lean}`Fin 3`.
 
-`Set.powersetCard.fintypeCard` counts the `n`-element subsets of a finite type, and
-`Set.powersetCard.finChooseEquiv m j` enumerates the `j`-element subsets of `Fin m` by
-`Fin (m.choose j)`.
+{forward}`Set.powersetCard.fintypeCard` counts the $`n`-element subsets of a finite type, and
+{forward_lean}`Set.powersetCard.finChooseEquiv m j` enumerates the $`j`-element subsets of
+{forward_lean}`Fin m` by {forward_lean}`Fin (Nat.choose m j)`.
 
-`Set.powersetCard.prod_prod` and `Set.powersetCard.sum_sum` count over the `n`-element subsets of
-a finite type: each element lies in `(card α - 1).choose (n - 1)` of them.
-`Set.powersetCard.prod_eq_multiset_prod_powersetCard` rewrites a product over the `r`-element
-subsets of a finite type of a function of the products over them as a product over the
-`r`-element sub-multisets of the values.
+{forward}`Set.powersetCard.prod_prod` and {forward}`Set.powersetCard.sum_sum` count over the
+$`n`-element subsets of a finite type: each element lies in
+$`\binom{\operatorname{card}(\alpha) - 1}{n - 1}` of them.
+{forward}`Set.powersetCard.prod_eq_multiset_prod_powersetCard` rewrites a product over the
+$`r`-element subsets of a finite type of a function of the products over them as a product over the
+$`r`-element sub-multisets of the values.
 
-When the source is `Fin r`, the embeddings `Fin r ↪ β` whose unordered image
-`Set.powersetCard.ofFinEmb r β` equals a prescribed `r`-element subset `t` correspond to the
-embeddings `Fin r ↪ t.val` (`Set.powersetCard.ofFinEmbFiberEquiv`), and there are `r!` of them
-without any finiteness assumption on `β` (`Set.powersetCard.natCard_ofFinEmb_eq`, the case `Fin r`
-of `TauCeti.natCard_embedding_map_univ_eq_factorial`). Precomposing an embedding or injective
-`r`-tuple by a permutation of `Fin r` leaves its unordered image unchanged
-(`Set.powersetCard.ofFinEmb_trans_perm`, `Set.powersetCard.ofFinEmb_comp_perm`), and two embeddings
-`Fin r ↪ β` have the same unordered image precisely when they differ by a permutation of `Fin r`
-(`Set.powersetCard.ofFinEmb_eq_iff_exists_perm`).
+When the source is {forward_lean}`Fin r`, the embeddings {forward_lean}`Fin r ↪ β` whose unordered
+image {forward_lean}`Set.powersetCard.ofFinEmb r β` equals a prescribed $`r`-element subset $`t`
+correspond to the embeddings {forward_lean}`Fin r ↪ (t : Set.powersetCard β r).val`
+({forward}`Set.powersetCard.ofFinEmbFiberEquiv`), and there are $`r!` of them without any finiteness
+assumption on $`\beta` ({forward}`Set.powersetCard.natCard_ofFinEmb_eq`, the case
+{forward_lean}`Fin r` of {name}`TauCeti.natCard_embedding_map_univ_eq_factorial`). Precomposing an
+embedding or injective $`r`-tuple by a permutation of {forward_lean}`Fin r` leaves its unordered
+image unchanged ({forward}`Set.powersetCard.ofFinEmb_trans_perm`,
+{forward}`Set.powersetCard.ofFinEmb_comp_perm`), and two embeddings {forward_lean}`Fin r ↪ β` have
+the same unordered image precisely when they differ by a permutation of {forward_lean}`Fin r`
+({forward}`Set.powersetCard.ofFinEmb_eq_iff_exists_perm`).
 
-If `card ι ≤ k` and `card ι + k ≤ card α`, there are disjoint pairs of points of `α` indexed
-by `ι` and a `k`-element subset containing the first point of every pair and the second point of
-none (`Set.powersetCard.exists_embedding_sum_inl_mem_inr_notMem`).
+If $`\operatorname{card} \iota \le k` and
+$`\operatorname{card} \iota + k \le \operatorname{card} \alpha`, there are disjoint pairs of points
+of $`\alpha` indexed by $`\iota` and a $`k`-element subset containing the first point of every pair
+and the second point of none ({forward}`Set.powersetCard.exists_embedding_sum_inl_mem_inr_notMem`).
 
-A bijection `e : α ≃ β` induces a bijection `Equiv.finsetCardCongr e k` of the `k`-element subsets
-of `α` with those of `β`, which is `Set.powersetCard.map k e.toEmbedding`
-(`Equiv.finsetCardCongr_apply_eq_map`) and respects identities, composites and inverses. Any
-`k`-element subset is carried to any other by a permutation of the ground type
-(`Equiv.Perm.exists_finsetCardCongr_apply_eq`).
+A bijection $`e : \alpha \simeq \beta` induces a bijection {forward_lean}`Equiv.finsetCardCongr e k`
+of the $`k`-element subsets of $`\alpha` with those of $`\beta`, which is
+{forward_lean}`Set.powersetCard.map k (e : α ≃ β).toEmbedding`
+({forward}`Equiv.finsetCardCongr_apply_eq_map`) and respects identities, composites and inverses.
+Any $`k`-element subset is carried to any other by a permutation of the ground type
+({forward}`Equiv.Perm.exists_finsetCardCongr_apply_eq`).
 -/
 
 public section
 
 namespace Set.powersetCard
 
-/-- Erasing a member of an `(n + 1)`-element subset gives an `n`-element subset. -/
+/-- Erasing a member of an $`(n + 1)`-element subset gives an {lean}`n`-element subset. -/
 def eraseOfMem {α : Type*} [DecidableEq α] {n : ℕ} (s : powersetCard α (n + 1)) {i : α}
     (hi : i ∈ s.val) : powersetCard α n :=
   ofCard (s := s.val.erase i) (by simp [Finset.card_erase_of_mem hi, card_eq])
 
-/-- The finite set underlying `eraseOfMem` is the original set with the member erased. -/
+/-- The finite set underlying {name}`eraseOfMem` is the original set with the member erased. -/
 @[simp]
 theorem val_eraseOfMem {α : Type*} [DecidableEq α] {n : ℕ}
     (s : powersetCard α (n + 1)) {i : α} (hi : i ∈ s.val) :
@@ -116,12 +126,13 @@ theorem map_map {α β γ : Type*} (n : ℕ) (f : α ↪ β) (g : β ↪ γ) (s 
 theorem coe_ofSingleton {α : Type*} (a : α) :
     ((ofSingleton a : powersetCard α 1) : Finset α) = {a} := rfl
 
-/-- Membership in `Set.powersetCard.ofSingleton a` is equality with `a`. -/
+/-- Membership in {lean}`Set.powersetCard.ofSingleton a` is equality with {lean}`a`. -/
 @[simp]
 theorem mem_ofSingleton {α : Type*} {a b : α} : b ∈ ofSingleton a ↔ b = a := by
   rw [← mem_coe_iff, coe_ofSingleton, Finset.mem_singleton]
 
-/-- Mapping a singleton subset along an embedding sends `ofSingleton a` to `ofSingleton (f a)`. -/
+/-- Mapping a singleton subset along an embedding sends {lean}`ofSingleton a` to
+{lean}`ofSingleton (f a)`. -/
 @[simp]
 theorem map_ofSingleton {α β : Type*} (f : α ↪ β) (a : α) :
     map 1 f (ofSingleton a) = ofSingleton (f a) :=
@@ -151,43 +162,45 @@ theorem map_disjUnion {α β : Type*} {m n : ℕ} (f : α ↪ β)
       disjUnion (s := map m f s) (t := map n f t) ((disjoint_map f).mpr hst) :=
   Subtype.ext (Finset.map_disjUnion (f := f) s.val t.val hst)
 
-/-- Every `r`-element subset of a finite type `α` satisfies `r ≤ Fintype.card α`. -/
+/-- Every {lean}`r`-element subset of a finite type {lean}`α` satisfies {lean}`r ≤ Fintype.card α`.
+-/
 theorem le_card {α : Type*} [Fintype α] {r : ℕ} (T : powersetCard α r) :
     r ≤ Fintype.card α := by
   simpa [ENat.card_eq_coe_fintype_card] using nonempty_iff.mp ⟨T⟩
 
-/-- The complementary cardinality `Fintype.card α - r` and `r` sum to `Fintype.card α`. -/
+/-- The complementary cardinality {lean}`Fintype.card α - r` and {lean}`r` sum to
+{lean}`Fintype.card α`. -/
 theorem sub_add_eq_card {α : Type*} [Fintype α] {r : ℕ} (T : powersetCard α r) :
     Fintype.card α - r + r = Fintype.card α :=
   Nat.sub_add_cancel (le_card T)
 
-/-- Every `r`-element subset of `Fin m` satisfies `r ≤ m`. -/
+/-- Every {lean}`r`-element subset of {lean}`Fin m` satisfies $`r \le m`. -/
 theorem le_of_fin {m r : ℕ} (T : powersetCard (Fin m) r) : r ≤ m := by
   simpa using le_card T
 
-/-- The complementary cardinality `m - r` and `r` sum to `Fintype.card (Fin m)`. -/
+/-- The complementary cardinality $`m - r` and {lean}`r` sum to {lean}`Fintype.card (Fin m)`. -/
 theorem sub_add_eq_card_fin {m r : ℕ} (T : powersetCard (Fin m) r) :
     m - r + r = Fintype.card (Fin m) := by
   simpa using sub_add_eq_card T
 
-/-- Every `0`-element subset of `α` has underlying finite set `∅`. -/
+/-- Every $`0`-element subset of {lean}`α` has underlying finite set {lean}`(∅ : Finset α)`. -/
 @[simp]
 theorem coe_eq_empty {α : Type*} (s : powersetCard α 0) : (s : Finset α) = ∅ :=
   Finset.card_eq_zero.mp (card_eq s)
 
-/-- The empty finite set is the unique `0`-element subset of `α`. -/
+/-- The empty finite set is the unique $`0`-element subset of {lean}`α`. -/
 instance instUniqueZero {α : Type*} : Unique (powersetCard α 0) where
   default := ⟨∅, Finset.card_empty⟩
   uniq s := Subtype.ext (coe_eq_empty s)
 
-/-- When `d = Fintype.card α`, `Set.powersetCard α d` has at most one element. -/
+/-- When {lean}`d = Fintype.card α`, {lean}`Set.powersetCard α d` has at most one element. -/
 theorem subsingleton_of_card_eq {α : Type*} [Fintype α] {d : ℕ} (hd : d = Fintype.card α) :
     Subsingleton (powersetCard α d) :=
   ⟨fun s t ↦ Subtype.ext <|
     (Finset.eq_univ_of_card _ ((card_eq s).trans hd)).trans
       (Finset.eq_univ_of_card _ ((card_eq t).trans hd)).symm⟩
 
-/-- A finite type `α` has at most one `Fintype.card α`-element subset. -/
+/-- A finite type {lean}`α` has at most one {lean}`Fintype.card α`-element subset. -/
 instance instSubsingletonCard {α : Type*} [Fintype α] :
     Subsingleton (powersetCard α (Fintype.card α)) :=
   subsingleton_of_card_eq rfl
@@ -196,49 +209,51 @@ section OmitOne
 
 variable {α : Type*} [DecidableEq α] [Fintype α] {p : ℕ}
 
-/-- The equivalence sending `a : α` to the `p`-element subset `Finset.univ.erase a` omitting `a`,
-where `p + 1 = Fintype.card α`. -/
+/-- The equivalence sending $`a : \alpha` to the {lean}`p`-element subset
+$`\operatorname{univ} \setminus \{a\}` omitting $`a`, where {lean}`p + 1 = Fintype.card α`. -/
 noncomputable def omitOne (hm : p + 1 = Fintype.card α) : α ≃ powersetCard α p :=
   ofSingleton.trans (compl hm)
 
-/-- `omitOne hm a` is the complement of the singleton `{a}`. -/
+/-- {lean}`omitOne hm a` is the complement of the singleton {lean}`({a} : Finset α)`. -/
 theorem omitOne_apply (hm : p + 1 = Fintype.card α) (a : α) :
     omitOne hm a = compl hm (ofSingleton a) :=
   (rfl)
 
-/-- The finite set underlying `omitOne hm a` is `Finset.univ.erase a`. -/
+/-- The finite set underlying {lean}`omitOne hm a` is {lean}`Finset.univ.erase a`. -/
 @[simp]
 theorem coe_omitOne (hm : p + 1 = Fintype.card α) (a : α) :
     ((omitOne hm a : powersetCard α p) : Finset α) = Finset.univ.erase a := by
   ext b
   simp [omitOne_apply, Finset.mem_erase]
 
-/-- An element belongs to `omitOne hm a` precisely when it differs from `a`. -/
+/-- An element belongs to {lean}`omitOne hm a` precisely when it differs from {lean}`a`. -/
 @[simp, grind =]
 theorem mem_omitOne {hm : p + 1 = Fintype.card α} {a b : α} :
     b ∈ omitOne hm a ↔ b ≠ a := by
   rw [← mem_coe_iff, coe_omitOne, Finset.mem_erase]
   simp
 
-/-- Taking the complement of `omitOne hm a` recovers the singleton `{a}`. -/
+/-- Taking the complement of {lean}`omitOne hm a` recovers the singleton {lean}`({a} : Finset α)`.
+-/
 @[simp]
 theorem compl_omitOne (hm : p + 1 = Fintype.card α) (a : α) :
     compl ((Nat.add_comm 1 p).trans hm) (omitOne hm a) = ofSingleton a := by
   rw [omitOne_apply, ← compl_symm (hm := hm), Equiv.symm_apply_apply]
 
-/-- `(omitOne hm).symm s` recovers the unique element outside `s` via `compl` and
-`ofSingleton.symm`. -/
+/-- {lean}`(omitOne hm).symm s` recovers the unique element outside {lean}`s` via {name}`compl` and
+{lean}`ofSingleton.symm`. -/
 theorem omitOne_symm_apply (hm : p + 1 = Fintype.card α) (s : powersetCard α p) :
     (omitOne hm).symm s = ofSingleton.symm (compl ((Nat.add_comm 1 p).trans hm) s) := by
   simp [omitOne, compl_symm]
 
-/-- `(omitOne hm).symm s` equals `a` precisely when `a` does not belong to `s`. -/
+/-- {lean}`(omitOne hm).symm s` equals {lean}`a` precisely when {lean}`a` does not belong to
+{lean}`s`. -/
 theorem omitOne_symm_apply_eq_iff {hm : p + 1 = Fintype.card α} {s : powersetCard α p} {a : α} :
     (omitOne hm).symm s = a ↔ a ∉ s := by
   rw [Equiv.symm_apply_eq, eq_iff_subset, coe_omitOne, Finset.subset_erase]
   simp [mem_coe_iff]
 
-/-- The element `(omitOne hm).symm s` omitted by `s` does not belong to `s`. -/
+/-- The element {lean}`(omitOne hm).symm s` omitted by {lean}`s` does not belong to {lean}`s`. -/
 @[simp, grind .]
 theorem omitOne_symm_notMem (hm : p + 1 = Fintype.card α) (s : powersetCard α p) :
     (omitOne hm).symm s ∉ s :=
@@ -246,52 +261,55 @@ theorem omitOne_symm_notMem (hm : p + 1 = Fintype.card α) (s : powersetCard α 
 
 end OmitOne
 
-/-- Two distinct `n`-element subsets of `α` meet in fewer than `n` points. -/
+/-- Two distinct {lean}`n`-element subsets of {lean}`α` meet in fewer than {lean}`n` points. -/
 theorem card_inter_lt_of_ne {α : Type*} [DecidableEq α] {n : ℕ} {s t : powersetCard α n}
     (h : s ≠ t) : ((s : Finset α) ∩ t).card < n := by
   by_contra! hn
   refine h (eq_iff_subset.2 (Finset.inter_eq_left.1 ?_))
   exact Finset.eq_of_subset_of_card_le Finset.inter_subset_left (by rw [card_eq]; exact hn)
 
-/-- The three-element subset enumerated by an embedding `f : Fin 3 ↪ α` is `{f 0, f 1, f 2}`. -/
+/-- The three-element subset enumerated by an embedding {lean}`f : Fin 3 ↪ α` is
+{lean}`({f 0, f 1, f 2} : Finset α)`.
+-/
 theorem val_ofFinEmb_fin_three {α : Type*} [DecidableEq α] (f : Fin 3 ↪ α) :
     (ofFinEmb 3 α f : Finset α) = {f 0, f 1, f 2} := by
   ext v
   simp [val_ofFinEmb, Fin.exists_fin_succ, eq_comm]
 
-/-- The number of `n`-element subsets of a finite type `α` is `(card α).choose n`. -/
+/-- The number of {lean}`n`-element subsets of a finite type {lean}`α` is
+{lean}`(Fintype.card α).choose n`. -/
 theorem fintypeCard {α : Type*} [Fintype α] (n : ℕ) :
     Fintype.card (powersetCard α n) = (Fintype.card α).choose n := by
   rw [← Nat.card_eq_fintype_card, powersetCard.card, Nat.card_eq_fintype_card]
 
-/-- An enumeration of the `j`-element subsets of `Fin m` by `Fin (m.choose j)`. -/
+/-- An enumeration of the {lean}`j`-element subsets of {lean}`Fin m` by {lean}`Fin (m.choose j)`. -/
 noncomputable def finChooseEquiv (m j : ℕ) : powersetCard (Fin m) j ≃ Fin (m.choose j) :=
   Fintype.equivFinOfCardEq <| by rw [fintypeCard, Fintype.card_fin]
 
-/-- A product over the `n`-element subsets of a finite type is the product over the `n`-element
-members of `Finset.univ.powersetCard n`. -/
-@[to_additive /-- A sum over the `n`-element subsets of a finite type is the sum over the
-`n`-element members of `Finset.univ.powersetCard n`. -/]
+/-- A product over the {lean}`n`-element subsets of a finite type is the product over the
+{lean}`n`-element members of {lean}`(Finset.univ : Finset α).powersetCard n`. -/
+@[to_additive /-- A sum over the {lean}`n`-element subsets of a finite type is the sum over the
+{lean}`n`-element members of {lean}`(Finset.univ : Finset α).powersetCard n`. -/]
 theorem prod_eq_prod_powersetCard_univ {α β : Type*} [CommMonoid β] [Fintype α] (n : ℕ)
     (g : Finset α → β) :
     ∏ t : powersetCard α n, g t = ∏ t ∈ Finset.univ.powersetCard n, g t :=
   (Finset.prod_subtype _ (fun _ ↦ Finset.mem_powersetCard_univ.trans mem_iff.symm) g).symm
 
-/-- **Double counting over the `n`-element subsets of a finite type**: for `0 < n`, the product
-over the `n`-element subsets of the products over their elements is
-`(∏ i, f i) ^ (card α - 1).choose (n - 1)`. -/
-@[to_additive /-- **Double counting over the `n`-element subsets of a finite type**: for `0 < n`,
-the sum over the `n`-element subsets of the sums over their elements is
-`(card α - 1).choose (n - 1) • ∑ i, f i`. -/]
+/-- *Double counting over the {lean}`n`-element subsets of a finite type*: for $`0 < n`, the product
+over the {lean}`n`-element subsets of the products over their elements is
+{lean}`(∏ i, f i) ^ (Fintype.card α - 1).choose (n - 1)`. -/
+@[to_additive /-- *Double counting over the {lean}`n`-element subsets of a finite type*: for
+$`0 < n`, the sum over the {lean}`n`-element subsets of the sums over their elements is
+$`\binom{\operatorname{card}(\alpha) - 1}{n - 1} \cdot \sum_i f(i)`. -/]
 theorem prod_prod {α β : Type*} [CommMonoid β] [Fintype α] {n : ℕ} (hn : 0 < n) (f : α → β) :
     ∏ t : powersetCard α n, ∏ i ∈ (t : Finset α), f i =
       (∏ i, f i) ^ (Fintype.card α - 1).choose (n - 1) := by
   rw [← Finset.card_univ, ← Finset.prod_powersetCard_prod hn]
   exact prod_eq_prod_powersetCard_univ n fun t ↦ ∏ i ∈ t, f i
 
-/-- The product over the `r`-element subsets `S` of a finite type of `f (∏_{i ∈ S} d i)` is the
-product of `f` over the products of the `r`-element sub-multisets of the values of `d`, counted
-with multiplicity. -/
+/-- The product over the {lean}`r`-element subsets $`S` of a finite type of
+$`f\left(\prod_{i \in S} d(i)\right)` is the product of {lean}`f` over the products of the
+{lean}`r`-element sub-multisets of the values of {lean}`d`, counted with multiplicity. -/
 theorem prod_eq_multiset_prod_powersetCard {α M K : Type*} [Fintype α] [CommMonoid M]
     [CommMonoid K] (d : α → K) (f : K → M) (r : ℕ) :
     ∏ S : powersetCard α r, f (∏ i ∈ (S : Finset α), d i) =
@@ -302,8 +320,8 @@ theorem prod_eq_multiset_prod_powersetCard {α M K : Type*} [Fintype α] [CommMo
 
 variable {β : Type*} {r : ℕ}
 
-/-- The embeddings `Fin r ↪ β` with unordered image `t` correspond to the embeddings of `Fin r`
-into `t`. -/
+/-- The embeddings {lean}`Fin r ↪ β` with unordered image {lean}`t` correspond to the embeddings of
+{lean}`Fin r` into {lean}`t`. -/
 def ofFinEmbFiberEquiv (t : Set.powersetCard β r) :
     {f : Fin r ↪ β // ofFinEmb r β f = t} ≃ (Fin r ↪ t.val) where
   toFun f :=
@@ -316,30 +334,30 @@ def ofFinEmbFiberEquiv (t : Set.powersetCard β r) :
   left_inv _ := Subtype.ext (Function.Embedding.ext fun _ ↦ rfl)
   right_inv _ := Function.Embedding.ext fun _ ↦ Subtype.ext rfl
 
-/-- The embedding `ofFinEmbFiberEquiv t f` takes the same values as `f`. -/
+/-- The embedding {lean}`ofFinEmbFiberEquiv t f` takes the same values as {lean}`f`. -/
 @[simp]
 theorem ofFinEmbFiberEquiv_apply_coe (t : Set.powersetCard β r)
     (f : {f : Fin r ↪ β // ofFinEmb r β f = t}) (i : Fin r) :
     (ofFinEmbFiberEquiv t f i : β) = f.val i :=
   (rfl)
 
-/-- The embedding `(ofFinEmbFiberEquiv t).symm g` takes the same values as `g`. -/
+/-- The embedding {lean}`(ofFinEmbFiberEquiv t).symm g` takes the same values as {lean}`g`. -/
 @[simp]
 theorem ofFinEmbFiberEquiv_symm_apply_coe (t : Set.powersetCard β r)
     (g : Fin r ↪ t.val) (i : Fin r) :
     ((ofFinEmbFiberEquiv t).symm g).val i = (g i : β) :=
   (rfl)
 
-/-- Exactly `r!` embeddings `Fin r ↪ β` have a prescribed `r`-element subset `t` as unordered
-image. -/
+/-- Exactly $`r!` embeddings {lean}`Fin r ↪ β` have a prescribed {lean}`r`-element subset {lean}`t`
+as unordered image. -/
 theorem natCard_ofFinEmb_eq (t : Set.powersetCard β r) :
     Nat.card {f : Fin r ↪ β // ofFinEmb r β f = t} = r.factorial := by
   rw [Nat.card_congr (Equiv.subtypeEquivRight fun f ↦ by rw [Subtype.ext_iff, val_ofFinEmb]),
     TauCeti.natCard_embedding_map_univ_eq_factorial (by rw [t.prop, Fintype.card_fin]),
     Fintype.card_fin]
 
-/-- Precomposing an embedding `Fin r ↪ β` with a permutation of `Fin r` leaves its unordered
-image unchanged. -/
+/-- Precomposing an embedding {lean}`Fin r ↪ β` with a permutation of {lean}`Fin r` leaves its
+unordered image unchanged. -/
 @[simp]
 theorem ofFinEmb_trans_perm (σ : Equiv.Perm (Fin r)) (f : Fin r ↪ β) :
     ofFinEmb r β (σ.toEmbedding.trans f) = ofFinEmb r β f :=
@@ -347,8 +365,8 @@ theorem ofFinEmb_trans_perm (σ : Equiv.Perm (Fin r)) (f : Fin r ↪ β) :
     simp only [coe_ofFinEmb, Function.Embedding.coe_trans, Equiv.coe_toEmbedding]
     exact σ.surjective.range_comp f
 
-/-- Precomposing an injective `r`-tuple with a permutation of `Fin r` leaves its unordered
-image unchanged. -/
+/-- Precomposing an injective {lean}`r`-tuple with a permutation of {lean}`Fin r` leaves its
+unordered image unchanged. -/
 @[simp]
 theorem ofFinEmb_comp_perm (σ : Equiv.Perm (Fin r)) (x : Fin r → β)
     (h : Function.Injective (x ∘ σ)) :
@@ -357,8 +375,8 @@ theorem ofFinEmb_comp_perm (σ : Equiv.Perm (Fin r)) (x : Fin r → β)
     Function.Embedding.ext fun _ ↦ rfl
   rw [htr, ofFinEmb_trans_perm]
 
-/-- Two embeddings `Fin r ↪ β` have the same unordered image if and only if they differ by a
-permutation of `Fin r`. -/
+/-- Two embeddings {lean}`Fin r ↪ β` have the same unordered image if and only if they differ by a
+permutation of {lean}`Fin r`. -/
 theorem ofFinEmb_eq_iff_exists_perm (f g : Fin r ↪ β) :
     ofFinEmb r β f = ofFinEmb r β g ↔ ∃ σ : Equiv.Perm (Fin r), ⇑f = ⇑g ∘ σ := by
   refine ⟨fun h ↦ ?_, ?_⟩
@@ -378,25 +396,26 @@ namespace Equiv
 
 variable {α β γ : Type*}
 
-/-- A bijection `e : α ≃ β` induces a bijection of the `k`-element subsets of `α` with those of
-`β`, given by `s ↦ s.map e`. -/
+/-- A bijection $`e : \alpha \simeq \beta` induces a bijection of the {lean}`k`-element subsets of
+{lean}`α` with those of {lean}`β`, given by {lean}`fun s : Finset α => s.map e.toEmbedding`. -/
 def finsetCardCongr (e : α ≃ β) (k : ℕ) :
     {s : Finset α | s.card = k} ≃ {s : Finset β | s.card = k} :=
   e.finsetCongr.subtypeEquiv fun s => by simp
 
-/-- The bijection `e.finsetCardCongr k` sends `s` to `s.map e`. -/
+/-- The bijection {lean}`e.finsetCardCongr k` sends {lean}`s` to
+{lean}`(s : Finset α).map e.toEmbedding`. -/
 @[simp]
 theorem val_finsetCardCongr_apply (e : α ≃ β) (k : ℕ) (s : {s : Finset α | s.card = k}) :
     (e.finsetCardCongr k s : Finset β) = (s : Finset α).map e.toEmbedding :=
   (rfl)
 
-/-- The bijection `e.finsetCardCongr k` is the map of `k`-element subsets induced by the
-embedding `e.toEmbedding`. -/
+/-- The bijection {lean}`e.finsetCardCongr k` is the map of {lean}`k`-element subsets induced by the
+embedding {lean}`e.toEmbedding`. -/
 theorem finsetCardCongr_apply_eq_map (e : α ≃ β) (k : ℕ) (s : Set.powersetCard α k) :
     e.finsetCardCongr k s = Set.powersetCard.map k e.toEmbedding s :=
   (rfl)
 
-/-- The identity of `α` induces the identity of its `k`-element subsets. -/
+/-- The identity of {lean}`α` induces the identity of its {lean}`k`-element subsets. -/
 @[simp]
 theorem finsetCardCongr_refl (k : ℕ) : (Equiv.refl α).finsetCardCongr k = Equiv.refl _ := by
   ext s : 2
@@ -410,14 +429,14 @@ theorem finsetCardCongr_trans (e : α ≃ β) (f : β ≃ γ) (k : ℕ) :
   ext s : 2
   simp [Finset.map_map]
 
-/-- The inverse of the bijection induced by `e` is induced by `e.symm`. -/
+/-- The inverse of the bijection induced by {lean}`e` is induced by {lean}`e.symm`. -/
 @[simp]
 theorem finsetCardCongr_symm (e : α ≃ β) (k : ℕ) :
     (e.finsetCardCongr k).symm = e.symm.finsetCardCongr k :=
   (rfl)
 
-/-- Any `k`-element subset of `α` is carried to any other by the bijection induced by a
-permutation of `α`. -/
+/-- Any {lean}`k`-element subset of {lean}`α` is carried to any other by the bijection induced by a
+permutation of {lean}`α`. -/
 theorem Perm.exists_finsetCardCongr_apply_eq {k : ℕ} (A B : {s : Finset α | s.card = k}) :
     ∃ σ : Equiv.Perm α, σ.finsetCardCongr k A = B :=
   let ⟨σ, hσ⟩ := Equiv.Perm.exists_map_finset_eq (A : Finset α) B (A.property.trans B.property.symm)
@@ -427,8 +446,8 @@ end Equiv
 
 namespace Set.powersetCard
 
-/-- Counting the `n`-element subsets with a property is unchanged by transporting them along an
-equivalence of the ground types. -/
+/-- Counting the {lean}`n`-element subsets with a property is unchanged by transporting them along
+an equivalence of the ground types. -/
 theorem card_filter_map_equiv {α β : Type*} [Fintype α] [Fintype β] (n : ℕ) (e : α ≃ β)
     (p : powersetCard β n → Prop) [DecidablePred p] :
     (Finset.univ.filter fun s : powersetCard α n ↦ p (map n e.toEmbedding s)).card =
@@ -437,8 +456,8 @@ theorem card_filter_map_equiv {α β : Type*} [Fintype α] [Fintype β] (n : ℕ
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     rfl
 
-/-- Counting the `n`-element subsets whose underlying finite sets have a property is counting the
-finite sets with that property in `Finset.univ.powersetCard n`. -/
+/-- Counting the {lean}`n`-element subsets whose underlying finite sets have a property is counting
+the finite sets with that property in {lean}`(Finset.univ : Finset α).powersetCard n`. -/
 theorem card_filter_val {α : Type*} [Fintype α] (n : ℕ) (q : Finset α → Prop) [DecidablePred q] :
     (Finset.univ.filter fun s : powersetCard α n ↦ q s.val).card =
       ((Finset.univ.powersetCard n).filter q).card := by
@@ -450,9 +469,11 @@ theorem card_filter_val {α : Type*} [Fintype α] (n : ℕ) (q : Finset α → P
     Finset.mem_powersetCard, Finset.subset_univ, mem_iff]
   tauto
 
-/-- If `card ι ≤ k` and `card ι + k ≤ card α`, there are disjoint pairs
-`{p (.inl r), p (.inr r)}` of points of `α` indexed by `ι` and a `k`-element subset containing the
-first point of every pair and the second point of none. -/
+/-- If $`\operatorname{card} \iota \le k` and
+$`\operatorname{card} \iota + k \le \operatorname{card} \alpha`, there are disjoint pairs
+$`\{p(\operatorname{inl}(r)), p(\operatorname{inr}(r))\}` of points of {lean}`α` indexed by
+{lean}`ι` and a {lean}`k`-element subset containing the first point of every pair and the second
+point of none. -/
 theorem exists_embedding_sum_inl_mem_inr_notMem {α ι : Type*} [Fintype α] [Fintype ι] {k : ℕ}
     (hk : Fintype.card ι ≤ k) (hn : Fintype.card ι + k ≤ Fintype.card α) :
     ∃ (p : ι ⊕ ι ↪ α) (B : powersetCard α k),
@@ -470,9 +491,9 @@ theorem exists_embedding_sum_inl_mem_inr_notMem {α ι : Type*} [Fintype α] [Fi
     ofCard hB, fun r => by simp, fun r => by simpa using (e₂ r).property⟩
 
 open Finset in
-/-- **Counting exchanges.** For a `k`-subset `t`, a set `A ⊆ t` and a set `B` disjoint from `t`,
-exactly `#A * #B` of the `k`-subsets of `ι` arise from `t` by exchanging an element of `A` for an
-element of `B`. -/
+/-- *Counting exchanges.* For a {lean}`k`-subset {lean}`t`, a set $`A \subseteq t` and a set
+{lean}`B` disjoint from {lean}`t`, exactly {lean}`#A * #B` of the {lean}`k`-subsets of {lean}`ι`
+arise from {lean}`t` by exchanging an element of {lean}`A` for an element of {lean}`B`. -/
 theorem card_filter_exists_eq_insert_erase {ι : Type*} [DecidableEq ι] [Fintype ι] {k : ℕ}
     (t : {s : Finset ι | s.card = k}) {A B : Finset ι} (hA : A ⊆ t) (hB : Disjoint B t) :
     #{u : {s : Finset ι | s.card = k} | ∃ a ∈ A, ∃ b ∈ B,

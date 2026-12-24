@@ -9,33 +9,39 @@ public import Mathlib.Algebra.BigOperators.Ring.List
 public import Mathlib.Algebra.GroupWithZero.Nat
 public import Mathlib.Data.Nat.Log
 import Mathlib.Data.Nat.Find
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer logarithms and rounding to powers
 
-Appending a base-`b` digit `e < b` to a positive natural number `n` raises its integer logarithm
-by one: `Nat.log b (b * n + e) = Nat.log b n + 1`. This complements Mathlib's `Nat.log_mul_base`,
-which is the case `e = 0` with the factors in the other order. Repeatedly halving `n ≥ 1` reaches
-a positive value below `K ≥ 2` within `log₂ n` steps.
+Appending a base-$`b` digit $`e < b` to a positive natural number $`n` raises its integer logarithm
+by one: {forward_lean}`Nat.log b (b * n + e) = Nat.log b n + 1`. This complements Mathlib's
+{name}`Nat.log_mul_base`, which is the case $`e = 0` with the factors in the other order. Repeatedly
+halving $`n \ge 1` reaches a positive value below $`K \ge 2` within $`\log_2 n` steps.
 
 ## Main results
 
-* `TauCeti.Nat.log_mul_add`: `Nat.log b (b * n + e) = Nat.log b n + 1` for `n ≠ 0` and `e < b`.
-* `Nat.pow_clog_lt_mul_self`: rounding a positive natural number up to a power of `b > 1`
-  increases it by a factor strictly less than `b`.
-* `Nat.add_log_le_log_mul`: `Nat.log b m + Nat.log b n ≤ Nat.log b (m * n)` for `m, n ≠ 0`.
-* `Nat.sum_map_log_le_log_prod`: the integer logarithms of the members of a list of positive
-  natural numbers add up to at most the integer logarithm of their product.
-* `Nat.log_pow_add`: `Nat.log b (b ^ k + i) = k` for `i < (b - 1) * b ^ k`.
-* `Nat.exists_div_pow_two_lt`: for `n ≥ 1` and `K ≥ 2`, the first halving `n / 2 ^ J` below `K`
-  is positive and has `J ≤ Nat.log 2 n`.
+* {forward}`TauCeti.Nat.log_mul_add`: {forward_lean}`Nat.log b (b * n + e) = Nat.log b n + 1` for
+  $`n \ne 0` and $`e < b`.
+* {forward}`Nat.pow_clog_lt_mul_self`: rounding a positive natural number up to a power of $`b > 1`
+  increases it by a factor strictly less than $`b`.
+* {forward}`Nat.add_log_le_log_mul`: {forward_lean}`Nat.log b m + Nat.log b n ≤ Nat.log b (m * n)`
+  for $`m, n \ne 0`.
+* {forward}`Nat.sum_map_log_le_log_prod`: the integer logarithms of the members of a list of
+  positive natural numbers add up to at most the integer logarithm of their product.
+* {forward}`Nat.log_pow_add`: {forward_lean}`Nat.log b (b ^ k + i) = k` for
+  $`i < (b - 1) \cdot b^k`.
+* {forward}`Nat.exists_div_pow_two_lt`: for $`n \ge 1` and $`K \ge 2`, the first halving $`n / 2^J`
+  below $`K` is positive and has {forward_lean}`J ≤ Nat.log 2 n`.
 -/
 
 public section
 
 namespace TauCeti.Nat
 
-/-- Appending a base-`b` digit to a positive number raises its integer logarithm by one. -/
+/-- Appending a base-{lean}`b` digit to a positive number raises its integer logarithm by one. -/
 theorem log_mul_add {b n e : ℕ} (hb : 1 < b) (hn : n ≠ 0) (he : e < b) :
     Nat.log b (b * n + e) = Nat.log b n + 1 := by
   have hle : b ≤ b * n + e :=
@@ -47,7 +53,7 @@ end TauCeti.Nat
 
 namespace Nat
 
-/-- The smallest power of `b > 1` above a positive `n` is strictly less than `b * n`. -/
+/-- The smallest power of $`b > 1` above a positive {lean}`n` is strictly less than $`b \cdot n`. -/
 theorem pow_clog_lt_mul_self {b n : ℕ} (hb : 1 < b) (hn : 0 < n) :
     b ^ clog b n < b * n := by
   rcases eq_or_lt_of_le (Nat.one_le_iff_ne_zero.mpr hn.ne') with h | h
@@ -81,8 +87,8 @@ theorem sum_map_log_le_log_prod (b : ℕ) {l : List ℕ} (hl : 0 ∉ l) :
     exact (Nat.add_le_add_left (ih hl.2) _).trans <| add_log_le_log_mul b (Ne.symm hl.1)
       (List.prod_ne_zero hl.2)
 
-/-- The first integer halving of `n` that goes below `K` stays positive and occurs in at most
-`log₂ n` steps, provided `n ≥ 1` and `K ≥ 2`. -/
+/-- The first integer halving of {lean}`n` that goes below {lean}`K` stays positive and occurs in at
+most $`\log_2 n` steps, provided $`n \ge 1` and $`K \ge 2`. -/
 theorem exists_div_pow_two_lt {n K : ℕ} (hn : 1 ≤ n) (hK : 2 ≤ K) :
     ∃ J : ℕ, J ≤ log 2 n ∧ (∀ j < J, K ≤ n / 2 ^ j) ∧ 1 ≤ n / 2 ^ J ∧ n / 2 ^ J < K := by
   have hpow := pow_log_le_self 2 (by omega : n ≠ 0)
@@ -97,8 +103,8 @@ theorem exists_div_pow_two_lt {n K : ℕ} (hn : 1 ≤ n) (hK : 2 ≤ K) :
   · apply (le_div_iff_mul_le (Nat.two_pow_pos _)).2
     simpa using (Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.find_min' hex hlast)).trans hpow
 
-/-- Adding to `b ^ k` a number below `(b - 1) * b ^ k` stays below `b ^ (k + 1)`, so it keeps
-the integer logarithm in base `b` equal to `k`. -/
+/-- Adding to $`b^k` a number below $`(b - 1) \cdot b^k` stays below $`b^{k + 1}`, so it keeps
+the integer logarithm in base {lean}`b` equal to {lean}`k`. -/
 theorem log_pow_add {b k i : ℕ} (hi : i < (b - 1) * b ^ k) : Nat.log b (b ^ k + i) = k := by
   refine Nat.log_eq_of_pow_le_of_lt_pow (Nat.le_add_right _ _) ?_
   rcases b with _ | b

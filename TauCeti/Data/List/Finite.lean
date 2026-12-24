@@ -12,6 +12,9 @@ import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Basic.Finite.Prod
 import Mathlib.Data.Fintype.List
 import Mathlib.Data.Nat.Cast.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite lists over finite types
@@ -23,14 +26,15 @@ to a duplicate-free list covering every element.
 
 ## Main results
 
-* `TauCeti.finite_setOf_sum_map_le`: a finite cutoff alphabet gives finitely many words
+* {forward}`TauCeti.finite_setOf_sum_map_le`: a finite cutoff alphabet gives finitely many words
   below the same positive integer-weight cutoff.
-* `TauCeti.finite_setOf_sum_map_le_nat`: the finite-cutoff theorem for positive natural weights.
-* `List.finite_setOf_sum_map_snd_add_one_le`: words in pairs of a finite label and a
+* {forward}`TauCeti.finite_setOf_sum_map_le_nat`: the finite-cutoff theorem for positive natural
+  weights.
+* {forward}`List.finite_setOf_sum_map_snd_add_one_le`: words in pairs of a finite label and a
   natural number have finite cutoffs when each weight is the second entry plus one.
-* `List.Nodup.exists_append_forall_mem`: completes a duplicate-free list over a finite type to a
-  duplicate-free list containing every element.
-* `Set.Finite.nodup_blocks`: a finite set of lists admits finitely many records
+* {forward}`List.Nodup.exists_append_forall_mem`: completes a duplicate-free list over a finite type
+  to a duplicate-free list containing every element.
+* {forward}`Set.Finite.nodup_blocks`: a finite set of lists admits finitely many records
   formed by placing one duplicate-free label block in each gap.
 -/
 
@@ -84,8 +88,9 @@ end TauCeti
 
 namespace List
 
-/-- Over a finite alphabet `α`, there are finitely many words `l : List (α × ℕ)` whose total
-degree `(l.map fun p => p.2 + 1).sum` is at most `K`. -/
+/-- Over a finite alphabet {lean}`α`, there are finitely many words $`l` of type
+{lean}`List (α × ℕ)` whose total degree {lean}`fun l : List (α × ℕ) => (l.map fun p => p.2 + 1).sum`
+evaluated at $`l` is at most {lean}`K`. -/
 theorem finite_setOf_sum_map_snd_add_one_le (α : Type*) [Finite α] (K : ℕ) :
     {l : List (α × ℕ) | (l.map fun p => p.2 + 1).sum ≤ K}.Finite := by
   let w (p : α × ℕ) := p.2 + 1
@@ -113,8 +118,8 @@ end List
 /-- A finite set of lists admits finitely many records with one duplicate-free block
 of labels before, between, and after its entries, over a finite label type.
 
-Adapted from `Mei/Algebra/PositiveDegrees/Word.lean` at commit
-`bf3986029ff4d3eb4025d4067489511b0724374e` (Apache 2.0, Mei contributors, author Codex). -/
+Adapted from Mei/Algebra/PositiveDegrees/Word.lean at commit
+bf3986029ff4d3eb4025d4067489511b0724374e (Apache 2.0, Mei contributors, author Codex). -/
 theorem Set.Finite.nodup_blocks {α ι : Type*} [Finite ι] {S : Set (List α)}
     (hS : S.Finite) :
     {p : List α × List (List ι) |

@@ -11,23 +11,28 @@ public import TauCeti.Condensed.Light.TopologicalModule
 
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Topology.Category.LightProfinite.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The light solidification of the real line vanishes
 
-Every morphism from the light condensed module of a real topological vector space `E` to a light
-solid module is zero (`TauCeti.lightCondModOfTop_hom_eq_zero`). Hence the light solidification of
-`E` is zero, and `E` is not light solid unless it is trivial. For `E = ℝ` over `ℤ` this says that
-the solidification of the topological group `ℝ` is `0`; in particular `ℝ` is not solid.
+Every morphism from the light condensed module of a real topological vector space $`E` to a light
+solid module is zero ({forward}`TauCeti.lightCondModOfTop_hom_eq_zero`). Hence the light
+solidification of $`E` is zero, and $`E` is not light solid unless it is trivial. For
+$`E = \mathbb{R}` over $`\mathbb{Z}` this says that the solidification of the topological group
+$`\mathbb{R}` is $`0`; in particular $`\mathbb{R}` is not solid.
 
-The proof uses the double null sequence `b n m = 1 / (m + 1)` for `n ≤ m`, and `0` otherwise.
-Each column `b · m` sums to `1`, but the tail sums `∑_{k ≥ n} b k m` do not tend to `0`
-uniformly in `m`, so they do not form a null family in `E`. In a solid module `M` the image of
-`b • v` under `f : E ⟶ M` has a unique family `x` of tail sums. Its difference in `m` is the image
-of the null family `t n m = -n / ((m + 1) (m + 2))` (for `n ≤ m + 1`), which vanishes at `n = 0`.
-So `x 0` is a null sequence in `m` fixed by the shift, hence zero; but `x 0 0 = f v`.
+The proof uses the double null sequence $`b(n, m) = 1 / (m + 1)` for $`n \le m`, and $`0` otherwise.
+Each column $`b \cdot m` sums to $`1`, but the tail sums $`\sum_{k \ge n} b k m` do not tend to $`0`
+uniformly in $`m`, so they do not form a null family in $`E`. In a solid module $`M` the image of
+$`b \cdot v` under $`f : E \longrightarrow M` has a unique family $`x` of tail sums. Its difference
+in $`m` is the image of the null family $`t(n, m) = -n / ((m + 1)(m + 2))` (for $`n \le m + 1`),
+which vanishes at $`n = 0`. So $`x(0)` is a null sequence in $`m` fixed by the shift, hence zero;
+but $`x(0, 0) = f(v)`.
 
-The null-sequence criterion for solidity is that of Rodríguez Camargo, *Notes on Solid Geometry*,
+The null-sequence criterion for solidity is that of Rodríguez Camargo, _Notes on Solid Geometry_,
 Definition 3.2.1.
 -/
 
@@ -40,16 +45,17 @@ open CategoryTheory Category Limits MonoidalCategory CartesianMonoidalCategory L
 
 namespace TauCeti
 
-/-! ### The double null sequence -/
+/-! ## The double null sequence -/
 
-/-- The double null sequence `b n m = 1 / (m + 1)` for `n ≤ m`, and `0` otherwise. -/
+/-- The double null sequence $`b(n, m) = 1 / (m + 1)` for $`n \le m`, and $`0` otherwise. -/
 private noncomputable def blockCoeff (n m : ℕ) : ℝ := if n ≤ m then ((m : ℝ) + 1)⁻¹ else 0
 
-/-- The tail sums in `n` of the difference in `m` of `blockCoeff`. -/
+/-- The tail sums in {lean}`n` of the difference in {lean}`m` of {name}`blockCoeff`. -/
 private noncomputable def tailCoeff (n m : ℕ) : ℝ :=
   if n ≤ m + 1 then -((n : ℝ) / (((m : ℝ) + 1) * ((m : ℝ) + 2))) else 0
 
-/-- The difference in `m` of `blockCoeff` is the difference in `n` of `tailCoeff`. -/
+/-- The difference in {lean}`m` of {name}`blockCoeff` is the difference in {lean}`n` of
+{name}`tailCoeff`. -/
 private lemma blockCoeff_sub_blockCoeff_succ (n m : ℕ) :
     blockCoeff n m - blockCoeff n (m + 1) = tailCoeff n m - tailCoeff (n + 1) m := by
   unfold blockCoeff tailCoeff
@@ -93,7 +99,7 @@ private lemma abs_tailCoeff_le (n m : ℕ) :
   · simp only [abs_zero]
     exact ⟨by positivity, by positivity⟩
 
-/-- The decay rate `1 / (n + 1)` on the convergent sequence, vanishing at infinity. -/
+/-- The decay rate $`1 / (n + 1)` on the convergent sequence, vanishing at infinity. -/
 private noncomputable def decay (x : OnePoint ℕ) : ℝ := x.elim 0 fun n ↦ ((n : ℝ) + 1)⁻¹
 
 private lemma decay_coe (n : ℕ) : decay n = ((n : ℝ) + 1)⁻¹ := by
@@ -111,7 +117,7 @@ private lemma continuous_decay : Continuous decay :=
 private noncomputable def nullExt (F : ℕ → ℕ → ℝ) (p : OnePoint ℕ × OnePoint ℕ) : ℝ :=
   p.1.elim 0 fun n ↦ p.2.elim 0 (F n)
 
-/-- A double sequence decaying like `1 / (n + 1)` and `1 / (m + 1)` extends continuously by zero
+/-- A double sequence decaying like $`1 / (n + 1)` and $`1 / (m + 1)` extends continuously by zero
 to the product of two convergent sequences. -/
 private lemma continuous_nullExt (F : ℕ → ℕ → ℝ)
     (hF : ∀ n m, |F n m| ≤ ((n : ℝ) + 1)⁻¹ ∧ |F n m| ≤ ((m : ℝ) + 1)⁻¹) :
@@ -152,7 +158,7 @@ section Vanishing
 variable {R : Type u} [CommRing R] {E : Type u} [AddCommGroup E] [Module R E] [TopologicalSpace E]
   [IsTopologicalAddGroup E] [ContinuousConstSMul R E] [Module ℝ E] [ContinuousSMul ℝ E]
 
-/-- The family `(n, m, s) ↦ F n m • v s` of double null sequences in `E`. -/
+/-- The family $`(n, m, s) \mapsto F n m \cdot v s` of double null sequences in {lean}`E`. -/
 private noncomputable def doubleNullSection (F : ℕ → ℕ → ℝ)
     (hF : ∀ n m, |F n m| ≤ ((n : ℝ) + 1)⁻¹ ∧ |F n m| ≤ ((m : ℝ) + 1)⁻¹) {S : LightProfinite.{u}}
     (v : C(S, E)) :
@@ -186,7 +192,7 @@ private lemma pointZero_apply (a : LightProfinite.of PUnit.{u + 1}) :
   rfl
 
 /-- Restriction of a double family to its first row, keeping the second coordinate as the
-null-sequence coordinate: `(m, *, s) ↦ (0, m, s)`. -/
+null-sequence coordinate: $`(m, \cdot, s) \mapsto (0, m, s)`. -/
 private noncomputable def firstRow (S : LightProfinite.{u}) :
     liftedSequence.{u} ⊗ (LightProfinite.of PUnit.{u + 1} ⊗ S) ⟶
       liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ S) :=
@@ -196,7 +202,7 @@ variable (F : ℕ → ℕ → ℝ)
   (hF : ∀ n m, |F n m| ≤ ((n : ℝ) + 1)⁻¹ ∧ |F n m| ≤ ((m : ℝ) + 1)⁻¹) {S : LightProfinite.{u}}
   (v : C(S, E))
 
-/-- The double family vanishes at `n = ∞`. -/
+/-- The double family vanishes at $`n = \infty`. -/
 private lemma doubleNullSection_map_inftyPoint :
     (lightCondModOfTop R E).obj.map (inftyPoint ▷ (liftedSequence ⊗ S)).op
       (doubleNullSection (R := R) F hF v) = 0 := by
@@ -205,7 +211,7 @@ private lemma doubleNullSection_map_inftyPoint :
     doubleNullSection_apply, map_zero, zero_apply]
   simp [nullExt]
 
-/-- The double family vanishes at `m = ∞`. -/
+/-- The double family vanishes at $`m = \infty`. -/
 private lemma doubleNullSection_map_whiskerLeft_inftyPoint :
     (lightCondModOfTop R E).obj.map (liftedSequence ◁ (inftyPoint ▷ S)).op
       (doubleNullSection (R := R) F hF v) = 0 := by
@@ -221,17 +227,18 @@ private lemma firstRow_prodMk (m : liftedSequence.{u}) (a : LightProfinite.of PU
   rw [pointZero_apply]
 
 variable (S) in
-/-- The double family `blockCoeff • v`. -/
+/-- The double family {name}`blockCoeff` $`\cdot v`. -/
 private noncomputable abbrev blockSection : (lightCondModOfTop R E).obj.obj
     (op (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ S))) :=
   doubleNullSection blockCoeff abs_blockCoeff_le v
 
-/-- The double family `tailCoeff • v`. -/
+/-- The double family {name}`tailCoeff` $`\cdot v`. -/
 private noncomputable abbrev tailSection : (lightCondModOfTop R E).obj.obj
     (op (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ S))) :=
   doubleNullSection tailCoeff abs_tailCoeff_le v
 
-/-- The difference in `m` of `blockSection` is the difference in `n` of `tailSection`. -/
+/-- The difference in $`m` of {name}`blockSection` is the difference in $`n` of {name}`tailSection`.
+-/
 private lemma blockSection_sub_map_natShift :
     blockSection (R := R) S v - (lightCondModOfTop R E).obj.map
         (liftedSequence ◁ (natShift ▷ S)).op (blockSection (R := R) S v) =
@@ -246,7 +253,7 @@ private lemma blockSection_sub_map_natShift :
       nullExt, OnePoint.elim_some, OnePoint.elim_infty, ← sub_smul, sub_self,
       blockCoeff_sub_blockCoeff_succ]
 
-/-- The first row of `tailSection` vanishes. -/
+/-- The first row of {name}`tailSection` vanishes. -/
 private lemma tailSection_map_firstRow :
     (lightCondModOfTop R E).obj.map (firstRow S).op (tailSection (R := R) v) = 0 := by
   refine lightCondModOfTop_sections_ext₃ fun m a s ↦ ?_
@@ -254,7 +261,7 @@ private lemma tailSection_map_firstRow :
     doubleNullSection_apply, map_zero, zero_apply]
   induction m using liftedSequence_cases <;> simp [nullExt, tailCoeff]
 
-/-- The column `m = 0` of `blockSection` vanishes after a shift in `n`. -/
+/-- The column $`m = 0` of {name}`blockSection` vanishes after a shift in $`n`. -/
 private lemma blockSection_map_pointZero_map_natShift :
     (lightCondModOfTop R E).obj.map (natShift ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S)).op
         ((lightCondModOfTop R E).obj.map (liftedSequence ◁ (pointZero ▷ S)).op
@@ -266,7 +273,7 @@ private lemma blockSection_map_pointZero_map_natShift :
   induction n using liftedSequence_cases <;>
     simp [natShift_apply_sequencePoint, natShift_apply_infty, nullExt, blockCoeff]
 
-/-- The column `m = 0` of `blockSection` vanishes at `n = ∞`. -/
+/-- The column $`m = 0` of {name}`blockSection` vanishes at $`n = \infty`. -/
 private lemma blockSection_map_pointZero_map_inftyPoint :
     (lightCondModOfTop R E).obj.map (inftyPoint ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S)).op
         ((lightCondModOfTop R E).obj.map (liftedSequence ◁ (pointZero ▷ S)).op
@@ -277,7 +284,7 @@ private lemma blockSection_map_pointZero_map_inftyPoint :
   rw [pointZero_apply, inftyPoint_apply, blockSection, doubleNullSection_apply]
   simp [nullExt]
 
-/-- The column `m = 0` of `blockSection` is `v` at `n = 0`. -/
+/-- The column $`m = 0` of {name}`blockSection` is {lean}`v` at $`n = 0`. -/
 private lemma blockSection_map_pointZero_map_pointZero :
     (lightCondModOfTop R E).obj.map (pointZero ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S)).op
         ((lightCondModOfTop R E).obj.map (liftedSequence ◁ (pointZero ▷ S)).op
@@ -290,7 +297,7 @@ private lemma blockSection_map_pointZero_map_pointZero :
   rw [pointZero_apply, blockSection, doubleNullSection_apply]
   simp [nullExt, blockCoeff]
 
-/-- The first row at `m = ∞` is the column `m = ∞` at `n = 0`. -/
+/-- The first row at $`m = \infty` is the column $`m = \infty` at $`n = 0`. -/
 private lemma inftyPoint_whiskerRight_comp_firstRow :
     inftyPoint ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S) ≫ firstRow S =
       pointZero ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S) ≫ liftedSequence ◁ (inftyPoint ▷ S) := by
@@ -298,7 +305,7 @@ private lemma inftyPoint_whiskerRight_comp_firstRow :
   simp only [ConcreteCategory.comp_apply, whiskerLeft_prodMk, whiskerRight_prodMk, firstRow_prodMk]
   rw [pointZero_apply]
 
-/-- Taking the first row commutes with the shifts in `m`. -/
+/-- Taking the first row commutes with the shifts in $`m`. -/
 private lemma natShift_whiskerRight_comp_firstRow :
     natShift ▷ (LightProfinite.of PUnit.{u + 1} ⊗ S) ≫ firstRow S =
       firstRow S ≫ liftedSequence ◁ (natShift ▷ S) := by
@@ -313,8 +320,8 @@ private lemma pointZero_whiskerRight_comp_firstRow :
   simp only [ConcreteCategory.comp_apply, whiskerLeft_prodMk, whiskerRight_prodMk, firstRow_prodMk]
   rw [pointZero_apply]
 
-/-- A map from the light condensed module of `E` to a solid module kills every section pulled back
-to `* × * × S`. -/
+/-- A map from the light condensed module of {lean}`E` to a solid module kills every section pulled
+back to $`\cdot \times \cdot \times S`. -/
 private lemma hom_app_map_snd_snd_eq_zero {M : LightCondMod R} (hM : IsLightSolid M)
     (f : lightCondModOfTop R E ⟶ M) (S : LightProfinite.{u}) (v : C(S, E)) :
     M.obj.map (snd _ _ ≫ snd _ _ : LightProfinite.of PUnit.{u + 1} ⊗
@@ -370,7 +377,7 @@ private lemma hom_app_map_snd_snd_eq_zero {M : LightCondMod R} (hM : IsLightSoli
     ← h₄, ← Functor.map_comp_apply, ← op_comp, ← pointZero_whiskerRight_comp_firstRow, op_comp,
     Functor.map_comp_apply, h₃, map_zero]
 
-/-- A map from the light condensed module of `E` to a solid module kills every section. -/
+/-- A map from the light condensed module of {lean}`E` to a solid module kills every section. -/
 private lemma hom_app_eq_zero {M : LightCondMod R} (hM : IsLightSolid M)
     (f : lightCondModOfTop R E ⟶ M) (S : LightProfinite.{u}) (v : C(S, E)) :
     f.hom.app (op S) ((lightCondModOfTopSectionsEquiv R E S).symm v) = 0 := by
@@ -411,12 +418,12 @@ theorem not_isLightSolid_lightCondModOfTop [Nontrivial E] :
 
 end Vanishing
 
-/-- The light solidification of the topological group `ℝ` is zero. -/
+/-- The light solidification of the topological group $`\mathbb{R}` is zero. -/
 theorem isZero_leftAdjoint_obj_lightCondModOfTop_real :
     IsZero ((IsLightSolid (R := ℤ)).ι.leftAdjoint.obj (lightCondModOfTop ℤ ℝ)) :=
   isZero_leftAdjoint_obj_lightCondModOfTop
 
-/-- The topological group `ℝ` is not light solid. -/
+/-- The topological group $`\mathbb{R}` is not light solid. -/
 theorem not_isLightSolid_lightCondModOfTop_real : ¬ IsLightSolid (lightCondModOfTop ℤ ℝ) :=
   not_isLightSolid_lightCondModOfTop
 

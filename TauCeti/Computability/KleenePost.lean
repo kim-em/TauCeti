@@ -21,21 +21,24 @@ into finite stages and repair injuries when oracle computations change, the Klee
 uses {lean}`(∅ : Set ℕ).jump` directly as an oracle to settle one diagonal requirement per stage
 without injury.
 
-At stage $`s`, the state is a pair `(α_s, β_s) : List Bool × List Bool` of finite binary initial
-segments of two sets $`A, B \subseteq \mathbb{N}`. Even stage $`s = 2 \cdot e` satisfies
+At stage $`s`, the state is a pair $`(\alpha_s, \beta_s)` (an element of
+{lean}`List Bool × List Bool`) of finite binary initial segments of two sets
+$`A, B \subseteq \mathbb{N}`. Even stage $`s = 2 \cdot e` satisfies
 $`A \ne \Phi_e^B` at the fresh witness coordinate $`x = \operatorname{length}(\alpha_s)`:
 
 1. Using the jump {lean}`(∅ : Set ℕ).jump`, decide the c.e. search
-   $`\operatorname{findConvergentExt}(\operatorname{ofNat}(\operatorname{Code}, e), x, \beta_s)` for a finite binary suffix $`\delta` on which
-   bounded evaluation halts.
+   $`\operatorname{findConvergentExt}(\operatorname{ofNat}(\operatorname{Code}, e), x, \beta_s)` for
+   a finite binary suffix $`\delta` on which bounded evaluation halts.
 2. Under the extension-or-permanent-divergence alternative
    ({name (full := TauCeti.Oracle.Single.Code.exists_prefix_mem_eval_or_forall_eval_eq_none)}`Code.exists_prefix_mem_eval_or_forall_eval_eq_none`),
-   if a halting suffix $`(\delta, d)` is found, extend $`\alpha_s` by $`[\operatorname{decide}(\operatorname{output}(d) = 0)]` and
-   $`\beta_s` by {forward_lean}`δ ++ [false]`; then every set $`Y` extending $`\beta_{s+1}`
-   satisfies $`\operatorname{output}(d) \in \Phi_e^Y(x)` while every set $`X` extending $`\alpha_{s+1}` disagrees with
-   {name}`TauCeti.Oracle.Single.Code.Halt.output` of $`d` at $`x`. If no halting suffix exists, $`\Phi_e^Y(x)` diverges ({name}`Part.none`) on
-   every set $`Y` extending $`\beta_s`, and extending both strings by {lean}`[false]` preserves that
-   permanent divergence while advancing both lengths.
+   if a halting suffix $`(\delta, d)` is found, extend $`\alpha_s` by
+   $`[\operatorname{decide}(\operatorname{output}(d) = 0)]` and $`\beta_s` by
+   {forward_lean}`δ ++ [false]`; then every set $`Y` extending $`\beta_{s+1}` satisfies
+   $`\operatorname{output}(d) \in \Phi_e^Y(x)` while every set $`X` extending $`\alpha_{s+1}`
+   disagrees with {name}`TauCeti.Oracle.Single.Code.Halt.output` of $`d` at $`x`. If no halting
+   suffix exists, $`\Phi_e^Y(x)` diverges ({name}`Part.none`) on every set $`Y` extending
+   $`\beta_s`, and extending both strings by {lean}`[false]` preserves that permanent divergence
+   while advancing both lengths.
 
 Odd stage $`s = 2 \cdot e + 1` applies the symmetric step to satisfy $`B \ne \Phi_e^A`. Because both
 stage strings strictly lengthen at every step, every coordinate is covered, the partial stage-union
@@ -55,16 +58,16 @@ divergence) on {forward (full := TauCeti.kleenePostSetA)}`kleenePostSetA` and
 * {forward}`TauCeti.KleenePost.diagStep`: one diagonal forcing step extending $`(\alpha, \beta)`
   against a program $`c` at witness $`\operatorname{length}(\alpha)`.
 * {forward}`TauCeti.KleenePost.stageStep`, {forward}`TauCeti.KleenePost.stage`,
-  {forward}`TauCeti.KleenePost.stageA`, {forward}`TauCeti.KleenePost.stageB`: the $`\emptyset'`-computable
-  sequence of finite binary initial segments.
+  {forward}`TauCeti.KleenePost.stageA`, {forward}`TauCeti.KleenePost.stageB`: the
+  $`\emptyset'`-computable sequence of finite binary initial segments.
 * {forward}`TauCeti.kleenePostSetA`, {forward}`TauCeti.kleenePostSetB`: the two limit sets below
   {lean}`(∅ : Set ℕ).jump`.
 
 ## Main results
 
 * {forward}`TauCeti.KleenePost.computableIn_jump_diagStep`,
-  {forward}`TauCeti.KleenePost.computableIn_jump_stage`: every jump {lean}`fun Z : Set ℕ => Z.jump` computes the diagonal
-  step and stage sequence.
+  {forward}`TauCeti.KleenePost.computableIn_jump_stage`: every jump {lean}`fun Z : Set ℕ => Z.jump`
+  computes the diagonal step and stage sequence.
 * {forward}`TauCeti.KleenePost.exists_mem_eval_and_oracle_ne_of_hasConvergentExt`,
   {forward}`TauCeti.KleenePost.eval_eq_none_and_notMem_of_not_hasConvergentExt`,
   {forward}`TauCeti.KleenePost.eval_ne_oracle_of_extendsBits_diagStep`: diagonal forcing in the
@@ -103,9 +106,11 @@ namespace KleenePost
 open Classical in
 /-- *One diagonal forcing step* against program {lean}`c` at witness coordinate {lean}`α.length`:
 * if {lean}`Code.findConvergentExt c α.length β` finds $`(\delta, d)` making {lean}`c` halt at
-  {lean}`α.length` over $`\beta ++ \delta`, extend {lean}`α` by $`[\operatorname{decide}(\operatorname{output}(d) = 0)]` (forcing
-  $`\operatorname{oracle}(X)(\operatorname{length}(\alpha)) \ne \operatorname{output}(d)`) and extend {lean}`β` by {forward_lean}`δ ++ [false]` (preserving
-  the convergent run while lengthening {lean}`β`);
+  {lean}`α.length` over $`\beta ++ \delta`, extend {lean}`α` by
+  $`[\operatorname{decide}(\operatorname{output}(d) = 0)]` (forcing
+  $`\operatorname{oracle}(X)(\operatorname{length}(\alpha)) \ne \operatorname{output}(d)`) and
+  extend {lean}`β` by {forward_lean}`δ ++ [false]` (preserving the convergent run while lengthening
+  {lean}`β`);
 * if no convergent extension exists, extend both {lean}`α` and {lean}`β` by {lean}`[false]`. -/
 noncomputable def diagStep (c : Code) (α β : List Bool) : List Bool × List Bool :=
   match (Code.findConvergentExt c α.length β).toOption with
@@ -113,8 +118,9 @@ noncomputable def diagStep (c : Code) (α β : List Bool) : List Bool × List Bo
   | none => (α ++ [false], β ++ [false])
 
 /-- In the convergent regime, {name}`diagStep` sets the bit at {lean}`α.length` to
-{lean}`decide (d.output = 0)` (forcing $`\operatorname{oracle}(X)(\operatorname{length}(\alpha))` to disagree with {lean}`d.output`) and
-commits {lean}`δ` followed by {name}`false` on the monitored side. -/
+{lean}`decide (d.output = 0)` (forcing $`\operatorname{oracle}(X)(\operatorname{length}(\alpha))` to
+disagree with {lean}`d.output`) and commits {lean}`δ` followed by {name}`false` on the monitored
+side. -/
 theorem diagStep_of_mem_findConvergentExt {c : Code} {α β δ : List Bool} {d : Code.Halt}
     (h : (δ, d) ∈ Code.findConvergentExt c α.length β) :
     diagStep c α β = (α ++ [decide (d.output = 0)], β ++ δ ++ [false]) := by
@@ -169,9 +175,11 @@ theorem length_lt_snd_diagStep (c : Code) (α β : List Bool) :
   split <;> simp
 
 /-- *Convergent disagreement.* When {lean}`Code.HasConvergentExt c α.length β` holds,
-{lean}`diagStep c α β` forces a single convergent value $`y` of $`\operatorname{eval}(\operatorname{oracle}(Y), c, \operatorname{length}(\alpha))` for
-every $`Y` extending the second string while forcing $`\operatorname{oracle}(X)(\operatorname{length}(\alpha)) \ne \operatorname{some}(y)` for every
-$`X` extending the first. -/
+{lean}`diagStep c α β` forces a single convergent value $`y` of
+$`\operatorname{eval}(\operatorname{oracle}(Y), c, \operatorname{length}(\alpha))` for every $`Y`
+extending the second string while forcing
+$`\operatorname{oracle}(X)(\operatorname{length}(\alpha)) \ne \operatorname{some}(y)` for every $`X`
+extending the first. -/
 theorem exists_mem_eval_and_oracle_ne_of_hasConvergentExt {c : Code} {α β : List Bool}
     (h : Code.HasConvergentExt c α.length β) :
     ∃ y : ℕ, ∀ ⦃X Y : Set ℕ⦄,
@@ -491,12 +499,14 @@ theorem kleenePostSetA_def : kleenePostSetA = bitLimit KleenePost.stageA :=
 theorem kleenePostSetB_def : kleenePostSetB = bitLimit KleenePost.stageB :=
   (rfl)
 
-/-- {lean}`x ∈ kleenePostSetA` iff $`\operatorname{stageA}(s)[x]? = \operatorname{some}(\mathrm{true})` at some stage $`s`. -/
+/-- {lean}`x ∈ kleenePostSetA` iff
+$`\operatorname{stageA}(s)[x]? = \operatorname{some}(\mathrm{true})` at some stage $`s`. -/
 theorem mem_kleenePostSetA {x : ℕ} :
     x ∈ kleenePostSetA ↔ ∃ s, (KleenePost.stageA s)[x]? = some true :=
   mem_bitLimit
 
-/-- {lean}`x ∈ kleenePostSetB` iff $`\operatorname{stageB}(s)[x]? = \operatorname{some}(\mathrm{true})` at some stage $`s`. -/
+/-- {lean}`x ∈ kleenePostSetB` iff
+$`\operatorname{stageB}(s)[x]? = \operatorname{some}(\mathrm{true})` at some stage $`s`. -/
 theorem mem_kleenePostSetB {x : ℕ} :
     x ∈ kleenePostSetB ↔ ∃ s, (KleenePost.stageB s)[x]? = some true :=
   mem_bitLimit
@@ -694,8 +704,9 @@ namespace KleenePost
 
 /-- *General convergent-disagreement regime on {name}`kleenePostSetA`.* When {lean}`c` has a
 convergent extension over {lean}`stageB (2 * encode c)` at witness
-$`x = \operatorname{length}(\operatorname{stageA}(2 \cdot \operatorname{encode}(c)))`, {forward_lean}`Code.eval kleenePostSetB.oracle c x` halts at
-some $`y` and {forward_lean}`kleenePostSetA.oracle x` disagrees with {forward_lean}`Part.some y`. -/
+$`x = \operatorname{length}(\operatorname{stageA}(2 \cdot \operatorname{encode}(c)))`,
+{forward_lean}`Code.eval kleenePostSetB.oracle c x` halts at some $`y` and
+{forward_lean}`kleenePostSetA.oracle x` disagrees with {forward_lean}`Part.some y`. -/
 theorem exists_mem_eval_and_oracle_kleenePostSetA_ne_of_hasConvergentExt {c : Code}
     (h : Code.HasConvergentExt c (stageA (2 * encode c)).length (stageB (2 * encode c))) :
     ∃ y : ℕ, y ∈ Code.eval kleenePostSetB.oracle c (stageA (2 * encode c)).length ∧
@@ -724,8 +735,9 @@ theorem eval_eq_none_and_notMem_kleenePostSetA_of_not_hasConvergentExt {c : Code
 
 /-- *General convergent-disagreement regime on {name}`kleenePostSetB`.* When {lean}`c` has a
 convergent extension over {lean}`stageA (2 * encode c + 1)` at witness
-$`x = \operatorname{length}(\operatorname{stageB}(2 \cdot \operatorname{encode}(c) + 1))`, {forward_lean}`Code.eval kleenePostSetA.oracle c x` halts
-at some $`y` and {forward_lean}`kleenePostSetB.oracle x` disagrees with {forward_lean}`Part.some y`.
+$`x = \operatorname{length}(\operatorname{stageB}(2 \cdot \operatorname{encode}(c) + 1))`,
+{forward_lean}`Code.eval kleenePostSetA.oracle c x` halts at some $`y` and
+{forward_lean}`kleenePostSetB.oracle x` disagrees with {forward_lean}`Part.some y`.
 -/
 theorem exists_mem_eval_and_oracle_kleenePostSetB_ne_of_hasConvergentExt {c : Code}
     (h : Code.HasConvergentExt c (stageB (2 * encode c + 1)).length (stageA (2 * encode c + 1))) :

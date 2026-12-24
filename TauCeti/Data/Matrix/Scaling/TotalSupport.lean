@@ -8,21 +8,23 @@ module
 public import TauCeti.Data.Matrix.Scaling.Support
 public import TauCeti.Data.Matrix.TotalSupport
 
+set_option doc.verso true
+
 /-!
 # Total support and doubly stochastic scaling
 
 A nonnegative square matrix of positive order admits a doubly stochastic diagonal scaling
 by strictly positive factors exactly when it has total support. This is the square,
 unit-marginal specialization of the support-feasibility criterion
-`Matrix.exists_sinkhorn_scaling_iff`: the same-support doubly stochastic realization is
-supplied by `Matrix.hasTotalSupport_iff_exists_mem_doublyStochastic`.
+{name}`Matrix.exists_sinkhorn_scaling_iff`: the same-support doubly stochastic realization is
+supplied by {name}`Matrix.hasTotalSupport_iff_exists_mem_doublyStochastic`.
 
 The theorem allows support zeros. It concerns existence of a scaling, rather than
 convergence of alternating normalization when only a positive diagonal is available.
 
 ## References
 
-* R. Sinkhorn and P. Knopp, *Concerning nonnegative matrices and doubly stochastic matrices*,
+* R. Sinkhorn and P. Knopp, _Concerning nonnegative matrices and doubly stochastic matrices_,
   Pacific J. Math. 21 (1967), 343–348, theorem on p. 344.
 -/
 
@@ -33,7 +35,7 @@ namespace Matrix
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   {K : Matrix n n ℝ}
 
-/-- **The total-support criterion for doubly stochastic scaling.** A nonnegative square
+/-- *The total-support criterion for doubly stochastic scaling.* A nonnegative square
 matrix of positive order admits a diagonal scaling by strictly positive row and column
 factors to a doubly stochastic matrix if and only if it has total support. -/
 theorem exists_doublyStochastic_diagonalScaling_iff (hK : ∀ i j, 0 ≤ K i j) :

@@ -9,32 +9,36 @@ public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative ranks of the entries of a tuple
 
-The relative rank of the entry `x i` of a tuple `x : Fin n → α` in a linear order is the number
-`#{j ∈ Iio i | x i < x j}` of earlier entries above it; it is at most `i`. When the entries arrive
-one at a time it is what an observer who sees only comparisons learns about the new entry. For a
-permutation of `Fin n` the vector of relative ranks is an inversion table of the permutation.
+The relative rank of the entry $`x(i)` of a tuple {forward_lean}`(x : Fin n → α)` in a linear order
+is the number $`\#\{j \in \operatorname{Iio}(i) \mid x(i) < x(j)\}` of earlier entries above it; it
+is at most $`i`. When the entries arrive one at a time it is what an observer who sees only
+comparisons learns about the new entry. For a permutation of {forward_lean}`Fin n` the vector of
+relative ranks is an inversion table of the permutation.
 
-The relative ranks determine the relative order of distinct entries: by induction on `k`, the
-earlier entries above entry `k` form an upper set of the earlier entries, which is pinned down by
+The relative ranks determine the relative order of distinct entries: by induction on $`k`, the
+earlier entries above entry $`k` form an upper set of the earlier entries, which is pinned down by
 its cardinality once the earlier entries are known to be ordered alike. Hence a permutation of
-`Fin n` is determined by its relative ranks, and since there are `n!` permutations and `n!`
-vectors `r` with `r i ≤ i`, every such vector is the vector of relative ranks of exactly one
-permutation. This is the combinatorial step in showing that the relative ranks of an
+{forward_lean}`Fin n` is determined by its relative ranks, and since there are $`n!` permutations
+and $`n!` vectors $`r` with $`r i \le i`, every such vector is the vector of relative ranks of
+exactly one permutation. This is the combinatorial step in showing that the relative ranks of an
 exchangeable sample without ties are independent and uniform.
 
 ## Main results
 
-* `TauCeti.card_filter_Iio_lt_le`: the relative rank of entry `i` is at most `i`.
-* `TauCeti.lt_iff_lt_of_card_filter_Iio_lt_eq`: two tuples of distinct entries with the same
-  relative ranks order their entries alike.
-* `TauCeti.perm_eq_of_card_filter_Iio_lt_eq`: a permutation of `Fin n` is determined by its
-  relative ranks.
-* `TauCeti.existsUnique_perm_card_filter_Iio_lt_eq`: every vector `r` with `r i ≤ i` is the
-  vector of relative ranks of exactly one permutation of `Fin n`.
+* {forward}`TauCeti.card_filter_Iio_lt_le`: the relative rank of entry $`i` is at most $`i`.
+* {forward}`TauCeti.lt_iff_lt_of_card_filter_Iio_lt_eq`: two tuples of distinct entries with the
+  same relative ranks order their entries alike.
+* {forward}`TauCeti.perm_eq_of_card_filter_Iio_lt_eq`: a permutation of {forward_lean}`Fin n` is
+  determined by its relative ranks.
+* {forward}`TauCeti.existsUnique_perm_card_filter_Iio_lt_eq`: every vector $`r` with $`r i \le i` is
+  the vector of relative ranks of exactly one permutation of {forward_lean}`Fin n`.
 -/
 
 public section
@@ -45,13 +49,14 @@ namespace TauCeti
 
 variable {n : ℕ} {α β : Type*} [LinearOrder α] [LinearOrder β]
 
-/-- The relative rank of entry `i` of a tuple, the number of earlier entries above it, is at
-most `i`. -/
+/-- The relative rank of entry {lean}`i` of a tuple, the number of earlier entries above it, is at
+most {lean}`i`. -/
 theorem card_filter_Iio_lt_le (x : Fin n → α) (i : Fin n) : #{j ∈ Iio i | x i < x j} ≤ i :=
   (card_filter_le _ _).trans (Fin.card_Iio i).le
 
-/-- If the relative ranks of entry `c` of two tuples of distinct entries agree and their entries
-before `c` are ordered alike, then the entries before `c` compare alike with entry `c`. -/
+/-- If the relative ranks of entry {lean}`c` of two tuples of distinct entries agree and their
+entries before {lean}`c` are ordered alike, then the entries before {lean}`c` compare alike with
+entry {lean}`c`. -/
 private theorem lt_apply_iff_of_card_filter_Iio_lt_eq {x : Fin n → α} {y : Fin n → β}
     (hx : Injective x) {c a : Fin n}
     (hc : #{j ∈ Iio c | x c < x j} = #{j ∈ Iio c | y c < y j})
@@ -99,7 +104,7 @@ theorem lt_iff_lt_of_card_filter_Iio_lt_eq {x : Fin n → α} {y : Fin n → β}
     · exact hk i j hi (Fin.lt_def.2 (hi ▸ hj))
     · simp [Fin.ext (hi.trans hj.symm)]
 
-/-- A permutation of `Fin n` is determined by its relative ranks. -/
+/-- A permutation of {lean}`Fin n` is determined by its relative ranks. -/
 theorem perm_eq_of_card_filter_Iio_lt_eq {σ τ : Equiv.Perm (Fin n)}
     (h : ∀ i, #{j ∈ Iio i | σ i < σ j} = #{j ∈ Iio i | τ i < τ j}) : σ = τ := by
   have hmono : StrictMono fun a ↦ τ (σ.symm a) := fun a b hab ↦ by
@@ -107,8 +112,8 @@ theorem perm_eq_of_card_filter_Iio_lt_eq {σ τ : Equiv.Perm (Fin n)}
     simpa using hab
   exact Equiv.ext fun i ↦ by simpa using (congrFun hmono.eq_id (σ i)).symm
 
-/-- Every vector `r` with `r i ≤ i` for every `i` is the vector of relative ranks of exactly one
-permutation of `Fin n`. -/
+/-- Every vector {lean}`r` with $`r i \le i` for every $`i` is the vector of relative ranks of
+exactly one permutation of {lean}`Fin n`. -/
 theorem existsUnique_perm_card_filter_Iio_lt_eq {r : Fin n → ℕ} (hr : ∀ i, r i ≤ i) :
     ∃! σ : Equiv.Perm (Fin n), ∀ i, #{j ∈ Iio i | σ i < σ j} = r i := by
   classical

@@ -9,6 +9,8 @@ public import TauCeti.Data.Matrix.Scaling.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Analysis.Real.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Exact two-point diagonal scaling
 
@@ -18,7 +20,7 @@ roots of the diagonal and off-diagonal products of the kernel. This formula make
 of the Sinkhorn iteration explicit.
 
 The scaling conventions are those of Peyré and Cuturi, *Computational Optimal
-Transport*, Chapter 4. The matrices here have row and column sums `1/2`, hence total mass one.
+Transport*, Chapter 4. The matrices here have row and column sums $`1/2`, hence total mass one.
 -/
 
 public section
@@ -28,8 +30,8 @@ open Real
 namespace Matrix
 
 /-- A positive diagonal scaling of a positive two-by-two kernel to uniform probability
-marginals has diagonal entries proportional to `√(K₀₀ K₁₁)` and off-diagonal entries
-proportional to `√(K₀₁ K₁₀)`. -/
+marginals has diagonal entries proportional to $`\sqrt{K_{00} K_{11}}` and off-diagonal entries
+proportional to $`\sqrt{K_{01} K_{10}}`. -/
 theorem IsDiagonalScaling.fin_two_eq {P K : Matrix (Fin 2) (Fin 2) ℝ}
     {u v : Fin 2 → ℝ} (hP : IsDiagonalScaling P K u v)
     (hK : ∀ i j, 0 < K i j) (hu : ∀ i, 0 < u i) (hv : ∀ j, 0 < v j)

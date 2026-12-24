@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Nat.Cast.Basic
 public import Mathlib.Data.Nat.Cast.Commute
 public import Mathlib.Data.Nat.Cast.NeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural numbers casting to units in a semiring
@@ -18,9 +21,10 @@ nontrivial semiring is nonzero.
 
 ## Main results
 
-* `IsUnit.neZero_natCast`: a natural number invertible in a nontrivial semiring is nonzero.
-* `IsUnit.natCast_of_dvd`: a divisor of a natural number casting to a unit also casts to a unit.
-* `IsUnit.natCast_pow`: a power of a natural number casting to a unit also casts to a unit.
+* {forward}`IsUnit.neZero_natCast`: a natural number invertible in a nontrivial semiring is nonzero.
+* {forward}`IsUnit.natCast_of_dvd`: a divisor of a natural number casting to a unit also casts to a
+  unit.
+* {forward}`IsUnit.natCast_pow`: a power of a natural number casting to a unit also casts to a unit.
 -/
 
 public section

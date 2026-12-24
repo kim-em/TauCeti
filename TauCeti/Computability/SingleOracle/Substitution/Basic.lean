@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Computability.SingleOracle.Code
 
+set_option doc.verso true
+
 /-!
 # Substitution of an oracle program
 
-`c.subst d` replaces every oracle instruction in `c` with the program `d`. Relative to an
-oracle `O`, it computes what `c` computes relative to the partial function computed by `d`
-in `O`. The compiler is primitive recursive in both programs and its evaluation equation
+$`\operatorname{subst}(c, d)` replaces every oracle instruction in $`c` with the program $`d`.
+Relative to an oracle $`O`, it computes what $`c` computes relative to the partial function computed
+by $`d` in $`O`. The compiler is primitive recursive in both programs and its evaluation equation
 holds simultaneously for all partial oracles.
 
 The semantic closure under substitution is the indexed counterpart of
-`Nat.RecursiveIn.subst`. See R. I. Soare, *Recursively Enumerable Sets and Degrees*,
+{name}`Nat.RecursiveIn.subst`. See R. I. Soare, _Recursively Enumerable Sets and Degrees_,
 Springer, 1987, Chapter III.1.
 -/
 

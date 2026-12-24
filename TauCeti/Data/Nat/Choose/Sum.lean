@@ -17,64 +17,73 @@ import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic.FieldSimp
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-index Vandermonde convolution
 
-This file proves the convolution identity for binomial coefficients whose *lower* index is
+This file proves the convolution identity for binomial coefficients whose _lower_ index is
 fixed and whose upper index runs along an antidiagonal:
 
-```text
+```
   ∑_{i + j = n} C(a + i, a) * C(b + j, b) = C(a + b + 1 + n, a + b + 1).
 ```
 
-It is the coefficient identity behind `(1 - X)⁻⁽ᵃ⁺¹⁾ * (1 - X)⁻⁽ᵇ⁺¹⁾ = (1 - X)⁻⁽ᵃ⁺ᵇ⁺²⁾`, and
-generalizes Mathlib's hockey-stick identity `Finset.sum_antidiagonal_choose_add` (the case
-`b = 0`). In probability it normalizes the negative hypergeometric law: placing the `(a + 1)`st
-of `a + b + 1` marked objects at position `a + 1 + i` among `a + b + 1 + n` objects leaves
-`C(a + i, a)` choices before it and `C(b + j, b)` after it.
+It is the coefficient identity behind
+$`(1 - X)^{-(a+1)} \cdot (1 - X)^{-(b+1)} = (1 - X)^{-(a+b+2)}`, and generalizes Mathlib's
+hockey-stick identity {name}`Finset.sum_antidiagonal_choose_add` (the case $`b = 0`). In probability
+it normalizes the negative hypergeometric law: placing the $`(a + 1)`st of $`a + b + 1` marked
+objects at position $`a + 1 + i` among $`a + b + 1 + n` objects leaves $`C(a + i, a)` choices before
+it and $`C(b + j, b)` after it.
 
-Weighting the summands by a rising factorial `(k + r)⁽ᵐ⁾` of the position of the marked object
-gives again a single binomial coefficient, `r⁽ᵐ⁾ * C(N + m, K + m)`; these are the rising
+Weighting the summands by a rising factorial $`(k + r)^{(m)}` of the position of the marked object
+gives again a single binomial coefficient, $`r^{(m)} \cdot C(N + m, K + m)`; these are the rising
 factorial moments of the negative hypergeometric law.
 
-The partial-sum complement identity partitions subsets according to the position of their `r`th
+The partial-sum complement identity partitions subsets according to the position of their $`r`th
 element. Its recurrence follows from Pascal's identity, and the initial value is Mathlib's
-`Nat.add_choose_eq`.
+{name}`Nat.add_choose_eq`.
 
 Weighting a binomial antidiagonal sum by its first index lowers its order by one. This identity
 applies to sums in any additive commutative monoid, including coefficient sums for formal fields.
-The top term of a binomially weighted sum `∑_{i ≤ n} (n choose i) fᵢ`, such as a Leibniz sum, has
-coefficient one, so it splits off as `fₙ`.
+The top term of a binomially weighted sum $`\sum_{i \le n} \binom{n}{i} f_i`, such as a Leibniz sum,
+has coefficient one, so it splits off as $`f_n`.
 
 ## Main results
 
-* `Nat.sum_antidiagonal_choose_add_mul_choose_add`: the upper-index Vandermonde convolution.
-* `Nat.sum_antidiagonal_snd_add_choose`: summing `(r + m).choose (k + m)` over the second
-  coordinate of the antidiagonal of `N` gives `(N + (m + 1)).choose (k + (m + 1))`.
-* `Nat.sum_range_ascFactorial_mul_choose_mul_choose`: its version weighted by a rising factorial,
-  `∑_{k ≤ N - K} (k + r)⁽ᵐ⁾ * C(k + r - 1, k) * C(N - r - k, K - r) = r⁽ᵐ⁾ * C(N + m, K + m)`.
-* `Nat.sum_range_choose_mul_choose_add_sum_range_choose_mul_choose`: the complementary partial
-  sums, distinguished by whether the `r`th element lies among the first `k + r` positions.
-* `Finset.sum_range_succ_choose_nsmul`: splitting the top term off a binomially weighted sum,
-  `∑_{i ≤ n} (n choose i) fᵢ = ∑_{i < n} (n choose i) fᵢ + fₙ`.
-* `Finset.sum_range_choose_mul_choose_nsmul_pow`: the binomial expansion around `1`,
-  `∑_{i ≤ k} (k choose i) (i choose n) tⁱ⁻ⁿ = (k choose n) (1 + t)ᵏ⁻ⁿ` in any semiring.
-* `Finset.sum_antidiagonal_choose_mul_pow`: the reindexing `l = k - t` of
-  `∑_{l + r = k + n} C(k, l) aˡ C(e, r)` as `∑_{t ≤ k + e} C(k, t) C(e, t + n) a^(k - t)`.
-* `Nat.one_add_mul_sum_range_add_choose_le`: the hockey-stick majorant bound
-  `1 + m * ∑ k ∈ range (n + 1), (k + m).choose m ≤ (n + 1) * (n + 1 + m).choose m`.
-* `Nat.sum_range_add_one_eq_choose_two`: Gauss's sum in binomial form,
-  `∑ j ∈ range n, (j + 1) = (n + 1).choose 2`.
-* `Nat.sum_range_sub_two_mul_mul_choose`: the telescoping sum
-  `∑_{j < N} (m - 2 * j) * C(m, j) = N * C(m, N)` for `2 * N ≤ m + 2`.
-* `Nat.sum_range_one_div_factorial_mul_factorial`: `∑ j ≤ N, 1 / (j! (N - j)!) = 2 ^ N / N!`.
-* `Nat.sum_Icc_factorial_div_mul_pow_mul_pow`: the derivative of the binomial theorem,
-  `∑_{i = 1}^N N! / ((i - 1)! (N - i)!) xⁱ⁻¹ yᴺ⁻ⁱ = N (x + y)ᴺ⁻¹`.
+* {forward}`Nat.sum_antidiagonal_choose_add_mul_choose_add`: the upper-index Vandermonde
+  convolution.
+* {forward}`Nat.sum_antidiagonal_snd_add_choose`: summing $`\binom{r + m}{k + m}` over the second
+  coordinate of the antidiagonal of $`N` gives {forward_lean}`(N + (m + 1)).choose (k + (m + 1))`.
+* {forward}`Nat.sum_range_ascFactorial_mul_choose_mul_choose`: its version weighted by a rising
+  factorial,
+  $`\sum_{k \le N - K} (k + r)^{(m)} \cdot C(k + r - 1, k) \cdot C(N - r - k, K - r) = r^{(m)} \cdot C(N + m, K + m)`.
+* {forward}`Nat.sum_range_choose_mul_choose_add_sum_range_choose_mul_choose`: the complementary
+  partial sums, distinguished by whether the $`r`th element lies among the first $`k + r` positions.
+* {forward}`Finset.sum_range_succ_choose_nsmul`: splitting the top term off a binomially weighted
+  sum, $`\sum_{i \le n} \binom{n}{i} f_i = \sum_{i < n} \binom{n}{i} f_i + f_n`.
+* {forward}`Finset.sum_range_choose_mul_choose_nsmul_pow`: the binomial expansion around $`1`,
+  $`\sum_{i \le k} \binom{k}{i} \binom{i}{n} t^{i - n} = \binom{k}{n} (1 + t)^{k - n}` in any
+  semiring.
+* {forward}`Finset.sum_antidiagonal_choose_mul_pow`: the reindexing $`l = k - t` of
+  $`\sum_{l + r = k + n} C(k, l) a^l C(e, r)` as
+  $`\sum_{t \le k + e} C(k, t) C(e, t + n) a^{k - t}`.
+* {forward}`Nat.one_add_mul_sum_range_add_choose_le`: the hockey-stick majorant bound
+  {forward_lean (ns := Finset)}`1 + m * ∑ k ∈ range (n + 1), (k + m).choose m ≤ (n + 1) * (n + 1 + m).choose m`.
+* {forward}`Nat.sum_range_add_one_eq_choose_two`: Gauss's sum in binomial form,
+  {forward_lean (ns := Finset)}`∑ j ∈ range n, (j + 1) = (n + 1).choose 2`.
+* {forward}`Nat.sum_range_sub_two_mul_mul_choose`: the telescoping sum
+  $`\sum_{j < N} (m - 2 \cdot j) \cdot C(m, j) = N \cdot C(m, N)` for $`2 \cdot N \le m + 2`.
+* {forward}`Nat.sum_range_one_div_factorial_mul_factorial`:
+  $`\sum_{j \le N} \frac{1}{j!\,(N - j)!} = 2^N / N!`.
+* {forward}`Nat.sum_Icc_factorial_div_mul_pow_mul_pow`: the derivative of the binomial theorem,
+  $`\sum_{i = 1}^N \frac{N!}{(i - 1)!\,(N - i)!} x^{i - 1} y^{N - i} = N (x + y)^{N - 1}`.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994,
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley, 1994,
   Section 5.1, equation (5.26).
 -/
 
@@ -94,14 +103,15 @@ theorem sum_antidiagonal_choose_succ_nsmul_nsmul {M : Type*} [AddCommMonoid M]
   simp_rw [← mul_smul, ← Nat.add_one_mul_choose_eq, mul_smul]
   rw [smul_sum]
 
-/-- The top term of a binomially weighted sum has coefficient `n choose n = 1`:
-`∑_{i ≤ n} (n choose i) fᵢ = ∑_{i < n} (n choose i) fᵢ + fₙ`. -/
+/-- The top term of a binomially weighted sum has coefficient {lean}`n.choose n = 1`:
+$`\sum_{i \le n} \binom{n}{i} f_i = \sum_{i < n} \binom{n}{i} f_i + f_n`. -/
 theorem sum_range_succ_choose_nsmul {M : Type*} [AddCommMonoid M] (n : ℕ) (f : ℕ → M) :
     ∑ i ∈ range (n + 1), n.choose i • f i = ∑ i ∈ range n, n.choose i • f i + f n := by
   rw [sum_range_succ, Nat.choose_self, one_smul]
 
-/-- **Binomial expansion around `1`:** `∑_{i ≤ k} (k choose i) (i choose n) tⁱ⁻ⁿ` is
-`(k choose n) (1 + t)ᵏ⁻ⁿ`, the `n`-th Taylor coefficient of `(1 + t)ᵏ` with respect to `t`. -/
+/-- *Binomial expansion around $`1`:* $`\sum_{i \le k} \binom{k}{i} \binom{i}{n} t^{i - n}` is
+$`\binom{k}{n} (1 + t)^{k - n}`, the {lean}`n`-th Taylor coefficient of $`(1 + t)^k` with respect to
+{lean}`t`. -/
 theorem sum_range_choose_mul_choose_nsmul_pow {R : Type*} [Semiring R] (t : R) (k n : ℕ) :
     ∑ i ∈ range (k + 1), (k.choose i * i.choose n) • t ^ (i - n) =
       k.choose n • (1 + t) ^ (k - n) := by
@@ -120,9 +130,9 @@ theorem sum_range_choose_mul_choose_nsmul_pow {R : Type*} [Semiring R] (t : R) (
   rw [Nat.choose_mul (by omega)]
   simp [mul_smul, nsmul_eq_mul, Nat.cast_comm]
 
-/-- Reindexing `l = k - t` of the binomially weighted antidiagonal sum
-`∑_{l + r = k + n} C(k, l) aˡ C(e, r) = ∑_{t ≤ k + e} C(k, t) C(e, t + n) a^(k - t)`, in any
-semiring. -/
+/-- Reindexing $`l = k - t` of the binomially weighted antidiagonal sum
+$`\sum_{l + r = k + n} C(k, l) a^l C(e, r) = \sum_{t \le k + e} C(k, t) C(e, t + n) a^{k - t}`, in
+any semiring. -/
 theorem sum_antidiagonal_choose_mul_pow {R : Type*} [Semiring R] (k n e : ℕ) (a : R) :
     ∑ lr ∈ antidiagonal (k + n), (k.choose lr.1 : R) * a ^ lr.1 * (e.choose lr.2 : R) =
       ∑ t ∈ range (k + e + 1), (k.choose t * e.choose (t + n) : ℕ) * a ^ (k - t) := by
@@ -145,14 +155,14 @@ end Finset
 
 namespace Nat
 
-/-- **Gauss's sum in binomial form:** `∑_{j < n} (j + 1) = (n + 1).choose 2`. -/
+/-- *Gauss's sum in binomial form:* $`\sum_{j < n} (j + 1) = \binom{n + 1}{2}`. -/
 theorem sum_range_add_one_eq_choose_two (n : ℕ) :
     ∑ j ∈ range n, (j + 1) = (n + 1).choose 2 := by
   rw [choose_two_right, ← sum_range_id, sum_range_succ']
   simp
 
-/-- The partial sums of `(m - 2 * j) * C(m, j)` telescope: for `2 * N ≤ m + 2`,
-`∑_{j < N} (m - 2 * j) * C(m, j) = N * C(m, N)`. -/
+/-- The partial sums of $`(m - 2 \cdot j) \cdot C(m, j)` telescope: for $`2 \cdot N \le m + 2`,
+$`\sum_{j < N} (m - 2 \cdot j) \cdot C(m, j) = N \cdot C(m, N)`. -/
 theorem sum_range_sub_two_mul_mul_choose {m N : ℕ} (hN : 2 * N ≤ m + 2) :
     ∑ j ∈ range N, (m - 2 * j) * m.choose j = N * m.choose N := by
   induction N with
@@ -164,10 +174,10 @@ theorem sum_range_sub_two_mul_mul_choose {m N : ℕ} (hN : 2 * N ≤ m + 2) :
     rw [sum_range_succ, ih (by omega)]
     linarith
 
-/-- **Upper-index Vandermonde convolution:**
-`∑_{i + j = n} C(a + i, a) * C(b + j, b) = C(a + b + 1 + n, a + b + 1)`.
+/-- *Upper-index Vandermonde convolution:*
+$`\sum_{i + j = n} C(a + i, a) \cdot C(b + j, b) = C(a + b + 1 + n, a + b + 1)`.
 
-For `b = 0` this is the hockey-stick identity `Finset.sum_antidiagonal_choose_add`. -/
+For $`b = 0` this is the hockey-stick identity {name}`Finset.sum_antidiagonal_choose_add`. -/
 theorem sum_antidiagonal_choose_add_mul_choose_add (a b n : ℕ) :
     ∑ ij ∈ antidiagonal n, (a + ij.1).choose a * (b + ij.2).choose b =
       (a + b + 1 + n).choose (a + b + 1) := by
@@ -180,14 +190,14 @@ theorem sum_antidiagonal_choose_add_mul_choose_add (a b n : ℕ) :
   simp only [PowerSeries.coeff_mk] at h
   exact_mod_cast h.symm
 
-/-- **Upper-index Vandermonde convolution weighted by a rising factorial:** for `r ≤ K ≤ N`,
-`∑_{k ≤ N - K} (k + r)⁽ᵐ⁾ * C(k + r - 1, k) * C(N - r - k, K - r) = r⁽ᵐ⁾ * C(N + m, K + m)`,
-where `n⁽ᵐ⁾` is the rising factorial `n.ascFactorial m`.
+/-- *Upper-index Vandermonde convolution weighted by a rising factorial:* for $`r \le K \le N`,
+$`\sum_{k \le N - K} (k + r)^{(m)} \cdot C(k + r - 1, k) \cdot C(N - r - k, K - r) = r^{(m)} \cdot C(N + m, K + m)`,
+where $`n^{(m)}` is the rising factorial {name}`Nat.ascFactorial` of $`n` and $`m`.
 
-For `m = 0` it is the normalization `∑ₖ C(k + r - 1, k) * C(N - r - k, K - r) = C(N, K)` of the
-negative hypergeometric law. The hypotheses are needed because natural subtraction is
-totalized: for instance, without `r ≤ K`, the case `N = 1`, `K = 0`, `r = 1`, `m = 0` has
-left-hand side `2` and right-hand side `1`. -/
+For $`m = 0` it is the normalization $`\sum_k C(k + r - 1, k) \cdot C(N - r - k, K - r) = C(N, K)`
+of the negative hypergeometric law. The hypotheses are needed because natural subtraction is
+totalized: for instance, without $`r \le K`, the case $`N = 1`, $`K = 0`, $`r = 1`, $`m = 0` has
+left-hand side $`2` and right-hand side $`1`. -/
 theorem sum_range_ascFactorial_mul_choose_mul_choose {N K r : ℕ} (hr : r ≤ K) (hK : K ≤ N)
     (m : ℕ) :
     ∑ k ∈ Finset.range (N - K + 1),
@@ -241,9 +251,9 @@ theorem sum_range_choose_mul_choose_succ (m n K r : ℕ) (hr : r < K) :
     rw [heq]
     nlinarith
 
-/-- A partial upper-index Vandermonde sum and its complementary lower tail add to the full
-binomial coefficient. It partitions `K`-element subsets by whether their `r`th element occurs
-among the first `k + r` positions. For `r = 0` the second sum is empty and only the term `i = 0`
+/-- A partial upper-index Vandermonde sum and its complementary lower tail add to the full binomial
+coefficient. It partitions {lean}`K`-element subsets by whether their {lean}`r`th element occurs
+among the first $`k + r` positions. For $`r = 0` the second sum is empty and only the term $`i = 0`
 of the first sum is nonzero. -/
 theorem sum_range_choose_mul_choose_add_sum_range_choose_mul_choose
     {N K r k : ℕ} (hrK : r ≤ K) (hk : k + r ≤ N) :
@@ -288,8 +298,8 @@ theorem sum_range_choose_mul_choose_add_sum_range_choose_mul_choose
     rw [hadd]
     omega
 
-/-- Summing `(r + m).choose (k + m)` over the second coordinate of the antidiagonal of `N` raises
-both binomial indices by one. -/
+/-- Summing $`\binom{r + m}{k + m}` over the second coordinate of the antidiagonal of {lean}`N`
+raises both binomial indices by one. -/
 theorem sum_antidiagonal_snd_add_choose (N k m : ℕ) :
     ∑ r ∈ antidiagonal N, (r.2 + m).choose (k + m) = (N + (m + 1)).choose (k + (m + 1)) := by
   rw [← Nat.sum_antidiagonal_swap]
@@ -312,9 +322,9 @@ theorem sum_antidiagonal_snd_add_choose (N k m : ℕ) :
     _ = (N + (m + 1)).choose (k + (m + 1)) := by
       simpa only [add_assoc] using sum_Icc_choose (N + m) (k + m)
 
-/-- Majorant bound from the hockey-stick identity `Nat.sum_range_add_choose` and absorption
-`Nat.choose_succ_right_eq`:
-`1 + m * ∑ k ∈ range (n + 1), (k + m).choose m ≤ (n + 1) * (n + 1 + m).choose m`. -/
+/-- Majorant bound from the hockey-stick identity {name}`Nat.sum_range_add_choose` and absorption
+{name}`Nat.choose_succ_right_eq`:
+{lean}`1 + m * ∑ k ∈ range (n + 1), (k + m).choose m ≤ (n + 1) * (n + 1 + m).choose m`. -/
 theorem one_add_mul_sum_range_add_choose_le (n m : ℕ) :
     1 + m * ∑ k ∈ range (n + 1), (k + m).choose m ≤
       (n + 1) * (n + 1 + m).choose m := by
@@ -330,8 +340,8 @@ theorem one_add_mul_sum_range_add_choose_le (n m : ℕ) :
     _ = (n + m + 1).choose (m + 1) * (m + 1) := by ring
     _ = (n + 1) * (n + 1 + m).choose m := h2
 
-/-- The reciprocals `1 / (j! (N - j)!)` add up to `2 ^ N / N!`: this is the binomial identity
-`∑ j ≤ N, N.choose j = 2 ^ N` divided by `N!`. -/
+/-- The reciprocals $`1 / (j!\,(N - j)!)` add up to $`2^N / N!`: this is the binomial identity
+{lean}`∑ j ≤ N, N.choose j = 2 ^ N` divided by $`N!`. -/
 theorem sum_range_one_div_factorial_mul_factorial {K : Type*} [DivisionSemiring K] [CharZero K]
     (N : ℕ) : ∑ j ∈ range (N + 1), 1 / ((j ! : K) * (N - j)!) = 2 ^ N / N ! := by
   have h2 : (2 : K) ^ N = ∑ j ∈ range (N + 1), (N.choose j : K) := by
@@ -348,10 +358,11 @@ theorem sum_range_one_div_factorial_mul_factorial {K : Type*} [DivisionSemiring 
     exact_mod_cast h
   rw [hN, one_div, inv_mul_cancel_left₀ hx]
 
-/-- **The derivative of the binomial theorem** in factorial form: in a semifield of characteristic
-zero, `∑_{i = 1}^N N! / ((i - 1)! (N - i)!) xⁱ⁻¹ yᴺ⁻ⁱ = N (x + y)ᴺ⁻¹`. For `y = 1 - x` the
-summands are the densities at `x` of the beta laws `Beta(i, N - i + 1)` of the order statistics
-of `N` uniform observations, which therefore sum to `N`. -/
+/-- *The derivative of the binomial theorem* in factorial form: in a semifield of characteristic
+zero, $`\sum_{i = 1}^N \frac{N!}{(i - 1)!\,(N - i)!} x^{i - 1} y^{N - i} = N (x + y)^{N - 1}`. For
+$`y = 1 - x` the summands are the densities at {lean}`x` of the beta laws
+$`\operatorname{Beta}(i, N - i + 1)` of the order statistics of {lean}`N` uniform observations,
+which therefore sum to {lean}`N`. -/
 theorem sum_Icc_factorial_div_mul_pow_mul_pow {K : Type*} [Semifield K] [CharZero K] (N : ℕ)
     (x y : K) :
     ∑ i ∈ Icc 1 N, (N ! : K) / ((i - 1)! * (N - i)!) * x ^ (i - 1) * y ^ (N - i) =

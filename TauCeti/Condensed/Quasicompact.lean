@@ -14,52 +14,55 @@ public import TauCeti.CategoryTheory.Sites.EpiMono
 public import TauCeti.CategoryTheory.Sites.Subcanonical
 public import TauCeti.CategoryTheory.Topos.Quasicompact
 public import TauCeti.Condensed.Colimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasicompact and quasiseparated condensed sets
 
-Condensed sets form a topos, so they carry the notions of `TauCeti.Topos`: an object is
+Condensed sets form a topos, so they carry the notions of the topos library: an object is
 quasicompact if every effective epimorphic family onto it has a finite effective epimorphic
 subfamily, and quasiseparated if fibre products of quasicompact objects over it are quasicompact; a
 morphism is quasicompact if its base change along every map from a quasicompact object has
 quasicompact source. This file computes these notions on condensed sets by testing against
 profinite sets, as in Paškūnas–Quast, Appendix A.
 
-* A condensed set `X` is quasicompact if and only if some profinite set `S` maps epimorphically
-  onto it (`CondensedSet.isQuasicompact_iff_exists_epi`). In particular every compact Hausdorff
-  space, hence every profinite set, gives a quasicompact condensed set
-  (`CompHaus.isQuasicompact_toCondensed`, `Profinite.isQuasicompact_toCondensed`), and the image
-  of a quasicompact condensed set under an epimorphism is quasicompact
-  (`CondensedSet.isQuasicompact_of_epi`).
-* A morphism `f : Y ⟶ X` of condensed sets is quasicompact if and only if its pullback along every
-  map from a profinite set is quasicompact
-  (`CondensedSet.quasicompact_iff_isQuasicompact_pullback`).
-* A condensed set `X` is quasiseparated if and only if the fibre product `S ×_X T` is quasicompact
-  for all maps from profinite sets `S` and `T`
-  (`CondensedSet.isQuasiseparated_iff_isQuasicompact_pullback`).
+* A condensed set $`X` is quasicompact if and only if some profinite set $`S` maps epimorphically
+  onto it ({forward}`CondensedSet.isQuasicompact_iff_exists_epi`). In particular every compact
+  Hausdorff space, hence every profinite set, gives a quasicompact condensed set
+  ({forward}`CompHaus.isQuasicompact_toCondensed`, {forward}`Profinite.isQuasicompact_toCondensed`),
+  and the image of a quasicompact condensed set under an epimorphism is quasicompact
+  ({forward}`CondensedSet.isQuasicompact_of_epi`).
+* A morphism $`f : Y \longrightarrow X` of condensed sets is quasicompact if and only if its
+  pullback along every map from a profinite set is quasicompact
+  ({forward}`CondensedSet.quasicompact_iff_isQuasicompact_pullback`).
+* A condensed set $`X` is quasiseparated if and only if the fibre product $`S \times_X T` is
+  quasicompact for all maps from profinite sets $`S` and $`T`
+  ({forward}`CondensedSet.isQuasiseparated_iff_isQuasicompact_pullback`).
 
 Since the condensed set of a profinite set is by definition that of its underlying compact
 Hausdorff space, each criterion holds equally with compact Hausdorff spaces in place of profinite
-sets (`CondensedSet.isQuasicompact_iff_exists_epi_compHaus`,
-`CondensedSet.quasicompact_iff_isQuasicompact_pullback_compHaus`,
-`CondensedSet.isQuasiseparated_iff_isQuasicompact_pullback_compHaus`).
+sets ({forward}`CondensedSet.isQuasicompact_iff_exists_epi_compHaus`,
+{forward}`CondensedSet.quasicompact_iff_isQuasicompact_pullback_compHaus`,
+{forward}`CondensedSet.isQuasiseparated_iff_isQuasicompact_pullback_compHaus`).
 
-The covering direction uses the density of representables: `X` is covered by the family of all its
+The covering direction uses the density of representables: $`X` is covered by the family of all its
 sections over compact Hausdorff spaces
-(`CategoryTheory.GrothendieckTopology.effectiveEpiFamily_uliftYonedaEquiv_symm`). A finite
+({name}`CategoryTheory.GrothendieckTopology.effectiveEpiFamily_uliftYonedaEquiv_symm`). A finite
 subfamily gives an epimorphism from a finite coproduct of compact Hausdorff spaces, which is again
 compact Hausdorff and is covered by a profinite (even extremally disconnected) space. Conversely, if
-a profinite set `S` maps epimorphically onto `X`, the section of `X` over `S` lifts, after a
-surjective change of `S`, to the coproduct of the members of any cover of `X`; such a section of a
-coproduct lies in a finite subcoproduct (`CondensedSet.exists_sigmaDesc_app_eq`), which is then a
-finite subcover. The statements about morphisms and fibre products follow, because epimorphisms of
-condensed sets are stable under base change.
+a profinite set $`S` maps epimorphically onto $`X`, the section of $`X` over $`S` lifts, after a
+surjective change of $`S`, to the coproduct of the members of any cover of $`X`; such a section of a
+coproduct lies in a finite subcoproduct ({name}`CondensedSet.exists_sigmaDesc_app_eq`), which is
+then a finite subcover. The statements about morphisms and fibre products follow, because
+epimorphisms of condensed sets are stable under base change.
 
 ## References
 
-* V. Paškūnas and J. Quast, *On local Galois deformation rings: generalised reductive groups*,
+* V. Paškūnas and J. Quast, _On local Galois deformation rings: generalised reductive groups_,
   Appendix A.
-* M. Artin, A. Grothendieck, J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas*
+* M. Artin, A. Grothendieck, J.-L. Verdier, _Théorie des topos et cohomologie étale des schémas_
   (SGA 4), Exposé VI.
 -/
 
@@ -176,8 +179,9 @@ theorem Profinite.isQuasicompact_toCondensed (S : Profinite.{u}) :
 
 namespace CondensedSet
 
-/-- If `W = Z ×_X Y` and `p : Z' ⟶ Z` is an epimorphism, then `W` is quasicompact as soon as
-`Z' ×_X Y` is: the base change of `p` is an epimorphism onto `W`. -/
+/-- If $`W = Z \times_X Y` and $`p : Z' \longrightarrow Z` is an epimorphism, then {lean}`W` is
+quasicompact as soon as $`Z' \times_X Y` is: the base change of {lean}`p` is an epimorphism onto
+{lean}`W`. -/
 private theorem isQuasicompact_of_isPullback_of_epi {W Y Z X Z' : CondensedSet.{u}}
     {fst : W ⟶ Z} {snd : W ⟶ Y} {g : Z ⟶ X} {f : Y ⟶ X} (sq : IsPullback fst snd g f)
     (p : Z' ⟶ Z) [Epi p] (h : IsQuasicompact (pullback (p ≫ g) f)) : IsQuasicompact W := by
@@ -200,8 +204,8 @@ theorem quasicompact_iff_isQuasicompact_pullback {X Y : CondensedSet.{u}} (f : Y
   obtain ⟨S, p, hp⟩ := (isQuasicompact_iff_exists_epi Z).1 hZ
   exact isQuasicompact_of_isPullback_of_epi sq p (h S (p ≫ g))
 
-/-- A condensed set `X` is quasiseparated if and only if the fibre product over `X` of any two
-profinite sets is quasicompact. -/
+/-- A condensed set {lean}`X` is quasiseparated if and only if the fibre product over {lean}`X` of
+any two profinite sets is quasicompact. -/
 theorem isQuasiseparated_iff_isQuasicompact_pullback (X : CondensedSet.{u}) :
     IsQuasiseparated X ↔ ∀ (S T : Profinite.{u}) (f : S.toCondensed ⟶ X)
       (g : T.toCondensed ⟶ X), IsQuasicompact (pullback f g) := by
@@ -226,8 +230,8 @@ theorem quasicompact_iff_isQuasicompact_pullback_compHaus {X Y : CondensedSet.{u
     fun h ↦ (quasicompact_iff_isQuasicompact_pullback f).2 fun S g ↦
       h (profiniteToCompHaus.obj S) g⟩
 
-/-- A condensed set `X` is quasiseparated if and only if the fibre product over `X` of any two
-compact Hausdorff spaces is quasicompact. -/
+/-- A condensed set {lean}`X` is quasiseparated if and only if the fibre product over {lean}`X` of
+any two compact Hausdorff spaces is quasicompact. -/
 theorem isQuasiseparated_iff_isQuasicompact_pullback_compHaus (X : CondensedSet.{u}) :
     IsQuasiseparated X ↔ ∀ (S T : CompHaus.{u}) (f : S.toCondensed ⟶ X)
       (g : T.toCondensed ⟶ X), IsQuasicompact (pullback f g) :=

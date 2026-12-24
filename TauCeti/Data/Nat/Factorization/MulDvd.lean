@@ -7,30 +7,33 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime powers that decide whether a divisor fits beside a fixed factor
 
-Let `f` and `d` both divide `h`. Whether the product `f * d` still divides `h` is decided one
-prime at a time, and only at the primes of `f`: room for `f * d` fails at `p` exactly when `d`
-carries `p` to a power that exceeds the room `h` leaves after `f`, which is `v_p h - v_p f`. So
-`f * d ∣ h` holds exactly when no prime `p` of `f` divides `d` to the exponent
-`v_p h - v_p f + 1`.
+Let $`f` and $`d` both divide $`h`. Whether the product $`f \cdot d` still divides $`h` is decided
+one prime at a time, and only at the primes of $`f`: room for $`f \cdot d` fails at $`p` exactly
+when $`d` carries $`p` to a power that exceeds the room $`h` leaves after $`f`, which is
+$`v_p h - v_p f`. So $`f \cdot d \mid h` holds exactly when no prime $`p` of $`f` divides $`d` to
+the exponent $`v_p h - v_p f + 1`.
 
-The one-sided reading is what makes the statement useful: the primes outside `f` impose no
-condition, because `d ∣ h` already leaves them enough room.
+The one-sided reading is what makes the statement useful: the primes outside $`f` impose no
+condition, because $`d \mid h` already leaves them enough room.
 
-The exponents `v_p h - v_p f + 1` are themselves exponents of prime powers dividing `h`, both
-one prime at a time and all at once, since the primes of `f` are distinct.
+The exponents $`v_p h - v_p f + 1` are themselves exponents of prime powers dividing $`h`, both
+one prime at a time and all at once, since the primes of $`f` are distinct.
 
 ## Main results
 
-* `Nat.mul_dvd_iff_forall_not_pow_dvd`: `f * d ∣ h` as non-divisibility of `d` by a
-  prime power at each prime of `f`.
-* `Nat.pow_factorization_sub_factorization_add_one_dvd`: the tested prime power divides `h`
-  whenever `p` does.
-* `Nat.prod_pow_factorization_sub_factorization_add_one_dvd`: so does their product over the
-  primes of `f`, once every prime of `f` divides `h`.
+* {forward}`Nat.mul_dvd_iff_forall_not_pow_dvd`: $`f \cdot d \mid h` as non-divisibility of $`d` by
+  a prime power at each prime of $`f`.
+* {forward}`Nat.pow_factorization_sub_factorization_add_one_dvd`: the tested prime power divides
+  $`h` whenever $`p` does.
+* {forward}`Nat.prod_pow_factorization_sub_factorization_add_one_dvd`: so does their product over
+  the primes of $`f`, once every prime of $`f` divides $`h`.
 -/
 
 public section
@@ -39,12 +42,12 @@ namespace Nat
 
 open Finset
 
-/-- **A divisor fits beside a fixed factor exactly away from prime powers.** For `f` and `d`
-dividing a nonzero `h`, the product `f * d` divides `h` if and only if no prime `p` of `f`
-divides `d` to the exponent `v_p h - v_p f + 1`.
+/-- *A divisor fits beside a fixed factor exactly away from prime powers.* For {lean}`f` and
+{lean}`d` dividing a nonzero {lean}`h`, the product $`f \cdot d` divides {lean}`h` if and only if no
+prime $`p` of {lean}`f` divides {lean}`d` to the exponent $`v_p h - v_p f + 1`.
 
-Only the primes of `f` are tested: at a prime `p` not dividing `f` the hypothesis `d ∣ h`
-already gives `v_p d ≤ v_p h`. -/
+Only the primes of {lean}`f` are tested: at a prime $`p` not dividing {lean}`f` the hypothesis
+$`d \mid h` already gives $`v_p d \le v_p h`. -/
 theorem mul_dvd_iff_forall_not_pow_dvd {f d h : ℕ} (hh : h ≠ 0) (hf : f ∣ h) (hd : d ∣ h) :
     f * d ∣ h ↔
       ∀ p ∈ f.primeFactors, ¬p ^ (h.factorization p - f.factorization p + 1) ∣ d := by
@@ -61,10 +64,10 @@ theorem mul_dvd_iff_forall_not_pow_dvd {f d h : ℕ} (hh : h ≠ 0) (hf : f ∣ 
   · have : f.factorization p = 0 := by rwa [← Finsupp.notMem_support_iff, support_factorization]
     simpa [hp, this] using (factorization_le_iff_dvd hd0 hh).2 hd p
 
-/-- **The prime power tested by `mul_dvd_iff_forall_not_pow_dvd` divides `h`.** Let `p` be a
-prime of `f` that divides `h`. Every power of `p` divides `h = 0`. For `h ≠ 0`, the exponent
-`v_p h - v_p f + 1` does not exceed `v_p h`: `f` contributes at least one power of `p`, and `h`
-has at least one. -/
+/-- *The prime power tested by {name}`mul_dvd_iff_forall_not_pow_dvd` divides {lean}`h`.* Let
+{lean}`p` be a prime of {lean}`f` that divides {lean}`h`. Every power of {lean}`p` divides $`h = 0`.
+For $`h \ne 0`, the exponent $`v_p h - v_p f + 1` does not exceed $`v_p h`: {lean}`f` contributes at
+least one power of {lean}`p`, and {lean}`h` has at least one. -/
 theorem pow_factorization_sub_factorization_add_one_dvd {f h p : ℕ}
     (hp : p ∈ f.primeFactors) (hph : p ∣ h) :
     p ^ (h.factorization p - f.factorization p + 1) ∣ h := by
@@ -76,11 +79,12 @@ theorem pow_factorization_sub_factorization_add_one_dvd {f h p : ℕ}
   rw [hprime.pow_dvd_iff_le_factorization hh]
   omega
 
-/-- **The product of the prime powers tested by `mul_dvd_iff_forall_not_pow_dvd` divides `h`.**
-Suppose every prime of `f` divides `h` (for instance when `f ∣ h`). Everything divides `h = 0`.
-For `h ≠ 0`, the prime powers `p ^ (v_p h - v_p f + 1)` occur at distinct primes and each divides
-`h`, so their product still divides `h`: it is the product of prime powers read off a finitely
-supported exponent function bounded by the factorization of `h`. -/
+/-- *The product of the prime powers tested by {name}`mul_dvd_iff_forall_not_pow_dvd` divides
+{lean}`h`.* Suppose every prime of {lean}`f` divides {lean}`h` (for instance when $`f \mid h`).
+Everything divides $`h = 0`. For $`h \ne 0`, the prime powers $`p^{v_p h - v_p f + 1}` occur at
+distinct primes and each divides {lean}`h`, so their product still divides {lean}`h`: it is the
+product of prime powers read off a finitely supported exponent function bounded by the factorization
+of {lean}`h`. -/
 theorem prod_pow_factorization_sub_factorization_add_one_dvd {f h : ℕ}
     (hf : ∀ p ∈ f.primeFactors, p ∣ h) :
     (∏ p ∈ f.primeFactors, p ^ (h.factorization p - f.factorization p + 1)) ∣ h := by

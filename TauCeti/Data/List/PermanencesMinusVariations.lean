@@ -8,23 +8,26 @@ module
 public import Mathlib.Data.List.SignVariations
 public import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Permanences minus variations with zero gaps
 
-`List.permanencesMinusVariations` is the integer-valued sign statistic used in
-signed subresultant formulas for Cauchy indices. Leading and trailing zeros are
-ignored. Two consecutive nonzero entries with `k` intervening zeros contribute
-`(-1) ^ (Nat.choose k 2) * sign(a) * sign(b)` when `k` is even, and zero otherwise.
-In particular, interior zeros cannot simply be deleted.
+{forward}`List.permanencesMinusVariations` is the integer-valued sign statistic used in signed
+subresultant formulas for Cauchy indices. Leading and trailing zeros are ignored. Two consecutive
+nonzero entries with $`k` intervening zeros contribute
+$`(-1)^{\binom{k}{2}} \operatorname{sign}(a) \operatorname{sign}(b)` when $`k` is even, and zero
+otherwise. In particular, interior zeros cannot simply be deleted.
 
 The zero-gap recursion characterizes the statistic, and sign-preserving and
 sign-reversing maps preserve it; in particular, so does scaling every entry by a
 nonzero constant. For a list without zeros it is the number of
-adjacent pairs minus twice Mathlib's `List.signVariations`.
+adjacent pairs minus twice Mathlib's {name}`List.signVariations`.
 
 ## References
 
-S. Basu, R. Pollack, and M.-F. Roy, *Algorithms in Real Algebraic Geometry*,
+S. Basu, R. Pollack, and M.-F. Roy, _Algorithms in Real Algebraic Geometry_,
 second edition, Chapter 4 (permanences minus variations of signed subresultants).
 -/
 
@@ -191,9 +194,10 @@ variations. -/
       fun x _ => by simp [sign_mul, sign_neg hc]
   · exact List.permanencesMinusVariations_map fun x _ => by simp [sign_mul, sign_pos hc]
 
-/-- Rescaling the tail after a zero gap by a nonzero constant `c` and replacing the head `h` by `h'`
-does not change permanences minus variations, provided the first entry of the tail is nonzero and,
-when the gap has even length, `h` and `c` have together the sign of `h'`. -/
+/-- Rescaling the tail after a zero gap by a nonzero constant {lean}`c` and replacing the head
+{lean}`h` by {lean}`h'` does not change permanences minus variations, provided the first entry of
+the tail is nonzero and, when the gap has even length, {lean}`h` and {lean}`c` have together the
+sign of {lean}`h'`. -/
 theorem _root_.List.permanencesMinusVariations_cons_replicate_zero_append_map_mul_left
     {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K] {h h' c a : K}
     (hc : c ≠ 0) (ha : a ≠ 0) (k : ℕ) (l : List K)

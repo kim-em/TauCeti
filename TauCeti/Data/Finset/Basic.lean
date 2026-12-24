@@ -19,115 +19,131 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Tactic.NoncommRing
 import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-set infrastructure
 
-* `Finset.instNonemptySubtypeNonempty` gives a nonempty finite subset of a nonempty type.
-* `Finset.exists_nat_prod_lt` bounds both coordinates of a finite set of pairs of
+* {forward}`Finset.instNonemptySubtypeNonempty` gives a nonempty finite subset of a nonempty type.
+* {forward}`Finset.exists_nat_prod_lt` bounds both coordinates of a finite set of pairs of
   natural numbers.
-* `Finset.exists_perm_eqOn_le_apply` gives a permutation of `ℕ` fixing one finite set pointwise
-  and carrying a disjoint one past any bound, and `Finset.exists_perm_prod_fix_and_le` gives a
-  permutation of `ℕ` fixing every index of `tA ⊆ S ×ˢ S` and moving both coordinates of every
-  index of `tB ⊆ S' ×ˢ S'` past a bound, for disjoint `S` and `S'`.
-* `TauCeti.product_union_eq_union_product` rearranges a union of products of finsets.
-* `TauCeti.card_nonempty_finset` gives the `Nat.card` of the nonempty finsets of a type, counting
-  them when the type is finite.
-* `TauCeti.card_even_card_finset` and `TauCeti.card_odd_card_finset` count the finsets of a
-  nonempty finite type by the parity of their cardinality: each parity accounts for exactly half
+* {forward}`Finset.exists_perm_eqOn_le_apply` gives a permutation of $`\mathbb{N}` fixing one finite
+  set pointwise and carrying a disjoint one past any bound, and
+  {forward}`Finset.exists_perm_prod_fix_and_le` gives a permutation of $`\mathbb{N}` fixing every
+  index of $`tA \subseteq S \times S` and moving both coordinates of every index of
+  $`tB \subseteq S' \times S'` past a bound, for disjoint $`S` and $`S'`.
+* {forward}`TauCeti.product_union_eq_union_product` rearranges a union of products of finsets.
+* {forward}`TauCeti.card_nonempty_finset` gives the {name}`Nat.card` of the nonempty finsets of a
+  type, counting them when the type is finite.
+* {forward}`TauCeti.card_even_card_finset` and {forward}`TauCeti.card_odd_card_finset` count the
+  finsets of a nonempty finite type by the parity of their cardinality: each parity accounts for
+  exactly half of them.
+* {forward}`Finset.filter_lt_eq_insert_of_forall_lt` splits the elements of a finite set after $`s`
+  into its first such element and the elements after a later point.
+* {forward}`Finset.convex_filter_erase_le` shows that the elements of a finite set up to a given
+  point, once a lower bound $`m` of the set is removed, contain every element of the set between two
   of them.
-* `Finset.filter_lt_eq_insert_of_forall_lt` splits the elements of a finite set after `s` into its
-  first such element and the elements after a later point.
-* `Finset.convex_filter_erase_le` shows that the elements of a finite set up to a given point, once
-  a lower bound `m` of the set is removed, contain every element of the set between two of them.
-* `Finset.sum_powerset_neg_one_pow_card_of_ring` evaluates the alternating sum over the subsets of
-  a finset in an arbitrary ring.
-* `Finset.sum_powerset_neg_one_pow_mul_eq_zero` pairs subsets that differ by one element
+* {forward}`Finset.sum_powerset_neg_one_pow_card_of_ring` evaluates the alternating sum over the
+  subsets of a finset in an arbitrary ring.
+* {forward}`Finset.sum_powerset_neg_one_pow_mul_eq_zero` pairs subsets that differ by one element
   to cancel a signed sum.
-* `Finset.sum_Icc_neg_one_pow_card_sub_card_left` and
-  `Finset.sum_Icc_neg_one_pow_card_sub_card_right` compute the Möbius function of the Boolean
-  lattice of finsets: the signed sum over an interval `[s, t]` is `1` if `s = t` and `0`
+* {forward}`Finset.sum_Icc_neg_one_pow_card_sub_card_left` and
+  {forward}`Finset.sum_Icc_neg_one_pow_card_sub_card_right` compute the Möbius function of the
+  Boolean lattice of finsets: the signed sum over an interval $`[s, t]` is $`1` if $`s = t` and $`0`
   otherwise.
-* `Finset.sum_powerset_sum_powerset_eq_sum_powerset_sum_Icc` interchanges a double sum over
-  `S ∈ U.powerset` and `T ∈ S.powerset` into a sum over `T ∈ U.powerset` and `S ∈ Icc T U`.
-* `Finset.neg_one_pow_card_filter_lt_mul_insert`, `Finset.neg_one_pow_card_filter_lt_mul_erase`
-  and `Finset.neg_one_pow_card_filter_lt_mul_insert_insert` show that inserting a new element and
-  deleting an existing element of an ordered finset in either order, deleting two distinct
-  elements in either order, or inserting two distinct new elements in either order, gives
-  opposite Koszul signs.
-* `Finset.card_filter_lt_add_card_filter_gt_add_one` splits a finset of a linear order at one of its
-  elements, and `Finset.filter_lt_subset_Ioo` and `Finset.filter_gt_subset_Ioo` place the two
-  halves of a finset inside an open interval between the split point and an endpoint;
-  `Finset.add_one_add_card_erase_eq_zero` and `Finset.neg_card_filter_lt_add_neg_card_filter_gt`
-  are the corresponding identities for an integer cancelling the cardinality of the finset.
-* `Finset.card_filter_apply_lt_lt_card_filter_apply_lt`, `Finset.card_filter_apply_lt_lt_card`,
-  `Finset.injOn_card_filter_apply_lt` and `Finset.exists_card_filter_apply_lt_eq` describe the
-  positions `#{c ∈ s | f a < f c}` of the elements of a finset `s` in the decreasing order of a key
-  `f : ι → α` with values in an order: they decrease as the key grows, lie below `#s`, and, for a
-  key injective on `s`, enumerate the numbers below `#s` without repetition.
-* `Finset.Nonempty.exists_forall_lt_insert_eq` writes a nonempty finset of a linear order as its
-  minimum inserted into a finset above it, and `Finset.min'_insert_of_forall_le` recovers that
-  minimum.
-* `Finset.filter_lt_eq_erase_of_forall_le` identifies the elements above a lower bound with the
-  erasure of the lower bound.
-* `Finset.exists_adjacent_eq_of_not_card_image_and_image_subset_Ioo` finds two consecutive points
-  identified by a monotone map that is not injective on a finset `T` inside `Ioo a b`, or does not
-  map it strictly between the images of `a` and `b`, and
-  `Finset.card_image_comp_eq_and_image_comp_subset_Ioo_iff` splits that condition for a composite
-  of maps. `StrictMono.image_subset_Ioo` maps a finset inside `Ioo a b` into the interval between
-  the images of `a` and `b` under a strictly monotone map, and
-  `StrictMono.exists_image_eq_of_subset_Ioo` lifts such an interval and finset along it.
-* `Finset.card_symmDiff_add_two_mul_card_inter` and `Finset.even_card_symmDiff_iff` compare the
-  cardinality of a symmetric difference with the cardinalities of its two arguments: exactly, and
-  modulo two.
-* `Finset.eq_or_eq_of_mem_pair`: every element of the pair `{a, b}`, as a subtype, is `a` or
-  `b`.
-* `Finset.map_swap_pair`, `Finset.map_swap_pair_right` and `Finset.map_swap_eq_self_iff`
-  describe how a transposition moves a finset around, and
-  `Finset.mem_map_swap_symmDiff_pair_iff`, `Finset.involutive_map_swap_symmDiff_pair` and
-  `Finset.map_swap_symmDiff_pair_eq_self_iff` do the same for a transposition composed with the
-  toggle of the two transposed points.
-* `Finset.mem_map_swap_prodCongr_refl_iff_of_ne` and
-  `Finset.mk_mem_map_swap_prodCongr_refl_iff` describe membership in a finset of pairs whose
-  first coordinates are transposed.
-* `Finset.union_eq_union_and_disjoint_and_disjoint_of_repartition` shows that two pairs of
+* {forward}`Finset.sum_powerset_sum_powerset_eq_sum_powerset_sum_Icc` interchanges a double sum over
+  $`S \in \operatorname{powerset}(U)` and $`T \in \operatorname{powerset}(S)` into a sum over
+  $`T \in \operatorname{powerset}(U)` and $`S \in \operatorname{Icc}(T, U)`.
+* {forward}`Finset.neg_one_pow_card_filter_lt_mul_insert`,
+  {forward}`Finset.neg_one_pow_card_filter_lt_mul_erase` and
+  {forward}`Finset.neg_one_pow_card_filter_lt_mul_insert_insert` show that inserting a new element
+  and deleting an existing element of an ordered finset in either order, deleting two distinct
+  elements in either order, or inserting two distinct new elements in either order, gives opposite
+  Koszul signs.
+* {forward}`Finset.card_filter_lt_add_card_filter_gt_add_one` splits a finset of a linear order at
+  one of its elements, and {forward}`Finset.filter_lt_subset_Ioo` and
+  {forward}`Finset.filter_gt_subset_Ioo` place the two halves of a finset inside an open interval
+  between the split point and an endpoint; {forward}`Finset.add_one_add_card_erase_eq_zero` and
+  {forward}`Finset.neg_card_filter_lt_add_neg_card_filter_gt` are the corresponding identities for
+  an integer cancelling the cardinality of the finset.
+* {forward}`Finset.card_filter_apply_lt_lt_card_filter_apply_lt`,
+  {forward}`Finset.card_filter_apply_lt_lt_card`, {forward}`Finset.injOn_card_filter_apply_lt` and
+  {forward}`Finset.exists_card_filter_apply_lt_eq` describe the positions
+  $`\#\{c \in s \mid f(a) < f(c)\}` of the elements of a finset $`s` in the decreasing order of a
+  key $`f : \iota \to \alpha` with values in an order: they decrease as the key grows, lie below
+  $`\#s`, and, for a key injective on $`s`, enumerate the numbers below $`\#s` without repetition.
+* {forward}`Finset.Nonempty.exists_forall_lt_insert_eq` writes a nonempty finset of a linear order
+  as its minimum inserted into a finset above it, and {forward}`Finset.min'_insert_of_forall_le`
+  recovers that minimum.
+* {forward}`Finset.filter_lt_eq_erase_of_forall_le` identifies the elements above a lower bound with
+  the erasure of the lower bound.
+* {forward}`Finset.exists_adjacent_eq_of_not_card_image_and_image_subset_Ioo` finds two consecutive
+  points identified by a monotone map that is not injective on a finset $`T` inside
+  $`\operatorname{Ioo}(a, b)`, or does not map it strictly between the images of $`a` and $`b`, and
+  {forward}`Finset.card_image_comp_eq_and_image_comp_subset_Ioo_iff` splits that condition for a
+  composite of maps. {forward}`StrictMono.image_subset_Ioo` maps a finset inside
+  $`\operatorname{Ioo}(a, b)` into the interval between the images of $`a` and $`b` under a strictly
+  monotone map, and {forward}`StrictMono.exists_image_eq_of_subset_Ioo` lifts such an interval and
+  finset along it.
+* {forward}`Finset.card_symmDiff_add_two_mul_card_inter` and
+  {forward}`Finset.even_card_symmDiff_iff` compare the cardinality of a symmetric difference with
+  the cardinalities of its two arguments: exactly, and modulo two.
+* {forward}`Finset.eq_or_eq_of_mem_pair`: every element of the pair $`\{a, b\}`, as a subtype, is
+  $`a` or $`b`.
+* {forward}`Finset.map_swap_pair`, {forward}`Finset.map_swap_pair_right` and
+  {forward}`Finset.map_swap_eq_self_iff` describe how a transposition moves a finset around, and
+  {forward}`Finset.mem_map_swap_symmDiff_pair_iff`,
+  {forward}`Finset.involutive_map_swap_symmDiff_pair` and
+  {forward}`Finset.map_swap_symmDiff_pair_eq_self_iff` do the same for a transposition composed with
+  the toggle of the two transposed points.
+* {forward}`Finset.mem_map_swap_prodCongr_refl_iff_of_ne` and
+  {forward}`Finset.mk_mem_map_swap_prodCongr_refl_iff` describe membership in a finset of pairs
+  whose first coordinates are transposed.
+* {forward}`Finset.union_eq_union_and_disjoint_and_disjoint_of_repartition` shows that two pairs of
   disjoint finsets partition the same elements, given two such partitions with which they agree
   away from a set of exceptional elements, and a comparison at the exceptional elements.
-* `Finset.sum_filter_le_sum_filter_le` reindexes a double sum over chains in a finite type with a
-  `≤` relation.
-* `Finset.sum_sum_add_swap_mul` splits `∑ i ∈ s, (∑ j ∈ s, (a i j + a j i)) * f i` into the
-  double sums of `a i j * f i` and `a i j * f j`.
-* `Finset.filter_ne_product_of_disjoint` says that every pair in the product of disjoint finsets
-  has distinct coordinates, `Finset.filter_ne_product_nonempty` finds such a pair when the first
-  factor has two elements and the second is nonempty, `Finset.card_filter_ne_product` counts the
-  pairs with distinct coordinates in any product by their first coordinate,
-  `Finset.card_filter_ne_product_comm`
-  says that this count is symmetric in the two factors,
-  `Finset.card_mul_card_le_two_mul_card_filter_ne_product` says that these pairs make up at least
-  half of the product when the second factor has at least two elements, and
-  `Finset.card_filter_ne_product_mul_card_le` bounds the proportion of these pairs in a
-  subproduct of the product of two equal or disjoint finsets. Likewise
-  `Finset.sq_mul_card_filter_ne_product_le` says that a rectangle with `ε`-fraction sides carries
-  an `ε²`-fraction of the distinct pairs of a disjoint block, and `Finset.card_offDiag_le_sq`
-  states `#s.offDiag ≤ #s ^ 2`.
-* `Finset.mapsTo_sub_offDiag_erase_zero`: differences of off-diagonal pairs are nonzero.
-* `TauCeti.sum_piecewise_eq_sum_update_of_card_eq_succ` reindexes a sum of `Finset.piecewise` terms
-  over the subsets of size one less than `card ι` as a sum of `Function.update` terms over `ι`. It
-  is what turns a formula indexed by "all but one point" into one indexed by the omitted point, as
-  in the change-origin and derivative computations for multilinear series.
-* `Finset.injOn_insert_erase` keeps a map injective on a finset when one point is replaced by
-  another point with the same image, and `Finset.injOn_insert_erase_iff` shows that such a
-  replacement by a point outside the finset does not change injectivity.
-* `Finset.sdiff_coe_filter_mem_eq`: removing from a set `U` the points of a finset `S` lying in
-  `U` is removing all of `S`.
-* `Finset.filter_le_eq_insert_filter_lt`, `Finset.filter_lt_eq_empty_or_exists_filter_le`, and
-  `Finset.forall_filter_lt_of_forall_filter_le`: for a ranking `o : ι → α` into a linear order on a
-  finite type, `{l | o l ≤ o k}` splits as `insert k {l | o l < o k}` (when `o` is injective),
-  every strict initial segment `{l | o l < o k}` is empty or a closed initial segment
-  `{l | o l ≤ o m}`, and any property holding on `∅` and on all closed initial segments holds on
-  all strict initial segments.
-* `Finset.disjoint_of_val_add_val_subset`: if `s.val + t.val ⊆ u.val + v.val` and `u` and `v` are
-  disjoint from `X`, then `s` and `t` are disjoint from `X`.
+* {forward}`Finset.sum_filter_le_sum_filter_le` reindexes a double sum over chains in a finite type
+  with a $`\le` relation.
+* {forward}`Finset.sum_sum_add_swap_mul` splits
+  $`\sum_{i \in s} \left(\sum_{j \in s} (a(i, j) + a(j, i))\right) \cdot f(i)` into the double sums
+  of $`a(i, j) \cdot f(i)` and $`a(i, j) \cdot f(j)`.
+* {forward}`Finset.filter_ne_product_of_disjoint` says that every pair in the product of disjoint
+  finsets has distinct coordinates, {forward}`Finset.filter_ne_product_nonempty` finds such a pair
+  when the first factor has two elements and the second is nonempty,
+  {forward}`Finset.card_filter_ne_product` counts the pairs with distinct coordinates in any product
+  by their first coordinate, {forward}`Finset.card_filter_ne_product_comm` says that this count is
+  symmetric in the two factors, {forward}`Finset.card_mul_card_le_two_mul_card_filter_ne_product`
+  says that these pairs make up at least half of the product when the second factor has at least two
+  elements, and {forward}`Finset.card_filter_ne_product_mul_card_le` bounds the proportion of these
+  pairs in a subproduct of the product of two equal or disjoint finsets. Likewise
+  {forward}`Finset.sq_mul_card_filter_ne_product_le` says that a rectangle with
+  $`\varepsilon`-fraction sides carries an $`\varepsilon^2`-fraction of the distinct pairs of a
+  disjoint block, and {forward}`Finset.card_offDiag_le_sq` states
+  $`\#\operatorname{offDiag}(s) \le \#s^2`.
+* {forward}`Finset.mapsTo_sub_offDiag_erase_zero`: differences of off-diagonal pairs are nonzero.
+* {forward}`TauCeti.sum_piecewise_eq_sum_update_of_card_eq_succ` reindexes a sum of
+  {name}`Finset.piecewise` terms over the subsets of size one less than $`\operatorname{card} \iota`
+  as a sum of {name}`Function.update` terms over $`\iota`. It is what turns a formula indexed by
+  "all but one point" into one indexed by the omitted point, as in the change-origin and derivative
+  computations for multilinear series.
+* {forward}`Finset.injOn_insert_erase` keeps a map injective on a finset when one point is replaced
+  by another point with the same image, and {forward}`Finset.injOn_insert_erase_iff` shows that such
+  a replacement by a point outside the finset does not change injectivity.
+* {forward}`Finset.sdiff_coe_filter_mem_eq`: removing from a set $`U` the points of a finset $`S`
+  lying in $`U` is removing all of $`S`.
+* {forward}`Finset.filter_le_eq_insert_filter_lt`,
+  {forward}`Finset.filter_lt_eq_empty_or_exists_filter_le`, and
+  {forward}`Finset.forall_filter_lt_of_forall_filter_le`: for a ranking $`o : \iota \to \alpha` into
+  a linear order on a finite type, $`\{l \mid o(l) \le o(k)\}` splits as
+  $`\operatorname{insert}(k, \{l \mid o(l) < o(k)\})` (when $`o` is injective), every strict initial
+  segment $`\{l \mid o(l) < o(k)\}` is empty or a closed initial segment
+  $`\{l \mid o(l) \le o(m)\}`, and any property holding on $`\emptyset` and on all closed initial
+  segments holds on all strict initial segments.
+* {forward}`Finset.disjoint_of_val_add_val_subset`: if
+  $`\operatorname{val}(s) + \operatorname{val}(t) \subseteq \operatorname{val}(u) + \operatorname{val}(v)`
+  and $`u` and $`v` are disjoint from $`X`, then $`s` and $`t` are disjoint from $`X`.
 -/
 
 public section
@@ -142,9 +158,9 @@ theorem product_union_eq_union_product {α β : Type*} {s s' : Finset α} {t t' 
   rw [Finset.union_product, Finset.product_union]
   ac_rfl
 
-/-- **The number of nonempty finsets of an `n`-element type is `2ⁿ - 1`.** The `2ⁿ` finsets of an
-`n`-element type are the nonempty ones together with the empty finset, so the nonempty ones number
-`2ⁿ - 1`. For an infinite type both sides are `0`, by the convention for `Nat.card`. -/
+/-- *The number of nonempty finsets of an $`n`-element type is $`2^n - 1`.* The $`2^n` finsets of an
+$`n`-element type are the nonempty ones together with the empty finset, so the nonempty ones number
+$`2^n - 1`. For an infinite type both sides are $`0`, by the convention for {name}`Nat.card`. -/
 theorem card_nonempty_finset {ι : Type*} :
     Nat.card {S : Finset ι // S.Nonempty} = 2 ^ Nat.card ι - 1 := by
   cases finite_or_infinite ι
@@ -162,9 +178,9 @@ theorem card_nonempty_finset {ι : Type*} :
         (fun a b h => by simpa using congrArg Subtype.val h)
     simp [Nat.card_eq_zero_of_infinite]
 
-/-- Deleting a fixed point `i` from a subset that contains it, and adjoining it to one that does
-not. This is the parity-reversing involution of the subsets of `ι` behind
-`TauCeti.card_even_card_finset`. -/
+/-- Deleting a fixed point {lean}`i` from a subset that contains it, and adjoining it to one that
+does not. This is the parity-reversing involution of the subsets of {lean}`ι` behind
+{forward}`TauCeti.card_even_card_finset`. -/
 private def parityFlip {ι : Type*} [DecidableEq ι] (i : ι) (s : Finset ι) : Finset ι :=
   if i ∈ s then s.erase i else insert i s
 
@@ -181,15 +197,16 @@ private theorem even_card_parityFlip {ι : Type*} [DecidableEq ι] (i : ι) (s :
     simp [parityFlip, h, Finset.card_erase_of_mem h, Nat.even_sub h1]
   · simp [parityFlip, h, Finset.card_insert_of_notMem h, Nat.even_add_one]
 
-/-- **The subsets of even cardinality of a finite type number `2 ^ (n - 1)`.** On a nonempty type
-that is half of all `2 ^ n` subsets: deleting a fixed point from the subsets that contain it, and
-adjoining it to those that do not, is an involution of the subsets of `ι` reversing the parity of
-the cardinality, so the two parities are equinumerous and together exhaust the `2 ^ n` subsets. The
-empty type is the exception to that halving, and is covered separately: it has no fixed point to
-flip, and its lone subset `∅` is even with no odd subset to pair it with, so the two parities are
-not equinumerous there — but `2 ^ (0 - 1) = 1` counts that one even subset all the same, which is
-why the statement needs no nonemptiness hypothesis. (Its odd counterpart
-`TauCeti.card_odd_card_finset` does need one: the empty type has no subset of odd cardinality.) -/
+/-- *The subsets of even cardinality of a finite type number $`2^{n - 1}`.* On a nonempty type that
+is half of all $`2^n` subsets: deleting a fixed point from the subsets that contain it, and
+adjoining it to those that do not, is an involution of the subsets of {lean}`ι` reversing the parity
+of the cardinality, so the two parities are equinumerous and together exhaust the $`2^n` subsets.
+The empty type is the exception to that halving, and is covered separately: it has no fixed point to
+flip, and its lone subset $`\emptyset` is even with no odd subset to pair it with, so the two
+parities are not equinumerous there — but $`2^{0 - 1} = 1` counts that one even subset all the same,
+which is why the statement needs no nonemptiness hypothesis. (Its odd counterpart
+{forward}`TauCeti.card_odd_card_finset` does need one: the empty type has no subset of odd
+cardinality.) -/
 theorem card_even_card_finset {ι : Type*} [Finite ι] :
     Nat.card {S : Finset ι // Even S.card} = 2 ^ (Nat.card ι - 1) := by
   classical
@@ -217,8 +234,8 @@ theorem card_even_card_finset {ι : Type*} [Finite ι] :
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Nat.card_eq_fintype_card]
   omega
 
-/-- **Exactly half the subsets of a nonempty finite type have odd cardinality**, the other half of
-`TauCeti.card_even_card_finset`. -/
+/-- *Exactly half the subsets of a nonempty finite type have odd cardinality*, the other half of
+{name}`TauCeti.card_even_card_finset`. -/
 theorem card_odd_card_finset {ι : Type*} [Finite ι] [Nonempty ι] :
     Nat.card {S : Finset ι // Odd S.card} = 2 ^ (Nat.card ι - 1) := by
   classical
@@ -256,8 +273,9 @@ theorem filter_ne_product_nonempty {α : Type*} {s t : Finset α} [DecidableEq �
   obtain ⟨x, hx, hxy⟩ := exists_mem_ne hs y
   exact ⟨(x, y), mem_filter.2 ⟨mem_product.2 ⟨hx, hy⟩, hxy⟩⟩
 
-/-- A rectangle `X ×ˢ Y` of disjoint sets, with sides carrying an `ε`-fraction of the sides of a
-block `A ×ˢ B`, carries an `ε²`-fraction of the ordered distinct pairs of the block. -/
+/-- A rectangle {lean}`X ×ˢ Y` of disjoint sets, with sides carrying an {lean}`ε`-fraction of the
+sides of a block {lean}`A ×ˢ B`, carries an $`\varepsilon^2`-fraction of the ordered distinct pairs
+of the block. -/
 theorem sq_mul_card_filter_ne_product_le {α R : Type*} [DecidableEq α] [Semiring R]
     [PartialOrder R] [IsOrderedRing R] {ε : R} {A B X Y : Finset α} (hε : 0 ≤ ε)
     (hXY : Disjoint X Y) (hXc : ε * #A ≤ #X) (hYc : ε * #B ≤ #Y) :
@@ -275,7 +293,7 @@ theorem sq_mul_card_filter_ne_product_le {α R : Type*} [DecidableEq α] [Semiri
     _ ≤ #X * #Y := mul_le_mul hXc hYc (mul_nonneg hε (Nat.cast_nonneg _)) (Nat.cast_nonneg _)
     _ = _ := by push_cast; rfl
 
-/-- A finset has at most `#s ^ 2` ordered pairs of distinct elements. -/
+/-- A finset has at most {lean}`#s ^ 2` ordered pairs of distinct elements. -/
 theorem card_offDiag_le_sq {α : Type*} (s : Finset α) : #s.offDiag ≤ #s ^ 2 := by
   rw [offDiag_card, sq]
   exact Nat.sub_le _ _
@@ -288,8 +306,8 @@ theorem mapsTo_sub_offDiag_erase_zero {G : Type*} [AddGroup G] [DecidableEq G] [
   rw [mem_coe, mem_offDiag] at hp
   simpa [sub_eq_zero] using hp.2.2
 
-/-- Counting the pairs with distinct coordinates in `s ×ˢ t` by their first coordinate: each
-`u ∈ s` is paired with the elements of `t` other than `u`. -/
+/-- Counting the pairs with distinct coordinates in {lean}`s ×ˢ t` by their first coordinate: each
+$`u \in s` is paired with the elements of {lean}`t` other than $`u`. -/
 theorem card_filter_ne_product {α : Type*} [DecidableEq α] (s t : Finset α) :
     #{p ∈ s ×ˢ t | p.1 ≠ p.2} = ∑ u ∈ s, #(t.erase u) := by
   rw [card_filter, sum_product]
@@ -303,8 +321,8 @@ theorem card_filter_ne_product_comm {α : Type*} [DecidableEq α] (s t : Finset 
   apply card_equiv (Equiv.prodComm α α)
   simp [and_comm, ne_comm]
 
-/-- If `t` has at least two elements, then pairs with distinct coordinates make up at least half
-of `s ×ˢ t`. -/
+/-- If {lean}`t` has at least two elements, then pairs with distinct coordinates make up at least
+half of {lean}`s ×ˢ t`. -/
 theorem card_mul_card_le_two_mul_card_filter_ne_product {α : Type*} [DecidableEq α]
     (s t : Finset α) (ht : 2 ≤ #t) : #s * #t ≤ 2 * #{p ∈ s ×ˢ t | p.1 ≠ p.2} := by
   have hle : #s * (#t - 1) ≤ #{p ∈ s ×ˢ t | p.1 ≠ p.2} := by
@@ -314,9 +332,10 @@ theorem card_mul_card_le_two_mul_card_filter_ne_product {α : Type*} [DecidableE
     _ = 2 * (#s * (#t - 1)) := Nat.mul_left_comm _ _ _
     _ ≤ 2 * #{p ∈ s ×ˢ t | p.1 ≠ p.2} := Nat.mul_le_mul_left _ hle
 
-/-- If `s` is contained in `t` or disjoint from it, then for `s' ⊆ s` and `t' ⊆ t` the pairs with
-distinct coordinates in `s' ×ˢ t'` are at most a `#s' / #s`-fraction of those in `s ×ˢ t`. For
-overlapping `s ⊄ t` this can fail: take `s = {a, b}`, `t = {b, c}`, `s' = {a}` and `t' = t`. -/
+/-- If {lean}`s` is contained in {lean}`t` or disjoint from it, then for $`s' \subseteq s` and
+$`t' \subseteq t` the pairs with distinct coordinates in {lean}`s' ×ˢ t'` are at most a
+{lean}`#s' / #s`-fraction of those in {lean}`s ×ˢ t`. For overlapping $`s \not\subseteq t` this can
+fail: take $`s = \{a, b\}`, $`t = \{b, c\}`, $`s' = \{a\}` and $`t' = t`. -/
 theorem card_filter_ne_product_mul_card_le {α : Type*} [DecidableEq α] {s t s' t' : Finset α}
     (hst : s ⊆ t ∨ Disjoint s t) (hs' : s' ⊆ s) (ht' : t' ⊆ t) :
     #{p ∈ s' ×ˢ t' | p.1 ≠ p.2} * #s ≤ #s' * #{p ∈ s ×ˢ t | p.1 ≠ p.2} := by
@@ -335,7 +354,7 @@ theorem card_filter_ne_product_mul_card_le {α : Type*} [DecidableEq α] {s t s'
       card_product, card_product, mul_right_comm, mul_assoc]
     exact Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (card_le_card ht'))
 
-/-- **The symmetric difference and the intersection account for both cardinalities.** The
+/-- *The symmetric difference and the intersection account for both cardinalities.* The
 symmetric difference is the union minus the intersection, and the union and the intersection
 together have the two cardinalities as their total. -/
 theorem card_symmDiff_add_two_mul_card_inter {α : Type*} [DecidableEq α] (s t : Finset α) :
@@ -348,8 +367,8 @@ theorem card_symmDiff_add_two_mul_card_inter {α : Type*} [DecidableEq α] (s t 
   have hle : (s ∩ t).card ≤ (s ∪ t).card := card_le_card hsub
   omega
 
-/-- **A symmetric difference has even cardinality exactly when its two arguments have the same
-cardinality parity.** -/
+/-- *A symmetric difference has even cardinality exactly when its two arguments have the same
+cardinality parity.* -/
 @[simp]
 theorem even_card_symmDiff_iff {α : Type*} [DecidableEq α] (s t : Finset α) :
     Even (s ∆ t).card ↔ (Even s.card ↔ Even t.card) := by
@@ -357,7 +376,7 @@ theorem even_card_symmDiff_iff {α : Type*} [DecidableEq α] (s t : Finset α) :
   simp only [Nat.even_iff]
   omega
 
-/-- Every element of the pair `{a, b}`, as a subtype, is `a` or `b`. -/
+/-- Every element of the pair $`\{a, b\}`, as a subtype, is {lean}`a` or {lean}`b`. -/
 theorem eq_or_eq_of_mem_pair {α : Type*} [DecidableEq α] {a b : α} (c : ({a, b} : Finset α)) :
     c = ⟨a, mem_insert_self a {b}⟩ ∨ c = ⟨b, mem_insert_of_mem (mem_singleton_self b)⟩ := by
   rcases mem_insert.1 c.property with h | h
@@ -374,8 +393,8 @@ theorem map_swap_pair_right {α : Type*} [DecidableEq α] {a b c : α} (hca : c 
     ({b, c} : Finset α).map (Equiv.swap a b).toEmbedding = {a, c} := by
   simp [Equiv.swap_apply_of_ne_of_ne hca hcb]
 
-/-- **A transposition fixes a finset exactly when the two transposed points have the same
-membership.** -/
+/-- *A transposition fixes a finset exactly when the two transposed points have the same
+membership.* -/
 theorem map_swap_eq_self_iff {α : Type*} [DecidableEq α] (a b : α) (s : Finset α) :
     s.map (Equiv.swap a b).toEmbedding = s ↔ (a ∈ s ↔ b ∈ s) := by
   constructor
@@ -421,7 +440,7 @@ theorem mem_map_swap_symmDiff_pair_iff {α : Type*} [DecidableEq α] (a b : α) 
   simp only [mem_symmDiff, mem_map_equiv, Equiv.symm_swap, mem_insert, mem_singleton]
   grind
 
-/-- **Transposing two points of a finset and toggling both is an involution.** -/
+/-- *Transposing two points of a finset and toggling both is an involution.* -/
 theorem involutive_map_swap_symmDiff_pair {α : Type*} [DecidableEq α] (a b : α) :
     Function.Involutive fun s : Finset α => s.map (Equiv.swap a b).toEmbedding ∆ {a, b} := by
   intro s
@@ -429,8 +448,8 @@ theorem involutive_map_swap_symmDiff_pair {α : Type*} [DecidableEq α] (a b : �
   simp only [mem_map_swap_symmDiff_pair_iff, Equiv.swap_apply_self]
   grind
 
-/-- **Transposing two points of a finset and toggling both fixes it exactly when the two points
-have opposite membership.** -/
+/-- *Transposing two points of a finset and toggling both fixes it exactly when the two points
+have opposite membership.* -/
 theorem map_swap_symmDiff_pair_eq_self_iff {α : Type*} [DecidableEq α] (a b : α) (s : Finset α) :
     s.map (Equiv.swap a b).toEmbedding ∆ ({a, b} : Finset α) = s ↔ (a ∈ s ↔ b ∉ s) := by
   constructor
@@ -453,11 +472,12 @@ theorem map_swap_symmDiff_pair_eq_self_iff {α : Type*} [DecidableEq α] (a b : 
       · rw [Equiv.swap_apply_of_ne_of_ne hx hx']
         tauto
 
-/-- Let `A₀, B₀` and `S, F₀` be two partitions of the same elements into two disjoint finsets.
-Suppose that, away from the exceptional elements (those satisfying `q`), the finsets `A`, `B` and
-`F` agree with `A₀`, `B₀` and `F₀`, that `S` contains no exceptional element, and that at the
-exceptional elements `A` and `B` contain exactly the elements of `F`, without overlap. Then
-`A, B` and `S, F` partition the same elements. -/
+/-- Let $`A_0, B_0` and $`S, F_0` be two partitions of the same elements into two disjoint finsets.
+Suppose that, away from the exceptional elements (those satisfying {lean}`q`), the finsets
+{lean}`A`, {lean}`B` and {lean}`F` agree with {lean}`A₀`, {lean}`B₀` and {lean}`F₀`, that {lean}`S`
+contains no exceptional element, and that at the exceptional elements {lean}`A` and {lean}`B`
+contain exactly the elements of {lean}`F`, without overlap. Then $`A, B` and $`S, F` partition the
+same elements. -/
 theorem union_eq_union_and_disjoint_and_disjoint_of_repartition {α : Type*} [DecidableEq α]
     (q : α → Prop) {A B S F A₀ B₀ F₀ : Finset α}
     (hrep : S ∪ F₀ = A₀ ∪ B₀) (hSF : Disjoint S F₀) (hAB : Disjoint A₀ B₀)
@@ -484,8 +504,8 @@ theorem exists_nat_prod_lt (I : Finset (ℕ × ℕ)) :
   have hle := le_sup (f := fun p : ℕ × ℕ ↦ max p.1 p.2) hp
   omega
 
-/-- A permutation of `ℕ` that fixes a finite set `I` pointwise and carries a finite set `J`,
-disjoint from `I`, past `n`. -/
+/-- A permutation of $`\mathbb{N}` that fixes a finite set {lean}`I` pointwise and carries a finite
+set {lean}`J`, disjoint from {lean}`I`, past {lean}`n`. -/
 theorem exists_perm_eqOn_le_apply (I J : Finset ℕ) (hIJ : Disjoint I J) (n : ℕ) :
     ∃ ρ : Equiv.Perm ℕ, (∀ i ∈ I, ρ i = i) ∧ ∀ j ∈ J, n ≤ ρ j := by
   classical
@@ -513,9 +533,10 @@ theorem exists_perm_eqOn_le_apply (I J : Finset ℕ) (hIJ : Disjoint I J) (n : �
     simp only [g, hjI, ite_false] at this
     rw [this]; omega
 
-/-- For finite index sets `tA ⊆ S ×ˢ S` and `tB ⊆ S' ×ˢ S'` with `S`, `S'` disjoint, and every
-cutoff `n`, some permutation of `ℕ` fixes every index of `tA` and moves both coordinates of every
-index of `tB` to at least `n`. -/
+/-- For finite index sets $`tA \subseteq S \times S` and $`tB \subseteq S' \times S'` with
+{lean}`S`, {lean}`S'` disjoint, and every cutoff {lean}`n`, some permutation of $`\mathbb{N}` fixes
+every index of {lean}`tA` and moves both coordinates of every index of {lean}`tB` to at least
+{lean}`n`. -/
 theorem exists_perm_prod_fix_and_le {S S' : Set ℕ} (hd : Disjoint S S')
     {tA tB : Finset (ℕ × ℕ)} (htA : ↑tA ⊆ S ×ˢ S) (htB : ↑tB ⊆ S' ×ˢ S') (n : ℕ) :
     ∃ ρ : Equiv.Perm ℕ, (∀ p ∈ tA, (ρ p.1, ρ p.2) = p) ∧ ∀ p ∈ tB, n ≤ ρ p.1 ∧ n ≤ ρ p.2 := by
@@ -536,16 +557,16 @@ theorem exists_perm_prod_fix_and_le {S S' : Set ℕ} (hd : Disjoint S S')
   · exact hρJ _ (mem_union_left _ (mem_image_of_mem _ hp))
   · exact hρJ _ (mem_union_right _ (mem_image_of_mem _ hp))
 
-/-- A double sum over a chain `a ≤ b ≤ c`, summed first over `b` and then over `c`, can instead
-be summed first over `c` and then over the interval of possible `b`. -/
+/-- A double sum over a chain $`a \le b \le c`, summed first over $`b` and then over $`c`, can
+instead be summed first over $`c` and then over the interval of possible $`b`. -/
 theorem sum_filter_le_sum_filter_le {α M : Type*} [Fintype α] [LE α] [DecidableLE α]
     [AddCommMonoid M] (a : α) (f : α → α → M) :
     ∑ b ∈ univ.filter (a ≤ ·), ∑ c ∈ univ.filter (b ≤ ·), f b c =
       ∑ c, ∑ b ∈ univ.filter (fun b => a ≤ b ∧ b ≤ c), f b c :=
   sum_comm' fun _ _ => by simp
 
-/-- Summing `(∑ j ∈ s, (a i j + a j i)) * f i` over `i ∈ s` separates into the double sums of
-`a i j * f i` and `a i j * f j`. -/
+/-- Summing $`\left(\sum_{j \in s} (a(i, j) + a(j, i))\right) \cdot f(i)` over $`i \in s` separates
+into the double sums of $`a(i, j) \cdot f(i)` and $`a(i, j) \cdot f(j)`. -/
 theorem sum_sum_add_swap_mul {α R : Type*} [NonUnitalNonAssocSemiring R] (s : Finset α)
     (a : α → α → R) (f : α → R) :
     ∑ i ∈ s, (∑ j ∈ s, (a i j + a j i)) * f i =
@@ -553,8 +574,8 @@ theorem sum_sum_add_swap_mul {α R : Type*} [NonUnitalNonAssocSemiring R] (s : F
   simp only [sum_add_distrib, add_mul, sum_mul]
   rw [sum_comm (f := fun i j ↦ a i j * f j)]
 
-/-- Let `m` be a lower bound of `s`. The positions of `s` other than `m`, up to a position `y`,
-contain every position of `s` between two of them. -/
+/-- Let {lean}`m` be a lower bound of {lean}`s`. The positions of {lean}`s` other than {lean}`m`, up
+to a position {lean}`y`, contain every position of {lean}`s` between two of them. -/
 theorem convex_filter_erase_le {α : Type*} [Preorder α] [DecidableEq α] [DecidableLE α]
     {s : Finset α} {m : α}
     (hmin : ∀ z ∈ s, m ≤ z) (y : α) :
@@ -564,9 +585,9 @@ theorem convex_filter_erase_le {α : Type*} [Preorder α] [DecidableEq α] [Deci
   simp only [mem_filter, mem_erase] at ha hc ⊢
   exact ⟨⟨((hmin a ha.1.2).trans_lt hab).ne', hb⟩, hbc.le.trans hc.2⟩
 
-/-- **The alternating sum over the subsets of a finset** is `1` for the empty finset and `0`
-otherwise, in an arbitrary ring. Mathlib's `Finset.sum_powerset_neg_one_pow_card` is the case of
-the integers. -/
+/-- *The alternating sum over the subsets of a finset* is $`1` for the empty finset and $`0`
+otherwise, in an arbitrary ring. Mathlib's {name}`Finset.sum_powerset_neg_one_pow_card` is the case
+of the integers. -/
 @[simp]
 theorem sum_powerset_neg_one_pow_card_of_ring {α R : Type*} [DecidableEq α] [Ring R]
     (s : Finset α) :
@@ -575,11 +596,12 @@ theorem sum_powerset_neg_one_pow_card_of_ring {α R : Type*} [DecidableEq α] [R
   push_cast at this
   exact this
 
-/-- **A telescoping signed sum over the subsets of `P` vanishes.** If, for each `i ∈ P` and each
-`t ⊆ P` not containing `i`, `g i t = g i (insert i t) + h i (insert i t)` (so adjoining `i`
-lowers the summand `g i` by `h i`), then
-`∑_{T ⊆ P} (-1)^{|T|} (∑_{i ∈ P} g i T + ∑_{i ∈ T} h i T) = 0`: for fixed `i`, the sets `T ∌ i`
-and `T ∪ {i}` cancel in pairs. -/
+/-- *A telescoping signed sum over the subsets of {lean}`P` vanishes.* If, for each $`i \in P` and
+each $`t \subseteq P` not containing $`i`,
+$`g(i, t) = g(i, \operatorname{insert}(i, t)) + h(i, \operatorname{insert}(i, t))` (so adjoining
+$`i` lowers the summand $`g(i)` by $`h(i)`), then
+$`\sum_{T \subseteq P} (-1)^{|T|} (\sum_{i \in P} g i T + \sum_{i \in T} h i T) = 0`: for fixed
+$`i`, the sets $`T \not\ni i` and $`T \cup \{i\}` cancel in pairs. -/
 theorem sum_powerset_neg_one_pow_mul_eq_zero {ι R : Type*} [DecidableEq ι] [Ring R]
     (P : Finset ι) (g h : ι → Finset ι → R)
     (hstep : ∀ i ∈ P, ∀ t ∈ (P.erase i).powerset, g i t = g i (insert i t) + h i (insert i t)) :
@@ -598,9 +620,10 @@ theorem sum_powerset_neg_one_pow_mul_eq_zero {ι R : Type*} [DecidableEq ι] [Ri
     hstep i hi t ht]
   noncomm_ring
 
-/-- **The Möbius function of the Boolean lattice, measured from the bottom.** The sets between `s`
-and `t` are `s ∪ u` for `u ⊆ t \ s`, so the signed sum `∑_{s ⊆ u ⊆ t} (-1)^{|u| - |s|}` is the
-alternating sum over the subsets of `t \ s`: it is `1` if `s = t` and `0` otherwise. -/
+/-- *The Möbius function of the Boolean lattice, measured from the bottom.* The sets between
+{lean}`s` and {lean}`t` are $`s \cup u` for $`u \subseteq t \setminus s`, so the signed sum
+$`\sum_{s \subseteq u \subseteq t} (-1)^{|u| - |s|}` is the alternating sum over the subsets of
+{lean}`t \ s`: it is $`1` if $`s = t` and $`0` otherwise. -/
 @[simp]
 theorem sum_Icc_neg_one_pow_card_sub_card_left {α R : Type*} [DecidableEq α] [Ring R]
     (s t : Finset α) :
@@ -619,9 +642,10 @@ theorem sum_Icc_neg_one_pow_card_sub_card_left {α R : Type*} [DecidableEq α] [
     exact if_congr hcond rfl rfl
   · rw [Icc_eq_empty hst, sum_empty, ite_eq_right_iff.2 fun h => absurd h.le hst]
 
-/-- **The Möbius function of the Boolean lattice, measured from the top.** The signed sum
-`∑_{s ⊆ u ⊆ t} (-1)^{|t| - |u|}` is `1` if `s = t` and `0` otherwise: its terms differ from those
-of `Finset.sum_Icc_neg_one_pow_card_sub_card_left` by the common sign `(-1)^{|t| - |s|}`. -/
+/-- *The Möbius function of the Boolean lattice, measured from the top.* The signed sum
+$`\sum_{s \subseteq u \subseteq t} (-1)^{|t| - |u|}` is $`1` if $`s = t` and $`0` otherwise: its
+terms differ from those of {name}`Finset.sum_Icc_neg_one_pow_card_sub_card_left` by the common sign
+$`(-1)^{|t| - |s|}`. -/
 @[simp]
 theorem sum_Icc_neg_one_pow_card_sub_card_right {α R : Type*} [DecidableEq α] [Ring R]
     (s t : Finset α) :
@@ -641,8 +665,9 @@ theorem sum_Icc_neg_one_pow_card_sub_card_right {α R : Type*} [DecidableEq α] 
   rw [sum_congr rfl hterm, ← mul_sum, sum_Icc_neg_one_pow_card_sub_card_left]
   split_ifs with h <;> simp [h]
 
-/-- Interchanging a double sum over `S ∈ U.powerset` and `T ∈ S.powerset` gives a sum over
-`T ∈ U.powerset` and `S ∈ Icc T U`. -/
+/-- Interchanging a double sum over $`S \in \operatorname{powerset}(U)` and
+$`T \in \operatorname{powerset}(S)` gives a sum over $`T \in \operatorname{powerset}(U)` and
+$`S \in \operatorname{Icc}(T, U)`. -/
 theorem sum_powerset_sum_powerset_eq_sum_powerset_sum_Icc {α M : Type*} [DecidableEq α]
     [AddCommMonoid M] (U : Finset α) (g : Finset α → Finset α → M) :
     (∑ S ∈ U.powerset, ∑ T ∈ S.powerset, g S T) =
@@ -652,10 +677,10 @@ theorem sum_powerset_sum_powerset_eq_sum_powerset_sum_Icc {α M : Type*} [Decida
   simp only [mem_powerset, mem_Icc]
   exact ⟨fun ⟨hSU, hTS⟩ ↦ ⟨⟨hTS, hSU⟩, hTS.trans hSU⟩, fun ⟨⟨hTS, hSU⟩, _⟩ ↦ ⟨hSU, hTS⟩⟩
 
-/-- **Inserting a new element and deleting an existing element of an ordered finset in either order
-gives opposite Koszul signs.** For `c ∉ s` and `k ∈ s` in a linear order, the sign of inserting `c`
-into `s` and then deleting `k` is the opposite of the sign of deleting `k` from `s` and then
-inserting `c`. -/
+/-- *Inserting a new element and deleting an existing element of an ordered finset in either order
+gives opposite Koszul signs.* For $`c \notin s` and $`k \in s` in a linear order, the sign of
+inserting {lean}`c` into {lean}`s` and then deleting {lean}`k` is the opposite of the sign of
+deleting {lean}`k` from {lean}`s` and then inserting {lean}`c`. -/
 theorem neg_one_pow_card_filter_lt_mul_insert {α R : Type*} [LinearOrder α] [Monoid R]
     [HasDistribNeg R]
     {s : Finset α} {c k : α} (hc : c ∉ s) (hk : k ∈ s) :
@@ -673,8 +698,8 @@ theorem neg_one_pow_card_filter_lt_mul_insert {α R : Type*} [LinearOrder α] [M
       pow_succ]
     simp [← pow_add, add_comm]
 
-/-- **Deleting two distinct elements of an ordered finset in either order gives opposite Koszul
-signs.** -/
+/-- *Deleting two distinct elements of an ordered finset in either order gives opposite Koszul
+signs.* -/
 theorem neg_one_pow_card_filter_lt_mul_erase {α R : Type*} [LinearOrder α] [Monoid R]
     [HasDistribNeg R]
     {s : Finset α} {i j : α} (hi : i ∈ s) (hj : j ∈ s) (hij : i ≠ j) :
@@ -690,8 +715,8 @@ theorem neg_one_pow_card_filter_lt_mul_erase {α R : Type*} [LinearOrder α] [Mo
     simp only [filter_erase, erase_eq_of_notMem hi', ← card_erase_add_one hj', pow_succ]
     simp [← pow_add, add_comm]
 
-/-- **Inserting two distinct new elements into an ordered finset in either order gives opposite
-Koszul signs.** -/
+/-- *Inserting two distinct new elements into an ordered finset in either order gives opposite
+Koszul signs.* -/
 theorem neg_one_pow_card_filter_lt_mul_insert_insert {α R : Type*} [LinearOrder α] [Monoid R]
     [HasDistribNeg R] {s : Finset α} {i j : α} (hi : i ∉ s) (hj : j ∉ s) (hij : i ≠ j) :
     (-1 : R) ^ ({k ∈ s | k < i}).card * (-1) ^ ({k ∈ insert i s | k < j}).card =
@@ -704,9 +729,9 @@ theorem neg_one_pow_card_filter_lt_mul_insert_insert {α R : Type*} [LinearOrder
     simp only [filter_insert, hji, hji.not_gt, ↓reduceIte, card_insert_of_notMem hj', pow_succ]
     simp [← pow_add, add_comm]
 
-/-- **The Koszul signs of the two elements of a two-element ordered finset cancel**: no element lies
+/-- *The Koszul signs of the two elements of a two-element ordered finset cancel*: no element lies
 below the smaller one and one lies below the larger, so the signed sum
-`∑ i ∈ s, (-1) ^ #{j ∈ s | j < i} • x` is `x - x = 0`. -/
+{lean}`∑ i ∈ s, (-1) ^ #{j ∈ s | j < i} • x` is $`x - x = 0`. -/
 theorem sum_neg_one_pow_card_filter_lt_zsmul_eq_zero_of_card_eq_two {α M : Type*} [LinearOrder α]
     [AddCommGroup M] {s : Finset α} (hs : s.card = 2) (x : M) :
     ∑ i ∈ s, (-1 : ℤ) ^ ({j ∈ s | j < i}).card • x = 0 := by
@@ -726,16 +751,16 @@ theorem card_filter_lt_add_card_filter_gt_add_one {α : Type*} [LinearOrder α] 
     ext x; simp only [mem_filter, mem_erase]; grind
   rw [h₁, h₂]
 
-/-- If an integer `d` cancels the cardinality of a finset `s`, then `d + 1` cancels the cardinality
-of `s` with one of its elements removed. -/
+/-- If an integer {lean}`d` cancels the cardinality of a finset {lean}`s`, then $`d + 1` cancels the
+cardinality of {lean}`s` with one of its elements removed. -/
 theorem add_one_add_card_erase_eq_zero {α : Type*} [DecidableEq α] {s : Finset α} {t : α}
     (ht : t ∈ s) {d : ℤ} (hd : d + #s = 0) : d + 1 + #(s.erase t) = 0 := by
   have := card_erase_add_one ht
   omega
 
-/-- If an integer `d` cancels the cardinality of a finset `s` of a linear order, then splitting `s`
-at one of its elements `t`, the negated cardinalities of the elements below and above `t` add up to
-`d + 1`. -/
+/-- If an integer {lean}`d` cancels the cardinality of a finset {lean}`s` of a linear order, then
+splitting {lean}`s` at one of its elements {lean}`t`, the negated cardinalities of the elements
+below and above {lean}`t` add up to $`d + 1`. -/
 theorem neg_card_filter_lt_add_neg_card_filter_gt {α : Type*} [LinearOrder α] {s : Finset α}
     {t : α} (ht : t ∈ s) {d : ℤ} (hd : d + #s = 0) :
     -(#{x ∈ s | x < t} : ℤ) + -(#{x ∈ s | t < x} : ℤ) = d + 1 := by
@@ -746,8 +771,9 @@ section Key
 
 variable {ι α : Type*} {s : Finset ι} {f : ι → α}
 
-/-- An element `b` of `s` with a larger key than `a` has fewer elements of `s` with a larger key
-than itself: it comes earlier than `a` in the decreasing order of the keys `f`. -/
+/-- An element {lean}`b` of {lean}`s` with a larger key than {lean}`a` has fewer elements of
+{lean}`s` with a larger key than itself: it comes earlier than {lean}`a` in the decreasing order of
+the keys {lean}`f`. -/
 theorem card_filter_apply_lt_lt_card_filter_apply_lt [Preorder α] [DecidableLT α] {a b : ι}
     (hb : b ∈ s) (h : f a < f b) : #{c ∈ s | f b < f c} < #{c ∈ s | f a < f c} := by
   refine card_lt_card ((ssubset_iff_of_subset fun c hc ↦ ?_).2 ⟨b, mem_filter.2 ⟨hb, h⟩, ?_⟩)
@@ -755,14 +781,14 @@ theorem card_filter_apply_lt_lt_card_filter_apply_lt [Preorder α] [DecidableLT 
     exact ⟨hc.1, h.trans hc.2⟩
   · exact fun hb' ↦ lt_irrefl _ (mem_filter.1 hb').2
 
-/-- The position `#{c ∈ s | f a < f c}` of an element `a` of `s` in the decreasing order of the
-keys `f` is less than the size of `s`. -/
+/-- The position {lean}`#{c ∈ s | f a < f c}` of an element {lean}`a` of {lean}`s` in the decreasing
+order of the keys {lean}`f` is less than the size of {lean}`s`. -/
 theorem card_filter_apply_lt_lt_card [Preorder α] [DecidableLT α] {a : ι} (ha : a ∈ s) :
     #{c ∈ s | f a < f c} < #s :=
   card_lt_card (filter_ssubset.2 ⟨a, ha, lt_irrefl _⟩)
 
-/-- For keys `f` injective on `s`, the elements of `s` have distinct positions
-`#{c ∈ s | f a < f c}` in the decreasing order of the keys. -/
+/-- For keys {lean}`f` injective on {lean}`s`, the elements of {lean}`s` have distinct positions
+$`\#\{c \in s \mid f(a) < f(c)\}` in the decreasing order of the keys. -/
 theorem injOn_card_filter_apply_lt [LinearOrder α] (hf : Set.InjOn f s) :
     Set.InjOn (fun a ↦ #{c ∈ s | f a < f c}) s := by
   intro a ha b hb hab
@@ -771,8 +797,9 @@ theorem injOn_card_filter_apply_lt [LinearOrder α] (hf : Set.InjOn f s) :
   · exact hf ha hb h
   · exact absurd hab (card_filter_apply_lt_lt_card_filter_apply_lt ha h).ne
 
-/-- For keys `f` injective on `s`, every number `j` below the size of `s` is the position
-`#{c ∈ s | f a < f c}` of an element `a` of `s` in the decreasing order of the keys. -/
+/-- For keys {lean}`f` injective on {lean}`s`, every number {lean}`j` below the size of {lean}`s` is
+the position $`\#\{c \in s \mid f(a) < f(c)\}` of an element $`a` of {lean}`s` in the decreasing
+order of the keys. -/
 theorem exists_card_filter_apply_lt_eq [LinearOrder α] (hf : Set.InjOn f s) {j : ℕ}
     (hj : j < #s) : ∃ a ∈ s, #{c ∈ s | f a < f c} = j :=
   surjOn_of_injOn_of_card_le (fun a ↦ #{c ∈ s | f a < f c})
@@ -781,40 +808,43 @@ theorem exists_card_filter_apply_lt_eq [LinearOrder α] (hf : Set.InjOn f s) {j 
 
 end Key
 
-/-- The elements of a finset inside `Ioo a b` that lie below `t` lie in `Ioo a t`. -/
+/-- The elements of a finset inside {lean}`Ioo a b` that lie below {lean}`t` lie in {lean}`Ioo a t`.
+-/
 theorem filter_lt_subset_Ioo {α : Type*} [Preorder α] [LocallyFiniteOrder α] {a b t : α}
     {s : Finset α} [DecidablePred (· < t)] (hs : s ⊆ Ioo a b) : {x ∈ s | x < t} ⊆ Ioo a t :=
   fun _ hx ↦ by
     rw [mem_filter] at hx
     exact mem_Ioo.2 ⟨(mem_Ioo.1 (hs hx.1)).1, hx.2⟩
 
-/-- The elements of a finset inside `Ioo a b` that lie above `t` lie in `Ioo t b`. -/
+/-- The elements of a finset inside {lean}`Ioo a b` that lie above {lean}`t` lie in {lean}`Ioo t b`.
+-/
 theorem filter_gt_subset_Ioo {α : Type*} [Preorder α] [LocallyFiniteOrder α] {a b t : α}
     {s : Finset α} [DecidablePred (t < ·)] (hs : s ⊆ Ioo a b) : {x ∈ s | t < x} ⊆ Ioo t b :=
   fun _ hx ↦ by
     rw [mem_filter] at hx
     exact mem_Ioo.2 ⟨hx.2, (mem_Ioo.1 (hs hx.1)).2⟩
 
-/-- Inserting an element `a` into a finset of elements above `a` makes `a` the minimum. -/
+/-- Inserting an element {lean}`a` into a finset of elements above {lean}`a` makes {lean}`a` the
+minimum. -/
 theorem min'_insert_of_forall_le {α : Type*} [LinearOrder α] {a : α}
     {s : Finset α} (hs : ∀ b ∈ s, a ≤ b) : (insert a s).min' (insert_nonempty a s) = a :=
   (min'_eq_iff _ _ a).2 ⟨mem_insert_self a s, by simpa using hs⟩
 
-/-- Removing a lower bound `a` of a finset leaves the elements strictly above `a`. -/
+/-- Removing a lower bound {lean}`a` of a finset leaves the elements strictly above {lean}`a`. -/
 theorem filter_lt_eq_erase_of_forall_le {α : Type*} [PartialOrder α] [DecidableEq α] {s : Finset α}
     {a : α} [DecidablePred (a < ·)] (h : ∀ x ∈ s, a ≤ x) : {x ∈ s | a < x} = s.erase a :=
   (filter_congr fun y hy ↦ ⟨LT.lt.ne', (h y hy).lt_of_ne'⟩).trans (filter_ne' s _)
 
-/-- A nonempty finset of a linear order is an element `a` inserted into a finset of elements
-above `a`. -/
+/-- A nonempty finset of a linear order is an element $`a` inserted into a finset of elements
+above $`a`. -/
 theorem Nonempty.exists_forall_lt_insert_eq {α : Type*} [LinearOrder α] {s : Finset α}
     (hs : s.Nonempty) : ∃ a t, (∀ x ∈ t, a < x) ∧ insert a t = s :=
   ⟨s.min' hs, s.erase (s.min' hs), fun _ ht ↦ min'_lt_of_mem_erase_min' _ _ ht,
     insert_erase (min'_mem s hs)⟩
 
-/-- If a monotone map `f` is not injective on a finset `T` inside `Ioo a b`, or does not map `T`
-strictly between `f a` and `f b`, then it identifies two consecutive points `u < v` of
-`a < T < b`, at least one of which lies in `T`. -/
+/-- If a monotone map {lean}`f` is not injective on a finset {lean}`T` inside {lean}`Ioo a b`, or
+does not map {lean}`T` strictly between {lean}`f a` and {lean}`f b`, then it identifies two
+consecutive points $`u < v` of $`a < T < b`, at least one of which lies in {lean}`T`. -/
 theorem exists_adjacent_eq_of_not_card_image_and_image_subset_Ioo {α β : Type*} [LinearOrder α]
     [LocallyFiniteOrder α] [PartialOrder β] [DecidableEq β] [LocallyFiniteOrder β] {f : α → β}
     (hf : Monotone f)
@@ -858,10 +888,11 @@ theorem exists_adjacent_eq_of_not_card_image_and_image_subset_Ioo {α β : Type*
   · rintro s hs ⟨hus, hsv⟩
     exact not_le.2 hsv (V.min'_le s (mem_filter.2 ⟨mem_insert_of_mem hs, hus⟩))
 
-/-- For a finset `S` inside `Ioo i j` and a monotone map `g`, the composite `f ∘ g` is injective
-on `S` with image strictly between `f (g i)` and `f (g j)` exactly when `g` is injective on `S`
-with image strictly between `g i` and `g j`, and `f` is injective on the image of `S` under `g`
-with image strictly between `f (g i)` and `f (g j)`. -/
+/-- For a finset {lean}`S` inside {lean}`Ioo i j` and a monotone map {lean}`g`, the composite
+$`f \circ g` is injective on {lean}`S` with image strictly between {lean}`f (g i)` and
+{lean}`f (g j)` exactly when {lean}`g` is injective on {lean}`S` with image strictly between
+{lean}`g i` and {lean}`g j`, and {lean}`f` is injective on the image of {lean}`S` under {lean}`g`
+with image strictly between {lean}`f (g i)` and {lean}`f (g j)`. -/
 theorem card_image_comp_eq_and_image_comp_subset_Ioo_iff {α β γ : Type*} [PartialOrder α]
     [LocallyFiniteOrder α] [Preorder β] [LocallyFiniteOrder β] [Preorder γ]
     [LocallyFiniteOrder γ] [DecidableEq α] [DecidableEq β] (f : α → β) {g : γ → α}
@@ -888,16 +919,16 @@ theorem card_image_comp_eq_and_image_comp_subset_Ioo_iff {α β γ : Type*} [Par
   · rintro ⟨⟨hcg, -⟩, hcf, hsub⟩
     exact ⟨hcf.trans hcg, hsub⟩
 
-/-- A strictly monotone map sends elements strictly between `a` and `b` to elements strictly
-between their images. -/
+/-- A strictly monotone map sends elements strictly between {lean}`a` and {lean}`b` to elements
+strictly between their images. -/
 theorem _root_.StrictMono.image_subset_Ioo {α β : Type*} [Preorder α] [LocallyFiniteOrder α]
     [Preorder β] [LocallyFiniteOrder β] [DecidableEq β] {e : α → β} (he : StrictMono e)
     {a b : α} {S : Finset α} (hS : S ⊆ Ioo a b) : S.image e ⊆ Ioo (e a) (e b) :=
   image_subset_iff.2 fun _ hs ↦ by simpa using he.mapsTo_Ioo (by simpa using hS hs)
 
-/-- Endpoints `a ≤ b` and a finset `S ⊆ Ioo a b`, all of whose elements are values of a strictly
-monotone map `e`, are the images under `e` of endpoints `a' ≤ b'` and of a finset
-`S' ⊆ Ioo a' b'`. -/
+/-- Endpoints $`a \le b` and a finset {lean}`S ⊆ Ioo a b`, all of whose elements are values of a
+strictly monotone map {lean}`e`, are the images under {lean}`e` of endpoints $`a' \le b'` and of a
+finset $`S' \subseteq \operatorname{Ioo}(a', b')`. -/
 theorem _root_.StrictMono.exists_image_eq_of_subset_Ioo {α β : Type*} [LinearOrder α]
     [LocallyFiniteOrder α] [Preorder β] [LocallyFiniteOrder β] [DecidableEq β] {e : α → β}
     (he : StrictMono e) {a b : β} {S : Finset β} (hab : a ≤ b) (hS : S ⊆ Ioo a b)
@@ -913,9 +944,10 @@ theorem _root_.StrictMono.exists_image_eq_of_subset_Ioo {α β : Type*} [LinearO
   have := mem_Ioo.1 (hS (mem_image_of_mem _ hs))
   exact mem_Ioo.2 ⟨he.lt_iff_lt.1 this.1, he.lt_iff_lt.1 this.2⟩
 
-/-- If `c` is the first element of a finite set `S` after `s`, and every element of `S` strictly
-above `c` is strictly above `t₂`, then the elements of `S` after `s` are `c` and the elements after
-`t₂`, for any `t₂` with `s ≤ t₂`. -/
+/-- If {lean}`c` is the first element of a finite set {lean}`S` after {lean}`s`, and every element
+of {lean}`S` strictly above {lean}`c` is strictly above {lean}`t₂`, then the elements of {lean}`S`
+after {lean}`s` are {lean}`c` and the elements after {lean}`t₂`, for any {lean}`t₂` with
+$`s \le t_2`. -/
 theorem filter_lt_eq_insert_of_forall_lt {α : Type*} [PartialOrder α] [DecidableEq α]
     [DecidableLT α] {S : Finset α} {s c t₂ : α}
     (hc : c ∈ S) (hsc : s < c) (hcmin : ∀ t ∈ S, s < t → c ≤ t) (hst : s ≤ t₂)
@@ -932,8 +964,8 @@ theorem filter_lt_eq_insert_of_forall_lt {α : Type*} [PartialOrder α] [Decidab
     · exact ⟨hc, hsc⟩
     · exact ⟨htS, hst.trans_lt ht⟩
 
-/-- Replacing a point `a` of a finset on which `f` is injective by a point `b` with the same
-image keeps `f` injective. -/
+/-- Replacing a point {lean}`a` of a finset on which {lean}`f` is injective by a point {lean}`b`
+with the same image keeps {lean}`f` injective. -/
 theorem injOn_insert_erase {α β : Type*} [DecidableEq α] {f : α → β} {s : Finset α} {a b : α}
     (hs : Set.InjOn f s) (ha : a ∈ s) (hab : f a = f b) :
     Set.InjOn f ↑(insert b (s.erase a)) := by
@@ -944,8 +976,8 @@ theorem injOn_insert_erase {α β : Type*} [DecidableEq α] {f : α → β} {s :
   rintro ⟨c, hc, hcb⟩
   exact (mem_erase.1 hc).1 (hs (mem_erase.1 hc).2 ha (hcb.trans hab.symm))
 
-/-- Replacing a point `a` of a finset by a point `b` outside it with the same image under `f`
-does not change whether `f` is injective on it. -/
+/-- Replacing a point {lean}`a` of a finset by a point {lean}`b` outside it with the same image
+under {lean}`f` does not change whether {lean}`f` is injective on it. -/
 theorem injOn_insert_erase_iff {α β : Type*} [DecidableEq α] {f : α → β} {s : Finset α}
     {a b : α} (ha : a ∈ s) (hb : b ∉ s) (hab : f a = f b) :
     Set.InjOn f ↑(insert b (s.erase a)) ↔ Set.InjOn f s := by
@@ -953,15 +985,17 @@ theorem injOn_insert_erase_iff {α β : Type*} [DecidableEq α] {f : α → β} 
   have h' := injOn_insert_erase h (mem_insert_self b _) hab.symm
   rwa [erase_insert fun h ↦ hb (mem_of_mem_erase h), insert_erase ha] at h'
 
-/-- Removing from `U` the points of the finite set `S` that lie in `U` is removing all of `S`. -/
+/-- Removing from {lean}`U` the points of the finite set {lean}`S` that lie in {lean}`U` is removing
+all of {lean}`S`. -/
 theorem sdiff_coe_filter_mem_eq {α : Type*} (S : Finset α) (U : Set α) [DecidablePred (· ∈ U)] :
     U \ ↑(S.filter (· ∈ U)) = U \ ↑S := by
   ext z
   simp only [Set.mem_sdiff, coe_filter, Set.mem_ofPred_eq, mem_coe]
   tauto
 
-/-- If the underlying multiset of `s` and `t` together is contained in that of `u` and `v`, and `u`
-and `v` both avoid `X`, then `s` and `t` avoid `X` too. -/
+/-- If the underlying multiset of {lean}`s` and {lean}`t` together is contained in that of {lean}`u`
+and {lean}`v`, and {lean}`u` and {lean}`v` both avoid {lean}`X`, then {lean}`s` and {lean}`t` avoid
+{lean}`X` too. -/
 theorem disjoint_of_val_add_val_subset {α : Type*} {s t u v X : Finset α}
     (h : s.val + t.val ⊆ u.val + v.val) (hu : Disjoint u X) (hv : Disjoint v X) :
     Disjoint s X ∧ Disjoint t X := by
@@ -976,9 +1010,10 @@ namespace TauCeti
 
 -- The bijection below is Mathlib's, taken from the inline argument in
 -- `ContinuousMultilinearMap.changeOrigin_toFormalMultilinearSeries`.
-/-- **Summing over the subsets of size one less than `card ι` is summing over the points.** Such a
-subset is the complement of a singleton, and `Finset.piecewise` against such a complement is
-`Function.update` at the missing point, so a sum of `F` over those subsets is a sum over `ι`.
+/-- *Summing over the subsets of size one less than $`\operatorname{card} \iota` is summing over the
+points.* Such a subset is the complement of a singleton, and {name}`Finset.piecewise` against such a
+complement is {name}`Function.update` at the missing point, so a sum of {lean}`F` over those subsets
+is a sum over {lean}`ι`.
 
 Use it to turn a formula indexed by the subsets that omit a single point into one indexed by the
 omitted point. -/
@@ -998,17 +1033,18 @@ end TauCeti
 
 namespace Finset
 
-/-- For an injective ranking `o : ι → α` into a linear order, the closed initial segment
-`{l | o l ≤ o k}` is `insert k` on the strict initial segment `{l | o l < o k}`. -/
+/-- For an injective ranking $`o : \iota \to \alpha` into a linear order, the closed initial segment
+{lean}`{l | o l ≤ o k}` is {name}`insert` $`k` on the strict initial segment
+{lean}`{l | o l < o k}`. -/
 theorem filter_le_eq_insert_filter_lt {ι α : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder α]
     {o : ι → α} (ho : Function.Injective o) (k : ι) :
     Finset.univ.filter (fun l ↦ o l ≤ o k) = insert k (Finset.univ.filter fun l ↦ o l < o k) := by
   ext l
   simp only [mem_filter, mem_univ, true_and, mem_insert, le_iff_lt_or_eq, ho.eq_iff, or_comm]
 
-/-- In a finite type with a ranking `o : ι → α` into a linear order, every strict initial segment
-`{l | o l < o k}` is either empty or equals a closed initial segment `{l | o l ≤ o m}` for some
-`m : ι`. -/
+/-- In a finite type with a ranking $`o : \iota \to \alpha` into a linear order, every strict
+initial segment {lean}`{l | o l < o k}` is either empty or equals a closed initial segment
+$`\{l \mid o(l) \le o(m)\}` for some $`m : \iota`. -/
 theorem filter_lt_eq_empty_or_exists_filter_le {ι α : Type*} [Fintype ι] [LinearOrder α]
     (o : ι → α) (k : ι) :
     Finset.univ.filter (fun l ↦ o l < o k) = ∅ ∨
@@ -1023,9 +1059,9 @@ theorem filter_lt_eq_empty_or_exists_filter_le {ι α : Type*} [Fintype ι] [Lin
     exact ⟨fun hl ↦ hmax l (mem_filter.mpr ⟨mem_univ l, hl⟩),
       fun hl ↦ hl.trans_lt (mem_filter.mp hm).2⟩
 
-/-- In a finite type with a ranking `o : ι → α` into a linear order, a property holding on `∅` and
-on every closed initial segment `{l | o l ≤ o k}` also holds on every strict initial segment
-`{l | o l < o k}`. -/
+/-- In a finite type with a ranking $`o : \iota \to \alpha` into a linear order, a property holding
+on $`\emptyset` and on every closed initial segment {lean}`{l | o l ≤ o k}` also holds on every
+strict initial segment {lean}`{l | o l < o k}`. -/
 theorem forall_filter_lt_of_forall_filter_le {ι α : Type*} [Fintype ι] [LinearOrder α]
     (o : ι → α) {P : Finset ι → Prop}
     (hle : ∀ k, P (Finset.univ.filter (fun l ↦ o l ≤ o k))) (h0 : P ∅) (k : ι) :

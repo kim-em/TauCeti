@@ -13,25 +13,30 @@ import Mathlib.Condensed.AB
 import Mathlib.CategoryTheory.Presentable.StrongGenerator
 import TauCeti.CategoryTheory.Sites.Coherent.Colimits
 import TauCeti.CategoryTheory.Sites.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Condensed modules are locally finitely presentable
 
 Filtered colimits of condensed modules are computed sectionwise, because on the coherent site of
 compact Hausdorff spaces the sheaf condition is a finite limit condition. Since the free condensed
-module `R[S]` on a compact Hausdorff space `S` corepresents sections over `S`
-(`CompHaus.freeModuleHomEquiv`), it is finitely presentable (`CompHaus.isFinitelyPresentable_free`);
-this proof adapts the light-condensed `LightProfinite.isFinitelyPresentable_free`
-(`TauCeti.Condensed.Light.Colimits`).
-These free modules form a strong generator (`CondensedMod.isStrongGenerator_free`): a morphism of
-condensed modules is determined by its effect on sections, and a monomorphism that is surjective on
-sections is an isomorphism. Hence `CondensedMod.{u} R` is locally `ℵ₀`-presentable, and in
-particular locally presentable, relative to the universe `u + 1` of its morphisms.
+module $`R[S]` on a compact Hausdorff space $`S` corepresents sections over $`S`
+({name}`CompHaus.freeModuleHomEquiv`), it is finitely presentable
+({forward}`CompHaus.isFinitelyPresentable_free`); this proof adapts the light-condensed
+{name (scope := "TauCeti.Condensed.Light.Colimits")}`LightProfinite.isFinitelyPresentable_free`
+({module -checked}`TauCeti.Condensed.Light.Colimits`). These free modules form a strong generator
+({forward}`CondensedMod.isStrongGenerator_free`): a morphism of condensed modules is determined by
+its effect on sections, and a monomorphism that is surjective on sections is an isomorphism. Hence
+{name}`CondensedMod` over $`R` in universe $`u` is locally {forward_lean}`ℵ₀`-presentable, and in
+particular locally presentable, relative to the universe $`u + 1` of its morphisms.
 
 Local presentability is the input for Mathlib's orthogonal reflection
-(`CategoryTheory.MorphismProperty.isRightAdjoint_ι_isLocal`): every object is presentable, so any
-small set of morphisms has a reflective subcategory of local objects. This is how solidification
-is constructed (`TauCeti.Condensed.Solid.Reflection`).
+({name (scope := "Mathlib.CategoryTheory.Presentable.OrthogonalReflection")}`CategoryTheory.MorphismProperty.isRightAdjoint_ι_isLocal`):
+every object is presentable, so any small set of morphisms has a reflective subcategory of local
+objects. This is how solidification is constructed
+({module -checked}`TauCeti.Condensed.Solid.Reflection`).
 -/
 
 public section
@@ -84,8 +89,8 @@ theorem isStrongGenerator_free :
     have : IsIso ((sheafToPresheaf _ _).map i) := NatIso.isIso_of_isIso_app i.hom
     exact isIso_of_reflects_iso i (sheafToPresheaf _ _)
 
-/-- Condensed modules form a locally `ℵ₀`-presentable category, relative to the universe of their
-morphisms. -/
+/-- Condensed modules form a locally {forward_lean}`ℵ₀`-presentable category, relative to the
+universe of their morphisms. -/
 instance isCardinalLocallyPresentable_aleph0 :
     IsCardinalLocallyPresentable (CondensedMod.{u} R) Cardinal.aleph0.{u + 1} := by
   rw [IsCardinalLocallyPresentable.iff_exists_isStrongGenerator]

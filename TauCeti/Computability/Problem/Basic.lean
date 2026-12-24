@@ -15,11 +15,12 @@ set_option doc.verso true
 /-!
 # Instance–solution problems
 
-Reverse mathematics compares theorems of the form `∀ X (φ(X) → ∃ Y ψ(X, Y))` through the _problems_
-they pose: an instance $`X` is a set of naturals satisfying $`\varphi`, and its solutions are the
-sets $`Y` satisfying $`\psi(X, Y)`. This file sets up these problems extensionally, records which
-ones are total and which collections of sets ($`\omega`-models) satisfy them, and introduces the
-basic measures of how hard their solutions are to compute.
+Reverse mathematics compares theorems of the form
+$`\forall X\, (\varphi(X) \to \exists Y\, \psi(X, Y))` through the _problems_ they pose: an instance
+$`X` is a set of naturals satisfying $`\varphi`, and its solutions are the sets $`Y` satisfying
+$`\psi(X, Y)`. This file sets up these problems extensionally, records which ones are total and
+which collections of sets ($`\omega`-models) satisfy them, and introduces the basic measures of how
+hard their solutions are to compute.
 
 A {forward (full := TauCeti.ReverseMathematics.Problem)}`Problem` consists of a collection of
 instances and, for each set $`X`, a collection of solutions, required to be empty when $`X` is not
@@ -33,13 +34,15 @@ restricts an arbitrary solution assignment to the instances.
 The complexity predicates compare solutions with the instance, relative to an arbitrary base set
 $`A` computing the instance:
 
-* `P.AdmitsComputableSolutions`: every instance $`X` has a solution computable from $`X`;
-* `P.CodesJump`: relative to every $`A`, some $`A`-computable instance has only solutions $`Y` such
-  that $`Y \oplus A` computes the jump $`A'`;
-* `P.AdmitsConeAvoidance`: whenever $`A` does not compute $`C`, every $`A`-computable instance has a
-  solution $`Y` such that $`Y \oplus A` still does not compute $`C`;
-* `P.AdmitsLowSolutions`: every $`A`-computable instance has a solution $`Y` with
-  `(Y ⊕ A)' ≤_T A'`.
+* {forward}`TauCeti.ReverseMathematics.Problem.AdmitsComputableSolutions` of $`P`: every instance
+  $`X` has a solution computable from $`X`;
+* {forward}`TauCeti.ReverseMathematics.Problem.CodesJump` of $`P`: relative to every $`A`, some
+  $`A`-computable instance has only solutions $`Y` such that $`Y \oplus A` computes the jump $`A'`;
+* {forward}`TauCeti.ReverseMathematics.Problem.AdmitsConeAvoidance` of $`P`: whenever $`A` does not
+  compute $`C`, every $`A`-computable instance has a solution $`Y` such that $`Y \oplus A` still
+  does not compute $`C`;
+* {forward}`TauCeti.ReverseMathematics.Problem.AdmitsLowSolutions` of $`P`: every $`A`-computable
+  instance has a solution $`Y` with $`(Y \oplus A)' \le_T A'`.
 
 Computable solutions give low solutions and cone avoidance, while coding the jump rules out all
 three
@@ -50,8 +53,8 @@ three
 The benchmark problems treated here are the identity problem
 {forward (full := TauCeti.ReverseMathematics.Problem.id)}`Problem.id`, the Turing jump problem
 {forward (full := TauCeti.ReverseMathematics.Problem.tj)}`Problem.tj`, and the cohesiveness problem
-{forward (full := TauCeti.ReverseMathematics.Problem.coh)}`Problem.coh`. Every instance of `COH`, a
-sequence of sets coded as the columns of a set $`R`, has a cohesive solution
+{forward (full := TauCeti.ReverseMathematics.Problem.coh)}`Problem.coh`. Every instance of
+$`\mathsf{COH}`, a sequence of sets coded as the columns of a set $`R`, has a cohesive solution
 ({forward (full := TauCeti.ReverseMathematics.Problem.coh_isTotal)}`Problem.coh_isTotal`).
 
 ## Main definitions
@@ -86,8 +89,8 @@ sequence of sets coded as the columns of a set $`R`, has a cohesive solution
 * {forward}`TauCeti.ReverseMathematics.Problem.tj_codesJump`,
   {forward}`TauCeti.ReverseMathematics.modelsProblem_tj_iff`: the jump problem codes the jump, and
   an $`\omega`-model satisfies it exactly when it is closed under the jump.
-* {forward}`TauCeti.ReverseMathematics.Problem.coh_isTotal`: every instance of `COH` has a cohesive
-  solution.
+* {forward}`TauCeti.ReverseMathematics.Problem.coh_isTotal`: every instance of $`\mathsf{COH}` has a
+  cohesive solution.
 
 ## References
 
@@ -305,8 +308,8 @@ theorem id_admitsConeAvoidance : id.AdmitsConeAvoidance :=
 
 /-! ### The Turing jump problem -/
 
-/-- The *Turing jump problem* `TJ`: every set $`X` is an instance, and its unique solution is
-the jump $`X'`. -/
+/-- The *Turing jump problem* $`\mathsf{TJ}`: every set $`X` is an instance, and its unique solution
+is the jump $`X'`. -/
 def tj : Problem :=
   of Set.univ fun X => {X.jump}
 
@@ -355,8 +358,9 @@ theorem modelsProblem_tj_iff {S : Set (Set ℕ)} :
 
 namespace Problem
 
-/-- The *cohesiveness problem* `COH`: every set $`R` is an instance, coding the sequence of its
-columns `R i = {x | ⟨i, x⟩ ∈ R}`, and its solutions are the sets cohesive for that sequence. -/
+/-- The *cohesiveness problem* $`\mathsf{COH}`: every set $`R` is an instance, coding the sequence
+of its columns $`R(i) = \{x \mid \langle i, x \rangle \in R\}`, and its solutions are the sets
+cohesive for that sequence. -/
 def coh : Problem :=
   of Set.univ fun R => {G | G.IsCohesive fun i => {x | Nat.pair i x ∈ R}}
 
@@ -369,7 +373,7 @@ theorem mem_solutions_coh {R G : Set ℕ} :
     G ∈ coh.solutions R ↔ G.IsCohesive fun i => {x | Nat.pair i x ∈ R} := by
   simp [coh]
 
-/-- Every instance of `COH` has a cohesive solution. -/
+/-- Every instance of $`\mathsf{COH}` has a cohesive solution. -/
 theorem coh_isTotal : coh.IsTotal := fun R _ =>
   let ⟨G, hG⟩ := Set.exists_isCohesive fun i => {x | Nat.pair i x ∈ R}
   ⟨G, mem_solutions_coh.2 hG⟩

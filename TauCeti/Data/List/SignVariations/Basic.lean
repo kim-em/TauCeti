@@ -6,21 +6,25 @@ Authors: Kim Morrison
 module
 
 public import Mathlib.Data.List.SignVariations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Leading signs and variations of lists
 
 The first nonzero sign determines the change in sign variations when a nonzero
-entry is prepended to a list. Dually, the last nonzero sign `List.lastSign` and
+entry is prepended to a list. Dually, the last nonzero sign {forward}`List.lastSign` and
 the first nonzero sign of a second list decide whether concatenation creates one
-extra variation at the junction (`List.signVariations_append`). Consequences are
+extra variation at the junction ({forward}`List.signVariations_append`). Consequences are
 invariance under reversal and splitting the count at any nonzero entry. Finally,
 scaling every entry by a nonzero element of an ordered ring, or a list of signs by a nonzero
 sign, preserves the count, and a list whose nonzero entries all have the same sign (for instance a
 list of nonnegative or of nonpositive entries) has no sign variation. A list of
-length `m` has at most `m - 1` variations (`List.signVariations_le_length_sub_one`).
+length $`m` has at most $`m - 1` variations ({forward}`List.signVariations_le_length_sub_one`).
 
-The number of sign variations is even exactly when `firstSign` and `lastSign` agree
-(`List.even_signVariations_iff_firstSign_eq_lastSign`).
+The number of sign variations is even exactly when {forward (full := List.firstSign)}`firstSign` and
+{forward (full := List.lastSign)}`lastSign` agree
+({forward}`List.even_signVariations_iff_firstSign_eq_lastSign`).
 
 These are the append and scaling laws for variations of sign sequences used in
 the Sturm and Descartes counting arguments; see Basu–Pollack–Roy, *Algorithms
@@ -33,7 +37,7 @@ namespace List
 
 variable {R : Type*} [Zero R] [LinearOrder R]
 
-/-- The sign of the first nonzero entry of a list, or `0` if every entry is zero. -/
+/-- The sign of the first nonzero entry of a list, or $`0` if every entry is zero. -/
 def firstSign (l : List R) : SignType :=
   ((l.filter (fun v => decide (v ≠ 0))).head?.map SignType.sign).getD 0
 
@@ -49,7 +53,7 @@ theorem firstSign_cons_of_ne_zero {a : R} (l : List R) (ha : a ≠ 0) :
     firstSign (a :: l) = SignType.sign a := by
   simp [firstSign, ha]
 
-/-- Prepending an entry `a` adds one sign variation exactly when its sign is
+/-- Prepending an entry {lean}`a` adds one sign variation exactly when its sign is
 opposite the sign of the next surviving entry. -/
 theorem signVariations_cons {a : R} (l : List R) :
     signVariations (a :: l) =
@@ -70,7 +74,7 @@ theorem signVariations_cons {a : R} (l : List R) :
 theorem firstSign_singleton (a : R) : firstSign [a] = SignType.sign a := by
   rcases eq_or_ne a 0 with rfl | ha <;> simp [*]
 
-/-- A list has leading sign `0` exactly when all its entries vanish. -/
+/-- A list has leading sign $`0` exactly when all its entries vanish. -/
 theorem firstSign_eq_zero_iff {l : List R} : firstSign l = 0 ↔ ∀ x ∈ l, x = 0 := by
   induction l with
   | nil => simp
@@ -86,7 +90,7 @@ theorem firstSign_append (l₁ l₂ : List R) :
   | cons a l ih =>
     by_cases ha : a = 0 <;> simp [ha, ih]
 
-/-- A list of length `m` has at most `m - 1` sign variations. -/
+/-- A list of length $`m` has at most $`m - 1` sign variations. -/
 theorem signVariations_le_length_sub_one (l : List R) : l.signVariations ≤ l.length - 1 := by
   have h := ((destutter_sublist (· ≠ ·) _).trans
     (filter_sublist (p := (· ≠ 0)) (l := l.map SignType.sign))).length_le
@@ -142,7 +146,7 @@ theorem signVariations_eq_zero_of_forall_nonpos {l : List R} (h : ∀ x ∈ l, x
   signVariations_eq_zero_of_forall_sign_eq (s := -1) fun x hx hx0 ↦
     sign_neg ((h x hx).lt_of_ne hx0)
 
-/-- The sign of the last nonzero entry of a list, or `0` if every entry is zero. -/
+/-- The sign of the last nonzero entry of a list, or $`0` if every entry is zero. -/
 def lastSign (l : List R) : SignType :=
   firstSign l.reverse
 
@@ -160,7 +164,7 @@ theorem lastSign_nil : lastSign ([] : List R) = 0 := (rfl)
 theorem lastSign_singleton (a : R) : lastSign [a] = SignType.sign a := by
   rw [← firstSign_reverse, reverse_singleton, firstSign_singleton]
 
-/-- A list has trailing sign `0` exactly when all its entries vanish. -/
+/-- A list has trailing sign $`0` exactly when all its entries vanish. -/
 theorem lastSign_eq_zero_iff {l : List R} : lastSign l = 0 ↔ ∀ x ∈ l, x = 0 := by
   simp [← firstSign_reverse, firstSign_eq_zero_iff]
 
@@ -176,7 +180,7 @@ theorem lastSign_cons (a : R) (l : List R) :
     lastSign (a :: l) = if lastSign l = 0 then SignType.sign a else lastSign l := by
   rw [← singleton_append, lastSign_append, lastSign_singleton]
 
-/-- A list has trailing sign `0` exactly when it has leading sign `0`. -/
+/-- A list has trailing sign $`0` exactly when it has leading sign $`0`. -/
 theorem lastSign_eq_zero_iff_firstSign_eq_zero {l : List R} :
     lastSign l = 0 ↔ firstSign l = 0 := by
   rw [lastSign_eq_zero_iff, firstSign_eq_zero_iff]
@@ -210,7 +214,7 @@ theorem signVariations_reverse (l : List R) :
     omega
 
 /-- A list has an even number of sign variations exactly when its first and last nonzero entries
-have the same sign. A list without nonzero entries has no variations, and both signs are `0`. -/
+have the same sign. A list without nonzero entries has no variations, and both signs are $`0`. -/
 theorem even_signVariations_iff_firstSign_eq_lastSign (l : List R) :
     Even l.signVariations ↔ l.firstSign = l.lastSign := by
   induction l with

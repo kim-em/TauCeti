@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of a pushed-forward finitely supported function
 
-If `w = v.embDomain f` is the pushforward of `v : α →₀ M` along an embedding `f : α ↪ β`, then
-every point of the support of `w` lies in the range of `f` (`Finsupp.support_embDomain`).
-Inverting `f` there embeds the support of `w` back into `α`
-(`Finsupp.supportEmbeddingOfEmbDomain`), and pushing the restriction of `w` to its support forward
-along this embedding recovers `v` (`Finsupp.embDomain_subtypeDomain_supportEmbeddingOfEmbDomain`).
-This compares a finitely supported function on a large type with the same function on any type
-embedded in it whose image contains its support.
+If $`w = \operatorname{embDomain}(f, v)` is the pushforward of $`v : \alpha \to_0 M` along an
+embedding $`f : \alpha \hookrightarrow \beta`, then every point of the support of $`w` lies in the
+range of $`f` ({name}`Finsupp.support_embDomain`). Inverting $`f` there embeds the support of $`w`
+back into $`\alpha` ({forward}`Finsupp.supportEmbeddingOfEmbDomain`), and pushing the restriction of
+$`w` to its support forward along this embedding recovers $`v`
+({forward}`Finsupp.embDomain_subtypeDomain_supportEmbeddingOfEmbDomain`). This compares a finitely
+supported function on a large type with the same function on any type embedded in it whose image
+contains its support.
 -/
 
 public section
@@ -27,7 +31,8 @@ namespace Finsupp
 
 variable {α β M : Type*} [Zero M] {f : α ↪ β} {v : α →₀ M} {w : β →₀ M}
 
-/-- For `v.embDomain f = w`, the embedding of the support of `w` into `α` inverting `f`. -/
+/-- For {lean}`v.embDomain f = w`, the embedding of the support of {lean}`w` into {lean}`α`
+inverting {lean}`f`. -/
 def supportEmbeddingOfEmbDomain (h : v.embDomain f = w) : w.support ↪ α where
   toFun b := (Equiv.ofInjective f f.injective).symm
     ⟨b, Finset.coe_map_subset_range f v.support (by
@@ -40,7 +45,7 @@ theorem apply_supportEmbeddingOfEmbDomain (h : v.embDomain f = w) (b : w.support
     f (supportEmbeddingOfEmbDomain h b) = b :=
   Equiv.apply_ofInjective_symm f.injective _
 
-/-- Functions agreeing along `f` also agree along its inverse on the support. -/
+/-- Functions agreeing along {lean}`f` also agree along its inverse on the support. -/
 theorem apply_supportEmbeddingOfEmbDomain_of_comp_eq {γ : Type*}
     (h : v.embDomain f = w) {g : β → γ} {g' : α → γ}
     (hg : ∀ a, g (f a) = g' a) (b : w.support) :
@@ -55,8 +60,8 @@ theorem supportEmbeddingOfEmbDomain_comp_eq_of_comp_eq {ι : Type*}
   apply f.injective
   simpa using (congrFun hij r).symm
 
-/-- Pushing the restriction of `w = v.embDomain f` to its support forward along
-`supportEmbeddingOfEmbDomain` recovers `v`. -/
+/-- Pushing the restriction of {lean}`w = v.embDomain f` to its support forward along
+{name}`supportEmbeddingOfEmbDomain` recovers {lean}`v`. -/
 theorem embDomain_subtypeDomain_supportEmbeddingOfEmbDomain (h : v.embDomain f = w) :
     (w.subtypeDomain (· ∈ w.support)).embDomain (supportEmbeddingOfEmbDomain h) = v := by
   classical

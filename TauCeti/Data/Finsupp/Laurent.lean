@@ -7,20 +7,26 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.Int.Notation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of finitely supported Laurent families
 
-`Finsupp.laurentConv f F G` convolves two finitely supported Laurent families `F : ℤ →₀ M` and
-`G : ℤ →₀ N` along a biadditive pairing `f : M →+ N →+ P`, producing the coefficient family of
-the product of the corresponding Laurent polynomials.
+{forward}`Finsupp.laurentConv` applied to $`f`, $`F` and $`G` convolves two finitely supported
+Laurent families $`F` (finitely supported from $`\mathbb{Z}` to $`M`) and $`G` (finitely supported
+from $`\mathbb{Z}` to $`N`) along a biadditive pairing $`f`, an additive map from $`M` to the
+additive maps from $`N` to $`P`, producing the coefficient family of the product of the
+corresponding Laurent polynomials.
 
 ## Main declarations
 
-* `Finsupp.laurentConv`: convolution along a biadditive pairing.
-* `Finsupp.laurentConv_apply`: degree-`k` coefficient formula
-  `∑ i ∈ F.support, f (F i) (G (k - i))`.
-* `Finsupp.laurentConv_assoc`: associativity of convolution from associativity of the pairings.
+* {forward}`Finsupp.laurentConv`: convolution along a biadditive pairing.
+* {forward}`Finsupp.laurentConv_apply`: degree-$`k` coefficient formula
+  $`\sum_{i \in \operatorname{support}(F)} f(F(i))(G(k - i))`.
+* {forward}`Finsupp.laurentConv_assoc`: associativity of convolution from associativity of the
+  pairings.
 -/
 
 public noncomputable section
@@ -31,7 +37,7 @@ section Conv
 
 variable {M N P : Type*} [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P]
 
-/-- Convolution of finitely supported Laurent families along a biadditive pairing `f`: the
+/-- Convolution of finitely supported Laurent families along a biadditive pairing {lean}`f`: the
 coefficient family of the product of the corresponding Laurent polynomials. -/
 def laurentConv (f : M →+ N →+ P) (F : ℤ →₀ M) (G : ℤ →₀ N) : ℤ →₀ P :=
   F.sum fun i a ↦ G.sum fun j b ↦ single (i + j) (f a b)
@@ -39,7 +45,8 @@ def laurentConv (f : M →+ N →+ P) (F : ℤ →₀ M) (G : ℤ →₀ N) : �
 theorem laurentConv_def (f : M →+ N →+ P) (F : ℤ →₀ M) (G : ℤ →₀ N) :
     laurentConv f F G = F.sum fun i a ↦ G.sum fun j b ↦ single (i + j) (f a b) := (rfl)
 
-/-- Formula for the degree-`k` coefficient of the Laurent convolution `laurentConv f F G`. -/
+/-- Formula for the degree-{lean}`k` coefficient of the Laurent convolution
+{lean}`laurentConv f F G`. -/
 theorem laurentConv_apply (f : M →+ N →+ P) (F : ℤ →₀ M) (G : ℤ →₀ N) (k : ℤ) :
     laurentConv f F G k = ∑ i ∈ F.support, f (F i) (G (k - i)) := by
   classical
@@ -56,11 +63,11 @@ theorem laurentConv_apply (f : M →+ N →+ P) (F : ℤ →₀ M) (G : ℤ →�
     laurentConv f (single i a) (single j b) = single (i + j) (f a b) := by
   simp [laurentConv]
 
-/-- Laurent convolution with `0` on the left vanishes. -/
+/-- Laurent convolution with $`0` on the left vanishes. -/
 @[simp] theorem zero_laurentConv (f : M →+ N →+ P) (G : ℤ →₀ N) : laurentConv f 0 G = 0 :=
   sum_zero_index
 
-/-- Laurent convolution with `0` on the right vanishes. -/
+/-- Laurent convolution with $`0` on the right vanishes. -/
 @[simp] theorem laurentConv_zero (f : M →+ N →+ P) (F : ℤ →₀ M) : laurentConv f F 0 = 0 := by
   simp [laurentConv]
 

@@ -8,22 +8,25 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Data.Matrix.Scaling.Basic
 public import TauCeti.Data.Matrix.SupportGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component ambiguity of matrix scaling factors
 
-The nonzero entries of a rectangular matrix `K` define a bipartite graph on its rows and
-columns, `Matrix.supportGraph`. A diagonal scaling of `K` is unchanged when the row factors
+The nonzero entries of a rectangular matrix $`K` define a bipartite graph on its rows and
+columns, {name}`Matrix.supportGraph`. A diagonal scaling of $`K` is unchanged when the row factors
 in each connected component are multiplied by a nonzero scalar and the column factors in
 that component by its inverse. Conversely, these are all the ambiguities between two
 nonzero factor pairs producing the same scaled matrix.
 
-The criterion `Matrix.isDiagonalScaling_iff_exists_component_rescale_factors` allows zero
-entries, zero rows and zero columns of `K`. An isolated vertex is a component of its own:
-its factor is unrestricted by the scaled matrix. No finiteness or sign hypothesis on the
-matrix is needed. For the positive factors used by Sinkhorn scaling,
-`Matrix.isDiagonalScaling_iff_exists_pos_component_rescale_factors` gives positive component
-scalars.
+The criterion {forward}`Matrix.isDiagonalScaling_iff_exists_component_rescale_factors` allows zero
+entries, zero rows and zero columns of $`K`. An isolated vertex is a component of its own: its
+factor is unrestricted by the scaled matrix. No finiteness or sign hypothesis on the matrix is
+needed. For the positive factors used by Sinkhorn scaling,
+{forward}`Matrix.isDiagonalScaling_iff_exists_pos_component_rescale_factors` gives positive
+component scalars.
 
 ## References
 

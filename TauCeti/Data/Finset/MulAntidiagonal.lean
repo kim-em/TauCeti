@@ -8,30 +8,37 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Data.Finset.MulAntidiagonal
 public import Mathlib.Data.Finset.SMulAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reindexing double sums over multiplication antidiagonals
 
-For partially well-ordered sets `s`, `t`, `u` in an ordered cancellative commutative monoid, a
-product over the triples `(a, b, c)` with `a * b * c = d` can be computed by first splitting `d`
-as `a * (b * c)` or as `(a * b) * c`, and also by splitting off `b` first instead of `a`. A
-product over the pairs `(a, b)` with `a * b = d` can be indexed with the two factors exchanged.
-These reindexings underlie associativity-type identities for convolution products of Hahn series.
+For partially well-ordered sets $`s`, $`t`, $`u` in an ordered cancellative commutative monoid, a
+product over the triples $`(a, b, c)` with $`a \cdot b \cdot c = d` can be computed by first
+splitting $`d` as $`a \cdot (b \cdot c)` or as $`(a \cdot b) \cdot c`, and also by splitting off
+$`b` first instead of $`a`. A product over the pairs $`(a, b)` with $`a \cdot b = d` can be indexed
+with the two factors exchanged. These reindexings underlie associativity-type identities for
+convolution products of Hahn series.
 
 ## Main results
 
-* `Finset.smulAntidiagonal_eq_mulAntidiagonal`, `Finset.vaddAntidiagonal_eq_antidiagonal`:
-  for a monoid acting on itself, the scalar (vector) antidiagonal is the multiplication (addition)
-  antidiagonal.
-* `Finset.prod_mulAntidiagonal_swap`, `Finset.sum_antidiagonal_swap`: exchanging the two
-  factors of a product (sum) over an antidiagonal.
-* `Finset.prod_sigma_mulAntidiagonal_assoc`, `Finset.sum_sigma_antidiagonal_assoc`:
-  reassociating a double product (sum) over antidiagonals.
-* `Finset.prod_sigma_mulAntidiagonal_left_comm`, `Finset.sum_sigma_antidiagonal_left_comm`:
-  exchanging the first two indices of a double product (sum) over antidiagonals.
+* {forward}`Finset.smulAntidiagonal_eq_mulAntidiagonal`,
+  {forward}`Finset.vaddAntidiagonal_eq_antidiagonal`: for a monoid acting on itself, the scalar
+  (vector) antidiagonal is the multiplication (addition) antidiagonal.
+* {forward}`Finset.prod_mulAntidiagonal_swap`, {forward}`Finset.sum_antidiagonal_swap`: exchanging
+  the two factors of a product (sum) over an antidiagonal.
+* {forward}`Finset.prod_sigma_mulAntidiagonal_assoc`,
+  {forward}`Finset.sum_sigma_antidiagonal_assoc`: reassociating a double product (sum) over
+  antidiagonals.
+* {forward}`Finset.prod_sigma_mulAntidiagonal_left_comm`,
+  {forward}`Finset.sum_sigma_antidiagonal_left_comm`: exchanging the first two indices of a double
+  product (sum) over antidiagonals.
 
-The bijections follow the proof of `HahnSeries.mul_assoc` in Mathlib's
-`Mathlib/RingTheory/HahnSeries/Multiplication.lean`.
+The bijections follow the proof of
+{name (scope := "Mathlib.RingTheory.HahnSeries.Multiplication")}`HahnSeries.mul_assoc` in Mathlib's
+{module -checked}`Mathlib.RingTheory.HahnSeries.Multiplication`.
 -/
 
 public section
@@ -61,10 +68,10 @@ theorem prod_mulAntidiagonal_swap (hs : s.IsPWO) (ht : t.IsPWO) (a : α) (f : α
     ∏ ij ∈ mulAntidiagonal hs ht a, f ij.1 ij.2 = ∏ ij ∈ mulAntidiagonal ht hs a, f ij.2 ij.1 :=
   prod_equiv (Equiv.prodComm α α) (fun _ ↦ swap_mem_mulAntidiagonal.symm) fun _ _ ↦ rfl
 
-/-- Reassociating a double product over antidiagonals: the products indexed by `(a, (b, c))` and
-by `((a, b), c)`, with `a * b * c = d`, agree. -/
+/-- Reassociating a double product over antidiagonals: the products indexed by $`(a, (b, c))` and
+by $`((a, b), c)`, with $`a \cdot b \cdot c = d`, agree. -/
 @[to_additive /-- Reassociating a double sum over antidiagonals: the
-sums indexed by `(a, (b, c))` and by `((a, b), c)`, with `a + b + c = d`, agree. -/]
+sums indexed by $`(a, (b, c))` and by $`((a, b), c)`, with $`a + b + c = d`, agree. -/]
 theorem prod_sigma_mulAntidiagonal_assoc (hs : s.IsPWO) (ht : t.IsPWO) (hu : u.IsPWO) (d : α)
     (F : α → α → α → M) :
     ∏ p ∈ (mulAntidiagonal hs (ht.mul hu) d).sigma fun p ↦ mulAntidiagonal ht hu p.2,
@@ -76,10 +83,10 @@ theorem prod_sigma_mulAntidiagonal_assoc (hs : s.IsPWO) (ht : t.IsPWO) (hu : u.I
     aesop (add safe Set.mul_mem_mul) (add simp [mul_assoc])
 
 /-- Exchanging the first two indices of a double product over antidiagonals: the products indexed
-by `(a, (b, c))` and by `(b, (a, c))`, with `a * b * c = d`, agree. -/
+by $`(a, (b, c))` and by $`(b, (a, c))`, with $`a \cdot b \cdot c = d`, agree. -/
 @[to_additive /-- Exchanging the first two indices of a double
-sum over antidiagonals: the sums indexed by `(a, (b, c))` and by `(b, (a, c))`, with
-`a + b + c = d`, agree. -/]
+sum over antidiagonals: the sums indexed by $`(a, (b, c))` and by $`(b, (a, c))`, with
+$`a + b + c = d`, agree. -/]
 theorem prod_sigma_mulAntidiagonal_left_comm (hs : s.IsPWO) (ht : t.IsPWO) (hu : u.IsPWO) (d : α)
     (F : α → α → α → M) :
     ∏ p ∈ (mulAntidiagonal hs (ht.mul hu) d).sigma fun p ↦ mulAntidiagonal ht hu p.2,

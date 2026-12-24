@@ -7,32 +7,36 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting off an `n`-th power away from finitely many primes
+# Splitting off an $`n`-th power away from finitely many primes
 
-If every prime `p` outside a finite set `S` occurs in `m` with multiplicity divisible by `n`, then
-`m = a * u ^ n` where `a` is a product of primes of `S`, each to a power less than `n`: reduce
-every exponent `v_p(m)` modulo `n` and collect the quotients into `u`. Equivalently,
-`a ∣ (∏ p ∈ S, p) ^ (n - 1)`.
+If every prime $`p` outside a finite set $`S` occurs in $`m` with multiplicity divisible by $`n`,
+then $`m = a \cdot u^n` where $`a` is a product of primes of $`S`, each to a power less than $`n`:
+reduce every exponent $`v_p(m)` modulo $`n` and collect the quotients into $`u`. Equivalently,
+$`a \mid \left(\prod_{p \in S} p\right)^{n - 1}`.
 
-The typical source of this hypothesis is an equation `P * Q = y ^ n` in which `P` and `Q` share
-no prime factor outside `S`: at such a prime only one of `P`, `Q` contributes, so its multiplicity
-is a multiple of `n`. This is the first step in the reduction of a superelliptic equation
-`y ^ n = (p x + q) (r x + s)` with two nonproportional linear factors to finitely many Thue
-equations: a common prime of the two factors divides the fixed integer `q r - p s ≠ 0`, so each
-factor is an `n`-th power up to one of finitely many coefficients `a`.
+The typical source of this hypothesis is an equation $`P \cdot Q = y^n` in which $`P` and $`Q` share
+no prime factor outside $`S`: at such a prime only one of $`P`, $`Q` contributes, so its
+multiplicity is a multiple of $`n`. This is the first step in the reduction of a superelliptic
+equation $`y^n = (p x + q) (r x + s)` with two nonproportional linear factors to finitely many Thue
+equations: a common prime of the two factors divides the fixed integer $`q r - p s \ne 0`, so each
+factor is an $`n`-th power up to one of finitely many coefficients $`a`.
 
 ## Main results
 
-* `Nat.exists_dvd_and_eq_mul_pow_of_dvd_factorization`: if `n ∣ v_p(m)` for every `p ∉ S`, then
-  `m = a * u ^ n` with `a ∣ (∏ p ∈ S, p) ^ (n - 1)`.
-* `Int.exists_dvd_and_eq_mul_pow_of_mul_eq_pow`: if `P * Q = y ^ n` and every prime dividing both
-  `P` and `Q` lies in `S`, then `P = a * u ^ n` with `a ∣ (∏ p ∈ S, p) ^ (n - 1)`.
+* {forward}`Nat.exists_dvd_and_eq_mul_pow_of_dvd_factorization`: if $`n \mid v_p(m)` for every
+  $`p \notin S`, then $`m = a \cdot u^n` with $`a \mid \left(\prod_{p \in S} p\right)^{n - 1}`.
+* {forward}`Int.exists_dvd_and_eq_mul_pow_of_mul_eq_pow`: if $`P \cdot Q = y^n` and every prime
+  dividing both $`P` and $`Q` lies in $`S`, then $`P = a \cdot u^n` with
+  $`a \mid \left(\prod_{p \in S} p\right)^{n - 1}`.
 
 ## References
 
-* [J.-H. Evertse, *Diophantine Approximation*, lecture notes, Leiden/Mastermath, 2019],
+* \[J.-H. Evertse, _Diophantine Approximation_, lecture notes, Leiden/Mastermath, 2019\],
   Chapter 5, the example following Theorem 5.13, pp. 98–99.
 -/
 
@@ -42,10 +46,10 @@ open Finset
 
 namespace Nat
 
-/-- **Splitting off an `n`-th power.** If every prime outside the finite set `S` occurs in `m`
-with multiplicity divisible by `n ≠ 0`, then `m = a * u ^ n` for some `a` dividing
-`(∏ p ∈ S, p) ^ (n - 1)`. When `S` consists of primes, such an `a` is a product of primes of `S`,
-each to a power less than `n`. -/
+/-- *Splitting off an {lean}`n`-th power.* If every prime outside the finite set {lean}`S` occurs in
+{lean}`m` with multiplicity divisible by $`n \ne 0`, then $`m = a \cdot u^n` for some $`a` dividing
+{lean}`(∏ p ∈ S, p) ^ (n - 1)`. When {lean}`S` consists of primes, such an $`a` is a product of
+primes of {lean}`S`, each to a power less than {lean}`n`. -/
 theorem exists_dvd_and_eq_mul_pow_of_dvd_factorization {m n : ℕ} {S : Finset ℕ} (hn : n ≠ 0)
     (h : ∀ p ∉ S, n ∣ m.factorization p) :
     ∃ a u : ℕ, a ∣ (∏ p ∈ S, p) ^ (n - 1) ∧ m = a * u ^ n := by
@@ -74,10 +78,11 @@ end Nat
 
 namespace Int
 
-/-- **Splitting off an `n`-th power from a factor of an `n`-th power.** If `P * Q = y ^ n` with
-`n ≠ 0` and every prime dividing both `P` and `Q` lies in the finite set `S`, then
-`P = a * u ^ n` for some `a` dividing `(∏ p ∈ S, p) ^ (n - 1)`. For `S = ∅`, that is coprime `P`
-and `Q`, this says that `P` is an `n`-th power up to sign. -/
+/-- *Splitting off an {lean}`n`-th power from a factor of an {lean}`n`-th power.* If
+$`P \cdot Q = y^n` with $`n \ne 0` and every prime dividing both {lean}`P` and {lean}`Q` lies in the
+finite set {lean}`S`, then $`P = a \cdot u^n` for some $`a` dividing {lean}`(∏ p ∈ S, p) ^ (n - 1)`.
+For $`S = \emptyset`, that is coprime {lean}`P` and {lean}`Q`, this says that {lean}`P` is an
+{lean}`n`-th power up to sign. -/
 theorem exists_dvd_and_eq_mul_pow_of_mul_eq_pow {n : ℕ} {S : Finset ℕ} {P Q y : ℤ} (hn : n ≠ 0)
     (h : P * Q = y ^ n) (hS : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ P → (p : ℤ) ∣ Q → p ∈ S) :
     ∃ a u : ℤ, a ∣ (∏ p ∈ S, (p : ℤ)) ^ (n - 1) ∧ P = a * u ^ n := by

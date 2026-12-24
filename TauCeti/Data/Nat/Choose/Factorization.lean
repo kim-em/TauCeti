@@ -6,29 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Choose.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime-power multiplicities in binomial coefficients
 
-Rewriting Kummer's carry condition (`Nat.factorization_choose`) at digit `i` as
-`n % p ^ i < k % p ^ i` compares binomial coefficients at `p ^ r` and `p ^ r * u` (`¬ p ∣ u`).
+Rewriting Kummer's carry condition ({name}`Nat.factorization_choose`) at digit $`i` as
+{forward_lean (ns := Nat)}`(n : ℕ) % p ^ i < k % p ^ i` compares binomial coefficients at $`p^r` and
+$`p^r \cdot u` ($`\neg p \mid u`).
 
 ## Main results
 
-* `Nat.factorization_choose_eq_card_lt_mod`: `(n.choose k).factorization p` counts `i ∈ Ico 1 b`
-  with `n % p ^ i < k % p ^ i`.
-* `Nat.factorization_choose_pow_le_choose_pow_mul`: for `¬ p ∣ u` and `p ^ r * u ≤ n`,
-  `(n.choose (p ^ r)).factorization p ≤ (n.choose (p ^ r * u)).factorization p`.
-* `Nat.log_add_sub_log_le_factorization_choose`: for `k ≤ m`, `(m + k).choose k` has `p`-adic
-  valuation at least `log p (m + k) - log p m`.
-* `Nat.not_dvd_choose_pow_factorization` and `Nat.dvd_choose_of_lt_pow_factorization`: divisibility
-  of `n.choose i` by `p` at and below `p ^ (n.factorization p)`.
-* `Nat.factorization_choose_pow_of_le_factorization`: for `j ≤ n.factorization p`,
-  `(n.choose (p ^ j)).factorization p = n.factorization p - j`.
+* {forward}`Nat.factorization_choose_eq_card_lt_mod`:
+  {forward_lean (ns := Nat)}`((n : ℕ).choose k).factorization p` counts
+  {forward_lean (ns := Nat)}`i ∈ Finset.Ico 1 b` with
+  {forward_lean (ns := Nat)}`(n : ℕ) % p ^ i < k % p ^ i`.
+* {forward}`Nat.factorization_choose_pow_le_choose_pow_mul`: for $`\neg p \mid u` and
+  $`p^r \cdot u \le n`,
+  {forward_lean (ns := Nat)}`((n : ℕ).choose (p ^ r)).factorization p ≤ (n.choose (p ^ r * u)).factorization p`.
+* {forward}`Nat.log_add_sub_log_le_factorization_choose`: for $`k \le m`,
+  {forward_lean (ns := Nat)}`(m + k : ℕ).choose k` has $`p`-adic valuation at least
+  {forward_lean (ns := Nat)}`log p (m + k) - log p m`.
+* {forward}`Nat.not_dvd_choose_pow_factorization` and
+  {forward}`Nat.dvd_choose_of_lt_pow_factorization`: divisibility of
+  {forward_lean (ns := Nat)}`(n : ℕ).choose i` by $`p` at and below
+  {forward_lean (ns := Nat)}`p ^ ((n : ℕ).factorization p)`.
+* {forward}`Nat.factorization_choose_pow_of_le_factorization`: for
+  {forward_lean (ns := Nat)}`j ≤ (n : ℕ).factorization p`,
+  {forward_lean (ns := Nat)}`((n : ℕ).choose (p ^ j)).factorization p = n.factorization p - j`.
 
 ## References
 
-* E. Kummer, *Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen*, J. Reine Angew.
+* E. Kummer, _Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen_, J. Reine Angew.
   Math. 44 (1852), 93–146.
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012), 1401–1424, Lemma 4.1.
@@ -40,8 +51,9 @@ open Finset
 
 namespace Nat
 
-/-- Kummer's theorem in terms of remainders: for `p` prime, `k ≤ n`, and `log p n < b`,
-`(n.choose k).factorization p` counts `i ∈ Ico 1 b` with `n % p ^ i < k % p ^ i`. -/
+/-- Kummer's theorem in terms of remainders: for {lean}`p` prime, $`k \le n`, and
+{lean}`log p n < b`, {lean}`(n.choose k).factorization p` counts {forward_lean}`i ∈ Ico 1 b` with
+{forward_lean (ns := Nat)}`(n : ℕ) % p ^ i < k % p ^ i`. -/
 theorem factorization_choose_eq_card_lt_mod {p n k b : ℕ} (hp : p.Prime) (hkn : k ≤ n)
     (hnb : log p n < b) :
     (n.choose k).factorization p = #{i ∈ Ico 1 b | n % p ^ i < k % p ^ i} := by
@@ -55,7 +67,7 @@ theorem factorization_choose_eq_card_lt_mod {p n k b : ℕ} (hp : p.Prime) (hkn 
   · rw [mod_eq_of_lt hlt] at hmod; omega
   · rw [mod_eq_sub_mod hge, mod_eq_of_lt (by omega)] at hmod; omega
 
-/-- If `¬ p ∣ u`, then `(p ^ r) % p ^ i ≤ (p ^ r * u) % p ^ i`. -/
+/-- If $`\neg p \mid u`, then {lean}`(p ^ r) % p ^ i ≤ (p ^ r * u) % p ^ i`. -/
 theorem pow_mod_pow_le_pow_mul_mod_pow {p r u i : ℕ} (hpu : ¬ p ∣ u) :
     p ^ r % p ^ i ≤ (p ^ r * u) % p ^ i := by
   rcases le_or_gt p 1 with hp1 | hp1
@@ -71,8 +83,8 @@ theorem pow_mod_pow_le_pow_mul_mod_pow {p r u i : ℕ} (hpu : ¬ p ∣ u) :
       exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun h0 ↦
         hpu ((dvd_pow_self p hd0.ne').trans (dvd_of_mod_eq_zero h0)))
 
-/-- **Greve–Pauli, Lemma 4.1.** For `¬ p ∣ u` and `p ^ r * u ≤ n`,
-`(n.choose (p ^ r)).factorization p ≤ (n.choose (p ^ r * u)).factorization p`. -/
+/-- *Greve–Pauli, Lemma 4.1.* For $`\neg p \mid u` and $`p^r \cdot u \le n`,
+{lean}`(n.choose (p ^ r)).factorization p ≤ (n.choose (p ^ r * u)).factorization p`. -/
 theorem factorization_choose_pow_le_choose_pow_mul {p r u n : ℕ} (hpu : ¬ p ∣ u)
     (hle : p ^ r * u ≤ n) :
     (n.choose (p ^ r)).factorization p ≤ (n.choose (p ^ r * u)).factorization p := by
@@ -85,7 +97,7 @@ theorem factorization_choose_pow_le_choose_pow_mul {p r u n : ℕ} (hpu : ¬ p �
       rw [mem_filter] at hi ⊢; exact ⟨hi.1, hi.2.trans_le (pow_mod_pow_le_pow_mul_mod_pow hpu)⟩
   · simp [factorization_eq_zero_of_not_prime _ hp]
 
-/-- For `1 ≤ i < p ^ (n.factorization p)`, `p ∣ n.choose i`. -/
+/-- For {lean}`1 ≤ i ∧ i < p ^ (n.factorization p)`, {lean}`p ∣ n.choose i`. -/
 theorem dvd_choose_of_lt_pow_factorization {p n i : ℕ} (hi0 : 1 ≤ i)
     (hilt : i < p ^ (n.factorization p)) :
     p ∣ n.choose i := by
@@ -99,10 +111,11 @@ theorem dvd_choose_of_lt_pow_factorization {p n i : ℕ} (hi0 : 1 ≤ i)
     exact hp.dvd_iff_one_le_factorization (choose_pos hle).ne' |>.mpr (by omega)
   · simp [factorization_eq_zero_of_not_prime _ hp] at hilt; omega
 
-/-- **Kummer's theorem at a prime power dividing `n`.** For `j ≤ n.factorization p`, adding
-`p ^ j` and `n - p ^ j` in base `p` carries exactly at the digits `j, …, n.factorization p - 1`,
-so `(n.choose (p ^ j)).factorization p = n.factorization p - j`. If `p` is not prime or `n = 0`,
-then `j = 0` and both sides vanish. -/
+/-- *Kummer's theorem at a prime power dividing {lean}`n`.* For {lean}`j ≤ n.factorization p`,
+adding $`p^j` and $`n - p^j` in base {lean}`p` carries exactly at the digits
+$`j, \ldots,` {lean}`n.factorization p - 1`, so
+{lean}`(n.choose (p ^ j)).factorization p = n.factorization p - j`. If {lean}`p` is not prime or
+$`n = 0`, then $`j = 0` and both sides vanish. -/
 theorem factorization_choose_pow_of_le_factorization {p n j : ℕ}
     (hj : j ≤ n.factorization p) :
     (n.choose (p ^ j)).factorization p = n.factorization p - j := by
@@ -138,8 +151,9 @@ theorem factorization_choose_pow_of_le_factorization {p n j : ℕ}
       mod_eq_of_lt (Nat.pow_lt_pow_right hp.one_lt hji)]
     exact pow_pos hp.pos j
 
-/-- For `p` prime and `n ≠ 0`, `¬ p ∣ n.choose (p ^ (n.factorization p))`: the case
-`j = n.factorization p` of `Nat.factorization_choose_pow_of_le_factorization`. -/
+/-- For {lean}`p` prime and $`n \ne 0`, {lean}`¬ p ∣ n.choose (p ^ (n.factorization p))`: the case
+$`j = \operatorname{factorization}(n, p)` of
+{name}`Nat.factorization_choose_pow_of_le_factorization`. -/
 theorem not_dvd_choose_pow_factorization {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
     ¬ p ∣ n.choose (p ^ (n.factorization p)) := by
   rw [hp.dvd_iff_one_le_factorization
@@ -147,9 +161,9 @@ theorem not_dvd_choose_pow_factorization {p n : ℕ} (hp : p.Prime) (hn : n ≠ 
     factorization_choose_pow_of_le_factorization le_rfl, Nat.sub_self]
   exact Nat.not_succ_le_zero 0
 
-/-- For `k ≤ m` and a prime `p`, every power `p ^ i` with `m < p ^ i ≤ m + k` is a carry when
-adding `k` and `m` in base `p`, so `(m + k).choose k` has `p`-adic valuation at least
-`log p (m + k) - log p m`. -/
+/-- For $`k \le m` and a prime {lean}`p`, every power $`p^i` with $`m < p^i \le m + k` is a carry
+when adding {lean}`k` and {lean}`m` in base {lean}`p`, so {lean}`(m + k).choose k` has
+{lean}`p`-adic valuation at least {lean}`log p (m + k) - log p m`. -/
 theorem log_add_sub_log_le_factorization_choose {p m k : ℕ} (hp : p.Prime) (hk : k ≤ m) :
     p.log (m + k) - p.log m ≤ ((m + k).choose k).factorization p := by
   rcases eq_or_ne m 0 with rfl | hm

@@ -13,110 +13,121 @@ import Mathlib.Algebra.GroupWithZero.Indicator
 import TauCeti.Computability.RE
 import TauCeti.Computability.RecursiveIn
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set oracles, the Turing join, the least degree and extensions of oracles
 
-Mathlib's `TuringReducible` compares partial functions `ℕ →. ℕ`. A set of naturals is used as an
-oracle through its characteristic function: `A.oracle` is the total partial function with values
-`A.indicator 1`, answering `1` on `A` and `0` off it. Turing reducibility of sets is Turing
-reducibility of these oracles.
+Mathlib's {name}`TuringReducible` compares partial functions {lean}`ℕ →. ℕ`. A set of naturals is
+used as an oracle through its characteristic function: {forward}`Set.oracle` of $`A` is the total
+partial function with values {name}`Set.indicator` $`1` of $`A`, answering $`1` on $`A` and $`0` off
+it. Turing reducibility of sets is Turing reducibility of these oracles.
 
-The **Turing join** `f.turingJoin g` of two partial functions answers `f` on even inputs and `g` on
-odd inputs, and records the side in the parity of its output. It is the least upper bound of `f` and
-`g` for Turing reducibility, which makes Mathlib's `TuringDegree` a join-semilattice. For sets, the
-**parity join** `A.turingJoin B = {2 * x | x ∈ A} ∪ {2 * x + 1 | x ∈ B}` has an oracle Turing
-equivalent to the Turing join of the two oracles, so it is the least upper bound of `A` and `B`
-among sets, and its degree is the supremum of their degrees.
+The *Turing join* {forward_lean (ns := PFun)}`turingJoin f g` of two partial functions answers $`f`
+on even inputs and $`g` on odd inputs, and records the side in the parity of its output. It is the
+least upper bound of $`f` and $`g` for Turing reducibility, which makes Mathlib's
+{name}`TuringDegree` a join-semilattice. For sets, the *parity join*
+{forward_lean (ns := Set)}`turingJoin A B = {2 * x | x ∈ A} ∪ {2 * x + 1 | x ∈ B}` has an oracle
+Turing equivalent to the Turing join of the two oracles, so it is the least upper bound of $`A` and
+$`B` among sets, and its degree is the supremum of their degrees.
 
-Turing reducibility of sets is insensitive to complements and to computable changes of
-presentation: a set is Turing equivalent to its complement, to its preimage and image under a
-computable permutation of the naturals, and its part in a column `{⟨x, e⟩ | x : ℕ}` is Turing
-equivalent to its `e`-th section. The least Turing degree consists of the partial computable
-functions; on sets, it is the degree of the computable sets.
+Turing reducibility of sets is insensitive to complements and to computable changes of presentation:
+a set is Turing equivalent to its complement, to its preimage and image under a computable
+permutation of the naturals, and its part in a column
+$`\{\langle x, e\rangle \mid x \in \mathbb{N}\}` is Turing equivalent to its $`e`-th section. The
+least Turing degree consists of the partial computable functions; on sets, it is the degree of the
+computable sets.
 
-A total function Turing reducible to an oracle `f` is Turing reducible to every pointwise extension
-of `f` in the order of `Part`, since a computation that only queries the oracle at defined inputs
-cannot tell `f` from its extension. In particular, a total function, such as the characteristic
-function of a set, computable from an oracle extended by a constant function is computable
-(**constant simulation**). The restriction `PFun.res (fun _ => c) X` of a constant to a set `X` is
-such an oracle: it is computable from `X`, and it is partial computable only when `X` is c.e., yet
-every set computable from it is computable. So for `X` not c.e., its degree lies above `⊥` but
-bounds no nonzero degree of a set, which is why the degrees of partial functions do not represent
-the degrees of sets faithfully.
+A total function Turing reducible to an oracle $`f` is Turing reducible to every pointwise extension
+of $`f` in the order of {name}`Part`, since a computation that only queries the oracle at defined
+inputs cannot tell $`f` from its extension. In particular, a total function, such as the
+characteristic function of a set, computable from an oracle extended by a constant function is
+computable (*constant simulation*). The restriction {forward_lean}`PFun.res (fun _ => c) X` of a
+constant to a set $`X` is such an oracle: it is computable from $`X`, and it is partial computable
+only when $`X` is c.e., yet every set computable from it is computable. So for $`X` not c.e., its
+degree lies above {lean}`(⊥ : TuringDegree)` but bounds no nonzero degree of a set, which is why the
+degrees of partial functions do not represent the degrees of sets faithfully.
 
 ## Main definitions
 
-* `Set.oracle`: the characteristic function of a set of naturals, as an oracle.
-* `PFun.turingJoin`: the Turing join of two partial functions `ℕ →. ℕ`.
-* `Set.turingJoin`: the parity join of two sets of naturals.
-* The `SemilatticeSup` instance on `TuringDegree`, whose supremum is induced by the Turing join.
-* The `OrderBot` instance on `TuringDegree`, whose least element is the degree of `∅`.
+* {forward}`Set.oracle`: the characteristic function of a set of naturals, as an oracle.
+* {forward}`PFun.turingJoin`: the Turing join of two partial functions {lean}`ℕ →. ℕ`.
+* {forward}`Set.turingJoin`: the parity join of two sets of naturals.
+* The {name}`SemilatticeSup` instance on {name}`TuringDegree`, whose supremum is induced by the
+  Turing join.
+* The {name}`OrderBot` instance on {name}`TuringDegree`, whose least element is the degree of
+  {lean}`(∅ : Set ℕ)`.
 
 ## Main results
 
-* `Set.mem_oracle_iff`: membership characterization of the value of a set oracle.
-* `Set.oracle_injective`: a set is determined by its oracle.
-* `ManyOneReducible.turingReducible_oracle`, `OneOneReducible.turingReducible_oracle`: a many-one
-  or one-one reduction of sets gives a Turing reduction of their oracles.
-* `TuringReducible.turingJoin_left`, `TuringReducible.turingJoin_right`,
-  `PFun.turingJoin_turingReducible_iff`: the Turing join is the least upper bound for Turing
-  reducibility.
-* `Set.rePred_mem_turingJoin`: the parity join of two c.e. sets is c.e.
-* `Set.oracle_turingJoin_turingEquivalent`: the oracle of the parity join of two sets is Turing
-  equivalent to the Turing join of their oracles.
-* `Set.oracle_turingJoin_turingReducible_iff`: the parity join is the least upper bound of two sets
-  for Turing reducibility.
-* `TuringDegree.toAntisymmetrization_oracle_turingJoin`: the degree of the parity join of two sets
-  is the supremum of their degrees.
-* `Set.partrec_oracle_iff`: partial computability of a set oracle is equivalent to computability
-  of membership.
-* `Set.turingReducible_empty_iff`: reducibility to the empty oracle characterizes computable sets.
-* `TauCeti.turingReducible_oracle_empty_iff`: reducibility to the empty oracle characterizes partial
-  computable functions.
-* `Set.union_turingReducible`, `TuringReducible.inter_oracle`: if two sets reduce to an oracle, so
-  do their union and their intersection.
-* `ComputablePred.oracle_turingReducible`: a computable set reduces to every oracle.
-* `Set.oracle_compl_turingEquivalent`, `Set.toAntisymmetrization_oracle_compl`: a set and its
-  complement are Turing equivalent, and have the same degree.
-* `ManyOneEquiv.turingEquivalent_oracle`, `ManyOneEquiv.toAntisymmetrization_oracle_eq`:
-  many-one equivalent sets are Turing equivalent, and have the same degree.
-* `Set.oracle_preimage_turingReducible`: the preimage of a set under a computable function
+* {forward}`Set.mem_oracle_iff`: membership characterization of the value of a set oracle.
+* {forward}`Set.oracle_injective`: a set is determined by its oracle.
+* {forward}`ManyOneReducible.turingReducible_oracle`,
+  {forward}`OneOneReducible.turingReducible_oracle`: a many-one or one-one reduction of sets gives a
+  Turing reduction of their oracles.
+* {forward}`TuringReducible.turingJoin_left`, {forward}`TuringReducible.turingJoin_right`,
+  {forward}`PFun.turingJoin_turingReducible_iff`: the Turing join is the least upper bound for
+  Turing reducibility.
+* {forward}`Set.rePred_mem_turingJoin`: the parity join of two c.e. sets is c.e.
+* {forward}`Set.oracle_turingJoin_turingEquivalent`: the oracle of the parity join of two sets is
+  Turing equivalent to the Turing join of their oracles.
+* {forward}`Set.oracle_turingJoin_turingReducible_iff`: the parity join is the least upper bound of
+  two sets for Turing reducibility.
+* {forward}`TuringDegree.toAntisymmetrization_oracle_turingJoin`: the degree of the parity join of
+  two sets is the supremum of their degrees.
+* {forward}`Set.partrec_oracle_iff`: partial computability of a set oracle is equivalent to
+  computability of membership.
+* {forward}`Set.turingReducible_empty_iff`: reducibility to the empty oracle characterizes
+  computable sets.
+* {forward}`TauCeti.turingReducible_oracle_empty_iff`: reducibility to the empty oracle
+  characterizes partial computable functions.
+* {forward}`Set.union_turingReducible`, {forward}`TuringReducible.inter_oracle`: if two sets reduce
+  to an oracle, so do their union and their intersection.
+* {forward}`ComputablePred.oracle_turingReducible`: a computable set reduces to every oracle.
+* {forward}`Set.oracle_compl_turingEquivalent`, {forward}`Set.toAntisymmetrization_oracle_compl`: a
+  set and its complement are Turing equivalent, and have the same degree.
+* {forward}`ManyOneEquiv.turingEquivalent_oracle`,
+  {forward}`ManyOneEquiv.toAntisymmetrization_oracle_eq`: many-one equivalent sets are Turing
+  equivalent, and have the same degree.
+* {forward}`Set.oracle_preimage_turingReducible`: the preimage of a set under a computable function
   reduces to the set, so a computable preimage cannot raise the degree.
-* `Set.oracle_preimage_turingEquivalent`, `Set.oracle_image_turingEquivalent`,
-  `Set.toAntisymmetrization_oracle_preimage_equiv`, `Set.toAntisymmetrization_oracle_image_equiv`:
-  the preimage and the image of a set under a computable permutation of the naturals are Turing
-  equivalent to the set, and have its degree.
-* `Set.oracle_image_turingEquivalent_of_leftInverse`,
-  `Set.toAntisymmetrization_oracle_image_of_leftInverse`: more generally, the image of a set under
-  a computable function with a computable left inverse and computable range is Turing equivalent
-  to the set, and has its degree.
-* `Set.oracle_inter_pairColumn_turingEquivalent`,
-  `Set.toAntisymmetrization_oracle_inter_pairColumn`: the part of a set in a column is Turing
-  equivalent to the corresponding section, and has the same degree.
-* `TauCeti.toAntisymmetrization_eq_bot_iff`: the least degree consists of the partial
+* {forward}`Set.oracle_preimage_turingEquivalent`, {forward}`Set.oracle_image_turingEquivalent`,
+  {forward}`Set.toAntisymmetrization_oracle_preimage_equiv`,
+  {forward}`Set.toAntisymmetrization_oracle_image_equiv`: the preimage and the image of a set under
+  a computable permutation of the naturals are Turing equivalent to the set, and have its degree.
+* {forward}`Set.oracle_image_turingEquivalent_of_leftInverse`,
+  {forward}`Set.toAntisymmetrization_oracle_image_of_leftInverse`: more generally, the image of a
+  set under a computable function with a computable left inverse and computable range is Turing
+  equivalent to the set, and has its degree.
+* {forward}`Set.oracle_inter_pairColumn_turingEquivalent`,
+  {forward}`Set.toAntisymmetrization_oracle_inter_pairColumn`: the part of a set in a column is
+  Turing equivalent to the corresponding section, and has the same degree.
+* {forward}`TauCeti.toAntisymmetrization_eq_bot_iff`: the least degree consists of the partial
   computable functions.
-* `Function.turingEquivalent_oracle_preimage_unpair_graph`: graph coding, a total function is
-  Turing equivalent to the set of codes `Nat.pair x (g x)` of its graph.
-* `TuringReducible.of_le_of_forall_dom`: a total function reducible to `f` is reducible to every
-  pointwise extension of `f`, in the order of `Part`.
-* `TuringReducible.partrec_of_le`: a total function reducible to an oracle extended by a partial
-  computable function is partial computable.
-* `TuringReducible.partrec_of_le_const`: **constant simulation**, a total function reducible to an
-  oracle extended by a constant function is partial computable.
-* `PFun.res_const_turingReducible_oracle`: `PFun.res (fun _ => c) X` is computable from `X`.
-* `PFun.res_turingReducible_const_iff`: the restriction of a computable function to `X` is
-  computable from a constant oracle only when `X` is c.e., although the function extends it.
-* `TuringReducible.computablePred_of_oracle_res`: every set computable from `PFun.res f X`, for a
-  computable `f`, is computable.
+* {forward}`Function.turingEquivalent_oracle_preimage_unpair_graph`: graph coding, a total function
+  is Turing equivalent to the set of codes {name}`Nat.pair` $`(x, g(x))` of its graph.
+* {forward}`TuringReducible.of_le_of_forall_dom`: a total function reducible to $`f` is reducible to
+  every pointwise extension of $`f`, in the order of {name}`Part`.
+* {forward}`TuringReducible.partrec_of_le`: a total function reducible to an oracle extended by a
+  partial computable function is partial computable.
+* {forward}`TuringReducible.partrec_of_le_const`: *constant simulation*, a total function reducible
+  to an oracle extended by a constant function is partial computable.
+* {forward}`PFun.res_const_turingReducible_oracle`: {forward_lean}`PFun.res (fun _ => c) X` is
+  computable from $`X`.
+* {forward}`PFun.res_turingReducible_const_iff`: the restriction of a computable function to $`X` is
+  computable from a constant oracle only when $`X` is c.e., although the function extends it.
+* {forward}`TuringReducible.computablePred_of_oracle_res`: every set computable from
+  {forward_lean}`PFun.res f X`, for a computable $`f`, is computable.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters III.1 and
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters III.1 and
   III.2.
 * The Turing join of partial functions, coding both its input and its output by parity, its
-  least-upper-bound lemmas and the `SemilatticeSup` instance on `TuringDegree` follow Tanner Duve's
-  Mathlib pull request 37062.
+  least-upper-bound lemmas and the {name}`SemilatticeSup` instance on {name}`TuringDegree` follow
+  Tanner Duve's Mathlib pull request 37062.
 -/
 
 public section
@@ -138,24 +149,24 @@ end TauCeti
 
 namespace Set
 
-/-- The oracle of a set of naturals: its characteristic function `A.indicator 1`, as a total
-partial function. -/
+/-- The oracle of a set of naturals: its characteristic function {name}`Set.indicator` $`1` of $`A`,
+as a total partial function. -/
 noncomputable def oracle (A : Set ℕ) : ℕ →. ℕ :=
   fun n => Part.some (A.indicator 1 n)
 
-/-- The oracle of `A` answers `A.indicator 1 n` at `n`. -/
+/-- The oracle of {lean}`A` answers {lean}`(A.indicator 1 n : ℕ)` at {lean}`n`. -/
 @[simp]
 theorem oracle_apply (A : Set ℕ) (n : ℕ) : A.oracle n = Part.some (A.indicator 1 n) :=
   (rfl)
 
-/-- `y` is the value of `A.oracle` at `n` exactly when `n ∈ A` and `y = 1`, or `n ∉ A` and
-`y = 0`. -/
+/-- {lean}`y` is the value of {lean}`A.oracle` at {lean}`n` exactly when $`n \in A` and $`y = 1`, or
+$`n \notin A` and $`y = 0`. -/
 theorem mem_oracle_iff {A : Set ℕ} {n y : ℕ} :
     y ∈ A.oracle n ↔ (n ∈ A ∧ y = 1) ∨ (n ∉ A ∧ y = 0) := by
   by_cases hn : n ∈ A <;> simp [oracle_apply, hn]
 
-/-- The oracle of `A` is its characteristic function `A.indicator 1`, lifted to a partial
-function. -/
+/-- The oracle of {lean}`A` is its characteristic function {name}`Set.indicator` $`1` of $`A`,
+lifted to a partial function. -/
 theorem oracle_eq_indicator (A : Set ℕ) :
     A.oracle = ((A.indicator 1 : ℕ → ℕ) : ℕ →. ℕ) :=
   (rfl)
@@ -202,7 +213,7 @@ theorem empty_turingReducible (g : ℕ →. ℕ) : TuringReducible (∅ : Set �
 end Set
 
 /-- A partial function is Turing reducible to the empty oracle exactly when it is partial
-computable. This is a `simp↓` lemma so that it fires before `Set.oracle_empty`. -/
+computable. This is a {attr}`simp↓` lemma so that it fires before {name}`Set.oracle_empty`. -/
 @[simp↓]
 theorem TauCeti.turingReducible_oracle_empty_iff {f : ℕ →. ℕ} :
     TuringReducible f (∅ : Set ℕ).oracle ↔ Partrec f := by
@@ -216,8 +227,8 @@ theorem turingReducible_empty_iff (A : Set ℕ) :
     TuringReducible A.oracle (∅ : Set ℕ).oracle ↔ ComputablePred (· ∈ A) :=
   TauCeti.turingReducible_oracle_empty_iff.trans (partrec_oracle_iff A)
 
-/-- If `A` and `B` are Turing reducible to an oracle `g`, so is `A ∪ B`: take the maximum of the
-two answers. -/
+/-- If {lean}`A` and {lean}`B` are Turing reducible to an oracle {lean}`g`, so is $`A \cup B`: take
+the maximum of the two answers. -/
 theorem union_turingReducible {A B : Set ℕ} {g : ℕ →. ℕ} (hA : TuringReducible A.oracle g)
     (hB : TuringReducible B.oracle g) : TuringReducible (A ∪ B).oracle g := by
   classical
@@ -247,18 +258,18 @@ theorem oracle_compl_turingReducible (A : Set ℕ) : TuringReducible Aᶜ.oracle
     fun n => ?_
   by_cases hn : n ∈ A <;> simp [hn]
 
-/-- **Complement invariance.** A set and its complement are Turing equivalent. -/
+/-- *Complement invariance.* A set and its complement are Turing equivalent. -/
 theorem oracle_compl_turingEquivalent (A : Set ℕ) : TuringEquivalent Aᶜ.oracle A.oracle :=
   ⟨A.oracle_compl_turingReducible, by simpa using Aᶜ.oracle_compl_turingReducible⟩
 
-/-- The complement of `A` is Turing reducible to an oracle exactly when `A` is. -/
+/-- The complement of {lean}`A` is Turing reducible to an oracle exactly when {lean}`A` is. -/
 @[simp]
 theorem oracle_compl_turingReducible_iff {A : Set ℕ} {g : ℕ →. ℕ} :
     TuringReducible Aᶜ.oracle g ↔ TuringReducible A.oracle g :=
   ⟨(A.oracle_compl_turingEquivalent.2.trans ·), (A.oracle_compl_turingEquivalent.1.trans ·)⟩
 
-/-- A partial function is Turing reducible to the complement of `A` exactly when it is Turing
-reducible to `A`. -/
+/-- A partial function is Turing reducible to the complement of {lean}`A` exactly when it is Turing
+reducible to {lean}`A`. -/
 @[simp]
 theorem turingReducible_oracle_compl_iff {A : Set ℕ} {f : ℕ →. ℕ} :
     TuringReducible f Aᶜ.oracle ↔ TuringReducible f A.oracle :=
@@ -266,7 +277,7 @@ theorem turingReducible_oracle_compl_iff {A : Set ℕ} {f : ℕ →. ℕ} :
 
 end Set
 
-/-- If `A` and `B` are Turing reducible to an oracle `g`, so is `A ∩ B`. -/
+/-- If {lean}`A` and {lean}`B` are Turing reducible to an oracle {lean}`g`, so is $`A \cap B`. -/
 theorem TuringReducible.inter_oracle {A B : Set ℕ} {g : ℕ →. ℕ} (hA : TuringReducible A.oracle g)
     (hB : TuringReducible B.oracle g) : TuringReducible (A ∩ B).oracle g := by
   rw [← compl_compl (A ∩ B), Set.compl_inter, Set.oracle_compl_turingReducible_iff]
@@ -275,8 +286,8 @@ theorem TuringReducible.inter_oracle {A B : Set ℕ} {g : ℕ →. ℕ} (hA : Tu
 
 namespace Function
 
-/-- **Graph coding.** A total function on the naturals is Turing equivalent to the set coding its
-graph by `Nat.pair`. So the degree of every total function is the degree of a set. -/
+/-- *Graph coding.* A total function on the naturals is Turing equivalent to the set coding its
+graph by {name}`Nat.pair`. So the degree of every total function is the degree of a set. -/
 theorem turingEquivalent_oracle_preimage_unpair_graph (g : ℕ → ℕ) :
     (fun x => Part.some (g x)) ≡ᵀ (Nat.unpair ⁻¹' g.graph).oracle := by
   classical
@@ -302,7 +313,7 @@ theorem turingEquivalent_oracle_preimage_unpair_graph (g : ℕ → ℕ) :
 end Function
 
 /-- A many-one reduction of sets of naturals gives a Turing reduction of their oracles: query the
-oracle of `B` at the image of the input. -/
+oracle of {lean}`B` at the image of the input. -/
 theorem ManyOneReducible.turingReducible_oracle {A B : Set ℕ}
     (h : ManyOneReducible (· ∈ A) (· ∈ B)) : TuringReducible A.oracle B.oracle := by
   obtain ⟨f, hf, hAB⟩ := h
@@ -352,9 +363,9 @@ theorem toAntisymmetrization_oracle_preimage_equiv (A : Set ℕ) {e : ℕ ≃ �
       toAntisymmetrization TuringReducible A.oracle :=
   (toAntisymmetrization_eq TuringReducible _ _).2 (A.oracle_preimage_turingEquivalent he)
 
-/-- The image of a set under a computable function `f` with a computable left inverse `g` and
-computable range is Turing equivalent to the set: `n ∈ f '' A` exactly when `n ∈ range f` and
-`g n ∈ A`, and `x ∈ A` exactly when `f x ∈ f '' A`. -/
+/-- The image of a set under a computable function {lean}`f` with a computable left inverse
+{lean}`g` and computable range is Turing equivalent to the set: $`n \in f '' A` exactly when
+{forward_lean}`n ∈ range f` and $`g n \in A`, and $`x \in A` exactly when $`f x \in f '' A`. -/
 theorem oracle_image_turingEquivalent_of_leftInverse (A : Set ℕ) {f g : ℕ → ℕ}
     (hf : Computable f) (hg : Computable g) (hgf : Function.LeftInverse g f)
     (hrange : ComputablePred (· ∈ range f)) : TuringEquivalent (f '' A).oracle A.oracle :=
@@ -386,9 +397,9 @@ theorem toAntisymmetrization_oracle_image_equiv (A : Set ℕ) {e : ℕ ≃ ℕ} 
       toAntisymmetrization TuringReducible A.oracle :=
   (toAntisymmetrization_eq TuringReducible _ _).2 (A.oracle_image_turingEquivalent he)
 
-/-- **Computable invariance of columns.** The part of a set lying in the column
-`e.pairColumn = {⟨x, e⟩ | x : ℕ}` is Turing equivalent to its `e`-th section
-`{x | ⟨x, e⟩ ∈ A}`. -/
+/-- *Computable invariance of columns.* The part of a set lying in the column
+$`\operatorname{pairColumn}(e) = \{\langle x, e\rangle \mid x \in \mathbb{N}\}` is Turing equivalent
+to its {lean}`e`-th section $`\{x \mid \langle x, e\rangle \in A\}`. -/
 theorem oracle_inter_pairColumn_turingEquivalent (A : Set ℕ) (e : ℕ) :
     TuringEquivalent (A ∩ e.pairColumn).oracle ((Nat.pair · e) ⁻¹' A).oracle := by
   -- the part of `A` in the column is the image of the section under `(Nat.pair · e)`
@@ -398,8 +409,8 @@ theorem oracle_inter_pairColumn_turingEquivalent (A : Set ℕ) (e : ℕ) :
     (Primrec.fst.comp Primrec.unpair).to_comp (fun x => by simp)
     (Nat.pairColumn_eq_range_pair e ▸ e.computablePred_mem_pairColumn)
 
-/-- The part of a set lying in the column `e.pairColumn` has the degree of its `e`-th section
-`{x | ⟨x, e⟩ ∈ A}`. -/
+/-- The part of a set lying in the column {lean}`e.pairColumn` has the degree of its {lean}`e`-th
+section $`\{x \mid \langle x, e\rangle \in A\}`. -/
 theorem toAntisymmetrization_oracle_inter_pairColumn (A : Set ℕ) (e : ℕ) :
     toAntisymmetrization TuringReducible (A ∩ e.pairColumn).oracle =
       toAntisymmetrization TuringReducible ((Nat.pair · e) ⁻¹' A).oracle :=
@@ -411,19 +422,19 @@ end Set
 
 namespace PFun
 
-/-- The **Turing join** of two partial functions `ℕ →. ℕ`. It sends `2 * n` to `2 * y` for each
-value `y` of `f n`, and `2 * n + 1` to `2 * y + 1` for each value `y` of `g n`: the parity of the
-input selects the side, and the parity of the output records it. -/
+/-- The *Turing join* of two partial functions {lean}`ℕ →. ℕ`. It sends $`2 \cdot n` to $`2 \cdot y`
+for each value $`y` of $`f(n)`, and $`2 \cdot n + 1` to $`2 \cdot y + 1` for each value $`y` of
+$`g(n)`: the parity of the input selects the side, and the parity of the output records it. -/
 def turingJoin (f g : ℕ →. ℕ) : ℕ →. ℕ :=
   fun n => bif n.bodd then (g n.div2).map (2 * · + 1) else (f n.div2).map (2 * ·)
 
-/-- The Turing join answers `f` on even inputs, doubling its values. -/
+/-- The Turing join answers {lean}`f` on even inputs, doubling its values. -/
 @[simp]
 theorem turingJoin_two_mul (f g : ℕ →. ℕ) (n : ℕ) :
     f.turingJoin g (2 * n) = (f n).map (2 * ·) := by
   simp [turingJoin, Nat.div2_val]
 
-/-- The Turing join answers `g` on odd inputs, sending each value `y` to `2 * y + 1`. -/
+/-- The Turing join answers {lean}`g` on odd inputs, sending each value $`y` to $`2 \cdot y + 1`. -/
 @[simp]
 theorem turingJoin_two_mul_add_one (f g : ℕ →. ℕ) (n : ℕ) :
     f.turingJoin g (2 * n + 1) = (g n).map (2 * · + 1) := by
@@ -432,7 +443,7 @@ theorem turingJoin_two_mul_add_one (f g : ℕ →. ℕ) (n : ℕ) :
 end PFun
 
 /-- A partial function is Turing reducible to its Turing join with any other: query the join at
-`2 * n` and halve the answer. -/
+$`2 \cdot n` and halve the answer. -/
 theorem TuringReducible.turingJoin_left (f g : ℕ →. ℕ) : f ≤ᵀ f.turingJoin g := by
   refine RecursiveIn.iff_nat.2 <|
     (((Nat.RecursiveIn.oracle _ rfl).comp_primrec
@@ -441,7 +452,7 @@ theorem TuringReducible.turingJoin_left (f g : ℕ →. ℕ) : f ≤ᵀ f.turing
   simp [Part.map_map, Function.comp_def, Nat.div2_val, Part.map_id']
 
 /-- A partial function is Turing reducible to the Turing join of any other with it: query the join
-at `2 * n + 1` and halve the answer. -/
+at $`2 \cdot n + 1` and halve the answer. -/
 theorem TuringReducible.turingJoin_right (f g : ℕ →. ℕ) : g ≤ᵀ f.turingJoin g := by
   refine RecursiveIn.iff_nat.2 <|
     (((Nat.RecursiveIn.oracle _ rfl).comp_primrec
@@ -453,8 +464,9 @@ namespace PFun
 
 variable {f g h : ℕ →. ℕ}
 
-/-- The Turing join of two partial functions reducible to `h` is reducible to `h`: on input `n`,
-run the reduction of `f` or of `g` at `n.div2` according to the parity of `n`. -/
+/-- The Turing join of two partial functions reducible to {lean}`h` is reducible to {lean}`h`: on
+input $`n`, run the reduction of {lean}`f` or of {lean}`g` at {name}`Nat.div2` of $`n` according to
+the parity of $`n`. -/
 theorem turingJoin_turingReducible (hf : f ≤ᵀ h) (hg : g ≤ᵀ h) : f.turingJoin g ≤ᵀ h := by
   have hd := Primrec.nat_iff.1 Primrec.nat_div2
   exact RecursiveIn.iff_nat.2 <| Nat.RecursiveIn.cond Computable.nat_bodd.computableIn
@@ -463,7 +475,7 @@ theorem turingJoin_turingReducible (hf : f ≤ᵀ h) (hg : g ≤ᵀ h) : f.turin
     (((RecursiveIn.iff_nat.1 hf).comp_primrec hd).map_primrec
       (Primrec.nat_iff.1 Primrec.nat_double))
 
-/-- **The Turing join is the least upper bound** for Turing reducibility: it is reducible to `h`
+/-- *The Turing join is the least upper bound* for Turing reducibility: it is reducible to {lean}`h`
 exactly when both of its sides are. -/
 theorem turingJoin_turingReducible_iff : f.turingJoin g ≤ᵀ h ↔ f ≤ᵀ h ∧ g ≤ᵀ h :=
   ⟨fun hfg => ⟨(TuringReducible.turingJoin_left f g).trans hfg,
@@ -487,8 +499,8 @@ theorem TuringEquivalent.turingJoin {f f' g g' : ℕ →. ℕ} (hf : f ≡ᵀ f'
 
 namespace TuringDegree
 
-/-- Turing degrees form a join-semilattice: the supremum of the degrees of `f` and `g` is the degree
-of their Turing join. -/
+/-- Turing degrees form a join-semilattice: the supremum of the degrees of $`f` and $`g` is the
+degree of their Turing join. -/
 instance instSemilatticeSup : SemilatticeSup TuringDegree where
   sup := Quotient.map₂ PFun.turingJoin fun _ _ hf _ _ hg => TuringEquivalent.turingJoin hf hg
   le_sup_left a b := by
@@ -506,7 +518,7 @@ instance instSemilatticeSup : SemilatticeSup TuringDegree where
     simp only [TauCeti.turingDegree_le_iff]
     exact PFun.turingJoin_turingReducible
 
-/-- The supremum of the degrees of `f` and `g` is the degree of their Turing join. -/
+/-- The supremum of the degrees of {lean}`f` and {lean}`g` is the degree of their Turing join. -/
 @[simp]
 theorem toAntisymmetrization_sup_toAntisymmetrization (f g : ℕ →. ℕ) :
     toAntisymmetrization TuringReducible f ⊔ toAntisymmetrization TuringReducible g =
@@ -530,7 +542,7 @@ theorem toAntisymmetrization_oracle_empty :
     toAntisymmetrization TuringReducible (∅ : Set ℕ).oracle = ⊥ :=
   (rfl)
 
-/-- **The least degree** consists of the partial computable functions. -/
+/-- *The least degree* consists of the partial computable functions. -/
 @[simp]
 theorem toAntisymmetrization_eq_bot_iff {f : ℕ →. ℕ} :
     toAntisymmetrization TuringReducible f = ⊥ ↔ Partrec f := by
@@ -543,26 +555,28 @@ end TauCeti
 
 namespace Set
 
-/-- The **parity join** `{2 * x | x ∈ A} ∪ {2 * x + 1 | x ∈ B}` of two sets of naturals. -/
+/-- The *parity join* {lean}`{2 * x | x ∈ A} ∪ {2 * x + 1 | x ∈ B}` of two sets of naturals. -/
 def turingJoin (A B : Set ℕ) : Set ℕ :=
   (2 * ·) '' A ∪ (2 * · + 1) '' B
 
 variable {A B : Set ℕ} {n : ℕ}
 
-/-- An even number `2 * n` lies in the parity join of `A` and `B` exactly when `n ∈ A`. -/
+/-- An even number $`2 \cdot n` lies in the parity join of {lean}`A` and {lean}`B` exactly when
+$`n \in A`. -/
 @[simp]
 theorem two_mul_mem_turingJoin : 2 * n ∈ A.turingJoin B ↔ n ∈ A := by
   simp only [turingJoin, mem_union, mem_image]
   grind
 
-/-- An odd number `2 * n + 1` lies in the parity join of `A` and `B` exactly when `n ∈ B`. -/
+/-- An odd number $`2 \cdot n + 1` lies in the parity join of {lean}`A` and {lean}`B` exactly when
+$`n \in B`. -/
 @[simp]
 theorem two_mul_add_one_mem_turingJoin : 2 * n + 1 ∈ A.turingJoin B ↔ n ∈ B := by
   simp only [turingJoin, mem_union, mem_image]
   grind
 
-/-- A number `n` lies in the parity join of `A` and `B` exactly when `n.div2` lies in `B` if `n` is
-odd, and in `A` if `n` is even. -/
+/-- A number {lean}`n` lies in the parity join of {lean}`A` and {lean}`B` exactly when
+{lean}`n.div2` lies in {lean}`B` if {lean}`n` is odd, and in {lean}`A` if {lean}`n` is even. -/
 theorem mem_turingJoin : n ∈ A.turingJoin B ↔ n.div2 ∈ cond n.bodd B A := by
   obtain ⟨m, rfl | rfl⟩ := Nat.even_or_odd' n <;> simp [Nat.div2_val, Nat.bodd_mul]
 
@@ -590,18 +604,20 @@ theorem oracle_turingJoin_turingEquivalent (A B : Set ℕ) :
   · exact Primrec.nat_double_succ.to_comp
   · simp
 
-/-- The oracle of `A` is Turing reducible to the oracle of the parity join of `A` and `B`. -/
+/-- The oracle of {lean}`A` is Turing reducible to the oracle of the parity join of {lean}`A` and
+{lean}`B`. -/
 theorem oracle_turingReducible_turingJoin_left (A B : Set ℕ) :
     A.oracle ≤ᵀ (A.turingJoin B).oracle :=
   (TuringReducible.turingJoin_left _ _).trans (oracle_turingJoin_turingEquivalent A B).2
 
-/-- The oracle of `B` is Turing reducible to the oracle of the parity join of `A` and `B`. -/
+/-- The oracle of {lean}`B` is Turing reducible to the oracle of the parity join of {lean}`A` and
+{lean}`B`. -/
 theorem oracle_turingReducible_turingJoin_right (A B : Set ℕ) :
     B.oracle ≤ᵀ (A.turingJoin B).oracle :=
   (TuringReducible.turingJoin_right _ _).trans (oracle_turingJoin_turingEquivalent A B).2
 
-/-- **The parity join is the least upper bound** of two sets for Turing reducibility: its oracle is
-reducible to `h` exactly when the oracles of both sets are. -/
+/-- *The parity join is the least upper bound* of two sets for Turing reducibility: its oracle is
+reducible to {lean}`h` exactly when the oracles of both sets are. -/
 theorem oracle_turingJoin_turingReducible_iff {h : ℕ →. ℕ} :
     (A.turingJoin B).oracle ≤ᵀ h ↔ A.oracle ≤ᵀ h ∧ B.oracle ≤ᵀ h :=
   ⟨fun hAB => ⟨(oracle_turingReducible_turingJoin_left A B).trans hAB,
@@ -628,8 +644,8 @@ theorem Set.toAntisymmetrization_oracle_compl (A : Set ℕ) :
 
 /-! ### Extensions of oracles -/
 
-/-- A total function Turing reducible to `f` is Turing reducible to every pointwise extension `h`
-of `f`. -/
+/-- A total function Turing reducible to {lean}`f` is Turing reducible to every pointwise extension
+{lean}`h` of {lean}`f`. -/
 theorem TuringReducible.of_le_of_forall_dom {f h g : ℕ →. ℕ} (hfh : ∀ n, f n ≤ h n)
     (hg : ∀ n, (g n).Dom) (hgf : g ≤ᵀ f) : g ≤ᵀ h := by
   rw [TuringReducible, RecursiveIn.iff_nat] at hgf ⊢
@@ -646,7 +662,7 @@ theorem TuringReducible.partrec_of_le {f h g : ℕ →. ℕ} (hh : Partrec h) (h
   RecursiveIn.partrec_of_oracle (by simpa only [Set.mem_singleton_iff, forall_eq] using hh)
     (hgf.of_le_of_forall_dom hfh hg)
 
-/-- **Constant simulation.** A total function Turing reducible to an oracle that is extended by a
+/-- *Constant simulation.* A total function Turing reducible to an oracle that is extended by a
 constant function is partial computable. -/
 theorem TuringReducible.partrec_of_le_const {f g : ℕ →. ℕ} {s : Part ℕ} (hfs : ∀ n, f n ≤ s)
     (hg : ∀ n, (g n).Dom) (hgf : g ≤ᵀ f) : Partrec g :=
@@ -654,8 +670,9 @@ theorem TuringReducible.partrec_of_le_const {f g : ℕ →. ℕ} {s : Part ℕ} 
 
 namespace PFun
 
-/-- The restriction of the constant `c` to a set `X` is computable from `X`: return `c` where the
-oracle confirms that the input lies in `X`, and diverge elsewhere. -/
+/-- The restriction of the constant {lean}`c` to a set {lean}`X` is computable from {lean}`X`:
+return {lean}`c` where the oracle confirms that the input lies in {lean}`X`, and diverge elsewhere.
+-/
 theorem res_const_turingReducible_oracle (X : Set ℕ) (c : ℕ) :
     res (fun _ => c) X ≤ᵀ X.oracle := by
   classical
@@ -666,9 +683,9 @@ theorem res_const_turingReducible_oracle (X : Set ℕ) (c : ℕ) :
     Nat.Partrec.none.recursiveIn).of_eq fun n => Part.ext fun a => ?_)
   by_cases hn : n ∈ X <;> simp [hn, mem_res, eq_comm]
 
-/-- **Oracle extension does not give reducibility.** The restriction `PFun.res f X` of a
-computable function is extended by `f` (`PFun.res_le_some`), but it is computable from a constant
-oracle only when `X` is c.e. -/
+/-- *Oracle extension does not give reducibility.* The restriction {lean}`PFun.res f X` of a
+computable function is extended by {lean}`f` ({name}`PFun.res_le_some`), but it is computable from a
+constant oracle only when {lean}`X` is c.e. -/
 theorem res_turingReducible_const_iff {f : ℕ → ℕ} (hf : Computable f) (X : Set ℕ) (s : Part ℕ) :
     res f X ≤ᵀ (fun _ => s) ↔ REPred (· ∈ X) :=
   ⟨fun h => (Computable.partrec_res_iff hf).1 h.partrec_of_const,
@@ -676,8 +693,8 @@ theorem res_turingReducible_const_iff {f : ℕ → ℕ} (hf : Computable f) (X :
 
 end PFun
 
-/-- Every set computable from the restriction `PFun.res f X` of a computable function `f` is
-computable. -/
+/-- Every set computable from the restriction {lean}`PFun.res f X` of a computable function
+{lean}`f` is computable. -/
 theorem TuringReducible.computablePred_of_oracle_res {f : ℕ → ℕ} (hf : Computable f)
     {X B : Set ℕ} (h : B.oracle ≤ᵀ PFun.res f X) : ComputablePred (· ∈ B) :=
   (Set.partrec_oracle_iff B).1 <|

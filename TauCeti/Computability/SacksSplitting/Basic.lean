@@ -16,23 +16,23 @@ set_option doc.verso true
 /-!
 # Sacks splitting: the stage machine and non-reduction of both halves
 
-Given finite stages `B s` and `C s`, this file builds Sacks's splitting of the limit of $`B` into
-two disjoint halves $`A_0` and $`A_1`, neither of which computes the limit of $`C` when that limit
-is noncomputable \[S, VII.3.2\]. The requirements are $`N_{e,i} : C \ne \Phi_e^{A_i}`, ordered by
-$`k = 2 \cdot e + i`: requirement $`k` protects the half `k.bodd` and runs the oracle program
-numbered `k.div2`.
+Given finite stages $`B(s)` and $`C(s)`, this file builds Sacks's splitting of the limit of $`B`
+into two disjoint halves $`A_0` and $`A_1`, neither of which computes the limit of $`C` when that
+limit is noncomputable \[S, VII.3.2\]. The requirements are $`N_{e,i} : C \ne \Phi_e^{A_i}`, ordered
+by $`k = 2 \cdot e + i`: requirement $`k` protects the half {name}`Nat.bodd` of $`k` and runs the
+oracle program numbered {name}`Nat.div2` of $`k`.
 
 At stage $`s` requirement $`k` holds Soare's restraint $`r^i(e, s)`: the agreement restraint of its
 program against the answers of the current half $`A_{i,s}`, with fuel $`s` and target the
-characteristic function of `C s` ({forward}`TauCeti.SacksSplitting.agreementRestraint`). The
+characteristic function of $`C(s)` ({forward}`TauCeti.SacksSplitting.agreementRestraint`). The
 restraints of the requirements $`k < 2 \cdot s` are recorded in a list, and the transition to stage
-$`s + 1` routes every fresh element of the batch `B s` with {name}`TauCeti.SacksSplitting.step`: to
-the side opposite the least requirement it threatens, inclusively, and to side zero otherwise. The
-batch is arbitrary, so no serialization of $`B` is needed and empty or finite limits need no
+$`s + 1` routes every fresh element of the batch $`B(s)` with {name}`TauCeti.SacksSplitting.step`:
+to the side opposite the least requirement it threatens, inclusively, and to side zero otherwise.
+The batch is arbitrary, so no serialization of $`B` is needed and empty or finite limits need no
 separate case.
 
 The halves are disjoint at every stage and their union at stage $`s` is the union of the batches
-`B t` for $`t < s`, so the limits split the limit of $`B`, with no hypothesis on $`B`. When the
+$`B(t)` for $`t < s`, so the limits split the limit of $`B`, with no hypothesis on $`B`. When the
 binary codes of the stages of $`B` and $`C` are computable (respectively primitive recursive), so
 are the codes of the stage pairs, and both halves are c.e.
 
@@ -142,7 +142,7 @@ theorem getD_restraints_le : (restraints C A s)[k]?.getD 0 ≤ agreementRestrain
 
 variable (B C) in
 /-- *The stages of Sacks splitting.* Both halves start empty, and the transition to stage
-$`s + 1` routes the fresh elements of the batch `B s` against the restraints at stage $`s`. -/
+$`s + 1` routes the fresh elements of the batch $`B(s)` against the restraints at stage $`s`. -/
 noncomputable def stage : ℕ → Finset ℕ × Finset ℕ
   | 0 => (∅, ∅)
   | s + 1 => step (restraints C (stage s) s) (stage s) (B s)
@@ -232,7 +232,7 @@ theorem disjoint_halfStage (s : ℕ) : Disjoint (halfStage B C false s) (halfSta
     exact disjoint_step (by simpa using ih)
 
 variable (B C) in
-/-- The union of the halves at stage {lean}`s` is the union of the batches `B t` with $`t < s`. -/
+/-- The union of the halves at stage {lean}`s` is the union of the batches $`B(t)` with $`t < s`. -/
 theorem halfStage_false_union_halfStage_true (s : ℕ) :
     halfStage B C false s ∪ halfStage B C true s = (Finset.range s).biUnion B := by
   induction s with
@@ -294,8 +294,8 @@ theorem halfStage_empty_left (C : ℕ → Finset ℕ) (b : Bool) (s : ℕ) :
     halfStage (fun _ => ∅) C b s = ∅ := by
   cases b <;> simp
 
-/-- Splitting the empty stage sequence against any target sequence {lean}`C` produces `∅` on both
-sides. -/
+/-- Splitting the empty stage sequence against any target sequence {lean}`C` produces
+{lean}`(∅ : Finset ℕ)` on both sides. -/
 @[simp]
 theorem splitHalf_empty_left (C : ℕ → Finset ℕ) (b : Bool) : splitHalf (fun _ => ∅) C b = ∅ := by
   rw [splitHalf_def]
@@ -308,8 +308,8 @@ section Effectivity
 
 open Primrec
 
-/-- The list of recorded restraints at stage $`s` reads $`C` only through `C s`, and it is primitive
-recursive in the stage, the binary codes of the halves, and the binary code of `C s`. -/
+/-- The list of recorded restraints at stage $`s` reads $`C` only through $`C(s)`, and it is
+primitive recursive in the stage, the binary codes of the halves, and the binary code of $`C(s)`. -/
 private theorem primrec_restraints_equivBitIndices :
     Primrec fun p : (ℕ × ℕ × ℕ) × ℕ =>
       restraints (fun _ => Finset.equivBitIndices p.2)
@@ -604,9 +604,9 @@ omit hB hCm hC hnc
 
 /-! ### Main result -/
 
-/-- *Sacks's splitting theorem without the lowness clause* [S, VII.3.2]: for c.e. sets `B` and `C`
-with `C` noncomputable, `B` is the union of two disjoint c.e. sets neither of which computes `C`.
-There is no infinitude hypothesis on `B`. -/
+/-- *Sacks's splitting theorem without the lowness clause* \[S, VII.3.2\]: for c.e. sets {lean}`B`
+and {lean}`C` with {lean}`C` noncomputable, {lean}`B` is the union of two disjoint c.e. sets neither
+of which computes {lean}`C`. There is no infinitude hypothesis on {lean}`B`. -/
 theorem exists_split_not_turingReducible {B C : Set ℕ} (hB : REPred (· ∈ B))
     (hC : REPred (· ∈ C)) (hnc : ¬ComputablePred (· ∈ C)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = B ∧

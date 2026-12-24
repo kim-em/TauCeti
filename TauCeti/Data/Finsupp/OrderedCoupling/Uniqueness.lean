@@ -10,6 +10,8 @@ public import Mathlib.Order.Preorder.Chain
 public import Mathlib.Order.UpperLower.Basic
 public import Mathlib.Data.Finsupp.Order
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of ordered couplings
 
@@ -19,7 +21,7 @@ marginal mass and is bounded by the other; when infima exist, it is their infimu
 An additive identity between four such rectangles recovers each coefficient by cancellation.
 This is the uniqueness property underlying the staircase triangulation of a product of simplices.
 No normalization of the total mass or finiteness of the ambient orders is required.
-The marginal sums use Mathlib's `Finsupp.sum_mapDomain_index`.
+The marginal sums use Mathlib's {name}`Finsupp.sum_mapDomain_index`.
 -/
 
 public section

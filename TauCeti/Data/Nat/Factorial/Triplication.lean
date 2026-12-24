@@ -9,27 +9,31 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 import TauCeti.Data.Nat.Factorial.NatCast
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triplication of factorials
 
-In any field, the factorials `(3k)!`, `(3k + 1)!` and `(3k + 2)!` factor through Pochhammer
-symbols at thirds (in characteristic three, `1/3 = 0` and both sides vanish for `k ≥ 1`):
+In any field, the factorials $`(3k)!`, $`(3k + 1)!` and $`(3k + 2)!` factor through Pochhammer
+symbols at thirds (in characteristic three, $`1/3 = 0` and both sides vanish for $`k \ge 1`):
 
-`(3k)! = 27^k k! (⅓)_k (⅔)_k`, `(3k + 1)! = 27^k k! (⅔)_k (4/3)_k`,
-`(3k + 2)! = 2 · 27^k k! (4/3)_k (5/3)_k`.
+$`(3k)! = 27^k k! (\tfrac{1}{3})_k (\tfrac{2}{3})_k`,
+$`(3k + 1)! = 27^k k! (\tfrac{2}{3})_k (4/3)_k`, $`(3k + 2)! = 2 \cdot 27^k k! (4/3)_k (5/3)_k`.
 
-These are the factorial forms of Gauss's multiplication formula for `Γ` at `n = 3`, and they turn
-Gamma-denominator power series in `z³` into hypergeometric form.
+These are the factorial forms of Gauss's multiplication formula for $`\Gamma` at $`n = 3`, and they
+turn Gamma-denominator power series in $`z^3` into hypergeometric form.
 
 ## Main results
 
-* `Nat.factorial_three_mul`: `(3k)! = 27^k k! (⅓)_k (⅔)_k`.
-* `Nat.factorial_three_mul_add_one`: `(3k + 1)! = 27^k k! (⅔)_k (4/3)_k`.
-* `Nat.factorial_three_mul_add_two`: `(3k + 2)! = 2 · 27^k k! (4/3)_k (5/3)_k`.
+* {forward}`Nat.factorial_three_mul`: $`(3k)! = 27^k k! (\tfrac{1}{3})_k (\tfrac{2}{3})_k`.
+* {forward}`Nat.factorial_three_mul_add_one`: $`(3k + 1)! = 27^k k! (\tfrac{2}{3})_k (4/3)_k`.
+* {forward}`Nat.factorial_three_mul_add_two`: $`(3k + 2)! = 2 \cdot 27^k k! (4/3)_k (5/3)_k`.
 
-The proofs are adapted from the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/Airy/Basic/Maclaurin.lean`.
+The proofs are adapted from the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`),
+file
+[DLMF/Airy/Basic/Maclaurin.lean](https://github.com/bjbraams/lean-DLMF/blob/HEAD/DLMF/Airy/Basic/Maclaurin.lean).
 -/
 
 public section
@@ -41,7 +45,7 @@ namespace Nat
 
 variable {K : Type*} [Field K]
 
-/-- Triplication of factorials: `(3k)! = 27^k k! (⅓)_k (⅔)_k`. -/
+/-- Triplication of factorials: $`(3k)! = 27^k k! (\tfrac{1}{3})_k (\tfrac{2}{3})_k`. -/
 theorem factorial_three_mul (k : ℕ) :
     (((3 * k)! : ℕ) : K) =
       27 ^ k * k ! * (ascPochhammer K k).eval (1 / 3) * (ascPochhammer K k).eval (2 / 3) := by
@@ -63,7 +67,7 @@ theorem factorial_three_mul (k : ℕ) :
       field_simp
       ring
 
-/-- Triplication of factorials: `(3k + 1)! = 27^k k! (⅔)_k (4/3)_k`. -/
+/-- Triplication of factorials: $`(3k + 1)! = 27^k k! (\tfrac{2}{3})_k (4/3)_k`. -/
 theorem factorial_three_mul_add_one (k : ℕ) :
     (((3 * k + 1)! : ℕ) : K) =
       27 ^ k * k ! * (ascPochhammer K k).eval (2 / 3) * (ascPochhammer K k).eval (4 / 3) := by
@@ -84,7 +88,7 @@ theorem factorial_three_mul_add_one (k : ℕ) :
       field_simp
       ring
 
-/-- Triplication of factorials: `(3k + 2)! = 2 · 27^k k! (4/3)_k (5/3)_k`. -/
+/-- Triplication of factorials: $`(3k + 2)! = 2 \cdot 27^k k! (4/3)_k (5/3)_k`. -/
 theorem factorial_three_mul_add_two (k : ℕ) :
     (((3 * k + 2)! : ℕ) : K) =
       2 * 27 ^ k * k ! * (ascPochhammer K k).eval (4 / 3) * (ascPochhammer K k).eval (5 / 3) := by

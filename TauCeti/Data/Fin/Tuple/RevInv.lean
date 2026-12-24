@@ -8,27 +8,31 @@ module
 public import Mathlib.Algebra.Group.Equiv.Basic
 public import Mathlib.Data.Fin.Tuple.Basic
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing and inverting a tuple
 
-For a type `G` with an involutive inversion, `Fin.revInv G n` is the involution
-`(g₁, …, gₙ) ↦ (gₙ⁻¹, …, g₁⁻¹)` of `Fin n → G`, which reverses a tuple and inverts its entries.
-In a group it is the map on bars `[g₁|…|gₙ]` that exchanges the two conventions for the
-inhomogeneous differential of group homology.
+For a type $`G` with an involutive inversion, {forward}`Fin.revInv` applied to $`G` and $`n` is the
+involution $`(g_1, \ldots, g_n) \mapsto (g_n^{-1}, \ldots, g_1^{-1})` of {forward_lean}`Fin n → G`,
+which reverses a tuple and inverts its entries. In a group it is the map on bars $`[g_1|\ldots|g_n]`
+that exchanges the two conventions for the inhomogeneous differential of group homology.
 
 ## Main definitions
 
-* `Fin.revInv G n`: the involution `(g₁, …, gₙ) ↦ (gₙ⁻¹, …, g₁⁻¹)` of `Fin n → G`.
+* {forward}`Fin.revInv` applied to $`G` and $`n`: the involution
+  $`(g_1, \ldots, g_n) \mapsto (g_n^{-1}, \ldots, g_1^{-1})` of {forward_lean}`Fin n → G`.
 
 ## Main results
 
-* `Fin.tail_revInv`, `Fin.init_revInv`: dropping the first (last) entry of a reversed and inverted
-  tuple is reversing and inverting the tuple without its last (first) entry.
-* `Fin.comp_revInv`: reversing and inverting commutes with applying a group homomorphism.
-* `Fin.contractNth_castSucc_revInv`: in a division monoid, multiplying two adjacent entries of a
-  reversed and inverted tuple is reversing and inverting the tuple with the mirror pair of entries
-  multiplied.
+* {forward}`Fin.tail_revInv`, {forward}`Fin.init_revInv`: dropping the first (last) entry of a
+  reversed and inverted tuple is reversing and inverting the tuple without its last (first) entry.
+* {forward}`Fin.comp_revInv`: reversing and inverting commutes with applying a group homomorphism.
+* {forward}`Fin.contractNth_castSucc_revInv`: in a division monoid, multiplying two adjacent entries
+  of a reversed and inverted tuple is reversing and inverting the tuple with the mirror pair of
+  entries multiplied.
 -/
 
 public section
@@ -40,8 +44,8 @@ section InvolutiveInv
 variable {G : Type*} [InvolutiveInv G]
 
 variable (G) in
-/-- The involution `(g₁, …, gₙ) ↦ (gₙ⁻¹, …, g₁⁻¹)` of `Gⁿ`, which reverses a tuple and inverts
-its entries. -/
+/-- The involution $`(g_1, \ldots, g_n) \mapsto (g_n^{-1}, \ldots, g_1^{-1})` of $`G^n`, which
+reverses a tuple and inverts its entries. -/
 def revInv (n : ℕ) : (Fin n → G) ≃ (Fin n → G) :=
   Fin.revPerm.arrowCongr (Equiv.inv G)
 
@@ -80,7 +84,7 @@ lemma comp_revInv {G H : Type*} [Group G] [DivisionMonoid H] (f : G →* H) {n :
   ext i
   simp
 
-/-- Contracting the adjacent entries `j, j + 1` of a reversed and inverted tuple is reversing and
+/-- Contracting the adjacent entries $`j, j + 1` of a reversed and inverted tuple is reversing and
 inverting the contraction of the mirror pair of entries. -/
 lemma contractNth_castSucc_revInv {G : Type*} [DivisionMonoid G] {n : ℕ} (j : Fin n)
     (g : Fin (n + 1) → G) :

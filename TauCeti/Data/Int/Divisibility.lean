@@ -7,11 +7,14 @@ module
 
 public import Mathlib.Algebra.Order.Group.Unbundled.Int
 public import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer divisibility
 
-`Int.eq_zero_of_infinite_dvd` shows that an integer with infinitely many natural divisors
+{forward}`Int.eq_zero_of_infinite_dvd` shows that an integer with infinitely many natural divisors
 is zero.
 -/
 

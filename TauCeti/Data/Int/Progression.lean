@@ -18,61 +18,66 @@ import Mathlib.Data.Int.Order.Units
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.ZMod.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Terms of arithmetic progressions in `ℤ`
+# Terms of arithmetic progressions in $`\mathbb{Z}`
 
 A progression with positive step contains a positive odd term if either its initial
 term or its step is odd. The index can be chosen nonnegative. This is useful when a translation
 must fix a congruence class while also arranging the sign and parity of a matrix entry.
 
 When the initial term and the step are coprime, the progression also contains a term coprime to
-any prescribed nonzero integer `m`.
+any prescribed nonzero integer $`m`.
 
-For every non-unit `d`, the progression `1 + max |d| 2 * ℤ` avoids the multiples of `d`, so
-integers of arbitrarily large absolute value avoid them.
+For every non-unit $`d`, the progression $`1 + \max |d| 2 \cdot \mathbb{Z}` avoids the multiples of
+$`d`, so integers of arbitrarily large absolute value avoid them.
 
-The indices `i < k` at which a modulus `r` divides the term `n + i * d` are counted with the
-rounding error kept explicit. When `r` is coprime to `d` they form one residue class modulo `r`,
-so there are `k / r` of them up to an error less than one. When the progression is primitive and
-`r` shares a factor with `d` there are none. In both cases there are at most `k / r + 1`, also
-when `r > k`. These are the remainder terms of a sieve over the terms of a progression, as in
+The indices $`i < k` at which a modulus $`r` divides the term $`n + i \cdot d` are counted with the
+rounding error kept explicit. When $`r` is coprime to $`d` they form one residue class modulo $`r`,
+so there are $`k / r` of them up to an error less than one. When the progression is primitive and
+$`r` shares a factor with $`d` there are none. In both cases there are at most $`k / r + 1`, also
+when $`r > k`. These are the remainder terms of a sieve over the terms of a progression, as in
 the count of exceptional indices in Bennett and Siksek, *A conjecture of Erdős, supersingular
 primes and short character sums*, Proposition 12.3.
 
 ## Main results
 
-* `Int.progressionTerm`: the term at a nonnegative index.
-* `Int.progressionTerm_add_progressionTerm_of_add_eq`: index pairs with equal sums give term
-  pairs with equal sums.
-* `Int.progressionTerm_mul_progressionTerm_sub_progressionTerm_mul_progressionTerm_of_add_eq`:
-  for such pairs, `tᵢ tₕ - tⱼ tₗ = (i h - j l) d²`.
-* `Int.sub_mul_progressionTerm_add_sub_mul_progressionTerm_add_sub_mul_progressionTerm_eq_zero`:
-  the linear relation `(h - j) tᵢ + (i - h) tⱼ + (j - i) tₕ = 0` between any three terms.
-* `Int.exists_nat_add_mul_pos_odd`: a positive odd term at a nonnegative index.
-* `Int.not_dvd_one_add_max_abs_mul`: `d ∤ 1 + max |d| 2 * k` for a non-unit `d`.
-* `IsCoprime.exists_isCoprime_add_mul`: a progression `a + ℤ * b` with `a` and `b` coprime
-  contains a term coprime to any nonzero `m : ℤ`.
-* `Int.gcd_progressionTerm_dvd_dist`: in a primitive progression, the gcd of two terms
+* {forward}`Int.progressionTerm`: the term at a nonnegative index.
+* {forward}`Int.progressionTerm_add_progressionTerm_of_add_eq`: index pairs with equal sums give
+  term pairs with equal sums.
+* {forward}`Int.progressionTerm_mul_progressionTerm_sub_progressionTerm_mul_progressionTerm_of_add_eq`:
+  for such pairs, $`t_i t_h - t_j t_l = (i h - j l) d^2`.
+* {forward}`Int.sub_mul_progressionTerm_add_sub_mul_progressionTerm_add_sub_mul_progressionTerm_eq_zero`:
+  the linear relation $`(h - j) t_i + (i - h) t_j + (j - i) t_h = 0` between any three terms.
+* {forward}`Int.exists_nat_add_mul_pos_odd`: a positive odd term at a nonnegative index.
+* {forward}`Int.not_dvd_one_add_max_abs_mul`: $`d \nmid 1 + \max |d| 2 \cdot k` for a non-unit $`d`.
+* {forward}`IsCoprime.exists_isCoprime_add_mul`: a progression $`a + \mathbb{Z} \cdot b` with $`a`
+  and $`b` coprime contains a term coprime to any nonzero $`m : \mathbb{Z}`.
+* {forward}`Int.gcd_progressionTerm_dvd_dist`: in a primitive progression, the gcd of two terms
   divides the distance between their indices.
-* `Int.eq_of_dvd_progressionTerm_of_length_le`: a modulus at least the progression length
+* {forward}`Int.eq_of_dvd_progressionTerm_of_length_le`: a modulus at least the progression length
   divides at most one term of a primitive progression.
-* `Int.exists_dvd_progressionTerm_iff_modEq`: for `d` coprime to `r > 0`, the indices of the
-  terms divisible by `r` form one residue class modulo `r`.
-* `Int.progressionDvdIndices`: the indices `i < k` at which `r` divides the term.
-* `Int.progressionDvdIndices_eq_empty`: in a primitive progression there are none when
-  `gcd(d, r) ≠ 1`.
-* `Int.card_progressionDvdIndices_le`: in a primitive progression there are at most `k / r + 1`.
-* `Int.div_le_card_progressionDvdIndices`, `Int.abs_card_progressionDvdIndices_sub_div_lt`: for
-  `d` coprime to `r` there are at least `k / r`, and for `r > 0` their number differs from
-  `k / r` by less than one.
+* {forward}`Int.exists_dvd_progressionTerm_iff_modEq`: for $`d` coprime to $`r > 0`, the indices of
+  the terms divisible by $`r` form one residue class modulo $`r`.
+* {forward}`Int.progressionDvdIndices`: the indices $`i < k` at which $`r` divides the term.
+* {forward}`Int.progressionDvdIndices_eq_empty`: in a primitive progression there are none when
+  $`\gcd(d, r) \ne 1`.
+* {forward}`Int.card_progressionDvdIndices_le`: in a primitive progression there are at most
+  $`k / r + 1`.
+* {forward}`Int.div_le_card_progressionDvdIndices`,
+  {forward}`Int.abs_card_progressionDvdIndices_sub_div_lt`: for $`d` coprime to $`r` there are at
+  least $`k / r`, and for $`r > 0` their number differs from $`k / r` by less than one.
 -/
 
 public section
 
 namespace Int
 
-/-- The term with zero-based index `i` of the progression starting at `n` with difference `d`. -/
+/-- The term with zero-based index {lean}`i` of the progression starting at {lean}`n` with
+difference {lean}`d`. -/
 def progressionTerm (n d : ℤ) (i : ℕ) : ℤ := n + i * d
 
 theorem progressionTerm_def (n d : ℤ) (i : ℕ) : n.progressionTerm d i = n + i * d := (rfl)
@@ -101,7 +106,8 @@ theorem progressionTerm_add_progressionTerm_of_add_eq_two_mul (n d : ℤ) {i j h
   exact progressionTerm_add_progressionTerm_of_add_eq n d (hs.trans (two_mul j))
 
 /-- Index pairs with equal sums give term products differing by the product difference of the
-indices times the square of the step: `tᵢ tₕ - tⱼ tₗ = (i h - j l) d²` when `i + h = j + l`. -/
+indices times the square of the step: $`t_i t_h - t_j t_l = (i h - j l) d^2` when $`i + h = j + l`.
+-/
 theorem progressionTerm_mul_progressionTerm_sub_progressionTerm_mul_progressionTerm_of_add_eq
     (n d : ℤ) {i j h l : ℕ} (hs : i + h = j + l) :
     n.progressionTerm d i * n.progressionTerm d h -
@@ -111,7 +117,7 @@ theorem progressionTerm_mul_progressionTerm_sub_progressionTerm_mul_progressionT
   simp only [progressionTerm_def]
   linear_combination n * d * hs'
 
-/-- Any three terms satisfy the linear relation `(h - j) tᵢ + (i - h) tⱼ + (j - i) tₕ = 0`. -/
+/-- Any three terms satisfy the linear relation $`(h - j) t_i + (i - h) t_j + (j - i) t_h = 0`. -/
 theorem sub_mul_progressionTerm_add_sub_mul_progressionTerm_add_sub_mul_progressionTerm_eq_zero
     (n d : ℤ) (i j h : ℕ) :
     ((h : ℤ) - j) * n.progressionTerm d i + ((i : ℤ) - h) * n.progressionTerm d j +
@@ -140,10 +146,12 @@ theorem exists_nat_add_mul_pos_odd (a : ℤ) {c : ℤ} (hc : 0 < c)
         exact_mod_cast odd_two_mul_add_one (n + 1)
       exact (Int.not_odd_iff_even.mp ha).add_odd (hj.mul hcodd)
 
-/-- Every member of the progression `1 + max |d| 2 * ℤ` avoids the multiples of a non-unit `d`.
+/-- Every member of the progression $`1 + \max |d| 2 \cdot \mathbb{Z}` avoids the multiples of a
+non-unit {lean}`d`.
 
-The modulus is `|d|` in the intended case, `2` being needed only for `d = 0`: there the multiples
-of `d` are `{0}` alone, and what has to be said is that `1 + 2 * k` is odd, hence nonzero. -/
+The modulus is $`|d|` in the intended case, $`2` being needed only for $`d = 0`: there the multiples
+of {lean}`d` are $`\{0\}` alone, and what has to be said is that $`1 + 2 \cdot k` is odd, hence
+nonzero. -/
 theorem not_dvd_one_add_max_abs_mul {d : ℤ} (hd : ¬ IsUnit d) (k : ℤ) :
     ¬ d ∣ 1 + max |d| 2 * k := by
   intro hdvd
@@ -159,7 +167,7 @@ theorem not_dvd_one_add_max_abs_mul {d : ℤ} (hd : ¬ IsUnit d) (k : ℤ) :
       (dvd_add_right (((dvd_abs d d).mpr dvd_rfl).mul_right k)).mp hdvd
 
 /-- The gcd of two terms of a primitive progression divides the distance between their indices.
-See Bennett and Siksek, *A conjecture of Erdős, supersingular primes and short character sums*,
+See Bennett and Siksek, _A conjecture of Erdős, supersingular primes and short character sums_,
 Lemma 3.1(i). -/
 theorem gcd_progressionTerm_dvd_dist {n d : ℤ} (h : n.gcd d = 1) (i j : ℕ) :
     (n.progressionTerm d i).gcd (n.progressionTerm d j) ∣ Nat.dist i j := by
@@ -186,8 +194,8 @@ theorem eq_of_dvd_progressionTerm_of_length_le {n d : ℤ} {k q i j : ℕ}
   unfold Nat.dist at this
   omega
 
-/-- In a progression whose difference `d` is coprime to `r > 0`, the indices at which `r` divides
-the term form a single residue class modulo `r`. -/
+/-- In a progression whose difference {lean}`d` is coprime to $`r > 0`, the indices at which
+{lean}`r` divides the term form a single residue class modulo {lean}`r`. -/
 theorem exists_dvd_progressionTerm_iff_modEq (n : ℤ) {d : ℤ} {r : ℕ} (hr : 0 < r)
     (hd : d.gcd r = 1) : ∃ v < r, ∀ i : ℕ, (r : ℤ) ∣ n.progressionTerm d i ↔ i ≡ v [MOD r] := by
   have : NeZero r := ⟨hr.ne'⟩
@@ -202,8 +210,8 @@ theorem exists_dvd_progressionTerm_iff_modEq (n : ℤ) {d : ℤ} {r : ℕ} (hr :
   -- an equality of residues in `ZMod r` is a congruence modulo `r`
   rw [hdvd, hsolve, ← ZMod.natCast_eq_natCast_iff, ZMod.natCast_zmod_val]
 
-/-- The indices `i < k` at which `r` divides the term `n + i * d` of the progression with initial
-term `n` and difference `d`. -/
+/-- The indices $`i < k` at which {lean}`r` divides the term $`n + i \cdot d` of the progression
+with initial term {lean}`n` and difference {lean}`d`. -/
 def progressionDvdIndices (n d : ℤ) (k r : ℕ) : Finset ℕ :=
   {i ∈ Finset.range k | (r : ℤ) ∣ n.progressionTerm d i}
 
@@ -227,14 +235,16 @@ theorem progressionDvdIndices_subset_range : n.progressionDvdIndices d k r ⊆ r
   ext
   simp
 
-/-- The indices at which a multiple of `r` divides the term are among those at which `r` does. -/
+/-- The indices at which a multiple of {lean}`r` divides the term are among those at which {lean}`r`
+does. -/
 theorem progressionDvdIndices_subset_of_dvd (h : r ∣ s) :
     n.progressionDvdIndices d k s ⊆ n.progressionDvdIndices d k r := fun _ hi ↦ by
   rw [mem_progressionDvdIndices] at hi ⊢
   exact ⟨hi.1, (Int.natCast_dvd_natCast.mpr h).trans hi.2⟩
 
-/-- In a primitive progression, `r` divides no term when it shares a factor with the
-difference `d`, since a common divisor of `r` and `d` would also divide the initial term. -/
+/-- In a primitive progression, {lean}`r` divides no term when it shares a factor with the
+difference {lean}`d`, since a common divisor of {lean}`r` and {lean}`d` would also divide the
+initial term. -/
 theorem progressionDvdIndices_eq_empty (h : n.gcd d = 1) (hd : d.gcd r ≠ 1) :
     n.progressionDvdIndices d k r = ∅ := by
   refine eq_empty_of_forall_notMem fun i hi ↦ hd (Nat.eq_one_of_dvd_one ?_)
@@ -246,8 +256,8 @@ theorem progressionDvdIndices_eq_empty (h : n.gcd d = 1) (hd : d.gcd r ≠ 1) :
   rw [← h]
   exact Int.dvd_gcd hgn hgd
 
-/-- For a difference coprime to `r > 0`, the count is `k / r`, plus one when the residue class
-of the indices is among the first `k % r` residues. -/
+/-- For a difference coprime to $`r > 0`, the count is $`k / r`, plus one when the residue class
+of the indices is among the first {lean}`k % r` residues. -/
 private theorem exists_card_progressionDvdIndices_eq (hr : 0 < r) (hd : d.gcd r = 1) :
     ∃ v < r, #(n.progressionDvdIndices d k r) = k / r + if v < k % r then 1 else 0 := by
   obtain ⟨v, hv, hiff⟩ := exists_dvd_progressionTerm_iff_modEq n hr hd
@@ -256,8 +266,8 @@ private theorem exists_card_progressionDvdIndices_eq (hr : 0 < r) (hd : d.gcd r 
   refine ⟨v, hv, ?_⟩
   rw [hI, ← Nat.count_eq_card_filter_range, Nat.count_modEq_card k hr, Nat.mod_eq_of_lt hv]
 
-/-- For a difference coprime to `r`, at least `k / r` of the first `k` terms are divisible
-by `r`. -/
+/-- For a difference coprime to {lean}`r`, at least $`k / r` of the first {lean}`k` terms are
+divisible by {lean}`r`. -/
 theorem div_le_card_progressionDvdIndices (hd : d.gcd r = 1) :
     k / r ≤ #(n.progressionDvdIndices d k r) := by
   rcases Nat.eq_zero_or_pos r with rfl | hr
@@ -265,8 +275,8 @@ theorem div_le_card_progressionDvdIndices (hd : d.gcd r = 1) :
   obtain ⟨v, -, hcard⟩ := exists_card_progressionDvdIndices_eq (n := n) (k := k) hr hd
   omega
 
-/-- In a primitive progression, at most `k / r + 1` of the first `k` terms are divisible by `r`.
-The extra one is needed even when `r > k`. -/
+/-- In a primitive progression, at most $`k / r + 1` of the first {lean}`k` terms are divisible by
+{lean}`r`. The extra one is needed even when $`r > k`. -/
 theorem card_progressionDvdIndices_le (h : n.gcd d = 1) :
     #(n.progressionDvdIndices d k r) ≤ k / r + 1 := by
   by_cases hd : d.gcd r = 1
@@ -284,8 +294,8 @@ theorem card_progressionDvdIndices_le (h : n.gcd d = 1) :
       split_ifs at hcard <;> omega
   · simp [progressionDvdIndices_eq_empty h hd]
 
-/-- For a difference coprime to `r > 0`, the number of the first `k` terms divisible by `r`
-differs from `k / r` by less than one. -/
+/-- For a difference coprime to $`r > 0`, the number of the first {lean}`k` terms divisible by
+{lean}`r` differs from $`k / r` by less than one. -/
 theorem abs_card_progressionDvdIndices_sub_div_lt {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] (hr : 0 < r) (hd : d.gcd r = 1) :
     |(#(n.progressionDvdIndices d k r) : K) - k / r| < 1 := by
@@ -309,9 +319,10 @@ end progressionDvdIndices
 
 end Int
 
-/-- An arithmetic progression `a + ℤ * b` with coprime initial term `a` and step `b` contains a
-term coprime to any nonzero integer `m`. The hypothesis `m ≠ 0` is needed because at `m = 0`
-coprimality to `m` means `±1`, which `3 + 5 * ℤ` never attains. -/
+/-- An arithmetic progression $`a + \mathbb{Z} \cdot b` with coprime initial term {lean}`a` and step
+{lean}`b` contains a term coprime to any nonzero integer {lean}`m`. The hypothesis $`m \ne 0` is
+needed because at $`m = 0` coprimality to {lean}`m` means $`\pm1`, which $`3 + 5 \cdot \mathbb{Z}`
+never attains. -/
 theorem IsCoprime.exists_isCoprime_add_mul {a b m : ℤ} (hab : IsCoprime a b) (hm : m ≠ 0) :
     ∃ k : ℤ, IsCoprime (a + k * b) m := by
   have : NeZero m.natAbs := ⟨Int.natAbs_ne_zero.mpr hm⟩

@@ -7,19 +7,24 @@ module
 
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.NumberTheory.PrimeCounting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent vectors indexed by the enumeration of the primes
 
-Mathlib's `Nat.factorizationEquiv` identifies the positive natural numbers with the finitely
-supported functions `ℕ →₀ ℕ` supported on the primes. Reindexing along the increasing enumeration
-`Nat.nth Nat.Prime` of the primes identifies those with all finitely supported functions
-`ℕ →₀ ℕ`: an exponent vector `a` corresponds to the function with value `a j` at the `j`-th prime.
+Mathlib's {name}`Nat.factorizationEquiv` identifies the positive natural numbers with the finitely
+supported functions {lean}`ℕ →₀ ℕ` supported on the primes. Reindexing along the increasing
+enumeration {lean}`Nat.nth Nat.Prime` of the primes identifies those with all finitely supported
+functions {lean}`ℕ →₀ ℕ`: an exponent vector $`a` corresponds to the function with value $`a(j)` at
+the $`j`-th prime.
 
 ## Main definitions
 
-* `Nat.mapDomainNthPrimeEquiv`: the equivalence between `ℕ →₀ ℕ` and the finitely supported
-  functions supported on the primes, `a ↦ a.mapDomain (Nat.nth Nat.Prime)`.
+* {forward}`Nat.mapDomainNthPrimeEquiv`: the equivalence between {lean}`ℕ →₀ ℕ` and the finitely
+  supported functions supported on the primes,
+  {lean}`fun (a : ℕ →₀ ℕ) ↦ a.mapDomain (Nat.nth Nat.Prime)`.
 -/
 
 public section
@@ -27,7 +32,7 @@ public section
 namespace Nat
 
 /-- Reindexing along the increasing enumeration of the primes identifies the exponent vectors
-`ℕ →₀ ℕ` with the finitely supported functions supported on primes. -/
+{lean}`ℕ →₀ ℕ` with the finitely supported functions supported on primes. -/
 noncomputable def mapDomainNthPrimeEquiv :
     (ℕ →₀ ℕ) ≃ {f : ℕ →₀ ℕ // ∀ q ∈ f.support, q.Prime} where
   toFun a := ⟨a.mapDomain (Nat.nth Nat.Prime), fun q hq ↦ by
@@ -41,8 +46,8 @@ noncomputable def mapDomainNthPrimeEquiv :
     (Nat.nth_injective Nat.infinite_setOfPred_prime) _ fun q hq ↦
       ⟨Nat.count Nat.Prime q, Nat.nth_count (f.property q hq)⟩
 
-/-- The function attached to an exponent vector `a` is `a` reindexed by the enumeration of the
-primes. -/
+/-- The function attached to an exponent vector {lean}`a` is {lean}`a` reindexed by the enumeration
+of the primes. -/
 @[simp]
 theorem coe_mapDomainNthPrimeEquiv (a : ℕ →₀ ℕ) :
     (mapDomainNthPrimeEquiv a : ℕ →₀ ℕ) = a.mapDomain (Nat.nth Nat.Prime) :=

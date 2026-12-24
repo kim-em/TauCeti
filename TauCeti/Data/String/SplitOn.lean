@@ -5,10 +5,12 @@ Authors: The Tau Ceti contributors
 -/
 module
 
+set_option doc.verso true
+
 /-!
 # Reassembling a string from its split at a character
 
-Splitting the characters of a string at `c` and joining the pieces with `c` recovers the string.
+Splitting the characters of a string at $`c` and joining the pieces with $`c` recovers the string.
 -/
 
 public section

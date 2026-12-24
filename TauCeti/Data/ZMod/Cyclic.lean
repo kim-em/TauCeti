@@ -8,20 +8,22 @@ module
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Finite rings with cyclic additive group
 
-The characteristic of a ring is the exponent of its additive group. For a finite cyclic
-group this is its cardinality, so `ZMod.ringEquiv` identifies the ring with `ZMod` of that
-order. This lets one recognize a residue ring from its additive group alone.
+The characteristic of a ring is the exponent of its additive group. For a finite cyclic group this
+is its cardinality, so {name}`ZMod.ringEquiv` identifies the ring with {name}`ZMod` of that order.
+This lets one recognize a residue ring from its additive group alone.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A finite ring has cyclic additive group of order `n` exactly when it is isomorphic
-to `ZMod n` as a ring. -/
+/-- A finite ring has cyclic additive group of order {lean}`n` exactly when it is isomorphic
+to {lean}`ZMod n` as a ring. -/
 theorem isAddCyclic_and_natCard_eq_iff_nonempty_ringEquiv_zmod (R : Type*) [Ring R] [Finite R]
     (n : ℕ) : IsAddCyclic R ∧ Nat.card R = n ↔ Nonempty (R ≃+* ZMod n) := by
   constructor

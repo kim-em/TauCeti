@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Data.EReal.Operations
 
+set_option doc.verso true
+
 /-!
 # Real epigraphs of extended-real functions
 
 The real upper bounds of an extended real determine its value. Thus the real epigraph
-determines the function even where its vertical section is empty or all of `ℝ`.
+determines the function even where its vertical section is empty or all of $`\mathbb{R}`.
 -/
 
 public section

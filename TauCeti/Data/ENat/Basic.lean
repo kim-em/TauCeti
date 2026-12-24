@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ENat.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Successor inequalities in `ℕ∞`
+# Successor inequalities in {lean}`ℕ∞`
 
-Depth inequalities for a short exact sequence `0 → A → B → C → 0` bound one depth below by the
-minimum of the other two, shifted by one. This file collects the `ℕ∞` arithmetic that combines
-such bounds into equalities.
+Depth inequalities for a short exact sequence $`0 \to A \to B \to C \to 0` bound one depth below by
+the minimum of the other two, shifted by one. This file collects the {lean}`ℕ∞` arithmetic that
+combines such bounds into equalities.
 
 ## Main results
 
-* `ENat.le_of_inf_le_of_inf_le`: if `c ⊓ (b + 1) ≤ a` and `c ⊓ (a + 1) ≤ b`, then `c ≤ a`.
-* `ENat.add_succ_eq_of_le_of_le`: the bounds `(b + p) ⊓ (b - 1) ≤ a` and `a + 1 ≤ b` give
-  `a + (p + 1) = b + p`.
+* {forward}`ENat.le_of_inf_le_of_inf_le`: if $`c \sqcap (b + 1) \le a` and
+  $`c \sqcap (a + 1) \le b`, then $`c \le a`.
+* {forward}`ENat.add_succ_eq_of_le_of_le`: the bounds $`(b + p) \sqcap (b - 1) \le a` and
+  $`a + 1 \le b` give $`a + (p + 1) = b + p`.
 -/
 
 public section
 
 namespace ENat
 
-/-- If `c ⊓ (b + 1) ≤ a` and `c ⊓ (a + 1) ≤ b`, then `c ≤ a`. -/
+/-- If $`c \sqcap (b + 1) \le a` and $`c \sqcap (a + 1) \le b`, then $`c \le a`. -/
 theorem le_of_inf_le_of_inf_le {a b c : ℕ∞} (ha : c ⊓ (b + 1) ≤ a)
     (hb : c ⊓ (a + 1) ≤ b) : c ≤ a := by
   induction a using ENat.recTopCoe <;> induction b using ENat.recTopCoe <;>
     induction c using ENat.recTopCoe <;> simp_all <;> norm_cast at * <;> omega
 
-/-- If `(b + p) ⊓ (b - 1) ≤ a` and `a + 1 ≤ b`, then `a + (p + 1) = b + p`. -/
+/-- If $`(b + p) \sqcap (b - 1) \le a` and $`a + 1 \le b`, then $`a + (p + 1) = b + p`. -/
 theorem add_succ_eq_of_le_of_le {a b : ℕ∞} {p : ℕ}
     (h₁ : (b + p) ⊓ (b - 1) ≤ a) (h₂ : a + 1 ≤ b) : a + (p + 1 : ℕ) = b + p := by
   induction b using ENat.recTopCoe with

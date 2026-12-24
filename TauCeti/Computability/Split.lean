@@ -9,41 +9,46 @@ public import TauCeti.Computability.Join
 public import TauCeti.Computability.SingleOracle.Code
 import TauCeti.Computability.Enumeration.Code
 import TauCeti.Computability.Enumeration.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint c.e. splittings
 
-Let `B = A₀ ∪ A₁` with `A₀` and `A₁` disjoint c.e. sets. Although `A₀ ⊆ B` alone gives no
-reduction, the two enumerations together do: to decide whether `x ∈ A₀` relative to `B`, first
-ask whether `x ∈ B`; if not, `x ∉ A₀`, and if so, wait until `x` is enumerated into one of the
-two halves, which says which half it lies in. Hence `A₀ ≤_T B`, `A₁ ≤_T B` and
-`B ≡_T A₀ ⊕ A₁`.
+Let $`B = A_0 \cup A_1` with $`A_0` and $`A_1` disjoint c.e. sets. Although $`A_0 \subseteq B` alone
+gives no reduction, the two enumerations together do: to decide whether $`x \in A_0` relative to
+$`B`, first ask whether $`x \in B`; if not, $`x \notin A_0`, and if so, wait until $`x` is
+enumerated into one of the two halves, which says which half it lies in. Hence $`A_0 \le_T B`,
+$`A_1 \le_T B` and $`B \equiv_T A_0 \oplus A_1`.
 
-The reduction is uniform in the enumerations. For ordinary codes `c₀` and `c₁`,
-`Nat.Partrec.Code.splitProgram c₀ c₁` is an oracle program, primitive recursive in `c₀` and `c₁`,
-which relative to the oracle `W_{c₀} ∪ W_{c₁}` computes `W_{c₀}` whenever the domains `W_{c₀}`
-and `W_{c₁}` are disjoint. The program `splitProgram c₁ c₀` computes the other half.
+The reduction is uniform in the enumerations. For ordinary codes $`c_0` and $`c_1`,
+{forward_lean}`Nat.Partrec.Code.splitProgram c₀ c₁` is an oracle program, primitive recursive in
+$`c_0` and $`c_1`, which relative to the oracle $`W_{c_0} \cup W_{c_1}` computes $`W_{c_0}` whenever
+the domains $`W_{c_0}` and $`W_{c_1}` are disjoint. The program
+{forward_lean (ns := Nat.Partrec.Code)}`splitProgram c₁ c₀` computes the other half.
 
 ## Main definitions
 
-* `Nat.Partrec.Code.splitProgram`: the oracle program computing one half of a disjoint c.e.
+* {forward}`Nat.Partrec.Code.splitProgram`: the oracle program computing one half of a disjoint c.e.
   splitting from the whole.
 
 ## Main results
 
-* `Nat.Partrec.Code.primrec₂_splitProgram`: the program is primitive recursive in the codes.
-* `Nat.Partrec.Code.eval_splitProgram`: relative to `W_{c₀} ∪ W_{c₁}` it computes `W_{c₀}`
-  when `W_{c₀}` and `W_{c₁}` are disjoint.
-* `Disjoint.turingReducible_union_left`, `Disjoint.turingReducible_union_right`: each half of a
-  disjoint c.e. splitting is Turing reducible to the whole.
-* `Disjoint.turingEquivalent_union_join`: the whole is Turing equivalent to the join of the
+* {forward}`Nat.Partrec.Code.primrec₂_splitProgram`: the program is primitive recursive in the
+  codes.
+* {forward}`Nat.Partrec.Code.eval_splitProgram`: relative to $`W_{c_0} \cup W_{c_1}` it computes
+  $`W_{c_0}` when $`W_{c_0}` and $`W_{c_1}` are disjoint.
+* {forward}`Disjoint.turingReducible_union_left`, {forward}`Disjoint.turingReducible_union_right`:
+  each half of a disjoint c.e. splitting is Turing reducible to the whole.
+* {forward}`Disjoint.turingEquivalent_union_join`: the whole is Turing equivalent to the join of the
   halves.
-* `Disjoint.degree_union_eq_sup`: the degree of the whole is the supremum of the degrees of the
-  halves.
+* {forward}`Disjoint.degree_union_eq_sup`: the degree of the whole is the supremum of the degrees of
+  the halves.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VII, 3.3.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VII, 3.3.
 -/
 
 public section
@@ -54,9 +59,10 @@ namespace TauCeti
 
 open Nat.Partrec
 
-/-- The search behind a splitting: on `x` with the oracle answer `b` for `x ∈ W_{c₀} ∪ W_{c₁}`,
-look for a stage at which `b = 0` or `x` has been enumerated into `W_{c₀}` or `W_{c₁}`, and
-answer `1` exactly when `b ≠ 0` and `x` was found in `W_{c₀}`. -/
+/-- The search behind a splitting: on {lean}`x` with the oracle answer {lean}`b` for
+$`x \in W_{c_0} \cup W_{c_1}`, look for a stage at which $`b = 0` or {lean}`x` has been enumerated
+into $`W_{c_0}` or $`W_{c_1}`, and answer $`1` exactly when $`b \ne 0` and {lean}`x` was found in
+$`W_{c_0}`. -/
 private def splitSearch (c₀ c₁ : Code) (x b : ℕ) : Part ℕ :=
   (Nat.rfind fun s => Part.some (decide (b = 0 ∨ x ∈ c₀.domStage s ∨ x ∈ c₁.domStage s))).map
     fun s => if b ≠ 0 ∧ x ∈ c₀.domStage s then 1 else 0
@@ -105,8 +111,9 @@ private theorem eval_splitSearchCode (n : ℕ) :
       (ofNat Code n.unpair.1.unpair.2) n.unpair.2.unpair.1 n.unpair.2.unpair.2 :=
   congrFun (Code.exists_code.1 partrec_splitSearch).choose_spec n
 
-/-- **Correctness of the splitting search.** Given the answer to whether `x ∈ W_{c₀} ∪ W_{c₁}`,
-the search answers whether `x ∈ W_{c₀}`, provided the two domains are disjoint. -/
+/-- *Correctness of the splitting search.* Given the answer to whether
+$`x \in W_{c_0} \cup W_{c_1}`, the search answers whether $`x \in W_{c_0}`, provided the two domains
+are disjoint. -/
 private theorem splitSearch_indicator {c₀ c₁ : Code}
     (hd : Disjoint {x | (c₀.eval x).Dom} {x | (c₁.eval x).Dom}) (x : ℕ) :
     splitSearch c₀ c₁ x (({x | (c₀.eval x).Dom} ∪ {x | (c₁.eval x).Dom}).indicator 1 x) =
@@ -145,10 +152,10 @@ end TauCeti
 
 namespace Nat.Partrec.Code
 
-/-- The **splitting program** for ordinary codes `c₀` and `c₁`: relative to an oracle for
-`W_{c₀} ∪ W_{c₁}`, on input `x` it asks the oracle whether `x ∈ W_{c₀} ∪ W_{c₁}`; if not it
-answers `0`, and if so it waits until `x` is enumerated into `W_{c₀}` or `W_{c₁}` and answers `1`
-or `0` accordingly. -/
+/-- The *splitting program* for ordinary codes {lean}`c₀` and {lean}`c₁`: relative to an oracle for
+$`W_{c_0} \cup W_{c_1}`, on input $`x` it asks the oracle whether $`x \in W_{c_0} \cup W_{c_1}`; if
+not it answers $`0`, and if so it waits until $`x` is enumerated into $`W_{c_0}` or $`W_{c_1}` and
+answers $`1` or $`0` accordingly. -/
 noncomputable def splitProgram (c₀ c₁ : Code) : TauCeti.Oracle.Single.Code :=
   .comp (curry TauCeti.splitSearchCode (Nat.pair (encode c₀) (encode c₁))).toSingleOracleCode
     (.pair Code.id.toSingleOracleCode .oracle)
@@ -162,8 +169,8 @@ theorem primrec₂_splitProgram : Primrec₂ splitProgram :=
         (_root_.Primrec.encode.comp _root_.Primrec.snd)))
     (_root_.Primrec.const _)
 
-/-- **Uniform split reduction.** If the domains `W_{c₀}` and `W_{c₁}` of two codes are disjoint,
-then relative to `W_{c₀} ∪ W_{c₁}` the splitting program computes `W_{c₀}`. -/
+/-- *Uniform split reduction.* If the domains $`W_{c_0}` and $`W_{c_1}` of two codes are disjoint,
+then relative to $`W_{c_0} \cup W_{c_1}` the splitting program computes $`W_{c_0}`. -/
 theorem eval_splitProgram {c₀ c₁ : Code}
     (hd : Disjoint {x | (c₀.eval x).Dom} {x | (c₁.eval x).Dom}) :
     TauCeti.Oracle.Single.Code.eval ({x | (c₀.eval x).Dom} ∪ {x | (c₁.eval x).Dom}).oracle
@@ -187,8 +194,8 @@ open TauCeti.Enumeration
 
 variable {A₀ A₁ : Set ℕ}
 
-/-- **Splitting, first half.** If `A₀` and `A₁` are disjoint c.e. sets, then `A₀` is Turing
-reducible to `A₀ ∪ A₁`. -/
+/-- *Splitting, first half.* If {lean}`A₀` and {lean}`A₁` are disjoint c.e. sets, then {lean}`A₀` is
+Turing reducible to $`A_0 \cup A_1`. -/
 theorem turingReducible_union_left (hd : Disjoint A₀ A₁) (h₀ : REPred (· ∈ A₀))
     (h₁ : REPred (· ∈ A₁)) : TuringReducible A₀.oracle (A₀ ∪ A₁).oracle := by
   obtain ⟨c₀, hc₀⟩ := rePred_iff_exists_code.1 h₀
@@ -198,22 +205,23 @@ theorem turingReducible_union_left (hd : Disjoint A₀ A₁) (h₀ : REPred (· 
   exact TauCeti.Oracle.Single.Code.turingReducible_iff_exists_code.2
     ⟨_, Nat.Partrec.Code.eval_splitProgram hd⟩
 
-/-- **Splitting, second half.** If `A₀` and `A₁` are disjoint c.e. sets, then `A₁` is Turing
-reducible to `A₀ ∪ A₁`. -/
+/-- *Splitting, second half.* If {lean}`A₀` and {lean}`A₁` are disjoint c.e. sets, then {lean}`A₁`
+is Turing reducible to $`A_0 \cup A_1`. -/
 theorem turingReducible_union_right (hd : Disjoint A₀ A₁) (h₀ : REPred (· ∈ A₀))
     (h₁ : REPred (· ∈ A₁)) : TuringReducible A₁.oracle (A₀ ∪ A₁).oracle := by
   rw [Set.union_comm]
   exact hd.symm.turingReducible_union_left h₁ h₀
 
-/-- **Splitting and join.** If `A₀` and `A₁` are disjoint c.e. sets, then `A₀ ∪ A₁` is Turing
-equivalent to the join `A₀ ⊕ A₁`. -/
+/-- *Splitting and join.* If {lean}`A₀` and {lean}`A₁` are disjoint c.e. sets, then $`A_0 \cup A_1`
+is Turing equivalent to the join $`A_0 \oplus A_1`. -/
 theorem turingEquivalent_union_join (hd : Disjoint A₀ A₁) (h₀ : REPred (· ∈ A₀))
     (h₁ : REPred (· ∈ A₁)) : TuringEquivalent (A₀ ∪ A₁).oracle (A₀.join A₁).oracle :=
   ⟨Set.union_turingReducible_join, Set.join_turingReducible
     (hd.turingReducible_union_left h₀ h₁) (hd.turingReducible_union_right h₀ h₁)⟩
 
-/-- **Splitting and degrees.** If `A₀` and `A₁` are disjoint c.e. sets, then in Mathlib's quotient
-of partial functions the degree of `A₀ ∪ A₁` is the supremum of the degrees of `A₀` and `A₁`. -/
+/-- *Splitting and degrees.* If {lean}`A₀` and {lean}`A₁` are disjoint c.e. sets, then in Mathlib's
+quotient of partial functions the degree of $`A_0 \cup A_1` is the supremum of the degrees of
+{lean}`A₀` and {lean}`A₁`. -/
 theorem degree_union_eq_sup (hd : Disjoint A₀ A₁) (h₀ : REPred (· ∈ A₀))
     (h₁ : REPred (· ∈ A₁)) :
     toAntisymmetrization TuringReducible (A₀ ∪ A₁).oracle =

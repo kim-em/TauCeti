@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.List
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Fintype.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Counting orders of a finite set
 
@@ -40,7 +42,8 @@ theorem natCard_nodup_lists (s : Finset α) :
   rw [Finset.card_mk, ← s.coe_toList, Multiset.lists_coe, Multiset.coe_card,
     List.length_permutations, length_toList]
 
-/-- Fixing the first element of an order of a finite set leaves `(card - 1)!` choices. -/
+/-- Fixing the first element of an order of a finite set leaves $`(\operatorname{card} - 1)!`
+choices. -/
 theorem natCard_nodup_lists_head? (s : Finset α) {a : α} (ha : a ∈ s) :
     Nat.card {l : List α // l.Nodup ∧ (∀ b, b ∈ l ↔ b ∈ s) ∧ l.head? = some a} =
       (s.card - 1).factorial := by
@@ -70,7 +73,8 @@ theorem natCard_nodup_lists_head? (s : Finset α) {a : α} (ha : a ∈ s) :
         grind
   rw [← Nat.card_congr (Equiv.ofBijective f hf), natCard_nodup_lists, card_erase_of_mem ha]
 
-/-- Fixing the last element of an order of a finite set leaves `(card - 1)!` choices. -/
+/-- Fixing the last element of an order of a finite set leaves $`(\operatorname{card} - 1)!`
+choices. -/
 theorem natCard_nodup_lists_getLast? (s : Finset α) {a : α} (ha : a ∈ s) :
     Nat.card {l : List α // l.Nodup ∧ (∀ b, b ∈ l ↔ b ∈ s) ∧ l.getLast? = some a} =
       (s.card - 1).factorial := by

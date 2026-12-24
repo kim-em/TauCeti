@@ -12,24 +12,29 @@ import Mathlib.Algebra.Group.Submonoid.Operations
 import Mathlib.Algebra.Ring.Rat
 import Mathlib.Data.Int.Cast.Lemmas
 import TauCeti.Algebra.Group.Submonoid.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of sums of multisets of rationals
 
-For a multiset `s` of rationals, `s.sum` is an integer when `s.count q * q` is an integer for each
-`q ∈ s`. The hypothesis cannot be dropped: the multiset `{1/2}` has sum `1/2`, whereas `{1/2, 1/2}`
-has sum `1`. Such multisets occur as the slope multisets of isocrystals, where the sum of the slopes
-is the degree.
+For a multiset $`s` of rationals, {forward_lean (ns := Multiset)}`(s : Multiset ℚ).sum` is an
+integer when {forward_lean (ns := Multiset)}`(s : Multiset ℚ).count q * q` is an integer for each
+$`q \in s`. The hypothesis cannot be dropped: the multiset {lean}`({1/2} : Multiset ℚ)` has sum
+$`1/2`, whereas {lean}`({1/2, 1/2} : Multiset ℚ)` has sum $`1`. Such multisets occur as the slope
+multisets of isocrystals, where the sum of the slopes is the degree.
 
 ## Main results
 
-* `Multiset.exists_sum_eq_intCast_of_count_mul_eq_intCast`: for a multiset `s` of rationals, if
-  each `s.count q * q` is an integer, then `s.sum` is an integer.
+* {forward}`Multiset.exists_sum_eq_intCast_of_count_mul_eq_intCast`: for a multiset $`s` of
+  rationals, if each {forward_lean (ns := Multiset)}`(s : Multiset ℚ).count q * q` is an integer,
+  then {forward_lean (ns := Multiset)}`(s : Multiset ℚ).sum` is an integer.
 
 ## References
 
-* R. E. Kottwitz, *Isocrystals with additional structure*, Compositio Math. 56 (1985), §1.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* R. E. Kottwitz, _Isocrystals with additional structure_, Compositio Math. 56 (1985), §1.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021).
 -/
 
@@ -37,8 +42,9 @@ public section
 
 namespace Multiset
 
-/-- **Integrality of the sum of a multiset of rationals**: if `s.count q * q` is an integer for
-each `q ∈ s`, then `s.sum` is an integer. -/
+/-- *Integrality of the sum of a multiset of rationals*: if
+{forward_lean (ns := Multiset)}`(s : Multiset ℚ).count q * q` is an integer for each $`q \in s`,
+then {lean}`s.sum` is an integer. -/
 theorem exists_sum_eq_intCast_of_count_mul_eq_intCast (s : Multiset ℚ)
     (h : ∀ q ∈ s, ∃ z : ℤ, (s.count q : ℚ) * q = z) : ∃ z : ℤ, s.sum = z := by
   have hs := multiset_sum_mem_of_count_nsmul_mem

@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise relations and duplicate-free lists under local modifications
 
 A pairwise relation on a list survives replacing two of its entries and mapping the others,
-provided the relation transfers (`List.Pairwise.map_append_cons_append_cons`).
+provided the relation transfers ({forward}`List.Pairwise.map_append_cons_append_cons`).
 
 A list with two adjacent entries inserted is duplicate-free exactly when the two entries are
 distinct, do not occur in the list, and the list is duplicate-free
-(`List.nodup_append_cons_cons`).
+({forward}`List.nodup_append_cons_cons`).
 
-For lists of signed letters, that is of pairs `(z, b)` with `b : Bool`: if both signed letters of
-`y` occur in a duplicate-free list, then `y` occurs nowhere else
-(`List.notMem_map_fst_of_nodup_append_cons_append_cons`).
+For lists of signed letters, that is of pairs $`(z, b)` with $`b` a boolean: if both signed letters
+of $`y` occur in a duplicate-free list, then $`y` occurs nowhere else
+({forward}`List.notMem_map_fst_of_nodup_append_cons_append_cons`).
 -/
 
 public section
@@ -29,8 +32,8 @@ namespace List
 
 variable {α β γ : Type*}
 
-/-- Pairwise relations survive replacing two entries `a`, `b` of a list by `a'`, `b'` and the
-others by their images under `g`, provided the relations transfer. -/
+/-- Pairwise relations survive replacing two entries {lean}`a`, {lean}`b` of a list by {lean}`a'`,
+{lean}`b'` and the others by their images under {lean}`g`, provided the relations transfer. -/
 theorem Pairwise.map_append_cons_append_cons {R : β → β → Prop} {S : γ → γ → Prop} {g : β → γ}
     {l₁ l₂ l₃ : List β} {a b : β} {a' b' : γ} (h : (l₁ ++ a :: (l₂ ++ b :: l₃)).Pairwise R)
     (hg : ∀ x y, R x y → S (g x) (g y)) (ha₁ : ∀ x ∈ l₁, R x a → S (g x) a')
@@ -55,15 +58,15 @@ theorem Pairwise.map_append_cons_append_cons {R : β → β → Prop} {S : γ �
     · exact hb₁ x (List.mem_append_left _ hx) (h₇ x hx b (Or.inr (Or.inr (Or.inl rfl))))
     · exact hg _ _ (h₇ x hx y (Or.inr (Or.inr (Or.inr hy))))
 
-/-- Inserting two adjacent entries `a`, `b` into a list gives a list without repetitions exactly
-when `a ≠ b`, neither occurs in the list, and the list has no repetitions. -/
+/-- Inserting two adjacent entries {lean}`a`, {lean}`b` into a list gives a list without repetitions
+exactly when $`a \ne b`, neither occurs in the list, and the list has no repetitions. -/
 theorem nodup_append_cons_cons {X Y : List α} {a b : α} :
     (X ++ a :: b :: Y).Nodup ↔ a ≠ b ∧ a ∉ X ++ Y ∧ b ∉ X ++ Y ∧ (X ++ Y).Nodup := by
   simp only [List.nodup_middle, List.nodup_cons, List.mem_cons, List.mem_append, not_or, ne_eq]
   tauto
 
-/-- If the signed letters `(y, c)` and `(y, !c)` occur in a list without repetitions at the
-displayed positions, then `y` occurs nowhere else. -/
+/-- If the signed letters $`(y, c)` and {lean}`(y, !c)` occur in a list without repetitions at the
+displayed positions, then {lean}`y` occurs nowhere else. -/
 theorem notMem_map_fst_of_nodup_append_cons_append_cons {L₁ L₂ L₃ : List (α × Bool)} {y : α}
     {c : Bool} (h : (L₁ ++ (y, c) :: (L₂ ++ (y, !c) :: L₃)).Nodup) :
     y ∉ (L₁ ++ L₂ ++ L₃).map Prod.fst := by

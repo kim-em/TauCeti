@@ -9,44 +9,49 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.Data.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of matrix units
 
-`Matrix.single_mul_single_eq_ite` combines the matching-index and unequal-index product
-identities into one formula for rectangular matrix units with arbitrary coefficients.
-Only the shared index type needs to be finite. `Matrix.smul_vecMulVec_single_single` writes a
-scaled outer product of two coordinate vectors as a matrix unit, and
-`Matrix.one_add_single_mul_one_add_single_of_ne` multiplies two elementary matrices `1 + c Eᵢⱼ`
-and `1 + d Eₖₗ` with `j ≠ k`, whose cross term vanishes. `LinearMap.apply_eq_sum_sum_smul_single`
-expands a linear map on matrices along the matrix units, and
-`Matrix.submodule_eq_top_of_single_one_mem` shows that the matrix units span all matrices.
-`Matrix.mem_of_forall_single_mem` sends a matrix into a subgroup under a sum-to-product map
-when each single-entry part lands in the subgroup.
+{forward}`Matrix.single_mul_single_eq_ite` combines the matching-index and unequal-index product
+identities into one formula for rectangular matrix units with arbitrary coefficients. Only the
+shared index type needs to be finite. {forward}`Matrix.smul_vecMulVec_single_single` writes a scaled
+outer product of two coordinate vectors as a matrix unit, and
+{forward}`Matrix.one_add_single_mul_one_add_single_of_ne` multiplies two elementary matrices
+$`1 + c E_{ij}` and $`1 + d E_{kl}` with $`j \ne k`, whose cross term vanishes.
+{forward}`LinearMap.apply_eq_sum_sum_smul_single` expands a linear map on matrices along the matrix
+units, and {forward}`Matrix.submodule_eq_top_of_single_one_mem` shows that the matrix units span all
+matrices. {forward}`Matrix.mem_of_forall_single_mem` sends a matrix into a subgroup under a
+sum-to-product map when each single-entry part lands in the subgroup.
 
-`Matrix.singleNonUnitalAlgHom` bundles the diagonal corner `x ↦ Matrix.single r r x` as a nonunital
-algebra homomorphism, and `Matrix.singleNonUnitalStarRingHom` bundles the same corner as a
-nonunital star ring homomorphism. They are accompanied by column, row, and entry matrix-unit
-identities valid without associativity. `Matrix.mul_single_one_mul_apply` reads off the entries
-of `X * Eⱼᵣ * Y`.
+{forward}`Matrix.singleNonUnitalAlgHom` bundles the diagonal corner
+$`x \mapsto \operatorname{Matrix.single}(r, r, x)` as a
+nonunital algebra homomorphism, and {forward}`Matrix.singleNonUnitalStarRingHom` bundles the same
+corner as a nonunital star ring homomorphism. They are accompanied by column, row, and entry
+matrix-unit identities valid without associativity. {forward}`Matrix.mul_single_one_mul_apply` reads
+off the entries of $`X \cdot E_{jr} \cdot Y`.
 
-`Matrix.single_mul_apply` and `Matrix.mul_single_apply` give the entries of a product with a
-matrix unit on either side as one formula, combining Mathlib's matching-index and unequal-index
-cases. `Matrix.eq_sum_sum_scalar_mul_single` writes a square matrix as the
+{forward}`Matrix.single_mul_apply` and {forward}`Matrix.mul_single_apply` give the entries of a
+product with a matrix unit on either side as one formula, combining Mathlib's matching-index and
+unequal-index cases. {forward}`Matrix.eq_sum_sum_scalar_mul_single` writes a square matrix as the
 sum of its entries, as scalar matrices, times the matrix units.
 
-`Matrix.fromBlocks_zero_conjTranspose_zero_eq_sum_single_add_conjTranspose`
+{forward}`Matrix.fromBlocks_zero_conjTranspose_zero_eq_sum_single_add_conjTranspose`
 expands the off-diagonal blocks of a matrix in pairs of conjugate-transposed matrix units.
 
 Two off-diagonal matrix units witness that transposition does not preserve all products.
 
-`Matrix.single_eq_smul_single_one` writes a matrix with one nonzero entry `c` as `c` times the
-corresponding matrix unit. For a homomorphism `f` out of `Mₙ(R)`,
-`Matrix.map_single_mul_map_single` says that the images of the matrix units multiply like matrix
-units, and `Matrix.star_map_single` that a `⋆`-homomorphism maps the adjoint `Eⱼᵢ` of `Eᵢⱼ` to the
-adjoint of its image. `Matrix.piMatrix_eq_sum_single` decomposes any element of a finite product of
-matrix algebras `Π i, Matrix (d i) (d i) R` into blockwise matrix units
-`Pi.single i (single a c 1)`.
+{forward}`Matrix.single_eq_smul_single_one` writes a matrix with one nonzero entry $`c` as $`c`
+times the corresponding matrix unit. For a homomorphism $`f` out of $`M_n(R)`,
+{forward}`Matrix.map_single_mul_map_single` says that the images of the matrix units multiply like
+matrix units, and {forward}`Matrix.star_map_single` that a $`\star`-homomorphism maps the adjoint
+$`E_{ji}` of $`E_{ij}` to the adjoint of its image. {forward}`Matrix.piMatrix_eq_sum_single`
+decomposes any element of a finite product of matrix algebras
+$`\prod_i \operatorname{Matrix}(d(i), d(i), R)` into blockwise matrix units
+$`\operatorname{Pi.single}(i, \operatorname{single}(a, c, 1))`.
 -/
 
 /-- The product of two matrix units vanishes unless their inner indices agree. -/
@@ -66,8 +71,8 @@ public theorem Matrix.smul_vecMulVec_single_single {m n R : Type*} [MulZeroOneCl
     c • Matrix.vecMulVec (Pi.single i 1) (Pi.single j 1) = Matrix.single i j c := by
   rw [← Matrix.single_eq_single_vecMulVec_single, Matrix.smul_single, smul_eq_mul, mul_one]
 
-/-- Two elementary matrices `1 + c Eᵢⱼ` and `1 + d Eₖₗ` multiply without a cross term when the
-column `j` of the first differs from the row `k` of the second. -/
+/-- Two elementary matrices $`1 + c E_{ij}` and $`1 + d E_{kl}` multiply without a cross term when
+the column {lean}`j` of the first differs from the row {lean}`k` of the second. -/
 public theorem Matrix.one_add_single_mul_one_add_single_of_ne {n R : Type*}
     [NonAssocSemiring R] [DecidableEq n] [Fintype n] {i j k l : n} (h : j ≠ k) (c d : R) :
     (1 + Matrix.single i j c) * (1 + Matrix.single k l d) =
@@ -75,8 +80,8 @@ public theorem Matrix.one_add_single_mul_one_add_single_of_ne {n R : Type*}
   rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one,
     Matrix.one_mul, Matrix.single_mul_single_of_ne (c := c) i j k h d, add_zero, add_right_comm]
 
-/-- A linear map on matrices is determined by its values on the matrix units: it sends `A` to the
-sum of `A i j • f (single i j 1)`. -/
+/-- A linear map on matrices is determined by its values on the matrix units: it sends {lean}`A` to
+the sum of $`A(i, j) \cdot f(\operatorname{single}(i, j, 1))`. -/
 public theorem LinearMap.apply_eq_sum_sum_smul_single {ι κ R M : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] [Semiring R] [AddCommMonoid M] [Module R M]
     (f : Matrix ι κ R →ₗ[R] M) (A : Matrix ι κ R) :
@@ -86,7 +91,8 @@ public theorem LinearMap.apply_eq_sum_sum_smul_single {ι κ R M : Type*} [Finty
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [← map_smul, Matrix.smul_single, smul_eq_mul, mul_one]
 
-/-- A submodule of `Matrix m n R` that contains every matrix unit `single i j 1` is `⊤`. -/
+/-- A submodule of {lean}`Matrix m n R` that contains every matrix unit
+$`\operatorname{single}(i, j, 1)` is {lean}`(⊤ : Submodule R (Matrix m n R))`. -/
 public theorem Matrix.submodule_eq_top_of_single_one_mem {m n R : Type*} [Finite m] [Finite n]
     [DecidableEq m] [DecidableEq n] [Semiring R] {S : Submodule R (Matrix m n R)}
     (h : ∀ i j, Matrix.single i j (1 : R) ∈ S) : S = ⊤ := by
@@ -115,8 +121,9 @@ public theorem Matrix.not_forall_transpose_mul (n R : Type*) [Fintype n] [Nontri
 public section
 namespace Matrix
 
-/-- A map from matrices to a group carrying sums to products sends a matrix into a subgroup `H`
-when it sends each single-entry part `single a b (X a b)` of the matrix into `H`. -/
+/-- A map from matrices to a group carrying sums to products sends a matrix into a subgroup
+{lean}`H` when it sends each single-entry part $`\operatorname{single}(a, b, X(a, b))` of the matrix
+into {lean}`H`. -/
 theorem mem_of_forall_single_mem {α G : Type*} [AddCommMonoid α] [Group G] {H : Subgroup G}
     {m k : Type*} [Finite m] [DecidableEq m] [Finite k] [DecidableEq k] {φ : Matrix m k α → G}
     (hadd : ∀ X Y, φ (X + Y) = φ X * φ Y) {X : Matrix m k α}
@@ -128,8 +135,8 @@ theorem mem_of_forall_single_mem {α G : Type*} [AddCommMonoid α] [Group G] {H 
   exact Finset.sum_induction _ (φ · ∈ H) (fun _ _ hY hZ ↦ hadd _ _ ▸ mul_mem hY hZ)
     (h0 ▸ one_mem H) fun p _ ↦ hX p.1 p.2
 
-/-- A matrix with off-diagonal blocks `A` and `Aᴴ` and zero diagonal blocks is a sum of
-pairs of conjugate-transposed matrix units. The block `A` may be rectangular. -/
+/-- A matrix with off-diagonal blocks {lean}`A` and {lean}`Aᴴ` and zero diagonal blocks is a sum of
+pairs of conjugate-transposed matrix units. The block {lean}`A` may be rectangular. -/
 theorem fromBlocks_zero_conjTranspose_zero_eq_sum_single_add_conjTranspose {m n R : Type*}
     [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
     [AddCommMonoid R] [StarAddMonoid R] (A : Matrix m n R) :
@@ -148,15 +155,17 @@ theorem fromBlocks_zero_conjTranspose_zero_eq_sum_single_add_conjTranspose {m n 
 section SingleCorner
 variable (R : Type*) {n A : Type*} [NonUnitalNonAssocSemiring A] [Fintype n] [DecidableEq n]
 
-/-- The diagonal corner embedding `x ↦ Matrix.single r r x` as a nonunital algebra homomorphism. -/
+/-- The diagonal corner embedding {lean}`fun x : A => Matrix.single r r x` as a nonunital algebra
+homomorphism. -/
 def singleNonUnitalAlgHom [Monoid R] [DistribMulAction R A] (r : n) : A →ₙₐ[R] Matrix n n A where
   toFun := single r r; map_add' := single_add r r; map_zero' := single_zero r r
   map_smul' c x := (smul_single c r r x).symm
   map_mul' x y := (single_mul_single_same x r r r y).symm
-/-- Evaluating `Matrix.singleNonUnitalAlgHom` places its input in the `(r, r)` entry. -/
+/-- Evaluating {name}`Matrix.singleNonUnitalAlgHom` places its input in the $`(r, r)` entry. -/
 @[simp] theorem singleNonUnitalAlgHom_apply [Monoid R] [DistribMulAction R A] (r : n) (x : A) :
     singleNonUnitalAlgHom R r x = single r r x := (rfl)
-/-- The underlying `R`-linear map of `Matrix.singleNonUnitalAlgHom` is `Matrix.singleLinearMap`. -/
+/-- The underlying {lean}`R`-linear map of {name}`Matrix.singleNonUnitalAlgHom` is
+{name}`Matrix.singleLinearMap`. -/
 @[simp] theorem singleNonUnitalAlgHom_toLinearMap [Semiring R] [Module R A] (r : n) :
     (singleNonUnitalAlgHom R (A := A) r : A →ₗ[R] Matrix n n A) = singleLinearMap R r r := (rfl)
 end SingleCorner
@@ -165,13 +174,13 @@ section SingleStarCorner
 variable (A : Type*) {n : Type*} [NonUnitalNonAssocSemiring A] [StarRing A] [Fintype n]
   [DecidableEq n]
 
-/-- The diagonal corner embedding `x ↦ Matrix.single r r x` as a nonunital star ring
+/-- The diagonal corner embedding {lean}`fun x : A => Matrix.single r r x` as a nonunital star ring
 homomorphism. -/
 def singleNonUnitalStarRingHom (r : n) : A →⋆ₙ+* Matrix n n A where
   __ := (singleAddMonoidHom r r : A →+ Matrix n n A)
   map_mul' x y := (single_mul_single_same x r r r y).symm
   map_star' x := (conjTranspose_single r r x).symm
-/-- Evaluating `Matrix.singleNonUnitalStarRingHom` places its input in the `(r, r)` entry. -/
+/-- Evaluating {name}`Matrix.singleNonUnitalStarRingHom` places its input in the $`(r, r)` entry. -/
 @[simp] theorem singleNonUnitalStarRingHom_apply (r : n) (x : A) :
     singleNonUnitalStarRingHom A r x = single r r x := (rfl)
 end SingleStarCorner
@@ -179,14 +188,15 @@ end SingleStarCorner
 section NonAssoc
 variable {l m n o p A : Type*} [NonAssocSemiring A]
 
-/-- Placing column `j` of `X` into column `r` equals right multiplication by `E_{j, r}`. -/
+/-- Placing column {lean}`j` of {lean}`X` into column {lean}`r` equals right multiplication by
+$`E_{j, r}`. -/
 theorem sum_single_eq_mul_single_one [Fintype l] [Fintype m] [DecidableEq l] [DecidableEq m]
     [DecidableEq n] (X : Matrix l m A) (j : m) (r : n) :
     ∑ u : l, single u r (X u j) = X * single j r (1 : A) := by
   ext u v; rcases eq_or_ne v r with rfl | hvr
   · rw [mul_single_apply_same, mul_one]; simp [single]
   · rw [mul_single_apply_of_ne (1 : A) j r u v hvr]; simp [single, hvr.symm]
-/-- Right multiplication by `E_{j, r}` associates with matrix multiplication. -/
+/-- Right multiplication by $`E_{j, r}` associates with matrix multiplication. -/
 theorem mul_mul_single_one [Fintype m] [Fintype n] [DecidableEq n] [DecidableEq o]
     (X : Matrix l m A) (Y : Matrix m n A) (j : n) (r : o) :
     X * (Y * single j r (1 : A)) = (X * Y) * single j r (1 : A) := by
@@ -194,14 +204,15 @@ theorem mul_mul_single_one [Fintype m] [Fintype n] [DecidableEq n] [DecidableEq 
   · rw [Matrix.mul_apply, mul_single_apply_same, mul_one, Matrix.mul_apply]
     simp [mul_single_apply_same]
   · simp [mul_single_apply_of_ne (1 : A) j r _ v hvr, Matrix.mul_apply]
-/-- Summing `X * E_{j, r} * E_{r, j}` over all columns `j` recovers `X`. -/
+/-- Summing $`X \cdot E_{j, r} \cdot E_{r, j}` over all columns $`j` recovers {lean}`X`. -/
 theorem sum_mul_single_one_mul_single_one [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
     (X : Matrix l m A) (r : n) : ∑ j : m, X * single j r (1 : A) * single r j (1 : A) = X := by
   ext u v; rw [Matrix.sum_apply, Finset.sum_eq_single v]
   · simp [mul_single_apply_same]
   · exact fun j _ hne ↦ mul_single_apply_of_ne (1 : A) r j u v hne.symm _
   · exact fun hv ↦ absurd (Finset.mem_univ v) hv
-/-- Summing `(X * E_{j₀, r}) * E_{r, s}(Y j₀ j₁)` over `j₀` gives `(X * Y) * E_{j₁, s}`. -/
+/-- Summing $`(X \cdot E_{j_0, r}) \cdot E_{r, s}(Y(j_0, j_1))` over $`j_0` gives
+$`(X \cdot Y) \cdot E_{j_1, s}`. -/
 theorem sum_mul_single_one_mul_single [Fintype m] [Fintype n] [Fintype o] [DecidableEq m]
     [DecidableEq n] [DecidableEq o] [DecidableEq p] (X : Matrix l m A) (Y : Matrix m n A)
     (j₁ : n) (r : o) (s : p) :
@@ -210,7 +221,8 @@ theorem sum_mul_single_one_mul_single [Fintype m] [Fintype n] [Fintype o] [Decid
   · rw [Matrix.sum_apply, mul_single_apply_same, mul_one, Matrix.mul_apply]
     simp [mul_single_apply_same]
   · simp [Matrix.sum_apply, mul_single_apply_of_ne _ _ s u v hvs]
-/-- Summing `E_{r, s}(X j q) * E_{s, q}` over `q` places row `j` of `X` into row `r`. -/
+/-- Summing $`E_{r, s}(X(j, q)) \cdot E_{s, q}` over $`q` places row {lean}`j` of {lean}`X` into row
+{lean}`r`. -/
 theorem sum_single_mul_single_one [Fintype m] [Fintype n] [Fintype o] [DecidableEq l]
     [DecidableEq m] [DecidableEq n] [DecidableEq o] (X : Matrix m n A) (j : m) (r : l) (s : o) :
     ∑ q : n, single r s (X j q) * single s q (1 : A) = single r j (1 : A) * X := by
@@ -219,12 +231,13 @@ theorem sum_single_mul_single_one [Fintype m] [Fintype n] [Fintype o] [Decidable
     simp [single, eq_comm]
   · simp_rw [Matrix.sum_apply, single_mul_single_same, single_mul_apply_of_ne _ _ _ u v hur]
     simp [single, hur.symm]
-/-- Extracting entry `(j, p₀)` of `X` into `(r, s)` via unit matrix units without associativity. -/
+/-- Extracting entry $`(j, p_0)` of {lean}`X` into $`(r, s)` via unit matrix units without
+associativity. -/
 theorem single_one_mul_mul_single_one [Fintype m] [Fintype n] [DecidableEq l] [DecidableEq m]
     [DecidableEq n] [DecidableEq o] (X : Matrix m n A) (j : m) (p₀ : n) (r : l) (s : o) :
     single r j (1 : A) * (X * single p₀ s (1 : A)) = single r s (X j p₀) := by
   rw [mul_mul_single_one, single_mul_mul_single, one_mul, mul_one]
-/-- Entry `(u, v)` of `X * E_{j, r} * Y` is `X u j * Y r v`. -/
+/-- Entry $`(u, v)` of $`X \cdot E_{j, r} \cdot Y` is {lean}`X u j * Y r v`. -/
 @[simp] theorem mul_single_one_mul_apply [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
     (X : Matrix l m A) (Y : Matrix n o A) (j : m) (r : n) (u : l) (v : o) :
     (X * single j r (1 : A) * Y) u v = X u j * Y r v := by
@@ -233,7 +246,8 @@ theorem single_one_mul_mul_single_one [Fintype m] [Fintype n] [DecidableEq l] [D
   simp
 end NonAssoc
 
-/-- Summing `E_{r, s}(X i u) * E_{s, t}(Y u j)` over `u` places `(X * Y) i j` in `(r, t)`. -/
+/-- Summing $`E_{r, s}(X(i, u)) \cdot E_{s, t}(Y(u, j))` over $`u` places {lean}`(X * Y) i j` in
+$`(r, t)`. -/
 theorem sum_single_mul_single {l m n o p q A : Type*} [NonUnitalNonAssocSemiring A] [Fintype m]
     [Fintype p] [DecidableEq o] [DecidableEq p] [DecidableEq q] (X : Matrix l m A)
     (Y : Matrix m n A) (i : l) (j : n) (r : o) (s : p) (t : q) :
@@ -243,14 +257,16 @@ theorem sum_single_mul_single {l m n o p q A : Type*} [NonUnitalNonAssocSemiring
 section SingleMulApply
 variable {l m n α : Type*} [Fintype m] [NonUnitalNonAssocSemiring α] (c : α)
 
-/-- Left multiplication by `single i j c` moves row `j` to row `i`, scaled by `c`. -/
+/-- Left multiplication by {lean}`single i j c` moves row {lean}`j` to row {lean}`i`, scaled by
+{lean}`c`. -/
 theorem single_mul_apply [DecidableEq l] [DecidableEq m] (i : l) (j : m) (M : Matrix m n α)
     (a : l) (b : n) : (single i j c * M) a b = if a = i then c * M j b else 0 := by
   split_ifs with h
   · rw [h, single_mul_apply_same]
   · exact single_mul_apply_of_ne c i j a b h M
 
-/-- Right multiplication by `single i j c` moves column `i` to column `j`, scaled by `c`. -/
+/-- Right multiplication by {lean}`single i j c` moves column {lean}`i` to column {lean}`j`, scaled
+by {lean}`c`. -/
 theorem mul_single_apply [DecidableEq m] [DecidableEq n] (i : m) (j : n) (M : Matrix l m α)
     (a : l) (b : n) : (M * single i j c) a b = if b = j then M a i * c else 0 := by
   split_ifs with h
@@ -258,7 +274,7 @@ theorem mul_single_apply [DecidableEq m] [DecidableEq n] (i : m) (j : n) (M : Ma
   · exact mul_single_apply_of_ne c i j a b h M
 end SingleMulApply
 
-/-- A matrix with one nonzero entry `c` is `c` times the corresponding matrix unit. -/
+/-- A matrix with one nonzero entry {lean}`c` is {lean}`c` times the corresponding matrix unit. -/
 theorem single_eq_smul_single_one {m n R : Type*} [DecidableEq m] [DecidableEq n]
     [MulZeroOneClass R] (i : m) (j : n) (c : R) : single i j c = c • single i j (1 : R) := by
   rw [smul_single, smul_eq_mul, mul_one]
@@ -277,8 +293,8 @@ theorem map_single_mul_map_single [NonUnitalNonAssocSemiring B]
   · simp [h]
 
 omit [Fintype n] in
-/-- A `⋆`-homomorphism maps the adjoint `Eⱼᵢ` of a matrix unit `Eᵢⱼ` to the adjoint of its
-image. -/
+/-- A $`\star`-homomorphism maps the adjoint $`E_{ji}` of a matrix unit $`E_{ij}` to the adjoint of
+its image. -/
 theorem star_map_single [StarRing R] [Star B] [StarHomClass F (Matrix n n R) B] (f : F)
     (i j : n) : star (f (single i j 1)) = f (single j i 1) := by
   rw [← map_star, star_eq_conjTranspose, conjTranspose_single, star_one]
@@ -293,8 +309,8 @@ theorem eq_sum_sum_scalar_mul_single {n A : Type*} [Fintype n] [DecidableEq n] [
   ext i j
   simp [scalar_apply, single_apply, diagonal_mul]
 
-/-- Every element of `Π i, Matrix (d i) (d i) R` decomposes as a linear combination of the
-blockwise matrix units `Pi.single i (single a c 1)`. -/
+/-- Every element of {lean}`Π i, Matrix (d i) (d i) R` decomposes as a linear combination of the
+blockwise matrix units $`\operatorname{Pi.single}(i, \operatorname{single}(a, c, 1))`. -/
 theorem piMatrix_eq_sum_single {R ι : Type*} {d : ι → Type*} [Semiring R] [Fintype ι]
     [DecidableEq ι] [∀ i, Fintype (d i)] [∀ i, DecidableEq (d i)]
     (z : Π i, Matrix (d i) (d i) R) :

@@ -9,40 +9,46 @@ public import TauCeti.Computability.Simple.Basic
 public import Mathlib.Data.Set.Card
 import TauCeti.Data.Set.Card
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Post's simple set
 
-Post's construction of a simple set. For each index `e`, the positive requirement `P_e` asks that
-the set meet `W_e`, the domain of the code `Denumerable.ofNat Code e`, whenever `W_e` is infinite.
-The partial computable function `postWitness` satisfies it with the first element of `W_e`
-greater than `2 * e` in a computable enumeration of `W_e`, read along the stage/element pairs
-`Nat.pair s x` with `x` found in `W_e` within `s` steps. Post's set `postSimpleSet` is the range of
-`postWitness`.
+Post's construction of a simple set. For each index $`e`, the positive requirement $`P_e` asks that
+the set meet $`W_e`, the domain of the code
+{forward_lean (ns := Nat.Partrec)}`Denumerable.ofNat Code e`, whenever $`W_e` is infinite. The
+partial computable function {forward (full := TauCeti.postWitness)}`postWitness` satisfies it with
+the first element of $`W_e` greater than $`2 \cdot e` in a computable enumeration of $`W_e`, read
+along the stage/element pairs {forward_lean}`Nat.pair s x` with $`x` found in $`W_e` within $`s`
+steps. Post's set {forward (full := TauCeti.postSimpleSet)}`postSimpleSet` is the range of
+{forward (full := TauCeti.postWitness)}`postWitness`.
 
-Each requirement contributes at most one element, and the witness bound `x > 2 * e` keeps the
-contributions sparse: the **counting invariant** `|A ∩ [0, 2n]| ≤ n` holds, since only the
-requirements `e < n` can contribute below `2n`. This leaves a coinfinite reservoir, so the set is
+Each requirement contributes at most one element, and the witness bound $`x > 2 \cdot e` keeps the
+contributions sparse: the *counting invariant* $`|A \cap [0, 2n]| \le n` holds, since only the
+requirements $`e < n` can contribute below $`2n`. This leaves a coinfinite reservoir, so the set is
 simple; in particular it is c.e. but not computable.
 
 ## Main definitions
 
-* `TauCeti.postWitness`: the partial computable witness for the requirement `P_e`.
-* `TauCeti.postSimpleSet`: Post's simple set, the range of `postWitness`.
+* {forward}`TauCeti.postWitness`: the partial computable witness for the requirement $`P_e`.
+* {forward}`TauCeti.postSimpleSet`: Post's simple set, the range of
+  {forward (full := TauCeti.postWitness)}`postWitness`.
 
 ## Main results
 
-* `TauCeti.partrec_postWitness`: the witness function is partial computable.
-* `TauCeti.postWitness_dom_iff`: the requirement `P_e` receives a witness exactly when `W_e` has an
-  element greater than `2 * e`.
-* `TauCeti.ncard_postSimpleSet_inter_Iic_le`: the counting invariant.
-* `TauCeti.simple_postSimpleSet`: Post's set is simple.
+* {forward}`TauCeti.partrec_postWitness`: the witness function is partial computable.
+* {forward}`TauCeti.postWitness_dom_iff`: the requirement $`P_e` receives a witness exactly when
+  $`W_e` has an element greater than $`2 \cdot e`.
+* {forward}`TauCeti.ncard_postSimpleSet_inter_Iic_le`: the counting invariant.
+* {forward}`TauCeti.simple_postSimpleSet`: Post's set is simple.
 
 ## References
 
-* E. L. Post, *Recursively enumerable sets of positive integers and their decision problems*,
+* E. L. Post, _Recursively enumerable sets of positive integers and their decision problems_,
   Bull. Amer. Math. Soc. 50 (1944), 284–316.
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem V.1.3.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem V.1.3.
 -/
 
 public section
@@ -51,9 +57,9 @@ open Nat.Partrec Nat.Partrec.Code
 
 namespace TauCeti
 
-/-- The search condition for the requirement `P_e`: the element `x` of the stage/element pair
-`n = Nat.pair s x` exceeds `2 * e`, and the code `Denumerable.ofNat Code e` halts on `x` within `s`
-steps. -/
+/-- The search condition for the requirement $`P_e`: the element $`x` of the stage/element pair
+{forward_lean}`n = Nat.pair s x` exceeds $`2 \cdot e`, and the code {lean}`Denumerable.ofNat Code e`
+halts on $`x` within $`s` steps. -/
 private def postSearch (e n : ℕ) : Bool :=
   2 * e < n.unpair.2 && (evaln n.unpair.1 (Denumerable.ofNat Code e) n.unpair.2).isSome
 
@@ -62,9 +68,10 @@ private theorem postSearch_eq_true {e n : ℕ} :
       2 * e < n.unpair.2 ∧ (evaln n.unpair.1 (Denumerable.ofNat Code e) n.unpair.2).isSome := by
   simp [postSearch]
 
-/-- The witness for Post's requirement `P_e`: the first element greater than `2 * e` in the
-enumeration of `W_e`, the domain of `Denumerable.ofNat Code e`, along the stage/element pairs
-`Nat.pair s x`. It is undefined when `W_e` has no element greater than `2 * e`. -/
+/-- The witness for Post's requirement $`P_e`: the first element greater than $`2 \cdot e` in the
+enumeration of $`W_e`, the domain of {forward_lean}`Denumerable.ofNat Code e`, along the
+stage/element pairs {forward_lean}`Nat.pair s x`. It is undefined when $`W_e` has no element greater
+than $`2 \cdot e`. -/
 def postWitness : ℕ →. ℕ := fun e =>
   (Nat.rfind fun n => Part.some (postSearch e n)).map fun n => n.unpair.2
 
@@ -81,7 +88,7 @@ theorem partrec_postWitness : Partrec postWitness := by
   exact (Partrec.rfind hs.to_comp.partrec₂).map
     (Primrec.snd.comp (Primrec.unpair.comp Primrec.snd)).to_comp.to₂
 
-/-- **Witness specification.** A witness for `P_e` exceeds `2 * e` and lies in `W_e`. -/
+/-- *Witness specification.* A witness for $`P_e` exceeds $`2 \cdot e` and lies in $`W_e`. -/
 theorem postWitness_spec {e x : ℕ} (h : x ∈ postWitness e) :
     2 * e < x ∧ ((Denumerable.ofNat Code e).eval x).Dom := by
   obtain ⟨n, hn, rfl⟩ := Part.mem_map_iff _ |>.1 h
@@ -89,8 +96,8 @@ theorem postWitness_spec {e x : ℕ} (h : x ∈ postWitness e) :
   obtain ⟨y, hy⟩ := Option.isSome_iff_exists.1 hsome
   exact ⟨hlt, Part.dom_iff_mem.2 ⟨y, evaln_sound hy⟩⟩
 
-/-- **The requirement `P_e` receives a witness** exactly when `W_e`, the domain of
-`Denumerable.ofNat Code e`, has an element greater than `2 * e`. -/
+/-- *The requirement $`P_e` receives a witness* exactly when $`W_e`, the domain of
+{lean}`Denumerable.ofNat Code e`, has an element greater than $`2 \cdot e`. -/
 theorem postWitness_dom_iff {e : ℕ} :
     (postWitness e).Dom ↔ ∃ x, 2 * e < x ∧ ((Denumerable.ofNat Code e).eval x).Dom := by
   refine ⟨fun h => ⟨_, postWitness_spec (Part.get_mem h)⟩, ?_⟩
@@ -102,7 +109,7 @@ theorem postWitness_dom_iff {e : ℕ} :
   rw [eq_comm, postSearch_eq_true, Nat.unpair_pair]
   exact ⟨hx, Option.isSome_iff_exists.2 ⟨_, hs⟩⟩
 
-/-- **Post's simple set**: the range of the witness function `postWitness`. -/
+/-- *Post's simple set*: the range of the witness function {name}`postWitness`. -/
 def postSimpleSet : Set ℕ :=
   {x | ∃ e, x ∈ postWitness e}
 
@@ -129,9 +136,9 @@ theorem rePred_mem_postSimpleSet : REPred (· ∈ postSimpleSet) := by
   · rintro ⟨e, k, hk⟩
     exact ⟨Nat.pair k e, by rwa [Nat.unpair_pair]⟩
 
-/-- **The counting invariant.** Post's set has at most `n` elements up to `2 * n`: an element up
-to `2 * n` is the witness of a requirement `e < n`, and each requirement has at most one
-witness. -/
+/-- *The counting invariant.* Post's set has at most {lean}`n` elements up to $`2 \cdot n`: an
+element up to $`2 \cdot n` is the witness of a requirement $`e < n`, and each requirement has at
+most one witness. -/
 theorem ncard_postSimpleSet_inter_Iic_le (n : ℕ) :
     (postSimpleSet ∩ Set.Iic (2 * n)).ncard ≤ n := by
   classical
@@ -156,7 +163,7 @@ theorem ncard_postSimpleSet_inter_Iic_le (n : ℕ) :
 theorem infinite_compl_postSimpleSet : postSimpleSetᶜ.Infinite :=
   Set.infinite_compl_of_ncard_inter_Iic_le fun n ↦ ⟨n, le_rfl, ncard_postSimpleSet_inter_Iic_le n⟩
 
-/-- **Post's requirements are met**: Post's set meets the domain of every code whose domain is
+/-- *Post's requirements are met*: Post's set meets the domain of every code whose domain is
 infinite. -/
 theorem inter_postSimpleSet_nonempty {c : Code} (hc : {x | (c.eval x).Dom}.Infinite) :
     ({x | (c.eval x).Dom} ∩ postSimpleSet).Nonempty := by
@@ -167,7 +174,7 @@ theorem inter_postSimpleSet_nonempty {c : Code} (hc : {x | (c.eval x).Dom}.Infin
   rw [Denumerable.ofNat_encode] at hspec
   exact ⟨_, hspec.2, _, Part.get_mem hdom⟩
 
-/-- **Post's set is simple.** -/
+/-- *Post's set is simple.* -/
 theorem simple_postSimpleSet : postSimpleSet.Simple :=
   Set.simple_iff_forall_code.2
     ⟨rePred_mem_postSimpleSet, infinite_compl_postSimpleSet, fun _ => inter_postSimpleSet_nonempty⟩

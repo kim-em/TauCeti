@@ -15,48 +15,56 @@ import Mathlib.Algebra.GroupWithZero.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Cast.Commute
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocal factorials and falling-factorial weights in a division semiring
 
-In a division semiring of characteristic zero, commutative or not, the reciprocal `1 / (a! b!)` of
-a product of two factorials can be rewritten with either factorial raised by one, at the cost of
-the matching factor: `1 / (a! b!) = 1 / ((a + 1)! b!) * (a + 1)`, and symmetrically in `b`. These
+In a division semiring of characteristic zero, commutative or not, the reciprocal $`1 / (a! b!)` of
+a product of two factorials can be rewritten with either factorial raised by one, at the cost of the
+matching factor: $`1 / (a! b!) = 1 / ((a + 1)! b!) \cdot (a + 1)`, and symmetrically in $`b`. These
 are the factorial-ratio steps of coefficient comparisons for hypergeometric polynomial families,
 whose coefficients carry such reciprocals.
 
-The single-factorial step `1 / n! = 1 / (n + 1)! * (n + 1)`, the case `b = 0`, is stated after
-transport along `algebraMap K A` from a semifield `K` to a `K`-algebra `A`, which need not have
-inverses: this is the form in which the reciprocals occur in polynomial families over a
-`ℚ`-algebra.
+The single-factorial step $`1 / n! = 1 / (n + 1)! \cdot (n + 1)`, the case $`b = 0`, is stated after
+transport along {name}`algebraMap` (with arguments $`K` and $`A`) from a semifield $`K` to a
+$`K`-algebra $`A`, which need not have inverses: this is the form in which the reciprocals occur in
+polynomial families over a $`\mathbb{Q}`-algebra.
 
-In a linearly ordered `K`-algebra the images of the reciprocals `1 / k!` lie in the unit interval.
-In an ordered semifield the reciprocals are positive, so for `x ≥ 0` the partial sums
-`∑_(k ≤ n) x ^ k / k!` of the exponential series are positive.
+In a linearly ordered $`K`-algebra the images of the reciprocals $`1 / k!` lie in the unit interval.
+In an ordered semifield the reciprocals are positive, so for $`x \ge 0` the partial sums
+$`\sum_{k \le n} x^k / k!` of the exponential series are positive.
 
-The falling-factorial weights `M (M - 1) ⋯ (M - k + 1) r ^ k`, with the falling factorial
-`Nat.descFactorial M k`, have a positive sum over `k ≤ M` when `r ≥ 0` in a nontrivial
-ordered semiring. In a division semiring of characteristic zero, for `r ≠ 0` and `k ≤ M`, they are
-`M! r ^ M` times the Poisson weights `(r⁻¹) ^ (M - k) / (M - k)!` at the reversed index.
+The falling-factorial weights $`M (M - 1) \cdots (M - k + 1) r^k`, with the falling factorial
+{forward_lean}`Nat.descFactorial M k`, have a positive sum over $`k \le M` when $`r \ge 0` in a
+nontrivial ordered semiring. In a division semiring of characteristic zero, for $`r \ne 0` and
+$`k \le M`, they are $`M! r^M` times the Poisson weights $`(r^{-1})^{M - k} / (M - k)!` at the
+reversed index.
 
 ## Main results
 
-* `Nat.one_div_factorial_mul_factorial_succ_left`: `1 / (a! b!) = 1 / ((a + 1)! b!) * (a + 1)`.
-* `Nat.one_div_factorial_mul_factorial_succ_right`: `1 / (a! b!) = 1 / (a! (b + 1)!) * (b + 1)`.
-* `Nat.algebraMap_one_div_factorial_eq_mul`: in a `K`-algebra,
-  `algebraMap K A (1 / n!) = algebraMap K A (1 / (n + 1)!) * (n + 1)`.
-* `Nat.eq_mul_algebraMap_one_div_factorial_of_natCast_mul`: in a `K`-algebra, dividing
-  `n x = y · algebraMap K A (1 / (n - 1)!)` by `n ≠ 0` gives `x = y · algebraMap K A (1 / n!)`.
-* `Nat.natCast_factorial_mul_algebraMap_one_div`, `Nat.algebraMap_one_div_mul_natCast_factorial`:
-  in a `K`-algebra, `n!` and `algebraMap K A (1 / n!)` are inverse to each other.
-* `Nat.algebraMap_one_div_factorial_mem_Icc`: in a linearly ordered `K`-algebra,
-  `algebraMap K A (1 / n!) ∈ Set.Icc 0 1`.
-* `TauCeti.sum_range_succ_pow_div_factorial_pos`: in an ordered semifield, the partial sum
-  `∑_(k ≤ n) x ^ k / k!` of the exponential series is positive for `x ≥ 0`.
-* `TauCeti.sum_range_descFactorial_mul_pow_pos`: in a nontrivial ordered semiring, the sum
-  `∑_(k ≤ M) M (M - 1) ⋯ (M - k + 1) r ^ k` is positive for `r ≥ 0`.
-* `TauCeti.descFactorial_mul_pow_eq_mul_inv_pow_div_factorial`: for `r ≠ 0` and `k ≤ M`,
-  `M (M - 1) ⋯ (M - k + 1) r ^ k = M! r ^ M * ((r⁻¹) ^ (M - k) / (M - k)!)`.
+* {forward}`Nat.one_div_factorial_mul_factorial_succ_left`:
+  $`1 / (a! b!) = 1 / ((a + 1)! b!) \cdot (a + 1)`.
+* {forward}`Nat.one_div_factorial_mul_factorial_succ_right`:
+  $`1 / (a! b!) = 1 / (a! (b + 1)!) \cdot (b + 1)`.
+* {forward}`Nat.algebraMap_one_div_factorial_eq_mul`: in a $`K`-algebra,
+  $`\operatorname{algebraMap}_{K,A}(1 / n!) = \operatorname{algebraMap}_{K,A}(1 / (n + 1)!) \cdot (n + 1)`.
+* {forward}`Nat.eq_mul_algebraMap_one_div_factorial_of_natCast_mul`: in a $`K`-algebra, dividing
+  $`n x = y \cdot \operatorname{algebraMap}_{K,A}(1 / (n - 1)!)` by $`n \ne 0` gives
+  $`x = y \cdot \operatorname{algebraMap}_{K,A}(1 / n!)`.
+* {forward}`Nat.natCast_factorial_mul_algebraMap_one_div`,
+  {forward}`Nat.algebraMap_one_div_mul_natCast_factorial`: in a $`K`-algebra, $`n!` and
+  $`\operatorname{algebraMap}_{K,A}(1 / n!)` are inverse to each other.
+* {forward}`Nat.algebraMap_one_div_factorial_mem_Icc`: in a linearly ordered $`K`-algebra,
+  $`\operatorname{algebraMap}_{K,A}(1 / n!) \in [0, 1]`.
+* {forward}`TauCeti.sum_range_succ_pow_div_factorial_pos`: in an ordered semifield, the partial sum
+  $`\sum_{k \le n} x^k / k!` of the exponential series is positive for $`x \ge 0`.
+* {forward}`TauCeti.sum_range_descFactorial_mul_pow_pos`: in a nontrivial ordered semiring, the sum
+  $`\sum_{k \le M} M (M - 1) \cdots (M - k + 1) r^k` is positive for $`r \ge 0`.
+* {forward}`TauCeti.descFactorial_mul_pow_eq_mul_inv_pow_div_factorial`: for $`r \ne 0` and
+  $`k \le M`, $`M (M - 1) \cdots (M - k + 1) r^k = M! r^M \cdot ((r^{-1})^{M - k} / (M - k)!)`.
 -/
 
 public section
@@ -68,7 +76,7 @@ section DivisionSemiring
 variable {K : Type*} [DivisionSemiring K] [CharZero K]
 
 /-- Raising the left factorial in the reciprocal of a product of factorials:
-`1 / (a! b!) = 1 / ((a + 1)! b!) * (a + 1)`. -/
+$`1 / (a! b!) = 1 / ((a + 1)! b!) \cdot (a + 1)`. -/
 theorem one_div_factorial_mul_factorial_succ_left (a b : ℕ) :
     (1 : K) / (a.factorial * b.factorial) = 1 / ((a + 1).factorial * b.factorial) * (a + 1) := by
   have ha : ((a + 1 : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.2 a.succ_ne_zero
@@ -76,7 +84,7 @@ theorem one_div_factorial_mul_factorial_succ_left (a b : ℕ) :
     mul_inv_rev ((a + 1 : ℕ) : K), inv_mul_cancel_right₀ ha]
 
 /-- Raising the right factorial in the reciprocal of a product of factorials:
-`1 / (a! b!) = 1 / (a! (b + 1)!) * (b + 1)`. -/
+$`1 / (a! b!) = 1 / (a! (b + 1)!) \cdot (b + 1)`. -/
 theorem one_div_factorial_mul_factorial_succ_right (a b : ℕ) :
     (1 : K) / (a.factorial * b.factorial) = 1 / (a.factorial * (b + 1).factorial) * (b + 1) := by
   rw [Nat.cast_comm a.factorial, Nat.cast_comm a.factorial,
@@ -84,10 +92,11 @@ theorem one_div_factorial_mul_factorial_succ_right (a b : ℕ) :
 
 end DivisionSemiring
 
-/-- Raising the factorial in the reciprocal `1 / n!`, transported to a `K`-algebra `A`:
-`algebraMap K A (1 / n!) = algebraMap K A (1 / (n + 1)!) * (n + 1)`. The algebra `A` need not be a
-semifield. Characteristic zero is needed: for `K = A = ZMod 2` and `n = 1` the left side is `1`
-and the right side is `1 / 0 * 0 = 0`. -/
+/-- Raising the factorial in the reciprocal $`1 / n!`, transported to a {lean}`K`-algebra {lean}`A`:
+$`\operatorname{algebraMap}_{K,A}(1 / n!) = \operatorname{algebraMap}_{K,A}(1 / (n + 1)!) \cdot (n + 1)`.
+The algebra {lean}`A` need not be a semifield. Characteristic zero is needed: for
+$`K = A = \operatorname{ZMod}(2)` and $`n = 1` the left side is $`1` and the right side is
+$`1 / 0 \cdot 0 = 0`. -/
 theorem algebraMap_one_div_factorial_eq_mul {K A : Type*} [Semifield K] [CharZero K] [Semiring A]
     [Algebra K A] (n : ℕ) :
     algebraMap K A (1 / n.factorial) = algebraMap K A (1 / (n + 1).factorial) * (n + 1) := by
@@ -95,9 +104,10 @@ theorem algebraMap_one_div_factorial_eq_mul {K A : Type*} [Semifield K] [CharZer
   simpa only [Nat.factorial_zero, Nat.cast_one, mul_one, map_mul, map_add, map_natCast, map_one]
     using h
 
-/-- Dividing by `n ≠ 0` in a `K`-algebra turns the factor `1 / (n - 1)!` into `1 / n!`: if
-`n x = y · algebraMap K A (1 / (n - 1)!)` then `x = y · algebraMap K A (1 / n!)`. The algebra `A`
-need not be commutative or have inverses. -/
+/-- Dividing by $`n \ne 0` in a {lean}`K`-algebra turns the factor $`1 / (n - 1)!` into $`1 / n!`:
+if $`n x = y \cdot \operatorname{algebraMap}_{K,A}(1 / (n - 1)!)` then
+$`x = y \cdot \operatorname{algebraMap}_{K,A}(1 / n!)`. The algebra {lean}`A` need not be
+commutative or have inverses. -/
 theorem eq_mul_algebraMap_one_div_factorial_of_natCast_mul {K A : Type*} [Semifield K]
     [CharZero K] [Semiring A] [Algebra K A] {n : ℕ} (hn : n ≠ 0) {x y : A}
     (h : (n : A) * x = y * algebraMap K A (1 / (n - 1).factorial)) :
@@ -110,16 +120,17 @@ theorem eq_mul_algebraMap_one_div_factorial_of_natCast_mul {K A : Type*} [Semifi
         rw [h, ← mul_assoc, Algebra.commutes (1 / (n : K)) y, mul_assoc, ← map_mul,
           one_div_mul_one_div, ← Nat.cast_mul, Nat.mul_factorial_pred hn]
 
-/-- In a `K`-algebra over a semifield of characteristic zero, `n!` is inverse to
-`algebraMap K A (1 / n!)`, which for `K = ℚ` is the coefficient of `Xⁿ` in `PowerSeries.exp`. -/
+/-- In a {lean}`K`-algebra over a semifield of characteristic zero, $`n!` is inverse to
+$`\operatorname{algebraMap}_{K,A}(1 / n!)`, which for $`K = \mathbb{Q}` is the coefficient of $`X^n`
+in {name (scope := "Mathlib.RingTheory.PowerSeries.WellKnown")}`PowerSeries.exp`. -/
 theorem natCast_factorial_mul_algebraMap_one_div {K A : Type*} [Semifield K] [CharZero K]
     [Semiring A] [Algebra K A] (n : ℕ) :
     (n.factorial : A) * algebraMap K A (1 / n.factorial) = 1 := by
   rw [← map_natCast (algebraMap K A), ← map_mul,
     mul_one_div_cancel (Nat.cast_ne_zero.2 n.factorial_ne_zero), map_one]
 
-/-- In a `K`-algebra over a semifield of characteristic zero, `algebraMap K A (1 / n!)` is inverse
-to `n!`. -/
+/-- In a {lean}`K`-algebra over a semifield of characteristic zero,
+$`\operatorname{algebraMap}_{K,A}(1 / n!)` is inverse to $`n!`. -/
 theorem algebraMap_one_div_mul_natCast_factorial {K A : Type*} [Semifield K] [CharZero K]
     [Semiring A] [Algebra K A] (n : ℕ) :
     algebraMap K A (1 / n.factorial) * n.factorial = 1 := by
@@ -144,15 +155,15 @@ namespace TauCeti
 
 open Finset
 
-/-- In an ordered semifield, for `x ≥ 0` the partial sum `∑_(k ≤ n) x ^ k / k!` of the
-exponential series is positive: its terms are nonnegative and the first one is `1`. -/
+/-- In an ordered semifield, for $`x \ge 0` the partial sum $`\sum_{k \le n} x^k / k!` of the
+exponential series is positive: its terms are nonnegative and the first one is $`1`. -/
 theorem sum_range_succ_pow_div_factorial_pos {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] {x : K} (hx : 0 ≤ x) (n : ℕ) :
     0 < ∑ k ∈ range (n + 1), x ^ k / k.factorial :=
   sum_pos' (fun k _ => by positivity) ⟨0, by simp, by simp⟩
 
-/-- For `r ≥ 0` the normalizing sum `∑_(k ≤ M) M (M - 1) ⋯ (M - k + 1) rᵏ` is positive: its term
-`k = 0` is `1`. -/
+/-- For $`r \ge 0` the normalizing sum $`\sum_{k \le M} M (M - 1) \cdots (M - k + 1) r^k` is
+positive: its term $`k = 0` is $`1`. -/
 theorem sum_range_descFactorial_mul_pow_pos {K : Type*} [Semiring K] [PartialOrder K]
     [IsOrderedRing K] [Nontrivial K] {r : K} (hr : 0 ≤ r) (M : ℕ) :
     0 < ∑ k ∈ range (M + 1), (M.descFactorial k : K) * r ^ k :=
@@ -162,8 +173,8 @@ theorem sum_range_descFactorial_mul_pow_pos {K : Type*} [Semiring K] [PartialOrd
 
 open scoped Nat
 
-/-- For `r ≠ 0` and `k ≤ M`, the falling-factorial weight `M (M - 1) ⋯ (M - k + 1) rᵏ` is
-`M! rᴹ` times the Poisson weight `(r⁻¹)^(M - k) / (M - k)!`. -/
+/-- For $`r \ne 0` and $`k \le M`, the falling-factorial weight $`M (M - 1) \cdots (M - k + 1) r^k`
+is $`M! r^M` times the Poisson weight $`(r^{-1})^{M - k} / (M - k)!`. -/
 theorem descFactorial_mul_pow_eq_mul_inv_pow_div_factorial {K : Type*} [DivisionSemiring K]
     [CharZero K] {M : ℕ} {r : K} (hr : r ≠ 0) {k : ℕ} (hk : k ≤ M) :
     (M.descFactorial k : K) * r ^ k = M ! * r ^ M * (r⁻¹ ^ (M - k) / (M - k)!) := by

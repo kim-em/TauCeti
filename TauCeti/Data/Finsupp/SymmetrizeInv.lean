@@ -9,6 +9,8 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # Symmetrizing finitely supported weights under inversion
 

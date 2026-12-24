@@ -8,10 +8,13 @@ module
 public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Basic.Opposite
 
+set_option doc.verso true
+
 /-!
 # Finiteness of the opposite type
 
-The opposite `αᵒᵖ` of a finite type `α` is finite by the canonical equivalence.
+The opposite $`\alpha^{\mathrm{op}}` of a finite type $`\alpha` is finite by the canonical
+equivalence.
 -/
 
 public section

@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Nat.Find
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal blocks of a list with respect to a set of exceptional words
 
-Let `E` be a finite set of lists, the *exceptions*. A list is cut into *maximal blocks*
-(`List.maximalBlocks`) by reading it from the left and taking at each position the longest
-exception of length at least two that begins there, or the single entry there if there is none.
-When the exceptions satisfy the overlap condition of [IFT], Lemma 51 (if `w₁ ++ w₂` and `w₂ ++ w₃`
-are exceptions occurring in a word, so is `w₁ ++ w₂ ++ w₃`), this greedy decomposition is the
-decomposition of the word into maximal occurrences of letters and exceptions, the irreducible
-decomposition of [IFT], Definition 31.
+Let $`E` be a finite set of lists, the _exceptions_. A list is cut into _maximal blocks_
+({forward}`List.maximalBlocks`) by reading it from the left and taking at each position the longest
+exception of length at least two that begins there, or the single entry there if there is none. When
+the exceptions satisfy the overlap condition of \[IFT\], Lemma 51 (if $`w_1 ++ w_2` and
+$`w_2 ++ w_3` are exceptions occurring in a word, so is $`w_1 ++ w_2 ++ w_3`), this greedy
+decomposition is the decomposition of the word into maximal occurrences of letters and exceptions,
+the irreducible decomposition of \[IFT\], Definition 31.
 
 ## Main definitions
 
-* `List.maximalBlocks`: the decomposition of a list into maximal blocks.
+* {forward}`List.maximalBlocks`: the decomposition of a list into maximal blocks.
 
 ## Main results
 
-* `List.flatten_maximalBlocks`: the blocks concatenate to the list.
-* `List.mem_maximalBlocks`: every block is an entry or an exception.
-* `List.maximalBlocks_append_of_maximal`: the first block is the longest exception at the front of
-  the list, or its first entry if no exception of length at least two is a prefix of the list.
-* `List.maximalBlocks_eq_cons_iff`: the maximal blocks of a list are `u :: us` exactly when `u` is
-  such a first block and `us` are the maximal blocks of the rest.
+* {forward}`List.flatten_maximalBlocks`: the blocks concatenate to the list.
+* {forward}`List.mem_maximalBlocks`: every block is an entry or an exception.
+* {forward}`List.maximalBlocks_append_of_maximal`: the first block is the longest exception at the
+  front of the list, or its first entry if no exception of length at least two is a prefix of the
+  list.
+* {forward}`List.maximalBlocks_eq_cons_iff`: the maximal blocks of a list are $`u :: \mathit{us}`
+  exactly when $`u` is such a first block and $`\mathit{us}` are the maximal blocks of the rest.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.1, Definition 31 and Lemma 51.
 -/
 
@@ -45,11 +49,11 @@ namespace List
 variable {β : Type*} [DecidableEq β]
 
 /-- The length of the first maximal block of a list: the length of its longest prefix of length at
-least two that is an exception, or `1` if there is none. -/
+least two that is an exception, or $`1` if there is none. -/
 private def firstBlockLength (E : Finset (List β)) (l : List β) : ℕ :=
   max 1 (Nat.findGreatest (fun k => 2 ≤ k ∧ l.take k ∈ E) l.length)
 
-/-- The decomposition into maximal blocks, with fuel `k` (the length of the list suffices, since
+/-- The decomposition into maximal blocks, with fuel $`k` (the length of the list suffices, since
 every block is nonempty). -/
 private def maximalBlocksAux (E : Finset (List β)) : ℕ → List β → List (List β)
   | 0, _ => []
@@ -57,9 +61,10 @@ private def maximalBlocksAux (E : Finset (List β)) : ℕ → List β → List (
   | k + 1, l@(_ :: _) =>
     l.take (firstBlockLength E l) :: maximalBlocksAux E k (l.drop (firstBlockLength E l))
 
-/-- The decomposition of a list into maximal blocks with respect to a finite set `E` of exceptions
-([IFT], Definition 31): reading from the left, the next block is the longest exception of length at
-least two that is a prefix of the rest of the list, or the next entry if there is none. -/
+/-- The decomposition of a list into maximal blocks with respect to a finite set {lean}`E` of
+exceptions (\[IFT\], Definition 31): reading from the left, the next block is the longest exception
+of length at least two that is a prefix of the rest of the list, or the next entry if there is none.
+-/
 def maximalBlocks (E : Finset (List β)) (l : List β) : List (List β) :=
   maximalBlocksAux E l.length l
 
@@ -158,9 +163,10 @@ theorem mem_maximalBlocks {E : Finset (List β)} {l u : List β} (hu : u ∈ max
     rcases hu with rfl | hu
     exacts [take_firstBlockLength hl, ih hu]
 
-/-- The maximal blocks of `u ++ l` are `u` followed by the maximal blocks of `l` if `u` is a single
-entry or an exception of length at least two, and no longer exception of length at least two is a
-prefix of `u ++ l`. Together with `List.maximalBlocks_nil` this determines `List.maximalBlocks`. -/
+/-- The maximal blocks of $`u ++ l` are {lean}`u` followed by the maximal blocks of {lean}`l` if
+{lean}`u` is a single entry or an exception of length at least two, and no longer exception of
+length at least two is a prefix of $`u ++ l`. Together with {name}`List.maximalBlocks_nil` this
+determines {name}`List.maximalBlocks`. -/
 theorem maximalBlocks_append_of_maximal {E : Finset (List β)} {u l : List β}
     (hu : u.length = 1 ∨ 2 ≤ u.length ∧ u ∈ E)
     (hmax : ∀ v ∈ E, v <+: u ++ l → 2 ≤ v.length → v.length ≤ u.length) :
@@ -175,9 +181,10 @@ theorem maximalBlocks_append_of_maximal {E : Finset (List β)} {u l : List β}
     · exact le_firstBlockLength (by simp) h2 (by simpa using hE)
   rw [maximalBlocks_of_ne_nil (ne_nil_of_length_pos (by simp; lia)), hfirst, take_left, drop_left]
 
-/-- The maximal blocks of `l` are `u :: us` if and only if `l` is `u ++ us.flatten`, `u` is a single
-entry or an exception of length at least two, no longer exception of length at least two is a
-prefix of `l`, and `us` are the maximal blocks of their concatenation. -/
+/-- The maximal blocks of {lean}`l` are {lean}`u :: us` if and only if {lean}`l` is
+{lean}`u ++ us.flatten`, {lean}`u` is a single entry or an exception of length at least two, no
+longer exception of length at least two is a prefix of {lean}`l`, and {lean}`us` are the maximal
+blocks of their concatenation. -/
 theorem maximalBlocks_eq_cons_iff {E : Finset (List β)} {l u : List β} {us : List (List β)} :
     maximalBlocks E l = u :: us ↔ l = u ++ us.flatten ∧ (u.length = 1 ∨ 2 ≤ u.length ∧ u ∈ E) ∧
       (∀ v ∈ E, v <+: l → 2 ≤ v.length → v.length ≤ u.length) ∧
@@ -202,7 +209,7 @@ example : maximalBlocks {[0, 1], [0, 1, 2]} [0, 1, 2, 0, 3] = [[0, 1, 2], [0], [
 
 /-- With the overlapping exceptions `0 1` and `1 2`, the list `0 1 2` is cut as `(0 1) 2`: the
 greedy decomposition reads from the left. Here `0 1 2` is not an exception, so the overlap condition
-of [IFT], Lemma 51 fails, and both occurrences of exceptions are maximal. -/
+of \[IFT\], Lemma 51 fails, and both occurrences of exceptions are maximal. -/
 example : maximalBlocks {[0, 1], [1, 2]} [0, 1, 2] = [[0, 1], [2]] := by
   decide
 

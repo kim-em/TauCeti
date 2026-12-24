@@ -18,36 +18,41 @@ import Mathlib.Order.Fin.Basic
 import TauCeti.Data.Finset.Card
 import TauCeti.Data.Fintype.Sort
 import TauCeti.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shuffles
 
-An `(m, n)`-shuffle is a bijection `e : Fin m ⊕ Fin n ≃ Fin (m + n)` that is strictly increasing on
-each summand: it interleaves the two blocks `Fin m` and `Fin n` into `m + n` positions keeping the
-order within each block. The shuffles form the finset `TauCeti.finShuffles m n`. A shuffle is
-determined by the set of positions of its left block, and every `m`-element subset of the
-positions arises (as Mathlib's `finSumEquivOfFinset`), so there are `(m + n).choose m` shuffles.
+An $`(m, n)`-shuffle is a bijection $`e` of type {forward_lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` that is
+strictly increasing on each summand: it interleaves the two blocks {forward_lean}`Fin m` and
+{forward_lean}`Fin n` into $`m + n` positions keeping the order within each block. The shuffles form
+the finset {forward_lean}`TauCeti.finShuffles m n`. A shuffle is determined by the set of positions
+of its left block, and every $`m`-element subset of the positions arises (as Mathlib's
+{name}`finSumEquivOfFinset`), so there are $`\binom{m + n}{m}` shuffles.
 
 These are the index sets of the shuffle product of tensors. The lemmas here are the combinatorial
 identities behind its algebraic laws, stated for sums of arbitrary functions over shuffles:
 
-* exchanging the two blocks matches the `(n, m)`-shuffles with the `(m, n)`-shuffles
-  (`TauCeti.sum_finShuffles_comm`);
-* shuffling three blocks as `(m + n, p)` after `(m, n)`, or as `(m, n + p)` after `(n, p)`, both
+* exchanging the two blocks matches the $`(n, m)`-shuffles with the $`(m, n)`-shuffles
+  ({forward}`TauCeti.sum_finShuffles_comm`);
+* shuffling three blocks as $`(m + n, p)` after $`(m, n)`, or as $`(m, n + p)` after $`(n, p)`, both
   run once over the bijections increasing on each of the three blocks
-  (`TauCeti.sum_finShuffles_assoc`);
-* every bijection `Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block followed by a
-  shuffle (`Equiv.exists_sumCongr_trans_finSumEquivOfFinset`), so a sum over shuffles of a function
-  insensitive to permuting the blocks is invariant under permuting the positions
-  (`TauCeti.sum_finShuffles_trans`).
+  ({forward}`TauCeti.sum_finShuffles_assoc`);
+* every bijection {forward_lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block
+  followed by a shuffle ({forward}`Equiv.exists_sumCongr_trans_finSumEquivOfFinset`), so a sum over
+  shuffles of a function insensitive to permuting the blocks is invariant under permuting the
+  positions ({forward}`TauCeti.sum_finShuffles_trans`).
 
 ## Main declarations
 
-* `TauCeti.finShuffles m n`: the `(m, n)`-shuffles.
-* `TauCeti.finSumEquivOfFinset_mem_finShuffles`: `finSumEquivOfFinset`, placing the left block
-  in order at the positions in `s` and the right block in order at the others, is a shuffle.
-* `TauCeti.eq_of_range_inl_eq`: a shuffle is determined by the positions of its left block.
-* `TauCeti.card_finShuffles`: there are `(m + n).choose m` shuffles.
+* {forward_lean}`TauCeti.finShuffles m n`: the $`(m, n)`-shuffles.
+* {forward}`TauCeti.finSumEquivOfFinset_mem_finShuffles`: {name}`finSumEquivOfFinset`, placing the
+  left block in order at the positions in $`s` and the right block in order at the others, is a
+  shuffle.
+* {forward}`TauCeti.eq_of_range_inl_eq`: a shuffle is determined by the positions of its left block.
+* {forward}`TauCeti.card_finShuffles`: there are $`\binom{m + n}{m}` shuffles.
 -/
 
 public section
@@ -60,13 +65,14 @@ namespace TauCeti
 
 variable {m n p : ℕ}
 
-/-- The left block of a bijection `Fin m ⊕ Fin n ≃ Fin (m + n)` occupies `m` positions. -/
+/-- The left block of a bijection {lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` occupies {lean}`m` positions.
+-/
 private theorem card_image_comp_inl_fin (e : Fin m ⊕ Fin n ≃ Fin (m + n)) :
     #(univ.image (e ∘ Sum.inl)) = m :=
   e.card_image_comp_inl.trans (Fintype.card_fin m)
 
 open scoped Classical in
-/-- The `(m, n)`-shuffles: the bijections `Fin m ⊕ Fin n ≃ Fin (m + n)` that are strictly
+/-- The $`(m, n)`-shuffles: the bijections {lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` that are strictly
 increasing on each of the two summands. -/
 def finShuffles (m n : ℕ) : Finset (Fin m ⊕ Fin n ≃ Fin (m + n)) :=
   {e | StrictMono (e ∘ Sum.inl) ∧ StrictMono (e ∘ Sum.inr)}
@@ -101,20 +107,21 @@ namespace TauCeti
 
 variable {m n : ℕ}
 
-/-- Placing the left block in order at the positions in `s` and the right block in order at the
-remaining positions is a shuffle. -/
+/-- Placing the left block in order at the positions in {lean}`s` and the right block in order at
+the remaining positions is a shuffle. -/
 theorem finSumEquivOfFinset_mem_finShuffles {s : Finset (Fin (m + n))} (hm : #s = m)
     (hn : #sᶜ = n) : finSumEquivOfFinset hm hn ∈ finShuffles m n :=
   mem_finShuffles.mpr ⟨(s.orderEmbOfFin hm).strictMono, (sᶜ.orderEmbOfFin hn).strictMono⟩
 
-/-- The left block of `finSumEquivOfFinset hm hn` occupies exactly the positions in `s`. -/
+/-- The left block of {lean}`finSumEquivOfFinset hm hn` occupies exactly the positions in {lean}`s`.
+-/
 @[simp]
 theorem range_finSumEquivOfFinset_comp_inl {s : Finset (Fin (m + n))} (hm : #s = m)
     (hn : #sᶜ = n) : Set.range (finSumEquivOfFinset hm hn ∘ Sum.inl) = s :=
   range_orderEmbOfFin s hm
 
-/-- The left block of `finSumEquivOfFinset hm hn` occupies exactly the positions in `s`, as a
-finset. -/
+/-- The left block of {lean}`finSumEquivOfFinset hm hn` occupies exactly the positions in {lean}`s`,
+as a finset. -/
 theorem image_finSumEquivOfFinset_comp_inl {s : Finset (Fin (m + n))} (hm : #s = m)
     (hn : #sᶜ = n) : univ.image (finSumEquivOfFinset hm hn ∘ Sum.inl) = s :=
   coe_injective (by simp)
@@ -133,7 +140,7 @@ theorem finSumEquivOfFinset_image_comp_inl {e : Fin m ⊕ Fin n ≃ Fin (m + n)}
     (by rw [range_finSumEquivOfFinset_comp_inl, coe_image, coe_univ, Set.image_univ])
 
 /-- A sum over shuffles of a function of the positions of the left block is the sum over the
-`m`-element subsets of the positions. -/
+{lean}`m`-element subsets of the positions. -/
 theorem sum_finShuffles_image_comp_inl (F : Finset (Fin (m + n)) → β) :
     ∑ e ∈ finShuffles m n, F (univ.image (e ∘ Sum.inl)) =
       ∑ s ∈ powersetCard m (univ : Finset (Fin (m + n))), F s :=
@@ -151,14 +158,14 @@ theorem sum_finShuffles_image_comp_inl (F : Finset (Fin (m + n)) → β) :
       simp only [dite_eq_left (mem_powersetCard.mp hs).2, image_finSumEquivOfFinset_comp_inl])
     fun _ _ ↦ rfl
 
-/-- There are `(m + n).choose m` shuffles of `m` and `n` letters. -/
+/-- There are {lean}`(m + n).choose m` shuffles of {lean}`m` and {lean}`n` letters. -/
 @[simp]
 theorem card_finShuffles : #(finShuffles m n) = (m + n).choose m := by
   have h := sum_finShuffles_image_comp_inl (m := m) (n := n) (fun _ ↦ (1 : ℕ))
   simp only [sum_const, smul_eq_mul, mul_one] at h
   rw [h, card_powersetCard, card_univ, Fintype.card_fin]
 
-/-- Every bijection `Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block followed by a
+/-- Every bijection {lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block followed by a
 shuffle: sorting each block gives the permutations. -/
 private theorem exists_finShuffles_sumCongr (ρ : Fin m ⊕ Fin n ≃ Fin (m + n)) :
     ∃ e ∈ finShuffles m n, ∃ (α : Perm (Fin m)) (γ : Perm (Fin n)),
@@ -178,8 +185,8 @@ open TauCeti
 
 variable {m n : ℕ}
 
-/-- Every bijection `Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block followed by the
-shuffle of the positions of its left block. -/
+/-- Every bijection {lean}`Fin m ⊕ Fin n ≃ Fin (m + n)` is a permutation of each block followed by
+the shuffle of the positions of its left block. -/
 theorem exists_sumCongr_trans_finSumEquivOfFinset (ρ : Fin m ⊕ Fin n ≃ Fin (m + n))
     (hm : #(univ.image (ρ ∘ Sum.inl)) = m) (hn : #(univ.image (ρ ∘ Sum.inl))ᶜ = n) :
     ∃ (α : Perm (Fin m)) (γ : Perm (Fin n)),
@@ -225,7 +232,7 @@ theorem sum_finShuffles_trans (G : (Fin m ⊕ Fin n ≃ Fin (m + n)) → β)
   conv_rhs => rw [← map_univ_equiv τ, powersetCard_map, sum_map]
   simp
 
-/-- Exchanging the two blocks matches the `(n, m)`-shuffles with the `(m, n)`-shuffles. -/
+/-- Exchanging the two blocks matches the $`(n, m)`-shuffles with the $`(m, n)`-shuffles. -/
 theorem sum_finShuffles_comm (F : (Fin n ⊕ Fin m ≃ Fin (n + m)) → β) :
     ∑ e ∈ finShuffles n m, F e =
       ∑ e ∈ finShuffles m n, F ((sumComm _ _).trans (e.trans (finCongr (add_comm m n)))) := by
@@ -251,7 +258,7 @@ theorem sum_finShuffles_comm (F : (Fin n ⊕ Fin m ≃ Fin (n + m)) → β) :
     cases x <;> simp
 
 /-- With an empty left block, the right block of a shuffle is the identity, up to the cast
-`Fin n = Fin (0 + n)`. -/
+{lean}`Fin n = Fin (0 + n)`. -/
 theorem apply_inr_eq_cast_of_mem_finShuffles_zero {e : Fin 0 ⊕ Fin n ≃ Fin (0 + n)}
     (he : e ∈ finShuffles 0 n) (j : Fin n) : e (Sum.inr j) = Fin.cast (zero_add n).symm j := by
   refine congrFun ((((mem_finShuffles.mp he).2).range_inj_of_wellFoundedLT
@@ -260,8 +267,8 @@ theorem apply_inr_eq_cast_of_mem_finShuffles_zero {e : Fin 0 ⊕ Fin n ≃ Fin (
   exact (finCongr (zero_add n).symm).surjective
 
 open scoped Classical in
-/-- The bijections `Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))` strictly increasing on each of the
-three blocks. -/
+/-- The bijections {lean}`Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))` strictly increasing on each
+of the three blocks. -/
 private def finShuffles₃ (m n p : ℕ) : Finset (Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))) :=
   {ρ | StrictMono (ρ ∘ Sum.inl) ∧ StrictMono (ρ ∘ Sum.inr ∘ Sum.inl) ∧
     StrictMono (ρ ∘ Sum.inr ∘ Sum.inr)}
@@ -272,8 +279,8 @@ private theorem mem_finShuffles₃ {ρ : Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m 
   classical
   simp [finShuffles₃]
 
-/-- A bijection increasing on each of three blocks is an `(n, p)`-shuffle of the last two blocks
-followed by an `(m, n + p)`-shuffle. -/
+/-- A bijection increasing on each of three blocks is an $`(n, p)`-shuffle of the last two blocks
+followed by an $`(m, n + p)`-shuffle. -/
 private theorem exists_finShuffles_sumCongr_refl_trans
     {ρ : Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))} (hρ : ρ ∈ finShuffles₃ m n p) :
     ∃ e ∈ finShuffles m (n + p), ∃ f ∈ finShuffles n p,
@@ -298,8 +305,8 @@ private theorem exists_finShuffles_sumCongr_refl_trans
     · simp [k₁]
     · simp [k₂]
 
-/-- Shuffling `m` letters with the `(n, p)`-shuffles runs once over the bijections increasing on
-each of three blocks. -/
+/-- Shuffling {lean}`m` letters with the $`(n, p)`-shuffles runs once over the bijections increasing
+on each of three blocks. -/
 private theorem sum_finShuffles_finShuffles_eq_sum_finShuffles₃
     (F : (Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))) → β) :
     ∑ e ∈ finShuffles m (n + p), ∑ f ∈ finShuffles n p, F ((sumCongr (Equiv.refl _) f).trans e) =
@@ -322,8 +329,8 @@ private theorem sum_finShuffles_finShuffles_eq_sum_finShuffles₃
     obtain ⟨e, he, f, hf, rfl⟩ := exists_finShuffles_sumCongr_refl_trans hρ
     exact ⟨(e, f), mem_product.mpr ⟨he, hf⟩, rfl⟩
 
-/-- A bijection increasing on each of three blocks is an `(m, n)`-shuffle of the first two blocks
-followed by an `(m + n, p)`-shuffle. -/
+/-- A bijection increasing on each of three blocks is an $`(m, n)`-shuffle of the first two blocks
+followed by an $`(m + n, p)`-shuffle. -/
 private theorem exists_finShuffles_sumAssoc_symm_trans
     {ρ : Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))} (hρ : ρ ∈ finShuffles₃ m n p) :
     ∃ e ∈ finShuffles (m + n) p, ∃ f ∈ finShuffles m n,
@@ -361,8 +368,8 @@ private theorem exists_finShuffles_sumAssoc_symm_trans
     · simpa using congrArg Fin.val (k₁ (Sum.inr j)).symm
     · simpa using congrArg Fin.val (k₃ k).symm
 
-/-- Shuffling the `(m, n)`-shuffles with `p` letters runs once over the bijections increasing on
-each of three blocks. -/
+/-- Shuffling the $`(m, n)`-shuffles with {lean}`p` letters runs once over the bijections increasing
+on each of three blocks. -/
 private theorem sum_finShuffles_finShuffles_eq_sum_finShuffles₃'
     (F : (Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))) → β) :
     ∑ e ∈ finShuffles (m + n) p, ∑ f ∈ finShuffles m n,
@@ -393,8 +400,8 @@ private theorem sum_finShuffles_finShuffles_eq_sum_finShuffles₃'
     obtain ⟨e, he, f, hf, rfl⟩ := exists_finShuffles_sumAssoc_symm_trans hρ
     exact ⟨(e, f), mem_product.mpr ⟨he, hf⟩, rfl⟩
 
-/-- Shuffling three blocks as `(m + n, p)` after `(m, n)`, or as `(m, n + p)` after `(n, p)`, runs
-over the same bijections: those increasing on each of the three blocks. -/
+/-- Shuffling three blocks as $`(m + n, p)` after $`(m, n)`, or as $`(m, n + p)` after $`(n, p)`,
+runs over the same bijections: those increasing on each of the three blocks. -/
 theorem sum_finShuffles_assoc (F : (Fin m ⊕ (Fin n ⊕ Fin p) ≃ Fin (m + (n + p))) → β) :
     ∑ e ∈ finShuffles (m + n) p, ∑ f ∈ finShuffles m n,
         F ((sumAssoc _ _ _).symm.trans

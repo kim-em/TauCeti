@@ -13,16 +13,18 @@ public import TauCeti.Data.Finsupp.Difference
 import TauCeti.Condensed.Light.InternalHom.Discrete
 import TauCeti.CategoryTheory.Monoidal.Closed.Preadditive
 
+set_option doc.verso true
+
 /-!
 # Discrete null-sequence families
 
-Compactness makes a profinite family of null sequences with discrete coefficients uniformly
-finitely supported. This module identifies the family with finitely supported sequences of
-locally constant coefficients, compatibly with the null-sequence shift and difference. Under this
-identification, reindexing along a family of pointed self-maps of the convergent sequence
-(`TauCeti.nullSeqFamilyMap`) evaluates the original null sequence at the reindexed points, and
-precomposition with the family of first unit vectors (`TauCeti.nullSeqHeadFamily`) reads off the
-first coefficient.
+Compactness makes a profinite family of null sequences with discrete coefficients uniformly finitely
+supported. This module identifies the family with finitely supported sequences of locally constant
+coefficients, compatibly with the null-sequence shift and difference. Under this identification,
+reindexing along a family of pointed self-maps of the convergent sequence
+({name}`TauCeti.nullSeqFamilyMap`) evaluates the original null sequence at the reindexed points, and
+precomposition with the family of first unit vectors ({name}`TauCeti.nullSeqHeadFamily`) reads off
+the first coefficient.
 -/
 
 public section
@@ -95,7 +97,8 @@ lemma nullSeqDiscreteTensorHomEquivFinsupp_apply (M : ModuleCat.{u} R)
   rfl
 
 /-- The family comparison sends the null-sequence difference to
-`a ↦ (n ↦ a n − a (n + 1))` on finitely supported sequences of locally constant coefficients. -/
+$`a \mapsto (n \mapsto a n - a (n + 1))` on finitely supported sequences of locally constant
+coefficients. -/
 lemma nullSeqDiscreteTensorHomEquivFinsupp_difference (M : ModuleCat.{u} R)
     (S : LightProfinite.{u})
     (g : nullSeq R ⊗ (LightCondensed.free R).obj S.toCondensed ⟶
@@ -114,8 +117,8 @@ lemma nullSeqDiscreteTensorHomEquivFinsupp_difference (M : ModuleCat.{u} R)
     (ModuleCat.nullSeqHomEquivFinsupp_nullShift
       (ModuleCat.of R (LocallyConstant S M)) _ n)
 
-/-- Reindexing along a family `φ` of pointed self-maps of the convergent sequence takes the
-coefficient at `(n, x)` to the value of the original null sequence at `φ (x, n)`. -/
+/-- Reindexing along a family {lean}`φ` of pointed self-maps of the convergent sequence takes the
+coefficient at $`(n, x)` to the value of the original null sequence at $`\varphi (x, n)`. -/
 lemma nullSeqDiscreteTensorHomEquivFinsupp_nullSeqFamilyMap_comp (M : ModuleCat.{u} R)
     {S : LightProfinite.{u}} (φ : S ⊗ liftedSequence.{u} ⟶ liftedSequence.{u})
     (hφ : ∀ x, φ (x, sequenceInfty) = sequenceInfty)

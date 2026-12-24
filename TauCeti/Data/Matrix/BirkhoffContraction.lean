@@ -12,55 +12,65 @@ import Mathlib.Tactic.FinCases
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.SpecialFunctions.Log.BirkhoffCrossRatio
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert's projective metric and Birkhoff's contraction theorem
 
-For two vectors `x y : ι → ℝ` over a finite type, Hilbert's projective metric is
-`TauCeti.hilbertProjectiveDist x y = ⨆ i, ⨆ j, log (x i * y j / (y i * x j))`. On strictly
-positive vectors this is the classical `log (max_i (x i / y i) / min_i (x i / y i))`: it is a
-pseudometric which vanishes exactly on proportional vectors, so it is a metric on the rays of the
-positive orthant. It is unchanged by rescaling either argument, by a common diagonal scaling of
-both arguments, and by taking entrywise inverses.
+For two vectors $`x y : \iota \to \mathbb{R}` over a finite type, Hilbert's projective metric is
+{forward_lean (ns := TauCeti)}`TauCeti.hilbertProjectiveDist x y = ⨆ i, ⨆ j, Real.log (x i * y j / (y i * x j))`.
+On strictly positive vectors this is the classical
+$`\log(\max_i(x(i) / y(i)) / \min_i(x(i) / y(i)))`: it is a pseudometric which vanishes exactly on
+proportional vectors, so it is a metric on the rays of the positive orthant. It is unchanged by
+rescaling either argument, by a common diagonal scaling of both arguments, and by taking entrywise
+inverses.
 
-A matrix `K` with strictly positive entries maps the positive orthant into itself, and its
-*projective diameter* `Matrix.projectiveDiameter K` is the Hilbert diameter of its columns,
-`Δ(K) = ⨆ i i' j j', log (K i j * K i' j' / (K i j' * K i' j))`. Every image `K *ᵥ u` of a
-nonnegative vector lies within `Δ(K)` of every other. Birkhoff's theorem sharpens this to a
-contraction: `K` contracts Hilbert's projective metric by the factor `tanh (Δ(K) / 4) < 1`.
+A matrix $`K` with strictly positive entries maps the positive orthant into itself, and its
+_projective diameter_ {forward_lean}`Matrix.projectiveDiameter K` is the Hilbert diameter of its
+columns,
+$`\Delta(K) = \sup_{i, i', j, j'} \log\left(\frac{K(i, j) \, K(i', j')}{K(i, j') \, K(i', j)}\right)`.
+Every image $`K u` of a nonnegative vector lies within $`\Delta(K)` of every other. Birkhoff's
+theorem sharpens this to a contraction: $`K` contracts Hilbert's projective metric by the factor
+$`\operatorname{tanh}(\Delta(K) / 4) < 1`.
 
-Diagonal scaling invariance, inversion invariance and the contraction of `K` and of its transpose
+Diagonal scaling invariance, inversion invariance and the contraction of $`K` and of its transpose
 are what make the alternating row and column normalisations of a positive kernel (the Sinkhorn
 iteration) a contraction for Hilbert's projective metric.
 
 ## Main definitions
 
-* `TauCeti.hilbertProjectiveDist x y`: Hilbert's projective metric between two real vectors.
-* `Matrix.projectiveDiameter K`: Birkhoff's projective diameter of a matrix.
+* {forward_lean}`TauCeti.hilbertProjectiveDist x y`: Hilbert's projective metric between two real
+  vectors.
+* {forward_lean}`Matrix.projectiveDiameter K`: Birkhoff's projective diameter of a matrix.
 
 ## Main results
 
-* `TauCeti.hilbertProjectiveDist_triangle`, `TauCeti.hilbertProjectiveDist_comm` and
-  `TauCeti.hilbertProjectiveDist_eq_zero_iff`: the pseudometric laws, with zero distance exactly
-  for proportional positive vectors.
-* `TauCeti.hilbertProjectiveDist_smul_left`, `TauCeti.hilbertProjectiveDist_mul_left` and
-  `TauCeti.hilbertProjectiveDist_inv`: invariance under rescaling, diagonal scaling and inversion.
-* `Matrix.projectiveDiameter_le_two_mul_log_div` and `Matrix.tanh_projectiveDiameter_div_four_le`:
-  if the entries of `K` lie between `m > 0` and `M`, then `Δ(K) ≤ 2 * log (M / m)` and
-  `tanh (Δ(K) / 4) ≤ (M - m) / (M + m)`.
-* `Matrix.hilbertProjectiveDist_mulVec_le_projectiveDiameter`: the images of nonnegative vectors
-  under a positive matrix lie within its projective diameter of each other.
-* `Matrix.hilbertProjectiveDist_mulVec_le`: **Birkhoff's contraction theorem**,
-  `d (K *ᵥ x) (K *ᵥ y) ≤ tanh (Δ(K) / 4) * d x y` for a strictly positive matrix `K` and strictly
-  positive vectors `x` and `y`.
+* {forward}`TauCeti.hilbertProjectiveDist_triangle`, {forward}`TauCeti.hilbertProjectiveDist_comm`
+  and {forward}`TauCeti.hilbertProjectiveDist_eq_zero_iff`: the pseudometric laws, with zero
+  distance exactly for proportional positive vectors.
+* {forward}`TauCeti.hilbertProjectiveDist_smul_left`,
+  {forward}`TauCeti.hilbertProjectiveDist_mul_left` and
+  {forward}`TauCeti.hilbertProjectiveDist_inv`: invariance under rescaling, diagonal scaling and
+  inversion.
+* {forward}`Matrix.projectiveDiameter_le_two_mul_log_div` and
+  {forward}`Matrix.tanh_projectiveDiameter_div_four_le`: if the entries of $`K` lie between $`m > 0`
+  and $`M`, then $`\Delta(K) \le 2 \cdot \log (M / m)` and
+  $`\operatorname{tanh}(\Delta(K) / 4) \le (M - m) / (M + m)`.
+* {forward}`Matrix.hilbertProjectiveDist_mulVec_le_projectiveDiameter`: the images of nonnegative
+  vectors under a positive matrix lie within its projective diameter of each other.
+* {forward}`Matrix.hilbertProjectiveDist_mulVec_le`: *Birkhoff's contraction theorem*,
+  $`d(K x, K y) \le \operatorname{tanh}(\Delta(K) / 4) \cdot d(x, y)` for a strictly positive matrix
+  $`K` and strictly positive vectors $`x` and $`y`.
 
 ## References
 
-* G. Birkhoff, *Extensions of Jentzsch's theorem*, Trans. Amer. Math. Soc. 85 (1957), 219--227.
-* P. J. Bushell, *Hilbert's metric and positive contraction mappings in a Banach space*,
+* G. Birkhoff, _Extensions of Jentzsch's theorem_, Trans. Amer. Math. Soc. 85 (1957), 219--227.
+* P. J. Bushell, _Hilbert's metric and positive contraction mappings in a Banach space_,
   Arch. Rational Mech. Anal. 52 (1973), 330--338.
-* E. Seneta, *Non-negative Matrices and Markov Chains*, Springer (2006), Chapter 3.
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11 (2019),
+* E. Seneta, _Non-negative Matrices and Markov Chains_, Springer (2006), Chapter 3.
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11 (2019),
   Section 4.2, for the use of this contraction in the Sinkhorn iteration.
 -/
 public section
@@ -73,12 +83,13 @@ variable {ι : Type*}
 
 /-! ### Hilbert's projective metric -/
 
-/-- **Hilbert's projective metric** between two real vectors, the supremum over all pairs of
-indices of the logarithm of the cross ratio `x i * y j / (y i * x j)`.
+/-- *Hilbert's projective metric* between two real vectors, the supremum over all pairs of
+indices of the logarithm of the cross ratio $`x(i) \cdot y(j) / (y(i) \cdot x(j))`.
 
-For strictly positive `x` and `y` this is `log (max_i (x i / y i) / min_i (x i / y i))`; the
-pseudometric laws below are stated under the positivity they use. The formula is defined for all
-real vectors, with Mathlib's conventions `a / 0 = 0` and `Real.log 0 = 0`. -/
+For strictly positive {lean}`x` and {lean}`y` this is
+$`\log(\max_i(x(i) / y(i)) / \min_i(x(i) / y(i)))`; the pseudometric laws below are stated under the
+positivity they use. The formula is defined for all real vectors, with Mathlib's conventions
+$`a / 0 = 0` and {lean}`Real.log 0 = 0`. -/
 noncomputable def hilbertProjectiveDist (x y : ι → ℝ) : ℝ :=
   ⨆ i, ⨆ j, log (x i * y j / (y i * x j))
 
@@ -101,12 +112,12 @@ theorem hilbertProjectiveDist_le {x y : ι → ℝ} {C : ℝ}
     hilbertProjectiveDist x y ≤ C :=
   Real.iSup_le (fun i ↦ Real.iSup_le (h i) hC) hC
 
-/-- Hilbert's projective metric is nonnegative: the diagonal cross ratios have logarithm `0`. -/
+/-- Hilbert's projective metric is nonnegative: the diagonal cross ratios have logarithm $`0`. -/
 theorem hilbertProjectiveDist_nonneg (x y : ι → ℝ) :
     0 ≤ hilbertProjectiveDist x y :=
   Real.iSup_nonneg fun i ↦ Real.iSup_nonneg' ⟨i, by rw [mul_comm (y i), log_div_self]⟩
 
-/-- Every vector is at Hilbert distance `0` from itself. -/
+/-- Every vector is at Hilbert distance $`0` from itself. -/
 @[simp]
 theorem hilbertProjectiveDist_self (x : ι → ℝ) : hilbertProjectiveDist x x = 0 := by
   simp only [hilbertProjectiveDist_def, log_div_self, Real.iSup_const_zero]
@@ -120,7 +131,7 @@ theorem hilbertProjectiveDist_comm [Finite ι] (x y : ι → ℝ) :
       exact log_le_hilbertProjectiveDist x y j i) (hilbertProjectiveDist_nonneg x y)
   exact le_antisymm (key y x) (key x y)
 
-/-- The **triangle inequality** for Hilbert's projective metric. Only the middle vector needs
+/-- The *triangle inequality* for Hilbert's projective metric. Only the middle vector needs
 nonzero entries. -/
 theorem hilbertProjectiveDist_triangle [Finite ι] (x z : ι → ℝ) {y : ι → ℝ}
     (hy : ∀ i, y i ≠ 0) :
@@ -170,7 +181,7 @@ theorem hilbertProjectiveDist_mul_left {w : ι → ℝ} (hw : ∀ i, w i ≠ 0) 
   ring
 
 /-- A common diagonal scaling does not increase Hilbert's projective metric, whatever the scaling
-vector: a vanishing scaling entry makes the cross ratio `0 / 0 = 0`. -/
+vector: a vanishing scaling entry makes the cross ratio $`0 / 0 = 0`. -/
 theorem hilbertProjectiveDist_mul_left_le [Finite ι] (w x y : ι → ℝ) :
     hilbertProjectiveDist (w * x) (w * y) ≤ hilbertProjectiveDist x y := by
   refine hilbertProjectiveDist_le (fun i j ↦ ?_) (hilbertProjectiveDist_nonneg x y)
@@ -227,12 +238,12 @@ open TauCeti
 
 variable {ι κ : Type*}
 
-/-- **Birkhoff's projective diameter** of a matrix: the Hilbert projective diameter of its columns,
-`⨆ j, ⨆ j', hilbertProjectiveDist (fun i ↦ K i j) (fun i ↦ K i j')`.
+/-- *Birkhoff's projective diameter* of a matrix: the Hilbert projective diameter of its columns,
+{lean}`⨆ j, ⨆ j', hilbertProjectiveDist (fun i ↦ K i j) (fun i ↦ K i j')`.
 
 For a matrix with strictly positive entries this is the classical
-`Δ(K) = log max_{i, i', j, j'} (K i j * K i' j' / (K i j' * K i' j))`, and it bounds the Hilbert
-distance between any two images of nonnegative vectors under `K`. -/
+$`\Delta(K) = \log \max_{i, i', j, j'} \frac{K(i, j) \, K(i', j')}{K(i, j') \, K(i', j)}`, and it
+bounds the Hilbert distance between any two images of nonnegative vectors under {lean}`K`. -/
 noncomputable def projectiveDiameter (K : Matrix ι κ ℝ) : ℝ :=
   ⨆ j, ⨆ j', hilbertProjectiveDist (fun i ↦ K i j) (fun i ↦ K i j')
 
@@ -247,7 +258,7 @@ section Finite
 
 variable [Finite ι] [Finite κ]
 
-/-- Each logarithmic cross ratio of the entries of `K` is at most its projective diameter. -/
+/-- Each logarithmic cross ratio of the entries of {lean}`K` is at most its projective diameter. -/
 theorem log_le_projectiveDiameter (K : Matrix ι κ ℝ) (i i' : ι) (j j' : κ) :
     log (K i j * K i' j' / (K i j' * K i' j)) ≤ K.projectiveDiameter :=
   (log_le_hilbertProjectiveDist (fun i ↦ K i j) (fun i ↦ K i j') i i').trans <|
@@ -261,7 +272,7 @@ theorem projectiveDiameter_nonneg (K : Matrix ι κ ℝ) : 0 ≤ K.projectiveDia
   Real.iSup_nonneg fun _ ↦ Real.iSup_nonneg fun _ ↦ hilbertProjectiveDist_nonneg _ _
 
 omit [Finite ι] [Finite κ] in
-/-- Birkhoff's contraction factor `tanh (K.projectiveDiameter / 4)` is nonnegative. -/
+/-- Birkhoff's contraction factor {lean}`tanh (K.projectiveDiameter / 4)` is nonnegative. -/
 theorem tanh_projectiveDiameter_div_four_nonneg (K : Matrix ι κ ℝ) :
     0 ≤ tanh (K.projectiveDiameter / 4) := by
   rw [tanh_eq]
@@ -277,8 +288,8 @@ theorem projectiveDiameter_le {K : Matrix ι κ ℝ} {C : ℝ}
   Real.iSup_le (fun j ↦ Real.iSup_le (fun j' ↦ hilbertProjectiveDist_le (h · · j j') hC) hC) hC
 
 /-- The projective diameter of a two-by-two kernel is the absolute logarithm of its cross ratio.
-If an entry vanishes, every logarithmic cross ratio is `0` by the conventions `a / 0 = 0` and
-`Real.log 0 = 0` (or because the cross ratio is `1`), and both sides are `0`. -/
+If an entry vanishes, every logarithmic cross ratio is $`0` by the conventions $`a / 0 = 0` and
+{lean}`Real.log 0 = 0` (or because the cross ratio is $`1`), and both sides are $`0`. -/
 theorem projectiveDiameter_fin_two (K : Matrix (Fin 2) (Fin 2) ℝ) :
     K.projectiveDiameter = |log (K 0 0 * K 1 1 / (K 0 1 * K 1 0))| := by
   by_cases hK : ∀ i j, K i j ≠ 0
@@ -311,8 +322,8 @@ theorem projectiveDiameter_fin_two (K : Matrix (Fin 2) (Fin 2) ℝ) :
       (projectiveDiameter_nonneg K)
 
 omit [Finite ι] [Finite κ] in
-/-- The projective diameter of a matrix whose entries lie between `m > 0` and `M` is at most
-`2 * log (M / m)`. -/
+/-- The projective diameter of a matrix whose entries lie between $`m > 0` and {lean}`M` is at most
+{lean}`2 * log (M / m)`. -/
 theorem projectiveDiameter_le_two_mul_log_div {K : Matrix ι κ ℝ} {m M : ℝ} (hm : 0 < m)
     (hmM : m ≤ M) (hmK : ∀ i j, m ≤ K i j) (hKM : ∀ i j, K i j ≤ M) :
     K.projectiveDiameter ≤ 2 * log (M / m) := by
@@ -326,8 +337,8 @@ theorem projectiveDiameter_le_two_mul_log_div {K : Matrix ι κ ℝ} {m M : ℝ}
       (mul_pos hm hm) (mul_le_mul (hmK i j') (hmK i' j) hm.le (hK i j').le))
 
 omit [Finite ι] [Finite κ] in
-/-- Birkhoff's contraction factor of a matrix whose entries lie between `m > 0` and `M` is at most
-`(M - m) / (M + m)`. -/
+/-- Birkhoff's contraction factor of a matrix whose entries lie between $`m > 0` and {lean}`M` is at
+most $`(M - m) / (M + m)`. -/
 theorem tanh_projectiveDiameter_div_four_le {K : Matrix ι κ ℝ} {m M : ℝ} (hm : 0 < m)
     (hmM : m ≤ M) (hmK : ∀ i j, m ≤ K i j) (hKM : ∀ i j, K i j ≤ M) :
     tanh (K.projectiveDiameter / 4) ≤ (M - m) / (M + m) := by
@@ -363,8 +374,8 @@ end Finite
 
 variable [Finite ι] [Fintype κ]
 
-/-- The cross-ratio form of the projective diameter bound: for nonnegative `u` and `v`,
-`(K *ᵥ u) i * (K *ᵥ v) i' ≤ exp Δ(K) * ((K *ᵥ v) i * (K *ᵥ u) i')`. -/
+/-- The cross-ratio form of the projective diameter bound: for nonnegative {lean}`u` and {lean}`v`,
+$`(K u)(i) \cdot (K v)(i') \le \exp(\Delta(K)) \cdot ((K v)(i) \cdot (K u)(i'))`. -/
 private theorem mulVec_mul_mulVec_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j) {u v : κ → ℝ}
     (hu : ∀ j, 0 ≤ u j) (hv : ∀ j, 0 ≤ v j) (i i' : ι) :
     (K *ᵥ u) i * (K *ᵥ v) i' ≤ exp K.projectiveDiameter * ((K *ᵥ v) i * (K *ᵥ u) i') := by
@@ -416,9 +427,9 @@ two-dimensional quantity bounded by `((1 + λ s) / (λ + s)) ^ 2`, where `λ = e
 (`TauCeti.log_one_add_mul_exp_div_add_exp_le`) finishes the proof
 (`TauCeti.log_birkhoff_cross_ratio_le`). -/
 
-/-- The cross-ratio estimate behind Birkhoff's theorem, for `m * y ≤ x ≤ M * y` with `m < M`:
-every logarithmic cross ratio of `K *ᵥ x` and `K *ᵥ y` is at most
-`(l - 1) / (l + 1) * log (M / m)`, where `l = exp (Δ(K) / 2)`. -/
+/-- The cross-ratio estimate behind Birkhoff's theorem, for $`m \cdot y \le x \le M \cdot y` with
+$`m < M`: every logarithmic cross ratio of {lean}`K *ᵥ x` and {lean}`K *ᵥ y` is at most
+$`(l - 1) / (l + 1) \cdot \log (M / m)`, where $`l = \exp (\Delta(K) / 2)`. -/
 private theorem log_cross_mulVec_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j) {x y : κ → ℝ}
     {m M : ℝ} (hm : 0 < m) (hmx : ∀ j, m * y j ≤ x j) (hxM : ∀ j, x j ≤ M * y j) (hmM : m < M)
     (i i' : ι) :
@@ -451,9 +462,9 @@ private theorem log_cross_mulVec_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K 
   rw [← mul_div_mul_left ((K *ᵥ x) i * (K *ᵥ y) i') ((K *ᵥ y) i * (K *ᵥ x) i') hc]
   ring
 
-/-- **Birkhoff's contraction theorem.** A matrix `K` with strictly positive entries contracts
+/-- *Birkhoff's contraction theorem.* A matrix {lean}`K` with strictly positive entries contracts
 Hilbert's projective metric between strictly positive vectors by the factor
-`tanh (K.projectiveDiameter / 4)`, which is strictly less than `1`. -/
+{lean}`tanh (K.projectiveDiameter / 4)`, which is strictly less than $`1`. -/
 theorem hilbertProjectiveDist_mulVec_le {K : Matrix ι κ ℝ} (hK : ∀ i j, 0 < K i j)
     {x y : κ → ℝ} (hx : ∀ j, 0 < x j) (hy : ∀ j, 0 < y j) :
     hilbertProjectiveDist (K *ᵥ x) (K *ᵥ y) ≤

@@ -11,14 +11,16 @@ public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import TauCeti.Topology.Category.LightProfinite.Cartesian
 
+set_option doc.verso true
+
 /-!
 # The light condensed module of a topological module
 
-A topological module `E` over a ring `R` defines a light condensed `R`-module whose sections on a
-light profinite set `S` are the continuous maps `S → E`, with pointwise operations, and whose
+A topological module $`E` over a ring $`R` defines a light condensed $`R`-module whose sections on a
+light profinite set $`S` are the continuous maps $`S \to E`, with pointwise operations, and whose
 restriction maps are precomposition. Its underlying light condensed set is Mathlib's
-`TopCat.toLightCondSet`, which supplies the sheaf condition. This is how topological groups such as
-the real line enter the theory of light solid modules.
+{name}`TopCat.toLightCondSet`, which supplies the sheaf condition. This is how topological groups
+such as the real line enter the theory of light solid modules.
 -/
 
 public section
@@ -40,8 +42,8 @@ private noncomputable def continuousMapPresheaf : LightProfinite.{u}ᵒᵖ ⥤ M
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
 
-/-- The light condensed module of a topological module `E`: its sections on a light profinite set
-`S` are the continuous maps `S → E`. -/
+/-- The light condensed module of a topological module {lean}`E`: its sections on a light profinite
+set $`S` are the continuous maps $`S \to E`. -/
 noncomputable def lightCondModOfTop : LightCondMod.{u} R where
   obj := continuousMapPresheaf R E
   property := by
@@ -49,14 +51,14 @@ noncomputable def lightCondModOfTop : LightCondMod.{u} R where
     -- After forgetting the module structure this is the light condensed set of `E`.
     exact (TopCat.of E).toLightCondSet.property
 
-/-- Sections of `lightCondModOfTop R E`, presented as continuous maps. -/
+/-- Sections of {lean}`lightCondModOfTop R E`, presented as continuous maps. -/
 noncomputable def lightCondModOfTopSectionsEquiv (S : LightProfinite.{u}) :
     (lightCondModOfTop R E).obj.obj (op S) ≃ₗ[R] C(S, E) :=
   LinearEquiv.refl R _
 
 variable {R E}
 
-/-- Restricting a section of `lightCondModOfTop R E` is precomposition. -/
+/-- Restricting a section of {lean}`lightCondModOfTop R E` is precomposition. -/
 @[simp]
 lemma lightCondModOfTopSectionsEquiv_map_apply {S T : LightProfinite.{u}} (f : S ⟶ T)
     (φ : (lightCondModOfTop R E).obj.obj (op T)) (x : S) :
@@ -64,7 +66,8 @@ lemma lightCondModOfTopSectionsEquiv_map_apply {S T : LightProfinite.{u}} (f : S
       lightCondModOfTopSectionsEquiv R E T φ (f x) := by
   rfl
 
-/-- Sections of `lightCondModOfTop R E` on a triple product agree if they agree at every point. -/
+/-- Sections of {lean}`lightCondModOfTop R E` on a triple product agree if they agree at every
+point. -/
 lemma lightCondModOfTop_sections_ext₃ {A B C : LightProfinite.{u}}
     {x y : (lightCondModOfTop R E).obj.obj (op (A ⊗ (B ⊗ C)))}
     (h : ∀ a b c, lightCondModOfTopSectionsEquiv R E _ x (LightProfinite.prodMk a

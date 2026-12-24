@@ -13,22 +13,25 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Data.Nat.Choose.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial weights
 
-The binomial weights `b_j = p ^ j (1 - p) ^ (n - j) C(n, j)` are the probabilities of `j`
-successes in `n` trials of rate `p`; they sum to `1` by the binomial theorem (`add_pow`).
-Consecutive weights satisfy `b_{j+1} (j + 1) (1 - p) = b_j (n - j) p` in any ring, so
-in an ordered ring, for a rate in `[0, 1)`, the weights increase from `j` to `j + 1` when
-`(j + 1) (1 - p) ≤ (n - j) p` and decrease when the reverse inequality holds. Beyond `n` all
+The binomial weights $`b_j = p^j (1 - p)^{n - j} C(n, j)` are the probabilities of $`j`
+successes in $`n` trials of rate $`p`; they sum to $`1` by the binomial theorem ({name}`add_pow`).
+Consecutive weights satisfy $`b_{j+1} (j + 1) (1 - p) = b_j (n - j) p` in any ring, so
+in an ordered ring, for a rate in $`[0, 1)`, the weights increase from $`j` to $`j + 1` when
+$`(j + 1) (1 - p) \le (n - j) p` and decrease when the reverse inequality holds. Beyond $`n` all
 weights vanish.
 
 ## Main results
 
-* `TauCeti.binomial_succ_right_mul`: the recurrence between consecutive weights.
-* `TauCeti.binomial_le_binomial_succ_right` and `TauCeti.binomial_succ_right_le_binomial`: the
-  comparisons between consecutive weights.
+* {forward}`TauCeti.binomial_succ_right_mul`: the recurrence between consecutive weights.
+* {forward}`TauCeti.binomial_le_binomial_succ_right` and
+  {forward}`TauCeti.binomial_succ_right_le_binomial`: the comparisons between consecutive weights.
 -/
 
 public section
@@ -47,9 +50,9 @@ private theorem binomial_succ_right_mul_of_comm {R : Type*} [CommRing R] (n j : 
   · rw [Nat.choose_eq_zero_of_lt (by omega : n < j + 1), Nat.cast_zero, mul_zero] at hc ⊢
     linear_combination (-(p ^ j * (1 - p) ^ (n - j) * p)) * hc
 
-/-- **Consecutive binomial weights**: with `q = 1 - p`,
-`b_{j+1} (j + 1) q = b_j (n - j) p`, where `b_j = p ^ j q ^ (n - j) C(n, j)`. Beyond `n` both sides
-vanish. The ring need not be commutative, since `p`, `1 - p` and the casts commute. -/
+/-- *Consecutive binomial weights*: with $`q = 1 - p`, $`b_{j+1} (j + 1) q = b_j (n - j) p`, where
+$`b_j = p^j q^{n - j} C(n, j)`. Beyond {lean}`n` both sides vanish. The ring need not be
+commutative, since {lean}`p`, $`1 - p` and the casts commute. -/
 theorem binomial_succ_right_mul {R : Type*} [Ring R] (n j : ℕ) (p : R) :
     p ^ (j + 1) * (1 - p) ^ (n - (j + 1)) * n.choose (j + 1) * ((j + 1) * (1 - p)) =
       p ^ j * (1 - p) ^ (n - j) * n.choose j * ((n - j) * p) := by
@@ -59,8 +62,8 @@ theorem binomial_succ_right_mul {R : Type*} [Ring R] (n j : ℕ) (p : R) :
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The binomial weights increase from `j` to `j + 1` when `(j + 1) (1 - p) ≤ (n - j) p`, for a rate
-below `1`. -/
+/-- The binomial weights increase from {lean}`j` to $`j + 1` when $`(j + 1) (1 - p) \le (n - j) p`,
+for a rate below $`1`. -/
 theorem binomial_le_binomial_succ_right {n j : ℕ} {p : R} (hq : 0 < 1 - p)
     (h : ((j : R) + 1) * (1 - p) ≤ (n - j) * p) :
     p ^ j * (1 - p) ^ (n - j) * n.choose j ≤
@@ -79,8 +82,8 @@ theorem binomial_le_binomial_succ_right {n j : ℕ} {p : R} (hq : 0 < 1 - p)
     exact absurd h (not_le.2 (by positivity))
   · simp [Nat.choose_eq_zero_of_lt hj, Nat.choose_eq_zero_of_lt (hj.trans (Nat.lt_succ_self j))]
 
-/-- The binomial weights decrease from `j` to `j + 1` when `(n - j) p ≤ (j + 1) (1 - p)`, for a
-nonnegative rate. -/
+/-- The binomial weights decrease from {lean}`j` to $`j + 1` when $`(n - j) p \le (j + 1) (1 - p)`,
+for a nonnegative rate. -/
 theorem binomial_succ_right_le_binomial {n j : ℕ} {p : R} (hp : 0 ≤ p)
     (h : ((n : R) - j) * p ≤ (j + 1) * (1 - p)) :
     p ^ (j + 1) * (1 - p) ^ (n - (j + 1)) * n.choose (j + 1) ≤

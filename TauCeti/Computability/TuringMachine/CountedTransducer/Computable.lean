@@ -10,6 +10,8 @@ public import TauCeti.Computability.PolyTime
 import TauCeti.Computability.TuringMachine.Scan
 import Mathlib.Tactic.DeriveFintype
 
+set_option doc.verso true
+
 /-!
 # Polynomial-time realization of a counted transducer
 

@@ -12,26 +12,29 @@ import TauCeti.Data.ZMod.Two
 import TauCeti.Data.ZMod.Units
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary complements in dyadic ternary cyclic norms
 
-For odd coefficients `θ, θ, η`, this file constructs coordinates of the form
-`(X, Y, -r(X+Y))`, where `ηr = θ`. Their pairing with `(1,1,1)` vanishes, and
-their diagonal ternary norm equals either `2(m² + mn + n²)` or `2mn`.
-The mod-four relation between `θ` and `η` selects the identity. These public
+For odd coefficients $`\theta, \theta, \eta`, this file constructs coordinates of the form
+$`(X, Y, -r(X+Y))`, where $`\eta r = \theta`. Their pairing with $`(1,1,1)` vanishes, and
+their diagonal ternary norm equals either $`2(m^2 + mn + n^2)` or $`2mn`.
+The mod-four relation between $`\theta` and $`\eta` selects the identity. These public
 arithmetic identities supply coordinates for Nikulin's ternary cyclic relations.
 
 ## Main declarations
 
-* `ZMod.BinaryQuadraticForm.exists_ternary_complement_sq_add_mul_add_sq_of_modEq_four`:
-  square–product–square complement coordinates when `θ ≡ η (mod 4)`.
-* `ZMod.BinaryQuadraticForm.exists_ternary_complement_mul_of_modEq_four_neg`:
-  hyperbolic complement coordinates when `θ ≡ -η (mod 4)`.
+* {forward}`ZMod.BinaryQuadraticForm.exists_ternary_complement_sq_add_mul_add_sq_of_modEq_four`:
+  square–product–square complement coordinates when $`\theta \equiv \eta(\operatorname{mod}(4))`.
+* {forward}`ZMod.BinaryQuadraticForm.exists_ternary_complement_mul_of_modEq_four_neg`:
+  hyperbolic complement coordinates when $`\theta \equiv -\eta(\operatorname{mod}(4))`.
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*,
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_,
   Proposition 1.8.2(d).
 -/
 
@@ -39,8 +42,8 @@ public section
 
 namespace ZMod.BinaryQuadraticForm
 
-/-- Complement coordinates whose diagonal ternary norm with coefficients `θ, θ, η`
-equals `2(m² + mn + n²)` when `θ ≡ η (mod 4)`. -/
+/-- Complement coordinates whose diagonal ternary norm with coefficients $`\theta, \theta, \eta`
+equals $`2(m^2 + mn + n^2)` when $`\theta \equiv \eta(\operatorname{mod}(4))`. -/
 theorem exists_ternary_complement_sq_add_mul_add_sq_of_modEq_four (k : ℕ) {θ η : ℤ}
     (hθ : Odd θ) (hmod : θ ≡ η [ZMOD 4]) :
     ∃ r a b c d : ZMod (2 ^ (k + 1)), (η : ZMod (2 ^ (k + 1))) * r = θ ∧
@@ -85,8 +88,8 @@ theorem exists_ternary_complement_sq_add_mul_add_sq_of_modEq_four (k : ℕ) {θ 
     linear_combination 2 * hm +
       (1 + 4 * s) * ((a * m + b * n) + (c * m + d * n)) ^ 2 * hr
 
-/-- Complement coordinates whose diagonal ternary norm with coefficients `θ, θ, η`
-equals `2mn` when `θ ≡ -η (mod 4)`. -/
+/-- Complement coordinates whose diagonal ternary norm with coefficients $`\theta, \theta, \eta`
+equals $`2mn` when $`\theta \equiv -\eta(\operatorname{mod}(4))`. -/
 theorem exists_ternary_complement_mul_of_modEq_four_neg (k : ℕ) {θ η : ℤ}
     (hθ : Odd θ) (hmod : θ ≡ -η [ZMOD 4]) :
     ∃ r a b c d : ZMod (2 ^ (k + 1)), (η : ZMod (2 ^ (k + 1))) * r = θ ∧

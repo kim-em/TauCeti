@@ -11,41 +11,48 @@ public import Mathlib.Logic.Equiv.List
 public import Mathlib.Order.BoundedOrder.Basic
 public import Mathlib.Order.Hom.Basic
 public import Mathlib.Order.Max
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lexicographic order on lists
 
-If every partial sum of a list of positive natural numbers is at most the corresponding partial
-sum of a different list, then the first list is lexicographically smaller than the second. For
-lists of the same length, the lexicographic order for any relation is preserved by appending
-arbitrary lists (`List.Lex.append_of_length_eq`), and replacing a prefix by a lexicographically
-smaller list of the same length makes long prefixes smaller in the shortlex order
-(`List.Lex.shortlex_take_append`).
+If every partial sum of a list of positive natural numbers is at most the corresponding partial sum
+of a different list, then the first list is lexicographically smaller than the second. For lists of
+the same length, the lexicographic order for any relation is preserved by appending arbitrary lists
+({forward}`List.Lex.append_of_length_eq`), and replacing a prefix by a lexicographically smaller
+list of the same length makes long prefixes smaller in the shortlex order
+({forward}`List.Lex.shortlex_take_append`).
 
-Increasing the next letter after a prefix gives a strict upper bound for the original list
-and every smaller list (`List.lt_take_append_singleton_of_le`). A comparison with a shorter
-list survives truncation beyond that list's length and subsequent extension
-(`List.take_append_lt_of_lt_of_length_le`). Padding two lists on the right with a letter below
-all their entries keeps their comparison (`List.rightpad_lt_rightpad_iff`).
+Increasing the next letter after a prefix gives a strict upper bound for the original list and every
+smaller list ({forward}`List.lt_take_append_singleton_of_le`). A comparison with a shorter list
+survives truncation beyond that list's length and subsequent extension
+({forward}`List.take_append_lt_of_lt_of_length_le`). Padding two lists on the right with a letter
+below all their entries keeps their comparison ({forward}`List.rightpad_lt_rightpad_iff`).
 
-For a linear order `α`, the lexicographic order on `List α` has least element `[]`
-(`List.instOrderBot`), and it is dense as soon as `α` has no least element
-(`List.instDenselyOrdered`); in particular `(List ℚ, <)` is a dense linear order with least
-element `[]`. The parent `l.dropLast` of a nonempty list `l` is definable from the order and the
-lengths: it is the unique list `p` of length `l.length - 1` with `p < l` such that every `z` with
-`p < z < l` has length at least `l.length` (`List.eq_dropLast_iff`). Hence an order isomorphism
-`List α ≃o List β` preserving lengths preserves the parent (`OrderIso.map_dropLast`); an order
-isomorphism `e : α ≃o β` induces one entrywise (`OrderIso.listCongr`).
+For a linear order $`\alpha`, the lexicographic order on {forward_lean}`List α` has least element
+{lean}`[]` ({forward}`List.instOrderBot`), and it is dense as soon as $`\alpha` has no least element
+({forward}`List.instDenselyOrdered`); in particular $`(\operatorname{List}(\mathbb{Q}), <)` is a
+dense linear order with least element {lean}`[]`. The parent $`\operatorname{dropLast}(l)` of a
+nonempty list $`l` is definable from the order and the lengths: it is the unique list $`p` of length
+$`\operatorname{length}(l) - 1` with $`p < l` such that every $`z` with $`p < z < l` has length at
+least {name}`List.length` of $`l` ({forward}`List.eq_dropLast_iff`). Hence an order isomorphism
+$`\operatorname{List}(\alpha) \simeq_o \operatorname{List}(\beta)` preserving lengths preserves the
+parent ({forward}`OrderIso.map_dropLast`); an order isomorphism $`e : \alpha \simeq o \beta` induces
+one entrywise ({forward}`OrderIso.listCongr`).
 
-Over a linear order with a top element `⊤`, no word of length at most `m` exceeds `⊤ᵐ`
-(`List.not_replicate_top_lt`, `List.le_replicate_top`), and a word above `⊤ᵐ` is longer and begins
-with `⊤ᵐ` (`List.replicate_top_prefix_of_lt`). A word with a letter other than `⊤` is `P x ⊤ʲ`
-with `x < ⊤` (`List.exists_eq_append_cons_replicate_top`), and a word of the same length strictly
-between `P x ⊤ʲ` and `P ⊤ʲ⁺¹` is `P y R` with `x < y` (`List.exists_eq_append_cons_of_lt_of_le`).
+Over a linear order with a top element $`\top`, no word of length at most $`m` exceeds $`\top^m`
+({forward}`List.not_replicate_top_lt`, {forward}`List.le_replicate_top`), and a word above $`\top^m`
+is longer and begins with $`\top^m` ({forward}`List.replicate_top_prefix_of_lt`). A word with a
+letter other than $`\top` is $`P\, x\, \top^j` with $`x < \top`
+({forward}`List.exists_eq_append_cons_replicate_top`), and a word of the same length strictly
+between $`P\, x\, \top^j` and $`P\, \top^{j+1}` is $`P\, y\, R` with $`x < y`
+({forward}`List.exists_eq_append_cons_of_lt_of_le`).
 
 ## References
 
-* A. Montalbán, *Computable structure theory: within the arithmetic*, author's draft of Part 1
+* A. Montalbán, _Computable structure theory: within the arithmetic_, author's draft of Part 1
   (2019), Lemma VI.18.
 -/
 
@@ -53,8 +60,9 @@ public section
 
 namespace List
 
-/-- If every partial sum of `l₂` is at most the corresponding partial sum of `l₁`, the entries
-of `l₂` are positive and the lists differ, then `l₂` is lexicographically smaller than `l₁`. -/
+/-- If every partial sum of {lean}`l₂` is at most the corresponding partial sum of {lean}`l₁`, the
+entries of {lean}`l₂` are positive and the lists differ, then {lean}`l₂` is lexicographically
+smaller than {lean}`l₁`. -/
 theorem lex_lt_of_sum_take_le {l₁ l₂ : List ℕ} (hpos : ∀ i ∈ l₂, 0 < i)
     (hle : ∀ k : ℕ, (l₂.take k).sum ≤ (l₁.take k).sum) (hne : l₁ ≠ l₂) : l₂ < l₁ := by
   induction l₁ generalizing l₂ with
@@ -86,8 +94,9 @@ theorem Lex.append_of_length_eq {α : Type*} {r : α → α → Prop} {l₁ l₂
   | cons _ ih => exact .cons (ih (by simpa using hl))
   | rel h => exact .rel h
 
-/-- Replacing a prefix `l₂` of a list by a lexicographically smaller list `l₁` of the same length
-makes every prefix of length at least `l₂.length` smaller in the shortlex order. -/
+/-- Replacing a prefix {lean}`l₂` of a list by a lexicographically smaller list {lean}`l₁` of the
+same length makes every prefix of length at least {lean}`l₂.length` smaller in the shortlex order.
+-/
 theorem Lex.shortlex_take_append {α : Type*} {r : α → α → Prop} {l₁ l₂ : List α}
     (h : Lex r l₁ l₂) (hl : l₁.length = l₂.length) (l₃ : List α) {k : ℕ} (hk : l₂.length ≤ k) :
     Shortlex r ((l₁ ++ l₃).take k) ((l₂ ++ l₃).take k) := by
@@ -105,12 +114,12 @@ theorem lt_append_of_ne_nil {α : Type*} [LT α] (l : List α) {m : List α} (hm
     l < l ++ m := by
   simpa using append_left_lt (l₁ := l) (l₂ := []) (nil_lt_iff.2 hm)
 
-/-- A nonempty list is lexicographically larger than its parent `l.dropLast`. -/
+/-- A nonempty list is lexicographically larger than its parent {lean}`l.dropLast`. -/
 theorem dropLast_lt {α : Type*} [LT α] {l : List α} (hl : l ≠ []) : l.dropLast < l := by
   conv_rhs => rw [← dropLast_append_getLast hl]
   exact lt_append_of_ne_nil _ (by simp)
 
-/-- Padding two lists on the right with a letter `c` below all their entries keeps their
+/-- Padding two lists on the right with a letter {lean}`c` below all their entries keeps their
 lexicographic comparison. -/
 theorem rightpad_lt_rightpad_iff {α : Type*} [LT α] [Std.Asymm (α := α) (· < ·)]
     {s t : List α} {n : ℕ} {c : α} (hs : ∀ x ∈ s, c < x) (ht : ∀ x ∈ t, c < x) :
@@ -198,7 +207,7 @@ instance instOrderBot : OrderBot (List α) where
     | [] => le_rfl
     | _ :: _ => (nil_lt_cons _ _).le
 
-/-- The least element `⊥` of the lexicographic order is the empty list. -/
+/-- The least element {lean}`(⊥ : List α)` of the lexicographic order is the empty list. -/
 @[simp]
 theorem bot_eq_nil : (⊥ : List α) = [] := rfl
 
@@ -221,8 +230,8 @@ instance instDenselyOrdered [NoMinOrder α] : DenselyOrdered (List α) where
       exact ⟨a :: x' ++ [a], lt_append_of_ne_nil _ (by simp),
         append_lt_of_lt_of_not_prefix hxy hp⟩
 
-/-- Every list strictly between a nonempty list `l` and its parent `l.dropLast` is at least as
-long as `l`. -/
+/-- Every list strictly between a nonempty list {lean}`l` and its parent {lean}`l.dropLast` is at
+least as long as {lean}`l`. -/
 theorem length_le_of_dropLast_lt_of_lt {l z : List α} (h₁ : l.dropLast < z) (h₂ : z < l) :
     l.length ≤ z.length := by
   have hl : l ≠ [] := by rintro rfl; exact List.not_lt.2 (nil_le z) h₂
@@ -237,9 +246,9 @@ theorem length_le_of_dropLast_lt_of_lt {l z : List α} (h₁ : l.dropLast < z) (
     rw [dropLast_append_getLast hl] at this
     exact absurd (this.trans h₂) (lt_irrefl l)
 
-/-- The parent `l.dropLast` of a nonempty list `l` is definable from the lexicographic order
-and the lengths: it is the unique list `p` of length `l.length - 1` with `p < l` such that every
-`z` with `p < z < l` has length at least `l.length`. -/
+/-- The parent {lean}`l.dropLast` of a nonempty list {lean}`l` is definable from the lexicographic
+order and the lengths: it is the unique list {lean}`p` of length {lean}`l.length - 1` with $`p < l`
+such that every $`z` with $`p < z < l` has length at least {lean}`l.length`. -/
 theorem eq_dropLast_iff {l p : List α} (hl : l ≠ []) :
     p = l.dropLast ↔
       p.length + 1 = l.length ∧ p < l ∧ ∀ z, p < z → z < l → l.length ≤ z.length := by
@@ -263,7 +272,7 @@ variable [OrderTop α]
 
 /-! ### Words over an alphabet with a largest letter -/
 
-/-- No word of length at most `m` exceeds the word `⊤ᵐ`. -/
+/-- No word of length at most {lean}`m` exceeds the word $`\top^m`. -/
 theorem not_replicate_top_lt {B : List α} {m : ℕ} (h : B.length ≤ m) :
     ¬replicate m ⊤ < B := by
   induction B generalizing m with
@@ -275,11 +284,11 @@ theorem not_replicate_top_lt {B : List α} {m : ℕ} (h : B.length ≤ m) :
     · exact not_lt_of_ge le_top ha
     · exact ih (by simpa using h) hB
 
-/-- A word is at most the word `⊤ᵐ` of at least its length. -/
+/-- A word is at most the word $`\top^m` of at least its length. -/
 theorem le_replicate_top {B : List α} {m : ℕ} (h : B.length ≤ m) : B ≤ replicate m ⊤ :=
   not_lt.mp (not_replicate_top_lt h)
 
-/-- A word larger than `⊤ᵐ` is longer than `m` and begins with `⊤ᵐ`. -/
+/-- A word larger than $`\top^m` is longer than {lean}`m` and begins with $`\top^m`. -/
 theorem replicate_top_prefix_of_lt {B : List α} {m : ℕ} (h : replicate m ⊤ < B) :
     m < B.length ∧ replicate m ⊤ <+: B := by
   have hm : m < B.length := by
@@ -295,7 +304,8 @@ theorem replicate_top_prefix_of_lt {B : List α} {m : ℕ} (h : replicate m ⊤ 
     exact lt_asymm h this
   · exact heq ▸ take_prefix m B
 
-/-- A word containing a letter other than `⊤` is `P ++ x :: ⊤ʲ` with `x < ⊤`. -/
+/-- A word containing a letter other than $`\top` is $`P \mathbin{+\!\!+} x :: \top^j` with
+$`x < \top`. -/
 theorem exists_eq_append_cons_replicate_top {l : List α} (h : ∃ a ∈ l, a ≠ ⊤) :
     ∃ P x j, x < ⊤ ∧ l = P ++ x :: replicate j ⊤ := by
   induction l using reverseRecOn with
@@ -307,8 +317,8 @@ theorem exists_eq_append_cons_replicate_top {l : List α} (h : ∃ a ∈ l, a �
       exact ⟨P, x, j + 1, hx, by simp [replicate_succ']⟩
     · exact ⟨l, b, 0, lt_top_iff_ne_top.mpr hb, by simp⟩
 
-/-- **The sandwich lemma.** A word of the same length strictly above `P x ⊤ʲ` and at most
-`P ⊤ʲ⁺¹` begins with `P` followed by a letter larger than `x`. -/
+/-- *The sandwich lemma.* A word of the same length strictly above $`P\, x\, \top^j` and at most
+$`P\, \top^{j+1}` begins with {lean}`P` followed by a letter larger than {lean}`x`. -/
 theorem exists_eq_append_cons_of_lt_of_le {P B : List α} {x : α} {j : ℕ}
     (hB : B.length = P.length + (j + 1))
     (hlt : P ++ x :: replicate j ⊤ < B) (hle : B ≤ P ++ replicate (j + 1) ⊤) :
@@ -339,8 +349,8 @@ namespace OrderIso
 
 variable {α β : Type*} [LinearOrder α] [LinearOrder β]
 
-/-- An order isomorphism `e : α ≃o β`, applied entrywise, as an order isomorphism of the
-lexicographic orders on `List α` and `List β`. -/
+/-- An order isomorphism $`e : \alpha \simeq o \beta`, applied entrywise, as an order isomorphism of
+the lexicographic orders on {lean}`List α` and {lean}`List β`. -/
 def listCongr (e : α ≃o β) : List α ≃o List β where
   toEquiv := e.toEquiv.listEquivOfEquiv
   map_rel_iff' := by
@@ -353,16 +363,17 @@ def listCongr (e : α ≃o β) : List α ≃o List β where
       | rel hab => exact List.Lex.rel (e.strictMono hab)
     exact fun {_ _} ↦ hmono.le_iff_le
 
-/-- `e.listCongr` applies `e` to every entry. -/
+/-- {lean}`e.listCongr` applies {lean}`e` to every entry. -/
 @[simp]
 theorem listCongr_apply (e : α ≃o β) (l : List α) : e.listCongr l = l.map e := (rfl)
 
-/-- The inverse of `e.listCongr` applies `e.symm` to every entry. -/
+/-- The inverse of {lean}`e.listCongr` applies {lean}`e.symm` to every entry. -/
 @[simp]
 theorem listCongr_symm (e : α ≃o β) : e.listCongr.symm = e.symm.listCongr := (rfl)
 
 /-- An order isomorphism of lexicographic orders on lists that preserves lengths preserves the
-parent `l.dropLast`, which the order and the lengths determine (`List.eq_dropLast_iff`). -/
+parent {lean}`l.dropLast`, which the order and the lengths determine ({name}`List.eq_dropLast_iff`).
+-/
 theorem map_dropLast (Φ : List α ≃o List β) (hΦ : ∀ l, (Φ l).length = l.length) (l : List α) :
     Φ l.dropLast = (Φ l).dropLast := by
   rcases eq_or_ne l [] with rfl | hl

@@ -9,15 +9,19 @@ public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Nat.Find
 
+set_option doc.verso true
+
 /-!
 # Weighted partial intersections
 
 Choose at most one constraint at each index in a finite set. One can retain at least the
-original mass after weighting by a factor `r` per chosen constraint, with no single
+original mass after weighting by a factor $`r` per chosen constraint, with no single
 extension increasing the weighted mass. The labels at each index need not be finite:
 only the number of occupied indices is maximized.
 
-The selection argument is inspired by `New.Filling.sum_secondMoment_le` in
+The selection argument is inspired by
+{name (scope := "TauCeti.RepresentationTheory.Automorphic.Bessel.MomentConcentration")}`New.Filling.sum_secondMoment_le`
+in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean).
 -/
 
@@ -30,8 +34,8 @@ namespace Finset
 variable {ι α : Type*} {D : ι → Type*}
 
 open Classical in
-/-- The points in `s` lying in every constraint selected by `v`. An index assigned `none`
-places no restriction. -/
+/-- The points in {lean}`s` lying in every constraint selected by {lean}`v`. An index assigned
+{name}`none` places no restriction. -/
 noncomputable def partialIntersection (s : Finset α) (A : (i : ι) → D i → Finset α)
     (v : (i : ι) → Option (D i)) : Finset α :=
   s.filter fun x ↦ ∀ i d, v i = some d → x ∈ A i d
@@ -72,8 +76,8 @@ open Classical in
 
 open Classical in
 /-- Select a partial intersection with scaled mass at least the ambient mass. The mass of any
-single extension, multiplied by `r`, is no larger than the mass before extension.
-The weights may be signed, and `r` may be zero. -/
+single extension, multiplied by {lean}`r`, is no larger than the mass before extension.
+The weights may be signed, and {lean}`r` may be zero. -/
 theorem exists_partialIntersection_sum_le {R : Type*} [Semiring R] [LinearOrder R]
     [IsOrderedRing R] [Fintype ι] (s : Finset α)
     (A : (i : ι) → D i → Finset α) (β : α → R) {r : R} (hr : 0 ≤ r) :

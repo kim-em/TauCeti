@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Computability.Primrec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Earliest-discovery races
 
-`TauCeti.Staged.race` races two streams of finite observations. It retains the result seen at
-the first successful stage, preferring the left stream only when both first succeed at that
-stage. In particular, later discovery on the left cannot replace an earlier winner on the right.
-The tag, value, and any additional data in that value are all retained.
+{forward}`TauCeti.Staged.race` races two streams of finite observations. It retains the result seen
+at the first successful stage, preferring the left stream only when both first succeed at that
+stage. In particular, later discovery on the left cannot replace an earlier winner on the right. The
+tag, value, and any additional data in that value are all retained.
 
 No persistence hypothesis on the streams is needed for these finite-data results. Soundness
 for partial computations requires sound observations; in particular, retaining a transient
 observation from a moving oracle need not give a computation in the limit oracle.
 
 The race is primitive recursive uniformly in primitive-recursive streams. Its application to
-fixed-oracle computations is in `TauCeti.Computability.SingleOracle.Race`.
+fixed-oracle computations is in {module -checked}`TauCeti.Computability.SingleOracle.Race`.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace TauCeti.Staged
 variable {α β : Type*}
 
 /-- Retain the earliest discovered result of two streams, with a left tie rule. Stage zero is
-inspected as well. An absent result is `none`, not an arbitrary tagged default value. -/
+inspected as well. An absent result is {name}`none`, not an arbitrary tagged default value. -/
 def race (l : ℕ → Option α) (r : ℕ → Option β) : ℕ → Option (α ⊕ β)
   | 0 => (l 0).map Sum.inl <|> (r 0).map Sum.inr
   | s + 1 => race l r s <|> ((l (s + 1)).map Sum.inl <|> (r (s + 1)).map Sum.inr)
@@ -101,7 +104,7 @@ theorem race_eq_some_iff :
         subst t
         exact Or.inr ⟨race_eq_none_iff.2 fun u hu => hbefore u (by omega), htval⟩
 
-/-- A left result is retained exactly when the left stream succeeds at some stage `t ≤ s`
+/-- A left result is retained exactly when the left stream succeeds at some stage $`t \le s`
 at which neither stream had succeeded earlier. Simultaneous discovery on the right does not
 prevent a left win. -/
 @[simp]

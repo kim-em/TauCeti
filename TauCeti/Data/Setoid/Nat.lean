@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Congruence modulo `k + 1` as a kernel
+# Congruence modulo $`k + 1` as a kernel
 
-Congruence modulo `k + 1` on `ℕ` is the kernel `Setoid.ker (Fin.ofNat (k + 1))` of reduction into
-`Fin (k + 1)`. This file counts its classes and their elements.
+Congruence modulo $`k + 1` on $`\mathbb{N}` is the kernel
+{forward_lean}`Setoid.ker (Fin.ofNat (k + 1))` of reduction into {forward_lean}`Fin (k + 1)`. This
+file counts its classes and their elements.
 
 ## Main results
 
-* `Setoid.infinite_setOf_ker_finOfNat`: every class of congruence modulo `k + 1` is infinite.
-* `Setoid.enatCard_quotient_ker_finOfNat`: congruence modulo `k + 1` has `k + 1` classes.
+* {forward}`Setoid.infinite_setOf_ker_finOfNat`: every class of congruence modulo $`k + 1` is
+  infinite.
+* {forward}`Setoid.enatCard_quotient_ker_finOfNat`: congruence modulo $`k + 1` has $`k + 1` classes.
 -/
 
 public section
 
 namespace Setoid
 
-/-- Congruence modulo `k + 1` on `ℕ` has infinite classes. -/
+/-- Congruence modulo $`k + 1` on $`\mathbb{N}` has infinite classes. -/
 theorem infinite_setOf_ker_finOfNat (k x : ℕ) :
     {x' | ker (Fin.ofNat (k + 1)) x x'}.Infinite := by
   refine Set.infinite_of_injective_forall_mem (f := fun t : ℕ => x + (k + 1) * t)
     (fun a b h => by simpa using h) fun t => ?_
   simp [ker_def, Fin.ext_iff]
 
-/-- Congruence modulo `k + 1` on `ℕ` has `k + 1` classes. -/
+/-- Congruence modulo $`k + 1` on $`\mathbb{N}` has $`k + 1` classes. -/
 theorem enatCard_quotient_ker_finOfNat (k : ℕ) :
     ENat.card (Quotient (ker (Fin.ofNat (k + 1)))) = k + 1 := by
   rw [ENat.card_congr (quotientKerEquivOfSurjective (Fin.ofNat (k + 1))

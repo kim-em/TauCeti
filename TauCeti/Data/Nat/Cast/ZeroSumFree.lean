@@ -8,22 +8,24 @@ module
 public import Mathlib.Algebra.Group.Units.Basic
 public import Mathlib.Data.Nat.Cast.Defs
 
+set_option doc.verso true
+
 /-!
 # Natural-number casts in zero-sum-free additive monoids
 
-Mathlib expresses that a sum vanishes only when every summand does by the triviality of the
-additive units, `Subsingleton (AddUnits R)`. Natural-number casts commute with each other, so if
-the additive units are trivial and `1 ≠ 0`, no positive natural number casts to zero; this needs
-no commutativity of the addition. Such a cast need not be injective: in the Boolean semiring
-`1 + 1 = 1`. This is what lets natural-coefficient polynomials be evaluated without
-cancellation.
+Mathlib expresses that a sum vanishes only when every summand does by the triviality of the additive
+units, {lean}`∀ (R : Type) [AddMonoid R], Subsingleton (AddUnits R)`. Natural-number casts commute
+with each other, so if the additive units are trivial and $`1 \ne 0`, no positive natural number
+casts to zero; this needs no commutativity of the addition. Such a cast need not be injective: in
+the Boolean semiring $`1 + 1 = 1`. This is what lets natural-coefficient polynomials be evaluated
+without cancellation.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In an additive monoid with one with trivial additive units, in which `1 ≠ 0`, a natural
+/-- In an additive monoid with one with trivial additive units, in which $`1 \ne 0`, a natural
 number casts to zero only if it is zero. -/
 @[simp]
 theorem natCast_eq_zero_iff {R : Type*} [AddMonoidWithOne R] [Subsingleton (AddUnits R)]

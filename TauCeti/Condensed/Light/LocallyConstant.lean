@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Condensed.Discrete.Module
 
+set_option doc.verso true
+
 /-!
 # Sections of locally constant light condensed modules
 

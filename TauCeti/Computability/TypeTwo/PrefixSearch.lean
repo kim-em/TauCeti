@@ -9,29 +9,34 @@ public import TauCeti.Computability.SingleOracle.Code
 public import TauCeti.Computability.TypeTwo.Basic
 import TauCeti.Topology.MetricSpace.PiNat
 import TauCeti.Computability.SingleOracle.Staged.Search
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prefix-search program
 
-One oracle program `e` reads an advice stream `p` and an input stream `x` through the joined
-oracle `join p x`. On input `n` it looks along the prefixes of `x` for the first one whose advice
-entry `p (Nat.pair n (prefixCode x m))` is positive, and returns that entry minus one; it diverges
-when every entry along the prefixes vanishes. The program is chosen once, for every advice stream
-and every input.
+One oracle program $`e` reads an advice stream $`p` and an input stream $`x` through the joined
+oracle {forward_lean (ns := TauCeti.TypeTwo)}`join p x`. On input $`n` it looks along the prefixes
+of $`x` for the first one whose advice entry
+{forward_lean (ns := TauCeti.TypeTwo)}`p (Nat.pair n (prefixCode x m))` is positive, and returns
+that entry minus one; it diverges when every entry along the prefixes vanishes. The program is
+chosen once, for every advice stream and every input.
 
-The program searches over stages `k`. At stage `k` it sees the first `k` oracle answers, so the
-input entries below `k / 2` and the advice entries at addresses below `k`. A primitive recursive
-decoder walks the prefix lengths `m = 0, 1, …` on these answers: it returns the entry minus one at
-the first visible prefix whose entry is positive, and stops with nothing at the first prefix that
-is not yet visible. It never skips an undecided prefix, so whenever it answers, the answer belongs
-to the least successful prefix; and once that prefix and the addresses below it are visible, every
-later stage answers. Tau Ceti's `Code.exists_code_rfindOpt_answers` turns the decoder into one
-program, whose value is the answer of the first stage that answers.
+The program searches over stages $`k`. At stage $`k` it sees the first $`k` oracle answers, so the
+input entries below $`k / 2` and the advice entries at addresses below $`k`. A primitive recursive
+decoder walks the prefix lengths $`m = 0, 1, \ldots` on these answers: it returns the entry minus
+one at the first visible prefix whose entry is positive, and stops with nothing at the first prefix
+that is not yet visible. It never skips an undecided prefix, so whenever it answers, the answer
+belongs to the least successful prefix; and once that prefix and the addresses below it are visible,
+every later stage answers. Tau Ceti's
+{name (full := TauCeti.Oracle.Single.Code.exists_code_rfindOpt_answers)}`Code.exists_code_rfindOpt_answers`
+turns the decoder into one program, whose value is the answer of the first stage that answers.
 
 ## Main results
 
-* `TauCeti.TypeTwo.exists_prefixSearch`: one program returns the first positive advice entry along
-  the prefixes of the input, minus one, and diverges when there is none.
+* {forward}`TauCeti.TypeTwo.exists_prefixSearch`: one program returns the first positive advice
+  entry along the prefixes of the input, minus one, and diverges when there is none.
 -/
 
 public section
@@ -40,28 +45,30 @@ open TauCeti.Oracle.Single
 
 namespace TauCeti.TypeTwo
 
-/-- The advice address of the `m`-th prefix read from a list of answers: the input entries are
-read from the odd addresses, and their length-`m` prefix is coded as `prefixCode` codes it. -/
+/-- The advice address of the {lean}`m`-th prefix read from a list of answers: the input entries are
+read from the odd addresses, and their length-{lean}`m` prefix is coded as {name}`prefixCode` codes
+it. -/
 private def adviceAddress (n : ℕ) (L : List ℕ) (m : ℕ) : ℕ :=
   2 * Nat.pair n (Encodable.encode (PiNat.res (fun i => L.getD (2 * i + 1) 0) m))
 
-/-- One step of the search: the test at prefix length `m`, given the result `rest` of the search
-from `m + 1`. -/
+/-- One step of the search: the test at prefix length {lean}`m`, given the result {lean}`rest` of
+the search from $`m + 1`. -/
 private def searchStep (n k : ℕ) (L : List ℕ) (m : ℕ) (rest : Option ℕ) : Option ℕ :=
   if 2 * m ≤ k ∧ adviceAddress n L m < k then
     if 0 < L.getD (adviceAddress n L m) 0 then some (L.getD (adviceAddress n L m) 0 - 1) else rest
   else none
 
-/-- The bounded prefix search on the first `k` answers `L`, from prefix length `m`, with `fuel`
-steps: it returns the first positive visible entry minus one, and stops at the first prefix that is
-not yet visible. -/
+/-- The bounded prefix search on the first {lean}`k` answers {lean}`L`, from prefix length $`m`,
+with $`\mathit{fuel}` steps: it returns the first positive visible entry minus one, and stops at the
+first prefix that is not yet visible. -/
 private def searchFrom (n k : ℕ) (L : List ℕ) : ℕ → ℕ → Option ℕ
   | 0, _ => none
   | fuel + 1, m => searchStep n k L m (searchFrom n k L fuel (m + 1))
 
 variable {p x : ℕ → ℕ} {n k : ℕ}
 
-/-- On the answers of `join p x`, a visible prefix has the advice address of its prefix code. -/
+/-- On the answers of {lean}`join p x`, a visible prefix has the advice address of its prefix code.
+-/
 private theorem adviceAddress_eq {m : ℕ} (hm : 2 * m ≤ k) :
     adviceAddress n ((List.range k).map (join p x)) m = 2 * Nat.pair n (prefixCode x m) := by
   rw [adviceAddress, prefixCode_def, (PiNat.res_eq_res (y := x)).2 fun i hi => by
@@ -86,8 +93,8 @@ private theorem getD_adviceAddress {m : ℕ}
     Option.map_some, Option.getD_some]
   rw [adviceAddress_eq hm, join_two_mul]
 
-/-- **Soundness of the bounded search.** A result of the search from `m₀` on the answers of
-`join p x` is the first positive entry at or after `m₀`, minus one. -/
+/-- *Soundness of the bounded search.* A result of the search from {lean}`m₀` on the answers of
+{lean}`join p x` is the first positive entry at or after {lean}`m₀`, minus one. -/
 private theorem searchFrom_sound :
     ∀ {fuel m₀ v}, searchFrom n k ((List.range k).map (join p x)) fuel m₀ = some v →
       ∃ m, m₀ ≤ m ∧ 0 < p (Nat.pair n (prefixCode x m)) ∧
@@ -106,8 +113,8 @@ private theorem searchFrom_sound :
       · omega
       · exact hzero i h1 h2
 
-/-- **Eventual success of the bounded search.** If the entry at prefix length `m` is the first
-positive one, the search finds it once the prefix and the addresses up to `m` are visible. -/
+/-- *Eventual success of the bounded search.* If the entry at prefix length {lean}`m` is the first
+positive one, the search finds it once the prefix and the addresses up to {lean}`m` are visible. -/
 private theorem searchFrom_eq_some {m : ℕ} (hpos : 0 < p (Nat.pair n (prefixCode x m)))
     (hzero : ∀ i < m, p (Nat.pair n (prefixCode x i)) = 0)
     (hA : ∀ i ≤ m, 2 * Nat.pair n (prefixCode x i) < k) :
@@ -130,7 +137,8 @@ private theorem searchFrom_eq_some {m : ℕ} (hpos : 0 < p (Nat.pair n (prefixCo
     · simp only [h2, hadd, and_self, ↓reduceIte, hzero m₀ hlt, lt_irrefl]
       exact searchFrom_eq_some hpos hzero hA (by omega) (by omega)
 
-/-- The search stage `k` of the prefix-search program: the bounded search on the first `k` answers.
+/-- The search stage $`k` of the prefix-search program: the bounded search on the first $`k`
+answers.
 -/
 private def prefixSearchStep (q : ℕ × ℕ × List ℕ) : Option ℕ :=
   searchFrom q.1 q.2.1 q.2.2 (q.2.1 + 1) 0
@@ -139,8 +147,8 @@ private theorem prefixSearchStep_def (n k : ℕ) (L : List ℕ) :
     prefixSearchStep (n, k, L) = searchFrom n k L (k + 1) 0 :=
   (rfl)
 
-/-- **The unbounded search, correct.** If the entry at prefix length `m` is the first positive one,
-the search over all stages returns it minus one. -/
+/-- *The unbounded search, correct.* If the entry at prefix length {lean}`m` is the first positive
+one, the search over all stages returns it minus one. -/
 private theorem rfindOpt_prefixSearchStep_eq_some {m : ℕ}
     (hpos : 0 < p (Nat.pair n (prefixCode x m)))
     (hzero : ∀ i < m, p (Nat.pair n (prefixCode x i)) = 0) :
@@ -169,7 +177,7 @@ private theorem rfindOpt_prefixSearchStep_eq_some {m : ℕ}
     (not_lt.1 fun h => hpos.ne' (hzero' m (Nat.zero_le _) h))
   exact hv ▸ Part.get_mem ha
 
-/-- **The unbounded search diverges** when every entry along the prefixes vanishes. -/
+/-- *The unbounded search diverges* when every entry along the prefixes vanishes. -/
 private theorem rfindOpt_prefixSearchStep_eq_none (h : ∀ m, p (Nat.pair n (prefixCode x m)) = 0) :
     Nat.rfindOpt (fun k => prefixSearchStep (n, k, (List.range k).map (join p x))) = Part.none :=
   Part.eq_none_iff.2 fun a ha => by
@@ -197,8 +205,8 @@ private theorem searchFrom_succ (n k : ℕ) (L : List ℕ) (fuel m : ℕ) :
     searchFrom n k L (fuel + 1) m = searchStep n k L m (searchFrom n k L fuel (m + 1)) := by
   rw [searchFrom]
 
-/-- The search run backwards from the last prefix length: stage `j` is the search from `k + 1 - j`
-with `j` steps of fuel. -/
+/-- The search run backwards from the last prefix length: stage {lean}`j` is the search from
+$`k + 1 - j` with {lean}`j` steps of fuel. -/
 private def searchBack (n k : ℕ) (L : List ℕ) (j : ℕ) : Option ℕ :=
   Nat.rec none (fun j ih => searchStep n k L (k - j) ih) j
 
@@ -254,8 +262,9 @@ private theorem primrec_prefixSearchStep : Primrec prefixSearchStep := by
 
 /-! ### The prefix-search program -/
 
-/-- The prefix-search program: on input `n` it returns `p (Nat.pair n (prefixCode x m)) - 1`
-for the least `m` at which that entry is positive, and diverges when there is no such `m`. -/
+/-- The prefix-search program: on input $`n` it returns
+{forward_lean}`p (Nat.pair n (prefixCode x m)) - 1` for the least $`m`
+at which that entry is positive, and diverges when there is no such $`m`. -/
 theorem exists_prefixSearch :
     ∃ e : Code,
       (∀ p x n m, 0 < p (Nat.pair n (prefixCode x m)) →

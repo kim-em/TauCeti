@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.RecursiveIn
 
+set_option doc.verso true
+
 /-!
 # Staged partial functions
 
@@ -17,13 +19,14 @@ the resulting partial function is recursive in the same oracle.
 
 A cofinal increasing clock preserves the partial function, although it can change discovery
 times. Normalized bounded simulation yields such tables for fixed total oracles in
-`TauCeti.Computability.SingleOracle.Staged.Basic`.
+{module -checked}`TauCeti.Computability.SingleOracle.Staged.Basic`.
 
 ## References
 
-* Cameron Freer's [supplied-data staging interface](https://github.com/cameronfreer/computable-model-theory/blob/a1fe761/ComputableModelTheory/Computability/StagedPartial.lean)
-  bundles an effective approximation with a given partial function. Here the table and
-  persistence determine the partial function, and effectivity is a separate hypothesis.
+* Cameron Freer's [supplied-data staging
+  interface](https://github.com/cameronfreer/computable-model-theory/blob/a1fe761/ComputableModelTheory/Computability/StagedPartial.lean)
+  bundles an effective approximation with a given partial function. Here the table and persistence
+  determine the partial function, and effectivity is a separate hypothesis.
 -/
 
 public section

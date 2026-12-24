@@ -17,6 +17,9 @@ import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Qify
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary identities for binomial coefficients
@@ -24,57 +27,64 @@ import Mathlib.Tactic.Ring
 This file records arithmetic identities involving natural-number binomial coefficients.
 
 Besides four identities and a parity formula for the second binomial coefficient, the
-difference `C(n + 3, 3) - C(n + 1, 3) = (n + 1)²` of third binomial coefficients, the sum
-`2ⁿ - 2` of the inner binomial coefficients `C(n, i)`, `0 < i < n`, and the sum `2ⁿ` of all of
+difference $`C(n + 3, 3) - C(n + 1, 3) = (n + 1)^2` of third binomial coefficients, the sum
+$`2^n - 2` of the inner binomial coefficients $`C(n, i)`, $`0 < i < n`, and the sum $`2^n` of all of
 them over the antidiagonal, it develops Vandermonde's convolution
-`∑ i, C(A, i) * C(B, r - i) = C(A + B, r)` in the shape taken by factorial moments of a law
-supported on such a convolution: each summand is weighted by the falling factorial `(i)ₘ` of
+$`\sum_i C(A, i) \cdot C(B, r - i) = C(A + B, r)` in the shape taken by factorial moments of a law
+supported on such a convolution: each summand is weighted by the falling factorial $`(i)_m` of
 the summation index. The weighted sum is again a single binomial coefficient,
-`(A)ₘ * C(A + B - m, r - m)`, because `(i)ₘ` lowers both indices of `C(A, i)` at once.
+$`(A)_m \cdot C(A + B - m, r - m)`, because $`(i)_m` lowers both indices of $`C(A, i)` at once.
 
 ## Main results
 
-* `Nat.choose_two_add_mul_succ_div_two`: the sum of the second binomial coefficient and
+* {forward}`Nat.choose_two_add_mul_succ_div_two`: the sum of the second binomial coefficient and
   the triangular number is the corresponding square.
-* `Nat.mul_add_succ_self_div_two_eq_succ_choose_two_add`:
-  `p * (q + (p + 1)) / 2 = C(p + 1, 2) + p * q / 2`.
-* `Nat.add_choose_two`: the second binomial coefficient of a sum, with its cross term.
-* `Nat.add_three_choose_three`: `C(n + 3, 3) = C(n + 1, 3) + (n + 1)²`.
-* `Nat.two_mul_choose_two_add_mul`: `2 C(a, 2) + ab = a(a + b - 1)`, and its form
-  `Nat.two_mul_choose_two_add_mul_sub`: `2 C(i, 2) + i (n - i) = (n - 1) i` for `i ≤ n`.
-* `Nat.sq_eq_add_two_mul_choose_two`: `n² = n + 2 C(n, 2)`.
-* `Nat.add_choose_two_add_choose_two`: `C(m + i, 2) + C(i, 2) = (m + i - 1) i + C(m, 2)`.
-* `Nat.pow_three_sub_self_eq_mul_choose_two`: `g³ - g = (2g + 2) · C(g, 2)`.
-* `Nat.six_mul_choose_three`, `Nat.twentyFour_mul_choose_four`: the closed forms
-  `6 C(n + 3, 3) = (n + 3)(n + 2)(n + 1)` and `24 C(n + 4, 4) = (n + 4)(n + 3)(n + 2)(n + 1)`.
-* `Nat.even_choose_two_iff`, `Nat.neg_one_pow_choose_two`: `C(m, 2)` and `⌊m / 2⌋` have the same
-  parity, so `(-1) ^ C(m, 2) = (-1) ^ ⌊m / 2⌋`.
-* `Nat.neg_one_pow_succ_choose_two_mul_neg_one_pow`: the step
-  `(-1) ^ C(m + 1, 2) * (-1) ^ m = (-1) ^ C(m, 2)`.
-* `Nat.neg_one_pow_add_add_one_choose_two_mul`: the Koszul sign
-  `(-1) ^ C(p + q + 1, 2) * (-1) ^ C(q + 1, 2) * (-1) ^ C(p + 1, 2) = (-1) ^ (p q)`.
-* `Nat.sum_Icc_choose_eq_two_pow_sub_two`: the binomial coefficients `C(n, i)`, `0 < i < n`,
-  sum to `2ⁿ - 2`.
-* `Nat.sum_antidiagonal_choose`: the binomial coefficients `C(n, i)`, `i + j = n`, sum to `2ⁿ`.
-* `Nat.descFactorial_mul_choose`: a falling factorial of the lower index lowers both indices,
-  `(i)ₘ * C(A, i) = (A)ₘ * C(A - m, i - m)`.
-* `Nat.sum_range_descFactorial_mul_choose_mul_choose`: Vandermonde's convolution weighted by a
-  falling factorial of the summation index.
-* `Nat.add_choose_mul_choose_mul_choose`: choosing `r` of `i` objects and `s` of `j` objects
-  factors through choosing `r + s` of all `i + j` objects.
-* `Nat.add_choose_mul_mul_eq_mul_pred_mul_choose`: marking one element in each block of a partition.
-* `Nat.add_ascFactorial_mul_multichoose`: a rising factorial absorbed into a multiset
-  coefficient, `(r + k)⁽ᵐ⁾ * multichoose r k = r⁽ᵐ⁾ * multichoose (r + m) k`.
-* `Nat.multichoose_mul_factorial_mul_factorial`: `(n + 1) multichoose k · n! · k! = (n + k)!`.
-* `Nat.multichoose_three`: `multichoose 3 n = C(n + 2, 2)`.
-* `Nat.mem_filter_range_not_dvd_choose`: among `k ≤ n`, the condition `p ∤ n choose k` alone
-  decides membership, since `n choose k = 0` for `k > n`.
-* `Nat.add_one_mul_choose_succ_add_sub_mul_choose`: the weighted Pascal identity
-  `(j + 1) * C(m + 1, n + 1) + (n - j) * C(m, n + 1) = (j + 1 + (m - n)) * C(m, n)` for `j ≤ n`.
+* {forward}`Nat.mul_add_succ_self_div_two_eq_succ_choose_two_add`:
+  $`p \cdot (q + (p + 1)) / 2 = C(p + 1, 2) + p \cdot q / 2`.
+* {forward}`Nat.add_choose_two`: the second binomial coefficient of a sum, with its cross term.
+* {forward}`Nat.add_three_choose_three`: $`C(n + 3, 3) = C(n + 1, 3) + (n + 1)^2`.
+* {forward}`Nat.two_mul_choose_two_add_mul`: $`2 C(a, 2) + ab = a(a + b - 1)`, and its form
+  {forward}`Nat.two_mul_choose_two_add_mul_sub`: $`2 C(i, 2) + i (n - i) = (n - 1) i` for
+  $`i \le n`.
+* {forward}`Nat.sq_eq_add_two_mul_choose_two`: $`n^2 = n + 2 C(n, 2)`.
+* {forward}`Nat.add_choose_two_add_choose_two`: $`C(m + i, 2) + C(i, 2) = (m + i - 1) i + C(m, 2)`.
+* {forward}`Nat.pow_three_sub_self_eq_mul_choose_two`: $`g^3 - g = (2g + 2) \cdot C(g, 2)`.
+* {forward}`Nat.six_mul_choose_three`, {forward}`Nat.twentyFour_mul_choose_four`: the closed forms
+  $`6 C(n + 3, 3) = (n + 3)(n + 2)(n + 1)` and $`24 C(n + 4, 4) = (n + 4)(n + 3)(n + 2)(n + 1)`.
+* {forward}`Nat.even_choose_two_iff`, {forward}`Nat.neg_one_pow_choose_two`: $`C(m, 2)` and
+  $`\lfloor m / 2\rfloor` have the same parity, so $`(-1)^{C(m, 2)} = (-1)^{\lfloor m / 2\rfloor}`.
+* {forward}`Nat.neg_one_pow_succ_choose_two_mul_neg_one_pow`: the step
+  $`(-1)^C(m + 1, 2) \cdot (-1)^m = (-1)^C(m, 2)`.
+* {forward}`Nat.neg_one_pow_add_add_one_choose_two_mul`: the Koszul sign
+  $`(-1)^C(p + q + 1, 2) \cdot (-1)^C(q + 1, 2) \cdot (-1)^C(p + 1, 2) = (-1)^{p q}`.
+* {forward}`Nat.sum_Icc_choose_eq_two_pow_sub_two`: the binomial coefficients $`C(n, i)`,
+  $`0 < i < n`, sum to $`2^n - 2`.
+* {forward}`Nat.sum_antidiagonal_choose`: the binomial coefficients $`C(n, i)`, $`i + j = n`, sum to
+  $`2^n`.
+* {forward}`Nat.descFactorial_mul_choose`: a falling factorial of the lower index lowers both
+  indices, $`(i)_m \cdot C(A, i) = (A)_m \cdot C(A - m, i - m)`.
+* {forward}`Nat.sum_range_descFactorial_mul_choose_mul_choose`: Vandermonde's convolution weighted
+  by a falling factorial of the summation index.
+* {forward}`Nat.add_choose_mul_choose_mul_choose`: choosing $`r` of $`i` objects and $`s` of $`j`
+  objects factors through choosing $`r + s` of all $`i + j` objects.
+* {forward}`Nat.add_choose_mul_mul_eq_mul_pred_mul_choose`: marking one element in each block of a
+  partition.
+* {forward}`Nat.add_ascFactorial_mul_multichoose`: a rising factorial absorbed into a multiset
+  coefficient,
+  $`(r + k)^{(m)} \cdot \operatorname{multichoose}(r, k) = r^{(m)} \cdot \operatorname{multichoose}(r + m, k)`.
+* {forward}`Nat.multichoose_mul_factorial_mul_factorial`:
+  $`\operatorname{multichoose}(n + 1, k) \cdot n! \cdot k! = (n + k)!`.
+* {forward}`Nat.multichoose_three`: $`\operatorname{multichoose}(3, n) = C(n + 2, 2)`.
+* {forward}`Nat.mem_filter_range_not_dvd_choose`: among $`k \le n`, the condition
+  $`p \nmid \operatorname{choose}(n, k)` alone decides membership, since
+  $`\operatorname{choose}(n, k) = 0` for $`k > n`.
+* {forward}`Nat.add_one_mul_choose_succ_add_sub_mul_choose`: the weighted Pascal identity
+  $`(j + 1) \cdot C(m + 1, n + 1) + (n - j) \cdot C(m, n + 1) = (j + 1 + (m - n)) \cdot C(m, n)` for
+  $`j \le n`.
 
 ## References
 
-* R. L. Graham, D. E. Knuth, O. Patashnik, *Concrete Mathematics*, 2nd ed., Addison-Wesley, 1994,
+* R. L. Graham, D. E. Knuth, O. Patashnik, _Concrete Mathematics_, 2nd ed., Addison-Wesley, 1994,
   Section 5.1 (the absorption identity and Vandermonde's convolution, equation (5.27)).
 -/
 
@@ -84,7 +94,7 @@ open Finset
 
 namespace Nat
 
-/-- The sum of `N.choose 2` and the `N`th triangular number is `N ^ 2`. -/
+/-- The sum of {lean}`N.choose 2` and the {lean}`N`th triangular number is $`N^2`. -/
 theorem choose_two_add_mul_succ_div_two (N : ℕ) :
     N.choose 2 + N * (N + 1) / 2 = N * N := by
   rw [choose_two_right]
@@ -98,7 +108,7 @@ theorem choose_two_add_mul_succ_div_two (N : ℕ) :
     rw [hsum]
     ring
 
-/-- Adding `p + 1` to the second factor increases `p * q / 2` by `(p + 1).choose 2`. -/
+/-- Adding $`p + 1` to the second factor increases $`p \cdot q / 2` by {lean}`(p + 1).choose 2`. -/
 theorem mul_add_succ_self_div_two_eq_succ_choose_two_add (p q : ℕ) :
     p * (q + (p + 1)) / 2 = (p + 1).choose 2 + p * q / 2 := by
   obtain ⟨k, hk⟩ := (even_mul_succ_self p).two_dvd
@@ -108,7 +118,7 @@ theorem mul_add_succ_self_div_two_eq_succ_choose_two_add (p q : ℕ) :
   rw [hc, mul_add, hk]
   omega
 
-/-- The second binomial coefficient of a sum: `C(m + n, 2) = C(m, 2) + C(n, 2) + mn`. -/
+/-- The second binomial coefficient of a sum: $`C(m + n, 2) = C(m, 2) + C(n, 2) + mn`. -/
 theorem add_choose_two (m n : ℕ) : (m + n).choose 2 = m.choose 2 + n.choose 2 + m * n := by
   induction n with
   | zero => simp
@@ -120,12 +130,12 @@ theorem add_choose_two (m n : ℕ) : (m + n).choose 2 = m.choose 2 + n.choose 2 
       rw [h1, h2, ih, choose_one_right, choose_one_right]
       ring
 
-/-- `C(r + 1, 2) = C(r, 2) + r`. -/
+/-- $`C(r + 1, 2) = C(r, 2) + r`. -/
 theorem succ_choose_two (r : ℕ) : (r + 1).choose 2 = r.choose 2 + r := by
   simpa using add_choose_two r 1
 
-/-- Raising the upper index of `C(·, 3)` by two adds a square:
-`C(n + 3, 3) = C(n + 1, 3) + (n + 1)²`, that is `C(n + 3, 3) - C(n + 1, 3) = (n + 1)²`. -/
+/-- Raising the upper index of $`C(\cdot, 3)` by two adds a square:
+$`C(n + 3, 3) = C(n + 1, 3) + (n + 1)^2`, that is $`C(n + 3, 3) - C(n + 1, 3) = (n + 1)^2`. -/
 theorem add_three_choose_three (n : ℕ) : (n + 3).choose 3 = (n + 1).choose 3 + (n + 1) ^ 2 := by
   have h₃ := choose_succ_succ' (n + 2) 2
   have h₂ := choose_succ_succ' (n + 1) 2
@@ -135,7 +145,7 @@ theorem add_three_choose_three (n : ℕ) : (n + 3).choose 3 = (n + 1).choose 3 +
   rw [h₃, h₂, h₁]
   nlinarith [h]
 
-/-- Twice `C(a, 2)`, plus `ab`, is `a(a + b - 1)`, with truncated subtraction. -/
+/-- Twice $`C(a, 2)`, plus $`ab`, is $`a(a + b - 1)`, with truncated subtraction. -/
 theorem two_mul_choose_two_add_mul (a b : ℕ) : 2 * a.choose 2 + a * b = a * (a + b - 1) := by
   rcases a with _ | a
   · simp
@@ -143,19 +153,19 @@ theorem two_mul_choose_two_add_mul (a b : ℕ) : 2 * a.choose 2 + a * b = a * (a
     simp only [choose_one_right, Nat.add_right_comm a 1 b, Nat.add_sub_cancel] at this ⊢
     linarith
 
-/-- The ordered pairs from `n` elements consist of `n` diagonal pairs and two orderings
+/-- The ordered pairs from {lean}`n` elements consist of {lean}`n` diagonal pairs and two orderings
 of each unordered pair of distinct elements. -/
 theorem sq_eq_add_two_mul_choose_two (n : ℕ) : n ^ 2 = n + 2 * n.choose 2 := by
   have h := two_mul_choose_two_add_mul n 1
   simp only [mul_one, Nat.add_sub_cancel, ← sq] at h
   omega
 
-/-- `2 C(i, 2) + i (n - i) = (n - 1) i` for `i ≤ n`, that is `i(i-1) + i(n-i) = i(n-1)`. -/
+/-- $`2 C(i, 2) + i (n - i) = (n - 1) i` for $`i \le n`, that is $`i(i-1) + i(n-i) = i(n-1)`. -/
 theorem two_mul_choose_two_add_mul_sub {n i : ℕ} (hi : i ≤ n) :
     2 * i.choose 2 + i * (n - i) = (n - 1) * i := by
   rw [two_mul_choose_two_add_mul, Nat.add_sub_cancel' hi, mul_comm]
 
-/-- `C(m + i, 2) + C(i, 2) = (m + i - 1) i + C(m, 2)`. -/
+/-- $`C(m + i, 2) + C(i, 2) = (m + i - 1) i + C(m, 2)`. -/
 theorem add_choose_two_add_choose_two (m i : ℕ) :
     (m + i).choose 2 + i.choose 2 = (m + i - 1) * i + m.choose 2 := by
   rcases Nat.eq_zero_or_pos (m + i) with h | h
@@ -164,7 +174,7 @@ theorem add_choose_two_add_choose_two (m i : ℕ) :
   push_cast [Nat.cast_choose_two]
   ring
 
-/-- `g³ - g = (2g + 2) · C(g, 2)`. -/
+/-- $`g^3 - g = (2g + 2) \cdot C(g, 2)`. -/
 theorem pow_three_sub_self_eq_mul_choose_two (g : ℕ) :
     g ^ 3 - g = (2 * g + 2) * g.choose 2 := by
   have h2 : g.choose 2 * 2 = g * (g - 1) := by
@@ -178,22 +188,22 @@ theorem pow_three_sub_self_eq_mul_choose_two (g : ℕ) :
     rw [h]
     exact Nat.sub_eq_of_eq_add (by ring)
 
-/-- The closed form `6 C(n + 3, 3) = (n + 3)(n + 2)(n + 1)`. -/
+/-- The closed form $`6 C(n + 3, 3) = (n + 3)(n + 2)(n + 1)`. -/
 theorem six_mul_choose_three (n : ℕ) :
     6 * (n + 3).choose 3 = (n + 3) * (n + 2) * (n + 1) := by
   rw [show (6 : ℕ) = (3 : ℕ).factorial from rfl, ← descFactorial_eq_factorial_mul_choose]
   simp [descFactorial_succ]
   ring
 
-/-- The closed form `24 C(n + 4, 4) = (n + 4)(n + 3)(n + 2)(n + 1)`. -/
+/-- The closed form $`24 C(n + 4, 4) = (n + 4)(n + 3)(n + 2)(n + 1)`. -/
 theorem twentyFour_mul_choose_four (n : ℕ) :
     24 * (n + 4).choose 4 = (n + 4) * (n + 3) * (n + 2) * (n + 1) := by
   rw [show (24 : ℕ) = (4 : ℕ).factorial from rfl, ← descFactorial_eq_factorial_mul_choose]
   simp [descFactorial_succ]
   ring
 
-/-- `C(m, 2)` and `⌊m / 2⌋` have the same parity: going from `m` to `m + 2` adds `2m + 1` to the
-first and `1` to the second. -/
+/-- $`C(m, 2)` and $`\lfloor m / 2\rfloor` have the same parity: going from {lean}`m` to $`m + 2`
+adds $`2m + 1` to the first and $`1` to the second. -/
 theorem even_choose_two_iff (m : ℕ) : Even (m.choose 2) ↔ Even (m / 2) := by
   induction m using twoStepInduction with
   | zero => decide
@@ -205,22 +215,22 @@ theorem even_choose_two_iff (m : ℕ) : Even (m.choose 2) ↔ Even (m / 2) := by
     rw [h, show (m + 2) / 2 = m / 2 + 1 by omega]
     simp [even_add_one, parity_simps, ih]
 
-/-- The sign `(-1) ^ C(m, 2)` of the order-reversing permutation of `m` letters is
-`(-1) ^ ⌊m / 2⌋`. -/
+/-- The sign $`(-1)^C(m, 2)` of the order-reversing permutation of {lean}`m` letters is
+$`(-1)^{\lfloor m / 2\rfloor}`. -/
 theorem neg_one_pow_choose_two {R : Type*} [Monoid R] [HasDistribNeg R] (m : ℕ) :
     (-1 : R) ^ m.choose 2 = (-1) ^ (m / 2) :=
   neg_one_pow_congr (even_choose_two_iff m)
 
-/-- Raising `m` to `m + 1` multiplies the sign `(-1) ^ C(m, 2)` by `(-1) ^ m`, since
-`C(m + 1, 2) = C(m, 2) + m`; equivalently `(-1) ^ C(m + 1, 2) * (-1) ^ m = (-1) ^ C(m, 2)`. -/
+/-- Raising {lean}`m` to $`m + 1` multiplies the sign $`(-1)^C(m, 2)` by $`(-1)^m`, since
+$`C(m + 1, 2) = C(m, 2) + m`; equivalently $`(-1)^C(m + 1, 2) \cdot (-1)^m = (-1)^C(m, 2)`. -/
 theorem neg_one_pow_succ_choose_two_mul_neg_one_pow {R : Type*} [Monoid R] [HasDistribNeg R]
     (m : ℕ) : (-1 : R) ^ (m + 1).choose 2 * (-1) ^ m = (-1) ^ m.choose 2 := by
   rw [choose_succ_succ', choose_one_right, add_comm, pow_add, mul_assoc, ← pow_add,
     Even.neg_one_pow ⟨m, rfl⟩, mul_one]
 
-/-- The signs `(-1) ^ C(p + q + 1, 2)`, `(-1) ^ C(q + 1, 2)` and `(-1) ^ C(p + 1, 2)` of the
-reversals of `p + q + 1`, `q + 1` and `p + 1` letters multiply to the Koszul sign `(-1) ^ (p q)`,
-since `C(p + q + 1, 2) = C(p + 1, 2) + C(q + 1, 2) + p q`. -/
+/-- The signs $`(-1)^C(p + q + 1, 2)`, $`(-1)^C(q + 1, 2)` and $`(-1)^C(p + 1, 2)` of the
+reversals of $`p + q + 1`, $`q + 1` and $`p + 1` letters multiply to the Koszul sign $`(-1)^{p q}`,
+since $`C(p + q + 1, 2) = C(p + 1, 2) + C(q + 1, 2) + p q`. -/
 theorem neg_one_pow_add_add_one_choose_two_mul {R : Type*} [Monoid R] [HasDistribNeg R]
     (p q : ℕ) :
     (-1 : R) ^ (p + q + 1).choose 2 * ((-1) ^ (q + 1).choose 2 * (-1) ^ (p + 1).choose 2) =
@@ -229,7 +239,7 @@ theorem neg_one_pow_add_add_one_choose_two_mul {R : Type*} [Monoid R] [HasDistri
     choose_succ_succ' p, choose_one_right, choose_one_right, choose_one_right]
   exact neg_one_pow_congr (by simp only [Nat.reduceAdd, Nat.even_iff]; omega)
 
-/-- The binomial coefficients `C(n, i)` with `0 < i < n` sum to `2ⁿ - 2`. -/
+/-- The binomial coefficients $`C(n, i)` with $`0 < i < n` sum to $`2^n - 2`. -/
 theorem sum_Icc_choose_eq_two_pow_sub_two (n : ℕ) :
     ∑ i ∈ Icc 1 (n - 1), n.choose i = 2 ^ n - 2 := by
   rcases n with _ | n
@@ -241,28 +251,29 @@ theorem sum_Icc_choose_eq_two_pow_sub_two (n : ℕ) :
   simp at h
   omega
 
-/-- The binomial coefficients `C(n, i)`, summed over the antidiagonal `i + j = n`, sum to `2ⁿ`:
-the antidiagonal form of `Nat.sum_range_choose`. -/
+/-- The binomial coefficients $`C(n, i)`, summed over the antidiagonal $`i + j = n`, sum to $`2^n`:
+the antidiagonal form of {name}`Nat.sum_range_choose`. -/
 theorem sum_antidiagonal_choose (n : ℕ) : ∑ ij ∈ antidiagonal n, n.choose ij.1 = 2 ^ n := by
   rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
   exact sum_range_choose n
 
-/-- **A falling factorial of the lower index lowers both indices of a binomial coefficient:**
-`(i)ₘ * C(A, i) = (A)ₘ * C(A - m, i - m)` for `m ≤ i`.
+/-- *A falling factorial of the lower index lowers both indices of a binomial coefficient:*
+$`(i)_m \cdot C(A, i) = (A)_m \cdot C(A - m, i - m)` for $`m \le i`.
 
-Both sides count the pairs consisting of an `i`-element subset of an `A`-element set and an
-ordered `m`-tuple of distinct elements of that subset. The hypothesis `m ≤ i` is needed: for
-`i < m` the left-hand side vanishes while the right-hand side need not. -/
+Both sides count the pairs consisting of an {lean}`i`-element subset of an {lean}`A`-element set and
+an ordered {lean}`m`-tuple of distinct elements of that subset. The hypothesis $`m \le i` is needed:
+for $`i < m` the left-hand side vanishes while the right-hand side need not. -/
 theorem descFactorial_mul_choose {m i : ℕ} (hmi : m ≤ i) (A : ℕ) :
     i.descFactorial m * A.choose i = A.descFactorial m * (A - m).choose (i - m) := by
   rw [descFactorial_eq_factorial_mul_choose, descFactorial_eq_factorial_mul_choose,
     mul_assoc, mul_assoc, mul_comm (i.choose m) (A.choose i), choose_mul hmi]
 
-/-- **A rising factorial absorbed into a multiset coefficient:**
-`(r + k)⁽ᵐ⁾ * multichoose r k = r⁽ᵐ⁾ * multichoose (r + m) k`, where `n⁽ᵐ⁾` is the rising
-factorial `n.ascFactorial m` and `multichoose r k = C(r + k - 1, k)`.
+/-- *A rising factorial absorbed into a multiset coefficient:*
+$`(r + k)^{(m)} \cdot \operatorname{multichoose}(r, k) = r^{(m)} \cdot \operatorname{multichoose}(r + m, k)`,
+where $`n^{(m)}` is the rising factorial {name}`Nat.ascFactorial` and
+$`\operatorname{multichoose}(r, k) = C(r + k - 1, k)`.
 
-No hypothesis is needed: for `r = 0` both sides vanish unless `k = m = 0`. -/
+No hypothesis is needed: for $`r = 0` both sides vanish unless $`k = m = 0`. -/
 theorem add_ascFactorial_mul_multichoose (r m k : ℕ) :
     (r + k).ascFactorial m * r.multichoose k = r.ascFactorial m * (r + m).multichoose k := by
   -- Multiplying by `k !` turns both sides into `r⁽ᵏ⁺ᵐ⁾`, since `k ! * multichoose r k = r⁽ᵏ⁾`.
@@ -275,23 +286,25 @@ theorem add_ascFactorial_mul_multichoose (r m k : ℕ) :
     _ = k ! * (r.ascFactorial m * (r + m).multichoose k) := by
       rw [ascFactorial_eq_factorial_mul_choose' (r + m) k, multichoose_eq]; ring
 
-/-- Multichoose numbers with factorials cleared: `(n + 1) multichoose k · n! · k! = (n + k)!`. -/
+/-- Multichoose numbers with factorials cleared:
+$`\operatorname{multichoose}(n + 1, k) \cdot n! \cdot k! = (n + k)!`. -/
 theorem multichoose_mul_factorial_mul_factorial (n k : ℕ) :
     (n + 1).multichoose k * (n ! * k !) = (n + k)! := by
   rw [multichoose_eq, show n + 1 + k - 1 = n + k by omega, ← mul_assoc]
   exact add_choose_mul_factorial_mul_factorial _ _
 
 /-- The multiset coefficients with three kinds of objects are the second binomial coefficients:
-`multichoose 3 n = C(n + 2, 2)`. -/
+$`\operatorname{multichoose}(3, n) = C(n + 2, 2)`. -/
 theorem multichoose_three (n : ℕ) : multichoose 3 n = (n + 2).choose 2 := by
   have h : 3 + n - 1 = n + 2 := by omega
   rw [multichoose_eq, h, choose_symm_add]
 
-/-- **Vandermonde's convolution weighted by a falling factorial of the summation index.**
+/-- *Vandermonde's convolution weighted by a falling factorial of the summation index.*
 
-Weighting the `i`th summand of `∑ i, C(A, i) * C(B, r - i) = C(A + B, r)` by `(i)ₘ` multiplies
-the value by `(A)ₘ` and lowers both indices by `m`. After division by `C(A + B, r)`, the cases
-`m = 1` and `m = 2` give the first two factorial moments of a hypergeometric law. -/
+Weighting the $`i`th summand of $`\sum_i C(A, i) \cdot C(B, r - i) = C(A + B, r)` by $`(i)_m`
+multiplies the value by $`(A)_m` and lowers both indices by {lean}`m`. After division by
+$`C(A + B, r)`, the cases $`m = 1` and $`m = 2` give the first two factorial moments of a
+hypergeometric law. -/
 theorem sum_range_descFactorial_mul_choose_mul_choose {m r : ℕ} (hmr : m ≤ r) (A B : ℕ) :
     ∑ i ∈ range (r + 1), i.descFactorial m * (A.choose i * B.choose (r - i)) =
       A.descFactorial m * (A + B - m).choose (r - m) := by
@@ -322,13 +335,13 @@ theorem sum_range_descFactorial_mul_choose_mul_choose {m r : ℕ} (hmr : m ≤ r
   · rw [descFactorial_eq_zero_iff_lt.2 hmA] at key ⊢
     simpa using key
 
-/-- **Choosing from two blocks at once.** Choosing an `i`-element block of `i + j` objects, then
-`r` elements of that block and `s` elements of its complement, amounts to choosing the `r + s`
-selected elements first, then which `r` of them lie in the block, and finally which `j - s` of the
-unselected elements lie in the complement:
-`C(i + j, i) * C(i, r) * C(j, s) = C(i + j, r + s) * C(r + s, r) * C(i + j - (r + s), j - s)`.
+/-- *Choosing from two blocks at once.* Choosing an {lean}`i`-element block of $`i + j` objects,
+then {lean}`r` elements of that block and {lean}`s` elements of its complement, amounts to choosing
+the $`r + s` selected elements first, then which {lean}`r` of them lie in the block, and finally
+which $`j - s` of the unselected elements lie in the complement:
+$`C(i + j, i) \cdot C(i, r) \cdot C(j, s) = C(i + j, r + s) \cdot C(r + s, r) \cdot C(i + j - (r + s), j - s)`.
 
-In particular `C(i + j, r + s)` divides `C(i + j, i) * C(i, r) * C(j, s)`. -/
+In particular $`C(i + j, r + s)` divides $`C(i + j, i) \cdot C(i, r) \cdot C(j, s)`. -/
 theorem add_choose_mul_choose_mul_choose {i j r s : ℕ} (hs : s ≤ j) :
     (i + j).choose i * i.choose r * j.choose s =
       (i + j).choose (r + s) * (r + s).choose r * (i + j - (r + s)).choose (j - s) := by
@@ -342,9 +355,9 @@ theorem add_choose_mul_choose_mul_choose {i j r s : ℕ} (hs : s ≤ j) :
     choose_mul hs, ← mul_assoc, choose_mul (le_add_right r s),
     Nat.add_sub_cancel_left, Nat.sub_sub]
 
-/-- Marking one member of an `a`-element subset and one member of its `b`-element complement
-gives the same count as first choosing the two marked elements in order, then choosing the
-remaining `a - 1` members of the subset. -/
+/-- Marking one member of an {lean}`a`-element subset and one member of its {lean}`b`-element
+complement gives the same count as first choosing the two marked elements in order, then choosing
+the remaining $`a - 1` members of the subset. -/
 theorem add_choose_mul_mul_eq_mul_pred_mul_choose {a b : ℕ} (ha : 0 < a) :
     (a + b).choose a * (a * b) =
       ((a + b) * (a + b - 1)) * (a + b - 2).choose (a - 1) := by
@@ -359,16 +372,16 @@ theorem add_choose_mul_mul_eq_mul_pred_mul_choose {a b : ℕ} (ha : 0 < a) :
     _ = ((a + b).choose 2 * 2) * (a + b - 2).choose (a - 1) := h
     _ = _ := by rw [htwo]
 
-/-- Membership in the set of `k ≤ n` with `p ∤ n choose k` only depends on the divisibility:
-`n choose k = 0` is divisible by `p` for `k > n`. -/
+/-- Membership in the set of $`k \le n` with $`p \nmid \operatorname{choose}(n, k)` only depends on
+the divisibility: $`\operatorname{choose}(n, k) = 0` is divisible by {lean}`p` for $`k > n`. -/
 theorem mem_filter_range_not_dvd_choose {p n k : ℕ} :
     k ∈ {k ∈ range (n + 1) | ¬p ∣ n.choose k} ↔ ¬p ∣ n.choose k := by
   refine ⟨fun h ↦ (mem_filter.mp h).2, fun h ↦ mem_filter.mpr ⟨mem_range.mpr ?_, h⟩⟩
   by_contra! hk
   exact h (by simp [choose_eq_zero_of_lt (lt_of_succ_le hk)])
 
-/-- Weighted Pascal identity combining `(m + 1).choose (n + 1)` and `m.choose (n + 1)` into
-`m.choose n` when `j ≤ n`. -/
+/-- Weighted Pascal identity combining {lean}`(m + 1).choose (n + 1)` and {lean}`m.choose (n + 1)`
+into {lean}`m.choose n` when $`j \le n`. -/
 theorem add_one_mul_choose_succ_add_sub_mul_choose {m n j : ℕ} (hjn : j ≤ n) :
     (j + 1) * (m + 1).choose (n + 1) + (n - j) * m.choose (n + 1) =
       (j + 1 + (m - n)) * m.choose n := by

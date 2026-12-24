@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.List.Cycle
 public import TauCeti.Data.List.Zip
 
+set_option doc.verso true
+
 /-!
 # Chains on extended lists
 
@@ -77,9 +79,9 @@ theorem IsRotated.isChain_append_self_iff {l l' : List α} (h : l ~r l') :
     (l ++ l).IsChain R ↔ (l' ++ l').IsChain R := by
   rw [List.isChain_append_self_iff, List.isChain_append_self_iff, Cycle.coe_eq_coe.2 h]
 
-/-- A cyclic version of `List.IsChain.append_overlap`: chains running from a nonempty block `l₁`
-to a nonempty block `l₃` and from `l₃` back to `l₁` close up to a chain on the cycle
-`l₁ ++ l₂ ++ l₃ ++ l₄`. -/
+/-- A cyclic version of {name}`List.IsChain.append_overlap`: chains running from a nonempty block
+{lean}`l₁` to a nonempty block {lean}`l₃` and from {lean}`l₃` back to {lean}`l₁` close up to a chain
+on the cycle $`l_1 ++ l_2 ++ l_3 ++ l_4`. -/
 theorem IsChain.append_self_of_overlap {l₁ l₂ l₃ l₄ : List α} (h : (l₁ ++ l₂ ++ l₃).IsChain R)
     (h' : (l₃ ++ l₄ ++ l₁).IsChain R) (h₁ : l₁ ≠ []) (h₃ : l₃ ≠ []) :
     (l₁ ++ l₂ ++ l₃ ++ l₄ ++ (l₁ ++ l₂ ++ l₃ ++ l₄)).IsChain R := by

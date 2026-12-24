@@ -10,30 +10,34 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.ConsumerTheoryDuality.IndirectUtility
 
+set_option doc.verso true
+
 /-!
 # Roy's identity
 
-Write `V (q, m') = v(q, m')` for the indirect utility as a function of prices and income
-together. Roy's identity says that every bundle `x` in the Marshallian demand at `(p, m)`
-satisfies `∂V/∂pⱼ + xⱼ ∂V/∂m = 0`, so that `xⱼ = −(∂V/∂pⱼ)/(∂V/∂m)` where `∂V/∂m ≠ 0`.
+Write $`V(q, m') = v(q, m')` for the indirect utility as a function of prices and income together.
+Roy's identity says that every bundle $`x` in the Marshallian demand at $`(p, m)` satisfies
+$`\partial V/\partial p_j + x_j \partial V/\partial m = 0`, so that
+$`x_j = -(\partial V/\partial p_j)/(\partial V/\partial m)` where $`\partial V/\partial m \ne 0`.
 
-No semicontinuity or nonsatiation of `u` and no uniqueness of demand is assumed. Where `V` is
-not differentiable, `fderiv` is `0` and both identities hold trivially. The partial derivative
-in `pⱼ` is `fderiv` applied to `(Pi.single j 1, 0)`, and the partial derivative in `m` is
-`fderiv` applied to `(0, 1)`.
+No semicontinuity or nonsatiation of $`u` and no uniqueness of demand is assumed. Where $`V` is not
+differentiable, {name}`fderiv` is $`0` and both identities hold trivially. The partial derivative in
+$`p_j` is {name}`fderiv` applied to $`(e_j, 0)`, where $`e_j` is the basis vector {name}`Pi.single`
+at $`j` with value $`1`, and the partial derivative in $`m` is {name}`fderiv` applied to $`(0, 1)`.
 
 ## Implementation notes
 
 The proof is the direct envelope argument. Along the compensated path
-`q ↦ (q, m + (q - p) ⬝ᵥ x)` the bundle `x` stays affordable, so `V` stays at least `u x` near
-`p` and has a local minimum at `p`, where it equals `u x`. Where `V` is differentiable it is
-continuous, which keeps it away from the value `0` that `sSup` takes on a set unbounded above.
+$`q \mapsto (q, m + (q - p) \cdot x)` the bundle $`x` stays affordable, so $`V` stays at least
+$`u(x)` near $`p` and has a local minimum at $`p`, where it equals $`u(x)`. Where $`V` is
+differentiable it is continuous, which keeps it away from the value $`0` that {name}`sSup` takes on
+a set unbounded above.
 
 ## References
 
-* Kim C. Border, *Duality Approach to Demand Properties*, Caltech notes (2020), p. 1, and
-  *A Traditional Derivation of Demand Properties*, Caltech notes, Roy's Law, p. 9; both under
-  smoothness assumptions on `u` and with a unique interior demand.
+* Kim C. Border, _Duality Approach to Demand Properties_, Caltech notes (2020), p. 1, and
+  _A Traditional Derivation of Demand Properties_, Caltech notes, Roy's Law, p. 9; both under
+  smoothness assumptions on $`u` and with a unique interior demand.
 -/
 
 public section
@@ -42,8 +46,9 @@ namespace TauCeti.ConsumerTheoryDuality
 
 variable {ι : Type*} [Fintype ι] {u : (ι → ℝ) → ℝ} {p x : ι → ℝ} {m : ℝ}
 
-/-- Along the compensated path `q ↦ (q, m + (q - p) ⬝ᵥ x)` through a demanded bundle `x`, the
-indirect utility has a local minimum at `p` whenever it is continuous at `(p, m)`. -/
+/-- Along the compensated path {lean}`fun q => (q, m + (q - p) ⬝ᵥ x)` through a demanded bundle
+{lean}`x`, the indirect utility has a local minimum at {lean}`p` whenever it is continuous at
+$`(p, m)`. -/
 private theorem isLocalMin_indirectUtility_compensated (hx : x ∈ marshallianDemand u p m)
     (hcont : ContinuousAt (Function.uncurry (indirectUtility u)) (p, m)) :
     IsLocalMin (fun q => indirectUtility u q (m + (q - p) ⬝ᵥ x)) p := by
@@ -68,9 +73,9 @@ private theorem isLocalMin_indirectUtility_compensated (hx : x ∈ marshallianDe
       exact (le_indirectUtility_or_eq_zero (hmem q)).resolve_right hq.ne'
   exact key.mono fun q hq => hgp.trans_le hq
 
-/-- **Roy's identity**, derivative form. If `V (q, m') = v(q, m')` has derivative `L` at
-`(p, m)`, then `L (w, w ⬝ᵥ x) = 0` for every bundle `x` demanded at `(p, m)` and every price
-direction `w`. -/
+/-- *Roy's identity*, derivative form. If $`V(q, m') = v(q, m')` has derivative {lean}`L` at
+$`(p, m)`, then {lean}`L (w, w ⬝ᵥ x) = 0` for every bundle {lean}`x` demanded at $`(p, m)` and every
+price direction {lean}`w`. -/
 theorem roy_identity_of_hasFDerivAt (hx : x ∈ marshallianDemand u p m)
     {L : (ι → ℝ) × ℝ →L[ℝ] ℝ} (hL : HasFDerivAt (Function.uncurry (indirectUtility u)) L (p, m))
     (w : ι → ℝ) : L (w, w ⬝ᵥ x) = 0 := by
@@ -90,9 +95,9 @@ theorem roy_identity_of_hasFDerivAt (hx : x ∈ marshallianDemand u p m)
 
 variable [DecidableEq ι]
 
-/-- **Roy's identity**. For every bundle `x` demanded at `(p, m)` and every good `j`, the
-partial derivatives of `V (q, m') = v(q, m')` at `(p, m)` satisfy
-`∂V/∂pⱼ + xⱼ ∂V/∂m = 0`. -/
+/-- *Roy's identity*. For every bundle {lean}`x` demanded at $`(p, m)` and every good {lean}`j`, the
+partial derivatives of $`V(q, m') = v(q, m')` at $`(p, m)` satisfy
+$`\partial V/\partial p_j + x_j \partial V/\partial m = 0`. -/
 theorem roy_identity (hx : x ∈ marshallianDemand u p m) (j : ι) :
     fderiv ℝ (Function.uncurry (indirectUtility u)) (p, m) (Pi.single j 1, 0) +
       x j * fderiv ℝ (Function.uncurry (indirectUtility u)) (p, m) (0, 1) = 0 := by
@@ -104,8 +109,8 @@ theorem roy_identity (hx : x ∈ marshallianDemand u p m) (j : ι) :
     rwa [hsplit, map_add, map_smul, smul_eq_mul] at h
   · simp [fderiv_zero_of_not_differentiableAt hd]
 
-/-- **Roy's identity**, quotient form. Where `∂V/∂m ≠ 0`, every bundle `x` demanded at
-`(p, m)` has `xⱼ = −(∂V/∂pⱼ)/(∂V/∂m)`. -/
+/-- *Roy's identity*, quotient form. Where $`\partial V/\partial m \ne 0`, every bundle {lean}`x`
+demanded at $`(p, m)` has $`x_j = -(\partial V/\partial p_j)/(\partial V/\partial m)`. -/
 theorem roy_identity_apply_eq_neg_div (hx : x ∈ marshallianDemand u p m)
     (hm : fderiv ℝ (Function.uncurry (indirectUtility u)) (p, m) (0, 1) ≠ 0) (j : ι) :
     x j = -fderiv ℝ (Function.uncurry (indirectUtility u)) (p, m) (Pi.single j 1, 0) /

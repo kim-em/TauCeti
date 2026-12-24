@@ -10,6 +10,9 @@ public import Mathlib.Basic.Countable.Defs
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Data.Set.Piecewise
 import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injections into infinite sets
@@ -19,10 +22,10 @@ subset of the target. This lets us reindex a countable sequence or an array axis
 coordinate subset while leaving distinguished coordinates unchanged.
 
 A set is infinite exactly when it contains injective tuples of every finite length
-(`Set.forall_exists_injective_iff_infinite`).
+({forward}`Set.forall_exists_injective_iff_infinite`).
 
 The pigeonhole principle for sets: a map from an infinite set into a finite set has an infinite
-fiber (`Set.Infinite.exists_infinite_fiber_of_mapsTo`).
+fiber ({forward}`Set.Infinite.exists_infinite_fiber_of_mapsTo`).
 -/
 
 public section
@@ -48,8 +51,8 @@ theorem exists_injective_into_eqOn_of_finite {ι : Type*} [Countable ι]
     · simpa [hk] using hFS hk
     · simpa [hk] using (hg k).1
 
-/-- **Pigeonhole principle for sets.** If `f` maps an infinite set `X` into a finite set `T`, then
-some `c ∈ T` is the value of `f` at infinitely many points of `X`. -/
+/-- *Pigeonhole principle for sets.* If {lean}`f` maps an infinite set {lean}`X` into a finite set
+{lean}`T`, then some $`c \in T` is the value of {lean}`f` at infinitely many points of {lean}`X`. -/
 theorem exists_infinite_fiber_of_mapsTo {ι β : Type*} {X : Set ι} {T : Set β} {f : ι → β}
     (hX : X.Infinite) (hf : MapsTo f X T) (hT : T.Finite) :
     ∃ c ∈ T, {x ∈ X | f x = c}.Infinite := by

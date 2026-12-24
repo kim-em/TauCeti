@@ -10,17 +10,22 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import TauCeti.Data.ZMod.MulCastHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer matrices acting on vectors modulo a prime-power factor
 
-If `p` is odd and prime to the determinant of an integer matrix `A`, then `2 A` is invertible
-modulo `p`. Hence, in `ZMod N` with `p * M * p = N`, a vector `x` killed by `2 * (p * M)` after
-applying `A` is already killed by `p * M`: both conditions say that `x` vanishes modulo `p`.
+If $`p` is odd and prime to the determinant of an integer matrix $`A`, then $`2 A` is invertible
+modulo $`p`. Hence, in {forward_lean}`ZMod N` with $`p \cdot M \cdot p = N`, a vector $`x` killed by
+$`2 \cdot (p \cdot M)` after applying $`A` is already killed by $`p \cdot M`: both conditions say
+that $`x` vanishes modulo $`p`.
 
 ## Main results
 
-* `Matrix.natCast_mul_smul_eq_zero_of_two_smul_mulVec_eq_zero`: this cancellation of `2 A`.
+* {forward}`Matrix.natCast_mul_smul_eq_zero_of_two_smul_mulVec_eq_zero`: this cancellation of
+  $`2 A`.
 -/
 
 public section
@@ -31,9 +36,10 @@ namespace Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℤ}
 
-/-- **Killing the `2 A`-image.** If `p` is odd and prime to `det A`, then in `ZMod N` with
-`p * M * p = N`, the vanishing of `(2 * (p * M)) • (A x)` forces `(p * M) • x = 0`: both say that
-`x` vanishes modulo `p`, since `2 A` is invertible modulo `p`. -/
+/-- *Killing the $`2 A`-image.* If {lean}`p` is odd and prime to {lean}`det A`, then in
+{lean}`ZMod N` with $`p \cdot M \cdot p = N`, the vanishing of $`(2 \cdot (p \cdot M)) \cdot (A(x))`
+forces $`(p \cdot M) \cdot x = 0`: both say that {lean}`x` vanishes modulo {lean}`p`, since $`2 A`
+is invertible modulo {lean}`p`. -/
 theorem natCast_mul_smul_eq_zero_of_two_smul_mulVec_eq_zero {N M p : ℕ}
     [NeZero (p * M)] (hpM : p * M * p = N) (hodd : Odd p) (hdet : IsCoprime A.det p)
     (x : ι → ZMod N) :

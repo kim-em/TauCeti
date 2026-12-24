@@ -11,13 +11,15 @@ public import TauCeti.Condensed.Light.NullSequence.Basic
 import Mathlib.CategoryTheory.Presentable.Retracts
 import TauCeti.Condensed.Light.Colimits
 
+set_option doc.verso true
+
 /-!
 # Finite presentability of the null-sequence module
 
 The null-sequence module is a retract of the free light condensed module on the convergent
 sequence, which is finitely presentable, so it is finitely presentable.
 
-See Rodríguez Camargo, *Notes on Solid Geometry*, Definition 3.2.1.
+See Rodríguez Camargo, _Notes on Solid Geometry_, Definition 3.2.1.
 -/
 
 public section

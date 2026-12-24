@@ -8,53 +8,57 @@ module
 public import TauCeti.Computability.Simple.Restrained
 public import TauCeti.Computability.Priority.Agreement.Stabilization
 public import TauCeti.Computability.Enumeration.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A simple set avoiding the cone above a noncomputable c.e. set
 
-This file carries out Sacks's finite-injury construction of a simple set `A` with `C ≰_T A`, for a
-given noncomputable c.e. set `C` [S, VII.3.1]. The requirements are, in the priority order
-`N_0, P_0, N_1, P_1, …`:
+This file carries out Sacks's finite-injury construction of a simple set $`A` with $`C \not\le_T A`,
+for a given noncomputable c.e. set $`C` \[S, VII.3.1\]. The requirements are, in the priority order
+$`N_0, P_0, N_1, P_1, \ldots`:
 
-* the positive requirement `P_i`: if `W_i` is infinite then `A` meets `W_i`;
-* the negative requirement `N_e`: `C ≠ Φ_e^A`.
+* the positive requirement $`P_i`: if $`W_i` is infinite then $`A` meets $`W_i`;
+* the negative requirement $`N_e`: $`C \ne \Phi_e^A`.
 
-The target `C` is given by increasing finite stages `C s` whose binary codes are primitive
-recursive, for instance the stages `Nat.Partrec.Code.domStage` of the domain of a program. The
-construction is the simple-set construction `TauCeti.RestrainedSimple.stage` in which `N_e` holds
-the agreement restraint `r(e, s)` of `Φ_e` against the stage `A_s`, with fuel `s` and target `C s`
-(`TauCeti.Oracle.Single.Code.agreementRestraint`): the largest use of the computations up to and
-including the length of agreement `ℓ(e, s)`. The simple-set construction supplies coinfiniteness
-and the bound of `e` injuries to `N_e`. This file adds what depends on the agreement restraints:
+The target $`C` is given by increasing finite stages $`C(s)` whose binary codes are primitive
+recursive, for instance the stages {name}`Nat.Partrec.Code.domStage` of the domain of a program. The
+construction is the simple-set construction {name}`TauCeti.RestrainedSimple.stage` in which $`N_e`
+holds the agreement restraint $`r(e, s)` of $`\Phi_e` against the stage $`A_s`, with fuel $`s` and
+target $`C(s)` ({name}`TauCeti.Oracle.Single.Code.agreementRestraint`): the largest use of the
+computations up to and including the length of agreement $`\mathcal{l}(e, s)`. The simple-set
+construction supplies coinfiniteness and the bound of $`e` injuries to $`N_e`. This file adds what
+depends on the agreement restraints:
 
-* the restraints are primitive recursive, so `A` is c.e.
-  (`TauCeti.rePred_mem_coneAvoidingSet`);
-* since `N_e` is injured only finitely often, Soare's Lemma 1 turns `Φ_e^A = C` into a decision
-  procedure for `C`, so every negative requirement is met when `C` is noncomputable
-  (`TauCeti.ConeAvoiding.eval_ne_oracle`);
+* the restraints are primitive recursive, so $`A` is c.e.
+  ({forward}`TauCeti.rePred_mem_coneAvoidingSet`);
+* since $`N_e` is injured only finitely often, Soare's Lemma 1 turns $`\Phi_e^A = C` into a decision
+  procedure for $`C`, so every negative requirement is met when $`C` is noncomputable
+  ({forward}`TauCeti.ConeAvoiding.eval_ne_oracle`);
 * finite injury and the limiting disagreement make the restraints eventually constant
-  (`TauCeti.ConeAvoiding.exists_eventually_agreementRestraint_eq`), so every positive requirement
-  is met and `A` is simple (`TauCeti.simple_coneAvoidingSet`).
+  ({forward}`TauCeti.ConeAvoiding.exists_eventually_agreementRestraint_eq`), so every positive
+  requirement is met and $`A` is simple ({forward}`TauCeti.simple_coneAvoidingSet`).
 
 ## Main definitions
 
-* `TauCeti.ConeAvoiding.agreementRestraint`: the restraint of `N_e` at stage `s` when the current
-  finite set is `D`.
-* `TauCeti.coneAvoidingSet`: the constructed set, the limit of the stages
-  `TauCeti.RestrainedSimple.stage (TauCeti.ConeAvoiding.agreementRestraint C)`.
+* {forward}`TauCeti.ConeAvoiding.agreementRestraint`: the restraint of $`N_e` at stage $`s` when the
+  current finite set is $`D`.
+* {forward}`TauCeti.coneAvoidingSet`: the constructed set, the limit of the stages
+  {forward_lean}`TauCeti.RestrainedSimple.stage (TauCeti.ConeAvoiding.agreementRestraint C)`.
 
 ## Main results
 
-* `TauCeti.simple_coneAvoidingSet`, `TauCeti.not_turingReducible_coneAvoidingSet`: the constructed
-  set is simple, and the limit of `C` is not Turing reducible to it.
-* `TauCeti.exists_simple_not_turingReducible`: **Sacks's theorem** [S, VII.3.1]. For every
-  noncomputable c.e. set `C` there is a simple set `A` with `C ≰_T A`.
-* `TauCeti.exists_simple_not_turingReducible_code`: the same, with an ordinary program whose
-  domain is `A`.
+* {forward}`TauCeti.simple_coneAvoidingSet`, {forward}`TauCeti.not_turingReducible_coneAvoidingSet`:
+  the constructed set is simple, and the limit of $`C` is not Turing reducible to it.
+* {forward}`TauCeti.exists_simple_not_turingReducible`: *Sacks's theorem* \[S, VII.3.1\]. For every
+  noncomputable c.e. set $`C` there is a simple set $`A` with $`C \not\le_T A`.
+* {forward}`TauCeti.exists_simple_not_turingReducible_code`: the same, with an ordinary program
+  whose domain is $`A`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.3.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.3.1.
 -/
 
 public section
@@ -65,14 +69,15 @@ namespace TauCeti
 
 namespace ConeAvoiding
 
-/-- The restraint of the negative requirement `N_e : C ≠ Φ_e^A` at stage `s` when the current
-finite set is `D`: the agreement restraint of the oracle program numbered `e` against the answers
-of `D`, with fuel `s` and target the characteristic function of `C s`. It is at most `s`. -/
+/-- The restraint of the negative requirement $`N_e : C \ne \Phi_e^A` at stage {lean}`s` when the
+current finite set is {lean}`D`: the agreement restraint of the oracle program numbered {lean}`e`
+against the answers of {lean}`D`, with fuel {lean}`s` and target the characteristic function of
+{lean}`C s`. It is at most {lean}`s`. -/
 noncomputable def agreementRestraint (C : ℕ → Finset ℕ) (D : Finset ℕ) (s e : ℕ) : ℕ :=
   Oracle.Single.Code.agreementRestraint (Oracle.Single.Code.setAnswers D) s
     (Denumerable.ofNat Oracle.Single.Code e) ((C s : Set ℕ).indicator 1)
 
-/-- Unfolding `ConeAvoiding.agreementRestraint`. -/
+/-- Unfolding {name}`ConeAvoiding.agreementRestraint`. -/
 theorem agreementRestraint_def (C : ℕ → Finset ℕ) (D : Finset ℕ) (s e : ℕ) :
     agreementRestraint C D s e =
       Oracle.Single.Code.agreementRestraint (Oracle.Single.Code.setAnswers D) s
@@ -83,11 +88,12 @@ end ConeAvoiding
 
 open ConeAvoiding
 
-/-- **Sacks's simple set avoiding the cone above the limit of `C`**: the limit of the stages of the
-simple-set construction whose negative requirements hold the agreement restraints
-`ConeAvoiding.agreementRestraint C`. It is simple and does not compute the limit of `C` when `C`
-has primitive recursive increasing stages and a noncomputable limit
-(`TauCeti.simple_coneAvoidingSet`, `TauCeti.not_turingReducible_coneAvoidingSet`). -/
+/-- *Sacks's simple set avoiding the cone above the limit of {lean}`C`*: the limit of the stages of
+the simple-set construction whose negative requirements hold the agreement restraints
+{lean}`ConeAvoiding.agreementRestraint C`. It is simple and does not compute the limit of {lean}`C`
+when {lean}`C` has primitive recursive increasing stages and a noncomputable limit
+({forward}`TauCeti.simple_coneAvoidingSet`, {forward}`TauCeti.not_turingReducible_coneAvoidingSet`).
+-/
 noncomputable def coneAvoidingSet (C : ℕ → Finset ℕ) : Set ℕ :=
   stageLimit (stage (agreementRestraint C))
 
@@ -129,7 +135,7 @@ theorem rePred_mem_coneAvoidingSet (hC : Primrec fun s => Finset.equivBitIndices
 
 namespace ConeAvoiding
 
-/-- At every stage, the negative requirement `N_e` holds exactly its agreement restraint. -/
+/-- At every stage, the negative requirement $`N_e` holds exactly its agreement restraint. -/
 private theorem exists_restraint_eq_some_and_le (e s : ℕ) :
     ∃ b, restraint (agreementRestraint C) e s = some b ∧
       Oracle.Single.Code.agreementRestraint
@@ -137,10 +143,10 @@ private theorem exists_restraint_eq_some_and_le (e s : ℕ) :
         (Denumerable.ofNat Oracle.Single.Code e) ((C s : Set ℕ).indicator 1) ≤ b :=
   ⟨_, restraint_eq e s, le_rfl⟩
 
-/-- **The negative requirements are met.** If `C` has increasing stages with primitive recursive
-binary codes and a noncomputable limit, then no oracle program computes the limit of `C` relative
-to the constructed set: since `N_e` is injured only finitely often, `Φ_e^A = C` would make `C`
-computable by Soare's Lemma 1. -/
+/-- *The negative requirements are met.* If {lean}`C` has increasing stages with primitive recursive
+binary codes and a noncomputable limit, then no oracle program computes the limit of {lean}`C`
+relative to the constructed set: since $`N_e` is injured only finitely often, $`\Phi_e^A = C` would
+make {lean}`C` computable by Soare's Lemma 1. -/
 theorem eval_ne_oracle (hC : Monotone C)
     (hCp : Primrec fun s => Finset.equivBitIndices.symm (C s))
     (hnc : ¬ComputablePred (· ∈ stageLimit C)) (e : ℕ) :
@@ -150,7 +156,7 @@ theorem eval_ne_oracle (hC : Monotone C)
     (monotone_stage _) hC (primrec_stage (primrec_agreementRestraint hCp)).to_comp hCp.to_comp
     (exists_restraint_eq_some_and_le e) (finite_injurySet_and_ncard_le e).1 heval
 
-/-- **The restraints stabilize.** Under the hypotheses of `ConeAvoiding.eval_ne_oracle`, the
+/-- *The restraints stabilize.* Under the hypotheses of {name}`ConeAvoiding.eval_ne_oracle`, the
 restraint of each negative requirement along the construction is eventually constant. -/
 theorem exists_eventually_agreementRestraint_eq (hC : Monotone C)
     (hCp : Primrec fun s => Finset.equivBitIndices.symm (C s))
@@ -166,7 +172,7 @@ end ConeAvoiding
 
 /-! ### Main results -/
 
-/-- **The constructed set is simple**, when `C` has increasing stages with primitive recursive
+/-- *The constructed set is simple*, when {lean}`C` has increasing stages with primitive recursive
 binary codes and a noncomputable limit. -/
 theorem simple_coneAvoidingSet (hC : Monotone C)
     (hCp : Primrec fun s => Finset.equivBitIndices.symm (C s))
@@ -175,8 +181,8 @@ theorem simple_coneAvoidingSet (hC : Monotone C)
     obtain ⟨b, hb⟩ := exists_eventually_agreementRestraint_eq hC hCp hnc e
     exact ⟨b, hb.mono fun _ hs => hs.le⟩
 
-/-- **The constructed set does not compute the limit of `C`**, when `C` has increasing stages with
-primitive recursive binary codes and a noncomputable limit. -/
+/-- *The constructed set does not compute the limit of {lean}`C`*, when {lean}`C` has increasing
+stages with primitive recursive binary codes and a noncomputable limit. -/
 theorem not_turingReducible_coneAvoidingSet (hC : Monotone C)
     (hCp : Primrec fun s => Finset.equivBitIndices.symm (C s))
     (hnc : ¬ComputablePred (· ∈ stageLimit C)) :
@@ -184,8 +190,8 @@ theorem not_turingReducible_coneAvoidingSet (hC : Monotone C)
   obtain ⟨c, hc⟩ := Oracle.Single.Code.turingReducible_iff_exists_code.1 h
   exact eval_ne_oracle hC hCp hnc (Encodable.encode c) (by rwa [Denumerable.ofNat_encode])
 
-/-- **Sacks's theorem** [S, VII.3.1], with an index: for every noncomputable c.e. set `C`, there is
-an ordinary program whose domain is simple and does not compute `C`. -/
+/-- *Sacks's theorem* \[S, VII.3.1\], with an index: for every noncomputable c.e. set {lean}`C`,
+there is an ordinary program whose domain is simple and does not compute {lean}`C`. -/
 theorem exists_simple_not_turingReducible_code {C : Set ℕ} (hC : REPred (· ∈ C))
     (hnc : ¬ComputablePred (· ∈ C)) :
     ∃ d : Nat.Partrec.Code, {x | (d.eval x).Dom}.Simple ∧
@@ -204,8 +210,8 @@ theorem exists_simple_not_turingReducible_code {C : Set ℕ} (hC : REPred (· �
   exact ⟨simple_coneAvoidingSet c.monotone_domStage hCp hnc,
     not_turingReducible_coneAvoidingSet c.monotone_domStage hCp hnc⟩
 
-/-- **Sacks's theorem** [S, VII.3.1]: for every noncomputable c.e. set `C`, there is a simple set
-`A` with `C ≰_T A`. -/
+/-- *Sacks's theorem* \[S, VII.3.1\]: for every noncomputable c.e. set {lean}`C`, there is a
+simple set $`A` with $`C \not\le_T A`. -/
 theorem exists_simple_not_turingReducible {C : Set ℕ} (hC : REPred (· ∈ C))
     (hnc : ¬ComputablePred (· ∈ C)) : ∃ A : Set ℕ, A.Simple ∧ ¬TuringReducible C.oracle A.oracle :=
   let ⟨_, hd⟩ := exists_simple_not_turingReducible_code hC hnc

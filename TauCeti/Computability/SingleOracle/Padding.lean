@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Computability.SingleOracle.Code
 import Mathlib.Data.Set.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective padding of oracle programs
 
-`Code.pad c n` runs `c`, pairs its result with the constant `n`, and projects back to the
-result. The compiler is primitive recursive and retains both `c` and `n` injectively in its
-syntax. Its semantic equation holds simultaneously for every partial oracle, including on
-inputs where `c` diverges. In particular every oracle program has infinitely many distinct
-indices with the same semantics, and any computable family of programs can be replaced by
-an injective computable family without changing any of its oracle computations.
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`Code.pad c n` runs $`c`, pairs its result with the
+constant $`n`, and projects back to the result. The compiler is primitive recursive and retains both
+$`c` and $`n` injectively in its syntax. Its semantic equation holds simultaneously for every
+partial oracle, including on inputs where $`c` diverges. In particular every oracle program has
+infinitely many distinct indices with the same semantics, and any computable family of programs can
+be replaced by an injective computable family without changing any of its oracle computations.
 
 Padding does not preserve simulation fuel or enumeration stages: the extra instructions
 cost time. The semantic equations here concern unbounded evaluation only.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, I.3 (the padding
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, I.3 (the padding
   lemma) and III.1 (oracle computation).
 -/
 
@@ -70,7 +73,7 @@ theorem eval_pad (O : ℕ →. ℕ) (c : Code) (n x : ℕ) :
 theorem encode_lt_encode_pad (c : Code) (n : ℕ) : encode c < encode (pad c n) :=
   (encode_lt_pair c _).1.trans (encode_lt_comp left _).2
 
-/-- Infinitely many programs agree with `c` simultaneously for all partial oracles. -/
+/-- Infinitely many programs agree with {lean}`c` simultaneously for all partial oracles. -/
 theorem infinite_forall_eval_eq (c : Code) :
     {d : Code | ∀ O : ℕ →. ℕ, eval O d = eval O c}.Infinite := by
   refine Set.infinite_of_injective_forall_mem (f := pad c) ?_ ?_

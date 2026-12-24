@@ -7,38 +7,42 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boxes of maps on a type with one element
 
-On an index type with exactly one element, a map lies in the box `Fintype.piFinset t` exactly when
-its value at the default index lies in the coordinate set there
-(`Fintype.mem_piFinset_iff_of_unique`), and a product over all maps `ι → β` is the product over
-the constant maps (`Fintype.prod_fun_of_unique`).
+On an index type with exactly one element, a map lies in the box {name}`Fintype.piFinset` $`t`
+exactly when its value at the default index lies in the coordinate set there
+({forward}`Fintype.mem_piFinset_iff_of_unique`), and a product over all maps $`\iota \to \beta` is
+the product over the constant maps ({forward}`Fintype.prod_fun_of_unique`).
 
 ## Main results
 
-* `Fintype.mem_piFinset_iff_of_unique`: membership in a box of maps on a type with one element.
-* `Fintype.prod_fun_of_unique`, `Fintype.sum_fun_of_unique`: products and sums over the maps on a
-  type with one element.
+* {forward}`Fintype.mem_piFinset_iff_of_unique`: membership in a box of maps on a type with one
+  element.
+* {forward}`Fintype.prod_fun_of_unique`, {forward}`Fintype.sum_fun_of_unique`: products and sums
+  over the maps on a type with one element.
 -/
 
 public section
 
 namespace Fintype
 
-/-- On an index type with exactly one element, a map lies in the box `piFinset t` exactly when its
-value at the default index lies in the coordinate set there. -/
+/-- On an index type with exactly one element, a map lies in the box {lean}`piFinset t` exactly when
+its value at the default index lies in the coordinate set there. -/
 @[grind =]
 theorem mem_piFinset_iff_of_unique {ι : Type*} [DecidableEq ι] [Fintype ι] [Unique ι]
     {κ : ι → Type*} {t : ∀ i, Finset (κ i)} {f : ∀ i, κ i} :
     f ∈ piFinset t ↔ f default ∈ t default := by
   simp [mem_piFinset, Unique.forall_iff]
 
-/-- On an index type with exactly one element, a product over all maps `ι → β` is the product over
-the constant maps. -/
-@[to_additive /-- On an index type with exactly one element, a sum over all maps `ι → β` is the
-sum over the constant maps. -/]
+/-- On an index type with exactly one element, a product over all maps $`\iota \to \beta` is the
+product over the constant maps. -/
+@[to_additive /-- On an index type with exactly one element, a sum over all maps $`\iota \to \beta`
+is the sum over the constant maps. -/]
 theorem prod_fun_of_unique {ι β M : Type*} [Unique ι] [Fintype β] [Fintype (ι → β)]
     [CommMonoid M] (f : (ι → β) → M) :
     ∏ v, f v = ∏ b, f fun _ ↦ b :=

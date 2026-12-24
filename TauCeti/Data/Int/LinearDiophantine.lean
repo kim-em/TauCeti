@@ -12,25 +12,28 @@ import Mathlib.Algebra.BigOperators.Pi
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Data.Int.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small solutions below a solution of one homogeneous linear Diophantine equation
 
-A nonzero solution `x` in natural numbers of one homogeneous linear equation
-`∑ j, a j * x j = 0` with integer coefficients of absolute value at most `H` lies coordinatewise
-above a nonzero solution `y ≤ x` whose entries add up to at most `2 * H + 1`. The bound depends
-only on `H`, not on the number of unknowns; small solutions of this kind are the first step
-towards bounds on small solutions of linear Diophantine systems over the natural numbers.
+A nonzero solution $`x` in natural numbers of one homogeneous linear equation
+$`\sum_j a_j \cdot x_j = 0` with integer coefficients of absolute value at most $`H` lies
+coordinatewise above a nonzero solution $`y \le x` whose entries add up to at most $`2 \cdot H + 1`.
+The bound depends only on $`H`, not on the number of unknowns; small solutions of this kind are the
+first step towards bounds on small solutions of linear Diophantine systems over the natural numbers.
 
 The bound comes from the one-dimensional case of the argument of Eisenbrand and Weismantel:
-the unit vectors that add up to `x` can be ordered so that the value of the linear form on the
-partial sums stays in `[-H, H]`, and two of the first `2 * H + 2` partial sums take the same
+the unit vectors that add up to $`x` can be ordered so that the value of the linear form on the
+partial sums stays in $`[-H, H]`, and two of the first $`2 \cdot H + 2` partial sums take the same
 value.
 
 ## Main results
 
-* `TauCeti.exists_le_sum_mul_eq_zero`: a nonzero solution of total size at most `2 * H + 1`
-  below a given nonzero solution.
+* {forward}`TauCeti.exists_le_sum_mul_eq_zero`: a nonzero solution of total size at most
+  $`2 \cdot H + 1` below a given nonzero solution.
 
 ## References
 
@@ -126,8 +129,8 @@ private lemma exists_lt_le_sum_mul_eq {a : ι → ℤ} {H : ℕ} {z : ℕ → ι
   exacts [⟨p, q, h, by lia, heq⟩, ⟨q, p, h, by lia, heq.symm⟩]
 
 /-- A nonzero solution in natural numbers of one homogeneous linear equation with integer
-coefficients of absolute value at most `H` lies coordinatewise above a nonzero solution whose
-entries add up to at most `2 * H + 1`. -/
+coefficients of absolute value at most {lean}`H` lies coordinatewise above a nonzero solution whose
+entries add up to at most $`2 \cdot H + 1`. -/
 theorem exists_le_sum_mul_eq_zero (a : ι → ℤ) (H : ℕ) (ha : ∀ j, |a j| ≤ H) (x : ι → ℕ)
     (hx : ∑ j, a j * x j = 0) (hx0 : x ≠ 0) :
     ∃ y : ι → ℕ, y ≠ 0 ∧ y ≤ x ∧ ∑ j, a j * y j = 0 ∧ ∑ j, y j ≤ 2 * H + 1 := by

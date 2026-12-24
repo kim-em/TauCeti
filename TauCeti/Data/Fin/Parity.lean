@@ -8,20 +8,25 @@ module
 public import Mathlib.Algebra.Group.Fin.Basic
 public import Mathlib.Algebra.Ring.Parity
 public import Mathlib.Data.Fintype.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parity on initial segments
 
-The odd indices of `Fin n` are in bijection with the indices of `Fin (n / 2)`. A Boolean sequence
-on `Fin (k + 1)` whose consecutive values differ takes its initial value exactly at the even
-indices (`Fin.apply_eq_apply_zero_iff_even`).
+The odd indices of {forward_lean}`Fin n` are in bijection with the indices of
+{forward_lean}`Fin (n / 2)`. A Boolean sequence on {forward_lean}`Fin (k + 1)` whose consecutive
+values differ takes its initial value exactly at the even indices
+({forward}`Fin.apply_eq_apply_zero_iff_even`).
 -/
 
 public section
 
 namespace Fin
 
-/-- There are `⌊n / 2⌋` odd indices in the zero-based initial segment `Fin n`. -/
+/-- There are $`\lfloor n / 2\rfloor` odd indices in the zero-based initial segment {lean}`Fin n`.
+-/
 @[simp] theorem card_filter_odd (n : ℕ) :
     (Finset.univ.filter fun i : Fin n ↦ Odd i.val).card = n / 2 := by
   let e : Fin (n / 2) ↪ Fin n :=
@@ -41,7 +46,7 @@ namespace Fin
       exact (by omega : 2 * (i.val / 2) + 1 = i.val)
   rw [← he, Finset.card_map, Finset.card_univ, Fintype.card_fin]
 
-/-- **A Boolean sequence whose consecutive values differ alternates**: it takes its initial value
+/-- *A Boolean sequence whose consecutive values differ alternates*: it takes its initial value
 exactly at the even indices. -/
 theorem apply_eq_apply_zero_iff_even {k : ℕ} {b : Fin (k + 1) → Bool}
     (hb : ∀ t : Fin k, b t.castSucc ≠ b t.succ) (t : Fin (k + 1)) :

@@ -6,26 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric weights on `Fin m` from an upper-triangular specification
+# Symmetric weights on {forward_lean}`Fin m` from an upper-triangular specification
 
-A symmetric function on `Fin m × Fin m` with zero diagonal is determined by its values at pairs
-`i < j`. `TauCeti.symmFinWeight f` builds such a function from a specification `f : ℕ → ℕ → α`
-read at the index values `f i j` for `i < j`. This is convenient for families of weighted graphs
-on `Fin m` described by formulas in the indices, such as the affine Dynkin trees.
+A symmetric function on {forward_lean}`Fin m × Fin m` with zero diagonal is determined by its values
+at pairs $`i < j`. {forward}`TauCeti.symmFinWeight` applied to $`f` builds such a function from a
+specification $`f : \mathbb{N} \to \mathbb{N} \to \alpha` read at the index values $`f(i, j)` for
+$`i < j`. This is convenient for families of weighted graphs on {forward_lean}`Fin m` described by
+formulas in the indices, such as the affine Dynkin trees.
 
 ## Main definitions
 
-* `TauCeti.symmFinWeight f`: the symmetric function on `Fin m` with zero diagonal whose value at
-  `i < j` is `f i j`.
+* {forward}`TauCeti.symmFinWeight` applied to $`f`: the symmetric function on {forward_lean}`Fin m`
+  with zero diagonal whose value at $`i < j` is $`f(i, j)`.
 
 ## Main results
 
-* `TauCeti.symmFinWeight_def`: the defining case split of `symmFinWeight f`.
-* `TauCeti.symmFinWeight_symm`: `symmFinWeight f` is symmetric.
-* `TauCeti.symmFinWeight_self`: `symmFinWeight f` vanishes on the diagonal.
-* `TauCeti.symmFinWeight_of_lt`: `symmFinWeight f i j = f i j` when `i < j`.
+* {forward}`TauCeti.symmFinWeight_def`: the defining case split of {forward}`TauCeti.symmFinWeight`
+  applied to $`f`.
+* {forward}`TauCeti.symmFinWeight_symm`: {forward}`TauCeti.symmFinWeight` applied to $`f` is
+  symmetric.
+* {forward}`TauCeti.symmFinWeight_self`: {forward}`TauCeti.symmFinWeight` applied to $`f` vanishes
+  on the diagonal.
+* {forward}`TauCeti.symmFinWeight_of_lt`: $`\operatorname{symmFinWeight}(f, i, j) = f(i, j)` when
+  $`i < j`.
 -/
 
 public section
@@ -34,15 +42,16 @@ namespace TauCeti
 
 variable {α : Type*} [Zero α] {m : ℕ}
 
-/-- The symmetric function on `Fin m` with zero diagonal determined by its upper-triangular values:
-at `i < j` it is `f i j`, at `j < i` it is `f j i`, and on the diagonal it is `0`. -/
+/-- The symmetric function on {lean}`Fin m` with zero diagonal determined by its upper-triangular
+values: at $`i < j` it is {lean}`f i j`, at $`j < i` it is {lean}`f j i`, and on the diagonal it is
+$`0`. -/
 def symmFinWeight (f : ℕ → ℕ → α) (i j : Fin m) : α :=
   if i.val < j.val then f i.val j.val
   else if j.val < i.val then f j.val i.val
   else 0
 
-/-- Unfolding `symmFinWeight f`: it is `f i j` above the diagonal, `f j i` below it, and `0` on
-the diagonal. -/
+/-- Unfolding {lean}`symmFinWeight f`: it is {lean}`f i j` above the diagonal, {lean}`f j i` below
+it, and $`0` on the diagonal. -/
 theorem symmFinWeight_def (f : ℕ → ℕ → α) (i j : Fin m) :
     symmFinWeight f i j =
       if i.val < j.val then f i.val j.val
@@ -50,18 +59,18 @@ theorem symmFinWeight_def (f : ℕ → ℕ → α) (i j : Fin m) :
       else 0 :=
   (rfl)
 
-/-- `symmFinWeight f` is symmetric. -/
+/-- {lean}`symmFinWeight f` is symmetric. -/
 theorem symmFinWeight_symm (f : ℕ → ℕ → α) (i j : Fin m) :
     symmFinWeight f j i = symmFinWeight f i j := by
   dsimp [symmFinWeight]
   split_ifs <;> first | rfl | omega
 
-/-- `symmFinWeight f` vanishes on the diagonal. -/
+/-- {lean}`symmFinWeight f` vanishes on the diagonal. -/
 @[simp]
 theorem symmFinWeight_self (f : ℕ → ℕ → α) (i : Fin m) : symmFinWeight f i i = 0 := by
   simp [symmFinWeight]
 
-/-- Above the diagonal, `symmFinWeight f` is the specification `f`. -/
+/-- Above the diagonal, {lean}`symmFinWeight f` is the specification {lean}`f`. -/
 theorem symmFinWeight_of_lt (f : ℕ → ℕ → α) {i j : Fin m} (h : i.val < j.val) :
     symmFinWeight f i j = f i.val j.val := by
   simp [symmFinWeight, h]

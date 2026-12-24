@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Condensed.Discrete.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free condensed modules on discrete condensed sets
 
-The free condensed `R`-module on the discrete condensed set on a set `Y` is the discrete
-condensed module on the free `R`-module `Y →₀ R` (`TauCeti.locallyConstantCompFreeIso`). Both
-functors are left adjoint to taking the underlying set of the sections over the point, so they
-agree by uniqueness of left adjoints, compatibly with the units of the two adjunctions
-(`TauCeti.unit_app_comp_map_locallyConstantCompFreeIso_hom_app`). The comparison of the two right
-adjoints is `TauCeti.underlyingCompForgetIso`.
+The free condensed $`R`-module on the discrete condensed set on a set $`Y` is the discrete condensed
+module on the free $`R`-module $`Y \to_0 R` ({forward}`TauCeti.locallyConstantCompFreeIso`). Both
+functors are left adjoint to taking the underlying set of the sections over the point, so they agree
+by uniqueness of left adjoints, compatibly with the units of the two adjunctions
+({forward}`TauCeti.unit_app_comp_map_locallyConstantCompFreeIso_hom_app`). The comparison of the two
+right adjoints is {forward}`TauCeti.underlyingCompForgetIso`.
 -/
 
 public section
@@ -32,30 +35,30 @@ open Condensed
 
 variable (R : Type (u + 1)) [Ring R]
 
-/-- Taking the sections over the point of a condensed `R`-module and then its underlying set is
-the same as forgetting the module structure first and then taking the sections over the point:
+/-- Taking the sections over the point of a condensed {lean}`R`-module and then its underlying set
+is the same as forgetting the module structure first and then taking the sections over the point:
 the forgetful functor from condensed modules to condensed sets acts sectionwise, so both functors
-send `M` to the underlying set of `M(*)`. -/
+send $`M` to the underlying set of $`M(\cdot)`. -/
 def underlyingCompForgetIso :
     underlying (ModuleCat R) ⋙ CategoryTheory.forget (ModuleCat R) ≅
       Condensed.forget R ⋙ (sheafSections (coherentTopology CompHaus.{u}) (Type (u + 1))).obj
         (Opposite.op (CompHaus.of PUnit.{u + 1})) :=
   Iso.refl _
 
-/-- The components of `underlyingCompForgetIso` are identities. -/
+/-- The components of {name}`underlyingCompForgetIso` are identities. -/
 @[simp]
 lemma underlyingCompForgetIso_hom_app (M : CondensedMod.{u} R) :
     (underlyingCompForgetIso R).hom.app M = 𝟙 _ :=
   (rfl)
 
-/-- The components of the inverse of `underlyingCompForgetIso` are identities. -/
+/-- The components of the inverse of {name}`underlyingCompForgetIso` are identities. -/
 @[simp]
 lemma underlyingCompForgetIso_inv_app (M : CondensedMod.{u} R) :
     (underlyingCompForgetIso R).inv.app M = 𝟙 _ :=
   (rfl)
 
-/-- The free condensed `R`-module on a discrete condensed set is the discrete condensed module on
-the free `R`-module, by uniqueness of left adjoints. -/
+/-- The free condensed {lean}`R`-module on a discrete condensed set is the discrete condensed module
+on the free {lean}`R`-module, by uniqueness of left adjoints. -/
 def locallyConstantCompFreeIso :
     CondensedSet.LocallyConstant.functor.{u} ⋙ free R ≅
       ModuleCat.free R ⋙ CondensedMod.LocallyConstant.functor R :=
@@ -63,10 +66,10 @@ def locallyConstantCompFreeIso :
     (((ModuleCat.adj R).comp (CondensedMod.LocallyConstant.adjunction R)).ofNatIsoRight
       (underlyingCompForgetIso R))
 
-/-- `locallyConstantCompFreeIso` is compatible with the units of the two adjunctions it compares:
-the unit of `CondensedSet.LocallyConstant.functor ⋙ free R`, followed by the underlying map of
-`locallyConstantCompFreeIso`, is the unit of
-`ModuleCat.free R ⋙ CondensedMod.LocallyConstant.functor R`. -/
+/-- {name}`locallyConstantCompFreeIso` is compatible with the units of the two adjunctions it
+compares: the unit of {lean}`CondensedSet.LocallyConstant.functor ⋙ free R`, followed by the
+underlying map of {name}`locallyConstantCompFreeIso`, is the unit of
+{lean}`ModuleCat.free R ⋙ CondensedMod.LocallyConstant.functor R`. -/
 @[reassoc]
 theorem unit_app_comp_map_locallyConstantCompFreeIso_hom_app (X : Type (u + 1)) :
     ((CompHausLike.LocallyConstant.adjunction.{u, u + 1} _ _).comp

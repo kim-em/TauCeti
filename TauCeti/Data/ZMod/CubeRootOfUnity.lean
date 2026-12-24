@@ -8,31 +8,34 @@ module
 public import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cube roots of unity modulo a prime
 
-For a prime `p`, the polynomial `T ^ 2 + T + 1` has a root in `ZMod p` exactly when
-`p ≢ 2 (mod 3)`. For `p = 3` the root is `1`. For `p ≠ 3` a root is the same thing as an element of
-multiplicative order `3`, which exists exactly when `3` divides the order `p - 1` of the cyclic
-group of units.
+For a prime $`p`, the polynomial $`T^2 + T + 1` has a root in {forward_lean}`ZMod p` exactly when
+$`p \not\equiv 2 \pmod{3}`. For $`p = 3` the root is $`1`. For $`p \ne 3` a root is the same thing
+as an element of multiplicative order $`3`, which exists exactly when $`3` divides the order
+$`p - 1` of the cyclic group of units.
 
-This decides which primes are not inert in the Eisenstein integers `ℤ[ω]`, `ω ^ 2 + ω + 1 = 0`:
-the primes `p ≡ 1 (mod 3)` split and the prime `3` ramifies, while the primes `p ≡ 2 (mod 3)`
-stay prime.
+This decides which primes are not inert in the Eisenstein integers $`\mathbb{Z}[\omega]`,
+$`\omega^2 + \omega + 1 = 0`: the primes $`p \equiv 1 (\operatorname{mod}(3))` split and the prime
+$`3` ramifies, while the primes $`p \equiv 2 (\operatorname{mod}(3))` stay prime.
 
 ## Main results
 
-* `ZMod.exists_sq_add_add_one_eq_zero_iff`: `T ^ 2 + T + 1` has a root modulo the prime `p` if and
-  only if `p % 3 ≠ 2`.
+* {forward}`ZMod.exists_sq_add_add_one_eq_zero_iff`: $`T^2 + T + 1` has a root modulo the prime $`p`
+  if and only if {forward_lean}`p % 3 ≠ 2`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- For a prime `p`, the polynomial `T ^ 2 + T + 1` has a root in `ZMod p` if and only if `p` is
-not congruent to `2` modulo `3`. -/
+/-- For a prime {lean}`p`, the polynomial $`T^2 + T + 1` has a root in {lean}`ZMod p` if and only if
+{lean}`p` is not congruent to $`2` modulo $`3`. -/
 theorem exists_sq_add_add_one_eq_zero_iff {p : ℕ} [hp : Fact p.Prime] :
     (∃ t : ZMod p, t ^ 2 + t + 1 = 0) ↔ p % 3 ≠ 2 := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩

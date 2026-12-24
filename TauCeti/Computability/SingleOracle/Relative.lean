@@ -9,12 +9,14 @@ public import TauCeti.Computability.SingleOracle.Primrec
 public import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.Primrec.List
 
+set_option doc.verso true
+
 /-!
 # Oracle-relative computability of bounded simulation
 
 Bounded evaluation accepts optional answers uniformly computable in the same oracle family
 as the evaluation. The simulator computes a finite initial segment of those answers and then
-uses the primitive-recursive evaluator. Only the first `k` answers are needed for fuel `k`,
+uses the primitive-recursive evaluator. Only the first $`k` answers are needed for fuel $`k`,
 including to certify failure. Total oracles are the special case in which every answer is present.
 
 This allows a computable approximation of an oracle to be passed to a bounded simulator,
@@ -29,8 +31,8 @@ namespace TauCeti.Oracle.Single.Code
 
 variable {α : Type*} [Primcodable α] {G : Set (ℕ →. ℕ)}
 
-/-- Bounded evaluation of optional answers uniformly computable in `G` is uniformly computable
-in `G`. With fuel `k`, the simulator needs only the first `k` answers. -/
+/-- Bounded evaluation of optional answers uniformly computable in {lean}`G` is uniformly computable
+in {lean}`G`. With fuel $`k`, the simulator needs only the first $`k` answers. -/
 theorem computableIn_evaln_option {σ : α → ℕ → Option ℕ} (hσ : ComputableIn₂ G σ) :
     ComputableIn G fun p : α × ℕ × Code × ℕ =>
       evaln (σ p.1) p.2.1 p.2.2.1 p.2.2.2 :=

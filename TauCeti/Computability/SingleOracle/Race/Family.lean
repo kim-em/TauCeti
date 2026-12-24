@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Computability.Staged.Race.Family
 public import TauCeti.Computability.SingleOracle.Stage.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Racing a finite family of fixed-oracle programs
 
-`raceFamilyStage` races normalized stage computations on a common input against fixed oracle
-answers. It retains the full successful run of the first program to halt in stage order, taking
-the least family index in a tie. The eventual discovery criterion relates the race to partial
-evaluation of the programs. With a set oracle, the bounded race is uniformly computable from
-the set and the tuple of programs.
+{forward (full := TauCeti.Oracle.Single.Code.raceFamilyStage)}`raceFamilyStage` races normalized
+stage computations on a common input against fixed oracle answers. It retains the full successful
+run of the first program to halt in stage order, taking the least family index in a tie. The
+eventual discovery criterion relates the race to partial evaluation of the programs. With a set
+oracle, the bounded race is uniformly computable from the set and the tuple of programs.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.1
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.1
   (bounded oracle computations and effective searches).
 -/
 

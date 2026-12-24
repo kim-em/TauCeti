@@ -8,28 +8,31 @@ module
 public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import Mathlib.Data.Finsupp.Weight
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antidiagonal tuples as degree-bounded exponent vectors
 
-A tuple of length `d + 1` summing to `k` is determined by its last `d` entries, whose sum is
-at most `k`: the first entry is `k` minus that sum. This file records the splitting of the sum
-and the resulting equivalence between `Finset.Nat.antidiagonalTuple (d + 1) k` and the exponent
-vectors in `d` variables of degree at most `k`. It also bounds the number of antidiagonal tuples
-and shows that every tuple with sum at least `k` dominates one with sum exactly `k`.
+A tuple of length $`d + 1` summing to $`k` is determined by its last $`d` entries, whose sum is at
+most $`k`: the first entry is $`k` minus that sum. This file records the splitting of the sum and
+the resulting equivalence between {forward_lean}`Finset.Nat.antidiagonalTuple (d + 1) k` and the
+exponent vectors in $`d` variables of degree at most $`k`. It also bounds the number of antidiagonal
+tuples and shows that every tuple with sum at least $`k` dominates one with sum exactly $`k`.
 
 ## Main results
 
-* `Finset.Nat.head_add_sum_tail_eq_of_mem_antidiagonalTuple`: the first entry plus the sum of
-  the remaining entries is `k`.
-* `Finset.Nat.antidiagonalTupleEquivDegreeLE`: antidiagonal tuples of length `d + 1` are
-  equivalent to degree-at-most-`k` exponent vectors in `d` variables, by dropping the first entry.
-* `Finset.Nat.exists_mem_antidiagonalTuple_le`: a tuple with sum at least `k` lies above some
-  tuple with sum `k`.
-* `Finset.Nat.card_antidiagonalTuple_le`: there are at most `(k + 1) ^ (s - 1)` tuples of length
-  `s` summing to `k`.
-* `Finset.Nat.update_update_sub_one_add_one_mem_antidiagonalTuple`: moving one unit between two
-  entries of an antidiagonal tuple gives an antidiagonal tuple with the same sum.
+* {forward}`Finset.Nat.head_add_sum_tail_eq_of_mem_antidiagonalTuple`: the first entry plus the sum
+  of the remaining entries is $`k`.
+* {forward}`Finset.Nat.antidiagonalTupleEquivDegreeLE`: antidiagonal tuples of length $`d + 1` are
+  equivalent to degree-at-most-$`k` exponent vectors in $`d` variables, by dropping the first entry.
+* {forward}`Finset.Nat.exists_mem_antidiagonalTuple_le`: a tuple with sum at least $`k` lies above
+  some tuple with sum $`k`.
+* {forward}`Finset.Nat.card_antidiagonalTuple_le`: there are at most $`(k + 1)^{s - 1}` tuples of
+  length $`s` summing to $`k`.
+* {forward}`Finset.Nat.update_update_sub_one_add_one_mem_antidiagonalTuple`: moving one unit between
+  two entries of an antidiagonal tuple gives an antidiagonal tuple with the same sum.
 -/
 
 public section
@@ -38,14 +41,14 @@ open Finset Function
 
 namespace Finset.Nat
 
-/-- The entries of a tuple in `antidiagonalTuple (d + 1) k`, split into the first entry
-and the remaining ones, sum to `k`. -/
+/-- The entries of a tuple in {lean}`antidiagonalTuple (d + 1) k`, split into the first entry
+and the remaining ones, sum to {lean}`k`. -/
 theorem head_add_sum_tail_eq_of_mem_antidiagonalTuple {d k : ℕ} {x : Fin (d + 1) → ℕ}
     (hx : x ∈ antidiagonalTuple (d + 1) k) : x 0 + ∑ i : Fin d, x i.succ = k := by
   rwa [mem_antidiagonalTuple, Fin.sum_univ_succ] at hx
 
-/-- Tuples of length `d + 1` summing to `k` correspond to exponent vectors in `d` variables
-of degree at most `k`, by forgetting the first entry, which the sum determines. -/
+/-- Tuples of length $`d + 1` summing to {lean}`k` correspond to exponent vectors in {lean}`d`
+variables of degree at most {lean}`k`, by forgetting the first entry, which the sum determines. -/
 noncomputable def antidiagonalTupleEquivDegreeLE (d k : ℕ) :
     antidiagonalTuple (d + 1) k ≃ {s : Fin d →₀ ℕ // s.degree ≤ k} where
   toFun α := ⟨Finsupp.equivFunOnFinite.symm (Fin.tail α.val), by
@@ -66,23 +69,23 @@ noncomputable def antidiagonalTupleEquivDegreeLE (d k : ℕ) :
     ext i
     simp [Fin.tail_def]
 
-/-- The exponent vector attached to an antidiagonal tuple has the tuple's last `d` entries
+/-- The exponent vector attached to an antidiagonal tuple has the tuple's last {lean}`d` entries
 as its coordinates. -/
 @[simp]
 theorem antidiagonalTupleEquivDegreeLE_apply_coe {d k : ℕ} (α : antidiagonalTuple (d + 1) k)
     (i : Fin d) : (antidiagonalTupleEquivDegreeLE d k α).val i = α.val i.succ := by
   simp [antidiagonalTupleEquivDegreeLE, Fin.tail_def]
 
-/-- The antidiagonal tuple attached to an exponent vector of degree at most `k` has first entry
-`k` minus the degree, followed by the coordinates of the vector. -/
+/-- The antidiagonal tuple attached to an exponent vector of degree at most {lean}`k` has first
+entry {lean}`k` minus the degree, followed by the coordinates of the vector. -/
 @[simp]
 theorem antidiagonalTupleEquivDegreeLE_symm_apply_coe {d k : ℕ}
     (s : {s : Fin d →₀ ℕ // s.degree ≤ k}) :
     ((antidiagonalTupleEquivDegreeLE d k).symm s).val = Fin.cons (k - s.val.degree) s.val := by
   simp [antidiagonalTupleEquivDegreeLE]
 
-/-- A tuple `f` whose entries sum to at least `k` lies above some tuple whose entries sum to
-exactly `k`. -/
+/-- A tuple {lean}`f` whose entries sum to at least {lean}`k` lies above some tuple whose entries
+sum to exactly {lean}`k`. -/
 theorem exists_mem_antidiagonalTuple_le {s k : ℕ} (f : Fin s → ℕ) (hk : k ≤ ∑ j, f j) :
     ∃ e ∈ antidiagonalTuple s k, e ≤ f := by
   induction s generalizing k with
@@ -98,8 +101,9 @@ theorem exists_mem_antidiagonalTuple_le {s k : ℕ} (f : Fin s → ℕ) (hk : k 
       simp only [mem_antidiagonalTuple, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ]
       omega
 
-/-- There are at most `(k + 1) ^ (s - 1)` tuples `e : Fin s → ℕ` with `∑ⱼ eⱼ = k`: all but the
-first entry range over `0, …, k`, and they determine the first. -/
+/-- There are at most $`(k + 1)^{s - 1}` tuples $`e` of type {lean}`Fin s → ℕ` with
+$`\sum_j e_j = k`: all but the first entry range over $`0, \ldots, k`, and they determine the first.
+-/
 theorem card_antidiagonalTuple_le (s k : ℕ) : #(antidiagonalTuple s k) ≤ (k + 1) ^ (s - 1) := by
   cases s with
   | zero => simpa using card_le_one_of_subsingleton _
@@ -115,8 +119,8 @@ theorem card_antidiagonalTuple_le (s k : ℕ) : #(antidiagonalTuple s k) ≤ (k 
         (a₁ := ⟨e, he⟩) (a₂ := ⟨e', he'⟩) <| Subtype.ext <| Finsupp.ext fun j ↦ ?_
       simpa [Fin.tail_def] using congrFun hee' j
 
-/-- Moving one unit from a positive entry `a` of a tuple in `antidiagonalTuple d k` to another
-entry `b ≠ a` gives a tuple in `antidiagonalTuple d k`. -/
+/-- Moving one unit from a positive entry {lean}`a` of a tuple in {lean}`antidiagonalTuple d k` to
+another entry $`b \ne a` gives a tuple in {lean}`antidiagonalTuple d k`. -/
 theorem update_update_sub_one_add_one_mem_antidiagonalTuple {d k : ℕ} {x : Fin d → ℕ}
     (hx : x ∈ antidiagonalTuple d k) {a b : Fin d} (hab : a ≠ b) (ha : 0 < x a) :
     update (update x a (x a - 1)) b (x b + 1) ∈ antidiagonalTuple d k := by

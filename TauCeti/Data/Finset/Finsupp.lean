@@ -8,24 +8,33 @@ module
 public import Mathlib.Data.Finset.Finsupp
 public import Mathlib.Data.PNat.Defs
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted antidiagonals of finitely supported functions
 
-For a finite set `s : Finset ι`, positive weights `m : ι → ℕ+`, and a target weight `n : ℕ`,
-`Finset.weightedFinsuppAntidiag s m n` is the finite set of finitely supported functions
-`l : ι →₀ ℕ` supported in `s` with weighted sum `∑ c ∈ s, m c * l c = n`.
+For a finite set {forward_lean (ns := Finset)}`(s : Finset ι)`, positive weights
+$`m : \iota \to \mathbb{N}+`, and a target weight $`n : \mathbb{N}`,
+{forward_lean}`Finset.weightedFinsuppAntidiag s m n` is the finite set of finitely supported
+functions {forward_lean (ns := Finset)}`(l : ι →₀ ℕ)` supported in $`s` with weighted sum
+$`\sum_{c \in s} m(c) \cdot l(c) = n`.
 
-This generalizes the unweighted `Finset.finsuppAntidiag` to positive integer weights, enumerating
-both weighted monomials in a graded algebra and configurations of weighted power series expansions.
+This generalizes the unweighted
+{name (scope := "Mathlib.Algebra.Order.Antidiag.Finsupp")}`Finset.finsuppAntidiag` to positive
+integer weights, enumerating both weighted monomials in a graded algebra and configurations of
+weighted power series expansions.
 
 ## Main declarations
 
-* `Finset.weightedFinsuppAntidiag`: the finset of `l : ι →₀ ℕ` supported in `s` with
-  `∑ c ∈ s, m c * l c = n`.
-* `Finset.mem_weightedFinsuppAntidiag`: membership characterization for the weighted antidiagonal.
-* `Finset.mul_le_of_mem_weightedFinsuppAntidiag`: each weighted coordinate `m c * l c` is at most
-  `n`.
+* {forward}`Finset.weightedFinsuppAntidiag`: the finset of
+  {forward_lean (ns := Finset)}`(l : ι →₀ ℕ)` supported in $`s` with
+  $`\sum_{c \in s} m(c) \cdot l(c) = n`.
+* {forward}`Finset.mem_weightedFinsuppAntidiag`: membership characterization for the weighted
+  antidiagonal.
+* {forward}`Finset.mul_le_of_mem_weightedFinsuppAntidiag`: each weighted coordinate
+  $`m(c) \cdot l(c)` is at most $`n`.
 -/
 
 public section
@@ -34,19 +43,19 @@ variable {ι : Type*}
 
 namespace Finset
 
-/-- The weighted antidiagonal: the assignments `l : ι →₀ ℕ` supported in `s` with
-`∑ c ∈ s, m c * l c = n`. -/
+/-- The weighted antidiagonal: the assignments {forward_lean (ns := Finset)}`(l : ι →₀ ℕ)` supported
+in {lean}`s` with $`\sum_{c \in s} m(c) \cdot l(c) = n`. -/
 noncomputable def weightedFinsuppAntidiag (s : Finset ι) (m : ι → ℕ+) (n : ℕ) :
     Finset (ι →₀ ℕ) :=
   {l ∈ s.finsupp fun _ ↦ range (n + 1) | ∑ c ∈ s, (m c : ℕ) * l c = n}
 
-/-- A summand of `∑ c ∈ s, m c * l c = n` is at most `n`. -/
+/-- A summand of {lean}`∑ c ∈ s, m c * l c = n` is at most {lean}`n`. -/
 private theorem mul_le_of_sum_mul_eq {s : Finset ι} {m : ι → ℕ+} {n : ℕ} {l : ι →₀ ℕ}
     (h : ∑ c ∈ s, (m c : ℕ) * l c = n) {c : ι} (hc : c ∈ s) : (m c : ℕ) * l c ≤ n :=
   h ▸ single_le_sum (f := fun c ↦ (m c : ℕ) * l c) (by simp) hc
 
-/-- An assignment lies in the weighted antidiagonal exactly when it is supported in `s` and has
-weighted sum `n`. -/
+/-- An assignment lies in the weighted antidiagonal exactly when it is supported in {lean}`s` and
+has weighted sum {lean}`n`. -/
 @[simp]
 theorem mem_weightedFinsuppAntidiag {s : Finset ι} {m : ι → ℕ+} {n : ℕ} {l : ι →₀ ℕ} :
     l ∈ s.weightedFinsuppAntidiag m n ↔ l.support ⊆ s ∧ ∑ c ∈ s, (m c : ℕ) * l c = n := by
@@ -56,7 +65,8 @@ theorem mem_weightedFinsuppAntidiag {s : Finset ι} {m : ι → ℕ+} {n : ℕ} 
   have := Nat.le_mul_of_pos_left (l c) (m c).pos
   omega
 
-/-- Every summand `m c * l c` of an element `l` of the weighted antidiagonal is at most `n`. -/
+/-- Every summand {lean}`m c * l c` of an element {lean}`l` of the weighted antidiagonal is at most
+{lean}`n`. -/
 theorem mul_le_of_mem_weightedFinsuppAntidiag {s : Finset ι} {m : ι → ℕ+} {n : ℕ}
     {l : ι →₀ ℕ} (hl : l ∈ s.weightedFinsuppAntidiag m n) (c : ι) :
     (m c : ℕ) * l c ≤ n := by

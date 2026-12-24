@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Computability.TuringMachine.BitPrinter.Loop
 
+set_option doc.verso true
+
 /-!
 # Unary counters and ranges for bit printers
 

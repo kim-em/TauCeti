@@ -8,11 +8,13 @@ module
 public import Mathlib.Data.List.Basic
 import Mathlib.Data.List.Induction
 
+set_option doc.verso true
+
 /-!
 # Endpoints of flattened lists of nonempty lists
 
-The first and last entries of the flattening `L.flatten` of a list of nonempty lists are the first
-entry of its first list and the last entry of its last list.
+The first and last entries of the flattening $`\operatorname{flatten}(L)` of a list of nonempty
+lists are the first entry of its first list and the last entry of its last list.
 -/
 
 public section

@@ -8,20 +8,23 @@ module
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 
-/-!
-# Positive integer solutions of `αβ + γδ = 4`
+set_option doc.verso true
 
-The equation `αβ + γδ = 4` has exactly eight solutions in positive integers: one of the products
-is `1` and the other `3`, or both products are `2`. Every factor is then at most `3`, so the
-solutions are found by a finite search.
+/-!
+# Positive integer solutions of $`\alpha\beta + \gamma\delta = 4`
+
+The equation $`\alpha\beta + \gamma\delta = 4` has exactly eight solutions in positive integers: one
+of the products is $`1` and the other $`3`, or both products are $`2`. Every factor is then at most
+$`3`, so the solutions are found by a finite search.
 -/
 
 public section
 
 namespace Int
 
-/-- The positive integer solutions of `αβ + γδ = 4` are exactly those with `αβ = 1` and `γδ = 3`,
-or `αβ = 3` and `γδ = 1`, or `αβ = γδ = 2`. -/
+/-- The positive integer solutions of $`\alpha\beta + \gamma\delta = 4` are exactly those with
+$`\alpha\beta = 1` and $`\gamma\delta = 3`, or $`\alpha\beta = 3` and $`\gamma\delta = 1`, or
+$`\alpha\beta = \gamma\delta = 2`. -/
 theorem mul_add_mul_eq_four_iff {α β γ δ : ℤ} (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ)
     (hδ : 0 < δ) :
     α * β + γ * δ = 4 ↔

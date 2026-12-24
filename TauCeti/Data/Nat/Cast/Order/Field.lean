@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Cast.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds on natural casts and reciprocals in ordered fields
@@ -14,10 +17,10 @@ A nonzero natural number whose reciprocal, cast into a preordered division semir
 one is at least two. This converts the reciprocal-sum hypothesis for a hyperbolic triangle group
 into the parameter bounds needed for its trigonometric matrix representation.
 
-A natural number `b < M`, cast into a linearly ordered field, satisfies
-`b / M ≤ 1 - 1 / M`. A natural number `j ≤ K`, cast into a linearly ordered semifield, satisfies
-`j / K ∈ [0, 1]` (`Nat.cast_div_mem_Icc`), and for `j < K` also `(j + 1) / K ∈ [0, 1]`
-(`Nat.cast_add_one_div_mem_Icc`).
+A natural number $`b < M`, cast into a linearly ordered field, satisfies $`b / M \le 1 - 1 / M`. A
+natural number $`j \le K`, cast into a linearly ordered semifield, satisfies $`j / K \in [0, 1]`
+({forward}`Nat.cast_div_mem_Icc`), and for $`j < K` also $`(j + 1) / K \in [0, 1]`
+({forward}`Nat.cast_add_one_div_mem_Icc`).
 -/
 
 public section
@@ -35,19 +38,21 @@ end TauCeti
 
 namespace Nat
 
-/-- A natural number `b` below `M` satisfies `b / M ≤ 1 - 1 / M` in a linearly ordered field. -/
+/-- A natural number {lean}`b` below {lean}`M` satisfies $`b / M \le 1 - 1 / M` in a linearly
+ordered field. -/
 lemma cast_div_le_one_sub_inv {α : Type*} [Field α] [LinearOrder α] [IsStrictOrderedRing α]
     {b M : ℕ} (hb : b < M) : (b : α) / M ≤ 1 - 1 / M := by
   rw [le_sub_iff_add_le, ← add_div, div_le_one (by exact_mod_cast (Nat.zero_le _).trans_lt hb)]
   exact_mod_cast hb
 
-/-- A natural number `j` at most `K` satisfies `j / K ∈ [0, 1]` in a linearly ordered semifield. -/
+/-- A natural number {lean}`j` at most {lean}`K` satisfies $`j / K \in [0, 1]` in a linearly ordered
+semifield. -/
 lemma cast_div_mem_Icc {α : Type*} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
     {j K : ℕ} (h : j ≤ K) : (j : α) / K ∈ Set.Icc 0 1 :=
   ⟨div_nonneg j.cast_nonneg K.cast_nonneg, div_le_one_of_le₀ (by exact_mod_cast h) K.cast_nonneg⟩
 
-/-- A natural number `j` below `K` satisfies `(j + 1) / K ∈ [0, 1]` in a linearly ordered
-semifield. -/
+/-- A natural number {lean}`j` below {lean}`K` satisfies $`(j + 1) / K \in [0, 1]` in a linearly
+ordered semifield. -/
 lemma cast_add_one_div_mem_Icc {α : Type*} [Semifield α] [LinearOrder α] [IsStrictOrderedRing α]
     {j K : ℕ} (h : j < K) : ((j : α) + 1) / K ∈ Set.Icc 0 1 := by
   exact_mod_cast cast_div_mem_Icc (α := α) (succ_le_of_lt h)

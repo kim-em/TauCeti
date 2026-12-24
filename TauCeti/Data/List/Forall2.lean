@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Data.List.Forall2
 public import Mathlib.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lists related entrywise, and entrywise into a sublist
 
-The list `f 0, …, f (n - 1)` is related entrywise by `R` to a list `l` exactly when `l` is the list
-`g 0, …, g (n - 1)` of a function `g` with `R (f i) (g i)` for every `i`
-(`List.forall₂_ofFn_left_iff`). This turns an entrywise condition on lists into a family of
-conditions indexed by `Fin n`, one for each entry.
+The list $`f 0, \ldots, f (n - 1)` is related entrywise by $`R` to a list $`l` exactly when $`l` is
+the list $`g 0, \ldots, g (n - 1)` of a function $`g` with $`R(f(i), g(i))` for every $`i`
+({forward}`List.forall₂_ofFn_left_iff`). This turns an entrywise condition on lists into a family of
+conditions indexed by {forward_lean}`Fin n`, one for each entry.
 
-The second part is about `List.SublistForall₂ R l₁ l₂`, the relation of Higman's lemma: `l₁` is
-related entrywise by `R` to a sublist of `l₂`. Mathlib shows that it is reflexive or transitive
-when `R` is, on the whole type. Here the same arguments are run with hypotheses on `R` only for
-the members of the lists involved (`List.SublistForall₂.imp_of_mem`,
-`List.SublistForall₂.trans_of_mem`, `List.SublistForall₂.antisymm_of_mem`). This is what an
-induction on a nested inductive type needs, where the hypothesis is available only for the
-entries of one list. Also, a relation into a list that is no longer than the first one is an
-entrywise relation (`List.SublistForall₂.forall₂_of_length_le`).
+The second part is about {forward_lean}`List.SublistForall₂ R l₁ l₂`, the relation of Higman's
+lemma: $`l_1` is related entrywise by $`R` to a sublist of $`l_2`. Mathlib shows that it is
+reflexive or transitive when $`R` is, on the whole type. Here the same arguments are run with
+hypotheses on $`R` only for the members of the lists involved
+({forward}`List.SublistForall₂.imp_of_mem`, {forward}`List.SublistForall₂.trans_of_mem`,
+{forward}`List.SublistForall₂.antisymm_of_mem`). This is what an induction on a nested inductive
+type needs, where the hypothesis is available only for the entries of one list. Also, a relation
+into a list that is no longer than the first one is an entrywise relation
+({forward}`List.SublistForall₂.forall₂_of_length_le`).
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace List
 
 variable {α β γ : Type*} {R : α → β → Prop}
 
-/-- `List.ofFn f` is related entrywise by `R` to a list exactly when that list is `List.ofFn g` for
-a function `g` with `R (f i) (g i)` for every `i`. -/
+/-- {lean}`List.ofFn f` is related entrywise by {lean}`R` to a list exactly when that list is
+{forward_lean}`List.ofFn g` for a function $`g` with $`R(f(i), g(i))` for every $`i`. -/
 theorem forall₂_ofFn_left_iff {n : ℕ} {f : Fin n → α} {l : List β} :
     Forall₂ R (ofFn f) l ↔ ∃ g : Fin n → β, (∀ i, R (f i) (g i)) ∧ l = ofFn g := by
   simp only [forall₂_iff_get, length_ofFn, get_ofFn]
@@ -47,19 +51,20 @@ namespace SublistForall₂
 
 variable {l₁ : List α} {l₂ : List β}
 
-/-- A list related entrywise to a sublist of `l₂` is no longer than `l₂`. -/
+/-- A list related entrywise to a sublist of {lean}`l₂` is no longer than {lean}`l₂`. -/
 theorem length_le (h : SublistForall₂ R l₁ l₂) : l₁.length ≤ l₂.length := by
   obtain ⟨l, hl, hs⟩ := sublistForall₂_iff.1 h
   exact hl.length_eq ▸ hs.length_le
 
-/-- If `l₁` is related entrywise to a sublist of `l₂` and `l₂` is no longer than `l₁`, then the
-sublist is `l₂` itself, so `l₁` and `l₂` are related entrywise. -/
+/-- If {lean}`l₁` is related entrywise to a sublist of {lean}`l₂` and {lean}`l₂` is no longer than
+{lean}`l₁`, then the sublist is {lean}`l₂` itself, so {lean}`l₁` and {lean}`l₂` are related
+entrywise. -/
 theorem forall₂_of_length_le (h : SublistForall₂ R l₁ l₂) (hl : l₂.length ≤ l₁.length) :
     Forall₂ R l₁ l₂ := by
   obtain ⟨l, hl₁, hs⟩ := sublistForall₂_iff.1 h
   rwa [← hs.eq_of_length_le (hl₁.length_eq ▸ hl)]
 
-/-- Each entry of `l₁` is related to some entry of `l₂`. -/
+/-- Each entry of {lean}`l₁` is related to some entry of {lean}`l₂`. -/
 theorem exists_of_mem_left (h : SublistForall₂ R l₁ l₂) {a : α} (ha : a ∈ l₁) :
     ∃ b ∈ l₂, R a b := by
   induction h with
@@ -73,7 +78,7 @@ theorem exists_of_mem_left (h : SublistForall₂ R l₁ l₂) {a : α} (ha : a �
     obtain ⟨b, hb, hab⟩ := ih ha
     exact ⟨b, mem_cons_of_mem _ hb, hab⟩
 
-/-- `SublistForall₂` is monotone in the relation, which only needs comparing on the members of
+/-- {name}`SublistForall₂` is monotone in the relation, which only needs comparing on the members of
 the two lists. -/
 theorem imp_of_mem {S : α → β → Prop} (H : ∀ a ∈ l₁, ∀ b ∈ l₂, R a b → S a b)
     (h : SublistForall₂ R l₁ l₂) : SublistForall₂ S l₁ l₂ := by
@@ -85,9 +90,9 @@ theorem imp_of_mem {S : α → β → Prop} (H : ∀ a ∈ l₁, ∀ b ∈ l₂,
   | cons_right _ ih =>
     exact .cons_right (ih fun a ha b hb ↦ H a ha b (mem_cons_of_mem _ hb))
 
-/-- `SublistForall₂` composes relations `R` and `S` into a relation `T` that follows from them
-on the members of the three lists. With `R = S = T`, this is transitivity, given only for the
-members of the lists. -/
+/-- {name}`SublistForall₂` composes relations {lean}`R` and {lean}`S` into a relation {lean}`T` that
+follows from them on the members of the three lists. With $`R = S = T`, this is transitivity, given
+only for the members of the lists. -/
 theorem trans_of_mem {S : β → γ → Prop} {T : α → γ → Prop} {l₃ : List γ}
     (H : ∀ a ∈ l₁, ∀ b ∈ l₂, ∀ c ∈ l₃, R a b → S b c → T a c)
     (h₁ : SublistForall₂ R l₁ l₂) (h₂ : SublistForall₂ S l₂ l₃) : SublistForall₂ T l₁ l₃ := by
@@ -106,7 +111,7 @@ theorem trans_of_mem {S : β → γ → Prop} {T : α → γ → Prop} {l₃ : L
   | cons_right _ ih =>
     exact .cons_right (ih (fun a ha b hb c hc ↦ H a ha b hb c (mem_cons_of_mem _ hc)) h₁)
 
-/-- Two lists each related entrywise to a sublist of the other are equal, when `R` is
+/-- Two lists each related entrywise to a sublist of the other are equal, when {lean}`R` is
 antisymmetric on their members. -/
 theorem antisymm_of_mem {R : α → α → Prop} {l₁ l₂ : List α}
     (H : ∀ a ∈ l₁, ∀ b ∈ l₂, R a b → R b a → a = b)

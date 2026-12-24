@@ -9,20 +9,22 @@ public import Mathlib.Data.Nat.Factorization.Defs
 public import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Nat.Factorization.Basic
 
+set_option doc.verso true
+
 /-!
 # Congruences modulo the prime-power parts of a number
 
-Two natural numbers are congruent modulo `n ≠ 0` exactly when they are congruent modulo the full
-power `p ^ n.factorization p` of every prime `p` dividing `n`: by the Chinese remainder theorem,
-a congruence modulo `n` can be assembled one prime at a time.
+Two natural numbers are congruent modulo $`n \ne 0` exactly when they are congruent modulo the full
+power $`p^{\operatorname{factorization}(n)(p)}` of every prime $`p` dividing $`n`: by the Chinese
+remainder theorem, a congruence modulo $`n` can be assembled one prime at a time.
 -/
 
 public section
 
 namespace Nat
 
-/-- Two natural numbers are congruent modulo `n ≠ 0` exactly when they are congruent modulo
-`p ^ n.factorization p` for every prime `p` dividing `n`. -/
+/-- Two natural numbers are congruent modulo $`n \ne 0` exactly when they are congruent modulo
+$`p^{\operatorname{factorization}(n)(p)}` for every prime $`p` dividing {lean}`n`. -/
 theorem modEq_iff_forall_ordProj {n a b : ℕ} (hn : n ≠ 0) :
     a ≡ b [MOD n] ↔ ∀ p ∈ n.primeFactors, a ≡ b [MOD p ^ n.factorization p] := by
   refine ⟨fun h p _ ↦ h.of_dvd (ordProj_dvd n p), fun h ↦ ?_⟩

@@ -19,38 +19,45 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Nat.Factorial.BigOperators
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorials as products over a range
 
 Product formulas for factorials:
 
-* `Nat.cast_prod_range_add_mul_factorial`: in a commutative semiring,
-  `(α + 1) ⋯ (α + n) · α! = (α + n)!`, the cast of `Nat.factorial_mul_ascFactorial`.
-* `Nat.cast_centralBinom_eq_prod_range_add_mul_factorial_div`: in a field of characteristic zero,
-  `(2α choose α) = (α + 1) ⋯ (α + n) · (2α)! / (α! (α + n)!)`.
-* `Nat.prod_range_factorial_mul_prod_range_add_factorial`:
-  `∏_{i < n} i! · ∏_{i < n} (i + n)! = ∏_{i < n} (2i)! (2i + 1)!`, both sides being
-  `0! 1! ⋯ (2n - 1)!`.
-* `Nat.four_pow_mul_prod_range_add_three_halves_mul_factorial`: in a field in which `2 ≠ 0`,
-  `4 ^ n · (3/2) (5/2) ⋯ (n + 1/2) · n! = (2n + 1)!`, since `4 ^ n (3/2) ⋯ (n + 1/2)` is the
-  product `2 ^ n · 3 · 5 ⋯ (2n + 1)` and `2 ^ n n!` is the product of the even numbers up to `2n`.
-* `Nat.prod_Ico_natCast_sub`: `∏_{a < k ≤ n} (k - a) = (n - a)!` in a commutative ring.
-* `Nat.prod_erase_abs_natCast_sub`: `∏_{k ≤ n, k ≠ j} |j - k| = j! (n - j)!` for `j ≤ n` in an
-  ordered commutative ring.
-* `Nat.prod_erase_abs_sub_natCast_le_factorial`: `∏_{k ≤ n, k ≠ j} |t - k| ≤ n!` for `t ∈ [0, n]`
-  in an ordered commutative ring with a floor function; products of distances from a point of
-  `[0, n]` to the integer nodes `0, …, n`, such as those in Lagrange basis polynomials of equally
-  spaced points, are at most `n!`.
-* `Nat.factorial_div_two_pow_le_factorial_div_two_pow`: `m!/2ᵐ ≤ k!/2ᵏ` for `1 ≤ m ≤ k` in an
-  ordered field.
-* `Finset.factorial_card_le_prod_id`: a finite set of positive natural numbers has product at
-  least the factorial of its cardinality, the product `1 · 2 ⋯ n` being the least.
-* `Finset.factorial_card_le_prod_natAbs_sub`: integers all on one side of `i` have product of
-  distances to `i` at least the factorial of their number.
-* `Finset.factorial_mul_factorial_le_prod_natAbs_sub`: if `i` is a point of a set of `k + 1`
-  integers with `r` of them below it, the product of its distances to the others is at least
-  `r! (k - r)!`.
+* {forward}`Nat.cast_prod_range_add_mul_factorial`: in a commutative semiring,
+  $`(\alpha + 1) \cdots (\alpha + n) \cdot \alpha! = (\alpha + n)!`, the cast of
+  {name}`Nat.factorial_mul_ascFactorial`.
+* {forward}`Nat.cast_centralBinom_eq_prod_range_add_mul_factorial_div`: in a field of characteristic
+  zero,
+  $`\binom{2\alpha}{\alpha} = (\alpha + 1) \cdots (\alpha + n) \cdot (2\alpha)! / (\alpha! (\alpha + n)!)`.
+* {forward}`Nat.prod_range_factorial_mul_prod_range_add_factorial`:
+  $`\prod_{i < n} i! \cdot \prod_{i < n} (i + n)! = \prod_{i < n} (2i)! (2i + 1)!`, both sides being
+  $`0! 1! \cdots (2n - 1)!`.
+* {forward}`Nat.four_pow_mul_prod_range_add_three_halves_mul_factorial`: in a field in which
+  $`2 \ne 0`, $`4^n \cdot (3/2) (5/2) \cdots (n + 1/2) \cdot n! = (2n + 1)!`, since
+  $`4^n (3/2) \cdots (n + 1/2)` is the product $`2^n \cdot 3 \cdot 5 \cdots (2n + 1)` and $`2^n n!`
+  is the product of the even numbers up to $`2n`.
+* {forward}`Nat.prod_Ico_natCast_sub`: $`\prod_{a < k \le n} (k - a) = (n - a)!` in a commutative
+  ring.
+* {forward}`Nat.prod_erase_abs_natCast_sub`: $`\prod_{k \le n, k \ne j} |j - k| = j! (n - j)!` for
+  $`j \le n` in an ordered commutative ring.
+* {forward}`Nat.prod_erase_abs_sub_natCast_le_factorial`: $`\prod_{k \le n, k \ne j} |t - k| \le n!`
+  for $`t \in [0, n]` in an ordered commutative ring with a floor function; products of distances
+  from a point of $`[0, n]` to the integer nodes $`0, \ldots, n`, such as those in Lagrange basis
+  polynomials of equally spaced points, are at most $`n!`.
+* {forward}`Nat.factorial_div_two_pow_le_factorial_div_two_pow`: $`m!/2^m \le k!/2^k` for
+  $`1 \le m \le k` in an ordered field.
+* {forward}`Finset.factorial_card_le_prod_id`: a finite set of positive natural numbers has product
+  at least the factorial of its cardinality, the product $`1 \cdot 2 \cdots n` being the least.
+* {forward}`Finset.factorial_card_le_prod_natAbs_sub`: integers all on one side of $`i` have product
+  of distances to $`i` at least the factorial of their number.
+* {forward}`Finset.factorial_mul_factorial_le_prod_natAbs_sub`: if $`i` is a point of a set of
+  $`k + 1` integers with $`r` of them below it, the product of its distances to the others is at
+  least $`r! (k - r)!`.
 -/
 
 public section
@@ -60,7 +67,7 @@ open scoped Nat
 
 namespace Nat
 
-/-- `(α + 1) ⋯ (α + n) · α! = (α + n)!` in a commutative semiring. -/
+/-- $`(\alpha + 1) \cdots (\alpha + n) \cdot \alpha! = (\alpha + n)!` in a commutative semiring. -/
 theorem cast_prod_range_add_mul_factorial {R : Type*} [CommSemiring R] (α n : ℕ) :
     (∏ m ∈ range n, ((α : R) + ((m : R) + 1))) * α.factorial = (α + n).factorial := by
   rw [← Nat.factorial_mul_ascFactorial, Nat.ascFactorial_eq_prod_range]
@@ -69,8 +76,9 @@ theorem cast_prod_range_add_mul_factorial {R : Type*} [CommSemiring R] (α n : �
   congr 1
   exact prod_congr rfl fun m _ => by ring
 
-/-- `(2α choose α) = (α + 1) ⋯ (α + n) · (2α)! / (α! (α + n)!)` in a field of characteristic
-zero. -/
+/--
+$`\binom{2\alpha}{\alpha} = \frac{(\alpha + 1) \cdots (\alpha + n) \cdot (2\alpha)!}{\alpha! \, (\alpha + n)!}`
+in a field of characteristic zero. -/
 theorem cast_centralBinom_eq_prod_range_add_mul_factorial_div {K : Type*} [Field K] [CharZero K]
     (α n : ℕ) :
     (α.centralBinom : K) = (∏ m ∈ range n, ((α : K) + ((m : K) + 1))) *
@@ -87,8 +95,8 @@ theorem cast_centralBinom_eq_prod_range_add_mul_factorial_div {K : Type*} [Field
       cast_prod_range_add_mul_factorial (R := K) α n +
     (∏ m ∈ range n, ((α : K) + ((m : K) + 1))) * hcb
 
-/-- `0! 1! ⋯ (n - 1)! · n! (n + 1)! ⋯ (2n - 1)! = 0! 1! ⋯ (2n - 1)!`, with the right side
-grouped in pairs `(2i)! (2i + 1)!`. -/
+/-- $`0! 1! \cdots (n - 1)! \cdot n! (n + 1)! \cdots (2n - 1)! = 0! 1! \cdots (2n - 1)!`, with the
+right side grouped in pairs $`(2i)! (2i + 1)!`. -/
 theorem prod_range_factorial_mul_prod_range_add_factorial (n : ℕ) :
     (∏ i ∈ range n, i.factorial) * ∏ i ∈ range n, (i + n).factorial =
       ∏ i ∈ range n, (2 * i).factorial * (2 * i + 1).factorial := by
@@ -96,7 +104,8 @@ theorem prod_range_factorial_mul_prod_range_add_factorial (n : ℕ) :
     prod_congr rfl fun i _ => by rw [Nat.add_comm]
   rw [h, ← prod_range_add, ← two_mul, prod_range_two_mul, prod_mul_distrib]
 
-/-- `4 ^ n · (3/2) (5/2) ⋯ (n + 1/2) · n! = (2n + 1)!` in a field in which `2 ≠ 0`. -/
+/-- $`4^n \cdot (3/2) (5/2) \cdots (n + 1/2) \cdot n! = (2n + 1)!` in a field in which $`2 \ne 0`.
+-/
 theorem four_pow_mul_prod_range_add_three_halves_mul_factorial {K : Type*} [Field K]
     [NeZero (2 : K)] (n : ℕ) :
     (4 : K) ^ n * (∏ k ∈ range n, ((k : K) + 3 / 2)) * n.factorial = (2 * n + 1).factorial := by
@@ -115,12 +124,12 @@ section IntegerNodes
 
 variable {R : Type*}
 
-/-- `∏_{k < a} (a - k) = a!`. -/
+/-- $`\prod_{k < a} (a - k) = a!`. -/
 private theorem prod_range_self_natCast_sub [CommRing R] (a : ℕ) :
     ∏ k ∈ range a, ((a : R) - k) = a ! := by
   rw [Finset.prod_range_natCast_sub, ← Nat.descFactorial_eq_prod_range, Nat.descFactorial_self]
 
-/-- `∏_{a < k ≤ n} (k - a) = (n - a)!` in a commutative ring. -/
+/-- $`\prod_{a < k \le n} (k - a) = (n - a)!` in a commutative ring. -/
 theorem prod_Ico_natCast_sub [CommRing R] (a n : ℕ) :
     ∏ k ∈ Ico (a + 1) (n + 1), ((k : R) - a) = (n - a)! := by
   rw [prod_Ico_eq_prod_range, Nat.add_sub_add_right, ← prod_range_add_one_eq_factorial,
@@ -129,7 +138,8 @@ theorem prod_Ico_natCast_sub [CommRing R] (a n : ℕ) :
   push_cast
   ring
 
-/-- `∏_{k ≤ n, k ≠ j} |j - k| = j! (n - j)!` for `j ≤ n`, in an ordered commutative ring. -/
+/-- $`\prod_{k \le n, k \ne j} |j - k| = j! (n - j)!` for $`j \le n`, in an ordered commutative
+ring. -/
 theorem prod_erase_abs_natCast_sub [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {n j : ℕ} (hj : j ≤ n) :
     ∏ k ∈ (range (n + 1)).erase j, |(j : R) - k| = j ! * (n - j)! := by
@@ -153,7 +163,8 @@ theorem prod_erase_abs_natCast_sub [CommRing R] [LinearOrder R] [IsStrictOrdered
     rw [sub_pos]
     exact_mod_cast this
 
-/-- For `m < n`, `t ∈ [m, m + 1]` and any `j`, `∏_{k ≤ n, k ≠ j} |t - k| ≤ (m + 1)! (n - m)!`. -/
+/-- For $`m < n`, $`t \in [m, m + 1]` and any {lean}`j`,
+$`\prod_{k \le n, k \ne j} |t - k| \le (m + 1)! (n - m)!`. -/
 private theorem prod_erase_abs_sub_natCast_le_of_mem_Icc [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {m n : ℕ} (hmn : m < n) (j : ℕ) {t : R}
     (hmt : (m : R) ≤ t) (htm : t ≤ m + 1) :
@@ -199,8 +210,8 @@ private theorem prod_erase_abs_sub_natCast_le_of_mem_Icc [CommRing R] [LinearOrd
   rw [← hprod]
   exact (prod_le_prod₀ (fun _ _ => abs_nonneg _) fun k _ => hbt k).trans hsub
 
-/-- For `t ∈ [0, n]` and any `j`, `∏_{k ≤ n, k ≠ j} |t - k| ≤ n!`, in an ordered commutative ring
-with a floor function. -/
+/-- For $`t \in [0, n]` and any {lean}`j`, $`\prod_{k \le n, k \ne j} |t - k| \le n!`, in an ordered
+commutative ring with a floor function. -/
 theorem prod_erase_abs_sub_natCast_le_factorial [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [FloorSemiring R] {n : ℕ} (j : ℕ) {t : R}
     (ht₀ : 0 ≤ t) (ht₁ : t ≤ n) : ∏ k ∈ (range (n + 1)).erase j, |t - k| ≤ n ! := by
@@ -230,8 +241,8 @@ theorem prod_erase_abs_sub_natCast_le_factorial [CommRing R] [LinearOrder R]
 
 end IntegerNodes
 
-/-- `m!/2ᵐ ≤ k!/2ᵏ` for `1 ≤ m ≤ k` in an ordered field: passing from `m` to `k` multiplies the
-factorial by `(m + 1) ⋯ k ≥ 2 ^ (k - m)`. -/
+/-- $`m!/2^m \le k!/2^k` for $`1 \le m \le k` in an ordered field: passing from {lean}`m` to
+{lean}`k` multiplies the factorial by $`(m + 1) \cdots k \ge 2^{k - m}`. -/
 theorem factorial_div_two_pow_le_factorial_div_two_pow {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {m k : ℕ} (hm : 1 ≤ m) (hmk : m ≤ k) :
     (m ! : K) / 2 ^ m ≤ k ! / 2 ^ k := by
@@ -247,8 +258,8 @@ end Nat
 
 namespace Finset
 
-/-- The product of `n` distinct positive natural numbers is at least `n!`: the `m`-th smallest of
-them is at least `m`. -/
+/-- The product of $`n` distinct positive natural numbers is at least $`n!`: the $`m`-th smallest of
+them is at least $`m`. -/
 theorem factorial_card_le_prod_id {s : Finset ℕ} (hs : 0 ∉ s) : (#s).factorial ≤ ∏ x ∈ s, x := by
   induction s using Finset.induction_on_max with
   | empty => simp
@@ -264,8 +275,8 @@ theorem factorial_card_le_prod_id {s : Finset ℕ} (hs : 0 ∉ s) : (#s).factori
     rw [card_insert_of_notMem hm, prod_insert hm, Nat.factorial_succ]
     exact Nat.mul_le_mul hcard (ih fun h ↦ hs (mem_insert_of_mem h))
 
-/-- Distinct integers on one side of `i` have distinct positive distances to `i`, so their product
-is at least the factorial of their number. -/
+/-- Distinct integers on one side of {lean}`i` have distinct positive distances to {lean}`i`, so
+their product is at least the factorial of their number. -/
 theorem factorial_card_le_prod_natAbs_sub {t : Finset ℤ} {i : ℤ}
     (ht : (∀ j ∈ t, j < i) ∨ ∀ j ∈ t, i < j) :
     (#t).factorial ≤ ∏ j ∈ t, (i - j).natAbs := by
@@ -279,8 +290,8 @@ theorem factorial_card_le_prod_natAbs_sub {t : Finset ℤ} {i : ℤ}
   obtain ⟨j, hj, hj0⟩ := mem_image.1 h0
   rcases ht with h | h <;> have := h j hj <;> omega
 
-/-- If `i ∈ s` has `r` points of `s` below it and `k` other points in all, the product of its
-distances to the other points is at least `r! (k - r)!`. -/
+/-- If $`i \in s` has $`r` points of {lean}`s` below it and {lean}`k` other points in all, the
+product of its distances to the other points is at least $`r! (k - r)!`. -/
 theorem factorial_mul_factorial_le_prod_natAbs_sub {s : Finset ℤ} {k : ℕ}
     (hs : #s = k + 1) {i : ℤ} (hi : i ∈ s) :
     (#(s.filter (· < i))).factorial * (k - #(s.filter (· < i))).factorial ≤

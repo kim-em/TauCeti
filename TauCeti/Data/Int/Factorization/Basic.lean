@@ -8,12 +8,15 @@ module
 public import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Algebra.Ring.Int.Parity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-adic decomposition of integers
 
-`Int.exists_eq_two_pow_mul_odd` writes a nonzero integer as `2 ^ k * m` with `m` odd, the integer
-form of `Nat.exists_eq_two_pow_mul_odd`.
+{forward}`Int.exists_eq_two_pow_mul_odd` writes a nonzero integer as $`2^k \cdot m` with $`m` odd,
+the integer form of {name}`Nat.exists_eq_two_pow_mul_odd`.
 -/
 
 public section

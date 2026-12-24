@@ -11,17 +11,22 @@ public import Mathlib.Data.Pi.Interval
 
 import TauCeti.Data.Int.Interval
 import TauCeti.Order.Interval.Set.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric boxes in a pi type
 
-A function `x` lies in the finite symmetric box `Finset.Icc (-a) a` of a product of linearly
-ordered additive groups exactly when `|x i| ≤ a i` for every `i`
-(`Finset.mem_Icc_neg_iff_forall_abs_le`, the finite form of `Set.mem_Icc_neg_iff_forall_abs_le`).
+A function $`x` lies in the finite symmetric box {forward_lean}`Finset.Icc (-a) a` of a product of
+linearly ordered additive groups exactly when $`|x i| \le a i` for every $`i`
+({forward}`Finset.mem_Icc_neg_iff_forall_abs_le`, the finite form of
+{name}`Set.mem_Icc_neg_iff_forall_abs_le`).
 
-For dimensions `N : ι → ℕ`, the box of integer vectors `n : ι → ℤ` with `|nᵢ| ≤ Nᵢ` for every `i`
-has `∏ i, (2 Nᵢ + 1)` elements (`Pi.card_Icc_neg_natCast`). This is the number of coefficient
-vectors of a symmetric generalized arithmetic progression.
+For dimensions $`N : \iota \to \mathbb{N}`, the box of integer vectors $`n : \iota \to \mathbb{Z}`
+with $`|n_i| \le N_i` for every $`i` has $`\prod_i (2 N_i + 1)` elements
+({forward}`Pi.card_Icc_neg_natCast`). This is the number of coefficient vectors of a symmetric
+generalized arithmetic progression.
 -/
 
 public section
@@ -34,8 +39,8 @@ variable {ι : Type*} {π : ι → Type*} [Fintype ι] [DecidableEq ι] [∀ i, 
   [∀ i, LinearOrder (π i)] [∀ i, IsOrderedAddMonoid (π i)] [∀ i, LocallyFiniteOrder (π i)]
   {a x : ∀ i, π i}
 
-/-- A function lies in the finite symmetric box `Icc (-a) a` exactly when each coordinate
-satisfies `|x i| ≤ a i`. -/
+/-- A function lies in the finite symmetric box {lean}`Icc (-a) a` exactly when each coordinate
+satisfies $`|x i| \le a i`. -/
 theorem mem_Icc_neg_iff_forall_abs_le : x ∈ Icc (-a) a ↔ ∀ i, |x i| ≤ a i := by
   rw [← mem_coe, coe_Icc, Set.mem_Icc_neg_iff_forall_abs_le]
 
@@ -45,7 +50,7 @@ namespace Pi
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The box of integer vectors `n` with `|nᵢ| ≤ Nᵢ` for every `i` has `∏ i, (2 Nᵢ + 1)`
+/-- The box of integer vectors $`n` with $`|n_i| \le N_i` for every $`i` has $`\prod_i (2 N_i + 1)`
 elements. -/
 theorem card_Icc_neg_natCast (N : ι → ℕ) :
     #(Icc (fun i ↦ -(N i : ℤ)) fun i ↦ (N i : ℤ)) = ∏ i, (2 * N i + 1) := by

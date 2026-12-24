@@ -9,39 +9,49 @@ public import TauCeti.Computability.TypeTwo.Computable
 import TauCeti.Computability.Primrec.Basic
 import TauCeti.Computability.SingleOracle.Substitution.Basic
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition with joined advice
 
-One primitive recursive operation `c` on programs composes relative computations: if `eF` computes
-`F` relative to `p` and `eG` computes `G` relative to `q`, then `c eF eG` computes `G ∘ F` relative
-to `join p q`.
+One primitive recursive operation $`c` on programs composes relative computations: if $`\mathit{eF}`
+computes $`F` relative to $`p` and $`\mathit{eG}` computes $`G` relative to $`q`, then
+$`c(\mathit{eF}, \mathit{eG})` computes $`G \circ F` relative to
+{forward_lean (ns := TauCeti.TypeTwo.Type2ComputableIn)}`join p q`.
 
-The composite runs on the oracle `join (join p q) x`, which holds the two advice streams and the
-input at the following addresses.
+The composite runs on the oracle
+{forward_lean (ns := TauCeti.TypeTwo.Type2ComputableIn)}`join (join p q) x`, which holds the two
+advice streams and the input at the following addresses.
 
+```table
 | Address  | Value   |
 |----------|---------|
-| `4 j`     | `p j`   |
-| `4 j + 2` | `q j`   |
-| `2 j + 1` | `x j`   |
+| $`4 j`     | $`p(j)`   |
+| $`4 j + 2` | $`q(j)`   |
+| $`2 j + 1` | $`x(j)`   |
+```
 
-The queries of `eF` are relocated, address `2 j` to `4 j` and address `2 j + 1` unchanged, so
-that it reads `join p x` inside that oracle. In `eG`, a query at `2 k` becomes a query at `4 k + 2`,
-which reads `q k`, and a query at `2 k + 1` becomes a run of the relocated `eF` on input `k`, which
-returns `F x k`. Both replacements are query substitutions (`Code.subst`).
+The queries of $`\mathit{eF}` are relocated, address $`2 j` to $`4 j` and address $`2 j + 1`
+unchanged, so that it reads {forward_lean (ns := TauCeti.TypeTwo.Type2ComputableIn)}`join p x`
+inside that oracle. In $`\mathit{eG}`, a query at $`2 k` becomes a query at $`4 k + 2`, which reads
+$`q(k)`, and a query at $`2 k + 1` becomes a run of the relocated $`\mathit{eF}` on input $`k`,
+which returns $`F(x)(k)`. Both replacements are query substitutions
+({name (full := TauCeti.Oracle.Single.Code.subst)}`Code.subst`).
 
-The replacement query program evaluates both branches, the query at `4 ⌊z / 2⌋ + 2` and the run of
-the relocated `eF` on `⌊z / 2⌋`, and keeps the one selected by the parity of the address `z`. This
-is legitimate because `eF` computes a total map: under `ComputesIn p eF F` it halts on every input,
-so the unused branch cannot make the composite diverge. The construction does not carry over to
-partial stream maps, where the unused branch may diverge.
+The replacement query program evaluates both branches, the query at $`4 \lfloor z / 2\rfloor + 2`
+and the run of the relocated $`\mathit{eF}` on $`\lfloor z / 2\rfloor`, and keeps the one selected
+by the parity of the address $`z`. This is legitimate because $`\mathit{eF}` computes a total map:
+under {name (full := TauCeti.TypeTwo.ComputesIn)}`ComputesIn` $`p` $`\mathit{eF}` $`F` it halts on
+every input, so the unused branch cannot make the composite diverge. The construction does not carry
+over to partial stream maps, where the unused branch may diverge.
 
 ## Main results
 
-* `TauCeti.TypeTwo.exists_compose`: the operation on programs, primitive recursive and uniform in
-  the advice streams, programs and maps.
-* `TauCeti.TypeTwo.Type2ComputableIn.comp`: composites of relatively computable maps are
+* {forward}`TauCeti.TypeTwo.exists_compose`: the operation on programs, primitive recursive and
+  uniform in the advice streams, programs and maps.
+* {forward}`TauCeti.TypeTwo.Type2ComputableIn.comp`: composites of relatively computable maps are
   computable relative to the joined advice.
 -/
 
@@ -51,8 +61,8 @@ open TauCeti.Oracle.Single
 
 namespace TauCeti.TypeTwo
 
-/-- The relocated queries read `join p x` inside `join (join p q) x`: address `2 j` moves to
-`4 j`, and address `2 j + 1` stays. -/
+/-- The relocated queries read {lean}`join p x` inside {lean}`join (join p q) x`: address $`2 j`
+moves to $`4 j`, and address $`2 j + 1` stays. -/
 private theorem eval_relocate {r : Code}
     (hr : ∀ O n, Code.eval O r n = Part.some (if n % 2 = 0 then 2 * n else n)) (p q x : ℕ → ℕ) :
     Code.eval (join (join p q) x : ℕ →. ℕ) (.comp .oracle r) = (join p x : ℕ →. ℕ) := by
@@ -63,9 +73,10 @@ private theorem eval_relocate {r : Code}
   · have hodd : (2 * k + 1) % 2 ≠ 0 := by omega
     rw [ite_eq_right hodd, join_two_mul_add_one, join_two_mul_add_one]
 
-/-- The substituted queries of `eG` read `join q (F x)` inside `join (join p q) x`: an even address
-`2 k` reads `q k` at `4 k + 2`, and an odd address `2 k + 1` runs the relocated program `R` for `F`
-on `k`. Both branches are evaluated; this is legitimate because `R` halts on every input. -/
+/-- The substituted queries of $`\mathit{eG}` read {lean}`join q (F x)` inside
+{lean}`join (join p q) x`: an even address $`2 k` reads $`q(k)` at $`4 k + 2`, and an odd address
+$`2 k + 1` runs the relocated program {lean}`R` for {lean}`F` on $`k`. Both branches are evaluated;
+this is legitimate because {lean}`R` halts on every input. -/
 private theorem eval_query {a h s R : Code} {p q x : ℕ → ℕ} {F : (ℕ → ℕ) → ℕ → ℕ}
     (ha : ∀ O n, Code.eval O a n = Part.some (4 * (n / 2) + 2))
     (hh : ∀ O n, Code.eval O h n = Part.some (n / 2))
@@ -96,9 +107,9 @@ private theorem eval_query {a h s R : Code} {p q x : ℕ → ℕ} {F : (ℕ → 
     have hdiv : (2 * k + 1) / 2 = k := by omega
     rw [ite_eq_right hodd, hdiv, join_two_mul_add_one]
 
-/-- **Composition with joined advice.** One primitive recursive operation on programs composes a
-computation relative to `p` and one relative to `q` into a computation of the composite relative
-to `join p q`. -/
+/-- *Composition with joined advice.* One primitive recursive operation on programs composes a
+computation relative to $`p` and one relative to $`q` into a computation of the composite relative
+to {forward_lean}`join p q`. -/
 theorem exists_compose :
     ∃ c : Code → Code → Code, Primrec₂ c ∧
       ∀ (p q : ℕ → ℕ) (eF eG : Code) (F G : (ℕ → ℕ) → ℕ → ℕ),

@@ -6,24 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Fintype.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Iterated sums `X ⊕ Y ⊕ ⋯ ⊕ Y`
+# Iterated sums $`X \oplus Y \oplus \cdots \oplus Y`
 
-The type `TauCeti.IteratedSum X Y k` is `X ⊕ Y ⊕ ⋯ ⊕ Y` with `k` summands `Y`, nested to the left,
-so that `IteratedSum X Y (k + 1)` unfolds to `IteratedSum X Y k ⊕ Y`. Local moves on a Heegaard
-diagram that add a fixed finite set of new intersection points, regions or basepoints, such as a
-connected sum with `S¹ × S²` or the addition of a basepoint, take a type `X` of such data to
-`X ⊕ Y`; the `k`-fold iterate of the move takes it to `IteratedSum X Y k`.
+The type {forward_lean}`TauCeti.IteratedSum X Y k` is $`X \oplus Y \oplus \cdots \oplus Y` with $`k`
+summands $`Y`, nested to the left, so that
+{forward_lean (ns := TauCeti.IteratedSum)}`IteratedSum X Y (k + 1)` unfolds to
+{forward_lean (ns := TauCeti.IteratedSum)}`IteratedSum X Y k ⊕ Y`. Local moves on a Heegaard diagram
+that add a fixed finite set of new intersection points, regions or basepoints, such as a connected
+sum with $`S^1 \times S^2` or the addition of a basepoint, take a type $`X` of such data to
+$`X \oplus Y`; the $`k`-fold iterate of the move takes it to
+{forward_lean (ns := TauCeti.IteratedSum)}`IteratedSum X Y k`.
 
 ## Main definitions
 
-* `TauCeti.IteratedSum`: the type `X ⊕ Y ⊕ ⋯ ⊕ Y` with `k` summands `Y`.
-* `TauCeti.IteratedSum.inl`: the inclusion of `X` as its first summand.
+* {forward}`TauCeti.IteratedSum`: the type $`X \oplus Y \oplus \cdots \oplus Y` with $`k` summands
+  $`Y`.
+* {forward}`TauCeti.IteratedSum.inl`: the inclusion of $`X` as its first summand.
 
 ## Main results
 
-* `TauCeti.IteratedSum.card_iteratedSum`: it has `card X + k * card Y` elements.
+* {forward}`TauCeti.IteratedSum.card_iteratedSum`: it has
+  $`\operatorname{card} X + k \cdot \operatorname{card} Y` elements.
 -/
 
 public section
@@ -32,10 +40,11 @@ namespace TauCeti
 
 universe u
 
-/-- The type `X ⊕ Y ⊕ ⋯ ⊕ Y` with `k` summands `Y`, nested to the left.
+/-- The type $`X \oplus Y \oplus \cdots \oplus Y` with $`k` summands {lean}`Y`, nested to the left.
 
-Its body is exposed so that `IteratedSum X Y (k + 1)` unfolds to `IteratedSum X Y k ⊕ Y`, as the
-types of iterated local moves on Heegaard diagrams require. -/
+Its body is exposed so that {forward_lean}`IteratedSum X Y (k + 1)` unfolds to
+{forward_lean}`IteratedSum X Y k ⊕ Y`, as the types of iterated local moves on Heegaard diagrams
+require. -/
 @[expose] def IteratedSum (X : Type u) (Y : Type) : ℕ → Type u
   | 0 => X
   | k + 1 => IteratedSum X Y k ⊕ Y
@@ -52,7 +61,7 @@ instance instDecidableEq [DecidableEq X] [DecidableEq Y] : ∀ k, DecidableEq (I
   | 0 => inferInstanceAs (DecidableEq X)
   | k + 1 => @instDecidableEqSum _ _ (instDecidableEq k) _
 
-/-- The inclusion of `X` as the first summand of `X ⊕ Y ⊕ ⋯ ⊕ Y`. -/
+/-- The inclusion of {lean}`X` as the first summand of $`X \oplus Y \oplus \cdots \oplus Y`. -/
 def inl (x : X) : ∀ k, IteratedSum X Y k
   | 0 => x
   | k + 1 => Sum.inl (inl x k)
@@ -66,7 +75,8 @@ theorem inl_succ (x : X) (k : ℕ) :
     (inl x (k + 1) : IteratedSum X Y (k + 1)) = Sum.inl (inl x k) :=
   (rfl)
 
-/-- `X ⊕ Y ⊕ ⋯ ⊕ Y` with `k` summands `Y` has `card X + k * card Y` elements. -/
+/-- $`X \oplus Y \oplus \cdots \oplus Y` with {lean}`k` summands {lean}`Y` has
+$`\operatorname{card} X + k \cdot \operatorname{card} Y` elements. -/
 @[simp]
 theorem card_iteratedSum [Fintype X] [Fintype Y] :
     ∀ k, Fintype.card (IteratedSum X Y k) = Fintype.card X + k * Fintype.card Y

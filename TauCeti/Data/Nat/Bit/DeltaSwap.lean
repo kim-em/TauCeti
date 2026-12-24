@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Data.Nat.Bit.Field
 public import TauCeti.Data.Nat.Bitwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delta swaps: permuting the bits of a natural number
 
-A natural number used as a bit mask stands for a set of positions. To apply a permutation `σ` of
-the positions to such a set one bit at a time costs one step for every position. A *delta swap*
-`Nat.deltaSwap m d x` instead works on all the positions `i` set in the mask `m` at once, in three
-shifts and a few bitwise operations: it flips the bits `i` and `i + d` of `x` when they differ
-(`Nat.testBit_deltaSwap`). If no two of the pairs `i`, `i + d` overlap, that is, if `i + d` is
-not in `m` when `i` is, this exchanges the bits `i` and `i + d` for every `i` in `m`
-(`Nat.testBit_deltaSwap_of_testBit_add_eq_false`); for other masks a delta swap need not permute
-the bits. A permutation of `2 ^ k` positions is a composition of `2 * k - 1` delta swaps with such
-masks (a Beneš network), which `Nat.deltaSwaps` applies one after another.
+A natural number used as a bit mask stands for a set of positions. To apply a permutation $`\sigma`
+of the positions to such a set one bit at a time costs one step for every position. A _delta swap_
+{forward_lean}`Nat.deltaSwap m d x` instead works on all the positions $`i` set in the mask $`m` at
+once, in three shifts and a few bitwise operations: it flips the bits $`i` and $`i + d` of $`x` when
+they differ ({forward}`Nat.testBit_deltaSwap`). If no two of the pairs $`i`, $`i + d` overlap, that
+is, if $`i + d` is not in $`m` when $`i` is, this exchanges the bits $`i` and $`i + d` for every
+$`i` in $`m` ({forward}`Nat.testBit_deltaSwap_of_testBit_add_eq_false`); for other masks a delta
+swap need not permute the bits. A permutation of $`2^k` positions is a composition of
+$`2 \cdot k - 1` delta swaps with such masks (a Beneš network), which {forward}`Nat.deltaSwaps`
+applies one after another.
 
-No property of the masks is needed to use such a network. A delta swap commutes with exclusive
-or, whatever its mask, and a map `f` with that property is determined by its values at the powers
-of two: if `f (2 ^ i) = 2 ^ σ i` for all `i < n`, with `σ` injective there, then bit `σ i` of
-`f x` is bit `i` of `x` for every `x < 2 ^ n` (`Nat.testBit_apply_of_map_xor`). So a network is
-known to move the bits as `σ` does as soon as it has been evaluated at the `n` powers of two
-(`Nat.testBit_deltaSwaps_of_two_pow`).
+No property of the masks is needed to use such a network. A delta swap commutes with exclusive or,
+whatever its mask, and a map $`f` with that property is determined by its values at the powers of
+two: if $`f (2^i) = 2^{\sigma} i` for all $`i < n`, with $`\sigma` injective there, then bit
+$`\sigma i` of $`f(x)` is bit $`i` of $`x` for every $`x < 2^n`
+({name}`Nat.testBit_apply_of_map_xor`). So a network is known to move the bits as $`\sigma` does as
+soon as it has been evaluated at the $`n` powers of two
+({forward}`Nat.testBit_deltaSwaps_of_two_pow`).
 
 ## Main definitions
 
-* `Nat.deltaSwap`: the map flipping the bits `i` and `i + d` that differ, for the positions `i` of
-  a mask; it exchanges these bits when no two of the pairs `i`, `i + d` overlap.
-* `Nat.deltaSwaps`: the composition of a list of delta swaps.
-* `Nat.benesDeltaSwaps`: the list of the delta swaps of a network of the shape of a Beneš network,
-  with the masks read from two tables.
+* {forward}`Nat.deltaSwap`: the map flipping the bits $`i` and $`i + d` that differ, for the
+  positions $`i` of a mask; it exchanges these bits when no two of the pairs $`i`, $`i + d` overlap.
+* {forward}`Nat.deltaSwaps`: the composition of a list of delta swaps.
+* {forward}`Nat.benesDeltaSwaps`: the list of the delta swaps of a network of the shape of a Beneš
+  network, with the masks read from two tables.
 
 ## Main results
 
-* `Nat.testBit_deltaSwap`, `Nat.testBit_deltaSwap_of_testBit_add_eq_false`, `Nat.deltaSwap_xor`:
-  the bits of a delta swap, the exchange of bits that it performs when no two of the pairs
-  overlap, and its compatibility with exclusive or.
-* `Nat.testBit_deltaSwaps_of_two_pow`: a composition of delta swaps that sends `2 ^ i` to
-  `2 ^ σ i` moves bit `i` to bit `σ i`.
+* {forward}`Nat.testBit_deltaSwap`, {forward}`Nat.testBit_deltaSwap_of_testBit_add_eq_false`,
+  {forward}`Nat.deltaSwap_xor`: the bits of a delta swap, the exchange of bits that it performs when
+  no two of the pairs overlap, and its compatibility with exclusive or.
+* {forward}`Nat.testBit_deltaSwaps_of_two_pow`: a composition of delta swaps that sends $`2^i` to
+  $`2^{\sigma} i` moves bit $`i` to bit $`\sigma i`.
 
 ## References
 
-* D. E. Knuth, *The Art of Computer Programming*, Volume 4A, Addison-Wesley, 2011, §7.1.3, for
+* D. E. Knuth, _The Art of Computer Programming_, Volume 4A, Addison-Wesley, 2011, §7.1.3, for
   delta swaps and for the permutation networks built from them.
 -/
 
@@ -56,25 +61,27 @@ namespace Nat
 
 /-! ### Delta swaps -/
 
-/-- **The delta swap of `x` with mask `m` and distance `d`**: for every position `i` set in `m`,
-the bits `i` and `i + d` of `x` are exchanged, provided that no two of these pairs of positions
-overlap (`Nat.testBit_deltaSwap_of_testBit_add_eq_false`); `Nat.testBit_deltaSwap` gives the bits
-in general. It is written with the binary operations of `ℕ` themselves and with `Nat.force`, so
-that the kernel evaluates it in few steps. -/
+/-- *The delta swap of {lean}`x` with mask {lean}`m` and distance {lean}`d`*: for every position
+$`i` set in {lean}`m`, the bits $`i` and $`i + d` of {lean}`x` are exchanged, provided that no two
+of these pairs of positions overlap ({forward}`Nat.testBit_deltaSwap_of_testBit_add_eq_false`);
+{forward}`Nat.testBit_deltaSwap` gives the bits in general. It is written with the binary operations
+of $`\mathbb{N}` themselves and with {name}`Nat.force`, so that the kernel evaluates it in few
+steps. -/
 @[expose]
 def deltaSwap (m d x : ℕ) : ℕ :=
   force (Nat.land (Nat.xor (Nat.shiftRight x d) x) m) fun t ↦
     Nat.xor (Nat.xor x t) (Nat.shiftLeft t d)
 
-/-- A delta swap in terms of the bitwise operations: with `t = (x >>> d ^^^ x) &&& m`, the mask
-of the pairs of bits that differ, it is `x ^^^ t ^^^ t <<< d`. -/
+/-- A delta swap in terms of the bitwise operations: with $`t` = {lean}`(x >>> d ^^^ x) &&& m`, the
+mask of the pairs of bits that differ, it is $`x \oplus t \oplus (t \ll d)`. -/
 theorem deltaSwap_eq (m d x : ℕ) :
     deltaSwap m d x = x ^^^ ((x >>> d ^^^ x) &&& m) ^^^ ((x >>> d ^^^ x) &&& m) <<< d := by
   rw [deltaSwap, force_eq]
   simp only [land_eq, xor_eq, shiftLeft_eq', shiftRight_eq']
 
-/-- The bits of a delta swap: bit `i` of `x` is flipped when `i` is in the mask and differs from
-bit `i + d`, and when `i - d` is in the mask and bit `i - d` differs from bit `i`. -/
+/-- The bits of a delta swap: bit {lean}`i` of {lean}`x` is flipped when {lean}`i` is in the mask
+and differs from bit $`i + d`, and when $`i - d` is in the mask and bit $`i - d` differs from bit
+{lean}`i`. -/
 theorem testBit_deltaSwap (m d x i : ℕ) :
     (deltaSwap m d x).testBit i =
       (x.testBit i ^^ ((x.testBit (d + i) ^^ x.testBit i) && m.testBit i) ^^
@@ -83,9 +90,9 @@ theorem testBit_deltaSwap (m d x i : ℕ) :
   simp only [deltaSwap_eq, testBit_xor, testBit_and, testBit_shiftRight, testBit_shiftLeft,
     ge_iff_le]
 
-/-- **A delta swap exchanges bits.** If no position `i + d` with `i` in the mask `m` is itself in
-`m`, the delta swap with mask `m` and distance `d` exchanges the bits `i` and `i + d` for every
-`i` in `m`, and keeps the other bits. -/
+/-- *A delta swap exchanges bits.* If no position $`i + d` with {lean}`i` in the mask {lean}`m` is
+itself in {lean}`m`, the delta swap with mask {lean}`m` and distance {lean}`d` exchanges the bits
+{lean}`i` and $`i + d` for every {lean}`i` in {lean}`m`, and keeps the other bits. -/
 theorem testBit_deltaSwap_of_testBit_add_eq_false {m d : ℕ}
     (h : ∀ i, m.testBit i = true → m.testBit (i + d) = false) (x i : ℕ) :
     (deltaSwap m d x).testBit i =
@@ -115,7 +122,7 @@ theorem deltaSwap_xor (m d x y : ℕ) :
   revert a b c e a' b' c' e' u v w
   decide
 
-/-- **The composition of the delta swaps of a list** of pairs of a mask and a distance, the
+/-- *The composition of the delta swaps of a list* of pairs of a mask and a distance, the
 first entry of the list being applied first. -/
 @[expose]
 def deltaSwaps (l : List (ℕ × ℕ)) (x : ℕ) : ℕ :=
@@ -137,9 +144,9 @@ theorem deltaSwaps_xor (l : List (ℕ × ℕ)) (x y : ℕ) :
   | nil => simp
   | cons p l ih => rw [deltaSwaps_cons, deltaSwap_xor, ih, deltaSwaps_cons, deltaSwaps_cons]
 
-/-- **A composition of delta swaps that permutes the powers of two permutes the bits.** If it
-sends `2 ^ i` to `2 ^ σ i` for every `i < n`, with `σ` injective on these `i`, then it moves bit
-`i` of every `x < 2 ^ n` to bit `σ i`. -/
+/-- *A composition of delta swaps that permutes the powers of two permutes the bits.* If it sends
+$`2^i` to {lean}`2 ^ σ i` for every $`i < n`, with {lean}`σ` injective on these {lean}`i`, then it
+moves bit {lean}`i` of every $`x < 2^n` to bit {lean}`σ i`. -/
 theorem testBit_deltaSwaps_of_two_pow {l : List (ℕ × ℕ)} {σ : ℕ → ℕ} {n : ℕ}
     (hσ : Set.InjOn σ (Set.Iio n)) (h : ∀ i < n, deltaSwaps l (2 ^ i) = 2 ^ σ i) {x : ℕ}
     (hx : x < 2 ^ n) {i : ℕ} (hi : i < n) : (deltaSwaps l x).testBit (σ i) = x.testBit i :=
@@ -147,19 +154,19 @@ theorem testBit_deltaSwaps_of_two_pow {l : List (ℕ × ℕ)} {σ : ℕ → ℕ}
 
 /-! ### Networks read from tables -/
 
-/-- **The delta swaps of a network of the shape of a Beneš network on `2 ^ k` positions**, with
-the masks read from two tables: `k` delta swaps at the distances `2 ^ (k - 1), …, 2, 1`, whose
-masks are the fields `0, …, k - 1` of width `2 ^ k` of `lo`, followed by `k - 1` delta swaps at
-the distances `2, 4, …, 2 ^ (k - 1)`, whose masks are the fields `0, …, k - 2` of width `2 ^ k`
-of `hi`. Nothing is assumed about the masks; what the network does to the bits is found by
-`Nat.testBit_deltaSwaps_of_two_pow`. The body is exposed so that the kernel can evaluate the
-network in importing modules. -/
+/-- *The delta swaps of a network of the shape of a Beneš network on $`2^k` positions*, with the
+masks read from two tables: {lean}`k` delta swaps at the distances $`2^{k - 1}, \ldots, 2, 1`, whose
+masks are the fields $`0, \ldots, k - 1` of width $`2^k` of {lean}`lo`, followed by $`k - 1` delta
+swaps at the distances $`2, 4, \ldots, 2^{k - 1}`, whose masks are the fields $`0, \ldots, k - 2` of
+width $`2^k` of {lean}`hi`. Nothing is assumed about the masks; what the network does to the bits is
+found by {name}`Nat.testBit_deltaSwaps_of_two_pow`. The body is exposed so that the kernel can
+evaluate the network in importing modules. -/
 @[expose]
 def benesDeltaSwaps (k lo hi : ℕ) : List (ℕ × ℕ) :=
   (List.range k).map (fun j ↦ (readField (2 ^ k) lo j, 2 ^ (k - 1 - j))) ++
     (List.range (k - 1)).map fun j ↦ (readField (2 ^ k) hi j, 2 ^ (j + 1))
 
-/-- A network of the shape of a Beneš network on `2 ^ k` positions has `k + (k - 1)` delta
+/-- A network of the shape of a Beneš network on $`2^k` positions has $`k + (k - 1)` delta
 swaps. -/
 @[simp]
 theorem length_benesDeltaSwaps (k lo hi : ℕ) : (benesDeltaSwaps k lo hi).length = k + (k - 1) := by

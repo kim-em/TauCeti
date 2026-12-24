@@ -7,38 +7,46 @@ module
 
 public import TauCeti.Data.List.Forall2
 public import TauCeti.Data.List.SignVariations.Filling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal sign variations of a vector
 
-For a vector `x : Fin n → R` over an ordered ring, `S⁻(x)` is the number of sign changes of `x`
-after its zero entries are deleted (`List.signVariations (List.ofFn x)`), and `S⁺(x)` is the
-largest number of sign changes of a vector obtained from `x` by replacing every zero entry by `1`
-or `-1`. These are the two sign-change counts of the variation diminishing property of totally
-positive and totally nonnegative matrices.
+For a vector {forward_lean (ns := TauCeti)}`(x : Fin n → R)` over an ordered ring, $`S^-(x)` is the
+number of sign changes of $`x` after its zero entries are deleted ({name}`List.signVariations` of
+{name}`List.ofFn` $`x`), and $`S^+(x)` is the largest number of sign changes of a vector obtained
+from $`x` by replacing every zero entry by $`1` or $`-1`. These are the two sign-change counts of
+the variation diminishing property of totally positive and totally nonnegative matrices.
 
 ## Main definitions
 
-* `fillSigns x e`: the vector obtained from `x` by replacing each zero entry `x i` by `1` if
-  `e i` holds and by `-1` otherwise.
-* `maxSignVariations x`: `S⁺(x)`, the maximum of the sign variations of `fillSigns x e` over all
-  `e : Fin n → Bool`. With this definition `S⁺(0) = n - 1` for the zero vector of length `n ≥ 1`.
+* {forward_lean (ns := TauCeti)}`fillSigns x e`: the vector obtained from $`x` by replacing each
+  zero entry $`x_i` by $`1` if $`e(i)` holds and by $`-1` otherwise.
+* {forward_lean (ns := TauCeti)}`maxSignVariations x`: $`S^+(x)`, the maximum of the sign variations
+  of {forward_lean (ns := TauCeti)}`fillSigns x e` over all
+  {forward_lean (ns := TauCeti)}`(e : Fin n → Bool)`. With this definition $`S^+(0) = n - 1` for the
+  zero vector of length $`n \ge 1`.
 
 ## Main results
 
-* `signVariations_le_maxSignVariations`: `S⁻(x) ≤ S⁺(x)`, with equality for vectors without zero
-  entries (`maxSignVariations_eq_signVariations`).
-* `maxSignVariations_add_signVariations_alternate`: for every `x : Fin (n + 1) → R` and its
-  alternation `x'ᵢ = (-1)ⁱ xᵢ`, `S⁺(x) + S⁻(x') = n`. This includes `x = 0`, so
-  `S⁺(0) = n` (`maxSignVariations_zero`), the largest value, since `S⁺(x) ≤ n` always
-  (`maxSignVariations_le`).
+* {forward (full := TauCeti.signVariations_le_maxSignVariations)}`signVariations_le_maxSignVariations`:
+  $`S^-(x) \le S^+(x)`, with equality for vectors without zero entries
+  ({forward (full := TauCeti.maxSignVariations_eq_signVariations)}`maxSignVariations_eq_signVariations`).
+* {forward (full := TauCeti.maxSignVariations_add_signVariations_alternate)}`maxSignVariations_add_signVariations_alternate`:
+  for every {forward_lean (ns := TauCeti)}`(x : Fin (n + 1) → R)` and its alternation
+  $`x'_i = (-1)^i x_i`, $`S^+(x) + S^-(x') = n`. This includes $`x = 0`, so $`S^+(0) = n`
+  ({forward (full := TauCeti.maxSignVariations_zero)}`maxSignVariations_zero`), the largest value,
+  since $`S^+(x) \le n` always
+  ({forward (full := TauCeti.maxSignVariations_le)}`maxSignVariations_le`).
 
 ## References
 
 * P. N. Choudhury, *Characterizing total positivity: single vector tests via linear
   complementarity, sign non-reversal, and variation diminution*, Bull. London Math. Soc. 54
-  (2022), Lemma 5.5 (stated there for `x ≠ 0`, with the convention `S⁺(0) = n + 1`).
-* A. Pinkus, *Totally Positive Matrices*, Cambridge Tracts in Mathematics 181, Cambridge
+  (2022), Lemma 5.5 (stated there for $`x \ne 0`, with the convention $`S^+(0) = n + 1`).
+* A. Pinkus, _Totally Positive Matrices_, Cambridge Tracts in Mathematics 181, Cambridge
   University Press, 2010.
 -/
 
@@ -52,13 +60,13 @@ section Definitions
 
 variable [Zero R] [One R] [Neg R] [LinearOrder R]
 
-/-- The vector obtained from `x` by giving each zero entry the value `1` (where `e` is `true`) or
-`-1` (where `e` is `false`); the nonzero entries are kept. -/
+/-- The vector obtained from {lean}`x` by giving each zero entry the value $`1` (where {lean}`e` is
+{name}`true`) or $`-1` (where {lean}`e` is {name}`false`); the nonzero entries are kept. -/
 def fillSigns {n : ℕ} (x : Fin n → R) (e : Fin n → Bool) : Fin n → R :=
   fun i ↦ if x i = 0 then (if e i then 1 else -1) else x i
 
-/-- `S⁺(x)`: the largest number of sign variations of a vector obtained from `x` by giving each
-zero entry the value `1` or `-1`. -/
+/-- $`S^+(x)`: the largest number of sign variations of a vector obtained from {lean}`x` by giving
+each zero entry the value $`1` or $`-1`. -/
 def maxSignVariations {n : ℕ} (x : Fin n → R) : ℕ :=
   Finset.univ.sup fun e : Fin n → Bool ↦ (List.ofFn (fillSigns x e)).signVariations
 
@@ -66,21 +74,22 @@ section FillSigns
 
 variable {n : ℕ} {x : Fin n → R} {e : Fin n → Bool} {i : Fin n}
 
-/-- The entries of `fillSigns x e`. -/
+/-- The entries of {lean}`fillSigns x e`. -/
 theorem fillSigns_apply : fillSigns x e i = if x i = 0 then (if e i then 1 else -1) else x i :=
   (rfl)
 
-/-- `fillSigns x e` keeps the nonzero entries of `x`. -/
+/-- {lean}`fillSigns x e` keeps the nonzero entries of {lean}`x`. -/
 @[simp]
 theorem fillSigns_of_ne_zero (h : x i ≠ 0) : fillSigns x e i = x i := by
   simp [fillSigns_apply, h]
 
-/-- `fillSigns x e` gives a zero entry of `x` the value `1` or `-1` according to `e`. -/
+/-- {lean}`fillSigns x e` gives a zero entry of {lean}`x` the value $`1` or $`-1` according to
+{lean}`e`. -/
 @[simp]
 theorem fillSigns_of_eq_zero (h : x i = 0) : fillSigns x e i = if e i then 1 else -1 := by
   simp [fillSigns_apply, h]
 
-/-- `fillSigns x e = x` when `x` has no zero entries. -/
+/-- {lean}`fillSigns x e = x` when {lean}`x` has no zero entries. -/
 theorem fillSigns_eq_self (h : ∀ i, x i ≠ 0) : fillSigns x e = x :=
   funext fun i ↦ fillSigns_of_ne_zero (h i)
 
@@ -90,41 +99,41 @@ section MaxSignVariations
 
 variable {n : ℕ} {x : Fin n → R}
 
-/-- `S⁺(x)` is the supremum of the sign variations of the fillings of `x`. -/
+/-- $`S^+(x)` is the supremum of the sign variations of the fillings of {lean}`x`. -/
 theorem maxSignVariations_def :
     maxSignVariations x =
       Finset.univ.sup fun e : Fin n → Bool ↦ (List.ofFn (fillSigns x e)).signVariations :=
   (rfl)
 
-/-- Every filling of the zero entries of `x` has at most `S⁺(x)` sign variations. -/
+/-- Every filling of the zero entries of {lean}`x` has at most $`S^+(x)` sign variations. -/
 theorem signVariations_fillSigns_le_maxSignVariations (e : Fin n → Bool) :
     (List.ofFn (fillSigns x e)).signVariations ≤ maxSignVariations x :=
   Finset.le_sup (f := fun e : Fin n → Bool ↦ (List.ofFn (fillSigns x e)).signVariations)
     (Finset.mem_univ e)
 
-/-- `S⁺(x) ≤ m` exactly when every filling of the zero entries of `x` has at most `m` sign
-variations. -/
+/-- $`S^+(x) \le m` exactly when every filling of the zero entries of {lean}`x` has at most
+{lean}`m` sign variations. -/
 theorem maxSignVariations_le_iff {m : ℕ} :
     maxSignVariations x ≤ m ↔
       ∀ e : Fin n → Bool, (List.ofFn (fillSigns x e)).signVariations ≤ m := by
   simp [maxSignVariations_def]
 
-/-- `S⁺(x)` is attained by some choice of signs for the zero entries. -/
+/-- $`S^+(x)` is attained by some choice of signs for the zero entries. -/
 theorem exists_signVariations_fillSigns_eq_maxSignVariations (x : Fin n → R) :
     ∃ e : Fin n → Bool, (List.ofFn (fillSigns x e)).signVariations = maxSignVariations x := by
   obtain ⟨e, -, he⟩ := Finset.exists_mem_eq_sup (Finset.univ : Finset (Fin n → Bool))
     Finset.univ_nonempty fun e ↦ (List.ofFn (fillSigns x e)).signVariations
   exact ⟨e, he.symm⟩
 
-/-- Giving the zero entries of `x` the values `±1` never decreases its number of sign changes:
-`S⁻(x) ≤ S⁺(x)`. -/
+/-- Giving the zero entries of {lean}`x` the values $`\pm1` never decreases its number of sign
+changes: $`S^-(x) \le S^+(x)`. -/
 theorem signVariations_le_maxSignVariations (x : Fin n → R) :
     (List.ofFn x).signVariations ≤ maxSignVariations x :=
   (List.signVariations_le_of_forall₂ (List.forall₂_ofFn_left_iff.2
     ⟨fillSigns x fun _ ↦ true, fun _ h ↦ fillSigns_of_ne_zero h, rfl⟩)).trans
     (signVariations_fillSigns_le_maxSignVariations _)
 
-/-- For a vector without zero entries, `S⁺(x) = S⁻(x)`. -/
+/-- For a vector without zero entries, $`S^+(x) = S^-(x)`. -/
 theorem maxSignVariations_eq_signVariations (h : ∀ i, x i ≠ 0) :
     maxSignVariations x = (List.ofFn x).signVariations :=
   le_antisymm (maxSignVariations_le_iff.2 fun e ↦ by rw [fillSigns_eq_self h])
@@ -132,14 +141,14 @@ theorem maxSignVariations_eq_signVariations (h : ∀ i, x i ≠ 0) :
 
 end MaxSignVariations
 
-/-- `S⁺(x) ≤ n` for a vector of length `n + 1`. -/
+/-- $`S^+(x) \le n` for a vector of length $`n + 1`. -/
 theorem maxSignVariations_le {n : ℕ} (x : Fin (n + 1) → R) : maxSignVariations x ≤ n :=
   maxSignVariations_le_iff.2 fun e ↦ by
     simpa using (List.ofFn (fillSigns x e)).signVariations_le_length_sub_one
 
 end Definitions
 
-/-- Every entry of `fillSigns x e` is nonzero. -/
+/-- Every entry of {lean}`fillSigns x e` is nonzero. -/
 theorem fillSigns_ne_zero [AddGroup R] [One R] [NeZero (1 : R)] [LinearOrder R] {n : ℕ}
     {x : Fin n → R} {e : Fin n → Bool} {i : Fin n} : fillSigns x e i ≠ 0 := by
   rcases eq_or_ne (x i) 0 with h | h
@@ -151,8 +160,8 @@ section Duality
 
 variable [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Every filling `y` of the zero entries of `x` satisfies `S⁻(y) + S⁻(x') ≤ n`: the alternation
-`y'` fills the zero entries of `x'`, and `S⁻(y) + S⁻(y') = n`. -/
+/-- Every filling $`y` of the zero entries of {lean}`x` satisfies $`S^-(y) + S^-(x') \le n`: the
+alternation $`y'` fills the zero entries of $`x'`, and $`S^-(y) + S^-(y') = n`. -/
 private theorem signVariations_fillSigns_add_signVariations_alternate_le {n : ℕ}
     (x : Fin (n + 1) → R) (e : Fin (n + 1) → Bool) :
     (List.ofFn (fillSigns x e)).signVariations +
@@ -166,9 +175,9 @@ private theorem signVariations_fillSigns_add_signVariations_alternate_le {n : �
       rfl⟩)
   omega
 
-/-- Some filling `y` of the zero entries of `x` satisfies `S⁻(y) + S⁻(x') = n`: fill the zero
-entries of `x'` by `±1` without changing `S⁻(x')`, and take for `y` the alternation of the
-result. -/
+/-- Some filling $`y` of the zero entries of {lean}`x` satisfies $`S^-(y) + S^-(x') = n`: fill the
+zero entries of $`x'` by $`\pm1` without changing $`S^-(x')`, and take for $`y` the alternation of
+the result. -/
 private theorem exists_signVariations_fillSigns_add_signVariations_alternate_eq {n : ℕ}
     (x : Fin (n + 1) → R) : ∃ e : Fin (n + 1) → Bool,
       (List.ofFn (fillSigns x e)).signVariations +
@@ -193,8 +202,8 @@ private theorem exists_signVariations_fillSigns_add_signVariations_alternate_eq 
   simp only [hinv] at hy
   rw [funext hfill, ← hS, hy]
 
-/-- For `x : Fin (n + 1) → R` and its alternation `x'ᵢ = (-1)ⁱ xᵢ`, `S⁺(x) + S⁻(x') = n`. The zero
-vector is included: `S⁺(0) = n` and `S⁻(0) = 0`. -/
+/-- For {lean}`x : Fin (n + 1) → R` and its alternation $`x'_i = (-1)^i x_i`,
+$`S^+(x) + S^-(x') = n`. The zero vector is included: $`S^+(0) = n` and $`S^-(0) = 0`. -/
 theorem maxSignVariations_add_signVariations_alternate {n : ℕ} (x : Fin (n + 1) → R) :
     maxSignVariations x + (List.ofFn fun i : Fin (n + 1) ↦ (-1) ^ (i : ℕ) * x i).signVariations
       = n := by
@@ -204,7 +213,7 @@ theorem maxSignVariations_add_signVariations_alternate {n : ℕ} (x : Fin (n + 1
   have h₂ := signVariations_fillSigns_le_maxSignVariations (x := x) e'
   omega
 
-/-- `S⁺(0) = n` for the zero vector of length `n + 1`. -/
+/-- $`S^+(0) = n` for the zero vector of length $`n + 1`. -/
 @[simp]
 theorem maxSignVariations_zero {n : ℕ} : maxSignVariations (0 : Fin (n + 1) → R) = n := by
   simpa using maxSignVariations_add_signVariations_alternate (0 : Fin (n + 1) → R)

@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Computability.TuringMachine.Computable
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stack configurations of a TM2 machine
 
-A statement acts on the control state and stack contents. The initial and final configurations
-of a finite machine place their word at a single address in an otherwise empty store.
-The transition `FinTM2.stepOrStay` fixes halted configurations, so a run can be extended to
-any time bound beyond its last step.
+A statement acts on the control state and stack contents. The initial and final configurations of a
+finite machine place their word at a single address in an otherwise empty store. The transition
+{forward (full := Turing.FinTM2.stepOrStay)}`FinTM2.stepOrStay` fixes halted configurations, so a
+run can be extended to any time bound beyond its last step.
 -/
 
 public section
@@ -94,7 +97,7 @@ def execute (q : Stmt Γ Λ σ) (s : σ × (∀ k, List (Γ k))) : σ × (∀ k,
   let c := stepAux q s.1 s.2
   (c.var, c.stk)
 
-/-- Execution retains the control state and stacks returned by `stepAux`. -/
+/-- Execution retains the control state and stacks returned by {name}`stepAux`. -/
 theorem execute_def (q : Stmt Γ Λ σ) (s : σ × (∀ k, List (Γ k))) :
     q.execute s = ((stepAux q s.1 s.2).var, (stepAux q s.1 s.2).stk) := (rfl)
 

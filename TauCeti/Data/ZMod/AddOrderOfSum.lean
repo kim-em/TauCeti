@@ -15,38 +15,42 @@ import Mathlib.RingTheory.ZMod.LocalRing
 import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `ZMod n` with prescribed orders and sum zero
+# Elements of {forward_lean}`ZMod n` with prescribed orders and sum zero
 
-Let `n ≠ 0` and let `m : ι → ℕ` be a finite family with `lcm` equal to `M`. Elements `x_j` of
-`ZMod n` of additive orders `m_j` with `∑ x_j = 0` exist exactly when
+Let $`n \ne 0` and let $`m : \iota \to \mathbb{N}` be a finite family with {name}`lcm` equal to
+$`M`. Elements $`x_j` of {forward_lean}`ZMod n` of additive orders $`m_j` with $`\sum_j x_j = 0`
+exist exactly when
 
-1. `M ∣ n`;
-2. the `lcm` of the `m_j` with any one index left out is still `M`;
-3. if `M` is even, the number of `m_j` divisible by the largest power of `2` that divides `M` is
+1. $`M \mid n`;
+2. the {name}`lcm` of the $`m_j` with any one index left out is still $`M`;
+3. if $`M` is even, the number of $`m_j` divisible by the largest power of $`2` that divides $`M` is
    even.
 
 This is the arithmetic content of Harvey's criterion for the signatures of cyclic group actions
 on compact Riemann surfaces: for an abelian group the product relation of a generating vector
-says that its branch entries sum to `0`.
+says that its branch entries sum to $`0`.
 
-The second condition holds for any family with sum `0` in an additive commutative monoid
-(`TauCeti.lcm_erase_addOrderOf_eq_of_sum_eq_zero`). For the third, multiply the
-relation by `M / 2`: the members whose order contains the full power of `2` in `M` go to the
-unique element of order `2`, and the others go to `0`. For the converse, write
-`x_j = (n / m_j) u_j` with `u_j` prime to `m_j`.
-The condition `M ∣ ∑ (M / m_j) u_j` is solved modulo each prime power dividing `M` in the local
-ring `ZMod (p ^ k)`, where at least two of the weights `M / m_j` are units, and the solutions are
-combined with the Chinese remainder theorem.
+The second condition holds for any family with sum $`0` in an additive commutative monoid
+({name}`TauCeti.lcm_erase_addOrderOf_eq_of_sum_eq_zero`). For the third, multiply the relation by
+$`M / 2`: the members whose order contains the full power of $`2` in $`M` go to the unique element
+of order $`2`, and the others go to $`0`. For the converse, write $`x_j = (n / m_j) u_j` with $`u_j`
+prime to $`m_j`. The condition $`M \mid \sum_j (M / m_j) u_j` is solved modulo each prime power
+dividing $`M` in the local ring {forward_lean}`ZMod (p ^ k)`, where at least two of the weights
+$`M / m_j` are units, and the solutions are combined with the Chinese remainder theorem.
 
 ## Main statements
 
-* `ZMod.exists_addOrderOf_eq_and_sum_eq_zero_iff`: the existence criterion above, for `n ≠ 0`.
+* {forward}`ZMod.exists_addOrderOf_eq_and_sum_eq_zero_iff`: the existence criterion above, for
+  $`n \ne 0`.
 
 ## References
 
-* W. J. Harvey, *Cyclic groups of automorphisms of a compact Riemann surface*, Quart. J. Math.
+* W. J. Harvey, _Cyclic groups of automorphisms of a compact Riemann surface_, Quart. J. Math.
   Oxford (2) 17 (1966), 86–97, Theorem 4.
 -/
 
@@ -54,15 +58,15 @@ public section
 
 open Finset
 
-/-! ### Elements of `ZMod n` with prescribed orders and sum zero -/
+/-! ### Elements of {forward_lean}`ZMod n` with prescribed orders and sum zero -/
 
 section Family
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ι → ℕ}
 
 omit [DecidableEq ι] in
-/-- If `p` divides `M = lcm m ≠ 0` and every member of `s` misses the full power of `p` in `M`,
-then the `lcm` over `s` is not `M`. -/
+/-- If {lean}`p` divides $`M = \operatorname{lcm}(m) \ne 0` and every member of {lean}`s` misses the
+full power of {lean}`p` in $`M`, then the {name}`Finset.lcm` over {lean}`s` is not $`M`. -/
 private theorem lcm_ne_of_forall_not_ordProj_dvd {p : ℕ} (hp : p.Prime)
     (hM : univ.lcm m ≠ 0) (hpM : p ∣ univ.lcm m) {s : Finset ι}
     (hs : ∀ j ∈ s, ¬p ^ (univ.lcm m).factorization p ∣ m j) : s.lcm m ≠ univ.lcm m := by
@@ -74,8 +78,9 @@ private theorem lcm_ne_of_forall_not_ordProj_dvd {p : ℕ} (hp : p.Prime)
   exact absurd (Nat.le_of_dvd hpos hdvd) (not_le.2 (Nat.div_lt_self (Nat.pos_of_ne_zero hM)
     hp.one_lt))
 
-/-- If the `lcm` of the `m_j` with any one index left out is `M ≠ 0` and the prime `p` divides
-`M`, then at least two of the `m_j` contain the full power of `p` in `M`. -/
+/-- If the {name}`Finset.lcm` of the $`m_j` with any one index left out is $`M \ne 0` and the prime
+{lean}`p` divides $`M`, then at least two of the $`m_j` contain the full power of {lean}`p` in $`M`.
+-/
 private theorem exists_ne_ordProj_dvd (h2 : ∀ j, (univ.erase j).lcm m = univ.lcm m)
     (hM : univ.lcm m ≠ 0) {p : ℕ} (hp : p.Prime) (hpM : p ∣ univ.lcm m) :
     ∃ i j, i ≠ j ∧ p ^ (univ.lcm m).factorization p ∣ m i ∧
@@ -87,8 +92,9 @@ private theorem exists_ne_ordProj_dvd (h2 : ∀ j, (univ.erase j).lcm m = univ.l
   refine lcm_ne_of_forall_not_ordProj_dvd hp hM hpM (fun j hj => ?_) (h2 i)
   exact H i j (Ne.symm (mem_erase.1 hj).1) hi
 
-/-- The parity input for `p = 2`: if the number of `m_j` containing the full power of `2` in
-`M = lcm m` is even, then, leaving out two of them, the cofactors `M / m_j` have an even sum. -/
+/-- The parity input for $`p = 2`: if the number of $`m_j` containing the full power of $`2` in
+$`M = \operatorname{lcm}(m)` is even, then, leaving out two of them, the cofactors $`M / m_j` have
+an even sum. -/
 private theorem even_sum_div_erase_erase (hM : univ.lcm m ≠ 0)
     (h4 : Even #{j | 2 ^ (univ.lcm m).factorization 2 ∣ m j}) {i j : ι} (hij : i ≠ j)
     (hi : 2 ^ (univ.lcm m).factorization 2 ∣ m i)
@@ -112,8 +118,9 @@ private theorem even_sum_div_erase_erase (hM : univ.lcm m ≠ 0)
   obtain ⟨t, ht⟩ := h4
   exact ⟨t - 1, by omega⟩
 
-/-- The prime power step of the sufficiency: modulo a power `p ^ k` dividing `M = lcm m`,
-coefficients prime to `p` solve `∑ (M / m_j) u_j ≡ 0`. -/
+/-- The prime power step of the sufficiency: modulo a power $`p^k` dividing
+$`M = \operatorname{lcm}(m)`, coefficients prime to {lean}`p` solve
+$`\sum_j (M / m_j) u_j \equiv 0`. -/
 private theorem exists_coprime_prime_pow_dvd_sum (h2 : ∀ j, (univ.erase j).lcm m = univ.lcm m)
     (h4 : 2 ∣ univ.lcm m → Even #{j | 2 ^ (univ.lcm m).factorization 2 ∣ m j})
     (hM : univ.lcm m ≠ 0) {p k : ℕ} (hp : p.Prime) (hk : 0 < k) (hpk : p ^ k ∣ univ.lcm m) :
@@ -145,8 +152,8 @@ private theorem exists_coprime_prime_pow_dvd_sum (h2 : ∀ j, (univ.erase j).lcm
     simpa only [Nat.cast_sum, Nat.cast_mul, ZMod.natCast_zmod_val] using hsum
 
 omit [DecidableEq ι] in
-/-- The Chinese remainder step of the sufficiency: solutions modulo coprime `a` and `b` combine to
-a solution modulo `a * b`. -/
+/-- The Chinese remainder step of the sufficiency: solutions modulo coprime {lean}`a` and {lean}`b`
+combine to a solution modulo $`a \cdot b`. -/
 private theorem exists_coprime_mul_dvd_sum {w : ι → ℕ} {a b : ℕ} (hab : a.Coprime b)
     (ha : ∃ u : ι → ℕ, (∀ j, (u j).Coprime (a.gcd (m j))) ∧ a ∣ ∑ j, w j * u j)
     (hb : ∃ u : ι → ℕ, (∀ j, (u j).Coprime (b.gcd (m j))) ∧ b ∣ ∑ j, w j * u j) :
@@ -168,8 +175,8 @@ private theorem exists_coprime_mul_dvd_sum {w : ι → ℕ} {a b : ℕ} (hab : a
   · exact (Nat.modEq_zero_iff_dvd.1 ((Nat.ModEq.sum fun j _ =>
       ((hx j).2.mul_left (w j))).trans (Nat.modEq_zero_iff_dvd.2 hbv)))
 
-/-- Under Harvey's conditions 2 and 4 there are coefficients `u_j` prime to `m_j` with
-`M ∣ ∑ (M / m_j) u_j`, where `M = lcm m ≠ 0`. -/
+/-- Under Harvey's conditions 2 and 4 there are coefficients $`u_j` prime to $`m_j` with
+$`M \mid \sum_j (M / m_j) u_j`, where $`M = \operatorname{lcm}(m) \ne 0`. -/
 private theorem exists_coprime_dvd_sum (h2 : ∀ j, (univ.erase j).lcm m = univ.lcm m)
     (h4 : 2 ∣ univ.lcm m → Even #{j | 2 ^ (univ.lcm m).factorization 2 ∣ m j})
     (hM : univ.lcm m ≠ 0) :
@@ -199,9 +206,9 @@ namespace ZMod
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ} {m : ι → ℕ}
 
 omit [DecidableEq ι] in
-/-- Harvey's parity condition is necessary: if elements `x_j` of `ZMod n` of orders `m_j` sum to
-`0` and `M = lcm m` is even, then the number of `m_j` containing the full power of `2` in `M` is
-even. -/
+/-- Harvey's parity condition is necessary: if elements $`x_j` of {lean}`ZMod n` of orders $`m_j`
+sum to $`0` and $`M = \operatorname{lcm}(m)` is even, then the number of $`m_j` containing the full
+power of $`2` in $`M` is even. -/
 private theorem even_card_of_sum_eq_zero [NeZero n] {x : ι → ZMod n}
     (hx : ∀ j, addOrderOf (x j) = m j) (hs : ∑ j, x j = 0) (hM : univ.lcm m ≠ 0)
     (h2 : 2 ∣ univ.lcm m) : Even #{j | 2 ^ (univ.lcm m).factorization 2 ∣ m j} := by
@@ -230,10 +237,10 @@ private theorem even_card_of_sum_eq_zero [NeZero n] {x : ι → ZMod n}
   rw [even_iff_two_dvd, ← addOrderOf_eq_prime (h2y i) hiy]
   exact addOrderOf_dvd_of_nsmul_eq_zero hsT
 
-/-- For `n ≠ 0`, elements of `ZMod n` with prescribed orders `m_j` and sum `0` exist exactly when
-the `lcm` `M` of the `m_j` divides `n`, the `lcm` of the `m_j` with any one index left out is `M`,
-and, if `M` is even, the number of `m_j` divisible by the largest power of `2` that divides `M` is
-even. -/
+/-- For $`n \ne 0`, elements of {lean}`ZMod n` with prescribed orders $`m_j` and sum $`0` exist
+exactly when the {name}`Finset.lcm` $`M` of the $`m_j` divides {lean}`n`, the {name}`Finset.lcm` of
+the $`m_j` with any one index left out is $`M`, and, if $`M` is even, the number of $`m_j` divisible
+by the largest power of $`2` that divides $`M` is even. -/
 theorem exists_addOrderOf_eq_and_sum_eq_zero_iff [NeZero n] :
     (∃ x : ι → ZMod n, (∀ j, addOrderOf (x j) = m j) ∧ ∑ j, x j = 0) ↔
       univ.lcm m ∣ n ∧ (∀ j, (univ.erase j).lcm m = univ.lcm m) ∧

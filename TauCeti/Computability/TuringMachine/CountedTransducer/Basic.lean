@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+
 /-!
 # A bit transducer with a unary counter
 
@@ -119,8 +121,8 @@ theorem Command.execute_space_le (cs : List Command) (m : Memory) :
       simp only [execute, List.length_cons]
       omega
 
-/-- If the initial counter, buffer length and command count total at most `N`, the output
-has length at most `cs.length * (N + 1)`. -/
+/-- If the initial counter, buffer length and command count total at most {lean}`N`, the output
+has length at most {lean}`cs.length * (N + 1)`. -/
 theorem Command.length_execute_le (cs : List Command) (m : Memory) {N : ℕ}
     (h : m.count + m.held.length + cs.length ≤ N) :
     (execute cs m).2.length ≤ cs.length * (N + 1) := by
@@ -159,7 +161,7 @@ structure Machine (Q : Type) where
   /-- Acceptance test applied to the state after the last input bit. -/
   accept : Q → Bool
 
-/-- Translate a suffix from a given control state and memory, returning `none` if the final
+/-- Translate a suffix from a given control state and memory, returning {name}`none` if the final
 control state is rejected. -/
 def Machine.runFrom {Q : Type} (M : Machine Q) : Q → Memory → List Bool → Option (List Bool)
   | q, _, [] => if M.accept q then some [] else none

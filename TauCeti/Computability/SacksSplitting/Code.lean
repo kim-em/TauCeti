@@ -17,18 +17,20 @@ set_option doc.verso true
 
 Running Sacks's stage machine on the canonical simulation stages $`W_{c_0,s}` and $`W_{c_1,s}`
 ({name}`Nat.Partrec.Code.domStage`) gives finite approximations
-`halfStage c₀.domStage c₁.domStage b s` whose binary finite-set codes are primitive recursive
-uniformly in $`(c_0, c_1, s, b)`. Unbounded search for entry into those stages compiles via
-{name}`Nat.Partrec.Code.curry` to total primitive recursive operators
-{forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c₀ c₁` on ordinary program codes and
-{forward_lean (ns := TauCeti.SacksSplitting)}`splitIndex b i j` on numerical indices.
+{forward_lean (ns := TauCeti.SacksSplitting)}`halfStage (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b s`
+whose binary finite-set codes are primitive recursive uniformly in $`(c_0, c_1, s, b)`. Unbounded
+search for entry into those stages compiles via {name}`Nat.Partrec.Code.curry` to total primitive
+recursive operators {forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c₀ c₁` on ordinary
+program codes and {forward_lean (ns := TauCeti.SacksSplitting)}`splitIndex b i j` on numerical
+indices.
 
 Unconditional properties are kept separate from those requiring a noncomputable target:
 
 * for *all* codes $`c_0` and $`c_1`, the domain of
   {forward_lean (ns := TauCeti.SacksSplitting)}`splitCode b c₀ c₁` is
-  `splitHalf c₀.domStage c₁.domStage b`, the two domains are disjoint with union $`W_{c_0}` and
-  parity join Turing equivalent to $`W_{c_0}`, and {name}`Nat.Partrec.Code.splitProgram` applied to
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitHalf (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b`,
+  the two domains are disjoint with union $`W_{c_0}` and parity join Turing equivalent to
+  $`W_{c_0}`, and {name}`Nat.Partrec.Code.splitProgram` applied to
   {forward_lean (ns := TauCeti.SacksSplitting)}`(splitCode b c₀ c₁, splitCode (!b) c₀ c₁)` computes
   the $`b`-half relative to $`W_{c_0}`;
 * when $`W_{c_1}` is *noncomputable*, both output domains are low and neither computes $`W_{c_1}`,
@@ -45,7 +47,8 @@ No computable operator extracting lowness-reduction indices uniformly from $`c_1
 ## Main definitions
 
 * {forward}`TauCeti.SacksSplitting.splitCode`: primitive recursive operator sending $`(b, c_0, c_1)`
-  to an ordinary program code whose domain is `splitHalf c₀.domStage c₁.domStage b`.
+  to an ordinary program code whose domain is
+  {forward_lean (ns := TauCeti.SacksSplitting)}`splitHalf (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b`.
 * {forward}`TauCeti.SacksSplitting.splitIndex`: numerical counterpart on {name}`Denumerable.ofNat`
   code indices.
 
@@ -100,8 +103,9 @@ theorem primrec_stage_domStage :
     (Nat.Partrec.Code.primrec_domStage.comp ((fst.comp fst).pair snd)).to₂
     (Nat.Partrec.Code.primrec_domStage.comp ((snd.comp fst).pair snd)).to₂
 
-/-- The binary finite-set code of `halfStage c₀.domStage c₁.domStage b s` is primitive recursive
-uniformly in $`((c_0, c_1), s, b)`. -/
+/-- The binary finite-set code of
+{forward_lean (ns := TauCeti.SacksSplitting)}`halfStage (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b s`
+is primitive recursive uniformly in $`((c_0, c_1), s, b)`. -/
 theorem primrec_halfStage_domStage :
     Primrec fun p : (Nat.Partrec.Code × Nat.Partrec.Code) × ℕ × Bool =>
       Finset.equivBitIndices.symm (halfStage p.1.1.domStage p.1.2.domStage p.2.2 p.2.1) :=
@@ -123,8 +127,9 @@ theorem primrec_halfStage_domStage_ofNat :
     ((((Primrec.ofNat Nat.Partrec.Code).comp (fst.comp fst)).pair
       ((Primrec.ofNat Nat.Partrec.Code).comp (snd.comp fst))).pair snd)
 
-/-- Membership in `halfStage c₀.domStage c₁.domStage b s` is primitive recursive uniformly in
-$`((c_0, c_1), s, b)` and the candidate element $`x`. -/
+/-- Membership in
+{forward_lean (ns := TauCeti.SacksSplitting)}`halfStage (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b s`
+is primitive recursive uniformly in $`((c_0, c_1), s, b)` and the candidate element $`x`. -/
 theorem primrecRel_mem_halfStage_domStage :
     PrimrecRel fun (p : (Nat.Partrec.Code × Nat.Partrec.Code) × ℕ × Bool) (x : ℕ) =>
       x ∈ halfStage p.1.1.domStage p.1.2.domStage p.2.2 p.2.1 :=
@@ -164,8 +169,9 @@ private theorem eval_splitCodeSearchCode (n : ℕ) :
 
 /-- *Uniform output code of Sacks splitting.* Given a side {lean}`b` and ordinary program codes
 {lean}`c₀` and {lean}`c₁`, {lean}`splitCode b c₀ c₁` searches for the least stage $`s` at which its
-input enters `halfStage c₀.domStage c₁.domStage b s`. Its domain is
-{lean}`splitHalf c₀.domStage c₁.domStage b` for every pair $`(c_0, c_1)`. -/
+input enters
+{forward_lean (ns := TauCeti.SacksSplitting)}`halfStage (c₀ : Nat.Partrec.Code).domStage (c₁ : Nat.Partrec.Code).domStage b s`.
+Its domain is {lean}`splitHalf c₀.domStage c₁.domStage b` for every pair $`(c_0, c_1)`. -/
 noncomputable def splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) : Nat.Partrec.Code :=
   Nat.Partrec.Code.curry splitCodeSearchCode (encode (b, c₀, c₁))
 
@@ -227,7 +233,8 @@ theorem eval_splitProgram_splitCode (b : Bool) (c₀ c₁ : Nat.Partrec.Code) :
     rwa [Set.union_comm, dom_eval_splitCode_false_union_true, setOf_dom_eval_splitCode] at h
 
 /-- For *all* codes {lean}`c₀` and {lean}`c₁`, $`W_{c_0}` is Turing equivalent to the parity join of
-the two output domains `W_{splitCode false c₀ c₁}` and `W_{splitCode true c₀ c₁}` \[S, VII.3.3\]. -/
+the two output domains $`W_{\operatorname{splitCode}(\mathrm{false}, c_0, c_1)}` and
+$`W_{\operatorname{splitCode}(\mathrm{true}, c_0, c_1)}` \[S, VII.3.3\]. -/
 theorem turingEquivalent_dom_eval_join_splitCode (c₀ c₁ : Nat.Partrec.Code) :
     TuringEquivalent {x | (c₀.eval x).Dom}.oracle
       ({x | ((splitCode false c₀ c₁).eval x).Dom}.join
@@ -236,8 +243,10 @@ theorem turingEquivalent_dom_eval_join_splitCode (c₀ c₁ : Nat.Partrec.Code) 
   exact (disjoint_dom_eval_splitCode c₀ c₁).turingEquivalent_union_join
     (splitCode false c₀ c₁).rePred_dom_eval (splitCode true c₀ c₁).rePred_dom_eval
 
-/-- When $`W_{c_0}` is not low, the parity join of `W_{splitCode false c₀ c₁}` and
-`W_{splitCode true c₀ c₁}` is not low, for any target code {lean}`c₁`. -/
+/-- When $`W_{c_0}` is not low, the parity join of
+$`W_{\operatorname{splitCode}(\mathrm{false}, c_0, c_1)}` and
+$`W_{\operatorname{splitCode}(\mathrm{true}, c_0, c_1)}` is not low, for any target code {lean}`c₁`.
+-/
 theorem not_low_join_dom_eval_splitCode {c₀ : Nat.Partrec.Code} (c₁ : Nat.Partrec.Code)
     (hnl : ¬{x | (c₀.eval x).Dom}.Low) :
     ¬({x | ((splitCode false c₀ c₁).eval x).Dom}.join

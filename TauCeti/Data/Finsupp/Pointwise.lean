@@ -9,29 +9,36 @@ public import Mathlib.Algebra.Algebra.NonUnitalHom
 public import Mathlib.Data.Finsupp.Pointwise
 public import Mathlib.Data.Finsupp.SMul
 public import Mathlib.Data.Finsupp.SMulWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalars and the pointwise product of finitely supported functions
 
-If scalars from `R` associate, respectively commute, with the multiplication of `M`, then they
-associate, respectively commute, with the pointwise product on `ι →₀ M`. With `M = R` a
-commutative semiring, this makes `ι →₀ R` a nonunital `R`-algebra in the sense of
-`IsScalarTower R (ι →₀ R) (ι →₀ R)` and `SMulCommClass R (ι →₀ R) (ι →₀ R)`.
+If scalars from $`R` associate, respectively commute, with the multiplication of $`M`, then they
+associate, respectively commute, with the pointwise product on $`\iota \to_0 M`. With $`M = R` a
+commutative semiring, this makes $`\iota \to_0 R` a nonunital $`R`-algebra in the sense of
+$`\operatorname{IsScalarTower}(R, \iota \to_0 R, \iota \to_0 R)` and
+$`\operatorname{SMulCommClass}(R, \iota \to_0 R, \iota \to_0 R)`.
 
-The coercion `ι →₀ M → ι → M` is a homomorphism of nonunital `R`-algebras for the pointwise
-products, `Finsupp.coeFnNonUnitalAlgHom`.
+The coercion $`(\iota \to_0 M) \to (\iota \to M)` is a homomorphism of nonunital $`R`-algebras for
+the pointwise products, {forward}`Finsupp.coeFnNonUnitalAlgHom`.
 
-Functions `s : ι → ℕ` act on exponents `μ : ι →₀ ℕ` by the pointwise product
-`(s • μ) i = s i * μ i` (`Finsupp.pointwiseScalarSemiring`). For nonzero entries `s i` this
-action is injective; this is the exponent arithmetic of the substitution `X i ↦ X i ^ s i` in
-power series. Entrywise division by `s` with remainder is in `TauCeti.Data.Finsupp.DivMod`.
+Functions $`s : \iota \to \mathbb{N}` act on exponents $`\mu : \iota \to_0 \mathbb{N}` by the
+pointwise product $`(s \cdot \mu)(i) = s(i) \cdot \mu(i)` ({name}`Finsupp.pointwiseScalarSemiring`).
+For nonzero entries $`s(i)` this action is injective; this is the exponent arithmetic of the
+substitution $`X i \mapsto X i^s i` in power series. Entrywise division by $`s` with remainder is in
+{module -checked}`TauCeti.Data.Finsupp.DivMod`.
 
 ## Main results
 
-* `Finsupp.const_pointwise_smul`: the pointwise action of a constant function `fun _ ↦ b` is the
-  scalar action of `b`.
-* `Finsupp.support_pointwise_smul_subset`: the support of `s • μ` lies in that of `μ`.
-* `Finsupp.pointwise_smul_right_injective`: for nonzero `s i`, `μ ↦ s • μ` is injective.
+* {forward}`Finsupp.const_pointwise_smul`: the pointwise action of a constant function
+  {forward_lean}`fun _ ↦ b` is the scalar action of $`b`.
+* {forward}`Finsupp.support_pointwise_smul_subset`: the support of $`s \cdot \mu` lies in that of
+  $`\mu`.
+* {forward}`Finsupp.pointwise_smul_right_injective`: for nonzero $`s(i)`, $`\mu \mapsto s \cdot \mu`
+  is injective.
 -/
 
 public section
@@ -59,7 +66,7 @@ section NonUnitalAlgHom
 variable {ι M} [Monoid R] [NonUnitalNonAssocSemiring M] [DistribMulAction R M]
 
 /-- The coercion of finitely supported functions to functions, as a homomorphism of nonunital
-`R`-algebras for the pointwise products. -/
+{lean}`R`-algebras for the pointwise products. -/
 def coeFnNonUnitalAlgHom : (ι →₀ M) →ₙₐ[R] (ι → M) where
   toFun f := f
   map_smul' := FunLike.coe_smul
@@ -67,7 +74,7 @@ def coeFnNonUnitalAlgHom : (ι →₀ M) →ₙₐ[R] (ι → M) where
   map_add' := FunLike.coe_add
   map_mul' := FunLike.coe_mul
 
-/-- `Finsupp.coeFnNonUnitalAlgHom` is the coercion to functions. -/
+/-- {name}`Finsupp.coeFnNonUnitalAlgHom` is the coercion to functions. -/
 @[simp]
 theorem coeFnNonUnitalAlgHom_apply (f : ι →₀ M) :
     coeFnNonUnitalAlgHom (ι := ι) (M := M) R f = f :=
@@ -87,12 +94,12 @@ theorem const_pointwise_smul {β : Type*} [Semiring β] (b : β) (g : ι →₀ 
 
 variable {s : ι → ℕ}
 
-/-- The support of a pointwise multiple `s • μ` lies in the support of `μ`. -/
+/-- The support of a pointwise multiple $`s \cdot \mu` lies in the support of {lean}`μ`. -/
 theorem support_pointwise_smul_subset (μ : ι →₀ ℕ) : (s • μ).support ⊆ μ.support := fun i hi ↦ by
   simp only [mem_support_iff, coe_pointwise_smul, smul_eq_mul] at hi ⊢
   exact right_ne_zero_of_mul hi
 
-/-- Multiplying every entry of an exponent by a nonzero factor `s i` is injective. -/
+/-- Multiplying every entry of an exponent by a nonzero factor $`s(i)` is injective. -/
 theorem pointwise_smul_right_injective (hs : ∀ i, s i ≠ 0) :
     Function.Injective fun μ : ι →₀ ℕ ↦ s • μ := fun μ μ' h ↦
   Finsupp.ext fun i ↦ Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero (hs i))

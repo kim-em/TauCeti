@@ -9,14 +9,18 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Order.Max
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive lower bounds of finite families
 
-A finite family `f : ι → α` in a linear order with no maximal element has a positive lower bound
-for its positive values (`TauCeti.Finite.exists_pos_forall_le_of_pos`): the least positive value
-`f i`, or any positive element of `α` if there is none. Applied to `|aᵢ|` it gives a positive
-lower bound for the moduli of the nonzero (or of the negative) members of a finite real family.
+A finite family $`f : \iota \to \alpha` in a linear order with no maximal element has a positive
+lower bound for its positive values ({forward}`TauCeti.Finite.exists_pos_forall_le_of_pos`): the
+least positive value $`f(i)`, or any positive element of $`\alpha` if there is none. Applied to
+$`|a_i|` it gives a positive lower bound for the moduli of the nonzero (or of the negative) members
+of a finite real family.
 -/
 
 public section

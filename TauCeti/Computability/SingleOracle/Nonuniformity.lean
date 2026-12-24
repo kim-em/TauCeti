@@ -8,18 +8,20 @@ module
 public import TauCeti.Computability.SingleOracle.Evaln
 public import TauCeti.Computability.TuringDegree
 
+set_option doc.verso true
+
 /-!
 # Pointwise representation does not give a uniform oracle program
 
-For each set `Z`, the constant function with value `1` if `Z` is empty and `0` otherwise is
+For each set $`Z`, the constant function with value $`1` if $`Z` is empty and $`0` otherwise is
 computable, and hence has an oracle program. There is nevertheless no single program computing
-these functions for every `Z`, even at one fixed input. A successful computation against the
+these functions for every $`Z`, even at one fixed input. A successful computation against the
 empty oracle reads only a finite prefix. Adding a singleton at the use leaves that computation
 unchanged, although it changes whether the oracle set is empty.
 
 This separates the pointwise representation theorem for oracle computability from the existence
 of a program chosen independently of the oracle. The argument uses the finite-use principle;
-see R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.1.7–9.
+see R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.1.7–9.
 -/
 
 public section

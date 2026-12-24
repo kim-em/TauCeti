@@ -11,6 +11,8 @@ public import TauCeti.Condensed.Light.NullSequence.Basic
 
 import TauCeti.Topology.Compactification.OnePoint.Finsupp
 
+set_option doc.verso true
+
 /-!
 # Discrete coefficients of the marked null sequence
 

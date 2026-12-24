@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Factorization.PrimePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Case analysis on prime powers
 
-Mathlib's `Nat.Primes.prodNatEquiv` identifies the prime powers with the pairs `(p, k)` of a
-prime and a natural number, via `(p, k) ↦ p ^ (k + 1)`. This gives an eliminator: to prove a
-statement about every natural number `n`, it suffices to prove it for each `p ^ (k + 1)` with
-`p` prime, and for each `n` that is not a prime power. Arithmetic functions supported on prime
+Mathlib's {name}`Nat.Primes.prodNatEquiv` identifies the prime powers with the pairs $`(p, k)` of a
+prime and a natural number, via $`(p, k) \mapsto p^{k + 1}`. This gives an eliminator: to prove a
+statement about every natural number $`n`, it suffices to prove it for each $`p^{k + 1}` with
+$`p` prime, and for each $`n` that is not a prime power. Arithmetic functions supported on prime
 powers, such as the von Mangoldt function or the coefficients of the logarithm of an Euler
 product, are naturally handled this way.
 
 ## Main results
 
-* `Nat.primePow_induction`: to prove a statement about every natural number `n`, treat
-  separately `n = p ^ (k + 1)` for a prime `p` and `k : ℕ`, and `n` not a prime power; usable
-  with `induction n using`.
+* {forward}`Nat.primePow_induction`: to prove a statement about every natural number $`n`, treat
+  separately $`n = p^{k + 1}` for a prime $`p` and $`k : \mathbb{N}`, and $`n` not a prime power;
+  usable as a custom eliminator with {tactic}`induction`.
 -/
 
 public section
 
 namespace Nat
 
-/-- **Case analysis on prime powers.** To prove a statement about every natural number, it
-suffices to prove it for each `p ^ (k + 1)` with `p` prime, and for each number that is not a
+/-- *Case analysis on prime powers.* To prove a statement about every natural number, it
+suffices to prove it for each $`p^{k + 1}` with $`p` prime, and for each number that is not a
 prime power. -/
 @[elab_as_elim]
 theorem primePow_induction {motive : ℕ → Prop}

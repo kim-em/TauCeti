@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Induction
 public import TauCeti.Data.Nat.Cast.IsUnit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural numbers whose prime divisors cast to units
@@ -17,12 +20,13 @@ other is an induction on the prime factorization.
 
 ## Main results
 
-* `TauCeti.isUnit_natCast_of_forall_prime_dvd`, `TauCeti.isUnit_natCast_iff_forall_prime_dvd`: a
-  nonzero natural number casts to a unit in a semiring if and only if all of its prime divisors do.
-* `TauCeti.isUnit_one_sub_natCast_pow`: `1 - p ^ e` is a unit when `e ≠ 0` and every prime `q ≠ p`
-  is a unit.
-* `TauCeti.isUnit_intCast_of_dvd_imp`: if every prime `q ≠ p` is a unit, a nonzero integer `m` is a
-  unit provided `p` is one whenever `p ∣ m`.
+* {forward}`TauCeti.isUnit_natCast_of_forall_prime_dvd`,
+  {forward}`TauCeti.isUnit_natCast_iff_forall_prime_dvd`: a nonzero natural number casts to a unit
+  in a semiring if and only if all of its prime divisors do.
+* {forward}`TauCeti.isUnit_one_sub_natCast_pow`: $`1 - p^e` is a unit when $`e \ne 0` and every
+  prime $`q \ne p` is a unit.
+* {forward}`TauCeti.isUnit_intCast_of_dvd_imp`: if every prime $`q \ne p` is a unit, a nonzero
+  integer $`m` is a unit provided $`p` is one whenever $`p \mid m`.
 -/
 
 public section
@@ -46,8 +50,8 @@ theorem isUnit_natCast_iff_forall_prime_dvd {R : Type*} [Semiring R] {n : ℕ} (
     IsUnit (n : R) ↔ ∀ p : ℕ, p.Prime → p ∣ n → IsUnit (p : R) :=
   ⟨fun hu _ _ hpn ↦ hu.natCast_of_dvd hpn, isUnit_natCast_of_forall_prime_dvd hn⟩
 
-/-- If every prime `q ≠ p` casts to a unit in a ring, then so does `1 - p ^ e` for `e ≠ 0`, since
-`p ^ e - 1` is prime to `p`. -/
+/-- If every prime $`q \ne p` casts to a unit in a ring, then so does $`1 - p^e` for $`e \ne 0`,
+since $`p^e - 1` is prime to {lean}`p`. -/
 theorem isUnit_one_sub_natCast_pow {R : Type*} [Ring R] {p e : ℕ} (hp : 1 < p) (he : e ≠ 0)
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) : IsUnit (1 - (p : R) ^ e) := by
   have h1 : 1 ≤ p ^ e := Nat.one_le_pow _ _ (by omega)
@@ -63,8 +67,8 @@ theorem isUnit_one_sub_natCast_pow {R : Type*} [Ring R] {p e : ℕ} (hp : 1 < p)
   rw [Nat.cast_sub h1, Nat.cast_pow, Nat.cast_one] at hu
   simpa using hu.neg
 
-/-- If every prime `q ≠ p` casts to a unit in a ring, then a nonzero integer `m` casts to a unit
-provided `p` does whenever `p ∣ m`. -/
+/-- If every prime $`q \ne p` casts to a unit in a ring, then a nonzero integer {lean}`m` casts to a
+unit provided {lean}`p` does whenever $`p \mid m`. -/
 theorem isUnit_intCast_of_dvd_imp {R : Type*} [Ring R] {p : ℕ}
     (hunit : ∀ q : ℕ, q.Prime → q ≠ p → IsUnit (q : R)) {m : ℤ} (hm : m ≠ 0)
     (hpm : (p : ℤ) ∣ m → IsUnit (p : R)) : IsUnit (m : R) := by

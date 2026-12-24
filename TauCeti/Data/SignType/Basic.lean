@@ -9,57 +9,63 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Sign.Basic
 import Mathlib.Algebra.Group.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about the sign
 
-In a linearly ordered division ring, the sign of `x` is `x / |x|`. This is the division form of
-Mathlib's `sign_mul_abs`, and it holds at `0` too, since both sides vanish there. Inverses keep
-the sign, so the sign of a quotient is the product of the signs, as for Mathlib's `sign_mul`.
+In a linearly ordered division ring, the sign of $`x` is $`x / |x|`. This is the division form of
+Mathlib's {name}`sign_mul_abs`, and it holds at $`0` too, since both sides vanish there. Inverses
+keep the sign, so the sign of a quotient is the product of the signs, as for Mathlib's
+{name}`sign_mul`.
 
-In a linearly ordered ring, not necessarily strictly ordered, the sign of a nonzero `1 - x ^ k` is
-read off from where `x` lies relative to `± 1`: it is negative for `x > 1`, negative for `x < -1`
-and `k` even, and positive otherwise.
+In a linearly ordered ring, not necessarily strictly ordered, the sign of a nonzero $`1 - x^k` is
+read off from where $`x` lies relative to $`\pm 1`: it is negative for $`x > 1`, negative for
+$`x < -1` and $`k` even, and positive otherwise.
 
 In a linearly ordered ring, prescribing the signs of finitely many elements amounts to a single
 equation, the vanishing of a sum of squares, together with finitely many strict inequalities.
 
-Multiplying `lc ^ a` and `lc ^ b` by a common nonzero factor `u` does not change the sign of the
-product, so when `a + b` is odd the two signs multiply to the sign of `lc`.
+Multiplying $`lc^a` and $`lc^b` by a common nonzero factor $`u` does not change the sign of the
+product, so when $`a + b` is odd the two signs multiply to the sign of $`lc`.
 
-The nonzero values `1` and `-1` of `SignType.cast` are units in any monoid with zero and a
+The nonzero values $`1` and $`-1` of {name}`SignType.cast` are units in any monoid with zero and a
 distributive negation.
 
 ## Main results
 
-* `TauCeti.sign_eq_div_abs`: `sign x = x / |x|`.
-* `TauCeti.sign_inv`, `TauCeti.sign_div`: inverses keep the sign, and the sign of a quotient is
-  the product of the signs.
-* `TauCeti.sign_one_sub_pow`: the sign of a nonzero `1 - x ^ k`.
-* `TauCeti.forall_sign_eq_iff_sum_sq_eq_zero_and_pos`: prescribed signs of the entries of a finite
-  family as one sum-of-squares equation and positivity conditions.
-* `TauCeti.coe_sign_mul_coe_sign_of_ne_zero`: the sign of a nonzero element squares to `1`.
-* `TauCeti.sign_mul_pow_mul_sign_mul_pow_of_ne_zero`: the product of the signs of `u * lc ^ a`
-  and `u * lc ^ b` is the sign of `lc` when `u ≠ 0` and `a + b` is odd.
-* `TauCeti.coe_units_eq_sign_iff`: a unit of `ℤ` is the sign of a nonzero `x` exactly when it is
-  `1` exactly when `x` is positive.
-* `SignType.isUnit_of_mem_range_cast`: a nonzero element of the range of `SignType.cast`, that is
-  `1` or `-1`, is a unit.
-* `SignType.sign_eq_self`: a sign is its own sign.
-* `SignType.coe_eq_neg_one_or_eq_zero_or_eq_one`: the image of a sign is `-1`, `0` or `1`.
-* `SignType.coe_update_of_eq_zero`: updating a vanishing coordinate of a sign vector to `a` adds
-  `a` at that coordinate to its image.
-* `SignType.eq_and_eq_of_coe_add_mul_eq`: `a + m b = a' + m b'` in `ℤ` with `m ≥ 2` and nonzero
-  signs `b`, `b'` forces `b = b'` and `a = a'`.
-* `Int.mem_range_signType_cast_iff`: an integer is the image of a sign if and only if it lies
-  between `-1` and `1`.
+* {forward}`TauCeti.sign_eq_div_abs`: {forward_lean (ns := Int)}`sign x = x / |x|`.
+* {forward}`TauCeti.sign_inv`, {forward}`TauCeti.sign_div`: inverses keep the sign, and the sign of
+  a quotient is the product of the signs.
+* {forward}`TauCeti.sign_one_sub_pow`: the sign of a nonzero $`1 - x^k`.
+* {forward}`TauCeti.forall_sign_eq_iff_sum_sq_eq_zero_and_pos`: prescribed signs of the entries of a
+  finite family as one sum-of-squares equation and positivity conditions.
+* {forward}`TauCeti.coe_sign_mul_coe_sign_of_ne_zero`: the sign of a nonzero element squares to
+  $`1`.
+* {forward}`TauCeti.sign_mul_pow_mul_sign_mul_pow_of_ne_zero`: the product of the signs of
+  $`u \cdot lc^a` and $`u \cdot lc^b` is the sign of $`lc` when $`u \ne 0` and $`a + b` is odd.
+* {forward}`TauCeti.coe_units_eq_sign_iff`: a unit of $`\mathbb{Z}` is the sign of a nonzero $`x`
+  exactly when it is $`1` exactly when $`x` is positive.
+* {forward}`SignType.isUnit_of_mem_range_cast`: a nonzero element of the range of
+  {name}`SignType.cast`, that is $`1` or $`-1`, is a unit.
+* {forward}`SignType.sign_eq_self`: a sign is its own sign.
+* {forward}`SignType.coe_eq_neg_one_or_eq_zero_or_eq_one`: the image of a sign is $`-1`, $`0` or
+  $`1`.
+* {forward}`SignType.coe_update_of_eq_zero`: updating a vanishing coordinate of a sign vector to
+  $`a` adds $`a` at that coordinate to its image.
+* {forward}`SignType.eq_and_eq_of_coe_add_mul_eq`: $`a + m b = a' + m b'` in $`\mathbb{Z}` with
+  $`m \ge 2` and nonzero signs $`b`, $`b'` forces $`b = b'` and $`a = a'`.
+* {forward}`Int.mem_range_signType_cast_iff`: an integer is the image of a sign if and only if it
+  lies between $`-1` and $`1`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- In a linearly ordered division ring, the sign of `x` is `x / |x|`. -/
+/-- In a linearly ordered division ring, the sign of {lean}`x` is $`x / |x|`. -/
 theorem sign_eq_div_abs {α : Type*} [DivisionRing α] [LinearOrder α] [IsStrictOrderedRing α]
     (x : α) : (SignType.sign x : α) = x / |x| := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -78,8 +84,9 @@ theorem sign_div {α : Type*} [DivisionRing α] [LinearOrder α] [IsStrictOrdere
     SignType.sign (x / y) = SignType.sign x * SignType.sign y :=
   map_div₀ signHom x y
 
-/-- The sign of `1 - x ^ k` in a linearly ordered ring, not necessarily strictly ordered, when it
-is nonzero: negative for `x > 1`, negative for `x < -1` and `k` even, and positive otherwise. -/
+/-- The sign of $`1 - x^k` in a linearly ordered ring, not necessarily strictly ordered, when it is
+nonzero: negative for $`x > 1`, negative for $`x < -1` and {lean}`k` even, and positive otherwise.
+-/
 theorem sign_one_sub_pow {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] {x : R}
     {k : ℕ} (h : 1 - x ^ k ≠ 0) :
     SignType.sign (1 - x ^ k) =
@@ -101,9 +108,9 @@ theorem sign_one_sub_pow {R : Type*} [Ring R] [LinearOrder R] [IsOrderedRing R] 
       rw [abs_pow]; exact pow_le_one₀ (abs_nonneg x) (abs_le.2 ⟨hx', hx⟩)
     simp [not_lt.2 hx, not_lt.2 hx', sign_pos (lt_of_le_of_ne (sub_nonneg.2 this) (Ne.symm h))]
 
-/-- Prescribed signs `ε` of the entries of `a` amount to a single equation, the vanishing of the sum
-of the squares of the `a i` with `ε i = 0`, together with the positivity of `ε i * a i` for the
-other `i`. -/
+/-- Prescribed signs {lean}`ε` of the entries of {lean}`a` amount to a single equation, the
+vanishing of the sum of the squares of the $`a(i)` with $`\varepsilon i = 0`, together with the
+positivity of $`\varepsilon(i) \cdot a(i)` for the other $`i`. -/
 theorem forall_sign_eq_iff_sum_sq_eq_zero_and_pos {ι R : Type*} [Fintype ι] [Ring R]
     [LinearOrder R] [IsStrictOrderedRing R] (a : ι → R) (ε : ι → SignType) :
     (∀ i, SignType.sign (a i) = ε i) ↔
@@ -114,15 +121,15 @@ theorem forall_sign_eq_iff_sum_sq_eq_zero_and_pos {ι R : Type*} [Fintype ι] [R
   simp only [Finset.sum_sq_eq_zero_iff, Finset.mem_filter, Finset.mem_univ, true_and, this,
     forall_and]
 
-/-- In a linear order with zero, the sign of a nonzero element squares to `1`, cast into any
-`MulOneClass` with a zero and distributive negation. -/
+/-- In a linear order with zero, the sign of a nonzero element squares to $`1`, cast into any
+{name}`MulOneClass` with a zero and distributive negation. -/
 theorem coe_sign_mul_coe_sign_of_ne_zero {R α : Type*} [Zero R] [LinearOrder R]
     [Zero α] [MulOneClass α] [HasDistribNeg α] {r : R} (hr : r ≠ 0) :
     (SignType.sign r : α) * SignType.sign r = 1 := by
   rcases lt_or_gt_of_ne hr with hr | hr <;> simp [sign_neg, sign_pos, hr]
 
-/-- If `u ≠ 0` and `a + b` is odd, the signs of `u * lc ^ a` and `u * lc ^ b` multiply to the sign
-of `lc`, cast into any `MulZeroOneClass` with distributive negation. -/
+/-- If $`u \ne 0` and $`a + b` is odd, the signs of $`u \cdot lc^a` and $`u \cdot lc^b` multiply to
+the sign of {lean}`lc`, cast into any {name}`MulZeroOneClass` with distributive negation. -/
 theorem sign_mul_pow_mul_sign_mul_pow_of_ne_zero {K α : Type*} [Ring K] [LinearOrder K]
     [IsStrictOrderedRing K] [MulZeroOneClass α] [HasDistribNeg α] {u : K} (hu : u ≠ 0) (lc : K)
     {a b : ℕ} (hab : Odd (a + b)) :
@@ -130,8 +137,8 @@ theorem sign_mul_pow_mul_sign_mul_pow_of_ne_zero {K α : Type*} [Ring K] [Linear
   rw [← SignType.coe_mul, sign_mul, sign_mul, sign_pow, sign_pow, mul_mul_mul_comm,
     SignType.mul_self_eq_one_iff.2 (sign_ne_zero.2 hu), one_mul, ← pow_add, SignType.pow_odd _ hab]
 
-/-- In a linear order with zero, a unit `u` of `ℤ` is the sign of a nonzero `x` exactly when `u` is
-`1` exactly when `x` is positive. -/
+/-- In a linear order with zero, a unit {lean}`u` of $`\mathbb{Z}` is the sign of a nonzero
+{lean}`x` exactly when {lean}`u` is $`1` exactly when {lean}`x` is positive. -/
 theorem coe_units_eq_sign_iff {R : Type*} [Zero R] [LinearOrder R] {u : ℤˣ} {x : R}
     (hx : x ≠ 0) : (u : ℤ) = SignType.sign x ↔ (u = 1 ↔ 0 < x) := by
   have : (-1 : ℤˣ) ≠ 1 := by decide
@@ -142,7 +149,7 @@ end TauCeti
 
 namespace SignType
 
-/-- A nonzero element of the range of `SignType.cast`, that is `1` or `-1`, is a unit. -/
+/-- A nonzero element of the range of {name}`SignType.cast`, that is $`1` or $`-1`, is a unit. -/
 theorem isUnit_of_mem_range_cast {R : Type*} [MonoidWithZero R] [HasDistribNeg R]
     {r : R} (h : r ∈ Set.range SignType.cast) (h0 : r ≠ 0) : IsUnit r := by
   obtain ⟨s, rfl⟩ := h
@@ -151,25 +158,25 @@ theorem isUnit_of_mem_range_cast {R : Type*} [MonoidWithZero R] [HasDistribNeg R
   · simp
   · simp
 
-/-- A sign, viewed in the linearly ordered type `SignType`, is its own sign. -/
+/-- A sign, viewed in the linearly ordered type {name}`SignType`, is its own sign. -/
 @[simp]
 theorem sign_eq_self (s : SignType) : sign s = s := by
   cases s <;> rfl
 
-/-- The image of a sign in a type with zero, one and negation is `-1`, `0` or `1`. -/
+/-- The image of a sign in a type with zero, one and negation is $`-1`, $`0` or $`1`. -/
 theorem coe_eq_neg_one_or_eq_zero_or_eq_one {R : Type*} [Zero R] [One R] [Neg R] (s : SignType) :
     (s : R) = -1 ∨ (s : R) = 0 ∨ (s : R) = 1 := by
   cases s <;> simp
 
-/-- Signs can be read off a combination `a + m b` with `m ≥ 2` and `b ≠ 0`: if
-`a + m b = a' + m b'` in `ℤ` for signs with `b, b' ≠ 0`, then `b = b'` and `a = a'`. The
-hypotheses on `b` and `b'` cannot be dropped: `1 + 2 · 0 = -1 + 2 · 1`. -/
+/-- Signs can be read off a combination $`a + m b` with $`m \ge 2` and $`b \ne 0`: if
+$`a + m b = a' + m b'` in $`\mathbb{Z}` for signs with $`b, b' \ne 0`, then $`b = b'` and $`a = a'`.
+The hypotheses on {lean}`b` and {lean}`b'` cannot be dropped: $`1 + 2 \cdot 0 = -1 + 2 \cdot 1`. -/
 theorem eq_and_eq_of_coe_add_mul_eq {m : ℕ} (hm : 1 < m) {a a' b b' : SignType} (hb : b ≠ 0)
     (hb' : b' ≠ 0) (h : (a : ℤ) + m * b = a' + m * b') : b = b' ∧ a = a' := by
   cases a <;> cases a' <;> cases b <;> cases b' <;> simp at hb hb' h ⊢ <;> omega
 
-/-- Updating a vanishing coordinate `i` of a sign vector to `a` adds `a` at `i` to its image:
-`σ[i ↦ a] = σ + a eᵢ` when `σ i = 0`. -/
+/-- Updating a vanishing coordinate {lean}`i` of a sign vector to {lean}`a` adds {lean}`a` at
+{lean}`i` to its image: $`\sigma[i \mapsto a] = \sigma + a e_i` when {lean}`σ i = 0`. -/
 theorem coe_update_of_eq_zero {ι R : Type*} [DecidableEq ι] [AddGroupWithOne R]
     {σ : ι → SignType} {i : ι} (hσ : σ i = 0) (a : SignType) :
     (fun k ↦ (Function.update σ i a k : R)) = (fun k ↦ (σ k : R)) + Pi.single i (a : R) := by
@@ -183,7 +190,7 @@ end SignType
 
 namespace Int
 
-/-- An integer is the image of a sign if and only if it lies between `-1` and `1`. -/
+/-- An integer is the image of a sign if and only if it lies between $`-1` and $`1`. -/
 theorem mem_range_signType_cast_iff {x : ℤ} :
     x ∈ Set.range SignType.cast ↔ -1 ≤ x ∧ x ≤ 1 := by
   constructor

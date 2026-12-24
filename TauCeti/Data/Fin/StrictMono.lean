@@ -13,51 +13,58 @@ public import Mathlib.Order.Fin.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Card
 import TauCeti.Data.Fin.StrictAnti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly monotone finite selections of naturals
 
-A strictly monotone selection `k : Fin m → ℕ` of `m` natural numbers extends to a strictly
-monotone self-map `φ : ℕ → ℕ` agreeing with `k` on the first `m` inputs. The extension can be
-chosen to be an eventual translation, `φ n = n + C` for `m ≤ n`: past the selection it shifts by
-a constant. That clause is what is needed when a reindexing of a sequence by `φ` must agree, past a
-finite prefix, with a fixed iterate of the one-sided shift.
+A strictly monotone selection {forward_lean}`k : Fin m → ℕ` of $`m` natural numbers extends to a
+strictly monotone self-map $`\varphi : \mathbb{N} \to \mathbb{N}` agreeing with $`k` on the first
+$`m` inputs. The extension can be chosen to be an eventual translation, $`\varphi n = n + C` for
+$`m \le n`: past the selection it shifts by a constant. That clause is what is needed when a
+reindexing of a sequence by $`\varphi` must agree, past a finite prefix, with a fixed iterate of the
+one-sided shift.
 
-A strictly monotone sequence of naturals indexed by `Fin m` grows by at least the index gap. This
-is deduced from its decreasing counterpart `StrictAnti.add_sub_le_nat` by reversing the indices.
-Consequently, for a strictly increasing `p : Fin r → Fin n`, the complementary gaps
-`n - r + i - p i` are antitone in `i`, and summed together with the gaps `p i - i` they give
-`r (n - r)`. Moreover, the complement of the image of `p` has cardinality `k` whenever `r + k = n`,
-and any strictly increasing `p' ≤ p` with `p' ≠ p` can be strictly increased at some index
-while remaining strictly increasing and below `p`.
+A strictly monotone sequence of naturals indexed by {forward_lean}`Fin m` grows by at least the
+index gap. This is deduced from its decreasing counterpart {name}`StrictAnti.add_sub_le_nat` by
+reversing the indices. Consequently, for a strictly increasing {forward_lean}`p : Fin r → Fin n`,
+the complementary gaps $`n - r + i - p(i)` are antitone in $`i`, and summed together with the gaps
+$`p(i) - i` they give $`r(n - r)`. Moreover, the complement of the image of $`p` has cardinality
+$`k` whenever $`r + k = n`, and any strictly increasing $`p' \le p` with $`p' \ne p` can be strictly
+increased at some index while remaining strictly increasing and below $`p`.
 
 ## Main results
 
-* `StrictMono.exists_strictMono_nat_extending_fin_eventually_add`: the extension, as an eventual
-  translation.
-* `StrictMono.exists_strictMono_nat_extending_fin`: the extension, without the translation clause.
-* `StrictMono.add_sub_le_nat`: a strictly monotone sequence of naturals grows by at least the index
-  gap; the increasing counterpart of `StrictAnti.add_sub_le_nat`.
-* `StrictMono.le_univ_sup_nat`: a path `x₀, …, xₙ` in a finite type along which a height strictly
-  increases has `n` at most the largest height.
-* `StrictMono.antitone_sub_sub`, `StrictMono.sum_sub_add_sum_sub_eq_mul`: for `p : Fin r → Fin n`
-  strictly increasing, `n - r + i - p i` is antitone in `i` and
-  `∑ i, (p i - i) + ∑ i, (n - r + i - p i) = r (n - r)`.
-* `StrictMono.card_compl_image_eq_of_add_eq`: when `r + k = n`, `#(univ.image p)ᶜ = k`.
-* `StrictMono.exists_update_strictMono`: strictly increasing `p'` at some index preserves
-  strict monotonicity, stays below `p`, and reduces `∑ i, (p i - p' i)`.
+* {forward}`StrictMono.exists_strictMono_nat_extending_fin_eventually_add`: the extension, as an
+  eventual translation.
+* {forward}`StrictMono.exists_strictMono_nat_extending_fin`: the extension, without the translation
+  clause.
+* {forward}`StrictMono.add_sub_le_nat`: a strictly monotone sequence of naturals grows by at least
+  the index gap; the increasing counterpart of {name}`StrictAnti.add_sub_le_nat`.
+* {forward}`StrictMono.le_univ_sup_nat`: a path $`x_0, \ldots, x_n` in a finite type along which a
+  height strictly increases has $`n` at most the largest height.
+* {forward}`StrictMono.antitone_sub_sub`, {forward}`StrictMono.sum_sub_add_sum_sub_eq_mul`: for
+  {forward_lean}`p : Fin r → Fin n` strictly increasing, $`n - r + i - p(i)` is antitone in $`i` and
+  $`\sum_i (p(i) - i) + \sum_i (n - r + i - p(i)) = r(n - r)`.
+* {forward}`StrictMono.card_compl_image_eq_of_add_eq`: when $`r + k = n`,
+  $`\#(\operatorname{image}(p, \operatorname{univ}))^{c} = k`.
+* {forward}`StrictMono.exists_update_strictMono`: strictly increasing $`p'` at some index preserves
+  strict monotonicity, stays below $`p`, and reduces $`\sum_i (p(i) - p'(i))`.
 
-The extension is adapted from `cameronfreer/exchangeability`, pinned at
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`.
+The extension is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22).
 -/
 
 public section
 
 variable {m : ℕ} {k : Fin m → ℕ}
 
-/-- A strictly monotone finite selection `k : Fin m → ℕ` extends to a strictly increasing self-map
-of `ℕ` that agrees with `k` on the first `m` inputs and is **eventually a translation**: beyond the
-selection it adds a fixed constant `C`. -/
+/-- A strictly monotone finite selection {lean}`k : Fin m → ℕ` extends to a strictly increasing
+self-map of $`\mathbb{N}` that agrees with {lean}`k` on the first {lean}`m` inputs and is
+*eventually a translation*: beyond the selection it adds a fixed constant $`C`. -/
 theorem StrictMono.exists_strictMono_nat_extending_fin_eventually_add (hk : StrictMono k) :
     ∃ (φ : ℕ → ℕ) (C : ℕ), StrictMono φ ∧ (∀ i : Fin m, φ i.val = k i) ∧
       ∀ n, m ≤ n → φ n = n + C := by
@@ -83,18 +90,18 @@ theorem StrictMono.exists_strictMono_nat_extending_fin_eventually_add (hk : Stri
   · intro n hn
     simp [φ, Nat.not_lt.mpr hn]
 
-/-- A strictly monotone finite selection `k : Fin m → ℕ` extends to a strictly increasing
-self-map of `ℕ` that agrees with `k` on the first `m` inputs.
+/-- A strictly monotone finite selection {lean}`k : Fin m → ℕ` extends to a strictly increasing
+self-map of $`\mathbb{N}` that agrees with {lean}`k` on the first {lean}`m` inputs.
 
-`StrictMono.exists_strictMono_nat_extending_fin_eventually_add` additionally records that the
+{name}`StrictMono.exists_strictMono_nat_extending_fin_eventually_add` additionally records that the
 extension is eventually a translation. -/
 theorem StrictMono.exists_strictMono_nat_extending_fin (hk : StrictMono k) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ i : Fin m, φ i.val = k i :=
   let ⟨φ, _, hφ, hφ_eq, _⟩ := hk.exists_strictMono_nat_extending_fin_eventually_add
   ⟨φ, hφ, hφ_eq⟩
 
-/-- **A strictly monotone sequence of naturals grows by at least the index gap**: it gains at least
-one unit at each step, hence at least `j - i` units between the indices `i ≤ j`. -/
+/-- *A strictly monotone sequence of naturals grows by at least the index gap*: it gains at least
+one unit at each step, hence at least $`j - i` units between the indices $`i \le j`. -/
 theorem StrictMono.add_sub_le_nat {η : Fin m → ℕ} (hη : StrictMono η) {i j : Fin m}
     (hij : i ≤ j) : η i + ((j : ℕ) - (i : ℕ)) ≤ η j := by
   have h := (hη.comp_strictAnti Fin.rev_strictAnti).add_sub_le_nat (Fin.rev_le_rev.mpr hij)
@@ -103,8 +110,9 @@ theorem StrictMono.add_sub_le_nat {η : Fin m → ℕ} (hη : StrictMono η) {i 
   simp only [Function.comp_apply, Fin.rev_rev, Fin.val_rev] at h
   omega
 
-/-- **A height strictly increasing along a path bounds its length**: if a height `h` on a finite
-type strictly increases along the path `x₀, …, xₙ`, then `n` is at most the largest height. -/
+/-- *A height strictly increasing along a path bounds its length*: if a height {lean}`h` on a finite
+type strictly increases along the path $`x_0, \ldots, x_n`, then {lean}`n` is at most the largest
+height. -/
 theorem StrictMono.le_univ_sup_nat {α : Type*} [Fintype α] {h : α → ℕ} {n : ℕ}
     {x : Fin (n + 1) → α} (hx : StrictMono (h ∘ x)) : n ≤ Finset.univ.sup h := by
   have := hx.add_sub_le_nat (Fin.zero_le (Fin.last n))
@@ -116,8 +124,8 @@ namespace StrictMono
 
 variable {n r : ℕ} {p : Fin r → Fin n}
 
-/-- For a strictly increasing `p : Fin r → Fin n`, the sequence `n - r + i - p i` is antitone,
-since `p` grows by at least the index gap (`StrictMono.add_sub_le_nat`). -/
+/-- For a strictly increasing {lean}`p : Fin r → Fin n`, the sequence $`n - r + i - p(i)` is
+antitone, since {lean}`p` grows by at least the index gap ({name}`StrictMono.add_sub_le_nat`). -/
 theorem antitone_sub_sub (hp : StrictMono p) : Antitone fun i : Fin r ↦ n - r + i - p i := by
   intro i k hik
   have := (Fin.val_strictMono.comp hp).add_sub_le_nat hik
@@ -125,8 +133,8 @@ theorem antitone_sub_sub (hp : StrictMono p) : Antitone fun i : Fin r ↦ n - r 
   simp only [Function.comp_apply] at *
   omega
 
-/-- For a strictly increasing `p : Fin r → Fin n`, the gaps `p i - i` and the complementary gaps
-`n - r + i - p i` add up to `n - r` at each index, hence to `r (n - r)` in total. -/
+/-- For a strictly increasing {lean}`p : Fin r → Fin n`, the gaps $`p(i) - i` and the complementary
+gaps $`n - r + i - p(i)` add up to $`n - r` at each index, hence to $`r(n - r)` in total. -/
 theorem sum_sub_add_sum_sub_eq_mul (hp : StrictMono p) :
     ∑ i, ((p i : ℕ) - i) + ∑ i, (n - r + i - p i) = r * (n - r) := by
   have hp' := Fin.val_strictMono.comp hp
@@ -139,18 +147,19 @@ theorem sum_sub_add_sum_sub_eq_mul (hp : StrictMono p) :
     omega
   simp [← Finset.sum_add_distrib, h]
 
-/-- For a strictly increasing `p : Fin r → Fin n` with `r + k = n`, the complement of the image of
-`p` has cardinality `k`. -/
+/-- For a strictly increasing {lean}`p : Fin r → Fin n` with $`r + k = n`, the complement of the
+image of {lean}`p` has cardinality {lean}`k`. -/
 theorem card_compl_image_eq_of_add_eq (hp : StrictMono p) {k : ℕ} (hnk : r + k = n) :
     (Finset.univ.image p)ᶜ.card = k := by
   rw [Finset.card_compl, Fintype.card_fin, Finset.card_image_of_injective _ hp.injective,
     Finset.card_univ, Fintype.card_fin]
   omega
 
-/-- Given strictly increasing `p, p' : Fin r → Fin n` with `p' ≤ p` coordinatewise and `p' ≠ p`,
-there exist an index `i₀ : Fin r` and a value `v : Fin n` with `p' i₀ < v` such that
-`Function.update p' i₀ v` is strictly increasing, bounded above by `p`, satisfies `v < p' l`
-for all `i₀ < l`, and has strictly smaller gap sum `∑ i, (p i - p' i)`. -/
+/-- Given strictly increasing {lean}`p`, {lean}`p' : Fin r → Fin n` with $`p' \le p` coordinatewise
+and $`p' \ne p`, there exist an index {forward_lean}`i₀ : Fin r` and a value
+{forward_lean}`v : Fin n` with $`p' i_0 < v` such that $`\operatorname{update}(p', i_0, v)` is
+strictly increasing, bounded above by {lean}`p`, satisfies $`v < p'(l)` for all $`i_0 < l`, and has
+strictly smaller gap sum $`\sum_i (p(i) - p'(i))`. -/
 theorem exists_update_strictMono {p' : Fin r → Fin n} (hp : StrictMono p)
     (hp' : StrictMono p') (hle : ∀ i, p' i ≤ p i) (hne : p' ≠ p) :
     ∃ (i₀ : Fin r) (v : Fin n), p' i₀ < v ∧ StrictMono (Function.update p' i₀ v) ∧

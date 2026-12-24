@@ -11,24 +11,31 @@ public import TauCeti.Condensed.Light.NullSequence.Basic
 import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.Condensed.Light.Monoidal
 import TauCeti.Topology.Category.LightProfinite.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of pointed maps acting on the null-sequence module
 
-A continuous family `φ : S × ℕ∪{∞} → ℕ∪{∞}` of self-maps of the convergent sequence, each fixing
-the limit point, reindexes null sequences: a null sequence `(b_n)` in a family over `S` becomes the
-family of null sequences `(b_{φ(s, m)})_m`, with `b_∞ = 0`. On the null-sequence module this is a
-map `nullSeqFamilyMap R φ : nullSeq R ⊗ R[S] ⟶ nullSeq R`, characterized by its composite with
-the canonical quotient `nullSeqFamilyQuotient R S : R[S × ℕ∪{∞}] ⟶ nullSeq R ⊗ R[S]`
-(`nullSeqFamilyMap_spec`). The quotient is a split epimorphism, so maps out of
-`nullSeq R ⊗ R[S]` are determined by their composites with it (`nullSeqFamilyQuotient_hom_ext`).
+A continuous family $`\varphi : S \times \mathbb{N}\cup\{\infty\} \to \mathbb{N}\cup\{\infty\}` of
+self-maps of the convergent sequence, each fixing the limit point, reindexes null sequences: a null
+sequence $`(b_n)` in a family over $`S` becomes the family of null sequences
+$`(b_{\varphi(s, m)})_m`, with $`b_{\infty} = 0`. On the null-sequence module this is a map
+$`\operatorname{nullSeqFamilyMap}(R, \varphi) : \operatorname{nullSeq}(R) \otimes R[S] \to \operatorname{nullSeq}(R)`,
+characterized by its composite with the canonical quotient
+$`\operatorname{nullSeqFamilyQuotient}(R, S) : R[S \times \mathbb{N}\cup\{\infty\}] \to \operatorname{nullSeq}(R) \otimes R[S]`
+({forward (full := TauCeti.nullSeqFamilyMap_spec)}`nullSeqFamilyMap_spec`). The quotient is a split
+epimorphism, so maps out of $`\operatorname{nullSeq}(R) \otimes R[S]` are determined by their
+composites with it
+({forward (full := TauCeti.nullSeqFamilyQuotient_hom_ext)}`nullSeqFamilyQuotient_hom_ext`).
 
-The map `nullSeqHeadFamily R S : R[S] ⟶ nullSeq R ⊗ R[S]` is the family of first unit
-vectors, induced by `s ↦ (s, 0)`. Precomposing a family of null sequences with it reads off the
-first term of each sequence.
+The map $`\operatorname{nullSeqHeadFamily}(R, S) : R[S] \to \operatorname{nullSeq}(R) \otimes R[S]`
+is the family of first unit vectors, induced by $`s \mapsto (s, 0)`. Precomposing a family of null
+sequences with it reads off the first term of each sequence.
 
 These operations serve computations with the null-sequence summability test of Rodríguez
-Camargo, *Notes on Solid Geometry*, Definition 3.2.1, in families over light profinite sets.
+Camargo, _Notes on Solid Geometry_, Definition 3.2.1, in families over light profinite sets.
 -/
 
 public section
@@ -41,9 +48,9 @@ namespace TauCeti
 
 variable (R : Type u) [CommRing R] {S : LightProfinite.{u}}
 
-/-- Reindexing of null sequences along a family of self-maps `φ` of the convergent sequence
-parametrized by a light profinite set `S`. It is meaningful when every `φ(s, -)` fixes the limit
-point; see `nullSeqFamilyMap_spec`. -/
+/-- Reindexing of null sequences along a family of self-maps {lean}`φ` of the convergent sequence
+parametrized by a light profinite set {lean}`S`. It is meaningful when every $`\varphi(s, -)` fixes
+the limit point; see {forward}`nullSeqFamilyMap_spec`. -/
 noncomputable def nullSeqFamilyMap (φ : S ⊗ liftedSequence.{u} ⟶ liftedSequence.{u}) :
     nullSeq R ⊗ (free R).obj S.toCondensed ⟶ nullSeq R :=
   (β_ _ _).hom ≫
@@ -52,8 +59,9 @@ noncomputable def nullSeqFamilyMap (φ : S ⊗ liftedSequence.{u} ⟶ liftedSequ
     (lightProfiniteToLightCondSet ⋙ free R).map φ ≫ (toReducedLightFree R).app (Under.mk inftyPoint)
 
 variable (S) in
-/-- The canonical quotient `R[S × ℕ∪{∞}] ⟶ nullSeq R ⊗ R[S]`, collapsing the copy of `S` over the
-limit point. -/
+/-- The canonical quotient
+$`R[S \times \mathbb{N}\cup\{\infty\}] \to \operatorname{nullSeq}(R) \otimes R[S]`, collapsing the
+copy of {lean}`S` over the limit point. -/
 noncomputable def nullSeqFamilyQuotient :
     (lightProfiniteToLightCondSet ⋙ free R).obj (S ⊗ liftedSequence.{u}) ⟶
       nullSeq R ⊗ (free R).obj S.toCondensed :=
@@ -80,15 +88,15 @@ instance : IsSplitEpi (nullSeqFamilyQuotient R S) :=
       rw [nullSeqFamilyQuotient, assoc, assoc, Iso.hom_inv_id_assoc, ← whiskerLeft_comp_assoc,
         ← reducedLightFreeRetract_r, Retract.retract, whiskerLeft_id, id_comp, Iso.hom_inv_id]⟩
 
-/-- Maps out of `nullSeq R ⊗ R[S]` are determined by their composites with the canonical
-quotient. -/
+/-- Maps out of $`\operatorname{nullSeq}(R) \otimes R[S]` are determined by their composites with
+the canonical quotient. -/
 lemma nullSeqFamilyQuotient_hom_ext {M : LightCondMod.{u} R}
     {f g : nullSeq R ⊗ (free R).obj S.toCondensed ⟶ M}
     (h : nullSeqFamilyQuotient R S ≫ f = nullSeqFamilyQuotient R S ≫ g) : f = g :=
   (cancel_epi _).1 h
 
-/-- On the free module of `S × ℕ∪{∞}`, reindexing along a family of pointed self-maps is the free
-map of the family followed by the canonical quotient. -/
+/-- On the free module of $`S \times \mathbb{N}\cup\{\infty\}`, reindexing along a family of pointed
+self-maps is the free map of the family followed by the canonical quotient. -/
 @[reassoc]
 lemma nullSeqFamilyMap_spec (φ : S ⊗ liftedSequence.{u} ⟶ liftedSequence.{u})
     (hφ : ∀ x, φ (x, sequenceInfty) = sequenceInfty) :
@@ -125,7 +133,7 @@ lemma nullSeqFamilyMap_spec (φ : S ⊗ liftedSequence.{u} ⟶ liftedSequence.{u
   rw [comp_zero, sub_zero, Functor.Monoidal.δ_μ_assoc]
 
 variable (S) in
-/-- The family of first unit vectors of the null-sequence module, parametrized by `S`. -/
+/-- The family of first unit vectors of the null-sequence module, parametrized by {lean}`S`. -/
 noncomputable def nullSeqHeadFamily :
     (free R).obj S.toCondensed ⟶ nullSeq R ⊗ (free R).obj S.toCondensed :=
   (lightProfiniteToLightCondSet ⋙ free R).map
@@ -133,7 +141,7 @@ noncomputable def nullSeqHeadFamily :
     nullSeqFamilyQuotient R S
 
 variable (S) in
-/-- The family of first unit vectors is induced by `s ↦ (s, 0)`, followed by the canonical
+/-- The family of first unit vectors is induced by $`s \mapsto (s, 0)`, followed by the canonical
 quotient. -/
 lemma nullSeqHeadFamily_def :
     nullSeqHeadFamily R S =

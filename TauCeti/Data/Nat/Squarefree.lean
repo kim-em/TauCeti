@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Squarefree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squarefree natural numbers and products over finite sets of primes
 
-Mathlib's `Nat.primeFactors_prod` recovers a finite set of primes from its product, so the
-product map is injective on finite sets of primes (`Nat.prod_primeFactors_invOn_squarefree`). This
-file records consequences: such a product is squarefree, its squarefree divisors are the products
-of subsets, two such products are coprime exactly when the sets are disjoint, and a finite set `s`
-of primes has exactly `(#s).choose m` distinct products of `m`-element subsets.
+Mathlib's {name}`Nat.primeFactors_prod` recovers a finite set of primes from its product, so the
+product map is injective on finite sets of primes ({name}`Nat.prod_primeFactors_invOn_squarefree`).
+This file records consequences: such a product is squarefree, its squarefree divisors are the
+products of subsets, two such products are coprime exactly when the sets are disjoint, and a finite
+set $`s` of primes has exactly {forward_lean}`(Finset.card (s : Finset ℕ)).choose m` distinct
+products of $`m`-element subsets.
 
 ## Main results
 
-* `Nat.squarefree_and_forall_odd_prime_not_dvd_iff`: the squarefree natural numbers with no odd
-  prime factor are `1` and `2`.
-* `Nat.squarefree_prod_of_prime`: a product of distinct primes is squarefree.
-* `Nat.dvd_prod_iff_primeFactors_subset`: a squarefree `d` divides `∏ p ∈ s, p` if and only if
-  every prime factor of `d` lies in `s`.
-* `Nat.sum_divisors_prod_eq_sum_powerset`: a sum over the divisors of `∏ p ∈ s, p` is a sum over
-  the subsets of `s`.
-* `Nat.sum_divisors_prod_eq_sum_powerset_primeFactors`: the same, for a term that also depends on
-  the prime factors of the divisor.
-* `Nat.Prime.dvd_prod_iff_mem`: a prime divides `∏ q ∈ s, q` if and only if it lies in `s`.
-* `Nat.coprime_prod_prod_iff_disjoint`: the products of two finite sets of primes are coprime if
-  and only if the sets are disjoint.
-* `Nat.card_image_prod_powersetCard`: a finite set `s` of primes has `(#s).choose m` distinct
-  products of `m`-element subsets.
+* {forward}`Nat.squarefree_and_forall_odd_prime_not_dvd_iff`: the squarefree natural numbers with no
+  odd prime factor are $`1` and $`2`.
+* {forward}`Nat.squarefree_prod_of_prime`: a product of distinct primes is squarefree.
+* {forward}`Nat.dvd_prod_iff_primeFactors_subset`: a squarefree $`d` divides
+  {forward_lean}`∏ p ∈ (s : Finset ℕ), p` if and only if every prime factor of $`d` lies in $`s`.
+* {forward}`Nat.sum_divisors_prod_eq_sum_powerset`: a sum over the divisors of
+  {forward_lean}`∏ p ∈ (s : Finset ℕ), p` is a sum over the subsets of $`s`.
+* {forward}`Nat.sum_divisors_prod_eq_sum_powerset_primeFactors`: the same, for a term that also
+  depends on the prime factors of the divisor.
+* {forward}`Nat.Prime.dvd_prod_iff_mem`: a prime divides {forward_lean}`∏ q ∈ (s : Finset ℕ), q` if
+  and only if it lies in $`s`.
+* {forward}`Nat.coprime_prod_prod_iff_disjoint`: the products of two finite sets of primes are
+  coprime if and only if the sets are disjoint.
+* {forward}`Nat.card_image_prod_powersetCard`: a finite set $`s` of primes has
+  {forward_lean}`(Finset.card (s : Finset ℕ)).choose m` distinct products of $`m`-element subsets.
 -/
 
 public section
@@ -40,7 +45,7 @@ open Finset
 
 namespace Nat
 
-/-- A natural number is squarefree with no odd prime factor if and only if it is `1` or `2`. -/
+/-- A natural number is squarefree with no odd prime factor if and only if it is $`1` or $`2`. -/
 theorem squarefree_and_forall_odd_prime_not_dvd_iff (n : ℕ) :
     (Squarefree n ∧ ∀ p : ℕ, p.Prime → Odd p → ¬ p ∣ n) ↔ n = 1 ∨ n = 2 := by
   rw [← dvd_prime prime_two]
@@ -70,9 +75,10 @@ theorem dvd_prod_iff_primeFactors_subset (hs : ∀ p ∈ s, p.Prime) {d : ℕ} (
   have h := prod_primeFactors_dvd_iff (n := d) (prod_ne_zero_iff.2 fun p hp ↦ (hs p hp).ne_zero)
   rwa [prod_primeFactors_of_squarefree hd, primeFactors_prod hs] at h
 
-/-- The divisors of a product of distinct primes are the products of the subsets of the primes, so
-a sum over these divisors is a sum over the subsets. This is `Nat.sum_divisors_filter_squarefree`
-for a product of distinct primes, whose divisors are all squarefree. -/
+/-- The divisors of a product of distinct primes are the products of the subsets of the primes, so a
+sum over these divisors is a sum over the subsets. This is
+{name}`Nat.sum_divisors_filter_squarefree` for a product of distinct primes, whose divisors are all
+squarefree. -/
 theorem sum_divisors_prod_eq_sum_powerset {M : Type*} [AddCommMonoid M] (hs : ∀ p ∈ s, p.Prime)
     (f : ℕ → M) : ∑ d ∈ (∏ p ∈ s, p).divisors, f d = ∑ t ∈ s.powerset, f (∏ p ∈ t, p) := by
   have hsq := squarefree_prod_of_prime hs
@@ -80,8 +86,9 @@ theorem sum_divisors_prod_eq_sum_powerset {M : Type*} [AddCommMonoid M] (hs : �
     factors_eq]
   simp [primeFactors_prod hs, Finset.prod_val]
 
-/-- A sum over the divisors `d` of `∏ p ∈ s, p` of a term depending on `d` and its prime factors
-is the sum over the subsets `t` of `s` of the same term at `∏ p ∈ t, p` and `t`. -/
+/-- A sum over the divisors $`d` of {lean}`∏ p ∈ s, p` of a term depending on $`d` and its prime
+factors is the sum over the subsets $`t` of {lean}`s` of the same term at $`\prod_{p \in t} p` and
+$`t`. -/
 theorem sum_divisors_prod_eq_sum_powerset_primeFactors {M : Type*} [AddCommMonoid M]
     (hs : ∀ p ∈ s, p.Prime) (g : ℕ → Finset ℕ → M) :
     ∑ d ∈ (∏ p ∈ s, p).divisors, g d d.primeFactors = ∑ t ∈ s.powerset, g (∏ p ∈ t, p) t := by
@@ -102,7 +109,8 @@ theorem coprime_prod_prod_iff_disjoint (hs : ∀ p ∈ s, p.Prime) {t : Finset �
   rw [← disjoint_primeFactors (prod_ne_zero_iff.2 fun p hp ↦ (hs p hp).ne_zero)
     (prod_ne_zero_iff.2 fun p hp ↦ (ht p hp).ne_zero), primeFactors_prod hs, primeFactors_prod ht]
 
-/-- A finite set `s` of primes has `(#s).choose m` distinct products of `m`-element subsets. -/
+/-- A finite set {lean}`s` of primes has {lean}`(#s).choose m` distinct products of
+{lean}`m`-element subsets. -/
 theorem card_image_prod_powersetCard (hs : ∀ p ∈ s, p.Prime) (m : ℕ) :
     #((s.powersetCard m).image fun t ↦ ∏ p ∈ t, p) = (#s).choose m := by
   rw [Finset.card_image_of_injOn, card_powersetCard]

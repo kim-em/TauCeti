@@ -8,53 +8,73 @@ module
 public import Mathlib.Data.Fin.Tuple.Basic
 public import TauCeti.Computability.SingleOracle.Code
 public import TauCeti.Computability.TuringDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic computation traces for single-oracle programs
 
-This file defines finite computation traces `TauCeti.Oracle.Single.Code.TraceEntry` and
-`TauCeti.Oracle.Single.Code.ValidTrace` for single-oracle programs `TauCeti.Oracle.Single.Code`.
-A trace is a finite tuple `τ : Fin l → TraceEntry` of triples `(code, input, output)` where every
-index `t : Fin l` satisfies the local step condition `TauCeti.Oracle.Single.Code.TraceStep O τ t`.
-Every clause of `TraceStep` uses only basic arithmetic (`0..8`, `+`, `*`, `<`, `=`, `Nat.pair`),
-bounded quantifiers (`r ≤ x`, `ef ≤ e`, `t₁ < t`, etc.), and oracle queries `y ∈ O x`,
-so that once finite traces are coded as natural numbers, `ValidTrace` can be expressed as a
-bounded (`Σ⁰₀`) formula in the oracle.
+This file defines finite computation traces {forward}`TauCeti.Oracle.Single.Code.TraceEntry` and
+{forward}`TauCeti.Oracle.Single.Code.ValidTrace` for single-oracle programs
+{name}`TauCeti.Oracle.Single.Code`. A trace is a finite tuple
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`(τ : Fin l → TraceEntry)` of triples
+{forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`(code, input, output)` where every
+index {forward_lean (ns := TauCeti.Oracle.Single.Code)}`(t : Fin l)` satisfies the local step
+condition {forward_lean}`TauCeti.Oracle.Single.Code.TraceStep O τ t`. Every clause of
+{forward (full := TauCeti.Oracle.Single.Code.TraceStep)}`TraceStep` uses only basic arithmetic
+($`0, \dots, 8`, $`+`, $`*`, $`<`, $`=`, {name}`Nat.pair`), bounded quantifiers ($`r \le x`,
+$`ef \le e`, $`t_1 < t`, etc.), and oracle queries $`y \in O x`, so that once finite traces are
+coded as natural numbers, {forward (full := TauCeti.Oracle.Single.Code.ValidTrace)}`ValidTrace` can
+be expressed as a bounded ($`\Sigma^0_0`) formula in the oracle.
 
-The main results establish soundness and completeness of `ValidTrace` against
-`TauCeti.Oracle.Single.Code.eval`, yielding trace characterizations of halting (`dom_eval_iff_*`),
-relative recursiveness (`recursiveIn_iff_exists_validTrace`), and Turing reducibility
-(`turingReducible_iff_exists_validTrace`, `turingReducible_oracle_iff_exists_validTrace`).
+The main results establish soundness and completeness of
+{forward (full := TauCeti.Oracle.Single.Code.ValidTrace)}`ValidTrace` against
+{name}`TauCeti.Oracle.Single.Code.eval`, yielding trace characterizations of halting
+({forward (full := TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace)}`dom_eval_iff_exists_validTrace`,
+{forward (full := TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace_last)}`dom_eval_iff_exists_validTrace_last`),
+relative recursiveness
+({forward (full := TauCeti.Oracle.Single.Code.recursiveIn_iff_exists_validTrace)}`recursiveIn_iff_exists_validTrace`),
+and Turing reducibility
+({forward (full := TauCeti.Oracle.Single.Code.turingReducible_iff_exists_validTrace)}`turingReducible_iff_exists_validTrace`,
+{forward (full := TauCeti.Oracle.Single.Code.turingReducible_oracle_iff_exists_validTrace)}`turingReducible_oracle_iff_exists_validTrace`).
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code.TraceEntry`: a single triple `(code, input, output)` in a trace.
-* `TauCeti.Oracle.Single.Code.TraceStep`: the bounded-arithmetic local validation condition at an
-  index of a trace relative to an oracle `O : ℕ →. ℕ`.
-* `TauCeti.Oracle.Single.Code.ValidTrace`: a trace valid at every index.
+* {forward}`TauCeti.Oracle.Single.Code.TraceEntry`: a single triple
+  {forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`(code, input, output)` in a trace.
+* {forward}`TauCeti.Oracle.Single.Code.TraceStep`: the bounded-arithmetic local validation condition
+  at an index of a trace relative to an oracle
+  {forward_lean (ns := TauCeti.Oracle.Single.Code)}`(O : ℕ →. ℕ)`.
+* {forward}`TauCeti.Oracle.Single.Code.ValidTrace`: a trace valid at every index.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.traceStep_zero_iff` and its eight siblings: per-constructor
-  characterizations of `TraceStep`.
-* `TauCeti.Oracle.Single.Code.ValidTrace.append`, `snoc`, `take`, `congr_oracle`, `congr_set`:
-  structural combinators and oracle invariance for valid traces.
-* `TauCeti.Oracle.Single.Code.ValidTrace.mem_eval`: soundness of valid traces against `eval`.
-* `TauCeti.Oracle.Single.Code.mem_eval_iff_exists_validTrace_last`,
-  `TauCeti.Oracle.Single.Code.mem_eval_iff_exists_validTrace`,
-  `TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace_last`,
-  `TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace`: exact trace characterizations of
-  evaluation and halting.
-* `TauCeti.Oracle.Single.Code.recursiveIn_iff_exists_validTrace`,
-  `TauCeti.Oracle.Single.Code.turingReducible_iff_exists_validTrace`,
-  `TauCeti.Oracle.Single.Code.turingReducible_oracle_iff_exists_validTrace`: trace
-  characterizations of `Nat.RecursiveIn` and `TuringReducible`.
+* {forward}`TauCeti.Oracle.Single.Code.traceStep_zero_iff` and its eight siblings: per-constructor
+  characterizations of {forward (full := TauCeti.Oracle.Single.Code.TraceStep)}`TraceStep`.
+* {forward}`TauCeti.Oracle.Single.Code.ValidTrace.append`,
+  {forward (full := TauCeti.Oracle.Single.Code.ValidTrace.snoc)}`snoc`,
+  {forward (full := TauCeti.Oracle.Single.Code.ValidTrace.take)}`take`,
+  {forward_lean (ns := TauCeti.Oracle.Single.Code.ValidTrace)}`congr_oracle`,
+  {forward (full := TauCeti.Oracle.Single.Code.ValidTrace.congr_set)}`congr_set`: structural
+  combinators and oracle invariance for valid traces.
+* {forward}`TauCeti.Oracle.Single.Code.ValidTrace.mem_eval`: soundness of valid traces against
+  {forward_lean (ns := TauCeti.Oracle.Single.Code.ValidTrace)}`eval`.
+* {forward}`TauCeti.Oracle.Single.Code.mem_eval_iff_exists_validTrace_last`,
+  {forward}`TauCeti.Oracle.Single.Code.mem_eval_iff_exists_validTrace`,
+  {forward}`TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace_last`,
+  {forward}`TauCeti.Oracle.Single.Code.dom_eval_iff_exists_validTrace`: exact trace
+  characterizations of evaluation and halting.
+* {forward}`TauCeti.Oracle.Single.Code.recursiveIn_iff_exists_validTrace`,
+  {forward}`TauCeti.Oracle.Single.Code.turingReducible_iff_exists_validTrace`,
+  {forward}`TauCeti.Oracle.Single.Code.turingReducible_oracle_iff_exists_validTrace`: trace
+  characterizations of {name}`Nat.RecursiveIn` and {name}`TuringReducible`.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Cambridge University Press,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Cambridge University Press,
   2009, §II.1.6.
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.1.
 -/
 
 public section
@@ -63,11 +83,13 @@ open Encodable Denumerable
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- An entry `(code, input, output)` of a finite computation trace for `TauCeti.Oracle.Single.Code`,
-recording the program number `code`, argument `input`, and computed result `output`. -/
+/-- An entry {forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`(code, input, output)` of
+a finite computation trace for {name}`TauCeti.Oracle.Single.Code`, recording the program number
+{name}`code`, argument {forward (full := TauCeti.Oracle.Single.Code.TraceEntry.input)}`input`, and
+computed result {forward (full := TauCeti.Oracle.Single.Code.TraceEntry.output)}`output`. -/
 @[ext]
 structure TraceEntry where
-  /-- The program number (`encode c`). -/
+  /-- The program number ($`\operatorname{encode}(c)`). -/
   code : ℕ
   /-- The input argument. -/
   input : ℕ
@@ -75,10 +97,11 @@ structure TraceEntry where
   output : ℕ
   deriving DecidableEq
 
-/-- Local arithmetic validation condition at index `t` of a trace `τ` relative to oracle `O`:
-the entry `τ t = ⟨e, x, y⟩` matches the encoding (via `encodeCode`) of one of the nine
-constructors of `Code`, with all subcomputations appearing strictly earlier (`t₁ < t`, `t₂ < t`)
-in `τ` and all intermediate numeric witnesses explicitly bounded. -/
+/-- Local arithmetic validation condition at index {lean}`t` of a trace {lean}`τ` relative to oracle
+{lean}`O`: the entry $`\tau t = \langle e, x, y\rangle` matches the encoding (via
+{name}`encodeCode`) of one of the nine constructors of {name}`Code`, with all subcomputations
+appearing strictly earlier ($`t_1 < t`, $`t_2 < t`) in {lean}`τ` and all intermediate numeric
+witnesses explicitly bounded. -/
 def TraceStep (O : ℕ →. ℕ) {l : ℕ} (τ : Fin l → TraceEntry) (t : Fin l) : Prop :=
   let e := (τ t).code
   let x := (τ t).input
@@ -113,7 +136,7 @@ def TraceStep (O : ℕ →. ℕ) {l : ℕ} (τ : Fin l → TraceEntry) (t : Fin 
          (τ t₂).code = e ∧ (τ t₂).input = Nat.pair a (m + 1) ∧
          (τ t₂).output = y)))
 
-/-- Unfolding characterization of `TraceStep`. -/
+/-- Unfolding characterization of {name}`TraceStep`. -/
 theorem traceStep_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} :
     TraceStep O τ t ↔
       let e := (τ t).code
@@ -150,12 +173,12 @@ theorem traceStep_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {
              (τ t₂).output = y))) :=
   Iff.rfl
 
-/-- A finite trace `τ : Fin l → TraceEntry` is **valid** relative to `O` when every entry
-satisfies `TraceStep O τ t`. -/
+/-- A finite trace {lean}`τ : Fin l → TraceEntry` is *valid* relative to {lean}`O` when every entry
+satisfies {forward_lean}`TraceStep O τ t`. -/
 def ValidTrace (O : ℕ →. ℕ) {l : ℕ} (τ : Fin l → TraceEntry) : Prop :=
   ∀ t : Fin l, TraceStep O τ t
 
-/-- Unfolding characterization of `ValidTrace`. -/
+/-- Unfolding characterization of {name}`ValidTrace`. -/
 theorem validTrace_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} :
     ValidTrace O τ ↔ ∀ t : Fin l, TraceStep O τ t :=
   Iff.rfl
@@ -165,7 +188,7 @@ theorem validTrace_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} 
 theorem validTrace_empty (O : ℕ →. ℕ) : ValidTrace O Fin.elim0 :=
   validTrace_iff.2 fun t => Fin.elim0 t
 
-/-! ### Per-constructor characterizations of `TraceStep` -/
+/-! ### Per-constructor characterizations of {forward}`TraceStep` -/
 
 private theorem le_four_mul_pair_add (ef eg k : ℕ) :
     ef ≤ 4 * Nat.pair ef eg + k ∧ eg ≤ 4 * Nat.pair ef eg + k := by
@@ -280,32 +303,38 @@ private theorem traceStep_iff_ofNat {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l →
     TraceStep O τ t ↔ TraceStepDecoded O τ t :=
   ⟨traceStep_to_ofNat, traceStep_of_ofNat⟩
 
-/-- `TraceStep` at a `zero` instruction (`code = 0`). -/
+/-- {name}`TraceStep` at a {name}`zero` instruction
+({forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`code = 0`). -/
 theorem traceStep_zero_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (he : (τ t).code = 0) : TraceStep O τ t ↔ (τ t).output = 0 := by
   rw [traceStep_iff_ofNat, TraceStepDecoded, he, ofNat_zero]
 
-/-- `TraceStep` at a `succ` instruction (`code = 1`). -/
+/-- {name}`TraceStep` at a {name}`succ` instruction
+({forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`code = 1`). -/
 theorem traceStep_succ_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (he : (τ t).code = 1) : TraceStep O τ t ↔ (τ t).output = (τ t).input + 1 := by
   rw [traceStep_iff_ofNat, TraceStepDecoded, he, ofNat_one]
 
-/-- `TraceStep` at a `left` instruction (`code = 2`). -/
+/-- {name}`TraceStep` at a {name}`left` instruction
+({forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`code = 2`). -/
 theorem traceStep_left_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (he : (τ t).code = 2) : TraceStep O τ t ↔ (τ t).output = (τ t).input.unpair.1 := by
   rw [traceStep_iff_ofNat, TraceStepDecoded, he, ofNat_two]
 
-/-- `TraceStep` at a `right` instruction (`code = 3`). -/
+/-- {name}`TraceStep` at a {name}`right` instruction
+({forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`code = 3`). -/
 theorem traceStep_right_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (he : (τ t).code = 3) : TraceStep O τ t ↔ (τ t).output = (τ t).input.unpair.2 := by
   rw [traceStep_iff_ofNat, TraceStepDecoded, he, ofNat_three]
 
-/-- `TraceStep` at an `oracle` instruction (`code = 4`). -/
+/-- {name}`TraceStep` at an {name}`oracle` instruction
+({forward_lean (ns := TauCeti.Oracle.Single.Code.TraceEntry)}`code = 4`). -/
 theorem traceStep_oracle_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (he : (τ t).code = 4) : TraceStep O τ t ↔ (τ t).output ∈ O (τ t).input := by
   rw [traceStep_iff_ofNat, TraceStepDecoded, he, ofNat_four]
 
-/-- `TraceStep` at a `pair` instruction (`code = 4 * Nat.pair ef eg + 5`). -/
+/-- {name}`TraceStep` at a {name}`pair` instruction ({lean}`(τ t).code = 4 * Nat.pair ef eg + 5`).
+-/
 theorem traceStep_pair_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} {ef eg : ℕ}
     (he : (τ t).code = 4 * Nat.pair ef eg + 5) :
     TraceStep O τ t ↔
@@ -318,7 +347,8 @@ theorem traceStep_pair_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEnt
   rw [traceStep_iff_ofNat, TraceStepDecoded, h]
   simp only [encode_ofNat]
 
-/-- `TraceStep` at a `comp` instruction (`code = 4 * Nat.pair ef eg + 6`). -/
+/-- {name}`TraceStep` at a {name}`comp` instruction ({lean}`(τ t).code = 4 * Nat.pair ef eg + 6`).
+-/
 theorem traceStep_comp_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} {ef eg : ℕ}
     (he : (τ t).code = 4 * Nat.pair ef eg + 6) :
     TraceStep O τ t ↔
@@ -331,7 +361,8 @@ theorem traceStep_comp_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEnt
   rw [traceStep_iff_ofNat, TraceStepDecoded, h]
   simp only [encode_ofNat]
 
-/-- `TraceStep` at a `prec` instruction (`code = 4 * Nat.pair ef eg + 7`). -/
+/-- {name}`TraceStep` at a {name}`prec` instruction ({lean}`(τ t).code = 4 * Nat.pair ef eg + 7`).
+-/
 theorem traceStep_prec_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} {ef eg : ℕ}
     (he : (τ t).code = 4 * Nat.pair ef eg + 7) :
     TraceStep O τ t ↔
@@ -347,7 +378,7 @@ theorem traceStep_prec_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEnt
   rw [traceStep_iff_ofNat, TraceStepDecoded, h]
   simp only [encode_ofNat]
 
-/-- `TraceStep` at an `rfind'` instruction (`code = 4 * ef + 8`). -/
+/-- {name}`TraceStep` at an {name}`rfind'` instruction ({lean}`(τ t).code = 4 * ef + 8`). -/
 theorem traceStep_rfind'_iff {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} {ef : ℕ}
     (he : (τ t).code = 4 * ef + 8) :
     TraceStep O τ t ↔
@@ -396,7 +427,7 @@ private theorem TraceStep.transfer {O₁ O₂ : ℕ →. ℕ} {l₁ l₂ : ℕ}
     · obtain ⟨s₁', hs₁', e₁⟩ := hprev s₁ hs₁; obtain ⟨s₂', hs₂', e₂⟩ := hprev s₂ hs₂
       exact ⟨a, m, hp, Or.inr ⟨s₁', hs₁', s₂', hs₂', by simpa [e₁, e₂] using h⟩⟩
 
-/-- Monotonicity of `TraceStep` along an order-preserving embedding of trace indices. -/
+/-- Monotonicity of {name}`TraceStep` along an order-preserving embedding of trace indices. -/
 theorem TraceStep.of_strictMono {O : ℕ →. ℕ} {l₁ l₂ : ℕ} {τ₁ : Fin l₁ → TraceEntry}
     {τ₂ : Fin l₂ → TraceEntry} {ι : Fin l₁ → Fin l₂} (hι : StrictMono ι)
     (hτ : ∀ i, τ₂ (ι i) = τ₁ i) {t : Fin l₁} (ht : TraceStep O τ₁ t) :
@@ -429,25 +460,25 @@ theorem ValidTrace.take {O : ℕ →. ℕ} {l m : ℕ} {τ : Fin l → TraceEntr
   (h (Fin.castLE hm i)).transfer rfl
     (fun s hs => ⟨⟨s.val, Nat.lt_trans hs i.isLt⟩, hs, rfl⟩) (fun _ => id)
 
-/-- Monotonicity of `TraceStep` with respect to oracle extension. -/
+/-- Monotonicity of {name}`TraceStep` with respect to oracle extension. -/
 theorem TraceStep.mono_oracle {O₁ O₂ : ℕ →. ℕ} (hO : ∀ x y, y ∈ O₁ x → y ∈ O₂ x)
     {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l} (ht : TraceStep O₁ τ t) :
     TraceStep O₂ τ t :=
   ht.transfer rfl (fun s hs => ⟨s, hs, rfl⟩) (fun _ => hO _ _)
 
-/-- Monotonicity of `ValidTrace` with respect to oracle extension. -/
+/-- Monotonicity of {name}`ValidTrace` with respect to oracle extension. -/
 theorem ValidTrace.mono_oracle {O₁ O₂ : ℕ →. ℕ} (hO : ∀ x y, y ∈ O₁ x → y ∈ O₂ x)
     {l : ℕ} {τ : Fin l → TraceEntry} (h : ValidTrace O₁ τ) : ValidTrace O₂ τ :=
   validTrace_iff.2 fun t => (validTrace_iff.1 h t).mono_oracle hO
 
-/-- A trace step depends on the oracle only at `(τ t).input` when `(τ t).code = 4`. -/
+/-- A trace step depends on the oracle only at {lean}`(τ t).input` when {lean}`(τ t).code = 4`. -/
 theorem TraceStep.congr_oracle {O₁ O₂ : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry} {t : Fin l}
     (hO : (τ t).code = 4 → ((τ t).output ∈ O₁ (τ t).input ↔ (τ t).output ∈ O₂ (τ t).input)) :
     TraceStep O₁ τ t ↔ TraceStep O₂ τ t :=
   ⟨fun ht => ht.transfer rfl (fun s hs => ⟨s, hs, rfl⟩) (fun h4 => (hO h4).1),
    fun ht => ht.transfer rfl (fun s hs => ⟨s, hs, rfl⟩) (fun h4 => (hO h4).2)⟩
 
-/-- A valid trace depends on the oracle only at the queried inputs of its `oracle` entries. -/
+/-- A valid trace depends on the oracle only at the queried inputs of its {name}`oracle` entries. -/
 theorem ValidTrace.congr_oracle {O₁ O₂ : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry}
     (hO : ∀ t, (τ t).code = 4 → ((τ t).output ∈ O₁ (τ t).input ↔ (τ t).output ∈ O₂ (τ t).input)) :
     ValidTrace O₁ τ ↔ ValidTrace O₂ τ := by
@@ -455,7 +486,7 @@ theorem ValidTrace.congr_oracle {O₁ O₂ : ℕ →. ℕ} {l : ℕ} {τ : Fin l
   exact forall_congr' fun t => TraceStep.congr_oracle (hO t)
 
 /-- A valid trace relative to a set oracle depends on the oracle set only at the queried inputs of
-its `oracle` entries. -/
+its {name}`oracle` entries. -/
 theorem ValidTrace.congr_set {A B : Set ℕ} {l : ℕ} {τ : Fin l → TraceEntry}
     (hAB : ∀ t, (τ t).code = 4 → ((τ t).input ∈ A ↔ (τ t).input ∈ B)) :
     ValidTrace A.oracle τ ↔ ValidTrace B.oracle τ :=
@@ -500,8 +531,8 @@ private theorem mem_eval_rfind'_of_step {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l
     · have ih₂ := ih t₂ ht₂
       rwa [hc₂, hc, hi₂, ho₂] at ih₂
 
-/-- **Soundness of valid traces.** Every entry of a valid trace relative to `O` realizes
-`eval O (ofNat Code e) x = y`. -/
+/-- *Soundness of valid traces.* Every entry of a valid trace relative to {lean}`O` realizes
+{forward_lean}`eval O (ofNat Code e) x = y`. -/
 theorem ValidTrace.mem_eval {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry}
     (h : ValidTrace O τ) :
     ∀ t : Fin l, (τ t).output ∈ eval O (ofNat Code (τ t).code) (τ t).input := by
@@ -534,14 +565,15 @@ theorem ValidTrace.mem_eval {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEn
     | prec cf cg => exact mem_eval_prec_of_step hc (h t) ih'
     | rfind' cf => exact mem_eval_rfind'_of_step hc (h t) ih'
 
-/-- Soundness specialized to an entry whose triple is `⟨encode c, x, y⟩`. -/
+/-- Soundness specialized to an entry whose triple is
+$`\langle\operatorname{encode}(c), x, y\rangle`. -/
 theorem ValidTrace.mem_eval_of_eq {O : ℕ →. ℕ} {l : ℕ} {τ : Fin l → TraceEntry}
     (h : ValidTrace O τ) {t : Fin l} {c : Code} {x y : ℕ}
     (ht : τ t = ⟨encode c, x, y⟩) : y ∈ eval O c x := by
   have hm := h.mem_eval t
   rwa [ht, ofNat_encode] at hm
 
-/-- **Determinism of valid traces.** Any two valid-trace entries for the same program number and
+/-- *Determinism of valid traces.* Any two valid-trace entries for the same program number and
 input have the same output. -/
 theorem ValidTrace.output_eq_of_eq {O : ℕ →. ℕ} {l₁ l₂ : ℕ} {τ₁ : Fin l₁ → TraceEntry}
     {τ₂ : Fin l₂ → TraceEntry} (h₁ : ValidTrace O τ₁) (h₂ : ValidTrace O τ₂)
@@ -648,8 +680,8 @@ private theorem exists_validTrace_last_rfind' {O : ℕ →. ℕ} {cf : Code}
         Or.inr ⟨t₁, ht₁', t₂, ht₂',
           by simp [hτ₁, hτ₂, hτlast, ht₁, ht₂, Nat.pos_of_ne_zero hw0]⟩⟩
 
-/-- **Completeness of valid traces.** Every successful computation `y ∈ eval O c x` is witnessed
-at the last entry of a nonempty valid trace relative to `O`. -/
+/-- *Completeness of valid traces.* Every successful computation {lean}`y ∈ eval O c x` is witnessed
+at the last entry of a nonempty valid trace relative to {lean}`O`. -/
 theorem exists_validTrace_last_of_mem_eval {O : ℕ →. ℕ} {c : Code} {x y : ℕ}
     (h : y ∈ eval O c x) :
     ∃ (l : ℕ) (τ : Fin (l + 1) → TraceEntry), ValidTrace O τ ∧
@@ -702,16 +734,16 @@ theorem exists_validTrace_last_of_mem_eval {O : ℕ →. ℕ} {c : Code} {x y : 
 
 /-! ### Main characterization theorems -/
 
-/-- Evaluation of a program relative to `O` is equivalent to the existence of a nonempty valid
-trace ending in `⟨encode c, x, y⟩`. -/
+/-- Evaluation of a program relative to {lean}`O` is equivalent to the existence of a nonempty valid
+trace ending in $`\langle\operatorname{encode}(c), x, y\rangle`. -/
 theorem mem_eval_iff_exists_validTrace_last {O : ℕ →. ℕ} {c : Code} {x y : ℕ} :
     y ∈ eval O c x ↔
       ∃ (l : ℕ) (τ : Fin (l + 1) → TraceEntry), ValidTrace O τ ∧
         τ (Fin.last l) = ⟨encode c, x, y⟩ :=
   ⟨exists_validTrace_last_of_mem_eval, fun ⟨_, _, hτ, ht⟩ => hτ.mem_eval_of_eq ht⟩
 
-/-- Evaluation of a program relative to `O` is equivalent to the existence of a valid trace
-containing `⟨encode c, x, y⟩`. -/
+/-- Evaluation of a program relative to {lean}`O` is equivalent to the existence of a valid trace
+containing $`\langle\operatorname{encode}(c), x, y\rangle`. -/
 theorem mem_eval_iff_exists_validTrace {O : ℕ →. ℕ} {c : Code} {x y : ℕ} :
     y ∈ eval O c x ↔
       ∃ (l : ℕ) (τ : Fin l → TraceEntry), ValidTrace O τ ∧
@@ -723,8 +755,8 @@ theorem mem_eval_iff_exists_validTrace {O : ℕ →. ℕ} {c : Code} {x y : ℕ}
   · rintro ⟨_, _, hτ, t, ht⟩
     exact hτ.mem_eval_of_eq ht
 
-/-- Halting of a program relative to `O` is equivalent to the existence of a nonempty valid trace
-whose last entry has code `encode c` and input `x`. -/
+/-- Halting of a program relative to {lean}`O` is equivalent to the existence of a nonempty valid
+trace whose last entry has code {lean}`encode c` and input {lean}`x`. -/
 theorem dom_eval_iff_exists_validTrace_last {O : ℕ →. ℕ} {c : Code} {x : ℕ} :
     (eval O c x).Dom ↔
       ∃ (l : ℕ) (τ : Fin (l + 1) → TraceEntry), ValidTrace O τ ∧
@@ -737,8 +769,8 @@ theorem dom_eval_iff_exists_validTrace_last {O : ℕ →. ℕ} {c : Code} {x : �
   · rintro ⟨l, τ, hτ, hc, hi⟩
     exact ⟨(τ (Fin.last l)).output, hτ.mem_eval_of_eq (TraceEntry.ext hc hi rfl)⟩
 
-/-- Halting of a program relative to `O` is equivalent to the existence of a valid trace
-containing an entry with code `encode c` and input `x`. -/
+/-- Halting of a program relative to {lean}`O` is equivalent to the existence of a valid trace
+containing an entry with code {lean}`encode c` and input {lean}`x`. -/
 theorem dom_eval_iff_exists_validTrace {O : ℕ →. ℕ} {c : Code} {x : ℕ} :
     (eval O c x).Dom ↔
       ∃ (l : ℕ) (τ : Fin l → TraceEntry), ValidTrace O τ ∧
@@ -751,8 +783,8 @@ theorem dom_eval_iff_exists_validTrace {O : ℕ →. ℕ} {c : Code} {x : ℕ} :
   · rintro ⟨l, τ, hτ, t, hc, hi⟩
     exact ⟨(τ t).output, hτ.mem_eval_of_eq (TraceEntry.ext hc hi rfl)⟩
 
-/-- A partial function `ℕ →. ℕ` is `Nat.RecursiveIn {O}` if and only if some program number
-admits valid traces relative to `O` matching its graph. -/
+/-- A partial function {lean}`ℕ →. ℕ` is {lean}`Nat.RecursiveIn {O}` if and only if some program
+number admits valid traces relative to {lean}`O` matching its graph. -/
 theorem recursiveIn_iff_exists_validTrace {f O : ℕ →. ℕ} :
     Nat.RecursiveIn {O} f ↔
       ∃ e : ℕ, ∀ x y, y ∈ f x ↔
@@ -767,8 +799,8 @@ theorem recursiveIn_iff_exists_validTrace {f O : ℕ →. ℕ} :
     rw [mem_eval_iff_exists_validTrace_last, encode_ofNat]
     exact (he x y).symm
 
-/-- A partial function `f : ℕ →. ℕ` is Turing reducible to `O` if and only if some program number
-admits valid traces relative to `O` matching its graph. -/
+/-- A partial function {lean}`f : ℕ →. ℕ` is Turing reducible to {lean}`O` if and only if some
+program number admits valid traces relative to {lean}`O` matching its graph. -/
 theorem turingReducible_iff_exists_validTrace {f O : ℕ →. ℕ} :
     TuringReducible f O ↔
       ∃ e : ℕ, ∀ x y, y ∈ f x ↔
@@ -777,9 +809,9 @@ theorem turingReducible_iff_exists_validTrace {f O : ℕ →. ℕ} :
   rw [TuringReducible, RecursiveIn.iff_nat]
   exact recursiveIn_iff_exists_validTrace
 
-/-- **Arithmetic trace characterization of Turing reducibility between sets.** A set `X` is Turing
-reducible to `Y` if and only if some program number `e` admits valid traces relative to `Y.oracle`
-producing `1` on `X` and `0` outside `X`. -/
+/-- *Arithmetic trace characterization of Turing reducibility between sets.* A set {lean}`X` is
+Turing reducible to {lean}`Y` if and only if some program number $`e` admits valid traces relative
+to {lean}`Y.oracle` producing $`1` on {lean}`X` and $`0` outside {lean}`X`. -/
 theorem turingReducible_oracle_iff_exists_validTrace {X Y : Set ℕ} :
     TuringReducible X.oracle Y.oracle ↔
       ∃ e : ℕ,

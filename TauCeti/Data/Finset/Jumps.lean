@@ -10,6 +10,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.DenselyOrdered
 import Mathlib.Tactic.ByContra
 
+set_option doc.verso true
+
 /-! # Summing finitely many jumps on an ordered interval
 
 A function into an additive commutative group, constant between finitely many events, has total
@@ -41,8 +43,9 @@ theorem exists_left_gap (S : Finset R) {a r : R} (har : a < r) :
   exact ⟨c, hac, hcr, hc⟩
 
 omit [DenselyOrdered R] in
-/-- If an event `r` is the only event in `(a, c]`, then the events strictly between `a` and a
-larger `b` split into `r` and the events strictly between `c` and `b`. -/
+/-- If an event {lean}`r` is the only event in $`(a, c]`, then the events strictly between {lean}`a`
+and a larger {lean}`b` split into {lean}`r` and the events strictly between {lean}`c` and {lean}`b`.
+-/
 theorem filter_lt_lt_eq_insert (S : Finset R) {a b c r : R} (hrS : r ∈ S) (har : a < r)
     (hrc : r ≤ c) (hcb : c < b) (hsingle : ∀ x ∈ S, x ∈ Ioc a c → x = r) :
     S.filter (fun x => a < x ∧ x < b) = insert r (S.filter (fun x => c < x ∧ x < b)) := by
@@ -59,8 +62,8 @@ theorem filter_lt_lt_eq_insert (S : Finset R) {a b c r : R} (hrS : r ∈ S) (har
     · exact ⟨hrS, har, hrc.trans_lt hcb⟩
     · exact ⟨hxS, (har.trans_le hrc).trans hcx, hxb⟩
 
-/-- The first event strictly inside `(a, b)` is isolated on `[a, c]` for some `c < b` outside `S`,
-provided `a ∉ S`. -/
+/-- The first event strictly inside $`(a, b)` is isolated on $`[a, c]` for some $`c < b` outside
+{lean}`S`, provided $`a \notin S`. -/
 theorem exists_first_event (S : Finset R) {a b : R} (ha : a ∉ S)
     (hT : (S.filter (fun x => a < x ∧ x < b)).Nonempty) :
     ∃ r c, r ∈ S ∧ a < r ∧ r < c ∧ c < b ∧ c ∉ S ∧ ∀ x ∈ S, x ∈ Icc a c → x = r := by

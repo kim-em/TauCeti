@@ -9,37 +9,44 @@ public import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.Data.Finset.Max
 import TauCeti.Algebra.Order.Floor.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the integers of an interval with given residue
 
-Mathlib's `Int.Ico_filter_modEq_card` counts the integers of `[a, b)` congruent to `v` modulo
-`r > 0` exactly, as a difference of two ceilings. For estimates, the useful consequence is the
-uniform bound `(b - a) / r + 1`, independent of the residue `v`: a box of side `L` in `ℤ^n`
-contains at most `(L / r + 1) ^ n` points of any one residue class modulo `r`.
+Mathlib's {name}`Int.Ico_filter_modEq_card` counts the integers of $`[a, b)` congruent to $`v`
+modulo $`r > 0` exactly, as a difference of two ceilings. For estimates, the useful consequence is
+the uniform bound $`(b - a) / r + 1`, independent of the residue $`v`: a box of side $`L` in
+$`\mathbb{Z}^n` contains at most $`(L / r + 1)^n` points of any one residue class modulo $`r`.
 
-For `q > 0`, the integers `x` of `[a, b)` with `q ∣ t - k x`, for any `t` and `k`, are congruent
-to each other modulo `q / gcd(q, k)`, so there are at most `gcd(q, k) #(Ico a b) / q + 1` of
-them, where `#(Ico a b)` is `b - a` when `a ≤ b` and `0` otherwise, so that the interval may be
-empty (`Int.card_Ico_filter_dvd_sub_mul_le`). Similarly, a closed interval `[a, b]` contains at
-most `(b - a).toNat / q + 1` multiples of `q : ℕ` (`Int.card_Icc_filter_dvd_le`).
+For $`q > 0`, the integers $`x` of $`[a, b)` with $`q \mid t - k x`, for any $`t` and $`k`, are
+congruent to each other modulo $`q / \gcd(q, k)`, so there are at most
+$`\gcd(q, k) \, \#\operatorname{Ico}(a, b) / q + 1` of them, where $`\#\operatorname{Ico}(a, b)` is
+$`b - a` when $`a \le b` and $`0` otherwise, so that the interval may be empty
+({forward}`Int.card_Ico_filter_dvd_sub_mul_le`). Similarly, a closed interval $`[a, b]` contains at
+most $`\operatorname{toNat}(b - a) / q + 1` multiples of $`q : \mathbb{N}`
+({forward}`Int.card_Icc_filter_dvd_le`).
 
-For the integers of `(a, b]`, `Int.abs_card_Ioc_filter_modEq_sub_div_lt` is the two-sided form:
-the count differs from `(b - a) / r` by less than one.
-`Nat.abs_card_Ioc_filter_modEq_sub_div_lt` is the same statement for natural endpoints, modulus
-and residue. This is the remainder bound for a sieve
-on an arithmetic progression.
+For the integers of $`(a, b]`, {forward}`Int.abs_card_Ioc_filter_modEq_sub_div_lt` is the two-sided
+form: the count differs from $`(b - a) / r` by less than one.
+{forward}`Nat.abs_card_Ioc_filter_modEq_sub_div_lt` is the same statement for natural endpoints,
+modulus and residue. This is the remainder bound for a sieve on an arithmetic progression.
 
-For a real interval `(x, x + y]` of length `y ≥ 0`, any two natural numbers of it in one residue
-class modulo `r > 0` differ by a multiple of `r` less than `y`, so there are fewer than
-`y / r + 1` of them (`Nat.card_Ioc_floor_filter_modEq_lt`).
+For a real interval $`(x, x + y]` of length $`y \ge 0`, any two natural numbers of it in one residue
+class modulo $`r > 0` differ by a multiple of $`r` less than $`y`, so there are fewer than
+$`y / r + 1` of them ({forward}`Nat.card_Ioc_floor_filter_modEq_lt`).
 
 ## Provenance
 
-`Int.card_Icc_filter_dvd_le` is adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic,
-PBC), `grh/src/New/Congruences/Lifting/SidePoints.lean`
-(`New.Lift.card_filter_dvd_Icc_le`), generalized to arbitrary integer intervals `Finset.Icc a b`.
+{forward}`Int.card_Icc_filter_dvd_le` is adapted from grh-lean (https://github.com/lsernau/grh-lean,
+commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC),
+[grh/src/New/Congruences/Lifting/SidePoints.lean][SidePoints] (the source's lemma on multiples in a
+closed interval), generalized to arbitrary integer intervals {name}`Finset.Icc` $`a` $`b`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SidePoints]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Lifting/SidePoints.lean
 -/
 
 public section
@@ -48,8 +55,8 @@ open Finset
 
 namespace Int
 
-/-- An interval `[a, b)` of integers with `a ≤ b` contains at most `(b - a) / r + 1` integers
-congruent to `v` modulo `r > 0`, whatever the residue `v`. -/
+/-- An interval $`[a, b)` of integers with $`a \le b` contains at most $`(b - a) / r + 1` integers
+congruent to {lean}`v` modulo $`r > 0`, whatever the residue {lean}`v`. -/
 theorem card_Ico_filter_modEq_le {r : ℤ} (hr : 0 < r) {a b : ℤ} (hab : a ≤ b) (v : ℤ) :
     (#{x ∈ Ico a b | x ≡ v [ZMOD r]} : ℚ) ≤ (b - a) / r + 1 := by
   have hr' : (0 : ℚ) < r := by exact_mod_cast hr
@@ -66,9 +73,9 @@ theorem card_Ico_filter_modEq_le {r : ℤ} (hr : 0 < r) {a b : ℤ} (hab : a ≤
   push_cast
   linarith
 
-/-- For `q > 0`, an interval `[a, b)` of integers, possibly empty, contains at most
-`gcd(q, k) #(Ico a b) / q + 1` integers `x` with `q ∣ t - k x`, for any `t` and `k`: any two of
-them are congruent modulo `q / gcd(q, k)`. -/
+/-- For $`q > 0`, an interval $`[a, b)` of integers, possibly empty, contains at most
+$`\gcd(q, k) \, \#\operatorname{Ico}(a, b) / q + 1` integers $`x` with $`q \mid t - k x`, for any
+{lean}`t` and {lean}`k`: any two of them are congruent modulo $`q / \gcd(q, k)`. -/
 theorem card_Ico_filter_dvd_sub_mul_le (t k : ℤ) {q : ℤ} (hq : 0 < q) (a b : ℤ) :
     (#{x ∈ Ico a b | q ∣ t - k * x} : ℚ) ≤ Int.gcd q k * #(Ico a b) / q + 1 := by
   rcases lt_or_ge b a with hba | hab
@@ -96,8 +103,9 @@ theorem card_Ico_filter_dvd_sub_mul_le (t k : ℤ) {q : ℤ} (hq : 0 < q) (a b :
     rw [filter_false_of_mem fun x _ ↦ h x, card_empty, Nat.cast_zero]
     positivity
 
-/-- An interval `[a, b]` of integers, possibly empty, contains at most `(b - a).toNat / q + 1`
-multiples of `q : ℕ`. For `q = 0` the only multiple is `0`. -/
+/-- An interval $`[a, b]` of integers, possibly empty, contains at most
+{lean}`(b - a).toNat / q + 1` multiples of $`q : \mathbb{N}`. For $`q = 0` the only multiple is
+$`0`. -/
 theorem card_Icc_filter_dvd_le (a b : ℤ) (q : ℕ) :
     #{k ∈ Finset.Icc a b | (q : ℤ) ∣ k} ≤ (b - a).toNat / q + 1 := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
@@ -124,8 +132,9 @@ theorem card_Icc_filter_dvd_le (a b : ℤ) (q : ℕ) :
       rw [h_eq]
   · simp [Finset.Icc_eq_empty hab]
 
-/-- An interval `(a, b]` of integers with `a ≤ b` contains `(b - a) / r` integers congruent to `v`
-modulo `r > 0`, up to an error of absolute value less than one, whatever the residue `v`. -/
+/-- An interval $`(a, b]` of integers with $`a \le b` contains $`(b - a) / r` integers congruent to
+{lean}`v` modulo $`r > 0`, up to an error of absolute value less than one, whatever the residue
+{lean}`v`. -/
 theorem abs_card_Ioc_filter_modEq_sub_div_lt {r : ℤ} (hr : 0 < r) {a b : ℤ} (hab : a ≤ b)
     (v : ℤ) : |(#{x ∈ Ioc a b | x ≡ v [ZMOD r]} : ℚ) - ((b : ℚ) - a) / r| < 1 := by
   have hr' : (0 : ℚ) < r := by exact_mod_cast hr
@@ -144,8 +153,9 @@ end Int
 
 namespace Nat
 
-/-- An interval `(a, b]` of naturals with `a ≤ b` contains `(b - a) / r` integers congruent to `v`
-modulo `r > 0`, up to an error of absolute value less than one, whatever the residue `v`. -/
+/-- An interval $`(a, b]` of naturals with $`a \le b` contains $`(b - a) / r` integers congruent to
+{lean}`v` modulo $`r > 0`, up to an error of absolute value less than one, whatever the residue
+{lean}`v`. -/
 theorem abs_card_Ioc_filter_modEq_sub_div_lt {r : ℕ} (hr : 0 < r) {a b : ℕ} (hab : a ≤ b)
     (v : ℕ) : |(#{x ∈ Ioc a b | x ≡ v [MOD r]} : ℚ) - ((b : ℚ) - a) / r| < 1 := by
   have h := Int.abs_card_Ioc_filter_modEq_sub_div_lt (r := r) (by exact_mod_cast hr)
@@ -153,9 +163,9 @@ theorem abs_card_Ioc_filter_modEq_sub_div_lt {r : ℕ} (hr : 0 < r) {a b : ℕ} 
   rw [← Nat.Ioc_filter_modEq_cast a b, card_map] at h
   simpa only [Int.cast_natCast] using h
 
-/-- For `y ≥ 0` and `r > 0`, the natural numbers of `(⌊x⌋₊, ⌊x + y⌋₊]` in one residue class
-modulo `r` number fewer than `y / r + 1`: any two of them differ by a multiple of `r` less
-than `y`. -/
+/-- For $`y \ge 0` and $`r > 0`, the natural numbers of
+$`(\lfloor x\rfloor_+, \lfloor x + y\rfloor_+]` in one residue class modulo {lean}`r` number fewer
+than $`y / r + 1`: any two of them differ by a multiple of {lean}`r` less than {lean}`y`. -/
 theorem card_Ioc_floor_filter_modEq_lt {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] (x : K) {y : K} (hy : 0 ≤ y) {r : ℕ} (hr : 0 < r)
     (v : ℕ) : (#{n ∈ Ioc ⌊x⌋₊ ⌊x + y⌋₊ | n ≡ v [MOD r]} : K) < y / r + 1 := by

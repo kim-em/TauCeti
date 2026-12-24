@@ -24,94 +24,110 @@ import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Logic.Equiv.Embedding
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Counting embeddings
 
-The injective maps `α → β` between finite types correspond to the embeddings `α ↪ β`, so there
-are `(card β).descFactorial (card α)` of them. We restate `Fintype.card_embedding_eq` for the
-subtype of injective functions, the form in which counts over injective tuples `Fin n → V` are
-taken. A map `α → β` fails to be injective when it identifies two distinct points `i` and `j`, and
-there are `card β ^ (card α - 1)` maps with `f i = f j`.
+The injective maps $`\alpha \to \beta` between finite types correspond to the embeddings
+$`\alpha \hookrightarrow \beta`, so there are
+{forward_lean (ns := Finset)}`(card β).descFactorial (card α)` of them. We restate
+{name}`Fintype.card_embedding_eq` for the subtype of injective functions, the form in which counts
+over injective tuples {forward_lean}`Fin n → V` are taken. A map $`\alpha \to \beta` fails to be
+injective when it identifies two distinct points $`i` and $`j`, and there are
+$`\operatorname{card} \beta^{\operatorname{card} \alpha - 1}` maps with $`f(i) = f(j)`.
 
-We also count embeddings into prescribed cells. Given a family `c : ι → Finset V` of cells, we
-count the embeddings `f : ι ↪ V` with `f i ∈ c i` for every `i`. When the cells are taken from a
+We also count embeddings into prescribed cells. Given a family
+$`c : \iota \to \operatorname{Finset}(V)` of cells, we count the embeddings
+$`f : \iota \hookrightarrow V` with $`f i \in c i` for every $`i`. When the cells are taken from a
 pairwise disjoint family, injectivity only constrains indices sharing a cell, so the count factors
-over the cells: a cell `A` hosting `m` indices contributes the falling factorial
-`(#A).descFactorial m`, and an unused cell contributes one. In particular, distinct cells
-contribute just their sizes, and in general the count is at most the product of the sizes of the
-cells. Taking as cells the labels whose point lies in each of a family of pairwise disjoint windows
-counts the injective tuples of labels with their points in prescribed windows.
+over the cells: a cell $`A` hosting $`m` indices contributes the falling factorial
+{forward_lean (ns := Finset)}`(#A).descFactorial m`, and an unused cell contributes one. In
+particular, distinct cells contribute just their sizes, and in general the count is at most the
+product of the sizes of the cells. Taking as cells the labels whose point lies in each of a family
+of pairwise disjoint windows counts the injective tuples of labels with their points in prescribed
+windows.
 
-Summing over the injective `(n + 1)`-tuples, one can sum over the injective `n`-tuples and a last
-entry outside their range. Summing a product `∏ₚ h (e p)` over the injective `k`-tuples `e`
-counts each `k`-element subset `k!` times. Realizing counts `a j` by the labels `Σ j, Fin (a j)`
-turns weighted sums of products of falling factorials of the counts over the assignments of `k`
-indices to cells into sums over injective tuples of labels; with unit weights this is
-Vandermonde's identity for falling factorials, `∑_c ∏ⱼ (a j)^{(nⱼ)} = (∑ⱼ a j)^{(k)}`. Dividing
-the sums over the injective `k`-tuples by `k!` and summing over `k` gives the exponential
-generating function `∏ᵢ (1 + h i)`, and so expands `∏ⱼ (1 + w j) ^ a j` in falling factorials of
-the counts.
+Summing over the injective $`(n + 1)`-tuples, one can sum over the injective $`n`-tuples and a last
+entry outside their range. Summing a product $`\prod_p h(e(p))` over the injective $`k`-tuples $`e`
+counts each $`k`-element subset $`k!` times. Realizing counts $`a(j)` by the labels
+$`\Sigma_j \operatorname{Fin}(a(j))` turns weighted sums of products of falling factorials of the
+counts over the assignments of $`k` indices to cells into sums over injective tuples of labels; with
+unit weights this is Vandermonde's identity for falling factorials,
+$`\sum_c \prod_j (a(j))^{(n_j)} = \left(\sum_j a(j)\right)^{(k)}`. Dividing the sums over the
+injective $`k`-tuples by $`k!` and summing over $`k` gives the exponential generating function
+$`\prod_i (1 + h(i))`, and so expands $`\prod_j (1 + w(j))^{a(j)}` in falling factorials of the
+counts.
 
 Finally, we bound the embeddings with prescribed values on part of the domain. An embedding
-`f : β ↪ V` with `f ∘ e = x` along an embedding `e : α ↪ β` is determined by its values off the
-range of `e`, so there are at most `card V ^ (card β - card α)` of them. When `β` is a linear
-order, summing over the `(card β).choose m` increasing tuples `g : Fin m ↪o β` bounds the
-embeddings sending some increasing `m`-tuple into a prescribed set `T` of `m`-tuples.
+$`f : \beta \hookrightarrow V` with $`f \circ e = x` along an embedding
+$`e : \alpha \hookrightarrow \beta` is determined by its values off the range of $`e`, so there are
+at most $`\operatorname{card} V^{\operatorname{card} \beta - \operatorname{card} \alpha}` of them.
+When $`\beta` is a linear order, summing over the {forward_lean (ns := Finset)}`(card β).choose m`
+increasing tuples $`g`, order embeddings {forward_lean}`Fin m ↪o β` bounds the embeddings sending
+some increasing $`m`-tuple into a prescribed set $`T` of $`m`-tuples.
 
 ## Main results
 
-* `Fintype.card_subtype_injective`: there are `(card β).descFactorial (card α)` injective maps
-  `α → β`.
-* `Fintype.card_subtype_apply_eq_apply`: there are `card β ^ (card α - 1)` maps `α → β`
-  identifying two given distinct points.
-* `Equiv.embeddingMemEquivPi`: over a pairwise disjoint family of cells, the embeddings into the
-  cells are the families of embeddings, one for each cell, of the indices assigned to that cell.
-* `Nat.card_embedding_mem_eq_prod_descFactorial`: the count over a pairwise disjoint family
+* {forward}`Fintype.card_subtype_injective`: there are
+  {forward_lean (ns := Finset)}`(card β).descFactorial (card α)` injective maps $`\alpha \to \beta`.
+* {forward}`Fintype.card_subtype_apply_eq_apply`: there are
+  $`\operatorname{card} \beta^{\operatorname{card} \alpha - 1}` maps $`\alpha \to \beta` identifying
+  two given distinct points.
+* {forward}`Equiv.embeddingMemEquivPi`: over a pairwise disjoint family of cells, the embeddings
+  into the cells are the families of embeddings, one for each cell, of the indices assigned to that
+  cell.
+* {forward}`Nat.card_embedding_mem_eq_prod_descFactorial`: the count over a pairwise disjoint family
   of cells is the product of falling factorials of the cell sizes at the occurrence counts.
-* `Fintype.prod_embedding_snoc`, `Fintype.sum_embedding_snoc`: a product or sum over the
-  injective `(n + 1)`-tuples is one over the injective `n`-tuples and a new last entry.
-* `TauCeti.sum_embedding_prod_eq_factorial_mul_sum_powersetCard`: a sum over injective tuples is
-  `k!` times the sum over `k`-element subsets.
-* `TauCeti.sum_prod_mul_prod_descFactorial_eq_sum_embedding`,
-  `TauCeti.sum_prod_descFactorial_eq_descFactorial_sum`: weighted sums of products of falling
-  factorials over assignments, and Vandermonde's identity for falling factorials.
-* `TauCeti.sum_range_inv_factorial_mul_sum_embedding_prod`,
-  `TauCeti.sum_range_inv_factorial_mul_sum_prod_mul_prod_descFactorial`: the exponential
+* {forward}`Fintype.prod_embedding_snoc`, {forward}`Fintype.sum_embedding_snoc`: a product or sum
+  over the injective $`(n + 1)`-tuples is one over the injective $`n`-tuples and a new last entry.
+* {forward}`TauCeti.sum_embedding_prod_eq_factorial_mul_sum_powersetCard`: a sum over injective
+  tuples is $`k!` times the sum over $`k`-element subsets.
+* {forward}`TauCeti.sum_prod_mul_prod_descFactorial_eq_sum_embedding`,
+  {forward}`TauCeti.sum_prod_descFactorial_eq_descFactorial_sum`: weighted sums of products of
+  falling factorials over assignments, and Vandermonde's identity for falling factorials.
+* {forward}`TauCeti.sum_range_inv_factorial_mul_sum_embedding_prod`,
+  {forward}`TauCeti.sum_range_inv_factorial_mul_sum_prod_mul_prod_descFactorial`: the exponential
   generating function of the sums over injective tuples, and the expansion of
-  `∏ⱼ (1 + w j) ^ a j` in falling factorials of the counts `a j`.
-* `Nat.card_embedding_mem_eq_prod_of_injective`: for distinct disjoint cells, the count is the
-  product of the cell sizes.
-* `Nat.card_embedding_mem_le_prod`: the count never exceeds the product of the cell sizes.
-* `TauCeti.natCard_embedding_map_univ_eq_factorial`: an `n`-element type maps onto a prescribed
-  `n`-element finset by exactly `n!` embeddings.
-* `TauCeti.card_filter_embedding_forall_mem_eq_prod_descFactorial`: for pairwise disjoint windows
-  `B j`, the injective `k`-tuples of labels whose `p`th point lies in `B (c p)` number
-  `∏ⱼ Nⱼ (Nⱼ - 1) ⋯ (Nⱼ - kⱼ + 1)`. These are the factorial count moments of a finite point
-  configuration.
-* `Function.Embedding.natCard_embedding_comp_eq_le`: at most `card V ^ (card β - card α)`
-  embeddings `f : β ↪ V` satisfy `f ∘ e = x`.
-* `Finset.natCard_embedding_exists_comp_mem_le`: at most
-  `(card β).choose m * #T * card V ^ (card β - m)` embeddings send some increasing `m`-tuple
-  into `T`.
-* `Finset.card_filter_injective_exists_mem_le`: at most `n * #B * card V ^ (n - 1)` injective
-  `n`-tuples meet a prescribed set `B` of vertices.
-* `TauCeti.card_filter_injective_mem_range_and_mem_range_eq`: the number of injective maps whose
-  range contains two given distinct elements does not depend on which two.
-* `TauCeti.descFactorial_two_mul_card_filter_injective_mem_range_and_mem_range`: for
-  injective maps `ι → κ`, that number times `(card κ).descFactorial 2` is
-  `(card κ).descFactorial (card ι) * (card ι).descFactorial 2`.
-* `TauCeti.card_filter_injective` counts injections by filtering all functions.
-* For maps between finite types of sizes `k` and `n`, `TauCeti.card_filter_injective_apply_eq`
-  gives equal counts of injections for each value at a fixed coordinate. Hence
-  `TauCeti.natCast_mul_sum_filter_injective_sum_apply` gives
-  `n ∑_f ∑_j φ (f j) = k (n)ₖ ∑_i φ i`.
-* `Finset.card_filter_apply_mem_and_apply_mem_eq` counts maps sending two given distinct
-  coordinates into a set `R`.
-* `TauCeti.card_filter_exists_ne_apply_mem_range_le` bounds the number of maps with two
+  $`\prod_j (1 + w(j))^{a(j)}` in falling factorials of the counts $`a(j)`.
+* {forward}`Nat.card_embedding_mem_eq_prod_of_injective`: for distinct disjoint cells, the count is
+  the product of the cell sizes.
+* {forward}`Nat.card_embedding_mem_le_prod`: the count never exceeds the product of the cell sizes.
+* {forward}`TauCeti.natCard_embedding_map_univ_eq_factorial`: an $`n`-element type maps onto a
+  prescribed $`n`-element finset by exactly $`n!` embeddings.
+* {forward}`TauCeti.card_filter_embedding_forall_mem_eq_prod_descFactorial`: for pairwise disjoint
+  windows $`B(j)`, the injective $`k`-tuples of labels whose $`p`th point lies in $`B(c(p))` number
+  $`\prod_j N_j (N_j - 1) \cdots (N_j - k_j + 1)`. These are the factorial count moments of a finite
+  point configuration.
+* {forward}`Function.Embedding.natCard_embedding_comp_eq_le`: at most
+  $`\operatorname{card} V^{\operatorname{card} \beta - \operatorname{card} \alpha}` embeddings
+  $`f : \beta \hookrightarrow V` satisfy $`f \circ e = x`.
+* {forward}`Finset.natCard_embedding_exists_comp_mem_le`: at most
+  {forward_lean (ns := Finset)}`(card β).choose m * #T * card V ^ (card β - m)` embeddings send some
+  increasing $`m`-tuple into $`T`.
+* {forward}`Finset.card_filter_injective_exists_mem_le`: at most
+  $`n \cdot \#B \cdot \operatorname{card} V^{n - 1}` injective $`n`-tuples meet a prescribed set
+  $`B` of vertices.
+* {forward}`TauCeti.card_filter_injective_mem_range_and_mem_range_eq`: the number of injective maps
+  whose range contains two given distinct elements does not depend on which two.
+* {forward}`TauCeti.descFactorial_two_mul_card_filter_injective_mem_range_and_mem_range`: for
+  injective maps $`\iota \to \kappa`, that number times
+  {forward_lean (ns := Finset)}`(card κ).descFactorial 2` is
+  {forward_lean (ns := Finset)}`(card κ).descFactorial (card ι) * (card ι).descFactorial 2`.
+* {forward}`TauCeti.card_filter_injective` counts injections by filtering all functions.
+* For maps between finite types of sizes $`k` and $`n`,
+  {forward}`TauCeti.card_filter_injective_apply_eq` gives equal counts of injections for each value
+  at a fixed coordinate. Hence {forward}`TauCeti.natCast_mul_sum_filter_injective_sum_apply` gives
+  $`n \sum_f \sum_j \varphi(f(j)) = k (n)_k \sum_i \varphi(i)`.
+* {forward}`Finset.card_filter_apply_mem_and_apply_mem_eq` counts maps sending two given distinct
+  coordinates into a set $`R`.
+* {forward}`TauCeti.card_filter_exists_ne_apply_mem_range_le` bounds the number of maps with two
   distinct coordinates taking values in the range of a fixed map.
 
-The last four results are adapted from B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Asymptotics/UStatistics/Projection.lean`.
+The last four results are adapted from B. Braams,
+[bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Asymptotics/UStatistics/Projection.lean.
 -/
 
 public section
@@ -120,16 +136,16 @@ open Finset Function
 
 namespace Fintype
 
-/-- There are `(card β).descFactorial (card α)` injective maps `α → β`; for instance
-`|V| (|V| - 1) (|V| - 2)` injective triples `Fin 3 → V`. This is `Fintype.card_embedding_eq` for
-the subtype of injective functions. -/
+/-- There are {lean}`(card β).descFactorial (card α)` injective maps $`\alpha \to \beta`; for
+instance $`|V| (|V| - 1) (|V| - 2)` injective triples {forward_lean}`Fin 3 → V`. This is
+{name}`Fintype.card_embedding_eq` for the subtype of injective functions. -/
 theorem card_subtype_injective {α β : Type*} [Fintype α] [Fintype β]
     [Fintype {f : α → β // Function.Injective f}] :
     card {f : α → β // Function.Injective f} = (card β).descFactorial (card α) := by
   rw [card_congr (Equiv.subtypeInjectiveEquivEmbedding _ _), card_embedding_eq]
 
-/-- There are `card β ^ (card α - 1)` maps `f : α → β` with `f i = f j` at two distinct points:
-such a map is determined by its values away from `j`. -/
+/-- There are {lean}`card β ^ (card α - 1)` maps $`f : \alpha \to \beta` with $`f(i) = f(j)` at two
+distinct points: such a map is determined by its values away from {lean}`j`. -/
 theorem card_subtype_apply_eq_apply {α β : Type*} [Fintype α] [Fintype β] {i j : α}
     (hij : i ≠ j) [Fintype {f : α → β // f i = f j}] :
     card {f : α → β // f i = f j} = card β ^ (card α - 1) := by
@@ -137,11 +153,12 @@ theorem card_subtype_apply_eq_apply {α β : Type*} [Fintype α] [Fintype β] {i
   rw [card_congr (Equiv.subtypeApplyEqApplyEquivFun hij), card_fun, card_subtype_compl]
   simp
 
-/-- **Products over injective tuples by their last entry.** An injective `(n + 1)`-tuple is an
-injective `n`-tuple `σ` with a last entry outside the range of `σ` appended by `Fin.snoc`. -/
-@[to_additive /-- **Summing over injective tuples by their last entry.** An injective
-`(n + 1)`-tuple is an injective `n`-tuple `σ` with a last entry outside the range of `σ` appended
-by `Fin.snoc`. -/]
+/-- *Products over injective tuples by their last entry.* An injective $`(n + 1)`-tuple is an
+injective {lean}`n`-tuple $`\sigma` with a last entry outside the range of $`\sigma` appended by
+{name}`Fin.snoc`. -/
+@[to_additive /-- *Summing over injective tuples by their last entry.* An injective $`(n + 1)`-tuple
+is an injective {lean}`n`-tuple $`\sigma` with a last entry outside the range of $`\sigma` appended
+by {name}`Fin.snoc`. -/]
 theorem prod_embedding_snoc {ι M : Type*} [Fintype ι] [DecidableEq ι] [CommMonoid M] (n : ℕ)
     (f : (Fin (n + 1) → ι) → M) :
     ∏ τ : Fin (n + 1) ↪ ι, f τ =
@@ -189,9 +206,10 @@ private theorem embeddingMemEquivPi_injective (hs : ∀ i, c i ∈ s)
   exact congrArg Subtype.val (Subtype.ext_iff.2 h |> (g _).injective)
 
 variable (c) in
-/-- **Embeddings into disjoint cells, cell by cell.** If the cells `c i` lie in a pairwise
-disjoint family `s`, an embedding `f : ι ↪ V` with `f i ∈ c i` for all `i` is the same as a
-family, indexed by the cells `A ∈ s`, of embeddings of the indices assigned to `A` into `A`. -/
+/-- *Embeddings into disjoint cells, cell by cell.* If the cells $`c(i)` lie in a pairwise disjoint
+family {lean}`s`, an embedding $`f : \iota \hookrightarrow V` with $`f i \in c i` for all $`i` is
+the same as a family, indexed by the cells $`A \in s`, of embeddings of the indices assigned to $`A`
+into $`A`. -/
 def embeddingMemEquivPi (hs : ∀ i, c i ∈ s) (hdisj : (s : Set (Finset V)).PairwiseDisjoint id) :
     {f : ι ↪ V // ∀ i, f i ∈ c i} ≃ ((A : s) → ({i // c i = A.val} ↪ A.val)) where
   toFun f _ := ⟨fun x ↦ ⟨f.val x.val, Eq.subst (motive := (f.val x.val ∈ ·)) x.property
@@ -221,9 +239,10 @@ namespace Nat
 
 variable {ι V : Type*}
 
-/-- **Embeddings into disjoint cells.** If the cells `c i` lie in a pairwise disjoint family `s`,
-then the embeddings `f : ι ↪ V` with `f i ∈ c i` for all `i` are counted cell by cell: each cell
-`A ∈ s` contributes the falling factorial of its size at the number of indices assigned to it. -/
+/-- *Embeddings into disjoint cells.* If the cells $`c(i)` lie in a pairwise disjoint family
+{lean}`s`, then the embeddings $`f : \iota \hookrightarrow V` with $`f i \in c i` for all $`i` are
+counted cell by cell: each cell $`A \in s` contributes the falling factorial of its size at the
+number of indices assigned to it. -/
 theorem card_embedding_mem_eq_prod_descFactorial [Finite ι] (c : ι → Finset V)
     {s : Finset (Finset V)} (hs : ∀ i, c i ∈ s) (hdisj : (s : Set (Finset V)).PairwiseDisjoint id) :
     Nat.card {f : ι ↪ V // ∀ i, f i ∈ c i} = ∏ A ∈ s, (#A).descFactorial (occCount c A) := by
@@ -234,9 +253,9 @@ theorem card_embedding_mem_eq_prod_descFactorial [Finite ι] (c : ι → Finset 
   refine Finset.prod_congr rfl fun A _ ↦ ?_
   rw [Fintype.card_embedding_eq, Fintype.card_coe, occCount_def, Nat.card_eq_fintype_card]
 
-/-- **Embeddings into distinct disjoint cells.** If the cells `c i` are pairwise distinct members
-of a pairwise disjoint family, the embeddings `f : ι ↪ V` with `f i ∈ c i` for all `i` are counted
-by the product of the cell sizes. -/
+/-- *Embeddings into distinct disjoint cells.* If the cells $`c(i)` are pairwise distinct members of
+a pairwise disjoint family, the embeddings $`f : \iota \hookrightarrow V` with $`f i \in c i` for
+all $`i` are counted by the product of the cell sizes. -/
 theorem card_embedding_mem_eq_prod_of_injective [Fintype ι] {c : ι → Finset V} (hc : Injective c)
     {s : Finset (Finset V)} (hs : ∀ i, c i ∈ s)
     (hdisj : (s : Set (Finset V)).PairwiseDisjoint id) :
@@ -251,8 +270,8 @@ theorem card_embedding_mem_eq_prod_of_injective [Fintype ι] {c : ι → Finset 
   · rw [occCount_of_notMem_range c A fun ⟨i, hi⟩ ↦ hA (mem_image.2 ⟨i, mem_univ _, hi⟩),
       Nat.descFactorial_zero]
 
-/-- The embeddings `f : ι ↪ V` with `f i ∈ c i` for all `i` are at most as many as the product
-of the cell sizes, the number of all maps with this property. -/
+/-- The embeddings $`f : \iota \hookrightarrow V` with $`f i \in c i` for all $`i` are at most as
+many as the product of the cell sizes, the number of all maps with this property. -/
 theorem card_embedding_mem_le_prod [Fintype ι] (c : ι → Finset V) :
     Nat.card {f : ι ↪ V // ∀ i, f i ∈ c i} ≤ ∏ i, #(c i) := by
   classical
@@ -265,7 +284,7 @@ end Nat
 
 namespace TauCeti
 
-/-- An `n`-element type maps onto a prescribed `n`-element finset by exactly `n!` embeddings. -/
+/-- An $`n`-element type maps onto a prescribed $`n`-element finset by exactly $`n!` embeddings. -/
 theorem natCard_embedding_map_univ_eq_factorial {α β : Type*} [Fintype α] {t : Finset β}
     (ht : #t = Fintype.card α) :
     Nat.card {f : α ↪ β // univ.map f = t} = (Fintype.card α).factorial := by
@@ -280,11 +299,11 @@ theorem natCard_embedding_map_univ_eq_factorial {α β : Type*} [Fintype α] {t 
     Nat.card_eq_fintype_card, Fintype.card_embedding_eq]
   simp [ht, Nat.descFactorial_self]
 
-/-- For pairwise disjoint windows `B j`, the injective `k`-tuples of labels `a` whose `p`th point
-`x (a p)` lies in the window `B (c p)` number `∏ⱼ Nⱼ (Nⱼ - 1) ⋯ (Nⱼ - kⱼ + 1)`, where
-`Nⱼ = #{i | x i ∈ B j}` and `kⱼ = #{p | c p = j}`. This is
-`Nat.card_embedding_mem_eq_prod_descFactorial` for the cells of labels with their point in each
-window, indexed by the windows. -/
+/-- For pairwise disjoint windows $`B(j)`, the injective {lean}`k`-tuples of labels $`a` whose
+$`p`th point $`x(a(p))` lies in the window $`B(c(p))` number
+$`\prod_j N_j (N_j - 1) \cdots (N_j - k_j + 1)`, where $`N_j = \#\{i \mid x(i) \in B(j)\}` and
+$`k_j = \#\{p \mid c(p) = j\}`. This is {name}`Nat.card_embedding_mem_eq_prod_descFactorial` for the
+cells of labels with their point in each window, indexed by the windows. -/
 theorem card_filter_embedding_forall_mem_eq_prod_descFactorial {ι S κ : Type*} [Fintype ι]
     [Fintype κ] [DecidableEq κ] {B : κ → Set S}
     [∀ j, DecidablePred (· ∈ B j)] (hB : Pairwise (Disjoint on B)) (x : ι → S) {k : ℕ}
@@ -330,8 +349,9 @@ theorem card_filter_embedding_forall_mem_eq_prod_descFactorial {ι S κ : Type*}
       comp_apply]
 
 
-/-- **Sums over injective tuples by their images.** Summing `∏ₚ h (e p)` over the injective
-`k`-tuples `e` of `ι` counts each `k`-element subset of `ι` exactly `k!` times. -/
+/-- *Sums over injective tuples by their images.* Summing $`\prod_p h(e(p))` over the injective
+{lean}`k`-tuples $`e` of {lean}`ι` counts each {lean}`k`-element subset of {lean}`ι` exactly $`k!`
+times. -/
 theorem sum_embedding_prod_eq_factorial_mul_sum_powersetCard {ι R : Type*} [Fintype ι]
     [CommSemiring R] (h : ι → R) (k : ℕ) :
     ∑ e : Fin k ↪ ι, ∏ p, h (e p) =
@@ -353,11 +373,12 @@ theorem sum_embedding_prod_eq_factorial_mul_sum_powersetCard {ι R : Type*} [Fin
     convert this using 2
   rw [hc]
 
-/-- **Weighted sums of factorial count moments.** Realize counts `a j` by the labels
-`Σ j, Fin (a j)`, the label `⟨j, r⟩` lying in the cell `j`. Summing the products of the falling
-factorials `(a j)^{(nⱼ)}`, where `nⱼ` is the number of indices `p` with `c p = j`, weighted by
-`∏ₚ w (c p)`, over the assignments `c` of `k` indices to cells gives the sum, over the injective
-`k`-tuples of labels, of the products of the weights of their cells. -/
+/-- *Weighted sums of factorial count moments.* Realize counts $`a(j)` by the labels
+{lean}`Σ j, Fin (a j)`, the label $`\langle j, r\rangle` lying in the cell $`j`. Summing the
+products of the falling factorials $`(a j)^{(n_j)}`, where $`n_j` is the number of indices $`p` with
+$`c(p) = j`, weighted by $`\prod_p w(c(p))`, over the assignments $`c` of {lean}`k` indices to cells
+gives the sum, over the injective {lean}`k`-tuples of labels, of the products of the weights of
+their cells. -/
 theorem sum_prod_mul_prod_descFactorial_eq_sum_embedding {κ R : Type*} [Fintype κ] [DecidableEq κ]
     [CommSemiring R] (a : κ → ℕ) (w : κ → R) (k : ℕ) :
     ∑ c : Fin k → κ, (∏ p, w (c p)) * ∏ j, ((a j).descFactorial #{p | c p = j} : R) =
@@ -381,9 +402,9 @@ theorem sum_prod_mul_prod_descFactorial_eq_sum_embedding {κ R : Type*} [Fintype
   · have : ¬∀ p, (e p).1 = c p := fun h ↦ hc (funext fun p ↦ (h p).symm)
     simp [this]
 
-/-- **Vandermonde's identity for falling factorials.** Summing the products of the falling
-factorials `(a j)^{(nⱼ)}` over the assignments `c` of `k` indices to cells, where `nⱼ` is the
-number of indices with `c p = j`, gives the falling factorial `(∑ⱼ a j)^{(k)}`. -/
+/-- *Vandermonde's identity for falling factorials.* Summing the products of the falling factorials
+$`(a j)^{(n_j)}` over the assignments $`c` of {lean}`k` indices to cells, where $`n_j` is the number
+of indices with $`c(p) = j`, gives the falling factorial $`\left(\sum_j a(j)\right)^{(k)}`. -/
 theorem sum_prod_descFactorial_eq_descFactorial_sum {κ : Type*} [Fintype κ] [DecidableEq κ]
     (a : κ → ℕ) (k : ℕ) :
     ∑ c : Fin k → κ, ∏ j, (a j).descFactorial #{p | c p = j} = (∑ j, a j).descFactorial k := by
@@ -393,9 +414,9 @@ theorem sum_prod_descFactorial_eq_descFactorial_sum {κ : Type*} [Fintype κ] [D
   rw [this, Fintype.card_embedding_eq, Fintype.card_sigma, Fintype.card_fin]
   simp
 
-/-- **The exponential generating function of sums over injective tuples.** Dividing the sum of
-`∏ₚ h (e p)` over the injective `k`-tuples `e` of `ι` by `k!` and summing over `k ≤ card ι`
-gives `∏ᵢ (1 + h i)`. -/
+/-- *The exponential generating function of sums over injective tuples.* Dividing the sum of
+$`\prod_p h(e(p))` over the injective $`k`-tuples $`e` of {lean}`ι` by $`k!` and summing over
+$`k \le \operatorname{card} \iota` gives $`\prod_i (1 + h(i))`. -/
 theorem sum_range_inv_factorial_mul_sum_embedding_prod {ι R : Type*} [Fintype ι] [Semifield R]
     [CharZero R] (h : ι → R) :
     ∑ k ∈ range (Fintype.card ι + 1), (k.factorial : R)⁻¹ * ∑ e : Fin k ↪ ι, ∏ p, h (e p) =
@@ -406,9 +427,10 @@ theorem sum_range_inv_factorial_mul_sum_embedding_prod {ι R : Type*} [Fintype �
   rw [sum_embedding_prod_eq_factorial_mul_sum_powersetCard, ← mul_assoc,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 k.factorial_ne_zero), one_mul]
 
-/-- **Expansion of a product of powers in falling factorials.** For counts `a j` and weights
-`w j`, `∏ⱼ (1 + w j) ^ a j = ∑ₖ (1 / k!) ∑_{c : Fin k → κ} (∏ₚ w (c p)) ∏ⱼ (a j)^{(nⱼ)}`, where
-`nⱼ` is the number of indices `p` with `c p = j` and `k` runs up to `∑ⱼ a j`. -/
+/-- *Expansion of a product of powers in falling factorials.* For counts $`a(j)` and weights
+$`w(j)`,
+$`\prod_j (1 + w(j))^{a(j)} = \sum_k \frac{1}{k!} \sum_{c : \operatorname{Fin}(k) \to \kappa} \left(\prod_p w(c(p))\right) \prod_j (a(j))^{(n_j)}`,
+where $`n_j` is the number of indices $`p` with $`c(p) = j` and $`k` runs up to $`\sum_j a(j)`. -/
 theorem sum_range_inv_factorial_mul_sum_prod_mul_prod_descFactorial {κ R : Type*} [Fintype κ]
     [DecidableEq κ] [Semifield R] [CharZero R] (a : κ → ℕ) (w : κ → R) :
     ∑ k ∈ range (∑ j, a j + 1), (k.factorial : R)⁻¹ * ∑ c : Fin k → κ,
@@ -424,9 +446,10 @@ namespace Function.Embedding
 
 variable {V : Type*}
 
-/-- An embedding `f : β ↪ V` with prescribed values `f ∘ e = x` along an embedding `e : α ↪ β` is
-determined by its values off the range of `e`, so there are at most
-`card V ^ (card β - card α)` of them. -/
+/-- An embedding $`f : \beta \hookrightarrow V` with prescribed values $`f \circ e = x` along an
+embedding $`e : \alpha \hookrightarrow \beta` is determined by its values off the range of
+{lean}`e`, so there are at most
+$`\operatorname{card} V^{\operatorname{card} \beta - \operatorname{card} \alpha}` of them. -/
 theorem natCard_embedding_comp_eq_le {α β : Type*} [Fintype α] [Fintype β] [Fintype V]
     (e : α ↪ β) (x : α → V) :
     Nat.card {f : β ↪ V // ⇑f ∘ e = x} ≤ Fintype.card V ^ (Fintype.card β - Fintype.card α) := by
@@ -449,10 +472,12 @@ namespace Finset
 
 variable {V : Type*}
 
-/-- At most `(card β).choose m * #T * card V ^ (card β - m)` embeddings `f : β ↪ V` of a finite
-linear order send some increasing `m`-tuple of `β` into a prescribed set `T` of `m`-tuples: there
-are `(card β).choose m` increasing tuples `g`, and for each of them and each `x ∈ T` at most
-`card V ^ (card β - m)` embeddings satisfy `f ∘ g = x`. -/
+/-- At most {forward_lean}`(card β).choose m * #T * card V ^ (card β - m)` embeddings
+$`f : \beta \hookrightarrow V` of a finite linear order send some increasing {lean}`m`-tuple of
+{lean}`β` into a prescribed set {lean}`T` of {lean}`m`-tuples: there are
+{forward_lean}`(card β).choose m` increasing tuples $`g`, and for each of them and each $`x \in T`
+at most $`\operatorname{card} V^{\operatorname{card} \beta - m}` embeddings satisfy
+$`f \circ g = x`. -/
 theorem natCard_embedding_exists_comp_mem_le {β : Type*} [Fintype β] [LinearOrder β]
     [Fintype V] {m : ℕ} (T : Finset (Fin m → V)) :
     Nat.card {f : β ↪ V // ∃ g : Fin m ↪o β, ⇑f ∘ g ∈ T} ≤
@@ -481,9 +506,10 @@ theorem natCard_embedding_exists_comp_mem_le {β : Type*} [Fintype β] [LinearOr
     _ = (Fintype.card β).choose m * #T * Fintype.card V ^ (Fintype.card β - m) := by
       simp [card_powersetCard, mul_assoc]
 
-/-- Among injective `n`-tuples, at most `n * #B * card V ^ (n - 1)` meet `B` in some
-coordinate. This is the singleton-tuple case of `natCard_embedding_exists_comp_mem_le`, in
-the subtype form used for ordered injective tuples. -/
+/-- Among injective {lean}`n`-tuples, at most {forward_lean}`n * #B * card V ^ (n - 1)` meet
+{lean}`B` in some coordinate. This is the singleton-tuple case of
+{name}`natCard_embedding_exists_comp_mem_le`, in the subtype form used for ordered injective tuples.
+-/
 theorem card_filter_injective_exists_mem_le [Fintype V] [DecidableEq V] {n : ℕ}
     (B : Finset V) :
     #{x : {x : Fin n → V // Injective x} | ∃ i, x.val i ∈ B} ≤
@@ -525,8 +551,8 @@ section TwoInRange
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] {a b : κ}
 
-/-- For `a ≠ b` and `c ≠ d`, there are as many injective maps `ι → κ` whose range contains `c`
-and `d` as injective maps whose range contains `a` and `b`. -/
+/-- For $`a \ne b` and $`c \ne d`, there are as many injective maps $`\iota \to \kappa` whose range
+contains {lean}`c` and {lean}`d` as injective maps whose range contains {lean}`a` and {lean}`b`. -/
 theorem card_filter_injective_mem_range_and_mem_range_eq {c d : κ} (hab : a ≠ b)
     (hcd : c ≠ d) [DecidablePred fun k : ι → κ => Injective k] :
     #{k : ι → κ | Injective k ∧ (c ∈ Set.range k ∧ d ∈ Set.range k)} =
@@ -547,9 +573,9 @@ theorem card_filter_injective_mem_range_and_mem_range_eq {c d : κ} (hab : a ≠
     refine ⟨σ.injective.comp hk.1, ?_⟩
     simpa [Set.mem_range, ← hσa, ← hσb] using hk.2
 
-/-- For distinct `a b : κ`, `|κ| (|κ| - 1)` times the number of injective maps `k : ι → κ` with
-`a` and `b` in the range of `k` equals the number of injective maps `ι → κ` times
-`|ι| (|ι| - 1)`. -/
+/-- For distinct $`a b : \kappa`, $`|\kappa| (|\kappa| - 1)` times the number of injective maps
+$`k : \iota \to \kappa` with {lean}`a` and {lean}`b` in the range of $`k` equals the number of
+injective maps $`\iota \to \kappa` times $`|\iota| (|\iota| - 1)`. -/
 theorem descFactorial_two_mul_card_filter_injective_mem_range_and_mem_range
     (hab : a ≠ b) [DecidablePred fun k : ι → κ => Injective k] :
     (Fintype.card κ).descFactorial 2 *
@@ -598,7 +624,8 @@ section Injections
 
 variable [DecidablePred fun f : α → β ↦ Injective f]
 
-/-- Every value `i` is the `j`-th value of equally many injections `α → β`. -/
+/-- Every value {lean}`i` is the {lean}`j`-th value of equally many injections $`\alpha \to \beta`.
+-/
 theorem card_filter_injective_apply_eq [DecidableEq β] (j : α) (i i' : β) :
     #{f : α → β | Injective f ∧ f j = i} =
       #{f : α → β | Injective f ∧ f j = i'} := by
@@ -613,9 +640,10 @@ theorem card_filter_injective_apply_eq [DecidableEq β] (j : α) (i i' : β) :
     funext x
     simp
 
-/-- Summing a function of one value over all coordinates of all injections `f : α → β`
-with `k = |α|` and `n = |β|` gives `n ∑_f ∑_j φ (f j) = k (n)ₖ ∑_i φ i`, since every value
-is taken at every coordinate by `(n)ₖ / n` injections. -/
+/-- Summing a function of one value over all coordinates of all injections $`f : \alpha \to \beta`
+with $`k = |\alpha|` and $`n = |\beta|` gives
+$`n \sum_f \sum_j \varphi(f(j)) = k (n)_k \sum_i \varphi(i)`, since every value is taken at every
+coordinate by $`(n)_k / n` injections. -/
 theorem natCast_mul_sum_filter_injective_sum_apply {R : Type*} [CommSemiring R]
     (φ : β → R) :
     (Fintype.card β : R) * ∑ f with Injective f, ∑ j : α, φ (f j) =
@@ -647,8 +675,8 @@ end Injections
 
 variable [DecidableEq β]
 
-/-- Exactly `(#R)² n^(k - 2)` maps `α → β` (where `k = |α|`, `n = |β|`) send two given
-distinct coordinates into a set `R`. -/
+/-- Exactly $`(\#R)^2 n^{k - 2}` maps $`\alpha \to \beta` (where $`k = |\alpha|`, $`n = |\beta|`)
+send two given distinct coordinates into a set {lean}`R`. -/
 theorem _root_.Finset.card_filter_apply_mem_and_apply_mem_eq (R : Finset β) {a b : α}
     (hab : a ≠ b) :
     #{f : α → β | f a ∈ R ∧ f b ∈ R} = #R ^ 2 * Fintype.card β ^ (Fintype.card α - 2) := by
@@ -675,8 +703,9 @@ theorem _root_.Finset.card_filter_apply_mem_and_apply_mem_eq (R : Finset β) {a 
     rw [filter_not, card_sdiff_of_subset (filter_subset _ _), h2, card_univ]
   rw [h2, h3]
 
-/-- For a fixed map `f : α → β` with `k = |α|` and `n = |β|`, at most `k³ (k - 1) n^(k - 2)` maps
-`f'` have two distinct coordinates with values in the range of `f`. -/
+/-- For a fixed map $`f : \alpha \to \beta` with $`k = |\alpha|` and $`n = |\beta|`, at most
+$`k^3 (k - 1) n^{k - 2}` maps $`f'` have two distinct coordinates with values in the range of
+{lean}`f`. -/
 theorem card_filter_exists_ne_apply_mem_range_le (f : α → β) :
     #{f' : α → β | ∃ a b, a ≠ b ∧ f' a ∈ Set.range f ∧ f' b ∈ Set.range f} ≤
       Fintype.card α ^ 3 * (Fintype.card α - 1) * Fintype.card β ^ (Fintype.card α - 2) := by

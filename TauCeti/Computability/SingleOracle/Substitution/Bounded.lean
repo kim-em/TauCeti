@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.SingleOracle.Substitution.Basic
 public import TauCeti.Computability.SingleOracle.Evaln
 
+set_option doc.verso true
+
 /-!
 # Bounded oracle substitution and use
 
@@ -87,7 +89,7 @@ theorem exists_evaln_subst_of_evaln_boundedAnswers
           ⟨by omega, _, hf', .inr ⟨ef ▸ hn, _, by simpa only [rfind'_subst] using ht', rfl⟩⟩,
           et, max_le huf hut⟩
 
-/-! ### Replay and least-use bounds -/
+/-! ## Replay and least-use bounds -/
 
 /-- A successful inlined run can be replayed by supplying bounded answers of the query program.
 Fuel at least the inlined fuel and a use bound at least its recorded use suffice for the

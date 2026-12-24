@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Log.SumExp.Basic
 public import TauCeti.Data.Matrix.Sinkhorn.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Max-shift log-domain Sinkhorn iteration
 
-For a real log-kernel `L`, the positive kernel is `L.map Real.exp`. Row and column
-potentials are logarithms of scaling factors (without a temperature factor); the marginals
-`a` and `b` remain in the original domain. The half-step evaluates
-`log a i - log (∑ j, exp (L i j + v j))` by first subtracting the row maximum inside the
-exponentials. Both index types must be nonempty for a full step.
+For a real log-kernel $`L`, the positive kernel is
+{lean}`fun (L : Matrix (Fin 2) (Fin 2) ℝ) => L.map Real.exp` applied to $`L`. Row and column
+potentials are logarithms of scaling factors (without a temperature factor); the marginals $`a` and
+$`b` remain in the original domain. The half-step evaluates
+$`\log(a_i) - \log\left(\sum_j \exp(L_{ij} + v_j)\right)` by first subtracting the row maximum
+inside the exponentials. Both index types must be nonempty for a full step.
 
-`Matrix.exp_logSinkhornUpdate`, `Matrix.exp_logSinkhornStep`, and
-`Matrix.exp_logSinkhornStep_iterate` show that exponentiation intertwines these operations
-with the existing Sinkhorn operations. `Matrix.exp_logSinkhornPlan` identifies the resulting
-plans, so their marginal and convergence guarantees transfer. In particular,
-`Matrix.tendsto_exp_logSinkhornPlan_iterate` proves convergence of the plans.
+{forward}`Matrix.exp_logSinkhornUpdate`, {forward}`Matrix.exp_logSinkhornStep`, and
+{forward}`Matrix.exp_logSinkhornStep_iterate` show that exponentiation intertwines these operations
+with the existing Sinkhorn operations. {forward}`Matrix.exp_logSinkhornPlan` identifies the
+resulting plans, so their marginal and convergence guarantees transfer. In particular,
+{forward}`Matrix.tendsto_exp_logSinkhornPlan_iterate` proves convergence of the plans.
 
 The shift is an exact real-arithmetic identity. The bounds in
-`TauCeti.Analysis.SpecialFunctions.Log.SumExp.Basic` show that the shifted exponentials are at
-most one and their sum is between one and the number of columns. No floating-point error
-estimate is asserted. A strictly positive kernel `K` can be supplied as `K.map Real.log`;
-`Matrix.exp_logSinkhornUpdate_log` gives the direct connection to its ordinary update.
+{module}`TauCeti.Analysis.SpecialFunctions.Log.SumExp.Basic` show that the shifted exponentials are
+at most one and their sum is between one and the number of columns. No floating-point error estimate
+is asserted. A strictly positive kernel $`K` can be supplied as {name}`Matrix.map` of $`K` with
+{name}`Real.log`; {forward}`Matrix.exp_logSinkhornUpdate_log` gives the direct connection to its
+ordinary update.
 
 ## References
 
-* G. Peyré and M. Cuturi, *Computational Optimal Transport*, Found. Trends Mach. Learn. 11
+* G. Peyré and M. Cuturi, _Computational Optimal Transport_, Found. Trends Mach. Learn. 11
   (2019), Remarks 4.21--4.23, especially the log-sum-exp shift in Equation (4.42).
 -/
 
@@ -44,7 +49,7 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype κ] [Nonempty κ]
 
 /-- A Sinkhorn half-step on log scaling factors, evaluated with a separate maximum shift
-in each row of the log-kernel. The target marginal `a` is in the original domain. -/
+in each row of the log-kernel. The target marginal {lean}`a` is in the original domain. -/
 noncomputable def logSinkhornUpdate (L : Matrix ι κ ℝ) (a : ι → ℝ) (v : κ → ℝ) : ι → ℝ :=
   fun i ↦
     let c := Finset.univ.sup' Finset.univ_nonempty (fun j ↦ L i j + v j)

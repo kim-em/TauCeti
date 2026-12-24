@@ -10,6 +10,8 @@ public import TauCeti.Computability.SingleOracle.Stage
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
 
+set_option doc.verso true
+
 /-!
 # Oracle substitution at normalized stages
 
@@ -20,7 +22,7 @@ use recorded by the original inlined runs. Each replay records its intermediate-
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, III.1.7–9.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, III.1.7–9.
 -/
 
 public section
@@ -32,7 +34,7 @@ namespace TauCeti.Oracle.Single.Code
 variable {σ : ℕ → Option ℕ} {c d : Code} {j k u x : ℕ} {r : Halt}
 
 /-- Inlining a successful raw outer run preserves the output and gives base-oracle use at
-most `u` at any stage large enough for the combined fuel, program index and output. -/
+most {lean}`u` at any stage large enough for the combined fuel, program index and output. -/
 theorem exists_evalStage_subst_of_evaln_boundedAnswers {s : ℕ}
     (h : evaln (d.boundedAnswers σ j u) k c x = some r)
     (hks : j + k ≤ s) (hcs : encode (c.subst d) < s) (hy : r.output < s) :

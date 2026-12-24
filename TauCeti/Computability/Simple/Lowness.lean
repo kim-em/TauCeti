@@ -9,10 +9,12 @@ public import TauCeti.Computability.Simple.Low
 public import TauCeti.Computability.Jump.Low
 public import TauCeti.Computability.Approximation.Limit
 
+set_option doc.verso true
+
 /-!
 # Lowness of the finite-injury simple set
 
-The convergent diagonal stage computations in the construction of `TauCeti.lowSimpleSet`
+The convergent diagonal stage computations in the construction of {name}`TauCeti.lowSimpleSet`
 stabilize, including their outputs and uses. Their convergence bits therefore approximate the
 characteristic function of its actual Turing jump. Finite-prefix stabilization identifies the
 stable runs with computations in the limit oracle; in particular, a transient computation cannot
@@ -24,7 +26,7 @@ of partial functions.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorem VII.1.1
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorem VII.1.1
   and Limit Lemma III.3.3.
 -/
 
@@ -38,8 +40,9 @@ namespace LowSimple
 
 open Oracle.Single.Code
 
-/-- The computable guess for membership of `e` in the jump at stage `s`: one if the diagonal
-stage computation converges, and zero otherwise. Zero use is not mistaken for divergence. -/
+/-- The computable guess for membership of {lean}`e` in the jump at stage {lean}`s`: one if the
+diagonal stage computation converges, and zero otherwise. Zero use is not mistaken for divergence.
+-/
 def jumpApproximation (s e : ℕ) : ℕ :=
   if (diagRun (stage diagUse s) s e).isSome then 1 else 0
 

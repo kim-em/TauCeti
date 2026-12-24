@@ -7,19 +7,22 @@ module
 
 public import Mathlib.Data.Int.Cast.Basic
 import Mathlib.Algebra.Order.Ring.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural and integer casts
 
 Basic identities for casts of natural numbers and integers into an additive group with one:
-* `Nat.cast_sub_sub_cast_sub`: the difference of two opposite truncated natural differences is the
-  difference of the original natural casts.
-* `Int.cast_add_one`: the cast of the successor of an integer is the successor of its cast, the
-  integer counterpart of Mathlib's `Nat.cast_add_one`.
-* `Int.natCast_natAbs_eq_of_mul_nonneg`: integers with nonnegative product and equal casts also
-  have equal casts of their absolute values.
-* `Int.toNat_natCast_mul`: multiplying an integer by a natural number multiplies its positive part
-  by that number.
+* {forward}`Nat.cast_sub_sub_cast_sub`: the difference of two opposite truncated natural differences
+  is the difference of the original natural casts.
+* {forward}`Int.cast_add_one`: the cast of the successor of an integer is the successor of its cast,
+  the integer counterpart of Mathlib's {name}`Nat.cast_add_one`.
+* {forward}`Int.natCast_natAbs_eq_of_mul_nonneg`: integers with nonnegative product and equal casts
+  also have equal casts of their absolute values.
+* {forward}`Int.toNat_natCast_mul`: multiplying an integer by a natural number multiplies its
+  positive part by that number.
 -/
 
 public section
@@ -52,7 +55,8 @@ theorem natCast_natAbs_eq_of_mul_nonneg {R : Type*} [AddGroupWithOne R] {z w : �
   · rw [Int.natAbs_of_nonneg hz, Int.natAbs_of_nonneg hw, h]
   · rw [Int.ofNat_natAbs_of_nonpos hz, Int.ofNat_natAbs_of_nonpos hw, Int.cast_neg, Int.cast_neg, h]
 
-/-- Multiplying an integer by a natural number `c` multiplies its positive part by `c`. -/
+/-- Multiplying an integer by a natural number {lean}`c` multiplies its positive part by {lean}`c`.
+-/
 @[simp]
 theorem toNat_natCast_mul (c : ℕ) (a : ℤ) : ((c : ℤ) * a).toNat = c * a.toNat := by
   rcases le_total 0 a with h | h

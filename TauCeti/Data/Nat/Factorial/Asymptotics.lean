@@ -9,6 +9,8 @@ public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Data.Nat.Factorial.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Falling factorials of proportional sequences
 
@@ -16,8 +18,8 @@ A fixed shift of a natural count and each of the fixed offsets in its falling fa
 vanishing effect after scaling by a denominator tending to infinity. This also applies when
 the ratio tends to zero and the numerator itself may stay bounded.
 
-Dividing the order-`k + 1` falling factorial of an eventually positive count by the count
-removes its first factor, leaving the order-`k` falling factorial of the count minus one.
+Dividing the order-$`k + 1` falling factorial of an eventually positive count by the count
+removes its first factor, leaving the order-$`k` falling factorial of the count minus one.
 -/
 
 public section
@@ -25,8 +27,9 @@ public section
 open Filter
 open scoped Topology
 
-/-- If `p i / d i → y` and `d i → ∞`, the order-`k` falling factorial of `p i - r`, divided
-by `(d i)^k`, tends to `y^k` for each fixed shift `r` and order `k`. -/
+/-- If $`p i / d i \to y` and $`d i \to \infty`, the order-{lean}`k` falling factorial of
+$`p(i) - r`, divided by $`(d i)^k`, tends to $`y^k` for each fixed shift {lean}`r` and order
+{lean}`k`. -/
 theorem Filter.Tendsto.natCast_descFactorial_sub_div_pow {ι 𝕜 : Type*} {l : Filter ι}
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
     {p : ι → ℕ} {d : ι → 𝕜} {y : 𝕜} (hd : Tendsto d l atTop)
@@ -52,9 +55,9 @@ theorem Filter.Tendsto.natCast_descFactorial_sub_div_pow {ι 𝕜 : Type*} {l : 
     Nat.descFactorial_eq_prod_range, Nat.cast_prod]
   simp only [Nat.sub_sub]
 
-/-- If `p i / d i → y`, `d i → ∞` and `p i` is eventually positive, the order-`k + 1` falling
-factorial of `p i`, divided by `p i * (d i)^k`, tends to `y^k`. The first factor `p i` cancels,
-so this holds even when `p i` stays bounded and `y = 0`. -/
+/-- If $`p i / d i \to y`, $`d i \to \infty` and $`p(i)` is eventually positive, the order-$`k + 1`
+falling factorial of $`p(i)`, divided by $`p(i) \cdot (d(i))^k`, tends to $`y^k`. The first factor
+$`p(i)` cancels, so this holds even when $`p(i)` stays bounded and $`y = 0`. -/
 theorem Filter.Tendsto.natCast_descFactorial_add_one_div_mul_pow {ι 𝕜 : Type*} {l : Filter ι}
     [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [TopologicalSpace 𝕜] [OrderTopology 𝕜]
     {p : ι → ℕ} {d : ι → 𝕜} {y : 𝕜} (hd : Tendsto d l atTop) (hp : ∀ᶠ i in l, p i ≠ 0)

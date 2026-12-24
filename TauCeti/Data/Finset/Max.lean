@@ -7,32 +7,38 @@ module
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Order.Interval.Set.UnorderedInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimizers on finite sets
 
-A function on a nonempty finite linearly ordered set has a last minimizer: its value is minimal
-on the set and strictly smaller than its value at every later point of the set
-(`Finset.exists_last_min_image`). This is the choice of the last vertex of minimal height in the
-two-cut construction of Littelmann root operators, used in
-`TauCeti.exists_strictly_rising_of_isAChain`.
+A function on a nonempty finite linearly ordered set has a last minimizer: its value is minimal on
+the set and strictly smaller than its value at every later point of the set
+({forward}`Finset.exists_last_min_image`). This is the choice of the last vertex of minimal height
+in the two-cut construction of Littelmann root operators, used in
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Weyl.ChainBond")}`TauCeti.exists_strictly_rising_of_isAChain`.
 
-More generally, any number `n ≤ #s` of points of a finite set `s` can be taken among the smallest
-values of a function: some `t ⊆ s` with `n` elements has no value above a value outside it
-(`Finset.exists_subset_card_eq_forall_le`).
+More generally, any number {forward_lean (ns := Finset)}`n ≤ #s` of points of a finite set $`s` can
+be taken among the smallest values of a function: some $`t \subseteq s` with $`n` elements has no
+value above a value outside it ({forward}`Finset.exists_subset_card_eq_forall_le`).
 
-A point `t` outside a finite set `Z` lies strictly between its neighbours in `Z`, taken in
-`WithBot` and `WithTop` so that a missing neighbour is `⊥` or `⊤`; no point of `Z` lies between
-`t` and any point of that gap (`Finset.exists_lt_lt_forall_notMem_uIcc`).
+A point $`t` outside a finite set $`Z` lies strictly between its neighbours in $`Z`, taken in
+{name}`WithBot` and {name}`WithTop` so that a missing neighbour is $`\bot` or $`\top`; no point of
+$`Z` lies between $`t` and any point of that gap
+({forward}`Finset.exists_lt_lt_forall_notMem_uIcc`).
 
-On a nonempty finite set `s`, a supremum over the elements of `s` lying below its maximum is the
-supremum over `s` (`Finset.iSup_le_max'_eq`). This identifies a running supremum up to the last
-time of `s`, over the times of `s`, with the maximum over `s`, as in Doob's inequality over a finite
-set of times (`TauCeti.eLpNorm_iSup_mem_condLExp_le`).
+On a nonempty finite set $`s`, a supremum over the elements of $`s` lying below its maximum is the
+supremum over $`s` ({forward}`Finset.iSup_le_max'_eq`). This identifies a running supremum up to the
+last time of $`s`, over the times of $`s`, with the maximum over $`s`, as in Doob's inequality over
+a finite set of times
+({name (scope := "TauCeti.Probability.Martingale.MaximalInequality.Weighted")}`TauCeti.eLpNorm_iSup_mem_condLExp_le`).
 
-If every value of `f` on a finite set `s` is at most every value of `g` on a finite set `t`, then
-some element lies between `f '' s` and `g '' t` (`TauCeti.exists_between_image_of_forall_le`),
-which is used to separate the two sides of a bipartition in signed-sum gap estimates.
+If every value of $`f` on a finite set $`s` is at most every value of $`g` on a finite set $`t`,
+then some element lies between $`f '' s` and $`g '' t`
+({forward}`TauCeti.exists_between_image_of_forall_le`), which is used to separate the two sides of a
+bipartition in signed-sum gap estimates.
 -/
 
 public section
@@ -58,8 +64,9 @@ theorem exists_last_min_image {α β : Type*} [LinearOrder α] [LinearOrder β]
     refine lt_of_le_of_ne (hmin b hb) fun h ↦ ?_
     exact hab.not_ge (t.le_max' b (mem_filter.mpr ⟨hb, h.symm⟩))
 
-/-- Any number `n ≤ #s` of points of `s` can be chosen among the smallest values of `f`: some
-`t ⊆ s` with `n` elements has `f a ≤ f b` for every `a ∈ t` and every `b ∈ s` outside `t`. -/
+/-- Any number {lean}`n ≤ #s` of points of {lean}`s` can be chosen among the smallest values of
+{lean}`f`: some $`t \subseteq s` with {lean}`n` elements has $`f a \le f b` for every $`a \in t` and
+every $`b \in s` outside $`t`. -/
 theorem exists_subset_card_eq_forall_le {α β : Type*} [LinearOrder β] (s : Finset α) (f : α → β)
     {n : ℕ} (hn : n ≤ #s) : ∃ t ⊆ s, #t = n ∧ ∀ a ∈ t, ∀ b ∈ s, b ∉ t → f a ≤ f b := by
   classical
@@ -78,9 +85,9 @@ theorem exists_subset_card_eq_forall_le {α β : Type*} [LinearOrder β] (s : Fi
     · exact hmin b (mem_sdiff.mpr ⟨hb, hbt'⟩)
     · exact ht c hc b hb hbt'
 
-/-- A point `t` outside a finite set `Z` lies strictly between neighbours `a` and `b` taken from
-`Z` together with `⊥` and `⊤` respectively. No point of `Z` lies in `uIcc t u` for any `u`
-strictly between `a` and `b`. -/
+/-- A point {lean}`t` outside a finite set {lean}`Z` lies strictly between neighbours $`a` and $`b`
+taken from {lean}`Z` together with $`\bot` and $`\top` respectively. No point of {lean}`Z` lies in
+$`\operatorname{uIcc}(t, u)` for any $`u` strictly between $`a` and $`b`. -/
 theorem exists_lt_lt_forall_notMem_uIcc {α : Type*} [LinearOrder α] {Z : Finset α} {t : α}
     (ht : t ∉ Z) :
     ∃ a ∈ insert ⊥ (Z.image (↑)), ∃ b ∈ insert ⊤ (Z.image (↑)),
@@ -104,9 +111,9 @@ theorem exists_lt_lt_forall_notMem_uIcc {α : Type*} [LinearOrder α] {Z : Finse
     · exact Set.notMem_uIcc_of_gt hzt
         (WithTop.coe_lt_coe.1 (hub.trans_le (min_le (mem_filter.2 ⟨hz, hzt⟩))))
 
-/-- On a nonempty finite set `s` of a linear order, the supremum over the elements of `s`, viewed
-as a subtype, that lie below the maximum `s.max'` of `s` is the supremum over `s`: every element
-of `s` lies below the maximum. -/
+/-- On a nonempty finite set {lean}`s` of a linear order, the supremum over the elements of
+{lean}`s`, viewed as a subtype, that lie below the maximum {lean}`s.max'` of {lean}`s` is the
+supremum over {lean}`s`: every element of {lean}`s` lies below the maximum. -/
 theorem iSup_le_max'_eq {ι α : Type*} [LinearOrder ι] [CompleteLattice α] (s : Finset ι)
     (hs : s.Nonempty) (f : ι → α) :
     ⨆ (j : s) (_ : j ≤ ⟨s.max' hs, s.max'_mem hs⟩), f j = ⨆ i ∈ s, f i :=
@@ -117,9 +124,9 @@ end Finset
 
 namespace TauCeti
 
-/-- **Finite separator.** If two finite sets `s`, `t` and functions `f`, `g` into a nonempty
-linearly ordered type satisfy `f i ≤ g j` for every `i ∈ s` and `j ∈ t`, then there is a
-separator `A` with `f i ≤ A` on `s` and `A ≤ g j` on `t`. -/
+/-- *Finite separator.* If two finite sets {lean}`s`, {lean}`t` and functions {lean}`f`, {lean}`g`
+into a nonempty linearly ordered type satisfy $`f i \le g j` for every $`i \in s` and $`j \in t`,
+then there is a separator $`A` with $`f i \le A` on {lean}`s` and $`A \le g j` on {lean}`t`. -/
 theorem exists_between_image_of_forall_le {ι α : Type*} [LinearOrder α] [Nonempty α]
     {s t : Finset ι} {f g : ι → α} (hfg : ∀ i ∈ s, ∀ j ∈ t, f i ≤ g j) :
     ∃ A : α, (∀ i ∈ s, f i ≤ A) ∧ ∀ j ∈ t, A ≤ g j := by

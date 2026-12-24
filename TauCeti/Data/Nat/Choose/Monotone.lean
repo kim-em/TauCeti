@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of binomial and multichoose coefficients
 
-Mathlib's `Nat.choose_le_choose` says that `C(n, k)` grows with `n`. This file records that
-`C(a + b, a)` grows with both `a` and `b`, and that `n.multichoose k` grows strictly with
-`k` when `2 ≤ n`.
+Mathlib's {name}`Nat.choose_le_choose` says that $`C(n, k)` grows with $`n`. This file records that
+$`C(a + b, a)` grows with both $`a` and $`b`, and that
+{forward_lean (ns := Nat)}`(n : ℕ).multichoose k` grows strictly with $`k` when $`2 \le n`.
 
 ## Main results
 
-* `Nat.choose_add_le_choose_add`: `C(a + b, a) ≤ C(c + d, c)` for `a ≤ c` and `b ≤ d`.
-* `Nat.multichoose_lt_multichoose_succ`: `n.multichoose k < n.multichoose (k + 1)` for `2 ≤ n`.
+* {forward}`Nat.choose_add_le_choose_add`: $`C(a + b, a) \le C(c + d, c)` for $`a \le c` and
+  $`b \le d`.
+* {forward}`Nat.multichoose_lt_multichoose_succ`:
+  {forward_lean (ns := Nat)}`(n : ℕ).multichoose k < (n : ℕ).multichoose (k + 1)` for $`2 \le n`.
 -/
 
 public section
 
 namespace Nat
 
-/-- `C(a + b, a)` is monotone in both `a` and `b`. -/
+/-- $`C(a + b, a)` is monotone in both {lean}`a` and {lean}`b`. -/
 theorem choose_add_le_choose_add {a b c d : ℕ} (hac : a ≤ c) (hbd : b ≤ d) :
     (a + b).choose a ≤ (c + d).choose c :=
   calc (a + b).choose a ≤ (a + d).choose a := choose_le_choose a (Nat.add_le_add_left hbd a)

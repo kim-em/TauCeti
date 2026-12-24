@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Data.Fin.Embedding
 public import Mathlib.Data.Fintype.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Decomposing the increasing pairs of `Fin (m + 1)`
+# Decomposing the increasing pairs of {forward_lean}`Fin (m + 1)`
 
-The increasing pairs `i < j` of indices in `Fin (m + 1)` split in two ways into the image of the
-increasing pairs of `Fin m` and the pairs through one index. Removing the index `0`, the remaining
-pairs are the shifts `(i + 1, j + 1)`. Removing an index `j`, the pairs avoiding `j` are the images
-under `j.succAbove`. These are the decompositions behind an expansion along the first row, or
-along any row, of a function of the entries `i < j` of a matrix, such as the Pfaffian.
+The increasing pairs $`i < j` of indices in {forward_lean}`Fin (m + 1)` split in two ways into the
+image of the increasing pairs of {forward_lean}`Fin m` and the pairs through one index. Removing the
+index $`0`, the remaining pairs are the shifts $`(i + 1, j + 1)`. Removing an index $`j`, the pairs
+avoiding $`j` are the images under {forward_lean}`(j : Fin (m + 1)).succAbove`. These are the
+decompositions behind an expansion along the first row, or along any row, of a function of the
+entries $`i < j` of a matrix, such as the Pfaffian.
 
 ## Main results
 
-* `Fin.filter_lt_eq_map_succEmb_union`: the pairs `i < j` in `Fin (m + 1)` are the pairs
-  `(0, j + 1)` and the shifts of the pairs `i < j` in `Fin m`.
-* `Fin.filter_lt_eq_map_succAboveEmb_union`: the pairs `i < j` in `Fin (m + 1)` are the images
-  under `j.succAbove` of the pairs `i < j` in `Fin m` and the pairs having `j` as an endpoint.
+* {forward}`Fin.filter_lt_eq_map_succEmb_union`: the pairs $`i < j` in {forward_lean}`Fin (m + 1)`
+  are the pairs $`(0, j + 1)` and the shifts of the pairs $`i < j` in {forward_lean}`Fin m`.
+* {forward}`Fin.filter_lt_eq_map_succAboveEmb_union`: the pairs $`i < j` in
+  {forward_lean}`Fin (m + 1)` are the images under {forward_lean}`(j : Fin (m + 1)).succAbove` of
+  the pairs $`i < j` in {forward_lean}`Fin m` and the pairs having $`j` as an endpoint.
 -/
 
 public section
@@ -31,8 +36,8 @@ open Finset
 
 namespace Fin
 
-/-- The pairs `i < j` of indices in `Fin (m + 1)` are the pairs `(0, j + 1)` together with the
-shifts of the pairs `i < j` in `Fin m`. -/
+/-- The pairs $`i < j` of indices in {lean}`Fin (m + 1)` are the pairs $`(0, j + 1)` together with
+the shifts of the pairs $`i < j` in {lean}`Fin m`. -/
 theorem filter_lt_eq_map_succEmb_union {m : ℕ} :
     ({p | p.1 < p.2} : Finset (Fin (m + 1) × Fin (m + 1))) =
       ({p | p.1 < p.2} : Finset (Fin m × Fin m)).map ((succEmb m).prodMap (succEmb m)) ∪
@@ -41,8 +46,8 @@ theorem filter_lt_eq_map_succEmb_union {m : ℕ} :
   cases a using Fin.cases <;> cases b using Fin.cases <;>
     simp [succ_ne_zero, (succ_ne_zero _).symm]
 
-/-- The pairs `i < j` of indices in `Fin (m + 1)` are the images under `j.succAbove` of the pairs
-`i < j` in `Fin m`, together with the pairs having `j` as an endpoint. -/
+/-- The pairs $`i < j` of indices in {lean}`Fin (m + 1)` are the images under {lean}`j.succAbove` of
+the pairs $`i < j` in {lean}`Fin m`, together with the pairs having {lean}`j` as an endpoint. -/
 theorem filter_lt_eq_map_succAboveEmb_union {m : ℕ} (j : Fin (m + 1)) :
     ({p | p.1 < p.2} : Finset (Fin (m + 1) × Fin (m + 1))) =
       ({p | p.1 < p.2} : Finset (Fin m × Fin m)).map (j.succAboveEmb.prodMap j.succAboveEmb) ∪

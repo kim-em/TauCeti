@@ -11,27 +11,34 @@ public import Mathlib.Data.Finsupp.Antidiagonal
 public import Mathlib.Data.Finsupp.Interval
 public import Mathlib.Data.Pi.Interval
 public import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sets of multi-indices bounded coordinatewise
 
-A finite set of multi-indices `m : σ →₀ ℕ` with `mᵢ ≤ rᵢ` for every `i` lies in the box
-`Iic r`, so it has at most `∏ᵢ (rᵢ + 1)` elements. A sum over such a set of terms bounded by
-`C ≥ 0` is therefore at most `∏ᵢ (rᵢ + 1) C`. This is how the monomials of a polynomial with
-partial degrees `degreeOf i P ≤ r i` are counted.
+A finite set of multi-indices {forward_lean (ns := Finsupp)}`(m : σ →₀ ℕ)` with $`m_i \le r_i` for
+every $`i` lies in the box $`\operatorname{Iic}(r)`, so it has at most $`\prod_i (r_i + 1)`
+elements. A sum over such a set of terms bounded by $`C \ge 0` is therefore at most
+$`\prod_i (r_i + 1) C`. This is how the monomials of a polynomial with partial degrees
+$`\operatorname{degreeOf}(i, P) \le r(i)` are counted.
 
-In finitely many variables, a sum over the antidiagonal of `m`, the pairs `(a, b)` with
-`a + b = m`, is a sum over the box `Iic m` of the corresponding functions `σ → ℕ`. This
-translates Cauchy products of formal power series into multi-index sums over boxes.
+In finitely many variables, a sum over the antidiagonal of $`m`, the pairs $`(a, b)` with
+$`a + b = m`, is a sum over the box $`\operatorname{Iic}(m)` of the corresponding functions
+$`\sigma \to \mathbb{N}`. This translates Cauchy products of formal power series into multi-index
+sums over boxes.
 
 ## Main results
 
-* `Finsupp.card_le_prod_of_forall_le`: `#s ≤ ∏ᵢ (rᵢ + 1)`.
-* `Finsupp.sum_le_prod_mul_of_forall_le`: `∑ m ∈ s, f m ≤ ∏ᵢ (rᵢ + 1) C` when `f ≤ C` on `s`.
-* `Finsupp.sum_antidiagonal_eq_sum_Iic_coe`: a sum over the antidiagonal of `m` is the sum over
-  `Iic ⇑m` of the corresponding pairs of functions.
-* `Finsupp.boundedEquivPiFin`: in finitely many variables, the multi-indices `c` with `cᵢ < nᵢ`
-  for every `i` correspond to the tuples in `∀ i, Fin (n i)`.
+* {forward}`Finsupp.card_le_prod_of_forall_le`: $`\#s \le \prod_i (r_i + 1)`.
+* {forward}`Finsupp.sum_le_prod_mul_of_forall_le`: $`\sum_{m \in s} f(m) \le \prod_i (r_i + 1) C`
+  when $`f \le C` on $`s`.
+* {forward}`Finsupp.sum_antidiagonal_eq_sum_Iic_coe`: a sum over the antidiagonal of $`m` is the sum
+  over $`\operatorname{Iic}(m)` (with $`m` coerced to a function) of the corresponding pairs of
+  functions.
+* {forward}`Finsupp.boundedEquivPiFin`: in finitely many variables, the multi-indices $`c` with
+  $`c_i < n_i` for every $`i` correspond to the tuples in $`\prod_i \operatorname{Fin}(n_i)`.
 -/
 
 public section
@@ -42,8 +49,8 @@ namespace Finsupp
 
 variable {σ : Type*} [Fintype σ]
 
-/-- A finite set of multi-indices bounded coordinatewise by `r` has at most `∏ᵢ (rᵢ + 1)`
-elements. -/
+/-- A finite set of multi-indices bounded coordinatewise by {lean}`r` has at most
+$`\prod_i (r_i + 1)` elements. -/
 theorem card_le_prod_of_forall_le {s : Finset (σ →₀ ℕ)} {r : σ → ℕ}
     (h : ∀ m ∈ s, ∀ i, m i ≤ r i) : #s ≤ ∏ i, (r i + 1) := by
   classical
@@ -51,8 +58,8 @@ theorem card_le_prod_of_forall_le {s : Finset (σ →₀ ℕ)} {r : σ → ℕ}
         DFunLike.coe_injective.injOn
     _ = ∏ i, (r i + 1) := by simp [Pi.card_Iic]
 
-/-- A sum of terms bounded by `C ≥ 0` over a set of multi-indices bounded coordinatewise by `r`
-is at most `∏ᵢ (rᵢ + 1) C`. -/
+/-- A sum of terms bounded by $`C \ge 0` over a set of multi-indices bounded coordinatewise by
+{lean}`r` is at most $`\prod_i (r_i + 1) C`. -/
 theorem sum_le_prod_mul_of_forall_le {R : Type*} [CommSemiring R] [PartialOrder R]
     [IsOrderedRing R] {s : Finset (σ →₀ ℕ)} {r : σ → ℕ} (hs : ∀ m ∈ s, ∀ i, m i ≤ r i)
     {f : (σ →₀ ℕ) → R} {C : R} (hf : ∀ m ∈ s, f m ≤ C) (hC : 0 ≤ C) :
@@ -62,8 +69,10 @@ theorem sum_le_prod_mul_of_forall_le {R : Type*} [CommSemiring R] [PartialOrder 
   gcongr
   simpa using Nat.mono_cast (α := R) (card_le_prod_of_forall_le hs)
 
-/-- In finitely many variables, a sum over the antidiagonal of a multi-index `m` is the sum over
-the box `Iic ⇑m` of functions `σ → ℕ`, the second index being `⇑m - b`. -/
+/-- In finitely many variables, a sum over the antidiagonal of a multi-index {lean}`m` is the sum
+over the box {lean}`Iic ⇑m` of functions $`\sigma \to \mathbb{N}`, the second index being $`m - b`
+(with $`m` coerced to a function).
+-/
 theorem sum_antidiagonal_eq_sum_Iic_coe {M : Type*} [AddCommMonoid M] [DecidableEq σ]
     (F : (σ → ℕ) → (σ → ℕ) → M) (m : σ →₀ ℕ) :
     ∑ p ∈ antidiagonal m, F p.1 p.2 = ∑ b ∈ Iic (m : σ → ℕ), F b (m - b) := by
@@ -85,8 +94,8 @@ namespace Finsupp
 
 variable {σ : Type*} [Finite σ]
 
-/-- In finitely many variables, the multi-indices `c` with `cᵢ < nᵢ` for every `i` correspond to
-the tuples in `∀ i, Fin (n i)`. -/
+/-- In finitely many variables, the multi-indices $`c` with $`c_i < n_i` for every $`i` correspond
+to the tuples in {lean}`∀ i, Fin (n i)`. -/
 noncomputable def boundedEquivPiFin (n : σ → ℕ) :
     {c : σ →₀ ℕ // ∀ i, c i < n i} ≃ ∀ i, Fin (n i) :=
   (equivFunOnFinite.subtypeEquiv fun _ ↦ Iff.rfl).trans

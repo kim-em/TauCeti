@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.List.Nodup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lists of subtype elements
 
-This file records how forgetting subtype membership proofs from a list interacts with membership
-and duplicate-freeness, and defines `List.subtype p l`, the entries of `l` satisfying a decidable
-predicate `p` as a list of elements of `Subtype p`, the list analogue of `Finset.subtype`.
+This file records how forgetting subtype membership proofs from a list interacts with membership and
+duplicate-freeness, and defines {forward}`List.subtype` applied to $`p` and $`l`, the entries of
+$`l` satisfying a decidable predicate $`p` as a list of elements of {forward_lean}`Subtype p`, the
+list analogue of {name (scope := "Mathlib.Data.Finset.Image")}`Finset.subtype`.
 -/
 
 public section
@@ -41,8 +45,9 @@ section Subtype
 
 variable (p : α → Prop) [DecidablePred p]
 
-/-- The entries of `l` satisfying `p`, in their original order, as elements of `Subtype p`. This
-is the list analogue of `Finset.subtype`. -/
+/-- The entries of {lean}`l` satisfying {lean}`p`, in their original order, as elements of
+{lean}`Subtype p`. This is the list analogue of
+{name (scope := "Mathlib.Data.Finset.Image")}`Finset.subtype`. -/
 protected def subtype (l : List α) : List (Subtype p) :=
   l.filterMap fun a ↦ if ha : p a then some ⟨a, ha⟩ else none
 
@@ -50,7 +55,7 @@ protected def subtype (l : List α) : List (Subtype p) :=
 theorem subtype_nil : ([] : List α).subtype p = [] := by
   simp [List.subtype]
 
-/-- `a :: l` keeps `a` exactly when `p a` holds. -/
+/-- $`a :: l` keeps {lean}`a` exactly when {lean}`p a` holds. -/
 @[simp]
 theorem subtype_cons (a : α) (l : List α) :
     (a :: l).subtype p = if ha : p a then ⟨a, ha⟩ :: l.subtype p else l.subtype p := by
@@ -66,7 +71,7 @@ theorem subtype_flatMap {β : Type*} (l : List β) (f : β → List α) :
     (l.flatMap f).subtype p = l.flatMap fun b ↦ (f b).subtype p :=
   filterMap_flatMap
 
-/-- Forgetting the membership proofs of `l.subtype p` gives `l.filter p`. -/
+/-- Forgetting the membership proofs of {lean}`l.subtype p` gives {lean}`l.filter p`. -/
 @[simp]
 theorem unattach_subtype (l : List α) : (l.subtype p).unattach = l.filter p := by
   rw [unattach, List.subtype, map_filterMap, ← filterMap_eq_filter]
@@ -87,7 +92,7 @@ theorem mem_subtype {l : List α} {x : Subtype p} : x ∈ l.subtype p ↔ (x : �
       rintro rfl
       exact ha x.property
 
-/-- Restricting a list of elements of `Subtype p` to `p` gives back that list. -/
+/-- Restricting a list of elements of {lean}`Subtype p` to {lean}`p` gives back that list. -/
 @[simp]
 theorem subtype_unattach (l : List (Subtype p)) : l.unattach.subtype p = l := by
   induction l with
@@ -95,8 +100,8 @@ theorem subtype_unattach (l : List (Subtype p)) : l.unattach.subtype p = l := by
   | cons x l ih => simp [x.property, ih]
 
 variable {p} in
-/-- Restricting to `p` a list of elements satisfying a predicate `q` disjoint from `p` gives the
-empty list. -/
+/-- Restricting to {lean}`p` a list of elements satisfying a predicate {lean}`q` disjoint from
+{lean}`p` gives the empty list. -/
 theorem subtype_unattach_eq_nil {q : α → Prop} (hpq : ∀ a, q a → ¬p a) (l : List (Subtype q)) :
     l.unattach.subtype p = [] := by
   induction l with
@@ -105,9 +110,9 @@ theorem subtype_unattach_eq_nil {q : α → Prop} (hpq : ∀ a, q a → ¬p a) (
 
 end Subtype
 
-/-- Restricting to `q j` the concatenation of lists lying in subtypes `q a` along a duplicate-free
-list `l` keeps `f j` if `j ∈ l` and is empty otherwise, provided `q a` is disjoint from `q j` for
-all other `a ∈ l`. -/
+/-- Restricting to {lean}`q j` the concatenation of lists lying in subtypes $`q(a)` along a
+duplicate-free list {lean}`l` keeps {lean}`f j` if $`j \in l` and is empty otherwise, provided
+$`q(a)` is disjoint from {lean}`q j` for all other $`a \in l`. -/
 theorem subtype_flatMap_unattach {β : Type*} [DecidableEq β] {q : β → α → Prop}
     (f : ∀ a, List (Subtype (q a))) (j : β) [DecidablePred (q j)] {l : List β} (hl : l.Nodup)
     (hq : ∀ a ∈ l, a ≠ j → ∀ x, q a x → ¬q j x) :

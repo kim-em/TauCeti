@@ -7,19 +7,21 @@ module
 
 public import TauCeti.Data.Nat.Periodic.Interval
 
+set_option doc.verso true
+
 /-!
 # From periodic radix windows to a periodic tail
 
-Suppose each integer window `[xB + B/3, xB + 5B/3]` with index `x ≥ N` has a positive
-period at most `B/6`. Then a single positive period at most `B/6` holds on the entire tail
-starting at `(N + 1)B`. The periods of the individual windows need not agree.
+Suppose each integer window $`[xB + B/3, xB + 5B/3]` with index $`x \ge N` has a positive
+period at most $`B/6`. Then a single positive period at most $`B/6` holds on the entire tail
+starting at $`(N + 1)B`. The periods of the individual windows need not agree.
 
 All endpoints are rounded inward. The inequalities in the public statement avoid division,
 so callers can supply local periods without manipulating rounded endpoints.
 
 ## References
 
-Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem* (2018), §3, final interval
+Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_ (2018), §3, final interval
 induction in the proof of Theorem 1.
 -/
 
@@ -27,8 +29,8 @@ public section
 
 namespace TauCeti.Nat
 
-/-- Positive periods at most `B/6` on all the radix windows with indices `x ≥ N` force one
-positive period, still at most `B/6`, on the tail starting at `(N + 1)B`. -/
+/-- Positive periods at most $`B/6` on all the radix windows with indices $`x \ge N` force one
+positive period, still at most $`B/6`, on the tail starting at $`(N + 1)B`. -/
 theorem exists_periodic_tail_of_period_on_radix_windows {α : Type*} {f : ℕ → α} {B N : ℕ}
     (h : ∀ x, N ≤ x → ∃ p, 0 < p ∧ 6 * p ≤ B ∧
       ∀ t, 3 * (x * B) + B ≤ 3 * t → 3 * (t + p) ≤ 3 * (x * B) + 5 * B →

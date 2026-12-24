@@ -6,30 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gcd detection by reduction of residues
 
-For a divisor `d ∣ n`, reduction of a residue `t : ZMod n` modulo `d` vanishes exactly
-when `d ∣ gcd(t.val, n)`, that is, when `d ∣ t.val`. This holds even for `n = 0`, where `t.val`
+For a divisor $`d \mid n`, reduction of a residue `t : ZMod n` modulo $`d` vanishes exactly
+when `d ∣ gcd(t.val, n)`, that is, when `d ∣ t.val`. This holds even for $`n = 0`, where `t.val`
 is an absolute value.
-For positive `n`, vanishing modulo one prime divisor and nonvanishing modulo another
-therefore certify a proper factor of `n`. The positivity restriction matters: a gcd
-with `0` cannot be strictly smaller than `0`.
+For positive $`n`, vanishing modulo one prime divisor and nonvanishing modulo another
+therefore certify a proper factor of $`n`. The positivity restriction matters: a gcd
+with $`0` cannot be strictly smaller than $`0`.
 
 These statements distinguish detection of a prime divisor from detection of a proper
 factor. They apply, in particular, to denominators in elliptic-curve factorization.
 
 The gcd of the natural representative of an integer residue with the modulus is that of the
-integer itself (`ZMod.gcd_val_intCast`).
+integer itself ({forward}`ZMod.gcd_val_intCast`).
 -/
 
 public section
 
 namespace ZMod
 
-/-- Reduction modulo a divisor `d` of `n` vanishes exactly when `d` divides the gcd of
-the natural representative with `n`. Neither modulus needs to be positive or prime. -/
+/-- Reduction modulo a divisor {lean}`d` of {lean}`n` vanishes exactly when {lean}`d` divides the
+gcd of the natural representative with {lean}`n`. Neither modulus needs to be positive or prime. -/
 theorem dvd_gcd_val_iff_castHom_eq_zero {n : ℕ} (t : ZMod n) {d : ℕ} (hd : d ∣ n) :
     d ∣ Nat.gcd t.val n ↔ castHom hd (ZMod d) t = 0 := by
   rw [Nat.dvd_gcd_iff, and_iff_left hd, castHom_apply]
@@ -39,14 +42,14 @@ theorem dvd_gcd_val_iff_castHom_eq_zero {n : ℕ} (t : ZMod n) {d : ℕ} (hd : d
   | succ n =>
     rw [cast_eq_val, natCast_eq_zero_iff]
 
-/-- Reduction modulo a divisor `d` of `n` vanishes exactly when `d` divides the natural
-representative. The modulus need not be positive. -/
+/-- Reduction modulo a divisor {lean}`d` of {lean}`n` vanishes exactly when {lean}`d` divides the
+natural representative. The modulus need not be positive. -/
 theorem castHom_eq_zero_iff_dvd_val {n : ℕ} (t : ZMod n) {d : ℕ} (hd : d ∣ n) :
     castHom hd (ZMod d) t = 0 ↔ d ∣ t.val := by
   rw [← dvd_gcd_val_iff_castHom_eq_zero, Nat.dvd_gcd_iff, and_iff_left hd]
 
-/-- The natural representative of the residue of an integer `c` modulo `n` has the same gcd with
-`n` as `c`. This holds for `n = 0` too, where the representative is `|c|`. -/
+/-- The natural representative of the residue of an integer {lean}`c` modulo {lean}`n` has the same
+gcd with {lean}`n` as {lean}`c`. This holds for $`n = 0` too, where the representative is $`|c|`. -/
 theorem gcd_val_intCast (n : ℕ) (c : ℤ) : Nat.gcd (c : ZMod n).val n = Int.gcd c n := by
   cases n with
   | zero =>

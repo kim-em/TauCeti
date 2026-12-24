@@ -6,33 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Computability.Enumeration.Domain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immune and simple sets
 
-A set is **immune** when it is infinite but has no infinite c.e. subset, and **simple** (Post) when
+A set is *immune* when it is infinite but has no infinite c.e. subset, and *simple* (Post) when
 it is c.e. and its complement is immune. A simple set is c.e. but not computable, since its
 complement is infinite and not c.e.
 
 For sets of naturals, simplicity is equivalent to Post's family of positive requirements: a c.e.
-coinfinite set `A` is simple exactly when it meets every infinite domain `W_c` of a code `c`. This
-is the form in which constructions of simple sets meet their requirements.
+coinfinite set $`A` is simple exactly when it meets every infinite domain $`W_c` of a code $`c`.
+This is the form in which constructions of simple sets meet their requirements.
 
 ## Main definitions
 
-* `Set.Immune`: an infinite set with no infinite c.e. subset.
-* `Set.Simple`: a c.e. set whose complement is immune.
+* {forward}`Set.Immune`: an infinite set with no infinite c.e. subset.
+* {forward}`Set.Simple`: a c.e. set whose complement is immune.
 
 ## Main results
 
-* `Set.Immune.not_rePred`: an immune set is not c.e.
-* `Set.Simple.not_computablePred`: a simple set is not computable.
-* `Set.simple_iff_forall_code`: a set of naturals is simple exactly when it is c.e., coinfinite,
-  and meets the domain of every code whose domain is infinite.
+* {forward}`Set.Immune.not_rePred`: an immune set is not c.e.
+* {forward}`Set.Simple.not_computablePred`: a simple set is not computable.
+* {forward}`Set.simple_iff_forall_code`: a set of naturals is simple exactly when it is c.e.,
+  coinfinite, and meets the domain of every code whose domain is infinite.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter V.1.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter V.1.
 -/
 
 public section
@@ -43,7 +46,7 @@ namespace Set
 
 variable {α : Type*} [Primcodable α]
 
-/-- A set is **immune** when it is infinite and has no infinite c.e. subset. -/
+/-- A set is *immune* when it is infinite and has no infinite c.e. subset. -/
 structure Immune (X : Set α) : Prop where
   /-- An immune set is infinite. -/
   infinite : X.Infinite
@@ -58,7 +61,7 @@ theorem Immune.mono {X Y : Set α} (hX : X.Immune) (hYX : Y ⊆ X) (hY : Y.Infin
 theorem Immune.not_rePred {X : Set α} (hX : X.Immune) : ¬REPred (· ∈ X) :=
   fun h => hX.not_subset X h hX.infinite subset_rfl
 
-/-- A set is **simple** (Post) when it is c.e. and its complement is immune: the complement is
+/-- A set is *simple* (Post) when it is c.e. and its complement is immune: the complement is
 infinite and contains no infinite c.e. set. -/
 structure Simple (A : Set α) : Prop where
   /-- A simple set is c.e. -/
@@ -70,18 +73,18 @@ structure Simple (A : Set α) : Prop where
 theorem Simple.infinite_compl {A : Set α} (hA : A.Simple) : Aᶜ.Infinite :=
   hA.immune_compl.infinite
 
-/-- **A simple set meets every infinite c.e. set.** -/
+/-- *A simple set meets every infinite c.e. set.* -/
 theorem Simple.inter_nonempty {A W : Set α} (hA : A.Simple) (hW : REPred (· ∈ W))
     (hWinf : W.Infinite) : (W ∩ A).Nonempty := by
   by_contra h
   exact hA.immune_compl.not_subset W hW hWinf fun x hxW hxA => h ⟨x, hxW, hxA⟩
 
-/-- **A simple set is not computable**: otherwise its complement would be c.e. -/
+/-- *A simple set is not computable*: otherwise its complement would be c.e. -/
 theorem Simple.not_computablePred {A : Set α} (hA : A.Simple) : ¬ComputablePred (· ∈ A) :=
   fun h => hA.immune_compl.not_rePred h.not.to_re
 
-/-- **Post's requirements characterize simple sets.** A set of naturals is simple exactly when it
-is c.e., coinfinite, and meets the domain `W_c` of every code `c` whose domain is infinite. -/
+/-- *Post's requirements characterize simple sets.* A set of naturals is simple exactly when it
+is c.e., coinfinite, and meets the domain $`W_c` of every code $`c` whose domain is infinite. -/
 theorem simple_iff_forall_code {A : Set ℕ} :
     A.Simple ↔ REPred (· ∈ A) ∧ Aᶜ.Infinite ∧
       ∀ c : Code, {x | (c.eval x).Dom}.Infinite → ({x | (c.eval x).Dom} ∩ A).Nonempty := by

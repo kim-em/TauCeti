@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Uniform perturbations of real suprema
 
@@ -22,8 +24,9 @@ open Set
 
 namespace Real
 
-/-- If `F ≤ G + c` and `G ≤ F + c` on `U` with `c ≥ 0`, the suprema of `F` and `G` over `U` differ
-by at most `c`. If either image is unbounded above, so is the other and both suprema are `0`. -/
+/-- If $`F \le G + c` and $`G \le F + c` on {lean}`U` with $`c \ge 0`, the suprema of {lean}`F` and
+{lean}`G` over {lean}`U` differ by at most {lean}`c`. If either image is unbounded above, so is the
+other and both suprema are $`0`. -/
 theorem abs_sSup_image_sub_sSup_image_le {W : Type*} {U : Set W} {F G : W → ℝ} {c : ℝ}
     (hc : 0 ≤ c) (hFG : ∀ u ∈ U, F u ≤ G u + c) (hGF : ∀ u ∈ U, G u ≤ F u + c) :
     |sSup (F '' U) - sSup (G '' U)| ≤ c := by
@@ -42,8 +45,8 @@ theorem abs_sSup_image_sub_sSup_image_le {W : Type*} {U : Set W} {F G : W → �
     rw [Real.sSup_of_not_bddAbove hF, Real.sSup_of_not_bddAbove hG]
     simpa using hc
 
-/-- If `0 ≤ c` and `|F - G| ≤ c` on `U`, the suprema of `F` and `G` over `U` differ by at most
-`c`. -/
+/-- If $`0 \le c` and $`|F - G| \le c` on {lean}`U`, the suprema of {lean}`F` and {lean}`G` over
+{lean}`U` differ by at most {lean}`c`. -/
 theorem abs_sSup_image_sub_sSup_image_le_of_abs_le {W : Type*} {U : Set W} {F G : W → ℝ} {c : ℝ}
     (hc : 0 ≤ c) (h : ∀ u ∈ U, |F u - G u| ≤ c) : |sSup (F '' U) - sSup (G '' U)| ≤ c := by
   apply abs_sSup_image_sub_sSup_image_le hc

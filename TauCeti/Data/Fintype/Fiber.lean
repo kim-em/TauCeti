@@ -17,57 +17,69 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import Mathlib.Data.Multiset.Fintype
 public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 import Mathlib.Data.Fintype.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Occurrence counts in finite families
 
-`occCount f y` counts the indices at which a family `f` takes the value `y`.
-For an infinite fiber its value is zero, following the convention of `Nat.card`.
-Occurrence counts regroup sums over a finite family by fibers: each value in a finite set
-covering the range is weighted by its occurrence count.
+{forward_lean (ns := Function)}`occCount f y` counts the indices at which a family $`f` takes the
+value $`y`. For an infinite fiber its value is zero, following the convention of {name}`Nat.card`.
+Occurrence counts regroup sums over a finite family by fibers: each value in a finite set covering
+the range is weighted by its occurrence count.
 
 ## Main results
 
-* `Function.occCount_pos`: for a finite fiber, the count is positive exactly when it is nonempty.
-* `Function.card_occCount_pos_le`: a finite family has at most as many values of positive count
-  as indices.
-* `Function.occCount_of_subsingleton`: into a subsingleton, every count is the number of indices.
-* `Function.occCount_of_injective`: an injective function has count one on its range
+* {forward}`Function.occCount_pos`: for a finite fiber, the count is positive exactly when it is
+  nonempty.
+* {forward}`Function.card_occCount_pos_le`: a finite family has at most as many values of positive
+  count as indices.
+* {forward}`Function.occCount_of_subsingleton`: into a subsingleton, every count is the number of
+  indices.
+* {forward}`Function.occCount_of_injective`: an injective function has count one on its range
   and zero outside.
-* `Function.occCount_le_of_comp`, `Function.occCount_lt_of_comp`: comparison along embeddings.
-* `Function.occCount_eq_card_preimage`: the count as the cardinality of a singleton preimage.
-* `Function.prod_occCount_pow` and its additive form `Function.sum_occCount_nsmul`:
-  regroup a product or sum by counting the occurrences of each value.
-* `Function.occCount_castSucc`, `Function.occCount_succ`, `Function.occCount_removeNth`: split off
-  the last, the first or any position;
-  `Function.occCount_append`: counts in a concatenation.
-* `Function.sum_occCount_eq_card`: the total occurrence count is the cardinality of the index type.
-* `Function.exists_equiv_of_occCount_eq`, `Function.exists_perm_of_occCount_eq`: equal counts on
-  finite families give a bijection of their index types.
-* `Function.exists_perm_of_card_filter_eq_neg_one`: two `ℤˣ`-valued families with the same number
-  of `-1` entries differ by a permutation of the index type.
-* `Function.occCount_subtype_ne`, `Function.exists_equiv_subtype_ne_of_occCount_eq`: deleting the
-  indices with value `z` keeps the other counts, so equal counts away from `z` match the
-  remaining indices.
-* `Finset.prod_filter_subtype_ne`: a product over one fiber ignores the deletion of another.
-* `Finset.prod_filter_subtype_ne_equiv`: a product over one fiber is preserved by a value-preserving
-  matching of the indices away from another fiber.
-* `Function.occCount_eq_count_map_univ`: occurrence counts as multiset multiplicities.
-* `Function.exists_equiv_of_map_univ_eq`, `Function.exists_perm_of_map_univ_eq`: equal multisets
-  of values give a bijection of the index types.
-* `Multiset.exists_map_univ_eq`: enumeration of a multiset by any type of matching size.
-* `Multiset.finite_subtype_map_univ_eq`: there are finitely many such enumerations.
-* `Nat.card_subtype_perm_of_map_univ_eq`, `Nat.card_subtype_equiv_of_map_univ_eq`: the number of
-  permutations or equivalences intertwining families with multiset of values `σ` is
-  `∏ y ∈ σ.toFinset, (σ.count y)!`.
-* `Nat.card_subtype_map_univ_eq_mul_prod_factorial`: the families on `X` with multiset of values
-  `σ` number `(card X)! / ∏ y ∈ σ.toFinset, (σ.count y)!`.
-* `Function.card_filter_forall_even_occCount_le`: at most `(2k - 1)‼ |α|ᵏ` tuples of length `2k`
-  with values in `α` have every value occurring an even number of times.
-* `Function.card_filter_forall_occCount_eq_le`: at most `r! |α|ʳ` pairs of `r`-tuples with values
-  in `α` have equal occurrence counts.
-* `Function.occCount_sigma_snd`, `Setoid.exists_equiv_of_sigma_equiv`: occurrence counts on a
-  constant sigma type `Σ _ : ι, X` and cancelling a finite nonempty factor from a
-  `Setoid`-preserving bijection of sigma types.
+* {forward}`Function.occCount_le_of_comp`, {forward}`Function.occCount_lt_of_comp`: comparison along
+  embeddings.
+* {forward}`Function.occCount_eq_card_preimage`: the count as the cardinality of a singleton
+  preimage.
+* {forward}`Function.prod_occCount_pow` and its additive form
+  {forward}`Function.sum_occCount_nsmul`: regroup a product or sum by counting the occurrences of
+  each value.
+* {forward}`Function.occCount_castSucc`, {forward}`Function.occCount_succ`,
+  {forward}`Function.occCount_removeNth`: split off the last, the first or any position;
+  {forward}`Function.occCount_append`: counts in a concatenation.
+* {forward}`Function.sum_occCount_eq_card`: the total occurrence count is the cardinality of the
+  index type.
+* {forward}`Function.exists_equiv_of_occCount_eq`, {forward}`Function.exists_perm_of_occCount_eq`:
+  equal counts on finite families give a bijection of their index types.
+* {forward}`Function.exists_perm_of_card_filter_eq_neg_one`: two $`\mathbb{Z}^x`-valued families
+  with the same number of $`-1` entries differ by a permutation of the index type.
+* {forward}`Function.occCount_subtype_ne`,
+  {forward}`Function.exists_equiv_subtype_ne_of_occCount_eq`: deleting the indices with value $`z`
+  keeps the other counts, so equal counts away from $`z` match the remaining indices.
+* {forward}`Finset.prod_filter_subtype_ne`: a product over one fiber ignores the deletion of
+  another.
+* {forward}`Finset.prod_filter_subtype_ne_equiv`: a product over one fiber is preserved by a
+  value-preserving matching of the indices away from another fiber.
+* {forward}`Function.occCount_eq_count_map_univ`: occurrence counts as multiset multiplicities.
+* {forward}`Function.exists_equiv_of_map_univ_eq`, {forward}`Function.exists_perm_of_map_univ_eq`:
+  equal multisets of values give a bijection of the index types.
+* {forward}`Multiset.exists_map_univ_eq`: enumeration of a multiset by any type of matching size.
+* {forward}`Multiset.finite_subtype_map_univ_eq`: there are finitely many such enumerations.
+* {forward}`Nat.card_subtype_perm_of_map_univ_eq`, {forward}`Nat.card_subtype_equiv_of_map_univ_eq`:
+  the number of permutations or equivalences intertwining families with multiset of values $`\sigma`
+  is $`\prod_{y \in \operatorname{toFinset}(\sigma)} \operatorname{count}(\sigma, y)!`.
+* {forward}`Nat.card_subtype_map_univ_eq_mul_prod_factorial`: the families on $`X` with multiset of
+  values $`\sigma` number
+  $`(\operatorname{card} X)! / \prod_{y \in \operatorname{toFinset}(\sigma)} \operatorname{count}(\sigma, y)!`.
+* {forward}`Function.card_filter_forall_even_occCount_le`: at most $`(2k - 1)!! \, |\alpha|^k`
+  tuples of length $`2k` with values in $`\alpha` have every value occurring an even number of
+  times.
+* {forward}`Function.card_filter_forall_occCount_eq_le`: at most $`r! \, |\alpha|^r` pairs of
+  $`r`-tuples with values in $`\alpha` have equal occurrence counts.
+* {forward}`Function.occCount_sigma_snd`, {forward}`Setoid.exists_equiv_of_sigma_equiv`: occurrence
+  counts on a constant sigma type {forward_lean}`Σ _ : ι, X` and cancelling a finite nonempty factor
+  from a {name}`Setoid`-preserving bijection of sigma types.
 
 -/
 
@@ -87,7 +99,7 @@ noncomputable def occCount (f : X → S) (y : S) : ℕ := Nat.card {x // f x = y
 theorem occCount_def (f : X → S) (y : S) :
     occCount f y = Nat.card {x // f x = y} := (rfl)
 
-/-- The occurrence count is the `Finset.card` of the indices taking the given value. -/
+/-- The occurrence count is the {name}`Finset.card` of the indices taking the given value. -/
 theorem occCount_eq_card_filter [Fintype X] [DecidableEq S] (f : X → S) (y : S) :
     occCount f y = (Finset.univ.filter (fun x => f x = y)).card := by
   rw [occCount_def, Nat.card_eq_fintype_card, Fintype.card_subtype]
@@ -191,27 +203,28 @@ theorem sum_occCount_eq_card [Finite X] (f : X → S) {T : Finset S}
   let _ := Fintype.ofFinite X
   simpa [Nat.card_eq_fintype_card] using sum_occCount_nsmul f hT (fun _ => (1 : ℕ))
 
-/-- Splitting off the last position: the occurrences of `a` in a word are those in its initial
+/-- Splitting off the last position: the occurrences of {lean}`a` in a word are those in its initial
 segment together with a possible occurrence at the last position. -/
 theorem occCount_castSucc [DecidableEq S] {n : ℕ} (w : Fin (n + 1) → S) (a : S) :
     occCount (w ∘ Fin.castSucc) a + (if w (Fin.last n) = a then 1 else 0) = occCount w a := by
   rw [occCount_eq_sum, occCount_eq_sum, Fin.sum_univ_castSucc, Function.comp_def]
 
-/-- Splitting off the first position: the occurrences of `a` in a word are those in its final
+/-- Splitting off the first position: the occurrences of {lean}`a` in a word are those in its final
 segment together with a possible occurrence at the first position. -/
 theorem occCount_succ [DecidableEq S] {n : ℕ} (w : Fin (n + 1) → S) (a : S) :
     occCount (w ∘ Fin.succ) a + (if w 0 = a then 1 else 0) = occCount w a := by
   rw [occCount_eq_sum, occCount_eq_sum, Fin.sum_univ_succ, Nat.add_comm, Function.comp_def]
 
-/-- Splitting off any position: the occurrences of `a` in a word are those in the word
-`Fin.removeNth j w` of the other positions together with a possible occurrence at position `j`. -/
+/-- Splitting off any position: the occurrences of {lean}`a` in a word are those in the word
+{lean}`Fin.removeNth j w` of the other positions together with a possible occurrence at position
+{lean}`j`. -/
 theorem occCount_removeNth [DecidableEq S] {n : ℕ} (w : Fin (n + 1) → S) (j : Fin (n + 1))
     (a : S) :
     occCount (Fin.removeNth j w) a + (if w j = a then 1 else 0) = occCount w a := by
   rw [funext (Fin.removeNth_apply j w), occCount_eq_sum, occCount_eq_sum,
     Fin.sum_univ_succAbove _ j, Nat.add_comm]
 
-/-- The occurrences of `a` in a concatenation are those in the two parts. -/
+/-- The occurrences of {lean}`a` in a concatenation are those in the two parts. -/
 @[simp]
 theorem occCount_append {m n : ℕ} (u : Fin m → S) (v : Fin n → S) (a : S) :
     occCount (Fin.append u v) a = occCount u a + occCount v a := by
@@ -239,7 +252,7 @@ theorem exists_perm_of_occCount_eq [Finite X] {u v : X → S}
     ∃ σ : Equiv.Perm X, v ∘ σ = u :=
   exists_equiv_of_occCount_eq h
 
-/-- Deleting the indices at which a family takes the value `z` does not change the occurrence
+/-- Deleting the indices at which a family takes the value {lean}`z` does not change the occurrence
 counts of the other values. -/
 @[simp]
 theorem occCount_subtype_ne (f : X → S) {z a : S} (ha : a ≠ z) :
@@ -248,14 +261,14 @@ theorem occCount_subtype_ne (f : X → S) {z a : S} (ha : a ≠ z) :
   exact Nat.card_congr (Equiv.subtypeSubtypeEquivSubtype (p := fun x => f x ≠ z)
     (q := fun x => f x = a) fun hx => hx ▸ ha)
 
-/-- After deleting the indices at which a family takes the value `z`, the value `z` no longer
-occurs. -/
+/-- After deleting the indices at which a family takes the value {lean}`z`, the value {lean}`z` no
+longer occurs. -/
 theorem occCount_subtype_ne_self (f : X → S) (z : S) :
     occCount (fun x : {x // f x ≠ z} => f x) z = 0 :=
   occCount_of_notMem_range _ _ fun ⟨x, hx⟩ => x.property hx
 
-/-- Two finite families with the same occurrence counts away from a value `z` are related by a
-bijection between the indices at which they do not take the value `z`. -/
+/-- Two finite families with the same occurrence counts away from a value {lean}`z` are related by a
+bijection between the indices at which they do not take the value {lean}`z`. -/
 theorem exists_equiv_subtype_ne_of_occCount_eq {Y : Type*} [Finite X] [Finite Y] {u : X → S}
     {v : Y → S} {z : S} (h : ∀ a, a ≠ z → occCount u a = occCount v a) :
     ∃ σ : {x // u x ≠ z} ≃ {y // v y ≠ z}, ∀ x, v (σ x) = u x := by
@@ -290,7 +303,7 @@ theorem exists_perm_of_map_univ_eq [Fintype X] {u v : X → S}
   exists_equiv_of_map_univ_eq h
 
 /-- The occurrence count of a value along the second projection of a constant sigma type
-`Σ _ : ι, X` is `Nat.card ι` times its occurrence count on `X`. -/
+{lean}`Σ _ : ι, X` is {lean}`Nat.card ι` times its occurrence count on {lean}`X`. -/
 theorem occCount_sigma_snd {ι : Type*} (f : X → S) (y : S) :
     occCount (fun p : Σ _ : ι, X ↦ f p.snd) y = Nat.card ι * occCount f y := by
   rw [occCount_def, occCount_def, ← Nat.card_prod]
@@ -299,7 +312,7 @@ theorem occCount_sigma_snd {ι : Type*} (f : X → S) (y : S) :
       (Equiv.subtypeProdEquivSigmaSubtype fun (_ : ι) (x : X) ↦ f x = y)).trans
       (Equiv.sigmaEquivProd ι {x : X // f x = y})
 
-/-- Removing a position `0` and a partner `j` with the same value from a tuple in which every
+/-- Removing a position $`0` and a partner $`j` with the same value from a tuple in which every
 value occurs an even number of times leaves such a tuple. -/
 private theorem card_filter_even_occCount_succ_succ_le {α : Type*} [Fintype α] (n : ℕ) :
     #{t : Fin (n + 2) → α | ∀ v, Even (occCount t v)} ≤
@@ -348,9 +361,9 @@ private theorem card_filter_even_occCount_succ_succ_le {α : Type*} [Fintype α]
     _ = (n + 1) * Fintype.card α * #{t : Fin n → α | ∀ v, Even (occCount t v)} := by
         simp only [card_product, card_univ, Fintype.card_fin, mul_assoc]
 
-/-- There are at most `(2k - 1)‼ |α|ᵏ` tuples of length `2k` in which every value occurs an even
-number of times: such a tuple is constant on the pairs of one of the `(2k - 1)‼` perfect matchings
-of its positions. -/
+/-- There are at most $`(2k - 1)!! \, |\alpha|^k` tuples of length $`2k` in which every value occurs
+an even number of times: such a tuple is constant on the pairs of one of the $`(2k - 1)!!` perfect
+matchings of its positions. -/
 theorem card_filter_forall_even_occCount_le (α : Type*) [Fintype α] (k : ℕ) :
     #{t : Fin (2 * k) → α | ∀ v, Even (occCount t v)} ≤ (2 * k - 1)‼ * Fintype.card α ^ k := by
   induction k with
@@ -364,8 +377,8 @@ theorem card_filter_forall_even_occCount_le (α : Type*) [Fintype α] (k : ℕ) 
         rw [show 2 * (k + 1) - 1 = 2 * k + 1 by omega, Nat.doubleFactorial_add_one]
         ring
 
-/-- There are at most `r! |α|ʳ` pairs of `r`-tuples in which every value occurs equally often:
-the second tuple is a rearrangement of the first. -/
+/-- There are at most $`r! \, |\alpha|^r` pairs of {lean}`r`-tuples in which every value occurs
+equally often: the second tuple is a rearrangement of the first. -/
 theorem card_filter_forall_occCount_eq_le (α : Type*) [Fintype α] (r : ℕ) :
     #{bc : (Fin r → α) × (Fin r → α) | ∀ v, occCount bc.1 v = occCount bc.2 v} ≤
       r ! * Fintype.card α ^ r := by
@@ -385,9 +398,9 @@ end Function
 
 namespace Setoid
 
-/-- If a bijection `(Σ _ : ι, s) ≃ (Σ _ : ι, t)` with finite nonempty `ι` matches each
-`s`-coordinate with a `Setoid`-equivalent `t`-coordinate, then there is already a matching
-bijection `s ≃ t`. -/
+/-- If a bijection {lean}`(Σ _ : ι, s) ≃ (Σ _ : ι, t)` with finite nonempty {lean}`ι` matches each
+{lean}`s`-coordinate with a {name}`Setoid`-equivalent {lean}`t`-coordinate, then there is already a
+matching bijection $`s \simeq t`. -/
 theorem exists_equiv_of_sigma_equiv {ι s t : Type*} [Finite ι] [Nonempty ι] [Finite s] [Finite t]
     (r : Setoid (s ⊕ t)) (eMatch : (Σ _ : ι, s) ≃ (Σ _ : ι, t))
     (heMatch : ∀ p : Σ _ : ι, s, r (.inl p.snd) (.inr (eMatch p).snd)) :
@@ -411,10 +424,10 @@ namespace Finset
 
 variable {X S : Type*}
 
-/-- A product over the indices at which a family takes a value `a` is unchanged by first deleting
-the indices at which it takes another value `z`. -/
-@[to_additive /-- A sum over the indices at which a family takes a value `a` is unchanged by first
-deleting the indices at which it takes another value `z`. -/]
+/-- A product over the indices at which a family takes a value {lean}`a` is unchanged by first
+deleting the indices at which it takes another value {lean}`z`. -/
+@[to_additive /-- A sum over the indices at which a family takes a value {lean}`a` is unchanged by
+first deleting the indices at which it takes another value {lean}`z`. -/]
 theorem prod_filter_subtype_ne [Fintype X] [DecidableEq S] {M : Type*} [CommMonoid M]
     (f : X → S) (g : X → M) {z a : S} (ha : a ≠ z) :
     ∏ x ∈ ({x | f x = a} : Finset {x // f x ≠ z}), g x = ∏ x with f x = a, g x := by
@@ -423,12 +436,12 @@ theorem prod_filter_subtype_ne [Fintype X] [DecidableEq S] {M : Type*} [CommMono
   ext
   simp
 
-/-- Matching the indices at which two families do not take a value `z` along a bijection that
+/-- Matching the indices at which two families do not take a value {lean}`z` along a bijection that
 preserves the values does not change a product over the indices at which they take another value
-`a`. -/
-@[to_additive /-- Matching the indices at which two families do not take a value `z` along a
+{lean}`a`. -/
+@[to_additive /-- Matching the indices at which two families do not take a value {lean}`z` along a
 bijection that preserves the values does not change a sum over the indices at which they take
-another value `a`. -/]
+another value {lean}`a`. -/]
 theorem prod_filter_subtype_ne_equiv {Y : Type*} [Fintype X] [Fintype Y] [DecidableEq S]
     {M : Type*} [CommMonoid M] (u : X → S) (v : Y → S) (g : Y → M) {z a : S}
     (σ : {x // u x ≠ z} ≃ {y // v y ≠ z}) (hσ : ∀ x, v (σ x) = u x) (ha : a ≠ z) :
@@ -462,8 +475,8 @@ instance finite_subtype_map_univ_eq [Fintype X] (s : Multiset S) :
 
 end Multiset
 
-/-- The permutations of a finite type preserving a function whose multiset of values is `σ` have
-cardinality `∏ y ∈ σ.toFinset, (σ.count y)!`. -/
+/-- The permutations of a finite type preserving a function whose multiset of values is {lean}`σ`
+have cardinality {lean}`∏ y ∈ σ.toFinset, (σ.count y)!`. -/
 theorem Nat.card_subtype_perm_of_map_univ_eq {X S : Type*} [Fintype X] [DecidableEq S]
     {u : X → S} {σ : Multiset S} (hu : Finset.univ.val.map u = σ) :
     Nat.card {e : Equiv.Perm X // ∀ x, u (e x) = u x} =
@@ -479,8 +492,9 @@ theorem Nat.card_subtype_perm_of_map_univ_eq {X S : Type*} [Fintype X] [Decidabl
   rw [← Nat.card_eq_fintype_card, ← Function.occCount_def,
     Function.occCount_eq_count_map_univ, hu]
 
-/-- Between two finite types carrying functions `u` and `v` with the same multiset of values `σ`,
-the equivalences intertwining `u` and `v` have cardinality `∏ y ∈ σ.toFinset, (σ.count y)!`. -/
+/-- Between two finite types carrying functions {lean}`u` and {lean}`v` with the same multiset of
+values {lean}`σ`, the equivalences intertwining {lean}`u` and {lean}`v` have cardinality
+{lean}`∏ y ∈ σ.toFinset, (σ.count y)!`. -/
 theorem Nat.card_subtype_equiv_of_map_univ_eq {X Y S : Type*} [Fintype X] [Fintype Y]
     [DecidableEq S] {u : X → S} {v : Y → S} {σ : Multiset S}
     (hu : Finset.univ.val.map u = σ) (hv : Finset.univ.val.map v = σ) :
@@ -494,8 +508,10 @@ theorem Nat.card_subtype_equiv_of_map_univ_eq {X Y S : Type*} [Fintype X] [Finty
       forall_congr' fun x ↦ by simp [he₀']
   rw [← Nat.card_congr E, Nat.card_subtype_perm_of_map_univ_eq hu]
 
-/-- The families on a finite type `X` whose multiset of values is `σ`, the arrangements of `σ`
-along `X`, number `(card X)! / ∏ y ∈ σ.toFinset, (σ.count y)!`. -/
+/-- The families on a finite type {lean}`X` whose multiset of values is {lean}`σ`, the arrangements
+of {lean}`σ` along {lean}`X`, number
+$`(\operatorname{card} X)! / \prod_{y \in \operatorname{toFinset}(\sigma)} \operatorname{count}(\sigma, y)!`.
+-/
 theorem Nat.card_subtype_map_univ_eq_mul_prod_factorial {X S : Type*} [Fintype X]
     [DecidableEq S] {σ : Multiset S} (hσ : Multiset.card σ = Fintype.card X) :
     Nat.card {u : X → S // Finset.univ.val.map u = σ} *
@@ -522,8 +538,8 @@ theorem Nat.card_subtype_map_univ_eq_mul_prod_factorial {X S : Type*} [Fintype X
     ← Nat.card_prod, Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup _ u₀),
     ← Nat.card_congr DomMulAct.mk, Nat.card_eq_fintype_card, Fintype.card_perm]
 
-/-- Two `ℤˣ`-valued functions on a finite type with the same number of `-1` entries differ by a
-permutation of the domain. -/
+/-- Two $`\mathbb{Z}^x`-valued functions on a finite type with the same number of $`-1` entries
+differ by a permutation of the domain. -/
 theorem Function.exists_perm_of_card_filter_eq_neg_one {ι : Type*} [Fintype ι] {u v : ι → ℤˣ}
     (h : (Finset.univ.filter fun i ↦ u i = -1).card =
       (Finset.univ.filter fun i ↦ v i = -1).card) :

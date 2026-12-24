@@ -8,39 +8,45 @@ module
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Nat.Factorization.LCM
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chinese remainder theorem in gcd–lcm form
 
-Mathlib's `ZMod.chineseRemainder` splits `ZMod (m * n)` as `ZMod m × ZMod n` for coprime `m` and
-`n`. Without coprimality, `ZMod a × ZMod b` is still isomorphic to
-`ZMod (gcd a b) × ZMod (lcm a b)`, as a ring and so in particular as an additive group
-(`ZMod.nonempty_ringEquiv_gcd_lcm`). The second form is a divisibility chain,
-`gcd a b ∣ lcm a b`, which is how a product of cyclic groups is brought into invariant-factor form.
+Mathlib's {name}`ZMod.chineseRemainder` splits {forward_lean}`ZMod (m * n)` as
+{forward_lean}`ZMod m × ZMod n` for coprime $`m` and $`n`. Without coprimality,
+{forward_lean}`ZMod a × ZMod b` is still isomorphic to
+{forward_lean}`ZMod (gcd a b) × ZMod (lcm a b)`, as a ring and so in particular as an additive group
+({forward}`ZMod.nonempty_ringEquiv_gcd_lcm`). The second form is a divisibility chain,
+{forward_lean}`gcd (a : ℕ) b ∣ lcm a b`, which is how a product of cyclic groups is brought into
+invariant-factor form.
 
-The proof splits `a = u * y` and `b = v * w` with `lcm a b = u * v` and `gcd a b = y * w`, all
-four pairs coprime, where `u` collects the prime powers of `a` at least those of `b` and `v` the
-remaining prime powers of `b` (Mathlib's `Nat.factorizationLCMLeft` and
-`Nat.factorizationLCMRight`); both sides are then `ZMod u × ZMod y × ZMod v × ZMod w`.
+The proof splits $`a = u \cdot y` and $`b = v \cdot w` with $`\operatorname{lcm}(a, b) = u \cdot v`
+and $`\gcd(a, b) = y \cdot w`, all four pairs coprime, where $`u` collects the prime powers of $`a`
+at least those of $`b` and $`v` the remaining prime powers of $`b` (Mathlib's
+{name}`Nat.factorizationLCMLeft` and {name}`Nat.factorizationLCMRight`); both sides are then
+{forward_lean}`ZMod u × ZMod y × ZMod v × ZMod w`.
 
-`ZMod.chineseRemainder_apply_eq_castHom` computes the components of `ZMod.chineseRemainder` as
-the reductions modulo the two factors.
+{forward}`ZMod.chineseRemainder_apply_eq_castHom` computes the components of
+{name}`ZMod.chineseRemainder` as the reductions modulo the two factors.
 -/
 
 public section
 
 namespace ZMod
 
-/-- The components of the Chinese remainder isomorphism are the reductions modulo `m` and
-modulo `n`. -/
+/-- The components of the Chinese remainder isomorphism are the reductions modulo {lean}`m` and
+modulo {lean}`n`. -/
 theorem chineseRemainder_apply_eq_castHom {m n : ℕ} (h : m.Coprime n) (x : ZMod (m * n)) :
     chineseRemainder h x =
       (castHom (dvd_mul_right m n) (ZMod m) x, castHom (dvd_mul_left n m) (ZMod n) x) :=
   DFunLike.congr_fun (RingHom.ext_zmod (chineseRemainder h).toRingHom
     ((castHom (dvd_mul_right m n) _).prod (castHom (dvd_mul_left n m) _))) x
 
-/-- **Chinese remainder theorem in gcd–lcm form.** For all natural numbers `a` and `b`, the rings
-`ZMod a × ZMod b` and `ZMod (gcd a b) × ZMod (lcm a b)` are isomorphic. -/
+/-- *Chinese remainder theorem in gcd–lcm form.* For all natural numbers {lean}`a` and {lean}`b`,
+the rings {lean}`ZMod a × ZMod b` and {lean}`ZMod (gcd a b) × ZMod (lcm a b)` are isomorphic. -/
 theorem nonempty_ringEquiv_gcd_lcm (a b : ℕ) :
     Nonempty (ZMod a × ZMod b ≃+* ZMod (a.gcd b) × ZMod (a.lcm b)) := by
   -- Split `a = u * y` and `b = v * w` so that `lcm a b = u * v` and `gcd a b = y * w`, with the

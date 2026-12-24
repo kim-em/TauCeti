@@ -8,6 +8,8 @@ module
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Data.Fintype.Pi
 
+set_option doc.verso true
+
 /-!
 # Bounded coordinates for successor-weight exponents
 

@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+
 /-!
 # Optional list lookup
 
@@ -18,7 +20,7 @@ public section
 
 namespace List
 
-/-- A list can realize prescribed optional entries up to length `n` when each position has
+/-- A list can realize prescribed optional entries up to length {lean}`n` when each position has
 an allowed value and permission to leave a position blank propagates to the next one. -/
 theorem exists_getElem?_of_padded_choices {A : Type*} (R : ℕ → Option A → Prop) (n : ℕ)
     (hchoice : ∀ j < n, ∃ a, R j a)

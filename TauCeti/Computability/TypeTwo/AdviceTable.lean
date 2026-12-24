@@ -6,34 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Computability.TypeTwo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The advice table of a map on Baire space
 
-The **advice table** of a map `F : (ℕ → ℕ) → ℕ → ℕ` records, for each output coordinate `n` and
-each finite prefix of an input, whether that prefix already determines `F · n`. At the address
-`Nat.pair n (prefixCode x m)` it stores `F x n + 1` when `F · n` is constant on the cylinder of
-streams agreeing with `x` below `m`, and `0` otherwise. Every address has this form, since every
-natural number is a prefix code (`TauCeti.TypeTwo.exists_prefixCode_eq`). The entry depends only
-on the prefix, not on the stream `x` chosen to represent it, since equal prefix codes have equal
-lengths and agreeing streams.
+The *advice table* of a map $`F : (\mathbb{N} \to \mathbb{N}) \to \mathbb{N} \to \mathbb{N}`
+records, for each output coordinate $`n` and each finite prefix of an input, whether that prefix
+already determines $`F \cdot n`. At the address
+{forward_lean (ns := TauCeti.TypeTwo)}`Nat.pair n (prefixCode x m)` it stores $`F(x, n) + 1` when
+$`F \cdot n` is constant on the cylinder of streams agreeing with $`x` below $`m`, and $`0`
+otherwise. Every address has this form, since every natural number is a prefix code
+({name}`TauCeti.TypeTwo.exists_prefixCode_eq`). The entry depends only on the prefix, not on the
+stream $`x` chosen to represent it, since equal prefix codes have equal lengths and agreeing
+streams.
 
-The table is not computable in general: for a constant map at a stream `a`, the entries at the
-empty prefix are `a n + 1`, so the table computes `a`. For a continuous map, each output
+The table is not computable in general: for a constant map at a stream $`a`, the entries at the
+empty prefix are $`a(n) + 1`, so the table computes $`a`. For a continuous map, each output
 coordinate is determined by some prefix of each input
-(`TauCeti.TypeTwo.continuous_iff_forall_exists_cylinder`), so the entries along the prefixes of any
-input eventually become positive.
+({name}`TauCeti.TypeTwo.continuous_iff_forall_exists_cylinder`), so the entries along the prefixes
+of any input eventually become positive.
 
 ## Main definitions
 
-* `TauCeti.TypeTwo.adviceTable F`: the advice table of `F`.
+* {forward_lean}`TauCeti.TypeTwo.adviceTable F`: the advice table of $`F`.
 
 ## Main results
 
-* `TauCeti.TypeTwo.adviceTable_pair_prefixCode`: the entry at a prefix of `x` is `F x n + 1` when
-  `F · n` is constant on the cylinder of that prefix, and `0` otherwise.
-* `TauCeti.TypeTwo.adviceTable_pair_prefixCode_pos_iff`: an entry along a prefix is positive
-  exactly when the prefix determines the output.
+* {forward}`TauCeti.TypeTwo.adviceTable_pair_prefixCode`: the entry at a prefix of $`x` is
+  $`F(x, n) + 1` when $`F \cdot n` is constant on the cylinder of that prefix, and $`0` otherwise.
+* {forward}`TauCeti.TypeTwo.adviceTable_pair_prefixCode_pos_iff`: an entry along a prefix is
+  positive exactly when the prefix determines the output.
 
 -/
 
@@ -42,18 +47,20 @@ public section
 namespace TauCeti.TypeTwo
 
 open scoped Classical in
-/-- The **advice table** of `F`: at `Nat.pair n (prefixCode x m)` it stores `F x n + 1` when every
-stream with the same length-`m` prefix as `x` has the same `n`-th output, and `0` otherwise. Every
-address has this form (`exists_prefixCode_eq`). The table extends this entry, a function of
-`(x, m, n)`, along the address map `(x, m, n) ↦ Nat.pair n (prefixCode x m)`. -/
+/-- The *advice table* of {lean}`F`: at {forward_lean}`Nat.pair n (prefixCode x m)` it stores
+$`F(x, n) + 1` when every stream with the same length-$`m` prefix as $`x` has the same $`n`-th
+output, and $`0` otherwise. Every address has this form ({name}`exists_prefixCode_eq`). The table
+extends this entry, a function of $`(x, m, n)`, along the address map
+{forward_lean}`fun (x, m, n) ↦ Nat.pair n (prefixCode x m)`. -/
 noncomputable def adviceTable (F : (ℕ → ℕ) → ℕ → ℕ) : ℕ → ℕ :=
   Function.extend (fun q : (ℕ → ℕ) × ℕ × ℕ => Nat.pair q.2.2 (prefixCode q.1 q.2.1))
     (fun q => if ∀ y ∈ PiNat.cylinder q.1 q.2.1, F y q.2.2 = F q.1 q.2.2 then F q.1 q.2.2 + 1
       else 0) fun _ => 0
 
 open scoped Classical in
-/-- **The entries along a prefix.** The entry of the advice table at a prefix of `x` is `F x n + 1`
-when `F · n` is constant on the cylinder of that prefix, and `0` otherwise. -/
+/-- *The entries along a prefix.* The entry of the advice table at a prefix of {lean}`x` is
+{lean}`F x n + 1` when $`F \cdot n` is constant on the cylinder of that prefix, and $`0` otherwise.
+-/
 @[simp]
 theorem adviceTable_pair_prefixCode (F : (ℕ → ℕ) → ℕ → ℕ) (x : ℕ → ℕ) (n m : ℕ) :
     adviceTable F (Nat.pair n (prefixCode x m)) =

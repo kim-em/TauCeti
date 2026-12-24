@@ -13,6 +13,9 @@ import Mathlib.Data.Nat.Cast.Commute
 import Mathlib.Data.Rat.Cast.CharZero
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial coefficients and inverse factorials
@@ -21,15 +24,15 @@ The factorial quotient formula for a binomial coefficient gives identities betwe
 inverse factorials in a characteristic-zero division semiring. These are the scalar identities
 used in the multiplication and binomial formulas for divided powers.
 
-In any non-associative ring, `Nat.cast_choose_mul_sub` casts the recurrence
-`Nat.choose_succ_right_eq` with the subtraction `n - k` taken in the ring.
+In any non-associative ring, {forward}`Nat.cast_choose_mul_sub` casts the recurrence
+{name}`Nat.choose_succ_right_eq` with the subtraction $`n - k` taken in the ring.
 
-In an ordered semiring of characteristic zero, `Nat.cast_choose_mul_choose_lt_sq_iff` states the
-strict log-concavity of consecutive binomial coefficients.
+In an ordered semiring of characteristic zero, {forward}`Nat.cast_choose_mul_choose_lt_sq_iff`
+states the strict log-concavity of consecutive binomial coefficients.
 
-In a characteristic-zero division semiring, `Nat.cast_choose_add_one_div_cast_choose` and
-`Nat.cast_choose_add_two_div_cast_choose` give the ratios of binomial coefficients obtained by
-raising both indices by one or by two. `Nat.cast_centralBinom_succ` gives the ratio of
+In a characteristic-zero division semiring, {forward}`Nat.cast_choose_add_one_div_cast_choose` and
+{forward}`Nat.cast_choose_add_two_div_cast_choose` give the ratios of binomial coefficients obtained
+by raising both indices by one or by two. {forward}`Nat.cast_centralBinom_succ` gives the ratio of
 successive central binomial coefficients.
 -/
 
@@ -37,8 +40,8 @@ public section
 
 namespace Nat
 
-/-- The binomial identity `(n choose k) (n - k) = (k + 1) (n choose (k + 1))` in a
-non-associative ring. When `n < k` both sides vanish. -/
+/-- The binomial identity $`\binom{n}{k} (n - k) = (k + 1) \binom{n}{k + 1}` in a
+non-associative ring. When $`n < k` both sides vanish. -/
 theorem cast_choose_mul_sub {R : Type*} [NonAssocRing R] (n k : ℕ) :
     (n.choose k : R) * ((n : R) - k) = ((k : R) + 1) * (n.choose (k + 1) : R) := by
   rcases le_or_gt k n with h | h
@@ -48,8 +51,8 @@ theorem cast_choose_mul_sub {R : Type*} [NonAssocRing R] (n k : ℕ) :
   · simp [choose_eq_zero_of_lt h, choose_eq_zero_of_lt (h.trans (lt_succ_self k))]
 
 /-- Strict log-concavity of consecutive binomial coefficients in an ordered semiring of
-characteristic zero: `C(n, j) C(n, j + 2) < C(n, j + 1) ^ 2` exactly when `j + 1 ≤ n`. When
-`n < j + 1` the right side vanishes. -/
+characteristic zero: $`C(n, j) C(n, j + 2) < C(n, j + 1)^2` exactly when $`j + 1 \le n`. When
+$`n < j + 1` the right side vanishes. -/
 theorem cast_choose_mul_choose_lt_sq_iff {R : Type*} [Semiring R] [PartialOrder R]
     [AddLeftMono R] [ZeroLEOneClass R] [CharZero R] {n j : ℕ} :
     (n.choose j : R) * n.choose (j + 2) < (n.choose (j + 1) : R) ^ 2 ↔ j + 1 ≤ n := by
@@ -91,15 +94,15 @@ theorem inv_factorial_mul_choose (n i j : ℕ) (hij : i + j = n) :
   rw [(commute_cast _ (choose (i + j) i)).eq]
   exact (inv_factorial_mul_inv_factorial i j).symm
 
-/-- The binomial ratio `C(n + 1, k + 1) / C(n, k) = (n + 1) / (k + 1)` for `k ≤ n`. -/
+/-- The binomial ratio $`C(n + 1, k + 1) / C(n, k) = (n + 1) / (k + 1)` for $`k \le n`. -/
 theorem cast_choose_add_one_div_cast_choose {n k : ℕ} (hk : k ≤ n) :
     ((n + 1).choose (k + 1) : K) / (n.choose k : K) = ((n : K) + 1) / ((k : K) + 1) := by
   rw [(cast_commute _ _).div_eq_div_iff (cast_ne_zero.mpr (choose_ne_zero hk))
     (cast_add_one_ne_zero k)]
   exact_mod_cast (add_one_mul_choose_eq n k).symm
 
-/-- The binomial ratio `C(n + 2, k + 2) / C(n, k) = (n + 1) (n + 2) / ((k + 1) (k + 2))` for
-`k ≤ n`. -/
+/-- The binomial ratio $`C(n + 2, k + 2) / C(n, k) = (n + 1) (n + 2) / ((k + 1) (k + 2))` for
+$`k \le n`. -/
 theorem cast_choose_add_two_div_cast_choose {n k : ℕ} (hk : k ≤ n) :
     ((n + 2).choose (k + 2) : K) / (n.choose k : K) =
       ((n : K) + 1) * (n + 2) / (((k : K) + 1) * (k + 2)) := by
@@ -118,7 +121,7 @@ theorem cast_choose_add_two_div_cast_choose {n k : ℕ} (hk : k ≤ n) :
 end DivisionSemiring
 
 /-- The ratio of successive central binomial coefficients, cast to a division semiring of
-characteristic zero: `C(2n + 2, n + 1) = 2 (2n + 1) / (n + 1) · C(2n, n)`. -/
+characteristic zero: $`C(2n + 2, n + 1) = 2 (2n + 1) / (n + 1) \cdot C(2n, n)`. -/
 theorem cast_centralBinom_succ {K : Type*} [DivisionSemiring K] [CharZero K] (n : ℕ) :
     ((n + 1).centralBinom : K) = 2 * (2 * n + 1) / (n + 1) * n.centralBinom := by
   have h : ((n + 1).centralBinom : K) * (n + 1) = 2 * (2 * n + 1) * n.centralBinom := by

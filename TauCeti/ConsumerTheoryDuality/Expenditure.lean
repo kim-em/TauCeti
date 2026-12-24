@@ -12,53 +12,63 @@ import Mathlib.Basic.Real.Pointwise
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hicksian demand and the expenditure function
 
-A consumer with utility `u : (ι → ℝ) → ℝ` on the nonnegative orthant of `ι → ℝ` faces prices
-`p : ι → ℝ` and wants to reach a utility level `ū` as cheaply as possible. The bundles that can do
-so form the upper contour set `{x | 0 ≤ x ∧ ū ≤ u x}`.
+A consumer with utility $`u : (\iota \to \mathbb{R}) \to \mathbb{R}` on the nonnegative orthant of
+$`\iota \to \mathbb{R}` faces prices $`p : \iota \to \mathbb{R}` and wants to reach a utility level
+{forward_lean}`ū` as cheaply as possible. The bundles that can do so form the upper contour set
+$`\{x \mid 0 \le x \land \bar{u} \le u(x)\}`.
 
-* `TauCeti.ConsumerTheoryDuality.expenditure u p ū` is `sInf` of the cost `p ⬝ᵥ x` over the
-  upper contour set. At nonnegative prices this is the true infimum of the costs when some bundle
-  reaches `ū`. Mathlib's `Real.sInf` takes the junk value `0` both when no bundle reaches `ū` and
-  when the costs are unbounded below, which can happen at prices with a negative coordinate.
-* `TauCeti.ConsumerTheoryDuality.hicksianDemand u p ū` is the set of bundles in the upper contour
-  set of least cost.
+* {forward}`TauCeti.ConsumerTheoryDuality.expenditure` applied to $`u`, $`p` and {forward_lean}`ū`
+  is {name}`sInf` of the cost $`p \cdot x` over the upper contour set. At nonnegative prices this is
+  the true infimum of the costs when some bundle reaches {forward_lean}`ū`. Mathlib's real-valued
+  {name}`sInf` takes the junk value $`0` both when no bundle reaches {forward_lean}`ū` and when the
+  costs are unbounded below, which can happen at prices with a negative coordinate.
+* {forward}`TauCeti.ConsumerTheoryDuality.hicksianDemand` applied to $`u`, $`p` and
+  {forward_lean}`ū` is the set of bundles in the upper contour set of least cost.
 
 ## Main results
 
-* `isCompact_setOf_nonneg_and_le_and_dotProduct_le`: for `u` upper semicontinuous on the orthant
-  and prices with positive coordinates, the bundles of the upper contour set of cost at most `c`
-  form a compact set.
-* `nonempty_hicksianDemand`: for `u` upper semicontinuous on the orthant, prices with positive
-  coordinates and a level reached by some nonnegative bundle, the Hicksian demand is nonempty.
-* `expenditure_eq_dotProduct_of_mem_hicksianDemand`: the expenditure is the cost of any bundle in
-  the Hicksian demand; conversely `mem_hicksianDemand_iff_dotProduct_eq` characterizes the
-  Hicksian demand at nonnegative prices as the bundles of the upper contour set costing exactly
-  the expenditure.
-* `expenditure_lt_dotProduct`: for prices with positive coordinates, a nonzero nonnegative bundle
-  whose utility exceeds `ū`, and at which `u` is lower semicontinuous, costs strictly more than
-  the expenditure, since shrinking it slightly towards `0` keeps its utility above `ū`.
-* `concaveOn_expenditure`, `expenditure_smul`, `expenditure_mono`: for every `u` and `ū`, the
-  expenditure function is concave on the closed orthant of prices, positively homogeneous of
-  degree one, and monotone in the prices.
-* `hicksianDemand_smul`: scaling the prices by a positive factor does not change the Hicksian
-  demand.
-* `sub_dotProduct_sub_nonpos_of_mem_hicksianDemand`: the compensated law of demand. For every
-  utility, a change of prices `q - p` and the change `y - x` of a bundle in the Hicksian demand
-  have `(q - p) ⬝ᵥ (y - x) ≤ 0`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.isCompact_setOf_nonneg_and_le_and_dotProduct_le)}`isCompact_setOf_nonneg_and_le_and_dotProduct_le`:
+  for $`u` upper semicontinuous on the orthant and prices with positive coordinates, the bundles of
+  the upper contour set of cost at most $`c` form a compact set.
+* {forward (full := TauCeti.ConsumerTheoryDuality.nonempty_hicksianDemand)}`nonempty_hicksianDemand`:
+  for $`u` upper semicontinuous on the orthant, prices with positive coordinates and a level reached
+  by some nonnegative bundle, the Hicksian demand is nonempty.
+* {forward (full := TauCeti.ConsumerTheoryDuality.expenditure_eq_dotProduct_of_mem_hicksianDemand)}`expenditure_eq_dotProduct_of_mem_hicksianDemand`:
+  the expenditure is the cost of any bundle in the Hicksian demand; conversely
+  {forward (full := TauCeti.ConsumerTheoryDuality.mem_hicksianDemand_iff_dotProduct_eq)}`mem_hicksianDemand_iff_dotProduct_eq`
+  characterizes the Hicksian demand at nonnegative prices as the bundles of the upper contour set
+  costing exactly the expenditure.
+* {forward (full := TauCeti.ConsumerTheoryDuality.expenditure_lt_dotProduct)}`expenditure_lt_dotProduct`:
+  for prices with positive coordinates, a nonzero nonnegative bundle whose utility exceeds
+  {forward_lean}`ū`, and at which $`u` is lower semicontinuous, costs strictly more than the
+  expenditure, since shrinking it slightly towards $`0` keeps its utility above {forward_lean}`ū`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.concaveOn_expenditure)}`concaveOn_expenditure`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.expenditure_smul)}`expenditure_smul`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.expenditure_mono)}`expenditure_mono`: for every
+  $`u` and {forward_lean}`ū`, the expenditure function is concave on the closed orthant of prices,
+  positively homogeneous of degree one, and monotone in the prices.
+* {forward (full := TauCeti.ConsumerTheoryDuality.hicksianDemand_smul)}`hicksianDemand_smul`:
+  scaling the prices by a positive factor does not change the Hicksian demand.
+* {forward (full := TauCeti.ConsumerTheoryDuality.sub_dotProduct_sub_nonpos_of_mem_hicksianDemand)}`sub_dotProduct_sub_nonpos_of_mem_hicksianDemand`:
+  the compensated law of demand. For every utility, a change of prices $`q - p` and the change
+  $`y - x` of a bundle in the Hicksian demand have $`(q - p) \cdot (y - x) \le 0`.
 
-No continuity, monotonicity or convexity of `u` is used except where stated. These are the
+No continuity, monotonicity or convexity of $`u` is used except where stated. These are the
 inputs of Shephard's lemma and of the duality between utility maximization and expenditure
 minimization.
 
 ## References
 
-* Kim C. Border, *Convex analysis and profit/cost/support functions*, Caltech lecture notes
+* Kim C. Border, _Convex analysis and profit/cost/support functions_, Caltech lecture notes
   (2016), Proposition on the cost function.
-* Kim C. Border, *Crib Sheet on Demand Theory*, Caltech lecture notes (2016).
+* Kim C. Border, _Crib Sheet on Demand Theory_, Caltech lecture notes (2016).
 -/
 
 public section
@@ -69,16 +79,16 @@ namespace TauCeti.ConsumerTheoryDuality
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Hicksian demand at prices `p` and utility level `ū`: the nonnegative bundles of utility at
-least `ū` whose cost is least among all such bundles. -/
+/-- The Hicksian demand at prices {lean}`p` and utility level {lean}`ū`: the nonnegative bundles of
+utility at least {lean}`ū` whose cost is least among all such bundles. -/
 def hicksianDemand (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (ū : ℝ) : Set (ι → ℝ) :=
   {x | 0 ≤ x ∧ ū ≤ u x ∧ ∀ y, 0 ≤ y → ū ≤ u y → p ⬝ᵥ x ≤ p ⬝ᵥ y}
 
-/-- The expenditure function at prices `p` and utility level `ū`: `sInf` of the cost of the
-nonnegative bundles of utility at least `ū`. At nonnegative prices, when some bundle reaches `ū`,
-this is the infimum of these costs. Otherwise it may be the junk value `0` of `Real.sInf`: it is
-`0` when no bundle reaches `ū`, and when the costs are unbounded below, which can happen at prices
-with a negative coordinate. -/
+/-- The expenditure function at prices {lean}`p` and utility level {lean}`ū`: {name}`sInf` of the
+cost of the nonnegative bundles of utility at least {lean}`ū`. At nonnegative prices, when some
+bundle reaches {lean}`ū`, this is the infimum of these costs. Otherwise it may be the junk value
+$`0` of real-valued {name}`sInf`: it is $`0` when no bundle reaches {lean}`ū`, and when the costs
+are unbounded below, which can happen at prices with a negative coordinate. -/
 noncomputable def expenditure (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (ū : ℝ) : ℝ :=
   sInf ((fun x => p ⬝ᵥ x) '' {x | 0 ≤ x ∧ ū ≤ u x})
 
@@ -95,7 +105,7 @@ theorem expenditure_def (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (ū : ℝ) :
     expenditure u p ū = sInf ((fun x => p ⬝ᵥ x) '' {x | 0 ≤ x ∧ ū ≤ u x}) :=
   (rfl)
 
-/-- At nonnegative prices the costs of the nonnegative bundles are bounded below by `0`. -/
+/-- At nonnegative prices the costs of the nonnegative bundles are bounded below by $`0`. -/
 private theorem bddBelow_image_dotProduct (hp : 0 ≤ p) (u : (ι → ℝ) → ℝ) (ū : ℝ) :
     BddBelow ((fun x => p ⬝ᵥ x) '' {x | 0 ≤ x ∧ ū ≤ u x}) :=
   ⟨0, by rintro _ ⟨x, hx, rfl⟩; exact dotProduct_nonneg_of_nonneg hp hx.1⟩
@@ -117,20 +127,20 @@ theorem le_expenditure (hū : ∃ y, 0 ≤ y ∧ ū ≤ u y) {c : ℝ}
 theorem expenditure_nonneg (hp : 0 ≤ p) : 0 ≤ expenditure u p ū :=
   Real.sInf_nonneg (by rintro _ ⟨x, hx, rfl⟩; exact dotProduct_nonneg_of_nonneg hp hx.1)
 
-/-- If no nonnegative bundle reaches the level, the expenditure is `0`. -/
+/-- If no nonnegative bundle reaches the level, the expenditure is $`0`. -/
 theorem expenditure_of_forall_lt (h : ∀ y, 0 ≤ y → u y < ū) : expenditure u p ū = 0 := by
   have hS : {x | 0 ≤ x ∧ ū ≤ u x} = ∅ :=
     eq_empty_iff_forall_notMem.2 fun y hy => (h y hy.1).not_ge hy.2
   rw [expenditure_def, hS, image_empty, Real.sInf_empty]
 
-/-- At nonnegative prices, if the zero bundle reaches the level, the expenditure is `0`. -/
+/-- At nonnegative prices, if the zero bundle reaches the level, the expenditure is $`0`. -/
 theorem expenditure_of_le_apply_zero (hp : 0 ≤ p) (h : ū ≤ u 0) : expenditure u p ū = 0 :=
   ((expenditure_le_dotProduct hp le_rfl h).trans_eq (dotProduct_zero p)).antisymm
     (expenditure_nonneg hp)
 
 /-- For prices with positive coordinates, a nonzero nonnegative bundle whose utility exceeds the
-level `ū`, and at which `u` is lower semicontinuous within the orthant, costs strictly more than
-the expenditure. -/
+level {lean}`ū`, and at which {lean}`u` is lower semicontinuous within the orthant, costs strictly
+more than the expenditure. -/
 theorem expenditure_lt_dotProduct (hp : ∀ i, 0 < p i) {y : ι → ℝ} (hy : 0 ≤ y) (hy₀ : y ≠ 0)
     (hcont : LowerSemicontinuousWithinAt u (Ici 0) y) (hyu : ū < u y) :
     expenditure u p ū < p ⬝ᵥ y := by
@@ -169,7 +179,7 @@ theorem mem_hicksianDemand_iff_dotProduct_eq (hp : 0 ≤ p) :
   exact expenditure_le_dotProduct hp hy hyu
 
 /-- For a utility upper semicontinuous on the orthant and prices with positive coordinates, the
-nonnegative bundles of utility at least `ū` and cost at most `c` form a compact set. -/
+nonnegative bundles of utility at least {lean}`ū` and cost at most {lean}`c` form a compact set. -/
 theorem isCompact_setOf_nonneg_and_le_and_dotProduct_le (hu : UpperSemicontinuousOn u (Ici 0))
     (hp : ∀ i, 0 < p i) (ū c : ℝ) : IsCompact {x | 0 ≤ x ∧ ū ≤ u x ∧ p ⬝ᵥ x ≤ c} := by
   -- A nonnegative bundle of cost at most `c` lies in the box `Icc 0 b`.
@@ -216,9 +226,9 @@ theorem hicksianDemand_smul (u : (ι → ℝ) → ℝ) (p : ι → ℝ) (ū : �
   ext x
   simp only [mem_hicksianDemand_iff, smul_dotProduct, smul_eq_mul, mul_le_mul_iff_right₀ ht]
 
-/-- **The compensated law of demand**, for every utility and all prices: if `x` is in the Hicksian
-demand at `(p, ū)` and `y` in the Hicksian demand at `(q, ū)`, then
-`(q - p) ⬝ᵥ (y - x) ≤ 0`: the price change and the change between the two compensated demand
+/-- *The compensated law of demand*, for every utility and all prices: if {lean}`x` is in the
+Hicksian demand at {lean}`(p, ū)` and {lean}`y` in the Hicksian demand at {lean}`(q, ū)`, then
+{lean}`(q - p) ⬝ᵥ (y - x) ≤ 0`: the price change and the change between the two compensated demand
 bundles have nonpositive dot product. -/
 theorem sub_dotProduct_sub_nonpos_of_mem_hicksianDemand {y : ι → ℝ}
     (hx : x ∈ hicksianDemand u p ū) (hy : y ∈ hicksianDemand u q ū) :

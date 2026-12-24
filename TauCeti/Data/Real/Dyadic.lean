@@ -9,24 +9,27 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.Field.Power
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic real numbers
 
-A real number is *dyadic* (`Real.IsDyadic`) when it is `a / 2 ^ n` for an integer `a` and a
-natural number `n`. Dyadic numbers contain the integers and the integer powers of `2`, and are
+A real number is _dyadic_ ({forward}`Real.IsDyadic`) when it is $`a / 2^n` for an integer $`a` and a
+natural number $`n`. Dyadic numbers contain the integers and the integer powers of $`2`, and are
 closed under addition, negation, subtraction, multiplication, multiplication by integer powers of
-`2` and division by powers of `2`.
+$`2` and division by powers of $`2`.
 
-Dyadic numbers are the breakpoints of the piecewise linear maps of Thompson's group `F`, and the
-endpoints of the intervals `[a / 2 ^ n, (a + 1) / 2 ^ n]` of dyadic subdivisions of `[0, 1]`.
+Dyadic numbers are the breakpoints of the piecewise linear maps of Thompson's group $`F`, and the
+endpoints of the intervals $`[a / 2^n, (a + 1) / 2^n]` of dyadic subdivisions of $`[0, 1]`.
 -/
 
 public section
 
 namespace Real
 
-/-- A real number is *dyadic* when it is `a / 2 ^ n` with `a : ℤ` and `n : ℕ`. -/
+/-- A real number is _dyadic_ when it is $`a / 2^n` with $`a : \mathbb{Z}` and $`n : \mathbb{N}`. -/
 def IsDyadic (t : ℝ) : Prop :=
   ∃ (a : ℤ) (n : ℕ), t = a / 2 ^ n
 
@@ -78,25 +81,25 @@ theorem mul (hs : s.IsDyadic) (ht : t.IsDyadic) : (s * t).IsDyadic := by
   obtain ⟨b, n, rfl⟩ := ht
   exact ⟨a * b, m + n, by push_cast; rw [pow_add]; ring⟩
 
-/-- Dyadic numbers are closed under multiplication by integer powers of `2`. -/
+/-- Dyadic numbers are closed under multiplication by integer powers of $`2`. -/
 theorem two_zpow_mul (ht : t.IsDyadic) (k : ℤ) : ((2 : ℝ) ^ k * t).IsDyadic := by
   obtain ⟨a, n, rfl⟩ := ht
   obtain ⟨m, rfl | rfl⟩ := k.eq_nat_or_neg
   · exact ⟨a * 2 ^ m, n, by push_cast; rw [zpow_natCast]; ring⟩
   · exact ⟨a, m + n, by rw [zpow_neg, zpow_natCast, pow_add]; field_simp⟩
 
-/-- Dyadic numbers are closed under division by powers of `2`. -/
+/-- Dyadic numbers are closed under division by powers of $`2`. -/
 theorem div_two_pow (ht : t.IsDyadic) (n : ℕ) : (t / 2 ^ n).IsDyadic := by
   simpa [div_eq_inv_mul] using ht.two_zpow_mul (-n)
 
 end IsDyadic
 
-/-- Integer powers of `2` are dyadic. -/
+/-- Integer powers of $`2` are dyadic. -/
 @[simp]
 theorem isDyadic_two_zpow (k : ℤ) : ((2 : ℝ) ^ k).IsDyadic := by
   simpa using isDyadic_one.two_zpow_mul k
 
-/-- Powers of `2` are dyadic. -/
+/-- Powers of $`2` are dyadic. -/
 @[simp]
 theorem isDyadic_two_pow (n : ℕ) : ((2 : ℝ) ^ n).IsDyadic := by
   exact_mod_cast isDyadic_two_zpow n

@@ -14,18 +14,20 @@ import Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four
 import TauCeti.CategoryTheory.Preadditive.Projective.Internal
 import TauCeti.Condensed.Light.NullSequence.Projective
 
+set_option doc.verso true
+
 /-!
 # Light solid modules form an abelian subcategory
 
 Since the null-sequence module is internally projective, internal Hom out of it is an exact
-functor (`CategoryTheory.InternallyProjective.preservesHomology_ihom`). Consequently the
+functor ({name}`CategoryTheory.InternallyProjective.preservesHomology_ihom`). Consequently the
 condition that one minus the null shift is invertible on this internal Hom passes along exact
 sequences. Light solid modules are closed under kernels, cokernels and extensions, so they form
 an abelian full subcategory whose inclusion preserves finite limits and finite colimits
-(`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`).
+({name}`CategoryTheory.ObjectProperty.preservesFiniteColimits_ι`).
 
 These are the kernel, cokernel and extension closure properties of Rodríguez Camargo,
-*Notes on Solid Geometry*, [Theorem 3.2.4(1)](https://arxiv.org/abs/2603.03012v1), Section 3.2,
+_Notes on Solid Geometry_, [Theorem 3.2.4(1)](https://arxiv.org/abs/2603.03012v1), Section 3.2,
 over a commutative coefficient ring; closure under infinite colimits is not treated here. The
 exactness input is the internal projectivity of Theorem 2.3.3(3) there.
 -/
@@ -40,8 +42,8 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-- In an exact sequence `X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` of light condensed modules, if `X₁` and `X₂` are
-solid then so is `X₃`. -/
+/-- In an exact sequence $`X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` of light
+condensed modules, if $`X_1` and $`X_2` are solid then so is $`X_3`. -/
 theorem isLightSolid_X₃_of_exact {S : ShortComplex (LightCondMod R)} (hS : S.Exact) [Epi S.g]
     (h₁ : IsLightSolid S.X₁) (h₂ : IsLightSolid S.X₂) : IsLightSolid S.X₃ := by
   rw [isLightSolid_iff, ← lightSolidDifferenceNatTrans_app] at h₁ h₂ ⊢

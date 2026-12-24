@@ -14,85 +14,96 @@ public import Mathlib.Order.Sum.Order
 import Mathlib.Data.Nat.Factorial.BigOperators
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Logic.Equiv.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and sums over finite types
 
-`Fintype.prod_sumLex_ne_inl` (`Fintype.sum_sumLex_ne_inl`) splits a product (or sum) over a
-lexicographic sum of two finite types with a deleted left index into products over the remaining
-left indices and all right indices.
+{forward}`Fintype.prod_sumLex_ne_inl` ({forward}`Fintype.sum_sumLex_ne_inl`) splits a product (or
+sum) over a lexicographic sum of two finite types with a deleted left index into products over the
+remaining left indices and all right indices.
 
-A product (or sum) of values that are all equal to `d` on the indices satisfying `p`, and trivial
-elsewhere, is `d` raised to (or scaled by) the number of such indices
-(`Fintype.prod_ite_eq_pow_card`, `Fintype.sum_ite_eq_card_nsmul`).
+A product (or sum) of values that are all equal to $`d` on the indices satisfying $`p`, and trivial
+elsewhere, is $`d` raised to (or scaled by) the number of such indices
+({forward}`Fintype.prod_ite_eq_pow_card`, {forward}`Fintype.sum_ite_eq_card_nsmul`).
 
-For a finite type `ι` and finite coordinate sets `s i`, a product or sum over maps taking their
-`i`th value in `s i` of a quantity depending only on two distinct coordinates counts each pair of
-values once for every choice of the remaining coordinates (`Fintype.prod_piFinset_apply_apply`,
-`Fintype.sum_piFinset_apply_apply`). Counting arguments use this to reduce a sum over labelled
-copies of a pattern to a sum over one pair of its vertices.
+For a finite type $`\iota` and finite coordinate sets $`s(i)`, a product or sum over maps taking
+their $`i`th value in $`s(i)` of a quantity depending only on two distinct coordinates counts each
+pair of values once for every choice of the remaining coordinates
+({forward}`Fintype.prod_piFinset_apply_apply`, {forward}`Fintype.sum_piFinset_apply_apply`).
+Counting arguments use this to reduce a sum over labelled copies of a pattern to a sum over one pair
+of its vertices.
 
-More generally, any product or sum over such a box splits at one, two, or three distinct
-coordinates (`Fintype.prod_piFinset_eq_prod_filter_prod_update`,
-`Fintype.prod_piFinset_eq_prod_filter_prod_prod_update`,
-`Fintype.prod_piFinset_eq_prod_filter_prod_prod_prod_update`, and their additive counterparts):
-multiply over the maps with prescribed values at those coordinates, and then over all values of
-those coordinates, substituted with `Function.update`. Telescoping arguments use this to test a
-few coordinates while the others stay fixed.
+More generally, any product or sum over such a box splits at one, two, or three distinct coordinates
+({forward}`Fintype.prod_piFinset_eq_prod_filter_prod_update`,
+{forward}`Fintype.prod_piFinset_eq_prod_filter_prod_prod_update`,
+{forward}`Fintype.prod_piFinset_eq_prod_filter_prod_prod_prod_update`, and their additive
+counterparts): multiply over the maps with prescribed values at those coordinates, and then over all
+values of those coordinates, substituted with {name}`Function.update`. Telescoping arguments use
+this to test a few coordinates while the others stay fixed.
 
-Prescribing the values of the maps in such a box on a finset `I` of coordinates leaves as many
-maps as the volume of the cells outside `I`
-(`Fintype.card_filter_piFinset_forall_eq_of_forall_mem`), so the volume of the box is that number
-times the volume of the cells on `I` (`Fintype.prod_card_eq_card_filter_piFinset_mul_prod`). The
-cases of one, two and three coordinates are stated separately. The box of vectors
-`r : Fin n → ℕ` with `r i ≤ i` has `n!` elements (`Fintype.card_piFinset_range_add_one`).
+Prescribing the values of the maps in such a box on a finset $`I` of coordinates leaves as many maps
+as the volume of the cells outside $`I`
+({forward}`Fintype.card_filter_piFinset_forall_eq_of_forall_mem`), so the volume of the box is that
+number times the volume of the cells on $`I`
+({forward}`Fintype.prod_card_eq_card_filter_piFinset_mul_prod`). The cases of one, two and three
+coordinates are stated separately. The box of vectors $`r : \operatorname{Fin}(n) \to \mathbb{N}`
+with $`r i \le i` has $`n!` elements ({forward}`Fintype.card_piFinset_range_add_one`).
 
-Splitting at a single coordinate `e` averages it out: if `G` does not see the value at `e`, the
-sum of `a (f e) * G f` over a finite box (`Fintype.sum_piFinset_apply_mul_eq_zero`) or over all
-maps `f` (`Fintype.sum_apply_mul_eq_zero`) vanishes as soon as `a` sums to zero. Second-moment
-computations over uniformly random colorings use this to discard every term containing a coordinate
-that occurs only once.
+Splitting at a single coordinate $`e` averages it out: if $`G` does not see the value at $`e`, the
+sum of $`a(f(e)) \cdot G(f)` over a finite box ({forward}`Fintype.sum_piFinset_apply_mul_eq_zero`)
+or over all maps $`f` ({forward}`Fintype.sum_apply_mul_eq_zero`) vanishes as soon as $`a` sums to
+zero. Second-moment computations over uniformly random colorings use this to discard every term
+containing a coordinate that occurs only once.
 
-When `p` holds, `Fintype.labelDev p i v` is the indicator of `v = i` minus `1 / |ι|`. Otherwise
-it is zero (`Fintype.labelDev_eq`). If the label count casts to a nonzero element of the division
-ring, the deviations sum to zero over `v` (`Fintype.sum_labelDev`). In a linearly ordered division
-ring each deviation has absolute value at most one (`Fintype.abs_labelDev_le_one`).
-Quasirandom splitting arguments average it over all labellings.
+When $`p` holds, {forward}`Fintype.labelDev` applied to $`p`, $`i` and $`v` is the indicator of
+$`v = i` minus $`1 / |\iota|`. Otherwise it is zero ({forward}`Fintype.labelDev_eq`). If the label
+count casts to a nonzero element of the division ring, the deviations sum to zero over $`v`
+({forward}`Fintype.sum_labelDev`). In a linearly ordered division ring each deviation has absolute
+value at most one ({forward}`Fintype.abs_labelDev_le_one`). Quasirandom splitting arguments average
+it over all labellings.
 
-A product or sum over maps that agree with a fixed map `f` away from `i` reduces to a product
-or sum over the value at `i` (`Fintype.prod_ite_eq_update`, `Fintype.sum_ite_eq_update`).
-A double sum `∑ i, ∑ k, B (update (update u i (a i)) k (c i k))` splits into its diagonal part
-`∑ i, B (update u i (c i i))` and its off-diagonal part (`Fintype.sum_sum_update_update`), in
-which the two updating families may be exchanged (`Fintype.sum_sum_ite_update_update_comm`).
-Commutator computations for derivations acting on all arguments of a multilinear map use this.
+A product or sum over maps that agree with a fixed map $`f` away from $`i` reduces to a product or
+sum over the value at $`i` ({forward}`Fintype.prod_ite_eq_update`,
+{forward}`Fintype.sum_ite_eq_update`). A double sum
+$`\sum_i \sum_k B(\operatorname{update}(\operatorname{update}(u, i, a(i)), k, c(i, k)))` splits into
+its diagonal part $`\sum_i B(\operatorname{update}(u, i, c(i, i)))` and its off-diagonal part
+({forward}`Fintype.sum_sum_update_update`), in which the two updating families may be exchanged
+({forward}`Fintype.sum_sum_ite_update_update_comm`). Commutator computations for derivations acting
+on all arguments of a multilinear map use this.
 
-A product or sum over maps on `Fin (n + 1)` splits over their first `n` values and their last value
-(`Fintype.prod_fin_snoc`, `Fintype.sum_fin_snoc`). A product or sum over pairs in
-`(α × β) × (γ × δ)` whose first coordinates satisfy `r p.1.1 p.2.1` splits over pairs in `α × γ`
-satisfying `r` and both second coordinates (`Fintype.prod_filter_fst`, `Fintype.sum_filter_fst`),
-and on a lexicographic product `V ×ₗ ι` over an irreflexive base `V`, a product or sum over
-strictly increasing pairs `p.1 < p.2` splits into intra-cluster and inter-cluster pairs
-(`Fintype.prod_filter_lt_lex`, `Fintype.sum_filter_lt_lex`). A product or sum over strictly
-increasing triples of a function of the clusters that is trivial when two consecutive clusters
-coincide counts each strictly increasing triple of clusters `(Fintype.card ι) ^ 3` times
-(`Fintype.prod_filter_lt_lex_triple`, `Fintype.sum_filter_lt_lex_triple`).
+A product or sum over maps on {forward_lean}`Fin (n + 1)` splits over their first $`n` values and
+their last value ({forward}`Fintype.prod_fin_snoc`, {forward}`Fintype.sum_fin_snoc`). A product or
+sum over pairs in $`(\alpha \times \beta) \times (\gamma \times \delta)` whose first coordinates
+satisfy $`r(p_{1,1}, p_{2,1})` splits over pairs in $`\alpha \times \gamma` satisfying $`r` and both
+second coordinates ({forward}`Fintype.prod_filter_fst`, {forward}`Fintype.sum_filter_fst`), and on a
+lexicographic product {forward_lean}`V ×ₗ ι` over an irreflexive base $`V`, a product or sum over
+strictly increasing pairs $`p_1 < p_2` splits into intra-cluster and inter-cluster pairs
+({forward}`Fintype.prod_filter_lt_lex`, {forward}`Fintype.sum_filter_lt_lex`). A product or sum over
+strictly increasing triples of a function of the clusters that is trivial when two consecutive
+clusters coincide counts each strictly increasing triple of clusters $`|\iota|^3` times
+({forward}`Fintype.prod_filter_lt_lex_triple`, {forward}`Fintype.sum_filter_lt_lex_triple`).
 
-A triple sum `∑ i, ∑ k, ∑ l, c i k l • x i k l` of a coefficient invariant under cyclic
-permutations of its indices against a family whose cyclic sums `x i k l + x k l i + x l i k`
-vanish is zero (`Fintype.sum_sum_sum_smul_eq_zero_of_cyclic`), in any torsion-free module over a
-semiring with cancellation by nonzero scalars in which `3 ≠ 0`.
+A triple sum $`\sum_i \sum_k \sum_l c(i, k, l) \bullet x(i, k, l)` of a coefficient invariant under
+cyclic permutations of its indices against a family whose cyclic sums
+$`x(i, k, l) + x(k, l, i) + x(l, i, k)` vanish is zero
+({forward}`Fintype.sum_sum_sum_smul_eq_zero_of_cyclic`), in any torsion-free module over a semiring
+with cancellation by nonzero scalars in which $`3 \ne 0`.
 
-Multiplying or summing a function of the last nonzero coordinate `j` satisfying a predicate `p`
-over all vectors `c : ι → k` that are nonzero on a finset `I` counts each `j` satisfying `p` and
-bounding `I` from above `(|k| - 1) ^ #(insert j I) * |k| ^ #{r : ι | r < j ∧ r ∉ I}` times
-(`Fintype.prod_by_last_nonzero_coord`, `Fintype.sum_by_last_nonzero_coord`), and
-`Fintype.pow_card_mul_pow_card_insert_mul_pow_card_filter_lt_notMem` relates these coefficients for
-a finset `I` strictly below `j` to the unconstrained coefficient
-`(|k| - 1) * |k| ^ #{r : ι | r < j}`.
+Multiplying or summing a function of the last nonzero coordinate $`j` satisfying a predicate $`p`
+over all vectors $`c : \iota \to k` that are nonzero on a finset $`I` counts each $`j` satisfying
+$`p` and bounding $`I` from above
+$`(|k| - 1)^{\#(\operatorname{insert}(j, I))} \cdot |k|^{\#\{r : \iota \mid r < j \land r \notin I\}}`
+times ({forward}`Fintype.prod_by_last_nonzero_coord`, {forward}`Fintype.sum_by_last_nonzero_coord`),
+and {forward}`Fintype.pow_card_mul_pow_card_insert_mul_pow_card_filter_lt_notMem` relates these
+coefficients for a finset $`I` strictly below $`j` to the unconstrained coefficient
+$`(|k| - 1) \cdot |k|^{\#\{r : \iota \mid r < j\}}`.
 
-Repeating each index `i` of `ι` as often as `Fintype.card (κ i)` via an equivalence
-`e : (Σ i, κ i) ≃ α`, the elements whose index satisfies `P` number
-`∑ i with P i, Fintype.card (κ i)` (`Fintype.card_filter_equiv_sigma`).
+Repeating each index $`i` of $`\iota` as often as $`|\kappa(i)|` via an equivalence
+$`e : (\Sigma i, \kappa i) \simeq \alpha`, the elements whose index satisfies $`P` number
+$`\sum_{i : P(i)} |\kappa(i)|` ({forward}`Fintype.card_filter_equiv_sigma`).
 -/
 
 public section
@@ -101,7 +112,7 @@ open Finset
 
 namespace Fintype
 
-/-! ### Lexicographic sums and indicator products -/
+/-! ## Lexicographic sums and indicator products -/
 
 /-- Deleting a left index from a lexicographic sum of finite types splits the product into
 the remaining left indices and the entire right summand. -/
@@ -122,20 +133,20 @@ theorem prod_sumLex_ne_inl {α β S : Type*} [Fintype β] [CommMonoid S] (a : α
   congr 1 <;> apply Finset.prod_congr rfl <;> intro i _ <;>
     exact congrArg f (Subtype.ext (by simp only [he, Sum.map_inl, Sum.map_inr, id_eq]))
 
-/-- A product of values `f i` over the indices satisfying `p`, all of which are equal to `d`, is `d`
-raised to the number of such indices. -/
-@[to_additive sum_ite_eq_card_nsmul /-- A sum of values `f i` over the indices satisfying `p`, all
-of which are equal to `d`, is the number of such indices times `d`. -/]
+/-- A product of values $`f(i)` over the indices satisfying {lean}`p`, all of which are equal to
+{lean}`d`, is {lean}`d` raised to the number of such indices. -/
+@[to_additive sum_ite_eq_card_nsmul /-- A sum of values $`f(i)` over the indices satisfying
+{lean}`p`, all of which are equal to {lean}`d`, is the number of such indices times {lean}`d`. -/]
 theorem prod_ite_eq_pow_card {ι M : Type*} [Fintype ι] [CommMonoid M] {p : ι → Prop}
     [DecidablePred p] {f : ι → M} {d : M} (hf : ∀ i, p i → f i = d) :
     (∏ i, if p i then f i else 1) = d ^ Fintype.card {i // p i} := by
   rw [Fintype.card_subtype, ← prod_filter]
   exact prod_eq_pow_card fun i hi ↦ hf i (mem_filter.1 hi).2
 
-/-! ### Products and sums over `Fintype.piFinset` boxes -/
+/-! ### Products and sums over {name}`Fintype.piFinset` boxes -/
 
-/-- Prescribing the values `a m ∈ s m` of the maps in a finite box at the coordinates `m` of a
-finset `I` leaves as many maps as the volume of the cells outside `I`. -/
+/-- Prescribing the values $`a m \in s m` of the maps in a finite box at the coordinates $`m` of a
+finset {lean}`I` leaves as many maps as the volume of the cells outside {lean}`I`. -/
 theorem card_filter_piFinset_forall_eq_of_forall_mem {ι : Type*} {κ : ι → Type*} [Fintype ι]
     [DecidableEq ι] [∀ m, DecidableEq (κ m)] (s : ∀ m, Finset (κ m)) (I : Finset ι)
     {a : ∀ m ∈ I, κ m} (ha : ∀ m (hm : m ∈ I), a m hm ∈ s m) :
@@ -182,12 +193,12 @@ theorem prod_piFinset_apply_apply {ι : Type*} {κ : ι → Type*} {M : Type*} [
   rw [← prod_product', ← prod_pow]
   exact Finset.prod_congr rfl fun p hp ↦ by rw [hfib p hp]
 
-/-- A product over a finite box splits at one coordinate `i`: for a value `a ∈ s i`, each map in
-the box arises exactly once by overwriting the `i`th value of a map in the box taking the value `a`
-at `i`. -/
-@[to_additive /-- A sum over a finite box splits at one coordinate `i`: for a value `a ∈ s i`, each
-map in the box arises exactly once by overwriting the `i`th value of a map in the box taking the
-value `a` at `i`. -/]
+/-- A product over a finite box splits at one coordinate {lean}`i`: for a value {lean}`a ∈ s i`,
+each map in the box arises exactly once by overwriting the {lean}`i`th value of a map in the box
+taking the value {lean}`a` at {lean}`i`. -/
+@[to_additive /-- A sum over a finite box splits at one coordinate {lean}`i`: for a value
+{lean}`a ∈ s i`, each map in the box arises exactly once by overwriting the {lean}`i`th value of a
+map in the box taking the value {lean}`a` at {lean}`i`. -/]
 theorem prod_piFinset_eq_prod_filter_prod_update {ι : Type*} {κ : ι → Type*} {M : Type*}
     [Fintype ι] [DecidableEq ι] [CommMonoid M]
     (s : ∀ m, Finset (κ m)) (i : ι) [DecidableEq (κ i)] {a : κ i} (ha : a ∈ s i)
@@ -214,12 +225,14 @@ theorem prod_piFinset_eq_prod_filter_prod_update {ι : Type*} {κ : ι → Type*
   · intro g _
     simp
 
-/-- A product over a finite box splits at two distinct coordinates `i` and `j`: for values
-`a ∈ s i` and `b ∈ s j`, each map in the box arises exactly once by overwriting the `i`th and `j`th
-values of a map in the box taking the values `a` at `i` and `b` at `j`. -/
-@[to_additive /-- A sum over a finite box splits at two distinct coordinates `i` and `j`: for values
-`a ∈ s i` and `b ∈ s j`, each map in the box arises exactly once by overwriting the `i`th and `j`th
-values of a map in the box taking the values `a` at `i` and `b` at `j`. -/]
+/-- A product over a finite box splits at two distinct coordinates {lean}`i` and {lean}`j`: for
+values {lean}`a ∈ s i` and {lean}`b ∈ s j`, each map in the box arises exactly once by overwriting
+the {lean}`i`th and {lean}`j`th values of a map in the box taking the values {lean}`a` at {lean}`i`
+and {lean}`b` at {lean}`j`. -/
+@[to_additive /-- A sum over a finite box splits at two distinct coordinates {lean}`i` and
+{lean}`j`: for values {lean}`a ∈ s i` and {lean}`b ∈ s j`, each map in the box arises exactly once
+by overwriting the {lean}`i`th and {lean}`j`th values of a map in the box taking the values
+{lean}`a` at {lean}`i` and {lean}`b` at {lean}`j`. -/]
 theorem prod_piFinset_eq_prod_filter_prod_prod_update {ι : Type*} {κ : ι → Type*} {M : Type*}
     [Fintype ι] [DecidableEq ι] [CommMonoid M]
     {i j : ι} [DecidableEq (κ i)] [DecidableEq (κ j)] (hij : i ≠ j) (s : ∀ m, Finset (κ m))
@@ -236,12 +249,14 @@ theorem prod_piFinset_eq_prod_filter_prod_prod_update {ι : Type*} {κ : ι → 
     hfib, filter_filter, Function.update_of_ne hij]
   exact Finset.prod_congr (filter_congr fun _ _ ↦ and_comm) fun _ _ ↦ rfl
 
-/-- A product over a finite box splits at three distinct coordinates `i`, `j` and `l`: for values
-`a ∈ s i`, `b ∈ s j` and `c ∈ s l`, each map in the box arises exactly once by overwriting the
-`i`th, `j`th and `l`th values of a map in the box taking the values `a`, `b` and `c` there. -/
-@[to_additive /-- A sum over a finite box splits at three distinct coordinates `i`, `j` and `l`: for
-values `a ∈ s i`, `b ∈ s j` and `c ∈ s l`, each map in the box arises exactly once by overwriting
-the `i`th, `j`th and `l`th values of a map in the box taking the values `a`, `b` and `c` there. -/]
+/-- A product over a finite box splits at three distinct coordinates {lean}`i`, {lean}`j` and
+{lean}`l`: for values {lean}`a ∈ s i`, {lean}`b ∈ s j` and {lean}`c ∈ s l`, each map in the box
+arises exactly once by overwriting the {lean}`i`th, {lean}`j`th and {lean}`l`th values of a map in
+the box taking the values {lean}`a`, {lean}`b` and {lean}`c` there. -/
+@[to_additive /-- A sum over a finite box splits at three distinct coordinates {lean}`i`, {lean}`j`
+and {lean}`l`: for values {lean}`a ∈ s i`, {lean}`b ∈ s j` and {lean}`c ∈ s l`, each map in the box
+arises exactly once by overwriting the {lean}`i`th, {lean}`j`th and {lean}`l`th values of a map in
+the box taking the values {lean}`a`, {lean}`b` and {lean}`c` there. -/]
 theorem prod_piFinset_eq_prod_filter_prod_prod_prod_update {ι : Type*} {κ : ι → Type*} {M : Type*}
     [Fintype ι] [DecidableEq ι] [CommMonoid M]
     {i j l : ι} [DecidableEq (κ i)] [DecidableEq (κ j)] [DecidableEq (κ l)] (hij : i ≠ j)
@@ -262,15 +277,16 @@ theorem prod_piFinset_eq_prod_filter_prod_prod_prod_update {ι : Type*} {κ : ι
   exact Finset.prod_congr (filter_congr fun _ _ ↦ by tauto) fun _ _ ↦ rfl
 
 /-- The volume of a finite box is the number of maps in the box with prescribed values
-`a m ∈ s m` at the coordinates `m` of a finset `I`, times the volume of the cells on `I`. -/
+$`a m \in s m` at the coordinates $`m` of a finset {lean}`I`, times the volume of the cells on
+{lean}`I`. -/
 theorem prod_card_eq_card_filter_piFinset_mul_prod {ι : Type*} {κ : ι → Type*} [Fintype ι]
     [DecidableEq ι] [∀ m, DecidableEq (κ m)] (s : ∀ m, Finset (κ m)) (I : Finset ι)
     {a : ∀ m ∈ I, κ m} (ha : ∀ m (hm : m ∈ I), a m hm ∈ s m) :
     ∏ m, #(s m) = #{h ∈ piFinset s | ∀ m (hm : m ∈ I), h m = a m hm} * ∏ m ∈ I, #(s m) := by
   rw [card_filter_piFinset_forall_eq_of_forall_mem s I ha, prod_sdiff (subset_univ I)]
 
-/-- The volume of a finite box is the number of maps in the box with a prescribed value `a ∈ s i`
-at the coordinate `i`, times the size of the cell at `i`. -/
+/-- The volume of a finite box is the number of maps in the box with a prescribed value
+{lean}`a ∈ s i` at the coordinate {lean}`i`, times the size of the cell at {lean}`i`. -/
 theorem prod_card_eq_card_filter_piFinset_mul {ι : Type*} {κ : ι → Type*} [Fintype ι]
     [DecidableEq ι] (s : ∀ m, Finset (κ m)) (i : ι) [DecidableEq (κ i)] {a : κ i}
     (ha : a ∈ s i) : ∏ m, #(s m) = #{h ∈ piFinset s | h i = a} * #(s i) := by
@@ -278,9 +294,9 @@ theorem prod_card_eq_card_filter_piFinset_mul {ι : Type*} {κ : ι → Type*} [
   rw [← prod_erase_mul _ _ (mem_univ i), ← card_filter_piFinset_eq_of_mem s i ha]
   exact congrArg (fun t ↦ #t * #(s i)) (filter_congr_decidable _ _ _)
 
-/-- The volume of a finite box is the number of maps in the box with prescribed values `a ∈ s i`
-and `b ∈ s j` at two distinct coordinates `i` and `j`, times the volume of the cells at those
-coordinates. -/
+/-- The volume of a finite box is the number of maps in the box with prescribed values
+{lean}`a ∈ s i` and {lean}`b ∈ s j` at two distinct coordinates {lean}`i` and {lean}`j`, times the
+volume of the cells at those coordinates. -/
 theorem prod_card_eq_card_filter_piFinset_mul_mul {ι : Type*} {κ : ι → Type*} [Fintype ι]
     [DecidableEq ι] {i j : ι} [DecidableEq (κ i)] [DecidableEq (κ j)] (hij : i ≠ j)
     (s : ∀ m, Finset (κ m)) {a : κ i} {b : κ j} (ha : a ∈ s i) (hb : b ∈ s j) :
@@ -288,9 +304,9 @@ theorem prod_card_eq_card_filter_piFinset_mul_mul {ι : Type*} {κ : ι → Type
   simpa [card_piFinset, mul_assoc] using
     sum_piFinset_eq_sum_filter_sum_sum_update hij s ha hb fun _ ↦ (1 : ℕ)
 
-/-- The volume of a finite box is the number of maps in the box with prescribed values `a ∈ s i`,
-`b ∈ s j` and `c ∈ s l` at three distinct coordinates `i`, `j` and `l`, times the volume of the
-cells at those coordinates. -/
+/-- The volume of a finite box is the number of maps in the box with prescribed values
+{lean}`a ∈ s i`, {lean}`b ∈ s j` and {lean}`c ∈ s l` at three distinct coordinates {lean}`i`,
+{lean}`j` and {lean}`l`, times the volume of the cells at those coordinates. -/
 theorem prod_card_eq_card_filter_piFinset_mul_mul_mul {ι : Type*} {κ : ι → Type*} [Fintype ι]
     [DecidableEq ι] {i j l : ι} [DecidableEq (κ i)] [DecidableEq (κ j)] [DecidableEq (κ l)]
     (hij : i ≠ j) (hil : i ≠ l) (hjl : j ≠ l) (s : ∀ m, Finset (κ m)) {a : κ i} {b : κ j}
@@ -300,9 +316,9 @@ theorem prod_card_eq_card_filter_piFinset_mul_mul_mul {ι : Type*} {κ : ι → 
   simpa [card_piFinset, mul_assoc] using
     sum_piFinset_eq_sum_filter_sum_sum_sum_update hij hil hjl s ha hb hc fun _ ↦ (1 : ℕ)
 
-/-- **Averaging out one coordinate in a box.** If `a` sums to zero over `s e` and `G` does not
-depend on the value of its argument at `e`, then summing `a (f e) * G f` over `piFinset s` gives
-zero. -/
+/-- *Averaging out one coordinate in a box.* If {lean}`a` sums to zero over {lean}`s e` and
+{lean}`G` does not depend on the value of its argument at {lean}`e`, then summing
+$`a(f(e)) \cdot G(f)` over {lean}`piFinset s` gives zero. -/
 theorem sum_piFinset_apply_mul_eq_zero {ι : Type*} {α : ι → Type*} {R : Type*} [Fintype ι]
     [DecidableEq ι] [NonUnitalNonAssocSemiring R] (s : ∀ i, Finset (α i)) (e : ι) {a : α e → R}
     (ha : ∑ v ∈ s e, a v = 0) {G : (∀ i, α i) → R}
@@ -320,15 +336,17 @@ theorem sum_piFinset_apply_mul_eq_zero {ι : Type*} {α : ι → Type*} {R : Typ
         Finset.sum_congr rfl fun v hv ↦ by rw [Function.update_self, hG h hh' v hv]
     _ = 0 := by rw [← sum_mul, ha, zero_mul]
 
-/-- There are `n!` vectors `r : Fin n → ℕ` with `r i ≤ i` for every `i`. -/
+/-- There are $`n!` vectors $`r : \operatorname{Fin}(n) \to \mathbb{N}` with $`r i \le i` for every
+$`i`. -/
 theorem card_piFinset_range_add_one (n : ℕ) :
     #(piFinset fun i : Fin n ↦ range ((i : ℕ) + 1)) = n.factorial := by
   rw [card_piFinset]
   simp only [Finset.card_range]
   rw [Fin.prod_univ_eq_prod_range (fun i ↦ i + 1), prod_range_add_one_eq_factorial]
 
-/-- **Averaging out one coordinate.** If `a` sums to zero and `G` does not depend on the value of
-its argument at `e`, then summing `a (f e) * G f` over all maps `f` gives zero. -/
+/-- *Averaging out one coordinate.* If {lean}`a` sums to zero and {lean}`G` does not depend on the
+value of its argument at {lean}`e`, then summing $`a(f(e)) \cdot G(f)` over all maps $`f` gives
+zero. -/
 theorem sum_apply_mul_eq_zero {ι : Type*} {α : ι → Type*} {R : Type*} [Fintype ι] [DecidableEq ι]
     [∀ i, Fintype (α i)] [NonUnitalNonAssocSemiring R] (e : ι) {a : α e → R} (ha : ∑ v, a v = 0)
     {G : (∀ i, α i) → R} (hG : ∀ f v, G (Function.update f e v) = G f) :
@@ -336,10 +354,10 @@ theorem sum_apply_mul_eq_zero {ι : Type*} {α : ι → Type*} {R : Type*} [Fint
   rw [← piFinset_univ]
   exact sum_piFinset_apply_mul_eq_zero (fun _ ↦ univ) e ha fun f _ v _ ↦ hG f v
 
-/-- A product over all maps of the factors at the maps that agree with `f` away from `i`, the
-other factors being `1`, is a product over the value at `i`. -/
-@[to_additive /-- A sum over all maps of the terms at the maps that agree with `f` away from `i`,
-the other terms being `0`, is a sum over the value at `i`. -/]
+/-- A product over all maps of the factors at the maps that agree with {lean}`f` away from
+{lean}`i`, the other factors being $`1`, is a product over the value at {lean}`i`. -/
+@[to_additive /-- A sum over all maps of the terms at the maps that agree with {lean}`f` away from
+{lean}`i`, the other terms being $`0`, is a sum over the value at {lean}`i`. -/]
 theorem prod_ite_eq_update {ι : Type*} {α : ι → Type*} {M : Type*} [Fintype ι] [DecidableEq ι]
     [∀ j, Fintype (α j)] [DecidableEq (∀ j, α j)] [CommMonoid M] (f : ∀ j, α j) (i : ι)
     (g : (∀ j, α j) → M) :
@@ -354,27 +372,27 @@ theorem prod_ite_eq_update {ι : Type*} {α : ι → Type*} {M : Type*} [Fintype
 
 /-! ### Label deviation -/
 
-/-- The deviation, at the label `v`, of the indicator of `v = i` from its mean `1 / |ι|` over
-the labels; it is zero unless `p` holds. -/
+/-- The deviation, at the label {lean}`v`, of the indicator of $`v = i` from its mean $`1 / |\iota|`
+over the labels; it is zero unless {lean}`p` holds. -/
 def labelDev {ι R : Type*} [Fintype ι] [DecidableEq ι] [DivisionRing R] (p : Prop)
     [Decidable p] (i v : ι) : R :=
   if p then (if v = i then 1 else 0) - (Fintype.card ι : R)⁻¹ else 0
 
-/-- Where `p` holds, the label deviation is the indicator of `v = i` minus `1 / |ι|`. -/
+/-- Where {lean}`p` holds, the label deviation is the indicator of $`v = i` minus $`1 / |\iota|`. -/
 @[simp]
 theorem labelDev_of_pos {ι R : Type*} [Fintype ι] [DecidableEq ι] [DivisionRing R] {p : Prop}
     [Decidable p] (hp : p) (i v : ι) :
     labelDev (R := R) p i v = (if v = i then 1 else 0) - (Fintype.card ι : R)⁻¹ :=
   ite_eq_left hp
 
-/-- Where `p` fails, the label deviation vanishes. -/
+/-- Where {lean}`p` fails, the label deviation vanishes. -/
 @[simp]
 theorem labelDev_of_neg {ι R : Type*} [Fintype ι] [DecidableEq ι] [DivisionRing R] {p : Prop}
     [Decidable p] (hp : ¬p) (i v : ι) : labelDev (R := R) p i v = 0 :=
   ite_eq_right hp
 
-/-- The label deviation is the indicator of `p ∧ v = i` minus a `1 / |ι|` share of the indicator
-of `p`. -/
+/-- The label deviation is the indicator of $`p \land v = i` minus a $`1 / |\iota|` share of the
+indicator of {lean}`p`. -/
 theorem labelDev_eq {ι R : Type*} [Fintype ι] [DecidableEq ι] [DivisionRing R] (p : Prop)
     [Decidable p] (i v : ι) :
     labelDev (R := R) p i v =
@@ -439,12 +457,14 @@ theorem sum_sum_ite_update_update_comm {ι P Q : Type*} [Fintype ι] [DecidableE
   · simp only [hki, hki.symm, ↓reduceIte]
     rw [update_comm hki.symm]
 
-/-! ### Tuples on `Fin (n + 1)` -/
+/-! ### Tuples on {forward_lean}`Fin (n + 1)` -/
 
-/-- A product over the maps on `Fin (n + 1)` splits as a product over their restrictions to the
-first `n` coordinates and over their last values, glued back together with `Fin.snoc`. -/
-@[to_additive /-- A sum over the maps on `Fin (n + 1)` splits as a sum over their restrictions to
-the first `n` coordinates and over their last values, glued back together with `Fin.snoc`. -/]
+/-- A product over the maps on {lean}`Fin (n + 1)` splits as a product over their restrictions to
+the first {lean}`n` coordinates and over their last values, glued back together with
+{name}`Fin.snoc`. -/
+@[to_additive /-- A sum over the maps on {lean}`Fin (n + 1)` splits as a sum over their restrictions
+to the first {lean}`n` coordinates and over their last values, glued back together with
+{name}`Fin.snoc`. -/]
 theorem prod_fin_snoc {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, Fintype (α i)] {M : Type*}
     [CommMonoid M] (f : (∀ i, α i) → M) :
     ∏ s, f s = ∏ t : ∀ i : Fin n, α i.castSucc, ∏ y : α (Fin.last n), f (Fin.snoc t y) := by
@@ -453,11 +473,12 @@ theorem prod_fin_snoc {n : ℕ} {α : Fin (n + 1) → Type*} [∀ i, Fintype (α
 
 /-! ### Filtered products over products and lexicographic products -/
 
-/-- A product over pairs `(x, y) : (α × β) × (γ × δ)` whose first coordinates satisfy `r x.1 y.1`
-splits over pairs `e : α × γ` satisfying `r e.1 e.2` and both second coordinates in `β` and `δ`. -/
-@[to_additive /-- A sum over pairs `(x, y) : (α × β) × (γ × δ)` whose first coordinates satisfy
-`r x.1 y.1` splits over pairs `e : α × γ` satisfying `r e.1 e.2` and both second coordinates in
-`β` and `δ`. -/]
+/-- A product over pairs $`(x, y) : (\alpha \times \beta) \times (\gamma \times \delta)` whose first
+coordinates satisfy $`r(x_1, y_1)` splits over pairs $`e : \alpha \times \gamma` satisfying
+$`r(e_1, e_2)` and both second coordinates in {lean}`β` and {lean}`δ`. -/
+@[to_additive /-- A sum over pairs $`(x, y) : (\alpha \times \beta) \times (\gamma \times \delta)`
+whose first coordinates satisfy $`r(x_1, y_1)` splits over pairs $`e : \alpha \times \gamma`
+satisfying $`r(e_1, e_2)` and both second coordinates in {lean}`β` and {lean}`δ`. -/]
 theorem prod_filter_fst {α β γ δ M : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
     [CommMonoid M] (r : α → γ → Prop) [DecidableRel r] (f : (α × β) × (γ × δ) → M) :
     (∏ p : (α × β) × (γ × δ) with r p.1.1 p.2.1, f p) =
@@ -469,13 +490,14 @@ theorem prod_filter_fst {α β γ δ M : Type*} [Fintype α] [Fintype β] [Finty
   rw [hbij, prod_product]
   exact Finset.prod_congr rfl fun _ _ ↦ Fintype.prod_prod_type _
 
-/-- On a lexicographic product `V ×ₗ ι` over an irreflexive base `V`, a product over strictly
-increasing pairs `p.1 < p.2` splits into intra-cluster pairs `(toLex (v, q.1), toLex (v, q.2))`
-with `q.1 < q.2` and inter-cluster pairs `(toLex (e.1, a), toLex (e.2, b))` with `e.1 < e.2`. -/
-@[to_additive /-- On a lexicographic product `V ×ₗ ι` over an irreflexive base `V`, a sum over
-strictly increasing pairs `p.1 < p.2` splits into intra-cluster pairs
-`(toLex (v, q.1), toLex (v, q.2))` with `q.1 < q.2` and inter-cluster pairs
-`(toLex (e.1, a), toLex (e.2, b))` with `e.1 < e.2`. -/]
+/-- On a lexicographic product {lean}`V ×ₗ ι` over an irreflexive base {lean}`V`, a product over
+strictly increasing pairs $`p_1 < p_2` splits into intra-cluster pairs
+$`(\operatorname{toLex}(v, q_1), \operatorname{toLex}(v, q_2))` with $`q_1 < q_2` and inter-cluster
+pairs $`(\operatorname{toLex}(e_1, a), \operatorname{toLex}(e_2, b))` with $`e_1 < e_2`. -/
+@[to_additive /-- On a lexicographic product {lean}`V ×ₗ ι` over an irreflexive base {lean}`V`, a
+sum over strictly increasing pairs $`p_1 < p_2` splits into intra-cluster pairs
+$`(\operatorname{toLex}(v, q_1), \operatorname{toLex}(v, q_2))` with $`q_1 < q_2` and inter-cluster
+pairs $`(\operatorname{toLex}(e_1, a), \operatorname{toLex}(e_2, b))` with $`e_1 < e_2`. -/]
 theorem prod_filter_lt_lex {V ι M : Type*} [Fintype V] [LT V] [Std.Irrefl (α := V) (· < ·)]
     [DecidableLT V] [Fintype ι] [LT ι] [DecidableLT ι] [DecidableLT (V ×ₗ ι)] [CommMonoid M]
     (f : (V ×ₗ ι) × (V ×ₗ ι) → M) :
@@ -514,12 +536,14 @@ theorem prod_filter_lt_lex {V ι M : Type*} [Fintype V] [LT V] [Std.Irrefl (α :
       Finset.prod_equiv (Equiv.prodCongr ofLex ofLex) (by simp) (by simp)
     rw [hinter, prod_filter_fst]
 
-/-- On a lexicographic product `V ×ₗ ι`, a product over strictly increasing triples of a function
-of the clusters `(ofLex x).1` that is trivial as soon as two consecutive clusters coincide takes
-each strictly increasing triple of clusters `(Fintype.card ι) ^ 3` times. -/
-@[to_additive /-- On a lexicographic product `V ×ₗ ι`, a sum over strictly increasing triples of a
-function of the clusters `(ofLex x).1` that vanishes as soon as two consecutive clusters coincide
-counts each strictly increasing triple of clusters `(Fintype.card ι) ^ 3` times. -/]
+/-- On a lexicographic product {lean}`V ×ₗ ι`, a product over strictly increasing triples of a
+function of the clusters $`(\operatorname{ofLex}(x))_1` that is trivial as soon as two consecutive
+clusters coincide takes each strictly increasing triple of clusters {lean}`(Fintype.card ι) ^ 3`
+times. -/
+@[to_additive /-- On a lexicographic product {lean}`V ×ₗ ι`, a sum over strictly increasing triples
+of a function of the clusters $`(\operatorname{ofLex}(x))_1` that vanishes as soon as two
+consecutive clusters coincide counts each strictly increasing triple of clusters
+{lean}`(Fintype.card ι) ^ 3` times. -/]
 theorem prod_filter_lt_lex_triple {V ι M : Type*} [Fintype V] [LT V] [DecidableLT V]
     [Fintype ι] [LT ι] [DecidableLT (V ×ₗ ι)] [CommMonoid M] (g : V × V × V → M)
     (hg₁ : ∀ i k, g (i, i, k) = 1) (hg₂ : ∀ i j, g (i, j, j) = 1) :
@@ -554,9 +578,10 @@ theorem prod_filter_lt_lex_triple {V ι M : Type*} [Fintype V] [LT V] [Decidable
 
 /-! ### Cyclic triple sums -/
 
-/-- **Cyclic sums.** If the coefficient `c` is invariant under the cyclic permutation of its three
-indices and the family `x` has vanishing cyclic sums, `x i k l + x k l i + x l i k = 0`, then
-`∑ i, ∑ k, ∑ l, c i k l • x i k l = 0`. -/
+/-- *Cyclic sums.* If the coefficient {lean}`c` is invariant under the cyclic permutation of its
+three indices and the family {lean}`x` has vanishing cyclic sums,
+{lean}`∀ i k l, x i k l + x k l i + x l i k = 0`, then {lean}`∑ i, ∑ k, ∑ l, c i k l • x i k l = 0`.
+-/
 theorem sum_sum_sum_smul_eq_zero_of_cyclic {ι R W : Type*} [Fintype ι] [Semiring R]
     [IsCancelMulZero R] [AddCommMonoid W] [Module R W] [Module.IsTorsionFree R W] [NeZero (3 : R)]
     (c : ι → ι → ι → R) (x : ι → ι → ι → W)
@@ -577,21 +602,26 @@ theorem sum_sum_sum_smul_eq_zero_of_cyclic {ι R W : Type*} [Fintype ι] [Semiri
 
 /-! ### Grouping vectors by last nonzero coordinate -/
 
-/-- Multiplying `a j` over the last nonzero coordinate `j` satisfying `p` of all vectors `c : ι → k`
-that are nonzero on a finset `I`: each `j` satisfying `p` and bounding `I` from above occurs
-`(|k| - 1) ^ #(insert j I) * |k| ^ #{r : ι | r < j ∧ r ∉ I}` times.
-
-Adapted from `New.sum_by_last_nonzero_coord` in `src/Lib/LocalGL/Iwahori/SphericalExponents.lean`
-of `lsernau/grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic PBC), generalized to an arbitrary predicate `p` and commutative monoids. -/
-@[to_additive /-- Summing `a j` over the last nonzero coordinate `j`
-satisfying `p` of all vectors `c : ι → k` that are nonzero on a finset `I`: each `j` satisfying `p`
-and bounding `I` from above occurs `(|k| - 1) ^ #(insert j I) * |k| ^ #{r : ι | r < j ∧ r ∉ I}`
+/-- Multiplying $`a(j)` over the last nonzero coordinate $`j` satisfying {lean}`p` of all vectors
+$`c : \iota \to k` that are nonzero on a finset {lean}`I`: each $`j` satisfying {lean}`p` and
+bounding {lean}`I` from above occurs
+$`(|k| - 1)^{\#(\operatorname{insert}(j, I))} \cdot |k|^{\#\{r : \iota \mid r < j \land r \notin I\}}`
 times.
 
-Adapted from `New.sum_by_last_nonzero_coord` in `src/Lib/LocalGL/Iwahori/SphericalExponents.lean`
-of `lsernau/grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic PBC), generalized to an arbitrary predicate `p`. -/]
+Adapted from the source's lemma on sums by the last nonzero coordinate in
+[src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic
+PBC), generalized to an arbitrary predicate {lean}`p` and commutative monoids. -/
+@[to_additive /-- Summing $`a(j)` over the last nonzero coordinate $`j` satisfying {lean}`p` of all
+vectors $`c : \iota \to k` that are nonzero on a finset {lean}`I`: each $`j` satisfying {lean}`p`
+and bounding {lean}`I` from above occurs
+$`(|k| - 1)^{\#(\operatorname{insert}(j, I))} \cdot |k|^{\#\{r : \iota \mid r < j \land r \notin I\}}`
+times.
+
+Adapted from the source's lemma on sums by the last nonzero coordinate in
+[src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic
+PBC), generalized to an arbitrary predicate {lean}`p`. -/]
 theorem prod_by_last_nonzero_coord {k ι M : Type*} [Zero k] [Fintype k] [DecidableEq k]
     [Fintype ι] [LinearOrder ι] [CommMonoid M] (p : ι → Prop) [DecidablePred p] (I : Finset ι)
     (a : ι → M) :
@@ -627,9 +657,9 @@ theorem prod_by_last_nonzero_coord {k ι M : Type*} [Zero k] [Fintype k] [Decida
               have hr1 : r ∉ insert j I := by grind
               simp only [allowed, ite_eq_right hr1, ite_eq_right (not_lt.mpr hlt.le), card_univ]
 
-/-- For a finset `I` of indices strictly below `j` in an irreflexive finite type `ι`, multiplying
-the counting coefficient `b ^ #(insert j I) * a ^ #{r | r < j ∧ r ∉ I}` by `a ^ #I` recovers
-`b ^ #I * (b * a ^ #{r | r < j})`. -/
+/-- For a finset {lean}`I` of indices strictly below {lean}`j` in an irreflexive finite type
+{lean}`ι`, multiplying the counting coefficient {lean}`b ^ #(insert j I) * a ^ #{r | r < j ∧ r ∉ I}`
+by {lean}`a ^ #I` recovers {lean}`b ^ #I * (b * a ^ #{r | r < j})`. -/
 @[to_additive card_nsmul_add_card_insert_nsmul_add_card_filter_lt_notMem_nsmul
 /-- For a finset `I` of indices strictly below `j` in an irreflexive finite type `ι`,
 adding `#I • a` to `#(insert j I) • b + #{r | r < j ∧ r ∉ I} • a` recovers
@@ -651,9 +681,9 @@ theorem pow_card_mul_pow_card_insert_mul_pow_card_filter_lt_notMem {ι M : Type*
 
 /-! ### Cardinality along a sigma equivalence -/
 
-/-- Repeating each index `i` of `ι` as often as the cardinality of `κ i`, in some enumeration `e` of
-the resulting sigma type, the members `a` whose index satisfies `P` number
-`∑ i with P i, Fintype.card (κ i)`. -/
+/-- Repeating each index $`i` of {lean}`ι` as often as the cardinality of $`\kappa i`, in some
+enumeration {lean}`e` of the resulting sigma type, the members $`a` whose index satisfies {lean}`P`
+number {lean}`∑ i with P i, Fintype.card (κ i)`. -/
 theorem card_filter_equiv_sigma {ι α : Type*} {κ : ι → Type*} [Fintype ι] [∀ i, Fintype (κ i)]
     [Fintype α] (e : (Σ i, κ i) ≃ α) (P : ι → Prop) [DecidablePred P] :
     #{a : α | P (e.symm a).1} = ∑ i ∈ {i | P i}, Fintype.card (κ i) := by
@@ -661,10 +691,10 @@ theorem card_filter_equiv_sigma {ι α : Type*} {κ : ι → Type*} [Fintype ι]
     Finset.sum_filter, Fintype.sum_sigma, Finset.sum_filter]
   exact Finset.sum_congr rfl fun i _ ↦ by split_ifs <;> simp
 
-/-! ### Sums against a weight equal to `1` at one index -/
+/-! ### Sums against a weight equal to $`1` at one index -/
 
-/-- Summing `f a` against the weight `1` at `a = e` and `W` elsewhere gives `W ∑_a f a` plus
-`(1 - W) f e`. -/
+/-- Summing $`f(a)` against the weight $`1` at $`a = e` and {lean}`W` elsewhere gives
+$`W \sum_a f a` plus $`(1 - W) f(e)`. -/
 theorem sum_mul_ite_eq {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] (f : ι → R)
     (e : ι) (W : R) :
     ∑ a, f a * (if a = e then 1 else W) = W * ∑ a, f a + (1 - W) * f e := by

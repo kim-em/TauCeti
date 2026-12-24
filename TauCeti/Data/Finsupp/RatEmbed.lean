@@ -8,29 +8,36 @@ module
 public import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Finsupp.Pointwise
 import TauCeti.Data.Rat.NumDenDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise embedding of finitely supported natural functions into rationals
 
-Provides the additive homomorphism `TauCeti.ratEmbed : (σ →₀ ℕ) →+ (σ → ℚ)` embedding finitely
-supported natural-valued functions into rational-valued functions, together with its compatibility
-with `Finsupp.mapDomain` along equivalences (`TauCeti.ratEmbed_mapDomain`) and simultaneous
-denominator clearing on finite types (`TauCeti.exists_nat_smul_eq_ratEmbed`).
+Provides the additive homomorphism {forward_lean}`(TauCeti.ratEmbed : (σ →₀ ℕ) →+ (σ → ℚ))`
+embedding finitely supported natural-valued functions into rational-valued functions, together with
+its compatibility with {name}`Finsupp.mapDomain` along equivalences
+({forward}`TauCeti.ratEmbed_mapDomain`) and simultaneous denominator clearing on finite types
+({forward}`TauCeti.exists_nat_smul_eq_ratEmbed`).
 
 ## Main results
 
-* `TauCeti.ratEmbed`: additive homomorphism embedding `σ →₀ ℕ` into `σ → ℚ`.
-* `TauCeti.ratEmbed_injective` and `TauCeti.ratEmbed_mapDomain`: injectivity and equivariance under
-  `Finsupp.mapDomain` along an equivalence.
-* `TauCeti.exists_nat_smul_eq_ratEmbed`: any nonnegative rational family `x : σ → ℚ` on a finite
-  type clears denominators to `TauCeti.ratEmbed d` for some positive natural multiplier `D`.
+* {forward}`TauCeti.ratEmbed`: additive homomorphism embedding {forward_lean}`σ →₀ ℕ` into
+  $`\sigma \to \mathbb{Q}`.
+* {forward}`TauCeti.ratEmbed_injective` and {forward}`TauCeti.ratEmbed_mapDomain`: injectivity and
+  equivariance under {name}`Finsupp.mapDomain` along an equivalence.
+* {forward}`TauCeti.exists_nat_smul_eq_ratEmbed`: any nonnegative rational family
+  $`x : \sigma \to \mathbb{Q}` on a finite type clears denominators to
+  {forward_lean}`TauCeti.ratEmbed d` for some positive natural multiplier $`D`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Embed a finitely supported natural family `σ →₀ ℕ` coordinatewise into `σ → ℚ`. -/
+/-- Embed a finitely supported natural family {lean}`σ →₀ ℕ` coordinatewise into
+$`\sigma \to \mathbb{Q}`. -/
 noncomputable def ratEmbed {σ : Type*} : (σ →₀ ℕ) →+ (σ → ℚ) :=
   (FunLike.coeAddMonoidHom (σ →₀ ℚ) σ fun _ ↦ ℚ).comp
     (Finsupp.mapRange.addMonoidHom (Nat.castAddMonoidHom ℚ))
@@ -39,19 +46,20 @@ noncomputable def ratEmbed {σ : Type*} : (σ →₀ ℕ) →+ (σ → ℚ) :=
 theorem ratEmbed_apply {σ : Type*} (d : σ →₀ ℕ) (i : σ) : ratEmbed d i = (d i : ℚ) :=
   (rfl)
 
-/-- `ratEmbed` is injective. -/
+/-- {name}`ratEmbed` is injective. -/
 theorem ratEmbed_injective {σ : Type*} : Function.Injective (ratEmbed (σ := σ)) :=
   fun _ _ h ↦ Finsupp.ext fun i ↦ Nat.cast_injective (congrFun h i)
 
-/-- Mapping the domain of `d : σ →₀ ℕ` along an equivalence `e : σ ≃ τ` precomposes `ratEmbed d`
-with `e.symm`. -/
+/-- Mapping the domain of {lean}`d : σ →₀ ℕ` along an equivalence $`e : \sigma \simeq \tau`
+precomposes {lean}`ratEmbed d` with {lean}`e.symm`. -/
 theorem ratEmbed_mapDomain {σ τ : Type*} (e : σ ≃ τ) (d : σ →₀ ℕ) :
     ratEmbed (d.mapDomain e) = ratEmbed d ∘ e.symm :=
   funext fun i ↦ by
     simp [ratEmbed_apply, ← Finsupp.equivMapDomain_eq_mapDomain, Finsupp.equivMapDomain_apply]
 
-/-- Any nonnegative rational family `x : σ → ℚ` on a finite type clears denominators to
-`ratEmbed d` for some positive natural multiplier `D` and `d : σ →₀ ℕ`. -/
+/-- Any nonnegative rational family $`x : \sigma \to \mathbb{Q}` on a finite type clears
+denominators to {forward_lean}`ratEmbed d` for some positive natural multiplier $`D` and
+$`d` of type {lean}`σ →₀ ℕ`. -/
 theorem exists_nat_smul_eq_ratEmbed {σ : Type*} [Finite σ] {x : σ → ℚ} (hx : ∀ i, 0 ≤ x i) :
     ∃ (D : ℕ) (d : σ →₀ ℕ), 0 < D ∧ (D : ℚ) • x = ratEmbed d := by
   classical

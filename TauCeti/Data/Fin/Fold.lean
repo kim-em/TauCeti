@@ -7,16 +7,20 @@ module
 
 public import Batteries.Data.Fin.Fold
 public import Mathlib.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Folding composites over `Fin`
+# Folding composites over {name}`Fin`
 
-The fold `Fin.foldl l (fun g k ↦ φ k ∘ g) id` is the composite `φ (l - 1) ∘ ⋯ ∘ φ 0` of a finite
-sequence of maps. `Fin.foldl_comp_apply_of_succ_eq` evaluates it along a chain of states
-`w 0, …, w l` with `w (k + 1) = φ k (w k)`: the composite sends the first state to the last one.
+The fold {forward_lean}`Fin.foldl l (fun g k ↦ (φ : Fin l → α → α) k ∘ g) id` is the
+composite $`\varphi (l - 1) \circ \cdots \circ \varphi 0` of a finite sequence of maps.
+{forward}`Fin.foldl_comp_apply_of_succ_eq` evaluates it along a chain of states $`w 0, \ldots, w l`
+with $`w(k + 1) = \varphi(k)(w(k))`: the composite sends the first state to the last one.
 
-For varying intermediate types, `Fin.dfoldl_add` splits a dependent fold into two consecutive
-blocks at any intermediate index.
+For varying intermediate types, {forward}`Fin.dfoldl_add` splits a dependent fold into two
+consecutive blocks at any intermediate index.
 -/
 
 public section
@@ -24,7 +28,7 @@ public section
 namespace Fin
 
 /-- Split a dependent left fold at an arbitrary intermediate index. The first fold uses the
-first `m` transitions, and the second uses the remaining `n` transitions. -/
+first {lean}`m` transitions, and the second uses the remaining {lean}`n` transitions. -/
 theorem dfoldl_add {m n : ℕ} {α : Fin (m + n + 1) → Type*}
     (f : ∀ i : Fin (m + n), α i.castSucc → α i.succ) (x : α 0) :
     dfoldl (m + n) α f x =
@@ -41,8 +45,8 @@ theorem dfoldl_add {m n : ℕ} {α : Fin (m + n + 1) → Type*}
           (dfoldl m (fun i => α (i.castLE (by omega)))
             (fun i => f (i.castAdd (n + 1))) x)).symm)
 
-/-- A composite `φ (l - 1) ∘ ⋯ ∘ φ 0` sends the first state of a chain of states
-`w (k + 1) = φ k (w k)` to the last one. -/
+/-- A composite $`\varphi (l - 1) \circ \cdots \circ \varphi 0` sends the first state of a chain of
+states $`w(k + 1) = \varphi(k)(w(k))` to the last one. -/
 theorem foldl_comp_apply_of_succ_eq {α : Sort*} {l : ℕ} (φ : Fin l → α → α) (w : Fin (l + 1) → α)
     (hw : ∀ k, w k.succ = φ k (w k.castSucc)) :
     Fin.foldl l (fun g k ↦ φ k ∘ g) id (w 0) = w (Fin.last l) := by

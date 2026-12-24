@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Ring.Parity
 import Mathlib.Data.Bool.Basic
 
+set_option doc.verso true
+
 /-!
 # Alternating Boolean sequences
 
@@ -19,7 +21,7 @@ public section
 
 namespace Bool
 
-/-- Alternating Boolean sequence starting at `x`. -/
+/-- Alternating Boolean sequence starting at {lean}`x`. -/
 def altBool (x : Bool) (n : ℕ) : Bool :=
   (not^[n]) x
 
@@ -36,7 +38,7 @@ lemma altBool_not (x : Bool) (n : ℕ) : altBool (!x) n = !(altBool x n) := by
 lemma altBool_succ_eq_altBool_not (x : Bool) (n : ℕ) : altBool x (n + 1) = altBool (!x) n :=
   Function.iterate_succ_apply not n x
 
-/-- Alternating for `m + n` steps is the composition of the two colour changes. -/
+/-- Alternating for $`m + n` steps is the composition of the two colour changes. -/
 lemma altBool_add (x : Bool) (m n : ℕ) : altBool x (m + n) = altBool (altBool x m) n := by
   rw [Nat.add_comm m n]
   exact Function.iterate_add_apply not n m x
@@ -47,7 +49,8 @@ lemma altBool_add (x : Bool) (m n : ℕ) : altBool x (m + n) = altBool (altBool 
   have hnot : Function.Involutive not := not_not
   exact congrFun (hnot.iterate_two_mul n) x
 
-/-- Alternating for `m` steps and then `h` steps has the same effect as `h - m` steps. -/
+/-- Alternating for {lean}`m` steps and then {lean}`h` steps has the same effect as $`h - m` steps.
+-/
 lemma altBool_altBool_of_le (x : Bool) {m h : ℕ} (hm : m ≤ h) :
     altBool (altBool x m) h = altBool x (h - m) := by
   calc
@@ -66,8 +69,8 @@ lemma altBool_eq_iff_even (x : Bool) (n : ℕ) : altBool x n = x ↔ Even n := b
 lemma altBool_eq_not_iff_odd (x : Bool) (n : ℕ) : altBool x n = !x ↔ Odd n := by
   rw [Bool.eq_not_iff, ne_eq, altBool_eq_iff_even, Nat.not_even_iff_odd]
 
-/-- The signs of the initial and final colours differ by `(-1)^n` after `n` alternations,
-where `true` has sign `1`. -/
+/-- The signs of the initial and final colours differ by $`(-1)^n` after {lean}`n` alternations,
+where {name}`true` has sign $`1`. -/
 lemma neg_one_pow_mul_altBool_sign_mul_sign {S : Type*} [Ring S] (x : Bool) (n : ℕ) :
     (-1 : S) ^ n * (if altBool x n = true then (1 : S) else -1) *
       (if x = true then (1 : S) else -1) = 1 := by

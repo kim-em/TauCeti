@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Finset.BooleanAlgebra
 public import TauCeti.Order.NestedOrDisjoint
 import TauCeti.Data.Set.Pairwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laminar families and crossing bipartitions of finite sets
@@ -15,20 +18,20 @@ import TauCeti.Data.Set.Pairwise
 Two bipartitions cross if all four intersections of their sides are nonempty. Choosing the
 side avoiding a fixed root identifies pairwise non-crossing bipartitions with laminar families,
 that is, families of finite sets that are pairwise nested or disjoint in the sense of
-`TauCeti.NestedOrDisjoint`.
+{name}`TauCeti.NestedOrDisjoint`.
 
 ## Main declarations
 
-* `Finset.Crosses`: crossing of the bipartitions determined by two finite sets.
-* `Finset.sideAvoiding`: the side of a bipartition avoiding a chosen root.
-* `TauCeti.NestedOrDisjoint.not_crosses`: nested or disjoint sets do not cross.
-* `Finset.nestedOrDisjoint_sideAvoiding_iff`: the root convention for two cuts.
-* `Finset.pairwise_nestedOrDisjoint_image_sideAvoiding`: the root convention for a family.
+* {forward}`Finset.Crosses`: crossing of the bipartitions determined by two finite sets.
+* {forward}`Finset.sideAvoiding`: the side of a bipartition avoiding a chosen root.
+* {forward}`TauCeti.NestedOrDisjoint.not_crosses`: nested or disjoint sets do not cross.
+* {forward}`Finset.nestedOrDisjoint_sideAvoiding_iff`: the root convention for two cuts.
+* {forward}`Finset.pairwise_nestedOrDisjoint_image_sideAvoiding`: the root convention for a family.
 
 ## References
 
-* B. Korte and J. Vygen, *Combinatorial Optimization: Theory and Algorithms*, Section 8.6.
-* D. Gusfield, *Very Simple Methods for All Pairs Network Flow Analysis*, SIAM J. Comput. 19
+* B. Korte and J. Vygen, _Combinatorial Optimization: Theory and Algorithms_, Section 8.6.
+* D. Gusfield, _Very Simple Methods for All Pairs Network Flow Analysis_, SIAM J. Comput. 19
   (1990), 143–155.
 -/
 
@@ -51,7 +54,8 @@ family. This lets uncrossing arguments for symmetric set functions work with lam
 
 section Crossing
 
-/-- Two cuts `(S, Sᶜ)` and `(T, Tᶜ)` cross when each side of one meets each side of the other. -/
+/-- Two cuts $`(S, S^c)` and $`(T, T^c)` cross when each side of one meets each side of the other.
+-/
 def Crosses (S T : Finset V) : Prop :=
   (∃ v ∈ S, v ∈ T) ∧ (∃ v ∈ S, v ∉ T) ∧ (∃ v ∈ T, v ∉ S) ∧ ∃ v, v ∉ S ∧ v ∉ T
 
@@ -97,7 +101,7 @@ theorem _root_.TauCeti.NestedOrDisjoint.not_crosses {S T : Finset V}
 @[simp] theorem not_crosses_self (S : Finset V) : ¬Crosses S S :=
   (NestedOrDisjoint.refl S).not_crosses
 
-/-- **Root convention.** Two sets avoiding a common vertex do not cross exactly when they are
+/-- *Root convention.* Two sets avoiding a common vertex do not cross exactly when they are
 nested or disjoint: their union cannot cover all vertices. -/
 theorem not_crosses_iff_nestedOrDisjoint {r : V} {S T : Finset V} (hS : r ∉ S) (hT : r ∉ T) :
     ¬Crosses S T ↔ NestedOrDisjoint S T := by
@@ -105,7 +109,7 @@ theorem not_crosses_iff_nestedOrDisjoint {r : V} {S T : Finset V} (hS : r ∉ S)
   simp only [nestedOrDisjoint_def, Crosses, subset_iff, disjoint_left] at *
   grind
 
-/-- **Uncrossing preserves non-crossing.** The union of two meeting sets crosses no cut that
+/-- *Uncrossing preserves non-crossing.* The union of two meeting sets crosses no cut that
 neither of them crosses. -/
 theorem not_crosses_union [DecidableEq V] {S T U : Finset V} (hST : (S ∩ T).Nonempty)
     (hSU : ¬Crosses S U) (hTU : ¬Crosses T U) : ¬Crosses (S ∪ T) U := by
@@ -115,7 +119,7 @@ theorem not_crosses_union [DecidableEq V] {S T U : Finset V} (hST : (S ∩ T).No
 
 variable [Fintype V] [DecidableEq V]
 
-/-- The side of the cut `(S, Sᶜ)` not containing the root vertex `r`. -/
+/-- The side of the cut $`(S, S^c)` not containing the root vertex {lean}`r`. -/
 def sideAvoiding (r : V) (S : Finset V) : Finset V := if r ∈ S then Sᶜ else S
 
 /-- The side avoiding the root does not contain it. -/
@@ -153,16 +157,16 @@ the cut from the root. -/
     Crosses S (sideAvoiding r T) ↔ Crosses S T := by
   by_cases h : r ∈ T <;> simp [sideAvoiding, h]
 
-/-- **Root convention.** The sides of two cuts avoiding a fixed root vertex are nested or
+/-- *Root convention.* The sides of two cuts avoiding a fixed root vertex are nested or
 disjoint exactly when the cuts do not cross. -/
 @[simp] theorem nestedOrDisjoint_sideAvoiding_iff {r : V} {S T : Finset V} :
     NestedOrDisjoint (sideAvoiding r S) (sideAvoiding r T) ↔ ¬Crosses S T := by
   rw [← not_crosses_iff_nestedOrDisjoint (notMem_sideAvoiding r S) (notMem_sideAvoiding r T),
     crosses_sideAvoiding_left, crosses_sideAvoiding_right]
 
-/-- **Root convention.** A family of cuts is pairwise non-crossing exactly when representing
+/-- *Root convention.* A family of cuts is pairwise non-crossing exactly when representing
 each cut by its side avoiding a fixed root vertex gives a laminar family. The map to these sides
-is not injective: the distinct finsets `S` and `Sᶜ` represent the same cut, so they have the same
+is not injective: the distinct finsets $`S` and $`S^c` represent the same cut, so they have the same
 side avoiding the root. They do not cross, as that side is nested with itself. -/
 theorem pairwise_nestedOrDisjoint_image_sideAvoiding (r : V) {𝒞 : Set (Finset V)} :
     (sideAvoiding r '' 𝒞).Pairwise NestedOrDisjoint ↔ 𝒞.Pairwise fun S T ↦ ¬Crosses S T := by

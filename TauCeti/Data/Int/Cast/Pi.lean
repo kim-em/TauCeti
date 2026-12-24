@@ -8,16 +8,20 @@ module
 public import Mathlib.Algebra.Notation.Pi.Basic
 public import Mathlib.Data.Int.Cast.Basic
 
+set_option doc.verso true
+
 /-!
 # Integer casts of single-coordinate vectors
 
-Casting the entries of `Pi.single i n` amounts to casting its coefficient. In particular,
-the standard coordinate vectors are preserved when passing from integers to rationals.
+Casting the entries of {name}`Pi.single` applied to $`i` and $`n` amounts to casting its
+coefficient. In particular, the standard coordinate vectors are preserved when passing from integers
+to rationals.
 -/
 
 public section
 
-/-- Casting the value of `Pi.single i n` at `j` gives the value of `Pi.single i (n : R)` at `j`. -/
+/-- Casting the value of {name}`Pi.single` applied to $`i` and $`n` at {lean}`j` gives the value of
+{name}`Pi.single` applied to $`i` and $`n` cast to $`R` at {lean}`j`. -/
 @[simp, norm_cast]
 theorem Pi.intCast_single_apply {ι R : Type*} [DecidableEq ι] [AddGroupWithOne R]
     (i : ι) (n : ℤ) (j : ι) :

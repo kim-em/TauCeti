@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting functions with small range
 
-A function into a nonempty finite type `β` visiting at most `r` values factors through `Fin r`.
-Counting the two maps in this factorization bounds the number of such functions by
-`|β|^r * r^|α|`. This deliberately coarse bound controls sums over matrix trace words with fewer
-than the leading number of vertices.
+A function into a nonempty finite type $`\beta` visiting at most $`r` values factors through
+{forward_lean}`Fin r`. Counting the two maps in this factorization bounds the number of such
+functions by $`|\beta|^r \cdot r^{|\alpha|}`. This deliberately coarse bound controls sums over
+matrix trace words with fewer than the leading number of vertices.
 
 ## Main results
 
-* `TauCeti.card_filter_card_image_le`: at most `|β|^r * r^|α|` functions `α → β` visit at most `r`
-  values.
-* `TauCeti.card_filter_card_image_union_le`: at most `|β|^r * r^(|ι₁| + |ι₂|)` pairs `(ι₁ → β) ×
-  (ι₂ → β)` have combined range of size at most `r`.
+* {forward}`TauCeti.card_filter_card_image_le`: at most $`|\beta|^r \cdot r^{|\alpha|}` functions
+  $`\alpha \to \beta` visit at most $`r` values.
+* {forward}`TauCeti.card_filter_card_image_union_le`: at most
+  $`|\beta|^r \cdot r^{|\iota_1| + |\iota_2|}` pairs
+  $`(\iota_1 \to \beta) \times (\iota_2 \to \beta)` have combined range of size at most $`r`.
 -/
 
 public section
@@ -30,8 +34,9 @@ namespace TauCeti
 
 open Finset
 
-/-- There are at most `|β|^r * r^|α|` functions from `α` to a nonempty finite type `β` that
-visit at most `r` values. The domain and `r` may be empty or zero. -/
+/-- There are at most $`|\beta|^r \cdot r^{|\alpha|}` functions from {lean}`α` to a nonempty finite
+type {lean}`β` that visit at most {lean}`r` values. The domain and {lean}`r` may be empty or zero.
+-/
 theorem card_filter_card_image_le {α β : Type*} [Fintype α] [Fintype β] [Nonempty β]
     [DecidableEq α] [DecidableEq β] (r : ℕ) :
     #{f : α → β | #(univ.image f) ≤ r} ≤ Fintype.card β ^ r * r ^ Fintype.card α := by
@@ -53,9 +58,9 @@ theorem card_filter_card_image_le {α β : Type*} [Fintype α] [Fintype β] [Non
         ⟨f a, mem_image_of_mem f (mem_univ a)⟩
   simpa using card_le_card_of_surjOn _ hsurj
 
-/-- At most `|β|^r * r^(|ι₁| + |ι₂|)` pairs of functions from `ι₁` and `ι₂` into a nonempty
-finite type `β` have combined range of size at most `r`. Either domain or `r` may be empty or
-zero. -/
+/-- At most $`|\beta|^r \cdot r^{|\iota_1| + |\iota_2|}` pairs of functions from {lean}`ι₁` and
+{lean}`ι₂` into a nonempty finite type {lean}`β` have combined range of size at most {lean}`r`.
+Either domain or {lean}`r` may be empty or zero. -/
 theorem card_filter_card_image_union_le {ι₁ ι₂ β : Type*} [Fintype ι₁] [Fintype ι₂]
     [Fintype β] [Nonempty β] [DecidableEq ι₁] [DecidableEq ι₂] [DecidableEq β] (r : ℕ) :
     #{p : (ι₁ → β) × (ι₂ → β) | #(univ.image p.1 ∪ univ.image p.2) ≤ r} ≤

@@ -41,8 +41,8 @@ from computable pieces:
 * {forward}`Set.Finite.computablePred`, {forward}`Set.Infinite.of_not_computablePred`: membership in
   a finite set is computable, so every noncomputable set is infinite;
 * {forward}`Set.computablePred_mem_setOf_even`: the set of even numbers is computable;
-* {forward}`Nat.computablePred_mem_pairColumn`: membership in a fixed column {name}`Nat.pairColumn` of $`e` is
-  computable.
+* {forward}`Nat.computablePred_mem_pairColumn`: membership in a fixed column {name}`Nat.pairColumn`
+  of $`e` is computable.
 
 ## References
 

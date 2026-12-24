@@ -9,38 +9,47 @@ public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Data.Sum.Basic
 public import Mathlib.Basic.IsEmpty.Defs
 public import Mathlib.Basic.Nontrivial.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sum types: swapping, distinct pairs, injective maps out of a sum, and finite families
 
-Swapping a sum commutes with mapping its components, with the component maps exchanged, and it
-takes the value `inr a` (respectively `inl b`) only at `inl a` (respectively `inr b`).
+Swapping a sum commutes with mapping its components, with the component maps exchanged, and it takes
+the value {forward_lean (ns := Sum)}`inr a` (respectively {forward_lean (ns := Sum)}`inl b`) only at
+{forward_lean (ns := Sum)}`inl a` (respectively {forward_lean (ns := Sum)}`inr b`).
 
-In `α ⊕ α`, each label `p` has a partner `p.swap` with the same underlying element of `α`. Two
-labels that are neither equal nor partners have distinct underlying elements, so `α` has at least
-two elements.
+In $`\alpha \oplus \alpha`, each label $`p` has a partner {name}`Sum.swap` of $`p` with the same
+underlying element of $`\alpha`. Two labels that are neither equal nor partners have distinct
+underlying elements, so $`\alpha` has at least two elements.
 
-A map `Sum.elim f g` out of a sum stays injective when its two parts are reindexed by injective
-maps, and it is injective as soon as `f` is when the second summand is empty. A map
-`Sum.elim (Sum.elim f g) h` out of a nested sum stays injective when its two inner parts are
-exchanged and all three parts are reindexed by injective maps.
+A map {forward_lean}`Sum.elim f g` out of a sum stays injective when its two parts are reindexed by
+injective maps, and it is injective as soon as $`f` is when the second summand is empty. A map
+{forward_lean}`Sum.elim (Sum.elim f g) h` out of a nested sum stays injective when its two inner
+parts are exchanged and all three parts are reindexed by injective maps.
 
-A family of types `Sum.elim β₁ β₂` indexed by `α ⊕ β` consists of finite types when `β₁` and `β₂`
-do (`Sum.instFiniteElim`).
+A family of types {forward_lean}`Sum.elim β₁ β₂` indexed by $`\alpha \oplus \beta` consists of
+finite types when $`\beta_1` and $`\beta_2` do ({forward}`Sum.instFiniteElim`).
 
 ## Main results
 
-* `Sum.swap_map`: swapping after mapping exchanges the two component maps.
-* `Sum.swap_eq_inr_iff`, `Sum.swap_eq_inl_iff`: `x.swap = inr a` exactly when `x = inl a`, and
-  `x.swap = inl b` exactly when `x = inr b`.
-* `Sum.nontrivial_of_ne_of_ne_swap`: if `q ≠ p` and `q ≠ p.swap` in `α ⊕ α`, then `α` is
+* {forward}`Sum.swap_map`: swapping after mapping exchanges the two component maps.
+* {forward}`Sum.swap_eq_inr_iff`, {forward}`Sum.swap_eq_inl_iff`:
+  {forward_lean (ns := Sum)}`Sum.swap x = inr a` exactly when {forward_lean (ns := Sum)}`x = inl a`,
+  and {forward_lean (ns := Sum)}`Sum.swap x = inl b` exactly when
+  {forward_lean (ns := Sum)}`x = inr b`.
+* {forward}`Sum.nontrivial_of_ne_of_ne_swap`: if $`q \ne p` and
+  {forward_lean (ns := Sum)}`q ≠ Sum.swap p` in $`\alpha \oplus \alpha`, then $`\alpha` is
   nontrivial.
-* `Function.Injective.sumElim_comp`: if `Sum.elim f g` is injective, so is
-  `Sum.elim (f ∘ e₁) (g ∘ e₂)` for injective `e₁`, `e₂`.
-* `Function.Injective.sumElim_of_isEmpty`: if `f` is injective and `β` is empty, then
-  `Sum.elim f g` is injective for every `g : β → γ`.
-* `Function.Injective.sumElim_sumElim_swap_comp`: if `Sum.elim (Sum.elim f g) h` is injective, so
-  is `Sum.elim (Sum.elim (g ∘ e₂) (f ∘ e₁)) (h ∘ e₃)` for injective `e₁`, `e₂`, `e₃`.
+* {forward}`Function.Injective.sumElim_comp`: if {forward_lean}`Sum.elim f g` is injective, so is
+  {forward_lean}`Sum.elim (f ∘ e₁) (g ∘ e₂)` for injective $`e_1`, $`e_2`.
+* {forward}`Function.Injective.sumElim_of_isEmpty`: if $`f` is injective and $`\beta` is empty, then
+  {forward_lean}`Sum.elim f g` is injective for every $`g : \beta \to \gamma`.
+* {forward}`Function.Injective.sumElim_sumElim_swap_comp`: if
+  {forward_lean}`Sum.elim (Sum.elim f g) h` is injective, so is
+  {forward_lean}`Sum.elim (Sum.elim (g ∘ e₂) (f ∘ e₁)) (h ∘ e₃)` for injective $`e_1`, $`e_2`,
+  $`e_3`.
 -/
 
 public section
@@ -55,27 +64,27 @@ theorem swap_map {α β γ δ : Type*} (f : α → γ) (g : β → δ) (x : α �
     (x.map f g).swap = x.swap.map g f := by
   cases x <;> rfl
 
-/-- `Sum.swap` takes the value `inr a` only at `inl a`. -/
+/-- {name}`Sum.swap` takes the value {lean}`inr a` only at {lean}`inl a`. -/
 @[simp]
 theorem swap_eq_inr_iff {α β : Type*} {x : α ⊕ β} {a : α} : x.swap = inr a ↔ x = inl a := by
   cases x <;> simp
 
-/-- `Sum.swap` takes the value `inl b` only at `inr b`. -/
+/-- {name}`Sum.swap` takes the value {lean}`inl b` only at {lean}`inr b`. -/
 @[simp]
 theorem swap_eq_inl_iff {α β : Type*} {x : α ⊕ β} {b : β} : x.swap = inl b ↔ x = inr b := by
   cases x <;> simp
 
 variable {α : Type*}
 
-/-- If two labels of `α ⊕ α` are neither equal nor partners under `Sum.swap`, then their underlying
-elements of `α` differ, so `α` is nontrivial. -/
+/-- If two labels of $`\alpha \oplus \alpha` are neither equal nor partners under {name}`Sum.swap`,
+then their underlying elements of {lean}`α` differ, so {lean}`α` is nontrivial. -/
 theorem nontrivial_of_ne_of_ne_swap {p q : α ⊕ α} (h : q ≠ p) (h' : q ≠ p.swap) :
     Nontrivial α := by
   rcases p with a | a <;> rcases q with b | b <;>
     exact ⟨b, a, fun hba => by subst hba; simp_all⟩
 
-/-- The family `Sum.elim β₁ β₂` of types indexed by `α ⊕ β` takes finite values when `β₁` and `β₂`
-do. -/
+/-- The family {lean}`Sum.elim β₁ β₂` of types indexed by $`\alpha \oplus \beta` takes finite values
+when {lean}`β₁` and {lean}`β₂` do. -/
 instance instFiniteElim {β : Type*} {β₁ : α → Sort u} {β₂ : β → Sort u} [∀ a, Finite (β₁ a)]
     [∀ b, Finite (β₂ b)] : ∀ i : α ⊕ β, Finite (Sum.elim β₁ β₂ i)
   | .inl a => inferInstanceAs (Finite (β₁ a))

@@ -9,49 +9,56 @@ public import Mathlib.Data.List.Rotate
 public import Mathlib.Data.Nat.ModEq
 
 import TauCeti.Data.List.Infix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commuting and conjugate words
 
 Elementary combinatorics of words (lists) under concatenation, after Lyndon and Schützenberger:
-these are the free-monoid lemmas on which their solution of the equation `a^M = b^N c^P` in a free
-group rests. Write `wⁿ` for the concatenation `(replicate n w).flatten` of `n` copies of `w`.
+these are the free-monoid lemmas on which their solution of the equation $`a^M = b^N c^P` in a free
+group rests. Write $`w^n` for the concatenation {forward_lean (ns := List)}`(replicate n w).flatten`
+of $`n` copies of $`w`.
 
-* A solution of the conjugacy equation `a ++ b = b ++ c` with `a ≠ []` has the form
-  `a = u ++ v`, `b = (u ++ v)ᵏ ++ u`, `c = v ++ u` (`List.exists_flatten_replicate_of_append_eq`).
-* Two words that commute, `a ++ b = b ++ a`, are powers of a common word
-  (`List.exists_eq_flatten_replicate_of_append_comm`).
-* If powers of `a` and of `b` have a common prefix of length `|a| + |b|`, then `a` and `b`
-  commute (`List.append_comm_of_prefix_flatten_replicate`); this is a weak form of the
-  periodicity lemma of Fine and Wilf (`List.HasPeriod.gcd`). In particular `aᵐ = bⁿ` with
-  `m ≠ 0` forces `a` and `b` to commute (`List.append_comm_of_flatten_replicate_eq`).
-* A word `l` that is not a power `uⁿ` of a word with `n ≥ 2` is fixed by no nontrivial rotation:
-  `l.rotate k = l` only when `|l|` divides `k` (`List.rotate_eq_self_iff_length_dvd`), so that its
-  rotations by `i` and by `j` agree exactly when `i ≡ j` modulo `|l|`
-  (`List.rotate_eq_rotate_iff_modEq`). Hence a word at least as long as `l` occurs in the powers of
-  `l` only at positions in a single residue class modulo `|l|`
-  (`List.modEq_of_prefix_drop_flatten_replicate`).
+* A solution of the conjugacy equation $`a ++ b = b ++ c` with $`a \ne []` has the form
+  $`a = u ++ v`, $`b = (u ++ v)^k ++ u`, $`c = v ++ u`
+  ({forward}`List.exists_flatten_replicate_of_append_eq`).
+* Two words that commute, $`a ++ b = b ++ a`, are powers of a common word
+  ({forward}`List.exists_eq_flatten_replicate_of_append_comm`).
+* If powers of $`a` and of $`b` have a common prefix of length $`|a| + |b|`, then $`a` and $`b`
+  commute ({forward}`List.append_comm_of_prefix_flatten_replicate`); this is a weak form of the
+  periodicity lemma of Fine and Wilf
+  ({name (scope := "Mathlib.Data.List.PeriodicityLemma")}`List.HasPeriod.gcd`). In particular
+  $`a^m = b^n` with $`m \ne 0` forces $`a` and $`b` to commute
+  ({forward}`List.append_comm_of_flatten_replicate_eq`).
+* A word $`l` that is not a power $`u^n` of a word with $`n \ge 2` is fixed by no nontrivial
+  rotation: $`\operatorname{rotate}(l, k) = l` only when $`|l|` divides $`k`
+  ({forward}`List.rotate_eq_self_iff_length_dvd`), so that its rotations by $`i` and by $`j` agree
+  exactly when $`i \equiv j` modulo $`|l|` ({forward}`List.rotate_eq_rotate_iff_modEq`). Hence a
+  word at least as long as $`l` occurs in the powers of $`l` only at positions in a single residue
+  class modulo $`|l|` ({forward}`List.modEq_of_prefix_drop_flatten_replicate`).
 
-Following Lyndon and Schützenberger, call a word *primitive* if it is not a power `uˡ` with
-`l ≥ 2`; the empty word `[] = []²` is not primitive.
+Following Lyndon and Schützenberger, call a word _primitive_ if it is not a power $`u^l` with
+$`l \ge 2`; the empty word $`[] = []^2` is not primitive.
 
 * Every nonempty word is a nonzero power of a primitive word
-  (`List.exists_eq_flatten_replicate_forall_ne_flatten_replicate`).
-* Two primitive words that commute are equal (`List.eq_of_append_comm`).
-* If `a` and `b` are primitive and powers of `a` and of `b` have a common prefix of length
-  `|a| + |b|`, then `a = b` (`List.eq_of_prefix_flatten_replicate`).
-* Primitive words with a common nonzero power are equal (`List.eq_of_flatten_replicate_eq`).
-  Thus both the primitive root and its exponent are unique
-  (`List.existsUnique_eq_flatten_replicate_forall_ne_flatten_replicate`).
+  ({forward}`List.exists_eq_flatten_replicate_forall_ne_flatten_replicate`).
+* Two primitive words that commute are equal ({forward}`List.eq_of_append_comm`).
+* If $`a` and $`b` are primitive and powers of $`a` and of $`b` have a common prefix of length
+  $`|a| + |b|`, then $`a = b` ({forward}`List.eq_of_prefix_flatten_replicate`).
+* Primitive words with a common nonzero power are equal
+  ({forward}`List.eq_of_flatten_replicate_eq`). Thus both the primitive root and its exponent are
+  unique ({forward}`List.existsUnique_eq_flatten_replicate_forall_ne_flatten_replicate`).
 
 ## References
 
-* R. C. Lyndon, M. P. Schützenberger, *The equation `a^M = b^N c^P` in a free group*, Michigan
+* R. C. Lyndon, M. P. Schützenberger, _The equation $`a^M = b^N c^P` in a free group_, Michigan
   Math. J. 9 (1962), 289–298, §2, Lemmas 2–5 and Corollaries 4.1–4.2.
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.4, before Lemma 20 (uniqueness of the cut), and §7.1, proof of Lemma 57 (a word
   fixed by a nontrivial cyclic shift is a proper power).
-* N. J. Fine, H. S. Wilf, *Uniqueness theorems for periodic functions*, Proc. Amer. Math. Soc. 16
+* N. J. Fine, H. S. Wilf, _Uniqueness theorems for periodic functions_, Proc. Amer. Math. Soc. 16
   (1965), 109–114.
 -/
 
@@ -61,8 +68,8 @@ namespace List
 
 variable {α : Type*}
 
-/-- **The conjugacy equation for words.** If `a ++ b = b ++ c` with `a ≠ []`, then `a = u ++ v`,
-`c = v ++ u` and `b = (u ++ v)ᵏ ++ u` for some words `u`, `v` and some `k`. -/
+/-- *The conjugacy equation for words.* If $`a ++ b = b ++ c` with $`a \ne []`, then $`a = u ++ v`,
+$`c = v ++ u` and $`b = (u ++ v)^k ++ u` for some words $`u`, $`v` and some $`k`. -/
 theorem exists_flatten_replicate_of_append_eq {a b c : List α} (h : a ++ b = b ++ c)
     (ha : a ≠ []) : ∃ u v : List α, ∃ k : ℕ, a = u ++ v ∧ c = v ++ u ∧
       b = (replicate k (u ++ v)).flatten ++ u := by
@@ -73,8 +80,8 @@ theorem exists_flatten_replicate_of_append_eq {a b c : List α} (h : a ++ b = b 
       exact ⟨u, v, k + 1, rfl, rfl, by simp [replicate_succ]⟩
     · exact ⟨b, v, 0, rfl, rfl, by simp⟩
 
-/-- **Commuting words are powers of a common word.** If `a ++ b = b ++ a`, then `a = wⁱ` and
-`b = wʲ` for a single word `w`. -/
+/-- *Commuting words are powers of a common word.* If $`a ++ b = b ++ a`, then $`a = w^i` and
+$`b = w^j` for a single word $`w`. -/
 theorem exists_eq_flatten_replicate_of_append_comm {a b : List α} (h : a ++ b = b ++ a) :
     ∃ w : List α, ∃ i j : ℕ, a = (replicate i w).flatten ∧ b = (replicate j w).flatten := by
   induction hn : a.length + b.length using Nat.strong_induction_on generalizing a b with
@@ -89,10 +96,10 @@ theorem exists_eq_flatten_replicate_of_append_comm {a b : List α} (h : a ++ b =
     · obtain ⟨w, i, j, rfl, rfl⟩ := ih _ (by simp [← hn, length_pos_iff, hb]) ha' rfl
       exact ⟨w, i + j, i, by rw [replicate_add, flatten_append], rfl⟩
 
-/-- If a power of `a` and a power of `b` have a common prefix of length at least
-`|a| + |b|`, then `a` and `b` commute. With the optimal length `|a| + |b| - gcd(|a|, |b|)` in
-place of `|a| + |b|` this follows from the periodicity lemma of Fine and Wilf
-(`List.HasPeriod.gcd`). -/
+/-- If a power of {lean}`a` and a power of {lean}`b` have a common prefix of length at least
+$`|a| + |b|`, then {lean}`a` and {lean}`b` commute. With the optimal length
+$`|a| + |b| - \gcd(|a|, |b|)` in place of $`|a| + |b|` this follows from the periodicity lemma of
+Fine and Wilf ({name (scope := "Mathlib.Data.List.PeriodicityLemma")}`List.HasPeriod.gcd`). -/
 theorem append_comm_of_prefix_flatten_replicate {a b x : List α} {m n : ℕ}
     (ha : x <+: (replicate m a).flatten) (hb : x <+: (replicate n b).flatten)
     (hx : a.length + b.length ≤ x.length) : a ++ b = b ++ a := by
@@ -112,8 +119,8 @@ theorem append_comm_of_prefix_flatten_replicate {a b x : List α} {m n : ℕ}
     (key hb) (by simpa [Nat.add_comm] using hx)
   exact (prefix_of_prefix_length_le h₁ h₂ hlen.le).eq_of_length hlen
 
-/-- Words with a common nonzero power commute: `aᵐ = bⁿ` with `m ≠ 0` gives
-`a ++ b = b ++ a`. For `m = n = 0` both powers are `[]` and nothing follows. -/
+/-- Words with a common nonzero power commute: $`a^m = b^n` with $`m \ne 0` gives
+$`a ++ b = b ++ a`. For $`m = n = 0` both powers are {lean}`[]` and nothing follows. -/
 theorem append_comm_of_flatten_replicate_eq {a b : List α} {m n : ℕ} (hm : m ≠ 0)
     (h : (replicate m a).flatten = (replicate n b).flatten) : a ++ b = b ++ a := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -128,15 +135,16 @@ theorem append_comm_of_flatten_replicate_eq {a b : List α} {m n : ℕ} (hm : m 
     have := Nat.le_mul_of_pos_left b.length hn
     lia
 
-/-- `m` concatenated copies of `n` concatenated copies of `w` are `m * n` concatenated copies of
-`w`: `(wⁿ)ᵐ = wᵐⁿ`. -/
+/-- {lean}`m` concatenated copies of {lean}`n` concatenated copies of {lean}`w` are $`m \cdot n`
+concatenated copies of {lean}`w`: $`(w^n)^m = w^{mn}`. -/
 @[simp]
 theorem flatten_replicate_flatten_replicate (w : List α) (m n : ℕ) :
     (replicate m (replicate n w).flatten).flatten = (replicate (m * n) w).flatten := by
   rw [← flatten_replicate_replicate, flatten_flatten, map_replicate]
 
-/-- **Lyndon–Schützenberger, Corollary 4.2**, existence half: a nonempty word `w` is a nonzero
-power `rᵏ` of a primitive word `r`, that is, of a word that is not a power `uˡ` with `l ≥ 2`. -/
+/-- *Lyndon–Schützenberger, Corollary 4.2*, existence half: a nonempty word {lean}`w` is a nonzero
+power $`r^k` of a primitive word $`r`, that is, of a word that is not a power $`u^l` with
+$`l \ge 2`. -/
 theorem exists_eq_flatten_replicate_forall_ne_flatten_replicate {w : List α} (hw : w ≠ []) :
     ∃ r : List α, ∃ k : ℕ, k ≠ 0 ∧ w = (replicate k r).flatten ∧
       ∀ u : List α, ∀ l : ℕ, 2 ≤ l → r ≠ (replicate l u).flatten := by
@@ -167,9 +175,9 @@ theorem eq_of_append_comm {a b : List α}
     · exact absurd rfl (hk w (k + 2) (by lia))
   rw [key i ha, key j hb]
 
-/-- **Lyndon–Schützenberger, Lemma 5.** If the words `a` and `b` are primitive, that is, neither
-is a power `uˡ` with `l ≥ 2`, and a power of `a` and a power of `b` have a common prefix of length
-at least `|a| + |b|`, then `a = b`. -/
+/-- *Lyndon–Schützenberger, Lemma 5.* If the words {lean}`a` and {lean}`b` are primitive, that is,
+neither is a power $`u^l` with $`l \ge 2`, and a power of {lean}`a` and a power of {lean}`b` have a
+common prefix of length at least $`|a| + |b|`, then $`a = b`. -/
 theorem eq_of_prefix_flatten_replicate {a b x : List α} {m n : ℕ}
     (ha : ∀ u : List α, ∀ l : ℕ, 2 ≤ l → a ≠ (replicate l u).flatten)
     (hb : ∀ u : List α, ∀ l : ℕ, 2 ≤ l → b ≠ (replicate l u).flatten)
@@ -177,7 +185,8 @@ theorem eq_of_prefix_flatten_replicate {a b x : List α} {m n : ℕ}
     (hx : a.length + b.length ≤ x.length) : a = b :=
   eq_of_append_comm ha hb (append_comm_of_prefix_flatten_replicate h₁ h₂ hx)
 
-/-- A word that is not a power `uⁿ` of a word `u` with `n ≥ 2` is nonempty, since `[] = []²`. -/
+/-- A word that is not a power $`u^n` of a word $`u` with $`n \ge 2` is nonempty, since
+$`[] = []^2`. -/
 theorem ne_nil_of_not_exists_eq_flatten_replicate {l : List α}
     (hl : ¬∃ u n, 2 ≤ n ∧ l = (replicate n u).flatten) : l ≠ [] := by
   rintro rfl
@@ -207,9 +216,9 @@ theorem existsUnique_eq_flatten_replicate_forall_ne_flatten_replicate {w : List 
     simpa [hsr] using congrArg length (hwl.symm.trans hwk)
   exact Nat.eq_of_mul_eq_mul_right hr₀ hlen
 
-/-- **A word that is not a power is fixed by no nontrivial rotation** ([IFT], §7.1, proof of
-Lemma 57). If `l` is not a power `uⁿ` of a word `u` with `n ≥ 2`, then rotating `l` by `k` gives
-`l` back exactly when `|l|` divides `k`. -/
+/-- *A word that is not a power is fixed by no nontrivial rotation* (\[IFT\], §7.1, proof of Lemma
+57). If {lean}`l` is not a power $`u^n` of a word $`u` with $`n \ge 2`, then rotating {lean}`l` by
+{lean}`k` gives {lean}`l` back exactly when $`|l|` divides {lean}`k`. -/
 theorem rotate_eq_self_iff_length_dvd {l : List α}
     (hl : ¬∃ u n, 2 ≤ n ∧ l = (replicate n u).flatten) {k : ℕ} :
     l.rotate k = l ↔ l.length ∣ k := by
@@ -228,9 +237,9 @@ theorem rotate_eq_self_iff_length_dvd {l : List α}
   calc l = l.take (k % l.length) ++ l.drop (k % l.length) := (take_append_drop _ _).symm
     _ = (replicate (i + j) u).flatten := by rw [hi, hj, replicate_add, flatten_append]
 
-/-- Let `l` be a word that is not a power `uⁿ` of a word with `n ≥ 2`. Its rotations by amounts
-that are not congruent modulo `|l|` are distinct: rotating `l` by `i` and by `j` gives the same
-word exactly when `i ≡ j` modulo `|l|`. -/
+/-- Let {lean}`l` be a word that is not a power $`u^n` of a word with $`n \ge 2`. Its rotations by
+amounts that are not congruent modulo $`|l|` are distinct: rotating {lean}`l` by {lean}`i` and by
+{lean}`j` gives the same word exactly when $`i \equiv j` modulo $`|l|`. -/
 theorem rotate_eq_rotate_iff_modEq {l : List α}
     (hl : ¬∃ u n, 2 ≤ n ∧ l = (replicate n u).flatten) {i j : ℕ} :
     l.rotate i = l.rotate j ↔ i ≡ j [MOD l.length] := by
@@ -242,10 +251,10 @@ theorem rotate_eq_rotate_iff_modEq {l : List α}
     rw [← rotate_eq_rotate (n := i), rotate_rotate, Nat.sub_add_cancel hij, h]
   exact (Nat.modEq_iff_dvd' hij).2 ((rotate_eq_self_iff_length_dvd hl).1 hfix)
 
-/-- **Uniqueness of the cut** ([IFT], §5.4, before Lemma 20). Let `l` be a word that is not a power
-`uⁿ` of a word with `n ≥ 2`. If a word `w` at least as long as `l` occurs in the concatenation of
-copies of `l` at the positions `o` and `o'` (of possibly different numbers of copies), then
-`o ≡ o'` modulo `|l|`. -/
+/-- *Uniqueness of the cut* (\[IFT\], §5.4, before Lemma 20). Let {lean}`l` be a word that is not a
+power $`u^n` of a word with $`n \ge 2`. If a word {lean}`w` at least as long as {lean}`l` occurs in
+the concatenation of copies of {lean}`l` at the positions {lean}`o` and {lean}`o'` (of possibly
+different numbers of copies), then $`o \equiv o'` modulo $`|l|`. -/
 theorem modEq_of_prefix_drop_flatten_replicate {w l : List α}
     (hl : ¬∃ u n, 2 ≤ n ∧ l = (replicate n u).flatten) (hw : l.length ≤ w.length) {m m' o o' : ℕ}
     (h : w <+: ((replicate m l).flatten).drop o)

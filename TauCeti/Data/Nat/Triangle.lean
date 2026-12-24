@@ -7,23 +7,26 @@ module
 
 public import Mathlib.Order.Monotone.Basic
 import Mathlib.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular numbers
 
-The triangular numbers `m (m + 1) / 2` are strictly increasing in `m`, so each natural number is
-the triangular number of at most one `m`, and `m ≤ m (m + 1) / 2`.
+The triangular numbers $`m(m + 1) / 2` are strictly increasing in $`m`, so each natural number is
+the triangular number of at most one $`m`, and $`m \le m (m + 1) / 2`.
 
 ## Main results
 
-* `Nat.strictMono_mul_succ_div_two`: `m ↦ m (m + 1) / 2` is strictly increasing.
+* {forward}`Nat.strictMono_mul_succ_div_two`: $`m \mapsto m (m + 1) / 2` is strictly increasing.
 -/
 
 public section
 
 namespace Nat
 
-/-- The triangular numbers `m (m + 1) / 2` are strictly increasing. -/
+/-- The triangular numbers $`m(m + 1) / 2` are strictly increasing. -/
 theorem strictMono_mul_succ_div_two : StrictMono fun m : ℕ ↦ m * (m + 1) / 2 := by
   refine strictMono_nat_of_lt_succ fun m ↦ ?_
   -- `(m + 2) (m + 1) / 2 = (m + 1) m / 2 + (m + 1)`

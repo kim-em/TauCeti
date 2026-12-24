@@ -11,35 +11,46 @@ public import Mathlib.Data.Finset.Piecewise
 public import Mathlib.Data.Fintype.Defs
 public import Mathlib.Order.Preorder.Chain
 public import TauCeti.Data.Finset.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of sign vectors
 
-A sign vector `τ : ι → SignType` specializes `σ` when it is obtained from `σ` by replacing some
-of its signs with zero. This is a partial order on sign vectors: the face order of sign cells of
-an arrangement, and, read upwards, the order of the critical points of the Euclidean quartic.
+A sign vector $`\tau : \iota \to \operatorname{SignType}` specializes $`\sigma` when it is obtained
+from $`\sigma` by replacing some of its signs with zero. This is a partial order on sign vectors:
+the face order of sign cells of an arrangement, and, read upwards, the order of the critical points
+of the Euclidean quartic.
 
 ## Main definitions
 
-* `TauCeti.SignSpecializes τ σ`: each coordinate of `τ` is zero or equal to that of `σ`.
-* `TauCeti.signSupport σ`: the finite set of coordinates where `σ` is nonzero.
+* {forward_lean}`TauCeti.SignSpecializes τ σ`: each coordinate of $`\tau` is zero or equal to that
+  of $`\sigma`.
+* {forward_lean}`TauCeti.signSupport σ`: the finite set of coordinates where $`\sigma` is nonzero.
 
 ## Main results
 
-* `TauCeti.SignSpecializes.refl`, `TauCeti.SignSpecializes.trans`,
-  `TauCeti.SignSpecializes.antisymm`: specialization is a partial order (an `IsPartialOrder`
-  instance).
-* `TauCeti.SignSpecializes.neg`: specialization is preserved by negation.
-* `TauCeti.SignSpecializes.eq_piecewise`: a specialization of `σ` is the restriction of `σ` to
-  its support, and `TauCeti.signSpecializes_iff_signSupport_subset`: two specializations of `σ`
-  are comparable exactly as their supports are.
-* `TauCeti.card_le_card_of_isChain_of_signSupport_subset`: a chain of nonzero sign vectors
-  supported in `T` has at most `#T` elements.
+* {forward}`TauCeti.SignSpecializes.refl`, {forward}`TauCeti.SignSpecializes.trans`,
+  {forward}`TauCeti.SignSpecializes.antisymm`: specialization is a partial order (an
+  {name}`IsPartialOrder` instance).
+* {forward}`TauCeti.SignSpecializes.neg`: specialization is preserved by negation.
+* {forward}`TauCeti.SignSpecializes.eq_piecewise`: a specialization of $`\sigma` is the restriction
+  of $`\sigma` to its support, and {forward}`TauCeti.signSpecializes_iff_signSupport_subset`: two
+  specializations of $`\sigma` are comparable exactly as their supports are.
+* {forward}`TauCeti.card_le_card_of_isChain_of_signSupport_subset`: a chain of nonzero sign vectors
+  supported in $`T` has at most $`\#T` elements.
 
-`SignSpecializes`, `signSpecializes_iff`, `SignSpecializes.refl` and `SignSpecializes.trans` are
-adapted from `Mei/Geometry/Convex/Polyhedron/SignCell.lean` in
+{forward (full := TauCeti.SignSpecializes)}`SignSpecializes`,
+{forward (full := TauCeti.signSpecializes_iff)}`signSpecializes_iff`,
+{forward (full := TauCeti.SignSpecializes.refl)}`SignSpecializes.refl` and
+{forward (full := TauCeti.SignSpecializes.trans)}`SignSpecializes.trans` are adapted from
+[Mei/Geometry/Convex/Polyhedron/SignCell.lean][SignCell] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`a79c57178cc83666fc244ca6e6eeaa722e9b8bc7` (Apache 2.0).
+[a79c57178cc83666fc244ca6e6eeaa722e9b8bc7][Mei-a79c571] (Apache 2.0).
+
+[SignCell]: https://github.com/yuma-mizuno-lean/Mei/blob/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7/Mei/Geometry/Convex/Polyhedron/SignCell.lean
+[Mei-a79c571]: https://github.com/yuma-mizuno-lean/Mei/tree/a79c57178cc83666fc244ca6e6eeaa722e9b8bc7
 -/
 
 public section
@@ -100,7 +111,8 @@ instance : IsPartialOrder (ι → SignType) SignSpecializes where
 
 /-! ### The support of a sign vector -/
 
-/-- The restriction `T.piecewise σ 0` of `σ` to a set `T` of coordinates specializes `σ`. -/
+/-- The restriction {lean}`T.piecewise σ 0` of {lean}`σ` to a set {lean}`T` of coordinates
+specializes {lean}`σ`. -/
 theorem signSpecializes_piecewise [DecidableEq ι] (σ : ι → SignType) (T : Finset ι) :
     SignSpecializes (T.piecewise σ 0) σ := signSpecializes_iff.2 fun j => by
   by_cases h : j ∈ T
@@ -117,7 +129,7 @@ def signSupport (σ : ι → SignType) : Finset ι := {j | σ j ≠ 0}
 @[simp] theorem mem_signSupport {σ : ι → SignType} {j : ι} : j ∈ signSupport σ ↔ σ j ≠ 0 := by
   simp [signSupport]
 
-/-- The support as a finite set is Mathlib's `Function.support`. -/
+/-- The support as a finite set is Mathlib's {name}`Function.support`. -/
 @[simp, norm_cast] theorem coe_signSupport (σ : ι → SignType) :
     (signSupport σ : Set ι) = Function.support σ := by
   ext
@@ -148,7 +160,7 @@ theorem SignSpecializes.eq_of_signSupport_subset {τ σ : ι → SignType} (h : 
     exact mem_signSupport.1 (h' (mem_signSupport.2 fun hσ => hne (hj.trans hσ.symm))) hj
   · exact (h.apply_eq hj).symm
 
-/-- Two specializations of a common `σ` are comparable exactly as their supports are. -/
+/-- Two specializations of a common {lean}`σ` are comparable exactly as their supports are. -/
 theorem signSpecializes_iff_signSupport_subset {τ τ' σ : ι → SignType}
     (hτ : SignSpecializes τ σ) (hτ' : SignSpecializes τ' σ) :
     SignSpecializes τ τ' ↔ signSupport τ ⊆ signSupport τ' := by
@@ -158,7 +170,7 @@ theorem signSpecializes_iff_signSupport_subset {τ τ' σ : ι → SignType}
 
 variable [DecidableEq ι]
 
-/-- The restriction of `σ` to a part `T` of its support has support `T`. -/
+/-- The restriction of {lean}`σ` to a part {lean}`T` of its support has support {lean}`T`. -/
 theorem signSupport_piecewise {σ : ι → SignType} {T : Finset ι} (hT : T ⊆ signSupport σ) :
     signSupport (T.piecewise σ 0) = T := by
   ext j
@@ -169,7 +181,7 @@ theorem signSupport_piecewise {σ : ι → SignType} {T : Finset ι} (hT : T ⊆
   · rw [Finset.piecewise_eq_of_notMem _ _ _ h]
     exact iff_of_false (not_not.2 rfl) h
 
-/-- A specialization of `σ` is the restriction of `σ` to its support. -/
+/-- A specialization of {lean}`σ` is the restriction of {lean}`σ` to its support. -/
 theorem SignSpecializes.eq_piecewise {τ σ : ι → SignType} (h : SignSpecializes τ σ) :
     τ = (signSupport τ).piecewise σ 0 := by
   funext j
@@ -200,7 +212,7 @@ theorem isChain_image_signSupport {s : Set (ι → SignType)} (hs : IsChain Sign
   hs.image_of_map_rel SignSpecializes (· ⊆ ·) signSupport fun _ _ =>
     SignSpecializes.signSupport_subset
 
-/-- A chain of nonzero sign vectors supported in `T` has at most `#T` elements. -/
+/-- A chain of nonzero sign vectors supported in {lean}`T` has at most $`\#T` elements. -/
 theorem card_le_card_of_isChain_of_signSupport_subset {s : Finset (ι → SignType)}
     (hs : IsChain SignSpecializes (s : Set (ι → SignType))) {T : Finset ι}
     (hT : ∀ σ ∈ s, σ ≠ 0 ∧ signSupport σ ⊆ T) : s.card ≤ T.card := by

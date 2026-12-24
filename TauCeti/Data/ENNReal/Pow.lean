@@ -9,6 +9,8 @@ public import Mathlib.Basic.ENNReal.Real
 import Mathlib.Basic.ENNReal.Operations
 import TauCeti.Algebra.Order.Archimedean.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparison of powers in the extended nonnegative reals
 
@@ -20,8 +22,8 @@ public section
 
 open scoped ENNReal
 
-/-- If every power of `a` is at most a fixed finite multiple of the same power
-of `b`, then `a ≤ b`. -/
+/-- If every power of {lean}`a` is at most a fixed finite multiple of the same power
+of {lean}`b`, then $`a \le b`. -/
 theorem ENNReal.le_of_forall_pow_le_mul_pow {a b c : ℝ≥0∞}
     (hc : c ≠ ∞) (h : ∀ n : ℕ, a ^ n ≤ c * b ^ n) :
     a ≤ b := by

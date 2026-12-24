@@ -10,49 +10,60 @@ public import TauCeti.Algebra.Squarefree
 import Mathlib.Data.Rat.Squarefree
 import Mathlib.RingTheory.Localization.NumDen
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squarefree part of a rational number
 
-For every nonzero rational number `u` there is a unique squarefree integer `d` such that
-`u = d * c ^ 2` for some nonzero rational `c` (Mathlib's `IsFractionRing.exists_sq_mul_squarefree`
-and `Rat.sq_mul_squarefree_unique`). This file names that integer `Rat.squarefreePart u`,
-with the convention `Rat.squarefreePart 0 = 0`. It is the canonical integer representative of the
-square class of `u` in `ℚˣ / (ℚˣ) ^ 2`: it keeps the sign of `u`, it is unchanged by multiplying
-`u` by a nonzero square, and a prime divides it exactly when the `p`-adic valuation of `u` is odd.
-Square-class invariants of rationals, such as the quadratic field `ℚ(√u)` or the quadratic
-Dirichlet character attached to `u`, can therefore be defined through this integer.
+For every nonzero rational number $`u` there is a unique squarefree integer $`d` such that
+$`u = d \cdot c^2` for some nonzero rational $`c` (Mathlib's
+{name}`IsFractionRing.exists_sq_mul_squarefree` and {name}`Rat.sq_mul_squarefree_unique`). This file
+names that integer {forward_lean}`Rat.squarefreePart u`, with the convention
+{lean}`Rat.squarefreePart 0 = 0`. It is the canonical integer representative of the square class of
+$`u` in $`\mathbb{Q}^x / (\mathbb{Q}^x)^2`: it keeps the sign of $`u`, it is unchanged by
+multiplying $`u` by a nonzero square, and a prime divides it exactly when the $`p`-adic valuation of
+$`u` is odd. Square-class invariants of rationals, such as the quadratic field
+$`\mathbb{Q}(\sqrt{u})` or the quadratic Dirichlet character attached to $`u`, can therefore be
+defined through this integer.
 
 ## Main definitions and results
 
-* `Rat.squarefreePart`: the squarefree part `ℚ → ℤ`.
-* `Rat.squarefree_squarefreePart`, `Rat.exists_eq_squarefreePart_mul_sq`: for `u ≠ 0` it is
-  squarefree and `u` is it times a nonzero rational square.
-* `Rat.squarefreePart_eq_iff`: for squarefree `d`, `Rat.squarefreePart u = d` exactly when
-  `u = d * c ^ 2` for a nonzero rational `c`.
-* `Rat.squarefreePart_mul_sq`: invariance under multiplication by a nonzero square.
-* `Rat.squarefreePart_intCast_dvd`, `Rat.exists_intCast_eq_squarefreePart_mul_sq`: the squarefree
-  part of an integer divides it, with an integral square as cofactor.
-* `Rat.squarefreePart_num_mul_den`: the integer `num u * den u` represents the square class of `u`.
-* `Rat.exists_num_mul_den_eq_squarefreePart_mul_sq`, `Rat.squarefreePart_dvd_num_mul_den`: the
-  squarefree part of `u` divides `num u * den u`, with an integral square as cofactor.
-* `Rat.squarefreePart_mul`: the squarefree part of `u * v` is that of the integer
-  `squarefreePart u * squarefreePart v`.
-* `Rat.squarefreePart_pos_iff`, `Rat.squarefreePart_neg_iff`: it has the sign of `u`.
-* `Rat.prime_dvd_squarefreePart_iff`: a prime `p` divides it exactly when `padicValRat p u` is odd.
+* {forward}`Rat.squarefreePart`: the squarefree part $`\mathbb{Q} \to \mathbb{Z}`.
+* {forward}`Rat.squarefree_squarefreePart`, {forward}`Rat.exists_eq_squarefreePart_mul_sq`: for
+  $`u \ne 0` it is squarefree and $`u` is it times a nonzero rational square.
+* {forward}`Rat.squarefreePart_eq_iff`: for squarefree $`d`,
+  {forward_lean}`Rat.squarefreePart u = d` exactly when $`u = d \cdot c^2` for a nonzero rational
+  $`c`.
+* {forward}`Rat.squarefreePart_mul_sq`: invariance under multiplication by a nonzero square.
+* {forward}`Rat.squarefreePart_intCast_dvd`, {forward}`Rat.exists_intCast_eq_squarefreePart_mul_sq`:
+  the squarefree part of an integer divides it, with an integral square as cofactor.
+* {forward}`Rat.squarefreePart_num_mul_den`: the integer {forward_lean (ns := Rat)}`num u * den u`
+  represents the square class of $`u`.
+* {forward}`Rat.exists_num_mul_den_eq_squarefreePart_mul_sq`,
+  {forward}`Rat.squarefreePart_dvd_num_mul_den`: the squarefree part of $`u` divides
+  {forward_lean (ns := Rat)}`num u * den u`, with an integral square as cofactor.
+* {forward}`Rat.squarefreePart_mul`: the squarefree part of $`u \cdot v` is that of the integer
+  {forward_lean (ns := Rat)}`squarefreePart u * squarefreePart v`.
+* {forward}`Rat.squarefreePart_pos_iff`, {forward}`Rat.squarefreePart_neg_iff`: it has the sign of
+  $`u`.
+* {forward}`Rat.prime_dvd_squarefreePart_iff`: a prime $`p` divides it exactly when
+  {forward_lean}`padicValRat p u` is odd.
 
 ## References
 
-* V. Shoup, *A Computational Introduction to Number Theory and Algebra*, 2nd ed., Exercise 1.30.
+* V. Shoup, _A Computational Introduction to Number Theory and Algebra_, 2nd ed., Exercise 1.30.
 -/
 
 public section
 
 namespace Rat
 
-/-- **The squarefree part of a rational number.** For `u ≠ 0` this is the unique squarefree
-integer `d` such that `u = d * c ^ 2` for some nonzero rational `c` (`Rat.squarefreePart_eq_iff`);
-its sign is the sign of `u`. By convention the squarefree part of `0` is `0`. -/
+/-- *The squarefree part of a rational number.* For $`u \ne 0` this is the unique squarefree integer
+$`d` such that $`u = d \cdot c^2` for some nonzero rational $`c`
+({forward}`Rat.squarefreePart_eq_iff`); its sign is the sign of {lean}`u`. By convention the
+squarefree part of $`0` is $`0`. -/
 noncomputable def squarefreePart (u : ℚ) : ℤ :=
   if u = 0 then 0 else (IsFractionRing.exists_sq_mul_squarefree ℤ u).choose_spec.choose
 
@@ -65,7 +76,7 @@ private theorem squarefreePart_spec {u : ℚ} (hu : u ≠ 0) :
     (pow_ne_zero_iff two_ne_zero).mp (left_ne_zero_of_mul (h.1.trans_ne hu)), ?_⟩
   exact h.1.symm.trans (by rw [eq_intCast, mul_comm])
 
-/-- The squarefree part of `0` is `0`, by convention. -/
+/-- The squarefree part of $`0` is $`0`, by convention. -/
 @[simp]
 theorem squarefreePart_zero : squarefreePart 0 = 0 := by
   simp [squarefreePart]
@@ -79,8 +90,9 @@ theorem exists_eq_squarefreePart_mul_sq {u : ℚ} (hu : u ≠ 0) :
     ∃ c : ℚ, c ≠ 0 ∧ u = u.squarefreePart * c ^ 2 :=
   (squarefreePart_spec hu).2
 
-/-- **Characterisation of the squarefree part.** For a squarefree integer `d`, the squarefree part
-of `u` is `d` exactly when `u` is `d` times the square of a nonzero rational. -/
+/-- *Characterisation of the squarefree part.* For a squarefree integer {lean}`d`, the squarefree
+part of {lean}`u` is {lean}`d` exactly when {lean}`u` is {lean}`d` times the square of a nonzero
+rational. -/
 theorem squarefreePart_eq_iff {u : ℚ} {d : ℤ} (hd : Squarefree d) :
     u.squarefreePart = d ↔ ∃ c : ℚ, c ≠ 0 ∧ u = d * c ^ 2 := by
   constructor
@@ -95,7 +107,7 @@ theorem squarefreePart_eq_iff {u : ℚ} {d : ℤ} (hd : Squarefree d) :
     exact Rat.sq_mul_squarefree_unique (squarefree_squarefreePart hu) hd c' c hc'
       (by linear_combination -h)
 
-/-- The squarefree part vanishes only at `0`. -/
+/-- The squarefree part vanishes only at $`0`. -/
 @[simp]
 theorem squarefreePart_eq_zero_iff {u : ℚ} : u.squarefreePart = 0 ↔ u = 0 := by
   refine ⟨fun h => ?_, fun h => h ▸ squarefreePart_zero⟩
@@ -111,7 +123,7 @@ theorem squarefreePart_intCast_of_squarefree {d : ℤ} (hd : Squarefree d) :
     (d : ℚ).squarefreePart = d :=
   (squarefreePart_eq_iff hd).mpr ⟨1, one_ne_zero, by simp⟩
 
-/-- An integer is its squarefree part times the square of a nonzero *integer*. -/
+/-- An integer is its squarefree part times the square of a nonzero _integer_. -/
 theorem exists_intCast_eq_squarefreePart_mul_sq (n : ℤ) :
     ∃ b : ℤ, b ≠ 0 ∧ n = (n : ℚ).squarefreePart * b ^ 2 := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -135,12 +147,12 @@ theorem natAbs_squarefreePart_intCast_le (n : ℤ) :
   · simp
   exact Int.natAbs_le_of_dvd_ne_zero (squarefreePart_intCast_dvd n) hn
 
-/-- The square class of `1` is represented by `1`. -/
+/-- The square class of $`1` is represented by $`1`. -/
 @[simp]
 theorem squarefreePart_one : squarefreePart 1 = 1 := by
   simpa using squarefreePart_intCast_of_squarefree squarefree_one
 
-/-- **The squarefree part is constant on square classes.** Multiplying by the square of a nonzero
+/-- *The squarefree part is constant on square classes.* Multiplying by the square of a nonzero
 rational does not change the squarefree part. -/
 @[simp]
 theorem squarefreePart_mul_sq (u : ℚ) {t : ℚ} (ht : t ≠ 0) :
@@ -158,7 +170,8 @@ theorem squarefreePart_inv (u : ℚ) : u⁻¹.squarefreePart = u.squarefreePart 
   · simp
   rw [← squarefreePart_mul_sq u⁻¹ hu, sq, ← mul_assoc, inv_mul_cancel₀ hu, one_mul]
 
-/-- The integer `num u * den u` lies in the square class of `u`: it is `u * (den u) ^ 2`. -/
+/-- The integer {lean}`num u * den u` lies in the square class of {lean}`u`: it is
+{lean}`u * (den u) ^ 2`. -/
 @[simp]
 theorem squarefreePart_num_mul_den (u : ℚ) :
     ((u.num : ℚ) * u.den).squarefreePart = u.squarefreePart := by
@@ -166,8 +179,8 @@ theorem squarefreePart_num_mul_den (u : ℚ) :
   rw [← squarefreePart_mul_sq u hden, ← Rat.mul_den_eq_num u]
   ring_nf
 
-/-- The integer `num u * den u` is the squarefree part of `u` times the square of a nonzero
-integer. -/
+/-- The integer {lean}`num u * den u` is the squarefree part of {lean}`u` times the square of a
+nonzero integer. -/
 theorem exists_num_mul_den_eq_squarefreePart_mul_sq (u : ℚ) :
     ∃ b : ℤ, b ≠ 0 ∧ u.num * u.den = u.squarefreePart * b ^ 2 := by
   obtain ⟨b, hb, h⟩ := exists_intCast_eq_squarefreePart_mul_sq (u.num * u.den)
@@ -175,7 +188,7 @@ theorem exists_num_mul_den_eq_squarefreePart_mul_sq (u : ℚ) :
   rw [squarefreePart_num_mul_den] at h
   exact ⟨b, hb, h⟩
 
-/-- The squarefree part of `u` divides the integer `num u * den u`. -/
+/-- The squarefree part of {lean}`u` divides the integer {lean}`num u * den u`. -/
 theorem squarefreePart_dvd_num_mul_den (u : ℚ) : u.squarefreePart ∣ u.num * u.den := by
   obtain ⟨b, -, h⟩ := exists_num_mul_den_eq_squarefreePart_mul_sq u
   exact ⟨b ^ 2, h⟩
@@ -204,7 +217,7 @@ theorem squarefreePart_neg (u : ℚ) : (-u).squarefreePart = -u.squarefreePart :
   refine (squarefreePart_eq_iff (squarefree_squarefreePart hu).neg).mpr ⟨c, hc, ?_⟩
   rw [Int.cast_neg, neg_mul, ← h]
 
-/-- The squarefree part of `u` is positive exactly when `u` is. -/
+/-- The squarefree part of {lean}`u` is positive exactly when {lean}`u` is. -/
 @[simp]
 theorem squarefreePart_pos_iff {u : ℚ} : 0 < u.squarefreePart ↔ 0 < u := by
   rcases eq_or_ne u 0 with rfl | hu
@@ -213,13 +226,14 @@ theorem squarefreePart_pos_iff {u : ℚ} : 0 < u.squarefreePart ↔ 0 < u := by
   conv_rhs => rw [h]
   rw [mul_pos_iff_of_pos_right (by positivity), Int.cast_pos]
 
-/-- The squarefree part of `u` is negative exactly when `u` is. -/
+/-- The squarefree part of {lean}`u` is negative exactly when {lean}`u` is. -/
 @[simp]
 theorem squarefreePart_neg_iff {u : ℚ} : u.squarefreePart < 0 ↔ u < 0 := by
   simpa using squarefreePart_pos_iff (u := -u)
 
-/-- **The primes dividing the squarefree part.** For a nonzero rational `u` and a prime `p`, the
-prime `p` divides the squarefree part of `u` exactly when the `p`-adic valuation of `u` is odd. -/
+/-- *The primes dividing the squarefree part.* For a nonzero rational {lean}`u` and a prime
+{lean}`p`, the prime {lean}`p` divides the squarefree part of {lean}`u` exactly when the
+{lean}`p`-adic valuation of {lean}`u` is odd. -/
 theorem prime_dvd_squarefreePart_iff {u : ℚ} (hu : u ≠ 0) {p : ℕ} [hp : Fact p.Prime] :
     (p : ℤ) ∣ u.squarefreePart ↔ Odd (padicValRat p u) := by
   obtain ⟨c, hc, h⟩ := exists_eq_squarefreePart_mul_sq hu

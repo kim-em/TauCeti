@@ -11,51 +11,57 @@ public import TauCeti.Condensed.Light.Solid.Basic
 import TauCeti.Condensed.Light.Basic
 import TauCeti.Condensed.Light.Solid.Discrete
 import TauCeti.Condensed.Light.Solid.Summation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from the countable product of discrete coefficients into solid modules
 
-Let `∏_ℕ R` be the countable product of discrete copies of the coefficient ring `R`, formed in
-light condensed modules. It is light solid, as a limit of discrete modules
-(`TauCeti.isLightSolid_pi_locallyConstant`). The unit vectors `e_k` form a null sequence in it,
-the map `TauCeti.nullSeqToPi R : nullSeq R ⟶ ∏_ℕ R`.
+Let $`\prod_{\mathbb{N}} R` be the countable product of discrete copies of the coefficient ring
+$`R`, formed in light condensed modules. It is light solid, as a limit of discrete modules
+({forward}`TauCeti.isLightSolid_pi_locallyConstant`). The unit vectors $`e_k` form a null sequence
+in it, the map {forward}`TauCeti.nullSeqToPi` applied to $`R`, from $`\operatorname{nullSeq}(R)` to
+$`\prod_{\mathbb{N}} R`.
 
-When `R` is a quotient of `ℤ`, for instance the lifted integers `ULift ℤ` in any universe or
-`ZMod n`, restriction along this null sequence is a bijection from maps `∏_ℕ R ⟶ M` to maps
-`nullSeq R ⟶ M` for every light solid module `M` (`TauCeti.nullSeqToPi_comp_bijective`). In other
-words `nullSeqToPi R` exhibits `∏_ℕ R` as the light solidification of `nullSeq R`, the
-identification of the free light solid module on the null sequence with `∏_ℕ ℤ` in
-Rodríguez Camargo, *Notes on Solid Geometry*,
-[Theorem 3.2.4](https://arxiv.org/abs/2603.03012v1). The two halves are:
+When $`R` is a quotient of $`\mathbb{Z}`, for instance the lifted integers {lean}`ULift ℤ` in any
+universe or {forward_lean}`ZMod n`, restriction along this null sequence is a bijection from maps
+$`\prod_{\mathbb{N}} R \longrightarrow M` to maps $`\operatorname{nullSeq}(R) \longrightarrow M` for
+every light solid module $`M` ({forward}`TauCeti.nullSeqToPi_comp_bijective`). In other words
+{forward}`TauCeti.nullSeqToPi` applied to $`R` exhibits $`\prod_{\mathbb{N}} R` as the light
+solidification of $`\operatorname{nullSeq}(R)`, the identification of the free light solid module on
+the null sequence with $`\prod_{\mathbb{N}} \mathbb{Z}` in Rodríguez Camargo, _Notes on Solid
+Geometry_, [Theorem 3.2.4](https://arxiv.org/abs/2603.03012v1). The two halves are:
 
-* two maps from `∏_ℕ R` into a light solid module agree as soon as they agree on the null
-  sequence (`TauCeti.nullSeqToPi_hom_ext`);
-* every map from `nullSeq R` into a light solid module extends to `∏_ℕ R`
-  (`TauCeti.exists_nullSeqToPi_comp_eq`).
+* two maps from $`\prod_{\mathbb{N}} R` into a light solid module agree as soon as they agree on the
+  null sequence ({forward}`TauCeti.nullSeqToPi_hom_ext`);
+* every map from $`\operatorname{nullSeq}(R)` into a light solid module extends to
+  $`\prod_{\mathbb{N}} R` ({forward}`TauCeti.exists_nullSeqToPi_comp_eq`).
 
 Uniqueness writes every family of coefficient vectors as an infinite sum of unit vectors. Let
-`n : S → ℕ^ℕ` be a locally constant family over a light profinite set `S`. Send the index
-`Nat.pair k j` to `k` when `j < n_k`, and to the limit point otherwise. This reindexing is
-continuous, so it turns the null sequence `(e_k)` into a family of null sequences in which `e_k`
-occurs `n_k` times. The tail sums of that family exist coefficientwise in `∏_ℕ R`. Their first
-term is `n`, and one minus the shift sends them to the reindexed family. After composition with a
-map `f` that kills the null sequence, the tail sums therefore solve the homogeneous difference
-equation, and solidity of the target forces them to vanish. In particular `f` kills `n`. Over a
-quotient of `ℤ` every family of coefficient vectors is a difference of two such families.
+$`n : S \to \mathbb{N}^{\mathbb{N}}` be a locally constant family over a light profinite set $`S`.
+Send the index {forward_lean}`Nat.pair k j` to $`k` when $`j < n_k`, and to the limit point
+otherwise. This reindexing is continuous, so it turns the null sequence $`(e_k)` into a family of
+null sequences in which $`e_k` occurs $`n_k` times. The tail sums of that family exist
+coefficientwise in $`\prod_{\mathbb{N}} R`. Their first term is $`n`, and one minus the shift sends
+them to the reindexed family. After composition with a map $`f` that kills the null sequence, the
+tail sums therefore solve the homogeneous difference equation, and solidity of the target forces
+them to vanish. In particular $`f` kills $`n`. Over a quotient of $`\mathbb{Z}` every family of
+coefficient vectors is a difference of two such families.
 
-Existence uses the same sums inside the target. Let `y` be the null sequence in a light solid
-module `M` that represents a map `nullSeq R ⟶ M`. For locally constant multiplicities `n` over
-`S`, form `∑_m n_m • y_m` in `M` as a double sum (`TauCeti.IsLightSolid.sum`): for each `m` the
-sum of `n_m` copies of `y_m`, then the sum over `m`. This is additive in `n`. The `n_m + n'_m`
-copies split into the first `n_m` and the remaining `n'_m`, and interchanging the sum over the
-positions of the remaining copies with the sum over the copies themselves
-(`TauCeti.IsLightSolid.sum_sum_sub_map_natShift`) moves them back to the start. Over a quotient of
-`ℤ` these sums define a linear map on the sections of `∏_ℕ R`, natural in `S`, which sends the
-unit vectors to `y`.
+Existence uses the same sums inside the target. Let $`y` be the null sequence in a light solid
+module $`M` that represents a map $`\operatorname{nullSeq}(R) \longrightarrow M`. For locally
+constant multiplicities $`n` over $`S`, form $`\sum_m n_m \cdot y_m` in $`M` as a double sum
+({name}`TauCeti.IsLightSolid.sum`): for each $`m` the sum of $`n_m` copies of $`y_m`, then the sum
+over $`m`. This is additive in $`n`. The $`n_m + n'_m` copies split into the first $`n_m` and the
+remaining $`n'_m`, and interchanging the sum over the positions of the remaining copies with the sum
+over the copies themselves ({name}`TauCeti.IsLightSolid.sum_sum_sub_map_natShift`) moves them back
+to the start. Over a quotient of $`\mathbb{Z}` these sums define a linear map on the sections of
+$`\prod_{\mathbb{N}} R`, natural in $`S`, which sends the unit vectors to $`y`.
 
-Some hypothesis on `R` is needed. Over `ℚ` the sequences with bounded denominators form a solid
-submodule of `∏_ℕ ℚ` containing the unit vectors. The quotient map onto the nonzero solid
-cokernel kills the null sequence, but it is not zero.
+Some hypothesis on $`R` is needed. Over $`\mathbb{Q}` the sequences with bounded denominators form a
+solid submodule of $`\prod_{\mathbb{N}} \mathbb{Q}` containing the unit vectors. The quotient map
+onto the nonzero solid cokernel kills the null sequence, but it is not zero.
 -/
 
 public section
@@ -70,8 +76,9 @@ section Multiplicity
 
 variable {S : Type*} [TopologicalSpace S]
 
-/-- The reindexing of the convergent sequence that sends the index `Nat.pair k j` to `k` when
-`j < n k x`, and every other index to the limit point. Each `k` is hit exactly `n k x` times. -/
+/-- The reindexing of the convergent sequence that sends the index {forward_lean}`Nat.pair k j` to
+$`k` when $`j < n(k, x)`, and every other index to the limit point. Each $`k` is hit exactly
+$`n(k, x)` times. -/
 private def multiplicityFun (n : ℕ → S → ℕ) (p : S × OnePoint ℕ) : OnePoint ℕ :=
   p.2.elim ∞ fun m ↦
     if (Nat.unpair m).2 < n (Nat.unpair m).1 p.1 then ((Nat.unpair m).1 : OnePoint ℕ) else ∞
@@ -145,8 +152,8 @@ section TailCount
 
 variable (R : Type*) [CommRing R]
 
-/-- The number of `j < v` with `m ≤ Nat.pair k j`, in `R`: the tail from `m` on of the
-reindexed null sequence counts the copies of `e_k` it contains. -/
+/-- The number of $`j < v` with {forward_lean}`m ≤ Nat.pair k j`, in {lean}`R`: the tail from
+{lean}`m` on of the reindexed null sequence counts the copies of $`e_k` it contains. -/
 private def tailCount (k m v : ℕ) : R :=
   ∑ j ∈ Finset.range v, if m ≤ Nat.pair k j then 1 else 0
 
@@ -169,9 +176,10 @@ private lemma tailCount_sub (k m v : ℕ) :
         simp_rw [key]
         by_cases h : (Nat.unpair m).1 = k <;> simp [h]
 
-/-- With multiplicities `v`, one minus the shift sends the tail counts in coordinate `k` to the
-coordinate `k` of the reindexed null sequence, whose term `m` is `e_{(unpair m).1}` when
-`(unpair m).2 < v (unpair m).1` and zero otherwise. -/
+/-- With multiplicities {lean}`v`, one minus the shift sends the tail counts in coordinate {lean}`k`
+to the coordinate {lean}`k` of the reindexed null sequence, whose term {lean}`m` is
+$`e_{(\operatorname{unpair}(m))_1}` when {lean}`(Nat.unpair m).2 < v (Nat.unpair m).1` and zero
+otherwise. -/
 private lemma tailCount_sub_eq_single (v : ℕ → ℕ) (k m : ℕ) :
     tailCount R k m (v k) - tailCount R k (m + 1) (v k) =
       if (Nat.unpair m).2 < v (Nat.unpair m).1 then Finsupp.single k (1 : R) (Nat.unpair m).1
@@ -193,12 +201,14 @@ end TailCount
 
 variable (R : Type u) [CommRing R]
 
-/-- The null sequence of unit vectors `e_k` in the countable product of discrete copies of `R`. -/
+/-- The null sequence of unit vectors $`e_k` in the countable product of discrete copies of
+{lean}`R`. -/
 noncomputable def nullSeqToPi :
     nullSeq R ⟶ ∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R) :=
   Pi.lift fun k ↦ (ModuleCat.nullSeqHomEquivFinsupp (ModuleCat.of R R)).symm (Finsupp.single k 1)
 
-/-- The `k`th coordinate of the null sequence of unit vectors is the indicator of `k`. -/
+/-- The {lean}`k`th coordinate of the null sequence of unit vectors is the indicator of {lean}`k`.
+-/
 @[reassoc (attr := simp)]
 lemma nullSeqToPi_comp_π (k : ℕ) :
     nullSeqToPi R ≫ Pi.π _ k =
@@ -214,7 +224,8 @@ lemma isLightSolid_pi_locallyConstant {ι : Type*} (M : ι → ModuleCat.{u} R)
 
 variable {R} {S : LightProfinite.{u}}
 
-/-- The reindexing `multiplicityFun` as a family of pointed self-maps of the lifted sequence. -/
+/-- The reindexing {name}`multiplicityFun` as a family of pointed self-maps of the lifted sequence.
+-/
 private noncomputable def multiplicityMap (n : ℕ → LocallyConstant S ℕ) :
     S ⊗ liftedSequence.{u} ⟶ liftedSequence.{u} :=
   ConcreteCategory.ofHom
@@ -238,7 +249,7 @@ private lemma multiplicityMap_apply_point (n : ℕ → LocallyConstant S ℕ) (x
   split_ifs <;> simp
 
 variable (R) in
-/-- The tail counts of the reindexed null sequence in coordinate `k`, as a finitely supported
+/-- The tail counts of the reindexed null sequence in coordinate {lean}`k`, as a finitely supported
 sequence of locally constant coefficients. -/
 private noncomputable def tailFinsupp (n : ℕ → LocallyConstant S ℕ) (k : ℕ) :
     ℕ →₀ LocallyConstant S R :=
@@ -253,7 +264,8 @@ private noncomputable def tailFinsupp (n : ℕ → LocallyConstant S ℕ) (k : �
 private lemma tailFinsupp_apply (n : ℕ → LocallyConstant S ℕ) (k m : ℕ) (x : S) :
     tailFinsupp R n k m x = tailCount R k m (n k x) := (rfl)
 
-/-- The map from the free module on `S` to `∏_ℕ R` with the given coordinate functions. -/
+/-- The map from the free module on {lean}`S` to $`\prod_{\mathbb{N}} R` with the given coordinate
+functions. -/
 private noncomputable def piSection (c : ℕ → LocallyConstant S R) :
     (free R).obj S.toCondensed ⟶
       ∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R) :=
@@ -265,7 +277,8 @@ private lemma piSection_sub (c c' : ℕ → LocallyConstant S R) :
   refine Pi.hom_ext _ _ fun k ↦ ?_
   simp [piSection, Preadditive.sub_comp]
 
-/-- Every map from the free module on `S` to `∏_ℕ R` is given by its coordinate functions. -/
+/-- Every map from the free module on {lean}`S` to $`\prod_{\mathbb{N}} R` is given by its
+coordinate functions. -/
 private lemma piSection_coordinates
     (a : (free R).obj S.toCondensed ⟶
       ∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R)) :
@@ -274,8 +287,9 @@ private lemma piSection_coordinates
   refine Pi.hom_ext _ _ fun k ↦ ?_
   simp [piSection]
 
-/-- The core of the summation argument: a map from `∏_ℕ R` into a light solid module that kills
-the null sequence of unit vectors kills every family of natural-number coefficient vectors. -/
+/-- The core of the summation argument: a map from $`\prod_{\mathbb{N}} R` into a light solid module
+that kills the null sequence of unit vectors kills every family of natural-number coefficient
+vectors. -/
 private lemma piSection_natCast_comp_eq_zero {M : LightCondMod R} (hM : IsLightSolid M)
     {f : (∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R)) ⟶ M}
     (hf : nullSeqToPi R ≫ f = 0) (n : ℕ → LocallyConstant S ℕ) :
@@ -316,8 +330,9 @@ private lemma piSection_natCast_comp_eq_zero {M : LightCondMod R} (hM : IsLightS
     rw [← assoc, ← Preadditive.sub_comp, hX, assoc, hf, comp_zero]
   rw [← hhead, assoc, hXf, comp_zero]
 
-/-- Two maps from the countable product of discrete copies of `R` into a light solid module agree
-as soon as they agree on the null sequence of unit vectors, provided `R` is a quotient of `ℤ`. -/
+/-- Two maps from the countable product of discrete copies of {lean}`R` into a light solid module
+agree as soon as they agree on the null sequence of unit vectors, provided {lean}`R` is a quotient
+of $`\mathbb{Z}`. -/
 theorem nullSeqToPi_hom_ext (hR : Function.Surjective (Int.cast : ℤ → R)) {M : LightCondMod R}
     (hM : IsLightSolid M)
     {f g : (∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R)) ⟶ M}
@@ -355,8 +370,8 @@ variable {R : Type u} [CommRing R] {M : LightCondMod R}
 
 section Restrict
 
-/-- A subset of `ℕ∪{∞} × Y` is clopen if its first coordinates are bounded finite points and its
-slices over them are clopen. -/
+/-- A subset of {lean}`ℕ∪{∞} × Y` is clopen if its first coordinates are bounded finite points and
+its slices over them are clopen. -/
 private lemma isClopen_of_bounded {Y : LightProfinite.{u}}
     {A : Set (liftedSequence.{u} ⊗ Y : LightProfinite.{u})} (N : ℕ)
     (hN : ∀ i y, prodMk i y ∈ A → ∃ j ≤ N, i = sequencePoint j)
@@ -379,8 +394,8 @@ private lemma isClopen_of_bounded {Y : LightProfinite.{u}}
       ((hA j).preimage (snd liftedSequence Y).hom.hom.continuous)
 
 open Classical in
-/-- The family `g` on the locus where `P` holds, and the copy of the parameter at infinity
-elsewhere. -/
+/-- The family {lean}`g` on the locus where {lean}`P` holds, and the copy of the parameter at
+infinity elsewhere. -/
 private noncomputable def seqRestrict {W Y : LightProfinite.{u}} (g : W ⟶ liftedSequence.{u} ⊗ Y)
     (P : W → Prop)
     (hP : ∀ k, IsClopen {w | P w ∧ fst liftedSequence Y (g w) = sequencePoint k}) :
@@ -409,7 +424,8 @@ private lemma seqRestrict_apply {W Y : LightProfinite.{u}} (g : W ⟶ liftedSequ
 
 variable {X : LightProfinite.{u}}
 
-/-- The points `(r, m, x)` of `ℕ∪{∞} × ℕ∪{∞} × X` with finite `r` and `m` satisfying `Q r m x`. -/
+/-- The points $`(r, m, x)` of {lean}`ℕ∪{∞} × ℕ∪{∞} × X` with finite $`r` and $`m` satisfying
+$`Q(r, m, x)`. -/
 private def restrictSet₂ (Q : ℕ → ℕ → X → Prop) :
     Set (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X) : LightProfinite.{u}) :=
   {p | ∃ r m, fst liftedSequence (liftedSequence ⊗ X) p = sequencePoint r ∧
@@ -443,8 +459,8 @@ private lemma isClopen_restrictSet₂ (Q : ℕ → ℕ → X → Prop)
       ext x
       simp [hl]
 
-/-- The family on `ℕ∪{∞} × ℕ∪{∞} × X` that is `(m, x)` at `(r, m, x)` when `r` and `m` are finite
-with `Q r m x`, and the point `(∞, x)` elsewhere. -/
+/-- The family on {lean}`ℕ∪{∞} × ℕ∪{∞} × X` that is $`(m, x)` at $`(r, m, x)` when $`r` and $`m` are
+finite with $`Q(r, m, x)`, and the point $`(\infty, x)` elsewhere. -/
 private noncomputable def restrict₂ (Q : ℕ → ℕ → X → Prop)
     (hQ : ∀ r m, IsClopen {x | Q r m x}) (hb : ∀ m, ∃ N, ∀ r x, Q r m x → r ≤ N) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X) ⟶ liftedSequence.{u} ⊗ X :=
@@ -468,8 +484,8 @@ private lemma restrict₂_apply_of_infty (r m : liftedSequence.{u}) (x : X)
   rw [restrict₂, seqRestrict_apply, ite_eq_right, snd_prodMk, snd_prodMk]
   rcases h with rfl | rfl <;> simp
 
-/-- The family on `ℕ∪{∞} × ℕ∪{∞} × ℕ∪{∞} × X` that is `(m, x)` at `(r, s, m, x)` when `r`, `s`
-and `m` are finite with `Q r s m x`, and the point `(∞, x)` elsewhere. -/
+/-- The family on {lean}`ℕ∪{∞} × ℕ∪{∞} × ℕ∪{∞} × X` that is $`(m, x)` at $`(r, s, m, x)` when $`r`,
+$`s` and $`m` are finite with $`Q(r, s, m, x)`, and the point $`(\infty, x)` elsewhere. -/
 private noncomputable def restrict₃ (Q : ℕ → ℕ → ℕ → X → Prop)
     (hQ : ∀ r s m, IsClopen {x | Q r s m x})
     (hb : ∀ m, ∃ N, ∀ r s x, Q r s m x → r ≤ N ∧ s ≤ N) :
@@ -522,8 +538,8 @@ section Multiplicity
 
 variable {X : LightProfinite.{u}}
 
-/-- The family `(r, m, x) ↦ (m, x)` for `r < n_m(x)`: for each `m`, the null sequence with
-`n_m(x)` copies of the `m`th term. -/
+/-- The family $`(r, m, x) \mapsto (m, x)` for $`r < n_m(x)`: for each $`m`, the null sequence with
+$`n_m(x)` copies of the $`m`th term. -/
 private noncomputable def multMap (n : ℕ → LocallyConstant X ℕ) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X) ⟶ liftedSequence.{u} ⊗ X :=
   restrict₂ (fun r m x ↦ r < n m x)
@@ -549,7 +565,7 @@ private lemma multMap_apply_infty_mid (n : ℕ → LocallyConstant X ℕ)
     multMap n (prodMk r (prodMk sequenceInfty x)) = prodMk sequenceInfty x :=
   restrict₂_apply_of_infty _ _ x (Or.inr rfl)
 
-/-- The family `(r, m, x) ↦ (m, x)` for `n_m(x) ≤ r < n_m(x) + n'_m(x)`. -/
+/-- The family $`(r, m, x) \mapsto (m, x)` for $`n_m(x) \le r < n_m(x) + n'_m(x)`. -/
 private noncomputable def shiftedMultMap (n n' : ℕ → LocallyConstant X ℕ) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X) ⟶ liftedSequence.{u} ⊗ X :=
   restrict₂ (fun r m x ↦ n m x ≤ r ∧ r < n m x + n' m x)
@@ -578,13 +594,13 @@ private lemma shiftedMultMap_apply_infty_mid (n n' : ℕ → LocallyConstant X �
     shiftedMultMap n n' (prodMk r (prodMk sequenceInfty x)) = prodMk sequenceInfty x :=
   restrict₂_apply_of_infty _ _ x (Or.inr rfl)
 
-/-- An upper bound for the values of `n + n'` bounds `n x + n' x` at every point. -/
+/-- An upper bound for the values of $`n + n'` bounds {lean}`n x + n' x` at every point. -/
 private lemma add_le_of_mem_upperBounds_range {n n' : LocallyConstant X ℕ} {B : ℕ}
     (hB : B ∈ upperBounds (Set.range (n + n'))) (x : X) : n x + n' x ≤ B := by
   simpa only [add_apply] using hB ⟨x, rfl⟩
 
-/-- The family `(r, s, m, x) ↦ (m, x)` for `n_m(x) + s ≤ r < n_m(x) + n'_m(x)`: the tail of
-`shiftedMultMap` from its `s`th copy on. -/
+/-- The family $`(r, s, m, x) \mapsto (m, x)` for $`n_m(x) + s \le r < n_m(x) + n'_m(x)`: the tail
+of {name}`shiftedMultMap` from its $`s`th copy on. -/
 private noncomputable def shiftedMultTailMap (n n' : ℕ → LocallyConstant X ℕ) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X)) ⟶
       liftedSequence.{u} ⊗ X :=
@@ -624,8 +640,8 @@ private lemma shiftedMultTailMap_apply_infty₃ (n n' : ℕ → LocallyConstant 
       prodMk sequenceInfty x :=
   restrict₃_apply_of_infty _ _ _ x (Or.inr (Or.inr rfl))
 
-/-- The family `(r, s, m, x) ↦ (m, x)` for `r = n_m(x) + s` and `s < n'_m(x)`: the `s`th copy
-in `shiftedMultMap`. -/
+/-- The family $`(r, s, m, x) \mapsto (m, x)` for $`r = n_m(x) + s` and $`s < n'_m(x)`: the $`s`th
+copy in {name}`shiftedMultMap`. -/
 private noncomputable def shiftedMultStepMap (n n' : ℕ → LocallyConstant X ℕ) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X)) ⟶
       liftedSequence.{u} ⊗ X :=
@@ -664,8 +680,8 @@ private lemma shiftedMultStepMap_apply_infty₃ (n n' : ℕ → LocallyConstant 
       prodMk sequenceInfty x :=
   restrict₃_apply_of_infty _ _ _ x (Or.inr (Or.inr rfl))
 
-/-- The family `(r, s, m, x) ↦ (m, x)` for `r ≤ n_m(x) + s` and `s < n'_m(x)`: the tail sums
-of `shiftedMultStepMap`, as a family of single copies. -/
+/-- The family $`(r, s, m, x) \mapsto (m, x)` for $`r \le n_m(x) + s` and $`s < n'_m(x)`: the tail
+sums of {name}`shiftedMultStepMap`, as a family of single copies. -/
 private noncomputable def shiftedMultHeadMap (n n' : ℕ → LocallyConstant X ℕ) :
     liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ (liftedSequence.{u} ⊗ X)) ⟶
       liftedSequence.{u} ⊗ X :=
@@ -710,7 +726,7 @@ section MultSum
 
 variable {X : LightProfinite.{u}}
 
-/-- Restricting a family of null sequences along `g ≫ f` gives zero when `f ∘ g` lands at
+/-- Restricting a family of null sequences along $`g \gg f` gives zero when $`f \circ g` lands at
 infinity. -/
 private lemma map_map_eq_zero {Y W W' : LightProfinite.{u}}
     {y : M.obj.obj (op (liftedSequence ⊗ Y))} (hy : M.obj.map (inftyPoint ▷ Y).op y = 0)
@@ -740,7 +756,7 @@ private lemma map_multMap_add (n n' : ℕ → LocallyConstant X ℕ) :
       split_ifs <;> simp <;> omega
 
 omit hy in
-/-- The tail of `shiftedMultTailMap` from the first copy on is `shiftedMultMap`. -/
+/-- The tail of {name}`shiftedMultTailMap` from the first copy on is {name}`shiftedMultMap`. -/
 private lemma whiskerLeft_sequenceHead_comp_shiftedMultTailMap (n n' : ℕ → LocallyConstant X ℕ) :
     (liftedSequence ◁ sequenceHead (liftedSequence ⊗ X)) ≫ shiftedMultTailMap n n' =
       shiftedMultMap n n' := by
@@ -753,7 +769,7 @@ private lemma whiskerLeft_sequenceHead_comp_shiftedMultTailMap (n n' : ℕ → L
     | hinfty => simp
     | hpoint m => simp
 
-/-- The differences of the tails of `shiftedMultMap` are its single copies. -/
+/-- The differences of the tails of {name}`shiftedMultMap` are its single copies. -/
 private lemma map_shiftedMultTailMap_sub (n n' : ℕ → LocallyConstant X ℕ) :
     M.obj.map (shiftedMultTailMap n n').op y -
       M.obj.map (liftedSequence ◁ (natShift ▷ (liftedSequence ⊗ X))).op
@@ -779,8 +795,8 @@ private lemma map_shiftedMultTailMap_sub (n n' : ℕ → LocallyConstant X ℕ) 
           natShift_apply_sequencePoint]
         split_ifs <;> simp <;> omega
 
-/-- A single copy sums to itself: summing the `s`th copy of `shiftedMultMap` over its position
-gives `multMap n'` at `s`. -/
+/-- A single copy sums to itself: summing the $`s`th copy of {name}`shiftedMultMap` over its
+position gives {lean}`multMap n'` at $`s`. -/
 private lemma sum_map_shiftedMultStepMap (hM : IsLightSolid M) (n n' : ℕ → LocallyConstant X ℕ) :
     hM.sum (M.obj.map (shiftedMultStepMap n n').op y) = M.obj.map (multMap n').op y := by
   rw [hM.sum_map_eq hy (shiftedMultStepMap n n') (shiftedMultHeadMap n n')
@@ -811,7 +827,7 @@ private lemma sum_map_shiftedMultStepMap (hM : IsLightSolid M) (n n' : ℕ → L
         simp only [shiftedMultHeadMap_apply_point, shiftedMultStepMap_apply_point]
         split_ifs <;> simp <;> omega
 
-/-- Moving the copies by `n_m(x)` places does not change the sum over them. -/
+/-- Moving the copies by $`n_m(x)` places does not change the sum over them. -/
 private lemma sum_map_shiftedMultMap (hM : IsLightSolid M) (n n' : ℕ → LocallyConstant X ℕ) :
     hM.sum (M.obj.map (shiftedMultMap n n').op y) = hM.sum (M.obj.map (multMap n').op y) := by
   have hZ₁ : M.obj.map (inftyPoint ▷ (liftedSequence ⊗ (liftedSequence ⊗ X))).op
@@ -836,8 +852,9 @@ private lemma sum_map_shiftedMultMap (hM : IsLightSolid M) (n n' : ℕ → Local
   exact h.symm
 
 omit hy in
-/-- The sum `∑_m n_m(x) • y_m(x)` of a family `y` of null sequences with locally constant
-natural multiplicities `n`, formed as the double sum over `m` and over `n_m(x)` copies. -/
+/-- The sum $`\sum_m n_m(x) \cdot y_m(x)` of a family {lean}`y` of null sequences with locally
+constant natural multiplicities {lean}`n`, formed as the double sum over $`m` and over $`n_m(x)`
+copies. -/
 private noncomputable def multSum (hM : IsLightSolid M) (y : M.obj.obj (op (liftedSequence ⊗ X)))
     (n : ℕ → LocallyConstant X ℕ) : M.obj.obj (op X) :=
   hM.sum (hM.sum (M.obj.map (multMap n).op y))
@@ -913,8 +930,8 @@ private lemma map_multSum (hM : IsLightSolid M) {y : M.obj.obj (op (liftedSequen
     ← LightCondMod.map_map, multSum]
 
 omit hy in
-/-- The family `(m, x) ↦ (x, x)` for finite `m ≤ x`, and `(∞, x)` elsewhere: the tail sums of
-the null sequence that is the diagonal at `x`. -/
+/-- The family $`(m, x) \mapsto (x, x)` for finite $`m \le x`, and $`(\infty, x)` elsewhere: the
+tail sums of the null sequence that is the diagonal at $`x`. -/
 private noncomputable def diagTailMap :
     liftedSequence.{u} ⊗ liftedSequence.{u} ⟶ liftedSequence.{u} ⊗ liftedSequence.{u} :=
   seqRestrict (lift (snd _ _) (snd _ _))
@@ -962,7 +979,7 @@ private lemma diagTailMap_apply_of_infty (m x : liftedSequence.{u})
   rcases h with rfl | rfl <;> simp
 
 omit hy in
-/-- The indicator function of the `k`th point of the convergent sequence. -/
+/-- The indicator function of the {lean}`k`th point of the convergent sequence. -/
 private noncomputable def pointIndicator (k : ℕ) : LocallyConstant liftedSequence.{u} ℕ :=
   LocallyConstant.charFn ℕ (isClopen_singleton_sequencePoint k)
 
@@ -989,7 +1006,7 @@ private lemma multMap_pointIndicator_apply_point (r m x : ℕ) :
   by_cases hx : x = m <;> by_cases hr : r = 0 <;> simp [hx, hr]
 
 omit hy in
-/-- With multiplicity one at the diagonal, each inner sum has its single term at `r = 0`. -/
+/-- With multiplicity one at the diagonal, each inner sum has its single term at $`r = 0`. -/
 private lemma sum_map_multMap_pointIndicator (hM : IsLightSolid M)
     {y₀ : M.obj.obj (op liftedSequence.{u})} (hy₀ : M.obj.map inftyPoint.op y₀ = 0) :
     hM.sum (M.obj.map (multMap pointIndicator).op
@@ -1015,7 +1032,7 @@ private lemma sum_map_multMap_pointIndicator (hM : IsLightSolid M)
         split_ifs <;> simp_all
 
 omit hy in
-/-- With multiplicity one at the diagonal, the outer sum has its single term at `m = x`. -/
+/-- With multiplicity one at the diagonal, the outer sum has its single term at $`m = x`. -/
 private lemma sum_map_sequenceHead_multMap_pointIndicator (hM : IsLightSolid M)
     {y₀ : M.obj.obj (op liftedSequence.{u})} (hy₀ : M.obj.map inftyPoint.op y₀ = 0) :
     hM.sum (M.obj.map (sequenceHead _ ≫ multMap pointIndicator).op
@@ -1037,8 +1054,8 @@ private lemma sum_map_sequenceHead_multMap_pointIndicator (hM : IsLightSolid M)
       split_ifs <;> simp_all <;> omega
 
 omit hy in
-/-- Over the convergent sequence itself, the sum of a null sequence `y₀`, with multiplicity one
-at the diagonal and zero elsewhere, is `y₀`. -/
+/-- Over the convergent sequence itself, the sum of a null sequence {lean}`y₀`, with multiplicity
+one at the diagonal and zero elsewhere, is {lean}`y₀`. -/
 private lemma multSum_pointIndicator (hM : IsLightSolid M)
     {y₀ : M.obj.obj (op liftedSequence.{u})} (hy₀ : M.obj.map inftyPoint.op y₀ = 0) :
     multSum hM (M.obj.map (fst liftedSequence liftedSequence).op y₀) pointIndicator = y₀ := by
@@ -1062,7 +1079,7 @@ section Extension
 variable (hM : IsLightSolid M) {y₀ : M.obj.obj (op liftedSequence.{u})}
   (hy₀ : M.obj.map inftyPoint.op y₀ = 0)
 
-/-- Sums with natural multiplicities of the null sequence `y₀`, as an additive map. -/
+/-- Sums with natural multiplicities of the null sequence {lean}`y₀`, as an additive map. -/
 private noncomputable def natSum (S : LightProfinite.{u}) :
     (ℕ → LocallyConstant S ℕ) →+ M.obj.obj (op S) where
   toFun n := multSum hM (M.obj.map (fst liftedSequence S).op y₀) n
@@ -1113,7 +1130,7 @@ private lemma natSum_pos_sub_neg {S : LightProfinite.{u}} (z : ℕ → LocallyCo
     Function.comp_apply]
   omega
 
-/-- Sums with integer multiplicities of the null sequence `y₀`, as an additive map. -/
+/-- Sums with integer multiplicities of the null sequence {lean}`y₀`, as an additive map. -/
 private noncomputable def intSum (S : LightProfinite.{u}) :
     (ℕ → LocallyConstant S ℤ) →+ M.obj.obj (op S) where
   toFun z := natSum hM hy₀ S (posPart z) - natSum hM hy₀ S (negPart z)
@@ -1134,7 +1151,7 @@ private lemma map_intSum {S T : LightProfinite.{u}} (g : S ⟶ T) (z : ℕ → L
   simp only [intSum, AddMonoidHom.coe_mk, ZeroHom.coe_mk, map_sub, map_natSum, posPart_comap,
     negPart_comap]
 
-/-- Integer multiplicities that vanish in `R` have sum zero. -/
+/-- Integer multiplicities that vanish in {lean}`R` have sum zero. -/
 private lemma intSum_eq_zero {S : LightProfinite.{u}} (z : ℕ → LocallyConstant S ℤ)
     (hz : ∀ k x, ((z k x : ℤ) : R) = 0) : intSum hM hy₀ S z = 0 := by
   have hdvd (k : ℕ) (x : S) : (ringChar R : ℤ) ∣ z k x :=
@@ -1148,7 +1165,7 @@ private lemma intSum_eq_zero {S : LightProfinite.{u}} (z : ℕ → LocallyConsta
 
 variable (hR : Function.Surjective (Int.cast : ℤ → R))
 
-/-- Integer lifts of `R`-valued locally constant functions, chosen pointwise. -/
+/-- Integer lifts of {lean}`R`-valued locally constant functions, chosen pointwise. -/
 private noncomputable def intLift {S : LightProfinite.{u}} (c : ℕ → LocallyConstant S R) :
     ℕ → LocallyConstant S ℤ :=
   fun k ↦ (c k).map (Function.surjInv hR)
@@ -1162,7 +1179,8 @@ private lemma intLift_cast {S : LightProfinite.{u}} (c : ℕ → LocallyConstant
     (x : S) : ((intLift hR c k x : ℤ) : R) = c k x :=
   Function.surjInv_eq hR _
 
-/-- Sums of `R`-valued coefficient sequences against the null sequence `y₀`, as a linear map. -/
+/-- Sums of {lean}`R`-valued coefficient sequences against the null sequence {lean}`y₀`, as a linear
+map. -/
 private noncomputable def coeffSum (S : LightProfinite.{u}) :
     (ℕ → LocallyConstant S R) →ₗ[R] M.obj.obj (op S) where
   toFun c := intSum hM hy₀ S (intLift hR c)
@@ -1191,7 +1209,7 @@ private lemma map_coeffSum {S T : LightProfinite.{u}} (g : S ⟶ T) (c : ℕ →
   simp only [coeffSum, LinearMap.coe_mk, AddHom.coe_mk, map_intSum, intLift_comap]
 
 omit hy₀ in
-/-- The coordinates of a section of the countable product of discrete copies of `R`. -/
+/-- The coordinates of a section of the countable product of discrete copies of {lean}`R`. -/
 private noncomputable def piCoords (S : LightProfinite.{u}) :
     (∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R)).obj.obj
       (op S) →ₗ[R] (ℕ → LocallyConstant S R) :=
@@ -1214,8 +1232,8 @@ private lemma piCoords_map {S T : LightProfinite.{u}} (g : S ⟶ T)
   -- `LocallyConstant.comap`.
   rfl
 
-/-- The extension to the countable product of discrete copies of `R` of the map out of the null
-sequence represented by `y₀`. -/
+/-- The extension to the countable product of discrete copies of {lean}`R` of the map out of the
+null sequence represented by {lean}`y₀`. -/
 private noncomputable def piExtension :
     (∏ᶜ fun _ : ℕ ↦ (LightCondMod.LocallyConstant.functor R).obj (ModuleCat.of R R)) ⟶ M :=
   ObjectProperty.homMk
@@ -1262,8 +1280,8 @@ private lemma piCoords_nullSeqToPi :
     simp
 
 /-- Every map from the null sequence into a light solid module extends along the null sequence of
-unit vectors to the countable product of discrete copies of `R`, provided `R` is a quotient of
-`ℤ`. -/
+unit vectors to the countable product of discrete copies of {lean}`R`, provided {lean}`R` is a
+quotient of $`\mathbb{Z}`. -/
 theorem exists_nullSeqToPi_comp_eq (hR : Function.Surjective (Int.cast : ℤ → R))
     (hM : IsLightSolid M) (f : nullSeq R ⟶ M) : ∃ g, nullSeqToPi R ≫ g = f := by
   let s := reducedLightFreeHomEquiv R (Under.mk inftyPoint.{u}) M f
@@ -1274,9 +1292,9 @@ theorem exists_nullSeqToPi_comp_eq (hR : Function.Surjective (Int.cast : ℤ →
     coeffSum_natCast, natSum_apply]
   exact multSum_pointIndicator hM hy₀
 
-/-- For a quotient `R` of `ℤ`, maps from the countable product of discrete copies of `R` into a
-light solid module correspond to maps from the null sequence, by restriction along the null
-sequence of unit vectors. -/
+/-- For a quotient {lean}`R` of $`\mathbb{Z}`, maps from the countable product of discrete copies of
+{lean}`R` into a light solid module correspond to maps from the null sequence, by restriction along
+the null sequence of unit vectors. -/
 theorem nullSeqToPi_comp_bijective (hR : Function.Surjective (Int.cast : ℤ → R))
     (hM : IsLightSolid M) :
     Function.Bijective fun g : (∏ᶜ fun _ : ℕ ↦

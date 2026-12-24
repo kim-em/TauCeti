@@ -8,33 +8,38 @@ module
 public import Mathlib.Data.Nat.Nth
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import TauCeti.Data.Nat.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Counting and gaps for `Nat.nth`
+# Counting and gaps for {name}`Nat.nth`
 
-`Nat.nth p k` is the `k`-th natural number satisfying `p`, and `0` when `p` holds at most `k`
-times. Mathlib's `Nat.nth_count` identifies it whenever a witness is available: if `p n` holds and
-`p` has exactly `k` predecessors below `n`, then `nth p k = n`. What is missing is the converse
-bookkeeping — the *only if* half, including the degenerate branch — which is what a case analysis
-on the value of `nth p k` needs.
+{forward_lean}`Nat.nth p k` is the $`k`-th natural number satisfying $`p`, and $`0` when $`p` holds
+at most $`k` times. Mathlib's {name}`Nat.nth_count` identifies it whenever a witness is available:
+if $`p(n)` holds and $`p` has exactly $`k` predecessors below $`n`, then
+{forward_lean (ns := Nat)}`nth p k = n`. What is missing is the converse bookkeeping — the _only if_
+half, including the degenerate branch — which is what a case analysis on the value of
+{forward_lean (ns := Nat)}`nth p k` needs.
 
-`Nat.nth_eq_iff` supplies it: `nth p k = m` exactly when `m` is a counting witness, or else
-`m = 0` and no counting witness exists at all. The two branches are mutually exclusive, and a
-counting witness is unique when it exists, because `Nat.count p` strictly increases across a point
-where `p` holds.
+{forward}`Nat.nth_eq_iff` supplies it: {forward_lean (ns := Nat)}`nth p k = m` exactly when $`m` is
+a counting witness, or else $`m = 0` and no counting witness exists at all. The two branches are
+mutually exclusive, and a counting witness is unique when it exists, because {name}`Nat.count` of
+$`p` strictly increases across a point where $`p` holds.
 
-The degenerate branch is not a technicality that can be assumed away: `nth p k = 0` really does
-happen when `p` has at most `k` witnesses, and a description of the fibres of `nth` has to name
-that case. This makes the statement a usable membership criterion — for instance, it exhibits each
-fibre of `x ↦ Nat.nth (fun i => x i = a) k` as a countable Boolean combination of conditions on
-finitely many of the values of `x`.
+The degenerate branch is not a technicality that can be assumed away:
+{forward_lean (ns := Nat)}`nth p k = 0` really does happen when $`p` has at most $`k` witnesses, and
+a description of the fibres of {forward_lean (ns := Nat)}`nth` has to name that case. This makes the
+statement a usable membership criterion — for instance, it exhibits each fibre of
+{forward_lean}`fun x : ℕ → α => Nat.nth (fun i => x i = a) k` as a countable Boolean combination of
+conditions on finitely many of the values of $`x`.
 
 ## Main results
 
-* `Nat.nth_eq_zero_of_forall_count_ne`: with no counting witness, `Nat.nth` takes its junk
-  value.
-* `Nat.nth_eq_iff`: the fibres of `Nat.nth p`.
-* `Nat.frequently_nth_add_sub_le_of_frequently_card_filter`: recurring clusters of elements
+* {forward}`Nat.nth_eq_zero_of_forall_count_ne`: with no counting witness, {name}`Nat.nth` takes its
+  junk value.
+* {forward}`Nat.nth_eq_iff`: the fibres of {forward_lean}`Nat.nth p`.
+* {forward}`Nat.frequently_nth_add_sub_le_of_frequently_card_filter`: recurring clusters of elements
   satisfying a predicate give recurring bounded gaps in its enumeration.
 -/
 
@@ -44,25 +49,30 @@ open Filter
 
 namespace Nat
 
-/-- **Without a counting witness `Nat.nth` is junk.** If no `n` satisfying `p` has exactly `k`
-predecessors satisfying `p`, then `p` holds at most `k` times, so `Nat.nth p k` is `0`. -/
+/-- *Without a counting witness {name}`Nat.nth` is junk.* If no $`n` satisfying {lean}`p` has
+exactly {lean}`k` predecessors satisfying {lean}`p`, then {lean}`p` holds at most {lean}`k` times,
+so {lean}`Nat.nth p k` is $`0`. -/
 theorem nth_eq_zero_of_forall_count_ne {p : ℕ → Prop} [DecidablePred p] {k : ℕ}
     (h : ∀ n, p n → count p n ≠ k) : nth p k = 0 := by
   by_contra h'
   exact h _ (nth_mem_of_ne_zero h') (count_nth fun hf => lt_card_toFinset_of_nth_ne_zero h' hf)
 
-/-- **The fibres of `Nat.nth p`.** The value `Nat.nth p k` is `m` exactly when either `m` is the
-counting witness for `k` — it satisfies `p` and has exactly `k` predecessors satisfying `p` — or
-there is no counting witness at all and `m` is the junk value `0`. -/
+/-- *The fibres of {lean}`Nat.nth p`.* The value {lean}`Nat.nth p k` is {lean}`m` exactly when
+either {lean}`m` is the counting witness for {lean}`k` — it satisfies {lean}`p` and has exactly
+{lean}`k` predecessors satisfying {lean}`p` — or there is no counting witness at all and {lean}`m`
+is the junk value $`0`. -/
 theorem nth_eq_iff {p : ℕ → Prop} [DecidablePred p] {k m : ℕ} :
     nth p k = m ↔ (p m ∧ count p m = k) ∨ (m = 0 ∧ ∀ n, ¬(p n ∧ count p n = k)) := by
   grind [nth_count, nth_eq_zero_of_forall_count_ne]
 
-/-- If arbitrarily large translates of `H` contain at least `m + 1` elements satisfying `p`,
-then the gap from the `j`-th to the `(j + m)`-th element satisfying `p` is at most the diameter
-of `H` for arbitrarily large `j`. The counting argument is adapted from Axiom Math's
-[bounded-gaps endgame](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b14e82ddebc2772dfb9153922f01b106477/PrimeGapsTheory/Endgame/ManyPrimes.lean)
-and [translation step](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b14e82ddebc2772dfb9153922f01b106477/PrimeGapsTheory/Endgame/Main.lean). -/
+/-- If arbitrarily large translates of {lean}`H` contain at least $`m + 1` elements satisfying
+{lean}`p`, then the gap from the $`j`-th to the $`(j + m)`-th element satisfying {lean}`p` is at
+most the diameter of {lean}`H` for arbitrarily large $`j`. The counting argument is adapted from
+Axiom Math's [bounded-gaps
+endgame](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b14e82ddebc2772dfb9153922f01b106477/PrimeGapsTheory/Endgame/ManyPrimes.lean)
+and [translation
+step](https://github.com/AxiomMath/PrimeGapsLib/blob/1faa7b14e82ddebc2772dfb9153922f01b106477/PrimeGapsTheory/Endgame/Main.lean).
+-/
 theorem frequently_nth_add_sub_le_of_frequently_card_filter {p : ℕ → Prop} [DecidablePred p]
     {H : Finset ℕ} (hH : H.Nonempty) {m : ℕ}
     (h : ∃ᶠ n in atTop, m + 1 ≤ (H.filter fun t ↦ p (n + t)).card) :

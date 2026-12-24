@@ -8,11 +8,14 @@ module
 public import Mathlib.GroupTheory.Perm.Basic
 public import TauCeti.Data.Fin.Parity
 import TauCeti.Data.Fin.Rev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating walks on even cycles
 
-The two parity-dependent steps on `Fin (2 * n)` are involutions. Alternating them
+The two parity-dependent steps on {forward_lean}`Fin (2 * n)` are involutions. Alternating them
 moves around the cycle by the length of the walk in the initial direction.
 -/
 
@@ -40,8 +43,8 @@ private lemma altStepFun_involutive (n : ℕ) [NeZero n] (s : Bool) :
     by_cases ht : Even t.val <;> simp [ht, hev]
   unfold altStepFun; cases hs : s <;> cases ht : decide (Even t.val) <;> simp [ht, h1, h2]
 
-/-- One step on the even cycle, advancing when the index parity matches `s` and retreating
-otherwise. The two choices of `s` give two involutions. -/
+/-- One step on the even cycle, advancing when the index parity matches {lean}`s` and retreating
+otherwise. The two choices of {lean}`s` give two involutions. -/
 def altStep (n : ℕ) [NeZero n] (s : Bool) : Equiv.Perm (Fin (2 * n)) :=
   (altStepFun_involutive n s).toPerm
 
@@ -99,7 +102,7 @@ lemma altStep_val_zero_false (n : ℕ) [NeZero n] : (altStep n false 0).val = 2 
     rw [Fin.ext_iff, Fin.val_sub, Fin.val_zero, h1, add_zero]; exact Nat.mod_eq_of_lt (by omega)
   rw [altStep_apply]; simp [hsub]
 
-/-- Alternating walk on `Fin (2 * n)` starting at `t`. -/
+/-- Alternating walk on {lean}`Fin (2 * n)` starting at {lean}`t`. -/
 def altWalkFin {n : ℕ} [NeZero n] (t : Fin (2 * n)) (s : Bool) (m : ℕ) : Fin (2 * n) :=
   if s = decide (Even t.val) then t + Fin.ofNat (2 * n) m else t - Fin.ofNat (2 * n) m
 

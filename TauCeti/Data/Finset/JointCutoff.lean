@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.Finset.Lattice.Fold
 
+set_option doc.verso true
+
 /-!
 # Joint cutoffs for eventually zero families
 

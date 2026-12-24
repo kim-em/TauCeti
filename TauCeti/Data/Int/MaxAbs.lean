@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Algebra.Order.Ring.Cast
 
+set_option doc.verso true
+
 /-!
 # The sup norm of a nonzero integer point
 
-A point `(x, y)` of `ℤ²` other than the origin has `max(|x|, |y|) ≥ 1`, in any ordered ring the
-integers are cast to. This is the normalisation behind lower bounds of the form
-`c max(|x|, |y|) ^ e` at integer points, as in Liouville- and Roth-type inequalities for binary
+A point $`(x, y)` of $`\mathbb{Z}^2` other than the origin has $`\max(|x|, |y|) \ge 1`, in any
+ordered ring the integers are cast to. This is the normalisation behind lower bounds of the form
+$`c \max(|x|, |y|)^e` at integer points, as in Liouville- and Roth-type inequalities for binary
 forms.
 -/
 
@@ -20,8 +22,8 @@ public section
 
 namespace Int
 
-/-- A point `(x, y)` of `ℤ²` other than the origin has `max(|x|, |y|) ≥ 1` in every ordered ring
-`R`. -/
+/-- A point $`(x, y)` of $`\mathbb{Z}^2` other than the origin has $`\max(|x|, |y|) \ge 1` in every
+ordered ring {lean}`R`. -/
 theorem one_le_max_abs_cast {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
     {x y : ℤ} (h : x ≠ 0 ∨ y ≠ 0) : 1 ≤ max |(x : R)| |(y : R)| := by
   rcases h with hx | hy

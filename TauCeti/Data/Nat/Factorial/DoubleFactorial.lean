@@ -11,24 +11,28 @@ import Mathlib.Algebra.Order.Ring.Pow
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd double factorials
 
-The odd double factorial `(2n - 1)‼ = 1 · 3 ⋯ (2n - 1)` is the `2n`-th moment of a standard
-Gaussian. This file records five elementary facts about it:
+The odd double factorial $`(2n - 1)!! = 1 \cdot 3 \cdots (2n - 1)` is the $`2n`-th moment of a
+standard Gaussian. This file records five elementary facts about it:
 
-* `Nat.factorial_two_mul_eq_mul_doubleFactorial`: `(2n)! = 2 ^ n n! (2n - 1)‼`;
-* `Nat.choose_two_mul_mul_doubleFactorial_le`: `C(2m, 2l) (2(m - l) - 1)‼ ≤ (2m - 1)‼ C(m, l)`;
-* `Nat.doubleFactorial_two_mul_sub_one_le_pow`: `(2n - 1)‼ ≤ n ^ n`;
-* `Nat.factorial_le_doubleFactorial_two_mul_sub_one`: `n! ≤ (2n - 1)‼`;
-* `Nat.three_pow_mul_factorial_le_two_pow_mul_doubleFactorial`: `3 ^ n n! ≤ 2 ^ n (2n - 1)‼` for
-  `n ≥ 5`.
+* {forward}`Nat.factorial_two_mul_eq_mul_doubleFactorial`: $`(2n)! = 2^n n! (2n - 1)!!`;
+* {forward}`Nat.choose_two_mul_mul_doubleFactorial_le`:
+  $`\binom{2m}{2l} (2(m - l) - 1)!! \le (2m - 1)!! \binom{m}{l}`;
+* {forward}`Nat.doubleFactorial_two_mul_sub_one_le_pow`: $`(2n - 1)!! \le n^n`;
+* {forward}`Nat.factorial_le_doubleFactorial_two_mul_sub_one`: $`n! \le (2n - 1)!!`;
+* {forward}`Nat.three_pow_mul_factorial_le_two_pow_mul_doubleFactorial`:
+  $`3^n n! \le 2^n (2n - 1)!!` for $`n \ge 5`.
 
-The second compares the binomial expansion of `(x + y) ^ (2m)` with that of
-`(x ^ 2 + y ^ 2) ^ m` when `y` is replaced by a variable with Gaussian even moments; it is the
+The second compares the binomial expansion of $`(x + y)^{2m}` with that of
+$`(x^2 + y^2)^m` when $`y` is replaced by a variable with Gaussian even moments; it is the
 inductive step of Khintchine's inequality with Gaussian constants. The third converts those
-constants into the bound `m ^ m`.
+constants into the bound $`m^m`.
 -/
 
 public section
@@ -37,7 +41,7 @@ namespace Nat
 
 open scoped Nat
 
-/-- `(2n)! = 2 ^ n n! (2n - 1)‼`: the even and odd factors of `(2n)!` separate. -/
+/-- $`(2n)! = 2^n n! (2n - 1)!!`: the even and odd factors of $`(2n)!` separate. -/
 theorem factorial_two_mul_eq_mul_doubleFactorial (n : ℕ) :
     (2 * n)! = 2 ^ n * n ! * (2 * n - 1)‼ := by
   rcases n with _ | n
@@ -46,8 +50,8 @@ theorem factorial_two_mul_eq_mul_doubleFactorial (n : ℕ) :
     show 2 * n + 1 + 1 = 2 * (n + 1) by ring, doubleFactorial_two_mul,
     show 2 * (n + 1) - 1 = 2 * n + 1 by omega]
 
-/-- `C(2m, 2l) (2(m - l) - 1)‼ ≤ (2m - 1)‼ C(m, l)`. For `l ≤ m`, multiplying out the factorials
-turns this into `2 ^ l l! ≤ (2l)!`; for `m < l` the left side vanishes. -/
+/-- $`\binom{2m}{2l} (2(m - l) - 1)!! \le (2m - 1)!! \binom{m}{l}`. For $`l \le m`, multiplying out
+the factorials turns this into $`2^l l! \le (2l)!`; for $`m < l` the left side vanishes. -/
 theorem choose_two_mul_mul_doubleFactorial_le (l m : ℕ) :
     (2 * m).choose (2 * l) * (2 * (m - l) - 1)‼ ≤ (2 * m - 1)‼ * m.choose l := by
   rcases lt_or_ge m l with h | h
@@ -73,7 +77,7 @@ theorem choose_two_mul_mul_doubleFactorial_le (l m : ℕ) :
         exact two_pow_mul_factorial_le_factorial_two_mul l
     _ = (2 * (l + k) - 1)‼ * (l + k).choose l * ((2 * l)! * (2 ^ k * k !)) := by ring
 
-/-- `(2n - 1)‼ ≤ n ^ n`. -/
+/-- $`(2n - 1)!! \le n^n`. -/
 theorem doubleFactorial_two_mul_sub_one_le_pow (n : ℕ) : (2 * n - 1)‼ ≤ n ^ n := by
   induction n with
   | zero => simp
@@ -93,7 +97,7 @@ theorem doubleFactorial_two_mul_sub_one_le_pow (n : ℕ) : (2 * n - 1)‼ ≤ n 
       _ ≤ (n + 1 + 1) * (n + 1 + 1) ^ (n + 1) := by gcongr
       _ = (n + 1 + 1) ^ (n + 1 + 1) := by ring
 
-/-- `n! ≤ (2n - 1)‼`. -/
+/-- $`n! \le (2n - 1)!!`. -/
 theorem factorial_le_doubleFactorial_two_mul_sub_one (n : ℕ) : n ! ≤ (2 * n - 1)‼ := by
   induction n with
   | zero => rfl
@@ -101,8 +105,8 @@ theorem factorial_le_doubleFactorial_two_mul_sub_one (n : ℕ) : n ! ≤ (2 * n 
     rw [show 2 * (n + 1) - 1 = 2 * n + 1 by omega, doubleFactorial_add_one, factorial_succ]
     exact Nat.mul_le_mul (by omega) ih
 
-/-- `3 ^ n n! ≤ 2 ^ n (2n - 1)‼` for `n ≥ 5`: the factor `2n + 1` of `(2n + 1)‼` exceeds
-`(3 / 2) (n + 1)` once `n ≥ 1`, and the inequality holds at `n = 5`. It fails at `n = 4`. -/
+/-- $`3^n n! \le 2^n (2n - 1)!!` for $`n \ge 5`: the factor $`2n + 1` of $`(2n + 1)!!` exceeds
+$`(3 / 2) (n + 1)` once $`n \ge 1`, and the inequality holds at $`n = 5`. It fails at $`n = 4`. -/
 theorem three_pow_mul_factorial_le_two_pow_mul_doubleFactorial {n : ℕ} (hn : 5 ≤ n) :
     3 ^ n * n ! ≤ 2 ^ n * (2 * n - 1)‼ := by
   induction n, hn using Nat.le_induction with

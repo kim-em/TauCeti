@@ -9,12 +9,15 @@ public import Mathlib.Basic.Sign.Defs
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Field.Defs
 import Mathlib.Algebra.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Lagrange indicators for signs
 
-`SignType.lagrangeCoeff` gives the coefficients of the three indicator polynomials
-`1 - x²`, `(x² - x) / 2`, and `(x² + x) / 2` on `{-1,0,1}`, in any division ring.
-`SignType.sum_lagrangeCoeff_mul_pow` evaluates these indicators on signs when `2 ≠ 0`,
+{forward}`SignType.lagrangeCoeff` gives the coefficients of the three indicator polynomials
+$`1 - x^2`, $`(x^2 - x) / 2`, and $`(x^2 + x) / 2` on $`\{-1,0,1\}`, in any division ring.
+{forward}`SignType.sum_lagrangeCoeff_mul_pow` evaluates these indicators on signs when $`2 \ne 0`,
 supplying the one-coordinate inverse in finite sign determination.
 
 ## References
@@ -30,10 +33,10 @@ namespace SignType
 
 variable {K : Type*} [DivisionRing K]
 
-/-- Coefficients of the three Lagrange indicator polynomials on `{-1,0,1}`: when `(2 : K) ≠ 0`,
-the coefficient of `x ^ e` in the polynomial that is `1` at the sign `s` and `0` at the other
-two signs (see `sum_lagrangeCoeff_mul_pow`). In characteristic `2`, `1 / 2 = 0`, so this
-indicator property fails. -/
+/-- Coefficients of the three Lagrange indicator polynomials on $`\{-1,0,1\}`: when
+$`(2 : K) \ne 0`, the coefficient of $`x^e` in the polynomial that is $`1` at the sign {lean}`s` and
+$`0` at the other two signs (see {forward}`sum_lagrangeCoeff_mul_pow`). In characteristic $`2`,
+$`1 / 2 = 0`, so this indicator property fails. -/
 def lagrangeCoeff (s : SignType) (e : Fin 3) : K :=
   match s with
   | .zero => if e = 0 then 1 else if e = 2 then -1 else 0

@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Data.ENat.Lattice
 
+set_option doc.verso true
+
 /-!
 # Suprema of extended natural numbers
 
-A graph invariant such as edge connectivity is often defined as the supremum in `ℕ∞` of the
-natural thresholds `n` at which some property `P n` holds. When `P` is antitone (a property at `n`
-implies it at every smaller threshold) and holds at `0`, the supremum recovers the property:
-`(k : ℕ∞) ≤ ⨆ (n : ℕ) (_ : P n), (n : ℕ∞)` exactly when `P k`.
+A graph invariant such as edge connectivity is often defined as the supremum in {lean}`ℕ∞` of the
+natural thresholds $`n` at which some property $`P(n)` holds. When $`P` is antitone (a property at
+$`n` implies it at every smaller threshold) and holds at $`0`, the supremum recovers the property:
+{lean}`∀ (P : ℕ → Prop) (k : ℕ), (k : ℕ∞) ≤ ⨆ (n : ℕ) (_ : P n), (n : ℕ∞)` exactly when $`P(k)`.
 
-In `WithBot ℕ∞`, addition distributes over the supremum of any family, including an empty family.
+In {lean}`WithBot ℕ∞`, addition distributes over the supremum of any family, including an empty
+family.
 -/
 
 public section
 
 namespace Antitone
 
-/-- For an antitone predicate on `ℕ` holding at `0`, a natural number is at most the supremum in
-`ℕ∞` of the natural numbers satisfying the predicate exactly when it satisfies the predicate. -/
+/-- For an antitone predicate on $`\mathbb{N}` holding at $`0`, a natural number is at most the
+supremum in {lean}`ℕ∞` of the natural numbers satisfying the predicate exactly when it satisfies the
+predicate. -/
 theorem natCast_le_iSup_iff {P : ℕ → Prop} (hP : Antitone P) (h0 : P 0) {k : ℕ} :
     (k : ℕ∞) ≤ ⨆ (n : ℕ) (_ : P n), (n : ℕ∞) ↔ P k := by
   refine ⟨fun hk ↦ ?_, fun hk ↦ le_iSup₂_of_le k hk le_rfl⟩
@@ -38,7 +42,7 @@ theorem natCast_le_iSup_iff {P : ℕ → Prop} (hP : Antitone P) (h0 : P 0) {k :
 
 end Antitone
 
-/-- Addition in `WithBot ℕ∞` preserves arbitrary suprema, including the empty supremum. -/
+/-- Addition in {lean}`WithBot ℕ∞` preserves arbitrary suprema, including the empty supremum. -/
 theorem WithBot.add_iSup_enat {ι : Sort*} (a : WithBot ℕ∞) (f : ι → WithBot ℕ∞) :
     a + ⨆ i, f i = ⨆ i, a + f i := by
   cases a with

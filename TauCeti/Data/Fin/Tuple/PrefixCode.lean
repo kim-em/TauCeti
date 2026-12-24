@@ -9,35 +9,38 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary codes for towers of uniform fibrations
 
-A finite set of size `2 ^ K` can be labelled bijectively by binary words of length `K`. This
-file labels a whole tower of finite sets compatibly. Let `A 0, A 1, …, A n` be finite types,
-where `A 0` has `2 ^ k 0` elements, and let `anc i j : A j → A i`, for `i ≤ j ≤ n`, send an
-element of a finer level to its ancestor in a coarser level, compatibly along the tower. Suppose
-that every element of `A j` has exactly `2 ^ (k (j + 1) - k j)` children in `A (j + 1)`. Then the
-finest level `A n` admits a bijection with the binary words of length `k n` such that two elements
-have the same ancestor at level `i` exactly when their words agree in the first `k i` letters
-(`TauCeti.exists_binaryCode_of_card_fiber`).
+A finite set of size $`2^K` can be labelled bijectively by binary words of length $`K`. This file
+labels a whole tower of finite sets compatibly. Let $`A 0, A 1, \ldots, A n` be finite types, where
+$`A(0)` has $`2^k 0` elements, and let $`\operatorname{anc}(i, j) : A(j) \to A(i)`, for
+$`i \le j \le n`, send an element of a finer level to its ancestor in a coarser level, compatibly
+along the tower. Suppose that every element of $`A(j)` has exactly $`2^{k (j + 1) - k j}` children
+in $`A(j + 1)`. Then the finest level $`A(n)` admits a bijection with the binary words of length
+$`k(n)` such that two elements have the same ancestor at level $`i` exactly when their words agree
+in the first $`k(i)` letters ({forward}`TauCeti.exists_binaryCode_of_card_fiber`).
 
 This is the combinatorial step in sampling a martingale on a dyadic filtration as a binary
 (Paley–Walsh) martingale: the atoms of the finest level are coded by sign strings whose prefixes
 determine the atoms of the coarser levels.
 
 Each step of the tower appends the position of an element among its siblings to the code of its
-parent (`TauCeti.exists_equiv_castLE_eq_of_card_fiber`).
+parent ({forward}`TauCeti.exists_equiv_castLE_eq_of_card_fiber`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Extending a binary code along a uniform fibration.** Let `π : B → A` be a map all of whose
-fibres have `2 ^ d` elements, and let `c` code `A` by binary words of length `K`. Then `B` can be
-coded by binary words of length `K + d` whose first `K` letters are the code of the image under
-`π`. -/
+/-- *Extending a binary code along a uniform fibration.* Let $`\pi : B \to A` be a map all of whose
+fibres have $`2^d` elements, and let {lean}`c` code {lean}`A` by binary words of length {lean}`K`.
+Then {lean}`B` can be coded by binary words of length $`K + d` whose first {lean}`K` letters are the
+code of the image under {lean}`π`. -/
 theorem exists_equiv_castLE_eq_of_card_fiber {A B : Type*} {π : B → A}
     {K d : ℕ} (hfib : ∀ a, Nat.card {b // π b = a} = 2 ^ d) (c : A ≃ (Fin K → Bool)) :
     ∃ c' : B ≃ (Fin (K + d) → Bool), ∀ b (t : Fin K), c' b (Fin.castLE (Nat.le_add_right K d) t) =
@@ -58,13 +61,15 @@ theorem exists_equiv_castLE_eq_of_card_fiber {A B : Type*} {π : B → A}
   rw [Equiv.trans_apply, Equiv.trans_apply, Equiv.prodCongr_apply, Fin.appendEquiv_apply,
     Prod.map_fst, Fin.append_left', hE]
 
-/-- **Compatible binary codes for a tower of uniform fibrations.** Let `A 0, …, A n` be types and
-`anc i j : A j → A i`, for `i ≤ j ≤ n`, ancestor maps with `anc n n` the identity and
-`anc i (j + 1) = anc i j ∘ anc j (j + 1)`. Suppose that `A 0` has `2 ^ k 0` elements and that every
-element of `A j`, `j < n`, has `2 ^ (k (j + 1) - k j)` children in `A (j + 1)`, with
-`k j ≤ k (j + 1)`. Then there is a bijection `c` from `A n` to the binary words of length `k n`
-such that, for `i ≤ n`, two elements of `A n` have the same ancestor in `A i` if and only if their
-words agree in the first `k i` letters. -/
+/-- *Compatible binary codes for a tower of uniform fibrations.* Let $`A 0, \ldots, A n` be types
+and $`\operatorname{anc}(i, j) : A(j) \to A(i)`, for $`i \le j \le n`, ancestor maps with
+{lean}`anc n n` the identity and
+$`\operatorname{anc}(i, j + 1) = \operatorname{anc}(i, j) \circ \operatorname{anc}(j, j + 1)`.
+Suppose that {lean}`A 0` has {lean}`2 ^ k 0` elements and that every element of $`A(j)`, $`j < n`,
+has $`2^{k (j + 1) - k j}` children in $`A(j + 1)`, with $`k j \le k (j + 1)`. Then there is a
+bijection $`c` from {lean}`A n` to the binary words of length {lean}`k n` such that, for $`i \le n`,
+two elements of {lean}`A n` have the same ancestor in $`A(i)` if and only if their words agree in
+the first $`k(i)` letters. -/
 theorem exists_binaryCode_of_card_fiber {A : ℕ → Type*} (k : ℕ → ℕ) (n : ℕ)
     (anc : ∀ i j, i ≤ j → j ≤ n → A j → A i) (h0 : Nat.card (A 0) = 2 ^ k 0)
     (hk : ∀ j, j + 1 ≤ n → k j ≤ k (j + 1)) (hself : ∀ a, anc n n le_rfl le_rfl a = a)

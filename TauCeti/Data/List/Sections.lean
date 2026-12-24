@@ -7,10 +7,12 @@ module
 
 public import Mathlib.Data.List.Sections
 
+set_option doc.verso true
+
 /-!
 # Sections of a constant list of lists
 
-The sections of `n` copies of a list `l` are the lists of length `n` with entries in `l`. This
+The sections of $`n` copies of a list $`l` are the lists of length $`n` with entries in $`l`. This
 enumerates the tuples of a given length over a finite list of choices.
 -/
 
@@ -20,8 +22,8 @@ namespace List
 
 variable {α : Type*}
 
-/-- The sections of `n` copies of `l` are the lists of length `n` all of whose entries lie
-in `l`. -/
+/-- The sections of {lean}`n` copies of {lean}`l` are the lists of length {lean}`n` all of whose
+entries lie in {lean}`l`. -/
 theorem mem_sections_replicate {l f : List α} {n : ℕ} :
     f ∈ (replicate n l).sections ↔ f.length = n ∧ ∀ a ∈ f, a ∈ l := by
   rw [mem_sections]

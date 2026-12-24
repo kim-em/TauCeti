@@ -12,28 +12,33 @@ import Mathlib.Tactic.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary quadratic forms over rings of integers modulo a power of two
 
 This file supplies the elementary normal form used for binary quadratic forms over
-`ℤ/2^{k+1}` whose middle coefficient is a unit. Such a form is equivalent either to the
-hyperbolic form `mn` or to the form `m² + mn + n²`, by an invertible change of coordinates.
+$`\mathbb{Z}/2^{k+1}` whose middle coefficient is a unit. Such a form is equivalent either to the
+hyperbolic form $`mn` or to the form $`m^2 + mn + n^2`, by an invertible change of coordinates.
 
-The key input is that, for a unit `u`, the map `s ↦ 2cs² + us` is a bijection. Its difference
-quotient is `2c(s + t) + u`, which is a unit because `2` is nilpotent in `ℤ/2^{k+1}`.
+The key input is that, for a unit $`u`, the map $`s \mapsto 2cs^2 + us` is a bijection. Its
+difference quotient is $`2c(s + t) + u`, which is a unit because $`2` is nilpotent in
+$`\mathbb{Z}/2^{k+1}`.
 
 ## Main results
 
-* `ZMod.two_mul_sq_add_bijective`: `s ↦ 2cs² + us` is bijective when `u` is a unit.
-* `ZMod.BinaryQuadraticForm.exists_hyperbolic_of_two_mul`: the hyperbolic normal form
+* {forward}`ZMod.two_mul_sq_add_bijective`: $`s \mapsto 2cs^2 + us` is bijective when $`u` is a
+  unit.
+* {forward}`ZMod.BinaryQuadraticForm.exists_hyperbolic_of_two_mul`: the hyperbolic normal form
   when a diagonal coefficient is even.
-* `ZMod.BinaryQuadraticForm.exists_sq_add_mul_add_sq_of_odd`: the other normal form
+* {forward}`ZMod.BinaryQuadraticForm.exists_sq_add_mul_add_sq_of_odd`: the other normal form
   when both diagonal coefficients are odd.
-* `TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`: a unit discriminant
+* {name}`TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`: a unit discriminant
   in the target form forces the coordinate matrix to have unit determinant.
-* `ZMod.BinaryQuadraticForm.exists_basis`: a binary form with unit middle coefficient
-  has one of the two standard normal forms in a basis of `(ℤ/2^{k+1})²`.
+* {forward}`ZMod.BinaryQuadraticForm.exists_basis`: a binary form with unit middle coefficient
+  has one of the two standard normal forms in a basis of $`(\mathbb{Z}/2^{k+1})^2`.
 -/
 
 public section
@@ -42,7 +47,8 @@ namespace ZMod
 
 variable {k : ℕ}
 
-/-- For a unit `u`, the map `s ↦ 2cs² + us` is a bijection of `ℤ/2^{k+1}`. -/
+/-- For a unit {lean}`u`, the map $`s \mapsto 2cs^2 + us` is a bijection of $`\mathbb{Z}/2^{k+1}`.
+-/
 theorem two_mul_sq_add_bijective {c u : ZMod (2 ^ (k + 1))} (hu : IsUnit u) :
     Function.Bijective fun s : ZMod (2 ^ (k + 1)) ↦ 2 * c * s ^ 2 + u * s := by
   refine Finite.injective_iff_bijective.1 fun s t hst ↦ ?_
@@ -52,8 +58,8 @@ theorem two_mul_sq_add_bijective {c u : ZMod (2 ^ (k + 1))} (hu : IsUnit u) :
 
 namespace BinaryQuadraticForm
 
-/-- **The hyperbolic normal form.** For a unit `u`, the binary form `2a'm² + umn + bn²` over
-`ℤ/2^{k+1}` becomes `mn` in a suitable basis. -/
+/-- *The hyperbolic normal form.* For a unit {lean}`u`, the binary form $`2a'm^2 + umn + bn^2` over
+$`\mathbb{Z}/2^{k+1}` becomes $`mn` in a suitable basis. -/
 theorem exists_hyperbolic_of_two_mul (a' b : ZMod (2 ^ (k + 1)))
     {u : ZMod (2 ^ (k + 1))} (hu : IsUnit u) :
     ∃ e₁ e₂ f₁ f₂ : ZMod (2 ^ (k + 1)), ∀ m n,
@@ -67,10 +73,10 @@ theorem exists_hyperbolic_of_two_mul (a' b : ZMod (2 ^ (k + 1)))
   linear_combination (m ^ 2 + n ^ 2 * t ^ 2 + 2 * m * n * t) * hm₀ +
     (m * n - n ^ 2 * v ^ 2 * (2 * a')) * hv
 
-/-- **The odd normal form.** For a unit `u`, the binary form
-`(2a' + 1)m² + umn + (2b' + 1)n²` over `ℤ/2^{k+1}` admits coordinates in which it is
-`m² + mn + n²`. The coordinate determinant is a unit by
-`TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`. -/
+/-- *The odd normal form.* For a unit {lean}`u`, the binary form
+$`(2a' + 1)m^2 + umn + (2b' + 1)n^2` over $`\mathbb{Z}/2^{k+1}` admits coordinates in which it is
+$`m^2 + mn + n^2`. The coordinate determinant is a unit by
+{name}`TauCeti.BinaryQuadraticForm.isUnit_det_of_quadratic_identity`. -/
 theorem exists_sq_add_mul_add_sq_of_odd (a' b' : ZMod (2 ^ (k + 1)))
     {u : ZMod (2 ^ (k + 1))} (hu : IsUnit u) :
     ∃ e₁ e₂ f₁ f₂ : ZMod (2 ^ (k + 1)), ∀ m n,
@@ -98,9 +104,9 @@ theorem exists_sq_add_mul_add_sq_of_odd (a' b' : ZMod (2 ^ (k + 1)))
     (n ^ 2 * (1 - 2 * t) * t + m * n * (1 - 2 * t)) * hv +
     2 * n ^ 2 * (4 * c - 1) * hs - 2 * n ^ 2 * r * hz
 
-/-- **Normal forms of binary forms with unit middle coefficient over `ℤ/2^{k+1}`.** There is a
-change of coordinates `(m, n) ↦ (me₁ + nf₁, me₂ + nf₂)` with unit determinant `e₁f₂ - f₁e₂`
-under which the form `am² + umn + bn²` becomes `mn` or `m² + mn + n²`. -/
+/-- *Normal forms of binary forms with unit middle coefficient over $`\mathbb{Z}/2^{k+1}`.* There is
+a change of coordinates $`(m, n) \mapsto (me_1 + nf_1, me_2 + nf_2)` with unit determinant
+$`e_1f_2 - f_1e_2` under which the form $`am^2 + umn + bn^2` becomes $`mn` or $`m^2 + mn + n^2`. -/
 theorem exists_basis (a b : ZMod (2 ^ (k + 1))) {u : ZMod (2 ^ (k + 1))}
     (hu : IsUnit u) :
     ∃ e₁ e₂ f₁ f₂ : ZMod (2 ^ (k + 1)), IsUnit (e₁ * f₂ - f₁ * e₂) ∧

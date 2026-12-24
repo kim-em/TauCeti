@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.DFinsupp.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending dependent finitely supported functions by zero
 
-For a decidable predicate `p` on the index type, `DFinsupp.extendDomain` extends a dependent
-finitely supported function on `Subtype p` by zero to all indices. It is the dependent analogue
-of Mathlib's `Finsupp.extendDomain`, and a one-sided inverse of `DFinsupp.subtypeDomain`:
-restricting an extension recovers the function, and extending a restriction recovers every
-function that vanishes off `p`. `DFinsupp.extendDomainLinearMap` is the extension as a linear map.
+For a decidable predicate $`p` on the index type, {forward}`DFinsupp.extendDomain` extends a
+dependent finitely supported function on {forward_lean}`Subtype p` by zero to all indices. It is the
+dependent analogue of Mathlib's
+{name (scope := "Mathlib.Data.Finsupp.Basic")}`Finsupp.extendDomain`, and a one-sided inverse of
+{name}`DFinsupp.subtypeDomain`: restricting an extension recovers the function, and extending a
+restriction recovers every function that vanishes off $`p`.
+{forward}`DFinsupp.extendDomainLinearMap` is the extension as a linear map.
 -/
 
 public section
@@ -27,7 +32,7 @@ section Zero
 
 variable [∀ i, Zero (β i)]
 
-/-- The extension by zero of a dependent finitely supported function on `Subtype p`. -/
+/-- The extension by zero of a dependent finitely supported function on {lean}`Subtype p`. -/
 def extendDomain (f : Π₀ i : Subtype p, β i) : Π₀ i, β i where
   toFun i := if h : p i then f ⟨i, h⟩ else 0
   support' := f.support'.map fun s ↦ ⟨s.val.map Subtype.val, fun i ↦ by
@@ -35,17 +40,17 @@ def extendDomain (f : Π₀ i : Subtype p, β i) : Π₀ i, β i where
     · exact (s.property ⟨i, h⟩).imp (Multiset.mem_map_of_mem _) (by simp [h])
     · exact Or.inr (by simp [h])⟩
 
-/-- The extension by zero is `f` on indices satisfying `p` and zero elsewhere. -/
+/-- The extension by zero is {lean}`f` on indices satisfying {lean}`p` and zero elsewhere. -/
 theorem extendDomain_apply (f : Π₀ i : Subtype p, β i) (i : ι) :
     f.extendDomain i = if h : p i then f ⟨i, h⟩ else 0 := (rfl)
 
-/-- On indices satisfying `p`, the extension by zero agrees with the function. -/
+/-- On indices satisfying {lean}`p`, the extension by zero agrees with the function. -/
 @[simp]
 theorem extendDomain_apply_subtype (f : Π₀ i : Subtype p, β i) (i : Subtype p) :
     f.extendDomain i = f i := by
   simp [extendDomain_apply, i.property]
 
-/-- Off `p`, the extension by zero vanishes. -/
+/-- Off {lean}`p`, the extension by zero vanishes. -/
 @[simp]
 theorem extendDomain_apply_of_not (f : Π₀ i : Subtype p, β i) {i : ι} (hi : ¬p i) :
     f.extendDomain i = 0 := by
@@ -58,7 +63,7 @@ theorem subtypeDomain_extendDomain (f : Π₀ i : Subtype p, β i) :
   ext i
   simp
 
-/-- A function vanishing off `p` is the extension by zero of its restriction to `p`. -/
+/-- A function vanishing off {lean}`p` is the extension by zero of its restriction to {lean}`p`. -/
 theorem extendDomain_subtypeDomain {f : Π₀ i, β i} (hf : ∀ i, ¬p i → f i = 0) :
     (f.subtypeDomain p).extendDomain = f := by
   ext i
@@ -109,7 +114,7 @@ def extendDomainLinearMap [Semiring γ] [∀ i, AddCommMonoid (β i)] [∀ i, Mo
   map_add' f g := extendDomain_add f g
   map_smul' c f := extendDomain_smul (β := β) c f
 
-/-- The linear extension by zero is `DFinsupp.extendDomain`. -/
+/-- The linear extension by zero is {name}`DFinsupp.extendDomain`. -/
 @[simp]
 theorem extendDomainLinearMap_apply [Semiring γ] [∀ i, AddCommMonoid (β i)]
     [∀ i, Module γ (β i)] (f : Π₀ i : Subtype p, β i) :

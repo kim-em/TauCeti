@@ -10,44 +10,48 @@ public import Mathlib.RingTheory.Coprime.Basic
 import Mathlib.Algebra.Ring.Divisibility.Basic
 import Mathlib.RingTheory.Coprime.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The congruence `n ∣ c d' - c' d + j c c'`
+# The congruence $`n \mid c d' - c' d + j c c'`
 
-For integer pairs `(c, d)` and `(c', d')`, the divisibility `n ∣ c d' - c' d + j c c'` for some
-integer `j` is the condition for two cusps of `Γ₀(n)` to be equivalent. This file records how it
-interacts with `gcd(c, n)`.
+For integer pairs $`(c, d)` and $`(c', d')`, the divisibility $`n \mid c d' - c' d + j c c'` for
+some integer $`j` is the condition for two cusps of $`\Gamma_0(n)` to be equivalent. This file
+records how it interacts with $`\gcd(c, n)`.
 
 ## Main results
 
-* `TauCeti.Int.isCoprime_div_gcd_div_gcd`: dividing `c` and `n` by `gcd(c, n)` leaves coprime
-  quotients.
-* `TauCeti.Int.gcd_dvd_of_dvd_mul_sub_mul_add_mul`: if `c` is prime to `d`, the congruence
-  forces `gcd(c, n) ∣ c'`.
-* `TauCeti.Int.gcd_eq_gcd_of_dvd_mul_sub_mul_add_mul`: if both pairs are coprime, the congruence
-  forces `gcd(c, n) = gcd(c', n)`.
-* `TauCeti.Int.gcd_dvd_mul_sub_mul_of_dvd_mul_sub_mul_add_mul` and
-  `TauCeti.Int.exists_dvd_mul_sub_mul_add_mul_of_gcd_dvd`: writing `n = g m`, `c = g c₁` and
-  `c' = g c₁'`, the congruence holds for some `j` exactly when `gcd(g, m) ∣ c₁ d' - c₁' d`
-  (the converse needing `c₁` and `c₁'` prime to `m`).
+* {forward}`TauCeti.Int.isCoprime_div_gcd_div_gcd`: dividing $`c` and $`n` by $`\gcd(c, n)` leaves
+  coprime quotients.
+* {forward}`TauCeti.Int.gcd_dvd_of_dvd_mul_sub_mul_add_mul`: if $`c` is prime to $`d`, the
+  congruence forces $`\gcd(c, n) \mid c'`.
+* {forward}`TauCeti.Int.gcd_eq_gcd_of_dvd_mul_sub_mul_add_mul`: if both pairs are coprime, the
+  congruence forces $`\gcd(c, n) = \gcd(c', n)`.
+* {forward}`TauCeti.Int.gcd_dvd_mul_sub_mul_of_dvd_mul_sub_mul_add_mul` and
+  {forward}`TauCeti.Int.exists_dvd_mul_sub_mul_add_mul_of_gcd_dvd`: writing $`n = g m`, $`c = g c_1`
+  and $`c' = g c_1'`, the congruence holds for some $`j` exactly when
+  $`\gcd(g, m) \mid c_1 d' - c_1' d` (the converse needing $`c_1` and $`c_1'` prime to $`m`).
 
-Their consumers are the cusp counts of `Γ₀(N)` and `Γ₁(N)` in
-`TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Cusp/`.
+Their consumers are the cusp counts of $`\Gamma_0(N)` and $`\Gamma_1(N)` in
+the modules under TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Cusp/.
 -/
 
 public section
 
 namespace TauCeti.Int
 
-/-- Dividing an integer `c` and a nonzero natural number `n` by `gcd(c, n)` leaves coprime
-quotients. This is `isCoprime_div_gcd_div_gcd` with the gcd taken in `ℕ`, the form in which it
-describes `c / gcd(c, n)` as a residue modulo `n / gcd(c, n)`. -/
+/-- Dividing an integer {lean}`c` and a nonzero natural number {lean}`n` by $`\gcd(c, n)` leaves
+coprime quotients. This is {name}`isCoprime_div_gcd_div_gcd` with the gcd taken in $`\mathbb{N}`,
+the form in which it describes $`c / \gcd(c, n)` as a residue modulo $`n / \gcd(c, n)`. -/
 theorem isCoprime_div_gcd_div_gcd {n : ℕ} (hn : n ≠ 0) (c : ℤ) :
     IsCoprime (c / Int.gcd c n) ((n / Int.gcd c n : ℕ) : ℤ) := by
   rw [Int.natCast_div, Int.isCoprime_iff_gcd_eq_one]
   exact Int.gcd_ediv_gcd_ediv_gcd_of_ne_zero_right (by exact_mod_cast hn)
 
-/-- If `n ∣ c d' - c' d + j c c'` and `c` is prime to `d`, then `gcd(c, n)` divides `c'`. -/
+/-- If $`n \mid c d' - c' d + j c c'` and {lean}`c` is prime to {lean}`d`, then $`\gcd(c, n)`
+divides {lean}`c'`. -/
 theorem gcd_dvd_of_dvd_mul_sub_mul_add_mul {n c d c' d' j : ℤ} (hcd : IsCoprime c d)
     (h : n ∣ c * d' - c' * d + j * c * c') : (Int.gcd c n : ℤ) ∣ c' := by
   have hc : (Int.gcd c n : ℤ) ∣ c := Int.gcd_dvd_left ..
@@ -58,8 +62,8 @@ theorem gcd_dvd_of_dvd_mul_sub_mul_add_mul {n c d c' d' j : ℤ} (hcd : IsCoprim
     ring
   exact (hcd.of_isCoprime_of_dvd_left hc).dvd_of_dvd_mul_right h'
 
-/-- The congruence `n ∣ c d' - c' d + j c c'` between coprime pairs forces
-`gcd(c, n) = gcd(c', n)`. -/
+/-- The congruence $`n \mid c d' - c' d + j c c'` between coprime pairs forces
+$`\gcd(c, n) = \gcd(c', n)`. -/
 theorem gcd_eq_gcd_of_dvd_mul_sub_mul_add_mul {n c d c' d' j : ℤ} (hcd : IsCoprime c d)
     (hcd' : IsCoprime c' d') (h : n ∣ c * d' - c' * d + j * c * c') :
     Int.gcd c n = Int.gcd c' n := by
@@ -70,8 +74,8 @@ theorem gcd_eq_gcd_of_dvd_mul_sub_mul_add_mul {n c d c' d' j : ℤ} (hcd : IsCop
     (Int.dvd_gcd (gcd_dvd_of_dvd_mul_sub_mul_add_mul hcd h) (Int.gcd_dvd_right ..))
     (Int.dvd_gcd (gcd_dvd_of_dvd_mul_sub_mul_add_mul hcd' h') (Int.gcd_dvd_right ..))
 
-/-- Write `n = g m`, `c = g c₁` and `c' = g c₁'`. Then `n ∣ c d' - c' d + j c c'` implies
-`gcd(g, m) ∣ c₁ d' - c₁' d`. -/
+/-- Write $`n = g m`, $`c = g c_1` and $`c' = g c_1'`. Then $`n \mid c d' - c' d + j c c'` implies
+$`\gcd(g, m) \mid c_1 d' - c_1' d`. -/
 theorem gcd_dvd_mul_sub_mul_of_dvd_mul_sub_mul_add_mul {n : ℤ} {g m : ℕ}
     {c c₁ d c' c₁' d' j : ℤ} (hg : g ≠ 0) (hn : n = g * m) (hc : c = g * c₁)
     (hc' : c' = g * c₁') (h : n ∣ c * d' - c' * d + j * c * c') :
@@ -86,8 +90,9 @@ theorem gcd_dvd_mul_sub_mul_of_dvd_mul_sub_mul_add_mul {n : ℤ} {g m : ℕ}
     ((Int.natCast_dvd_natCast.mpr (Nat.gcd_dvd_left g m)).mul_left j).mul_right _ |>.mul_right _
   simpa using dvd_sub hm hg'
 
-/-- Conversely, write `n = g m`, `c = g c₁` and `c' = g c₁'`. If `c₁` and `c₁'` are prime to `m`
-and `gcd(g, m) ∣ c₁ d' - c₁' d`, then some `j` satisfies `n ∣ c d' - c' d + j c c'`. -/
+/-- Conversely, write $`n = g m`, $`c = g c_1` and $`c' = g c_1'`. If {lean}`c₁` and {lean}`c₁'` are
+prime to {lean}`m` and $`\gcd(g, m) \mid c_1 d' - c_1' d`, then some $`j` satisfies
+$`n \mid c d' - c' d + j c c'`. -/
 theorem exists_dvd_mul_sub_mul_add_mul_of_gcd_dvd {n : ℤ} {g m : ℕ} {c c₁ d c' c₁' d' : ℤ}
     (hn : n = g * m) (hc : c = g * c₁) (hc' : c' = g * c₁')
     (hc₁ : IsCoprime c₁ m) (hc₁' : IsCoprime c₁' m)

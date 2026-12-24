@@ -13,24 +13,28 @@ import Mathlib.CategoryTheory.Presentable.Adjunction
 import TauCeti.CategoryTheory.Yoneda
 import TauCeti.Condensed.Light.NullSequence.Presentable
 import TauCeti.Condensed.Light.NullSequence.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The countable product of discrete coefficients is projective and finitely presentable
 
-Let `R` be a quotient of `ℤ`, for instance the lifted integers `ULift ℤ` in any universe. The
-countable product `∏_ℕ R` of discrete copies of `R` is a light solid module
-(`TauCeti.lightSolidPi R`). Restriction along the null sequence of unit vectors identifies maps
-`∏_ℕ R ⟶ M` with maps `nullSeq R ⟶ M` for every light solid `M`
-(`TauCeti.lightSolidPiCorepresentableBy`), so `∏_ℕ R` is the light solidification of the
-null-sequence module (`TauCeti.lightSolidificationNullSeqIso`), with unit the null sequence of
-unit vectors.
+Let $`R` be a quotient of $`\mathbb{Z}`, for instance the lifted integers {lean}`ULift ℤ` in any
+universe. The countable product $`\prod_{\mathbb{N}} R` of discrete copies of $`R` is a light solid
+module ({forward}`TauCeti.lightSolidPi`). Restriction along the null sequence of unit vectors
+identifies maps $`\prod_{\mathbb{N}} R \longrightarrow M` with maps
+$`\operatorname{nullSeq}(R) \longrightarrow M` for every light solid $`M`
+({forward}`TauCeti.lightSolidPiCorepresentableBy`), so $`\prod_{\mathbb{N}} R` is the light
+solidification of the null-sequence module ({forward}`TauCeti.lightSolidificationNullSeqIso`), with
+unit the null sequence of unit vectors.
 
-Solidification is left adjoint to an inclusion that preserves epimorphisms and filtered colimits,
-so it preserves projective and finitely presentable objects. The null-sequence module is both, so
-`∏_ℕ R` is a projective (`TauCeti.projective_lightSolidPi`) and finitely presentable
-(`TauCeti.isFinitelyPresentable_lightSolidPi`) light solid module. These are the projectivity and
-compactness of the solid generator `∏_ℕ ℤ` in Rodríguez Camargo, *Notes on Solid Geometry*,
-[Theorem 3.2.4](https://arxiv.org/abs/2603.03012v1).
+Solidification is left adjoint to an inclusion that preserves epimorphisms and filtered colimits, so
+it preserves projective and finitely presentable objects. The null-sequence module is both, so
+$`\prod_{\mathbb{N}} R` is a projective ({forward}`TauCeti.projective_lightSolidPi`) and finitely
+presentable ({forward}`TauCeti.isFinitelyPresentable_lightSolidPi`) light solid module. These are
+the projectivity and compactness of the solid generator $`\prod_{\mathbb{N}} \mathbb{Z}` in
+Rodríguez Camargo, _Notes on Solid Geometry_, [Theorem 3.2.4](https://arxiv.org/abs/2603.03012v1).
 -/
 
 public section
@@ -46,13 +50,14 @@ attribute [local instance] Cardinal.fact_isRegular_aleph0
 variable {R : Type u} [CommRing R]
 
 variable (R) in
-/-- The countable product of discrete copies of `R`, as a light solid module. -/
+/-- The countable product of discrete copies of {lean}`R`, as a light solid module. -/
 noncomputable abbrev lightSolidPi : (IsLightSolid (R := R)).FullSubcategory :=
   ⟨_, isLightSolid_pi_locallyConstant R fun _ : ℕ ↦ ModuleCat.of R R⟩
 
-/-- For a quotient `R` of `ℤ`, the light solid module `∏_ℕ R` corepresents maps out of the
-null-sequence module: maps `∏_ℕ R ⟶ M` correspond to maps `nullSeq R ⟶ M` by restriction along
-the null sequence of unit vectors. -/
+/-- For a quotient {lean}`R` of $`\mathbb{Z}`, the light solid module $`\prod_{\mathbb{N}} R`
+corepresents maps out of the null-sequence module: maps $`\prod_{\mathbb{N}} R \longrightarrow M`
+correspond to maps $`\operatorname{nullSeq}(R) \longrightarrow M` by restriction along the null
+sequence of unit vectors. -/
 noncomputable def lightSolidPiCorepresentableBy (hR : Function.Surjective (Int.cast : ℤ → R)) :
     ((IsLightSolid (R := R)).ι ⋙ coyoneda.obj (op (nullSeq R))).CorepresentableBy
       (lightSolidPi R) where
@@ -61,8 +66,8 @@ noncomputable def lightSolidPiCorepresentableBy (hR : Function.Surjective (Int.c
       ((IsLightSolid (R := R)).fullyFaithfulι.map_bijective (lightSolidPi R) M))
   homEquiv_comp _ _ := by simp
 
-/-- The correspondence `lightSolidPiCorepresentableBy` is restriction along the null sequence of
-unit vectors. -/
+/-- The correspondence {name}`lightSolidPiCorepresentableBy` is restriction along the null sequence
+of unit vectors. -/
 -- The codomain is stated in `simp`-normal form, so that `simp` still matches after it has
 -- normalized the codomain `(ι ⋙ coyoneda.obj _).obj M` of the coercion.
 @[simp]
@@ -71,15 +76,15 @@ lemma lightSolidPiCorepresentableBy_homEquiv_apply (hR : Function.Surjective (In
     DFunLike.coe (F := (lightSolidPi R ⟶ M) ≃ (nullSeq R ⟶ M.obj))
       (lightSolidPiCorepresentableBy hR).homEquiv f = nullSeqToPi R ≫ f.hom := (rfl)
 
-/-- For a quotient `R` of `ℤ`, the light solidification of the null-sequence module is the
-countable product `∏_ℕ R` of discrete copies of `R`. -/
+/-- For a quotient {lean}`R` of $`\mathbb{Z}`, the light solidification of the null-sequence module
+is the countable product $`\prod_{\mathbb{N}} R` of discrete copies of {lean}`R`. -/
 noncomputable def lightSolidificationNullSeqIso (hR : Function.Surjective (Int.cast : ℤ → R)) :
     (IsLightSolid (R := R)).ι.leftAdjoint.obj (nullSeq R) ≅ lightSolidPi R :=
   ((Adjunction.ofIsRightAdjoint _).corepresentableBy (nullSeq R)).uniqueUpToIso
     (lightSolidPiCorepresentableBy hR)
 
 /-- The solidification unit of the null-sequence module, followed by
-`lightSolidificationNullSeqIso`, is the null sequence of unit vectors. -/
+{name}`lightSolidificationNullSeqIso`, is the null sequence of unit vectors. -/
 @[reassoc (attr := simp)]
 lemma unit_comp_lightSolidificationNullSeqIso_hom (hR : Function.Surjective (Int.cast : ℤ → R)) :
     (Adjunction.ofIsRightAdjoint (IsLightSolid (R := R)).ι).unit.app (nullSeq R) ≫
@@ -92,15 +97,15 @@ lemma unit_comp_lightSolidificationNullSeqIso_hom (hR : Function.Surjective (Int
     lightSolidPiCorepresentableBy_homEquiv_apply]
   simp
 
-/-- For a quotient `R` of `ℤ`, the countable product `∏_ℕ R` of discrete copies of `R` is a
-projective light solid module. -/
+/-- For a quotient {lean}`R` of $`\mathbb{Z}`, the countable product $`\prod_{\mathbb{N}} R` of
+discrete copies of {lean}`R` is a projective light solid module. -/
 theorem projective_lightSolidPi (hR : Function.Surjective (Int.cast : ℤ → R)) :
     Projective (lightSolidPi R) :=
   Projective.of_iso (lightSolidificationNullSeqIso hR)
     ((Adjunction.ofIsRightAdjoint _).map_projective _ inferInstance)
 
-/-- For a quotient `R` of `ℤ`, the countable product `∏_ℕ R` of discrete copies of `R` is a
-finitely presentable light solid module. -/
+/-- For a quotient {lean}`R` of $`\mathbb{Z}`, the countable product $`\prod_{\mathbb{N}} R` of
+discrete copies of {lean}`R` is a finitely presentable light solid module. -/
 theorem isFinitelyPresentable_lightSolidPi (hR : Function.Surjective (Int.cast : ℤ → R)) :
     IsFinitelyPresentable.{u} (lightSolidPi R) := by
   have : PreservesFilteredColimitsOfSize.{u, u} (IsLightSolid (R := R)).ι := ⟨inferInstance⟩

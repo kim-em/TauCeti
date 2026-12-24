@@ -6,51 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Digits.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Letter codes of natural numbers
 
-The letter code of a natural number `n` writes `n` in base `26` with the digits
-`a = 0, b = 1, …, z = 25`, most significant digit first: `0 ↦ a`, `25 ↦ z`, `26 ↦ ba`. This is
-positional notation with `a` as the digit zero, so a code of two or more letters never begins
-with `a`, and `26` is `ba`, not `aa` as in bijective base-`26` numeration. The labels of Galois
-orbits of newforms encode the position of an orbit in this way.
+The letter code of a natural number $`n` writes $`n` in base $`26` with the digits
+$`a = 0, b = 1, \ldots, z = 25`, most significant digit first: $`0 \mapsto a`, $`25 \mapsto z`,
+$`26 \mapsto ba`. This is positional notation with $`a` as the digit zero, so a code of two or more
+letters never begins with $`a`, and $`26` is $`ba`, not $`aa` as in bijective base-$`26` numeration.
+The labels of Galois orbits of newforms encode the position of an orbit in this way.
 
 ## Main definitions
 
-* `Nat.letterCode`: the letter code of `n`.
+* {forward}`Nat.letterCode`: the letter code of $`n`.
 
 ## Main results
 
-* `Nat.letterCode_of_lt`: below `26` the code of `n` is its single letter.
-* `Nat.letterCode_of_le`: from `26` on, the code of `n` is that of `n / 26` followed by the letter
-  of `n % 26`.
-* `Nat.letterCode_injective`: distinct numbers have distinct letter codes.
+* {forward}`Nat.letterCode_of_lt`: below $`26` the code of $`n` is its single letter.
+* {forward}`Nat.letterCode_of_le`: from $`26` on, the code of $`n` is that of $`n / 26` followed by
+  the letter of {forward_lean}`n % 26`.
+* {forward}`Nat.letterCode_injective`: distinct numbers have distinct letter codes.
 
 ## References
 
-* The LMFDB Collaboration, *The L-functions and modular forms database*, knowl `cmf.label`,
-  <https://www.lmfdb.org/knowledge/show/cmf.label>.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, knowl on newform labels,
+  {url}`https://www.lmfdb.org/knowledge/show/cmf.label`.
 -/
 
 public section
 
 namespace Nat
 
-/-- The **letter code** of `n`: `n` in base `26` with the digits `a = 0, …, z = 25`, most
-significant first, so that `0 ↦ "a"`, `25 ↦ "z"` and `26 ↦ "ba"`. -/
+/-- The *letter code* of {lean}`n`: {lean}`n` in base $`26` with the digits
+$`a = 0, \ldots, z = 25`, most significant first, so that {lean}`letterCode 0 = "a"`,
+{lean}`letterCode 25 = "z"` and {lean}`letterCode 26 = "ba"`. -/
 def letterCode (n : ℕ) : String :=
   if n = 0 then "a" else .ofList ((digits 26 n).reverse.map fun d ↦ .ofNat ('a'.toNat + d))
 
-/-- Below `26` the letter code of `n` is its single letter. -/
+/-- Below $`26` the letter code of {lean}`n` is its single letter. -/
 theorem letterCode_of_lt {n : ℕ} (h : n < 26) :
     letterCode n = .singleton (.ofNat ('a'.toNat + n)) := by
   rcases eq_or_ne n 0 with rfl | hn
   · decide
   · simp [letterCode, hn, digits_of_lt 26 n hn h]
 
-/-- From `26` on, the letter code of `n` is that of `n / 26` followed by the letter of
-`n % 26`. -/
+/-- From $`26` on, the letter code of {lean}`n` is that of $`n / 26` followed by the letter of
+{lean}`n % 26`. -/
 theorem letterCode_of_le {n : ℕ} (h : 26 ≤ n) :
     letterCode n = letterCode (n / 26) ++ .singleton (.ofNat ('a'.toNat + n % 26)) := by
   have hn : n ≠ 0 := by omega
@@ -58,8 +62,8 @@ theorem letterCode_of_le {n : ℕ} (h : 26 ≤ n) :
   simp only [letterCode, hn, hq, ↓reduceIte, digits_def' (by norm_num : 1 < 26) (by omega : 0 < n)]
   simp [String.ofList_append]
 
-/-- **Distinct numbers have distinct letter codes**: reading the letters of `letterCode n` back
-as base-`26` digits recovers `n`. -/
+/-- *Distinct numbers have distinct letter codes*: reading the letters of
+{forward_lean}`letterCode n` back as base-$`26` digits recovers $`n`. -/
 theorem letterCode_injective : Function.Injective letterCode := by
   refine Function.LeftInverse.injective
     (g := fun s ↦ ofDigits 26 (s.toList.reverse.map fun c ↦ c.toNat - 'a'.toNat)) fun n ↦ ?_

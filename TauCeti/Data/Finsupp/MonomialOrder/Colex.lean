@@ -7,22 +7,27 @@ module
 
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Data.Finsupp.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The colexicographic monomial order
 
-This file packages the colexicographic order `Colex (σ →₀ ℕ)` as a `MonomialOrder σ`, alongside
-Mathlib's `MonomialOrder.lex`. Two exponents are compared at the *largest* index of `σ` where they
-differ, so for `σ = Fin n` the variable `X (n - 1)` is the largest and `X 0` the smallest. It is the
-lexicographic order for the reversed order of the variables.
+This file packages the colexicographic order {forward_lean}`Colex (σ →₀ ℕ)` as a
+{forward_lean}`MonomialOrder σ`, alongside Mathlib's {name}`MonomialOrder.lex`. Two exponents are
+compared at the _largest_ index of $`\sigma` where they differ, so for {forward_lean}`σ = Fin n` the
+variable $`X(n - 1)` is the largest and $`X(0)` the smallest. It is the lexicographic order for the
+reversed order of the variables.
 
 ## Main declarations
 
-* `TauCeti.MonomialOrder.colex`: the colexicographic `MonomialOrder σ`, for `σ` linearly ordered
-  with `WellFoundedLT σ` (automatic when `σ` is finite).
-* `TauCeti.MonomialOrder.colex_lt_iff`: the comparison at the largest differing index.
-* `TauCeti.MonomialOrder.colex_single_lt_iff`: variables are ordered monotonely,
-  `X i < X j ↔ i < j`.
+* {forward}`TauCeti.MonomialOrder.colex`: the colexicographic {forward_lean}`MonomialOrder σ`, for
+  $`\sigma` linearly ordered with {forward_lean}`WellFoundedLT σ` (automatic when $`\sigma` is
+  finite).
+* {forward}`TauCeti.MonomialOrder.colex_lt_iff`: the comparison at the largest differing index.
+* {forward}`TauCeti.MonomialOrder.colex_single_lt_iff`: variables are ordered monotonely,
+  $`X i < X j \leftrightarrow i < j`.
 -/
 
 @[expose] public section
@@ -35,8 +40,9 @@ open Finsupp
 
 variable {σ : Type*} [LinearOrder σ] [WellFoundedLT σ]
 
-/-- The colexicographic order on `σ →₀ ℕ`, as a `MonomialOrder`: exponents are compared at the
-largest index where they differ. Variables are ordered monotonely, `X i ≤ X j ↔ i ≤ j`. -/
+/-- The colexicographic order on {lean}`σ →₀ ℕ`, as a {name}`MonomialOrder`: exponents are compared
+at the largest index where they differ. Variables are ordered monotonely,
+$`X i \le X j \leftrightarrow i \le j`. -/
 noncomputable def colex : _root_.MonomialOrder σ where
   syn := Colex (σ →₀ ℕ)
   toSyn := { toEquiv := toColex, map_add' := fun _ _ => rfl }
@@ -51,8 +57,8 @@ theorem colex_lt_iff {a b : σ →₀ ℕ} :
     a ≺[colex] b ↔ ∃ i, (∀ j, i < j → a j = b j) ∧ a i < b i :=
   Colex.lt_iff
 
-/-- If two exponents agree beyond the index `i` and the second is larger at `i`, it is larger in
-the colexicographic order. -/
+/-- If two exponents agree beyond the index {lean}`i` and the second is larger at {lean}`i`, it is
+larger in the colexicographic order. -/
 theorem colex_lt_of_eq_of_lt {a b : σ →₀ ℕ} (i : σ) (h_eq : ∀ j, i < j → a j = b j)
     (h_lt : a i < b i) : a ≺[colex] b :=
   colex_lt_iff.mpr ⟨i, h_eq, h_lt⟩

@@ -9,6 +9,8 @@ public import Mathlib.Data.Finset.BooleanAlgebra
 public import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Equivalences of finite subsets
 

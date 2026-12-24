@@ -8,17 +8,20 @@ module
 public import TauCeti.Computability.SingleOracle.Agreement
 public import TauCeti.Computability.SingleOracle.Limit
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal probes for agreement-length tests
 
-`diagonalProbe b e` waits for program `e` to halt on input `e`, returns the supplied value `b`
-at input zero, and diverges at every positive input. The compiler is primitive recursive in
-both numerical parameters, independently of the oracle. Its semantic equation holds even for
-partial oracles.
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`diagonalProbe b e` waits for program $`e` to halt
+on input $`e`, returns the supplied value $`b` at input zero, and diverges at every positive input.
+The compiler is primitive recursive in both numerical parameters, independently of the oracle. Its
+semantic equation holds even for partial oracles.
 
 These programs turn diagonal halting into a test on the length of agreement. Against a target
-whose value at zero is `b`, the probe's agreement length is at most one, and is positive exactly
+whose value at zero is $`b`, the probe's agreement length is at most one, and is positive exactly
 when its stage computation succeeds at zero. A genuine diagonal convergence is eventually
 visible along any converging approximation of a total oracle, giving agreement length one.
 For a fixed oracle, diagonal divergence gives agreement length zero at every stage. For moving
@@ -30,7 +33,7 @@ an input to the compiler, rather than something extracted from an index for a c.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, VII.3, pp. 125–126.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, VII.3, pp. 125–126.
 -/
 
 public section
@@ -39,8 +42,8 @@ open Encodable Denumerable Filter TauCeti.Approximation
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- Wait for the diagonal computation numbered `e` and return `b` at input zero; diverge at
-all other inputs. The output value is supplied explicitly and may be any natural number. -/
+/-- Wait for the diagonal computation numbered {lean}`e` and return {lean}`b` at input zero; diverge
+at all other inputs. The output value is supplied explicitly and may be any natural number. -/
 def diagonalProbe (b e : ℕ) : Code :=
   comp (prec
     (comp (Nat.Partrec.Code.const b).toSingleOracleCode

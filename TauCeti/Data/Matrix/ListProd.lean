@@ -9,21 +9,28 @@ public import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entries of products of matrices as sums over paths
 
-Over a commutative semiring, the entries of a product `F₀ * ⋯ * Fₙ₋₁` of square matrices indexed
-by `X` are sums over the paths `x₀ → x₁ → ⋯ → xₙ` of indices of the products
-`F₀ x₀ x₁ * ⋯ * Fₙ₋₁ xₙ₋₁ xₙ` of entries along the path. This file states it for a row vector `φ`
-multiplied by the ordered product `(List.ofFn F).prod`. It is the form in which operations
-evaluated along the paths of generators of a type `D` structure, as in
-`TauCeti.UngradedAInfinityRightModule.matrixAct`, become matrix products.
+Over a commutative semiring, the entries of a product $`F_0 \cdot \cdots \cdot F_{n-1}` of square
+matrices indexed by $`X` are sums over the paths $`x_0 \to x_1 \to \cdots \to x_n` of indices of the
+products $`F_0(x_0, x_1) \cdot \cdots \cdot F_{n-1}(x_{n-1}, x_n)` of entries along the path. This
+file states it for a row vector $`\varphi` multiplied by the ordered product {name}`List.prod` of
+{name}`List.ofFn` $`F`. It is the form in which operations evaluated along the paths of generators
+of a type $`D` structure, as in
+{name (scope := "TauCeti.Algebra.Homology.AInfinity.Module.Right.Ungraded.Matrix")}`TauCeti.UngradedAInfinityRightModule.matrixAct`,
+become matrix products.
 
 ## Main results
 
-* `Matrix.vecMul_prod_ofFn_apply_eq_sum`: the `z`-entry of `φ ᵥ* (F₀ * ⋯ * Fₙ₋₁)` is the sum, over
-  the paths `x₀ → ⋯ → xₙ = z`, of `φ x₀ * F₀ x₀ x₁ * ⋯ * Fₙ₋₁ xₙ₋₁ xₙ`.
+* {forward}`Matrix.vecMul_prod_ofFn_apply_eq_sum`: the $`z`-entry of
+  $`\varphi \mathbin{{}_{v}{*}} (F_0 \cdot \cdots \cdot F_{n-1})` is the sum, over the paths
+  $`x_0 \to \cdots \to x_n = z`, of
+  $`\varphi(x_0) \cdot F_0(x_0, x_1) \cdot \cdots \cdot F_{n-1}(x_{n-1}, x_n)`.
 -/
 
 public section
@@ -34,9 +41,10 @@ namespace Matrix
 
 variable {R X : Type*} [CommSemiring R] [Fintype X] [DecidableEq X]
 
-/-- **A row vector times a product of matrices as a sum over paths.** The `z`-entry of
-`φ ᵥ* (F₀ * ⋯ * Fₙ₋₁)` is the sum, over the paths `x₀ → ⋯ → xₙ = z` of indices, of
-`φ x₀ * F₀ x₀ x₁ * ⋯ * Fₙ₋₁ xₙ₋₁ xₙ`. -/
+/-- *A row vector times a product of matrices as a sum over paths.* The {lean}`z`-entry of
+$`\varphi \mathbin{{}_{v}{*}} (F_0 \cdot \cdots \cdot F_{n-1})` is the sum, over the paths
+$`x_0 \to \cdots \to x_n = z` of indices, of
+$`\varphi(x_0) \cdot F_0(x_0, x_1) \cdot \cdots \cdot F_{n-1}(x_{n-1}, x_n)`. -/
 theorem vecMul_prod_ofFn_apply_eq_sum {n : ℕ} (F : Fin n → Matrix X X R) (φ : X → R) (z : X) :
     (φ ᵥ* (List.ofFn F).prod) z = ∑ x : Fin (n + 1) → X,
       if x (Fin.last n) = z then φ (x 0) * ∏ l : Fin n, F l (x l.castSucc) (x l.succ) else 0 := by

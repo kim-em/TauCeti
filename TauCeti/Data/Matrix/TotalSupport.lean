@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.Permutation
 
 import TauCeti.Analysis.Convex.DoublyStochasticMatrix
 
+set_option doc.verso true
+
 /-!
 # Total support of square matrices
 
@@ -20,12 +22,12 @@ having the same zero pattern as a doubly stochastic matrix.
 
 The forward construction averages the permutation matrices supported by the matrix.
 The converse uses Mathlib's Birkhoff decomposition
-`exists_eq_sum_perm_of_mem_doublyStochastic`. This characterization turns a combinatorial
+{name}`exists_eq_sum_perm_of_mem_doublyStochastic`. This characterization turns a combinatorial
 condition on the support into the feasibility condition for doubly stochastic scaling.
 
 ## References
 
-* R. Sinkhorn and P. Knopp, *Concerning nonnegative matrices and doubly stochastic matrices*,
+* R. Sinkhorn and P. Knopp, _Concerning nonnegative matrices and doubly stochastic matrices_,
   Pacific J. Math. 21 (1967), 343–348, definition on p. 343 and theorem on p. 344.
 -/
 

@@ -8,23 +8,27 @@ module
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 public import Mathlib.Condensed.Epi
 public import Mathlib.Condensed.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms out of the condensed set of a compact Hausdorff space
 
-The condensed set `S.toCondensed` of a compact Hausdorff space `S` is by definition the lifted
-representable sheaf of `S` on the coherent site, so Mathlib's sheaf Yoneda equivalence
-`CategoryTheory.GrothendieckTopology.uliftYonedaEquiv` identifies morphisms out of it with sections
-over `S`. Consequently a morphism `f : S.toCondensed ⟶ Y` factors through `p : X ⟶ Y` if and only
-if the section of `Y` given by `f` lifts to a section of `X` along `p`
-(`CompHaus.exists_comp_eq_iff_exists_app_eq`). In particular a morphism of condensed sets through
-which every morphism out of the condensed set of a compact Hausdorff space factors is an
-epimorphism (`CondensedSet.epi_of_forall_exists_comp_eq`).
+For a compact Hausdorff space $`S`, the condensed set {name}`CompHaus.toCondensed` of $`S` is by
+definition the lifted representable sheaf of $`S` on the coherent site, so Mathlib's sheaf Yoneda
+equivalence {name}`CategoryTheory.GrothendieckTopology.uliftYonedaEquiv` identifies morphisms
+out of it with sections over $`S`. Consequently a morphism $`f` from
+{name}`CompHaus.toCondensed` of $`S` to $`Y` factors through $`p : X \longrightarrow Y` if and only
+if the section of $`Y` given by $`f` lifts to a section of $`X` along $`p`
+({forward}`CompHaus.exists_comp_eq_iff_exists_app_eq`). In particular a morphism
+of condensed sets through which every morphism out of the condensed set of a compact Hausdorff space
+factors is an epimorphism ({forward}`CondensedSet.epi_of_forall_exists_comp_eq`).
 
-The identification of `S.toCondensed` with the lifted representable sheaf holds by definition but
-not reducibly, so `rw` and `simp` cannot apply Mathlib's Yoneda lemmas to composites out of
-`S.toCondensed`; the lemma here records the factorisation criterion once, so that its users need
-not unfold the identification themselves.
+The identification of {name}`CompHaus.toCondensed` of $`S` with the lifted representable sheaf
+holds by definition but not reducibly, so {tactic}`rw` and {tactic}`simp` cannot apply Mathlib's
+Yoneda lemmas to composites out of {name}`CompHaus.toCondensed` of $`S`; the lemma here records the
+factorisation criterion once, so that its users need not unfold the identification themselves.
 -/
 
 public section
@@ -35,8 +39,8 @@ open CategoryTheory Opposite
 
 namespace CompHaus
 
-/-- A morphism from the condensed set of a compact Hausdorff space `S` factors through `p` if and
-only if the corresponding section over `S` lifts along `p`. -/
+/-- A morphism from the condensed set of a compact Hausdorff space {lean}`S` factors through
+{lean}`p` if and only if the corresponding section over {lean}`S` lifts along {lean}`p`. -/
 theorem exists_comp_eq_iff_exists_app_eq {S : CompHaus.{u}} {X Y : CondensedSet.{u}}
     (f : S.toCondensed ⟶ Y) (p : X ⟶ Y) :
     (∃ f' : S.toCondensed ⟶ X, f' ≫ p = f) ↔
@@ -54,7 +58,7 @@ end CompHaus
 
 namespace CondensedSet
 
-/-- A morphism `ψ` of condensed sets through which every morphism from the condensed set of a
+/-- A morphism {lean}`ψ` of condensed sets through which every morphism from the condensed set of a
 compact Hausdorff space factors is an epimorphism. -/
 theorem epi_of_forall_exists_comp_eq {Y W : CondensedSet.{u}} (ψ : Y ⟶ W)
     (h : ∀ (K : CompHaus.{u}) (z : K.toCondensed ⟶ W), ∃ z' : K.toCondensed ⟶ Y, z' ≫ ψ = z) :

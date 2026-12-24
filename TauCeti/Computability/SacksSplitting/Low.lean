@@ -119,9 +119,9 @@ theorem low_splitHalf (b : Bool) : (splitHalf B C b).Low := by
 
 omit hB hCm hC hnc
 
-/-- *Sacks's splitting theorem with low halves* [S, VII.3.2]: every c.e. set `B` is the union
-of two disjoint low c.e. sets, neither of which computes a prescribed noncomputable c.e. set `C`.
-The set `B` may be empty or finite. -/
+/-- *Sacks's splitting theorem with low halves* \[S, VII.3.2\]: every c.e. set $`B` is the union
+of two disjoint low c.e. sets, neither of which computes a prescribed noncomputable c.e. set $`C`.
+The set $`B` may be empty or finite. -/
 theorem exists_split_low_not_turingReducible {B C : Set ℕ} (hB : REPred (· ∈ B))
     (hC : REPred (· ∈ C)) (hnc : ¬ComputablePred (· ∈ C)) :
     ∃ A₀ A₁ : Set ℕ, REPred (· ∈ A₀) ∧ REPred (· ∈ A₁) ∧ Disjoint A₀ A₁ ∧ A₀ ∪ A₁ = B ∧

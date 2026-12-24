@@ -8,16 +8,20 @@ module
 public import Mathlib.CategoryTheory.Sites.Subcanonical
 public import Mathlib.Condensed.Functors
 public import Mathlib.Condensed.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of free condensed modules on compact Hausdorff spaces
 
-For a compact Hausdorff space `S`, the free condensed `R`-module `R[S]` on the condensed set
-represented by `S` corepresents sections over `S`: by the free-forgetful adjunction and the Yoneda
-lemma for sheaves, morphisms `R[S] ⟶ M` correspond to elements of `M(S)`
-(`CompHaus.freeModuleHomEquiv`, computed by `CompHaus.freeModuleHomEquiv_apply`), naturally in
-`S` (`CompHaus.freeModuleHomEquiv_comp`) and in `M` (`CompHaus.freeModuleHomEquiv_postcomp`).
-This is the analogue for condensed modules of `LightProfinite.freeModuleHomEquiv`.
+For a compact Hausdorff space $`S`, the free condensed $`R`-module $`R[S]` on the condensed set
+represented by $`S` corepresents sections over $`S`: by the free-forgetful adjunction and the Yoneda
+lemma for sheaves, morphisms $`R[S] \longrightarrow M` correspond to elements of $`M(S)`
+({forward}`CompHaus.freeModuleHomEquiv`, computed by {forward}`CompHaus.freeModuleHomEquiv_apply`),
+naturally in $`S` ({forward}`CompHaus.freeModuleHomEquiv_comp`) and in $`M`
+({forward}`CompHaus.freeModuleHomEquiv_postcomp`). This is the analogue for condensed modules of
+{name (scope := "TauCeti.Condensed.Light.Free")}`LightProfinite.freeModuleHomEquiv`.
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace CompHaus
 
 variable {R : Type (u + 1)} [Ring R] {M : CondensedMod.{u} R}
 
-/-- The underlying equivalence of `CompHaus.freeModuleHomEquiv`: the free-forgetful adjunction
-followed by the Yoneda lemma for sheaves. -/
+/-- The underlying equivalence of {forward}`CompHaus.freeModuleHomEquiv`: the free-forgetful
+adjunction followed by the Yoneda lemma for sheaves. -/
 private noncomputable def freeModuleHomEquivAux (S : CompHaus.{u}) :
     ((free R).obj S.toCondensed ⟶ M) ≃ M.obj.obj (op S) :=
   ((freeForgetAdjunction R).homEquiv _ _).trans (coherentTopology CompHaus).uliftYonedaEquiv.{u + 1}
@@ -42,8 +46,8 @@ private theorem freeModuleHomEquivAux_postcomp {N : CondensedMod.{u} R} (S : Com
   congrArg (coherentTopology CompHaus).uliftYonedaEquiv.{u + 1}
     ((freeForgetAdjunction R).homEquiv_naturality_right g f)
 
-/-- Maps from the free condensed module on a compact Hausdorff space `S` correspond to sections
-over `S`. -/
+/-- Maps from the free condensed module on a compact Hausdorff space {lean}`S` correspond to
+sections over {lean}`S`. -/
 noncomputable def freeModuleHomEquiv (S : CompHaus.{u}) :
     ((free R).obj S.toCondensed ⟶ M) ≃+ M.obj.obj (op S) where
   __ := S.freeModuleHomEquivAux
@@ -63,8 +67,8 @@ theorem freeModuleHomEquiv_apply (S : CompHaus.{u}) (g : (free R).obj S.toConden
       ((freeForgetAdjunction R).homEquiv _ _ g) :=
   (rfl)
 
-/-- Precomposing with the free map induced by `f : S ⟶ T` restricts a section on `T` to `S` along
-`f`. -/
+/-- Precomposing with the free map induced by $`f : S \longrightarrow T` restricts a section on
+{lean}`T` to {lean}`S` along {lean}`f`. -/
 @[simp↓] -- Prefer restriction to coefficient naturality on this composite.
 theorem freeModuleHomEquiv_comp {S T : CompHaus.{u}} (f : S ⟶ T)
     (g : (free R).obj T.toCondensed ⟶ M) :
@@ -75,7 +79,7 @@ theorem freeModuleHomEquiv_comp {S T : CompHaus.{u}} (f : S ⟶ T)
     ((freeForgetAdjunction R).homEquiv_naturality_left (compHausToCondensed.map f) g)).trans
     ((coherentTopology CompHaus).uliftYonedaEquiv_naturality _ _).symm
 
-/-- Postcomposing with a morphism of condensed modules applies its component over `S` to the
+/-- Postcomposing with a morphism of condensed modules applies its component over {lean}`S` to the
 corresponding section. -/
 @[simp]
 theorem freeModuleHomEquiv_postcomp {N : CondensedMod.{u} R} (S : CompHaus.{u})
@@ -83,8 +87,8 @@ theorem freeModuleHomEquiv_postcomp {N : CondensedMod.{u} R} (S : CompHaus.{u})
     S.freeModuleHomEquiv (g ≫ f) = f.hom.app _ (S.freeModuleHomEquiv g) :=
   S.freeModuleHomEquivAux_postcomp g f
 
-/-- The map corresponding to the restriction along `f : S ⟶ T` of a section on `T` is the free map
-induced by `f` followed by the map corresponding to that section. -/
+/-- The map corresponding to the restriction along $`f : S \longrightarrow T` of a section on
+{lean}`T` is the free map induced by {lean}`f` followed by the map corresponding to that section. -/
 theorem freeModuleHomEquiv_symm_comp {S T : CompHaus.{u}} (f : S ⟶ T)
     (s : M.obj.obj (op T)) :
     S.freeModuleHomEquiv.symm (M.obj.map f.op s) =

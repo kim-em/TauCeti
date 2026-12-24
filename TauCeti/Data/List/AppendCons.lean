@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Data.List.Basic
 
+set_option doc.verso true
+
 /-!
 # Replacing consecutive entries of a list
 
-The lists `u ++ a :: v` and `u ++ a' :: v` differ at most in the position `u.length`, and the lists
-`u ++ a :: b :: c :: v` and `u ++ a' :: b' :: c' :: v` differ at most in the three positions
-`u.length`, `u.length + 1` and `u.length + 2`. They agree at every other position.
+The lists $`u ++ a :: v` and $`u ++ a' :: v` differ at most in the position {name}`List.length` of
+$`u`, and the lists $`u ++ a :: b :: c :: v` and $`u ++ a' :: b' :: c' :: v` differ at most in the
+three positions {name}`List.length` of $`u`, $`\operatorname{length}(u) + 1` and
+$`\operatorname{length}(u) + 2`. They agree at every other position.
 -/
 
 public section
@@ -21,7 +24,7 @@ namespace List
 
 variable {α : Type*}
 
-/-- Two lists which differ only in the entry following `u` have the same entry at every other
+/-- Two lists which differ only in the entry following {lean}`u` have the same entry at every other
 position. -/
 theorem getElem?_append_cons_of_ne (u v : List α) (a a' : α) {k : ℕ} (h : k ≠ u.length) :
     (u ++ a :: v)[k]? = (u ++ a' :: v)[k]? := by
@@ -32,8 +35,8 @@ theorem getElem?_append_cons_of_ne (u v : List α) (a a' : α) {k : ℕ} (h : k 
     match m, h with
     | m + 1, _ => simp
 
-/-- Two lists which differ only in the three entries following `u` have the same entry at every
-other position. -/
+/-- Two lists which differ only in the three entries following {lean}`u` have the same entry at
+every other position. -/
 theorem getElem?_append_cons_cons_cons_of_ne (u v : List α) (a b c a' b' c' : α) {k : ℕ}
     (h₀ : k ≠ u.length) (h₁ : k ≠ u.length + 1) (h₂ : k ≠ u.length + 2) :
     (u ++ a :: b :: c :: v)[k]? = (u ++ a' :: b' :: c' :: v)[k]? := by

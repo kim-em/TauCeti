@@ -10,19 +10,23 @@ public import Mathlib.Logic.Function.Defs
 import Mathlib.Algebra.AddConstMap.Basic
 import Mathlib.Algebra.Ring.Periodic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Injective maps of `ℤ` with unit steps
+# Injective maps of $`\mathbb{Z}` with unit steps
 
-A map `σ : ℤ → ℤ` that sends consecutive integers to adjacent ones, `σ (m + 1) = σ m ± 1`, and is
-injective never turns back, so its increments are constant: it is a translation `m ↦ σ 0 + m` or a
-reflection `m ↦ σ 0 - m`. In particular such a map that commutes with a nonzero translation is a
-translation.
+A map $`\sigma : \mathbb{Z} \to \mathbb{Z}` that sends consecutive integers to adjacent ones,
+$`\sigma (m + 1) = \sigma m \pm 1`, and is injective never turns back, so its increments are
+constant: it is a translation $`m \mapsto \sigma 0 + m` or a reflection $`m \mapsto \sigma 0 - m`.
+In particular such a map that commutes with a nonzero translation is a translation.
 
 ## Main results
 
-* `Int.forall_eq_add_or_forall_eq_sub_of_injective_of_step`: an injective map `σ : ℤ → ℤ` with
-  unit steps is `m ↦ σ 0 + m` or `m ↦ σ 0 - m`.
+* {forward}`Int.forall_eq_add_or_forall_eq_sub_of_injective_of_step`: an injective map
+  $`\sigma : \mathbb{Z} \to \mathbb{Z}` with unit steps is $`m \mapsto \sigma 0 + m` or
+  $`m \mapsto \sigma 0 - m`.
 -/
 
 public section
@@ -31,8 +35,9 @@ open Function
 
 namespace Int
 
-/-- An injective map `σ : ℤ → ℤ` that sends consecutive integers to adjacent ones is a translation
-`m ↦ σ 0 + m` or a reflection `m ↦ σ 0 - m`. -/
+/-- An injective map $`\sigma : \mathbb{Z} \to \mathbb{Z}` that sends consecutive integers to
+adjacent ones is a translation $`m \mapsto \sigma 0 + m` or a reflection $`m \mapsto \sigma 0 - m`.
+-/
 theorem forall_eq_add_or_forall_eq_sub_of_injective_of_step {σ : ℤ → ℤ} (hinj : Injective σ)
     (hstep : ∀ m, σ (m + 1) = σ m + 1 ∨ σ (m + 1) = σ m - 1) :
     (∀ m, σ m = σ 0 + m) ∨ ∀ m, σ m = σ 0 - m := by

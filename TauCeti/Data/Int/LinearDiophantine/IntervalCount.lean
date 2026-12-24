@@ -13,45 +13,53 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Data.Int.CardIntervalMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solutions of `a₁ n₂ - a₂ n₁ = c` and of `a₂ n₁ ≡ a₁ n₂ (mod p)` in a square
+# Solutions of $`a_1 n_2 - a_2 n_1 = c` and of $`a_2(n_1) \equiv a_1(n_2, \operatorname{mod}(p))` in
+a square
 
-Let `a₁, a₂` be natural numbers and `I = (M, M + N]` an interval of `N` integers. For an integer
-`c` and `g = gcd(a₁, a₂)`, the solutions `(n₁, n₂) ∈ I²` of `a₁ n₂ - a₂ n₁ = c` have their `n₂` in
-one residue class modulo `a₂ / g`, and `n₂` determines `n₁` when `a₂ ≠ 0`. So there are at most
-`N g / a₂ + 1` of them, and by symmetry at most `N g / max(a₁, a₂) + 1`.
+Let $`a_1, a_2` be natural numbers and $`I = (M, M + N]` an interval of $`N` integers. For an
+integer $`c` and $`g = \gcd(a_1, a_2)`, the solutions $`(n_1, n_2) \in I^2` of
+$`a_1 n_2 - a_2 n_1 = c` have their $`n_2` in one residue class modulo $`a_2 / g`, and $`n_2`
+determines $`n_1` when $`a_2 \ne 0`. So there are at most $`N g / a_2 + 1` of them, and by symmetry
+at most $`N g / \max(a_1, a_2) + 1`.
 
-If `p = 0` or `(a₁ + a₂) (N - 1) < p`, two solutions of the congruence `a₂ n₁ ≡ a₁ n₂ (mod p)` in
-`I²` give the same value of `a₁ n₂ - a₂ n₁`, because the difference of the two values is divisible
-by `p` and, for `p ≠ 0`, smaller than `p` in absolute value. So the bound for one level `c` also
-bounds the solutions of the congruence. This is the count of Treviño's Lemma 5 for the
-multiplicative energy in Burgess's method.
+If $`p = 0` or $`(a_1 + a_2) (N - 1) < p`, two solutions of the congruence
+$`a_2(n_1) \equiv a_1(n_2, \operatorname{mod}(p))` in $`I^2` give the same value of
+$`a_1 n_2 - a_2 n_1`, because the difference of the two values is divisible by $`p` and, for
+$`p \ne 0`, smaller than $`p` in absolute value. So the bound for one level $`c` also bounds the
+solutions of the congruence. This is the count of Treviño's Lemma 5 for the multiplicative energy in
+Burgess's method.
 
-For `a₁ = a₂ = a` the congruence says that the additive order `q` of `a` in `ZMod p` divides
-`n₁ - n₂`. If `q = 0` or `N ≤ q`, the solutions are exactly the `N` pairs `n₁ = n₂`; this step
-holds in any ring. The order condition holds when `0 < a` and `a N ≤ p`, and when `a` is a unit
-modulo `p` and `N ≤ p`.
+For $`a_1 = a_2 = a` the congruence says that the additive order $`q` of $`a` in
+{forward_lean}`ZMod p` divides $`n_1 - n_2`. If $`q = 0` or $`N \le q`, the solutions are exactly
+the $`N` pairs $`n_1 = n_2`; this step holds in any ring. The order condition holds when $`0 < a`
+and $`a N \le p`, and when $`a` is a unit modulo $`p` and $`N \le p`.
 
 The bounds take values in any linear ordered semifield.
 
 ## Main results
 
-* `Int.card_filter_mul_sub_mul_eq_le`, `Int.card_filter_mul_sub_mul_eq_le_max`: at most
-  `N gcd(a₁, a₂) / a₂ + 1`, and at most `N gcd(a₁, a₂) / max(a₁, a₂) + 1`, solutions of
-  `a₁ n₂ - a₂ n₁ = c` in `I²`.
-* `Int.mul_sub_eq_mul_sub_of_cast_mul_eq`: two solutions of the congruence in `I²` satisfy
-  `a₂ (n₁ - n₁') = a₁ (n₂ - n₂')` in `ℤ` when `p = 0` or `(a₁ + a₂) (N - 1) < p`.
-* `Int.card_filter_mul_eq_mul_le_max`: at most `N gcd(a₁, a₂) / max(a₁, a₂) + 1` solutions of
-  `a₂ n₁ ≡ a₁ n₂ (mod p)` in `I²` when `p = 0` or `(a₁ + a₂) (N - 1) < p`.
-* `Int.card_filter_mul_eq_mul_self_of_addOrderOf`: exactly `N` solutions of `a n₁ = a n₂` in
-  `I²` for an element `a` of a ring of additive order `0` or at least `N`;
-  `Int.card_filter_mul_eq_mul_self`: the case `0 < a` and `a N ≤ p`;
-  `Int.card_filter_mul_eq_mul_self_of_isUnit`: the case of a unit `a` and `N ≤ p`.
+* {forward}`Int.card_filter_mul_sub_mul_eq_le`, {forward}`Int.card_filter_mul_sub_mul_eq_le_max`: at
+  most $`N \gcd(a_1, a_2) / a_2 + 1`, and at most $`N \gcd(a_1, a_2) / \max(a_1, a_2) + 1`,
+  solutions of $`a_1 n_2 - a_2 n_1 = c` in $`I^2`.
+* {forward}`Int.mul_sub_eq_mul_sub_of_cast_mul_eq`: two solutions of the congruence in $`I^2`
+  satisfy $`a_2 (n_1 - n_1') = a_1 (n_2 - n_2')` in $`\mathbb{Z}` when $`p = 0` or
+  $`(a_1 + a_2) (N - 1) < p`.
+* {forward}`Int.card_filter_mul_eq_mul_le_max`: at most $`N \gcd(a_1, a_2) / \max(a_1, a_2) + 1`
+  solutions of $`a_2(n_1) \equiv a_1(n_2, \operatorname{mod}(p))` in $`I^2` when $`p = 0` or
+  $`(a_1 + a_2) (N - 1) < p`.
+* {forward}`Int.card_filter_mul_eq_mul_self_of_addOrderOf`: exactly $`N` solutions of
+  $`a n_1 = a n_2` in $`I^2` for an element $`a` of a ring of additive order $`0` or at least $`N`;
+  {forward}`Int.card_filter_mul_eq_mul_self`: the case $`0 < a` and $`a N \le p`;
+  {forward}`Int.card_filter_mul_eq_mul_self_of_isUnit`: the case of a unit $`a` and $`N \le p`.
 
 ## References
 
-* E. Treviño, *The Burgess inequality and the least k-th power non-residue*, Int. J. Number
+* E. Treviño, _The Burgess inequality and the least k-th power non-residue_, Int. J. Number
   Theory 11 (2015), Lemma 5.
 -/
 
@@ -63,9 +71,9 @@ namespace Int
 
 variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Solutions at one level.** If `0 < a₂`, at most `N gcd(a₁, a₂) / a₂ + 1` pairs
-`(n₁, n₂) ∈ (M, M + N]²` satisfy `a₁ n₂ - a₂ n₁ = c`: their `n₂` lie in one residue class modulo
-`a₂ / gcd(a₁, a₂)` and determine `n₁`. -/
+/-- *Solutions at one level.* If $`0 < a_2`, at most $`N \gcd(a_1, a_2) / a_2 + 1` pairs
+$`(n_1, n_2) \in (M, M + N]^2` satisfy $`a_1 n_2 - a_2 n_1 = c`: their $`n_2` lie in one residue
+class modulo $`a_2 / \gcd(a_1, a_2)` and determine $`n_1`. -/
 theorem card_filter_mul_sub_mul_eq_le {a₁ a₂ : ℕ} (ha₂ : 0 < a₂) (M : ℤ) (N : ℕ) (c : ℤ) :
     (#{n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N) | a₁ * n.2 - a₂ * n.1 = c} : K) ≤
       N * Nat.gcd a₁ a₂ / a₂ + 1 := by
@@ -118,7 +126,8 @@ theorem card_filter_mul_sub_mul_eq_le {a₁ a₂ : ℕ} (ha₂ : 0 < a₂) (M : 
   calc (#S : K) ≤ (N * g + a₂) / a₂ := (le_div_iff₀ ha₂K).mpr (by exact_mod_cast hnat)
     _ = N * g / a₂ + 1 := by rw [add_div, div_self ha₂K.ne']
 
-/-- The bound of `Int.card_filter_mul_sub_mul_eq_le` with `max(a₁, a₂)` in place of `a₂`. -/
+/-- The bound of {name}`Int.card_filter_mul_sub_mul_eq_le` with $`\max(a_1, a_2)` in place of
+{lean}`a₂`. -/
 theorem card_filter_mul_sub_mul_eq_le_max {a₁ a₂ : ℕ} (ha : 0 < max a₁ a₂) (M : ℤ) (N : ℕ)
     (c : ℤ) :
     (#{n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N) | a₁ * n.2 - a₂ * n.1 = c} : K) ≤
@@ -140,8 +149,9 @@ theorem card_filter_mul_sub_mul_eq_le_max {a₁ a₂ : ℕ} (ha : 0 < max a₁ a
     rw [hswap]
     exact card_filter_mul_sub_mul_eq_le ha M N (-c)
 
-/-- Two pairs `(n₁, n₂)`, `(n₁', n₂')` in `(M, M + N]²` with `a₂ n₁ ≡ a₁ n₂` modulo `p` satisfy
-`a₂ (n₁ - n₁') = a₁ (n₂ - n₂')` in `ℤ` when `(a₁ + a₂) (N - 1) < p` or `p = 0`. -/
+/-- Two pairs $`(n_1, n_2)`, $`(n_1', n_2')` in $`(M, M + N]^2` with $`a_2 n_1 \equiv a_1 n_2`
+modulo {lean}`p` satisfy $`a_2 (n_1 - n_1') = a_1 (n_2 - n_2')` in $`\mathbb{Z}` when
+$`(a_1 + a_2) (N - 1) < p` or $`p = 0`. -/
 theorem mul_sub_eq_mul_sub_of_cast_mul_eq {p a₁ a₂ : ℕ} {M : ℤ} {N : ℕ}
     (h : p ≠ 0 → (a₁ + a₂) * (N - 1) < p) {n n' : ℤ × ℤ}
     (hn : n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N)) (hn' : n' ∈ Ioc M (M + N) ×ˢ Ioc M (M + N))
@@ -170,10 +180,10 @@ theorem mul_sub_eq_mul_sub_of_cast_mul_eq {p a₁ a₂ : ℕ} {M : ℤ} {N : ℕ
       rw [Nat.cast_mul, Nat.cast_add]
       ring
 
-/-- **Treviño's count for one pair of multipliers.** If `0 < max(a₁, a₂)` and
-`(a₁ + a₂) (N - 1) < p` or `p = 0`, at most `N gcd(a₁, a₂) / max(a₁, a₂) + 1` pairs
-`(n₁, n₂) ∈ (M, M + N]²` satisfy `a₂ n₁ ≡ a₁ n₂ (mod p)`: all of them have the same value of
-`a₁ n₂ - a₂ n₁`. -/
+/-- *Treviño's count for one pair of multipliers.* If $`0 < \max(a_1, a_2)` and
+$`(a_1 + a_2) (N - 1) < p` or $`p = 0`, at most $`N \gcd(a_1, a_2) / \max(a_1, a_2) + 1` pairs
+$`(n_1, n_2) \in (M, M + N]^2` satisfy $`a_2(n_1) \equiv a_1(n_2, \operatorname{mod}(p))`: all of
+them have the same value of $`a_1 n_2 - a_2 n_1`. -/
 theorem card_filter_mul_eq_mul_le_max {p a₁ a₂ : ℕ} (ha : 0 < max a₁ a₂) (M : ℤ) {N : ℕ}
     (h : p ≠ 0 → (a₁ + a₂) * (N - 1) < p) :
     (#{n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N) | (a₂ : ZMod p) * n.1 = a₁ * n.2} : K) ≤
@@ -189,8 +199,9 @@ theorem card_filter_mul_eq_mul_le_max {p a₁ a₂ : ℕ} (ha : 0 < max a₁ a�
   have key := mul_sub_eq_mul_sub_of_cast_mul_eq h hnI hn₀I hn' hn₀'
   exact mem_filter.mpr ⟨hnI, by linear_combination -key⟩
 
-/-- If the additive order of an element `a` of a ring `R` is `0` or at least `N`, the pairs
-`(n₁, n₂) ∈ (M, M + N]²` with `a n₁ = a n₂` in `R` are the `N` pairs with `n₁ = n₂`. -/
+/-- If the additive order of an element {lean}`a` of a ring {lean}`R` is $`0` or at least {lean}`N`,
+the pairs $`(n_1, n_2) \in (M, M + N]^2` with $`a n_1 = a n_2` in {lean}`R` are the {lean}`N` pairs
+with $`n_1 = n_2`. -/
 theorem card_filter_mul_eq_mul_self_of_addOrderOf {R : Type*} [Ring R] [DecidableEq R] (a : R)
     (M : ℤ) {N : ℕ}
     (h : addOrderOf a = 0 ∨ N ≤ addOrderOf a) :
@@ -212,8 +223,8 @@ theorem card_filter_mul_eq_mul_self_of_addOrderOf {R : Type*} [Ring R] [Decidabl
       exact sub_eq_zero.mp (Int.eq_zero_of_abs_lt_dvd hq (abs_sub_lt_iff.mpr ⟨by omega, by omega⟩))
   rw [hdiag, diag_card, Int.card_Ioc, add_sub_cancel_left, Int.toNat_natCast]
 
-/-- For `0 < a` and `a N ≤ p`, the pairs `(n₁, n₂) ∈ (M, M + N]²` with `a n₁ ≡ a n₂ (mod p)`
-are the `N` pairs with `n₁ = n₂`. -/
+/-- For $`0 < a` and $`a N \le p`, the pairs $`(n_1, n_2) \in (M, M + N]^2` with
+$`a(n_1) \equiv a(n_2, \operatorname{mod}(p))` are the {lean}`N` pairs with $`n_1 = n_2`. -/
 theorem card_filter_mul_eq_mul_self {p a : ℕ} (ha : 0 < a) (M : ℤ) {N : ℕ} (h : a * N ≤ p) :
     #{n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N) | (a : ZMod p) * n.1 = a * n.2} = N := by
   refine card_filter_mul_eq_mul_self_of_addOrderOf _ M (Or.inr ?_)
@@ -225,8 +236,8 @@ theorem card_filter_mul_eq_mul_self {p a : ℕ} (ha : 0 < a) (M : ℤ) {N : ℕ}
   rw [ZMod.addOrderOf_coe a hp, Nat.le_div_iff_mul_le (Nat.gcd_pos_of_pos_right p ha)]
   exact (Nat.mul_le_mul_left N (Nat.gcd_le_right p ha)).trans (by rwa [Nat.mul_comm])
 
-/-- For a unit `a` of `ZMod p` and `N ≤ p`, the pairs `(n₁, n₂) ∈ (M, M + N]²` with
-`a n₁ = a n₂` in `ZMod p` are the `N` pairs with `n₁ = n₂`. -/
+/-- For a unit {lean}`a` of {lean}`ZMod p` and $`N \le p`, the pairs $`(n_1, n_2) \in (M, M + N]^2`
+with $`a n_1 = a n_2` in {lean}`ZMod p` are the {lean}`N` pairs with $`n_1 = n_2`. -/
 theorem card_filter_mul_eq_mul_self_of_isUnit {p : ℕ} {a : ZMod p} (ha : IsUnit a) (M : ℤ)
     {N : ℕ} (h : N ≤ p) :
     #{n ∈ Ioc M (M + N) ×ˢ Ioc M (M + N) | a * n.1 = a * n.2} = N := by

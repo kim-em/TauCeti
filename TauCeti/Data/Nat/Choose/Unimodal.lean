@@ -9,19 +9,22 @@ public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Algebra.Order.Group.Unbundled.Abs
 public import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodality of a row of binomial coefficients
 
-Mathlib's `Nat.choose_le_succ_of_lt_half_left` says that `C(n, k)` increases while `k < n / 2`.
-This file adds the decreasing half, `Nat.choose_succ_le_of_half_le`: `C(n, k + 1) ≤ C(n, k)` for
-`n / 2 ≤ k`. Together they compute the total variation of the row `C(n, 0), …, C(n, n)`: it rises
-from `1` to the middle coefficient `C(n, n / 2)` and falls back to `1`, so
-`∑_{k < n} |C(n, k + 1) - C(n, k)| = 2 C(n, n / 2) - 2`
-(`Nat.sum_range_abs_choose_succ_sub_choose`).
+Mathlib's {name}`Nat.choose_le_succ_of_lt_half_left` says that $`C(n, k)` increases while
+$`k < n / 2`. This file adds the decreasing half, {forward}`Nat.choose_succ_le_of_half_le`:
+$`C(n, k + 1) \le C(n, k)` for $`n / 2 \le k`. Together they compute the total variation of the row
+$`C(n, 0), \ldots, C(n, n)`: it rises from $`1` to the middle coefficient $`C(n, n / 2)` and falls
+back to $`1`, so $`\sum_{k < n} |C(n, k + 1) - C(n, k)| = 2 C(n, n / 2) - 2`
+({forward}`Nat.sum_range_abs_choose_succ_sub_choose`).
 
 The total variation is the sum of the absolute values of the coefficients of the polynomial
-`(1 - X) (1 + X) ^ n` other than its two extreme ones `1` and `-X ^ (n + 1)`, which is how it enters
+$`(1 - X) (1 + X)^n` other than its two extreme ones $`1` and $`-X^{n + 1}`, which is how it enters
 Reusken's smoothing estimate.
 
 -/
@@ -32,16 +35,17 @@ namespace Nat
 
 open Finset
 
-/-- `C(n, k)` decreases in `k` once `k` reaches `n / 2`. This is the decreasing half of the
-unimodality of the row `C(n, ·)`, whose increasing half is `Nat.choose_le_succ_of_lt_half_left`. -/
+/-- $`C(n, k)` decreases in $`k` once $`k` reaches $`n / 2`. This is the decreasing half of the
+unimodality of the row $`C(n, \cdot)`, whose increasing half is
+{name}`Nat.choose_le_succ_of_lt_half_left`. -/
 theorem choose_succ_le_of_half_le {n r : ℕ} (h : n / 2 ≤ r) :
     n.choose (r + 1) ≤ n.choose r := by
   refine Nat.le_of_mul_le_mul_right ?_ (succ_pos r)
   rw [choose_succ_right_eq]
   exact Nat.mul_le_mul_left _ (by omega)
 
-/-- The total variation of the row of binomial coefficients `C(n, 0), …, C(n, n)` is
-`2 C(n, n / 2) - 2`: the row rises from `1` to its middle coefficient and falls back to `1`. -/
+/-- The total variation of the row of binomial coefficients $`C(n, 0), \ldots, C(n, n)` is
+$`2 C(n, n / 2) - 2`: the row rises from $`1` to its middle coefficient and falls back to $`1`. -/
 theorem sum_range_abs_choose_succ_sub_choose (n : ℕ) :
     ∑ k ∈ range n, |(n.choose (k + 1) : ℤ) - n.choose k| = 2 * n.choose (n / 2) - 2 := by
   have hle : n / 2 ≤ n := n.div_le_self 2

@@ -8,32 +8,37 @@ module
 public import Mathlib.Algebra.BigOperators.Intervals
 public import Mathlib.Data.Nat.Choose.Dvd
 public import Mathlib.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial coefficients divisible by their upper index
 
-If `n` is coprime to `k`, then `n` divides `n.choose k`. In particular, for a prime `p` and
-`0 < i < p`, the prime `p` divides `p.choose i`. Weighting the quotients `p.choose i / p` by `i` or
-by `p - i` gives the binomial coefficients of `p - 1`, so the corresponding weighted sums of the
-terms of `(a + c) ^ p` are binomial expansions of `(a + c) ^ (p - 1)` with one endpoint term
+If $`n` is coprime to $`k`, then $`n` divides $`\binom{n}{k}`. In particular, for a prime $`p` and
+$`0 < i < p`, the prime $`p` divides $`\binom{p}{i}`. Weighting the quotients $`\binom{p}{i} / p` by
+$`i` or by $`p - i` gives the binomial coefficients of $`p - 1`, so the corresponding weighted sums
+of the terms of $`(a + c)^p` are binomial expansions of $`(a + c)^{p - 1}` with one endpoint term
 removed.
 
 ## Main results
 
-* `Nat.Coprime.dvd_choose_self`: if `n` is coprime to `k`, then `n` divides `n.choose k`.
-* `Nat.Prime.choose_div_mul_eq`: if `p * m = p.choose i * t` with `0 < i < p`, then
-  `p.choose i / p * t = m`.
-* `Nat.Prime.sum_choose_div_mul_left`: `∑_{0 < i < p} (p.choose i / p * i) a ^ (i - 1) c ^ (p - i)`
-  is `(a + c) ^ (p - 1) - a ^ (p - 1)`.
-* `Nat.Prime.sum_choose_div_mul_right`:
-  `∑_{0 < i < p} (p.choose i / p * (p - i)) a ^ i c ^ (p - i - 1)` is
-  `(a + c) ^ (p - 1) - c ^ (p - 1)`.
+* {forward}`Nat.Coprime.dvd_choose_self`: if $`n` is coprime to $`k`, then $`n` divides
+  $`\binom{n}{k}`.
+* {forward}`Nat.Prime.choose_div_mul_eq`: if $`p \cdot m = \binom{p}{i} \cdot t` with $`0 < i < p`,
+  then $`\binom{p}{i} / p \cdot t = m`.
+* {forward}`Nat.Prime.sum_choose_div_mul_left`:
+  $`\sum_{0 < i < p} \left(\binom{p}{i} / p \cdot i\right) a^{i - 1} c^{p - i}` is
+  $`(a + c)^{p - 1} - a^{p - 1}`.
+* {forward}`Nat.Prime.sum_choose_div_mul_right`:
+  $`\sum_{0 < i < p} \left(\binom{p}{i} / p \cdot (p - i)\right) a^{i} c^{p - i - 1}` is
+  $`(a + c)^{p - 1} - c^{p - 1}`.
 -/
 
 public section
 
-/-- If `n` is coprime to `k`, then `n` divides `n.choose k`. This extends
-`Nat.Prime.dvd_choose_self` from primes to every `n`. -/
+/-- If {lean}`n` is coprime to {lean}`k`, then {lean}`n` divides {lean}`n.choose k`. This extends
+{name}`Nat.Prime.dvd_choose_self` from primes to every {lean}`n`. -/
 theorem Nat.Coprime.dvd_choose_self {n k : ℕ} (h : n.Coprime k) : n ∣ n.choose k := by
   cases n with
   | zero => simp_all
@@ -46,7 +51,8 @@ namespace Nat.Prime
 
 variable {p : ℕ}
 
-/-- If `p` is prime, `0 < i < p` and `p * m = p.choose i * t`, then `p.choose i / p * t = m`. -/
+/-- If {lean}`p` is prime, $`0 < i < p` and {lean}`p * m = p.choose i * t`, then
+{lean}`p.choose i / p * t = m`. -/
 theorem choose_div_mul_eq (hp : p.Prime) {i m t : ℕ} (hi : i ∈ Finset.Ioo 0 p)
     (h : p * m = p.choose i * t) : p.choose i / p * t = m := by
   obtain ⟨u, hu⟩ := hp.dvd_choose_self (Finset.mem_Ioo.mp hi).1.ne' (Finset.mem_Ioo.mp hi).2
@@ -54,8 +60,9 @@ theorem choose_div_mul_eq (hp : p.Prime) {i m t : ℕ} (hi : i ∈ Finset.Ioo 0 
   rw [hu, mul_assoc] at h
   exact (Nat.eq_of_mul_eq_mul_left hp.pos h).symm
 
-/-- For a prime `p`, `∑_{0 < i < p} (p.choose i / p * i) a ^ (i - 1) c ^ (p - i)` is
-`(a + c) ^ (p - 1) - a ^ (p - 1)`. -/
+/-- For a prime {lean}`p`,
+$`\sum_{0 < i < p} \left(\binom{p}{i} / p \cdot i\right) a^{i - 1} c^{p - i}` is
+$`(a + c)^{p - 1} - a^{p - 1}`. -/
 theorem sum_choose_div_mul_left (hp : p.Prime) {R : Type*} [CommRing R] (a c : R) :
     ∑ i ∈ Finset.Ioo 0 p, ((p.choose i / p * i : ℕ) : R) * (a ^ (i - 1) * c ^ (p - i)) =
       (a + c) ^ (p - 1) - a ^ (p - 1) := by
@@ -69,8 +76,9 @@ theorem sum_choose_div_mul_left (hp : p.Prime) {R : Type*} [CommRing R] (a c : R
   rw [hp.choose_div_mul_eq hj' (Nat.add_one_mul_choose_eq q j), Nat.add_sub_add_right]
   ring
 
-/-- For a prime `p`, `∑_{0 < i < p} (p.choose i / p * (p - i)) a ^ i c ^ (p - i - 1)` is
-`(a + c) ^ (p - 1) - c ^ (p - 1)`. -/
+/-- For a prime {lean}`p`,
+$`\sum_{0 < i < p} \left(\binom{p}{i} / p \cdot (p - i)\right) a^{i} c^{p - i - 1}` is
+$`(a + c)^{p - 1} - c^{p - 1}`. -/
 theorem sum_choose_div_mul_right (hp : p.Prime) {R : Type*} [CommRing R] (a c : R) :
     ∑ i ∈ Finset.Ioo 0 p, ((p.choose i / p * (p - i) : ℕ) : R) * (a ^ i * c ^ (p - i - 1)) =
       (a + c) ^ (p - 1) - c ^ (p - 1) := by

@@ -9,23 +9,29 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Image
 public import Mathlib.Data.Fintype.Defs
 import Mathlib.Data.Finset.BooleanAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of filtered finsets
 
-* `Finset.image_filter_mem_subset`: the image under `f` of the elements of `s` that `f` maps into
-  `t` lies in `t`.
-* `Finset.disjoint_of_disjoint_image_of_image_subset`: if `f` maps `s` away from `u` and `t` into
-  `u`, then `s` and `t` are disjoint.
-* `Finset.image_filter_mem_union_eq`: the elements of `s` that `f` maps into `u`, together with a
-  set `t` mapping onto `u ∩ v`, map onto `u` when `u ⊆ f(s) ∪ v`.
-* `Finset.mem_map_subtype`: an element lies in the image of a finset of a subtype under the
+* {forward}`Finset.image_filter_mem_subset`: the image under $`f` of the elements of $`s` that $`f`
+  maps into $`t` lies in $`t`.
+* {forward}`Finset.disjoint_of_disjoint_image_of_image_subset`: if $`f` maps $`s` away from $`u` and
+  $`t` into $`u`, then $`s` and $`t` are disjoint.
+* {forward}`Finset.image_filter_mem_union_eq`: the elements of $`s` that $`f` maps into $`u`,
+  together with a set $`t` mapping onto $`u \cap v`, map onto $`u` when $`u \subseteq f(s) \cup v`.
+* {forward}`Finset.mem_map_subtype`: an element lies in the image of a finset of a subtype under the
   subtype embedding exactly when it satisfies the predicate and lies in the finset.
-* `Finset.image_univ_eq_univ_iff`: `Finset.univ.image f = Finset.univ` if and only if `f` is
-  surjective.
-* `Finset.subset_union_image_of_forall_mem_or_mem`,
-  `Finset.card_le_two_mul_card_of_forall_mem_or_mem`: if `c` is an involution and every element
-  `w` of `s` has `w ∈ t` or `c w ∈ t`, then `s ⊆ t ∪ t.image c`, so `#s ≤ 2 * #t`.
+* {forward}`Finset.image_univ_eq_univ_iff`:
+  {forward_lean (ns := Finset)}`∀ (f : α → β) [Fintype α] [Fintype β] [DecidableEq β], Finset.univ.image f = Finset.univ`
+  if and only if $`f` is surjective.
+* {forward}`Finset.subset_union_image_of_forall_mem_or_mem`,
+  {forward}`Finset.card_le_two_mul_card_of_forall_mem_or_mem`: if $`c` is an involution and every
+  element $`w` of $`s` has $`w \in t` or $`c w \in t`, then
+  {forward_lean (ns := Finset)}`∀ {α : Type} [DecidableEq α] (s t : Finset α) (c : α → α), s ⊆ t ∪ t.image c`,
+  so {forward_lean (ns := Finset)}`∀ {α : Type} (s t : Finset α), #s ≤ 2 * #t`.
 -/
 
 public section
@@ -43,19 +49,21 @@ theorem image_univ_update [Fintype α] [DecidableEq α] {f : α → β} (i : α)
   conv_lhs => rw [← insert_erase (mem_univ i)]
   rw [image_insert, Function.update_self, hrest, image_erase hf]
 
-/-- The image under `f` of the elements of `s` that `f` maps into `t` lies in `t`. -/
+/-- The image under {lean}`f` of the elements of {lean}`s` that {lean}`f` maps into {lean}`t` lies
+in {lean}`t`. -/
 theorem image_filter_mem_subset (f : α → β) (s : Finset α) (t : Finset β) :
     {a ∈ s | f a ∈ t}.image f ⊆ t :=
   image_subset_iff.2 fun _ ha ↦ (mem_filter.1 ha).2
 
-/-- If `f` maps `s` away from `u` and `t` into `u`, then `s` and `t` are disjoint. -/
+/-- If {lean}`f` maps {lean}`s` away from {lean}`u` and {lean}`t` into {lean}`u`, then {lean}`s` and
+{lean}`t` are disjoint. -/
 theorem disjoint_of_disjoint_image_of_image_subset {f : α → β} {s t : Finset α} {u : Finset β}
     (hs : Disjoint (s.image f) u) (ht : t.image f ⊆ u) : Disjoint s t :=
   (disjoint_of_subset_right ht hs).of_image_finset
 
-/-- The elements of `s` that `f` maps into `u`, together with a set `t` that `f` maps onto
-`u ∩ v`, are mapped onto `u`, provided every element of `u` outside `v` is the image of an element
-of `s`. -/
+/-- The elements of {lean}`s` that {lean}`f` maps into {lean}`u`, together with a set {lean}`t` that
+{lean}`f` maps onto $`u \cap v`, are mapped onto {lean}`u`, provided every element of {lean}`u`
+outside {lean}`v` is the image of an element of {lean}`s`. -/
 theorem image_filter_mem_union_eq [DecidableEq α] {f : α → β} {s t : Finset α} {u v : Finset β}
     (hu : u ⊆ s.image f ∪ v) (ht : t.image f = u ∩ v) : ({a ∈ s | f a ∈ u} ∪ t).image f = u := by
   refine (image_union _ _).trans <| subset_antisymm
@@ -76,21 +84,22 @@ theorem mem_map_subtype {p : α → Prop} {s : Finset {a // p a}} {a : α} :
   · rintro ⟨h, hs⟩
     exact mem_map_of_mem _ hs
 
-/-- The image of `Finset.univ` under `f` is `Finset.univ` exactly when `f` is surjective. -/
+/-- The image of {name}`Finset.univ` under {lean}`f` is {name}`Finset.univ` exactly when {lean}`f`
+is surjective. -/
 @[simp]
 theorem image_univ_eq_univ_iff [Fintype α] [Fintype β] {f : α → β} :
     univ.image f = univ ↔ Function.Surjective f :=
   ⟨fun h y ↦ by simpa using (Finset.ext_iff.1 h y).2 (mem_univ y), image_univ_of_surjective⟩
 
-/-- If `c` is an involution and every element `w` of `s` has `w ∈ t` or `c w ∈ t`, then `s` lies
-in `t ∪ t.image c`. -/
+/-- If {lean}`c` is an involution and every element $`w` of {lean}`s` has $`w \in t` or
+$`c w \in t`, then {lean}`s` lies in {lean}`t ∪ t.image c`. -/
 theorem subset_union_image_of_forall_mem_or_mem {c : β → β} (hc : Function.Involutive c)
     {s t : Finset β} (h : ∀ w ∈ s, w ∈ t ∨ c w ∈ t) : s ⊆ t ∪ t.image c := fun w hw ↦
   (h w hw).elim (mem_union_left _) fun hcw ↦ mem_union_right _ (mem_image.2 ⟨_, hcw, hc w⟩)
 
 omit [DecidableEq β] in
-/-- If `c` is an involution and every element `w` of `s` has `w ∈ t` or `c w ∈ t`, then `s` has
-at most twice as many elements as `t`. -/
+/-- If {lean}`c` is an involution and every element $`w` of {lean}`s` has $`w \in t` or
+$`c w \in t`, then {lean}`s` has at most twice as many elements as {lean}`t`. -/
 theorem card_le_two_mul_card_of_forall_mem_or_mem {c : β → β} (hc : Function.Involutive c)
     {s t : Finset β} (h : ∀ w ∈ s, w ∈ t ∨ c w ∈ t) : #s ≤ 2 * #t := by
   classical

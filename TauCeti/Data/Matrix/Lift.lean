@@ -6,53 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps out of matrix algebras
 
-An algebra map out of the matrix algebra `Mₙ(A)` is determined by two pieces of data: the images
-`E a b` of the matrix units, which form a complete system of matrix units
-(`TauCeti.IsMatrixUnits`: `E a b * E c d = δ_bc E a d` and `∑ₐ E a a = 1`), and an algebra map
-`φ` out of `A`, the image of the scalar matrices, whose values commute with every `E a b`.
-Conversely, every such pair defines the algebra map `M ↦ ∑_{a, b} φ (M a b) * E a b`. This is the
-universal property of `Mₙ(A) ≅ A ⊗ Mₙ(R)`, stated without tensor products. It provides algebra
-maps out of a matrix algebra, for instance inverses of maps onto one, from matrix units found in
-the target.
+An algebra map out of the matrix algebra $`M_n(A)` is determined by two pieces of data: the images
+$`E(a, b)` of the matrix units, which form a complete system of matrix units
+({forward}`TauCeti.IsMatrixUnits`: $`E(a, b) E(c, d) = \delta_{bc} E(a, d)` and
+$`\sum_a E(a, a) = 1`), and an algebra map $`\varphi` out of $`A`, the image of the scalar matrices,
+whose values commute with every $`E(a, b)`. Conversely, every such pair defines the algebra map
+$`M \mapsto \sum_{a, b} \varphi(M(a, b)) E(a, b)`. This is the universal property of
+$`M_n(A) \cong A \otimes M_n(R)`, stated without tensor products. It provides algebra maps out of a
+matrix algebra, for instance inverses of maps onto one, from matrix units found in the target.
 
-When the entries are the scalars themselves, an algebra map `Mₙ(A) →ₐ[A] R` is the same thing as
-a complete system of matrix units in `R`: the system `E` corresponds to `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ`.
+When the entries are the scalars themselves, an algebra map of $`A`-algebras from $`M_n(A)` to $`R`
+is the same thing as a complete system of matrix units in $`R`: the system $`E` corresponds to
+$`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`.
 
 ## Main definitions
 
-* `TauCeti.IsMatrixUnits E`: the family `E` is a complete system of matrix units.
-* `Matrix.liftOfMatrixUnits`: the algebra map `Mₙ(A) →ₐ[R] B`, `M ↦ ∑_{a, b} φ (M a b) * E a b`.
-* `TauCeti.IsMatrixUnits.liftAlgHom`: the `A`-algebra map `Mₙ(A) →ₐ[A] R`,
-  `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ`.
-* `TauCeti.matrixUnitsEquivAlgHom`: complete systems of matrix units in an `A`-algebra `R`
-  correspond to `A`-algebra maps `Mₙ(A) →ₐ[A] R`.
+* {forward}`TauCeti.IsMatrixUnits` $`E`: the family $`E` is a complete system of matrix units.
+* {forward}`Matrix.liftOfMatrixUnits`: the algebra map of $`R`-algebras from $`M_n(A)` to $`B`,
+  $`M \mapsto \sum_{a, b} \varphi(M(a, b)) E(a, b)`.
+* {forward}`TauCeti.IsMatrixUnits.liftAlgHom`: the $`A`-algebra map of $`A`-algebras from $`M_n(A)`
+  to $`R`, $`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`.
+* {forward}`TauCeti.matrixUnitsEquivAlgHom`: complete systems of matrix units in an $`A`-algebra
+  $`R` correspond to $`A`-algebra maps of $`A`-algebras from $`M_n(A)` to $`R`.
 
 ## Main results
 
-* `Matrix.isMatrixUnits_single_one`: the matrix units of `Mₙ(α)` are a complete system.
-* `Matrix.liftOfMatrixUnits_single`, `Matrix.liftOfMatrixUnits_diagonal` and
-  `Matrix.liftOfMatrixUnits_scalar`: the lift sends a matrix unit to `E a b`, a diagonal matrix
-  to `∑ₐ φ (x a) * E a a` and a scalar matrix to its value under `φ`.
-* `Matrix.algHom_ext`: algebra maps out of `Mₙ(A)` agreeing on the scalar matrices and on the
-  matrix units are equal.
+* {forward}`Matrix.isMatrixUnits_single_one`: the matrix units of $`M_n(\alpha)` are a complete
+  system.
+* {forward}`Matrix.liftOfMatrixUnits_single`, {forward}`Matrix.liftOfMatrixUnits_diagonal` and
+  {forward}`Matrix.liftOfMatrixUnits_scalar`: the lift sends a matrix unit to $`E(a, b)`, a diagonal
+  matrix to $`\sum_a \varphi(x(a)) E(a, a)` and a scalar matrix to its value under $`\varphi`.
+* {forward}`Matrix.algHom_ext`: algebra maps out of $`M_n(A)` agreeing on the scalar matrices and on
+  the matrix units are equal.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A **complete system of matrix units** in a semiring `R`, indexed by a finite type `n`: a
-family `Eᵢⱼ` with `Eᵢⱼ Eₖₗ = δⱼₖ Eᵢₗ` and `∑ᵢ Eᵢᵢ = 1`. The matrix units of `Mₙ(α)` are the
-standard example (`Matrix.isMatrixUnits_single_one`). -/
+/-- A *complete system of matrix units* in a semiring {lean}`R`, indexed by a finite type {lean}`n`:
+a family $`E_{ij}` with $`E_{ij} E_{kl} = \delta_{jk} E_{il}` and $`\sum_i E_{ii} = 1`. The matrix
+units of $`M_n(\alpha)` are the standard example ({forward}`Matrix.isMatrixUnits_single_one`). -/
 structure IsMatrixUnits {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R] (E : n → n → R) :
     Prop where
-  /-- The multiplication rule `Eᵢⱼ Eₖₗ = δⱼₖ Eᵢₗ`. -/
+  /-- The multiplication rule $`E_{ij} E_{kl} = \delta_{jk} E_{il}`. -/
   mul_eq (i j k l : n) : E i j * E k l = if j = k then E i l else 0
-  /-- The diagonal matrix units sum to `1`. -/
+  /-- The diagonal matrix units sum to $`1`. -/
   sum_eq_one : ∑ i, E i i = 1
 
 namespace IsMatrixUnits
@@ -61,11 +67,11 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R] {E : n → n →
   (hE : IsMatrixUnits E)
 include hE
 
-/-- `Eᵢⱼ Eⱼₗ = Eᵢₗ`. -/
+/-- $`E_{ij} E_{jl} = E_{il}`. -/
 theorem mul_same (i j l : n) : E i j * E j l = E i l := by
   simp [hE.mul_eq]
 
-/-- `Eᵢⱼ Eₖₗ = 0` for `j ≠ k`. -/
+/-- $`E_{ij} E_{kl} = 0` for $`j \ne k`. -/
 theorem mul_of_ne {j k : n} (h : j ≠ k) (i l : n) : E i j * E k l = 0 := by
   simp [hE.mul_eq, h]
 
@@ -73,7 +79,7 @@ theorem mul_of_ne {j k : n} (h : j ≠ k) (i l : n) : E i j * E k l = 0 := by
 theorem isIdempotentElem (i : n) : IsIdempotentElem (E i i) :=
   hE.mul_same i i i
 
-/-- `E_{bk} Eᵢⱼ E_{lb}` is `E_{bb}` if `(i, j) = (k, l)`, and `0` otherwise. -/
+/-- $`E_{bk} E_{ij} E_{lb}` is $`E_{bb}` if $`(i, j) = (k, l)`, and $`0` otherwise. -/
 theorem mul_mul_eq (b i j k l : n) :
     E b k * E i j * E l b = if i = k ∧ j = l then E b b else 0 := by
   rw [hE.mul_eq, ite_mul, zero_mul, hE.mul_eq]
@@ -92,7 +98,8 @@ end TauCeti
 
 namespace Matrix
 
-/-- The matrix units `Matrix.single i j 1` of `Mₙ(R)` are a complete system of matrix units. -/
+/-- The matrix units {lean}`fun i j : n ↦ Matrix.single i j (1 : R)` of $`M_n(R)` are a complete
+system of matrix units. -/
 theorem isMatrixUnits_single_one {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R] :
     TauCeti.IsMatrixUnits fun i j : n ↦ single i j (1 : R) where
   mul_eq i j k l := by
@@ -112,9 +119,9 @@ theorem algHom_ext {f g : Matrix n n A →ₐ[R] B} (hs : ∀ x, f (scalar n x) 
   rw [eq_sum_sum_scalar_mul_single M]
   simp only [map_sum, map_mul, hs, hE]
 
-/-- The algebra map out of the matrix algebra `Mₙ(A)` determined by an algebra map `φ` on the
-scalar matrices and a complete system of matrix units `E` commuting with the image of `φ`:
-`M ↦ ∑_{a, b} φ (M a b) * E a b`. -/
+/-- The algebra map out of the matrix algebra $`M_n(A)` determined by an algebra map {lean}`φ` on
+the scalar matrices and a complete system of matrix units {lean}`E` commuting with the image of
+{lean}`φ`: $`M \mapsto \sum_{a, b} \varphi(M(a, b)) E(a, b)`. -/
 def liftOfMatrixUnits (φ : A →ₐ[R] B) {E : n → n → B} (hE : TauCeti.IsMatrixUnits E)
     (hφ : ∀ x a b, Commute (φ x) (E a b)) : Matrix n n A →ₐ[R] B where
   toFun M := ∑ a, ∑ b, φ (M a b) * E a b
@@ -191,8 +198,9 @@ variable {A : Type*} [CommSemiring A] [Semiring R] [Algebra A R] {E : n → n �
   (hE : IsMatrixUnits E)
 
 variable (A) in
-/-- The `A`-algebra map `Mₙ(A) →ₐ[A] R`, `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ`, of a complete system of matrix
-units: the lift `Matrix.liftOfMatrixUnits` of the structure map `A →ₐ[A] R`. -/
+/-- The {lean}`A`-algebra map {lean}`Matrix n n A →ₐ[A] R`, $`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`,
+of a complete system of matrix units: the lift {name}`Matrix.liftOfMatrixUnits` of the structure map
+{lean}`A →ₐ[A] R`. -/
 def liftAlgHom : Matrix n n A →ₐ[A] R :=
   liftOfMatrixUnits (Algebra.ofId A R) hE fun x _ _ ↦ Algebra.commute_algebraMap_left x _
 
@@ -207,9 +215,10 @@ theorem liftAlgHom_single (i j : n) (a : A) : hE.liftAlgHom A (single i j a) = a
 end IsMatrixUnits
 
 variable (n R) in
-/-- Complete systems of `n × n` matrix units in an `A`-algebra `R` correspond to `A`-algebra
-maps `Mₙ(A) →ₐ[A] R`: a system `E` gives `(aᵢⱼ) ↦ ∑ aᵢⱼ Eᵢⱼ`, and a map `φ` gives the images
-`φ(Eᵢⱼ)` of the matrix units of `Mₙ(A)`. -/
+/-- Complete systems of $`n \times n` matrix units in an {lean}`A`-algebra {lean}`R` correspond to
+{lean}`A`-algebra maps of $`A`-algebras from $`M_n(A)` to $`R`: a system $`E` gives
+$`(a_{ij}) \mapsto \sum a_{ij} E_{ij}`, and a map $`\varphi` gives the images $`\varphi(E_{ij})` of
+the matrix units of $`M_n(A)`. -/
 def matrixUnitsEquivAlgHom (A : Type*) [CommSemiring A] [Semiring R] [Algebra A R] :
     {E : n → n → R // IsMatrixUnits E} ≃ (Matrix n n A →ₐ[A] R) where
   toFun E := E.property.liftAlgHom A

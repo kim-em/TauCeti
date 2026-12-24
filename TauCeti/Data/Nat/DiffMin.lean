@@ -8,35 +8,40 @@ module
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Logic.Equiv.Defs
 public import Mathlib.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of natural numbers by difference and minimum
 
-A pair `(p, q)` of natural numbers is determined by its difference `p - q : ℤ` and its minimum
-`min p q`. `TauCeti.diffMinEquiv : ℤ × ℕ ≃ ℕ × ℕ` sends `(n, s)` to `(s + n⁺, s + n⁻)`, where
-`n⁺ = n.toNat` and `n⁻ = (-n).toNat`. It regroups a double series over `ℕ × ℕ` by the
-difference of the indices, as in the Cauchy product of a power series in `z` with one in `1 / z`.
-For an unsigned gap, `Nat.gapFiber` lists the possible orders of the pair.
+A pair $`(p, q)` of natural numbers is determined by its difference $`p - q : \mathbb{Z}` and its
+minimum $`\min(p, q)`. {lean}`TauCeti.diffMinEquiv : ℤ × ℕ ≃ ℕ × ℕ` sends $`(n, s)` to
+$`(s + n^+, s + n^-)`, where $`n^+ = ` {name}`Int.toNat` $`(n)` and $`n^- = ` {name}`Int.toNat`
+$`(-n)`. It regroups a double series over $`\mathbb{N} \times \mathbb{N}` by the difference of the
+indices, as in the Cauchy product of a power series in $`z` with one in $`1 / z`. For an unsigned
+gap, {forward}`Nat.gapFiber` lists the possible orders of the pair.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `(n, s) ↦ (s + n⁺, s + n⁻)` enumerates `ℕ × ℕ` by the difference `n` and the minimum `s` of
-the two coordinates. -/
+/-- $`(n, s) \mapsto (s + n^+, s + n^-)` enumerates $`\mathbb{N} \times \mathbb{N}` by the
+difference $`n` and the minimum $`s` of the two coordinates. -/
 def diffMinEquiv : ℤ × ℕ ≃ ℕ × ℕ where
   toFun x := (x.2 + x.1.toNat, x.2 + (-x.1).toNat)
   invFun p := ((p.1 : ℤ) - p.2, min p.1 p.2)
   left_inv x := by ext <;> simp <;> omega
   right_inv p := by ext <;> simp <;> omega
 
-/-- `diffMinEquiv` adds the minimum to the positive and negative parts of the difference. -/
+/-- {name}`diffMinEquiv` adds the minimum to the positive and negative parts of the difference. -/
 @[simp]
 theorem diffMinEquiv_apply (x : ℤ × ℕ) :
     diffMinEquiv x = (x.2 + x.1.toNat, x.2 + (-x.1).toNat) := (rfl)
 
-/-- The inverse of `diffMinEquiv` records the difference and the minimum of the coordinates. -/
+/-- The inverse of {name}`diffMinEquiv` records the difference and the minimum of the coordinates.
+-/
 @[simp]
 theorem diffMinEquiv_symm_apply (p : ℕ × ℕ) :
     diffMinEquiv.symm p = ((p.1 : ℤ) - p.2, min p.1 p.2) := (rfl)
@@ -47,7 +52,7 @@ namespace Nat
 
 open Finset
 
-/-- The ordered pairs with prescribed gap `e` and smaller index `j`. -/
+/-- The ordered pairs with prescribed gap {lean}`e` and smaller index {lean}`j`. -/
 def gapFiber (e j : ℕ) : Finset (ℕ × ℕ) := {(j, j + e), (j + e, j)}
 
 /-- The two possible orders of a pair with prescribed gap and smaller index. -/

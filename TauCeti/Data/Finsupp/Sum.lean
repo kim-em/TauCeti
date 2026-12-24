@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Order.Sum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported functions on disjoint unions
 
-`Finsupp.sumElim_inj` characterizes equality of finitely supported functions obtained by
-joining functions on two disjoint domains, and `Finsupp.mapDomain_inl_eq_mapDomain_inr_iff`
+{forward}`Finsupp.sumElim_inj` characterizes equality of finitely supported functions obtained by
+joining functions on two disjoint domains, and {forward}`Finsupp.mapDomain_inl_eq_mapDomain_inr_iff`
 says that pushforwards into the two summands agree only when both vanish.
-`Finsupp.mapDomain_inl_eq_sumElim` and `Finsupp.mapDomain_inr_eq_sumElim` write the pushforward
-into one summand as a join with zero, and `Finsupp.eq_mapDomain_inl_iff` and
-`Finsupp.eq_mapDomain_inr_iff` characterize such pushforwards by their values.
-`Finsupp.sumLexFinsuppEquivProdFinsupp` splits a finitely supported function on the ordered sum
-`α ⊕ₗ β` into its two halves, the restrictions to `α` and to `β`
-(`Finsupp.fst_sumLexFinsuppEquivProdFinsupp`, `Finsupp.snd_sumLexFinsuppEquivProdFinsupp`).
+{forward}`Finsupp.mapDomain_inl_eq_sumElim` and {forward}`Finsupp.mapDomain_inr_eq_sumElim` write
+the pushforward into one summand as a join with zero, and {forward}`Finsupp.eq_mapDomain_inl_iff`
+and {forward}`Finsupp.eq_mapDomain_inr_iff` characterize such pushforwards by their values.
+{forward}`Finsupp.sumLexFinsuppEquivProdFinsupp` splits a finitely supported function on the ordered
+sum {forward_lean}`α ⊕ₗ β` into its two halves, the restrictions to $`\alpha` and to $`\beta`
+({forward}`Finsupp.fst_sumLexFinsuppEquivProdFinsupp`,
+{forward}`Finsupp.snd_sumLexFinsuppEquivProdFinsupp`).
 -/
 
 public section
@@ -48,14 +52,14 @@ theorem mapDomain_inr_eq_sumElim (b : β →₀ M) :
     b.mapDomain Sum.inr = (0 : α →₀ M).sumElim b := by
   simp [sumElim_eq_add]
 
-/-- A finitely supported function on `α ⊕ β` is the pushforward of `a` into the left summand
-exactly when it agrees with `a` on the left and vanishes on the right. -/
+/-- A finitely supported function on $`\alpha \oplus \beta` is the pushforward of {lean}`a` into the
+left summand exactly when it agrees with {lean}`a` on the left and vanishes on the right. -/
 theorem eq_mapDomain_inl_iff {l : α ⊕ β →₀ M} {a : α →₀ M} :
     l = a.mapDomain Sum.inl ↔ (∀ u, l (Sum.inl u) = a u) ∧ ∀ v, l (Sum.inr v) = 0 := by
   simp [mapDomain_inl_eq_sumElim, Finsupp.ext_iff, Sum.forall]
 
-/-- A finitely supported function on `α ⊕ β` is the pushforward of `b` into the right summand
-exactly when it vanishes on the left and agrees with `b` on the right. -/
+/-- A finitely supported function on $`\alpha \oplus \beta` is the pushforward of {lean}`b` into the
+right summand exactly when it vanishes on the left and agrees with {lean}`b` on the right. -/
 theorem eq_mapDomain_inr_iff {l : α ⊕ β →₀ M} {b : β →₀ M} :
     l = b.mapDomain Sum.inr ↔ (∀ u, l (Sum.inl u) = 0) ∧ ∀ v, l (Sum.inr v) = b v := by
   simp [mapDomain_inr_eq_sumElim, Finsupp.ext_iff, Sum.forall]
@@ -68,28 +72,29 @@ theorem mapDomain_inl_eq_mapDomain_inr_iff {a : α →₀ M} {b : β →₀ M} :
 
 end MapDomain
 
-/-- A finitely supported function on the ordered sum `α ⊕ₗ β` is a pair of finitely supported
-functions on `α` and on `β`: `Finsupp.sumFinsuppEquivProdFinsupp` transported along `ofLex`. -/
+/-- A finitely supported function on the ordered sum {lean}`α ⊕ₗ β` is a pair of finitely supported
+functions on {lean}`α` and on {lean}`β`: {name}`Finsupp.sumFinsuppEquivProdFinsupp` transported
+along {name}`ofLex`. -/
 noncomputable def sumLexFinsuppEquivProdFinsupp {α β γ : Type*} [Zero γ] :
     (α ⊕ₗ β →₀ γ) ≃ (α →₀ γ) × (β →₀ γ) :=
   (equivCongrLeft ofLex).trans sumFinsuppEquivProdFinsupp
 
-/-- The first half of a function on `α ⊕ₗ β` is its restriction to `α`. -/
+/-- The first half of a function on {lean}`α ⊕ₗ β` is its restriction to {lean}`α`. -/
 @[simp]
 theorem fst_sumLexFinsuppEquivProdFinsupp {α β γ : Type*} [Zero γ] (f : α ⊕ₗ β →₀ γ) (x : α) :
     (sumLexFinsuppEquivProdFinsupp f).1 x = f (toLex (Sum.inl x)) := by
   rw [sumLexFinsuppEquivProdFinsupp, Equiv.trans_apply, fst_sumFinsuppEquivProdFinsupp,
     equivCongrLeft_apply, equivMapDomain_apply, ofLex_symm_eq]
 
-/-- The second half of a function on `α ⊕ₗ β` is its restriction to `β`. -/
+/-- The second half of a function on {lean}`α ⊕ₗ β` is its restriction to {lean}`β`. -/
 @[simp]
 theorem snd_sumLexFinsuppEquivProdFinsupp {α β γ : Type*} [Zero γ] (f : α ⊕ₗ β →₀ γ) (y : β) :
     (sumLexFinsuppEquivProdFinsupp f).2 y = f (toLex (Sum.inr y)) := by
   rw [sumLexFinsuppEquivProdFinsupp, Equiv.trans_apply, snd_sumFinsuppEquivProdFinsupp,
     equivCongrLeft_apply, equivMapDomain_apply, ofLex_symm_eq]
 
-/-- The function on `α ⊕ₗ β` with halves `f` and `g` is the sum of their pushforwards along the
-two inclusions. -/
+/-- The function on {lean}`α ⊕ₗ β` with halves $`f` and $`g` is the sum of their pushforwards along
+the two inclusions. -/
 @[simp]
 theorem sumLexFinsuppEquivProdFinsupp_symm_apply {α β M : Type*} [AddCommMonoid M]
     (fg : (α →₀ M) × (β →₀ M)) :
@@ -99,7 +104,7 @@ theorem sumLexFinsuppEquivProdFinsupp_symm_apply {α β M : Type*} [AddCommMonoi
     equivCongrLeft_apply, sumFinsuppEquivProdFinsupp_symm_apply, equivMapDomain_eq_mapDomain,
     sumElim_eq_add, mapDomain_add, ← mapDomain_comp, ← mapDomain_comp, ofLex_symm_eq]
 
-/-- The function on `α ⊕ₗ β` with halves `f` and `g` agrees with `f` on `α`. -/
+/-- The function on {lean}`α ⊕ₗ β` with halves $`f` and $`g` agrees with $`f` on {lean}`α`. -/
 theorem sumLexFinsuppEquivProdFinsupp_symm_toLex_inl {α β γ : Type*} [Zero γ]
     (fg : (α →₀ γ) × (β →₀ γ)) (x : α) :
     sumLexFinsuppEquivProdFinsupp.symm fg (toLex (Sum.inl x)) = fg.1 x := by
@@ -107,7 +112,7 @@ theorem sumLexFinsuppEquivProdFinsupp_symm_toLex_inl {α β γ : Type*} [Zero γ
     equivCongrLeft_apply, equivMapDomain_apply, Equiv.symm_symm, ofLex_toLex,
     sumFinsuppEquivProdFinsupp_symm_inl]
 
-/-- The function on `α ⊕ₗ β` with halves `f` and `g` agrees with `g` on `β`. -/
+/-- The function on {lean}`α ⊕ₗ β` with halves $`f` and $`g` agrees with $`g` on {lean}`β`. -/
 theorem sumLexFinsuppEquivProdFinsupp_symm_toLex_inr {α β γ : Type*} [Zero γ]
     (fg : (α →₀ γ) × (β →₀ γ)) (y : β) :
     sumLexFinsuppEquivProdFinsupp.symm fg (toLex (Sum.inr y)) = fg.2 y := by

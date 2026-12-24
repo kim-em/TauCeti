@@ -8,11 +8,13 @@ module
 public import Mathlib.Data.FinEnum
 public import Mathlib.Data.Fintype.Perm
 
+set_option doc.verso true
+
 /-!
 # Executable enumeration of permutations
 
 A finitely enumerable type has a finitely enumerable permutation group. The enumeration uses
-Mathlib's `permsOfList` on the enumeration of the carrier, generating only permutations
+Mathlib's {name}`permsOfList` on the enumeration of the carrier, generating only permutations
 instead of filtering all endofunctions. This is useful when an executable search ranges over
 the permutations of a finite set.
 -/
@@ -24,7 +26,7 @@ namespace FinEnum
 variable {α : Type*} [FinEnum α]
 
 /-- Enumerate the permutation group by permuting the enumeration of its carrier.
-Mathlib's `permsOfList` generates each permutation once. -/
+Mathlib's {name}`permsOfList` generates each permutation once. -/
 instance perm : FinEnum (Equiv.Perm α) :=
   ofNodupList (permsOfList (toList α))
     (fun _ ↦ mem_permsOfList_of_mem fun _ _ ↦ mem_toList _)

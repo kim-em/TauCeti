@@ -8,29 +8,32 @@ module
 public import Mathlib.Combinatorics.Colex
 public import Mathlib.Data.Nat.BitIndices
 public import Mathlib.Data.Nat.Bitwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Set bits and binary finite-set codes
 
 The increasing list of set bits of a natural number can be obtained by testing every index
-below the number. Mathlib's `Finset.equivBitIndices` identifies natural numbers with finite
-sets of natural numbers, using `∑ x ∈ D, 2 ^ x` as the code of a finite set `D`.
+below the number. Mathlib's {name}`Finset.equivBitIndices` identifies natural numbers with finite
+sets of natural numbers, using {forward_lean}`∑ x ∈ D, 2 ^ x` as the code of a finite set $`D`.
 
-The `i`-th bit of the code `∑ j ∈ s, 2 ^ j` records whether `i ∈ s`. Bitwise union, intersection
-and difference decode to the corresponding finite-set operations, and inserting `x` sets bit `x`.
-Bounded filtering keeps the requested members of a binary code, and least-element search returns
-`none` precisely for the zero code.
+The $`i`-th bit of the code {forward_lean}`∑ j ∈ s, 2 ^ j` records whether $`i \in s`. Bitwise
+union, intersection and difference decode to the corresponding finite-set operations, and inserting
+$`x` sets bit $`x`. Bounded filtering keeps the requested members of a binary code, and
+least-element search returns {name}`none` precisely for the zero code.
 
 ## References
 
-* Mathlib's `Finset.equivBitIndices` supplies the binary finite-set equivalence.
+* Mathlib's {name}`Finset.equivBitIndices` supplies the binary finite-set equivalence.
 -/
 
 public section
 
 namespace Nat
 
-/-- The set bits of `n` are found by filtering the finite interval below `n`. -/
+/-- The set bits of {lean}`n` are found by filtering the finite interval below {lean}`n`. -/
 theorem bitIndices_eq_filter_range (n : ℕ) :
     n.bitIndices = (List.range n).filter n.testBit := by
   apply bitIndices_sorted.eq_of_mem_iff ((List.sortedLT_range n).pairwise.filter _ |>.sortedLT)
@@ -39,7 +42,7 @@ theorem bitIndices_eq_filter_range (n : ℕ) :
   exact ⟨fun h => ⟨(i.lt_two_pow_self.trans_le (ge_two_pow_of_testBit h)), h⟩,
     fun h => h.2⟩
 
-/-- The `i`-th bit of the binary code of `s` records whether `i ∈ s`. -/
+/-- The {lean}`i`-th bit of the binary code of {lean}`s` records whether $`i \in s`. -/
 @[simp]
 theorem testBit_sum_two_pow (s : Finset ℕ) (i : ℕ) :
     (∑ j ∈ s, 2 ^ j).testBit i = decide (i ∈ s) := by
@@ -67,7 +70,7 @@ theorem equivBitIndices_subset_iff (m n : ℕ) :
     equivBitIndices m ⊆ equivBitIndices n ↔ m &&& n = m := by
   rw [← Finset.inter_eq_left, ← equivBitIndices_land, equivBitIndices.injective.eq_iff]
 
-/-- Inserting `x` into a finite set sets bit `x` of its binary code. -/
+/-- Inserting {lean}`x` into a finite set sets bit {lean}`x` of its binary code. -/
 theorem equivBitIndices_symm_insert (x : ℕ) (D : Finset ℕ) :
     equivBitIndices.symm (insert x D) = equivBitIndices.symm D ||| 2 ^ x := by
   apply equivBitIndices.injective
@@ -84,7 +87,8 @@ end Finset
 
 namespace Nat
 
-/-- Keep the members of the binary-coded finite set `n` that lie below `b` and satisfy `p`. -/
+/-- Keep the members of the binary-coded finite set {lean}`n` that lie below {lean}`b` and satisfy
+{lean}`p`. -/
 def filterBitIndices (n b : ℕ) (p : ℕ → Bool) : ℕ :=
   Finset.equivBitIndices.symm ((Finset.equivBitIndices n).filter (fun x => x < b ∧ p x))
 
@@ -101,7 +105,7 @@ theorem testBit_filterBitIndices (n b x : ℕ) (p : ℕ → Bool) :
   rw [Bool.eq_iff_iff]
   simpa [and_assoc] using Finset.ext_iff.mp (equivBitIndices_filterBitIndices n b p) x
 
-/-- The least member of a binary-coded finite set, or `none` for the empty set. -/
+/-- The least member of a binary-coded finite set, or {name}`none` for the empty set. -/
 def leastBitIndex (n : ℕ) : Option ℕ := n.bitIndices.head?
 
 /-- Least-element search is the head of the increasing list of set bits. -/
@@ -128,7 +132,7 @@ theorem leastBitIndex_eq_some_iff (n k : ℕ) :
       exact le_antisymm (hk.elim (fun h => h.ge) (fun h => (hs.1 k h).le))
         (hmin a (Or.inl rfl))
 
-/-- Least-element search returns `none` exactly for the zero code. -/
+/-- Least-element search returns {name}`none` exactly for the zero code. -/
 @[simp]
 theorem leastBitIndex_eq_none_iff (n : ℕ) : leastBitIndex n = none ↔ n = 0 := by
   simp only [leastBitIndex, List.head?_eq_none_iff]

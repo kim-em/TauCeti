@@ -9,29 +9,32 @@ public import TauCeti.Condensed.Light.Solid.Basic
 public import TauCeti.Topology.Category.LightProfinite.Cartesian
 
 import TauCeti.Condensed.Light.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summation of null sequences in light solid modules
 
-A light solid module `M` sums null sequences: for every family `b` of null sequences in `M`,
-parametrized by a light profinite set `X` (a section on `ℕ∪{∞} × X` vanishing on `{∞} × X`), the
-difference equation `x n - x (n + 1) = b n` has a unique solution `x` among families of null
-sequences (`TauCeti.isLightSolid_iff_existsUnique`). This file names that solution, the tail sums
-`TauCeti.IsLightSolid.tailSum`, and its first term, the sum `TauCeti.IsLightSolid.sum`, a section
-of `M` over `X`.
+A light solid module $`M` sums null sequences: for every family $`b` of null sequences in $`M`,
+parametrized by a light profinite set $`X` (a section on $`\mathbb{N} \cup \{\infty\} \times X`
+vanishing on $`\{\infty\} \times X`), the difference equation $`x(n) - x(n + 1) = b(n)` has a unique
+solution $`x` among families of null sequences ({name}`TauCeti.isLightSolid_iff_existsUnique`). This
+file names that solution, the tail sums {forward}`TauCeti.IsLightSolid.tailSum`, and its first term,
+the sum {forward}`TauCeti.IsLightSolid.sum`, a section of $`M` over $`X`.
 
 Tail sums and sums are linear and commute with restriction of the parameter. Two tools compute
 them:
 
-* explicit tail sums (`TauCeti.IsLightSolid.tailSum_map_eq`, `TauCeti.IsLightSolid.sum_map_eq`):
-  when a reindexing `κ` of a null family `y` agrees at each index with a reindexing `δ` or with
-  itself at the next index, restriction along `κ` gives the tail sums of the restriction along
-  `δ`;
-* interchange of summation (`TauCeti.IsLightSolid.sum_sum_sub_map_natShift`): for a double family
-  `Z` of null sequences, summing `Z` at the first value of its second index agrees with summing
-  its differences in the second index first over the first index and then over the second.
+* explicit tail sums ({forward}`TauCeti.IsLightSolid.tailSum_map_eq`,
+  {forward}`TauCeti.IsLightSolid.sum_map_eq`): when a reindexing $`\kappa` of a null family $`y`
+  agrees at each index with a reindexing $`\delta` or with itself at the next index, restriction
+  along $`\kappa` gives the tail sums of the restriction along $`\delta`;
+* interchange of summation ({forward}`TauCeti.IsLightSolid.sum_sum_sub_map_natShift`): for a double
+  family $`Z` of null sequences, summing $`Z` at the first value of its second index agrees with
+  summing its differences in the second index first over the first index and then over the second.
 
-The null-sequence criterion for solidity is that of Rodríguez Camargo, *Notes on Solid Geometry*,
+The null-sequence criterion for solidity is that of Rodríguez Camargo, _Notes on Solid Geometry_,
 Definition 3.2.1 ([arXiv:2603.03012v1](https://arxiv.org/abs/2603.03012v1)).
 -/
 
@@ -50,9 +53,11 @@ variable {R : Type u} [CommRing R] {M : LightCondMod R} (hM : IsLightSolid M)
   {X : LightProfinite.{u}}
 
 open Classical in
-/-- The tail sums of a family `b` of null sequences in a light solid module, parametrized by a
-light profinite set `X`: the unique family `x` of null sequences with `x n - x (n + 1) = b n`.
-It is defined to be `0` when `b` is not a family of null sequences. -/
+/-- The tail sums of a family {lean}`b` of null sequences in a light solid module, parametrized by a
+light profinite set {lean}`X`: the unique family $`x` of null sequences with
+$`x(n) - x(n + 1) = b(n)`. It is defined to be $`0` when {lean}`b` is not a family of null
+sequences.
+-/
 noncomputable def tailSum (b : M.obj.obj (op (liftedSequence ⊗ X))) :
     M.obj.obj (op (liftedSequence ⊗ X)) :=
   if hb : M.obj.map (inftyPoint ▷ X).op b = 0 then
@@ -127,8 +132,8 @@ lemma tailSum_map_whiskerLeft {X' : LightProfinite.{u}} (g : X' ⟶ X)
   · rw [LightCondMod.map_map, hshift, ← LightCondMod.map_map, ← map_sub,
       hM.tailSum_sub_map_natShift hb]
 
-/-- The sum of a family `b` of null sequences in a light solid module, parametrized by a light
-profinite set `X`: the first of its tail sums. -/
+/-- The sum of a family {lean}`b` of null sequences in a light solid module, parametrized by a light
+profinite set {lean}`X`: the first of its tail sums. -/
 noncomputable def sum (b : M.obj.obj (op (liftedSequence ⊗ X))) : M.obj.obj (op X) :=
   M.obj.map (sequenceHead X).op (hM.tailSum b)
 
@@ -179,9 +184,9 @@ lemma map_inftyPoint_sum {b : M.obj.obj (op (liftedSequence ⊗ (liftedSequence 
     M.obj.map (inftyPoint ▷ X).op (hM.sum b) = 0 := by
   rw [hM.map_sum _ hb, hb', sum_zero]
 
-/-- Explicit tail sums: if `κ` agrees at each index with either `δ` or with `κ` at the next
-index, the other one being at infinity, then restriction along `κ` gives the tail sums of the
-restriction along `δ`. -/
+/-- Explicit tail sums: if {lean}`κ` agrees at each index with either {lean}`δ` or with {lean}`κ` at
+the next index, the other one being at infinity, then restriction along {lean}`κ` gives the tail
+sums of the restriction along {lean}`δ`. -/
 lemma tailSum_map_eq {Y : LightProfinite.{u}} {y : M.obj.obj (op (liftedSequence ⊗ Y))}
     (hy : M.obj.map (inftyPoint ▷ Y).op y = 0) (δ κ : liftedSequence ⊗ X ⟶ liftedSequence ⊗ Y)
     (hδ : ∀ x, fst liftedSequence Y (δ (prodMk sequenceInfty x)) = sequenceInfty)
@@ -205,8 +210,8 @@ lemma tailSum_map_eq {Y : LightProfinite.{u}} {y : M.obj.obj (op (liftedSequence
     | hinfty => exact Or.inl ⟨hδ x, by simp⟩
     | hpoint n => simpa using hstep n x
 
-/-- Explicit sums: under the hypotheses of `tailSum_map_eq`, the sum of the restriction along
-`δ` is the restriction along the first term of `κ`. -/
+/-- Explicit sums: under the hypotheses of {name}`tailSum_map_eq`, the sum of the restriction along
+{lean}`δ` is the restriction along the first term of {lean}`κ`. -/
 lemma sum_map_eq {Y : LightProfinite.{u}} {y : M.obj.obj (op (liftedSequence ⊗ Y))}
     (hy : M.obj.map (inftyPoint ▷ Y).op y = 0) (δ κ : liftedSequence ⊗ X ⟶ liftedSequence ⊗ Y)
     (hδ : ∀ x, fst liftedSequence Y (δ (prodMk sequenceInfty x)) = sequenceInfty)
@@ -219,9 +224,9 @@ lemma sum_map_eq {Y : LightProfinite.{u}} {y : M.obj.obj (op (liftedSequence ⊗
     hM.sum (M.obj.map δ.op y) = M.obj.map (sequenceHead X ≫ κ).op y := by
   rw [sum_def, hM.tailSum_map_eq hy δ κ hδ hκ hstep, LightCondMod.map_map]
 
-/-- Interchange of summation for a double family `Z` of null sequences whose second index runs
-over tail sums: summing `Z` over its first index at the first value of its second index is
-the same as first summing the differences of `Z` in its second index over the first index,
+/-- Interchange of summation for a double family {lean}`Z` of null sequences whose second index runs
+over tail sums: summing {lean}`Z` over its first index at the first value of its second index is
+the same as first summing the differences of {lean}`Z` in its second index over the first index,
 and then summing over the second index. -/
 theorem sum_sum_sub_map_natShift
     {Z : M.obj.obj (op (liftedSequence ⊗ (liftedSequence ⊗ X)))}

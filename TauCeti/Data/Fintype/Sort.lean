@@ -17,43 +17,49 @@ import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.Set.Finite.Range
 import Mathlib.Order.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sorting permutations of a finite linear order
 
 Exactly one permutation of a finite linear order sorts the values of an injective map to a linear
-order (`Equiv.Perm.existsUnique_strictMono_comp`). It is obtained from the order isomorphism of
-the domain with the range given by Mathlib's `Fintype.orderIsoFinOfCardEq`.
+order ({forward}`Equiv.Perm.existsUnique_strictMono_comp`). It is obtained from the order
+isomorphism of the domain with the range given by Mathlib's {name}`Fintype.orderIsoFinOfCardEq`.
 
-For a map `g` on a well-founded linear order, a permutation `w` whose inverse is increasing on every
-fiber of `g` is determined by `g ∘ w`, since a strictly increasing map on a fiber is determined by
-its range (`Equiv.Perm.eq_of_comp_eq_comp_of_inv_strictMonoOn_fibers`).
+For a map $`g` on a well-founded linear order, a permutation $`w` whose inverse is increasing on
+every fiber of $`g` is determined by $`g \circ w`, since a strictly increasing map on a fiber is
+determined by its range ({forward}`Equiv.Perm.eq_of_comp_eq_comp_of_inv_strictMonoOn_fibers`).
 
-Under any order isomorphism `e : n ≃o Fin N`, the image of a down-closed finset `T : Finset n` is
-the initial segment `{j : Fin N | j.val < #T}` (`Finset.image_orderIso_eq_filter_lt`).
+Under any order isomorphism $`e : n \simeq_o \operatorname{Fin}(N)`, the image of a down-closed
+finset {forward_lean}`(T : Finset n)` is the initial segment
+$`\{ j : \operatorname{Fin}(N) \mid j < \#T \}` ({forward}`Finset.image_orderIso_eq_filter_lt`).
 
 Every function on a finite type to a linear order is antitone along some listing of the type
-(`Fintype.exists_equiv_fin_antitone_comp_symm`), by Mathlib's `Tuple.sortDesc`, and likewise
-monotone along another one (`Fintype.exists_equiv_fin_monotone_comp_symm`). On a finite partial
-order, a monotone function is monotone along some linear extension, a monotone listing of the
-poset (`Monotone.exists_monotone_equiv_fin_monotone_comp_symm`): ties between values are broken
-by the number of strictly smaller elements. For a constant function this says that every finite
-partial order has a linear extension.
+({forward}`Fintype.exists_equiv_fin_antitone_comp_symm`), by Mathlib's {name}`Tuple.sortDesc`, and
+likewise monotone along another one ({forward}`Fintype.exists_equiv_fin_monotone_comp_symm`). On a
+finite partial order, a monotone function is monotone along some linear extension, a monotone
+listing of the poset ({forward}`Monotone.exists_monotone_equiv_fin_monotone_comp_symm`): ties
+between values are broken by the number of strictly smaller elements. For a constant function this
+says that every finite partial order has a linear extension.
 
-An injective word `w : Fin k → α` in a finite linear order is the increasing enumeration of its
-image followed by a unique permutation of `Fin k`. So a sum over all words of a function that
-vanishes on the non-injective ones is a double sum over the `k`-element subsets `s` of `α` and the
-permutations `σ` of `Fin k`, at the words `s.orderEmbOfFin _ ∘ σ`
-(`Fintype.sum_eq_sum_orderEmbOfFin_comp_perm`). This is how alternating sums over words collect
-into sums over subsets, as in the expansion of a product of linear forms in an exterior algebra.
+An injective word {forward_lean}`(w : Fin k → α)` in a finite linear order is the increasing
+enumeration of its image followed by a unique permutation of {forward_lean}`Fin k`. So a sum over
+all words of a function that vanishes on the non-injective ones is a double sum over the
+$`k`-element subsets $`s` of $`\alpha` and the permutations $`\sigma` of {forward_lean}`Fin k`, at
+the words $`\operatorname{orderEmbOfFin}(s) \circ \sigma`
+({forward}`Fintype.sum_eq_sum_orderEmbOfFin_comp_perm`). This is how alternating sums over words
+collect into sums over subsets, as in the expansion of a product of linear forms in an exterior
+algebra.
 -/
 
 public section
 
 namespace Equiv.Perm
 
-/-- Exactly one permutation of a finite linear order `α` sorts the values of an injective map
-`f : α → β` to a linear order, that is, makes `f ∘ p` strictly increasing. -/
+/-- Exactly one permutation of a finite linear order {lean}`α` sorts the values of an injective map
+$`f : \alpha \to \beta` to a linear order, that is, makes $`f \circ p` strictly increasing. -/
 theorem existsUnique_strictMono_comp {α β : Type*} [LinearOrder α] [Finite α] [LinearOrder β]
     {f : α → β} (hf : Function.Injective f) : ∃! p : Perm α, StrictMono (f ∘ p) := by
   have := Fintype.ofFinite α
@@ -70,10 +76,10 @@ theorem existsUnique_strictMono_comp {α β : Type*} [LinearOrder α] [Finite α
     rw [Set.range_comp, Set.range_comp, q.range_eq_univ, p.range_eq_univ]
   exact congrFun ((StrictMono.range_inj_of_wellFoundedLT hq hp).1 hrange) a
 
-/-- **A permutation whose inverse is increasing on the fibers of `g` is determined by `g ∘ w`**:
-if `w⁻¹` and `w'⁻¹` are both strictly increasing on every fiber of `g`, and `g ∘ w = g ∘ w'`, then
-`w = w'`. The order has to be well-founded, for instance finite; no order on the target of `g` is
-involved. -/
+/-- *A permutation whose inverse is increasing on the fibers of {lean}`g` is determined by
+$`g \circ w`*: if $`w^{-1}` and $`w'^{-1}` are both strictly increasing on every fiber of {lean}`g`,
+and $`g \circ w = g \circ w'`, then $`w = w'`. The order has to be well-founded, for instance
+finite; no order on the target of {lean}`g` is involved. -/
 theorem eq_of_comp_eq_comp_of_inv_strictMonoOn_fibers {α ι : Type*} [LinearOrder α]
     [WellFoundedLT α] {g : α → ι} {w w' : Perm α}
     (hw : ∀ ⦃a b⦄, a < b → g a = g b → w⁻¹ a < w⁻¹ b)
@@ -94,8 +100,8 @@ end Equiv.Perm
 
 namespace Finset
 
-/-- The image of a down-closed finset `T` under an order isomorphism `e : n ≃o Fin N` is the
-initial segment `{j : Fin N | j.val < #T}`. -/
+/-- The image of a down-closed finset {lean}`T` under an order isomorphism {lean}`e : n ≃o Fin N` is
+the initial segment {lean}`{j : Fin N | j.val < #T}`. -/
 theorem image_orderIso_eq_filter_lt {n : Type*} [LinearOrder n] {N : ℕ}
     (T : Finset n) (e : n ≃o Fin N) (hT : ∀ a b : n, a ≤ b → b ∈ T → a ∈ T) :
     T.image e = Finset.univ.filter fun j : Fin N ↦ j.val < #T := by
@@ -115,29 +121,33 @@ end Finset
 
 namespace Fintype
 
-/-- Every function `w` on a finite type to a linear order is antitone along some listing of the
-type: there is `σ : α ≃ Fin (card α)` such that `w ∘ σ.symm` is antitone. -/
+/-- Every function {lean}`w` on a finite type to a linear order is antitone along some listing of
+the type: there is $`\sigma` of type {lean}`α ≃ Fin (card α)` such that $`w \circ \sigma^{-1}` is
+antitone. -/
 theorem exists_equiv_fin_antitone_comp_symm {α β : Type*} [Fintype α] [LinearOrder β]
     (w : α → β) : ∃ σ : α ≃ Fin (card α), Antitone (w ∘ σ.symm) := by
   refine ⟨((Tuple.sortDesc (w ∘ (equivFin α).symm)).trans (equivFin α).symm).symm, ?_⟩
   rw [Equiv.symm_symm, Equiv.coe_trans, ← Function.comp_assoc]
   exact Tuple.antitone_sortDesc _
 
-/-- Every function `w` on a finite type to a linear order is monotone along some listing of the
-type: there is `σ : α ≃ Fin (card α)` such that `w ∘ σ.symm` is monotone. -/
+/-- Every function {lean}`w` on a finite type to a linear order is monotone along some listing of
+the type: there is $`\sigma` of type {lean}`α ≃ Fin (card α)` such that $`w \circ \sigma^{-1}` is
+monotone. -/
 theorem exists_equiv_fin_monotone_comp_symm {α β : Type*} [Fintype α] [LinearOrder β]
     (w : α → β) : ∃ σ : α ≃ Fin (card α), Monotone (w ∘ σ.symm) :=
   (exists_equiv_fin_antitone_comp_symm (OrderDual.toDual ∘ w)).imp fun _ h ↦
     antitone_toDual_comp_iff.1 (by rwa [Function.comp_assoc] at h)
 
-/-- **Products over injective words.** If `F` is `1` at every non-injective word
-`w : Fin k → α` in a finite linear order `α`, then its product over all words is the product, over
-the `k`-element subsets `s` of `α` and the permutations `σ` of `Fin k`, of `F` at the word
-`s.orderEmbOfFin _ ∘ σ` listing `s` in the order given by `σ`. -/
-@[to_additive /-- **Sums over injective words.** If `F` vanishes at every non-injective word
-`w : Fin k → α` in a finite linear order `α`, then its sum over all words is the sum, over the
-`k`-element subsets `s` of `α` and the permutations `σ` of `Fin k`, of `F` at the word
-`s.orderEmbOfFin _ ∘ σ` listing `s` in the order given by `σ`. -/]
+/-- *Products over injective words.* If {lean}`F` is $`1` at every non-injective word
+{forward_lean}`(w : Fin k → α)` in a finite linear order {lean}`α`, then its product over all words
+is the product, over the {lean}`k`-element subsets $`s` of {lean}`α` and the permutations $`\sigma`
+of {lean}`Fin k`, of {lean}`F` at the word $`\operatorname{orderEmbOfFin}(s) \circ \sigma` listing
+$`s` in the order given by $`\sigma`. -/
+@[to_additive /-- *Sums over injective words.* If {lean}`F` vanishes at every non-injective word
+{forward_lean}`(w : Fin k → α)` in a finite linear order {lean}`α`, then its sum over all words is
+the sum, over the {lean}`k`-element subsets $`s` of {lean}`α` and the permutations $`\sigma` of
+{lean}`Fin k`, of {lean}`F` at the word $`\operatorname{orderEmbOfFin}(s) \circ \sigma` listing $`s`
+in the order given by $`\sigma`. -/]
 theorem prod_eq_prod_orderEmbOfFin_comp_perm {α M : Type*} [Fintype α] [LinearOrder α]
     [CommMonoid M] {k : ℕ} (F : (Fin k → α) → M)
     (hF : ∀ w, ¬ Function.Injective w → F w = 1) :
@@ -170,9 +180,10 @@ end Fintype
 namespace Monotone
 
 open Finset in
-/-- A monotone function `f` from a finite partial order to a linear order is monotone along some
-linear extension of `P`: there is a monotone bijection `e : P ≃ Fin (card P)` such that
-`f ∘ e.symm` is monotone. -/
+/-- A monotone function {lean}`f` from a finite partial order to a linear order is monotone along
+some linear extension of {lean}`P`: there is a monotone bijection
+$`e : P \simeq \operatorname{Fin}(\operatorname{card}(P))` such that $`f \circ e^{-1}` is monotone.
+-/
 theorem exists_monotone_equiv_fin_monotone_comp_symm {P β : Type*} [PartialOrder P] [Fintype P]
     [LinearOrder β] {f : P → β} (hf : Monotone f) :
     ∃ e : P ≃ Fin (Fintype.card P), Monotone e ∧ Monotone (f ∘ e.symm) := by

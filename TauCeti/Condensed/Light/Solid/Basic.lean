@@ -12,19 +12,23 @@ public import TauCeti.Condensed.Light.InternalHom.Basic
 
 import TauCeti.CategoryTheory.Monoidal.Closed.Preadditive
 import TauCeti.Condensed.Light.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Light solid modules
 
 A light condensed module is solid if the difference of identity and precomposition by
-`nullShift` is invertible on its internal Hom from `nullSeq`. The tensor test formulation
-expresses unique summability in every light profinite family. By the tensor–Hom adjunction
-it is equivalent to the same unique summability on maps out of `nullSeq R ⊗ Z` for every light
-condensed module `Z`. So solid modules are the local objects for an explicit family of test maps,
+{forward_lean (ns := TauCeti.IsLightSolid)}`nullShift` is invertible on its internal Hom from
+{forward_lean (ns := TauCeti.IsLightSolid)}`nullSeq`. The tensor test formulation expresses unique
+summability in every light profinite family. By the tensor–Hom adjunction it is equivalent to the
+same unique summability on maps out of $`\operatorname{nullSeq}(R) \otimes Z` for every light
+condensed module $`Z`. So solid modules are the local objects for an explicit family of test maps,
 indexed by light profinite sets, and they are closed under all limits. Internal Hom from any light
 condensed module into a solid module is again solid.
 
-This is the null-sequence criterion of Rodríguez Camargo, *Notes on Solid Geometry*,
+This is the null-sequence criterion of Rodríguez Camargo, _Notes on Solid Geometry_,
 Definition 3.2.1, over a commutative coefficient ring; see also Wagner, *q-de Rham cohomology and
 topological Hochschild homology over ku*, §2.1. The tensor criterion and the closure under limits
 are formal consequences of the tensor–Hom adjunction and of the general theory of local objects.
@@ -72,7 +76,7 @@ lemma lightSolidDifference_naturality {M N : LightCondMod R} (f : M ⟶ N) :
 
 variable (R) in
 /-- The internal null-sequence difference as an endomorphism of internal Hom out of
-`nullSeq R`. -/
+{lean}`nullSeq R`. -/
 noncomputable def lightSolidDifferenceNatTrans : ihom (nullSeq R) ⟶ ihom (nullSeq R) where
   app := lightSolidDifference
   naturality _ _ f := (lightSolidDifference_naturality f).symm
@@ -133,9 +137,10 @@ lemma isLightSolid_iff_bijective (M : LightCondMod R) :
   · intro hs S
     exact (ConcreteCategory.isIso_iff_bijective _).mpr ((h S.unop).mpr (hs S.unop))
 
-/-- Solidity in sections: for every light profinite family `b` of null sequences in `M`, the
-difference equation `x n - x (n + 1) = b n` has exactly one solution `x` among the families of
-null sequences. Families over `S` are sections on `ℕ∪{∞} × S` vanishing on `{∞} × S`. -/
+/-- Solidity in sections: for every light profinite family $`b` of null sequences in {lean}`M`, the
+difference equation $`x(n) - x(n + 1) = b(n)` has exactly one solution $`x` among the families of
+null sequences. Families over $`S` are sections on $`\mathbb{N}\cup\{\infty\} \times S` vanishing on
+$`\{\infty\} \times S`. -/
 theorem isLightSolid_iff_existsUnique (M : LightCondMod R) :
     IsLightSolid M ↔ ∀ (S : LightProfinite.{u}) (b : M.obj.obj (Opposite.op (liftedSequence ⊗ S))),
       M.obj.map (inftyPoint ▷ S).op b = 0 →
@@ -192,7 +197,7 @@ private lemma uncurry_comp_lightSolidDifference {Z M : LightCondMod R}
     MonoidalClosed.uncurry_pre_app, Preadditive.sub_comp, id_comp]
 
 /-- Solidity is equivalent to unique solvability of the difference equation on maps out of
-`nullSeq R ⊗ Z`, for every light condensed module `Z`. -/
+$`\operatorname{nullSeq}(R) \otimes Z`, for every light condensed module $`Z`. -/
 theorem isLightSolid_iff_bijective_tensor (M : LightCondMod R) :
     IsLightSolid M ↔ ∀ Z : LightCondMod R,
       Function.Bijective fun g : nullSeq R ⊗ Z ⟶ M ↦ g - (nullShift R ▷ Z) ≫ g := by
@@ -208,8 +213,8 @@ theorem isLightSolid_iff_bijective_tensor (M : LightCondMod R) :
   rw [h, Equiv.comp_bijective, Equiv.bijective_comp]
 
 variable (R) in
-/-- The null-sequence test maps: for each light profinite set `S`, one minus the null shift
-tensored with the free module on `S`. -/
+/-- The null-sequence test maps: for each light profinite set $`S`, one minus the null shift
+tensored with the free module on $`S`. -/
 def nullSeqTest : MorphismProperty (LightCondMod R) :=
   MorphismProperty.ofHoms fun S : LightProfinite.{u} ↦
     𝟙 (nullSeq R ⊗ (free R).obj S.toCondensed) - nullShift R ▷ (free R).obj S.toCondensed
@@ -221,7 +226,7 @@ lemma nullSeqTest_def : nullSeqTest R = MorphismProperty.ofHoms fun S : LightPro
   (rfl)
 
 variable (R) in
-/-- The test map indexed by a light profinite set `S` is a null-sequence test map. -/
+/-- The test map indexed by a light profinite set {lean}`S` is a null-sequence test map. -/
 lemma nullSeqTest_mk (S : LightProfinite.{u}) :
     nullSeqTest R
       (𝟙 (nullSeq R ⊗ (free R).obj S.toCondensed) - nullShift R ▷ (free R).obj S.toCondensed) :=

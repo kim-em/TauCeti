@@ -7,29 +7,32 @@ module
 
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TauCeti.Computability.SingleOracle.Evaln
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite use on total oracles
 
-A halting computation relative to a total oracle `O : ℕ → ℕ` reads only finitely many answers, so
-its output is still a value relative to every oracle agreeing with `O` on a long enough prefix:
-for some `m`, every `O'` in the cylinder `PiNat.cylinder O m` around `O` in Baire space gives the
-same value. The value is the output of a successful bounded run against the answers of `O`
-(completeness of bounded evaluation). The run reads only answers below its use, so it succeeds with
-the same output against the answers of `O'`, and that output is a value relative to `O'`
-(soundness).
+A halting computation relative to a total oracle $`O : \mathbb{N} \to \mathbb{N}` reads only
+finitely many answers, so its output is still a value relative to every oracle agreeing with $`O` on
+a long enough prefix: for some $`m`, every $`O'` in the cylinder {forward_lean}`PiNat.cylinder O m`
+around $`O` in Baire space gives the same value. The value is the output of a successful bounded run
+against the answers of $`O` (completeness of bounded evaluation). The run reads only answers below
+its use, so it succeeds with the same output against the answers of $`O'`, and that output is a
+value relative to $`O'` (soundness).
 
-The length of the prefix depends on the oracle. The program computing `O (O n)` reads `O 0` and
-then `O (O 0)` on input `0`; no single prefix length serves every oracle.
+The length of the prefix depends on the oracle. The program computing $`O(O(n))` reads $`O(0)` and
+then $`O(O(0))` on input $`0`; no single prefix length serves every oracle.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.exists_cylinder_mem_eval`: a value of a program relative to a total
-  oracle is a value relative to every oracle agreeing with it on a long enough prefix.
+* {forward}`TauCeti.Oracle.Single.Code.exists_cylinder_mem_eval`: a value of a program relative to a
+  total oracle is a value relative to every oracle agreeing with it on a long enough prefix.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, the use principle
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, the use principle
   III.1.9, here for total oracles and the cylinders of Baire space.
 -/
 
@@ -37,8 +40,8 @@ public section
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- **Finite use.** A value of `e` on input `n` relative to a total oracle `O` is a value relative
-to every oracle in a cylinder around `O`. -/
+/-- *Finite use.* A value of {lean}`e` on input {lean}`n` relative to a total oracle {lean}`O` is a
+value relative to every oracle in a cylinder around {lean}`O`. -/
 theorem exists_cylinder_mem_eval {O : ℕ → ℕ} {e : Code} {n y : ℕ}
     (h : y ∈ eval (O : ℕ →. ℕ) e n) :
     ∃ m, ∀ O' ∈ PiNat.cylinder O m, y ∈ eval (O' : ℕ →. ℕ) e n := by

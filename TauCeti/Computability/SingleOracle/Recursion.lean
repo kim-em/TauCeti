@@ -7,24 +7,31 @@ module
 
 public import TauCeti.Computability.SingleOracle.Universal
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recursion for oracle programs
 
-`Code.fixedPoint` uses `Code.curry` to compile self-reference. The compiler is primitive
-recursive on programs and supplies its own program number as data. Its semantic equation
-holds for every partial oracle.
+{forward (full := TauCeti.Oracle.Single.Code.fixedPoint)}`Code.fixedPoint` uses
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`Code.curry` to compile self-reference. The
+compiler is primitive recursive on programs and supplies its own program number as data. Its
+semantic equation holds for every partial oracle.
 
-`Code.fixed_point` is the corresponding Rogers theorem: every computable transformation of
-programs has one semantic fixed point simultaneously for all total oracles. Totality is needed
-only for the Rogers theorems, because they use the universal oracle interpreter.
-The parameterized versions `Code.fixedPointParam` and `Code.fixed_point_param` retain a free
-numerical parameter while supplying the index of each specialized program to its own computation.
+{forward (full := TauCeti.Oracle.Single.Code.fixed_point)}`Code.fixed_point` is the corresponding
+Rogers theorem: every computable transformation of programs has one semantic fixed point
+simultaneously for all total oracles. Totality is needed only for the Rogers theorems, because they
+use the universal oracle interpreter. The parameterized versions
+{forward (full := TauCeti.Oracle.Single.Code.fixedPointParam)}`Code.fixedPointParam` and
+{forward (full := TauCeti.Oracle.Single.Code.fixed_point_param)}`Code.fixed_point_param` retain a
+free numerical parameter while supplying the index of each specialized program to its own
+computation.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, I.3 and III.1.
-* M. Carneiro, *Formalizing computability theory via partial recursive functions*, ITP 2019.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, I.3 and III.1.
+* M. Carneiro, _Formalizing computability theory via partial recursive functions_, ITP 2019.
   Self-reference uses diagonal parameter specialization.
 -/
 
@@ -36,7 +43,7 @@ namespace TauCeti.Oracle.Single.Code
 
 /-! ### A self-reference compiler -/
 
-/-- The number of the specialization of the program numbered `n` to `n`. -/
+/-- The number of the specialization of the program numbered {lean}`n` to {lean}`n`. -/
 private def diagonal (n : ℕ) : ℕ :=
   encode (curry (ofNat Code n) n)
 
@@ -52,7 +59,8 @@ private theorem eval_diagonalCode (n : ℕ) :
   have h := (Nat.Partrec.Code.exists_code.1 primrec_diagonal.to_comp.partrec).choose_spec
   simpa [diagonalCode] using congrFun h n
 
-/-- On input `⟨n,x⟩`, call `c` with `⟨diagonal(n),x⟩`. -/
+/-- On input $`\langle n,x\rangle`, call {lean}`c` with
+$`\langle\operatorname{diagonal}(n),x\rangle`. -/
 private noncomputable def recursionBody (c : Code) : Code :=
   comp c (pair (comp diagonalCode.toSingleOracleCode left) right)
 
@@ -63,7 +71,7 @@ private theorem eval_recursionBody (O : ℕ →. ℕ) (c : Code) (n x : ℕ) :
     eval O (recursionBody c) (Nat.pair n x) = eval O c (Nat.pair (diagonal n) x) := by
   simp [recursionBody, eval_diagonalCode, Seq.seq]
 
-/-- A primitive recursive self-reference compiler. The resulting program runs `c` with its
+/-- A primitive recursive self-reference compiler. The resulting program runs {lean}`c` with its
 own number as the first input. The chosen ordinary diagonal program is fixed once and for all. -/
 noncomputable def fixedPoint (c : Code) : Code :=
   curry (recursionBody c) (encode (recursionBody c))
@@ -72,7 +80,7 @@ noncomputable def fixedPoint (c : Code) : Code :=
 theorem primrec_fixedPoint : Primrec fixedPoint :=
   primrec₂_curry.comp primrec_recursionBody (Primrec.encode.comp primrec_recursionBody)
 
-/-- The compiled program supplies its own number to `c`, for every partial oracle. -/
+/-- The compiled program supplies its own number to {lean}`c`, for every partial oracle. -/
 @[simp]
 theorem eval_fixedPoint (O : ℕ →. ℕ) (c : Code) (x : ℕ) :
     eval O (fixedPoint c) x = eval O c (Nat.pair (encode (fixedPoint c)) x) := by
@@ -98,7 +106,8 @@ private theorem eval_specializeCode (n a : ℕ) :
   have h := (Nat.Partrec.Code.exists_code.1 primrec_specialize.to_comp.partrec).choose_spec
   simpa [specializeCode, specialize] using congrFun h (Nat.pair n a)
 
-/-- Rearrange `⟨self,⟨a,x⟩⟩` into `⟨a,⟨specialize(self,a),x⟩⟩`. -/
+/-- Rearrange $`\langle \mathit{self}, \langle a, x\rangle\rangle` into
+$`\langle a, \langle \operatorname{specialize}(\mathit{self}, a), x\rangle\rangle`. -/
 private noncomputable def parameterBody (c : Code) : Code :=
   comp c (pair (comp left right)
     (pair (comp specializeCode.toSingleOracleCode (pair left (comp left right)))
@@ -112,8 +121,8 @@ private theorem eval_parameterBody (O : ℕ →. ℕ) (c : Code) (n a x : ℕ) :
       eval O c (Nat.pair a (Nat.pair (encode (curry (ofNat Code n) a)) x)) := by
   simp [parameterBody, eval_specializeCode, Seq.seq]
 
-/-- The parameterized self-reference compiler. On input `x` the compiled program passes
-`⟨a,⟨its own number,x⟩⟩` to `c`. -/
+/-- The parameterized self-reference compiler. On input $`x` the compiled program passes
+$`\langle a, \langle \text{its own number}, x\rangle\rangle` to {lean}`c`. -/
 noncomputable def fixedPointParam (c : Code) (a : ℕ) : Code :=
   curry (fixedPoint (parameterBody c)) a
 

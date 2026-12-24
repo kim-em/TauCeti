@@ -10,45 +10,51 @@ public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Nat.Prime.Defs
 public import Mathlib.Data.ZMod.Defs
 import Mathlib.NumberTheory.Wilson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `p`-free factorial
+# The $`p`-free factorial
 
-For natural numbers `p` and `N`, the *`p`-free factorial* `f_p(N)` is the product of the integers
-`1 ≤ i ≤ N` not divisible by `p`. It satisfies
+For natural numbers $`p` and $`N`, the _$`p`-free factorial_ $`f_p(N)` is the product of the
+integers $`1 \le i \le N` not divisible by $`p`. It satisfies
 
-`N! = p ^ ⌊N / p⌋ * ⌊N / p⌋! * f_p(N)`
+$`N! = p^{\lfloor N / p \rfloor} \cdot \lfloor N / p \rfloor! \cdot f_p(N)`
 
-for every `p`, because the multiples of `p` up to `N` are `p, 2 p, …, ⌊N / p⌋ p`. For a prime `p`
-it is prime to `p`, and `f_p(p) = (p - 1)!`, which is `-1` modulo `p` by Wilson's theorem.
+for every $`p`, because the multiples of $`p` up to $`N` are
+$`p, 2 p, \ldots, \lfloor N / p\rfloor p`. For a prime $`p` it is prime to $`p`, and
+$`f_p(p) = (p - 1)!`, which is $`-1` modulo $`p` by Wilson's theorem.
 
-The `p`-free factorial is not the prime-to-`p` part of `N!`: that also removes the powers of `p`
-from `⌊N / p⌋!`. For example `f_2(6) = 15`, while `6! = 2 ^ 4 * 45`.
+The $`p`-free factorial is not the prime-to-$`p` part of $`N!`: that also removes the powers of $`p`
+from $`\lfloor N / p\rfloor!`. For example $`f_2(6) = 15`, while $`6! = 2^4 \cdot 45`.
 
 ## Main definitions
 
-* `Nat.pFreeFactorial p N`: the product of the `1 ≤ i ≤ N` with `¬p ∣ i`.
+* {forward_lean}`Nat.pFreeFactorial p N`: the product of the $`1 \le i \le N` with $`\neg p \mid i`.
 
 ## Main results
 
-* `Nat.pFreeFactorial_succ`: the recursion in `N`, with its two cases
-  `Nat.pFreeFactorial_succ_of_dvd` and `Nat.pFreeFactorial_succ_of_not_dvd`.
-* `Nat.factorial_eq_pow_mul_factorial_mul_pFreeFactorial`:
-  `N ! = p ^ (N / p) * (N / p)! * pFreeFactorial p N`.
-* `Nat.factorial_mul_eq_pow_mul_factorial_mul_pFreeFactorial`: for `p ≠ 0`,
-  `(k * p)! = p ^ k * k ! * pFreeFactorial p (k * p)`.
-* `Nat.Prime.coprime_pFreeFactorial`: for a prime `p`, `p` is coprime to `pFreeFactorial p N`.
-* `Nat.pFreeFactorial_self`: `pFreeFactorial p p = (p - 1)!`.
-* `ZMod.natCast_pFreeFactorial_self`: for a prime `p`, `pFreeFactorial p p = -1` in `ZMod p`.
-* `Nat.pFreeFactorial_add`: `f_p(M + K)` is `f_p(M)` times the product of the `M + j` with
-  `1 ≤ j ≤ K` and `¬p ∣ M + j`; `Nat.pFreeFactorial_add_of_dvd`: for `p ∣ M` the condition is
-  `¬p ∣ j`.
+* {forward}`Nat.pFreeFactorial_succ`: the recursion in $`N`, with its two cases
+  {forward}`Nat.pFreeFactorial_succ_of_dvd` and {forward}`Nat.pFreeFactorial_succ_of_not_dvd`.
+* {forward}`Nat.factorial_eq_pow_mul_factorial_mul_pFreeFactorial`:
+  {forward_lean (ns := Nat)}`N ! = p ^ (N / p) * (N / p)! * pFreeFactorial p N`.
+* {forward}`Nat.factorial_mul_eq_pow_mul_factorial_mul_pFreeFactorial`: for $`p \ne 0`,
+  {forward_lean (ns := Nat)}`(k * p)! = p ^ k * k ! * pFreeFactorial p (k * p)`.
+* {forward}`Nat.Prime.coprime_pFreeFactorial`: for a prime $`p`, $`p` is coprime to
+  {forward_lean (ns := Nat.Prime)}`pFreeFactorial p N`.
+* {forward}`Nat.pFreeFactorial_self`: {forward_lean (ns := Nat)}`pFreeFactorial p p = (p - 1)!`.
+* {forward}`ZMod.natCast_pFreeFactorial_self`: for a prime $`p`,
+  {forward_lean (ns := Nat)}`(pFreeFactorial p p : ZMod p) = -1` in {forward_lean}`ZMod p`.
+* {forward}`Nat.pFreeFactorial_add`: $`f_p(M + K)` is $`f_p(M)` times the product of the $`M + j`
+  with $`1 \le j \le K` and $`\neg p \mid M + j`; {forward}`Nat.pFreeFactorial_add_of_dvd`: for
+  $`p \mid M` the condition is $`\neg p \mid j`.
 
 ## References
 
-* W. Luo and S. Zhu, *Integrality of the LMOV invariants for framed unknot*, §3, equation (10),
+* W. Luo and S. Zhu, _Integrality of the LMOV invariants for framed unknot_, §3, equation (10),
   p. 6 (arXiv:2106.02882v1).
-* H. Yu, *Comptage des systèmes locaux ℓ-adiques sur une courbe*, §7.2.2, p. 71 (arXiv v5).
+* H. Yu, _Comptage des systèmes locaux ℓ-adiques sur une courbe_, §7.2.2, p. 71 (arXiv v5).
 -/
 
 public section
@@ -60,41 +66,41 @@ namespace Nat
 
 variable {p N : ℕ}
 
-/-- The `p`-free factorial `f_p(N)`: the product of the integers `1 ≤ i ≤ N` not divisible by
-`p`. -/
+/-- The {lean}`p`-free factorial $`f_p(N)`: the product of the integers $`1 \le i \le N` not
+divisible by {lean}`p`. -/
 def pFreeFactorial (p N : ℕ) : ℕ :=
   ∏ i ∈ (Icc 1 N).filter (fun i ↦ ¬p ∣ i), i
 
-/-- The defining product of the `p`-free factorial. -/
+/-- The defining product of the {lean}`p`-free factorial. -/
 theorem pFreeFactorial_def (p N : ℕ) :
     pFreeFactorial p N = ∏ i ∈ (Icc 1 N).filter (fun i ↦ ¬p ∣ i), i :=
   (rfl)
 
-/-- `f_p(0) = 1`, an empty product. -/
+/-- $`f_p(0) = 1`, an empty product. -/
 @[simp]
 theorem pFreeFactorial_zero_right (p : ℕ) : pFreeFactorial p 0 = 1 := by
   simp [pFreeFactorial_def]
 
-/-- The recursion of the `p`-free factorial: the factor `N + 1` is included exactly when `p`
-does not divide it. -/
+/-- The recursion of the {lean}`p`-free factorial: the factor $`N + 1` is included exactly when
+{lean}`p` does not divide it. -/
 theorem pFreeFactorial_succ (p N : ℕ) :
     pFreeFactorial p (N + 1) = pFreeFactorial p N * if p ∣ N + 1 then 1 else N + 1 := by
   rw [pFreeFactorial_def, pFreeFactorial_def, prod_filter, prod_filter,
     prod_Icc_succ_top (Nat.le_add_left 1 N)]
   split_ifs <;> simp
 
-/-- If `p` divides `N + 1`, the factor `N + 1` is omitted: `f_p(N + 1) = f_p(N)`. -/
+/-- If {lean}`p` divides $`N + 1`, the factor $`N + 1` is omitted: $`f_p(N + 1) = f_p(N)`. -/
 theorem pFreeFactorial_succ_of_dvd (h : p ∣ N + 1) :
     pFreeFactorial p (N + 1) = pFreeFactorial p N := by
   rw [pFreeFactorial_succ, ite_eq_left h, mul_one]
 
-/-- If `p` does not divide `N + 1`, then `f_p(N + 1) = f_p(N) * (N + 1)`. -/
+/-- If {lean}`p` does not divide $`N + 1`, then $`f_p(N + 1) = f_p(N) \cdot (N + 1)`. -/
 theorem pFreeFactorial_succ_of_not_dvd (h : ¬p ∣ N + 1) :
     pFreeFactorial p (N + 1) = pFreeFactorial p N * (N + 1) := by
   rw [pFreeFactorial_succ, ite_eq_right h]
 
-/-- **The block product of the `p`-free factorial.** The factors of `f_p(M + K)` above `M` are the
-`M + j` with `1 ≤ j ≤ K` and `¬p ∣ M + j`. -/
+/-- *The block product of the {lean}`p`-free factorial.* The factors of $`f_p(M + K)` above
+{lean}`M` are the $`M + j` with $`1 \le j \le K` and $`\neg p \mid M + j`. -/
 theorem pFreeFactorial_add (p M K : ℕ) :
     pFreeFactorial p (M + K) =
       pFreeFactorial p M * ∏ j ∈ (Icc 1 K).filter (fun j ↦ ¬p ∣ M + j), (M + j) := by
@@ -104,24 +110,25 @@ theorem pFreeFactorial_add (p M K : ℕ) :
     prod_Ico_add (fun i ↦ if ¬p ∣ i then i else 1) 1 (K + 1) M, add_comm 1 M,
     add_comm (K + 1) M, ← add_assoc]
 
-/-- If `p ∣ M`, the factors of `f_p(M + K)` above `M` are the `M + j` with `1 ≤ j ≤ K` and
-`¬p ∣ j`. -/
+/-- If $`p \mid M`, the factors of $`f_p(M + K)` above {lean}`M` are the $`M + j` with
+$`1 \le j \le K` and $`\neg p \mid j`. -/
 theorem pFreeFactorial_add_of_dvd {M : ℕ} (hM : p ∣ M) (K : ℕ) :
     pFreeFactorial p (M + K) =
       pFreeFactorial p M * ∏ j ∈ (Icc 1 K).filter (fun j ↦ ¬p ∣ j), (M + j) := by
   rw [pFreeFactorial_add]
   simp only [Nat.dvd_add_right hM]
 
-/-- The `p`-free factorial is positive. -/
+/-- The {lean}`p`-free factorial is positive. -/
 theorem pFreeFactorial_pos (p N : ℕ) : 0 < pFreeFactorial p N :=
   prod_pos fun _ hi ↦ (mem_Icc.1 (mem_filter.1 hi).1).1
 
-/-- The `p`-free factorial is nonzero. -/
+/-- The {lean}`p`-free factorial is nonzero. -/
 theorem pFreeFactorial_ne_zero (p N : ℕ) : pFreeFactorial p N ≠ 0 :=
   (pFreeFactorial_pos p N).ne'
 
-/-- **The factorial through the `p`-free factorial**: `N! = p ^ ⌊N / p⌋ * ⌊N / p⌋! * f_p(N)`, for
-every `p`. For `p = 0` and `p = 1` it reads `N! = N!` and `N! = N! * 1`. -/
+/-- *The factorial through the {lean}`p`-free factorial*:
+$`N! = p^{\lfloor N / p \rfloor} \cdot \lfloor N / p \rfloor! \cdot f_p(N)`, for every {lean}`p`.
+For $`p = 0` and $`p = 1` it reads $`N! = N!` and $`N! = N! \cdot 1`. -/
 theorem factorial_eq_pow_mul_factorial_mul_pFreeFactorial (p N : ℕ) :
     N ! = p ^ (N / p) * (N / p)! * pFreeFactorial p N := by
   induction N with
@@ -138,27 +145,28 @@ theorem factorial_eq_pow_mul_factorial_mul_pFreeFactorial (p N : ℕ) :
     · rw [Nat.succ_div_of_not_dvd h]
       ring
 
-/-- For `p ≠ 0`, `(k p)! = p ^ k * k! * f_p(k p)`. -/
+/-- For $`p \ne 0`, $`(k p)! = p^k \cdot k! \cdot f_p(k p)`. -/
 theorem factorial_mul_eq_pow_mul_factorial_mul_pFreeFactorial (hp : p ≠ 0) (k : ℕ) :
     (k * p)! = p ^ k * k ! * pFreeFactorial p (k * p) := by
   have h := factorial_eq_pow_mul_factorial_mul_pFreeFactorial p (k * p)
   rwa [Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hp)] at h
 
-/-- The `p`-free factorial of `N` divides `N!`. -/
+/-- The {lean}`p`-free factorial of {lean}`N` divides $`N!`. -/
 theorem pFreeFactorial_dvd_factorial (p N : ℕ) : pFreeFactorial p N ∣ N ! :=
   Dvd.intro_left _ (factorial_eq_pow_mul_factorial_mul_pFreeFactorial p N).symm
 
-/-- For a prime `p`, `p` does not divide the `p`-free factorial. -/
+/-- For a prime {lean}`p`, {lean}`p` does not divide the {lean}`p`-free factorial. -/
 theorem Prime.not_dvd_pFreeFactorial (hp : p.Prime) (N : ℕ) : ¬p ∣ pFreeFactorial p N := by
   rw [pFreeFactorial_def, Prime.dvd_finsetProd_iff hp.prime]
   rintro ⟨i, hi, hdvd⟩
   exact (mem_filter.1 hi).2 hdvd
 
-/-- For a prime `p`, the `p`-free factorial is prime to `p`. -/
+/-- For a prime {lean}`p`, the {lean}`p`-free factorial is prime to {lean}`p`. -/
 theorem Prime.coprime_pFreeFactorial (hp : p.Prime) (N : ℕ) : p.Coprime (pFreeFactorial p N) :=
   (hp.coprime_iff_not_dvd).2 (hp.not_dvd_pFreeFactorial N)
 
-/-- `f_p(p) = (p - 1)!`: the integers `1 ≤ i ≤ p` not divisible by `p` are `1, …, p - 1`. -/
+/-- $`f_p(p) = (p - 1)!`: the integers $`1 \le i \le p` not divisible by {lean}`p` are
+$`1, \ldots, p - 1`. -/
 @[simp]
 theorem pFreeFactorial_self (p : ℕ) : pFreeFactorial p p = (p - 1)! := by
   rcases Nat.eq_zero_or_pos p with rfl | hp
@@ -167,20 +175,20 @@ theorem pFreeFactorial_self (p : ℕ) : pFreeFactorial p p = (p - 1)! := by
   rw [Nat.div_self hp, pow_one, factorial_one, mul_one] at h
   exact (Nat.eq_of_mul_eq_mul_left hp ((Nat.mul_factorial_pred hp.ne').trans h)).symm
 
-/-- `f_0(N) = N!`: no positive integer is divisible by `0`. -/
+/-- $`f_0(N) = N!`: no positive integer is divisible by $`0`. -/
 @[simp]
 theorem pFreeFactorial_zero_left (N : ℕ) : pFreeFactorial 0 N = N ! := by
   simpa using (factorial_eq_pow_mul_factorial_mul_pFreeFactorial 0 N).symm
 
-/-- `f_1(N) = 1`: every integer is divisible by `1`. -/
+/-- $`f_1(N) = 1`: every integer is divisible by $`1`. -/
 @[simp]
 theorem pFreeFactorial_one_left (N : ℕ) : pFreeFactorial 1 N = 1 := by
   simp [pFreeFactorial_def]
 
 end Nat
 
-/-- **Wilson's theorem for the `p`-free factorial**: for a prime `p`, `f_p(p) = -1` in
-`ZMod p`. -/
+/-- *Wilson's theorem for the {lean}`p`-free factorial*: for a prime {lean}`p`, $`f_p(p) = -1` in
+{lean}`ZMod p`. -/
 theorem ZMod.natCast_pFreeFactorial_self (p : ℕ) [Fact p.Prime] :
     (Nat.pFreeFactorial p p : ZMod p) = -1 := by
   rw [Nat.pFreeFactorial_self, ZMod.wilsons_lemma]

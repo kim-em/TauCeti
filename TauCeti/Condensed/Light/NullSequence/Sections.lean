@@ -12,23 +12,29 @@ import TauCeti.CategoryTheory.Monoidal.Preadditive
 import TauCeti.Condensed.Light.Basic
 import TauCeti.Condensed.Light.Monoidal
 import TauCeti.Topology.Category.LightProfinite.Cartesian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of null sequences as sections
 
-For a light profinite set `S`, maps `nullSeq R ⊗ R[S] ⟶ M` are the same as sections of `M` on
-`ℕ∪{∞} × S` that vanish on `{∞} × S`: families of null sequences in `M` parametrized by `S`.
-Under this identification, precomposition with the null shift is restriction along successor in
-the first coordinate, and the parameter is restricted by precomposition in the second coordinate.
+For a light profinite set $`S`, maps $`\operatorname{nullSeq}(R) \otimes R[S] \longrightarrow M` are
+the same as sections of $`M` on $`(\mathbb{N}\cup\{\infty\}) \times S` that vanish on
+$`\{\infty\} \times S`: families of null sequences in $`M` parametrized by $`S`. Under this
+identification, precomposition with the null shift is restriction along successor in the first
+coordinate, and the parameter is restricted by precomposition in the second coordinate.
 
-This identification is used in `TauCeti.Condensed.Light.Solid.Basic` to restate solidity as
-unique summability of families of null sequences (`isLightSolid_iff_existsUnique`), the
-null-sequence criterion of Rodríguez Camargo, *Notes on Solid Geometry*, Definition 3.2.1,
+This identification is used in {module -checked}`TauCeti.Condensed.Light.Solid.Basic` to restate
+solidity as unique summability of families of null sequences
+({name (scope := "TauCeti.Condensed.Light.Solid.Basic")}`TauCeti.isLightSolid_iff_existsUnique`),
+the null-sequence criterion of Rodríguez Camargo, _Notes on Solid Geometry_, Definition 3.2.1,
 written out in sections.
 
-Restriction of a family `y` of null sequences along a map into `ℕ∪{∞} × X` vanishes when the map
-lands at infinity (`TauCeti.map_eq_zero_of_fst_eq_sequenceInfty`). Restrictions along maps whose
-nontrivial parts have disjoint loci add up (`TauCeti.map_eq_map_add_map`): this is how identities
+Restriction of a family $`y` of null sequences along a map into
+$`(\mathbb{N}\cup\{\infty\}) \times X` vanishes when the map lands at infinity
+({forward}`TauCeti.map_eq_zero_of_fst_eq_sequenceInfty`). Restrictions along maps whose nontrivial
+parts have disjoint loci add up ({forward}`TauCeti.map_eq_map_add_map`): this is how identities
 between reindexed families, such as splitting a sequence into two disjointly supported pieces, are
 checked pointwise on a cover of the parameter space by two closed subsets.
 -/
@@ -63,9 +69,9 @@ lemma map_eq_zero_of_fst_eq_sequenceInfty {X W : LightProfinite.{u}}
     rw [fst_prodMk, snd_prodMk]
   rw [h, ← LightCondMod.map_map, hy, map_zero]
 
-/-- Restriction of a family of null sequences along a map `γ` that agrees pointwise with one of
-two maps `α` and `β` while the other one lands at infinity is the sum of the restrictions
-along `α` and `β`. -/
+/-- Restriction of a family of null sequences along a map {lean}`γ` that agrees pointwise with one
+of two maps {lean}`α` and {lean}`β` while the other one lands at infinity is the sum of the
+restrictions along {lean}`α` and {lean}`β`. -/
 lemma map_eq_map_add_map {X W : LightProfinite.{u}} {y : M.obj.obj (op (liftedSequence ⊗ X))}
     (hy : M.obj.map (inftyPoint ▷ X).op y = 0) (α β γ : W ⟶ liftedSequence ⊗ X)
     (h : ∀ w, (fst liftedSequence X (α w) = sequenceInfty ∧ γ w = β w) ∨
@@ -89,14 +95,16 @@ end NullFamilies
 
 variable (R : Type u) [CommRing R]
 
-/-- The quotient `R[ℕ∪{∞} × S] ⟶ nullSeq R ⊗ R[S]` that kills the copy of `S` at infinity. -/
+/-- The quotient
+$`R[(\mathbb{N}\cup\{\infty\}) \times S] \longrightarrow \operatorname{nullSeq}(R) \otimes R[S]`
+that kills the copy of {lean}`S` at infinity. -/
 private noncomputable def nullSeqQuotient (S : LightProfinite.{u}) :
     (lightProfiniteToLightCondSet ⋙ free R).obj (liftedSequence.{u} ⊗ S) ⟶
       nullSeq R ⊗ (free R).obj S.toCondensed :=
   Functor.OplaxMonoidal.δ (lightProfiniteToLightCondSet ⋙ free R) liftedSequence S ≫
     (toReducedLightFree R).app (Under.mk inftyPoint) ▷ (free R).obj S.toCondensed
 
-/-- The quotient kills the copy of `S` at infinity. -/
+/-- The quotient kills the copy of {lean}`S` at infinity. -/
 @[reassoc]
 private lemma map_inftyPoint_comp_nullSeqQuotient (S : LightProfinite.{u}) :
     (free R).map (lightProfiniteToLightCondSet.map (inftyPoint ▷ S)) ≫ nullSeqQuotient R S = 0 := by
@@ -128,7 +136,7 @@ private lemma nullSeqQuotient_comp_whiskerLeft {S T : LightProfinite.{u}} (g : S
   -- The sides differ only in how objects of the composite free functor are written.
   rfl
 
-/-- The chosen splitting of the quotient is one minus the projection onto the copy of `S` at
+/-- The chosen splitting of the quotient is one minus the projection onto the copy of {lean}`S` at
 infinity. -/
 @[reassoc]
 private lemma nullSeqQuotient_comp_retract (S : LightProfinite.{u}) :
@@ -145,7 +153,8 @@ private lemma nullSeqQuotient_comp_retract (S : LightProfinite.{u}) :
   erw [MonoidalCategory.id_whiskerRight, id_comp, Functor.Monoidal.δ_μ, hμ,
     Functor.Monoidal.δ_μ_assoc]
 
-/-- Maps out of `nullSeq R ⊗ R[S]` are sections on `ℕ∪{∞} × S` vanishing on `{∞} × S`. -/
+/-- Maps out of $`\operatorname{nullSeq}(R) \otimes R[S]` are sections on
+$`(\mathbb{N}\cup\{\infty\}) \times S` vanishing on $`\{\infty\} \times S`. -/
 noncomputable def nullSeqTensorFreeHomEquiv (S : LightProfinite.{u}) (M : LightCondMod R) :
     (nullSeq R ⊗ (free R).obj S.toCondensed ⟶ M) ≃+
       (M.obj.map (inftyPoint ▷ S).op).hom.toAddMonoidHom.ker where

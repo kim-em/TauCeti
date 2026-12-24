@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Sym.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unordered pairs crossing a set
@@ -16,11 +19,12 @@ and multigraph cut-capacity estimates.
 
 ## Main definition
 
-* `Sym2.Crosses`: an unordered pair crosses a set when its endpoints lie on opposite sides.
+* {forward}`Sym2.Crosses`: an unordered pair crosses a set when its endpoints lie on opposite sides.
 
 ## Main results
 
-* `Sym2.ite_crosses_union_add_ite_crosses_inter_le`: one pair contributes a submodular cut weight.
+* {forward}`Sym2.ite_crosses_union_add_ite_crosses_inter_le`: one pair contributes a submodular cut
+  weight.
 -/
 
 public section
@@ -29,7 +33,8 @@ namespace Sym2
 
 variable {V : Type*}
 
-/-- An unordered pair crosses `S` when its two endpoints lie on opposite sides of `S`. -/
+/-- An unordered pair crosses {lean}`S` when its two endpoints lie on opposite sides of {lean}`S`.
+-/
 def Crosses (p : Sym2 V) (S : Set V) : Prop :=
   (∃ x ∈ p, x ∈ S) ∧ ∃ y ∈ p, y ∉ S
 

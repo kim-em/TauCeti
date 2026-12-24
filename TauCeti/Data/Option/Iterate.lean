@@ -9,16 +9,19 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.WithTop
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Data.Option.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iteration of a partial self-map
 
-Iterating a map `α → Option α` returns `none` as soon as one application is undefined.
-The bind composition law and the two successor equations support both recursive proofs
-and concatenation of partial trajectories. This supplies the common iteration used by
-crystal strings and path root operators. A function lowered by one along each step measures the
-lengths of the trajectories exactly when it is nonnegative and vanishes exactly where the map is
-undefined (`Option.isSome_iterate_iff_forall`).
+Iterating a map {forward_lean}`α → Option α` returns {name}`none` as soon as one application is
+undefined. The bind composition law and the two successor equations support both recursive proofs
+and concatenation of partial trajectories. This supplies the common iteration used by crystal
+strings and path root operators. A function lowered by one along each step measures the lengths of
+the trajectories exactly when it is nonnegative and vanishes exactly where the map is undefined
+({forward}`Option.isSome_iterate_iff_forall`).
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace Option
 
 variable {α : Type*}
 
-/-- Apply a partial self-map `n` times, stopping at the first undefined value. -/
+/-- Apply a partial self-map $`n` times, stopping at the first undefined value. -/
 def iterate (f : α → Option α) : ℕ → α → Option α
   | 0, x => some x
   | n + 1, x => (f x).bind (iterate f n)
@@ -58,9 +61,10 @@ theorem iterate_succ' (f : α → Option α) (n : ℕ) (x : α) :
   have hfun : iterate f 1 = f := funext (iterate_one f)
   simpa only [hfun] using iterate_add f n 1 x
 
-/-- For a partial self-map `g` lowering a function `s` by one along each step, `s` measures the
-length of the `g`-trajectories (`iterate g n x` is defined exactly when `n ≤ s x`) exactly when it
-is nonnegative and vanishes exactly where `g` is undefined. -/
+/-- For a partial self-map {lean}`g` lowering a function {lean}`s` by one along each step, {lean}`s`
+measures the length of the {lean}`g`-trajectories ({forward_lean}`iterate g n x` is defined exactly
+when $`n \le s x`) exactly when it is nonnegative and vanishes exactly where {lean}`g` is undefined.
+-/
 theorem isSome_iterate_iff_forall {g : α → Option α} {s : α → WithBot ℤ}
     (hs : ∀ {x y}, g x = some y → s y + 1 = s x) :
     (∀ n x, (iterate g n x).isSome ↔ (n : WithBot ℤ) ≤ s x) ↔

@@ -9,24 +9,31 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Order.Preorder.Chain
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chains of finite sets
 
 Counting lemmas for chains of finite sets ordered by inclusion: in a chain, the size of a member
-determines it, so a chain of nonempty subsets of `U` has at most `#U` members, and a chain of
-subsets of `U` with `#U` members misses exactly one of the sizes `0, …, #U`. The sets comparable
-with every member of such a chain are then counted explicitly.
+determines it, so a chain of nonempty subsets of $`U` has at most $`\#U` members, and a chain of
+subsets of $`U` with $`\#U` members misses exactly one of the sizes $`0, \ldots, \#U`. The sets
+comparable with every member of such a chain are then counted explicitly.
 
 ## Main results
 
-* `Finset.eq_of_comparable_of_card_eq`: two comparable finite sets of equal size are equal.
-* `Finset.card_le_of_isChain`: a chain of nonempty subsets of `U` has at most `#U` members.
-* `Finset.exists_card_ne_of_isChain`: a chain of `#U` subsets of `U` misses exactly one size.
-* `Finset.card_eq_and_comparable_iff_of_isChain`: the sets of the missing size comparable with
-  a chain are the sets `insert x A` with `x ∈ B \ A`, for the members `A ⊆ B` of adjacent sizes.
-* `Finset.card_filter_comparable_eq_two_of_isChain`: exactly two nonempty subsets of `U` outside
-  a chain of `#U - 1` nonempty subsets of `U` containing `U` are comparable with all of it.
+* {forward}`Finset.eq_of_comparable_of_card_eq`: two comparable finite sets of equal size are equal.
+* {forward}`Finset.card_le_of_isChain`: a chain of nonempty subsets of $`U` has at most $`\#U`
+  members.
+* {forward}`Finset.exists_card_ne_of_isChain`: a chain of $`\#U` subsets of $`U` misses exactly one
+  size.
+* {forward}`Finset.card_eq_and_comparable_iff_of_isChain`: the sets of the missing size comparable
+  with a chain are the sets $`\operatorname{insert}(x, A)` with $`x \in B \setminus A`, for the
+  members $`A \subseteq B` of adjacent sizes.
+* {forward}`Finset.card_filter_comparable_eq_two_of_isChain`: exactly two nonempty subsets of $`U`
+  outside a chain of $`\#U - 1` nonempty subsets of $`U` containing $`U` are comparable with all of
+  it.
 -/
 
 public section
@@ -47,14 +54,15 @@ theorem subset_of_comparable_of_card_le (h : S ⊆ T ∨ T ⊆ S) (hc : #S ≤ #
 theorem injOn_card_of_isChain {s : Set (Finset α)} (hs : IsChain (· ⊆ ·) s) : Set.InjOn card s :=
   fun _ hS _ hT h => eq_of_comparable_of_card_eq (hs.total hS hT) h
 
-/-- A chain of nonempty subsets of `U` has at most `#U` members. -/
+/-- A chain of nonempty subsets of {lean}`U` has at most {lean}`#U` members. -/
 theorem card_le_of_isChain (hchain : IsChain (· ⊆ ·) (𝒮 : Set (Finset α)))
     (hsub : ∀ S ∈ 𝒮, S.Nonempty ∧ S ⊆ U) : #𝒮 ≤ #U :=
   calc #𝒮 ≤ #(Icc 1 #U) := card_le_card_of_injOn card (fun S hS => mem_Icc.2
           ⟨card_pos.2 (hsub S hS).1, card_le_card (hsub S hS).2⟩) (injOn_card_of_isChain hchain)
     _ = #U := by simp
 
-/-- A chain `𝒮` of subsets of `U` with `#U` members misses exactly one of the sizes `0, …, #U`. -/
+/-- A chain {lean}`𝒮` of subsets of {lean}`U` with {lean}`#U` members misses exactly one of the
+sizes $`0, \ldots, \#U`. -/
 theorem exists_card_ne_of_isChain (hchain : IsChain (· ⊆ ·) (𝒮 : Set (Finset α)))
     (hsub : ∀ S ∈ 𝒮, S ⊆ U) (hcard : #𝒮 = #U) :
     ∃ j ≤ #U, ∀ t ≤ #U, (∃ S ∈ 𝒮, #S = t) ↔ t ≠ j := by
@@ -73,9 +81,9 @@ theorem exists_card_ne_of_isChain (hchain : IsChain (· ⊆ ·) (𝒮 : Set (Fin
 
 variable [DecidableEq α]
 
-/-- Let `A` and `B` be members of sizes `j - 1` and `j + 1` of a chain `𝒮` of finite sets, no
-member of which has size `j`. The sets of size `j` comparable with every member of `𝒮` are the
-sets `insert x A` with `x ∈ B \ A`. -/
+/-- Let {lean}`A` and {lean}`B` be members of sizes $`j - 1` and $`j + 1` of a chain {lean}`𝒮` of
+finite sets, no member of which has size {lean}`j`. The sets of size {lean}`j` comparable with every
+member of {lean}`𝒮` are the sets $`\operatorname{insert}(x, A)` with $`x \in B \setminus A`. -/
 theorem card_eq_and_comparable_iff_of_isChain (hchain : IsChain (· ⊆ ·) (𝒮 : Set (Finset α)))
     {j : ℕ} (hj : ∀ S ∈ 𝒮, #S ≠ j) {A B : Finset α} (hA : A ∈ 𝒮) (hB : B ∈ 𝒮)
     (hAc : #A + 1 = j) (hBc : #B = j + 1) :
@@ -96,8 +104,9 @@ theorem card_eq_and_comparable_iff_of_isChain (hchain : IsChain (· ⊆ ·) (�
     · exact .inr ((insert_subset hxB hAB).trans
         (subset_of_comparable_of_card_le (hchain.total hB hS) (by omega)))
 
-/-- Let `𝒮` be a chain of `k` nonempty subsets of a set `U` of size `k + 1`, with `U ∈ 𝒮`.
-Exactly two nonempty subsets of `U` outside `𝒮` are comparable with every member of `𝒮`. -/
+/-- Let {lean}`𝒮` be a chain of {lean}`k` nonempty subsets of a set {lean}`U` of size $`k + 1`, with
+$`U \in \mathcal{S}`. Exactly two nonempty subsets of {lean}`U` outside {lean}`𝒮` are comparable
+with every member of {lean}`𝒮`. -/
 theorem card_filter_comparable_eq_two_of_isChain (hchain : IsChain (· ⊆ ·) (𝒮 : Set (Finset α)))
     {k : ℕ} (hU : #U = k + 1) (h𝒮 : #𝒮 = k) (hU𝒮 : U ∈ 𝒮) (hsub : ∀ S ∈ 𝒮, S.Nonempty ∧ S ⊆ U) :
     #{T ∈ U.powerset | T.Nonempty ∧ T ∉ 𝒮 ∧ ∀ S ∈ 𝒮, S ⊆ T ∨ T ⊆ S} = 2 := by

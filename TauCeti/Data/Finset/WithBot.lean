@@ -9,29 +9,39 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Option
 public import Mathlib.Data.Fintype.WithTopBot
 public import Mathlib.Order.Interval.Finset.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite sets of `WithBot α`
+# Finite sets of {forward_lean}`WithBot α`
 
-A finite set of `WithBot α` either avoids `⊥`, and is then the image of a finite set of `α` under
-the coercion, or contains `⊥`, and is then `WithBot.insertBot` of a finite set of `α`. These lemmas
-compare the two kinds of finite sets, count their elements below a given element and describe their
-complements; they are used to split a cube indexed by `WithBot ι` into its two faces in the
-direction of `⊥`.
+A finite set of {forward_lean}`WithBot α` either avoids {forward_lean}`(⊥ : WithBot α)`, and is then
+the image of a finite set of $`\alpha` under the coercion, or contains
+{forward_lean}`(⊥ : WithBot α)`, and is then {name}`WithBot.insertBot` of a finite set of $`\alpha`.
+These lemmas compare the two kinds of finite sets, count their elements below a given element and
+describe their complements; they are used to split a cube indexed by {forward_lean}`WithBot ι` into
+its two faces in the direction of {forward_lean}`(⊥ : WithBot α)`.
 
 ## Main results
 
-* `WithBot.insertBot_eq_insert`, `WithBot.card_insertBot`: `WithBot.insertBot S` is
-  `insert ⊥ (S.map Function.Embedding.coeWithBot)`, with one more element than `S`.
-* `WithBot.map_coeWithBot_subset_insertBot`: the image of `S` is contained in
-  `WithBot.insertBot S`.
-* `Finset.exists_eq_map_coeWithBot_or_exists_eq_insertBot`: every finite set of `WithBot α` is
-  `S.map Function.Embedding.coeWithBot` or `WithBot.insertBot S`.
-* `Finset.map_coeWithBot_ne_insertBot`: the two kinds of finite sets are distinct.
-* `Finset.card_filter_lt_coe_map_coeWithBot` and `Finset.card_filter_lt_coe_insertBot` count their
-  elements below a given element of `α`.
-* `Finset.optionComplEquivComplMapCoeWithBot` and `Finset.complEquivComplInsertBot` identify their
-  complements with `Option ↥Sᶜ` and `↥Sᶜ`.
+* {forward}`WithBot.insertBot_eq_insert`, {forward}`WithBot.card_insertBot`:
+  {forward_lean}`WithBot.insertBot S` is
+  $`\{\bot\} \cup \operatorname{map}(\operatorname{coeWithBot}, S)`, with one more element than
+  $`S`.
+* {forward}`WithBot.map_coeWithBot_subset_insertBot`: the image of $`S` is contained in
+  {forward_lean}`WithBot.insertBot S`.
+* {forward}`Finset.exists_eq_map_coeWithBot_or_exists_eq_insertBot`: every finite set of
+  {forward_lean}`WithBot α` is {forward_lean}`(S : Finset α).map Function.Embedding.coeWithBot` or
+  {forward_lean}`WithBot.insertBot S`.
+* {forward}`Finset.map_coeWithBot_ne_insertBot`: the two kinds of finite sets are distinct.
+* {forward}`Finset.card_filter_lt_coe_map_coeWithBot` and
+  {forward}`Finset.card_filter_lt_coe_insertBot` count their elements below a given element of
+  $`\alpha`.
+* {forward}`Finset.optionComplEquivComplMapCoeWithBot` and
+  {forward}`Finset.complEquivComplInsertBot` identify their complements with
+  {forward_lean}`∀ (α : Type) [Fintype α] [DecidableEq α] (S : Finset α), Option ↥Sᶜ = Option ↥Sᶜ`
+  and $`S^c`.
 -/
 
 public section
@@ -42,12 +52,13 @@ variable {α : Type*}
 
 namespace WithBot
 
-/-- `WithBot.insertBot S` inserts `⊥` into the image of `S` under the coercion. -/
+/-- {lean}`WithBot.insertBot S` inserts {lean}`(⊥ : WithBot α)` into the image of {lean}`S` under
+the coercion. -/
 theorem insertBot_eq_insert [DecidableEq α] (S : Finset α) :
     insertBot S = insert ⊥ (S.map Function.Embedding.coeWithBot) :=
   cons_eq_insert _ _ (by simp)
 
-/-- The image of `S` under the coercion is contained in `WithBot.insertBot S`. -/
+/-- The image of {lean}`S` under the coercion is contained in {lean}`WithBot.insertBot S`. -/
 theorem map_coeWithBot_subset_insertBot (S : Finset α) :
     S.map Function.Embedding.coeWithBot ⊆ insertBot S :=
   subset_cons (by simp)
@@ -61,8 +72,8 @@ end WithBot
 
 namespace Finset
 
-/-- Every finite set of `WithBot α` is the image of a finite set of `α`, possibly with `⊥`
-inserted. -/
+/-- Every finite set of {lean}`WithBot α` is the image of a finite set of {lean}`α`, possibly with
+{lean}`(⊥ : WithBot α)` inserted. -/
 theorem exists_eq_map_coeWithBot_or_exists_eq_insertBot (T : Finset (WithBot α)) :
     (∃ S : Finset α, T = S.map Function.Embedding.coeWithBot) ∨
       ∃ S : Finset α, T = WithBot.insertBot S := by
@@ -72,7 +83,8 @@ theorem exists_eq_map_coeWithBot_or_exists_eq_insertBot (T : Finset (WithBot α)
   · exact .inr ⟨eraseNone T, by rw [WithBot.insertBot_eq_insert, h, insert_erase hT]⟩
   · exact .inl ⟨eraseNone T, by rw [h, erase_eq_of_notMem hT]⟩
 
-/-- The image of a finite set of `α` never equals `WithBot.insertBot` of a finite set. -/
+/-- The image of a finite set of {lean}`α` never equals {name}`WithBot.insertBot` of a finite set.
+-/
 theorem map_coeWithBot_ne_insertBot (S T : Finset α) :
     S.map Function.Embedding.coeWithBot ≠ WithBot.insertBot T :=
   fun e ↦ by simpa using congrArg (⊥ ∈ ·) e
@@ -81,7 +93,8 @@ section Compl
 
 variable [Fintype α] [DecidableEq α]
 
-/-- The elements outside the image of `S` in `WithBot α` are `⊥` and the elements outside `S`. -/
+/-- The elements outside the image of {lean}`S` in {lean}`WithBot α` are {lean}`(⊥ : WithBot α)` and
+the elements outside {lean}`S`. -/
 noncomputable def optionComplEquivComplMapCoeWithBot (S : Finset α) :
     Option ↥Sᶜ ≃ ↥(S.map Function.Embedding.coeWithBot)ᶜ :=
   .ofBijective (fun o ↦ o.elim ⟨⊥, by simp⟩ fun a ↦ ⟨a.val, by simpa using mem_compl.1 a.property⟩)
@@ -108,7 +121,7 @@ theorem coe_optionComplEquivComplMapCoeWithBot_some (S : Finset α) (a : ↥Sᶜ
     (optionComplEquivComplMapCoeWithBot S (some a) : WithBot α) = a :=
   (rfl)
 
-/-- The elements outside `WithBot.insertBot S` are the elements outside `S`. -/
+/-- The elements outside {lean}`WithBot.insertBot S` are the elements outside {lean}`S`. -/
 noncomputable def complEquivComplInsertBot (S : Finset α) :
     ↥Sᶜ ≃ ↥(WithBot.insertBot S)ᶜ :=
   .ofBijective (fun a ↦ ⟨a.val, by simpa using mem_compl.1 a.property⟩) <| by
@@ -127,14 +140,15 @@ end Compl
 
 variable [LT α] [DecidableLT α]
 
-/-- The elements of the image of a finite set `S` of `α` below `a` correspond to the elements of
-`S` below `a`. -/
+/-- The elements of the image of a finite set {lean}`S` of {lean}`α` below {lean}`a` correspond to
+the elements of {lean}`S` below {lean}`a`. -/
 theorem card_filter_lt_coe_map_coeWithBot (S : Finset α) (a : α) :
     #{b ∈ S.map Function.Embedding.coeWithBot | b < (a : WithBot α)} = #{b ∈ S | b < a} := by
   rw [filter_map, card_map]
   simp
 
-/-- Inserting `⊥` into the image of a finite set adds one element below each `a : α`. -/
+/-- Inserting {lean}`(⊥ : WithBot α)` into the image of a finite set adds one element below each
+$`a : \alpha`. -/
 theorem card_filter_lt_coe_insertBot (S : Finset α) (a : α) :
     #{b ∈ WithBot.insertBot S | b < (a : WithBot α)} = #{b ∈ S | b < a} + 1 := by
   classical

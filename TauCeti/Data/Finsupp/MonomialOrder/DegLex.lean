@@ -9,13 +9,16 @@ public import Mathlib.Data.Finsupp.Fin
 public import Mathlib.Data.Finsupp.MonomialOrder.DegLex
 import TauCeti.Data.Finsupp.Fin
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Order-preservation lemmas for graded lexicographic order (`DegLex`)
+# Order-preservation lemmas for graded lexicographic order ({name}`DegLex`)
 
 Pushing forward natural-valued finitely supported functions along a strictly monotone map preserves
-and reflects `DegLex` (`Finsupp.toDegLex_mapDomain_lt_iff`), specializing to `Fin.succ`
-(`Finsupp.toDegLex_cons_zero_lt_iff`).
+and reflects {name}`DegLex` ({forward}`Finsupp.toDegLex_mapDomain_lt_iff`), specializing to
+{name}`Fin.succ` ({forward}`Finsupp.toDegLex_cons_zero_lt_iff`).
 -/
 
 public section
@@ -23,15 +26,15 @@ public section
 namespace Finsupp
 
 /-- Pushing forward along a strictly monotone map of indices preserves and reflects the strict
-graded lexicographic order `DegLex`. -/
+graded lexicographic order {name}`DegLex`. -/
 theorem toDegLex_mapDomain_lt_iff {σ τ : Type*} [LinearOrder σ] [Preorder τ] {f : σ → τ}
     (hf : StrictMono f) {α β : σ →₀ ℕ} :
     toDegLex (α.mapDomain f) < toDegLex (β.mapDomain f) ↔ toDegLex α < toDegLex β := by
   simp only [DegLex.lt_iff, ofDegLex_toDegLex, degree_mapDomain,
     toLex_mapDomain_lt_toLex_mapDomain_iff hf]
 
-/-- Prepending `0` at coordinate `0` preserves and reflects the strict graded lexicographic order
-`DegLex`. -/
+/-- Prepending $`0` at coordinate $`0` preserves and reflects the strict graded lexicographic order
+{name}`DegLex`. -/
 @[simp] theorem toDegLex_cons_zero_lt_iff {n : ℕ} {α' β' : Fin n →₀ ℕ} :
     toDegLex (cons 0 α') < toDegLex (cons 0 β') ↔ toDegLex α' < toDegLex β' := by
   rw [← mapDomain_finSucc, ← mapDomain_finSucc, toDegLex_mapDomain_lt_iff Fin.strictMono_succ]

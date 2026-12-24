@@ -11,6 +11,8 @@ public import TauCeti.Condensed.Light.Free
 
 import Mathlib.CategoryTheory.Limits.Preserves.Ulift
 
+set_option doc.verso true
+
 /-!
 # Filtered colimits of light condensed modules
 

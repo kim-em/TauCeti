@@ -9,19 +9,22 @@ public import Mathlib.NumberTheory.SmoothNumbers
 public import TauCeti.Data.Nat.ExactDivisor
 import TauCeti.Data.Nat.Factorization.PowMul
 
+set_option doc.verso true
+
 /-!
 # The smooth part of a natural number
 
-The `k`-smooth part of `m` retains the full prime powers of `m` at primes strictly below `k`.
-If all other prime exponents are multiples of a positive `ℓ`, the complement is an `ℓ`-th
-power whose root has no prime factor below `k`.
+The $`k`-smooth part of $`m` retains the full prime powers of $`m` at primes strictly below $`k`. If
+all other prime exponents are multiples of a positive $`\mathcal{l}`, the complement is an
+$`\mathcal{l}`-th power whose root has no prime factor below $`k`.
 -/
 
 public section
 
 namespace Nat
 
-/-- The product of the full prime powers of `m` at primes below `k`, with value `1` at `m = 0`. -/
+/-- The product of the full prime powers of {lean}`m` at primes below {lean}`k`, with value $`1` at
+$`m = 0`. -/
 def smoothPart (m k : ℕ) : ℕ :=
   TauCeti.Nat.prodPrimePow m (Finset.range k)
 
@@ -55,7 +58,8 @@ theorem smoothPart_pos (m k : ℕ) : 0 < m.smoothPart k :=
 @[simp] theorem one_smoothPart (k : ℕ) : (1 : ℕ).smoothPart k = 1 :=
   eq_of_factorization_eq' (smoothPart_pos 1 k).ne' one_ne_zero (by simp [Finsupp.filter_zero])
 
-/-- Raising the cutoff from `k` to `k + 1` multiplies the smooth part by the full power at `k`. -/
+/-- Raising the cutoff from {lean}`k` to $`k + 1` multiplies the smooth part by the full power at
+{lean}`k`. -/
 theorem smoothPart_succ (m k : ℕ) :
     m.smoothPart (k + 1) = k ^ m.factorization k * m.smoothPart k := by
   simp only [smoothPart, Finset.range_add_one,
@@ -71,7 +75,7 @@ theorem smoothPart_eq_prod_primeFactors (m k : ℕ) :
       rw [factorization_smoothPart, Finsupp.prod_filter_index, Finsupp.support_filter,
         support_factorization]
 
-/-- The prime factors of the smooth part are exactly the prime factors below `k`.
+/-- The prime factors of the smooth part are exactly the prime factors below {lean}`k`.
 At zero both sets are empty. -/
 @[simp] theorem primeFactors_smoothPart (m k : ℕ) :
     (m.smoothPart k).primeFactors = m.primeFactors.filter (· < k) := by
@@ -132,8 +136,9 @@ theorem smoothPart_eq_one_iff {m k : ℕ} :
     m.smoothPart k = 1 :=
   smoothPart_eq_one_iff.mpr fun _ hp ↦ hk.trans (prime_of_mem_primeFactors hp).two_le
 
-/-- If the valuations at primes at least `k` are divisible by the positive exponent `ℓ`,
-the complement of the smooth part is an `ℓ`-th power with all root primes at least `k`. -/
+/-- If the valuations at primes at least {lean}`k` are divisible by the positive exponent {lean}`ℓ`,
+the complement of the smooth part is an {lean}`ℓ`-th power with all root primes at least {lean}`k`.
+-/
 theorem exists_eq_smoothPart_mul_pow {m k ℓ : ℕ} (hℓ : ℓ ≠ 0)
     (hval : ∀ p, p.Prime → k ≤ p → ℓ ∣ m.factorization p) :
     ∃ u : ℕ, m = m.smoothPart k * u ^ ℓ ∧ ∀ p ∈ u.primeFactors, k ≤ p := by

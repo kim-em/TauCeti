@@ -8,42 +8,46 @@ module
 public import Mathlib.Data.Fintype.BigOperators
 public import TauCeti.Data.Multiset.Filter
 public import TauCeti.Data.Sym.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting an unordered tuple along a pairwise disjoint family of sets
 
-This file concatenates unordered tuples along a finite family `U : ι → Set α` of pairwise disjoint
-sets: a family of
-unordered tuples, the `i`-th of them an `m i`-tuple of points of `U i`, concatenates into an
-unordered `n`-tuple of points of `α` as soon as `∑ i, m i = n`, and the parts are recovered from the
-whole by filtering on membership in `U i`.
+This file concatenates unordered tuples along a finite family
+$`U : \iota \to \operatorname{Set}(\alpha)` of pairwise disjoint sets: a family of unordered tuples,
+the $`i`-th of them an $`m(i)`-tuple of points of $`U(i)`, concatenates into an unordered $`n`-tuple
+of points of $`\alpha` as soon as $`\sum_i m(i) = n`, and the parts are recovered from the whole by
+filtering on membership in $`U(i)`.
 
-Nothing here is topological. `TauCeti/Topology/Sym/Family.lean` upgrades the concatenation to an
-open embedding when the `U i` are open, and shows that in a Hausdorff space every unordered tuple
-lies in the range of such a concatenation, with one member of the family for each of its distinct
-points and that point's multiplicity as the degree. That is the decomposition which charts the
-symmetric power of a surface near a tuple with repeated points.
+Nothing here is topological. {module -checked}`TauCeti.Topology.Sym.Family` upgrades the
+concatenation to an open embedding when the $`U(i)` are open, and shows that in a Hausdorff space
+every unordered tuple lies in the range of such a concatenation, with one member of the family for
+each of its distinct points and that point's multiplicity as the degree. That is the decomposition
+which charts the symmetric power of a surface near a tuple with repeated points.
 
-Because the degrees are required to add up to a *given* `n` rather than the target degree being
-literally `∑ i, m i`, the concatenation composes with other maps of symmetric powers without a
+Because the degrees are required to add up to a _given_ $`n` rather than the target degree being
+literally $`\sum_i m(i)`, the concatenation composes with other maps of symmetric powers without a
 cast.
 
 ## Main declarations
 
-* `Sym.sumSubtype`: the concatenation of a family of unordered tuples of points of the members of
-  the family, as an unordered `n`-tuple of points of `α`.
-* `Sym.mem_sumSubtype_iff`: if a point of `U j` belongs to no other member, it lies in the
-  concatenation exactly when it lies in the `j`-th part.
-* `Sym.filter_mem_sumSubtype` and `Sym.sumSubtype_injective`: for a pairwise disjoint family the
-  concatenation determines all of its parts.
-* `Sym.nodup_sumSubtype_iff`: for a pairwise disjoint family the concatenation has a repeated
-  point exactly when one of its parts does.
-* `Sym.mem_range_sumSubtype`: its range consists of the tuples supported in the union of the
-  family with exactly `m i` of their points in `U i`.
-* `Sym.sumSubtype_ofFn`: the concatenation read on ordered tuples, along a bijection
-  `(Σ i, Fin (m i)) ≃ Fin n`, which exists by `TauCeti.nonempty_sigmaFinEquiv`.
-* `Sym.filter_mem_ofFn`: the points of an ordered tuple lying in `U i`, when each point lies in a
-  prescribed member of the family.
+* {forward}`Sym.sumSubtype`: the concatenation of a family of unordered tuples of points of the
+  members of the family, as an unordered $`n`-tuple of points of $`\alpha`.
+* {forward}`Sym.mem_sumSubtype_iff`: if a point of $`U(j)` belongs to no other member, it lies in
+  the concatenation exactly when it lies in the $`j`-th part.
+* {forward}`Sym.filter_mem_sumSubtype` and {forward}`Sym.sumSubtype_injective`: for a pairwise
+  disjoint family the concatenation determines all of its parts.
+* {forward}`Sym.nodup_sumSubtype_iff`: for a pairwise disjoint family the concatenation has a
+  repeated point exactly when one of its parts does.
+* {forward}`Sym.mem_range_sumSubtype`: its range consists of the tuples supported in the union of
+  the family with exactly $`m(i)` of their points in $`U(i)`.
+* {forward}`Sym.sumSubtype_ofFn`: the concatenation read on ordered tuples, along a bijection
+  $`\left(\Sigma_i \operatorname{Fin}(m(i))\right) \simeq \operatorname{Fin}(n)`, which exists by
+  {name (scope := "TauCeti.Data.Fin.Sum")}`TauCeti.nonempty_sigmaFinEquiv`.
+* {forward}`Sym.filter_mem_ofFn`: the points of an ordered tuple lying in $`U(i)`, when each point
+  lies in a prescribed member of the family.
 -/
 
 public section
@@ -55,7 +59,7 @@ namespace Sym
 /-! ### Ordered tuples and multiplicities -/
 
 /-- The multiset underlying an ordered tuple, as a sum of singletons. This is the shape in which
-`Sym.ofFn` meets the sum of multisets defining `Sym.sumSubtype`. -/
+{name}`Sym.ofFn` meets the sum of multisets defining {forward}`Sym.sumSubtype`. -/
 private theorem coe_ofFn_eq_sum {β : Type*} {k : ℕ} (g : Fin k → β) :
     (ofFn g : Multiset β) = ∑ j, ({g j} : Multiset β) := by
   have hmap : (ofFn g : Multiset β) = Multiset.map g (Finset.univ : Finset (Fin k)).val := by
@@ -66,9 +70,9 @@ private theorem coe_ofFn_eq_sum {β : Type*} {k : ℕ} (g : Fin k → β) :
 
 /-! ### Concatenation along a pairwise disjoint family -/
 
-/-- The concatenation of a family of unordered tuples, the `i`-th of them an unordered `m i`-tuple
-of points of `U i`, read as an unordered `n`-tuple of points of `α`, the degrees being required to
-add up to `n`.
+/-- The concatenation of a family of unordered tuples, the $`i`-th of them an unordered
+$`m(i)`-tuple of points of $`U(i)`, read as an unordered {lean}`n`-tuple of points of {lean}`α`, the
+degrees being required to add up to {lean}`n`.
 
 This is the family used to chart a symmetric power near a tuple with repeated points: one member
 for each distinct point of the tuple, with its multiplicity as the degree. -/
@@ -93,7 +97,7 @@ theorem exists_mem_of_mem_sumSubtype {a : α} {hn : ∑ i, m i = n} {p : ∀ i, 
   exact ⟨i, x.property⟩
 
 /-- If the fixed point belongs to no other member of the family, it lies in a concatenated tuple
-exactly when it lies in the `j`-th part. -/
+exactly when it lies in the {lean}`j`-th part. -/
 theorem mem_sumSubtype_iff {j : ι} {a : α} (h : ∀ i, i ≠ j → a ∉ U i)
     {hn : ∑ i, m i = n} {p : ∀ i, Sym (U i) (m i)} (ha : a ∈ U j) :
     a ∈ sumSubtype U m hn p ↔ (⟨a, ha⟩ : U j) ∈ p j := by
@@ -106,8 +110,8 @@ theorem mem_sumSubtype_iff {j : ι} {a : α} (h : ∀ i, i ≠ j → a ∉ U i)
     exact h i hij x.property
   exact hx
 
-/-- Filtering a concatenation on membership in `U i` recovers its `i`-th part: the other parts
-contribute nothing, being supported in sets disjoint from `U i`. -/
+/-- Filtering a concatenation on membership in {lean}`U i` recovers its {lean}`i`-th part: the other
+parts contribute nothing, being supported in sets disjoint from {lean}`U i`. -/
 theorem filter_mem_sumSubtype [∀ i, DecidablePred (· ∈ U i)]
     (h : Pairwise (Function.onFun Disjoint U)) (hn : ∑ i, m i = n) (p : ∀ i, Sym (U i) (m i))
     (i : ι) :
@@ -124,7 +128,7 @@ theorem filter_mem_sumSubtype [∀ i, DecidablePred (· ∈ U i)]
     exact Set.disjoint_left.1 (h hj) x.property
   · exact fun hi => absurd (Finset.mem_univ i) hi
 
-/-- A concatenation has exactly `m i` points in `U i`. -/
+/-- A concatenation has exactly {lean}`m i` points in {lean}`U i`. -/
 theorem card_filter_mem_sumSubtype [∀ i, DecidablePred (· ∈ U i)]
     (h : Pairwise (Function.onFun Disjoint U)) (hn : ∑ i, m i = n) (p : ∀ i, Sym (U i) (m i))
     (i : ι) :
@@ -161,8 +165,8 @@ theorem nodup_sumSubtype_iff (h : Pairwise (Function.onFun Disjoint U)) (hn : �
     · rw [Multiset.count_eq_zero.2 ha]
       exact zero_le_one
 
-/-- A tuple supported in the union of a family, with exactly `m i` of its points
-in `U i`, is a concatenation. -/
+/-- A tuple supported in the union of a family, with exactly $`m(i)` of its points
+in $`U(i)`, is a concatenation. -/
 theorem exists_sumSubtype_eq [∀ i, DecidablePred (· ∈ U i)]
     (hn : ∑ i, m i = n) {w : Sym α n}
     (hw : ∀ a ∈ w, ∃ i, a ∈ U i)
@@ -198,9 +202,10 @@ theorem exists_sumSubtype_eq [∀ i, DecidablePred (· ∈ U i)]
   refine Finset.sum_congr rfl fun i _ => ?_
   simpa [Sym.coe_map] using congrArg (fun z : Sym α (m i) => (z : Multiset α)) (hp i)
 
-/-- **Concatenation along a family, read on ordered tuples.** Along a bijection
-`(Σ i, Fin (m i)) ≃ Fin n` the family of ordered tuples regroups into a single ordered `n`-tuple,
-and concatenating the unordered tuples they present gives the unordered tuple it presents. -/
+/-- *Concatenation along a family, read on ordered tuples.* Along a bijection
+{lean}`(Σ i, Fin (m i)) ≃ Fin n` the family of ordered tuples regroups into a single ordered
+{lean}`n`-tuple, and concatenating the unordered tuples they present gives the unordered tuple it
+presents. -/
 theorem sumSubtype_ofFn (hn : ∑ i, m i = n) (e : (Σ i, Fin (m i)) ≃ Fin n)
     (f : ∀ i, Fin (m i) → U i) :
     sumSubtype U m hn (fun i => ofFn (f i))
@@ -218,7 +223,7 @@ theorem sumSubtype_ofFn (hn : ∑ i, m i = n) (e : (Σ i, Fin (m i)) ≃ Fin n)
         (Equiv.sum_comp e.symm _).symm
 
 /-- The range of concatenation along a pairwise disjoint family: the unordered tuples supported in
-the union of the family with exactly `m i` of their points in `U i`. -/
+the union of the family with exactly $`m(i)` of their points in $`U(i)`. -/
 theorem mem_range_sumSubtype [∀ i, DecidablePred (· ∈ U i)]
     (h : Pairwise (Function.onFun Disjoint U)) (hn : ∑ i, m i = n) {w : Sym α n} :
     w ∈ Set.range (sumSubtype U m hn) ↔
@@ -229,8 +234,10 @@ theorem mem_range_sumSubtype [∀ i, DecidablePred (· ∈ U i)]
   exact ⟨fun a ha => exists_mem_of_mem_sumSubtype ha, card_filter_mem_sumSubtype h hn p⟩
 
 omit [Fintype ι] in
-/-- Filtering the points of an ordered tuple `w` on membership in `U i`, for a pairwise disjoint
-family `U` and points `w j ∈ U (b j)`, keeps exactly the points `w j` with `b j = i`. -/
+/-- Filtering the points of an ordered tuple {lean}`w` on membership in {lean}`U i`, for a pairwise
+disjoint family {lean}`U` and points {lean}`∀ j, w j ∈ U (b j)`, keeps exactly the points $`w(j)`
+with $`b(j) = i`.
+-/
 theorem filter_mem_ofFn [DecidableEq ι] [∀ i, DecidablePred (· ∈ U i)]
     (h : Pairwise (Function.onFun Disjoint U)) {b : Fin n → ι} {w : Fin n → α}
     (hw : ∀ j, w j ∈ U (b j)) (i : ι) :

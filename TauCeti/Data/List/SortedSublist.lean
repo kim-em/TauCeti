@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Data.List.Sort
 
+set_option doc.verso true
+
 /-!
 # Increasing sublists under appending a letter
 
@@ -20,9 +22,9 @@ namespace List
 
 variable {α : Type*} [Preorder α]
 
-/-- A bounded weakly increasing sublist of length `n + 1` after appending `x` either already
-occurs in the original list, or is obtained by appending `x` to an increasing sublist of length
-`n` bounded by `x`. -/
+/-- A bounded weakly increasing sublist of length $`n + 1` after appending {lean}`x` either already
+occurs in the original list, or is obtained by appending {lean}`x` to an increasing sublist of
+length {lean}`n` bounded by {lean}`x`. -/
 theorem exists_sortedLE_sublist_append_singleton_iff (w : List α) (x a : α) (n : ℕ) :
     (∃ s, s <+ w ++ [x] ∧ s.SortedLE ∧ s.length = n + 1 ∧ ∀ y ∈ s, y ≤ a) ↔
       (∃ s, s <+ w ∧ s.SortedLE ∧ s.length = n + 1 ∧ ∀ y ∈ s, y ≤ a) ∨

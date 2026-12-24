@@ -22,7 +22,7 @@ zero. This file derives further closure properties from those constructors:
 * {forward}`Nat.RecursiveIn.comp_primrec`, {forward}`Nat.RecursiveIn.map_primrec`: composition with
   a primitive recursive function on either side;
 * {forward}`Nat.RecursiveIn.rfind'`: unbounded search starting at a given value, the oracle-relative
-  form of `Nat.Partrec.rfind'`;
+  form of {name (scope := "Mathlib.Computability.PartrecCode")}`Nat.Partrec.rfind'`;
 * {forward}`Nat.RecursiveIn.cond`: a conditional with a guard computable in $`O`, which evaluates
   only the selected branch;
 * {forward}`Nat.RecursiveIn.exists_recursiveIn_ge`: *oracle extension*: if every oracle in $`O` is
@@ -46,7 +46,8 @@ functions ({forward}`RecursiveIn.comp`). Empty and constant oracle sets reduce {
 and {name}`ComputableIn` to {name}`Partrec` and {name}`Computable`. These closure proofs adapt
 Mathlib's {name}`Computable.comp`, {name}`Computable.pair`, {name}`Computable.nat_rec`,
 {name}`Partrec.comp`, {name}`Partrec.rfind`, and {name}`Partrec.rfindOpt` in
-{module}`Mathlib.Computability.Partrec`, and `Computable.find` in
+{module}`Mathlib.Computability.Partrec`, and
+{name (scope := "Mathlib.Computability.RE")}`Computable.find` in
 {module -checked}`Mathlib.Computability.RE`, to {name}`Nat.RecursiveIn`.
 -/
 
@@ -67,9 +68,10 @@ theorem map_primrec {g : ℕ → ℕ} (hf : Nat.RecursiveIn O f) (hg : Nat.Primr
   (hg.recursiveIn.comp hf).of_eq fun n => by simp [Part.bind_some_eq_map]
 
 /-- *Search from a given start.* If {lean}`f` is recursive in {lean}`O`, so is the function sending
-{forward_lean}`Nat.pair a m` to the least $`n \ge m` with `f (Nat.pair a n) = 0`, provided
-`f (Nat.pair a k)` is defined for every $`k` from $`m` to $`n`. This is the oracle-relative form of
-`Nat.Partrec.rfind'`. -/
+{forward_lean}`Nat.pair a m` to the least $`n \ge m` with {forward_lean}`f (Nat.pair a n) = 0`,
+provided {forward_lean}`f (Nat.pair a k)` is defined for every $`k` from $`m` to $`n`. This is the
+oracle-relative form of
+{name (scope := "Mathlib.Computability.PartrecCode")}`Nat.Partrec.rfind'`. -/
 theorem rfind' (hf : Nat.RecursiveIn O f) :
     Nat.RecursiveIn O
       (Nat.unpaired fun a m =>
@@ -90,8 +92,8 @@ theorem rfind' (hf : Nat.RecursiveIn O f) :
   simp [Seq.seq, Part.map_map, Function.comp_def]
 
 /-- A conditional whose fallback value is part of the input: {forward_lean}`Nat.pair n v` is sent to
-`f n` when `c n` holds and to $`v` otherwise. Primitive recursion on the code of `c n`, with base
-case $`v`, only evaluates its step function {lean}`f` in the first case. -/
+$`f(n)` when $`c(n)` holds and to $`v` otherwise. Primitive recursion on the code of $`c(n)`, with
+base case $`v`, only evaluates its step function {lean}`f` in the first case. -/
 private theorem cond_unpair {c : ℕ → Bool}
     (hc : Nat.RecursiveIn O fun n => Part.some (cond (c n) 1 0)) (hf : Nat.RecursiveIn O f) :
     Nat.RecursiveIn O fun p => bif c p.unpair.1 then f p.unpair.1 else Part.some p.unpair.2 := by
@@ -410,7 +412,7 @@ theorem list_range_map {f : α → ℕ → β} (hf : ComputableIn₂ O f) :
 
 /-- Lifting a primitive-recursive computation on {lean}`Option ℕ` prefix lists to any
 {lean}`O`-computable family {lean}`σ`, when at bound $`k` the computation depends only on the prefix
-`(List.range k).map (σ a)` via list lookup. -/
+the list of the values $`\sigma(a)(i)` for $`i < k` via list lookup. -/
 theorem computableIn_of_primrec_range_map_option {β γ : Type*} [Primcodable β] [Primcodable γ]
     {σ : α → ℕ → Option ℕ} (hσ : ComputableIn₂ O σ)
     {F : (ℕ → Option ℕ) → ℕ → β → γ}

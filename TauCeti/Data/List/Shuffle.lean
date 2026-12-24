@@ -7,39 +7,44 @@ module
 
 public import Mathlib.Data.Nat.Choose.Basic
 public import Mathlib.Data.List.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shuffles of two lists
 
-A *shuffle* of two lists `u` and `v` is a list obtained by interleaving them, keeping the order of
-the entries of `u` and of the entries of `v`. The shuffles are listed here with multiplicity, one
-for each way of choosing which positions carry the entries of `u`. Writing `u sh v` for their
-formal sum, they are given by the recursion
-```text
+A _shuffle_ of two lists $`u` and $`v` is a list obtained by interleaving them, keeping the order of
+the entries of $`u` and of the entries of $`v`. The shuffles are listed here with multiplicity, one
+for each way of choosing which positions carry the entries of $`u`. Writing
+$`u \mathbin{\operatorname{sh}} v` for their formal sum, they are given by the recursion
+```
 [] sh v = [v],   u sh [] = [u],
 (a :: u) sh (b :: v) = a :: (u sh (b :: v)) + b :: ((a :: u) sh v).
 ```
-This is the shuffle product of words, which governs products of iterated
-integrals: `∫ ω_u · ∫ ω_v = ∑_{w ∈ u sh v} ∫ ω_w`. For instance `[0, 1] sh [0, 1]` consists of
-`[0, 0, 1, 1]` four times and `[0, 1, 0, 1]` twice; identifying repeated words would lose the
-multiplicities.
+This is the shuffle product of words, which governs products of iterated integrals:
+$`\int \omega_u \cdot \int \omega_v = \sum_{w \in u \mathbin{\operatorname{sh}} v} \int \omega_w`.
+For instance $`[0, 1] \mathbin{\operatorname{sh}} [0, 1]` consists of $`[0, 0, 1, 1]` four times and
+$`[0, 1, 0, 1]` twice; identifying repeated words would lose the multiplicities.
 
 ## Main definitions
 
-* `List.shuffles u v`: the shuffles of `u` and `v`, with multiplicity.
+* {forward_lean}`List.shuffles u v`: the shuffles of $`u` and $`v`, with multiplicity.
 
 ## Main statements
 
-* `List.length_shuffles`: there are `(u.length + v.length).choose u.length` shuffles, one for each
-  set of positions carrying the entries of `u`.
-* `List.perm_append_of_mem_shuffles`: a shuffle of `u` and `v` is a permutation of `u ++ v`.
-* `List.perm_shuffles_comm`: the shuffle product is commutative, with multiplicities.
+* {forward}`List.length_shuffles`: there are
+  $`\binom{\operatorname{length}(u) + \operatorname{length}(v)}{\operatorname{length}(u)}` shuffles,
+  one for each set of positions carrying the entries of $`u`.
+* {forward}`List.perm_append_of_mem_shuffles`: a shuffle of $`u` and $`v` is a permutation of
+  $`u ++ v`.
+* {forward}`List.perm_shuffles_comm`: the shuffle product is commutative, with multiplicities.
 
 ## References
 
-* R. Ree, *Lie elements and an algebra associated with shuffles*, Ann. of Math. 68 (1958),
+* R. Ree, _Lie elements and an algebra associated with shuffles_, Ann. of Math. 68 (1958),
   210–220.
-* K.-T. Chen, *Iterated path integrals*, Bull. Amer. Math. Soc. 83 (1977), 831–879.
+* K.-T. Chen, _Iterated path integrals_, Bull. Amer. Math. Soc. 83 (1977), 831–879.
 -/
 
 public section
@@ -48,9 +53,11 @@ namespace List
 
 variable {α : Type*}
 
-/-- The shuffles of two lists, with multiplicity: the interleavings of `u` and `v` that keep the
-order of the entries of each, defined by `[] sh v = [v]`, `u sh [] = [u]` and
-`(a :: u) sh (b :: v) = a :: (u sh (b :: v)) + b :: ((a :: u) sh v)`. -/
+/-- The shuffles of two lists, with multiplicity: the interleavings of $`u` and $`v` that keep the
+order of the entries of each, defined by $`[] \mathbin{\operatorname{sh}} v = [v]`,
+$`u \mathbin{\operatorname{sh}} [] = [u]` and
+$`(a :: u) \mathbin{\operatorname{sh}} (b :: v) = a :: (u \mathbin{\operatorname{sh}} (b :: v)) + b :: ((a :: u) \mathbin{\operatorname{sh}} v)`.
+-/
 def shuffles : List α → List α → List (List α)
   | [], v => [v]
   | a :: u, [] => [a :: u]
@@ -70,7 +77,7 @@ theorem shuffles_cons_cons (a b : α) (u v : List α) :
       (shuffles u (b :: v)).map (a :: ·) ++ (shuffles (a :: u) v).map (b :: ·) := by
   simp [shuffles]
 
-/-- A shuffle of `u` and `v` is a permutation of `u ++ v`. -/
+/-- A shuffle of {lean}`u` and {lean}`v` is a permutation of $`u ++ v`. -/
 theorem perm_append_of_mem_shuffles {u v w : List α} (hw : w ∈ shuffles u v) : w ~ u ++ v := by
   induction u, v using shuffles.induct generalizing w with
   | case1 v => simp_all
@@ -81,13 +88,14 @@ theorem perm_append_of_mem_shuffles {u v w : List α} (hw : w ∈ shuffles u v) 
     · exact (ih₁ hw).cons a
     · exact ((ih₂ hw).cons b).trans perm_middle.symm
 
-/-- Every shuffle of `u` and `v` has length `u.length + v.length`. -/
+/-- Every shuffle of {lean}`u` and {lean}`v` has length {lean}`u.length + v.length`. -/
 theorem length_of_mem_shuffles {u v w : List α} (hw : w ∈ shuffles u v) :
     w.length = u.length + v.length := by
   simpa using (perm_append_of_mem_shuffles hw).length_eq
 
-/-- There are `(u.length + v.length).choose u.length` shuffles of `u` and `v`, counted with
-multiplicity: one for each choice of the positions carrying the entries of `u`. -/
+/-- There are {lean}`(u.length + v.length).choose u.length` shuffles of {lean}`u` and {lean}`v`,
+counted with multiplicity: one for each choice of the positions carrying the entries of {lean}`u`.
+-/
 @[simp]
 theorem length_shuffles (u v : List α) :
     (shuffles u v).length = (u.length + v.length).choose u.length := by
@@ -98,8 +106,8 @@ theorem length_shuffles (u v : List α) :
     simp only [shuffles_cons_cons, length_append, length_map, ih₁, ih₂, length_cons]
     grind
 
-/-- The shuffle product is commutative, with multiplicities: `u sh v` and `v sh u` agree up to
-order. -/
+/-- The shuffle product is commutative, with multiplicities: $`u \mathbin{\operatorname{sh}} v` and
+$`v \mathbin{\operatorname{sh}} u` agree up to order. -/
 theorem perm_shuffles_comm (u v : List α) : shuffles u v ~ shuffles v u := by
   induction u, v using shuffles.induct with
   | case1 v => simp

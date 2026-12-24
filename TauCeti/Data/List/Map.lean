@@ -6,22 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subtracting and adding back a constant along a list
 
-If every entry is at least `c`, subtracting `c` and adding it back recovers the list for truncated
-subtraction, in any type where `tsub_add_cancel_of_le` holds (`List.map_add_map_tsub`).
-On `ℕ`, it is the list counterpart of `Nat.Partition.map_add_map_sub_parts` in
-`TauCeti/Combinatorics/Enumerative/Partition/Basic.lean`.
+If every entry is at least $`c`, subtracting $`c` and adding it back recovers the list for truncated
+subtraction, in any type where {name}`tsub_add_cancel_of_le` holds
+({forward}`List.map_add_map_tsub`). On $`\mathbb{N}`, it is the list counterpart of
+{name (scope := "TauCeti.Combinatorics.Enumerative.Partition.Basic")}`Nat.Partition.map_add_map_sub_parts`
+in {module -checked}`TauCeti.Combinatorics.Enumerative.Partition.Basic`.
 -/
 
 public section
 
 namespace List
 
-/-- If every entry of a list is at least `c`, subtracting `c` from each entry and adding it back
-recovers the list (truncated subtraction, as in `tsub_add_cancel_of_le`). -/
+/-- If every entry of a list is at least {lean}`c`, subtracting {lean}`c` from each entry and adding
+it back recovers the list (truncated subtraction, as in {name}`tsub_add_cancel_of_le`). -/
 theorem map_add_map_tsub {α : Type*} [AddCommSemigroup α] [PartialOrder α] [ExistsAddOfLE α]
     [AddLeftMono α] [Sub α] [OrderedSub α] {l : List α} {c : α} (h : ∀ a ∈ l, c ≤ a) :
     (l.map (· - c)).map (· + c) = l := by

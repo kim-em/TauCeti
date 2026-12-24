@@ -7,49 +7,55 @@ module
 
 public import TauCeti.Computability.SingleOracle.Evaln
 public import TauCeti.Computability.Primrec.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded evaluation of oracle programs is primitive recursive
 
-Bounded evaluation `TauCeti.Oracle.Single.Code.evaln σ k c n` runs the program `c` on the input
-`n` with fuel `k` against the oracle answers `σ`. This file proves that the run, its output and its
-use, is primitive recursive in the program, the fuel and the input, uniformly in a parameter on
-which the oracle answers depend primitive recursively. The finite oracle data of a stage
-construction are the main instances: a finite oracle string `l`, answering `l[z]?`, and a finite
-set `D`, given by its binary code and answering `1` on `D` and `0` outside it.
+Bounded evaluation {forward_lean}`TauCeti.Oracle.Single.Code.evaln σ k c n` runs the program $`c` on
+the input $`n` with fuel $`k` against the oracle answers $`\sigma`. This file proves that the run,
+its output and its use, is primitive recursive in the program, the fuel and the input, uniformly in
+a parameter on which the oracle answers depend primitive recursively. The finite oracle data of a
+stage construction are the main instances: a finite oracle string $`l`, answering $`l[z]?`, and a
+finite set $`D`, given by its binary code and answering $`1` on $`D` and $`0` outside it.
 
-This is what makes stage computations effective: for instance, whether `Φ_{e,s}^{A_s}(x)`
-converges, with which output and with which use, is primitive recursive in `e`, `s`, `x` and the
-binary code of the finite stage `A_s`.
+This is what makes stage computations effective: for instance, whether $`\Phi_{e,s}^{A_s}(x)`
+converges, with which output and with which use, is primitive recursive in $`e`, $`s`, $`x` and the
+binary code of the finite stage $`A_s`.
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code.Halt.equivProd`: a successful run is its output and its use. This
-  equivalence gives the `Primcodable` instance of `TauCeti.Oracle.Single.Code.Halt`.
+* {forward}`TauCeti.Oracle.Single.Code.Halt.equivProd`: a successful run is its output and its use.
+  This equivalence gives the {name}`Primcodable` instance of
+  {name}`TauCeti.Oracle.Single.Code.Halt`.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.Halt.primrec_output`, `TauCeti.Oracle.Single.Code.Halt.primrec_use`,
-  `TauCeti.Oracle.Single.Code.Halt.primrec₂_mk`: the output, the use and the constructor of
+* {forward}`TauCeti.Oracle.Single.Code.Halt.primrec_output`,
+  {forward}`TauCeti.Oracle.Single.Code.Halt.primrec_use`,
+  {forward}`TauCeti.Oracle.Single.Code.Halt.primrec₂_mk`: the output, the use and the constructor of
   successful runs are primitive recursive.
-* `TauCeti.Oracle.Single.Code.primrec_evaln`: bounded evaluation is primitive recursive, uniformly
-  in a parameter on which the oracle answers depend primitive recursively.
-* `TauCeti.Oracle.Single.Code.primrec_stageUse`: the stage use is primitive recursive, uniformly
-  in the same way.
-* `TauCeti.Oracle.Single.Code.primrec_evaln_list`: bounded evaluation against a finite oracle
-  string is primitive recursive in the string.
-* `TauCeti.Oracle.Single.Code.primrec_evaln_equivBitIndices`: bounded evaluation against a finite
-  set, answering `1` on the set and `0` outside it, is primitive recursive in the binary code of
-  the set.
-* `TauCeti.Oracle.Single.Code.primrec₂_setAnswers_equivBitIndices`: the answers of a finite set
-  are primitive recursive in its binary code.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_evaln`: bounded evaluation is primitive recursive,
+  uniformly in a parameter on which the oracle answers depend primitive recursively.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_stageUse`: the stage use is primitive recursive,
+  uniformly in the same way.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_evaln_list`: bounded evaluation against a finite
+  oracle string is primitive recursive in the string.
+* {forward}`TauCeti.Oracle.Single.Code.primrec_evaln_equivBitIndices`: bounded evaluation against a
+  finite set, answering $`1` on the set and $`0` outside it, is primitive recursive in the binary
+  code of the set.
+* {forward}`TauCeti.Oracle.Single.Code.primrec₂_setAnswers_equivBitIndices`: the answers of a finite
+  set are primitive recursive in its binary code.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.1.
-* The proof follows Mathlib's `Nat.Partrec.Code.primrec_evaln`: a course-of-values recursion on
-  `Nat.pair k (encode c)` whose table lists the runs at fuel `k` of the program `c`, extended by
-  the oracle instruction, the use and the parameter.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.1.
+* The proof follows Mathlib's {name}`Nat.Partrec.Code.primrec_evaln`: a course-of-values recursion
+  on {forward_lean (ns := TauCeti.Oracle.Single.Code)}`Nat.pair k (Encodable.encode (c : Code))`
+  whose table lists the runs at fuel $`k` of the program $`c`, extended by the oracle instruction,
+  the use and the parameter.
 -/
 
 public section
@@ -97,9 +103,10 @@ end Halt
 
 /-! ### One step of bounded evaluation -/
 
-/-- The run at fuel `k + 1` of the program `c` on an input `n ≤ k`, computed from the runs looked
-up in `F`: `F (k + 1) c' n'` for the immediate subprograms `c'` of `c`, and `F k c n'` for the
-recursive calls of `prec` and `rfind'`. With `F = evaln σ` this is `evaln σ (k + 1) c n`. -/
+/-- The run at fuel $`k + 1` of the program $`c` on an input $`n \le k`, computed from the runs
+looked up in {lean}`F`: $`F(k + 1, c', n')` for the immediate subprograms $`c'` of $`c`, and
+$`F(k, c, n')` for the recursive calls of {name}`prec` and {name}`rfind'`. With {lean}`F = evaln σ`
+this is {forward_lean}`evaln σ (k + 1) c n`. -/
 private def evalnStep (σ : ℕ → Option ℕ) (F : ℕ → Code → ℕ → Option Halt) (k : ℕ) :
     Code → ℕ → Option Halt
   | zero, _ => some ⟨0, 0⟩
@@ -122,8 +129,8 @@ private def evalnStep (σ : ℕ → Option ℕ) (F : ℕ → Code → ℕ → Op
 
 variable {σ : ℕ → Option ℕ}
 
-/-- On inputs within the fuel, bounded evaluation at fuel `k + 1` is one step from the runs at
-fuel `k + 1` of the subprograms and at fuel `k` of the program. -/
+/-- On inputs within the fuel, bounded evaluation at fuel $`k + 1` is one step from the runs at
+fuel $`k + 1` of the subprograms and at fuel {lean}`k` of the program. -/
 private theorem evaln_succ_eq_evalnStep {k n : ℕ} (hn : n ≤ k) (c : Code) :
     evaln σ (k + 1) c n = evalnStep σ (evaln σ) k c n := by
   refine Option.ext fun d => ?_
@@ -138,8 +145,8 @@ private theorem evaln_succ_eq_evalnStep {k n : ℕ} (hn : n ≤ k) (c : Code) :
     split_ifs with h0 <;> simp [h0, eq_comm]
   | _ => simp [evalnStep, hn, Option.bind_eq_some_iff, Option.map_eq_some_iff, @eq_comm Halt]
 
-/-- One step only looks up runs at pairs `Nat.pair k' (encode c')` below
-`Nat.pair (k + 1) (encode c)`. -/
+/-- One step only looks up runs at pairs {forward_lean}`Nat.pair k' (encode (c' : Code))` below
+{lean}`Nat.pair (k + 1) (encode c)`. -/
 private theorem evalnStep_congr {F F' : ℕ → Code → ℕ → Option Halt} {k : ℕ} {c : Code}
     (h : ∀ k' c', Nat.pair k' (encode c') < Nat.pair (k + 1) (encode c) → F k' c' = F' k' c')
     (n : ℕ) : evalnStep σ F k c n = evalnStep σ F' k c n := by
@@ -161,13 +168,13 @@ private theorem evalnStep_congr {F F' : ℕ → Code → ℕ → Option Halt} {k
 
 /-! ### The course-of-values table -/
 
-/-- The entry of the table at `q = Nat.pair k (encode c)`: the runs at fuel `k` of the program
-`c` on the inputs below `k`. -/
+/-- The entry of the table at {forward_lean}`q = Nat.pair k (encode (c : Code))`: the runs at fuel
+$`k` of the program $`c` on the inputs below $`k`. -/
 private def evalnTable (σ : ℕ → Option ℕ) (q : ℕ) : List (Option Halt) :=
   (List.range (ofNat (ℕ × Code) q).1).map
     (evaln σ (ofNat (ℕ × Code) q).1 (ofNat (ℕ × Code) q).2)
 
-/-- Looking up the run at fuel `k` of the program `c` on the input `n` in a table. -/
+/-- Looking up the run at fuel $`k` of the program $`c` on the input {lean}`n` in a table. -/
 private def lup (L : List (List (Option Halt))) (p : ℕ × Code) (n : ℕ) : Option Halt :=
   L[encode p]?.bind fun l => l[n]?.bind id
 
@@ -177,8 +184,8 @@ private theorem primrec_lup {β : Type*} [Primcodable β] {L : β → List (List
   option_bind (list_getElem?.comp hL (encode_iff.2 hp)) <|
     option_bind (list_getElem?.comp snd (hn.comp fst)) Primrec₂.right
 
-/-- The table entry of the program `c` at fuel `k` lists the runs on the inputs below `k`, and
-there are none on the other inputs. -/
+/-- The table entry of the program {lean}`c` at fuel {lean}`k` lists the runs on the inputs below
+{lean}`k`, and there are none on the other inputs. -/
 private theorem getElem?_evalnTable_bind (k : ℕ) (c : Code) (n : ℕ) :
     (evalnTable σ (encode (k, c)))[n]?.bind id = evaln σ k c n := by
   rw [evalnTable, ofNat_encode, List.getElem?_map]
@@ -194,8 +201,8 @@ private theorem lup_evalnTable {P k : ℕ} {c : Code} (h : encode (k, c) < P) (n
   rw [lup, List.getElem?_map, List.getElem?_range h, Option.map_some, Option.bind_some]
   exact getElem?_evalnTable_bind k c n
 
-/-- The step of the course-of-values recursion: the table entry at `L.length` from the entries
-`L` below it. -/
+/-- The step of the course-of-values recursion: the table entry at {lean}`L.length` from the entries
+{lean}`L` below it. -/
 private def evalnTableStep (σ : ℕ → Option ℕ) (L : List (List (Option Halt))) :
     Option (List (Option Halt)) :=
   some <| (List.range (ofNat (ℕ × Code) L.length).1).map fun n =>
@@ -217,15 +224,17 @@ private theorem evalnTableStep_eq (q : ℕ) :
 
 /-! ### Primitive recursiveness -/
 
-/-- The run combining two successive runs `d₁` and `d₂`: the output of `d₂` and the larger use. -/
+/-- The run combining two successive runs {lean}`d₁` and {lean}`d₂`: the output of {lean}`d₂` and
+the larger use. -/
 private theorem primrec_mk_output_max_use {γ : Type*} [Primcodable γ] {d₁ d₂ : γ → Halt}
     (h₁ : Primrec d₁) (h₂ : Primrec d₂) :
     Primrec fun x => (⟨(d₂ x).output, max (d₁ x).use (d₂ x).use⟩ : Halt) :=
   Halt.primrec₂_mk.comp (Halt.primrec_output.comp h₂)
     (nat_max.comp (Halt.primrec_use.comp h₁) (Halt.primrec_use.comp h₂))
 
-/-- The `prec` clause of `evalnStep` is primitive recursive in the context and the two components
-of the program: the base program at zero, the recursion and the step program at a successor. -/
+/-- The {name}`prec` clause of {name}`evalnStep` is primitive recursive in the context and the two
+components of the program: the base program at zero, the recursion and the step program at a
+successor. -/
 private theorem primrec_evalnStep_prec {β : Type*} [Primcodable β]
     {L : β → List (List (Option Halt))} {k n : β → ℕ} (hL : Primrec L) (hk : Primrec k)
     (hn : Primrec n) :
@@ -255,8 +264,8 @@ private theorem primrec_evalnStep_prec {β : Type*} [Primcodable β]
         (Primrec₂.natPair.comp (snd.comp fst) (hout.comp snd)))) <| .mk <|
     primrec_mk_output_max_use (snd.comp fst) snd
 
-/-- The `rfind'` clause of `evalnStep` is primitive recursive in the context and the component of
-the program: the program at the current point, then the search from the next point. -/
+/-- The {name}`rfind'` clause of {name}`evalnStep` is primitive recursive in the context and the
+component of the program: the program at the current point, then the search from the next point. -/
 private theorem primrec_evalnStep_rfind' {β : Type*} [Primcodable β]
     {L : β → List (List (Option Halt))} {k n : β → ℕ} (hL : Primrec L) (hk : Primrec k)
     (hn : Primrec n) :
@@ -329,10 +338,10 @@ private theorem primrec_evalnStep {σ : α → ℕ → Option ℕ} (hσ : Primre
   · exact primrec_evalnStep_prec hL hk hn
   · exact primrec_evalnStep_rfind' hL hk hn
 
-/-- **Bounded evaluation is primitive recursive**, uniformly in a parameter `a` on which the
-oracle answers `σ a` depend primitive recursively: the output and the use of the run of the program
-`c` on the input `n` with fuel `k` against `σ a`, or its failure, are primitive recursive in
-`a`, `k`, `c` and `n`. -/
+/-- *Bounded evaluation is primitive recursive*, uniformly in a parameter $`a` on which the oracle
+answers $`\sigma a` depend primitive recursively: the output and the use of the run of the program
+$`c` on the input $`n` with fuel $`k` against $`\sigma a`, or its failure, are primitive recursive
+in $`a`, $`k`, $`c` and $`n`. -/
 theorem primrec_evaln {σ : α → ℕ → Option ℕ} (hσ : Primrec₂ σ) :
     Primrec fun p : α × ℕ × Code × ℕ => evaln (σ p.1) p.2.1 p.2.2.1 p.2.2.2 := by
   have hstep : Primrec₂ fun a L => evalnTableStep (σ a) L := by
@@ -350,7 +359,7 @@ theorem primrec_evaln {σ : α → ℕ → Option ℕ} (hσ : Primrec₂ σ) :
   exact getElem?_evalnTable_bind (σ := σ p.1) _ _ _
 
 /-- Bounded query answers are primitive recursive in the oracle parameter, the two bounds,
-the program and the address, provided the parameter type is `Primcodable` and answer lookup
+the program and the address, provided the parameter type is {name}`Primcodable` and answer lookup
 is primitive recursive jointly in the parameter and address. -/
 theorem primrec_boundedAnswers
     {answers : α → ℕ → Option ℕ} (hσ : Primrec₂ answers) :
@@ -365,8 +374,8 @@ theorem primrec_boundedAnswers
   exact (option_bind ((primrec_evaln hσ).comp fst) hguard).of_eq fun _ => by
     rw [boundedAnswers_def]
 
-/-- The stage use is primitive recursive, uniformly in a parameter `a` on which the answers `σ a`
-depend primitive recursively, and in the fuel, the program and the argument. -/
+/-- The stage use is primitive recursive, uniformly in a parameter $`a` on which the answers
+$`\sigma a` depend primitive recursively, and in the fuel, the program and the argument. -/
 theorem primrec_stageUse {σ : α → ℕ → Option ℕ} (hσ : Primrec₂ σ) :
     Primrec fun p : α × ℕ × Code × ℕ => stageUse (σ p.1) p.2.1 p.2.2.1 p.2.2.2 :=
   (option_getD.comp (option_map (primrec_evaln hσ) (Halt.primrec_use.comp snd).to₂)
@@ -375,23 +384,24 @@ theorem primrec_stageUse {σ : α → ℕ → Option ℕ} (hσ : Primrec₂ σ) 
     | none => simp [stageUse_eq_zero_of_evaln_eq_none h]
     | some d => simp [stageUse_eq_of_evaln_eq_some h]
 
-/-- Bounded evaluation against a finite oracle string `l`, which answers `l[z]?` at `z`, is
+/-- Bounded evaluation against a finite oracle string $`l`, which answers $`l[z]?` at $`z`, is
 primitive recursive in the string, the fuel, the program and the input. -/
 theorem primrec_evaln_list :
     Primrec fun p : List ℕ × ℕ × Code × ℕ => evaln (fun z => p.1[z]?) p.2.1 p.2.2.1 p.2.2.2 :=
   primrec_evaln list_getElem?
 
-/-- Bounded evaluation against a finite set, given by its binary code `m` and answering `1` on the
-set `Finset.equivBitIndices m` and `0` outside it, is primitive recursive in the code, the fuel,
-the program and the input. -/
+/-- Bounded evaluation against a finite set, given by its binary code $`m` and answering $`1` on the
+set {forward_lean}`Finset.equivBitIndices m` and $`0` outside it, is primitive recursive in the
+code, the fuel, the program and the input. -/
 theorem primrec_evaln_equivBitIndices :
     Primrec fun p : ℕ × ℕ × Code × ℕ =>
       evaln (fun z => some (if z ∈ Finset.equivBitIndices p.1 then 1 else 0))
         p.2.1 p.2.2.1 p.2.2.2 :=
   primrec_evaln <| (option_some.comp (Primrec.ite mem_equivBitIndices (const 1) (const 0))).to₂
 
-/-- The answers of a finite set given by its binary code `m`, `1` on `Finset.equivBitIndices m`
-and `0` outside it, are primitive recursive in the code and the address. -/
+/-- The answers of a finite set given by its binary code $`m`, $`1` on
+{forward_lean}`Finset.equivBitIndices m` and $`0` outside it, are primitive recursive in the code
+and the address. -/
 theorem primrec₂_setAnswers_equivBitIndices :
     Primrec₂ fun m z => setAnswers (Finset.equivBitIndices m : Set ℕ) z :=
   (option_some.comp indicator_equivBitIndices).of_eq fun _ => by simp

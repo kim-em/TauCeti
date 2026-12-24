@@ -7,20 +7,30 @@ module
 
 public import TauCeti.Computability.SingleOracle.Code
 public import TauCeti.Computability.TuringDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded evaluation of oracle programs, with use
 
-This file defines `TauCeti.Oracle.Single.Code.evaln σ k c n`, the run of the program `c` on the
-input `n` with fuel `k` against the oracle answers `σ : ℕ → Option ℕ`. A successful run records its
-output together with its **use**: one more than the largest oracle address it queried, or `0` when
-it made no query. An answer `σ z = none` means that no answer is supplied at `z`, not a negative
-answer; a run that queries there fails. A finite oracle string `l` is the case `fun z => l[z]?`,
-and a total oracle `O : ℕ → ℕ` the case `fun z => some (O z)`.
+This file defines {forward_lean}`TauCeti.Oracle.Single.Code.evaln σ k c n`, the run of the program
+$`c` on the input $`n` with fuel $`k` against the oracle answers
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`(σ : ℕ → Option ℕ)`. A successful run records its
+output together with its *use*: one more than the largest oracle address it queried, or $`0` when it
+made no query. An answer
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`(σ : ℕ → Option ℕ) z = none` means that no answer
+is supplied at $`z`, not a negative answer; a run that queries there fails. A finite oracle string
+$`l` is the case {forward_lean (ns := TauCeti.Oracle.Single.Code)}`fun (z : ℕ) => (l : List ℕ)[z]?`,
+and a total oracle $`O : \mathbb{N} \to \mathbb{N}` the case
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`fun (z : ℕ) => some ((O : ℕ → ℕ) z)`.
 
-Bounded evaluation follows Mathlib's `Nat.Partrec.Code.evaln`: at fuel `k + 1` a run fails on
-inputs above `k`, and the recursions of `prec` and `rfind'` consume fuel. Hence a run at fuel `k`
-has input below `k` and queries only addresses below `k`, so its use is at most `k`.
+Bounded evaluation follows Mathlib's {name}`Nat.Partrec.Code.evaln`: at fuel $`k + 1` a run fails on
+inputs above $`k`, and the recursions of
+{forward_lean (ns := TauCeti.Oracle.Single.Code.instDecidableEqHalt)}`prec` and
+{forward_lean (ns := TauCeti.Oracle.Single.Code.instDecidableEqHalt)}`rfind'` consume fuel. Hence a
+run at fuel $`k` has input below $`k` and queries only addresses below $`k`, so its use is at most
+$`k`.
 
 Use is what makes oracle computations finitary: a successful run reads only the answers below its
 use, so it succeeds unchanged against any answers agreeing there, and its output is then a value of
@@ -28,71 +38,78 @@ the program relative to every oracle extending those answers.
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code.Halt`: the output and use of a successful run.
-* `TauCeti.Oracle.Single.Code.evaln`: bounded evaluation against oracle answers.
-* `TauCeti.Oracle.Single.Code.boundedAnswers`: answers computed within separate fuel and use bounds.
-* `TauCeti.Oracle.Single.Code.stageUse`: the use of a run, or `0` when it fails.
-* `TauCeti.Oracle.Single.Code.setAnswers`: the answers of the characteristic function of a set.
+* {forward}`TauCeti.Oracle.Single.Code.Halt`: the output and use of a successful run.
+* {forward}`TauCeti.Oracle.Single.Code.evaln`: bounded evaluation against oracle answers.
+* {forward}`TauCeti.Oracle.Single.Code.boundedAnswers`: answers computed within separate fuel and
+  use bounds.
+* {forward}`TauCeti.Oracle.Single.Code.stageUse`: the use of a run, or $`0` when it fails.
+* {forward}`TauCeti.Oracle.Single.Code.setAnswers`: the answers of the characteristic function of a
+  set.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.evaln_succ_pair_eq_some` and its neighbours: the clauses of bounded
-  evaluation, one for each program constructor.
-* `TauCeti.Oracle.Single.Code.evaln_mono`: a successful run persists, with the same output and
-  use, at larger fuel; `TauCeti.Oracle.Single.Code.evaln_unique`: its output and use do not
-  depend on the fuel.
-* `TauCeti.Oracle.Single.Code.evaln_bound`, `TauCeti.Oracle.Single.Code.evaln_use_le`,
-  `TauCeti.Oracle.Single.Code.evaln_use_le_of_forall_eq_none`: the input and the use of a run at
-  fuel `k` are below `k`, respectively at most `k`, and the use is at most `m` when no answers are
-  supplied from `m` onwards.
-* `TauCeti.Oracle.Single.Code.evaln_eq_some_of_eqOn`: the **use principle**, a run succeeds with
-  the same output and use against answers agreeing below its use.
-* `TauCeti.Oracle.Single.Code.evaln_sound`: the output of a successful run is a value of the
-  program relative to every oracle whose values include the answers below the use.
-* `TauCeti.Oracle.Single.Code.mem_eval_iff_exists_evaln`: when the answers are exactly the values
-  of an oracle, the values of a program relative to that oracle are exactly the outputs of its
-  successful runs.
-* `TauCeti.Oracle.Single.Code.mem_eval_iff_exists_evaln_range_map`: the values of a program
+* {forward}`TauCeti.Oracle.Single.Code.evaln_succ_pair_eq_some` and its neighbours: the clauses of
+  bounded evaluation, one for each program constructor.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_mono`: a successful run persists, with the same output
+  and use, at larger fuel; {forward}`TauCeti.Oracle.Single.Code.evaln_unique`: its output and use do
+  not depend on the fuel.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_bound`,
+  {forward}`TauCeti.Oracle.Single.Code.evaln_use_le`,
+  {forward}`TauCeti.Oracle.Single.Code.evaln_use_le_of_forall_eq_none`: the input and the use of a
+  run at fuel $`k` are below $`k`, respectively at most $`k`, and the use is at most $`m` when no
+  answers are supplied from $`m` onwards.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_eq_some_of_eqOn`: the *use principle*, a run succeeds
+  with the same output and use against answers agreeing below its use.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_sound`: the output of a successful run is a value of
+  the program relative to every oracle whose values include the answers below the use.
+* {forward}`TauCeti.Oracle.Single.Code.mem_eval_iff_exists_evaln`: when the answers are exactly the
+  values of an oracle, the values of a program relative to that oracle are exactly the outputs of
+  its successful runs.
+* {forward}`TauCeti.Oracle.Single.Code.mem_eval_iff_exists_evaln_range_map`: the values of a program
   relative to a total oracle are exactly the outputs of its successful runs against the finite
   initial segments of the oracle.
-* `TauCeti.Oracle.Single.Code.mem_eval_oracle_iff_exists_evaln_finset`,
-  `TauCeti.Oracle.Single.Code.dom_eval_oracle_iff_exists_evaln_finset`: the values and halting
-  of a program relative to a set oracle are witnessed by successful runs against finite sets
+* {forward}`TauCeti.Oracle.Single.Code.mem_eval_oracle_iff_exists_evaln_finset`,
+  {forward}`TauCeti.Oracle.Single.Code.dom_eval_oracle_iff_exists_evaln_finset`: the values and
+  halting of a program relative to a set oracle are witnessed by successful runs against finite sets
   agreeing with the oracle below the use.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter III.1, in
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter III.1, in
   particular the use principle III.1.9.
 * [PR #44791](https://github.com/TauCetiProject/TauCeti/pull/44791) introduced the finite-family
   raw-run preservation argument using the largest recorded use.
 * The definition and the proofs of persistence, soundness and completeness follow Mathlib's
-  `Nat.Partrec.Code.evaln`, `Nat.Partrec.Code.evaln_mono`, `Nat.Partrec.Code.evaln_sound` and
-  `Nat.Partrec.Code.evaln_complete`, extended by the oracle instruction and the use.
+  {name}`Nat.Partrec.Code.evaln`, {name}`Nat.Partrec.Code.evaln_mono`,
+  {name}`Nat.Partrec.Code.evaln_sound` and {name}`Nat.Partrec.Code.evaln_complete`, extended by the
+  oracle instruction and the use.
 -/
 
 public section
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- A successful finite run of a program: its `output`, and its `use`, one more than the largest
-oracle address it queried, or `0` when it made no query. -/
+/-- A successful finite run of a program: its
+{forward (full := TauCeti.Oracle.Single.Code.Halt.output)}`output`, and its
+{forward (full := TauCeti.Oracle.Single.Code.Halt.use)}`use`, one more than the largest oracle
+address it queried, or $`0` when it made no query. -/
 @[ext]
 structure Halt where
   /-- The output of the run. -/
   output : ℕ
-  /-- One more than the largest address queried, or `0` when the run made no query. -/
+  /-- One more than the largest address queried, or $`0` when the run made no query. -/
   use : ℕ
   deriving DecidableEq
 
-/-- Bounded evaluation of a program with fuel `k` against the oracle answers `σ`, where `σ z = none`
-means that no answer is supplied at `z`. A successful run returns its output and its use; see
-`TauCeti.Oracle.Single.Code.Halt`.
+/-- Bounded evaluation of a program with fuel $`k` against the oracle answers {lean}`σ`, where
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`(σ : ℕ → Option ℕ) z = none` means that no answer
+is supplied at $`z`. A successful run returns its output and its use; see
+{name}`TauCeti.Oracle.Single.Code.Halt`.
 
-As in `Nat.Partrec.Code.evaln`, at fuel `k + 1` each instruction fails on inputs above `k`, and the
-recursive calls of `prec` and `rfind'` at the next argument use fuel `k`. The `oracle` instruction
-queries `σ` at its input `n` and has use `n + 1`; the other basic instructions have use `0`, and a
-compound program has the largest use of the runs it makes. -/
+As in {name}`Nat.Partrec.Code.evaln`, at fuel $`k + 1` each instruction fails on inputs above $`k`,
+and the recursive calls of {name}`prec` and {name}`rfind'` at the next argument use fuel $`k`. The
+{name}`oracle` instruction queries {lean}`σ` at its input $`n` and has use $`n + 1`; the other basic
+instructions have use $`0`, and a compound program has the largest use of the runs it makes. -/
 def evaln (σ : ℕ → Option ℕ) : ℕ → Code → ℕ → Option Halt
   | 0, _ => fun _ => none
   | k + 1, zero => fun n => do
@@ -147,41 +164,42 @@ theorem evaln_zero (c : Code) (n : ℕ) : evaln σ 0 c n = none := by
 
 variable {k n : ℕ} {d : Halt}
 
-/-- The `zero` instruction returns `0` without queries. -/
+/-- The {name}`zero` instruction returns $`0` without queries. -/
 @[simp]
 theorem evaln_succ_zero_eq_some : evaln σ (k + 1) zero n = some d ↔ n ≤ k ∧ d = ⟨0, 0⟩ := by
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- The `succ` instruction returns the successor of its input without queries. -/
+/-- The {name}`succ` instruction returns the successor of its input without queries. -/
 @[simp]
 theorem evaln_succ_succ_eq_some : evaln σ (k + 1) succ n = some d ↔ n ≤ k ∧ d = ⟨n + 1, 0⟩ := by
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- The `left` instruction returns the first component of its input without queries. -/
+/-- The {name}`left` instruction returns the first component of its input without queries. -/
 @[simp]
 theorem evaln_succ_left_eq_some :
     evaln σ (k + 1) left n = some d ↔ n ≤ k ∧ d = ⟨n.unpair.1, 0⟩ := by
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- The `right` instruction returns the second component of its input without queries. -/
+/-- The {name}`right` instruction returns the second component of its input without queries. -/
 @[simp]
 theorem evaln_succ_right_eq_some :
     evaln σ (k + 1) right n = some d ↔ n ≤ k ∧ d = ⟨n.unpair.2, 0⟩ := by
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- The `oracle` instruction returns the answer at its input `n`, when one is supplied, with use
-`n + 1`. -/
+/-- The {name}`oracle` instruction returns the answer at its input {lean}`n`, when one is supplied,
+with use $`n + 1`. -/
 @[simp]
 theorem evaln_succ_oracle_eq_some :
     evaln σ (k + 1) oracle n = some d ↔ n ≤ k ∧ ∃ y, σ n = some y ∧ d = ⟨y, n + 1⟩ := by
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- `pair cf cg` pairs the outputs of runs of `cf` and `cg`, with the larger of their uses. -/
+/-- {lean}`pair cf cg` pairs the outputs of runs of {lean}`cf` and {lean}`cg`, with the larger of
+their uses. -/
 @[simp]
 theorem evaln_succ_pair_eq_some {cf cg : Code} :
     evaln σ (k + 1) (pair cf cg) n = some d ↔ n ≤ k ∧ ∃ df dg,
@@ -190,7 +208,8 @@ theorem evaln_succ_pair_eq_some {cf cg : Code} :
   simp only [evaln, bind, Option.bind_eq_some_iff, Option.guard_eq_some', exists_const]
   grind
 
-/-- `comp cf cg` runs `cg`, then `cf` on its output, with the larger of their uses. -/
+/-- {lean}`comp cf cg` runs {lean}`cg`, then {lean}`cf` on its output, with the larger of their
+uses. -/
 @[simp]
 theorem evaln_succ_comp_eq_some {cf cg : Code} :
     evaln σ (k + 1) (comp cf cg) n = some d ↔ n ≤ k ∧ ∃ dg df,
@@ -219,9 +238,9 @@ theorem evaln_succ_prec_succ_eq_some {cf cg : Code} {a y : ℕ} :
     Option.guard_eq_some', exists_const]
   grind
 
-/-- One bounded search step checks the paired input against the fuel and probes `cf`. A zero
-result returns `m` with the probe's use. A nonzero result continues the search at `m + 1` with
-one less fuel and takes the maximum of the two uses. -/
+/-- One bounded search step checks the paired input against the fuel and probes {lean}`cf`. A zero
+result returns {lean}`m` with the probe's use. A nonzero result continues the search at $`m + 1`
+with one less fuel and takes the maximum of the two uses. -/
 theorem evaln_succ_rfind' {cf : Code} {a m : ℕ} :
     evaln σ (k + 1) (rfind' cf) (Nat.pair a m) = (do
       guard (Nat.pair a m ≤ k)
@@ -234,9 +253,9 @@ theorem evaln_succ_rfind' {cf : Code} {a m : ℕ} :
   rw [evaln]
   simp only [Nat.unpaired, Nat.unpair_pair]
 
-/-- `rfind' cf` probes `cf` at `Nat.pair a m`. A zero output returns `m`. A nonzero output
-continues at `Nat.pair a (m + 1)` with one less fuel. The search records the largest use of
-its probes. -/
+/-- {lean}`rfind' cf` probes {lean}`cf` at {lean}`Nat.pair a m`. A zero output returns {lean}`m`. A
+nonzero output continues at {lean}`Nat.pair a (m + 1)` with one less fuel. The search records the
+largest use of its probes. -/
 @[simp]
 theorem evaln_succ_rfind'_eq_some {cf : Code} {a m : ℕ} :
     evaln σ (k + 1) (rfind' cf) (Nat.pair a m) = some d ↔ Nat.pair a m ≤ k ∧
@@ -249,7 +268,7 @@ theorem evaln_succ_rfind'_eq_some {cf : Code} {a m : ℕ} :
   split_ifs with h <;>
     simp only [h, Option.pure_def, Option.some.injEq, Option.bind_eq_some_iff] <;> grind
 
-/-- A successful run at fuel `k` has input below `k`. -/
+/-- A successful run at fuel {lean}`k` has input below {lean}`k`. -/
 theorem evaln_bound : ∀ {k c n d}, evaln σ k c n = some d → n < k
   | 0, c, n, d, h => by simp at h
   | k + 1, c, n, d, h => by
@@ -257,13 +276,13 @@ theorem evaln_bound : ∀ {k c n d}, evaln σ k c n = some d → n < k
       cases c <;> rw [evaln] at h <;> exact this h
     simpa [Option.bind_eq_some_iff] using Nat.lt_succ_of_le
 
-/-- A run at fuel `k` fails on every input at or above `k`. -/
+/-- A run at fuel {lean}`k` fails on every input at or above {lean}`k`. -/
 theorem evaln_eq_none_of_le {c : Code} (h : k ≤ n) : evaln σ k c n = none :=
   Option.eq_none_iff_forall_ne_some.2 fun _ hd => (evaln_bound hd).not_ge h
 
-/-- A bounded run of `comp oracle t` queries the address returned by `t` if it is below the fuel
-and an answer is supplied. Its use is the maximum of the address computation's use and one more
-than the queried address. -/
+/-- A bounded run of {lean}`comp oracle t` queries the address returned by {lean}`t` if it is below
+the fuel and an answer is supplied. Its use is the maximum of the address computation's use and one
+more than the queried address. -/
 theorem evaln_comp_oracle (t : Code) : evaln σ k (comp oracle t) n =
     (evaln σ k t n).bind (fun r =>
       if r.output < k then (σ r.output).map (fun y => ⟨y, max r.use (r.output + 1)⟩)
@@ -283,12 +302,12 @@ theorem evaln_comp_oracle (t : Code) : evaln σ k (comp oracle t) n =
       rw [evaln, ht]
       simp [hn]
 
-/-- Every input is a pairing `Nat.pair a m`, the form in which the clauses for `prec` and
-`rfind'` are stated. -/
+/-- Every input is a pairing {forward_lean}`Nat.pair a m`, the form in which the clauses for
+{name}`prec` and {name}`rfind'` are stated. -/
 private theorem exists_eq_pair (n : ℕ) : ∃ a m, n = Nat.pair a m :=
   ⟨_, _, (Nat.pair_unpair n).symm⟩
 
-/-- **Persistence.** A successful run persists, with the same output and use, at larger fuel. -/
+/-- *Persistence.* A successful run persists, with the same output and use, at larger fuel. -/
 theorem evaln_mono : ∀ {k₁ k₂ c n d}, k₁ ≤ k₂ → evaln σ k₁ c n = some d →
     evaln σ k₂ c n = some d
   | 0, _, _, _, _, _, h => by simp at h
@@ -325,14 +344,15 @@ theorem evaln_mono : ∀ {k₁ k₂ c n d}, k₁ ≤ k₂ → evaln σ k₁ c n 
       exact ⟨hn.trans hl', dx, hf _ _ hdx,
         h.imp_right (And.imp_right (Exists.imp fun _ => And.imp_left (evaln_mono hl')))⟩
 
-/-- **Uniqueness.** Two successful runs of a program on the same input, at any two fuels, have the
+/-- *Uniqueness.* Two successful runs of a program on the same input, at any two fuels, have the
 same output and the same use. -/
 theorem evaln_unique {k₁ k₂ : ℕ} {c : Code} {d₁ d₂ : Halt} (h₁ : evaln σ k₁ c n = some d₁)
     (h₂ : evaln σ k₂ c n = some d₂) : d₁ = d₂ :=
   Option.some.inj <| (evaln_mono (le_max_left k₁ k₂) h₁).symm.trans
     (evaln_mono (le_max_right k₁ k₂) h₂)
 
-/-- A successful run at fuel `k` has use at most `k`: it queries only addresses below `k`. -/
+/-- A successful run at fuel {lean}`k` has use at most {lean}`k`: it queries only addresses below
+{lean}`k`. -/
 theorem evaln_use_le : ∀ {k c n d}, evaln σ k c n = some d → d.use ≤ k
   | 0, _, _, _, h => by simp at h
   | k + 1, c, n, d, h => by
@@ -360,8 +380,8 @@ theorem evaln_use_le : ∀ {k c n d}, evaln σ k c n = some d → d.use ≤ k
       · exact hf _ dx hdx
       · exact max_le (hf _ _ hdx) ((evaln_use_le hd').trans k.le_succ)
 
-/-- If the partial oracle answers `σ` supply `none` at every address `z ≥ m`, then every successful
-bounded run against `σ` has use at most `m`. -/
+/-- If the partial oracle answers {lean}`σ` supply {name}`none` at every address $`z \ge m`, then
+every successful bounded run against {lean}`σ` has use at most {lean}`m`. -/
 theorem evaln_use_le_of_forall_eq_none {m : ℕ} (hσ : ∀ z, m ≤ z → σ z = none) :
     ∀ {k : ℕ} {c : Code} {n : ℕ} {d : Halt}, evaln σ k c n = some d → d.use ≤ m
   | 0, _, _, _, h => by simp at h
@@ -397,9 +417,9 @@ theorem evaln_use_le_of_forall_eq_none {m : ℕ} (hσ : ∀ z, m ≤ z → σ z 
       · exact hf _ dx hdx
       · exact max_le (hf _ _ hdx) (evaln_use_le_of_forall_eq_none hσ hd')
 
-/-- The **stage use** of the run of `c` on `n` with fuel `k` against the answers `σ`: the use of
-the run when it succeeds, and `0` when it fails. A successful run can also have use `0`, so the
-stage use does not record whether the run succeeded. -/
+/-- The *stage use* of the run of {lean}`c` on {lean}`n` with fuel {lean}`k` against the answers
+{lean}`σ`: the use of the run when it succeeds, and $`0` when it fails. A successful run can also
+have use $`0`, so the stage use does not record whether the run succeeded. -/
 def stageUse (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (n : ℕ) : ℕ :=
   ((evaln σ k c n).map Halt.use).getD 0
 
@@ -413,19 +433,19 @@ theorem stageUse_eq_of_evaln_eq_some {c : Code} (h : evaln σ k c n = some d) :
     stageUse σ k c n = d.use := by
   simp [stageUse, h]
 
-/-- The stage use of a failed run is `0`. -/
+/-- The stage use of a failed run is $`0`. -/
 theorem stageUse_eq_zero_of_evaln_eq_none {c : Code} (h : evaln σ k c n = none) :
     stageUse σ k c n = 0 := by
   simp [stageUse, h]
 
-/-- The stage use at fuel `k` is at most `k`. -/
+/-- The stage use at fuel {lean}`k` is at most {lean}`k`. -/
 theorem stageUse_le {c : Code} : stageUse σ k c n ≤ k := by
   cases h : evaln σ k c n with
   | none => simp [stageUse_eq_zero_of_evaln_eq_none h]
   | some d => exact (stageUse_eq_of_evaln_eq_some h).trans_le (evaln_use_le h)
 
-/-- The oracle answers of a set `A`: the values of its characteristic function, supplied at every
-address. -/
+/-- The oracle answers of a set {lean}`A`: the values of its characteristic function, supplied at
+every address. -/
 noncomputable def setAnswers (A : Set ℕ) : ℕ → Option ℕ :=
   fun z => some (A.indicator 1 z)
 
@@ -433,14 +453,15 @@ noncomputable def setAnswers (A : Set ℕ) : ℕ → Option ℕ :=
 theorem setAnswers_apply (A : Set ℕ) (z : ℕ) : setAnswers A z = some (A.indicator 1 z) := by
   simp [setAnswers]
 
-/-- The answers of two sets agree on `S` exactly when the sets have the same members in `S`. -/
+/-- The answers of two sets agree on {lean}`S` exactly when the sets have the same members in
+{lean}`S`. -/
 theorem eqOn_setAnswers_iff {A B S : Set ℕ} :
     Set.EqOn (setAnswers A) (setAnswers B) S ↔ ∀ z ∈ S, (z ∈ A ↔ z ∈ B) := by
   refine forall₂_congr fun z _ => ?_
   by_cases hA : z ∈ A <;> by_cases hB : z ∈ B <;> simp [hA, hB]
 
-/-- **The use principle.** A successful run against the answers `σ` succeeds with the same output
-and use against any answers `τ` agreeing with `σ` below its use. -/
+/-- *The use principle.* A successful run against the answers {lean}`σ` succeeds with the same
+output and use against any answers {lean}`τ` agreeing with {lean}`σ` below its use. -/
 theorem evaln_eq_some_of_eqOn {τ : ℕ → Option ℕ} : ∀ {k c n d}, evaln σ k c n = some d →
     Set.EqOn σ τ (Set.Iio d.use) → evaln τ k c n = some d
   | 0, _, _, _, h, _ => by simp at h
@@ -493,13 +514,13 @@ theorem forall_evaln_eq_some_of_eqOn_sup_use {ι : Type*} {I : Finset ι} {τ : 
   fun i hi _ ht => evaln_mono ht <| evaln_eq_some_of_eqOn (hrun i hi)
     (hστ.mono (Set.Iio_subset_Iio (Finset.le_sup (f := fun j => (d j).use) hi)))
 
-/-- **The zero-query case.** A successful run with use `0` succeeds with the same output against
+/-- *The zero-query case.* A successful run with use $`0` succeeds with the same output against
 every oracle answers. -/
 theorem evaln_eq_some_of_use_eq_zero (τ : ℕ → Option ℕ) {c : Code} (h : evaln σ k c n = some d)
     (hd : d.use = 0) : evaln τ k c n = some d :=
   evaln_eq_some_of_eqOn h <| by simp [hd]
 
-/-- Soundness against answers that are all correct for `O`. -/
+/-- Soundness against answers that are all correct for {lean}`O`. -/
 private theorem evaln_sound_of_forall {O : ℕ →. ℕ} (hσ : ∀ z y, σ z = some y → y ∈ O z) :
     ∀ {k c n d}, evaln σ k c n = some d → d.output ∈ eval O c n
   | 0, _, _, _, h => by simp at h
@@ -537,9 +558,10 @@ private theorem evaln_sound_of_forall {O : ℕ →. ℕ} (hσ : ∀ z y, σ z = 
       · exact mem_eval_rfind'.2
           ⟨_, hf _ _ hdx, Or.inr ⟨hx0, evaln_sound_of_forall hσ (d := d') hd'⟩⟩
 
-/-- **Soundness.** If a run against the answers `σ` succeeds, and every answer `σ` gives below its
-use is a value of the oracle `O`, then the output of the run is a value of the program relative
-to `O`. Answers at or above the use are not read, so they need not be correct. -/
+/-- *Soundness.* If a run against the answers {lean}`σ` succeeds, and every answer {lean}`σ` gives
+below its use is a value of the oracle {lean}`O`, then the output of the run is a value of the
+program relative to {lean}`O`. Answers at or above the use are not read, so they need not be
+correct. -/
 theorem evaln_sound {O : ℕ →. ℕ} {k : ℕ} {c : Code} (h : evaln σ k c n = some d)
     (hσ : ∀ z < d.use, ∀ y, σ z = some y → y ∈ O z) : d.output ∈ eval O c n := by
   classical
@@ -550,8 +572,9 @@ theorem evaln_sound {O : ℕ →. ℕ} {k : ℕ} {c : Code} (h : evaln σ k c n 
   split_ifs at hy with hz
   exact hσ z hz y hy
 
-/-- The `rfind'` case of `exists_evaln_eq_some_of_mem_eval`: if every value of the body `cf` is the
-output of a successful run of `evaln` against `σ`, then so is every value of `rfind' cf`. -/
+/-- The {name}`rfind'` case of {forward}`exists_evaln_eq_some_of_mem_eval`: if every value of the
+body {lean}`cf` is the output of a successful run of {name}`evaln` against {lean}`σ`, then so is
+every value of {lean}`rfind' cf`. -/
 private theorem exists_evaln_eq_some_of_mem_eval_rfind' {O : ℕ →. ℕ} {cf : Code} {y : ℕ}
     (hf : ∀ {n y : ℕ}, y ∈ eval O cf n → ∃ k d, evaln σ k cf n = some d ∧ d.output = y)
     (h : y ∈ eval O (rfind' cf) n) : ∃ k d, evaln σ k (rfind' cf) n = some d ∧ d.output = y := by
@@ -575,9 +598,9 @@ private theorem exists_evaln_eq_some_of_mem_eval_rfind' {O : ℕ →. ℕ} {cf :
         ⟨by omega, dx, evaln_mono (by omega) hdx,
           Or.inr ⟨hx0, d', evaln_mono (by omega) hd', rfl⟩⟩, by simp [hd'y]; omega⟩
 
-/-- **Completeness.** If the answers `σ` give every value of the oracle `O`, every value of a
-program relative to `O` is the output of a successful run against `σ` at some fuel. The answers
-may go beyond `O` at addresses where `O` is undefined. -/
+/-- *Completeness.* If the answers {lean}`σ` give every value of the oracle {lean}`O`, every value
+of a program relative to {lean}`O` is the output of a successful run against {lean}`σ` at some fuel.
+The answers may go beyond {lean}`O` at addresses where {lean}`O` is undefined. -/
 theorem exists_evaln_eq_some_of_mem_eval {O : ℕ →. ℕ} (hσ : ∀ z y, y ∈ O z → σ z = some y)
     {c : Code} {y : ℕ} (h : y ∈ eval O c n) : ∃ k d, evaln σ k c n = some d ∧ d.output = y := by
   induction c generalizing n y with
@@ -628,17 +651,17 @@ theorem exists_evaln_eq_some_of_mem_eval {O : ℕ →. ℕ} (hσ : ∀ z y, y �
         ⟨by omega, d₁, d₂, evaln_mono (by omega) hd₁, evaln_mono (by omega) hd₂, rfl⟩, rfl⟩
   | rfind' cf hf => exact exists_evaln_eq_some_of_mem_eval_rfind' hf h
 
-/-- **Correspondence with evaluation.** If the answers `σ` are exactly the values of the oracle
-`O`, the values of a program relative to `O` are exactly the outputs of its successful runs
-against `σ`. -/
+/-- *Correspondence with evaluation.* If the answers {lean}`σ` are exactly the values of the oracle
+{lean}`O`, the values of a program relative to {lean}`O` are exactly the outputs of its successful
+runs against {lean}`σ`. -/
 theorem mem_eval_iff_exists_evaln {O : ℕ →. ℕ} (hσ : ∀ z y, σ z = some y ↔ y ∈ O z)
     {c : Code} {y : ℕ} : y ∈ eval O c n ↔ ∃ k d, evaln σ k c n = some d ∧ d.output = y :=
   ⟨exists_evaln_eq_some_of_mem_eval fun z y => (hσ z y).2, fun ⟨_, _, h, hy⟩ =>
     hy ▸ evaln_sound h fun z _ y' hy' => (hσ z y').1 hy'⟩
 
-/-- If `t` computes the address `q` on the everywhere undefined oracle, then at sufficient
-fuel `comp oracle t` looks up `q` with use `q + 1` when the answer is supplied, and fails
-otherwise. The same threshold works for every answer table. -/
+/-- If {lean}`t` computes the address {lean}`q` on the everywhere undefined oracle, then at
+sufficient fuel {lean}`comp oracle t` looks up {lean}`q` with use $`q + 1` when the answer is
+supplied, and fails otherwise. The same threshold works for every answer table. -/
 theorem exists_forall_evaln_comp_oracle_eq_map_of_mem_eval_none {t : Code} {x q : ℕ}
     (h : q ∈ eval (fun _ => Part.none) t x) :
     ∃ K, ∀ (σ : ℕ → Option ℕ) (k : ℕ), K ≤ k →
@@ -654,8 +677,9 @@ theorem exists_forall_evaln_comp_oracle_eq_map_of_mem_eval_none {t : Code} {x q 
   have hq : q < k := (le_max_right j (q + 1)).trans hk
   simp [evaln_comp_oracle, hrun, hq]
 
-/-- If `t` computes the address `q` on the everywhere undefined oracle, then every successful
-bounded run of `comp oracle t` has use `q + 1`, for every answer table and fuel. -/
+/-- If {lean}`t` computes the address {lean}`q` on the everywhere undefined oracle, then every
+successful bounded run of {lean}`comp oracle t` has use $`q + 1`, for every answer table and fuel.
+-/
 theorem evaln_comp_oracle_use_eq_add_one_of_mem_eval_none {t : Code} {x q k : ℕ} {r : Halt}
     (ht : q ∈ eval (fun _ => Part.none) t x) (h : evaln σ k (comp oracle t) x = some r) :
     r.use = q + 1 := by
@@ -669,8 +693,9 @@ theorem evaln_comp_oracle_use_eq_add_one_of_mem_eval_none {t : Code} {x q k : �
 
 section BoundedAnswers
 
-/-- The answer computed by `d` at an address using fuel `k` and at most the first `u` base-oracle
-coordinates. A missing run or a run using a larger prefix supplies no answer. -/
+/-- The answer computed by {lean}`d` at an address using fuel {lean}`k` and at most the first
+{lean}`u` base-oracle coordinates. A missing run or a run using a larger prefix supplies no answer.
+-/
 def boundedAnswers (d : Code) (σ : ℕ → Option ℕ) (k u : ℕ) (x : ℕ) : Option ℕ :=
   (evaln σ k d x).bind fun h => Option.guard (fun _ => h.use ≤ u) h.output
 
@@ -718,8 +743,8 @@ theorem boundedAnswers_eq_of_eqOn {τ : ℕ → Option ℕ} (h : Set.EqOn σ τ 
   · exact ⟨r, evaln_eq_some_of_eqOn hr (h.mono (Set.Iio_subset_Iio hu)), hu, rfl⟩
   · exact ⟨r, evaln_eq_some_of_eqOn hr (h.symm.mono (Set.Iio_subset_Iio hu)), hu, rfl⟩
 
-/-- With a fixed use bound `u`, the answers eventually supplied by `d` are exactly the
-values it computes relative to the base oracle restricted to addresses below `u`, provided
+/-- With a fixed use bound {lean}`u`, the answers eventually supplied by {lean}`d` are exactly the
+values it computes relative to the base oracle restricted to addresses below {lean}`u`, provided
 the answer table agrees with the oracle at those addresses. -/
 theorem mem_eval_restrict_iff_exists_boundedAnswers {O : ℕ →. ℕ}
     (hσ : ∀ z < u, ∀ v, σ z = some v ↔ v ∈ O z) :
@@ -746,8 +771,8 @@ theorem mem_eval_restrict_iff_exists_boundedAnswers {O : ℕ →. ℕ}
 
 end BoundedAnswers
 
-/-- A run with fuel `k` depends only on the first `k` optional answers. Truncating the answers
-to a list of length `k` preserves failure as well as output and use. -/
+/-- A run with fuel {lean}`k` depends only on the first {lean}`k` optional answers. Truncating the
+answers to a list of length {lean}`k` preserves failure as well as output and use. -/
 theorem evaln_range_map_option (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (n : ℕ) :
     evaln (fun z => (((List.range k).map σ)[z]?).bind id) k c n = evaln σ k c n := by
   apply Option.ext
@@ -756,7 +781,7 @@ theorem evaln_range_map_option (σ : ℕ → Option ℕ) (k : ℕ) (c : Code) (n
     refine evaln_eq_some_of_eqOn hd fun z hz => ?_
   all_goals simp [(Set.mem_Iio.1 hz).trans_le (evaln_use_le hd)]
 
-/-- A run with fuel `k` sees only the first `k` answers of a total oracle. -/
+/-- A run with fuel {lean}`k` sees only the first {lean}`k` answers of a total oracle. -/
 theorem evaln_range_map (O : ℕ → ℕ) (k : ℕ) (c : Code) (n : ℕ) :
     evaln (fun z => ((List.range k).map O)[z]?) k c n =
       evaln (fun z => some (O z)) k c n := by
@@ -768,18 +793,18 @@ theorem evaln_range_map (O : ℕ → ℕ) (k : ℕ) (c : Code) (n : ℕ) :
   rw [h]
   exact evaln_range_map_option (some ∘ O) k c n
 
-/-- **Evaluation through finite initial segments.** For a total oracle `O`, the values of a
-program relative to `O` are exactly the outputs of its successful runs, at some fuel `k`, against
-the finite oracle string `O 0, …, O (k - 1)`. -/
+/-- *Evaluation through finite initial segments.* For a total oracle {lean}`O`, the values of a
+program relative to {lean}`O` are exactly the outputs of its successful runs, at some fuel $`k`,
+against the finite oracle string $`O 0, \ldots, O (k - 1)`. -/
 theorem mem_eval_iff_exists_evaln_range_map {O : ℕ → ℕ} {c : Code} {n y : ℕ} :
     y ∈ eval (O : ℕ →. ℕ) c n ↔
       ∃ k d, evaln (fun z => ((List.range k).map O)[z]?) k c n = some d ∧ d.output = y := by
   simp_rw [evaln_range_map]
   exact mem_eval_iff_exists_evaln (σ := fun z => some (O z)) (by simp [eq_comm])
 
-/-- **Evaluation through finite oracle sets.** For a set oracle `A`, the values of a program
-relative to `A` are exactly the outputs of its successful runs against finite sets `F` agreeing
-with `A` below the run's use. -/
+/-- *Evaluation through finite oracle sets.* For a set oracle {lean}`A`, the values of a program
+relative to {lean}`A` are exactly the outputs of its successful runs against finite sets $`F`
+agreeing with {lean}`A` below the run's use. -/
 theorem mem_eval_oracle_iff_exists_evaln_finset {A : Set ℕ} {c : Code} {n y : ℕ} :
     y ∈ eval A.oracle c n ↔
       ∃ (k : ℕ) (F : Finset ℕ) (d : Halt),
@@ -801,9 +826,9 @@ theorem mem_eval_oracle_iff_exists_evaln_finset {A : Set ℕ} {c : Code} {n y : 
       evaln_eq_some_of_eqOn hd <| eqOn_setAnswers_iff.2 fun z hz => hagree z (Set.mem_Iio.1 hz)
     exact evaln_sound hdA fun z _ y hy => (hanswers z y).1 hy
 
-/-- **Halting through finite oracle sets.** A program halts relative to a set oracle `A` if and
-only if it succeeds at some fuel against a finite set `F` agreeing with `A` below the run's stage
-use. -/
+/-- *Halting through finite oracle sets.* A program halts relative to a set oracle {lean}`A` if and
+only if it succeeds at some fuel against a finite set $`F` agreeing with {lean}`A` below the run's
+stage use. -/
 theorem dom_eval_oracle_iff_exists_evaln_finset {A : Set ℕ} {c : Code} {n : ℕ} :
     (eval A.oracle c n).Dom ↔
       ∃ (k : ℕ) (F : Finset ℕ),

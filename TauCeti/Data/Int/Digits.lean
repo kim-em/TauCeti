@@ -14,38 +14,44 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Signed base-`b` digits
+# Signed base-$`b` digits
 
-An integer combination `∑ k, c k * b ^ k` of the powers of `b` whose digits all satisfy
-`|c k| < b` vanishes only if every digit vanishes. Equivalently, two integers written in base `b`
-with digits whose differences are below `b` in absolute value agree only if the digits agree.
-Mathlib's `Nat.ofDigits_inj_of_len_eq` is the version for natural digits in `[0, b)`.
+An integer combination $`\sum_k c(k) b^k` of the powers of $`b` whose digits all satisfy
+$`|c(k)| < b` vanishes only if every digit vanishes. Equivalently, two integers written in base $`b`
+with digits whose differences are below $`b` in absolute value agree only if the digits agree.
+Mathlib's {name (scope := "Mathlib.Data.Nat.Digits.Defs")}`Nat.ofDigits_inj_of_len_eq` is the
+version for natural digits in $`[0, b)`.
 
-Such a combination of `n` digits has absolute value at most `b ^ n - 1`. Reading the digits
-modulo `b ^ n - 1`, a cyclic rotation of a periodic digit sequence multiplies the number by a
-power of `b`, and a nonzero digit sequence with digit sum zero gives a number of absolute value
-strictly between `0` and `b ^ n - 1`, hence not divisible by `b ^ n - 1`. These are the digit
+Such a combination of $`n` digits has absolute value at most $`b^n - 1`. Reading the digits
+modulo $`b^n - 1`, a cyclic rotation of a periodic digit sequence multiplies the number by a
+power of $`b`, and a nonzero digit sequence with digit sum zero gives a number of absolute value
+strictly between $`0` and $`b^n - 1`, hence not divisible by $`b^n - 1`. These are the digit
 estimates behind non-divisibility statements for exponents of characters of finite fields.
 
 ## Main results
 
-* `Int.eq_zero_of_sum_mul_pow_eq_zero`: if `∑ k, c k * b ^ k = 0` and every `|c k| < b`, then
-  `c = 0`.
-* `Int.eq_of_sum_range_mul_pow_eq`: if `∑ k < n, c k * b ^ k = ∑ k < n, d k * b ^ k` and every
-  `|c k - d k| < b`, then `c k = d k` for every `k < n`.
-* `Int.sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq`: a product of an integer matrix and a
-  vector is a given multiple of a vector if this holds after packing the rows of the matrix and
-  the vector as signed digits, when the entries are small compared with `b`.
-* `Int.abs_sum_mul_pow_le`: if every `|c k| < b`, then `|∑ k, c k * b ^ k| ≤ b ^ n - 1`.
-* `Int.pow_mul_sum_range_add_mul_pow_modEq`: for a sequence `g` of period `D`, rotating its first
-  `D` digits by `j` places multiplies `∑ k < D, g k * b ^ k` by `b ^ (-j)` modulo `b ^ D - 1`.
-* `Int.dvd_sum_range_sub_mul_pow_of_dvd`: if `(b ^ D - 1) / (b ^ d - 1)`, for `d ∣ D`, divides a
-  number with `D`-periodic digits, then `b ^ D - 1` divides its difference with its rotation by
-  `D - d` digits.
-* `Int.not_dvd_sum_mul_pow_of_sum_eq_zero`: if every `|c k| < b`, the digits sum to zero and not
-  all vanish, then `b ^ n - 1` does not divide `∑ k, c k * b ^ k`.
+* {forward}`Int.eq_zero_of_sum_mul_pow_eq_zero`: if $`\sum_k c(k) b^k = 0` and every $`|c(k)| < b`,
+  then $`c = 0`.
+* {forward}`Int.eq_of_sum_range_mul_pow_eq`: if $`\sum_{k<n} c(k) b^k = \sum_{k<n} d(k) b^k` and
+  every $`|c(k) - d(k)| < b`, then $`c(k) = d(k)` for every $`k < n`.
+* {forward}`Int.sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq`: a product of an integer matrix and
+  a vector is a given multiple of a vector if this holds after packing the rows of the matrix and
+  the vector as signed digits, when the entries are small compared with $`b`.
+* {forward}`Int.abs_sum_mul_pow_le`: if every $`|c(k)| < b`, then
+  $`\left|\sum_k c(k) b^k\right| \le b^n - 1`.
+* {forward}`Int.pow_mul_sum_range_add_mul_pow_modEq`: for a sequence $`g` of period $`D`, rotating
+  its first $`D` digits by $`j` places multiplies $`\sum_{k<D} g(k) b^k` by $`b^{-j}` modulo
+  $`b^D - 1`.
+* {forward}`Int.dvd_sum_range_sub_mul_pow_of_dvd`: if $`(b^D - 1) / (b^d - 1)`, for $`d \mid D`,
+  divides a number with $`D`-periodic digits, then $`b^D - 1` divides its difference with its
+  rotation by $`D - d` digits.
+* {forward}`Int.not_dvd_sum_mul_pow_of_sum_eq_zero`: if every $`|c(k)| < b`, the digits sum to zero
+  and not all vanish, then $`b^n - 1` does not divide $`\sum_k c(k) b^k`.
 -/
 
 public section
@@ -54,8 +60,8 @@ open Finset
 
 namespace Int
 
-/-- Signed base-`b` digits are unique: if `∑ k, c k * b ^ k = 0` and every digit satisfies
-`|c k| < b`, then every digit vanishes. -/
+/-- Signed base-{lean}`b` digits are unique: if $`\sum_k c(k) b^k = 0` and every digit satisfies
+$`|c(k)| < b`, then every digit vanishes. -/
 theorem eq_zero_of_sum_mul_pow_eq_zero {n : ℕ} {b : ℤ} {c : Fin n → ℤ} (hc : ∀ k, |c k| < b)
     (h : ∑ k, c k * b ^ (k : ℕ) = 0) : c = 0 := by
   induction n with
@@ -72,9 +78,9 @@ theorem eq_zero_of_sum_mul_pow_eq_zero {n : ℕ} {b : ℤ} {c : Fin n → ℤ} (
     ext k
     exact Fin.cases h0 (fun k => congrFun hs k) k
 
-/-- Two integers written with `n` signed base-`b` digits agree only if the digits agree, as soon
-as the differences of the digits satisfy `|c k - d k| < b`. The digits are indexed by the natural
-numbers `k < n`. -/
+/-- Two integers written with {lean}`n` signed base-{lean}`b` digits agree only if the digits agree,
+as soon as the differences of the digits satisfy {lean}`|c k - d k| < b`. The digits are indexed by
+the natural numbers $`k < n`. -/
 theorem eq_of_sum_range_mul_pow_eq {n : ℕ} {b : ℤ} {c d : ℕ → ℤ}
     (hcd : ∀ k < n, |c k - d k| < b)
     (h : ∑ k ∈ range n, c k * b ^ k = ∑ k ∈ range n, d k * b ^ k) {k : ℕ} (hk : k < n) :
@@ -85,13 +91,13 @@ theorem eq_of_sum_range_mul_pow_eq {n : ℕ} {b : ℤ} {c d : ℕ → ℤ}
       simp only [sub_mul, sum_sub_distrib, h, sub_self])
   exact sub_eq_zero.mp (congrFun hz ⟨k, hk⟩)
 
-/-- **Comparing a product of a matrix and a vector with a multiple of a vector on packed rows.**
-Pack each row `m j` of an integer matrix and a vector `y` into the integers with the signed
-base-`b` digits `m j i` and `y i`, for `i < n`. If the entries of `m`, of the vectors `x` and `y`
-and the scalar `s` have absolute value at most `B`, and `(#t + 1) * B ^ 2 < b`, then the
-combination `∑ j ∈ t, x j * m j i` of the rows is `s * y i` in every coordinate `i < n` as soon as
-the same combination of the packed rows is `s` times the packed `y`: one equation between
-integers replaces `n` equations. -/
+/-- *Comparing a product of a matrix and a vector with a multiple of a vector on packed rows.* Pack
+each row $`m(j)` of an integer matrix and a vector {lean}`y` into the integers with the signed
+base-{lean}`b` digits $`m(j, i)` and {lean}`y i`, for $`i < n`. If the entries of {lean}`m`, of the
+vectors {lean}`x` and {lean}`y` and the scalar {lean}`s` have absolute value at most {lean}`B`, and
+{lean}`(#t + 1) * B ^ 2 < b`, then the combination {lean}`∑ j ∈ t, x j * m j i` of the rows is
+{lean}`s * y i` in every coordinate $`i < n` as soon as the same combination of the packed rows is
+{lean}`s` times the packed {lean}`y`: one equation between integers replaces {lean}`n` equations. -/
 theorem sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq {ι : Type*} {t : Finset ι} {n : ℕ}
     {b B : ℤ} {m : ι → ℕ → ℤ} {x : ι → ℤ} {y : ℕ → ℤ} {s : ℤ}
     (hm : ∀ j ∈ t, ∀ i < n, |m j i| ≤ B) (hx : ∀ j ∈ t, |x j| ≤ B) (hy : ∀ i < n, |y i| ≤ B)
@@ -118,8 +124,8 @@ theorem sum_mul_eq_mul_of_sum_mul_sum_range_mul_pow_eq {ι : Type*} {t : Finset 
     rw [sum_comm]
     simpa only [mul_assoc] using h
 
-/-- A combination `∑ k, c k * b ^ k` of `n` signed base-`b` digits, all with `|c k| < b`, has
-absolute value at most `b ^ n - 1`. -/
+/-- A combination $`\sum_k c(k) b^k` of {lean}`n` signed base-{lean}`b` digits, all with
+$`|c(k)| < b`, has absolute value at most $`b^n - 1`. -/
 theorem abs_sum_mul_pow_le {n : ℕ} {b : ℤ} {c : Fin n → ℤ} (hc : ∀ k, |c k| < b) :
     |∑ k, c k * b ^ (k : ℕ)| ≤ b ^ n - 1 := by
   induction n with
@@ -135,8 +141,8 @@ theorem abs_sum_mul_pow_le {n : ℕ} {b : ℤ} {c : Fin n → ℤ} (hc : ∀ k, 
     linarith [hc 0]
 
 /-- Rotating the digits of a periodic sequence multiplies by a power of the base modulo
-`b ^ D - 1`: if `g (k + D) = g k` for every `k`, then
-`b ^ j * ∑ k < D, g (k + j) * b ^ k ≡ ∑ k < D, g k * b ^ k [ZMOD b ^ D - 1]`. -/
+$`b^D - 1`: if $`g(k + D) = g(k)` for every $`k`, then
+{lean}`b ^ j * ∑ k < D, g (k + j) * b ^ k ≡ ∑ k < D, g k * b ^ k [ZMOD b ^ D - 1]`. -/
 theorem pow_mul_sum_range_add_mul_pow_modEq {g : ℕ → ℤ} {D : ℕ} (hg : ∀ k, g (k + D) = g k)
     (b : ℤ) (j : ℕ) :
     b ^ j * ∑ k ∈ range D, g (k + j) * b ^ k ≡ ∑ k ∈ range D, g k * b ^ k [ZMOD b ^ D - 1] := by
@@ -163,9 +169,10 @@ theorem pow_mul_sum_range_add_mul_pow_modEq {g : ℕ → ℤ} {D : ℕ} (hg : �
     rw [hrot]
     exact (Int.add_mul_emod_self_left _ _ _).trans ih
 
-/-- If `(b ^ D - 1) / (b ^ d - 1)` divides the number `∑ k < D, g k * b ^ k` with `D`-periodic
-digits `g`, for a divisor `d` of `D`, then the number is congruent modulo `b ^ D - 1` to its
-rotation by `D - d` digits: `b ^ D - 1` divides `∑ k < D, (g (k + (D - d)) - g k) * b ^ k`. -/
+/-- If $`(b^D - 1) / (b^d - 1)` divides the number {lean}`∑ k < D, g k * b ^ k` with
+{lean}`D`-periodic digits {lean}`g`, for a divisor {lean}`d` of {lean}`D`, then the number is
+congruent modulo $`b^D - 1` to its rotation by $`D - d` digits: $`b^D - 1` divides
+{lean}`∑ k < D, (g (k + (D - d)) - g k) * b ^ k`. -/
 theorem dvd_sum_range_sub_mul_pow_of_dvd {g : ℕ → ℤ} {D d : ℕ} (hg : ∀ k, g (k + D) = g k)
     (hdD : d ∣ D) (b : ℤ) (h : (b ^ D - 1) / (b ^ d - 1) ∣ ∑ k ∈ range D, g k * b ^ k) :
     b ^ D - 1 ∣ ∑ k ∈ range D, (g (k + (D - d)) - g k) * b ^ k := by
@@ -191,8 +198,8 @@ theorem dvd_sum_range_sub_mul_pow_of_dvd {g : ℕ → ℤ} {D d : ℕ} (hg : ∀
   exact dvd_neg.2 (dvd_sub (dvd_add (dvd_mul_right _ _) (hrot.mul_left _)) hmul)
 
 /-- A nonzero signed digit sequence with digit sum zero, all of whose digits satisfy
-`|c k| < b`, gives an integer `∑ k, c k * b ^ k` that `b ^ n - 1` does not divide: its absolute
-value lies strictly between `0` and `b ^ n - 1`. -/
+$`|c(k)| < b`, gives an integer $`\sum_k c(k) b^k` that $`b^n - 1` does not divide: its absolute
+value lies strictly between $`0` and $`b^n - 1`. -/
 theorem not_dvd_sum_mul_pow_of_sum_eq_zero {n : ℕ} {b : ℤ} {c : Fin n → ℤ}
     (hc : ∀ k, |c k| < b) (hs : ∑ k, c k = 0) (h0 : c ≠ 0) :
     ¬b ^ n - 1 ∣ ∑ k, c k * b ^ (k : ℕ) := by

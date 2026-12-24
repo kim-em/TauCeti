@@ -6,59 +6,72 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face maps and insertion in finite ordinal types
 
-This file collects facts about the embeddings `Fin.succAbove`, their retractions `Fin.predAbove`,
-and the insertion of an entry into a tuple with `Fin.insertNth`, including insertion into a tuple
-indexed by a sum of two blocks.
+This file collects facts about the embeddings {name}`Fin.succAbove`, their retractions
+{name}`Fin.predAbove`, and the insertion of an entry into a tuple with {name}`Fin.insertNth`,
+including insertion into a tuple indexed by a sum of two blocks.
 
 ## Main results
 
-* `Fin.exists_orderHom_succAbove_eq`: each face map `l.succAbove : Fin (m + 1) → Fin (m + 2)` has
-  a monotone retraction on the indices different from `l`.
-* `Fin.insertNth_insertNth`: two insertions into a tuple commute, up to reindexing by `succAbove`
-  and `predAbove`; the dual of Mathlib's `Fin.removeNth_removeNth_eq_swap`.
-* `Fin.insertNth_append_castAdd` and `Fin.insertNth_append_natAdd`: insertion into either block
-  of an appended tuple, used to compute faces of cross products of cubes.
-* `Fin.predAbove_succ_succAbove`: `Fin.predAbove p` inverts `p.succ.succAbove`, the
-  counterpart of Mathlib's `Fin.predAbove_succAbove` for `p.castSucc.succAbove`.
-* `Fin.val_succAbove`: the value of `p.succAbove i`, read off the comparison of `i` with `p`.
-* `Fin.castSucc_le_succAbove`: `p.succAbove i` lies weakly above `i.castSucc`.
-* `Fin.val_predAbove`: the value of `p.predAbove i`, read off the comparison of `i` with `p`.
-* `Fin.natAdd_succAbove_castAdd` and `Fin.natAdd_succAbove_natAdd`: skipping a point of the
-  second block of `Fin (n + (m + 1))`, on either block.
-* `Fin.eq_succ_or_eq_castSucc_or_eq_succAbove`: every index of `Fin (n + 1)` is `i.succ`,
-  `i.castSucc`, or a value `i.succ.succAbove k` with `k ≠ i`.
-* `Fin.swap_castSucc_succ_succAbove`: the transposition of `k.castSucc` and `k.succ` exchanges the
-  embeddings of `Fin n` skipping either of them.
-* `Fin.card_filter_prod_succAbove`: a count of pairs in `Fin (n + 1)` split at a point in each
-  coordinate.
-* `Fin.insertNth_castAdd_comp_castAdd`, `Fin.insertNth_castAdd_apply_natAdd`,
-  `Fin.insertNth_natAdd_apply_castAdd` and `Fin.insertNth_natAdd_comp_natAdd`: the entries of a
-  tuple indexed by `Fin ((k + 1) + (l + 1))` after inserting an entry into one of the two blocks.
+* {forward}`Fin.exists_orderHom_succAbove_eq`: each face map
+  {forward_lean}`(Fin.succAbove (l : Fin (m + 2)) : Fin (m + 1) → Fin (m + 2))` has a monotone
+  retraction on the indices different from $`l`.
+* {forward}`Fin.insertNth_insertNth`: two insertions into a tuple commute, up to reindexing by
+  {forward_lean (ns := Fin)}`succAbove` and {forward_lean (ns := Fin)}`predAbove`; the dual of
+  Mathlib's {name}`Fin.removeNth_removeNth_eq_swap`.
+* {forward}`Fin.insertNth_append_castAdd` and {forward}`Fin.insertNth_append_natAdd`: insertion into
+  either block of an appended tuple, used to compute faces of cross products of cubes.
+* {forward}`Fin.predAbove_succ_succAbove`: {forward_lean}`Fin.predAbove p` inverts
+  {forward_lean}`(p : Fin n).succ.succAbove`, the counterpart of Mathlib's
+  {name}`Fin.predAbove_succAbove` for {forward_lean}`(p : Fin n).castSucc.succAbove`.
+* {forward}`Fin.val_succAbove`: the value of {forward_lean}`(p : Fin (n + 1)).succAbove i`, read off
+  the comparison of $`i` with $`p`.
+* {forward}`Fin.castSucc_le_succAbove`: {forward_lean}`(p : Fin (n + 1)).succAbove i` lies weakly
+  above {forward_lean}`(i : Fin n).castSucc`.
+* {forward}`Fin.val_predAbove`: the value of {forward_lean}`(p : Fin n).predAbove i`, read off the
+  comparison of $`i` with $`p`.
+* {forward}`Fin.natAdd_succAbove_castAdd` and {forward}`Fin.natAdd_succAbove_natAdd`: skipping a
+  point of the second block of {forward_lean}`Fin (n + (m + 1))`, on either block.
+* {forward}`Fin.eq_succ_or_eq_castSucc_or_eq_succAbove`: every index of {forward_lean}`Fin (n + 1)`
+  is {forward_lean}`(i : Fin n).succ`, {forward_lean}`(i : Fin n).castSucc`, or a value
+  {forward_lean}`(i : Fin n).succ.succAbove (k : Fin n)` with $`k \ne i`.
+* {forward}`Fin.swap_castSucc_succ_succAbove`: the transposition of
+  {forward_lean}`(k : Fin n).castSucc` and {forward_lean}`(k : Fin n).succ` exchanges the embeddings
+  of {forward_lean}`Fin n` skipping either of them.
+* {forward}`Fin.card_filter_prod_succAbove`: a count of pairs in {forward_lean}`Fin (n + 1)` split
+  at a point in each coordinate.
+* {forward}`Fin.insertNth_castAdd_comp_castAdd`, {forward}`Fin.insertNth_castAdd_apply_natAdd`,
+  {forward}`Fin.insertNth_natAdd_apply_castAdd` and {forward}`Fin.insertNth_natAdd_comp_natAdd`: the
+  entries of a tuple indexed by {forward_lean}`Fin ((k + 1) + (l + 1))` after inserting an entry
+  into one of the two blocks.
 -/
 
 public section
 
 namespace Fin
 
-/-- Collapsing the hole opened immediately after `p` back onto `p` inverts the embedding
-`p.succ.succAbove`. -/
+/-- Collapsing the hole opened immediately after {lean}`p` back onto {lean}`p` inverts the embedding
+{lean}`p.succ.succAbove`. -/
 @[simp]
 theorem predAbove_succ_succAbove {n : ℕ} (p i : Fin n) : p.predAbove (p.succ.succAbove i) = i := by
   rcases le_or_gt i p with h | h
   · rw [succAbove_succ_of_le _ _ h, predAbove_castSucc_of_le _ _ h]
   · rw [succAbove_succ_of_lt _ _ h, predAbove_succ_of_le _ _ h.le]
 
-/-- The value of `p.succAbove i`: the value of `i` below `p`, and one more from `p` on. -/
+/-- The value of {lean}`p.succAbove i`: the value of {lean}`i` below {lean}`p`, and one more from
+{lean}`p` on. -/
 theorem val_succAbove {n : ℕ} (p : Fin (n + 1)) (i : Fin n) :
     (p.succAbove i : ℕ) = if (i : ℕ) < p then (i : ℕ) else (i : ℕ) + 1 := by
   unfold succAbove
   split_ifs <;> simp_all [lt_def]
 
-/-- `p.succAbove i` lies weakly above `i.castSucc`. -/
+/-- {lean}`p.succAbove i` lies weakly above {lean}`i.castSucc`. -/
 theorem castSucc_le_succAbove {n : ℕ} (p : Fin (n + 1)) (i : Fin n) :
     i.castSucc ≤ p.succAbove i := by
   rw [succAbove]
@@ -66,7 +79,8 @@ theorem castSucc_le_succAbove {n : ℕ} (p : Fin (n + 1)) (i : Fin n) :
   · exact le_rfl
   · exact castSucc_le_succ i
 
-/-- The value of `p.predAbove i`: the value of `i` up to `p`, and one less above `p`. -/
+/-- The value of {lean}`p.predAbove i`: the value of {lean}`i` up to {lean}`p`, and one less above
+{lean}`p`. -/
 theorem val_predAbove {n : ℕ} (p : Fin n) (i : Fin (n + 1)) :
     (p.predAbove i : ℕ) = if (p : ℕ) < i then (i : ℕ) - 1 else (i : ℕ) := by
   rcases lt_or_ge p.castSucc i with h | h
@@ -77,7 +91,7 @@ theorem val_predAbove {n : ℕ} (p : Fin n) (i : Fin (n + 1)) :
     rw [le_def, val_castSucc] at h
     simp [h]
 
-/-- Skipping a point of the second block of `Fin (n + (m + 1))` fixes the first block. -/
+/-- Skipping a point of the second block of {lean}`Fin (n + (m + 1))` fixes the first block. -/
 @[simp]
 theorem natAdd_succAbove_castAdd {n m : ℕ} (j : Fin (m + 1)) (k : Fin n) :
     (natAdd n j).succAbove (castAdd m k) = castAdd (m + 1) k := by
@@ -86,7 +100,8 @@ theorem natAdd_succAbove_castAdd {n m : ℕ} (j : Fin (m + 1)) (k : Fin n) :
   have := k.isLt
   split_ifs <;> omega
 
-/-- Skipping a point of the second block of `Fin (n + (m + 1))` is skipping it in that block. -/
+/-- Skipping a point of the second block of {lean}`Fin (n + (m + 1))` is skipping it in that block.
+-/
 @[simp]
 theorem natAdd_succAbove_natAdd {n m : ℕ} (j : Fin (m + 1)) (i : Fin m) :
     (natAdd n j).succAbove (natAdd n i) = natAdd n (j.succAbove i) := by
@@ -94,9 +109,10 @@ theorem natAdd_succAbove_natAdd {n m : ℕ} (j : Fin (m + 1)) (i : Fin m) :
   simp only [val_succAbove, val_natAdd]
   split_ifs <;> omega
 
-/-- An index of `Fin (n + 1)` is `i.succ`, `i.castSucc`, or `i.succ.succAbove k` for some
-`k ≠ i`: the skipped index `i.succ`, its predecessor `i.castSucc = i.succ.succAbove i`, and the
-values of `i.succ.succAbove` away from `i`. -/
+/-- An index of {lean}`Fin (n + 1)` is {lean}`i.succ`, {lean}`i.castSucc`, or
+{forward_lean}`(i : Fin n).succ.succAbove (k : Fin n)` for some $`k \ne i`: the skipped index
+{lean}`i.succ`, its predecessor {lean}`i.castSucc = i.succ.succAbove i`, and the values of
+{lean}`i.succ.succAbove` away from {lean}`i`. -/
 theorem eq_succ_or_eq_castSucc_or_eq_succAbove {n : ℕ} (i : Fin n) (j : Fin (n + 1)) :
     j = i.succ ∨ j = i.castSucc ∨ ∃ k, k ≠ i ∧ j = i.succ.succAbove k := by
   obtain rfl | ⟨k, rfl⟩ := eq_self_or_eq_succAbove i.succ j
@@ -105,8 +121,9 @@ theorem eq_succ_or_eq_castSucc_or_eq_succAbove {n : ℕ} (i : Fin n) (j : Fin (n
   · exact .inr (.inl (hk ▸ succAbove_succ_self k))
   · exact .inr (.inr ⟨k, hk, rfl⟩)
 
-/-- The transposition of `k.castSucc` and `k.succ` carries the embedding `k.castSucc.succAbove`,
-which skips `k.castSucc`, to the embedding `k.succ.succAbove`, which skips `k.succ`. -/
+/-- The transposition of {lean}`k.castSucc` and {lean}`k.succ` carries the embedding
+{lean}`k.castSucc.succAbove`, which skips {lean}`k.castSucc`, to the embedding
+{lean}`k.succ.succAbove`, which skips {lean}`k.succ`. -/
 theorem swap_castSucc_succ_succAbove {n : ℕ} (k i : Fin n) :
     Equiv.swap k.castSucc k.succ (k.castSucc.succAbove i) = k.succ.succAbove i := by
   rcases eq_or_ne i k with rfl | hik
@@ -122,9 +139,9 @@ theorem swap_castSucc_succ_succAbove {n : ℕ} (k i : Fin n) :
   · rw [← h, ← succAbove_castSucc_self]
     exact fun h' ↦ hik (succAbove_right_injective h')
 
-/-- A count of pairs in `Fin (n + 1)`, split at `a` in the first coordinate and at `b` in the
-second: the pair `(a, b)`, the pairs with exactly one coordinate at its split point, and the pairs
-embedded by `a.succAbove` and `b.succAbove`. -/
+/-- A count of pairs in {lean}`Fin (n + 1)`, split at {lean}`a` in the first coordinate and at
+{lean}`b` in the second: the pair $`(a, b)`, the pairs with exactly one coordinate at its split
+point, and the pairs embedded by {lean}`a.succAbove` and {lean}`b.succAbove`. -/
 theorem card_filter_prod_succAbove {n : ℕ} (P : Fin (n + 1) × Fin (n + 1) → Prop)
     [DecidablePred P] (a b : Fin (n + 1)) :
     (Finset.univ.filter P).card =
@@ -138,9 +155,9 @@ theorem card_filter_prod_succAbove {n : ℕ} (P : Fin (n + 1) × Fin (n + 1) →
   simp_rw [sum_univ_succAbove _ b]
   rw [Finset.sum_add_distrib, ← add_assoc]
 
-/-- Two insertions into a tuple commute, up to reindexing: inserting `a` at `i` after inserting
-`b` at `j` is inserting `b` at `i.succAbove j` after inserting `a` at `j.predAbove i`.  This is the
-dual of `Fin.removeNth_removeNth_eq_swap`. -/
+/-- Two insertions into a tuple commute, up to reindexing: inserting {lean}`a` at {lean}`i` after
+inserting {lean}`b` at {lean}`j` is inserting {lean}`b` at {lean}`i.succAbove j` after inserting
+{lean}`a` at {lean}`j.predAbove i`. This is the dual of {name}`Fin.removeNth_removeNth_eq_swap`. -/
 theorem insertNth_insertNth {n : ℕ} {β : Sort*} (i : Fin (n + 2)) (j : Fin (n + 1)) (a b : β)
     (x : Fin n → β) :
     @insertNth _ (fun _ ↦ β) i a (@insertNth _ (fun _ ↦ β) j b x) =
@@ -195,8 +212,9 @@ theorem insertNth_append_natAdd {n m : ℕ} {β : Sort*} (i : Fin (m + 1)) (a : 
 
 /-! ### Inserting an entry into a tuple indexed by a sum of two blocks -/
 
-/-- Inserting `x` at a slot `i` of the first block of `Fin ((k + 1) + (l + 1))` and restricting to
-that block is inserting `x` at `i` into the restriction of `y` to its first `k` entries. -/
+/-- Inserting {lean}`x` at a slot {lean}`i` of the first block of {lean}`Fin ((k + 1) + (l + 1))`
+and restricting to that block is inserting {lean}`x` at {lean}`i` into the restriction of {lean}`y`
+to its first {lean}`k` entries. -/
 theorem insertNth_castAdd_comp_castAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)) (x : α)
     (y : Fin (k + 1 + l) → α) :
     (fun a : Fin (k + 1) => insertNth (α := fun _ => α)
@@ -213,8 +231,8 @@ theorem insertNth_castAdd_comp_castAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)
     simp only [val_castAdd, val_succAbove, val_cast]
   simp only [removeNth, this, insertNth_apply_succAbove]
 
-/-- Inserting `x` at a slot of the first block of `Fin ((k + 1) + (l + 1))` leaves the entries of
-the second block as the corresponding entries of `y`, shifted down by one. -/
+/-- Inserting {lean}`x` at a slot of the first block of {lean}`Fin ((k + 1) + (l + 1))` leaves the
+entries of the second block as the corresponding entries of {lean}`y`, shifted down by one. -/
 @[simp]
 theorem insertNth_castAdd_apply_natAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)) (x : α)
     (y : Fin (k + 1 + l) → α) (b : Fin (l + 1)) :
@@ -229,8 +247,8 @@ theorem insertNth_castAdd_apply_natAdd {α : Type*} {k l : ℕ} (i : Fin (k + 1)
     split_ifs <;> omega
   rw [this, insertNth_apply_succAbove]
 
-/-- Inserting `x` at a slot of the second block of `Fin (k + (l + 1))` leaves the entries of the
-first block as the corresponding entries of `y`. -/
+/-- Inserting {lean}`x` at a slot of the second block of {lean}`Fin (k + (l + 1))` leaves the
+entries of the first block as the corresponding entries of {lean}`y`. -/
 @[simp]
 theorem insertNth_natAdd_apply_castAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)) (x : α)
     (y : Fin (k + l) → α) (a : Fin k) :
@@ -243,8 +261,9 @@ theorem insertNth_natAdd_apply_castAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)
     split_ifs <;> omega
   rw [this, insertNth_apply_succAbove]
 
-/-- Inserting `x` at a slot `i` of the second block of `Fin (k + (l + 1))` and restricting to that
-block is inserting `x` at `i` into the restriction of `y` to its last `l` entries. -/
+/-- Inserting {lean}`x` at a slot {lean}`i` of the second block of {lean}`Fin (k + (l + 1))` and
+restricting to that block is inserting {lean}`x` at {lean}`i` into the restriction of {lean}`y` to
+its last {lean}`l` entries. -/
 theorem insertNth_natAdd_comp_natAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)) (x : α)
     (y : Fin (k + l) → α) :
     (fun b : Fin (l + 1) => insertNth (α := fun _ => α)
@@ -259,8 +278,10 @@ theorem insertNth_natAdd_comp_natAdd {α : Type*} {k l : ℕ} (i : Fin (l + 1)) 
     split_ifs <;> omega
   simp only [removeNth, this, insertNth_apply_succAbove]
 
-/-- Each face map `l.succAbove : Fin (m + 1) → Fin (m + 2)` has a monotone retraction: there is an
-order homomorphism `ρ` with `l.succAbove (ρ v) = v` for every `v ≠ l`. -/
+/-- Each face map {lean}`l.succAbove : Fin (m + 1) → Fin (m + 2)` has a monotone retraction: there
+is an order homomorphism $`\rho` with
+{lean}`∀ (ρ : Fin (m + 2) →o Fin (m + 1)) (v : Fin (m + 2)), l.succAbove (ρ v) = v` for every
+$`v \ne l`. -/
 theorem exists_orderHom_succAbove_eq {m : ℕ} (l : Fin (m + 2)) :
     ∃ ρ : Fin (m + 2) →o Fin (m + 1), ∀ v, v ≠ l → l.succAbove (ρ v) = v := by
   by_cases hl : l = last (m + 1)

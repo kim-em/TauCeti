@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.List.Basic
 public import Mathlib.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lists of involutions
@@ -18,9 +21,10 @@ by each step are invariant along these orbits.
 
 ## Main results
 
-* `TauCeti.predicate_foldl_iff_of_involutive`: a predicate preserved by involutive steps is
+* {forward}`TauCeti.predicate_foldl_iff_of_involutive`: a predicate preserved by involutive steps is
   invariant along a list of steps.
-* `TauCeti.foldl_reverse_foldl_of_involutive`: reverse a word of involutions to undo its action.
+* {forward}`TauCeti.foldl_reverse_foldl_of_involutive`: reverse a word of involutions to undo its
+  action.
 -/
 
 public section
@@ -86,7 +90,8 @@ theorem foldlEquiv_append {I J : Type*} (f : I → J → I)
   ext a
   exact List.foldl_append
 
-/-- `FoldReachable f a b` means that a finite list of steps of `f` takes `a` to `b`. -/
+/-- {lean}`FoldReachable f a b` means that a finite list of steps of {lean}`f` takes {lean}`a` to
+{lean}`b`. -/
 def FoldReachable {I J : Type*} (f : I → J → I) (a b : I) : Prop :=
   ∃ w : List J, w.foldl f a = b
 

@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Computability.SingleOracle.Code
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boolean combinators and query-free helper programs for oracle programs
 
 This file provides reusable, oracle-independent combinators and query-free helper programs on
-`TauCeti.Oracle.Single.Code`:
+{name}`TauCeti.Oracle.Single.Code`:
 
-* `TauCeti.Oracle.Single.Code.boolNot`, `TauCeti.Oracle.Single.Code.boolAnd`, and
-  `TauCeti.Oracle.Single.Code.boolOr`: explicit primitive recursive Boolean combinators on
-  `0`/`1`-valued programs (`encode false = 0`, `encode true = 1`). Their semantic equations hold
-  relative to every partial oracle whenever the operand programs halt with Boolean outputs on the
-  given input.
-* `TauCeti.Oracle.Single.Code.exists_boolGuardCode` and
-  `TauCeti.Oracle.Single.Code.exists_listHeadCode`: existence of query-free programs for
-  checking whether an input is Boolean (`< 2`) and for extracting the head of an encoded list of
+* {forward}`TauCeti.Oracle.Single.Code.boolNot`, {forward}`TauCeti.Oracle.Single.Code.boolAnd`, and
+  {forward}`TauCeti.Oracle.Single.Code.boolOr`: explicit primitive recursive Boolean combinators on
+  $`0`/$`1`-valued programs ({lean}`Encodable.encode false = 0`, {lean}`Encodable.encode true = 1`).
+  Their semantic equations hold relative to every partial oracle whenever the operand programs halt
+  with Boolean outputs on the given input.
+* {forward}`TauCeti.Oracle.Single.Code.exists_boolGuardCode` and
+  {forward}`TauCeti.Oracle.Single.Code.exists_listHeadCode`: existence of query-free programs for
+  checking whether an input is Boolean ($`< 2`) and for extracting the head of an encoded list of
   naturals.
 -/
 
@@ -31,7 +34,7 @@ open Encodable Denumerable
 
 namespace TauCeti.Oracle.Single.Code
 
-/-! ### Boolean code combinators -/
+/-! ## Boolean code combinators -/
 
 private theorem eval_prec_one (O : ℕ →. ℕ) (cf cg : Code) (a : ℕ) :
     eval O (prec cf cg) (Nat.pair a 1) =
@@ -39,8 +42,8 @@ private theorem eval_prec_one (O : ℕ →. ℕ) (cf cg : Code) (a : ℕ) :
   rw [← Nat.zero_add 1, eval_prec_succ]
   simp
 
-/-- Explicit oracle-independent Boolean negation on `0`/`1`-valued programs (`encode false = 0`,
-`encode true = 1`). -/
+/-- Explicit oracle-independent Boolean negation on $`0`/$`1`-valued programs
+({lean}`encode false = 0`, {lean}`encode true = 1`). -/
 def boolNot (c : Code) : Code :=
   comp (prec (comp succ zero) zero) (pair zero c)
 
@@ -48,15 +51,15 @@ def boolNot (c : Code) : Code :=
 theorem primrec_boolNot : Primrec boolNot :=
   primrec₂_comp.comp (Primrec.const _) (primrec₂_pair.comp (Primrec.const _) Primrec.id)
 
-/-- Evaluating `boolNot c` when `c` outputs an encoded Boolean `b` returns `encode (!b)`, relative
-to every partial oracle. -/
+/-- Evaluating {lean}`boolNot c` when {lean}`c` outputs an encoded Boolean {lean}`b` returns
+{lean}`encode (!b)`, relative to every partial oracle. -/
 theorem eval_boolNot (O : ℕ →. ℕ) (c : Code) (n : ℕ) (b : Bool)
     (hc : encode b ∈ eval O c n) :
     eval O (boolNot c) n = Part.some (encode (!b)) := by
   have hce : eval O c n = Part.some (encode b) := Part.eq_some_iff.2 hc
   cases b <;> simp [boolNot, hce, Seq.seq, eval_prec_one]
 
-/-- Explicit oracle-independent Boolean conjunction on `0`/`1`-valued programs. -/
+/-- Explicit oracle-independent Boolean conjunction on $`0`/$`1`-valued programs. -/
 def boolAnd (c₁ c₂ : Code) : Code :=
   comp (prec zero left) (pair c₂ c₁)
 
@@ -64,8 +67,8 @@ def boolAnd (c₁ c₂ : Code) : Code :=
 theorem primrec₂_boolAnd : Primrec₂ boolAnd :=
   primrec₂_comp.comp (Primrec.const _) (primrec₂_pair.comp Primrec.snd Primrec.fst)
 
-/-- Evaluating `boolAnd c₁ c₂` when `c₁` and `c₂` output encoded Booleans `b₁` and `b₂` returns
-`encode (b₁ && b₂)`, relative to every partial oracle. -/
+/-- Evaluating {lean}`boolAnd c₁ c₂` when {lean}`c₁` and {lean}`c₂` output encoded Booleans
+{lean}`b₁` and {lean}`b₂` returns {lean}`encode (b₁ && b₂)`, relative to every partial oracle. -/
 theorem eval_boolAnd (O : ℕ →. ℕ) (c₁ c₂ : Code) (n : ℕ) (b₁ b₂ : Bool)
     (h₁ : encode b₁ ∈ eval O c₁ n) (h₂ : encode b₂ ∈ eval O c₂ n) :
     eval O (boolAnd c₁ c₂) n = Part.some (encode (b₁ && b₂)) := by
@@ -73,7 +76,7 @@ theorem eval_boolAnd (O : ℕ →. ℕ) (c₁ c₂ : Code) (n : ℕ) (b₁ b₂ 
   have he₂ : eval O c₂ n = Part.some (encode b₂) := Part.eq_some_iff.2 h₂
   cases b₁ <;> cases b₂ <;> simp [boolAnd, he₁, he₂, Seq.seq, eval_prec_one]
 
-/-- Explicit oracle-independent Boolean disjunction on `0`/`1`-valued programs. -/
+/-- Explicit oracle-independent Boolean disjunction on $`0`/$`1`-valued programs. -/
 def boolOr (c₁ c₂ : Code) : Code :=
   comp (prec (pair left right) (comp succ zero)) (pair c₂ c₁)
 
@@ -81,8 +84,8 @@ def boolOr (c₁ c₂ : Code) : Code :=
 theorem primrec₂_boolOr : Primrec₂ boolOr :=
   primrec₂_comp.comp (Primrec.const _) (primrec₂_pair.comp Primrec.snd Primrec.fst)
 
-/-- Evaluating `boolOr c₁ c₂` when `c₁` and `c₂` output encoded Booleans `b₁` and `b₂` returns
-`encode (b₁ || b₂)`, relative to every partial oracle. -/
+/-- Evaluating {lean}`boolOr c₁ c₂` when {lean}`c₁` and {lean}`c₂` output encoded Booleans
+{lean}`b₁` and {lean}`b₂` returns {lean}`encode (b₁ || b₂)`, relative to every partial oracle. -/
 theorem eval_boolOr (O : ℕ →. ℕ) (c₁ c₂ : Code) (n : ℕ) (b₁ b₂ : Bool)
     (h₁ : encode b₁ ∈ eval O c₁ n) (h₂ : encode b₂ ∈ eval O c₂ n) :
     eval O (boolOr c₁ c₂) n = Part.some (encode (b₁ || b₂)) := by
@@ -92,8 +95,8 @@ theorem eval_boolOr (O : ℕ →. ℕ) (c₁ c₂ : Code) (n : ℕ) (b₁ b₂ :
 
 /-! ### Auxiliary query-free programs -/
 
-/-- There is an oracle-independent program that halts exactly on inputs `0` or `1`, returning
-`0`. -/
+/-- There is an oracle-independent program that halts exactly on inputs $`0` or $`1`, returning
+$`0`. -/
 theorem exists_boolGuardCode :
     ∃ c : Code, ∀ (O : ℕ →. ℕ) (n : ℕ),
       eval O c n = Part.assert (n < 2) fun _ => Part.some 0 := by

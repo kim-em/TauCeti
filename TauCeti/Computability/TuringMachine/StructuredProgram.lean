@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Computability.TuringMachine.Configuration
 
+set_option doc.verso true
+
 /-!
 # Structured stack Turing machine programs
 
-A program combines Mathlib's `Turing.TM2.Stmt` instructions with sequencing, branches, and
-loops. Single instructions use `Turing.TM2.stepAux`. The evaluation relation counts instructions
-and control transfers. Compilation assigns finitely many labels and preserves that step count,
-yielding a `Turing.TM2ComputableInPolyTime` witness for a polynomially bounded execution.
+A program combines Mathlib's {name}`Turing.TM2.Stmt` instructions with sequencing, branches, and
+loops. Single instructions use {name}`Turing.TM2.stepAux`. The evaluation relation counts
+instructions and control transfers. Compilation assigns finitely many labels and preserves that step
+count, yielding a {name}`Turing.TM2ComputableInPolyTime` witness for a polynomially bounded
+execution.
 -/
 
 public section

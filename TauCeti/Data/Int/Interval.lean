@@ -19,58 +19,63 @@ import Mathlib.Data.Finset.Max
 import Mathlib.Order.SuccPred.Int
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer intervals: translation boundaries and absolute-value balls
 
-The symmetric interval `[-n, n]` has `2 n + 1` elements (`Int.card_Icc_neg_natCast_natCast`), so
-there are `2 n + 1` integers of absolute value at most `n` (`Int.natCard_abs_le`), and
-every member `k` of `[c - n, c + n]` satisfies `|k| ≤ |c| + n` (`Int.natAbs_le_of_mem_Icc_sub_add`).
-Likewise the window `[k - L, k + L)` has `2 L` elements (`Int.card_Ico_sub_add`), each at distance
-at most `L` from `k` (`Int.abs_sub_le_of_mem_Ico`).
-For `0 < n`, the `k < d` with `a < b + k n` are counted by
-`2 #{k < d | a < b + k n} = d - |(a - b) / n + 1| + |(a - b - d n) / n + 1|`
-(`Int.two_mul_card_filter_range_lt_add_mul`).
-A property holding at `a` and at every `j ∈ (a, n]` also holds at each predecessor `j - 1`
-(`TauCeti.forall_mem_Ioc_sub_one`).
-For `0 < n`, reduction modulo `n` lands in `[0, n)` (`Int.mapsTo_emod_Ico`). For `k ≤ n` and a
-predicate `P`, some `m ∈ [k, n]` is the first index from `k` on at which `P` fails, or `n` if `P`
-holds on all of `[k, n)` (`Int.exists_forall_Ico_and_not`). For `0 < d`, the
-indices `k : ℕ` of the terms `x - k d` of a descending progression that lie in a set bounded below
-have a greatest element whenever there is one (`Int.isGreatest_sSup_sub_mul_mem`), and the term
-with that greatest index is the least element of the set in its residue class modulo `d`
-(`Int.isLeast_sub_sSup_mul_mem`). Every integer `r ≥ m` is `n + m` for some `n : ℕ`
-(`Int.natCast_add_surjective`).
-Translating a finite integer interval by `k` changes at most `2 * k.natAbs` of its elements.
-This bound is independent of the endpoints, including when the interval is empty. It gives
-vanishing relative boundary for intervals whose lengths tend to infinity.
+The symmetric interval $`[-n, n]` has $`2 n + 1` elements
+({forward}`Int.card_Icc_neg_natCast_natCast`), so there are $`2 n + 1` integers of absolute value at
+most $`n` ({forward}`Int.natCard_abs_le`), and every member $`k` of $`[c - n, c + n]` satisfies
+$`|k| \le |c| + n` ({forward}`Int.natAbs_le_of_mem_Icc_sub_add`). Likewise the window
+$`[k - L, k + L)` has $`2 L` elements ({forward}`Int.card_Ico_sub_add`), each at distance at most
+$`L` from $`k` ({forward}`Int.abs_sub_le_of_mem_Ico`). For $`0 < n`, the $`k < d` with
+$`a < b + k n` are counted by
+$`2 \#\{k < d \mid a < b + k n\} = d - |(a - b) / n + 1| + |(a - b - d n) / n + 1|`
+({forward}`Int.two_mul_card_filter_range_lt_add_mul`). A property holding at $`a` and at every
+$`j \in (a, n]` also holds at each predecessor $`j - 1` ({forward}`TauCeti.forall_mem_Ioc_sub_one`).
+For $`0 < n`, reduction modulo $`n` lands in $`[0, n)` ({forward}`Int.mapsTo_emod_Ico`). For
+$`k \le n` and a predicate $`P`, some $`m \in [k, n]` is the first index from $`k` on at which $`P`
+fails, or $`n` if $`P` holds on all of $`[k, n)` ({forward}`Int.exists_forall_Ico_and_not`). For
+$`0 < d`, the indices $`k : \mathbb{N}` of the terms $`x - k d` of a descending progression that lie
+in a set bounded below have a greatest element whenever there is one
+({forward}`Int.isGreatest_sSup_sub_mul_mem`), and the term with that greatest index is the least
+element of the set in its residue class modulo $`d` ({forward}`Int.isLeast_sub_sSup_mul_mem`). Every
+integer $`r \ge m` is $`n + m` for some $`n : \mathbb{N}` ({forward}`Int.natCast_add_surjective`).
+Translating a finite integer interval by $`k` changes at most $`2 |k|` of its elements. This bound
+is independent of the endpoints, including when the interval is empty. It gives vanishing relative
+boundary for intervals whose lengths tend to infinity.
 
 A function invariant under adjacent integer steps on an interval is constant there
-(`TauCeti.eq_of_forall_eq_add_one`). With zero extension from the intersection of two intervals,
-`TauCeti.eq_ite_of_forall_eq_add_one` also describes when this constant must vanish.
+({forward}`TauCeti.eq_of_forall_eq_add_one`). With zero extension from the intersection of two
+intervals, {forward}`TauCeti.eq_ite_of_forall_eq_add_one` also describes when this constant must
+vanish.
 
-`Finset.cast_card_le_of_forall_sub_le` bounds the cardinality of a finite integer set by one
-plus an upper bound on its diameter, including when that bound is measured in an ordered
-additive group with an integer cast. If distinct elements are moreover at least `A > 0` apart,
-`Finset.cast_card_le_div_add_one_of_le_sub` divides the diameter bound by `A`.
+{forward}`Finset.cast_card_le_of_forall_sub_le` bounds the cardinality of a finite integer set by
+one plus an upper bound on its diameter, including when that bound is measured in an ordered
+additive group with an integer cast. If distinct elements are moreover at least $`A > 0` apart,
+{forward}`Finset.cast_card_le_div_add_one_of_le_sub` divides the diameter bound by $`A`.
 
-For an integer `c` and a natural number `N`, the reflection `a ↦ c - a` carries the integer
-interval `[c - N, c]` onto `{0, …, N}`. `Finset.filterIccSubEquivFilterRange` is this bijection,
-restricted to the integers satisfying a predicate `p` on one side and to the natural numbers `j`
-with `p (c - j)` on the other. With `p` a residue condition, it reindexes a sum over the degrees
-`c - j` of a graded object concentrated in the degrees `0, …, N` by those degrees `j`. Without a
-predicate, `Finset.sum_Icc_sub_eq_sum_range` reindexes a sum over `[c - N, c]` along `j ↦ c - j`.
+For an integer $`c` and a natural number $`N`, the reflection $`a \mapsto c - a` carries the integer
+interval $`[c - N, c]` onto $`\{0, \ldots, N\}`. {forward}`Finset.filterIccSubEquivFilterRange` is
+this bijection, restricted to the integers satisfying a predicate $`p` on one side and to the
+natural numbers $`j` with $`p(c - j)` on the other. With $`p` a residue condition, it reindexes a
+sum over the degrees $`c - j` of a graded object concentrated in the degrees $`0, \ldots, N` by
+those degrees $`j`. Without a predicate, {forward}`Finset.sum_Icc_sub_eq_sum_range` reindexes a sum
+over $`[c - N, c]` along $`j \mapsto c - j`.
 
-For a cutoff `Y` in an ordered ring with a floor, the integers `c` with `|c| < Y` form the
-interval `(-⌈Y⌉, ⌈Y⌉)` (`TauCeti.setOf_abs_intCast_lt_eq_Ioo`, with the membership form
-`TauCeti.mem_Ioo_neg_ceil_ceil_iff`). They are therefore finitely many,
-and at most `3 Y` of them once `Y ≥ 1`. This is the one-coefficient count behind boxes of integer
-polynomials with real coefficient bounds.
+For a cutoff $`Y` in an ordered ring with a floor, the integers $`c` with $`|c| < Y` form the
+interval $`(-\lceil Y\rceil, \lceil Y\rceil)` ({forward}`TauCeti.setOf_abs_intCast_lt_eq_Ioo`, with
+the membership form {forward}`TauCeti.mem_Ioo_neg_ceil_ceil_iff`). They are therefore finitely many,
+and at most $`3 Y` of them once $`Y \ge 1`. This is the one-coefficient count behind boxes of
+integer polynomials with real coefficient bounds.
 
-The only integer in the half-open interval `(q - 1, q]` of an ordered ring is `q`
-(`TauCeti.intCast_mem_Ioc_sub_one_iff`), the only natural number in `(q, q + 1]` is `q + 1`
-(`TauCeti.natCast_mem_Ioc_intCast_iff`), and the cut values `q ↦ q - c` are monotone
-(`TauCeti.monotone_intCast_sub`).
+The only integer in the half-open interval $`(q - 1, q]` of an ordered ring is $`q`
+({forward}`TauCeti.intCast_mem_Ioc_sub_one_iff`), the only natural number in $`(q, q + 1]` is
+$`q + 1` ({forward}`TauCeti.natCast_mem_Ioc_intCast_iff`), and the cut values $`q \mapsto q - c` are
+monotone ({forward}`TauCeti.monotone_intCast_sub`).
 -/
 
 public section
@@ -80,7 +85,7 @@ open scoped symmDiff
 
 namespace Int
 
-/-- Translating a finite integer interval by `k` changes at most `2 * |k|` elements. -/
+/-- Translating a finite integer interval by {lean}`k` changes at most $`2 \cdot |k|` elements. -/
 theorem card_image_add_left_Icc_symmDiff_le (k a b : ℤ) :
     #(((Icc a b).image (k + ·)) ∆ Icc a b) ≤ 2 * k.natAbs := by
   have hcard : #((Icc a b).image (k + ·)) = #(Icc a b) :=
@@ -108,17 +113,18 @@ theorem card_image_add_left_Icc_symmDiff_le (k a b : ℤ) :
   rw [Finset.symmDiff_def, card_union_of_disjoint disjoint_sdiff_sdiff, hdiff]
   omega
 
-/-- The symmetric interval `[-n, n]` of integers has `2 n + 1` elements. -/
+/-- The symmetric interval $`[-n, n]` of integers has $`2 n + 1` elements. -/
 theorem card_Icc_neg_natCast_natCast (n : ℕ) : #(Icc (-(n : ℤ)) n) = 2 * n + 1 := by
   rw [card_Icc]
   omega
 
-/-- There are `2 n + 1` integers of absolute value at most `n`. -/
+/-- There are $`2 n + 1` integers of absolute value at most {lean}`n`. -/
 theorem natCard_abs_le (n : ℕ) : Nat.card {a : ℤ // |a| ≤ n} = 2 * n + 1 := by
   rw [← card_Icc_neg_natCast_natCast, ← Nat.card_eq_finsetCard]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun a ↦ by rw [abs_le, Finset.mem_Icc])
 
-/-- A member `k` of `Finset.Icc (c - n) (c + n)` satisfies `(k.natAbs : ℤ) ≤ |c| + n`. -/
+/-- A member {lean}`k` of {lean}`Finset.Icc (c - n) (c + n)` satisfies
+{lean}`(k.natAbs : ℤ) ≤ |c| + n`. -/
 theorem natAbs_le_of_mem_Icc_sub_add {n : ℕ} {c k : ℤ}
     (hk : k ∈ Finset.Icc (c - n) (c + n)) : (k.natAbs : ℤ) ≤ |c| + n := by
   obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.1 hk
@@ -126,20 +132,20 @@ theorem natAbs_le_of_mem_Icc_sub_add {n : ℕ} {c k : ℤ}
   have h₂ := le_abs_self c
   omega
 
-/-- The window `[k - L, k + L)` of integers has `2 L` elements. -/
+/-- The window $`[k - L, k + L)` of integers has $`2 L` elements. -/
 theorem card_Ico_sub_add (k : ℤ) (L : ℕ) : #(Ico (k - L) (k + L)) = 2 * L := by
   rw [card_Ico]
   omega
 
-/-- A member `j` of `Finset.Ico (k - L) (k + L)` satisfies `|j - k| ≤ L`. -/
+/-- A member {lean}`j` of {lean}`Finset.Ico (k - L) (k + L)` satisfies $`|j - k| \le L`. -/
 theorem abs_sub_le_of_mem_Ico {L : ℕ} {k j : ℤ} (hj : j ∈ Ico (k - L) (k + L)) :
     |j - k| ≤ L := by
   rw [mem_Ico] at hj
   rw [abs_sub_le_iff]
   omega
 
-/-- For `0 < n`, the `k < d` with `a < b + k n` are those with `(a - b) / n < k`, and twice their
-number is `d - |(a - b) / n + 1| + |(a - b - d n) / n + 1|`. -/
+/-- For $`0 < n`, the $`k < d` with $`a < b + k n` are those with $`(a - b) / n < k`, and twice
+their number is {lean}`(d : ℤ) - |(a - b) / n + 1| + |(a - b - d * n) / n + 1|`. -/
 theorem two_mul_card_filter_range_lt_add_mul {n : ℤ} (hn : 0 < n) (d : ℕ) (a b : ℤ) :
     2 * (#((range d).filter fun k : ℕ => a < b + k * n) : ℤ) =
       d - |(a - b) / n + 1| + |(a - b - d * n) / n + 1| := by
@@ -157,13 +163,13 @@ theorem two_mul_card_filter_range_lt_add_mul {n : ℤ} (hn : 0 < n) (d : ℕ) (a
     rcases abs_cases ((a - b) / n - d + 1) with ⟨h2, h2'⟩ | ⟨h2, h2'⟩ <;>
     omega
 
-/-- For a positive modulus `n`, reduction modulo `n` maps every set of integers into the interval
-`[0, n)` of canonical representatives. -/
+/-- For a positive modulus {lean}`n`, reduction modulo {lean}`n` maps every set of integers into the
+interval $`[0, n)` of canonical representatives. -/
 theorem mapsTo_emod_Ico {n : ℤ} (hn : 0 < n) (s : Set ℤ) : Set.MapsTo (· % n) s (Set.Ico 0 n) :=
   fun b _ => ⟨emod_nonneg b hn.ne', emod_lt_of_pos b hn⟩
 
-/-- For `0 < d` and a set `A` of integers bounded below, if some term `x - k d` with `k : ℕ` lies
-in `A`, then the supremum of these `k` is the greatest of them. -/
+/-- For $`0 < d` and a set {lean}`A` of integers bounded below, if some term $`x - k d` with
+$`k : \mathbb{N}` lies in {lean}`A`, then the supremum of these $`k` is the greatest of them. -/
 theorem isGreatest_sSup_sub_mul_mem {A : Set ℤ} {d x : ℤ} (hd : 0 < d) (hbdd : BddBelow A)
     (hne : {k : ℕ | x - k * d ∈ A}.Nonempty) :
     IsGreatest {k : ℕ | x - k * d ∈ A} (sSup {k : ℕ | x - k * d ∈ A}) := by
@@ -175,9 +181,9 @@ theorem isGreatest_sSup_sub_mul_mem {A : Set ℤ} {d x : ℤ} (hd : 0 < d) (hbdd
     omega
   exact ⟨Nat.sSup_mem hne hbdd', fun _ hk => le_csSup hbdd' hk⟩
 
-/-- For `0 < d` and a set `A` of integers bounded below, if some term `x - k d` with `k : ℕ` lies
-in `A`, then the term with the greatest such `k` is the least element of `A` in its residue class
-modulo `d`. -/
+/-- For $`0 < d` and a set {lean}`A` of integers bounded below, if some term $`x - k d` with
+$`k : \mathbb{N}` lies in {lean}`A`, then the term with the greatest such $`k` is the least element
+of {lean}`A` in its residue class modulo {lean}`d`. -/
 theorem isLeast_sub_sSup_mul_mem {A : Set ℤ} {d x : ℤ} (hd : 0 < d) (hbdd : BddBelow A)
     (hne : {k : ℕ | x - k * d ∈ A}.Nonempty) :
     IsLeast {y ∈ A | y ≡ x - sSup {k : ℕ | x - k * d ∈ A} * d [ZMOD d]}
@@ -198,8 +204,8 @@ theorem isLeast_sub_sSup_mul_mem {A : Set ℤ} {d x : ℤ} (hd : 0 < d) (hbdd : 
   have := hmax hjk
   omega
 
-/-- Some `m ∈ [k, n]` is the first index from `k` on at which `P` fails, or `n` if `P` holds on
-all of `[k, n)`. -/
+/-- Some $`m \in [k, n]` is the first index from {lean}`k` on at which {lean}`P` fails, or {lean}`n`
+if {lean}`P` holds on all of $`[k, n)`. -/
 theorem exists_forall_Ico_and_not (P : ℤ → Prop) {k n : ℤ} (hkn : k ≤ n) :
     ∃ m ∈ Icc k n, (∀ i ∈ Ico k m, P i) ∧ (m < n → ¬ P m) := by
   induction hkn using Succ.rec with
@@ -218,15 +224,15 @@ theorem exists_forall_Ico_and_not (P : ℤ → Prop) {k n : ℤ} (hkn : k ≤ n)
       · exact hP
     · exact ⟨m, mem_Icc.2 ⟨hm.1, by omega⟩, hPm, fun _ ↦ hP⟩
 
-/-- Every integer `r ≥ m` is `n + m` for some `n : ℕ`: the map `n ↦ n + m` from `ℕ` to the
-integers at least `m` is surjective. -/
+/-- Every integer $`r \ge m` is $`n + m` for some $`n : \mathbb{N}`: the map $`n \mapsto n + m` from
+$`\mathbb{N}` to the integers at least {lean}`m` is surjective. -/
 theorem natCast_add_surjective (m : ℤ) :
     Function.Surjective fun n : ℕ ↦ (⟨n + m, by lia⟩ : {r : ℤ // m ≤ r}) :=
   fun r ↦ ⟨(r.val - m).toNat, Subtype.ext (by have := r.property; lia)⟩
 
 end Int
 
-/-- A finite set of integers whose pairwise differences are at most `d` has at most `d + 1`
+/-- A finite set of integers whose pairwise differences are at most {lean}`d` has at most $`d + 1`
 elements. -/
 theorem Finset.cast_card_le_of_forall_sub_le {R : Type*} [AddCommGroupWithOne R] [PartialOrder R]
     [AddLeftMono R] [ZeroLEOneClass R] (s : Finset ℤ) {d : R} (hd : -1 ≤ d)
@@ -250,9 +256,9 @@ theorem Finset.cast_card_le_of_forall_sub_le {R : Type*} [AddCommGroupWithOne R]
     _ = (s.max' hs : R) - s.min' hs + 1 := add_sub_right_comm ..
     _ ≤ d + 1 := add_le_add_left hspan 1
 
-/-- A finite set of integers whose distinct elements are at least `A > 0` apart and whose
-pairwise differences are at most `D`, where `-A ≤ D` (automatic when `s` is nonempty), has at
-most `D / A + 1` elements. -/
+/-- A finite set of integers whose distinct elements are at least $`A > 0` apart and whose pairwise
+differences are at most {lean}`D`, where $`-A \le D` (automatic when {lean}`s` is nonempty), has at
+most $`D / A + 1` elements. -/
 theorem Finset.cast_card_le_div_add_one_of_le_sub {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] (s : Finset ℤ) {A D : K} (hA : 0 < A)
     (hD : -A ≤ D) (hsep : ∀ m ∈ s, ∀ n ∈ s, m < n → A ≤ (n : K) - m)
@@ -292,9 +298,9 @@ section Reflection
 
 variable (c : ℤ) (N : ℕ) (p : ℤ → Prop) [DecidablePred p]
 
-/-- **Reflection of an integer interval.** The map `a ↦ (c - a).toNat` is a bijection from the
-integers of `[c - N, c]` satisfying `p` onto the natural numbers `j ≤ N` with `p (c - j)`, with
-inverse `j ↦ c - j`. -/
+/-- *Reflection of an integer interval.* The map {lean}`fun a : ℤ => (c - a).toNat` is a bijection
+from the integers of $`[c - N, c]` satisfying {lean}`p` onto the natural numbers $`j \le N` with
+$`p(c - j)`, with inverse $`j \mapsto c - j`. -/
 @[expose] def filterIccSubEquivFilterRange :
     ({a ∈ Icc (c - N) c | p a} : Finset ℤ) ≃ ({j ∈ range (N + 1) | p (c - j)} : Finset ℕ) where
   toFun a := ⟨(c - a).toNat, by
@@ -311,10 +317,10 @@ inverse `j ↦ c - j`. -/
     exact Subtype.ext (by dsimp only; omega)
   right_inv j := Subtype.ext (by dsimp only; omega)
 
-/-- **Reflection of a product over an integer interval.** The product over the integers of
-`[c - N, c]` is the product over `j ≤ N` of the factors at `c - j`. -/
-@[to_additive /-- **Reflection of a sum over an integer interval.** The sum over the integers of
-`[c - N, c]` is the sum over `j ≤ N` of the terms at `c - j`. -/]
+/-- *Reflection of a product over an integer interval.* The product over the integers of
+$`[c - N, c]` is the product over $`j \le N` of the factors at $`c - j`. -/
+@[to_additive /-- *Reflection of a sum over an integer interval.* The sum over the integers of
+$`[c - N, c]` is the sum over $`j \le N` of the terms at $`c - j`. -/]
 theorem prod_Icc_sub_eq_prod_range {M : Type*} [CommMonoid M] (f : ℤ → M) :
     ∏ a ∈ Icc (c - N) c, f a = ∏ j ∈ range (N + 1), f (c - j) :=
   prod_nbij' (fun a ↦ (c - a).toNat) (fun j ↦ c - j)
@@ -325,13 +331,13 @@ theorem prod_Icc_sub_eq_prod_range {M : Type*} [CommMonoid M] (f : ℤ → M) :
 
 variable {c N p}
 
-/-- `Finset.filterIccSubEquivFilterRange` sends `a` to `(c - a).toNat`. -/
+/-- {name}`Finset.filterIccSubEquivFilterRange` sends {lean}`a` to {lean}`(c - a).toNat`. -/
 @[simp]
 theorem coe_filterIccSubEquivFilterRange_apply (a : ({a ∈ Icc (c - N) c | p a} : Finset ℤ)) :
     (filterIccSubEquivFilterRange c N p a : ℕ) = (c - a).toNat :=
   rfl
 
-/-- The inverse of `Finset.filterIccSubEquivFilterRange` sends `j` to `c - j`. -/
+/-- The inverse of {name}`Finset.filterIccSubEquivFilterRange` sends {lean}`j` to $`c - j`. -/
 @[simp]
 theorem coe_filterIccSubEquivFilterRange_symm_apply
     (j : ({j ∈ range (N + 1) | p (c - j)} : Finset ℕ)) :
@@ -344,14 +350,14 @@ end Finset
 
 namespace TauCeti
 
-/-- The predecessor of an integer in `(a, n]` lies in `[a, n]`. -/
+/-- The predecessor of an integer in $`(a, n]` lies in $`[a, n]`. -/
 theorem sub_one_mem_Icc_of_mem_Ioc {a n j : ℤ} (hj : j ∈ Ioc a n) :
     j - 1 ∈ Icc a n :=
   mem_Icc.2 ⟨Int.le_sub_one_of_lt (mem_Ioc.1 hj).1,
     (Order.sub_one_wcovBy j).le.trans (mem_Ioc.1 hj).2⟩
 
-/-- If `P` holds at `a` and at every `j ∈ (a, n]`, then it holds at `j - 1` for every
-`j ∈ (a, n]`. -/
+/-- If {lean}`P` holds at {lean}`a` and at every $`j \in (a, n]`, then it holds at $`j - 1` for
+every $`j \in (a, n]`. -/
 theorem forall_mem_Ioc_sub_one {P : ℤ → Prop} {a n : ℤ} (ha : P a) (h : ∀ j ∈ Ioc a n, P j) :
     ∀ j ∈ Ioc a n, P (j - 1) := by
   intro j hj
@@ -361,8 +367,8 @@ theorem forall_mem_Ioc_sub_one {P : ℤ → Prop} {a n : ℤ} (ha : P a) (h : �
     simpa only [forall_mem_insert] using And.intro ha h
   exact hP _ (sub_one_mem_Icc_of_mem_Ioc hj)
 
-/-- A function on the integers which is invariant under the step `a ↦ a + 1` throughout the
-window `[lo, hi]` is constant on that window. -/
+/-- A function on the integers which is invariant under the step $`a \mapsto a + 1` throughout the
+window {lean}`[lo, hi]` is constant on that window. -/
 theorem eq_of_forall_eq_add_one {α : Sort*} {φ : ℤ → α} {lo hi : ℤ}
     (h : ∀ a, lo ≤ a → a < hi → φ a = φ (a + 1)) {a : ℤ} (hlo : lo ≤ a) (hhi : a ≤ hi) :
     φ a = φ lo := by
@@ -370,9 +376,9 @@ theorem eq_of_forall_eq_add_one {α : Sort*} {φ : ℤ → α} {lo hi : ℤ}
   | base => rfl
   | succ a ha ih => rw [← h a ha (by omega), ih (by omega)]
 
-/-- A function on the integers which vanishes outside `[t, u] ∩ [s + 1, v + 1]` and is invariant
-under the step `b ↦ b + 1` at every `b ∈ [t, u] ∩ [s, v]` is constant on `[t, v + 1]` when
-`s < t ≤ v + 1 ≤ u`, and vanishes identically otherwise. -/
+/-- A function on the integers which vanishes outside $`[t, u] \cap [s + 1, v + 1]` and is invariant
+under the step $`b \mapsto b + 1` at every $`b \in [t, u] \cap [s, v]` is constant on $`[t, v + 1]`
+when $`s < t \le v + 1 \le u`, and vanishes identically otherwise. -/
 theorem eq_ite_of_forall_eq_add_one {α : Type*} [Zero α] {φ : ℤ → α} {s v t u : ℤ}
     (hsupp : ∀ b, φ b ≠ 0 → (t ≤ b ∧ b ≤ u) ∧ s ≤ b - 1 ∧ b - 1 ≤ v)
     (hstep : ∀ b, t ≤ b → b ≤ u → s ≤ b → b ≤ v → φ b = φ (b + 1)) (a : ℤ) :
@@ -394,22 +400,22 @@ theorem eq_ite_of_forall_eq_add_one {α : Type*} [Zero α] {φ : ℤ → α} {s 
     obtain ⟨z, hz₁, hz₂, hz₃⟩ := hz
     exact ha (by rw [hconst a (by omega) (by omega), ← hconst z hz₁ hz₂, hz₃])
 
-/-- **The only integer in `(q - 1, q]` is `q`**, in any strictly ordered ring. -/
+/-- *The only integer in $`(q - 1, q]` is {lean}`q`*, in any strictly ordered ring. -/
 theorem intCast_mem_Ioc_sub_one_iff {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
     {m q : ℤ} : (m : K) ∈ Set.Ioc ((q : K) - 1) q ↔ m = q := by
   rw [Set.mem_Ioc, ← Int.cast_one, ← Int.cast_sub, Int.cast_lt, Int.cast_le]
   omega
 
-/-- `TauCeti.intCast_mem_Ioc_sub_one_iff` for the interval `(q - 1, (q + 1) - 1]`, the band `q` of
-the cut values `q ↦ q - 1` (`TauCeti.monotone_intCast_sub`) as a filtration indexed by `q` writes
-it. -/
+/-- {name}`TauCeti.intCast_mem_Ioc_sub_one_iff` for the interval $`(q - 1, (q + 1) - 1]`, the band
+{lean}`q` of the cut values $`q \mapsto q - 1` ({forward}`TauCeti.monotone_intCast_sub`) as a
+filtration indexed by {lean}`q` writes it. -/
 theorem intCast_mem_Ioc_sub_one_add_one_sub_one_iff {K : Type*} [Ring K] [LinearOrder K]
     [IsStrictOrderedRing K] {m q : ℤ} :
     (m : K) ∈ Set.Ioc ((q : K) - 1) (((q + 1 : ℤ) : K) - 1) ↔ m = q := by
   rw [Int.cast_add, Int.cast_one, add_sub_cancel_right, intCast_mem_Ioc_sub_one_iff]
 
-/-- **Integers in the same band `(q - 1, q]` are equal**: if `f C` and `f D` both lie in the band
-`q` of the cut values `q ↦ q - 1`, their casts agree. -/
+/-- *Integers in the same band $`(q - 1, q]` are equal*: if {lean}`f C` and {lean}`f D` both lie in
+the band {lean}`q` of the cut values $`q \mapsto q - 1`, their casts agree. -/
 theorem intCast_eq_intCast_of_mem_Ioc_sub_one {K : Type*} [Ring K] [LinearOrder K]
     [IsStrictOrderedRing K] {ι : Type*} (f : ι → ℤ) (q : ℤ) (C D : ι)
     (hC : (f C : K) ∈ Set.Ioc ((q : K) - 1) (((q + 1 : ℤ) : K) - 1))
@@ -417,13 +423,13 @@ theorem intCast_eq_intCast_of_mem_Ioc_sub_one {K : Type*} [Ring K] [LinearOrder 
   rw [intCast_mem_Ioc_sub_one_add_one_sub_one_iff] at hC hD
   rw [hC, hD]
 
-/-- **The only natural number in `(q, q + 1]` is `q + 1`**, in any strictly ordered ring. -/
+/-- *The only natural number in $`(q, q + 1]` is $`q + 1`*, in any strictly ordered ring. -/
 theorem natCast_mem_Ioc_intCast_iff {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K]
     (m : ℕ) (q : ℤ) : (m : K) ∈ Set.Ioc (q : K) ((q + 1 : ℤ) : K) ↔ (m : ℤ) = q + 1 := by
   rw [Set.mem_Ioc, ← Int.cast_natCast, Int.cast_lt, Int.cast_le]
   omega
 
-/-- The map `q ↦ q - c` from the integers to an ordered ring is monotone. -/
+/-- The map $`q \mapsto q - c` from the integers to an ordered ring is monotone. -/
 theorem monotone_intCast_sub {K : Type*} [Ring K] [PartialOrder K] [IsOrderedRing K] (c : K) :
     Monotone fun q : ℤ ↦ (q : K) - c :=
   fun _ _ h ↦ sub_le_sub_right (Int.cast_mono h) c
@@ -432,25 +438,27 @@ section Ring
 
 variable {K : Type*} [Ring K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRing K]
 
-/-- An integer has absolute value less than `Y` exactly when it lies in `(-⌈Y⌉, ⌈Y⌉)`. -/
+/-- An integer has absolute value less than {lean}`Y` exactly when it lies in
+$`(-\lceil Y\rceil, \lceil Y\rceil)`. -/
 theorem mem_Ioo_neg_ceil_ceil_iff {c : ℤ} {Y : K} :
     c ∈ Finset.Ioo (-⌈Y⌉) ⌈Y⌉ ↔ |(c : K)| < Y := by
   simp [abs_lt, Int.lt_ceil, neg_lt]
 
-/-- The integers of absolute value less than `Y` are the interval `(-⌈Y⌉, ⌈Y⌉)`. -/
+/-- The integers of absolute value less than {lean}`Y` are the interval
+$`(-\lceil Y\rceil, \lceil Y\rceil)`. -/
 theorem setOf_abs_intCast_lt_eq_Ioo (Y : K) :
     {c : ℤ | |(c : K)| < Y} = ↑(Finset.Ioo (-⌈Y⌉) ⌈Y⌉) := by
   ext c
   rw [Set.mem_ofPred_eq, Finset.mem_coe, mem_Ioo_neg_ceil_ceil_iff]
 
-/-- There are finitely many integers of absolute value less than `Y`. -/
+/-- There are finitely many integers of absolute value less than {lean}`Y`. -/
 theorem finite_setOf_abs_intCast_lt (Y : K) : {c : ℤ | |(c : K)| < Y}.Finite := by
   rw [setOf_abs_intCast_lt_eq_Ioo]
   exact Finset.finite_toSet _
 
 end Ring
 
-/-- For `Y ≥ 1`, there are at most `3 Y` integers of absolute value less than `Y`. -/
+/-- For $`Y \ge 1`, there are at most $`3 Y` integers of absolute value less than {lean}`Y`. -/
 theorem ncard_setOf_abs_intCast_lt_le {K : Type*} [CommRing K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorRing K] {Y : K} (hY : 1 ≤ Y) :
     ({c : ℤ | |(c : K)| < Y}.ncard : K) ≤ 3 * Y := by

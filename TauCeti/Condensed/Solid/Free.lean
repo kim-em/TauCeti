@@ -11,63 +11,74 @@ public import TauCeti.Condensed.Discrete.LocallyConstant
 public import TauCeti.Condensed.Discrete.Module
 public import TauCeti.Topology.Category.Profinite.Extend
 public import TauCeti.Topology.LocallyConstant.FinsuppEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free solid module on a profinite set
 
-For a profinite set `S` and a ring `R`, Mathlib defines the free solid module `R[S]^solid`
-(`Condensed.profiniteSolid R`) as the right Kan extension of the free condensed modules on
-finite sets along `FintypeCat.toProfinite`, that is, as the limit of `R[F]` over all maps from
-`S` to finite sets `F`. This file computes it: `R[S]^solid` is the condensed `R`-module of
-`R`-valued measures on `S`,
+For a profinite set $`S` and a ring $`R`, Mathlib defines the free solid module
+$`R[S]^{\mathrm{solid}}` ({name}`Condensed.profiniteSolid` applied to $`R`) as the right Kan
+extension of the free condensed modules on finite sets along {name}`FintypeCat.toProfinite`, that
+is, as the limit of $`R[F]` over all maps from $`S` to finite sets $`F`. This file computes it:
+$`R[S]^{\mathrm{solid}}` is the condensed $`R`-module of $`R`-valued measures on $`S`,
 
-`T ↦ Hom_ℤ(C(S, ℤ), C(T, R))`,
+$`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))`,
 
-where `C(-, -)` denotes locally constant (equivalently, continuous) functions
-(`TauCeti.profiniteSolidIsoLocallyConstantIntDual`). By Nöbeling's theorem
-(`LocallyConstant.freeOfProfinite`) `C(S, ℤ)` is a free abelian group, and a basis indexed by `I`
-identifies `R[S]^solid` with the product of `I` copies of the discrete condensed module `R`
-(`TauCeti.locallyConstantIntDualIsoPi`, `TauCeti.exists_profiniteSolid_iso_pi`).
+where $`C(-, -)` denotes locally constant (equivalently, continuous) functions
+({forward}`TauCeti.profiniteSolidIsoLocallyConstantIntDual`). By Nöbeling's theorem
+({name}`LocallyConstant.freeOfProfinite`) $`C(S, \mathbb{Z})` is a free abelian group, and a basis
+indexed by $`I` identifies $`R[S]^{\mathrm{solid}}` with the product of $`I` copies of the discrete
+condensed module $`R` ({forward}`TauCeti.locallyConstantIntDualIsoPi`,
+{forward}`TauCeti.exists_profiniteSolid_iso_pi`).
 
-The proof evaluates the limit defining `R[S]^solid` on a compact Hausdorff space `T`. There the
-free condensed module on a finite set `F` has sections `LocallyConstant T (F →₀ R)`
-(`TauCeti.finFreeIso`), which is `Hom(C(F, ℤ), C(T, R))` by
-`TauCeti.locallyConstantFinsuppEquiv`. The limit of these over maps `S → F` is
-`Hom(C(S, ℤ), C(T, R))`, because every locally constant function on `S` factors through a finite
-discrete quotient and any two such factorizations have a common refinement
-(`Profinite.exists_structuredArrow_surjective_refinement`).
+The proof evaluates the limit defining $`R[S]^{\mathrm{solid}}` on a compact Hausdorff space $`T`.
+There the free condensed module on a finite set $`F` has sections $`C(T, F \to_0 R)`
+({forward}`TauCeti.finFreeIso`), which is $`\operatorname{Hom}(C(F, \mathbb{Z}), C(T, R))` by
+{name}`TauCeti.locallyConstantFinsuppEquiv`. The limit of these over maps $`S \to F` is
+$`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R))`, because every locally constant function on $`S`
+factors through a finite discrete quotient and any two such factorizations have a common refinement
+({name}`Profinite.exists_structuredArrow_surjective_refinement`).
 
-For a commutative ring `R`, `TauCeti.Condensed.Solid.LocallyConstantDual` describes `R[S]^solid`
-instead as the `R`-linear dual of `LocallyConstant S R`, naturally in `S`
-(`TauCeti.profiniteSolidIsoLocallyConstantDual`), and decomposes it as a product given a basis of
-`LocallyConstant S R`. The `ℤ`-linear dual used here needs no commutativity, and Nöbeling's
-theorem supplies the basis, so the product decomposition holds for every profinite set.
+For a commutative ring $`R`, {module -checked}`TauCeti.Condensed.Solid.LocallyConstantDual`
+describes $`R[S]^{\mathrm{solid}}` instead as the $`R`-linear dual of {name}`LocallyConstant` from
+$`S` to $`R`, naturally in $`S`
+({name (scope := "TauCeti.Condensed.Solid.LocallyConstantDual")}`TauCeti.profiniteSolidIsoLocallyConstantDual`),
+and decomposes it as a product given a basis of {name}`LocallyConstant` from $`S` to $`R`. The
+$`\mathbb{Z}`-linear dual used here needs no commutativity, and Nöbeling's theorem supplies the
+basis, so the product decomposition holds for every profinite set.
 
 ## Main definitions and results
 
-* `TauCeti.finFreeIso`: the free condensed module on a finite set `F` is the discrete condensed
-  module on `F →₀ R`.
-* `TauCeti.locallyConstantIntDual`: the condensed module `T ↦ Hom_ℤ(C(S, ℤ), C(T, R))`.
-* `TauCeti.profiniteSolidToFin`: the projection `R[S]^solid ⟶ R[F]` along a map `S → F` to a
-  finite set; `TauCeti.profiniteSolidification_app_comp_profiniteSolidToFin` computes it on the
-  solidification map `R[S] ⟶ R[S]^solid`, and `TauCeti.profiniteSolidToFin_mk_comp` relates the
-  projections along `S ⟶ S' ⟶ F` and `S' ⟶ F`.
-* `TauCeti.profiniteSolidIsoLocallyConstantIntDual`: the isomorphism
-  `R[S]^solid ≅ locallyConstantIntDual R S`, characterized by
-  `TauCeti.profiniteSolidIsoLocallyConstantIntDual_hom_app_apply`.
-* `TauCeti.locallyConstantIntDualMap`,
-  `TauCeti.profiniteSolidIsoLocallyConstantIntDual_hom_naturality`: the pushforward of measures
-  along a map of profinite sets, which corresponds to `(profiniteSolid R).map` under
-  `profiniteSolidIsoLocallyConstantIntDual`.
-* `TauCeti.isLimitLocallyConstantIntDualFan`, `TauCeti.locallyConstantIntDualIsoPi`: a `ℤ`-basis of
-  `C(S, ℤ)` indexed by `I` exhibits `locallyConstantIntDual R S` as the product of `I` copies of
-  the discrete condensed module `R`.
-* `TauCeti.exists_profiniteSolid_iso_pi`: `R[S]^solid` is a product of copies of the discrete
-  condensed module `R`.
+* {forward}`TauCeti.finFreeIso`: the free condensed module on a finite set $`F` is the discrete
+  condensed module on $`F \to_0 R`.
+* {forward}`TauCeti.locallyConstantIntDual`: the condensed module
+  $`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))`.
+* {forward}`TauCeti.profiniteSolidToFin`: the projection
+  $`R[S]^{\mathrm{solid}} \longrightarrow R[F]` along a map $`S \to F` to a finite set;
+  {forward}`TauCeti.profiniteSolidification_app_comp_profiniteSolidToFin` computes it on the
+  solidification map $`R[S] \longrightarrow R[S]^{\mathrm{solid}}`, and
+  {forward}`TauCeti.profiniteSolidToFin_mk_comp` relates the projections along
+  $`S \longrightarrow S' \longrightarrow F` and $`S' \longrightarrow F`.
+* {forward}`TauCeti.profiniteSolidIsoLocallyConstantIntDual`: the isomorphism
+  $`R[S]^{\mathrm{solid}} \cong {}` {forward}`TauCeti.locallyConstantIntDual` applied to $`R` and
+  $`S`, characterized by {forward}`TauCeti.profiniteSolidIsoLocallyConstantIntDual_hom_app_apply`.
+* {forward}`TauCeti.locallyConstantIntDualMap`,
+  {forward}`TauCeti.profiniteSolidIsoLocallyConstantIntDual_hom_naturality`: the pushforward of
+  measures along a map of profinite sets, which corresponds to the action on maps
+  ({name}`CategoryTheory.Functor.map`) of {name}`Condensed.profiniteSolid` applied to $`R` under
+  {forward (full := TauCeti.profiniteSolidIsoLocallyConstantIntDual)}`profiniteSolidIsoLocallyConstantIntDual`.
+* {forward}`TauCeti.isLimitLocallyConstantIntDualFan`,
+  {forward}`TauCeti.locallyConstantIntDualIsoPi`: a $`\mathbb{Z}`-basis of $`C(S, \mathbb{Z})`
+  indexed by $`I` exhibits {forward}`TauCeti.locallyConstantIntDual` applied to $`R` and $`S` as the
+  product of $`I` copies of the discrete condensed module $`R`.
+* {forward}`TauCeti.exists_profiniteSolid_iso_pi`: $`R[S]^{\mathrm{solid}}` is a product of copies
+  of the discrete condensed module $`R`.
 
 ## References
 
-* D. Clausen and P. Scholze, *Lectures on condensed mathematics*, Lecture V.
+* D. Clausen and P. Scholze, _Lectures on condensed mathematics_, Lecture V.
 -/
 
 public section
@@ -82,26 +93,26 @@ local instance discreteTopology_toProfinite_obj (F : FintypeCat.{u}) :
     DiscreteTopology (FintypeCat.toProfinite.obj F) :=
   FintypeCat.discreteTopology F
 
-/-- The finite set underlying `FintypeCat.toProfinite.obj F`, as a `Fintype`. -/
+/-- The finite set underlying {lean}`FintypeCat.toProfinite.obj F`, as a {name}`Fintype`. -/
 noncomputable local instance fintypeToProfiniteObj (F : FintypeCat.{u}) :
     Fintype (FintypeCat.toProfinite.obj F) :=
   Fintype.ofFinite _
 
 variable (R : Type (u + 1)) [Ring R]
 
-/-- The discrete condensed `R`-module on `F →₀ R`, as a functor of the finite set `F`. -/
+/-- The discrete condensed {lean}`R`-module on $`F \to_0 R`, as a functor of the finite set $`F`. -/
 noncomputable abbrev finLocallyConstant : FintypeCat.{u} ⥤ CondensedMod.{u} R :=
   FintypeCat.incl ⋙ uliftFunctor.{u + 1} ⋙ ModuleCat.free R ⋙ CondensedMod.LocallyConstant.functor R
 
-/-- The free condensed `R`-module on a finite set `F` is the discrete condensed module on
-`F →₀ R`; its sections over `T` are `LocallyConstant T (F →₀ R)`. -/
+/-- The free condensed {lean}`R`-module on a finite set $`F` is the discrete condensed module on
+$`F \to_0 R`; its sections over $`T` are $`C(T, F \to_0 R)`. -/
 noncomputable def finFreeIso : finFree R ≅ finLocallyConstant R :=
   Functor.isoWhiskerRight toProfiniteCompProfiniteToCondensedIso (free R) ≪≫
     Functor.isoWhiskerLeft (FintypeCat.incl ⋙ uliftFunctor.{u + 1}) (locallyConstantCompFreeIso R)
 
-/-- `finFreeIso` at a finite set `F` is the free condensed module functor applied to
-`toProfiniteCompProfiniteToCondensedIso`, followed by `locallyConstantCompFreeIso`; the latter is
-characterized by `unit_app_comp_map_locallyConstantCompFreeIso_hom_app`. -/
+/-- {name}`finFreeIso` at a finite set {lean}`F` is the free condensed module functor applied to
+{name}`toProfiniteCompProfiniteToCondensedIso`, followed by {name}`locallyConstantCompFreeIso`; the
+latter is characterized by {name}`unit_app_comp_map_locallyConstantCompFreeIso_hom_app`. -/
 theorem finFreeIso_hom_app (F : FintypeCat.{u}) :
     (finFreeIso R).hom.app F =
       (free R).map (toProfiniteCompProfiniteToCondensedIso.hom.app F) ≫
@@ -110,8 +121,8 @@ theorem finFreeIso_hom_app (F : FintypeCat.{u}) :
 
 variable (S : Profinite.{u})
 
-/-- The presheaf `T ↦ Hom_ℤ(C(S, ℤ), C(T, R))` of `R`-valued measures on `S`, where `C(-, -)`
-denotes locally constant functions. -/
+/-- The presheaf $`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))` of
+{lean}`R`-valued measures on {lean}`S`, where $`C(-, -)` denotes locally constant functions. -/
 @[expose]
 noncomputable def locallyConstantIntDualPresheaf : CompHaus.{u}ᵒᵖ ⥤ ModuleCat.{u + 1} R where
   obj T := ModuleCat.of R (LocallyConstant S ℤ →+ LocallyConstant T.unop R)
@@ -133,16 +144,18 @@ theorem locallyConstantIntDualPresheaf_map_hom_apply {T T' : CompHaus.{u}ᵒᵖ}
       (LocallyConstant.comapAddMonoidHom g.unop.hom.hom).comp h :=
   (rfl)
 
-/-- The projection `R[S]^solid ⟶ R[F]` along a map `S ⟶ F` to a finite set: `profiniteSolid R`
-applied to the map, followed by the counit `profiniteSolidCounit R` and `finFreeIso`. It is the
-component at the map of the limit cone defining `R[S]^solid`, followed by `finFreeIso`. -/
+/-- The projection $`R[S]^{\mathrm{solid}} \longrightarrow R[F]` along a map $`S \longrightarrow F`
+to a finite set: {lean}`profiniteSolid R` applied to the map, followed by the counit
+{lean}`profiniteSolidCounit R` and {name}`finFreeIso`. It is the component at the map of the limit
+cone defining $`R[S]^{\mathrm{solid}}`, followed by {name}`finFreeIso`. -/
 noncomputable def profiniteSolidToFin (j : StructuredArrow S FintypeCat.toProfinite) :
     (profiniteSolid R).obj S ⟶ (finLocallyConstant R).obj j.right :=
   (profiniteSolid R).map j.hom ≫ (profiniteSolidCounit R).app j.right ≫
     (finFreeIso R).hom.app j.right
 
-/-- The projection along a composite `S ⟶ S' ⟶ F` is `profiniteSolid R` applied to `S ⟶ S'`,
-followed by the projection along `S' ⟶ F`. -/
+/-- The projection along a composite $`S \longrightarrow S' \longrightarrow F` is
+{lean}`profiniteSolid R` applied to $`S \longrightarrow S'`, followed by the projection along
+$`S' \longrightarrow F`. -/
 @[reassoc]
 theorem profiniteSolidToFin_mk_comp {S' : Profinite.{u}} (f : S ⟶ S')
     (j : StructuredArrow S' FintypeCat.toProfinite) :
@@ -150,8 +163,9 @@ theorem profiniteSolidToFin_mk_comp {S' : Profinite.{u}} (f : S ⟶ S')
       (profiniteSolid R).map f ≫ profiniteSolidToFin R S' j := by
   simp [profiniteSolidToFin]
 
-/-- `profiniteSolidification` followed by the projection to `R[F]` along `S ⟶ F` is the free
-condensed module functor applied to `S ⟶ F`, followed by `finFreeIso`. -/
+/-- {name}`profiniteSolidification` followed by the projection to $`R[F]` along
+$`S \longrightarrow F` is the free condensed module functor applied to $`S \longrightarrow F`,
+followed by {name}`finFreeIso`. -/
 @[reassoc (attr := simp)]
 theorem profiniteSolidification_app_comp_profiniteSolidToFin
     (j : StructuredArrow S FintypeCat.toProfinite) :
@@ -161,7 +175,8 @@ theorem profiniteSolidification_app_comp_profiniteSolidToFin
 
 variable (T : CompHaus.{u})
 
-/-- The sections over `T` of the diagram defining `R[S]^solid`, after `finFreeIso`. -/
+/-- The sections over {lean}`T` of the diagram defining $`R[S]^{\mathrm{solid}}`, after
+{name}`finFreeIso`. -/
 private noncomputable def sectionsDiagram :
     StructuredArrow S FintypeCat.toProfinite ⥤ ModuleCat.{u + 1} R where
   obj j := ModuleCat.of R
@@ -179,7 +194,8 @@ private noncomputable def sectionsDiagram :
       (f := ULift.map (FintypeCat.toProfinite.map k.right).hom.hom)
       (g := ULift.map (FintypeCat.toProfinite.map k'.right).hom.hom))
 
-/-- `sectionsDiagram` is the evaluation at `T` of the diagram defining `R[S]^solid`. -/
+/-- {name}`sectionsDiagram` is the evaluation at {lean}`T` of the diagram defining
+$`R[S]^{\mathrm{solid}}`. -/
 private noncomputable def sectionsDiagramIso :
     StructuredArrow.proj S FintypeCat.toProfinite ⋙ finLocallyConstant R ⋙
       sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (op T) ≅ sectionsDiagram R S T :=
@@ -191,7 +207,8 @@ private theorem sectionsDiagramIso_hom_app (j : StructuredArrow S FintypeCat.toP
     (sectionsDiagramIso R S T).hom.app j = 𝟙 ((sectionsDiagram R S T).obj j) :=
   rfl
 
-/-- The legs of the cone with apex `Hom(C(S, ℤ), C(T, R))` over `sectionsDiagram`. -/
+/-- The legs of the cone with apex $`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R))` over
+{name}`sectionsDiagram`. -/
 private noncomputable def homConeπ (j : StructuredArrow S FintypeCat.toProfinite) :
     (LocallyConstant S ℤ →+ LocallyConstant T R) →ₗ[R]
       LocallyConstant T (ULift.{u + 1} (FintypeCat.toProfinite.obj j.right) →₀ R) where
@@ -218,7 +235,8 @@ private theorem homConeπ_naturality {j j' : StructuredArrow S FintypeCat.toProf
   ext φ : 1
   exact Profinite.comap_comap_of_structuredArrow_hom k φ
 
-/-- The cone with apex `Hom(C(S, ℤ), C(T, R))` over `sectionsDiagram`. -/
+/-- The cone with apex $`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R))` over
+{name}`sectionsDiagram`. -/
 private noncomputable def homCone : Cone (sectionsDiagram R S T) where
   pt := ModuleCat.of R (LocallyConstant S ℤ →+ LocallyConstant T R)
   π :=
@@ -251,7 +269,7 @@ private theorem pairing_π_eq_of_hom (s : Cone (sectionsDiagram R S T))
   exact DFunLike.congr_fun (locallyConstantFinsuppEquiv_map _ _) φ
 
 /-- The pairing of a compatible family with an integer valued function on a finite quotient
-depends only on the pulled back function on `S`. -/
+depends only on the pulled back function on {lean}`S`. -/
 private theorem pairing_π_eq (s : Cone (sectionsDiagram R S T)) (m : s.pt)
     {j₁ j₂ : StructuredArrow S FintypeCat.toProfinite}
     (φ₁ : LocallyConstant (FintypeCat.toProfinite.obj j₁.right) ℤ)
@@ -266,16 +284,16 @@ private theorem pairing_π_eq (s : Cone (sectionsDiagram R S T)) (m : s.pt)
   rw [Profinite.comap_comap_of_structuredArrow_hom k₁,
     Profinite.comap_comap_of_structuredArrow_hom k₂, h]
 
-/-- The lift of a cone over `sectionsDiagram` to `homCone`, at one element of its apex, as a
-function: `f` is paired with the image of `m` in the discrete quotient of `S` by the fibres of
-`f`. -/
+/-- The lift of a cone over {name}`sectionsDiagram` to {name}`homCone`, at one element of its apex,
+as a function: {lean}`f` is paired with the image of {lean}`m` in the discrete quotient of {lean}`S`
+by the fibres of {lean}`f`. -/
 private noncomputable def homConeLiftFun (s : Cone (sectionsDiagram R S T)) (m : s.pt)
     (f : LocallyConstant S ℤ) : LocallyConstant T R :=
   locallyConstantFinsuppEquiv R _ T
     (s.π.app ((Profinite.Extend.functor S.asLimitCone).obj f.discreteQuotient) m)
     (S.liftOfDiscreteQuotient f)
 
-/-- `homConeLiftFun` agrees with the pairing at every map from `S` to a finite set. -/
+/-- {name}`homConeLiftFun` agrees with the pairing at every map from {lean}`S` to a finite set. -/
 private theorem homConeLiftFun_comap (s : Cone (sectionsDiagram R S T)) (m : s.pt)
     (j : StructuredArrow S FintypeCat.toProfinite)
     (φ : LocallyConstant (FintypeCat.toProfinite.obj j.right) ℤ) :
@@ -283,7 +301,8 @@ private theorem homConeLiftFun_comap (s : Cone (sectionsDiagram R S T)) (m : s.p
       locallyConstantFinsuppEquiv R _ T (s.π.app j m) φ :=
   pairing_π_eq s m _ _ (S.comap_liftOfDiscreteQuotient _)
 
-/-- The lift of a cone over `sectionsDiagram` to `homCone`, at one element of its apex. -/
+/-- The lift of a cone over {name}`sectionsDiagram` to {name}`homCone`, at one element of its apex.
+-/
 private noncomputable def homConeLiftAux (s : Cone (sectionsDiagram R S T)) (m : s.pt) :
     LocallyConstant S ℤ →+ LocallyConstant T R where
   toFun := homConeLiftFun s m
@@ -316,8 +335,8 @@ private theorem homConeLiftAux_apply (s : Cone (sectionsDiagram R S T)) (m : s.p
 
 variable (R S T)
 
-/-- `Hom(C(S, ℤ), C(T, R))` is the limit of the sections over `T` of the free condensed modules
-on the finite quotients of `S`. -/
+/-- $`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R))` is the limit of the sections over {lean}`T` of
+the free condensed modules on the finite quotients of {lean}`S`. -/
 private noncomputable def isLimitHomCone : IsLimit (homCone R S T) where
   lift s := ModuleCat.ofHom
     { toFun := homConeLiftAux s
@@ -350,7 +369,7 @@ private noncomputable def isLimitHomCone : IsLimit (homCone R S T) where
       ((congrArg (fun v ↦ locallyConstantFinsuppEquiv R _ T v φ) h.symm).trans
         (homConeLiftFun_comap s x j φ).symm)
 
-/-- The limit cone defining `R[S]^solid`, evaluated at `T`, is a limit cone. -/
+/-- The limit cone defining $`R[S]^{\mathrm{solid}}`, evaluated at {lean}`T`, is a limit cone. -/
 private noncomputable def isLimitSectionsCone :
     IsLimit ((Cone.postcompose (sectionsDiagramIso R S T).hom).obj
       ((sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (op T)).mapCone
@@ -361,8 +380,8 @@ private noncomputable def isLimitSectionsCone :
     (isLimitOfPreserves _ ((IsLimit.postcomposeHomEquiv _ _).symm
       (profiniteSolidIsPointwiseRightKanExtension R S)))
 
-/-- The leg at `j` of the limit cone in `isLimitSectionsCone` is `profiniteSolidToFin R S j`
-on sections over `T`. -/
+/-- The leg at {lean}`j` of the limit cone in {name}`isLimitSectionsCone` is
+{lean}`profiniteSolidToFin R S j` on sections over {lean}`T`. -/
 private theorem sectionsCone_π_app (j : StructuredArrow S FintypeCat.toProfinite) :
     ((Cone.postcompose (sectionsDiagramIso R S T).hom).obj
       ((sheafToPresheaf _ _ ⋙ (evaluation _ _).obj (op T)).mapCone
@@ -378,7 +397,8 @@ private theorem sectionsCone_π_app (j : StructuredArrow S FintypeCat.toProfinit
   -- sections of `(finLocallyConstant R).obj j.right` over `T` only by definition.
   exact Category.comp_id _
 
-/-- The sections of `R[S]^solid` over `T` are `Hom(C(S, ℤ), C(T, R))`. -/
+/-- The sections of $`R[S]^{\mathrm{solid}}` over {lean}`T` are
+$`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R))`. -/
 private noncomputable def profiniteSolidSectionsIso :
     ((profiniteSolid R).obj S).obj.obj (op T) ≅
       ModuleCat.of R (LocallyConstant S ℤ →+ LocallyConstant T R) :=
@@ -421,15 +441,17 @@ private theorem profiniteSolidSectionsIso_naturality {T T' : CompHaus.{u}} (g : 
     (congrArg (LocallyConstant.comap g.hom.hom)
       (profiniteSolidSectionsIso_hom_apply_comap R S T x j φ).symm)
 
-/-- The presheaf underlying `R[S]^solid` is `locallyConstantIntDualPresheaf R S`. -/
+/-- The presheaf underlying $`R[S]^{\mathrm{solid}}` is {lean}`locallyConstantIntDualPresheaf R S`.
+-/
 noncomputable def profiniteSolidPresheafIso :
     ((profiniteSolid R).obj S).obj ≅ locallyConstantIntDualPresheaf R S :=
   NatIso.ofComponents (fun T ↦ profiniteSolidSectionsIso R S T.unop) fun g ↦
     ModuleCat.hom_ext (LinearMap.ext fun x ↦ profiniteSolidSectionsIso_naturality R S g.unop x)
 
-/-- The condensed `R`-module `T ↦ Hom_ℤ(C(S, ℤ), C(T, R))` of `R`-valued measures on the
-profinite set `S`, where `C(-, -)` denotes locally constant functions. It is the free solid
-module `R[S]^solid` (`profiniteSolidIsoLocallyConstantIntDual`). -/
+/-- The condensed {lean}`R`-module
+$`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))` of {lean}`R`-valued measures
+on the profinite set {lean}`S`, where $`C(-, -)` denotes locally constant functions. It is the free
+solid module $`R[S]^{\mathrm{solid}}` ({forward}`profiniteSolidIsoLocallyConstantIntDual`). -/
 @[expose]
 noncomputable def locallyConstantIntDual : CondensedMod.{u} R :=
   ⟨locallyConstantIntDualPresheaf R S,
@@ -441,15 +463,17 @@ theorem locallyConstantIntDual_obj :
     (locallyConstantIntDual R S).obj = locallyConstantIntDualPresheaf R S :=
   (rfl)
 
-/-- The free solid module `R[S]^solid` on a profinite set `S` is the condensed module
-`T ↦ Hom_ℤ(C(S, ℤ), C(T, R))` of `R`-valued measures on `S`. -/
+/-- The free solid module $`R[S]^{\mathrm{solid}}` on a profinite set {lean}`S` is the condensed
+module $`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))` of {lean}`R`-valued
+measures on {lean}`S`. -/
 noncomputable def profiniteSolidIsoLocallyConstantIntDual :
     (profiniteSolid R).obj S ≅ locallyConstantIntDual R S :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso (profiniteSolidPresheafIso R S)
 
-/-- `profiniteSolidIsoLocallyConstantIntDual` sends a section `x` of `R[S]^solid` to the measure
-whose value on the pullback of `φ : C(F, ℤ)` along a map `S → F` to a finite set is the pairing
-of `φ` with the image of `x` in `R[F]`. -/
+/-- {name}`profiniteSolidIsoLocallyConstantIntDual` sends a section {lean}`x` of
+$`R[S]^{\mathrm{solid}}` to the measure whose value on the pullback of $`\varphi : C(F, \mathbb{Z})`
+along a map $`S \to F` to a finite set is the pairing of {lean}`φ` with the image of {lean}`x` in
+$`R[F]`. -/
 theorem profiniteSolidIsoLocallyConstantIntDual_hom_app_apply
     (x : ((profiniteSolid R).obj S).obj.obj (op T)) (j : StructuredArrow S FintypeCat.toProfinite)
     (φ : LocallyConstant (FintypeCat.toProfinite.obj j.right) ℤ) :
@@ -466,8 +490,8 @@ theorem profiniteSolidIsoLocallyConstantIntDual_hom_app_apply
 
 variable {R S}
 
-/-- Evaluation of measures on a locally constant function `f : C(S, ℤ)`, as a morphism from
-`locallyConstantIntDual R S` to the discrete condensed module `R`. -/
+/-- Evaluation of measures on a locally constant function $`f : C(S, \mathbb{Z})`, as a morphism
+from {lean}`locallyConstantIntDual R S` to the discrete condensed module {lean}`R`. -/
 noncomputable def locallyConstantIntDualEval (f : LocallyConstant S ℤ) :
     locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj (ModuleCat.of R R) :=
   ObjectProperty.homMk
@@ -484,11 +508,12 @@ theorem locallyConstantIntDualEval_hom_app_apply (f : LocallyConstant S ℤ) (T 
   (rfl)
 
 variable (R) in
-/-- The pushforward of measures along a map `f : S ⟶ S'` of profinite sets, as a morphism
-`locallyConstantIntDual R S ⟶ locallyConstantIntDual R S'`: a measure `μ` on `S` is sent to the
-measure `φ ↦ μ (φ ∘ f)` on `S'`. It corresponds to `(profiniteSolid R).map f` under
-`profiniteSolidIsoLocallyConstantIntDual`
-(`profiniteSolidIsoLocallyConstantIntDual_hom_naturality`). -/
+/-- The pushforward of measures along a map $`f : S \longrightarrow S'` of profinite sets, as a
+morphism {lean}`locallyConstantIntDual R S ⟶ locallyConstantIntDual R S'`: a measure $`\mu` on
+{lean}`S` is sent to the measure $`\varphi \mapsto \mu (\varphi \circ f)` on {lean}`S'`. It
+corresponds to {lean}`(profiniteSolid R).map f` under
+{name}`profiniteSolidIsoLocallyConstantIntDual`
+({forward}`profiniteSolidIsoLocallyConstantIntDual_hom_naturality`). -/
 noncomputable def locallyConstantIntDualMap {S' : Profinite.{u}} (f : S ⟶ S') :
     locallyConstantIntDual R S ⟶ locallyConstantIntDual R S' :=
   ObjectProperty.homMk
@@ -520,8 +545,9 @@ theorem locallyConstantIntDualMap_comp {S' S'' : Profinite.{u}} (f : S ⟶ S') (
   exact AddMonoidHom.ext fun φ ↦ rfl
 
 variable (R) in
-/-- `profiniteSolidIsoLocallyConstantIntDual` is natural in the profinite set: it intertwines
-`(profiniteSolid R).map f` with the pushforward of measures `locallyConstantIntDualMap R f`. -/
+/-- {name}`profiniteSolidIsoLocallyConstantIntDual` is natural in the profinite set: it intertwines
+{lean}`(profiniteSolid R).map f` with the pushforward of measures
+{lean}`locallyConstantIntDualMap R f`. -/
 @[reassoc]
 theorem profiniteSolidIsoLocallyConstantIntDual_hom_naturality {S' : Profinite.{u}}
     (f : S ⟶ S') :
@@ -544,16 +570,17 @@ theorem profiniteSolidIsoLocallyConstantIntDual_hom_naturality {S' : Profinite.{
   -- the components, so the two sides are the left-hand sides of `h₁` and `h₂`.
   exact h₁.trans ((congrArg (fun y ↦ locallyConstantFinsuppEquiv R _ _ y ψ) h₃).symm.trans h₂.symm)
 
-/-- The fan exhibiting `locallyConstantIntDual R S` as a product of copies of the discrete condensed
-module `R`, given a `ℤ`-basis `b` of `C(S, ℤ)`: its legs evaluate measures on the basis
-vectors. -/
+/-- The fan exhibiting {lean}`locallyConstantIntDual R S` as a product of copies of the discrete
+condensed module {lean}`R`, given a $`\mathbb{Z}`-basis {lean}`b` of $`C(S, \mathbb{Z})`: its legs
+evaluate measures on the basis vectors. -/
 noncomputable def locallyConstantIntDualFan {I : Type u}
     (b : Module.Basis I ℤ (LocallyConstant S ℤ)) :
     Fan fun _ : I ↦ (CondensedMod.LocallyConstant.functor R).obj (ModuleCat.of R R) :=
   Fan.mk (locallyConstantIntDual R S) fun i ↦ locallyConstantIntDualEval (b i)
 
-/-- A `ℤ`-basis of `C(S, ℤ)` indexed by `I` exhibits `locallyConstantIntDual R S` as the product of
-`I` copies of the discrete condensed module `R`. -/
+/-- A $`\mathbb{Z}`-basis of $`C(S, \mathbb{Z})` indexed by {lean}`I` exhibits
+{lean}`locallyConstantIntDual R S` as the product of {lean}`I` copies of the discrete condensed
+module {lean}`R`. -/
 noncomputable def isLimitLocallyConstantIntDualFan {I : Type u}
     (b : Module.Basis I ℤ (LocallyConstant S ℤ)) :
     IsLimit (locallyConstantIntDualFan (R := R) b) :=
@@ -584,16 +611,17 @@ noncomputable def isLimitLocallyConstantIntDualFan {I : Type u}
 local instance : HasLimitsOfSize.{u, u} (CondensedMod.{u} R) :=
   hasLimitsOfSizeShrink.{u, u, u, u + 1} _
 
-/-- A `ℤ`-basis of `C(S, ℤ)` indexed by `I` identifies `locallyConstantIntDual R S` with the product
-of `I` copies of the discrete condensed module `R`. -/
+/-- A $`\mathbb{Z}`-basis of $`C(S, \mathbb{Z})` indexed by {lean}`I` identifies
+{lean}`locallyConstantIntDual R S` with the product of {lean}`I` copies of the discrete condensed
+module {lean}`R`. -/
 noncomputable def locallyConstantIntDualIsoPi {I : Type u}
     (b : Module.Basis I ℤ (LocallyConstant S ℤ)) :
     locallyConstantIntDual R S ≅ ∏ᶜ fun _ : I ↦ (discrete (ModuleCat R)).obj (ModuleCat.of R R) :=
   (isLimitLocallyConstantIntDualFan b).conePointUniqueUpToIso (limit.isLimit _) ≪≫
     Pi.mapIso fun _ ↦ (CondensedMod.LocallyConstant.functorIsoDiscrete R).app _
 
-/-- The `i`-th component of `locallyConstantIntDualIsoPi b` evaluates measures on the basis vector
-`b i`. -/
+/-- The {lean}`i`-th component of {name}`TauCeti.locallyConstantIntDualIsoPi` applied to {lean}`b`
+evaluates measures on the basis vector {lean}`b i`. -/
 @[reassoc (attr := simp)]
 theorem locallyConstantIntDualIsoPi_hom_π {I : Type u} (b : Module.Basis I ℤ (LocallyConstant S ℤ))
     (i : I) :
@@ -607,8 +635,9 @@ theorem locallyConstantIntDualIsoPi_hom_π {I : Type u} (b : Module.Basis I ℤ 
 
 variable (R S)
 
-/-- The free solid module `R[S]^solid` on a profinite set `S` is a product of copies of the
-discrete condensed module `R`: by Nöbeling's theorem `C(S, ℤ)` is a free abelian group. -/
+/-- The free solid module $`R[S]^{\mathrm{solid}}` on a profinite set {lean}`S` is a product of
+copies of the discrete condensed module {lean}`R`: by Nöbeling's theorem $`C(S, \mathbb{Z})` is a
+free abelian group. -/
 theorem exists_profiniteSolid_iso_pi :
     ∃ I : Type u, Nonempty ((profiniteSolid R).obj S ≅
       ∏ᶜ fun _ : I ↦ (discrete (ModuleCat R)).obj (ModuleCat.of R R)) :=

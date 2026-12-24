@@ -18,36 +18,52 @@ import TauCeti.Data.Finsupp.MapDomain
 import TauCeti.Data.Finsupp.MonomialOrder.DegLex
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.Order.UpperLower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent diagrams, monotone coordinate transfers, and Bierstone–Milman's diagram cutoff
 
-An upward-closed diagram `D : Set (σ →₀ ℕ)` on a finite linearly ordered variable set `σ`
-decomposes into finitely many minimal vertices `D.diagramVertices : Finset (σ →₀ ℕ)` (by Dickson's
-lemma) and pairwise disjoint `DegLex`-ordered cells `D.diagramCell α = α + D.diagramBox α` that
-partition `D`. In `DegLex` Hironaka division, the quotient supports lie in the boxes
-`D.diagramBox α` and the remainder is supported in `Dᶜ` (see
-`TauCeti.RingTheory.MvPolynomial.Diagram.Division` and
-`TauCeti.RingTheory.MvPolynomial.Diagram.CutoffDet`).
+An upward-closed diagram {forward_lean}`(D : Set (σ →₀ ℕ))` on a finite linearly ordered variable
+set $`\sigma` decomposes into finitely many minimal vertices, the finset
+{forward}`Set.diagramVertices` $`D` of exponents in $`\sigma \to_0 \mathbb{N}` (by Dickson's
+lemma), and pairwise disjoint {name}`DegLex`-ordered cells
+$`\operatorname{diagramCell}(D, \alpha) = \alpha + \operatorname{diagramBox}(D, \alpha)` that
+partition $`D`. In {name}`DegLex` Hironaka division, the quotient supports lie in the boxes
+$`\operatorname{diagramBox}(D, \alpha)` and the remainder is supported in $`D^c` (see
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Diagram.Division` and
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Diagram.CutoffDet`).
 
-A diagram `D` is *monotone* (`Set.IsMonotoneDiagram D`) if moving the entire exponent at any
-coordinate `i` to `j > i` (`Finsupp.transferExp α i j`) preserves `D`. On `Fin (n + 1)` with
-coordinate-zero slice `D.diagramSliceZero`, Bierstone and Milman (1997, Definition 8.3 and Theorem
-8.1, pp. 274–275) establish three finite-degree stability bounds relative to `D.diagramCutoff`:
-* For `α ∈ D.diagramVertices` with `1 ≤ α 0` and `β ∈ D.diagramBox α`, every remaining coordinate
-  satisfies `β q.succ < α 0` (`Set.apply_succ_lt_of_mem_diagramBox`), so `β 0 = 0` forces
-  `α.degree + β.degree < D.diagramCutoff` (`Set.degree_add_lt_diagramCutoff_of_mem_diagramBox`).
-* When `D` is also upward closed and `D.diagramCutoff ≤ γ.degree`, `Dᶜ` is stable under adding
-  `Finsupp.single 0 1` (`Set.single_zero_add_notMem_of_notMem`).
-* When `D.diagramCutoff ≤ α.degree + β.degree`, every quotient box `D.diagramBox α` is stable
-  under adding `Finsupp.single 0 1` (`Set.single_zero_add_mem_diagramBox`).
+A diagram $`D` is _monotone_ ({forward}`Set.IsMonotoneDiagram` $`D`) if moving the entire exponent
+at any coordinate $`i` to $`j > i` ({forward_lean}`Finsupp.transferExp α i j`) preserves $`D`. On
+{forward_lean}`Fin (n + 1)` with coordinate-zero slice
+{forward_lean}`Set.diagramSliceZero (D : Set (Fin (n + 1) →₀ ℕ))`, Bierstone and Milman (1997,
+Definition 8.3 and Theorem 8.1, pp. 274–275) establish three finite-degree stability bounds relative
+to {forward_lean}`Set.diagramCutoff (D : Set (Fin (n + 1) →₀ ℕ))`:
+* For $`\alpha \in \operatorname{diagramVertices}(D)` with $`1 \le \alpha 0` and
+  $`\beta \in \operatorname{diagramBox}(D, \alpha)`, every remaining coordinate satisfies
+  {forward_lean}`(β : Fin (n + 1) →₀ ℕ) (q : Fin n).succ < (α : Fin (n + 1) →₀ ℕ) 0`
+  ({forward}`Set.apply_succ_lt_of_mem_diagramBox`), so $`\beta 0 = 0` forces
+  $`\operatorname{degree}(\alpha) + \operatorname{degree}(\beta) < \operatorname{diagramCutoff}(D)`
+  ({forward}`Set.degree_add_lt_diagramCutoff_of_mem_diagramBox`).
+* When $`D` is also upward closed and
+  $`\operatorname{diagramCutoff}(D) \le \operatorname{degree}(\gamma)`, $`D^c` is stable under
+  adding {lean}`Finsupp.single 0 1` ({forward}`Set.single_zero_add_notMem_of_notMem`).
+* When
+  $`\operatorname{diagramCutoff}(D) \le \operatorname{degree}(\alpha) + \operatorname{degree}(\beta)`,
+  every quotient box $`\operatorname{diagramBox}(D, \alpha)` is stable under adding
+  {lean}`Finsupp.single 0 1` ({forward}`Set.single_zero_add_mem_diagramBox`).
 
 ## Main definitions
 
-* `Finsupp.transferExp`, `Set.IsMonotoneDiagram`: coordinate transfers and monotone diagrams.
-* `Set.diagramVertices`, `Set.diagramBox`, `Set.diagramCell`: minimal vertices, `DegLex` quotient
-  boxes `□_α`, and translated division cells `Δ_α = α + □_α`.
-* `Set.diagramSliceZero`, `Set.diagramCutoff`: coordinate-zero slice and recursive cutoff `k(D)`.
+* {forward}`Finsupp.transferExp`, {forward}`Set.IsMonotoneDiagram`: coordinate transfers and
+  monotone diagrams.
+* {forward}`Set.diagramVertices`, {forward}`Set.diagramBox`, {forward}`Set.diagramCell`: minimal
+  vertices, {name}`DegLex` quotient boxes $`\square_\alpha`, and translated division cells
+  $`\Delta_\alpha = \alpha + \square_\alpha`.
+* {forward}`Set.diagramSliceZero`, {forward}`Set.diagramCutoff`: coordinate-zero slice and recursive
+  cutoff $`k(D)`.
 
 ## References
 
@@ -64,7 +80,8 @@ section TransferExp
 
 variable {σ τ : Type*}
 
-/-- Move the entire exponent of `α : σ →₀ ℕ` at coordinate `i` to coordinate `j`. -/
+/-- Move the entire exponent of {lean}`α : σ →₀ ℕ` at coordinate {lean}`i` to coordinate {lean}`j`.
+-/
 noncomputable def transferExp (α : σ →₀ ℕ) (i j : σ) : σ →₀ ℕ :=
   α - single i (α i) + single j (α i)
 
@@ -113,8 +130,8 @@ theorem transferExp_mono {α β : σ →₀ ℕ} (h : α ≤ β) (i j : σ) :
   intro k; simp only [transferExp_apply]; split_ifs
   exacts [h k, le_rfl, add_le_add (h j) (h i), h k]
 
-/-- Coordinatewise comparison `α.transferExp i j ≤ γ` for `i ≠ j` reduces to `α j + α i ≤ γ j`
-and `α k ≤ γ k` at all other coordinates `k ≠ i, j`. -/
+/-- Coordinatewise comparison {lean}`α.transferExp i j ≤ γ` for $`i \ne j` reduces to
+{lean}`α j + α i ≤ γ j` and $`\alpha k \le \gamma k` at all other coordinates $`k \ne i, j`. -/
 theorem transferExp_le_iff {α γ : σ →₀ ℕ} {i j : σ} (hij : i ≠ j) :
     α.transferExp i j ≤ γ ↔ α j + α i ≤ γ j ∧ ∀ k, k ≠ i → k ≠ j → α k ≤ γ k := by
   classical
@@ -123,7 +140,7 @@ theorem transferExp_le_iff {α γ : σ →₀ ℕ} {i j : σ} (hij : i ≠ j) :
     fun ⟨hj, hk⟩ k ↦ ?_⟩
   split_ifs with hki hkj; exacts [Nat.zero_le _, hkj ▸ hj, hk k hki hkj]
 
-/-- Pushing forward along an injective index map commutes with `Finsupp.transferExp`. -/
+/-- Pushing forward along an injective index map commutes with {name}`Finsupp.transferExp`. -/
 theorem mapDomain_transferExp {f : σ → τ} (hf : Function.Injective f) (α : σ →₀ ℕ) (i j : σ) :
     (α.transferExp i j).mapDomain f = (α.mapDomain f).transferExp (f i) (f j) := by
   rw [transferExp_def, transferExp_def, mapDomain_add, mapDomain_tsub hf,
@@ -137,24 +154,25 @@ theorem transferExp_cons_zero_succ {n : ℕ} (α' : Fin n →₀ ℕ) (i j : Fin
     (cons 0 α').transferExp i.succ j.succ = cons 0 (α'.transferExp i j) := by
   rw [← mapDomain_finSucc, ← mapDomain_finSucc, mapDomain_transferExp (Fin.succ_injective n)]
 
-/-- Moving a positive exponent from `i` to a strictly larger coordinate `j` strictly decreases
-`DegLex`. -/
+/-- Moving a positive exponent from {lean}`i` to a strictly larger coordinate {lean}`j` strictly
+decreases {name}`DegLex`. -/
 theorem toDegLex_transferExp_lt [LinearOrder σ] {α : σ →₀ ℕ} {i j : σ} (hij : i < j)
     (hα : 0 < α i) : toDegLex (α.transferExp i j) < toDegLex α := by
   rw [DegLex.lt_iff, ofDegLex_toDegLex, ofDegLex_toDegLex, degree_transferExp]
   exact Or.inr ⟨rfl, Lex.lt_iff.mpr ⟨i, fun _ hk ↦ α.transferExp_apply_of_ne hk.ne
     (hk.trans hij).ne, by rwa [ofLex_toLex, ofLex_toLex, α.transferExp_apply_left hij.ne]⟩⟩
 
-/-- Any exponent vector bounded componentwise by `α.transferExp i j` (`i < j`, `0 < α i`) is
-strictly smaller than `α` in `DegLex`. -/
+/-- Any exponent vector bounded componentwise by {lean}`α.transferExp i j` ($`i < j`,
+{lean}`0 < α i`) is strictly smaller than {lean}`α` in {name}`DegLex`. -/
 theorem toDegLex_lt_of_le_transferExp [LinearOrder σ] [WellFoundedGT σ] {α' α : σ →₀ ℕ}
     {i j : σ} (hij : i < j) (hα : 0 < α i) (hle : α' ≤ α.transferExp i j) :
     toDegLex α' < toDegLex α :=
   lt_of_le_of_lt (MonomialOrder.degLex.toSyn_monotone hle) (toDegLex_transferExp_lt hij hα)
 
-/-- Diagram-independent degree bound for stepping coordinate `0`: if `α ≤ single 0 1 + γ` fails
-to satisfy `α ≤ γ` and no transfer `α.transferExp 0 q.succ` lies `≤ γ`, then `1 ≤ α 0` and
-`γ.degree + 1 ≤ α.degree + n * (α 0 - 1)`. -/
+/-- Diagram-independent degree bound for stepping coordinate $`0`: if {lean}`α ≤ single 0 1 + γ`
+fails to satisfy $`\alpha \le \gamma` and no transfer
+$`\operatorname{transferExp}(\alpha, 0, \operatorname{succ}(q))` lies $`\le \gamma`, then
+{lean}`1 ≤ α 0` and {lean}`γ.degree + 1 ≤ α.degree + n * (α 0 - 1)`. -/
 theorem degree_add_one_le_of_le_single_zero_add {n : ℕ} {α γ : Fin (n + 1) →₀ ℕ}
     (hnot : ¬ α ≤ γ) (hle : α ≤ single 0 1 + γ)
     (htrans : 0 < α 0 → ∀ q : Fin n, ¬ α.transferExp 0 q.succ ≤ γ) :
@@ -181,9 +199,9 @@ section MonotoneDiagram
 
 variable {σ : Type*}
 
-/-- A subset `D : Set (σ →₀ ℕ)` is a *monotone diagram* (Bierstone–Milman, Definition 8.3) if
-moving the entire exponent at any coordinate `i` to a strictly larger coordinate `j` preserves
-membership in `D`. -/
+/-- A subset {lean}`D : Set (σ →₀ ℕ)` is a _monotone diagram_ (Bierstone–Milman, Definition 8.3) if
+moving the entire exponent at any coordinate $`i` to a strictly larger coordinate $`j` preserves
+membership in {lean}`D`. -/
 def IsMonotoneDiagram [LT σ] (D : Set (σ →₀ ℕ)) : Prop :=
   ∀ ⦃α : σ →₀ ℕ⦄, α ∈ D → ∀ ⦃i j : σ⦄, i < j → α.transferExp i j ∈ D
 
@@ -219,8 +237,8 @@ theorem IsMonotoneDiagram.upperClosure [LT σ] {S : Set (σ →₀ ℕ)} (hS : S
   let ⟨_, hβS, hle⟩ := mem_iUnion₂.mp (coe_upperClosure S ▸ hα)
   coe_upperClosure S ▸ mem_iUnion₂.mpr ⟨_, hS hβS hij, Finsupp.transferExp_mono hle i j⟩
 
-/-- Pulling back a monotone diagram along `Finsupp.mapDomain f` for a strictly monotone injective
-index map `f` yields a monotone diagram. -/
+/-- Pulling back a monotone diagram along {lean}`(Finsupp.mapDomain f : (σ →₀ ℕ) → (τ →₀ ℕ))` for a
+strictly monotone injective index map {lean}`f` yields a monotone diagram. -/
 theorem IsMonotoneDiagram.preimage_mapDomain {τ : Type*} [Preorder σ] [Preorder τ]
     {f : σ → τ} (hf : StrictMono f) (hinj : Function.Injective f) {D : Set (τ →₀ ℕ)}
     (hD : D.IsMonotoneDiagram) : (Finsupp.mapDomain f ⁻¹' D).IsMonotoneDiagram :=
@@ -241,23 +259,25 @@ section DiagramVertices
 
 variable {σ : Type*} [Finite σ]
 
-/-- For finitely many variables `σ`, the componentwise minimal elements of `D : Set (σ →₀ ℕ)` form
-a finite set by Dickson's lemma. -/
+/-- For finitely many variables {lean}`σ`, the componentwise minimal elements of
+{lean}`D : Set (σ →₀ ℕ)` form a finite set by Dickson's lemma. -/
 theorem finite_minimal_diagram (D : Set (σ →₀ ℕ)) : {α : σ →₀ ℕ | Minimal (· ∈ D) α}.Finite :=
   WellQuasiOrderedLE.finite_of_isAntichain (setOfPred_minimal_antichain _)
 
-/-- In finitely many variables, there are finitely many degree-`ℓ` exponent vectors inside `D`. -/
+/-- In finitely many variables, there are finitely many degree-{lean}`ℓ` exponent vectors inside
+{lean}`D`. -/
 instance finite_setOf_mem_degree (D : Set (σ →₀ ℕ)) (ℓ : ℕ) :
     Finite ↥{δ ∈ D | δ.degree = ℓ} :=
   Set.Finite.to_subtype <| (Finsupp.finite_of_degree_eq ℓ).subset fun _ h ↦ h.2
 
-/-- In finitely many variables, there are finitely many degree-`ℓ` exponent vectors outside `D`. -/
+/-- In finitely many variables, there are finitely many degree-{lean}`ℓ` exponent vectors outside
+{lean}`D`. -/
 instance finite_setOf_notMem_degree (D : Set (σ →₀ ℕ)) (ℓ : ℕ) :
     Finite ↥{γ | γ ∉ D ∧ γ.degree = ℓ} :=
   Set.Finite.to_subtype <| (Finsupp.finite_of_degree_eq ℓ).subset fun _ h ↦ h.2
 
-/-- For finitely many variables `σ`, the `Finset` of componentwise minimal vertices of an exponent
-diagram `D : Set (σ →₀ ℕ)`. -/
+/-- For finitely many variables {lean}`σ`, the {name}`Finset` of componentwise minimal vertices of
+an exponent diagram {lean}`D : Set (σ →₀ ℕ)`. -/
 noncomputable def diagramVertices (D : Set (σ →₀ ℕ)) : Finset (σ →₀ ℕ) :=
   D.finite_minimal_diagram.toFinset
 
@@ -280,8 +300,9 @@ theorem mem_iff_exists_mem_diagramVertices_le {D : Set (σ →₀ ℕ)} (hD : Is
     γ ∈ D ↔ ∃ α ∈ D.diagramVertices, α ≤ γ :=
   ⟨exists_mem_diagramVertices_le, fun ⟨_, hα, hle⟩ ↦ hD hle (D.diagramVertices_subset hα)⟩
 
-/-- An upward-closed diagram `D` in finitely many variables is monotone if and only if every
-upward coordinate transfer of each minimal vertex `α ∈ D.diagramVertices` lies in `D`. -/
+/-- An upward-closed diagram {lean}`D` in finitely many variables is monotone if and only if every
+upward coordinate transfer of each minimal vertex $`\alpha \in \operatorname{diagramVertices}(D)`
+lies in {lean}`D`. -/
 theorem isMonotoneDiagram_iff_forall_mem_diagramVertices [LT σ] {D : Set (σ →₀ ℕ)}
     (hD : IsUpperSet D) :
     D.IsMonotoneDiagram ↔
@@ -290,8 +311,9 @@ theorem isMonotoneDiagram_iff_forall_mem_diagramVertices [LT σ] {D : Set (σ �
     let ⟨_, hα, hle⟩ := exists_mem_diagramVertices_le hγ
     hD (Finsupp.transferExp_mono hle _ _) (h _ hα hij)⟩
 
-/-- An upward-closed diagram `D : Set (σ →₀ ℕ)` in finitely many variables is the finite union of
-the cones `Set.Ici α` over its minimal vertices `α ∈ D.diagramVertices`. -/
+/-- An upward-closed diagram {lean}`D : Set (σ →₀ ℕ)` in finitely many variables is the finite union
+of the cones {forward_lean}`Set.Ici (α : σ →₀ ℕ)` over its minimal vertices
+$`\alpha \in \operatorname{diagramVertices}(D)`. -/
 theorem _root_.IsUpperSet.biUnion_Ici_diagramVertices {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) :
     ⋃ α ∈ D.diagramVertices, Set.Ici α = D := by
   simpa only [mem_diagramVertices_iff, mem_ofPred_eq] using hD.biUnion_Ici_minimal
@@ -322,8 +344,9 @@ end DiagramVertices
 
 section DiagramVerticesPullback
 
-/-- Minimal vertices of the pullback `Finsupp.mapDomain f ⁻¹' D` along an injective index map `f`
-are precisely those `α` whose pushforward `α.mapDomain f` is a minimal vertex of `D`. -/
+/-- Minimal vertices of the pullback {lean}`Finsupp.mapDomain f ⁻¹' D` along an injective index map
+{lean}`f` are precisely those {lean}`α` whose pushforward {lean}`α.mapDomain f` is a minimal vertex
+of {lean}`D`. -/
 theorem mem_diagramVertices_preimage_mapDomain_iff {σ τ : Type*} [Finite σ] [Finite τ]
     {f : σ → τ} (hf : Function.Injective f) {D : Set (τ →₀ ℕ)} {α : σ →₀ ℕ} :
     α ∈ (Finsupp.mapDomain f ⁻¹' D).diagramVertices ↔ α.mapDomain f ∈ D.diagramVertices := by
@@ -345,12 +368,14 @@ section DivisionCells
 
 variable {σ : Type*} [Finite σ] [LinearOrder σ]
 
-/-- The quotient exponent box `□_α` associated to `α` and `D : Set (σ →₀ ℕ)`: those `β` such that
-`α + β` avoids every cone above a `DegLex`-smaller vertex of `D`. -/
+/-- The quotient exponent box $`\square_\alpha` associated to {lean}`α` and
+{lean}`D : Set (σ →₀ ℕ)`: those $`\beta` such that $`\alpha + \beta` avoids every cone above a
+{name}`DegLex`-smaller vertex of {lean}`D`. -/
 def diagramBox (D : Set (σ →₀ ℕ)) (α : σ →₀ ℕ) : Set (σ →₀ ℕ) :=
   {β | ∀ α' ∈ D.diagramVertices, toDegLex α' < toDegLex α → ¬ α' ≤ α + β}
 
-/-- The translated division cell `Δ_α = α + □_α` associated to `α` and `D : Set (σ →₀ ℕ)`. -/
+/-- The translated division cell $`\Delta_\alpha = \alpha + \square_\alpha` associated to {lean}`α`
+and {lean}`D : Set (σ →₀ ℕ)`. -/
 def diagramCell (D : Set (σ →₀ ℕ)) (α : σ →₀ ℕ) : Set (σ →₀ ℕ) :=
   {γ | α ≤ γ ∧ ∀ α' ∈ D.diagramVertices, toDegLex α' < toDegLex α → ¬ α' ≤ γ}
 
@@ -358,8 +383,8 @@ theorem mem_diagramBox_iff {D : Set (σ →₀ ℕ)} {α β : σ →₀ ℕ} :
     β ∈ D.diagramBox α ↔ ∀ α' ∈ D.diagramVertices, toDegLex α' < toDegLex α → ¬ α' ≤ α + β :=
   Iff.rfl
 
-/-- In finitely many variables, the degree-matching slice of a quotient box `D.diagramBox α` is
-finite. -/
+/-- In finitely many variables, the degree-matching slice of a quotient box {lean}`D.diagramBox α`
+is finite. -/
 instance finite_setOf_diagramBox_degree (D : Set (σ →₀ ℕ)) (α : σ →₀ ℕ) (ℓ : ℕ) :
     Finite ↥{β ∈ D.diagramBox α | α.degree + β.degree = ℓ} :=
   Finite.of_injective
@@ -395,26 +420,26 @@ theorem image_add_diagramBox_eq_diagramCell (D : Set (σ →₀ ℕ)) (α : σ �
 @[simp] theorem self_mem_diagramCell {D : Set (σ →₀ ℕ)} {α : σ →₀ ℕ} (hα : α ∈ D.diagramVertices) :
     α ∈ D.diagramCell α := by simpa using add_mem_diagramCell_iff.mpr (zero_mem_diagramBox hα)
 
-/-- Since `0` is the `DegLex`-least exponent, its quotient box `D.diagramBox 0` is all of `Set.univ`
-for any diagram `D`. -/
+/-- Since $`0` is the {name}`DegLex`-least exponent, its quotient box {lean}`D.diagramBox 0` is all
+of {name}`Set.univ` for any diagram {lean}`D`. -/
 @[simp] theorem diagramBox_zero (D : Set (σ →₀ ℕ)) : D.diagramBox 0 = Set.univ :=
   eq_univ_of_forall fun _ _ _ hlt ↦ absurd hlt not_lt_bot
 
 @[simp] theorem diagramBox_Ici (α : σ →₀ ℕ) : (Set.Ici α).diagramBox α = Set.univ := by
   ext β; simp [mem_diagramBox_iff]
 
-/-- For an upward-closed diagram `D` and vertex `α ∈ D.diagramVertices`, the division cell
-`D.diagramCell α` is contained in `D`. -/
+/-- For an upward-closed diagram {lean}`D` and vertex {lean}`α ∈ D.diagramVertices`, the division
+cell {lean}`D.diagramCell α` is contained in {lean}`D`. -/
 theorem diagramCell_subset {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) {α : σ →₀ ℕ}
     (hα : α ∈ D.diagramVertices) : D.diagramCell α ⊆ D :=
   fun _ hγ ↦ hD hγ.1 (D.diagramVertices_subset hα)
 
-/-- An exponent outside an upward-closed diagram `D` lies in no vertex division cell. -/
+/-- An exponent outside an upward-closed diagram {lean}`D` lies in no vertex division cell. -/
 theorem notMem_diagramCell_of_notMem {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) {α : σ →₀ ℕ}
     (hα : α ∈ D.diagramVertices) {γ : σ →₀ ℕ} (hγ : γ ∉ D) : γ ∉ D.diagramCell α :=
   fun h ↦ hγ (diagramCell_subset hD hα h)
 
-/-- Distinct vertices of `D` have disjoint division cells. -/
+/-- Distinct vertices of {lean}`D` have disjoint division cells. -/
 theorem disjoint_diagramCell {D : Set (σ →₀ ℕ)} {α₁ α₂ : σ →₀ ℕ}
     (h₁ : α₁ ∈ D.diagramVertices) (h₂ : α₂ ∈ D.diagramVertices) (hne : α₁ ≠ α₂) :
     Disjoint (D.diagramCell α₁) (D.diagramCell α₂) :=
@@ -422,14 +447,14 @@ theorem disjoint_diagramCell {D : Set (σ →₀ ℕ)} {α₁ α₂ : σ →₀ 
     (fun h ↦ hc₂.2 α₁ h₁ h hc₁.1)
     fun h ↦ h.elim (fun h ↦ hne (toDegLex_injective h)) (fun h ↦ hc₁.2 α₂ h₂ h hc₂.1)
 
-/-- If `γ` belongs to the division cells of two vertices `α₁, α₂ ∈ D.diagramVertices`, then
-`α₁ = α₂`. -/
+/-- If {lean}`γ` belongs to the division cells of two vertices {lean}`α₁ ∈ D.diagramVertices` and
+{lean}`α₂ ∈ D.diagramVertices`, then $`\alpha_1 = \alpha_2`. -/
 theorem eq_of_mem_diagramCell {D : Set (σ →₀ ℕ)} {α₁ α₂ γ : σ →₀ ℕ}
     (h₁ : α₁ ∈ D.diagramVertices) (h₂ : α₂ ∈ D.diagramVertices)
     (hc₁ : γ ∈ D.diagramCell α₁) (hc₂ : γ ∈ D.diagramCell α₂) : α₁ = α₂ :=
   by_contra fun hne ↦ (disjoint_diagramCell h₁ h₂ hne).le_bot ⟨hc₁, hc₂⟩
 
-/-- For an upward-closed diagram `D`, its vertex division cells cover `D`. -/
+/-- For an upward-closed diagram {lean}`D`, its vertex division cells cover {lean}`D`. -/
 theorem biUnion_diagramCell_eq {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) :
     ⋃ α ∈ D.diagramVertices, D.diagramCell α = D := by
   classical
@@ -442,15 +467,15 @@ theorem biUnion_diagramCell_eq {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) :
   exact ⟨α, hα, hle, fun α' hα' hlt hle' ↦
     hlt.not_ge (hmin α' (Finset.mem_filter.mpr ⟨hα', hle'⟩))⟩
 
-/-- Every element of an upward-closed diagram `D` belongs to the division cell of a unique vertex
-of `D`. -/
+/-- Every element of an upward-closed diagram {lean}`D` belongs to the division cell of a unique
+vertex of {lean}`D`. -/
 theorem existsUnique_mem_diagramCell_of_mem {D : Set (σ →₀ ℕ)} (hD : IsUpperSet D) {γ : σ →₀ ℕ}
     (hγ : γ ∈ D) : ∃! v : D.diagramVertices, γ ∈ D.diagramCell v.val := by
   obtain ⟨α, hα, hc⟩ := mem_iUnion₂.mp (biUnion_diagramCell_eq hD ▸ hγ)
   exact ⟨⟨α, hα⟩, hc, fun v hv ↦ Subtype.ext (eq_of_mem_diagramCell v.property hα hv hc)⟩
 
-/-- Quotient boxes pull back compatibly along `Finsupp.mapDomain f` for any strictly monotone index
-map `f`. -/
+/-- Quotient boxes pull back compatibly along {lean}`(Finsupp.mapDomain f : (σ →₀ ℕ) → (τ →₀ ℕ))`
+for any strictly monotone index map {lean}`f`. -/
 theorem mem_diagramBox_preimage_mapDomain_iff {τ : Type*} [Finite τ] [LinearOrder τ]
     {f : σ → τ} (hf : StrictMono f) {D : Set (τ →₀ ℕ)} {α β : σ →₀ ℕ} :
     β ∈ (Finsupp.mapDomain f ⁻¹' D).diagramBox α ↔
@@ -478,15 +503,15 @@ section SliceZero
 
 variable {n : ℕ}
 
-/-- The coordinate-zero slice `{α' : Fin n →₀ ℕ | Finsupp.cons 0 α' ∈ D}` of an exponent diagram
-`D` on `Fin (n + 1)`. -/
+/-- The coordinate-zero slice {lean}`{α' : Fin n →₀ ℕ | Finsupp.cons 0 α' ∈ D}` of an exponent
+diagram {lean}`D` on {lean}`Fin (n + 1)`. -/
 def diagramSliceZero (D : Set (Fin (n + 1) →₀ ℕ)) : Set (Fin n →₀ ℕ) := {α' | Finsupp.cons 0 α' ∈ D}
 
 @[simp] theorem mem_diagramSliceZero_iff {D : Set (Fin (n + 1) →₀ ℕ)} {α' : Fin n →₀ ℕ} :
     α' ∈ D.diagramSliceZero ↔ Finsupp.cons 0 α' ∈ D := Iff.rfl
 
-/-- The coordinate-zero slice `D.diagramSliceZero` is the preimage of `D` under
-`Finsupp.mapDomain Fin.succ`. -/
+/-- The coordinate-zero slice {lean}`D.diagramSliceZero` is the preimage of {lean}`D` under
+{lean}`(Finsupp.mapDomain Fin.succ : (Fin n →₀ ℕ) → (Fin (n + 1) →₀ ℕ))`. -/
 theorem diagramSliceZero_eq_preimage_mapDomain (D : Set (Fin (n + 1) →₀ ℕ)) :
     D.diagramSliceZero = Finsupp.mapDomain Fin.succ ⁻¹' D := by
   ext; simp [diagramSliceZero, Finsupp.mapDomain_finSucc]
@@ -525,12 +550,14 @@ private noncomputable def diagramCutoffFin : ∀ {n : ℕ}, Set (Fin n →₀ �
   | n + 1, D => max (diagramCutoffFin D.diagramSliceZero)
       ((D.diagramVertices.filter (fun α ↦ 1 ≤ α 0)).sup (fun α ↦ α.degree + n * (α 0 - 1) + 1))
 
-/-- Explicit finite degree cutoff `k(D)` of `D : Set (σ →₀ ℕ)` for Bierstone–Milman's finite-degree
-criterion (1997, Theorem 8.1, p. 274). Transporting along `Fintype.orderIsoFinOfCardEq`, it is `0`
-on `Fin 0`, and on `Fin (n + 1)` it is `max D.diagramSliceZero.diagramCutoff` and the supremum of
-`α.degree + n * (α 0 - 1) + 1` over vertices `α ∈ D.diagramVertices` with `1 ≤ α 0` (see
-`Set.diagramCutoff_preimage_equivMapDomain`, `Set.diagramCutoff_of_isEmpty`, and
-`Set.diagramCutoff_fin_succ`). -/
+/-- Explicit finite degree cutoff $`k(D)` of {lean}`D : Set (σ →₀ ℕ)` for Bierstone–Milman's
+finite-degree criterion (1997, Theorem 8.1, p. 274). Transporting along
+{name}`Fintype.orderIsoFinOfCardEq`, it is $`0` on {lean}`Fin 0`, and on {forward_lean}`Fin (n + 1)`
+it is $`\max` of {forward}`Set.diagramCutoff` of {name}`Set.diagramSliceZero` $`D` and the supremum
+of {forward_lean}`Finsupp.degree (α : Fin (n + 1) →₀ ℕ) + n * (α 0 - 1) + 1` over vertices
+$`\alpha \in \operatorname{diagramVertices}(D)` with $`1 \le \alpha 0` (see
+{forward}`Set.diagramCutoff_preimage_equivMapDomain`, {forward}`Set.diagramCutoff_of_isEmpty`, and
+{forward}`Set.diagramCutoff_fin_succ`). -/
 noncomputable def diagramCutoff {σ : Type*} [Finite σ] [LinearOrder σ] (D : Set (σ →₀ ℕ)) : ℕ :=
   letI : Fintype σ := Fintype.ofFinite σ
   diagramCutoffFin (Finsupp.equivMapDomain (Fintype.orderIsoFinOfCardEq σ rfl).toEquiv ⁻¹' D)
@@ -543,8 +570,8 @@ private theorem diagramCutoff_eq_of_orderIsoFin {σ : Type*} [Finite σ] [Linear
     (Fintype.card_congr e.toEquiv).symm.trans (Fintype.card_fin d)
   rw [diagramCutoff, Subsingleton.elim (Fintype.orderIsoFinOfCardEq σ rfl) e]
 
-/-- `Set.diagramCutoff` is invariant under pulling a diagram back along an order isomorphism of
-variable sets. -/
+/-- {name}`Set.diagramCutoff` is invariant under pulling a diagram back along an order isomorphism
+of variable sets. -/
 theorem diagramCutoff_preimage_equivMapDomain {σ τ : Type*} [Finite σ] [LinearOrder σ]
     [Finite τ] [LinearOrder τ] (e : σ ≃o τ) (D : Set (τ →₀ ℕ)) :
     (Finsupp.equivMapDomain e.toEquiv ⁻¹' D).diagramCutoff = D.diagramCutoff := by
@@ -552,15 +579,16 @@ theorem diagramCutoff_preimage_equivMapDomain {σ τ : Type*} [Finite σ] [Linea
   rw [diagramCutoff_eq_of_orderIsoFin eσ, diagramCutoff_eq_of_orderIsoFin (eσ.trans e)]
   congr 1; ext; simp [← Finsupp.equivMapDomain_trans]
 
-/-- Any diagram on an empty variable set has `Set.diagramCutoff` equal to `0`. -/
+/-- Any diagram on an empty variable set has {name}`Set.diagramCutoff` equal to $`0`. -/
 @[simp] theorem diagramCutoff_of_isEmpty {σ : Type*} [IsEmpty σ] [LinearOrder σ]
     (D : Set (σ →₀ ℕ)) : D.diagramCutoff = 0 :=
   diagramCutoff_eq_of_orderIsoFin ⟨Equiv.equivOfIsEmpty (Fin 0) σ, fun {i} ↦ Fin.elim0 i⟩ D
 
 open scoped Classical in
-/-- Recursive unfolding of `Set.diagramCutoff` on `Fin (n + 1)`: the maximum of the cutoff of the
-coordinate-zero slice `D.diagramSliceZero` and the supremum of `α.degree + n * (α 0 - 1) + 1` over
-all vertices `α ∈ D.diagramVertices` with `1 ≤ α 0`. -/
+/-- Recursive unfolding of {name}`Set.diagramCutoff` on {lean}`Fin (n + 1)`: the maximum of the
+cutoff of the coordinate-zero slice {lean}`D.diagramSliceZero` and the supremum of
+{forward_lean}`Finsupp.degree (α : Fin (n + 1) →₀ ℕ) + n * (α 0 - 1) + 1` over all vertices
+$`\alpha \in \operatorname{diagramVertices}(D)` with $`1 \le \alpha 0`. -/
 theorem diagramCutoff_fin_succ {n : ℕ} (D : Set (Fin (n + 1) →₀ ℕ)) :
     D.diagramCutoff = max D.diagramSliceZero.diagramCutoff
       ((D.diagramVertices.filter (fun α ↦ 1 ≤ α 0)).sup
@@ -591,8 +619,9 @@ theorem add_mul_add_one_le_diagramCutoff {n : ℕ} {D : Set (Fin (n + 1) →₀ 
   exact (Finset.le_sup (f := fun α : Fin (n + 1) →₀ ℕ ↦ α.degree + n * (α 0 - 1) + 1)
     (Finset.mem_filter.mpr ⟨hα, hα0⟩)).trans (diagramCutoff_fin_succ D ▸ le_max_right _ _)
 
-/-- For a monotone diagram `D` on `Fin (n + 1)`, if `α ∈ D.diagramVertices` has `1 ≤ α 0` and
-`β ∈ D.diagramBox α`, then every remaining coordinate of `β` satisfies `β q.succ < α 0`. -/
+/-- For a monotone diagram {lean}`D` on {lean}`Fin (n + 1)`, if {lean}`α ∈ D.diagramVertices` has
+{lean}`1 ≤ α 0` and {lean}`β ∈ D.diagramBox α`, then every remaining coordinate of {lean}`β`
+satisfies {lean}`β q.succ < α 0`. -/
 theorem apply_succ_lt_of_mem_diagramBox {n : ℕ} {D : Set (Fin (n + 1) →₀ ℕ)}
     (hD_mono : D.IsMonotoneDiagram) {α β : Fin (n + 1) →₀ ℕ} (hα : α ∈ D.diagramVertices)
     (hα0 : 1 ≤ α 0) (hβ : β ∈ D.diagramBox α) (q : Fin n) : β q.succ < α 0 := by
@@ -602,8 +631,8 @@ theorem apply_succ_lt_of_mem_diagramBox {n : ℕ} {D : Set (Fin (n + 1) →₀ �
     (hα'δ.trans ((Finsupp.transferExp_le_iff (Fin.succ_ne_zero q).symm).mpr
       ⟨by simp; omega, fun _ _ _ ↦ by simp⟩))
 
-/-- Under the hypotheses of `Set.apply_succ_lt_of_mem_diagramBox`, if `β 0 = 0`, then
-`α.degree + β.degree < D.diagramCutoff`. -/
+/-- Under the hypotheses of {name}`Set.apply_succ_lt_of_mem_diagramBox`, if {lean}`β 0 = 0`, then
+{lean}`α.degree + β.degree < D.diagramCutoff`. -/
 theorem degree_add_lt_diagramCutoff_of_mem_diagramBox {n : ℕ} {D : Set (Fin (n + 1) →₀ ℕ)}
     (hD_mono : D.IsMonotoneDiagram) {α β : Fin (n + 1) →₀ ℕ} (hα : α ∈ D.diagramVertices)
     (hα0 : 1 ≤ α 0) (hβ : β ∈ D.diagramBox α) (hβ0 : β 0 = 0) :
@@ -613,8 +642,8 @@ theorem degree_add_lt_diagramCutoff_of_mem_diagramBox {n : ℕ} {D : Set (Fin (n
       fun q _ ↦ Nat.le_sub_one_of_lt (apply_succ_lt_of_mem_diagramBox hD_mono hα hα0 hβ q)
   have := Finsupp.degree_eq_zero_add_tail β; have := add_mul_add_one_le_diagramCutoff hα hα0; omega
 
-/-- For an upward-closed monotone diagram `D` on `Fin (n + 1)`, if `γ ∉ D` and
-`D.diagramCutoff ≤ γ.degree`, then `Finsupp.single 0 1 + γ ∉ D`. -/
+/-- For an upward-closed monotone diagram {lean}`D` on {lean}`Fin (n + 1)`, if $`\gamma \notin D`
+and {lean}`D.diagramCutoff ≤ γ.degree`, then {lean}`Finsupp.single 0 1 + γ ∉ D`. -/
 theorem single_zero_add_notMem_of_notMem {n : ℕ} {D : Set (Fin (n + 1) →₀ ℕ)}
     (hD_up : IsUpperSet D) (hD_mono : D.IsMonotoneDiagram) {γ : Fin (n + 1) →₀ ℕ}
     (hγ : γ ∉ D) (hdeg : D.diagramCutoff ≤ γ.degree) : Finsupp.single 0 1 + γ ∉ D := by
@@ -624,8 +653,9 @@ theorem single_zero_add_notMem_of_notMem {n : ℕ} {D : Set (Fin (n + 1) →₀ 
     (fun _ q hle' ↦ hγ (hD_up hle' (hD_mono (D.diagramVertices_subset hα) (Fin.succ_pos q))))
   have := add_mul_add_one_le_diagramCutoff hα hα0; omega
 
-/-- For a monotone diagram `D` on `Fin (n + 1)`, if `β ∈ D.diagramBox α` and
-`D.diagramCutoff ≤ α.degree + β.degree`, then `Finsupp.single 0 1 + β ∈ D.diagramBox α`. -/
+/-- For a monotone diagram {lean}`D` on {lean}`Fin (n + 1)`, if {lean}`β ∈ D.diagramBox α` and
+{lean}`D.diagramCutoff ≤ α.degree + β.degree`, then {lean}`Finsupp.single 0 1 + β ∈ D.diagramBox α`.
+-/
 theorem single_zero_add_mem_diagramBox {n : ℕ} {D : Set (Fin (n + 1) →₀ ℕ)}
     (hD_mono : D.IsMonotoneDiagram) {α β : Fin (n + 1) →₀ ℕ} (hβ : β ∈ D.diagramBox α)
     (hdeg : D.diagramCutoff ≤ α.degree + β.degree) : Finsupp.single 0 1 + β ∈ D.diagramBox α := by

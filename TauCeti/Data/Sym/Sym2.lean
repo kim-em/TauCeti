@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Sym.Sym2
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unordered-pair infrastructure
@@ -15,12 +18,13 @@ import Mathlib.Algebra.BigOperators.Fin
 This file supplies elementary lemmas for transporting endpoint properties across equality of
 unordered pairs and for distinguishing unordered pairs by membership, and the equivalence of
 unordered pairs induced by an equivalence of their entries. It also lifts injectivity of a map on a
-set `s` to injectivity of `Sym2.map` on the set `s.sym2` of unordered pairs with entries in `s`
-(`Set.InjOn.sym2Map`), and shows that maps with disjoint ranges induce maps of unordered pairs with
-disjoint ranges (`Sym2.disjoint_range_map`). The number of entries of a pair equal to a point only
-depends on the unordered pair (`Sym2.card_filter_eq_of_mk_eq`). Finally, `Set.pairPartner P a`
-chooses a partner of `a` for a set `P` of unordered pairs: some `b` with `s(a, b) ∈ P`, or `a`
-itself if there is none.
+set $`s` to injectivity of {name}`Sym2.map` on the set $`s` (see {name}`Set.sym2`) of unordered
+pairs with entries in $`s` ({forward}`Set.InjOn.sym2Map`), and shows that maps with disjoint ranges
+induce maps of unordered pairs with disjoint ranges ({forward}`Sym2.disjoint_range_map`). The number
+of entries of a pair equal to a point only depends on the unordered pair
+({forward}`Sym2.card_filter_eq_of_mk_eq`). Finally, {forward_lean}`Set.pairPartner P a` chooses a
+partner of $`a` for a set $`P` of unordered pairs: some $`b` with $`s(a, b) \in P`, or $`a` itself
+if there is none.
 -/
 
 public section
@@ -29,8 +33,8 @@ namespace Sym2
 
 variable {α β : Type*}
 
-/-- An equivalence `α ≃ β` induces an equivalence `Sym2 α ≃ Sym2 β` by `Sym2.map` on both
-entries. This is the unordered-pair analogue of `Sym.equivCongr`. -/
+/-- An equivalence $`\alpha \simeq \beta` induces an equivalence {lean}`Sym2 α ≃ Sym2 β` by
+{name}`Sym2.map` on both entries. This is the unordered-pair analogue of {name}`Sym.equivCongr`. -/
 def equivCongr (e : α ≃ β) : Sym2 α ≃ Sym2 β where
   toFun := map e
   invFun := map e.symm
@@ -57,9 +61,9 @@ theorem iff_iff_of_mk_eq {P : α → Prop} {a b c d : α} (h : s(a, b) = s(c, d)
 theorem ne_of_mem_notMem {x : α} {e e' : Sym2 α} (he : x ∈ e) (he' : x ∉ e') : e ≠ e' :=
   fun h ↦ he' (h ▸ he)
 
-/-- A map injective on a set `s` induces a map of unordered pairs that is injective on the set
-`s.sym2` of pairs with both entries in `s`. This is the `Set.InjOn` version of
-`Sym2.map.injective`. -/
+/-- A map injective on a set {lean}`s` induces a map of unordered pairs that is injective on the set
+{lean}`s.sym2` of pairs with both entries in {lean}`s`. This is the {name}`Set.InjOn` version of
+{name}`Sym2.map.injective`. -/
 theorem _root_.Set.InjOn.sym2Map {f : α → β} {s : Set α} (hf : Set.InjOn f s) :
     Set.InjOn (map f) s.sym2 := by
   intro e he e' he' h
@@ -71,7 +75,7 @@ theorem _root_.Set.InjOn.sym2Map {f : α → β} {s : Set α} (hf : Set.InjOn f 
   exact attachWith_inj.1 (map.injective hf.injective h)
 
 /-- Maps with disjoint ranges induce maps of unordered pairs with disjoint ranges: every entry of a
-pair in the range of `Sym2.map f` lies in the range of `f`. -/
+pair in the range of {lean}`Sym2.map f` lies in the range of {lean}`f`. -/
 theorem disjoint_range_map {γ : Type*} {f : α → γ} {g : β → γ}
     (h : Disjoint (Set.range f) (Set.range g)) :
     Disjoint (Set.range (map f)) (Set.range (map g)) := by
@@ -81,8 +85,9 @@ theorem disjoint_range_map {γ : Type*} {f : α → γ} {g : β → γ}
   exact Set.disjoint_left.mp h ⟨_, rfl⟩ ⟨y, hy⟩
 
 /-- The number of entries of a pair equal to a point only depends on the unordered pair: if an
-injective map carries the unordered pair `{a 0, a 1}` to `{b 0, b 1}`, then it carries the entries
-of `a` equal to `x` to the entries of `b` equal to the image of `x`. -/
+injective map carries the unordered pair $`\{a(0), a(1)\}` to $`\{b(0), b(1)\}`, then it carries the
+entries of {lean}`a` equal to {lean}`x` to the entries of {lean}`b` equal to the image of {lean}`x`.
+-/
 theorem card_filter_eq_of_mk_eq [DecidableEq α] [DecidableEq β] {f : α → β}
     (hf : Function.Injective f) {a : Fin 2 → α} {b : Fin 2 → β}
     (h : s(b 0, b 1) = s(f (a 0), f (a 1))) (x : α) :
@@ -97,19 +102,19 @@ namespace Set
 variable {α : Type*}
 
 open Classical in
-/-- A partner of `a` for a set `P` of unordered pairs: some `b` with `s(a, b) ∈ P`, or `a` itself
-if there is none. -/
+/-- A partner of {lean}`a` for a set {lean}`P` of unordered pairs: some $`b` with $`s(a, b) \in P`,
+or {lean}`a` itself if there is none. -/
 noncomputable def pairPartner (P : Set (Sym2 α)) (a : α) : α :=
   if h : ∃ b, s(a, b) ∈ P then h.choose else a
 
-/-- If `a` belongs to a pair of `P`, it forms a pair of `P` with its partner. -/
+/-- If {lean}`a` belongs to a pair of {lean}`P`, it forms a pair of {lean}`P` with its partner. -/
 theorem mk_pairPartner_mem {P : Set (Sym2 α)} {a : α} (h : ∃ b, s(a, b) ∈ P) :
     s(a, P.pairPartner a) ∈ P := by
   rw [pairPartner]
   split_ifs
   exact h.choose_spec
 
-/-- If `a` belongs to no pair of `P`, it is its own partner. -/
+/-- If {lean}`a` belongs to no pair of {lean}`P`, it is its own partner. -/
 theorem pairPartner_of_not_exists {P : Set (Sym2 α)} {a : α} (h : ¬ ∃ b, s(a, b) ∈ P) :
     P.pairPartner a = a := by
   rw [pairPartner]

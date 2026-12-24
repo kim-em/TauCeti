@@ -13,76 +13,86 @@ public import Mathlib.Order.Cover
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fintype.Order
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversions of a map on a finite set
 
-For a map `f : α → β` between linear orders and a finite set `s ⊆ α`, the inversions of `f` on
-`s` are the pairs `a < b` of elements of `s` whose order `f` reverses, `f b < f a`. When `f` is
-injective, the parity of their number is the sign of the permutation of `s` obtained by comparing
-the order of `s` with the order of its image `f(s)`. For a permutation `σ` of `Fin n`,
-`TauCeti.sign_eq_neg_one_pow_card_inversion` identifies `(-1) ^ #(Finset.univ.inversions σ)` with
-`Equiv.Perm.sign σ`.
+For a map $`f : \alpha \to \beta` between linear orders and a finite set $`s \subseteq \alpha`, the
+inversions of $`f` on $`s` are the pairs $`a < b` of elements of $`s` whose order $`f` reverses,
+$`f(b) < f(a)`. When $`f` is injective, the parity of their number is the sign of the permutation of
+$`s` obtained by comparing the order of $`s` with the order of its image $`f(s)`. For a permutation
+$`\sigma` of {forward_lean}`Fin n`,
+{name (scope := "TauCeti.GroupTheory.Perm.Inversion")}`TauCeti.sign_eq_neg_one_pow_card_inversion`
+identifies {forward_lean}`(-1 : ℤ) ^ (Finset.univ.inversions (σ : Equiv.Perm (Fin n))).card` with
+the sign {name (scope := "Mathlib.GroupTheory.Perm.Sign")}`Equiv.Perm.sign` of $`\sigma`.
 
 These signs compare two orderings of the same finite set. In a signed cube totalization the edge
-`S ⟶ S ∪ {a}` carries the sign `(-1) ^ #{b ∈ S | b < a}`, and reordering the indices of the cube
-by `f` changes these signs by the inversion signs of `f` on the two vertices of the edge
-(`Finset.neg_one_pow_card_inversions_insert`). Inversion signs are multiplicative under
-composition (`Finset.neg_one_pow_card_inversions_comp`).
+$`S \longrightarrow S \cup \{a\}` carries the sign $`(-1)^{\#\{b \in S \mid b < a\}}`, and
+reordering the indices of the cube by $`f` changes these signs by the inversion signs of $`f` on the
+two vertices of the edge ({forward}`Finset.neg_one_pow_card_inversions_insert`). Inversion signs are
+multiplicative under composition ({forward}`Finset.neg_one_pow_card_inversions_comp`).
 
 ## Main definitions
 
-* `Finset.inversions f s`: the pairs `(a, b)` of elements of `s` with `a < b` and `f b < f a`.
+* {forward_lean}`Finset.inversions (f : ℕ → ℕ) (s : Finset ℕ)`: the pairs $`(a, b)` of elements of
+  $`s` with $`a < b` and $`f(b) < f(a)`.
 
 ## Main results
 
-* `Finset.inversions_univ`: on a whole finite type, the inversions are all pairs `a < b` with
-  `f b < f a`.
-* `Finset.prod_univ_inversions`: a product over the inversions of `f` on a whole finite type is the
-  double product over all pairs `(i, j)` of the factors at the inversions, and `1` elsewhere.
-* `Finset.inversions_comp_swap`: swapping adjacent entries that are in order adds their inversion
-  and relabels the others.
-* `Finset.mk_notMem_map_inversions_swap`: the exchanged increasing pair is absent from the
+* {forward}`Finset.inversions_univ`: on a whole finite type, the inversions are all pairs $`a < b`
+  with $`f(b) < f(a)`.
+* {forward}`Finset.prod_univ_inversions`: a product over the inversions of $`f` on a whole finite
+  type is the double product over all pairs $`(i, j)` of the factors at the inversions, and $`1`
+  elsewhere.
+* {forward}`Finset.inversions_comp_swap`: swapping adjacent entries that are in order adds their
+  inversion and relabels the others.
+* {forward}`Finset.mk_notMem_map_inversions_swap`: the exchanged increasing pair is absent from the
   relabelled inversions.
-* `Finset.card_inversions_comp_swap_add_one`: exchanging the values at an inversion `(i, j)` with
-  `i ⋖ j` removes exactly one inversion.
-* `Finset.sum_lt_comp_swap`: exchanging adjacent indices in a weighted sum over ordered pairs
-  replaces only their mutual contribution.
-* `Finset.notMem_inversions_iff`: for an injective map, a pair `i < j` of elements of `s` is not an
-  inversion exactly when `f i < f j`.
-* `Finset.card_inversions_insert`: adjoining a new element `a` to `s` adds the inversions
-  involving `a`.
-* `Finset.card_inversions_insert_add_card_filter_lt`: for an injective map, the same comparison
-  of `insert a s` with `s` as a count of elements, up to an even number.
-* `Finset.neg_one_pow_card_inversions_insert`: the inversion sign of an injective map on
-  `insert a s`, compared with that on `s`, is the sign relating the position of `a` in `s` to the
-  position of `f a` in `f(s)`.
-* `Finset.even_card_inversions_comp`: the inversion counts of `f` on `s`, of `g` on `f(s)` and of
-  `g ∘ f` on `s` add up to an even number.
-* `Finset.neg_one_pow_card_inversions_comp`: the inversion sign of `g ∘ f` on `s` is the product
-  of the inversion signs of `f` on `s` and of `g` on `f(s)`.
-* `Finset.card_inversions_map_symm`: the inverse of an equivalence `e` has as many inversions on
-  `e(s)` as `e` has on `s`.
-* `Finset.prod_univ_inversions_eq_comp_succAbove`: deleting the entry at `k` of a tuple splits
-  a product over its inversions into the product over the inversions of the remaining entries and
-  the factors at the inversions involving `k`.
-* `Finset.card_univ_inversions_eq_comp_succAbove`: deleting the entry at `k` of a tuple removes
-  the inversions involving `k`.
-* `Finset.neg_one_pow_card_univ_inversions_comp_succAbove`: the inversion sign of a tuple compared
-  with the inversion sign of the tuple with its entry at `k` deleted.
-* `Finset.inversions_univ_rev`: every increasing pair is an inversion of the reversal.
-* `Finset.card_univ_inversions_rev`: the reversal of `Fin n` has `n.choose 2` inversions.
-* `Finset.card_univ_inversions_single`: for `c > 0`, the indicator `Pi.single l c` on `Fin n` has
-  `n - 1 - l` inversions.
-* `Finset.neg_one_pow_card_univ_inversions_comp_rev`: reversing an injective tuple of length `n`
-  multiplies its inversion sign by `(-1) ^ n.choose 2`.
-* `Equiv.Perm.inversions_swap_mul_of_lt`: swapping adjacent target values in increasing
+* {forward}`Finset.card_inversions_comp_swap_add_one`: exchanging the values at an inversion
+  $`(i, j)` with $`i \lessdot j` removes exactly one inversion.
+* {forward}`Finset.sum_lt_comp_swap`: exchanging adjacent indices in a weighted sum over ordered
+  pairs replaces only their mutual contribution.
+* {forward}`Finset.notMem_inversions_iff`: for an injective map, a pair $`i < j` of elements of $`s`
+  is not an inversion exactly when $`f(i) < f(j)`.
+* {forward}`Finset.card_inversions_insert`: adjoining a new element $`a` to $`s` adds the inversions
+  involving $`a`.
+* {forward}`Finset.card_inversions_insert_add_card_filter_lt`: for an injective map, the same
+  comparison of $`\operatorname{insert}(a, s)` with $`s` as a count of elements, up to an even
+  number.
+* {forward}`Finset.neg_one_pow_card_inversions_insert`: the inversion sign of an injective map on
+  $`\operatorname{insert}(a, s)`, compared with that on $`s`, is the sign relating the position of
+  $`a` in $`s` to the position of $`f(a)` in $`f(s)`.
+* {forward}`Finset.even_card_inversions_comp`: the inversion counts of $`f` on $`s`, of $`g` on
+  $`f(s)` and of $`g \circ f` on $`s` add up to an even number.
+* {forward}`Finset.neg_one_pow_card_inversions_comp`: the inversion sign of $`g \circ f` on $`s` is
+  the product of the inversion signs of $`f` on $`s` and of $`g` on $`f(s)`.
+* {forward}`Finset.card_inversions_map_symm`: the inverse of an equivalence $`e` has as many
+  inversions on $`e(s)` as $`e` has on $`s`.
+* {forward}`Finset.prod_univ_inversions_eq_comp_succAbove`: deleting the entry at $`k` of a tuple
+  splits a product over its inversions into the product over the inversions of the remaining entries
+  and the factors at the inversions involving $`k`.
+* {forward}`Finset.card_univ_inversions_eq_comp_succAbove`: deleting the entry at $`k` of a tuple
+  removes the inversions involving $`k`.
+* {forward}`Finset.neg_one_pow_card_univ_inversions_comp_succAbove`: the inversion sign of a tuple
+  compared with the inversion sign of the tuple with its entry at $`k` deleted.
+* {forward}`Finset.inversions_univ_rev`: every increasing pair is an inversion of the reversal.
+* {forward}`Finset.card_univ_inversions_rev`: the reversal of {forward_lean}`Fin n` has
+  {forward_lean}`(n : ℕ).choose 2` inversions.
+* {forward}`Finset.card_univ_inversions_single`: for $`c > 0`, the indicator {name}`Pi.single` $`l`
+  $`c` on {forward_lean}`Fin n` has $`n - 1 - l` inversions.
+* {forward}`Finset.neg_one_pow_card_univ_inversions_comp_rev`: reversing an injective tuple of
+  length $`n` multiplies its inversion sign by {forward_lean}`(-1 : ℤ) ^ (n : ℕ).choose 2`.
+* {forward}`Equiv.Perm.inversions_swap_mul_of_lt`: swapping adjacent target values in increasing
   source order inserts exactly the inversion between their preimages.
-* `Equiv.Perm.sum_inversions_inv`: inversion reindexes a weighted inversion sum by exchanging
-  the images in each source pair.
-* `Equiv.Perm.eq_one_of_monotone`: a monotone permutation of a finite linear order is the identity.
-* `exists_covBy_inversion_of_not_monotone`: a non-monotone map on a finite linear order has an
-  adjacent inversion `i ⋖ j` with `f j < f i`.
+* {forward}`Equiv.Perm.sum_inversions_inv`: inversion reindexes a weighted inversion sum by
+  exchanging the images in each source pair.
+* {forward}`Equiv.Perm.eq_one_of_monotone`: a monotone permutation of a finite linear order is the
+  identity.
+* {forward}`exists_covBy_inversion_of_not_monotone`: a non-monotone map on a finite linear order has
+  an adjacent inversion $`i \lessdot j` with $`f(j) < f(i)`.
 -/
 
 public section
@@ -93,8 +103,8 @@ namespace Finset
 
 variable {α β γ : Type*} [LinearOrder α] [LinearOrder β] [LinearOrder γ]
 
-/-- The inversions of `f` on `s`: the pairs `(a, b)` of elements of `s` with `a < b` whose order
-`f` reverses, `f b < f a`. -/
+/-- The inversions of {lean}`f` on {lean}`s`: the pairs $`(a, b)` of elements of {lean}`s` with
+$`a < b` whose order {lean}`f` reverses, $`f(b) < f(a)`. -/
 def inversions (f : α → β) (s : Finset α) : Finset (α × α) :=
   {p ∈ s ×ˢ s | p.1 < p.2 ∧ f p.2 < f p.1}
 
@@ -103,8 +113,8 @@ theorem mem_inversions {f : α → β} {s : Finset α} {p : α × α} :
     p ∈ s.inversions f ↔ p.1 ∈ s ∧ p.2 ∈ s ∧ p.1 < p.2 ∧ f p.2 < f p.1 := by
   simp [inversions, and_assoc]
 
-/-- For an injective map, a pair `i < j` of elements of `s` fails to be an inversion of `f` on `s`
-exactly when `f` keeps it in order. -/
+/-- For an injective map, a pair $`i < j` of elements of {lean}`s` fails to be an inversion of
+{lean}`f` on {lean}`s` exactly when {lean}`f` keeps it in order. -/
 theorem notMem_inversions_iff {f : α → β} (hf : Injective f) {s : Finset α} {i j : α}
     (hi : i ∈ s) (hj : j ∈ s) (hij : i < j) : (i, j) ∉ s.inversions f ↔ f i < f j := by
   have hne : f i ≠ f j := fun h ↦ ne_of_lt hij (hf h)
@@ -116,7 +126,7 @@ theorem notMem_inversions_iff {f : α → β} (hf : Injective f) {s : Finset α}
     obtain ⟨_, _, _, hlt⟩ := mem_inversions.mp h'
     exact (not_lt_of_ge h.le) hlt
 
-/-- Every inversion of `f` on `s` is an increasing pair of elements of `s`. -/
+/-- Every inversion of {lean}`f` on {lean}`s` is an increasing pair of elements of {lean}`s`. -/
 theorem inversions_subset_filter_lt (s : Finset α) (f : α → β) :
     s.inversions f ⊆ (s ×ˢ s).filter (fun p => p.1 < p.2) := by
   intro p hp
@@ -124,7 +134,7 @@ theorem inversions_subset_filter_lt (s : Finset α) (f : α → β) :
   exact mem_filter.mpr ⟨mem_product.mpr ⟨hi, hj⟩, hij⟩
 
 /-- Postcomposing an injective map with a strictly decreasing map turns its noninversions
-into inversions. The complement is taken among the pairs `a < b` in the indexing set. -/
+into inversions. The complement is taken among the pairs $`a < b` in the indexing set. -/
 theorem inversions_comp_strictAnti {f : α → β} (hf : Injective f) {g : β → γ}
     (hg : StrictAnti g) (s : Finset α) :
     s.inversions (g ∘ f) = ((s ×ˢ s).filter fun p => p.1 < p.2) \ s.inversions f := by
@@ -150,16 +160,18 @@ theorem inversions_eq_empty_of_monotone {f : α → β} (hf : Monotone f) (s : F
   simp only [mem_inversions, notMem_empty, iff_false, not_and]
   exact fun _ _ h ↦ (hf h.le).not_gt
 
-/-- On the whole of a finite type, the inversions of `f` are all the pairs `a < b` with
-`f b < f a`. -/
+/-- On the whole of a finite type, the inversions of {lean}`f` are all the pairs $`a < b` with
+$`f(b) < f(a)`. -/
 theorem inversions_univ [Fintype α] (f : α → β) :
     univ.inversions f = univ.filter fun p : α × α ↦ p.1 < p.2 ∧ f p.2 < f p.1 := by
   rw [inversions, univ_product_univ]
 
-/-- A product over the inversions of `f` on a whole finite type is the double product over all
-pairs `(i, j)` whose factor is `w i j` when `i < j` and `f j < f i`, and `1` otherwise. -/
-@[to_additive /-- A sum over the inversions of `f` on a whole finite type is the double sum over
-all pairs `(i, j)` whose term is `w i j` when `i < j` and `f j < f i`, and `0` otherwise. -/]
+/-- A product over the inversions of {lean}`f` on a whole finite type is the double product over all
+pairs $`(i, j)` whose factor is $`w(i, j)` when $`i < j` and $`f(j) < f(i)`, and $`1` otherwise. -/
+@[to_additive /-- A sum over the inversions of {lean}`f` on a whole finite type is the double sum
+over all pairs $`(i, j)` whose term is $`w(i, j)` when $`i < j` and $`f(j) < f(i)`, and $`0`
+otherwise.
+-/]
 theorem prod_univ_inversions {M : Type*} [CommMonoid M] [Fintype α] (f : α → β)
     (w : α → α → M) :
     ∏ p ∈ univ.inversions f, w p.1 p.2 = ∏ i, ∏ j, if i < j ∧ f j < f i then w i j else 1 := by
@@ -169,16 +181,17 @@ theorem prod_univ_inversions {M : Type*} [CommMonoid M] [Fintype α] (f : α →
 theorem inversions_id (s : Finset α) : s.inversions id = ∅ :=
   inversions_eq_empty_of_monotone monotone_id s
 
-/-- The inversions of `f` on `s` only depend on the values of `f` on `s`. -/
+/-- The inversions of {lean}`f` on {lean}`s` only depend on the values of {lean}`f` on {lean}`s`. -/
 theorem inversions_congr {f g : α → β} {s : Finset α} (h : ∀ a ∈ s, f a = g a) :
     s.inversions f = s.inversions g := by
   ext p
   simp only [mem_inversions]
   constructor <;> rintro ⟨h₁, h₂, h₃, h₄⟩ <;> exact ⟨h₁, h₂, h₃, by simpa [h _ h₁, h _ h₂] using h₄⟩
 
-/-- **Exchanging the values at an inversion lowers the inversion count.** If `(i, j)` is an
-inversion of `f` on `s`, then `f ∘ swap i j`, which takes the value `f j` at `i` and `f i` at `j`,
-has strictly fewer inversions on `s` than `f`. -/
+/-- *Exchanging the values at an inversion lowers the inversion count.* If $`(i, j)` is an inversion
+of {lean}`f` on {lean}`s`, then {forward_lean}`f ∘ swap i j`, which takes the value {lean}`f j` at
+{lean}`i` and {lean}`f i` at {lean}`j`, has strictly fewer inversions on {lean}`s` than {lean}`f`.
+-/
 theorem card_inversions_comp_swap_lt {f : α → β} {s : Finset α} {i j : α}
     (h : (i, j) ∈ s.inversions f) :
     #(s.inversions (f ∘ Equiv.swap i j)) < #(s.inversions f) := by
@@ -201,7 +214,7 @@ theorem mk_notMem_map_inversions_swap {f : α → β} {s : Finset α} {i j : α}
     mem_inversions]
   exact fun ⟨_, _, hji, _⟩ ↦ lt_asymm hij hji
 
-/-- Swapping adjacent entries that `f` keeps in order adds their inversion and relabels all
+/-- Swapping adjacent entries that {lean}`f` keeps in order adds their inversion and relabels all
 other inversions by the same swap. -/
 theorem inversions_comp_swap {f : α → β} {s : Finset α} {i j : α} (hij : i ⋖ j)
     (hi : i ∈ s) (hj : j ∈ s) (h : f i < f j) :
@@ -227,9 +240,10 @@ theorem inversions_comp_swap {f : α → β} {s : Finset α} {i j : α} (hij : i
           exact lt_asymm h hf
         exact ⟨ha, hb, by simpa using Equiv.swap_apply_lt_swap_apply hij hab hne, hf⟩
 
-/-- **Exchanging the values at an adjacent inversion removes exactly that inversion.** If
-`i ⋖ j` are elements of `s` with `f j < f i`, then `f ∘ swap i j`, which takes the value `f j` at
-`i` and `f i` at `j`, has exactly one inversion fewer on `s` than `f`. -/
+/-- *Exchanging the values at an adjacent inversion removes exactly that inversion.* If
+{lean}`i ⋖ j` are elements of {lean}`s` with {lean}`f j < f i`, then {forward_lean}`f ∘ swap i j`,
+which takes the value {lean}`f j` at {lean}`i` and {lean}`f i` at {lean}`j`, has exactly one
+inversion fewer on {lean}`s` than {lean}`f`. -/
 theorem card_inversions_comp_swap_add_one {f : α → β} {s : Finset α} {i j : α} (hij : i ⋖ j)
     (hi : i ∈ s) (hj : j ∈ s) (h : f j < f i) :
     #(s.inversions (f ∘ Equiv.swap i j)) + 1 = #(s.inversions f) := by
@@ -275,7 +289,7 @@ theorem _root_.Equiv.Perm.eq_one_of_monotone [Finite α] {π : Equiv.Perm α} (h
       (OrderIso.refl α)) i
 
 /-- A non-monotone map from a finite linear order to a linear order has an adjacent inversion
-`i ⋖ j` with `f j < f i`. -/
+$`i \lessdot j` with $`f(j) < f(i)`. -/
 theorem _root_.exists_covBy_inversion_of_not_monotone [Finite α] {f : α → β}
     (h : ¬ Monotone f) : ∃ i j : α, i ⋖ j ∧ f j < f i := by
   have := Fintype.ofFinite α
@@ -284,8 +298,8 @@ theorem _root_.exists_covBy_inversion_of_not_monotone [Finite α] {f : α → β
   push Not at hall
   exact h ((monotone_iff_forall_covBy f).mpr hall)
 
-/-- Adjoining a new element `a` to `s` adds the inversions `(b, a)` with `b < a` and the
-inversions `(a, b)` with `a < b`. -/
+/-- Adjoining a new element {lean}`a` to {lean}`s` adds the inversions $`(b, a)` with $`b < a` and
+the inversions $`(a, b)` with $`a < b`. -/
 theorem card_inversions_insert (f : α → β) {s : Finset α} {a : α} (ha : a ∉ s) :
     #((insert a s).inversions f) = #(s.inversions f) + #{b ∈ s | b < a ∧ f a < f b} +
       #{b ∈ s | a < b ∧ f b < f a} := by
@@ -318,9 +332,9 @@ theorem card_inversions_insert (f : α → β) {s : Finset α} {a : α} (ha : a 
     · obtain ⟨rfl, -⟩ := Prod.mk.inj h
       exact ha hb
 
-/-- For an injective map and `a ∉ s`, the inversions on `insert a s` and the elements of `s`
-below `a` together count the inversions on `s` and the elements of `s` whose image lies below
-`f a`, up to an even number. -/
+/-- For an injective map and $`a \notin s`, the inversions on {lean}`insert a s` and the elements of
+{lean}`s` below {lean}`a` together count the inversions on {lean}`s` and the elements of {lean}`s`
+whose image lies below {lean}`f a`, up to an even number. -/
 theorem card_inversions_insert_add_card_filter_lt {f : α → β} (hf : Injective f)
     {s : Finset α} {a : α} (ha : a ∉ s) :
     #((insert a s).inversions f) + #{b ∈ s | b < a} =
@@ -339,9 +353,10 @@ theorem card_inversions_insert_add_card_filter_lt {f : α → β} (hf : Injectiv
   rw [card_inversions_insert f ha]
   omega
 
-/-- **Reordering signs along an edge.** For an injective map `f` and `a ∉ s`, the inversion sign
-of `f` on `insert a s`, times the sign recording the position of `a` in `s`, is the inversion sign
-of `f` on `s` times the sign recording the position of `f a` in `f(s)`. -/
+/-- *Reordering signs along an edge.* For an injective map {lean}`f` and $`a \notin s`, the
+inversion sign of {lean}`f` on {lean}`insert a s`, times the sign recording the position of
+{lean}`a` in {lean}`s`, is the inversion sign of {lean}`f` on {lean}`s` times the sign recording the
+position of {lean}`f a` in $`f(s)`. -/
 theorem neg_one_pow_card_inversions_insert {R : Type*} [Monoid R] [HasDistribNeg R]
     {f : α → β} (hf : Injective f) {s : Finset α} {a : α} (ha : a ∉ s) :
     (-1 : R) ^ #((insert a s).inversions f) * (-1) ^ #{b ∈ s | b < a} =
@@ -349,8 +364,8 @@ theorem neg_one_pow_card_inversions_insert {R : Type*} [Monoid R] [HasDistribNeg
   rw [← pow_add, ← pow_add, card_inversions_insert_add_card_filter_lt hf ha, pow_add _ _ (2 * _),
     pow_mul, neg_one_sq, one_pow, mul_one]
 
-/-- The parities of the inversion counts of `f` on `s`, of `g` on `f(s)` and of `g ∘ f` on `s` add
-up to zero. -/
+/-- The parities of the inversion counts of {lean}`f` on {lean}`s`, of {lean}`g` on $`f(s)` and of
+$`g \circ f` on {lean}`s` add up to zero. -/
 theorem even_card_inversions_comp {f : α ↪ β} {g : β → γ} (hg : Injective g)
     (s : Finset α) :
     Even (#(s.inversions (g ∘ f)) + #(s.inversions f) + #((s.map f).inversions g)) := by
@@ -368,9 +383,9 @@ theorem even_card_inversions_comp {f : α ↪ β} {g : β → γ} (hg : Injectiv
     rw [Nat.even_iff] at ih ⊢
     omega
 
-/-- **Inversion signs are multiplicative.** For an embedding `f` and an injective map `g`, the
-inversion sign of `g ∘ f` on `s` is the product of the inversion signs of `f` on `s` and of `g` on
-`f(s)`. -/
+/-- *Inversion signs are multiplicative.* For an embedding {lean}`f` and an injective map {lean}`g`,
+the inversion sign of $`g \circ f` on {lean}`s` is the product of the inversion signs of {lean}`f`
+on {lean}`s` and of {lean}`g` on $`f(s)`. -/
 theorem neg_one_pow_card_inversions_comp {R : Type*} [Monoid R] [HasDistribNeg R] (f : α ↪ β)
     {g : β → γ} (hg : Injective g) (s : Finset α) :
     (-1 : R) ^ #(s.inversions (g ∘ f)) =
@@ -380,9 +395,9 @@ theorem neg_one_pow_card_inversions_comp {R : Type*} [Monoid R] [HasDistribNeg R
   rw [← pow_add]
   exact neg_one_pow_congr h
 
-/-- **The inverse of an equivalence reverses as many pairs.** The pairs of `e(s)` whose order
-`e.symm` reverses are the images of the pairs of `s` whose order `e` reverses, with their entries
-exchanged. -/
+/-- *The inverse of an equivalence reverses as many pairs.* The pairs of $`e(s)` whose order
+{lean}`e.symm` reverses are the images of the pairs of {lean}`s` whose order {lean}`e` reverses,
+with their entries exchanged. -/
 theorem card_inversions_map_symm (e : α ≃ β) (s : Finset α) :
     #((s.map e.toEmbedding).inversions e.symm) = #(s.inversions e) := by
   refine card_nbij' (fun p => (e.symm p.2, e.symm p.1)) (fun p => (e p.2, e p.1)) ?_ ?_ ?_ ?_
@@ -401,12 +416,12 @@ section Tuple
 
 variable {n : ℕ}
 
-/-- Deleting the entry at `k` of a tuple `b` splits a product over the inversions of `b` into the
-product over the inversions of the remaining entries and the factors at the inversions `(k, j)`
-and `(i, k)`. -/
-@[to_additive /-- Deleting the entry at `k` of a tuple `b` splits a sum over the inversions of `b`
-into the sum over the inversions of the remaining entries and the terms at the inversions `(k, j)`
-and `(i, k)`. -/]
+/-- Deleting the entry at {lean}`k` of a tuple {lean}`b` splits a product over the inversions of
+{lean}`b` into the product over the inversions of the remaining entries and the factors at the
+inversions $`(k, j)` and $`(i, k)`. -/
+@[to_additive /-- Deleting the entry at {lean}`k` of a tuple {lean}`b` splits a sum over the
+inversions of {lean}`b` into the sum over the inversions of the remaining entries and the terms at
+the inversions $`(k, j)` and $`(i, k)`. -/]
 theorem prod_univ_inversions_eq_comp_succAbove {M : Type*} [CommMonoid M] (b : Fin (n + 1) → β)
     (k : Fin (n + 1)) (w : Fin (n + 1) → Fin (n + 1) → M) :
     ∏ p ∈ univ.inversions b, w p.1 p.2 =
@@ -417,16 +432,17 @@ theorem prod_univ_inversions_eq_comp_succAbove {M : Type*} [CommMonoid M] (b : F
     one_mul, prod_mul_distrib, comp_apply, Fin.succAbove_lt_succAbove_iff]
   ac_rfl
 
-/-- Deleting the entry at `k` of a tuple `b` removes the inversions `(k, j)` and `(i, k)`. -/
+/-- Deleting the entry at {lean}`k` of a tuple {lean}`b` removes the inversions $`(k, j)` and
+$`(i, k)`. -/
 theorem card_univ_inversions_eq_comp_succAbove (b : Fin (n + 1) → β) (k : Fin (n + 1)) :
     #(univ.inversions b) = #(univ.inversions (b ∘ k.succAbove)) + #{j | k < j ∧ b j < b k} +
       #{i | i < k ∧ b k < b i} := by
   simpa only [card_eq_sum_ones] using sum_univ_inversions_eq_comp_succAbove b k fun _ _ ↦ 1
 
-/-- **Deleting an entry changes the inversion sign by a position count.** The inversion sign of a
-tuple `b`, times the sign recording the earlier entries equal to `b k`, is the sign recording the
-position `k` and the number of entries smaller than `b k`, times the inversion sign of the tuple
-with its entry at `k` deleted. -/
+/-- *Deleting an entry changes the inversion sign by a position count.* The inversion sign of a
+tuple {lean}`b`, times the sign recording the earlier entries equal to {lean}`b k`, is the sign
+recording the position {lean}`k` and the number of entries smaller than {lean}`b k`, times the
+inversion sign of the tuple with its entry at {lean}`k` deleted. -/
 theorem neg_one_pow_card_univ_inversions_comp_succAbove {R : Type*} [Monoid R] [HasDistribNeg R]
     (b : Fin (n + 1) → β) (k : Fin (n + 1)) :
     (-1 : R) ^ #(univ.inversions b) * (-1) ^ #{i | i < k ∧ b i = b k} =
@@ -455,20 +471,20 @@ theorem neg_one_pow_card_univ_inversions_comp_succAbove {R : Type*} [Monoid R] [
     #(univ.inversions b) + #{i | i < k ∧ b i = b k} + 2 * #{i | i < k ∧ b i < b k} by omega,
     pow_add _ _ (2 * _), pow_mul, neg_one_sq, one_pow, mul_one]
 
-/-- Every increasing pair of positions is an inversion of the reversal of `Fin n`. -/
+/-- Every increasing pair of positions is an inversion of the reversal of {lean}`Fin n`. -/
 theorem inversions_univ_rev (n : ℕ) :
     univ.inversions (Fin.rev : Fin n → Fin n) = univ.filter fun p ↦ p.1 < p.2 := by
   rw [inversions_univ]
   exact filter_congr fun p _ ↦ by simp
 
-/-- Every pair of positions is an inversion of the reversal of `Fin n`, so it has
-`n.choose 2` inversions. -/
+/-- Every pair of positions is an inversion of the reversal of {lean}`Fin n`, so it has
+{lean}`n.choose 2` inversions. -/
 theorem card_univ_inversions_rev (n : ℕ) : #(univ.inversions (Fin.rev : Fin n → Fin n)) =
     n.choose 2 := by
   rw [inversions_univ_rev, Fintype.card_product_filter_lt, Fintype.card_fin]
 
-/-- **The inversions of an indicator.** For `c > 0`, the inversions of `Pi.single l c` are the
-pairs `(l, b)` with `l < b`, so there are `n - 1 - l` of them. -/
+/-- *The inversions of an indicator.* For $`c > 0`, the inversions of {name}`Pi.single` $`l` $`c`
+are the pairs $`(l, b)` with $`l < b`, so there are $`n - 1 - l` of them. -/
 theorem card_univ_inversions_single {M : Type*} [Zero M] [LinearOrder M] {c : M} (hc : 0 < c)
     (l : Fin n) : #(univ.inversions (Pi.single l c : Fin n → M)) = n - 1 - l := by
   rw [inversions_univ, ← Fin.card_Ioi]
@@ -488,9 +504,9 @@ theorem card_univ_inversions_single {M : Type*} [Zero M] [LinearOrder M] {c : M}
     exact Prod.ext (hp.2.1.trans hq.2.1.symm) hpq
   · exact ⟨(l, b), by simpa using mem_Ioi.mp hb, rfl⟩
 
-/-- **Reversing a tuple multiplies its inversion sign by the sign of the reversal.** For an
-injective tuple `k` of length `n`, the inversion sign of `k ∘ Fin.rev` is that of `k` times
-`(-1) ^ n.choose 2`. -/
+/-- *Reversing a tuple multiplies its inversion sign by the sign of the reversal.* For an injective
+tuple {lean}`k` of length {lean}`n`, the inversion sign of {lean}`k ∘ Fin.rev` is that of {lean}`k`
+times {lean}`(-1) ^ n.choose 2`. -/
 theorem neg_one_pow_card_univ_inversions_comp_rev {R : Type*} [Monoid R] [HasDistribNeg R]
     {k : Fin n → β} (hk : Injective k) :
     (-1 : R) ^ n.choose 2 * (-1) ^ #(univ.inversions (k ∘ Fin.rev)) =

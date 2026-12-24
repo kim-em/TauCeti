@@ -8,14 +8,17 @@ module
 public import Mathlib.Condensed.Discrete.LocallyConstant
 public import Mathlib.Condensed.Functors
 public import TauCeti.Topology.Category.Profinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sets as discrete condensed sets
 
-For a finite set `T`, the condensed set represented by the finite profinite set `T` is the
-discrete condensed set on `T` (`TauCeti.toProfiniteCompProfiniteToCondensedIso`, natural in `T`):
-on sections over a compact Hausdorff space `X`, a continuous map `X → T` is the same as a locally
-constant one, since `T` is discrete.
+For a finite set $`T`, the condensed set represented by the finite profinite set $`T` is the
+discrete condensed set on $`T` ({forward}`TauCeti.toProfiniteCompProfiniteToCondensedIso`, natural
+in $`T`): on sections over a compact Hausdorff space $`X`, a continuous map $`X \to T` is the same
+as a locally constant one, since $`T` is discrete.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 open Condensed
 
-/-- For a finite set `T`, the condensed set represented by the finite profinite set `T` is the
-discrete condensed set on `T`: a continuous map from a compact Hausdorff space to the finite
-discrete space `T` is the same as a locally constant one. -/
+/-- For a finite set $`T`, the condensed set represented by the finite profinite set $`T` is the
+discrete condensed set on $`T`: a continuous map from a compact Hausdorff space to the finite
+discrete space $`T` is the same as a locally constant one. -/
 def toProfiniteCompProfiniteToCondensedIso :
     FintypeCat.toProfinite.{u} ⋙ profiniteToCondensed ≅
       FintypeCat.incl ⋙ uliftFunctor.{u + 1} ⋙ CondensedSet.LocallyConstant.functor :=
@@ -45,8 +48,8 @@ def toProfiniteCompProfiniteToCondensedIso :
       left_inv _ := rfl
       right_inv _ := rfl }) fun _ ↦ rfl) fun _ ↦ rfl
 
-/-- On sections over `X`, `toProfiniteCompProfiniteToCondensedIso` regards a continuous map
-`X → T` as a locally constant one. -/
+/-- On sections over {lean}`X`, {name}`toProfiniteCompProfiniteToCondensedIso` regards a continuous
+map $`X \to T` as a locally constant one. -/
 @[simp]
 lemma toProfiniteCompProfiniteToCondensedIso_hom_hom_app_apply (T : FintypeCat.{u})
     (X : CompHaus.{u}ᵒᵖ)
@@ -56,8 +59,8 @@ lemma toProfiniteCompProfiniteToCondensedIso_hom_hom_app_apply (T : FintypeCat.{
       ULift.up (g.down x) :=
   (rfl)
 
-/-- On sections over `X`, the inverse of `toProfiniteCompProfiniteToCondensedIso` regards a
-locally constant map `X → T` as a continuous one. -/
+/-- On sections over {lean}`X`, the inverse of {name}`toProfiniteCompProfiniteToCondensedIso`
+regards a locally constant map $`X \to T` as a continuous one. -/
 @[simp]
 lemma toProfiniteCompProfiniteToCondensedIso_inv_hom_app_apply (T : FintypeCat.{u})
     (X : CompHaus.{u}ᵒᵖ) (f : LocallyConstant X.unop (ULift.{u + 1} T)) (x : X.unop) :

@@ -11,30 +11,33 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Order.Monotone.Defs
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the values of a function in a lower set
 
-For a function `u` on a finite type with values in a preorder, we compare the numbers of indices
-`l` at which `u l` lies in a lower set, as `u` grows pointwise, and split the number of values at
-most `i` into the numbers of values equal to each `j ≤ i`. Adding to a weakly decreasing integer
-function on a finite linear order the number of indices above each index makes it strictly
+For a function $`u` on a finite type with values in a preorder, we compare the numbers of indices
+$`l` at which $`u(l)` lies in a lower set, as $`u` grows pointwise, and split the number of values
+at most $`i` into the numbers of values equal to each $`j \le i`. Adding to a weakly decreasing
+integer function on a finite linear order the number of indices above each index makes it strictly
 decreasing.
 
 ## Main results
 
-* `TauCeti.card_filter_le_card_filter_of_le`: a pointwise larger function has at most as many
-  values in a lower set.
-* `TauCeti.exists_card_filter_lt_card_filter`: if `u ≤ w` are distinct functions, then at some
-  value `u j` of `u`, fewer values of `w` than of `u` are at most `u j`.
-* `TauCeti.card_filter_le_eq_sum_card_filter_eq`: for a function with values in a finite set
-  `σ`, the number of values at most `i` is the sum over `j ≤ i` in `σ` of the number of values
-  equal to `j`.
-* `TauCeti.strictAnti_add_card_filter_lt`: `i ↦ μ i + #{j | i < j}` is strictly decreasing for
-  a weakly decreasing integer function `μ`.
-* `TauCeti.card_subtype_lt_and_not`: for a downward-closed predicate `P` on a finite linear order,
-  the strictly ordered pairs `(i, j)` with `P i` and `¬P j` are counted by
-  `Fintype.card {i // P i} * Fintype.card {i // ¬P i}`.
+* {forward}`TauCeti.card_filter_le_card_filter_of_le`: a pointwise larger function has at most as
+  many values in a lower set.
+* {forward}`TauCeti.exists_card_filter_lt_card_filter`: if $`u \le w` are distinct functions, then
+  at some value $`u(j)` of $`u`, fewer values of $`w` than of $`u` are at most $`u(j)`.
+* {forward}`TauCeti.card_filter_le_eq_sum_card_filter_eq`: for a function with values in a finite
+  set $`\sigma`, the number of values at most $`i` is the sum over $`j \le i` in $`\sigma` of the
+  number of values equal to $`j`.
+* {forward}`TauCeti.strictAnti_add_card_filter_lt`: $`i \mapsto \mu(i) + \#\{j \mid i < j\}` is
+  strictly decreasing for a weakly decreasing integer function $`\mu`.
+* {forward}`TauCeti.card_subtype_lt_and_not`: for a downward-closed predicate $`P` on a finite
+  linear order, the strictly ordered pairs $`(i, j)` with $`P(i)` and $`\neg P j` are counted by
+  {name}`Fintype.card` of $`\{i \mid P(i)\}` times {name}`Fintype.card` of $`\{i \mid \neg P(i)\}`.
 -/
 
 public section
@@ -45,13 +48,14 @@ namespace TauCeti
 
 variable {α ι : Type*} [Fintype α]
 
-/-- If `u ≤ w` pointwise, then `w` has at most as many values as `u` in the lower set `p`. -/
+/-- If $`u \le w` pointwise, then {lean}`w` has at most as many values as {lean}`u` in the lower set
+{lean}`p`. -/
 theorem card_filter_le_card_filter_of_le [Preorder ι] {u w : α → ι} (huw : u ≤ w)
     {p : ι → Prop} [DecidablePred p] (hp : Antitone p) : #{l | p (w l)} ≤ #{l | p (u l)} :=
   card_le_card (monotone_filter_right _ fun l _ hl => hp (huw l) hl)
 
-/-- If `u ≤ w` are distinct functions, then at some value `u j` of `u`, fewer values of `w` than of
-`u` are at most `u j`. -/
+/-- If $`u \le w` are distinct functions, then at some value $`u(j)` of {lean}`u`, fewer values of
+{lean}`w` than of {lean}`u` are at most $`u(j)`. -/
 theorem exists_card_filter_lt_card_filter [PartialOrder ι] [DecidableLE ι]
     {u w : α → ι} (huw : u ≤ w) (hne : u ≠ w) :
     ∃ j, #{l | w l ≤ u j} < #{l | u l ≤ u j} := by
@@ -60,8 +64,8 @@ theorem exists_card_filter_lt_card_filter [PartialOrder ι] [DecidableLE ι]
     (monotone_filter_right _ fun l _ hl => (huw l).trans hl)).mpr
       ⟨j, by simp, by simpa using hlt.not_ge⟩⟩
 
-/-- For a function with values in `σ`, the number of values at most `i` is the sum over the
-elements `j ≤ i` of `σ` of the number of values equal to `j`. -/
+/-- For a function with values in {lean}`σ`, the number of values at most {lean}`i` is the sum over
+the elements $`j \le i` of {lean}`σ` of the number of values equal to $`j`. -/
 theorem card_filter_le_eq_sum_card_filter_eq [Preorder ι] [DecidableEq ι] [DecidableLE ι]
     {σ : Finset ι} {u : α → ι} (hu : ∀ l, u l ∈ σ) (i : σ) :
     #{l | u l ≤ i.val} = ∑ j ∈ ({j | j ≤ i} : Finset σ), #{l | u l = j.val} := by
@@ -87,8 +91,9 @@ theorem strictAnti_add_card_filter_lt [LinearOrder α] {μ : α → ℤ} (hμ : 
   dsimp only
   omega
 
-/-- For a downward-closed predicate `P` on a finite linear order `α`, the strictly ordered pairs
-`(i, j)` with `P i` and `¬P j` are in bijection with `{i // P i} × {j // ¬P j}`. -/
+/-- For a downward-closed predicate {lean}`P` on a finite linear order {lean}`α`, the strictly
+ordered pairs $`(i, j)` with $`P(i)` and $`\neg P j` are in bijection with
+{lean}`{i // P i} × {j // ¬P j}`. -/
 theorem card_subtype_lt_and_not [LinearOrder α] {P : α → Prop} [DecidablePred P]
     (hP : Antitone P) :
     Fintype.card {p : {p : α × α // p.fst < p.snd} // P p.val.fst ∧ ¬P p.val.snd} =

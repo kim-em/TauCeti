@@ -9,58 +9,69 @@ public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.Data.Nat.Totient
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler products and small values of the totient
 
-Mathlib's `Nat.totient_eq_one_iff` says that `φ(n) = 1` exactly for `n = 1` and `n = 2`. This file
-specialises it to prime powers: `φ(p ^ k) = 1` exactly when `k = 0`, or `p = 2` and `k = 1`. It
-also lists the `n` with `φ(n) ≤ 2`, which are the orders of the roots of unity of degree at most
-two over `ℚ`. Mathlib's product formula `Nat.totient_eq_mul_prod_factors`,
-`φ(n) = n ∏_{p ∣ n} (1 - p⁻¹)`, is stated in `ℚ`; this file extends its reciprocal form
-`∏_{p ∣ n} (1 - p⁻¹)⁻¹ = n / φ(n)`, used for Euler products, to any field in which `n` does not
-vanish. It also shows `φ(ℓ ^ (m + 1)) = ℓ ^ m φ(ℓ)` for every `ℓ`, so that the totients of the
-positive powers of any `n > 1` are strictly increasing.
+Mathlib's {name}`Nat.totient_eq_one_iff` says that $`\varphi(n) = 1` exactly for $`n = 1` and
+$`n = 2`. This file specialises it to prime powers: $`\varphi(p^k) = 1` exactly when $`k = 0`, or
+$`p = 2` and $`k = 1`. It also lists the $`n` with $`\varphi(n) \le 2`, which are the orders of the
+roots of unity of degree at most two over $`\mathbb{Q}`. Mathlib's product formula
+{name}`Nat.totient_eq_mul_prod_factors`, $`\varphi(n) = n \prod_{p \mid n} (1 - p^{-1})`, is stated
+in $`\mathbb{Q}`; this file extends its reciprocal form
+$`\prod_{p \mid n} (1 - p^{-1})^{-1} = n / \varphi(n)`, used for Euler products, to any field in
+which $`n` does not vanish. It also shows
+$`\varphi(\mathcal{l}^{m + 1}) = \mathcal{l}^m \varphi(\mathcal{l})` for every $`\mathcal{l}`, so
+that the totients of the positive powers of any $`n > 1` are strictly increasing.
 
 ## Main results
 
-* `TauCeti.Nat.totient_prime_pow_eq_one_iff`: for a prime `p`, `φ(p ^ k) = 1` iff `k = 0`, or
-  `p = 2` and `k = 1`.
-* `TauCeti.Nat.totient_le_two_iff`: `φ(n) ≤ 2` iff `n ∈ {0, 1, 2, 3, 4, 6}`.
-* `Nat.cast_totient_mul_prod_primeFactors`: Mathlib's `Nat.totient_mul_prod_primeFactors`,
-  `φ(n) ∏_{p ∣ n} p = n ∏_{p ∣ n} (p - 1)`, cast into a commutative ring.
-* `TauCeti.Nat.prod_inv_one_sub_inv_eq_div_totient`: if `n` is nonzero in the field `K`, then
-  `∏_{p ∣ n} (1 - p⁻¹)⁻¹ = n / φ(n)` in `K`.
-* `Nat.totient_mul_of_primeFactors_subset`: if `k` introduces no new prime factors into `n`,
-  then `φ(nk) = k φ(n)`.
-* `Nat.totient_eq_prod_primeFactors_sub_one`: `φ(n) = ∏_{p ∣ n} (p - 1)` for squarefree `n`.
-* `Nat.totient_pow_succ`: `φ(ℓ ^ (m + 1)) = ℓ ^ m φ(ℓ)` for every `ℓ`.
-* `Nat.sum_map_totient_sort_divisors`: the totients of the sorted positive divisors of `n` sum
-  to `n`.
-* `Nat.strictMono_totient_pow_succ`: `φ(n ^ (k + 1))` strictly increases with `k` for `n > 1`.
-* `Nat.totient_two_mul_le`: `φ(2n) ≤ n`.
-* `Nat.Coprime.mul_div_totient_mul`: for coprime `m` and `n`,
-  `m n / φ(m n) = (m / φ(m)) (n / φ(n))`.
+* {forward}`TauCeti.Nat.totient_prime_pow_eq_one_iff`: for a prime $`p`, $`\varphi(p^k) = 1` iff
+  $`k = 0`, or $`p = 2` and $`k = 1`.
+* {forward}`TauCeti.Nat.totient_le_two_iff`: $`\varphi(n) \le 2` iff $`n \in \{0, 1, 2, 3, 4, 6\}`.
+* {forward}`Nat.cast_totient_mul_prod_primeFactors`: Mathlib's
+  {name}`Nat.totient_mul_prod_primeFactors`,
+  $`\varphi(n) \prod_{p \mid n} p = n \prod_{p \mid n} (p - 1)`, cast into a commutative ring.
+* {forward}`TauCeti.Nat.prod_inv_one_sub_inv_eq_div_totient`: if $`n` is nonzero in the field $`K`,
+  then $`\prod_{p \mid n} (1 - p^{-1})^{-1} = n / \varphi(n)` in $`K`.
+* {forward}`Nat.totient_mul_of_primeFactors_subset`: if $`k` introduces no new prime factors into
+  $`n`, then $`\varphi(nk) = k \varphi(n)`.
+* {forward}`Nat.totient_eq_prod_primeFactors_sub_one`: $`\varphi(n) = \prod_{p \mid n} (p - 1)` for
+  squarefree $`n`.
+* {forward}`Nat.totient_pow_succ`:
+  $`\varphi(\mathcal{l}^{m + 1}) = \mathcal{l}^m \varphi(\mathcal{l})` for every $`\mathcal{l}`.
+* {forward}`Nat.sum_map_totient_sort_divisors`: the totients of the sorted positive divisors of $`n`
+  sum to $`n`.
+* {forward}`Nat.strictMono_totient_pow_succ`: $`\varphi(n^{k + 1})` strictly increases with $`k` for
+  $`n > 1`.
+* {forward}`Nat.totient_two_mul_le`: $`\varphi(2n) \le n`.
+* {forward}`Nat.Coprime.mul_div_totient_mul`: for coprime $`m` and $`n`,
+  $`m n / \varphi(m n) = (m / \varphi(m)) (n / \varphi(n))`.
 
 ## Provenance
 
-The lemmas counting residues coprime to a divisor adapt the totient count in Xiangmiao Yin’s
-[count of Cox representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
+The lemmas counting residues coprime to a divisor adapt the totient count in Xiangmiao Yin’s [count
+of Cox
+representatives](https://github.com/SmwYin/XYin/blob/4a4dad60387ca9cda6ce6cf258a42a3438fc7d6e/XYin/PhD/Cox/CoxMatrices/Cardinality.lean#L1-L257).
 -/
 
 public section
 
 namespace TauCeti.Nat
 
-/-- For a prime `p`, the totient of `p ^ k` is one exactly when `k = 0`, or `p = 2` and `k = 1`. -/
+/-- For a prime {lean}`p`, the totient of $`p^k` is one exactly when $`k = 0`, or $`p = 2` and
+$`k = 1`. -/
 theorem totient_prime_pow_eq_one_iff {p k : ℕ} (hp : p.Prime) :
     (p ^ k).totient = 1 ↔ k = 0 ∨ p = 2 ∧ k = 1 := by
   rw [Nat.totient_eq_one_iff, Nat.pow_eq_one, Nat.Prime.pow_eq_iff Nat.prime_two]
   simp [hp.ne_one]
 
-/-- **The integers of totient at most two** are `0, 1, 2, 3, 4` and `6`. A prime factor `p ≥ 5`,
-a factor `8` or `9`, or the factor `12` of `n` would contribute a divisor of `φ(n)` larger than
-two. -/
+/-- *The integers of totient at most two* are $`0, 1, 2, 3, 4` and $`6`. A prime factor $`p \ge 5`,
+a factor $`8` or $`9`, or the factor $`12` of {lean}`n` would contribute a divisor of $`\varphi(n)`
+larger than two. -/
 theorem totient_le_two_iff {n : ℕ} :
     n.totient ≤ 2 ↔ n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6 := by
   refine ⟨fun h => ?_, by rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> decide⟩
@@ -89,9 +100,9 @@ theorem totient_le_two_iff {n : ℕ} :
       (by decide)
   interval_cases a <;> interval_cases b <;> revert h <;> decide
 
-/-- Mathlib's Euler product formula `Nat.totient_mul_prod_primeFactors`,
-`φ(n) ∏_{p ∣ n} p = n ∏_{p ∣ n} (p - 1)`, cast into a commutative ring, with each factor `p - 1`
-taken in the ring. -/
+/-- Mathlib's Euler product formula {name}`Nat.totient_mul_prod_primeFactors`,
+$`\varphi(n) \prod_{p \mid n} p = n \prod_{p \mid n} (p - 1)`, cast into a commutative ring, with
+each factor $`p - 1` taken in the ring. -/
 theorem _root_.Nat.cast_totient_mul_prod_primeFactors {R : Type*} [CommRing R] (n : ℕ) :
     (n.totient : R) * ∏ p ∈ n.primeFactors, (p : R) =
       n * ∏ p ∈ n.primeFactors, ((p : R) - 1) := by
@@ -99,11 +110,12 @@ theorem _root_.Nat.cast_totient_mul_prod_primeFactors {R : Type*} [CommRing R] (
   push_cast at h
   rwa [Finset.prod_congr rfl fun p hp ↦ Nat.cast_pred (Nat.pos_of_mem_primeFactors hp)] at h
 
-/-- The product of the Euler factors `(1 - p⁻¹)⁻¹` over the distinct primes `p` dividing `n` is
-`n / φ(n)`. Mathlib's `Nat.totient_eq_mul_prod_factors` gives the reciprocal formula
-`φ(n) = n ∏_{p ∣ n} (1 - p⁻¹)` in `ℚ`; this extends it to any field `K` in which `n` does not
-vanish. The proof casts Mathlib's natural-number identity `Nat.totient_mul_prod_primeFactors`
-into `K`, as `Nat.cast_totient_mul_prod_primeFactors`. -/
+/-- The product of the Euler factors $`(1 - p^{-1})^{-1}` over the distinct primes $`p` dividing
+{lean}`n` is $`n / \varphi(n)`. Mathlib's {name}`Nat.totient_eq_mul_prod_factors` gives the
+reciprocal formula $`\varphi(n) = n \prod_{p \mid n} (1 - p^{-1})` in $`\mathbb{Q}`; this extends it
+to any field {lean}`K` in which {lean}`n` does not vanish. The proof casts Mathlib's natural-number
+identity {name}`Nat.totient_mul_prod_primeFactors` into {lean}`K`, as
+{name}`Nat.cast_totient_mul_prod_primeFactors`. -/
 theorem prod_inv_one_sub_inv_eq_div_totient {K : Type*} [Field K] {n : ℕ} (hn : (n : K) ≠ 0) :
     ∏ p ∈ n.primeFactors, (1 - (p : K)⁻¹)⁻¹ = n / n.totient := by
   -- The primes of `n` do not vanish in `K`, since `n` does not.
@@ -121,10 +133,11 @@ end TauCeti.Nat
 
 namespace Nat
 
-/-- Multiplying `n` by a factor `k` supported on the primes of `n` multiplies its totient by `k`.
-The formula includes `n = 0` and `k = 0`. For nonzero `n` and `k`, the subset hypothesis means
-that `n * k` and `n` have the same prime factors, so Mathlib's Euler product formula
-`Nat.totient_eq_div_primeFactors_mul` expands both totients over the same primes. -/
+/-- Multiplying {lean}`n` by a factor {lean}`k` supported on the primes of {lean}`n` multiplies its
+totient by {lean}`k`. The formula includes $`n = 0` and $`k = 0`. For nonzero {lean}`n` and
+{lean}`k`, the subset hypothesis means that $`n \cdot k` and {lean}`n` have the same prime factors,
+so Mathlib's Euler product formula {name}`Nat.totient_eq_div_primeFactors_mul` expands both totients
+over the same primes. -/
 theorem totient_mul_of_primeFactors_subset {n k : ℕ} (h : k.primeFactors ⊆ n.primeFactors) :
     (n * k).totient = k * n.totient := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -141,26 +154,26 @@ theorem totient_mul_of_primeFactors_subset {n k : ℕ} (h : k.primeFactors ⊆ n
         rw [Nat.mul_div_assoc k (prod_primeFactors_dvd n), mul_assoc]
     _ = k * n.totient := by rw [totient_eq_div_primeFactors_mul n]
 
-/-- For squarefree `n`, `φ(n) = ∏_{p ∣ n} (p - 1)`: Mathlib's Euler product formula
-`Nat.totient_eq_div_primeFactors_mul` with `n = ∏_{p ∣ n} p`. -/
+/-- For squarefree {lean}`n`, $`\varphi(n) = \prod_{p \mid n} (p - 1)`: Mathlib's Euler product
+formula {name}`Nat.totient_eq_div_primeFactors_mul` with $`n = \prod_{p \mid n} p`. -/
 theorem totient_eq_prod_primeFactors_sub_one {n : ℕ} (hn : Squarefree n) :
     n.totient = ∏ p ∈ n.primeFactors, (p - 1) := by
   rw [totient_eq_div_primeFactors_mul, prod_primeFactors_of_squarefree hn,
     Nat.div_self (Nat.pos_of_ne_zero hn.ne_zero), one_mul]
 
-/-- `φ(ℓ ^ (m + 1)) = ℓ ^ m φ(ℓ)` for every `ℓ`, not only for primes as in Mathlib's
-`Nat.totient_prime_pow_succ`. -/
+/-- $`\varphi(\mathcal{l}^{m + 1}) = \mathcal{l}^m \varphi(\mathcal{l})` for every {lean}`ℓ`, not
+only for primes as in Mathlib's {name}`Nat.totient_prime_pow_succ`. -/
 theorem totient_pow_succ (ℓ m : ℕ) : (ℓ ^ (m + 1)).totient = ℓ ^ m * ℓ.totient := by
   rw [pow_succ', totient_mul_of_primeFactors_subset]
   cases m <;> simp [primeFactors_pow_succ]
 
-/-- The totients of the positive powers of any `n > 1` are strictly increasing. -/
+/-- The totients of the positive powers of any $`n > 1` are strictly increasing. -/
 theorem strictMono_totient_pow_succ {n : ℕ} (hn : 1 < n) :
     StrictMono fun k : ℕ ↦ (n ^ (k + 1)).totient := by
   simp only [totient_pow_succ]
   exact (pow_right_strictMono₀ hn).mul_const (totient_pos.2 (zero_lt_one.trans hn))
 
-/-- `φ(2n) ≤ n`: the integers below `2n` that are prime to `2n` are odd. -/
+/-- $`\varphi(2n) \le n`: the integers below $`2n` that are prime to $`2n` are odd. -/
 theorem totient_two_mul_le (n : ℕ) : (2 * n).totient ≤ n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
@@ -173,8 +186,8 @@ theorem totient_two_mul_le (n : ℕ) : (2 * n).totient ≤ n := by
     · rw [totient_two_mul_of_odd hn]
       exact totient_le n
 
-/-- For coprime `m` and `n`, `m n / φ(m n) = (m / φ(m)) (n / φ(n))` in a division semiring: the
-quotient `n / φ(n)` is multiplicative on coprime arguments. -/
+/-- For coprime {lean}`m` and {lean}`n`, $`m n / \varphi(m n) = (m / \varphi(m)) (n / \varphi(n))`
+in a division semiring: the quotient $`n / \varphi(n)` is multiplicative on coprime arguments. -/
 theorem Coprime.mul_div_totient_mul {K : Type*} [DivisionSemiring K] {m n : ℕ}
     (h : m.Coprime n) :
     ((m * n : ℕ) : K) / (m * n).totient = (m : K) / m.totient * ((n : K) / n.totient) := by
@@ -182,7 +195,8 @@ theorem Coprime.mul_div_totient_mul {K : Type*} [DivisionSemiring K] {m n : ℕ}
   push_cast
   exact (cast_commute _ _).mul_div_mul_comm (cast_commute _ _).inv_right₀
 
-/-- Among the natural numbers below `k * g`, exactly `k * g.totient` are coprime to `g`. -/
+/-- Among the natural numbers below $`k \cdot g`, exactly {lean}`k * g.totient` are coprime to
+{lean}`g`. -/
 theorem card_filter_range_coprime_mul (g k : ℕ) :
     ((Finset.range (k * g)).filter (g.Coprime ·)).card = k * g.totient := by
   rw [← Nat.count_eq_card_filter_range]
@@ -193,12 +207,14 @@ theorem card_filter_range_coprime_mul (g k : ℕ) :
     simp only [Nat.coprime_add_self_right]
     rw [ih, Nat.count_eq_card_filter_range, ← Nat.totient_eq_card_coprime, Nat.succ_mul]
 
-/-- If `g ∣ d`, there are `d / g * g.totient` numbers below `d` coprime to `g`. -/
+/-- If $`g \mid d`, there are {lean}`d / g * g.totient` numbers below {lean}`d` coprime to
+{lean}`g`. -/
 theorem card_filter_range_coprime_of_dvd {g d : ℕ} (h : g ∣ d) :
     ((Finset.range d).filter (g.Coprime ·)).card = d / g * g.totient := by
   simpa only [Nat.div_mul_cancel h] using card_filter_range_coprime_mul g (d / g)
 
-/-- The totients of the positive divisors of `n`, listed in increasing order, sum to `n`. -/
+/-- The totients of the positive divisors of {lean}`n`, listed in increasing order, sum to
+{lean}`n`. -/
 @[simp]
 theorem sum_map_totient_sort_divisors (n : ℕ) : (n.divisors.sort.map Nat.totient).sum = n := by
   rw [← Multiset.sum_coe, ← Multiset.map_coe, Finset.sort_eq, ← Finset.sum_eq_multiset_sum,

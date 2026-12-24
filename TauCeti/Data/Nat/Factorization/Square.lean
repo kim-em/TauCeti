@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.GCDMonoid.Nat
 public import Mathlib.Data.Nat.Factorization.Basic
 
+set_option doc.verso true
+
 /-!
 # Square products and prime-free parts
 
 A pair of natural numbers has square product exactly when both are squares times a common factor.
-For a prime `p`, the `p`-free part of a natural number is square precisely when the number is
-square or becomes square after multiplication by `p`. In particular, a product with square odd
+For a prime $`p`, the $`p`-free part of a natural number is square precisely when the number is
+square or becomes square after multiplication by $`p`. In particular, a product with square odd
 part is either a square or twice a square.
 -/
 
@@ -52,7 +54,8 @@ theorem isSquare_mul_iff_exists_eq_mul_sq {m n : ℕ} :
     simp only [pow_two]
     ac_rfl
 
-/-- If `ordCompl[p] n` is a square, then `n` is a square times `p ^ d`, where `d` is zero or one. -/
+/-- If {lean}`ordCompl[p] n` is a square, then {lean}`n` is a square times $`p^d`, where $`d` is
+zero or one. -/
 theorem exists_eq_pow_mul_sq_of_isSquare_ordCompl {p n : ℕ} (h : IsSquare (ordCompl[p] n)) :
     ∃ d : Fin 2, ∃ k : ℕ, n = p ^ d.val * k ^ 2 := by
   obtain ⟨r, hr⟩ := h
@@ -64,8 +67,8 @@ theorem exists_eq_pow_mul_sq_of_isSquare_ordCompl {p n : ℕ} (h : IsSquare (ord
     _ = p ^ (a % 2 + a / 2 * 2) * (r * r) := congrArg (fun e ↦ p ^ e * (r * r)) ha
     _ = _ := by rw [pow_add, pow_mul, mul_pow, pow_two r, mul_assoc]
 
-/-- A natural number has square `p`-free part if and only if it or its product with `p` is
-square, for `p` prime. -/
+/-- A natural number has square {lean}`p`-free part if and only if it or its product with {lean}`p`
+is square, for {lean}`p` prime. -/
 theorem isSquare_ordCompl_iff {p n : ℕ} (hp : p.Prime) :
     IsSquare (ordCompl[p] n) ↔ IsSquare n ∨ IsSquare (p * n) := by
   constructor

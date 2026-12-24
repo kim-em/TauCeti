@@ -7,35 +7,46 @@ module
 
 public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing forward along a projection of a product
 
-For a finitely supported function `f` on `α × β`, the push-forward of `f` along the first
-projection adds up each fibre: if `β` is finite, `f.mapDomain Prod.fst a = ∑ b, f (a, b)`.
-Likewise, if `α` is finite, `f.mapDomain Prod.snd b = ∑ a, f (a, b)`. For exponents of monomials
-in copies `(x, k)` of variables `x`, the push-forward along `Prod.fst` is the exponent that adds up
-the copies of each variable.
+For a finitely supported function $`f` on $`\alpha \times \beta`, the push-forward of $`f` along the
+first projection adds up each fibre: if $`\beta` is finite,
+$`\operatorname{mapDomain}(\operatorname{fst}, f)(a) = \sum_b f(a, b)`. Likewise, if $`\alpha` is
+finite, $`\operatorname{mapDomain}(\operatorname{snd}, f)(b) = \sum_a f(a, b)`. For exponents of
+monomials in copies $`(x, k)` of variables $`x`, the push-forward along {name}`Prod.fst` is the
+exponent that adds up the copies of each variable.
 
-A finitely supported function on `α × β` whose support has first coordinates in a finset `s` is
-the image under `Finsupp.embDomain` of a function on `s × β`.
+A finitely supported function on $`\alpha \times \beta` whose support has first coordinates in a
+finset $`s` is the image under {name}`Finsupp.embDomain` of a function on $`s \times \beta`.
 
 ## Main results
 
-* `Finsupp.mapDomain_fst_apply` (for finite `β`), `Finsupp.mapDomain_snd_apply` (for finite
-  `α`): the values of the push-forwards along the two projections.
-* `Finsupp.mapDomain_fst_eq_mapDomain_snd_of_support_subset_diagonal`: a function on `α × α`
-  supported on the diagonal has equal push-forwards along the two projections.
-* `Finsupp.mem_range_embDomain_subtype_prodMap`: if every first coordinate in the support of `f`
-  lies in `s`, then `f` is in the range of `embDomain` along `s × β ↪ α × β`.
+* {forward}`Finsupp.mapDomain_fst_apply` (for finite $`\beta`),
+  {forward}`Finsupp.mapDomain_snd_apply` (for finite $`\alpha`): the values of the push-forwards
+  along the two projections.
+* {forward}`Finsupp.mapDomain_fst_eq_mapDomain_snd_of_support_subset_diagonal`: a function on
+  $`\alpha \times \alpha` supported on the diagonal has equal push-forwards along the two
+  projections.
+* {forward}`Finsupp.mem_range_embDomain_subtype_prodMap`: if every first coordinate in the support
+  of $`f` lies in $`s`, then $`f` is in the range of {name}`Finsupp.embDomain` along
+  $`s \times \beta \hookrightarrow \alpha \times \beta`.
 
 ## References
 
-* `Finsupp.mapDomain_fst_apply` is adapted from `New.mapDomain_fst_apply` in
-  `src/New/Derivatives/Sharpness/LeastValuation.lean` of
-  <https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, where it is
-  stated for exponents `X × K →₀ ℕ`; here the values lie in any additive commutative monoid.
-  `Finsupp.mapDomain_snd_apply` is its mirror image.
+* {forward}`Finsupp.mapDomain_fst_apply` is adapted from
+  [New.mapDomain_fst_apply][LeastValuation-176] in
+  [src/New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, where it is
+  stated for exponents {forward_lean}`X × K →₀ ℕ`; here the values lie in any additive commutative
+  monoid. {forward}`Finsupp.mapDomain_snd_apply` is its mirror image.
+
+[LeastValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/LeastValuation.lean
+[LeastValuation-176]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/LeastValuation.lean#L176
 -/
 
 public section
@@ -44,8 +55,8 @@ namespace Finsupp
 
 variable {α β M : Type*} [AddCommMonoid M]
 
-/-- For finite `β`, pushing forward along the first projection adds up each fibre: the value of
-`f.mapDomain Prod.fst` at `a` is `∑ b, f (a, b)`. -/
+/-- For finite {lean}`β`, pushing forward along the first projection adds up each fibre: the value
+of {lean}`f.mapDomain Prod.fst` at {lean}`a` is {lean}`∑ b, f (a, b)`. -/
 theorem mapDomain_fst_apply [Fintype β] (f : α × β →₀ M) (a : α) :
     f.mapDomain Prod.fst a = ∑ b : β, f (a, b) := by
   classical
@@ -56,8 +67,8 @@ theorem mapDomain_fst_apply [Fintype β] (f : α × β →₀ M) (a : α) :
     obtain ⟨a', b'⟩ := p
     simp [mapDomain_single, single_apply, Prod.ext_iff, ite_and]
 
-/-- For finite `α`, pushing forward along the second projection adds up each fibre: the value of
-`f.mapDomain Prod.snd` at `b` is `∑ a, f (a, b)`. -/
+/-- For finite {lean}`α`, pushing forward along the second projection adds up each fibre: the value
+of {lean}`f.mapDomain Prod.snd` at {lean}`b` is {lean}`∑ a, f (a, b)`. -/
 theorem mapDomain_snd_apply [Fintype α] (f : α × β →₀ M) (b : β) :
     f.mapDomain Prod.snd b = ∑ a : α, f (a, b) := by
   classical
@@ -68,15 +79,15 @@ theorem mapDomain_snd_apply [Fintype α] (f : α × β →₀ M) (b : β) :
     obtain ⟨a', b'⟩ := p
     simp [mapDomain_single, single_apply, Prod.ext_iff, ite_and]
 
-/-- A finitely supported function on `α × α` whose support lies on the diagonal has the same
-push-forward along both projections. -/
+/-- A finitely supported function on $`\alpha \times \alpha` whose support lies on the diagonal has
+the same push-forward along both projections. -/
 theorem mapDomain_fst_eq_mapDomain_snd_of_support_subset_diagonal {f : α × α →₀ M}
     (h : ↑f.support ⊆ Set.diagonal α) : f.mapDomain Prod.fst = f.mapDomain Prod.snd :=
   mapDomain_congr rfl fun _ hx ↦ h hx
 
-/-- If the first coordinate of every point of the support of `f : α × β →₀ M` lies in the finset
-`s`, then `f` is the image under `embDomain` of a function on `s × β`, along the embedding
-`s × β ↪ α × β`. -/
+/-- If the first coordinate of every point of the support of {lean}`f : α × β →₀ M` lies in the
+finset {lean}`s`, then {lean}`f` is the image under {name}`embDomain` of a function on
+$`s \times \beta`, along the embedding $`s \times \beta \hookrightarrow \alpha \times \beta`. -/
 theorem mem_range_embDomain_subtype_prodMap {s : Finset α} {f : α × β →₀ M}
     (h : ∀ y ∈ f.support, y.1 ∈ s) : f ∈ Set.range (embDomain
       ((Function.Embedding.subtype (· ∈ s)).prodMap (Function.Embedding.refl β))) := by

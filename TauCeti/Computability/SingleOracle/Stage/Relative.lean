@@ -9,6 +9,8 @@ public import TauCeti.Computability.SingleOracle.Stage
 public import TauCeti.Computability.RecursiveIn
 import TauCeti.Computability.SingleOracle.Relative
 
+set_option doc.verso true
+
 /-!
 # Oracle-relative computability of normalized stage evaluation
 
@@ -20,8 +22,8 @@ public section
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- Normalized stage evaluation of optional answers uniformly computable in `G` is uniformly
-computable in `G`. To simulate stage `s` it suffices to read the first `s` answers. -/
+/-- Normalized stage evaluation of optional answers uniformly computable in {lean}`G` is uniformly
+computable in {lean}`G`. To simulate stage $`s` it suffices to read the first $`s` answers. -/
 theorem computableIn_evalStage {α : Type*} [Primcodable α] {G : Set (ℕ →. ℕ)}
     {σ : α → ℕ → Option ℕ} (hσ : ComputableIn₂ G σ) :
     ComputableIn G fun p : α × ℕ × Code × ℕ =>

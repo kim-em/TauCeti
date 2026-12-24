@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleting a row of a matrix
 
-For a matrix `G` with rows indexed by `ρ` and a row index `r`, the matrix `Matrix.deleteRow G r`
-has rows indexed by `{s : ρ // s ≠ r}` and retains every row of `G` except row `r`. It is the
-submatrix of `G` along the inclusion of the remaining row indices.
+For a matrix $`G` with rows indexed by $`\rho` and a row index $`r`, the matrix
+{forward_lean}`Matrix.deleteRow G r` has rows indexed by {forward_lean}`{s : ρ // s ≠ r}` and
+retains every row of $`G` except row $`r`. It is the submatrix of $`G` along the inclusion of the
+remaining row indices.
 
 Row deletion is used to remove a redundant row, one lying in the span of the other rows, while
 studying the row span of a matrix; for example, a generator matrix of a linear code can be pruned
@@ -20,7 +24,7 @@ this way to a matrix with linearly independent rows that presents the same code.
 
 ## Main definitions
 
-* `Matrix.deleteRow` deletes one row of a matrix.
+* {forward}`Matrix.deleteRow` deletes one row of a matrix.
 -/
 
 public section
@@ -29,7 +33,7 @@ variable {ι ρ R : Type*}
 
 namespace Matrix
 
-/-- The matrix obtained from `G` by deleting the row indexed by `r`. -/
+/-- The matrix obtained from {lean}`G` by deleting the row indexed by {lean}`r`. -/
 def deleteRow (G : Matrix ρ ι R) (r : ρ) : Matrix {s : ρ // s ≠ r} ι R :=
   G.submatrix Subtype.val id
 
@@ -42,7 +46,7 @@ theorem deleteRow_eq_submatrix (G : Matrix ρ ι R) (r : ρ) :
 theorem deleteRow_apply (G : Matrix ρ ι R) (r : ρ) (s : {s : ρ // s ≠ r}) (i : ι) :
     G.deleteRow r s i = G s i := (rfl)
 
-/-- A retained row of `deleteRow G r` is the corresponding row of `G`. -/
+/-- A retained row of {lean}`deleteRow G r` is the corresponding row of {lean}`G`. -/
 @[simp]
 theorem row_deleteRow (G : Matrix ρ ι R) (r : ρ) (s : {s : ρ // s ≠ r}) :
     (G.deleteRow r).row s = G.row s := (rfl)

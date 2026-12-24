@@ -12,29 +12,33 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Analysis.Normed.Group.Indicator
 import Mathlib.Analysis.Normed.Group.Real
 import Mathlib.Topology.Algebra.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncating real numbers
 
-Truncating two reals to `[-r, r]` does not increase the positive part of their sum
-(`ENNReal.ofReal_max_neg_min_add_max_neg_min_le`), and a fixed real number is eventually unchanged
-by truncation to `[-n, n]` as `n → ∞` (`Real.eventually_max_neg_min_eq`).
+Truncating two reals to $`[-r, r]` does not increase the positive part of their sum
+({forward}`ENNReal.ofReal_max_neg_min_add_max_neg_min_le`), and a fixed real number is eventually
+unchanged by truncation to $`[-n, n]` as $`n \to \infty`
+({forward}`Real.eventually_max_neg_min_eq`).
 
-The closed-interval cutoff `Real.truncate c` is `x` on `[-c, c]` and `0` outside. Its branch
-simp lemmas, absolute-value bounds, measurability and continuity away from `|x| = c` support
-truncated moments, the three-series theorem and (at level one) Lévy–Khintchine triplets. At
-level one it differs from the continuous truncation `max (-1) (min x 1)` by at most
-`min 1 (x ^ 2)` (`Real.abs_max_neg_min_sub_truncate_one_le`).
+The closed-interval cutoff {forward_lean}`Real.truncate c` is $`x` on $`[-c, c]` and $`0` outside.
+Its branch simp lemmas, absolute-value bounds, measurability and continuity away from $`|x| = c`
+support truncated moments, the three-series theorem and (at level one) Lévy–Khintchine triplets. At
+level one it differs from the continuous truncation {forward_lean}`max (-1) (min x 1)` by at most
+$`\min 1 (x^2)` ({forward}`Real.abs_max_neg_min_sub_truncate_one_le`).
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Corollary 7.6,
-  p. 151, and Theorem 7.14, p. 157 (with `h = 1`).
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Corollary 7.6,
+  p. 151, and Theorem 7.14, p. 157 (with $`h = 1`).
 -/
 
 public section
 
-/-- Truncating two reals to `[-r, r]` does not increase the positive part of their sum. -/
+/-- Truncating two reals to $`[-r, r]` does not increase the positive part of their sum. -/
 theorem ENNReal.ofReal_max_neg_min_add_max_neg_min_le {r : ℝ} (hr : 0 ≤ r) (a b : ℝ) :
     ENNReal.ofReal (max (-r) (min a r) + max (-r) (min b r)) ≤ ENNReal.ofReal (a + b) := by
   rw [ENNReal.ofReal_le_ofReal_iff']
@@ -46,7 +50,7 @@ theorem ENNReal.ofReal_max_neg_min_add_max_neg_min_le {r : ℝ} (hr : 0 ≤ r) (
     simp only [max_def, min_def]
     split_ifs <;> linarith
 
-/-- A real number is eventually unchanged by truncation to `[-n, n]`. -/
+/-- A real number is eventually unchanged by truncation to $`[-n, n]`. -/
 theorem Real.eventually_max_neg_min_eq (a : ℝ) :
     ∀ᶠ n : ℕ in Filter.atTop, max (-(n : ℝ)) (min a n) = a := by
   obtain ⟨N, hN⟩ := exists_nat_ge |a|
@@ -60,8 +64,10 @@ open MeasureTheory Set
 
 namespace Real
 
-/-- Keep `x` when `|x| ≤ c` and return zero otherwise. For `c ≥ 0` this retains both endpoints
-of `[-c, c]`. Mathlib’s `ProbabilityTheory.truncation` uses the half-open interval `(-c, c]`. -/
+/-- Keep $`x` when $`|x| \le c` and return zero otherwise. For $`c \ge 0` this retains both
+endpoints of $`[-c, c]`. Mathlib’s
+{name (scope := "Mathlib.Probability.StrongLaw")}`ProbabilityTheory.truncation` uses the half-open
+interval $`(-c, c]`. -/
 def truncate (c : ℝ) : ℝ → ℝ := (Icc (-c) c).indicator id
 
 /-- The closed-interval indicator formula for truncation. -/
@@ -104,7 +110,7 @@ theorem abs_truncate_le_abs (c x : ℝ) : |truncate c x| ≤ |x| := by
 theorem measurable_truncate (c : ℝ) : Measurable (truncate c) :=
   measurable_id.indicator measurableSet_Icc
 
-/-- Truncation is continuous away from the boundary `|x| = c`. -/
+/-- Truncation is continuous away from the boundary $`|x| = c`. -/
 @[fun_prop]
 theorem continuousAt_truncate {c x : ℝ} (hx : |x| ≠ c) : ContinuousAt (truncate c) x := by
   have hIcc : Icc (-c) c = {y : ℝ | |y| ≤ c} := by ext; simp [abs_le]
@@ -112,8 +118,8 @@ theorem continuousAt_truncate {c x : ℝ} (hx : |x| ≠ c) : ContinuousAt (trunc
   apply continuous_id.continuousOn.continuousAt_indicator
   exact fun h ↦ hx (frontier_le_subset_eq continuous_abs continuous_const h)
 
-/-- The continuous truncation `max (-1) (min x 1)` agrees with `truncate 1` on `[-1, 1]` and has
-modulus `1` outside, so the two differ by at most `min 1 (x ^ 2)`. -/
+/-- The continuous truncation {lean}`max (-1) (min x 1)` agrees with {lean}`truncate 1` on
+$`[-1, 1]` and has modulus $`1` outside, so the two differ by at most {lean}`min 1 (x ^ 2)`. -/
 theorem abs_max_neg_min_sub_truncate_one_le (x : ℝ) :
     |max (-1) (min x 1) - truncate 1 x| ≤ min 1 (x ^ 2) := by
   rcases le_or_gt |x| 1 with hx | hx

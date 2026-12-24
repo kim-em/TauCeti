@@ -9,30 +9,35 @@ public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import TauCeti.Data.List.SignVariations.Basic
 import Mathlib.Analysis.Convex.Basic
 import TauCeti.Data.List.SignVariations.Filling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign variations of convex combinations of consecutive entries
 
-Inserting between two neighbouring entries `a`, `c` of a list an entry `b` that lies between them
-does not change the number of sign variations. Hence a list `d₀, …, dₙ` in which every `dⱼ` lies
-between `cⱼ₋₁` and `cⱼ`, with the convention `c₋₁ = cₙ = 0`, has at most as many sign variations as
-`c₀, …, cₙ₋₁`: it is a sublist of the list obtained from `c` by inserting all the `dⱼ`.
+Inserting between two neighbouring entries $`a`, $`c` of a list an entry $`b` that lies between them
+does not change the number of sign variations. Hence a list $`d_0, \ldots, d_n` in which every
+$`d_j` lies between $`c_{j-1}` and $`c_j`, with the convention $`c_{-1} = c_n = 0`, has at most as
+many sign variations as $`c_0, \ldots, c_{n-1}`: it is a sublist of the list obtained from $`c` by
+inserting all the $`d_j`.
 
-This applies to convex combinations `dⱼ = ωⱼ cⱼ + (1 - ωⱼ) cⱼ₋₁` with `0 ≤ ωⱼ ≤ 1`. Inserting one
-knot into the knot sequence of a spline changes its B-spline coefficients in this way.
+This applies to convex combinations $`d_j = \omega_j c_j + (1 - \omega_j) c_{j-1}` with
+$`0 \le \omega_j \le 1`. Inserting one knot into the knot sequence of a spline changes its B-spline
+coefficients in this way.
 
 ## Main results
 
-* `List.signVariations_cons_cons_cons_of_mem_uIcc`: an entry between its two neighbours can be
-  deleted without changing the number of sign variations.
-* `List.signVariations_le_of_forall₂_mem_uIcc`: the number of sign variations does not increase on
-  passing to a list interlacing the given one.
-* `List.signVariations_convexCombination_le`: the case of convex combinations of consecutive
-  entries.
+* {forward}`List.signVariations_cons_cons_cons_of_mem_uIcc`: an entry between its two neighbours can
+  be deleted without changing the number of sign variations.
+* {forward}`List.signVariations_le_of_forall₂_mem_uIcc`: the number of sign variations does not
+  increase on passing to a list interlacing the given one.
+* {forward}`List.signVariations_convexCombination_le`: the case of convex combinations of
+  consecutive entries.
 
 ## References
 
-* R. A. DeVore, G. G. Lorentz, *Constructive Approximation*, Springer (1993), Chapter 5, proof of
+* R. A. DeVore, G. G. Lorentz, _Constructive Approximation_, Springer (1993), Chapter 5, proof of
   Theorem 10.1, p. 164.
 -/
 
@@ -80,8 +85,8 @@ theorem signVariations_cons_cons_cons_of_mem_uIcc {a b c : R} (h : b ∈ uIcc a 
   · simp [hs, hsq]
   · simp [hs, hsq, hc]
 
-/-- Entries `m` that interlace `a :: l`, the last one between the last entry and `0`, can be
-inserted after `a` without changing the leading sign and the number of sign variations. -/
+/-- Entries {lean}`m` that interlace $`a :: l`, the last one between the last entry and $`0`, can be
+inserted after {lean}`a` without changing the leading sign and the number of sign variations. -/
 private theorem exists_sublist_signVariations_eq {l m : List R} {a : R}
     (h : Forall₂ (fun d p ↦ d ∈ uIcc p.1 p.2) m ((a :: l).zip (l ++ [0]))) :
     ∃ M : List R, m <+ M ∧ firstSign (a :: M) = firstSign (a :: l) ∧
@@ -103,9 +108,9 @@ private theorem exists_sublist_signVariations_eq {l m : List R} {a : R}
     · rw [signVariations_cons_cons_cons_of_mem_uIcc hd, signVariations_cons, hfirst, hvar,
         ← signVariations_cons]
 
-/-- **Interlacing does not increase the number of sign variations.** If the list `d₀, …, dₙ` is such
-that each `dⱼ` lies between `cⱼ₋₁` and `cⱼ`, where `c₋₁ = cₙ = 0`, then it has at most as many sign
-variations as `c₀, …, cₙ₋₁`. -/
+/-- *Interlacing does not increase the number of sign variations.* If the list $`d_0, \ldots, d_n`
+is such that each $`d_j` lies between $`c_{j-1}` and $`c_j`, where $`c_{-1} = c_n = 0`, then it has
+at most as many sign variations as $`c_0, \ldots, c_{n-1}`. -/
 theorem signVariations_le_of_forall₂_mem_uIcc {l m : List R}
     (h : Forall₂ (fun d p ↦ d ∈ uIcc p.1 p.2) m ((0 :: l).zip (l ++ [0]))) :
     signVariations m ≤ signVariations l := by
@@ -114,9 +119,10 @@ theorem signVariations_le_of_forall₂_mem_uIcc {l m : List R}
 
 end Order
 
-/-- **Convex combinations of consecutive entries do not increase the number of sign variations.**
-For `ωⱼ ∈ [0, 1]` the list of the `ωⱼ cⱼ + (1 - ωⱼ) cⱼ₋₁`, `0 ≤ j ≤ n`, with the convention
-`c₋₁ = cₙ = 0`, has at most as many sign variations as `c₀, …, cₙ₋₁`. -/
+/-- *Convex combinations of consecutive entries do not increase the number of sign variations.* For
+$`\omega_j \in [0, 1]` the list of the $`\omega_j c_j + (1 - \omega_j) c_{j-1}`, $`0 \le j \le n`,
+with the convention $`c_{-1} = c_n = 0`, has at most as many sign variations as
+$`c_0, \ldots, c_{n-1}`. -/
 theorem signVariations_convexCombination_le {R : Type*} [Ring R] [LinearOrder R]
     [IsOrderedRing R] (n : ℕ) (c ω : ℕ → R) (hω : ∀ j ≤ n, ω j ∈ Icc (0 : R) 1) :
     (ofFn fun j : Fin (n + 1) ↦

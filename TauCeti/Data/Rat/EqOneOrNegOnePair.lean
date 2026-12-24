@@ -9,26 +9,29 @@ public import Mathlib.Data.Rat.Cast.Defs
 
 import Mathlib.Algebra.Group.Int.Units
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral rationals with product one
 
-If two rationals that are integers have product `1`, they are both `1` or both `-1`. A rational
-`x` with `x r` an integer for every rational `r` is `0`, and a rational `q` such that `q s` is an
-integer exactly when `s` is, for every rational `s`, is `±1`.
+If two rationals that are integers have product $`1`, they are both $`1` or both $`-1`. A rational
+$`x` with $`x r` an integer for every rational $`r` is $`0`, and a rational $`q` such that $`q s` is
+an integer exactly when $`s` is, for every rational $`s`, is $`\pm1`.
 
 ## Main results
 
-* `Rat.eq_one_or_neg_one_pair_of_mul_eq_one`
-* `Rat.eq_zero_of_forall_mul_mem_range`
-* `Rat.eq_one_or_eq_neg_one_of_forall_mul_mem_range_iff`
+* {forward}`Rat.eq_one_or_neg_one_pair_of_mul_eq_one`
+* {forward}`Rat.eq_zero_of_forall_mul_mem_range`
+* {forward}`Rat.eq_one_or_eq_neg_one_of_forall_mul_mem_range_iff`
 -/
 
 public section
 
 namespace Rat
 
-/-- Two rationals that are integers with product one are both `1` or both `-1`. -/
+/-- Two rationals that are integers with product one are both $`1` or both $`-1`. -/
 theorem eq_one_or_neg_one_pair_of_mul_eq_one {a b : ℚ} (ha : ∃ n : ℤ, (n : ℚ) = a)
     (hb : ∃ m : ℤ, (m : ℚ) = b) (hab : a * b = 1) :
     (a = 1 ∧ b = 1) ∨ (a = -1 ∧ b = -1) := by
@@ -37,8 +40,8 @@ theorem eq_one_or_neg_one_pair_of_mul_eq_one {a b : ℚ} (ha : ∃ n : ℤ, (n :
   have hnm : n * m = 1 := by exact_mod_cast hab
   exact_mod_cast Int.eq_one_or_neg_one_of_mul_eq_one' hnm
 
-/-- A rational number `x` such that `x r` is an integer for every rational `r` is `0`: otherwise
-`r = (2x)⁻¹` gives `1 / 2`. -/
+/-- A rational number {lean}`x` such that $`x r` is an integer for every rational $`r` is $`0`:
+otherwise $`r = (2x)^{-1}` gives $`1 / 2`. -/
 theorem eq_zero_of_forall_mul_mem_range {x : ℚ} (h : ∀ r : ℚ, x * r ∈ Set.range ((↑) : ℤ → ℚ)) :
     x = 0 := by
   by_contra hx
@@ -47,8 +50,8 @@ theorem eq_zero_of_forall_mul_mem_range {x : ℚ} (h : ∀ r : ℚ, x * r ∈ Se
   have h2' : 2 * k = 1 := by exact_mod_cast h2
   omega
 
-/-- A rational number `q` such that `q s` is an integer exactly when `s` is, for every rational
-`s`, is `1` or `-1`. -/
+/-- A rational number {lean}`q` such that $`q s` is an integer exactly when $`s` is, for every
+rational $`s`, is $`1` or $`-1`. -/
 theorem eq_one_or_eq_neg_one_of_forall_mul_mem_range_iff {q : ℚ}
     (hs : ∀ s : ℚ, q * s ∈ Set.range ((↑) : ℤ → ℚ) ↔ s ∈ Set.range ((↑) : ℤ → ℚ)) :
     q = 1 ∨ q = -1 := by

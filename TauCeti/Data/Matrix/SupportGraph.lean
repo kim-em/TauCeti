@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Combinatorics.SimpleGraph.Basic
 public import Mathlib.LinearAlgebra.Matrix.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bipartite support graph of a matrix
 
 The nonzero entries of a rectangular matrix define a simple graph on the disjoint union of
-its row and column types. `Matrix.supportGraph` joins a row and a column exactly when their
+its row and column types. {forward}`Matrix.supportGraph` joins a row and a column exactly when their
 entry is nonzero, and has no edges between two rows or between two columns. The entries need
 only have a zero element.
 -/

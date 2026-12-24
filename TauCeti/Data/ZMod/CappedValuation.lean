@@ -9,27 +9,38 @@ public import Mathlib.Data.ZMod.Basic
 
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.Data.ZMod.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capped valuations of residue vectors
 
-For a residue vector `v : ι → ZMod (p ^ r)`, `cappedValuation v` is the largest
-exponent at most `r` for which that power of `p` divides every coordinate
-representative. For prime `p`, this is the minimum of the coordinatewise
-`p`-adic valuations capped at `r`, with zero coordinates imposing no constraint.
+For a residue vector {forward_lean (ns := TauCeti.ZMod)}`(v : ι → ZMod (p ^ r))`,
+{forward_lean (ns := TauCeti.ZMod)}`cappedValuation v` is the largest exponent at most $`r` for
+which that power of $`p` divides every coordinate representative. For prime $`p`, this is the
+minimum of the coordinatewise $`p`-adic valuations capped at $`r`, with zero coordinates imposing no
+constraint.
 
-This quantity sorts vectors such as hypersurface gradients into valuation strata
-modulo `p ^ r`. The lemma `le_cappedValuation_iff` tests divisibility up to the cap.
-The lemmas `cappedValuation_eq_iff_of_lt` and `cappedValuation_eq_iff_forall_dvd`
+This quantity sorts vectors such as hypersurface gradients into valuation strata modulo $`p^r`. The
+lemma {forward (full := TauCeti.ZMod.le_cappedValuation_iff)}`le_cappedValuation_iff` tests
+divisibility up to the cap. The lemmas
+{forward (full := TauCeti.ZMod.cappedValuation_eq_iff_of_lt)}`cappedValuation_eq_iff_of_lt` and
+{forward (full := TauCeti.ZMod.cappedValuation_eq_iff_forall_dvd)}`cappedValuation_eq_iff_forall_dvd`
 characterize the strata below and at the cap, respectively. In particular,
-`cappedValuation_zero` puts the zero vector in the top stratum.
+{forward (full := TauCeti.ZMod.cappedValuation_zero)}`cappedValuation_zero` puts the zero vector in
+the top stratum.
 
-The same tests can be run inside the ring `ZMod (p ^ r)`, dividing by powers of the class of `p`
-(`le_cappedValuation_iff_natCast_pow_dvd`, `cappedValuation_eq_iff_natCast_pow_dvd_of_lt`). In this
-form, adding a vector divisible by a power of `p` beyond the capped valuation leaves it unchanged
-(`cappedValuation_add_of_lt`), and reducing to a smaller modulus `p ^ m` caps it at `m`
-(`cappedValuation_castHom_comp`). These are the stability properties used to lift solutions with a
-prescribed gradient valuation from one modulus to the next.
+The same tests can be run inside the ring {forward_lean}`ZMod (p ^ r)`, dividing by powers of the
+class of $`p`
+({forward (full := TauCeti.ZMod.le_cappedValuation_iff_natCast_pow_dvd)}`le_cappedValuation_iff_natCast_pow_dvd`,
+{forward (full := TauCeti.ZMod.cappedValuation_eq_iff_natCast_pow_dvd_of_lt)}`cappedValuation_eq_iff_natCast_pow_dvd_of_lt`).
+In this form, adding a vector divisible by a power of $`p` beyond the capped valuation leaves it
+unchanged ({forward (full := TauCeti.ZMod.cappedValuation_add_of_lt)}`cappedValuation_add_of_lt`),
+and reducing to a smaller modulus $`p^m` caps it at $`m`
+({forward (full := TauCeti.ZMod.cappedValuation_castHom_comp)}`cappedValuation_castHom_comp`). These
+are the stability properties used to lift solutions with a prescribed gradient valuation from one
+modulus to the next.
 -/
 
 public section
@@ -40,21 +51,21 @@ namespace ZMod
 
 variable {ι : Type*} {p r e : ℕ}
 
-/-- The capped valuation of `v` modulo `p ^ r` is the largest exponent at most `r`
-such that `p` to that exponent divides every coordinate's `ZMod.val`. -/
+/-- The capped valuation of {lean}`v` modulo $`p^r` is the largest exponent at most {lean}`r`
+such that {lean}`p` to that exponent divides every coordinate's {name}`ZMod.val`. -/
 noncomputable def cappedValuation (v : ι → ZMod (p ^ r)) : ℕ :=
   haveI := Classical.propDecidable
   Nat.findGreatest (fun k => ∀ i, p ^ k ∣ (v i).val) r
 
 /-- Internal equation for the chosen bounded search. Users can test divisibility with
-`le_cappedValuation_iff` without depending on the search implementation. -/
+{forward}`le_cappedValuation_iff` without depending on the search implementation. -/
 private theorem cappedValuation_eq_findGreatest (v : ι → ZMod (p ^ r)) :
     cappedValuation v =
       @Nat.findGreatest (fun k => ∀ i, p ^ k ∣ (v i).val)
         (fun _ => Classical.propDecidable _) r := (rfl)
 
-/-- An exponent `e` is at most the capped valuation of `v` exactly when it is at most `r`
-and `p ^ e` divides each coordinate representative. -/
+/-- An exponent {lean}`e` is at most the capped valuation of {lean}`v` exactly when it is at most
+{lean}`r` and $`p^e` divides each coordinate representative. -/
 @[simp]
 theorem le_cappedValuation_iff (v : ι → ZMod (p ^ r)) :
     e ≤ cappedValuation v ↔ e ≤ r ∧ ∀ i, p ^ e ∣ (v i).val := by
@@ -69,7 +80,7 @@ theorem le_cappedValuation_iff (v : ι → ZMod (p ^ r)) :
   · rintro ⟨he, hdiv⟩
     exact Nat.le_findGreatest he hdiv
 
-/-- The capped valuation of `v` is at most the modulus exponent `r`. -/
+/-- The capped valuation of {lean}`v` is at most the modulus exponent {lean}`r`. -/
 theorem cappedValuation_le (v : ι → ZMod (p ^ r)) : cappedValuation v ≤ r :=
   ((le_cappedValuation_iff v).mp le_rfl).1
 
@@ -90,8 +101,8 @@ theorem cappedValuation_zero : cappedValuation (0 : ι → ZMod (p ^ r)) = r := 
   rw [cappedValuation_eq_iff_forall_dvd]
   simp only [Pi.zero_apply, ZMod.val_zero, dvd_zero, implies_true]
 
-/-- Below the cap `r`, the capped valuation of `v` equals `e` precisely when
-`p ^ e` divides every coordinate representative but `p ^ (e + 1)` fails to divide one. -/
+/-- Below the cap {lean}`r`, the capped valuation of {lean}`v` equals {lean}`e` precisely when
+$`p^e` divides every coordinate representative but $`p^{e + 1}` fails to divide one. -/
 @[simp]
 theorem cappedValuation_eq_iff_of_lt (v : ι → ZMod (p ^ r)) (he : e < r) :
     cappedValuation v = e ↔
@@ -110,16 +121,17 @@ theorem cappedValuation_eq_iff_of_lt (v : ι → ZMod (p ^ r)) (he : e < r) :
     intro hlt
     exact hi (((le_cappedValuation_iff v).mp (Nat.succ_le_of_lt hlt)).2 i)
 
-/-- An exponent `e` is at most the capped valuation of `v` exactly when it is at most `r` and
-`p ^ e` divides each coordinate of `v` in the ring `ZMod (p ^ r)`. -/
+/-- An exponent {lean}`e` is at most the capped valuation of {lean}`v` exactly when it is at most
+{lean}`r` and $`p^e` divides each coordinate of {lean}`v` in the ring {lean}`ZMod (p ^ r)`. -/
 theorem le_cappedValuation_iff_natCast_pow_dvd (v : ι → ZMod (p ^ r)) :
     e ≤ cappedValuation v ↔ e ≤ r ∧ ∀ i, (p : ZMod (p ^ r)) ^ e ∣ v i := by
   rw [le_cappedValuation_iff]
   refine and_congr_right fun he ↦ forall_congr' fun i ↦ ?_
   rw [← Nat.cast_pow, ZMod.natCast_dvd_iff_dvd_val (pow_dvd_pow p he)]
 
-/-- Below the cap `r`, the capped valuation of `v` equals `e` precisely when, in the ring
-`ZMod (p ^ r)`, `p ^ e` divides every coordinate but `p ^ (e + 1)` fails to divide one. -/
+/-- Below the cap {lean}`r`, the capped valuation of {lean}`v` equals {lean}`e` precisely when, in
+the ring {lean}`ZMod (p ^ r)`, $`p^e` divides every coordinate but $`p^{e + 1}` fails to divide one.
+-/
 theorem cappedValuation_eq_iff_natCast_pow_dvd_of_lt (v : ι → ZMod (p ^ r)) (he : e < r) :
     cappedValuation v = e ↔
       (∀ i, (p : ZMod (p ^ r)) ^ e ∣ v i) ∧ ∃ i, ¬ (p : ZMod (p ^ r)) ^ (e + 1) ∣ v i := by
@@ -127,8 +139,8 @@ theorem cappedValuation_eq_iff_natCast_pow_dvd_of_lt (v : ι → ZMod (p ^ r)) (
     ZMod.natCast_dvd_iff_dvd_val (pow_dvd_pow p he.le),
     ZMod.natCast_dvd_iff_dvd_val (pow_dvd_pow p (Nat.succ_le_of_lt he))]
 
-/-- Adding a vector `w` divisible by `p ^ e`, for an exponent `e` beyond the capped valuation of
-`v`, does not change the capped valuation. -/
+/-- Adding a vector {lean}`w` divisible by $`p^e`, for an exponent {lean}`e` beyond the capped
+valuation of {lean}`v`, does not change the capped valuation. -/
 theorem cappedValuation_add_of_lt {v w : ι → ZMod (p ^ r)} (hv : cappedValuation v < e)
     (hw : ∀ i, (p : ZMod (p ^ r)) ^ e ∣ w i) : cappedValuation (v + w) = cappedValuation v := by
   have key {k : ℕ} (hk : k ≤ e) :
@@ -147,7 +159,8 @@ theorem cappedValuation_add_of_lt {v w : ι → ZMod (p ^ r)} (hv : cappedValuat
     exact (le_cappedValuation_iff_natCast_pow_dvd (v + w)).mpr
       ⟨hkr, (key (hk.trans hv.le)).mpr hdvd⟩
 
-/-- Reducing a residue vector modulo a smaller power `p ^ m` caps its capped valuation at `m`. -/
+/-- Reducing a residue vector modulo a smaller power $`p^m` caps its capped valuation at {lean}`m`.
+-/
 @[simp]
 theorem cappedValuation_castHom_comp {m : ℕ} (hm : m ≤ r) (v : ι → ZMod (p ^ r)) :
     cappedValuation (ZMod.castHom (pow_dvd_pow p hm) (ZMod (p ^ m)) ∘ v) =

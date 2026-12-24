@@ -9,39 +9,43 @@ public import Mathlib.Data.Nat.Choose.Lucas
 import Mathlib.Data.Nat.Choose.Dvd
 public import Mathlib.Data.Nat.Digits.Defs
 import TauCeti.Data.Nat.Choose.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binomial coefficients prime to `p` and base-`p` digits
+# Binomial coefficients prime to $`p` and base-$`p` digits
 
-Let `p` be a prime. Lucas' theorem (`Choose.choose_modEq_choose_mod_mul_choose_div_nat`)
-computes `n choose k` modulo `p` digit by digit. This file draws two counting consequences.
+Let $`p` be a prime. Lucas' theorem ({name}`Choose.choose_modEq_choose_mod_mul_choose_div_nat`)
+computes $`\binom{n}{k}` modulo $`p` digit by digit. This file draws two counting consequences.
 
-* The number of `k ≤ n` with `p ∤ n choose k` is `∏ⱼ (nⱼ + 1)`, where the `nⱼ` are the base-`p`
-  digits of `n`: such `k` are exactly those whose every digit satisfies `kⱼ ≤ nⱼ`.
-* Every `n choose k` with `k ≤ n` is prime to `p` exactly when `n + 1 = (a + 1) pᵐ` for some
-  `a < p` and some `m`, that is, when every base-`p` digit of `n` except the leading one is
-  `p - 1`.
+* The number of $`k \le n` with $`p \nmid \binom{n}{k}` is $`\prod_j (n_j + 1)`, where the $`n_j`
+  are the base-$`p` digits of $`n`: such $`k` are exactly those whose every digit satisfies
+  $`k_j \le n_j`.
+* Every $`\binom{n}{k}` with $`k \le n` is prime to $`p` exactly when $`n + 1 = (a + 1) p^m` for
+  some $`a < p` and some $`m`, that is, when every base-$`p` digit of $`n` except the leading one is
+  $`p - 1`.
 
-Both are proved by peeling off the last digit, writing `n = r + p q` with `r < p`, from the
-one-digit divisibility criterion `Nat.dvd_choose_add_mul_iff`.
+Both are proved by peeling off the last digit, writing $`n = r + p q` with $`r < p`, from the
+one-digit divisibility criterion {forward}`Nat.dvd_choose_add_mul_iff`.
 
-These are the numerical inputs to the representation theory of `SL₂` in characteristic `p`: the
-simple module of highest weight `n` has dimension `∏ⱼ (nⱼ + 1)`, and the binary forms of degree
-`n` are simple exactly when `n + 1 = (a + 1) pᵐ`.
+These are the numerical inputs to the representation theory of $`\operatorname{SL}_2` in
+characteristic $`p`: the simple module of highest weight $`n` has dimension $`\prod_j (n_j + 1)`,
+and the binary forms of degree $`n` are simple exactly when $`n + 1 = (a + 1) p^m`.
 
 ## Main results
 
-* `Nat.dvd_choose_add_mul_iff`: for `r, a < p`, `p ∣ (r + p q) choose (a + p b)` exactly when
-  `r < a` or `p ∣ q choose b`.
-* `Nat.card_filter_not_dvd_choose`: the number of `k ≤ n` with `p ∤ n choose k` is the product of
-  the base-`p` digits of `n`, each increased by one.
-* `Nat.forall_not_dvd_choose_iff`: every `n choose k` with `k ≤ n` is prime to `p` exactly when
-  `n + 1 = (a + 1) pᵐ` with `a < p`.
+* {forward}`Nat.dvd_choose_add_mul_iff`: for $`r, a < p`, $`p \mid \binom{r + p q}{a + p b}` exactly
+  when $`r < a` or $`p \mid \binom{q}{b}`.
+* {forward}`Nat.card_filter_not_dvd_choose`: the number of $`k \le n` with $`p \nmid \binom{n}{k}`
+  is the product of the base-$`p` digits of $`n`, each increased by one.
+* {forward}`Nat.forall_not_dvd_choose_iff`: every $`\binom{n}{k}` with $`k \le n` is prime to $`p`
+  exactly when $`n + 1 = (a + 1) p^m` with $`a < p`.
 
 ## References
 
-* N. J. Fine, *Binomial coefficients modulo a prime*, Amer. Math. Monthly **54** (1947), 589–592.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Part II, Chapter 3.
+* N. J. Fine, _Binomial coefficients modulo a prime_, Amer. Math. Monthly *54* (1947), 589–592.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Part II, Chapter 3.
 -/
 
 public section
@@ -52,9 +56,9 @@ namespace Nat
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- **Lucas' theorem for divisibility, one digit at a time.** For last digits `r, a < p`, the
-prime `p` divides `(r + p q) choose (a + p b)` exactly when `r < a` or `p` divides
-`q choose b`. -/
+/-- *Lucas' theorem for divisibility, one digit at a time.* For last digits $`r, a < p`, the prime
+{lean}`p` divides {lean}`(r + p * q).choose (a + p * b)` exactly when $`r < a` or {lean}`p` divides
+{lean}`q.choose b`. -/
 theorem dvd_choose_add_mul_iff {q r a b : ℕ} (hr : r < p) (ha : a < p) :
     p ∣ (r + p * q).choose (a + p * b) ↔ r < a ∨ p ∣ q.choose b := by
   have hp0 : 0 < p := hp.out.pos
@@ -68,9 +72,9 @@ theorem dvd_choose_add_mul_iff {q r a b : ℕ} (hr : r < p) (ha : a < p) :
   by_contra! har
   exact (hp.out.coprime_iff_not_dvd.mp (hp.out.coprime_choose_of_lt hr har)) hra
 
-/-- **The count of binomial coefficients prime to `p` is multiplicative in the digits.** For a last
-digit `r < p`, the number of `k ≤ r + p q` with `p ∤ (r + p q) choose k` is `r + 1` times the number
-of `k ≤ q` with `p ∤ q choose k`. -/
+/-- *The count of binomial coefficients prime to {lean}`p` is multiplicative in the digits.* For a
+last digit $`r < p`, the number of $`k \le r + p q` with $`p \nmid \binom{r + p q}{k}` is $`r + 1`
+times the number of $`k \le q` with $`p \nmid \binom{q}{k}`. -/
 theorem card_filter_not_dvd_choose_add_mul {q r : ℕ} (hr : r < p) :
     #{k ∈ range (r + p * q + 1) | ¬p ∣ (r + p * q).choose k} =
       (r + 1) * #{k ∈ range (q + 1) | ¬p ∣ q.choose k} := by
@@ -96,8 +100,8 @@ theorem card_filter_not_dvd_choose_add_mul {q r : ℕ} (hr : r < p) :
     have ha : a < p := by omega
     simp [add_mul_mod_self_left, mod_eq_of_lt ha, add_mul_div_left _ _ hp0, div_eq_of_lt ha]
 
-/-- **Fine's theorem.** The number of `k ≤ n` for which `p ∤ n choose k` is `∏ⱼ (nⱼ + 1)`, the
-product over the base-`p` digits `nⱼ` of `n`. -/
+/-- *Fine's theorem.* The number of $`k \le n` for which $`p \nmid \binom{n}{k}` is
+$`\prod_j (n_j + 1)`, the product over the base-{lean}`p` digits $`n_j` of {lean}`n`. -/
 theorem card_filter_not_dvd_choose (n : ℕ) :
     #{k ∈ range (n + 1) | ¬p ∣ n.choose k} = ((p.digits n).map (· + 1)).prod := by
   induction n using Nat.strong_induction_on with
@@ -109,8 +113,9 @@ theorem card_filter_not_dvd_choose (n : ℕ) :
     rw [key, digits_eq_cons_digits_div hp.out.one_lt hn, List.map_cons, List.prod_cons,
       ih _ (div_lt_self (pos_of_ne_zero hn) hp.out.one_lt)]
 
-/-- The binomial coefficients `(r + p q) choose k`, `k ≤ r + p q`, with last digit `r < p`, are all
-prime to `p` exactly when those of `q` are and, unless `q = 0`, the last digit is `r = p - 1`. -/
+/-- The binomial coefficients $`\binom{r + p q}{k}`, $`k \le r + p q`, with last digit $`r < p`, are
+all prime to {lean}`p` exactly when those of {lean}`q` are and, unless $`q = 0`, the last digit is
+$`r = p - 1`. -/
 theorem forall_not_dvd_choose_add_mul_iff {q r : ℕ} (hr : r < p) :
     (∀ k ≤ r + p * q, ¬p ∣ (r + p * q).choose k) ↔
       (q = 0 ∨ r + 1 = p) ∧ ∀ k ≤ q, ¬p ∣ q.choose k := by
@@ -140,9 +145,9 @@ theorem forall_not_dvd_choose_add_mul_iff {q r : ℕ} (hr : r < p) :
     · have := mod_lt k hp0
       omega
 
-/-- **All binomial coefficients `n choose k` are prime to `p` exactly when
-`n + 1 = (a + 1) pᵐ`** for some `a < p` and some `m`, that is, when every base-`p` digit of `n`
-except the leading one is `p - 1`. -/
+/-- *All binomial coefficients $`\binom{n}{k}` are prime to {lean}`p` exactly when
+$`n + 1 = (a + 1) p^m`* for some $`a < p` and some $`m`, that is, when every base-{lean}`p` digit of
+{lean}`n` except the leading one is $`p - 1`. -/
 theorem forall_not_dvd_choose_iff (n : ℕ) :
     (∀ k ≤ n, ¬p ∣ n.choose k) ↔ ∃ a < p, ∃ m, n + 1 = (a + 1) * p ^ m := by
   have hp0 : 0 < p := hp.out.pos

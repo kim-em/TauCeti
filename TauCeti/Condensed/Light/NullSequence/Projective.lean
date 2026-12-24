@@ -11,6 +11,8 @@ public import TauCeti.Condensed.Light.Sequence
 import TauCeti.CategoryTheory.Preadditive.Projective.Internal
 import TauCeti.Condensed.Light.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Internal projectivity of the null-sequence module
 
@@ -19,7 +21,7 @@ preserves epimorphisms. The marked-point splitting exhibits the reduced module a
 of the internally projective free module on the convergent sequence. Since the tensor unit is
 projective, the null-sequence module is also projective.
 
-See Rodríguez Camargo, *Notes on Solid Geometry*, Theorem 2.3.3(3) and Definition 3.2.1.
+See Rodríguez Camargo, _Notes on Solid Geometry_, Theorem 2.3.3(3) and Definition 3.2.1.
 -/
 
 public section

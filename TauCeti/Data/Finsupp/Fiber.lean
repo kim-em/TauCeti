@@ -7,13 +7,17 @@ module
 
 public import Mathlib.Data.Finsupp.Basic
 public import TauCeti.Logic.Function.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely supported functions on a fibre
 
-For `p : E → X` and an involution `f : E → E` over `X`, the restriction `Function.fiberMap f hf x`
-is an involution of the fibre over `x`. Pushing a finitely supported function on that fibre forward
-along it reads its value at the image (`Function.mapDomain_fiberMap_apply_of_involutive`).
+For $`p : E \to X` and an involution $`f : E \to E` over $`X`, the restriction
+{forward}`Function.fiberMap` of $`f`, $`hf` and $`x` is an involution of the fibre over $`x`.
+Pushing a finitely supported function on that fibre forward along it reads its value at the image
+({forward}`Function.mapDomain_fiberMap_apply_of_involutive`).
 -/
 
 public section

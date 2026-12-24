@@ -10,44 +10,53 @@ public import TauCeti.Condensed.Free
 public import TauCeti.Condensed.Solid
 public import TauCeti.Condensed.Solid.Free
 import TauCeti.Topology.LocallyConstant.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete condensed modules are solid
 
-Let `R` be a ring and `M` an `R`-module. This file proves that the discrete condensed `R`-module
-on `M` is solid (`ModuleCat.isSolid_discrete`), and deduces that the free solid module
-`R[S]^solid` on a profinite set `S` is solid (`Condensed.isSolid_profiniteSolid`): it is a product
-of copies of the discrete module `R`, and solid modules are closed under limits. In particular
-`ℤ[S]^solid` is a solid condensed abelian group.
+Let $`R` be a ring and $`M` an $`R`-module. This file proves that the discrete condensed $`R`-module
+on $`M` is solid ({forward}`ModuleCat.isSolid_discrete`), and deduces that the free solid module
+$`R[S]^{\mathrm{solid}}` on a profinite set $`S` is solid
+({forward}`Condensed.isSolid_profiniteSolid`): it is a product of copies of the discrete module
+$`R`, and solid modules are closed under limits. In particular $`\mathbb{Z}[S]^{\mathrm{solid}}` is
+a solid condensed abelian group.
 
 The key input is a condensed form of Specker's theorem
-(`TauCeti.locallyConstantIntDual_exists_finset_hom_app_eq_zero`). Write `R[S]^solid` as the module
-`T ↦ Hom_ℤ(C(S, ℤ), C(T, R))` of measures (`TauCeti.locallyConstantIntDual`). Every morphism from
-it to a discrete module vanishes on the measures that vanish on some finite set of locally constant
-functions. To see this, choose a `ℤ`-basis `(b i)` of `C(S, ℤ)`, so that measures are families of
-coordinates indexed by `I`. Evaluating the morphism on a family of coordinates switched on and off
-by the points of the Cantor cube `I → Bool` gives a locally constant function on that compact
-product; it depends on finitely many coordinates only (`IsLocallyConstant.exists_finset_dependsOn`).
+({forward}`TauCeti.locallyConstantIntDual_exists_finset_hom_app_eq_zero`). Write
+$`R[S]^{\mathrm{solid}}` as the module
+$`T \mapsto \operatorname{Hom}_{\mathbb{Z}}(C(S, \mathbb{Z}), C(T, R))` of measures
+({name}`TauCeti.locallyConstantIntDual`). Every morphism from it to a discrete module vanishes on
+the measures that vanish on some finite set of locally constant functions. To see this, choose a
+$`\mathbb{Z}`-basis $`(b(i))` of $`C(S, \mathbb{Z})`, so that measures are families of coordinates
+indexed by $`I`. Evaluating the morphism on a family of coordinates switched on and off by the
+points of the Cantor cube {forward_lean}`I → Bool` gives a locally constant function on that compact
+product; it depends on finitely many coordinates only
+({name}`IsLocallyConstant.exists_finset_dependsOn`).
 
-Solidity then follows. A morphism `R[S]^solid ⟶ M` that vanishes on `R[S]` vanishes: the
-condensed Specker theorem factors it through the pushforward of measures to a finite quotient `F`
-of `S`, where the solidification map `R[F] ⟶ R[F]^solid` is an isomorphism and `R[S] ⟶ R[F]` is
-split surjective. Conversely, a morphism `R[S] ⟶ M` is a locally constant function `S → M`
-(`CompHaus.freeModuleHomEquiv`), which factors through a finite quotient, and so extends to
-`R[S]^solid`.
+Solidity then follows. A morphism $`R[S]^{\mathrm{solid}} \longrightarrow M` that vanishes on
+$`R[S]` vanishes: the condensed Specker theorem factors it through the pushforward of measures to a
+finite quotient $`F` of $`S`, where the solidification map
+$`R[F] \longrightarrow R[F]^{\mathrm{solid}}` is an isomorphism and $`R[S] \longrightarrow R[F]` is
+split surjective. Conversely, a morphism $`R[S] \longrightarrow M` is a locally constant function
+$`S \to M` ({name}`CompHaus.freeModuleHomEquiv`), which factors through a finite quotient, and so
+extends to $`R[S]^{\mathrm{solid}}`.
 
 ## Main results
 
-* `TauCeti.locallyConstantIntDual_exists_finset_hom_app_eq_zero`: a morphism from the measures on
-  `S` to a discrete module vanishes on the measures that vanish on a finite set of locally constant
-  functions.
-* `ModuleCat.isSolid_locallyConstant`, `ModuleCat.isSolid_discrete`,
-  `CondensedMod.isSolid_of_isDiscrete`: discrete condensed modules are solid.
-* `Condensed.isSolid_profiniteSolid`: the free solid module `R[S]^solid` is solid.
+* {forward}`TauCeti.locallyConstantIntDual_exists_finset_hom_app_eq_zero`: a morphism from the
+  measures on $`S` to a discrete module vanishes on the measures that vanish on a finite set of
+  locally constant functions.
+* {forward}`ModuleCat.isSolid_locallyConstant`, {forward}`ModuleCat.isSolid_discrete`,
+  {forward}`CondensedMod.isSolid_of_isDiscrete`: discrete condensed modules are solid.
+* {forward}`Condensed.isSolid_profiniteSolid`: the free solid module $`R[S]^{\mathrm{solid}}` is
+  solid.
 
 ## References
 
-* D. Clausen and P. Scholze, *Lectures on condensed mathematics*, Lecture V: Corollary 5.5 and
+* D. Clausen and P. Scholze, _Lectures on condensed mathematics_, Lecture V: Corollary 5.5 and
   Proposition 5.7, and the proof of Theorem 5.8.
 -/
 
@@ -63,23 +72,23 @@ variable {R : Type (u + 1)} [Ring R] {S : Profinite.{u}} {M : ModuleCat.{u + 1} 
 
 section Specker
 
-/-- The component over `T` of a morphism from the measures on `S` to the discrete module `M`, as a
-linear map `Hom(C(S, ℤ), C(T, R)) → C(T, M)`. -/
+/-- The component over {lean}`T` of a morphism from the measures on {lean}`S` to the discrete module
+{lean}`M`, as a linear map $`\operatorname{Hom}(C(S, \mathbb{Z}), C(T, R)) \to C(T, M)`. -/
 private noncomputable def homApp
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     (T : CompHaus.{u}) :
     (LocallyConstant S ℤ →+ LocallyConstant T R) →ₗ[R] LocallyConstant T M :=
   (g.hom.app (op T)).hom
 
-/-- `homApp g T` is the component of `g` over `T`. -/
+/-- {lean}`homApp g T` is the component of {lean}`g` over {lean}`T`. -/
 private theorem homApp_apply
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     (T : CompHaus.{u}) (μ : LocallyConstant S ℤ →+ LocallyConstant T R) :
     homApp g T μ = g.hom.app (op T) μ :=
   rfl
 
-/-- The value at `t : T` of the component over `T` is the component over the point applied to the
-measure restricted to `t`. -/
+/-- The value at $`t : T` of the component over {lean}`T` is the component over the point applied to
+the measure restricted to {lean}`t`. -/
 private theorem homApp_apply_apply
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     {T : CompHaus.{u}} (μ : LocallyConstant S ℤ →+ LocallyConstant T R) (t : T) :
@@ -90,7 +99,7 @@ private theorem homApp_apply_apply
 
 variable {I : Type u} (b : Module.Basis I ℤ (LocallyConstant S ℤ))
 
-/-- The coordinates of a measure in the `ℤ`-basis `b` of `C(S, ℤ)`. -/
+/-- The coordinates of a measure in the $`\mathbb{Z}`-basis {lean}`b` of $`C(S, \mathbb{Z})`. -/
 private noncomputable def coord (T : CompHaus.{u}) :
     (LocallyConstant S ℤ →+ LocallyConstant T R) ≃ₗ[R] (I → LocallyConstant T R) :=
   addMonoidHomLequivInt R ≪≫ₗ (b.constr R).symm
@@ -99,8 +108,8 @@ private theorem coord_apply (T : CompHaus.{u}) (μ : LocallyConstant S ℤ →+ 
     (i : I) : coord b T μ i = μ (b i) := by
   simp [coord]
 
-/-- A morphism from the measures on `S` to the discrete module `M`, over the point and in the
-coordinates given by the basis `b`. -/
+/-- A morphism from the measures on {lean}`S` to the discrete module {lean}`M`, over the point and
+in the coordinates given by the basis {lean}`b`. -/
 private noncomputable def pointMap
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     (I → R) →ₗ[R] M :=
@@ -116,8 +125,9 @@ private theorem pointMap_apply
       ((coord b _).symm fun i ↦ .const _ (x i)) PUnit.unit :=
   rfl
 
-/-- The value of `pointMap b g` on the coordinates of the restriction of a measure `μ` over `T` to
-a point `t` is the value at `t` of the component of `g` over `T`. -/
+/-- The value of {lean}`pointMap b g` on the coordinates of the restriction of a measure {lean}`μ`
+over {lean}`T` to a point {lean}`t` is the value at {lean}`t` of the component of {lean}`g` over
+{lean}`T`. -/
 private theorem pointMap_coord_comap
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     {T : CompHaus.{u}} (μ : LocallyConstant S ℤ →+ LocallyConstant T R) (t : T) :
@@ -130,8 +140,8 @@ private theorem pointMap_coord_comap
   rw [coord_apply, AddMonoidHom.comp_apply]
   simp
 
-/-- For coordinates `c`, the value of `pointMap b g` on the coordinates of `c` switched on by
-`t : I → Bool` depends on only finitely many values of `t`. -/
+/-- For coordinates {lean}`c`, the value of {lean}`pointMap b g` on the coordinates of {lean}`c`
+switched on by $`t` of type {lean}`I → Bool` depends on only finitely many values of $`t`. -/
 private theorem exists_finset_pointMap_eq
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     (c : I → R) :
@@ -158,8 +168,9 @@ private theorem exists_finset_pointMap_eq
     rfl
   exact ⟨s, fun t t' htt' ↦ (key t).trans ((hs htt').trans (key t').symm)⟩
 
-/-- If `pointMap b g` on the all-one coordinates switched on by `t` depends only on the values of
-`t` on `s`, then `pointMap b g` vanishes on every single coordinate outside `s`. -/
+/-- If {lean}`pointMap b g` on the all-one coordinates switched on by $`t` depends only on the
+values of $`t` on {lean}`s`, then {lean}`pointMap b g` vanishes on every single coordinate outside
+{lean}`s`. -/
 private theorem pointMap_single_eq_zero [DecidableEq I]
     {g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M}
     {s : Finset I} (hs : ∀ t t' : I → Bool, (∀ i ∈ s, t i = t' i) →
@@ -180,7 +191,7 @@ private theorem pointMap_single_eq_zero [DecidableEq I]
     rwa [e, e', map_zero] at h
   rw [← mul_one r, ← smul_eq_mul, Pi.single_smul, map_smul, h1, smul_zero]
 
-/-- `pointMap b g` vanishes on the coordinates that vanish on some finite set. -/
+/-- {lean}`pointMap b g` vanishes on the coordinates that vanish on some finite set. -/
 private theorem exists_finset_pointMap_eq_zero
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     ∃ s : Finset I, ∀ x : I → R, (∀ i ∈ s, x i = 0) → pointMap b g x = 0 := by
@@ -203,8 +214,8 @@ private theorem exists_finset_pointMap_eq_zero
   · simp [hx k hk]
   · exact pointMap_single_eq_zero b hs hk _
 
-/-- A morphism from the measures on `S` to a discrete module vanishes on the measures that vanish
-on finitely many vectors of the basis `b`. -/
+/-- A morphism from the measures on {lean}`S` to a discrete module vanishes on the measures that
+vanish on finitely many vectors of the basis {lean}`b`. -/
 private theorem exists_finset_homApp_eq_zero
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     ∃ s : Finset I, ∀ (T : CompHaus.{u}) (μ : LocallyConstant S ℤ →+ LocallyConstant T R),
@@ -217,10 +228,11 @@ private theorem exists_finset_homApp_eq_zero
 
 end Specker
 
-/-- A condensed form of Specker's theorem: a morphism from the condensed module of `R`-valued
-measures on a profinite set `S` to a discrete condensed module vanishes on the measures that vanish
-on a finite set of locally constant functions `S → ℤ`. Equivalently, every morphism from
-`R[S]^solid = ∏ R` to a discrete module `M` factors through finitely many coordinates. -/
+/-- A condensed form of Specker's theorem: a morphism from the condensed module of {lean}`R`-valued
+measures on a profinite set {lean}`S` to a discrete condensed module vanishes on the measures that
+vanish on a finite set of locally constant functions $`S \to \mathbb{Z}`. Equivalently, every
+morphism from $`R[S]^{\mathrm{solid}} = \prod R` to a discrete module {lean}`M` factors through
+finitely many coordinates. -/
 theorem locallyConstantIntDual_exists_finset_hom_app_eq_zero
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     ∃ s : Finset (LocallyConstant S ℤ), ∀ (T : CompHaus.{u})
@@ -234,10 +246,10 @@ theorem locallyConstantIntDual_exists_finset_hom_app_eq_zero
 
 attribute [local instance] discreteTopology_toProfinite_obj
 
-/-- A morphism from the measures on `S` to a discrete condensed module factors through the
-pushforward of measures `locallyConstantIntDualMap R j.hom` along a surjection `j` from `S` onto a
-finite set: it is that pushforward followed by the pushforward along a section `sec` of `j` and the
-morphism itself. -/
+/-- A morphism from the measures on {lean}`S` to a discrete condensed module factors through the
+pushforward of measures {name}`locallyConstantIntDualMap` of {lean}`R` and j.hom along a surjection
+$`j` from {lean}`S` onto a finite set: it is that pushforward followed by the pushforward along a
+section $`\mathit{sec}` of $`j` and the morphism itself. -/
 private theorem exists_eq_locallyConstantIntDualMap_comp
     (g : locallyConstantIntDual R S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     ∃ (j : StructuredArrow S FintypeCat.toProfinite) (sec : FintypeCat.toProfinite.obj j.right ⟶ S),
@@ -272,8 +284,8 @@ private theorem exists_eq_locallyConstantIntDualMap_comp
     -- composite is the composite of the components.
     exact key T.unop μ
 
-/-- A morphism from `R[S]^solid` to a discrete condensed module vanishes if it vanishes after
-precomposition with the solidification map `R[S] ⟶ R[S]^solid`. -/
+/-- A morphism from $`R[S]^{\mathrm{solid}}` to a discrete condensed module vanishes if it vanishes
+after precomposition with the solidification map $`R[S] \longrightarrow R[S]^{\mathrm{solid}}`. -/
 private theorem eq_zero_of_profiniteSolidification_comp_eq_zero
     (h : (profiniteSolid R).obj S ⟶ (CondensedMod.LocallyConstant.functor R).obj M)
     (hh : (profiniteSolidification R).app S ≫ h = 0) : h = 0 := by
@@ -295,8 +307,8 @@ private theorem eq_zero_of_profiniteSolidification_comp_eq_zero
   have h2 : e.inv ≫ h = 0 := by rw [hg, h0, comp_zero]
   simpa [e] using congrArg (e.hom ≫ ·) h2
 
-/-- Every morphism from `R[S]` to a discrete condensed module extends along the solidification
-map `R[S] ⟶ R[S]^solid`. -/
+/-- Every morphism from $`R[S]` to a discrete condensed module extends along the solidification
+map $`R[S] \longrightarrow R[S]^{\mathrm{solid}}`. -/
 private theorem exists_profiniteSolidification_comp_eq
     (g : (profiniteFree R).obj S ⟶ (CondensedMod.LocallyConstant.functor R).obj M) :
     ∃ h, (profiniteSolidification R).app S ≫ h = g := by
@@ -332,7 +344,7 @@ open TauCeti
 
 variable {R : Type (u + 1)} [Ring R]
 
-/-- The condensed module of locally constant functions to an `R`-module `M` is solid. -/
+/-- The condensed module of locally constant functions to an {lean}`R`-module {lean}`M` is solid. -/
 instance isSolid_locallyConstant (M : ModuleCat.{u + 1} R) :
     CondensedMod.IsSolid R ((CondensedMod.LocallyConstant.functor R).obj M) :=
   (CondensedMod.isSolid_iff_bijective _).2 fun _ ↦
@@ -340,7 +352,7 @@ instance isSolid_locallyConstant (M : ModuleCat.{u + 1} R) :
       (by rw [Preadditive.comp_sub]; exact sub_eq_zero.2 h)),
      fun g ↦ exists_profiniteSolidification_comp_eq g⟩
 
-/-- The discrete condensed module on an `R`-module `M` is solid. -/
+/-- The discrete condensed module on an {lean}`R`-module {lean}`M` is solid. -/
 instance isSolid_discrete (M : ModuleCat.{u + 1} R) :
     CondensedMod.IsSolid R ((discrete (ModuleCat R)).obj M) :=
   ObjectProperty.prop_of_iso _ ((CondensedMod.LocallyConstant.functorIsoDiscrete R).app M)
@@ -363,8 +375,8 @@ namespace Condensed
 
 variable (R : Type (u + 1)) [Ring R]
 
-/-- The free solid module `R[S]^solid` on a profinite set `S` is solid: it is a product of copies
-of the discrete module `R`, which is solid. -/
+/-- The free solid module $`R[S]^{\mathrm{solid}}` on a profinite set {lean}`S` is solid: it is a
+product of copies of the discrete module {lean}`R`, which is solid. -/
 instance isSolid_profiniteSolid (S : Profinite.{u}) : ((profiniteSolid R).obj S).IsSolid := by
   have : HasLimitsOfSize.{u, u} (CondensedMod.{u} R) := hasLimitsOfSizeShrink.{u, u, u, u + 1} _
   obtain ⟨I, ⟨e⟩⟩ := TauCeti.exists_profiniteSolid_iso_pi R S

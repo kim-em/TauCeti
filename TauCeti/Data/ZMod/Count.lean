@@ -21,70 +21,79 @@ import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.LocalRing
 import TauCeti.Data.ZMod.MulCastHom
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting residues by a condition on their reduction
 
-A condition on `x : ZMod n` that only reads the reduction of `x` modulo a divisor of `n` can be
+A condition on `x : ZMod n` that only reads the reduction of $`x` modulo a divisor of $`n` can be
 counted after reducing. This file records the two counting laws that result.
 
-Reducing along a single divisor `m ∣ n` multiplies the count: the reduction `ZMod n → ZMod m`,
-written here as `fun x ↦ (x.val : ZMod m)`, is a surjective additive homomorphism, so all of its
-fibres have the same size and a condition pulled back along it holds proportionally often. The
-identity is stated as `m * (count over ZMod n) = n * (count over ZMod m)`, which carries the same
-information as a division by `m` without a quotient appearing.
+Reducing along a single divisor $`m \mid n` multiplies the count: the reduction
+{forward_lean}`ZMod n → ZMod m`, written here as `fun x ↦ (x.val : ZMod m)`, is a surjective
+additive homomorphism, so all of its fibres have the same size and a condition pulled back along it
+holds proportionally often. The identity is stated as
+`m * (count over ZMod n) = n * (count over ZMod m)`, which carries the same information as a
+division by $`m` without a quotient appearing.
 
 Splitting a modulus into pairwise coprime factors multiplies the counts: conditions imposed on
 the separate factors are independent, so the number of residues satisfying all of them is the
-product of the individual counts. This is the Chinese remainder theorem `ZMod.prodEquivPi` in
-counting form. In particular the number of roots modulo `n` of an integer polynomial is the product
-of its numbers of roots modulo the prime powers exactly dividing `n`, by `ZMod.equivPi`.
+product of the individual counts. This is the Chinese remainder theorem {name}`ZMod.prodEquivPi` in
+counting form. In particular the number of roots modulo $`n` of an integer polynomial is the product
+of its numbers of roots modulo the prime powers exactly dividing $`n`, by {name}`ZMod.equivPi`.
 
-For `n > 0`, sums over the residues modulo `n` of a function of the least nonnegative
-representative are sums over `range n` (`ZMod.sum_val_eq_sum_range`, in
-`TauCeti.Data.ZMod.FinEquiv`). For `n, m > 0` with `m ∣ n`, a function evaluated at the
-representative divided by `n / m`, summed over the representatives that are multiples of `n / m`,
-is the sum of that function over the representatives modulo `m` (`ZMod.sum_ite_dvd_val`). As a
-special case of the first identity, the reciprocals of the representatives sum to the harmonic
-number `H_{n-1}`; the residue `0` contributes `0⁻¹ = 0`.
+For $`n > 0`, sums over the residues modulo $`n` of a function of the least nonnegative
+representative are sums over `range n` ({name}`ZMod.sum_val_eq_sum_range`, in
+{module}`TauCeti.Data.ZMod.FinEquiv`). For $`n, m > 0` with $`m \mid n`, a function evaluated at the
+representative divided by $`n / m`, summed over the representatives that are multiples of $`n / m`,
+is the sum of that function over the representatives modulo $`m` ({forward}`ZMod.sum_ite_dvd_val`).
+As a special case of the first identity, the reciprocals of the representatives sum to the harmonic
+number $`H_{n-1}`; the residue $`0` contributes $`0^{-1} = 0`.
 
 ## Main results
 
-* `ZMod.mul_card_filter_natCast_val`: counting a condition on the reduction modulo `m ∣ n`.
-* `ZMod.sum_comp_natCast_val`: summing a function of the reduction modulo `m ∣ n`.
-* `ZMod.sum_val_filter_castHom_eq_sum_range`: summing a function of the representatives over a
-  fibre of the reduction `ZMod (k * m) → ZMod m`.
-* `ZMod.sum_inv_val_eq_harmonic`: the reciprocals of the representatives sum to `H_{n-1}`, the
-  residue `0` contributing `0⁻¹ = 0`.
-* `ZMod.sum_inv_val_le_one_add_log`: a logarithmic bound for reciprocal representatives.
-* `ZMod.sum_Ico_mul`: splitting an integer interval into complete residue blocks.
-* `ZMod.sum_ite_dvd_val`: summing over the representatives that are multiples of `n / m`.
-* `ZMod.prodEquivPi_natCast`, `ZMod.natCast_eq_prodEquivPi_symm_iff`: the Chinese remainder
-  equivalence sends the residue of `n` to its tuple of residues.
-* `ZMod.card_filter_forall_natCast_val`: counting independent conditions on coprime factors.
-* `ZMod.card_filter_range_forall_mem_primeFactors`: counting residue conditions at the primes of
-  a squarefree modulus.
-* `ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors`: the number of roots of an integer polynomial
-  modulo `n` is multiplicative over the prime-power factorization of `n`.
-* `ZMod.natCard_aeval_eq_zero_eq_zero_of_dvd`: an integer polynomial with no roots modulo `m` has
-  none modulo any multiple of `m`.
-* `ZMod.card_filter_not_self_dvd_val`: the residues whose representative the modulus does not
-  divide, the base case of such a count.
-* `ZMod.card_filter_dvd_val_and_ne_zero`: the nonzero residues whose representative `k` divides.
-* `ZMod.card_filter_not_isUnit_prime_pow`: modulo a positive prime power `p ^ k`, exactly
-  `p ^ (k - 1)` residues are not units, namely those reducing to zero modulo `p`.
-* `ZMod.card_filter_castHom_eq`: for `m ∣ n`, each fibre of the reduction `ZMod n → ZMod m` has
-  `n / m` elements.
-* `ZMod.card_filter_mul_eq_of_isUnit`: a unit modulo `n` has as many factorisations `a c` as there
-  are units modulo `n`.
-* `ZMod.card_filter_mul_eq_zero_prime_sq`: zero has `3p² - 2p` factorisations `a c` modulo `p ^ 2`.
-* `ZMod.card_filter_range_natCast_add_one_eq`: the number of `k < n` with `k + 1 ≡ a (mod d)`.
-* `ZMod.card_filter_val_sub_one_lt`, `ZMod.card_filter_not_val_sub_one_lt`: for `r ≤ d`, exactly
-  `r` residues `a` modulo `d` have `(a - 1).val < r`, and `d - r` do not.
-* `ZMod.card_filter_piFinset_range_mul`: a condition on the reduction modulo `n` of the points of
-  the box `∏ j, [0, m j * n)` holds at `∏ j, m j` times as many points as residues.
-* `TauCeti.prod_sub_le_mul_card_filter_sum_mul_modEq`: a solvable linear congruence modulo `G` has
-  at least `G⁻¹ ∏ j, (L j + 1 - G)` solutions in the box `∏ j, [0, L j]`.
+* {forward}`ZMod.mul_card_filter_natCast_val`: counting a condition on the reduction modulo
+  $`m \mid n`.
+* {forward}`ZMod.sum_comp_natCast_val`: summing a function of the reduction modulo $`m \mid n`.
+* {forward}`ZMod.sum_val_filter_castHom_eq_sum_range`: summing a function of the representatives
+  over a fibre of the reduction {forward_lean}`ZMod (k * m) → ZMod m`.
+* {forward}`ZMod.sum_inv_val_eq_harmonic`: the reciprocals of the representatives sum to $`H_{n-1}`,
+  the residue $`0` contributing $`0^{-1} = 0`.
+* {forward}`ZMod.sum_inv_val_le_one_add_log`: a logarithmic bound for reciprocal representatives.
+* {forward}`ZMod.sum_Ico_mul`: splitting an integer interval into complete residue blocks.
+* {forward}`ZMod.sum_ite_dvd_val`: summing over the representatives that are multiples of $`n / m`.
+* {forward}`ZMod.prodEquivPi_natCast`, {forward}`ZMod.natCast_eq_prodEquivPi_symm_iff`: the Chinese
+  remainder equivalence sends the residue of $`n` to its tuple of residues.
+* {forward}`ZMod.card_filter_forall_natCast_val`: counting independent conditions on coprime
+  factors.
+* {forward}`ZMod.card_filter_range_forall_mem_primeFactors`: counting residue conditions at the
+  primes of a squarefree modulus.
+* {forward}`ZMod.natCard_aeval_eq_zero_eq_prod_primeFactors`: the number of roots of an integer
+  polynomial modulo $`n` is multiplicative over the prime-power factorization of $`n`.
+* {forward}`ZMod.natCard_aeval_eq_zero_eq_zero_of_dvd`: an integer polynomial with no roots modulo
+  $`m` has none modulo any multiple of $`m`.
+* {forward}`ZMod.card_filter_not_self_dvd_val`: the residues whose representative the modulus does
+  not divide, the base case of such a count.
+* {forward}`ZMod.card_filter_dvd_val_and_ne_zero`: the nonzero residues whose representative $`k`
+  divides.
+* {forward}`ZMod.card_filter_not_isUnit_prime_pow`: modulo a positive prime power $`p^k`, exactly
+  $`p^{k - 1}` residues are not units, namely those reducing to zero modulo $`p`.
+* {forward}`ZMod.card_filter_castHom_eq`: for $`m \mid n`, each fibre of the reduction
+  {forward_lean}`ZMod n → ZMod m` has $`n / m` elements.
+* {forward}`ZMod.card_filter_mul_eq_of_isUnit`: a unit modulo $`n` has as many factorisations `a c`
+  as there are units modulo $`n`.
+* {forward}`ZMod.card_filter_mul_eq_zero_prime_sq`: zero has $`3p^2 - 2p` factorisations `a c`
+  modulo $`p^2`.
+* {forward}`ZMod.card_filter_range_natCast_add_one_eq`: the number of $`k < n` with
+  $`k + 1 \equiv a(\operatorname{mod}(d))`.
+* {forward}`ZMod.card_filter_val_sub_one_lt`, {forward}`ZMod.card_filter_not_val_sub_one_lt`: for
+  $`r \le d`, exactly $`r` residues $`a` modulo $`d` have `(a - 1).val < r`, and $`d - r` do not.
+* {forward}`ZMod.card_filter_piFinset_range_mul`: a condition on the reduction modulo $`n` of the
+  points of the box `∏ j, [0, m j * n)` holds at `∏ j, m j` times as many points as residues.
+* {forward}`TauCeti.prod_sub_le_mul_card_filter_sum_mul_modEq`: a solvable linear congruence modulo
+  $`G` has at least `G⁻¹ ∏ j, (L j + 1 - G)` solutions in the box `∏ j, [0, L j]`.
 -/
 
 public section
@@ -97,7 +106,7 @@ namespace ZMod
 
 variable {m n : ℕ}
 
-/-- There are `φ(n)` unit residues modulo a nonzero natural number `n`. -/
+/-- There are $`\varphi(n)` unit residues modulo a nonzero natural number {lean}`n`. -/
 @[simp]
 theorem card_filter_isUnit (n : ℕ) [NeZero n] : #{b : ZMod n | IsUnit b} = n.totient := by
   classical
@@ -105,9 +114,9 @@ theorem card_filter_isUnit (n : ℕ) [NeZero n] : #{b : ZMod n | IsUnit b} = n.t
     (Submonoid.unitsTypeEquivIsUnitSubmonoid (M := ZMod n)).toEquiv).symm.trans
       (card_units_eq_totient n)
 
-/-- **Summing a function of the reduction modulo a divisor.** For `m ∣ n`, a function of the
-reduction modulo `m` summed over the residues modulo `n` is `n / m` times its sum over the residues
-modulo `m`: every fibre of the reduction has `n / m` elements. -/
+/-- *Summing a function of the reduction modulo a divisor.* For $`m \mid n`, a function of the
+reduction modulo {lean}`m` summed over the residues modulo {lean}`n` is $`n / m` times its sum over
+the residues modulo {lean}`m`: every fibre of the reduction has $`n / m` elements. -/
 theorem sum_comp_natCast_val {M : Type*} [AddCommMonoid M] [NeZero m] [NeZero n] (hmn : m ∣ n)
     (f : ZMod m → M) : ∑ x : ZMod n, f (x.val : ZMod m) = (n / m) • ∑ y : ZMod m, f y := by
   have hφ : Function.Surjective (castHom hmn (ZMod m) : ZMod n →+ ZMod m) :=
@@ -119,17 +128,17 @@ theorem sum_comp_natCast_val {M : Type*} [AddCommMonoid M] [NeZero m] [NeZero n]
     Nat.eq_div_of_mul_eq_left (NeZero.ne m) hker.symm] using
     AddMonoidHom.sum_comp_of_surjective _ hφ f
 
-/-- **Counting a condition on the reduction modulo a divisor.** For `m ∣ n`, the residues modulo
-`n` whose reduction modulo `m` satisfies `Q` are `n / m` times as many as the residues modulo `m`
-satisfying `Q`, stated without the quotient. -/
+/-- *Counting a condition on the reduction modulo a divisor.* For $`m \mid n`, the residues modulo
+{lean}`n` whose reduction modulo {lean}`m` satisfies {lean}`Q` are $`n / m` times as many as the
+residues modulo {lean}`m` satisfying {lean}`Q`, stated without the quotient. -/
 theorem mul_card_filter_natCast_val [NeZero m] [NeZero n] (hmn : m ∣ n)
     (Q : ZMod m → Prop) [DecidablePred Q] :
     m * #{x : ZMod n | Q (x.val : ZMod m)} = n * #{y : ZMod m | Q y} := by
   rw [card_filter, card_filter, sum_comp_natCast_val hmn fun y ↦ if Q y then 1 else 0,
     smul_eq_mul, ← mul_assoc, Nat.mul_div_cancel' hmn]
 
-/-- **Summing over a fibre of the reduction.** The residues modulo `k * m` that reduce to
-`x : ZMod m` have the representatives `x.val + m * j` for `j < k`, so a function of the
+/-- *Summing over a fibre of the reduction.* The residues modulo $`k \cdot m` that reduce to
+{lean}`x : ZMod m` have the representatives `x.val + m * j` for $`j < k`, so a function of the
 representative summed over them is its sum over these. -/
 theorem sum_val_filter_castHom_eq_sum_range {M : Type*} [AddCommMonoid M] {k : ℕ} [NeZero k]
     [NeZero m] (x : ZMod m) (f : ℕ → M) :
@@ -154,9 +163,9 @@ theorem sum_val_filter_castHom_eq_sum_range {M : Type*} [AddCommMonoid M] {k : �
   · rw [Nat.add_mul_div_left _ _ hm, Nat.div_eq_of_lt x.val_lt, zero_add]
   · rw [← (mem_filter.1 hi).2, Nat.mod_add_div]
 
-/-- **Summing the reciprocals of the representatives.** The reciprocals of the least nonnegative
-representatives of the residues modulo `n` sum to the harmonic number `H_{n-1}`; the residue `0`
-contributes `0⁻¹ = 0`. -/
+/-- *Summing the reciprocals of the representatives.* The reciprocals of the least nonnegative
+representatives of the residues modulo {lean}`n` sum to the harmonic number $`H_{n-1}`; the residue
+$`0` contributes $`0^{-1} = 0`. -/
 theorem sum_inv_val_eq_harmonic {K : Type*} [DivisionRing K] [CharZero K] [NeZero n] :
     ∑ x : ZMod n, ((x.val : ℕ) : K)⁻¹ = harmonic (n - 1) := by
   rw [sum_val_eq_sum_range (fun i ↦ ((i : ℕ) : K)⁻¹)]
@@ -210,9 +219,9 @@ theorem sum_Ico_mul {A : Type*} [AddCommMonoid A] [NeZero n] (l u : ℤ) (f : �
     simp only [mem_Ico]
     constructor <;> nlinarith
 
-/-- **Summing over the multiples of `n / m`.** For `m ∣ n`, the representatives modulo `n` that
-are multiples of `n / m` are the `(n / m) y` with `y < m`, so a function of the quotient summed
-over them is its sum over the residues modulo `m`. -/
+/-- *Summing over the multiples of $`n / m`.* For $`m \mid n`, the representatives modulo {lean}`n`
+that are multiples of $`n / m` are the `(n / m) y` with $`y < m`, so a function of the quotient
+summed over them is its sum over the residues modulo {lean}`m`. -/
 theorem sum_ite_dvd_val {M : Type*} [AddCommMonoid M] [NeZero m] [NeZero n] (hmn : m ∣ n)
     (f : ℕ → M) :
     ∑ x : ZMod n, (if n / m ∣ x.val then f (x.val / (n / m)) else 0) = ∑ y : ZMod m, f y.val := by
@@ -229,7 +238,7 @@ theorem sum_ite_dvd_val {M : Type*} [AddCommMonoid M] [NeZero m] [NeZero n] (hmn
       ⟨mem_range.mpr (Nat.mul_lt_mul_of_pos_right (mem_range.mp hq) hL), dvd_mul_left L q⟩
   · exact mem_range.mpr (Nat.div_lt_of_lt_mul (mul_comm m L ▸ mem_range.mp (mem_filter.mp hi).1))
 
-/-- **All residues but zero have a representative the modulus does not divide.** A representative
+/-- *All residues but zero have a representative the modulus does not divide.* A representative
 is smaller than the modulus, so the modulus divides it exactly when it vanishes. -/
 @[simp]
 theorem card_filter_not_self_dvd_val [NeZero m] : #{z : ZMod m | ¬m ∣ z.val} = m - 1 := by
@@ -237,8 +246,9 @@ theorem card_filter_not_self_dvd_val [NeZero m] : #{z : ZMod m | ¬m ∣ z.val} 
   simp only [← natCast_eq_zero_iff, natCast_zmod_val]
   rw [filter_ne', card_erase_of_mem (mem_univ 0), card_univ, ZMod.card]
 
-/-- **Counting the nonzero residues with representative divisible by `k`.** Modulo `m > 0`, these
-are the residues of the multiples `k, 2k, …` below `m`, so there are `(m - 1) / k` of them. -/
+/-- *Counting the nonzero residues with representative divisible by {lean}`k`.* Modulo $`m > 0`,
+these are the residues of the multiples $`k, 2k, \ldots` below {lean}`m`, so there are
+$`(m - 1) / k` of them. -/
 theorem card_filter_dvd_val_and_ne_zero [NeZero m] (k : ℕ) :
     #{z : ZMod m | k ∣ z.val ∧ z ≠ 0} = (m - 1) / k := by
   rw [← Nat.card_multiples', Nat.succ_eq_add_one, Nat.sub_add_cancel NeZero.one_le]
@@ -246,8 +256,8 @@ theorem card_filter_dvd_val_and_ne_zero [NeZero m] (k : ℕ) :
     fun i hi ↦ val_natCast_of_lt ?_ <;>
     simp_all [val_lt, Nat.mod_eq_of_lt, ← val_eq_zero]
 
-/-- **Counting the nonunits modulo a prime power.** Modulo a positive power `p ^ k` of a prime,
-the nonunits are the residues reducing to zero modulo `p`, so there are `p ^ (k - 1)` of them. -/
+/-- *Counting the nonunits modulo a prime power.* Modulo a positive power $`p^k` of a prime, the
+nonunits are the residues reducing to zero modulo {lean}`p`, so there are $`p^{k - 1}` of them. -/
 theorem card_filter_not_isUnit_prime_pow (p k : ℕ) [Fact p.Prime] (hk : k ≠ 0) :
     #{x : ZMod (p ^ k) | ¬IsUnit x} = p ^ (k - 1) := by
   have hp := (Fact.out : p.Prime).pos
@@ -262,8 +272,8 @@ theorem card_filter_not_isUnit_prime_pow (p k : ℕ) [Fact p.Prime] (hk : k ≠ 
   refine Nat.eq_of_mul_eq_mul_left hp ?_
   rw [h, ← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hk)]
 
-/-- **The fibres of the reduction modulo a divisor.** For `m ∣ n`, each fibre of the reduction
-`ZMod n → ZMod m` has `n / m` elements. -/
+/-- *The fibres of the reduction modulo a divisor.* For $`m \mid n`, each fibre of the reduction
+{lean}`ZMod n → ZMod m` has $`n / m` elements. -/
 theorem card_filter_castHom_eq [NeZero m] [NeZero n] (hmn : m ∣ n) (y : ZMod m) :
     #{x : ZMod n | castHom hmn (ZMod m) x = y} = n / m := by
   have h := mul_card_filter_natCast_val hmn (· = y)
@@ -271,8 +281,9 @@ theorem card_filter_castHom_eq [NeZero m] [NeZero n] (hmn : m ∣ n) (y : ZMod m
   simp only [castHom_apply, cast_eq_val]
   exact Nat.eq_div_of_mul_eq_right (NeZero.ne m) h
 
-/-- **Factorisations of a unit.** A unit `u` modulo `n` is a product `a c` in as many ways as there
-are units modulo `n`: the factor `a` is any unit, and it determines `c = a⁻¹ u`. -/
+/-- *Factorisations of a unit.* A unit {lean}`u` modulo {lean}`n` is a product `a c` in as many ways
+as there are units modulo {lean}`n`: the factor $`a` is any unit, and it determines $`c = a^{-1} u`.
+-/
 theorem card_filter_mul_eq_of_isUnit [NeZero n] {u : ZMod n} (hu : IsUnit u) :
     #{x : ZMod n × ZMod n | x.1 * x.2 = u} = #{x : ZMod n | IsUnit x} := by
   refine card_bij' (fun x _ ↦ x.1) (fun a _ ↦ (a, a⁻¹ * u)) (fun x hx ↦ ?_) (fun a ha ↦ ?_)
@@ -285,8 +296,8 @@ theorem card_filter_mul_eq_of_isUnit [NeZero n] {u : ZMod n} (hu : IsUnit u) :
     refine Prod.ext_iff.2 ⟨rfl, ?_⟩
     rw [← hx, ← mul_assoc, inv_mul_of_unit _ (isUnit_of_mul_isUnit_left (hx ▸ hu)), one_mul]
 
-/-- **Factorisations of zero modulo `p ^ 2`.** Zero is a product `a c` modulo `p ^ 2` in `3p² - 2p`
-ways: both factors reduce to zero modulo `p`, or one of them is zero and the other a unit. -/
+/-- *Factorisations of zero modulo $`p^2`.* Zero is a product `a c` modulo $`p^2` in $`3p^2 - 2p`
+ways: both factors reduce to zero modulo {lean}`p`, or one of them is zero and the other a unit. -/
 theorem card_filter_mul_eq_zero_prime_sq (p : ℕ) [Fact p.Prime] :
     #{x : ZMod (p ^ 2) × ZMod (p ^ 2) | x.1 * x.2 = 0} + 2 * p = 3 * p ^ 2 := by
   have hunit := isUnit_prime_pow_iff_castHom_ne_zero p 2 two_ne_zero
@@ -336,23 +347,23 @@ theorem card_filter_mul_eq_zero_prime_sq (p : ℕ) [Fact p.Prime] :
   zify [hp]
   ring
 
-/-- The Chinese remainder equivalence sends the residue of `n` modulo `∏ i, a i` to the tuple of its
-residues modulo the `a i`. -/
+/-- The Chinese remainder equivalence sends the residue of {lean}`n` modulo {lean}`∏ i, a i` to the
+tuple of its residues modulo the `a i`. -/
 theorem prodEquivPi_natCast {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (hcop : Pairwise (Nat.Coprime on a)) (n : ℕ) :
     prodEquivPi a hcop n = fun i => (n : ZMod (a i)) := by
   rw [map_natCast, Pi.natCast_def]
 
-/-- The residue of `n` modulo `∏ i, a i` is the residue with residue tuple `b` exactly when the
-residue of `n` modulo each `a i` is `b i`. -/
+/-- The residue of {lean}`n` modulo {lean}`∏ i, a i` is the residue with residue tuple {lean}`b`
+exactly when the residue of {lean}`n` modulo each `a i` is `b i`. -/
 theorem natCast_eq_prodEquivPi_symm_iff {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (hcop : Pairwise (Nat.Coprime on a)) (n : ℕ) (b : ∀ i, ZMod (a i)) :
     (n : ZMod (∏ i, a i)) = (prodEquivPi a hcop).symm b ↔ ∀ i, (n : ZMod (a i)) = b i := by
   rw [RingEquiv.eq_symm_apply, prodEquivPi_natCast, funext_iff]
 
-/-- **Counting independent conditions on coprime factors.** If the moduli `a i` are pairwise
-coprime, the residues modulo `∏ i, a i` whose reduction modulo each `a i` satisfies `Q i` are
-counted by the product over `i` of the residues modulo `a i` satisfying `Q i`. -/
+/-- *Counting independent conditions on coprime factors.* If the moduli `a i` are pairwise
+coprime, the residues modulo {lean}`∏ i, a i` whose reduction modulo each `a i` satisfies `Q i` are
+counted by the product over $`i` of the residues modulo `a i` satisfying `Q i`. -/
 theorem card_filter_forall_natCast_val {ι : Type*} [Fintype ι] (a : ι → ℕ)
     (hcop : Pairwise (Nat.Coprime on a)) [∀ i, NeZero (a i)]
     (Q : ∀ i, ZMod (a i) → Prop) [∀ i, DecidablePred (Q i)] :
@@ -368,9 +379,9 @@ theorem card_filter_forall_natCast_val {ι : Type*} [Fintype ι] (a : ι → ℕ
       Equiv.subtypePiEquivPi
   simpa only [Fintype.card_subtype, Fintype.card_pi] using Fintype.card_congr e
 
-/-- **Counting local conditions modulo a squarefree number.** For squarefree `d`, the
-representatives `n < d` whose residue modulo every prime `p ∣ d` lies in a prescribed set `Ω p`
-are counted by `∏_{p ∣ d} #(Ω p)`. -/
+/-- *Counting local conditions modulo a squarefree number.* For squarefree {lean}`d`, the
+representatives $`n < d` whose residue modulo every prime $`p \mid d` lies in a prescribed set
+$`\Omega p` are counted by `∏_{p ∣ d} #(Ω p)`. -/
 theorem card_filter_range_forall_mem_primeFactors {d : ℕ} (hd : Squarefree d)
     (Ω : (p : ℕ) → Finset (ZMod p)) :
     #{k ∈ range d | ∀ p ∈ d.primeFactors, (k : ZMod p) ∈ Ω p} = ∏ p ∈ d.primeFactors, #(Ω p) := by
@@ -397,9 +408,9 @@ theorem card_filter_range_forall_mem_primeFactors {d : ℕ} (hd : Squarefree d)
   rw [← h]
   simp only [Subtype.forall]
 
-/-- **Counting roots prime power by prime power.** For `n ≠ 0`, the number of roots modulo `n` of
-an integer polynomial `P` is the product, over the primes `p ∣ n`, of its numbers of roots modulo
-the exact prime powers `p ^ vₚ(n)`. -/
+/-- *Counting roots prime power by prime power.* For $`n \ne 0`, the number of roots modulo
+{lean}`n` of an integer polynomial {lean}`P` is the product, over the primes $`p \mid n`, of its
+numbers of roots modulo the exact prime powers $`p^v_p(n)`. -/
 theorem natCard_aeval_eq_zero_eq_prod_primeFactors (hn : n ≠ 0) (P : Polynomial ℤ) :
     Nat.card {x : ZMod n // Polynomial.aeval x P = 0} =
       ∏ p ∈ n.primeFactors,
@@ -417,8 +428,9 @@ theorem natCard_aeval_eq_zero_eq_prod_primeFactors (hn : n ≠ 0) (P : Polynomia
   rw [Nat.card_congr e', Nat.card_pi, Finset.prod_coe_sort n.primeFactors
     (fun p ↦ Nat.card {y : ZMod (p ^ n.factorization p) // Polynomial.aeval y P = 0})]
 
-/-- **No roots modulo a divisor.** If an integer polynomial `P` has no roots modulo `m`, then it
-has none modulo any multiple `n` of `m`, since a root modulo `n` reduces to one modulo `m`. -/
+/-- *No roots modulo a divisor.* If an integer polynomial {lean}`P` has no roots modulo {lean}`m`,
+then it has none modulo any multiple {lean}`n` of {lean}`m`, since a root modulo {lean}`n` reduces
+to one modulo {lean}`m`. -/
 theorem natCard_aeval_eq_zero_eq_zero_of_dvd (hmn : m ∣ n) {P : Polynomial ℤ}
     (hP : ∀ y : ZMod m, Polynomial.aeval y P ≠ 0) :
     Nat.card {x : ZMod n // Polynomial.aeval x P = 0} = 0 := by
@@ -430,8 +442,9 @@ section ShiftedRepresentative
 
 variable {d : ℕ} [NeZero d]
 
-/-- Among `0, …, n - 1`, the number of `k` with `k + 1 ≡ a (mod d)` is `⌊n / d⌋`, plus one when the
-shifted representative `(a - 1).val` is below `n % d`. -/
+/-- Among $`0, \ldots, n - 1`, the number of $`k` with $`k + 1 \equiv a(\operatorname{mod}(d))` is
+$`\lfloor n / d\rfloor`, plus one when the shifted representative {lean}`(a - 1).val` is below
+{lean}`n % d`. -/
 theorem card_filter_range_natCast_add_one_eq (n : ℕ) (a : ZMod d) :
     #{k ∈ range n | ((k + 1 : ℕ) : ZMod d) = a} =
       n / d + if (a - 1).val < n % d then 1 else 0 := by
@@ -442,7 +455,7 @@ theorem card_filter_range_natCast_add_one_eq (n : ℕ) (a : ZMod d) :
   rw [h, ← Nat.count_eq_card_filter_range, Nat.count_modEq_card n (NeZero.pos d),
     Nat.mod_eq_of_lt (val_lt _)]
 
-/-- For `r ≤ d`, exactly `r` residues `a` modulo `d` have `(a - 1).val < r`. -/
+/-- For $`r \le d`, exactly {lean}`r` residues $`a` modulo {lean}`d` have `(a - 1).val < r`. -/
 theorem card_filter_val_sub_one_lt {r : ℕ} (hr : r ≤ d) :
     #{a : ZMod d | (a - 1).val < r} = r := by
   -- `a ↦ a - 1` permutes the residues, and the representatives are `0, …, d - 1`.
@@ -451,7 +464,7 @@ theorem card_filter_val_sub_one_lt {r : ℕ} (hr : r ≤ d) :
   rw [sum_val_eq_sum_range (fun i => if i < r then 1 else 0), ← card_filter,
     range_eq_Ico, Ico_filter_lt_of_le_right hr, Nat.card_Ico, Nat.sub_zero]
 
-/-- For `r ≤ d`, exactly `d - r` residues `a` modulo `d` have `r ≤ (a - 1).val`. -/
+/-- For $`r \le d`, exactly $`d - r` residues $`a` modulo {lean}`d` have `r ≤ (a - 1).val`. -/
 theorem card_filter_not_val_sub_one_lt {r : ℕ} (hr : r ≤ d) :
     #{a : ZMod d | ¬(a - 1).val < r} = d - r := by
   have h := card_filter_add_card_filter_not (s := univ) fun a : ZMod d => (a - 1).val < r
@@ -462,9 +475,9 @@ end ShiftedRepresentative
 
 section Box
 
-/-- Reduction modulo `n` maps the box `∏ j, [0, m j * n)` onto the residues `ι → ZMod n`, each
-residue having `∏ j, m j` preimages; so a condition on the reduction holds at `∏ j, m j` times
-as many points of the box as residues. -/
+/-- Reduction modulo {lean}`n` maps the box `∏ j, [0, m j * n)` onto the residues
+{lean}`ι → ZMod n`, each residue having {lean}`∏ j, m j` preimages; so a condition on the reduction
+holds at {lean}`∏ j, m j` times as many points of the box as residues. -/
 theorem card_filter_piFinset_range_mul {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ} [NeZero n]
     (m : ι → ℕ) (P : (ι → ZMod n) → Prop) [DecidablePred P] :
     #{x ∈ Fintype.piFinset fun j ↦ range (m j * n) | P fun j ↦ (x j : ZMod n)} =
@@ -501,9 +514,9 @@ end ZMod
 
 namespace TauCeti
 
-/-- **Lattice points of a box on a linear congruence.** If `G > 0` and the congruence
+/-- *Lattice points of a box on a linear congruence.* If $`G > 0` and the congruence
 `∑ j, r j * x j ≡ c (mod G)` has an integer solution, then at least `G⁻¹ ∏ j, (L j + 1 - G)` points
-`x` of the box `∏ j, [0, L j]` satisfy it, the differences being truncated at zero. -/
+$`x` of the box `∏ j, [0, L j]` satisfy it, the differences being truncated at zero. -/
 theorem prod_sub_le_mul_card_filter_sum_mul_modEq {ι : Type*} [Fintype ι] [DecidableEq ι]
     {G : ℕ} (hG : 0 < G) (r : ι → ℤ) {c : ℤ} (hc : ∃ μ : ι → ℤ, ∑ j, r j * μ j ≡ c [ZMOD G])
     (L : ι → ℕ) :

@@ -9,6 +9,8 @@ public import Mathlib.Data.Int.ModEq
 
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # The Chinese remainder theorem for arbitrary integer moduli
 
@@ -16,19 +18,19 @@ Two integer congruences have a common solution precisely when their residues agr
 greatest common divisor of their moduli. The statement includes negative and zero moduli; in
 particular, congruence modulo zero is equality.
 
-Mathlib's `Int.modEq_and_modEq_iff_modEq_lcm` then describes the solution set, when nonempty, as
-one congruence class modulo the least common multiple.
+Mathlib's {name}`Int.modEq_and_modEq_iff_modEq_lcm` then describes the solution set, when nonempty,
+as one congruence class modulo the least common multiple.
 
 ## Reference
 
-Victor Shoup, *A Computational Introduction to Number Theory and Algebra*, Exercise 2.18.
+Victor Shoup, _A Computational Introduction to Number Theory and Algebra_, Exercise 2.18.
 
 ## Provenance
 
 The constructive proof was extracted from the principal-congruence-subgroup argument in
-`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic`. That argument was ported from
-Chris Birkbeck's AINTLIB project (Apache-2.0), file
-`LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Foundation.lean`.
+{module -checked}`TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic`. That argument was
+ported from Chris Birkbeck's AINTLIB project (Apache-2.0), file
+LeanModularForms/HeckeRIngs/GLn/CongruenceHecke/Foundation.lean.
 -/
 
 public section
@@ -37,8 +39,9 @@ namespace Int
 
 variable {m n x y : ℤ}
 
-/-- **Compatible integer congruences have a common solution.** If `x` and `y` agree modulo
-`gcd(m, n)`, then some integer agrees with `x` modulo `m` and with `y` modulo `n`.
+/-- *Compatible integer congruences have a common solution.* If {lean}`x` and {lean}`y` agree modulo
+$`\gcd(m, n)`, then some integer agrees with {lean}`x` modulo {lean}`m` and with {lean}`y` modulo
+{lean}`n`.
 
 No sign or nonzero hypotheses on the moduli are needed. -/
 theorem exists_modEq_and_modEq_of_modEq_gcd (h : x ≡ y [ZMOD ↑(Int.gcd m n)]) :
@@ -50,9 +53,9 @@ theorem exists_modEq_and_modEq_of_modEq_gcd (h : x ≡ y [ZMOD ↑(Int.gcd m n)]
   rw [eq_add_of_sub_eq' hk, Int.gcd_eq_gcd_ab]
   ring
 
-/-- **The compatibility criterion for two integer congruences.** Congruences to `x` modulo `m`
-and to `y` modulo `n` have a simultaneous solution exactly when `x` and `y` agree modulo
-`gcd(m, n)`.
+/-- *The compatibility criterion for two integer congruences.* Congruences to {lean}`x` modulo
+{lean}`m` and to {lean}`y` modulo {lean}`n` have a simultaneous solution exactly when {lean}`x` and
+{lean}`y` agree modulo $`\gcd(m, n)`.
 
 There are no sign or nonzero assumptions: a zero modulus imposes equality. -/
 theorem exists_modEq_and_modEq_iff_modEq_gcd :

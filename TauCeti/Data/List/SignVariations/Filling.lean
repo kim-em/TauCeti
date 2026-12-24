@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Data.List.SignVariations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sign variations under deletion, filling and alternation
 
 Deleting entries of a list never increases its number of sign variations
-(`List.Sublist.signVariations_le`). Consequently, giving the zero entries of a list nonzero values
-never decreases it (`List.signVariations_le_of_forall₂`), and the zero entries can always be given
-values `±1` without changing it (`List.exists_forall₂_signVariations_eq`): each zero takes the
-sign of the nearest nonzero entry to its left, or to its right when there is none.
+({forward}`List.Sublist.signVariations_le`). Consequently, giving the zero entries of a list nonzero
+values never decreases it ({forward}`List.signVariations_le_of_forall₂`), and the zero entries can
+always be given values $`\pm1` without changing it
+({forward}`List.exists_forall₂_signVariations_eq`): each zero takes the sign of the nearest nonzero
+entry to its left, or to its right when there is none.
 
-For a tuple `y` of `n + 1` nonzero entries and its alternation `y'ᵢ = (-1)ⁱ yᵢ`, every adjacent pair
-is a sign change of exactly one of `y` and `y'`, so their sign variations add up to `n`
-(`List.signVariations_ofFn_add_signVariations_ofFn_alternate`).
+For a tuple $`y` of $`n + 1` nonzero entries and its alternation $`y'_i = (-1)^i y_i`, every
+adjacent pair is a sign change of exactly one of $`y` and $`y'`, so their sign variations add up to
+$`n` ({forward}`List.signVariations_ofFn_add_signVariations_ofFn_alternate`).
 -/
 
 public section
@@ -56,7 +60,7 @@ section Ring
 
 variable {R : Type*} [Ring R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- The zero entries of a list can be given values `±1` without changing its number of sign
+/-- The zero entries of a list can be given values $`\pm1` without changing its number of sign
 variations. -/
 theorem exists_forall₂_signVariations_eq (l : List R) :
     ∃ l' : List R, Forall₂ (fun a b ↦ (a ≠ 0 → b = a) ∧ (a = 0 → b = 1 ∨ b = -1)) l l' ∧
@@ -106,9 +110,9 @@ theorem exists_forall₂_signVariations_eq (l : List R) :
   rw [← hdl, ← hS]
   exact (sublist_cons_self d l').signVariations_le
 
-/-- For a tuple `y` of `n + 1` nonzero entries and its alternation `y'ᵢ = (-1)ⁱ yᵢ`, the sign
-variations of `y` and `y'` add up to `n`: every adjacent pair is a sign change of exactly one of
-them. -/
+/-- For a tuple {lean}`y` of $`n + 1` nonzero entries and its alternation $`y'_i = (-1)^i y_i`, the
+sign variations of {lean}`y` and $`y'` add up to {lean}`n`: every adjacent pair is a sign change of
+exactly one of them. -/
 theorem signVariations_ofFn_add_signVariations_ofFn_alternate {n : ℕ} (y : Fin (n + 1) → R)
     (hy : ∀ i, y i ≠ 0) :
     signVariations (ofFn y) + signVariations (ofFn fun i : Fin (n + 1) ↦ (-1) ^ (i : ℕ) * y i) =

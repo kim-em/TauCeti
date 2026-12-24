@@ -7,20 +7,22 @@ module
 
 public import Mathlib.Data.Set.Image
 import Mathlib.Data.Quot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of sets under compositions
 
 This file contains elementary lemmas about images of sets under composed functions and preimages
 under an injective function. A function whose range is contained in the range of an injection
-factors uniquely through it (`Function.Injective.existsUnique_comp_eq_of_range_subset`).
-The complement of the range of the inclusion `Subtype.val : sᶜ → α` is `s`
-(`Set.compl_range_subtypeVal_compl`): this is how a closed boundary `s` of a space is recovered
-from the inclusion of the open part `sᶜ`.
-The file also describes the smallest set stable under an involution containing a given set.
-A set disjoint from its
-preimage under an involution extends to a set that meets every two-element orbit exactly once
-(`Function.Involutive.exists_superset_disjoint_preimage`).
+factors uniquely through it ({forward}`Function.Injective.existsUnique_comp_eq_of_range_subset`).
+The complement of the range of the inclusion {forward_lean}`(Subtype.val : (sᶜ : Set α) → α)` is
+$`s` ({forward}`Set.compl_range_subtypeVal_compl`): this is how a closed boundary $`s` of a space is
+recovered from the inclusion of the open part $`s^c`. The file also describes the smallest set
+stable under an involution containing a given set. A set disjoint from its preimage under an
+involution extends to a set that meets every two-element orbit exactly once
+({forward}`Function.Involutive.exists_superset_disjoint_preimage`).
 -/
 
 public section
@@ -29,16 +31,18 @@ open Function Set
 
 namespace TauCeti
 
-/-- If `c` maps `A` onto `S` with the point `ζ ∈ S` deleted, then restoring the value `g ζ` to the
-image of `A` under `g ∘ c` recovers the image of `S` under `g`. -/
+/-- If {lean}`c` maps {lean}`A` onto {lean}`S` with the point $`\zeta \in S` deleted, then restoring
+the value {lean}`g ζ` to the image of {lean}`A` under $`g \circ c` recovers the image of {lean}`S`
+under {lean}`g`. -/
 lemma insert_image_comp_of_image_eq_sdiff_singleton {α β γ : Type*} {c : α → β}
     {g : β → γ} {A : Set α} {S : Set β} {ζ : β} (hc : c '' A = S \ {ζ}) (hζ : ζ ∈ S) :
     insert (g ζ) ((g ∘ c) '' A) = g '' S := by
   rw [image_comp, hc, ← image_insert_eq, insert_sdiff_self_of_mem hζ]
 
-/-- If `g'` and `g` are intertwined by `ι` along `f` on `s ∩ A`, `f` maps `s ∩ A` into `B`, and for
-`z ∈ s` with `f z ∈ B` the point `g' (f z)` lies in `U` exactly when `z ∈ A`, then the image of
-`g '' (s ∩ A)` under `ι` is the part in `U` of the image under `g'` of `f '' s ∩ B`. -/
+/-- If {lean}`g'` and {lean}`g` are intertwined by {lean}`ι` along {lean}`f` on $`s \cap A`,
+{lean}`f` maps $`s \cap A` into {lean}`B`, and for $`z \in s` with $`f z \in B` the point
+$`g'(f(z))` lies in {lean}`U` exactly when $`z \in A`, then the image of $`g '' (s \cap A)` under
+{lean}`ι` is the part in {lean}`U` of the image under {lean}`g'` of $`f '' s \cap B`. -/
 lemma image_image_inter_eq_inter_image {α β γ δ : Type*} {A s : Set α} {B : Set β} {U : Set δ}
     {f : α → β} {g : α → γ} {g' : β → δ} {ι : γ → δ} (hform : ∀ z ∈ s ∩ A, g' (f z) = ι (g z))
     (hAB : MapsTo f (s ∩ A) B) (hU : ∀ z ∈ s, f z ∈ B → (g' (f z) ∈ U ↔ z ∈ A)) :
@@ -49,7 +53,7 @@ end TauCeti
 
 namespace Set
 
-/-- The complement of the range of the inclusion of `sᶜ` is `s`. -/
+/-- The complement of the range of the inclusion of $`s^c` is {lean}`s`. -/
 theorem compl_range_subtypeVal_compl {α : Type*} {s : Set α} :
     (range (Subtype.val : ↥sᶜ → α))ᶜ = s := by
   rw [Subtype.range_coe, compl_compl]
@@ -67,11 +71,12 @@ theorem existsUnique_comp_eq_of_range_subset {g : α → γ} (hf : Injective f)
   obtain ⟨h, hh⟩ := range_subset_range_iff_exists_comp.mp hg
   exact ⟨h, hh.symm, fun h' hh' ↦ hf.comp_left (hh'.trans hh)⟩
 
-/-- An injective function `f` pulls the range of `f ∘ g` back to the range of `g`. -/
+/-- An injective function {lean}`f` pulls the range of $`f \circ g` back to the range of {lean}`g`.
+-/
 theorem preimage_range_comp (hf : Injective f) (g : α → β) : f ⁻¹' range (f ∘ g) = range g := by
   rw [range_comp, hf.preimage_image]
 
-/-- The fibre of an injective function `f` over `f a` is `{a}`. -/
+/-- The fibre of an injective function {lean}`f` over {lean}`f a` is {lean}`({a} : Set _)`. -/
 theorem preimage_singleton (hf : Injective f) (a : β) : f ⁻¹' {f a} = {a} := by
   rw [← image_singleton, hf.preimage_image]
 
@@ -81,22 +86,23 @@ namespace Function.Involutive
 
 variable {α : Type*} {f : α → α}
 
-/-- For an involution `f`, the union of a set `s` with its preimage under `f` is stable under `f`:
-it is the smallest such set containing `s`. -/
+/-- For an involution {lean}`f`, the union of a set {lean}`s` with its preimage under {lean}`f` is
+stable under {lean}`f`: it is the smallest such set containing {lean}`s`. -/
 theorem preimage_union_preimage (hf : Involutive f) (s : Set α) :
     f ⁻¹' (s ∪ f ⁻¹' s) = s ∪ f ⁻¹' s := by
   rw [preimage_union, hf.preimage s, union_comm]
 
-/-- For an involution `f`, if `t` is disjoint from `s ∪ f ⁻¹' s`, then `s` is disjoint from
-`t ∪ f ⁻¹' t`. -/
+/-- For an involution {lean}`f`, if {lean}`t` is disjoint from {lean}`s ∪ f ⁻¹' s`, then {lean}`s`
+is disjoint from {lean}`t ∪ f ⁻¹' t`. -/
 theorem disjoint_union_preimage (hf : Involutive f) {s t : Set α}
     (h : Disjoint (s ∪ f ⁻¹' s) t) : Disjoint s (t ∪ f ⁻¹' t) :=
   disjoint_union_right.2 ⟨disjoint_of_subset_left subset_union_left h,
     disjoint_left.2 fun x hx hfx ↦ disjoint_left.1 h (Or.inr (by rwa [mem_preimage, hf x])) hfx⟩
 
-/-- **Extending a partial transversal of an involution.** If `S` is disjoint from `f ⁻¹' S`, it
-lies in a set `T` disjoint from `f ⁻¹' T` such that every point outside `T ∪ f ⁻¹' T` is fixed
-by `f`; that is, `T` holds one point of every orbit `{a, f a}` with `f a ≠ a`. -/
+/-- *Extending a partial transversal of an involution.* If {lean}`S` is disjoint from
+{lean}`f ⁻¹' S`, it lies in a set $`T` disjoint from {forward_lean}`f ⁻¹' T` such that every point
+outside {forward_lean}`T ∪ f ⁻¹' T` is fixed by {lean}`f`; that is, $`T` holds one point of every
+orbit $`\{a, f(a)\}` with $`f a \ne a`. -/
 theorem exists_superset_disjoint_preimage (hf : Involutive f) {S : Set α}
     (hS : Disjoint S (f ⁻¹' S)) :
     ∃ T, S ⊆ T ∧ Disjoint T (f ⁻¹' T) ∧ ∀ a ∉ T ∪ f ⁻¹' T, f a = a := by
@@ -130,12 +136,15 @@ theorem exists_superset_disjoint_preimage (hf : Involutive f) {S : Set α}
     rw [hf a] at this
     grind
 
-/-- For an involution `f`, the union of `{a}` with its preimage under `f` is `{a, f a}`. -/
+/-- For an involution {lean}`f`, the union of {lean}`({a} : Set _)` with its preimage under
+{lean}`f` is $`\{a, f(a)\}`.
+-/
 theorem singleton_union_preimage (hf : Involutive f) (a : α) :
     ({a} ∪ f ⁻¹' {a} : Set α) = {a, f a} := by
   rw [← hf.image_eq_preimage_symm, Set.image_singleton, Set.singleton_union]
 
-/-- For an involution `f`, if `a ∉ s ∪ f ⁻¹' s`, then `{a, f a} ⊆ (s ∪ f ⁻¹' s)ᶜ`. -/
+/-- For an involution {lean}`f`, if {lean}`a ∉ s ∪ f ⁻¹' s`, then {lean}`{a, f a} ⊆ (s ∪ f ⁻¹' s)ᶜ`.
+-/
 theorem pair_subset_compl_union_preimage (hf : Involutive f) {s : Set α} {a : α}
     (ha : a ∉ s ∪ f ⁻¹' s) : ({a, f a} : Set α) ⊆ (s ∪ f ⁻¹' s)ᶜ :=
   Set.pair_subset ha fun h ↦

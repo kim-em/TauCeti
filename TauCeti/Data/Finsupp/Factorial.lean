@@ -9,6 +9,8 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Data.Nat.Factorial.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of multi-index factorials
 

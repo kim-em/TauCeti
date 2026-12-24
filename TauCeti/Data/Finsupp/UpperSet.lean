@@ -14,61 +14,67 @@ public import Mathlib.Order.UpperLower.CompleteLattice
 public import Mathlib.Order.WellFoundedSet
 import Mathlib.Order.Filter.AtTopBot.Basic
 import TauCeti.Order.WellFounded.UpperSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lexicographic stabilization of counting functions of upper sets of exponents
 
-For an upper set `D` of exponents `σ →₀ ℕ` in finitely many variables, the counting function
-`ℓ ↦ #{α ∉ D | |α| ≤ ℓ}` records how many exponents of degree at most `ℓ` lie outside `D`. When `D`
-is the diagram of initial exponents, for the graded lexicographic order, of an ideal of formal
-power series over a field, this is the Hilbert–Samuel function of the quotient.
+For an upper set $`D` of exponents {forward_lean}`σ →₀ ℕ` in finitely many variables, the counting
+function $`\ell \mapsto \#\{\alpha \notin D \mid |\alpha| \le \ell\}` records how many exponents of
+degree at most $`\mathcal{l}` lie outside $`D`. When $`D` is the diagram of initial exponents, for
+the graded lexicographic order, of an ideal of formal power series over a field, this is the
+Hilbert–Samuel function of the quotient.
 
-The counting functions of upper sets form a well-founded subset of `Lex (ℕ → ℕ)`, the
+The counting functions of upper sets form a well-founded subset of {lean}`Lex (ℕ → ℕ)`, the
 lexicographic order comparing two functions at the least argument where they differ. Hence every
-lexicographically nonincreasing sequence of such functions is eventually constant, and in
-particular so is every pointwise nonincreasing sequence. The lexicographic order on all of
-`ℕ → ℕ` is not well-founded: the functions vanishing below `j` and equal to `1` from `j` on
-decrease strictly with `j`. Realizability by upper sets in a fixed finite number of variables is
-therefore essential.
+lexicographically nonincreasing sequence of such functions is eventually constant, and in particular
+so is every pointwise nonincreasing sequence. The lexicographic order on all of
+$`\mathbb{N} \to \mathbb{N}` is not well-founded: the functions vanishing below $`j` and equal to
+$`1` from $`j` on decrease strictly with $`j`. Realizability by upper sets in a fixed finite number
+of variables is therefore essential.
 
 The proof follows the finite-vertex diagram argument of Bierstone–Milman, *Uniformization of
 analytic spaces* (1989), Theorem 5.2.1, as used in Bierstone–Milman–Temkin, *𝒬-universal
 desingularization* (2011), §6.1. Exponents form a well-quasi-order by Dickson's lemma, so by
-`TauCeti.exists_frequently_subset_and_agree_on_finite` a sequence of upper sets has a set `E`
-such that, for every degree, frequently a member contains `E` and agrees with it up to that
-degree. The counting function of a member containing `E` is pointwise at most that of `E`, so a
-strict lexicographic decrease from it to a later member agreeing with `E` up to a given degree
-must occur beyond that degree. Hence every member containing `E` has the counting function of
-`E`, which is impossible for two of them in a strictly decreasing sequence.
+{name}`TauCeti.exists_frequently_subset_and_agree_on_finite` a sequence of upper sets has a set $`E`
+such that, for every degree, frequently a member contains $`E` and agrees with it up to that
+degree. The counting function of a member containing $`E` is pointwise at most that of $`E`, so a
+strict lexicographic decrease from it to a later member agreeing with $`E` up to a given degree
+must occur beyond that degree. Hence every member containing $`E` has the counting function of
+$`E`, which is impossible for two of them in a strictly decreasing sequence.
 
-Degree bounds count exponents of one exact degree instead of all degrees up to `ℓ`. Over a
-field `k`, the number of monomials of degree exactly `r ^ j` outside a monomial ideal `I` is
-the dimension of the degree-`r ^ j` piece of `k[X_s : s ∈ σ] / I`, since the monomials
-outside `I` form a basis of the quotient. An index `i` is a *degree bound* for `r` and counts
-`n : ℕ → ℕ` if every upper set that omits at most `n j` exponents of degree `r ^ j` for each
-`j ≤ i` does so for every `j`; then checking the finitely many degrees `r ^ j`, `j ≤ i`,
-certifies the bounds `n j` in all the degrees `r ^ j`. In finitely many variables every large
-`i` is a degree bound, by
-`TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le` and Dickson's lemma.
+Degree bounds count exponents of one exact degree instead of all degrees up to $`\mathcal{l}`. Over
+a field $`k`, the number of monomials of degree exactly $`r^j` outside a monomial ideal $`I` is the
+dimension of the degree-$`r^j` piece of $`k[X_s : s \in \sigma] / I`, since the monomials outside
+$`I` form a basis of the quotient. An index $`i` is a _degree bound_ for $`r` and counts
+$`n : \mathbb{N} \to \mathbb{N}` if every upper set that omits at most $`n(j)` exponents of degree
+$`r^j` for each $`j \le i` does so for every $`j`; then checking the finitely many degrees $`r^j`,
+$`j \le i`, certifies the bounds $`n(j)` in all the degrees $`r^j`. In finitely many variables every
+large $`i` is a degree bound, by
+{name}`TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le` and Dickson's lemma.
 
 ## Main declarations
 
-* `TauCeti.isWF_range_toLex_ncard_sdiff`: the lexicographic order is well-founded on the set of
-  counting functions of upper sets in `σ →₀ ℕ`, for finite `σ`.
-* `TauCeti.exists_forall_ge_ncard_sdiff_eq_of_antitone`: a lexicographically nonincreasing
+* {forward}`TauCeti.isWF_range_toLex_ncard_sdiff`: the lexicographic order is well-founded on the
+  set of counting functions of upper sets in {forward_lean}`σ →₀ ℕ`, for finite $`\sigma`.
+* {forward}`TauCeti.exists_forall_ge_ncard_sdiff_eq_of_antitone`: a lexicographically nonincreasing
   sequence of such counting functions is eventually constant.
-* `TauCeti.exists_forall_ge_ncard_sdiff_eq_of_forall_le`: a pointwise nonincreasing sequence of
-  such counting functions is eventually constant.
-* `TauCeti.IsDegreeBound σ r n i`: `i` is a degree bound for `r` and `n` in the variables `σ`,
-  with `TauCeti.isDegreeBound_iff_ncard` for finite `σ` and `TauCeti.IsDegreeBound.mono`.
-* `TauCeti.eventually_isDegreeBound`: for finite `σ`, every large `i` is a degree bound.
+* {forward}`TauCeti.exists_forall_ge_ncard_sdiff_eq_of_forall_le`: a pointwise nonincreasing
+  sequence of such counting functions is eventually constant.
+* {forward_lean}`TauCeti.IsDegreeBound σ r n i`: $`i` is a degree bound for $`r` and $`n` in the
+  variables $`\sigma`, with {forward}`TauCeti.isDegreeBound_iff_ncard` for finite $`\sigma` and
+  {forward}`TauCeti.IsDegreeBound.mono`.
+* {forward}`TauCeti.eventually_isDegreeBound`: for finite $`\sigma`, every large $`i` is a degree
+  bound.
 
 ## References
 
-* The degree bound follows the route of the folder `grh` of
+* The degree bound follows the route of the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  file `Lib/Shimura/ThetaModuli/FlatClosure` (declaration
-  `New.Variety.ThetaNull.eventually_isCutDegree`).
+  file Lib/Shimura/ThetaModuli/FlatClosure (declaration
+  the source's lemma on eventual cut degrees).
 -/
 
 public section
@@ -79,7 +85,7 @@ namespace TauCeti
 
 variable {σ : Type*} [Finite σ]
 
-/-- A strictly decreasing sequence of counting functions of upper sets of `σ →₀ ℕ`, in the
+/-- A strictly decreasing sequence of counting functions of upper sets of {lean}`σ →₀ ℕ`, in the
 lexicographic order, is impossible. -/
 theorem not_strictAnti_toLex_ncard_sdiff {D : ℕ → Set (σ →₀ ℕ)} (hD : ∀ j, IsUpperSet (D j)) :
     ¬ StrictAnti fun j ↦ toLex fun ℓ ↦ ({α : σ →₀ ℕ | α.degree ≤ ℓ} \ D j).ncard := by
@@ -112,8 +118,8 @@ theorem not_strictAnti_toLex_ncard_sdiff {D : ℕ → Set (σ →₀ ℕ)} (hD :
     ((hE ∅ Set.finite_empty).and_eventually (eventually_gt_atTop m)).exists
   exact (hanti hmm').ne (congrArg toLex ((heq hm').trans (heq hm).symm))
 
-/-- The counting functions `ℓ ↦ #{α ∉ D | |α| ≤ ℓ}` of upper sets `D` of `σ →₀ ℕ` form a
-well-founded subset of `Lex (ℕ → ℕ)`. -/
+/-- The counting functions $`\ell \mapsto \#\{\alpha \notin D \mid |\alpha| \le \ell\}` of upper
+sets $`D` of {lean}`σ →₀ ℕ` form a well-founded subset of {lean}`Lex (ℕ → ℕ)`. -/
 theorem isWF_range_toLex_ncard_sdiff :
     (Set.range fun D : UpperSet (σ →₀ ℕ) ↦
       toLex fun ℓ ↦ ({α : σ →₀ ℕ | α.degree ≤ ℓ} \ (D : Set (σ →₀ ℕ))).ncard).IsWF := by
@@ -123,7 +129,8 @@ theorem isWF_range_toLex_ncard_sdiff :
   simpa only [hD] using hf
 
 /-- A lexicographically nonincreasing sequence of counting functions
-`ℓ ↦ #{α ∉ D j | |α| ≤ ℓ}` of upper sets `D j` of `σ →₀ ℕ` is eventually constant. -/
+$`\ell \mapsto \#\{\alpha \notin D(j) \mid |\alpha| \le \ell\}` of upper sets $`D(j)` of
+{lean}`σ →₀ ℕ` is eventually constant. -/
 theorem exists_forall_ge_ncard_sdiff_eq_of_antitone {D : ℕ → Set (σ →₀ ℕ)}
     (hD : ∀ j, IsUpperSet (D j))
     (h : Antitone fun j ↦ toLex fun ℓ ↦ ({α : σ →₀ ℕ | α.degree ≤ ℓ} \ D j).ncard) :
@@ -135,8 +142,9 @@ theorem exists_forall_ge_ncard_sdiff_eq_of_antitone {D : ℕ → Set (σ →₀ 
   refine ⟨j₀, fun j hj ↦ congrFun ?_⟩
   exact (h hj).eq_of_not_lt (hj₀ ▸ hwf.not_lt_min _ ⟨j, rfl⟩)
 
-/-- A pointwise nonincreasing sequence of counting functions `ℓ ↦ #{α ∉ D j | |α| ≤ ℓ}` of upper
-sets `D j` of `σ →₀ ℕ` is eventually constant. -/
+/-- A pointwise nonincreasing sequence of counting functions
+$`\ell \mapsto \#\{\alpha \notin D(j) \mid |\alpha| \le \ell\}` of upper sets $`D(j)` of
+{lean}`σ →₀ ℕ` is eventually constant. -/
 theorem exists_forall_ge_ncard_sdiff_eq_of_forall_le {D : ℕ → Set (σ →₀ ℕ)}
     (hD : ∀ j, IsUpperSet (D j))
     (h : ∀ j ℓ, ({α : σ →₀ ℕ | α.degree ≤ ℓ} \ D (j + 1)).ncard ≤
@@ -146,17 +154,18 @@ theorem exists_forall_ge_ncard_sdiff_eq_of_forall_le {D : ℕ → Set (σ →₀
   exists_forall_ge_ncard_sdiff_eq_of_antitone hD
     (antitone_nat_of_succ_le fun j ↦ Pi.toLex_monotone (h j))
 
-/-- An index `i` is a *degree bound* for `r : ℕ` and counts `n : ℕ → ℕ` in the variables `σ` if
-every upper set `D` of exponents in `σ →₀ ℕ` (the exponents of a monomial ideal) that omits at
-most `n j` exponents of degree `r ^ j` for each `j ≤ i` does so for every `j`. The omitted
-exponents are counted with `Set.encard`, so infinitely many omissions never satisfy a bound. -/
+/-- An index {lean}`i` is a _degree bound_ for $`r : \mathbb{N}` and counts
+$`n : \mathbb{N} \to \mathbb{N}` in the variables {lean}`σ` if every upper set $`D` of exponents in
+{lean}`σ →₀ ℕ` (the exponents of a monomial ideal) that omits at most $`n(j)` exponents of degree
+$`r^j` for each $`j \le i` does so for every $`j`. The omitted exponents are counted with
+{name}`Set.encard`, so infinitely many omissions never satisfy a bound. -/
 def IsDegreeBound (σ : Type*) (r : ℕ) (n : ℕ → ℕ) (i : ℕ) : Prop :=
   ∀ D : Set (σ →₀ ℕ), IsUpperSet D →
     (∀ j ≤ i, ({α : σ →₀ ℕ | α.degree = r ^ j} \ D).encard ≤ n j) →
       ∀ j, ({α : σ →₀ ℕ | α.degree = r ^ j} \ D).encard ≤ n j
 
 omit [Finite σ] in
-/-- Unfolding lemma for `TauCeti.IsDegreeBound`. -/
+/-- Unfolding lemma for {name}`TauCeti.IsDegreeBound`. -/
 theorem isDegreeBound_iff {r : ℕ} {n : ℕ → ℕ} {i : ℕ} :
     IsDegreeBound σ r n i ↔ ∀ D : Set (σ →₀ ℕ), IsUpperSet D →
       (∀ j ≤ i, ({α : σ →₀ ℕ | α.degree = r ^ j} \ D).encard ≤ n j) →
@@ -164,7 +173,7 @@ theorem isDegreeBound_iff {r : ℕ} {n : ℕ → ℕ} {i : ℕ} :
   Iff.rfl
 
 /-- In finitely many variables the exponents of each degree are finitely many, so a degree bound
-can be stated with `Set.ncard`. -/
+can be stated with {name}`Set.ncard`. -/
 theorem isDegreeBound_iff_ncard {r : ℕ} {n : ℕ → ℕ} {i : ℕ} :
     IsDegreeBound σ r n i ↔ ∀ D : Set (σ →₀ ℕ), IsUpperSet D →
       (∀ j ≤ i, ({α : σ →₀ ℕ | α.degree = r ^ j} \ D).ncard ≤ n j) →
@@ -179,10 +188,10 @@ theorem IsDegreeBound.mono {r : ℕ} {n : ℕ → ℕ} {i i' : ℕ} (h : IsDegre
     (hii' : i ≤ i') : IsDegreeBound σ r n i' :=
   fun D hD hle ↦ h D hD fun j hj ↦ hle j (hj.trans hii')
 
-/-- In finitely many variables, every large index is a degree bound: for all large `i`, every
-upper set of exponents that omits at most `n j` exponents of degree `r ^ j` for each `j ≤ i`
-does so for every `j`. This is the case of the exponents of degree `r ^ j` in
-`TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le`, by Dickson's lemma. -/
+/-- In finitely many variables, every large index is a degree bound: for all large $`i`, every
+upper set of exponents that omits at most $`n(j)` exponents of degree $`r^j` for each $`j \le i`
+does so for every $`j`. This is the case of the exponents of degree $`r^j` in
+{name}`TauCeti.eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le`, by Dickson's lemma. -/
 theorem eventually_isDegreeBound (r : ℕ) (n : ℕ → ℕ) :
     ∀ᶠ i in atTop, IsDegreeBound σ r n i :=
   eventually_forall_encard_sdiff_le_of_isUpperSet_of_forall_le _ n

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Logic.Function.Basic
 public import Mathlib.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of a sequence
 
-A tuple of consecutive entries `(bᵢ, …, bᵢ₊ⱼ₋₁)` of a sequence `b : ℕ → X` is a block
-(`TauCeti.seqBlock b i j`). Every tuple is such a block (`TauCeti.exists_eq_seqBlock`), and
-splitting a block into consecutive pieces only moves the endpoints of blocks, so identities that
-split a tuple in many ways at once are easiest to check on blocks.
+A tuple of consecutive entries $`(b_i, \ldots, b_{i+j-1})` of a sequence $`b : \mathbb{N} \to X` is
+a block ({forward_lean}`TauCeti.seqBlock b i j`). Every tuple is such a block
+({forward}`TauCeti.exists_eq_seqBlock`), and splitting a block into consecutive pieces only moves
+the endpoints of blocks, so identities that split a tuple in many ways at once are easiest to check
+on blocks.
 
 Updating a sequence before or after a block leaves the block unchanged
-(`TauCeti.seqBlock_update_of_lt`, `TauCeti.seqBlock_update_of_le`). Contracting two adjacent
-entries into their product (`TauCeti.seqContract`) after a block leaves it unchanged
-(`TauCeti.seqBlock_seqContract_of_le`), and contracting before it moves it down by one
-(`TauCeti.seqBlock_seqContract_of_lt`).
+({forward}`TauCeti.seqBlock_update_of_lt`, {forward}`TauCeti.seqBlock_update_of_le`). Contracting
+two adjacent entries into their product ({forward}`TauCeti.seqContract`) after a block leaves it
+unchanged ({forward}`TauCeti.seqBlock_seqContract_of_le`), and contracting before it moves it down
+by one ({forward}`TauCeti.seqBlock_seqContract_of_lt`).
 
 ## Main definitions
 
-* `TauCeti.seqBlock`: the block `(bᵢ, …, bᵢ₊ⱼ₋₁)` of a sequence, as a tuple of length `j`.
-* `TauCeti.seqContract`: the sequence with two adjacent entries replaced by their product.
+* {forward}`TauCeti.seqBlock`: the block $`(b_i, \ldots, b_{i+j-1})` of a sequence, as a tuple of
+  length $`j`.
+* {forward}`TauCeti.seqContract`: the sequence with two adjacent entries replaced by their product.
 
 ## Main results
 
-* `TauCeti.exists_eq_seqBlock`: every tuple is the initial block of a sequence.
+* {forward}`TauCeti.exists_eq_seqBlock`: every tuple is the initial block of a sequence.
 -/
 
 public section
@@ -38,8 +43,8 @@ namespace TauCeti
 
 variable {X : Type*}
 
-/-- The **block** `(bᵢ, …, bᵢ₊ⱼ₋₁)` of length `j` of a sequence `b` starting at `bᵢ`, as a
-tuple. -/
+/-- The *block* $`(b_i, \ldots, b_{i+j-1})` of length {lean}`j` of a sequence {lean}`b` starting at
+$`b_i`, as a tuple. -/
 def seqBlock (b : ℕ → X) (i j : ℕ) : Fin j → X := fun l => b (i + l)
 
 @[simp]
@@ -63,8 +68,8 @@ theorem seqBlock_update_of_le {b : ℕ → X} {p i j : ℕ} (x : X) (hp : i + j 
 
 variable [Mul X]
 
-/-- The sequence `b` with the adjacent entries `bₚ` and `bₚ₊₁` replaced by their product
-`bₚ bₚ₊₁`, the later entries moving down by one. -/
+/-- The sequence {lean}`b` with the adjacent entries $`b_p` and $`b_{p+1}` replaced by their product
+$`b_p b_{p+1}`, the later entries moving down by one. -/
 def seqContract (b : ℕ → X) (p : ℕ) : ℕ → X := fun t =>
   if t < p then b t else if t = p then b p * b (p + 1) else b (t + 1)
 

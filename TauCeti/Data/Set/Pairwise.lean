@@ -7,21 +7,24 @@ module
 
 public import Mathlib.Data.Set.Function
 public import Mathlib.Data.Set.Pairwise.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairwise relations on images of sets, and pairwise disjoint sequences
 
-* `Set.pairwise_image_of_refl`: for a reflexive relation, the image of a set under any map is
-  pairwise related exactly when the set is pairwise related along the map. Unlike
-  `Set.InjOn.pairwise_image`, this needs no injectivity: two points with the same image are
+* {forward}`Set.pairwise_image_of_refl`: for a reflexive relation, the image of a set under any map
+  is pairwise related exactly when the set is pairwise related along the map. Unlike
+  {name}`Set.InjOn.pairwise_image`, this needs no injectivity: two points with the same image are
   related along the map by reflexivity.
-* `Pairwise.injective_apply_of_disjoint_range`: maps with pairwise disjoint ranges, evaluated at
-  any family of points, take pairwise distinct values.
-* `Set.exists_pairwise_disjoint_of_forall_exists_diff`: if every set with a property `P` contains
-  a piece with a property `Q` whose removal keeps `P`, removing pieces one at a time gives a
-  sequence of pairwise disjoint sets with `Q`.
-* `Set.PairwiseDisjoint.bijOn`: choosing in each of a family of pairwise disjoint sets the only
-  point of `A` it contains gives a bijection onto `A`, when the family covers `A`.
+* {forward}`Pairwise.injective_apply_of_disjoint_range`: maps with pairwise disjoint ranges,
+  evaluated at any family of points, take pairwise distinct values.
+* {forward}`Set.exists_pairwise_disjoint_of_forall_exists_diff`: if every set with a property $`P`
+  contains a piece with a property $`Q` whose removal keeps $`P`, removing pieces one at a time
+  gives a sequence of pairwise disjoint sets with $`Q`.
+* {forward}`Set.PairwiseDisjoint.bijOn`: choosing in each of a family of pairwise disjoint sets the
+  only point of $`A` it contains gives a bijection onto $`A`, when the family covers $`A`.
 -/
 
 public section
@@ -33,15 +36,15 @@ namespace Set
 variable {ι α : Type*} {r : α → α → Prop} {f : ι → α}
 
 /-- For a reflexive relation, the image of a set under any map is pairwise related exactly when
-the set is pairwise related along the map. See also `Set.InjOn.pairwise_image`. -/
+the set is pairwise related along the map. See also {name}`Set.InjOn.pairwise_image`. -/
 theorem pairwise_image_of_refl [Std.Refl r] (s : Set ι) :
     (f '' s).Pairwise r ↔ s.Pairwise (r on f) :=
   ⟨fun h _ hx _ hy _ ↦ h.forall₂ (mem_image_of_mem f hx) (mem_image_of_mem f hy),
     Pairwise.image⟩
 
-/-- **Peeling off disjoint pieces.** Suppose every set with the property `P` contains a set with
-the property `Q` whose removal keeps `P`. Then a set `u` with `P` contains a sequence of pairwise
-disjoint sets with `Q`: remove one piece at a time. -/
+/-- *Peeling off disjoint pieces.* Suppose every set with the property {lean}`P` contains a set with
+the property {lean}`Q` whose removal keeps {lean}`P`. Then a set {lean}`u` with {lean}`P` contains a
+sequence of pairwise disjoint sets with {lean}`Q`: remove one piece at a time. -/
 theorem exists_pairwise_disjoint_of_forall_exists_diff {P Q : Set α → Prop} {u : Set α}
     (hu : P u) (h : ∀ v, P v → ∃ s ⊆ v, Q s ∧ P (v \ s)) :
     ∃ s : ℕ → Set α, (∀ n, s n ⊆ u) ∧ (∀ n, Q (s n)) ∧ Pairwise (Disjoint on s) := by
@@ -59,9 +62,9 @@ theorem exists_pairwise_disjoint_of_forall_exists_diff {P Q : Set α → Prop} {
   rw [hsucc] at hx
   exact hx.2 hxm
 
-/-- **Representatives of a disjoint cover.** Let the pairwise disjoint sets `U x`, `x ∈ Z`, cover
-`A`, and let `φ x` be the only point of `A` in `U x`. Then `φ` is a bijection from `Z` onto
-`A`. -/
+/-- *Representatives of a disjoint cover.* Let the pairwise disjoint sets $`U(x)`, $`x \in Z`, cover
+{lean}`A`, and let $`\varphi x` be the only point of {lean}`A` in $`U(x)`. Then {lean}`φ` is a
+bijection from {lean}`Z` onto {lean}`A`. -/
 theorem PairwiseDisjoint.bijOn {Z : Set ι} {U : ι → Set α} {A : Set α} {φ : ι → α}
     (hU : Z.PairwiseDisjoint U) (hφA : MapsTo φ Z A) (hφU : ∀ x ∈ Z, φ x ∈ U x)
     (huniq : ∀ x ∈ Z, ∀ a ∈ A, a ∈ U x → a = φ x) (hcov : ∀ a ∈ A, ∃ x ∈ Z, a ∈ U x) :
@@ -73,10 +76,10 @@ theorem PairwiseDisjoint.bijOn {Z : Set ι} {U : ι → Set α} {A : Set α} {φ
 
 end Set
 
-/-- **Maps with pairwise disjoint ranges take distinct values.** If the maps `γ i` have pairwise
-disjoint ranges, then for every family of points `x`, the values `γ i (x i)` are pairwise
-distinct: for curves with pairwise disjoint images, one point on each curve gives a tuple of
-distinct points. -/
+/-- *Maps with pairwise disjoint ranges take distinct values.* If the maps $`\gamma i` have pairwise
+disjoint ranges, then for every family of points {lean}`x`, the values $`\gamma(i, x(i))` are
+pairwise distinct: for curves with pairwise disjoint images, one point on each curve gives a tuple
+of distinct points. -/
 theorem Pairwise.injective_apply_of_disjoint_range {ι X Y : Type*} {γ : ι → X → Y}
     (h : Pairwise (Disjoint on fun i ↦ Set.range (γ i))) (x : ι → X) :
     Injective fun i ↦ γ i (x i) := fun i j hij ↦ by

@@ -8,25 +8,30 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifted relations between multisets as parallel enumerations
 
-Mathlib's `Multiset.Rel r s t` lifts a relation `r` to multisets: it holds when the elements of
-`s` and `t` can be paired off one-to-one with each pair related by `r`. This file records the
-corresponding statement in terms of enumerations: `Multiset.Rel r s t` holds exactly when `s` and
-`t` are enumerated by one family indexed by `Fin n`, with entries of equal index related.
+Mathlib's {forward_lean}`Multiset.Rel r s t` lifts a relation $`r` to multisets: it holds when the
+elements of $`s` and $`t` can be paired off one-to-one with each pair related by $`r`. This file
+records the corresponding statement in terms of enumerations: {forward_lean}`Multiset.Rel r s t`
+holds exactly when $`s` and $`t` are enumerated by one family indexed by {forward_lean}`Fin n`, with
+entries of equal index related.
 
-This is the form in which a matching of two multisets of roots is usually produced, by
-enumerating the roots of two polynomials in parallel. When each element of `t` is related to at
-most one element of `s`, the file also characterizes `Multiset.Rel r s t` by counting, for each
-element of `s`, the elements of `t` related to it; when `s` and `t` have the same cardinality the
-counts alone suffice (`Multiset.rel_iff_forall_countP_eq_count_and_card_eq`), because these counts
-and the number of unrelated elements of `t` add up to the cardinality of `t`
-(`Multiset.sum_countP_add_countP_eq_card`). Lifted relations compose (`Multiset.Rel.comp`), as
-matchings do. A matching that pairs elements satisfying `p` with elements satisfying `q`, and the
-other elements with each other, shows that `p` and `q` hold equally often
-(`Multiset.Rel.countP_eq_countP`).
+This is the form in which a matching of two multisets of roots is usually produced, by enumerating
+the roots of two polynomials in parallel. When each element of $`t` is related to at most one
+element of $`s`, the file also characterizes {forward_lean}`Multiset.Rel r s t` by counting, for
+each element of $`s`, the elements of $`t` related to it; when $`s` and $`t` have the same
+cardinality the counts alone suffice
+({forward}`Multiset.rel_iff_forall_countP_eq_count_and_card_eq`), because these counts and the
+number of unrelated elements of $`t` add up to the cardinality of $`t`
+({forward}`Multiset.sum_countP_add_countP_eq_card`). Lifted relations compose
+({forward}`Multiset.Rel.comp`), as matchings do. A matching that pairs elements satisfying $`p` with
+elements satisfying $`q`, and the other elements with each other, shows that $`p` and $`q` hold
+equally often ({forward}`Multiset.Rel.countP_eq_countP`).
 -/
 
 public section
@@ -35,8 +40,9 @@ namespace Multiset
 
 variable {α β : Type*} {r : α → β → Prop}
 
-/-- Two multisets are related by `Multiset.Rel r` exactly when they can be enumerated in
-parallel, by families indexed by the same `Fin n`, with entries of equal index related by `r`. -/
+/-- Two multisets are related by {lean}`Multiset.Rel r` exactly when they can be enumerated in
+parallel, by families indexed by the same {forward_lean}`Fin n`, with entries of equal index related
+by {lean}`r`. -/
 theorem rel_iff_exists_fin {s : Multiset α} {t : Multiset β} :
     Rel r s t ↔ ∃ (n : ℕ) (a : Fin n → α) (b : Fin n → β),
       s = Finset.univ.val.map a ∧ t = Finset.univ.val.map b ∧ ∀ i, r (a i) (b i) := by
@@ -50,10 +56,11 @@ theorem rel_iff_exists_fin {s : Multiset α} {t : Multiset β} :
   · subst hs ht
     exact rel_map.2 (rel_refl_of_refl_on fun i _ => hab i)
 
-/-- **Matching versus counting.** Suppose each element of `t` is related by `r` to at most one
-element of `s`. Then `s` and `t` are related by `Multiset.Rel r` exactly when each `a ∈ s` is
-related to as many elements of `t`, counted with multiplicity, as its multiplicity in `s`, and
-every element of `t` is related to some element of `s`. -/
+/-- *Matching versus counting.* Suppose each element of {lean}`t` is related by {lean}`r` to at most
+one element of {lean}`s`. Then {lean}`s` and {lean}`t` are related by {lean}`Multiset.Rel r` exactly
+when each $`a \in s` is related to as many elements of {lean}`t`, counted with multiplicity, as its
+multiplicity in {lean}`s`, and every element of {lean}`t` is related to some element of {lean}`s`.
+-/
 theorem rel_iff_forall_countP_eq_count [DecidableEq α] [∀ a, DecidablePred (r a)]
     {s : Multiset α} {t : Multiset β}
     (huniq : ∀ b ∈ t, ∀ a ∈ s, ∀ a' ∈ s, r a b → r a' b → a = a') :
@@ -85,10 +92,10 @@ theorem rel_iff_forall_countP_eq_count [DecidableEq α] [∀ a, DecidablePred (r
     rw [hs]
     exact rel_map_left.2 (rel_refl_of_refl_on hφr)
 
-/-- If each element of `t` is related by `r` to at most one element of `s`, then summing, over the
-distinct elements of `s`, the number of elements of `t` related to each counts the elements of `t`
-related to some element of `s`; together with the elements of `t` related to no element of `s`,
-these make up all of `t`. -/
+/-- If each element of {lean}`t` is related by {lean}`r` to at most one element of {lean}`s`, then
+summing, over the distinct elements of {lean}`s`, the number of elements of {lean}`t` related to
+each counts the elements of {lean}`t` related to some element of {lean}`s`; together with the
+elements of {lean}`t` related to no element of {lean}`s`, these make up all of {lean}`t`. -/
 theorem sum_countP_add_countP_eq_card [DecidableEq α] [∀ a, DecidablePred (r a)]
     {s : Multiset α} {t : Multiset β}
     (huniq : ∀ b ∈ t, ∀ a ∈ s, ∀ a' ∈ s, r a b → r a' b → a = a') :
@@ -114,10 +121,11 @@ theorem sum_countP_add_countP_eq_card [DecidableEq α] [∀ a, DecidablePred (r 
         simpa using h
     omega
 
-/-- **Matching by counting, with equal cardinalities.** Suppose each element of `t` is related by
-`r` to at most one element of `s`. Then `s` and `t` are related by `Multiset.Rel r` exactly when
-each `a ∈ s` is related to as many elements of `t`, counted with multiplicity, as its multiplicity
-in `s`, and `s` and `t` have the same cardinality: the counts then leave no element of `t` over. -/
+/-- *Matching by counting, with equal cardinalities.* Suppose each element of {lean}`t` is related
+by {lean}`r` to at most one element of {lean}`s`. Then {lean}`s` and {lean}`t` are related by
+{lean}`Multiset.Rel r` exactly when each $`a \in s` is related to as many elements of {lean}`t`,
+counted with multiplicity, as its multiplicity in {lean}`s`, and {lean}`s` and {lean}`t` have the
+same cardinality: the counts then leave no element of {lean}`t` over. -/
 theorem rel_iff_forall_countP_eq_count_and_card_eq [DecidableEq α] [∀ a, DecidablePred (r a)]
     {s : Multiset α} {t : Multiset β}
     (huniq : ∀ b ∈ t, ∀ a ∈ s, ∀ a' ∈ s, r a b → r a' b → a = a') :
@@ -129,8 +137,9 @@ theorem rel_iff_forall_countP_eq_count_and_card_eq [DecidableEq α] [∀ a, Deci
   rw [← hsum, Nat.add_eq_left, countP_eq_zero]
   simp
 
-/-- **Lifted relations compose.** If `s` and `t` are paired off by `r`, and `t` and `u` by `r'`,
-then `s` and `u` are paired off by the composite relation `Relation.Comp r r'`. -/
+/-- *Lifted relations compose.* If {lean}`s` and {lean}`t` are paired off by {lean}`r`, and
+{lean}`t` and {lean}`u` by {lean}`r'`, then {lean}`s` and {lean}`u` are paired off by the composite
+relation {lean}`Relation.Comp r r'`. -/
 theorem Rel.comp {γ : Type*} {r' : β → γ → Prop} {s : Multiset α} {t : Multiset β}
     {u : Multiset γ} (h₁ : Rel r s t) (h₂ : Rel r' t u) : Rel (Relation.Comp r r') s u := by
   induction t using Multiset.induction_on generalizing s u with
@@ -140,9 +149,9 @@ theorem Rel.comp {γ : Type*} {r' : β → γ → Prop} {s : Multiset α} {t : M
     obtain ⟨b, bs, hb, hbs, rfl⟩ := rel_cons_left.1 h₂
     exact (ih has hbs).cons ⟨x, ha, hb⟩
 
-/-- If `s` and `t` are paired off by `r`, and each pair related by `r` has `p` on the left exactly
-when it has `q` on the right, then `p` holds for as many elements of `s` as `q` holds for
-elements of `t`. -/
+/-- If {lean}`s` and {lean}`t` are paired off by {lean}`r`, and each pair related by {lean}`r` has
+{lean}`p` on the left exactly when it has {lean}`q` on the right, then {lean}`p` holds for as many
+elements of {lean}`s` as {lean}`q` holds for elements of {lean}`t`. -/
 theorem Rel.countP_eq_countP {p : α → Prop} {q : β → Prop} [DecidablePred p] [DecidablePred q]
     {s : Multiset α} {t : Multiset β} (h : Rel r s t)
     (hpq : ∀ a ∈ s, ∀ b ∈ t, r a b → (p a ↔ q b)) : countP p s = countP q t := by

@@ -16,72 +16,90 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Gradient
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.ConsumerTheoryDuality.Shephard
 import TauCeti.Topology.Order.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Slutsky matrix, the Slutsky equation and the properties of the matrix
 
-A *demand function* is a map `x : (ι → ℝ) → ℝ → ι → ℝ` giving a bundle `x q m'` for prices `q`
-and income `m'`. Its *Slutsky matrix* at `(p, m)` has entry `(i, j)` equal to
-`∂xᵢ/∂pⱼ + xⱼ ∂xᵢ/∂m`, the partial derivatives being read off the Fréchet derivative of
-`(q, m') ↦ x q m'` at `(p, m)`: the derivative in `pⱼ` is its value at `(Pi.single j 1, 0)` and the
-derivative in `m` its value at `(0, 1)`. Where `(q, m') ↦ x q m'` is not differentiable, `fderiv`
-is `0` and so is the Slutsky matrix.
+A _demand function_ is a map $`x : (\iota \to \mathbb{R}) \to \mathbb{R} \to \iota \to \mathbb{R}`
+giving a bundle $`x(q, m')` for prices $`q` and income $`m'`. Its _Slutsky matrix_ at $`(p, m)` has
+entry $`(i, j)` equal to $`\partial x_i/\partial p_j + x_j \partial x_i/\partial m`, the partial
+derivatives being read off the Fréchet derivative of $`(q, m') \mapsto x q m'` at $`(p, m)`: the
+derivative in $`p_j` is its value at $`(\operatorname{Pi.single}(j, 1), 0)`
+and the derivative in $`m` its value at
+$`(0, 1)`. Where $`(q, m') \mapsto x q m'` is not differentiable, {name}`fderiv` is $`0` and so is
+the Slutsky matrix.
 
-The *Slutsky equation* says that the Slutsky matrix is the derivative in the prices of the
-Hicksian demand. If the Marshallian demand of a utility `u` is given by `x` and some bundle reaches
-the level `ū`, then the Hicksian demand at `(q, ū)` is the bundle `x q (e(q, ū))` demanded at the
-income `e(q, ū) = expenditure u q ū`, and its derivative in `q` at `p` is the Slutsky matrix at
-`(p, e(p, ū))`.
+The _Slutsky equation_ says that the Slutsky matrix is the derivative in the prices of the Hicksian
+demand. If the Marshallian demand of a utility $`u` is given by $`x` and some bundle reaches the
+level {forward_lean}`ū`, then the Hicksian demand at {forward_lean}`(q, ū)` is the bundle
+$`x(q, e(q, \bar{u}))` demanded at the income $`e(q, \bar{u})` =
+{forward_lean (ns := TauCeti.ConsumerTheoryDuality)}`expenditure u q ū`, and its derivative in $`q`
+at $`p` is the Slutsky matrix at $`(p, e(p, \bar{u}))`.
 
-Where the Hicksian demand near `p` is given by `x` in this way and `x` is differentiable at
-`(p, e(p, ū))`, the Slutsky matrix at `(p, e(p, ū))` is the second derivative of `e(·, ū)` at `p`.
-It is therefore symmetric, it is negative semidefinite, and it sends `p` to `0`. Where `x` is not
-differentiable, the Slutsky matrix is `0`, so for a continuous utility whose Marshallian demand is
-given by `x` the three properties hold with no differentiability hypothesis.
+Where the Hicksian demand near $`p` is given by $`x` in this way and $`x` is differentiable at
+$`(p, e(p, \bar{u}))`, the Slutsky matrix at $`(p, e(p, \bar{u}))` is the second derivative of
+$`e(\cdot, \bar{u})` at $`p`. It is therefore symmetric, it is negative semidefinite, and it sends
+$`p` to $`0`. Where $`x` is not differentiable, the Slutsky matrix is $`0`, so for a continuous
+utility whose Marshallian demand is given by $`x` the three properties hold with no
+differentiability hypothesis.
 
 ## Main results
 
-* `slutskyMatrix`: the Slutsky matrix of a demand function.
-* `slutskyMatrix_mulVec`: the Slutsky matrix applied to a price change `w` is the derivative of
-  `(q, m') ↦ x q m'` in the compensated direction `(w, x p m ⬝ᵥ w)`, along which the income moves
-  just enough to keep `x p m` affordable.
-* `hicksianDemand_eq_singleton`: for `u` continuous on the orthant, if the Marshallian demand is
-  given by `x`, then the Hicksian demand at `(q, ū)` is `{x q (e(q, ū))}` for every reachable `ū`.
-* `hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton`: for `u` upper semicontinuous on the
-  orthant, if the Hicksian demand at `(p, ū)` is `{x p (e(p, ū))}` and `x` is differentiable at
-  `(p, e(p, ū))`, then `q ↦ x q (e(q, ū))` has at `p` the derivative given by the Slutsky matrix.
-* `hasFDerivAt_hicksian_slutskyMatrix`: the Slutsky equation for a continuous utility whose
-  Marshallian demand is given by `x`.
-* `dotProduct_apply_nonpos_of_hasFDerivAt_of_mem_hicksianDemand`,
-  `apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton`: for every utility, the
-  derivative `D` at `p` of a selection `h` from the Hicksian demand near `p` satisfies
-  `w ⬝ᵥ D w ≤ 0`, and, when the Hicksian demand near `p` is the single bundle `h q`, `D p = 0`.
-* `isSymm_slutskyMatrix`, `dotProduct_slutskyMatrix_mulVec_nonpos`,
-  `slutskyMatrix_mulVec_self_eq_zero`: for `u` upper semicontinuous on the orthant, if near `p`
-  the Hicksian demand at `(q, ū)` is `{x q (e(q, ū))}` and `x` is differentiable at
-  `(p, e(p, ū))`, then the Slutsky matrix `S` at `(p, e(p, ū))` is symmetric, satisfies
-  `w ⬝ᵥ S w ≤ 0`, and sends `p` to `0`.
-* `slutskyMatrix_isSymm_negSemidef`: the same three properties for a continuous utility whose
-  Marshallian demand is given by `x`, at every level `ū` and with no differentiability hypothesis.
+* {forward (full := TauCeti.ConsumerTheoryDuality.slutskyMatrix)}`slutskyMatrix`: the Slutsky matrix
+  of a demand function.
+* {forward (full := TauCeti.ConsumerTheoryDuality.slutskyMatrix_mulVec)}`slutskyMatrix_mulVec`: the
+  Slutsky matrix applied to a price change $`w` is the derivative of $`(q, m') \mapsto x q m'` in
+  the compensated direction $`(w, x(p, m) \cdot w)`, along which the income moves just enough to
+  keep $`x(p, m)` affordable.
+* {forward (full := TauCeti.ConsumerTheoryDuality.hicksianDemand_eq_singleton)}`hicksianDemand_eq_singleton`:
+  for $`u` continuous on the orthant, if the Marshallian demand is given by $`x`, then the Hicksian
+  demand at {forward_lean}`(q, ū)` is $`\{x(q, e(q, \bar{u}))\}` for every reachable
+  {forward_lean}`ū`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton)}`hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton`:
+  for $`u` upper semicontinuous on the orthant, if the Hicksian demand at {forward_lean}`(p, ū)` is
+  $`\{x(p, e(p, \bar{u}))\}` and $`x` is differentiable at $`(p, e(p, \bar{u}))`, then
+  $`q \mapsto x(q, e(q, \bar{u}))` has at $`p` the derivative given by the Slutsky matrix.
+* {forward (full := TauCeti.ConsumerTheoryDuality.hasFDerivAt_hicksian_slutskyMatrix)}`hasFDerivAt_hicksian_slutskyMatrix`:
+  the Slutsky equation for a continuous utility whose Marshallian demand is given by $`x`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.dotProduct_apply_nonpos_of_hasFDerivAt_of_mem_hicksianDemand)}`dotProduct_apply_nonpos_of_hasFDerivAt_of_mem_hicksianDemand`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton)}`apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton`:
+  for every utility, the derivative $`D` at $`p` of a selection $`h` from the Hicksian demand near
+  $`p` satisfies $`w \cdot D(w) \le 0`, and, when the Hicksian demand near $`p` is the single bundle
+  $`h(q)`, $`D(p) = 0`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.isSymm_slutskyMatrix)}`isSymm_slutskyMatrix`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.dotProduct_slutskyMatrix_mulVec_nonpos)}`dotProduct_slutskyMatrix_mulVec_nonpos`,
+  {forward (full := TauCeti.ConsumerTheoryDuality.slutskyMatrix_mulVec_self_eq_zero)}`slutskyMatrix_mulVec_self_eq_zero`:
+  for $`u` upper semicontinuous on the orthant, if near $`p` the Hicksian demand at
+  {forward_lean}`(q, ū)` is $`\{x(q, e(q, \bar{u}))\}` and $`x` is differentiable at
+  $`(p, e(p, \bar{u}))`, then the Slutsky matrix $`S` at $`(p, e(p, \bar{u}))` is symmetric,
+  satisfies $`w \cdot S w \le 0`, and sends $`p` to $`0`.
+* {forward (full := TauCeti.ConsumerTheoryDuality.slutskyMatrix_isSymm_negSemidef)}`slutskyMatrix_isSymm_negSemidef`:
+  the same three properties for a continuous utility whose Marshallian demand is given by $`x`, at
+  every level {forward_lean}`ū` and with no differentiability hypothesis.
 
-No differentiability, monotonicity or convexity of `u` is assumed. The Slutsky equation combines
-Shephard's lemma, by which `e(·, ū)` has gradient `x p (e(p, ū))` at `p`, with the chain rule for
-`q ↦ (q, e(q, ū))` followed by `(q, m') ↦ x q m'`. Symmetry is then the symmetry of second
-derivatives, in the form `TauCeti.fderiv_dotProduct_comm_of_eventually_hasFDerivAt`. Negative
-semidefiniteness comes from the compensated law of demand
-`sub_dotProduct_sub_nonpos_of_mem_hicksianDemand`, by which the Hicksian demand moves against the
-prices: for a selection `h` from the Hicksian demand, the slope of `t ↦ w ⬝ᵥ h (p + t • w)` at
-`0` is nonpositive, the argument of `ConvexOn.isPositive_of_hasFDerivAt_gradient`. The prices
-are in the kernel by Euler's identity, since the Hicksian demand does not change when all prices
-are scaled by the same positive factor.
+No differentiability, monotonicity or convexity of $`u` is assumed. The Slutsky equation combines
+Shephard's lemma, by which $`e(\cdot, \bar{u})` has gradient $`x(p, e(p, \bar{u}))` at $`p`, with
+the chain rule for $`q \mapsto (q, e(q, \bar{u}))` followed by $`(q, m') \mapsto x q m'`. Symmetry
+is then the symmetry of second derivatives, in the form
+{name}`TauCeti.fderiv_dotProduct_comm_of_eventually_hasFDerivAt`. Negative semidefiniteness comes
+from the compensated law of demand
+{name (full := TauCeti.ConsumerTheoryDuality.sub_dotProduct_sub_nonpos_of_mem_hicksianDemand)}`sub_dotProduct_sub_nonpos_of_mem_hicksianDemand`,
+by which the Hicksian demand moves against the prices: for a selection $`h` from the Hicksian
+demand, the slope of $`t \mapsto w \cdot h(p + t \cdot w)` at $`0` is nonpositive, the argument of
+{name (scope := "TauCeti.Analysis.Convex.Hessian")}`ConvexOn.isPositive_of_hasFDerivAt_gradient`.
+The prices are in the kernel by Euler's identity, since the Hicksian demand does not change when all
+prices are scaled by the same positive factor.
 
 ## References
 
-* Kim C. Border, *Duality Approach to Demand Properties*, Caltech lecture notes (2020), pp. 2–3.
-* Kim C. Border, *Traditional Derivation of Demand Properties*, Caltech lecture notes (2016),
+* Kim C. Border, _Duality Approach to Demand Properties_, Caltech lecture notes (2020), pp. 2–3.
+* Kim C. Border, _Traditional Derivation of Demand Properties_, Caltech lecture notes (2016),
   Slutsky decomposition, p. 8.
-* Kim C. Border, *Crib Sheet on Demand Theory*, Caltech lecture notes (2016), pp. 2–3.
-* Kim C. Border, *Convex analysis and profit/cost/support functions*, Caltech lecture notes
+* Kim C. Border, _Crib Sheet on Demand Theory_, Caltech lecture notes (2016), pp. 2–3.
+* Kim C. Border, _Convex analysis and profit/cost/support functions_, Caltech lecture notes
   (2016), pp. 4–5, for the negative semidefiniteness of the derivative of a cost-minimizing
   selection.
 -/
@@ -94,9 +112,9 @@ namespace TauCeti.ConsumerTheoryDuality
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- The Slutsky matrix of a demand function `x` at `(p, m)`: its entry `(i, j)` is
-`∂xᵢ/∂pⱼ + xⱼ ∂xᵢ/∂m`, with the partial derivatives taken from the Fréchet derivative of
-`(q, m') ↦ x q m'` at `(p, m)`. -/
+/-- The Slutsky matrix of a demand function {lean}`x` at $`(p, m)`: its entry $`(i, j)` is
+$`\partial x_i/\partial p_j + x_j \partial x_i/\partial m`, with the partial derivatives taken from
+the Fréchet derivative of $`(q, m') \mapsto x q m'` at $`(p, m)`. -/
 noncomputable def slutskyMatrix (x : (ι → ℝ) → ℝ → ι → ℝ) (p : ι → ℝ) (m : ℝ) :
     Matrix ι ι ℝ :=
   Matrix.of fun i j => fderiv ℝ (Function.uncurry x) (p, m) (Pi.single j 1, 0) i +
@@ -108,15 +126,15 @@ theorem slutskyMatrix_apply (x : (ι → ℝ) → ℝ → ι → ℝ) (p : ι �
       x p m j * fderiv ℝ (Function.uncurry x) (p, m) (0, 1) i :=
   (rfl)
 
-/-- Where the demand function is not differentiable, its Slutsky matrix is `0`. -/
+/-- Where the demand function is not differentiable, its Slutsky matrix is $`0`. -/
 theorem slutskyMatrix_zero_of_not_differentiableAt {x : (ι → ℝ) → ℝ → ι → ℝ} {p : ι → ℝ} {m : ℝ}
     (hd : ¬DifferentiableAt ℝ (Function.uncurry x) (p, m)) : slutskyMatrix x p m = 0 := by
   ext i j
   simp [slutskyMatrix_apply, fderiv_zero_of_not_differentiableAt hd]
 
-/-- If the demand function vanishes at the income `m` for all prices near `p`, its Slutsky matrix
-at `(p, m)` is `0`: the bundle `x p m` is `0` and so are the partial derivatives of `x` in the
-prices. -/
+/-- If the demand function vanishes at the income {lean}`m` for all prices near {lean}`p`, its
+Slutsky matrix at $`(p, m)` is $`0`: the bundle {lean}`x p m` is $`0` and so are the partial
+derivatives of {lean}`x` in the prices. -/
 theorem slutskyMatrix_eq_zero_of_eventually_eq_zero [Finite ι] {x : (ι → ℝ) → ℝ → ι → ℝ}
     {p : ι → ℝ} {m : ℝ} (h : ∀ᶠ q in 𝓝 p, x q m = 0) : slutskyMatrix x p m = 0 := by
   have := Fintype.ofFinite ι
@@ -135,8 +153,8 @@ theorem slutskyMatrix_eq_zero_of_eventually_eq_zero [Finite ι] {x : (ι → ℝ
 
 variable [Fintype ι] {x : (ι → ℝ) → ℝ → ι → ℝ} {p : ι → ℝ}
 
-/-- The Slutsky matrix applied to a price change `w` is the derivative of `(q, m') ↦ x q m'` at
-`(p, m)` in the compensated direction `(w, x p m ⬝ᵥ w)`. -/
+/-- The Slutsky matrix applied to a price change {lean}`w` is the derivative of
+$`(q, m') \mapsto x q m'` at $`(p, m)` in the compensated direction {lean}`(w, x p m ⬝ᵥ w)`. -/
 theorem slutskyMatrix_mulVec (x : (ι → ℝ) → ℝ → ι → ℝ) (p : ι → ℝ) (m : ℝ) (w : ι → ℝ) :
     slutskyMatrix x p m *ᵥ w = fderiv ℝ (Function.uncurry x) (p, m) (w, x p m ⬝ᵥ w) := by
   -- Decompose the compensated direction along the coordinate price changes.
@@ -154,9 +172,10 @@ theorem slutskyMatrix_mulVec (x : (ι → ℝ) → ℝ → ι → ℝ) (p : ι �
 variable {u : (ι → ℝ) → ℝ} {ū : ℝ}
 
 omit [DecidableEq ι] in
-/-- For `u` continuous on the orthant whose Marshallian demand is the single bundle `x q m'` at all
-prices `q` with positive coordinates and all incomes `m' ≥ 0`, the Hicksian demand at `(q, ū)`, for
-a level `ū` reached by some nonnegative bundle, is the single bundle `x q (e(q, ū))`. -/
+/-- For {lean}`u` continuous on the orthant whose Marshallian demand is the single bundle
+$`x(q, m')` at all prices {lean}`q` with positive coordinates and all incomes $`m' \ge 0`, the
+Hicksian demand at {lean}`(q, ū)`, for a level {lean}`ū` reached by some nonnegative bundle, is the
+single bundle $`x(q, e(q, \bar{u}))`. -/
 theorem hicksianDemand_eq_singleton (hu : ContinuousOn u (Ici 0))
     (hx : ∀ q m', (∀ i, 0 < q i) → 0 ≤ m' → marshallianDemand u q m' = {x q m'})
     (hū : ∃ y, 0 ≤ y ∧ ū ≤ u y) {q : ι → ℝ} (hq : ∀ i, 0 < q i) :
@@ -164,10 +183,11 @@ theorem hicksianDemand_eq_singleton (hu : ContinuousOn u (Ici 0))
   rw [hicksianDemand_eq_marshallianDemand hu hq hū,
     hx q _ hq (expenditure_nonneg fun i => (hq i).le)]
 
-/-- **The Slutsky equation**, for a single Hicksian bundle. Let `u` be upper semicontinuous on the
-orthant and `p` have positive coordinates. If the Hicksian demand at `(p, ū)` is the single bundle
-`x p (e(p, ū))` and `x` is differentiable at `(p, e(p, ū))`, then `q ↦ x q (e(q, ū))` has at `p`
-the derivative given by the Slutsky matrix of `x` at `(p, e(p, ū))`. -/
+/-- *The Slutsky equation*, for a single Hicksian bundle. Let {lean}`u` be upper semicontinuous on
+the orthant and {lean}`p` have positive coordinates. If the Hicksian demand at {lean}`(p, ū)` is the
+single bundle $`x(p, e(p, \bar{u}))` and {lean}`x` is differentiable at $`(p, e(p, \bar{u}))`, then
+$`q \mapsto x(q, e(q, \bar{u}))` has at {lean}`p` the derivative given by the Slutsky matrix of
+{lean}`x` at $`(p, e(p, \bar{u}))`. -/
 theorem hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton
     (hu : UpperSemicontinuousOn u (Ici 0)) (hp : ∀ i, 0 < p i)
     (hh : hicksianDemand u p ū = {x p (expenditure u p ū)})
@@ -187,12 +207,12 @@ theorem hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton
   rw [hS]
   exact hd.hasFDerivAt.comp p ((hasFDerivAt_id p).prodMk (hasFDerivAt_expenditure hu hp hh))
 
-/-- **The Slutsky equation.** Let `u` be continuous on the orthant, with Marshallian demand the
-single bundle `x q m'` at all prices `q` with positive coordinates and all incomes `m' ≥ 0`, let `p`
-have positive coordinates and let some nonnegative bundle reach the level `ū`. If `x` is
-differentiable at `(p, e(p, ū))`, the Hicksian demand function `q ↦ x q (e(q, ū))` (see
-`hicksianDemand_eq_singleton`) has at `p` the derivative given by the Slutsky matrix of `x` at
-`(p, e(p, ū))`. -/
+/-- *The Slutsky equation.* Let {lean}`u` be continuous on the orthant, with Marshallian demand the
+single bundle $`x(q, m')` at all prices $`q` with positive coordinates and all incomes $`m' \ge 0`,
+let {lean}`p` have positive coordinates and let some nonnegative bundle reach the level {lean}`ū`.
+If {lean}`x` is differentiable at $`(p, e(p, \bar{u}))`, the Hicksian demand function
+$`q \mapsto x(q, e(q, \bar{u}))` (see {name}`hicksianDemand_eq_singleton`) has at {lean}`p` the
+derivative given by the Slutsky matrix of {lean}`x` at $`(p, e(p, \bar{u}))`. -/
 theorem hasFDerivAt_hicksian_slutskyMatrix (hu : ContinuousOn u (Ici 0))
     (hx : ∀ q m', (∀ i, 0 < q i) → 0 ≤ m' → marshallianDemand u q m' = {x q m'})
     (hp : ∀ i, 0 < p i) (hū : ∃ y, 0 ≤ y ∧ ū ≤ u y)
@@ -204,10 +224,11 @@ theorem hasFDerivAt_hicksian_slutskyMatrix (hu : ContinuousOn u (Ici 0))
 
 /-! ### Symmetry, negative semidefiniteness and the kernel -/
 
-/-- **Symmetry of the Slutsky matrix.** Let `u` be upper semicontinuous on the orthant and `p`
-have positive coordinates. If for all prices `q` near `p` the Hicksian demand at `(q, ū)` is the
-single bundle `x q (e(q, ū))`, and `x` is differentiable at `(p, e(p, ū))`, then the Slutsky
-matrix of `x` at `(p, e(p, ū))` is symmetric. -/
+/-- *Symmetry of the Slutsky matrix.* Let {lean}`u` be upper semicontinuous on the orthant and
+{lean}`p` have positive coordinates. If for all prices $`q` near {lean}`p` the Hicksian demand at
+{forward_lean}`(q, ū)` is the single bundle $`x(q, e(q, \bar{u}))`, and {lean}`x` is differentiable
+at $`(p, e(p, \bar{u}))`, then the Slutsky matrix of {lean}`x` at $`(p, e(p, \bar{u}))` is
+symmetric. -/
 theorem isSymm_slutskyMatrix (hu : UpperSemicontinuousOn u (Ici 0)) (hp : ∀ i, 0 < p i)
     (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q ū = {x q (expenditure u q ū)})
     (hd : DifferentiableAt ℝ (Function.uncurry x) (p, expenditure u p ū)) :
@@ -226,9 +247,9 @@ theorem isSymm_slutskyMatrix (hu : UpperSemicontinuousOn u (Ici 0)) (hp : ∀ i,
   simpa [hD.fderiv, mulVec_single_one] using this
 
 omit [DecidableEq ι] in
-/-- **The derivative of a Hicksian selection is negative semidefinite.** For every utility, if
-`h q` is in the Hicksian demand at `(q, ū)` for all prices `q` near `p` and `h` has derivative `D`
-at `p`, then `w ⬝ᵥ D w ≤ 0` for every `w`. -/
+/-- *The derivative of a Hicksian selection is negative semidefinite.* For every utility, if $`h(q)`
+is in the Hicksian demand at {forward_lean}`(q, ū)` for all prices $`q` near {lean}`p` and {lean}`h`
+has derivative {lean}`D` at {lean}`p`, then {lean}`w ⬝ᵥ D w ≤ 0` for every {lean}`w`. -/
 theorem dotProduct_apply_nonpos_of_hasFDerivAt_of_mem_hicksianDemand {h : (ι → ℝ) → ι → ℝ}
     {D : (ι → ℝ) →L[ℝ] ι → ℝ} (hh : ∀ᶠ q in 𝓝 p, h q ∈ hicksianDemand u q ū)
     (hD : HasFDerivAt h D p) (w : ι → ℝ) : w ⬝ᵥ D w ≤ 0 := by
@@ -253,10 +274,10 @@ theorem dotProduct_apply_nonpos_of_hasFDerivAt_of_mem_hicksianDemand {h : (ι �
   exact le_of_tendsto hφ.tendsto_slope_zero_right hslope
 
 omit [DecidableEq ι] in
-/-- **The prices are in the kernel of the derivative of a Hicksian selection.** For every utility,
-if for all prices `q` near `p` the Hicksian demand at `(q, ū)` is the single bundle `h q` and `h`
-has derivative `D` at `p`, then `D p = 0`: scaling all prices by the same positive factor leaves the
-Hicksian demand unchanged. -/
+/-- *The prices are in the kernel of the derivative of a Hicksian selection.* For every utility, if
+for all prices $`q` near {lean}`p` the Hicksian demand at {forward_lean}`(q, ū)` is the single
+bundle $`h(q)` and {lean}`h` has derivative {lean}`D` at {lean}`p`, then {lean}`D p = 0`: scaling
+all prices by the same positive factor leaves the Hicksian demand unchanged. -/
 theorem apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton {h : (ι → ℝ) → ι → ℝ}
     {D : (ι → ℝ) →L[ℝ] ι → ℝ} (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q ū = {h q})
     (hD : HasFDerivAt h D p) : D p = 0 := by
@@ -269,9 +290,9 @@ theorem apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton {h : (�
       hh.self_of_nhds]
   simpa using hD.apply_self_eq_smul_of_eventuallyEq (hasDerivAt_const 1 1) hhom
 
-/-- **Negative semidefiniteness of the Slutsky matrix.** Under the hypotheses of
-`isSymm_slutskyMatrix`, the Slutsky matrix `S` of `x` at `(p, e(p, ū))` satisfies
-`w ⬝ᵥ S w ≤ 0` for every `w`. -/
+/-- *Negative semidefiniteness of the Slutsky matrix.* Under the hypotheses of
+{name}`isSymm_slutskyMatrix`, the Slutsky matrix $`S` of {lean}`x` at $`(p, e(p, \bar{u}))`
+satisfies $`w \cdot S w \le 0` for every {lean}`w`. -/
 theorem dotProduct_slutskyMatrix_mulVec_nonpos (hu : UpperSemicontinuousOn u (Ici 0))
     (hp : ∀ i, 0 < p i) (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q ū = {x q (expenditure u q ū)})
     (hd : DifferentiableAt ℝ (Function.uncurry x) (p, expenditure u p ū)) (w : ι → ℝ) :
@@ -280,9 +301,9 @@ theorem dotProduct_slutskyMatrix_mulVec_nonpos (hu : UpperSemicontinuousOn u (Ic
     (hh.mono fun q hq => hq ▸ mem_singleton _)
     (hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton hu hp hh.self_of_nhds hd) w
 
-/-- **The prices are in the kernel of the Slutsky matrix.** Under the hypotheses of
-`isSymm_slutskyMatrix`, the Slutsky matrix of `x` at `(p, e(p, ū))` sends `p` to `0`: scaling all
-prices by the same factor leaves the Hicksian demand unchanged. -/
+/-- *The prices are in the kernel of the Slutsky matrix.* Under the hypotheses of
+{name}`isSymm_slutskyMatrix`, the Slutsky matrix of {lean}`x` at $`(p, e(p, \bar{u}))` sends
+{lean}`p` to $`0`: scaling all prices by the same factor leaves the Hicksian demand unchanged. -/
 theorem slutskyMatrix_mulVec_self_eq_zero (hu : UpperSemicontinuousOn u (Ici 0))
     (hp : ∀ i, 0 < p i)
     (hh : ∀ᶠ q in 𝓝 p, hicksianDemand u q ū = {x q (expenditure u q ū)})
@@ -291,12 +312,13 @@ theorem slutskyMatrix_mulVec_self_eq_zero (hu : UpperSemicontinuousOn u (Ici 0))
   simpa using apply_self_eq_zero_of_hasFDerivAt_of_hicksianDemand_eq_singleton hh
     (hasFDerivAt_slutskyMatrix_of_hicksianDemand_eq_singleton hu hp hh.self_of_nhds hd)
 
-/-- **The Slutsky matrix is symmetric and negative semidefinite, with the prices in its kernel.**
-Let `u` be continuous on the orthant, with Marshallian demand the single bundle `x q m'` at all
-prices `q` with positive coordinates and all incomes `m' ≥ 0`, and let `p` have positive
-coordinates. For every level `ū`, the Slutsky matrix `S` of `x` at `(p, e(p, ū))` is symmetric,
-satisfies `w ⬝ᵥ S w ≤ 0` for every `w`, and sends `p` to `0`. No differentiability is assumed:
-where `x` is not differentiable, `S` is `0`. -/
+/-- *The Slutsky matrix is symmetric and negative semidefinite, with the prices in its kernel.* Let
+{lean}`u` be continuous on the orthant, with Marshallian demand the single bundle $`x(q, m')` at all
+prices $`q` with positive coordinates and all incomes $`m' \ge 0`, and let {lean}`p` have positive
+coordinates. For every level {lean}`ū`, the Slutsky matrix $`S` of {lean}`x` at
+$`(p, e(p, \bar{u}))` is symmetric, satisfies $`w \cdot S w \le 0` for every $`w`, and sends
+{lean}`p` to $`0`. No differentiability is assumed: where {lean}`x` is not differentiable, $`S` is
+$`0`. -/
 theorem slutskyMatrix_isSymm_negSemidef (hu : ContinuousOn u (Ici 0))
     (hx : ∀ q m', (∀ i, 0 < q i) → 0 ≤ m' → marshallianDemand u q m' = {x q m'})
     (hp : ∀ i, 0 < p i) (ū : ℝ) :

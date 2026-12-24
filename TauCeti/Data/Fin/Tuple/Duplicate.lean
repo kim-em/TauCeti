@@ -10,49 +10,59 @@ public import Mathlib.Data.Fin.Tuple.Basic
 public import Mathlib.Data.Fintype.Basic
 public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duplicating an entry of a finite tuple
 
-`TauCeti.duplicateAt e j z` replaces the `j`-th entry of an `L`-tuple `z : Fin L → α` by two
-adjacent copies of `e` at positions `j` and `j + 1`, shifting subsequent entries up by one index.
-Equivalently, it updates `z` at `j` to `e` and inserts `e` at `j.succ` via `Fin.insertNth`.
+{forward_lean}`TauCeti.duplicateAt e j z` replaces the $`j`-th entry of an $`L`-tuple
+{forward_lean}`(z : Fin L → α)` by two adjacent copies of $`e` at positions $`j` and $`j + 1`,
+shifting subsequent entries up by one index. Equivalently, it updates $`z` at $`j` to $`e` and
+inserts $`e` at {name}`Fin.succ` applied to $`j` via {name}`Fin.insertNth`.
 
 This file records the defining identity, the coordinate formula, and the total and prefix sum
-identities in any additive commutative monoid when the replaced entry already equals `a`.
+identities in any additive commutative monoid when the replaced entry already equals $`a`.
 
 ## Main definitions
 
-* `TauCeti.duplicateAt`: replaces `z j` by two adjacent copies of `e` at positions `j` and `j + 1`.
+* {forward}`TauCeti.duplicateAt`: replaces $`z(j)` by two adjacent copies of $`e` at positions $`j`
+  and $`j + 1`.
 
 ## Main results
 
-* `TauCeti.duplicateAt_def`: explicit formula via `Fin.insertNth` and `Function.update`.
-* `TauCeti.duplicateAt_apply`: coordinate formula on `Fin (L + 1)`.
-* `TauCeti.duplicateAt_castSucc`, `TauCeti.duplicateAt_succ`: the two duplicated coordinates equal
-  `e`.
-* `TauCeti.duplicateAt_castSucc_of_lt`, `TauCeti.duplicateAt_succ_of_gt`: coordinates away from `j`
-  recover `z`.
-* `TauCeti.sum_duplicateAt`: total sum of `duplicateAt a j z` when `z j = a`.
-* `TauCeti.prefixSum_duplicateAt_le`: prefix sums of length at most `j` agree with those of `z`.
-* `TauCeti.prefixSum_duplicateAt_succ_ge`: prefix sums of length `q + 1` with `j ≤ q ≤ L` exceed
-  the length-`q` prefix sum of `z` by `a` when `z j = a`.
+* {forward}`TauCeti.duplicateAt_def`: explicit formula via {name}`Fin.insertNth` and
+  {name}`Function.update`.
+* {forward}`TauCeti.duplicateAt_apply`: coordinate formula on {forward_lean}`Fin (L + 1)`.
+* {forward}`TauCeti.duplicateAt_castSucc`, {forward}`TauCeti.duplicateAt_succ`: the two duplicated
+  coordinates equal $`e`.
+* {forward}`TauCeti.duplicateAt_castSucc_of_lt`, {forward}`TauCeti.duplicateAt_succ_of_gt`:
+  coordinates away from $`j` recover $`z`.
+* {forward}`TauCeti.sum_duplicateAt`: total sum of {forward_lean (ns := TauCeti)}`duplicateAt a j z`
+  when $`z(j) = a`.
+* {forward}`TauCeti.prefixSum_duplicateAt_le`: prefix sums of length at most $`j` agree with those
+  of $`z`.
+* {forward}`TauCeti.prefixSum_duplicateAt_succ_ge`: prefix sums of length $`q + 1` with
+  $`j \le q \le L` exceed the length-$`q` prefix sum of $`z` by $`a` when $`z(j) = a`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Replace `z j` in an `L`-tuple `z` by two adjacent copies of `e` at positions `j` and `j + 1`. -/
+/-- Replace {lean}`z j` in an {lean}`L`-tuple {lean}`z` by two adjacent copies of {lean}`e` at
+positions {lean}`j` and $`j + 1`. -/
 def duplicateAt {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L → α) : Fin (L + 1) → α :=
   j.succ.insertNth e (Function.update z j e)
 
-/-- Explicit definition of `duplicateAt` via `Fin.insertNth` and `Function.update`. -/
+/-- Explicit definition of {name}`duplicateAt` via {name}`Fin.insertNth` and
+{name}`Function.update`. -/
 theorem duplicateAt_def {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L → α) :
     duplicateAt e j z = j.succ.insertNth e (Function.update z j e) := by rfl
 
-/-- Coordinate formula for `duplicateAt`: `< j` unchanged, `j` and `j + 1` equal `e`, `> j + 1`
-shifted down by `1`. -/
+/-- Coordinate formula for {name}`duplicateAt`: $`< j` unchanged, {lean}`j` and $`j + 1` equal
+{lean}`e`, $`> j + 1` shifted down by $`1`. -/
 theorem duplicateAt_apply {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L → α)
     (k : Fin (L + 1)) :
     duplicateAt e j z k =
@@ -73,30 +83,32 @@ theorem duplicateAt_apply {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L
         dite_eq_right (by rw [Fin.val_succ]; omega), ite_eq_right (by rw [Fin.val_succ]; omega)]
       exact congrArg z (Fin.ext (by simp))
 
-/-- The first of the two duplicated coordinates (`j.castSucc`) equals `e`. -/
+/-- The first of the two duplicated coordinates ({lean}`j.castSucc`) equals {lean}`e`. -/
 @[simp]
 theorem duplicateAt_castSucc {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L → α) :
     duplicateAt e j z j.castSucc = e := by
   rw [duplicateAt_apply]; simp
 
-/-- The second of the two duplicated coordinates (`j.succ`) equals `e`. -/
+/-- The second of the two duplicated coordinates ({lean}`j.succ`) equals {lean}`e`. -/
 @[simp]
 theorem duplicateAt_succ {α : Sort*} (e : α) {L : ℕ} (j : Fin L) (z : Fin L → α) :
     duplicateAt e j z j.succ = e := by
   rw [duplicateAt_apply]; simp
 
-/-- Coordinates strictly before `j` are unchanged by `duplicateAt e j`. -/
+/-- Coordinates strictly before {lean}`j` are unchanged by {lean}`duplicateAt e j`. -/
 theorem duplicateAt_castSucc_of_lt {α : Sort*} (e : α) {L : ℕ} {j : Fin L} (z : Fin L → α)
     {i : Fin L} (hij : i < j) : duplicateAt e j z i.castSucc = z i := by
   rw [duplicateAt_apply, dite_eq_left (by simpa using hij)]; simp
 
-/-- Coordinates strictly after `j` in `z` sit one position higher in `duplicateAt e j z`. -/
+/-- Coordinates strictly after {lean}`j` in {lean}`z` sit one position higher in
+{lean}`duplicateAt e j z`. -/
 theorem duplicateAt_succ_of_gt {α : Sort*} (e : α) {L : ℕ} {j : Fin L} (z : Fin L → α)
     {i : Fin L} (hji : j < i) : duplicateAt e j z i.succ = z i := by
   rw [duplicateAt_apply, dite_eq_right (by simp; omega), ite_eq_right (by simp; omega)]
   exact congrArg z (Fin.ext (by simp))
 
-/-- Sum of `duplicateAt a j z` when `z j = a`: replacing `a` at `j` by two copies adds `a`. -/
+/-- Sum of {lean}`duplicateAt a j z` when {lean}`z j = a`: replacing {lean}`a` at {lean}`j` by two
+copies adds {lean}`a`. -/
 theorem sum_duplicateAt {M : Type*} [AddCommMonoid M] {L : ℕ} (j : Fin L) {a : M}
     {z : Fin L → M} (hzj : z j = a) :
     ∑ k : Fin (L + 1), duplicateAt a j z k = (∑ r : Fin L, z r) + a := by
@@ -106,7 +118,8 @@ theorem sum_duplicateAt {M : Type*} [AddCommMonoid M] {L : ℕ} (j : Fin L) {a :
   have hsum := Finset.add_sum_erase Finset.univ z (Finset.mem_univ j)
   rw [hzj] at hsum; rw [hsum, add_comm]
 
-/-- Prefix sums of `duplicateAt a j z` of length at most `j` agree with those of `z`. -/
+/-- Prefix sums of {lean}`duplicateAt a j z` of length at most {lean}`j` agree with those of
+{lean}`z`. -/
 theorem prefixSum_duplicateAt_le {M : Type*} [AddCommMonoid M] {L : ℕ} (a : M) (j : Fin L)
     (z : Fin L → M) {p : ℕ} (hp : p ≤ j.val) :
     prefixSum p (duplicateAt a j z) = prefixSum p z := by
@@ -117,8 +130,8 @@ theorem prefixSum_duplicateAt_le {M : Type*} [AddCommMonoid M] {L : ℕ} (a : M)
   rw [hi, duplicateAt_castSucc_of_lt a z (i := Fin.castLE (by omega) i)
     (Fin.lt_def.2 (by simp; omega))]
 
-/-- Prefix sums of `duplicateAt a j z` of length `q + 1` with `j ≤ q ≤ L` exceed the length-`q`
-prefix sum of `z` by `a` when `z j = a`. -/
+/-- Prefix sums of {lean}`duplicateAt a j z` of length $`q + 1` with $`j \le q \le L` exceed the
+length-{lean}`q` prefix sum of {lean}`z` by {lean}`a` when {lean}`z j = a`. -/
 theorem prefixSum_duplicateAt_succ_ge {M : Type*} [AddCommMonoid M] {L : ℕ} (j : Fin L) {a : M}
     {z : Fin L → M} (hzj : z j = a) {q : ℕ} (hq₁ : j.val ≤ q) (hq₂ : q ≤ L) :
     prefixSum (q + 1) (duplicateAt a j z) = prefixSum q z + a := by

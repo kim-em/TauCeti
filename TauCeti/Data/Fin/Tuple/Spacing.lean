@@ -10,12 +10,14 @@ public import Mathlib.Order.Fin.Tuple
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Algebra.Order.Group.Unbundled.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaps between points of an interval
 
-`tupleSpacings a b x` takes successive differences after adjoining endpoints `a` and
-`b` to a finite tuple. Its entries sum to `b - a`, and initial sums recover the points.
-For an increasing tuple in the open interval, every gap is positive.
+{forward}`tupleSpacings` applied to $`a`, $`b` and $`x` takes successive differences after adjoining
+endpoints $`a` and $`b` to a finite tuple. Its entries sum to $`b - a`, and initial sums recover the
+points. For an increasing tuple in the open interval, every gap is positive.
 -/
 
 public section
@@ -26,7 +28,7 @@ open Finset
 
 variable {R : Type*} [AddCommGroup R] {n : ℕ}
 
-/-- The successive gaps after adjoining endpoints `a` and `b` to the tuple `x`.
+/-- The successive gaps after adjoining endpoints {lean}`a` and {lean}`b` to the tuple {lean}`x`.
 No sorting is performed; unordered points can give negative gaps. -/
 def tupleSpacings (a b : R) (x : Fin n → R) (i : Fin (n + 1)) : R :=
   (Fin.cons a (Fin.snoc x b) : Fin (n + 2) → R) i.succ -

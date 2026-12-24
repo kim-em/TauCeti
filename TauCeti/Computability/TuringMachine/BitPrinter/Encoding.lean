@@ -8,6 +8,8 @@ module
 public import TauCeti.Computability.BitString.Pairing
 public import TauCeti.Computability.TuringMachine.BitPrinter.Counts
 
+set_option doc.verso true
+
 /-!
 # Printing self-delimiting bit strings
 

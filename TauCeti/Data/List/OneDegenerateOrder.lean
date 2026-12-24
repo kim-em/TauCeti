@@ -10,42 +10,46 @@ public import Mathlib.Data.List.Perm.Basic
 public import Mathlib.Logic.Equiv.Defs
 import Mathlib.Data.List.Induction
 import Mathlib.Tactic.Push
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orderings of a forest are connected by commutations and rotations
 
-Let `adj` be a symmetric relation on the letters of a duplicate-free list `S`, and call `S` a
-*one-degenerate order* (`List.IsOneDegenerateOrder`) if each letter is adjacent to at most one
-earlier letter. This is the degeneracy ordering of graph theory with degeneracy one; it is not a
-perfect elimination ordering, and the two notions agree only on forests. A graph admits a
-one-degenerate order exactly when it is a forest: remove leaves one at a time, and list the
-vertices in the reverse order of removal. Such an order gives a way to compare all the orderings
-of the vertices: any function `φ` of the orderings of `S` that is invariant under commuting
-non-adjacent letters (`List.CommEquiv`) and under rotation `a :: t ↦ t ++ [a]` is constant
-(`List.eq_of_isOneDegenerateOrder`).
+Let $`\operatorname{adj}` be a symmetric relation on the letters of a duplicate-free list $`S`, and
+call $`S` a _one-degenerate order_ ({forward}`List.IsOneDegenerateOrder`) if each letter is adjacent
+to at most one earlier letter. This is the degeneracy ordering of graph theory with degeneracy one;
+it is not a perfect elimination ordering, and the two notions agree only on forests. A graph admits
+a one-degenerate order exactly when it is a forest: remove leaves one at a time, and list the
+vertices in the reverse order of removal. Such an order gives a way to compare all the orderings of
+the vertices: any function $`\varphi` of the orderings of $`S` that is invariant under commuting
+non-adjacent letters ({forward}`List.CommEquiv`) and under rotation $`a :: t \mapsto t ++ [a]` is
+constant ({forward}`List.eq_of_isOneDegenerateOrder`).
 
 This applies to words in the generators of a Coxeter group, whose Coxeter graph plays the role of
-`adj`.
+$`\operatorname{adj}`.
 
 ## Main definitions
 
-* `List.CommEquiv`: `l'` is a reordering of `l` in which only non-adjacent letters change their
-  relative order.
-* `List.IsOneDegenerateOrder`: each letter of the list is adjacent to at most one earlier letter.
+* {forward}`List.CommEquiv`: $`l'` is a reordering of $`l` in which only non-adjacent letters change
+  their relative order.
+* {forward}`List.IsOneDegenerateOrder`: each letter of the list is adjacent to at most one earlier
+  letter.
 
 ## Main results
 
-* `List.eq_of_isOneDegenerateOrder`: a function of the orderings of a duplicate-free
+* {forward}`List.eq_of_isOneDegenerateOrder`: a function of the orderings of a duplicate-free
   one-degenerate order that is invariant under commutations and rotations is constant.
-* `List.IsOneDegenerateOrder.append_singleton` builds a one-degenerate order letter by letter, and
-  `List.IsOneDegenerateOrder.map_equiv` transports one along an equivalence.
-* `List.Pairwise.isOneDegenerateOrder` and `List.isOneDegenerateOrder_finRange` deduce a
-  one-degenerate order from a pairwise ordering on the letters.
+* {forward}`List.IsOneDegenerateOrder.append_singleton` builds a one-degenerate order letter by
+  letter, and {forward}`List.IsOneDegenerateOrder.map_equiv` transports one along an equivalence.
+* {forward}`List.Pairwise.isOneDegenerateOrder` and {forward}`List.isOneDegenerateOrder_finRange`
+  deduce a one-degenerate order from a pairwise ordering on the letters.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Ch. V, §6.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Ch. V, §6.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge University Press (1990),
   § 3.16.
 -/
 
@@ -72,22 +76,24 @@ theorem eq_of_sublist_pair_of_sublist_pair {l : List α} (hnd : l.Nodup) {x y : 
     · exact (cons.inj hr).1.trans (cons.inj hs).1.symm
 
 variable (adj) in
-/-- `l'` is a reordering of `l` in which only non-adjacent letters change their relative order. -/
+/-- {lean}`l'` is a reordering of {lean}`l` in which only non-adjacent letters change their relative
+order. -/
 def CommEquiv (l l' : List α) : Prop :=
   l.Perm l' ∧ ∀ x y, [x, y].Sublist l → [y, x].Sublist l' → ¬ adj x y
 
-/-- The defining property of `List.CommEquiv`. -/
+/-- The defining property of {name}`List.CommEquiv`. -/
 theorem commEquiv_iff {l l' : List α} :
     CommEquiv adj l l' ↔ l.Perm l' ∧ ∀ x y, [x, y].Sublist l → [y, x].Sublist l' → ¬ adj x y :=
   Iff.rfl
 
 variable (adj) in
-/-- `S` is a one-degenerate order for `adj`: each letter is adjacent to at most one earlier
-letter. This is not a perfect elimination ordering; the two notions agree only on forests. -/
+/-- {lean}`S` is a one-degenerate order for {lean}`adj`: each letter is adjacent to at most one
+earlier letter. This is not a perfect elimination ordering; the two notions agree only on forests.
+-/
 def IsOneDegenerateOrder (S : List α) : Prop :=
   ∀ S₁ z S₂, S = S₁ ++ z :: S₂ → ∀ x ∈ S₁, ∀ y ∈ S₁, adj z x → adj z y → x = y
 
-/-- The defining property of `List.IsOneDegenerateOrder`. -/
+/-- The defining property of {name}`List.IsOneDegenerateOrder`. -/
 theorem isOneDegenerateOrder_iff {S : List α} :
     IsOneDegenerateOrder adj S ↔
       ∀ S₁ z S₂, S = S₁ ++ z :: S₂ → ∀ x ∈ S₁, ∀ y ∈ S₁, adj z x → adj z y → x = y :=
@@ -187,8 +193,8 @@ theorem IsOneDegenerateOrder.map_equiv {adj' : β → β → Prop} {S : List β}
     simpa [map_map] using congrArg (map e) hS
   exact e.injective (h _ _ _ hS' (e x) (mem_map_of_mem hx) (e y) (mem_map_of_mem hy) hxz hyz)
 
-/-- A list that is pairwise ordered by `r` is a one-degenerate order for `adj` whenever each letter
-is `adj`-related to at most one `r`-predecessor. -/
+/-- A list that is pairwise ordered by {lean}`r` is a one-degenerate order for {lean}`adj` whenever
+each letter is {lean}`adj`-related to at most one {lean}`r`-predecessor. -/
 theorem Pairwise.isOneDegenerateOrder {r : α → α → Prop} {S : List α} (hp : S.Pairwise r)
     (h : ∀ z x y, r x z → r y z → adj z x → adj z y → x = y) :
     IsOneDegenerateOrder adj S := by
@@ -197,16 +203,16 @@ theorem Pairwise.isOneDegenerateOrder {r : α → α → Prop} {S : List α} (hp
   rw [hS, pairwise_append] at hp
   exact h z x y (hp.2.2 x hx z mem_cons_self) (hp.2.2 y hy z mem_cons_self) hzx hzy
 
-/-- `List.finRange n` is a one-degenerate order for `adj` whenever each `z : Fin n` is adjacent to
-at most one `x < z`. -/
+/-- {lean}`List.finRange n` is a one-degenerate order for {lean}`adj` whenever each
+{lean}`z : Fin n` is adjacent to at most one $`x < z`. -/
 theorem isOneDegenerateOrder_finRange {n : ℕ} {adj : Fin n → Fin n → Prop}
     (h : ∀ z x y : Fin n, x < z → y < z → adj z x → adj z y → x = y) :
     IsOneDegenerateOrder adj (finRange n) :=
   (pairwise_lt_finRange n).isOneDegenerateOrder h
 
-/-- **Orderings of a forest are connected.** If `S` is a duplicate-free one-degenerate order for a
-symmetric relation `adj`, then a function of the orderings of `S` that is invariant under
-commuting non-adjacent letters and under rotation takes the same value on all of them. -/
+/-- *Orderings of a forest are connected.* If {lean}`S` is a duplicate-free one-degenerate order for
+a symmetric relation {lean}`adj`, then a function of the orderings of {lean}`S` that is invariant
+under commuting non-adjacent letters and under rotation takes the same value on all of them. -/
 theorem eq_of_isOneDegenerateOrder (hsymm : ∀ x y, adj x y → adj y x)
     {S : List α} (hnd : S.Nodup) (hel : IsOneDegenerateOrder adj S) (φ : List α → β)
     (hcomm : ∀ l l', l.Perm S → CommEquiv adj l l' → φ l = φ l')

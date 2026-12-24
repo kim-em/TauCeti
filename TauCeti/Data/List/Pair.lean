@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.List.Defs
 public import Mathlib.Algebra.Group.Nat.Even
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grouping consecutive list elements into pairs
@@ -16,12 +19,12 @@ ordered pairs, dropping a possible final unpaired element.
 
 ## Main results
 
-* `List.pairAdjacent` groups consecutive elements into pairs.
-* `List.prod_map_pairAdjacent` recovers a mapped product from the pairs of an even-length list;
-  `List.sum_map_pairAdjacent` is its additive version.
-* `List.length_pairAdjacent` computes the number of pairs.
-* `List.length_flatMap_pair` and `List.getElem_flatMap_pair` give the length and entries of
-  flattening a list of pairs into `[p.1, p.2]`.
+* {forward}`List.pairAdjacent` groups consecutive elements into pairs.
+* {forward}`List.prod_map_pairAdjacent` recovers a mapped product from the pairs of an even-length
+  list; {forward}`List.sum_map_pairAdjacent` is its additive version.
+* {forward}`List.length_pairAdjacent` computes the number of pairs.
+* {forward}`List.length_flatMap_pair` and {forward}`List.getElem_flatMap_pair` give the length and
+  entries of flattening a list of pairs into {lean}`fun {γ : Type} (p : γ × γ) => [p.1, p.2]`.
 -/
 
 public section
@@ -36,9 +39,9 @@ def pairAdjacent : List α → List (α × α)
   | _ => []
 
 /-- Multiplying the mapped entries of each consecutive pair recovers the mapped product of an
-even-length list. The codomain need only be a semigroup with a `1`; no unit law is required. -/
+even-length list. The codomain need only be a semigroup with a $`1`; no unit law is required. -/
 @[to_additive /-- Adding the mapped entries of each consecutive pair recovers the mapped sum of an
-even-length list. The codomain need only be an additive semigroup with a `0`; no unit law is
+even-length list. The codomain need only be an additive semigroup with a $`0`; no unit law is
 required. -/]
 theorem prod_map_pairAdjacent [Semigroup β] [One β] (f : α → β) :
     ∀ (l : List α), Even l.length →
@@ -54,13 +57,14 @@ theorem length_pairAdjacent : ∀ (l : List α), (pairAdjacent l).length = l.len
   | [] | [_] => by simp [pairAdjacent]
   | _ :: _ :: l => by simp [pairAdjacent, length_pairAdjacent l]; omega
 
-/-- Flattening a list of pairs `C` into `[p.1, p.2]` produces a list of length `2 * C.length`. -/
+/-- Flattening a list of pairs {lean}`C` into {lean}`fun {γ : Type} (p : γ × γ) => [p.1, p.2]`
+produces a list of length {lean}`2 * C.length`. -/
 theorem length_flatMap_pair (C : List (α × α)) :
     (C.flatMap fun p => [p.1, p.2]).length = 2 * C.length := by
   simp [List.length_flatMap, List.map_const', Nat.mul_comm]
 
-/-- The entries at indices `2 * i` and `2 * i + 1` of `C.flatMap fun p => [p.1, p.2]` are the two
-components of `C[i]`. -/
+/-- The entries at indices $`2 \cdot i` and $`2 \cdot i + 1` of
+{lean}`C.flatMap fun p => [p.1, p.2]` are the two components of $`C[i]`. -/
 theorem getElem_flatMap_pair (C : List (α × α)) {i : ℕ} (hi : i < C.length) :
     (C.flatMap fun p => [p.1, p.2])[2 * i]'(by rw [length_flatMap_pair]; omega) = C[i].1 ∧
     (C.flatMap fun p => [p.1, p.2])[2 * i + 1]'(by rw [length_flatMap_pair]; omega) = C[i].2 := by

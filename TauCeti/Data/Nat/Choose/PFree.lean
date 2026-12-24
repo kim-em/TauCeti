@@ -9,36 +9,39 @@ public import Mathlib.RingTheory.Binomial
 public import TauCeti.Data.Nat.Factorial.PFree.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Binomial coefficients of multiples of `p` through the `p`-free factorial
+# Binomial coefficients of multiples of $`p` through the $`p`-free factorial
 
-For `p ≠ 0`, the factorial split `(k p)! = p ^ k * k! * f_p(k p)`, where `f_p` is the `p`-free
-factorial `Nat.pFreeFactorial p`, compares the binomial coefficient of two multiples of `p` with
-the binomial coefficient of the quotients:
+For $`p \ne 0`, the factorial split $`(k\,p)! = p^k \cdot k! \cdot f_p(k\,p)`, where $`f_p` is the
+$`p`-free factorial {forward_lean}`Nat.pFreeFactorial p`, compares the binomial coefficient of two
+multiples of $`p` with the binomial coefficient of the quotients:
 
-`C(n p, m p) * f_p(m p) * f_p((n - m) p) = C(n, m) * f_p(n p)`.
+$`C(n(p), m(p)) \cdot f_p(m(p)) \cdot f_p((n - m)(p)) = C(n, m) \cdot f_p(n(p))`.
 
-The same holds for the generalised binomial coefficients `Ring.choose` at negative integers, up
-to the sign `(-1) ^ (m (p - 1))`, which is `1` unless `p` is even:
+The same holds for the generalised binomial coefficients {name}`Ring.choose` at negative integers,
+up to the sign $`(-1)^{m (p - 1)}`, which is $`1` unless $`p` is even:
 
-`C(-n p, m p) * f_p(m p) * f_p(n p) = (-1) ^ (m (p - 1)) * C(-n, m) * f_p(n p + m p)`.
+$`C(-n\,p, m\,p) \cdot f_p(m\,p) \cdot f_p(n\,p) = (-1)^{m (p - 1)} \cdot C(-n, m) \cdot f_p(n\,p + m\,p)`.
 
-These identities compare the terms of index `l` and `l p` of a Möbius sum when proving
+These identities compare the terms of index $`l` and $`l\,p` of a Möbius sum when proving
 integrality of expressions built from binomial coefficients.
 
 ## Main results
 
-* `Nat.choose_mul_pFreeFactorial_mul_pFreeFactorial`: the identity for `C(n p, m p)`, for
-  `p ≠ 0` and all `n` and `m`; for `m > n` both sides are `0`.
-* `Nat.add_sub_one_choose_mul_pFreeFactorial_mul_pFreeFactorial`:
-  `C(n p + m p - 1, m p) * f_p(m p) * f_p(n p) = C(n + m - 1, m) * f_p(n p + m p)`.
-* `Nat.ringChoose_neg_mul_pFreeFactorial_mul_pFreeFactorial`: the identity for `C(-n p, m p)`,
-  for `p ≠ 0` and all `n` and `m`.
+* {forward}`Nat.choose_mul_pFreeFactorial_mul_pFreeFactorial`: the identity for $`C(n\,p, m\,p)`,
+  for $`p \ne 0` and all $`n` and $`m`; for $`m > n` both sides are $`0`.
+* {forward}`Nat.add_sub_one_choose_mul_pFreeFactorial_mul_pFreeFactorial`:
+  $`C(n(p) + m(p) - 1, m(p)) \cdot f_p(m(p)) \cdot f_p(n(p)) = C(n + m - 1, m) \cdot f_p(n(p) + m(p))`.
+* {forward}`Nat.ringChoose_neg_mul_pFreeFactorial_mul_pFreeFactorial`: the identity for
+  $`C(-n\,p, m\,p)`, for $`p \ne 0` and all $`n` and $`m`.
 
 ## References
 
-* Hongjie Yu, *Comptage des systèmes locaux ℓ-adiques sur une courbe*, §7.2.2, the two
+* Hongjie Yu, _Comptage des systèmes locaux ℓ-adiques sur une courbe_, §7.2.2, the two
   identities before the case distinction in the proof of Théorème 7.2.3.
 -/
 
@@ -48,9 +51,9 @@ namespace Nat
 
 variable {p : ℕ}
 
-/-- **Binomial coefficients of multiples of `p`.** For `p ≠ 0` and all `n` and `m`,
-`C(n p, m p) * f_p(m p) * f_p((n - m) p) = C(n, m) * f_p(n p)`, where `f_p` is the `p`-free
-factorial. For `m > n` both binomial coefficients are `0`. -/
+/-- *Binomial coefficients of multiples of {lean}`p`.* For $`p \ne 0` and all {lean}`n` and
+{lean}`m`, $`C(n(p), m(p)) \cdot f_p(m(p)) \cdot f_p((n - m)(p)) = C(n, m) \cdot f_p(n(p))`, where
+$`f_p` is the {lean}`p`-free factorial. For $`m > n` both binomial coefficients are $`0`. -/
 theorem choose_mul_pFreeFactorial_mul_pFreeFactorial (hp : p ≠ 0) (n m : ℕ) :
     (n * p).choose (m * p) * pFreeFactorial p (m * p) * pFreeFactorial p ((n - m) * p) =
       n.choose m * pFreeFactorial p (n * p) := by
@@ -78,9 +81,9 @@ theorem choose_mul_pFreeFactorial_mul_pFreeFactorial (hp : p ≠ 0) (n m : ℕ) 
         rw [hpow, ← h2]
         ring
 
-/-- For `p ≠ 0` and all `n` and `m`,
-`C(n p + m p - 1, m p) * f_p(m p) * f_p(n p) = C(n + m - 1, m) * f_p(n p + m p)`, with truncated
-subtraction: for `n = 0` both sides are `1` if `m = 0` and `0` otherwise. -/
+/-- For $`p \ne 0` and all {lean}`n` and {lean}`m`,
+$`C(n(p) + m(p) - 1, m(p)) \cdot f_p(m(p)) \cdot f_p(n(p)) = C(n + m - 1, m) \cdot f_p(n(p) + m(p))`,
+with truncated subtraction: for $`n = 0` both sides are $`1` if $`m = 0` and $`0` otherwise. -/
 theorem add_sub_one_choose_mul_pFreeFactorial_mul_pFreeFactorial (hp : p ≠ 0) (n m : ℕ) :
     (n * p + m * p - 1).choose (m * p) * pFreeFactorial p (m * p) * pFreeFactorial p (n * p) =
       (n + m - 1).choose m * pFreeFactorial p (n * p + m * p) := by
@@ -112,10 +115,10 @@ theorem add_sub_one_choose_mul_pFreeFactorial_mul_pFreeFactorial (hp : p ≠ 0) 
         ring
     _ = (n + m) * p * ((n + m - 1).choose m * pFreeFactorial p (n * p + m * p)) := by ring
 
-/-- **Generalised binomial coefficients of negative multiples of `p`.** For `p ≠ 0` and all `n`
-and `m`,
-`C(-n p, m p) * f_p(m p) * f_p(n p) = (-1) ^ (m (p - 1)) * C(-n, m) * f_p(n p + m p)`, where
-`f_p` is the `p`-free factorial and `C` is `Ring.choose` on the integers. -/
+/-- *Generalised binomial coefficients of negative multiples of {lean}`p`.* For $`p \ne 0` and all
+{lean}`n` and {lean}`m`,
+$`C(-n\,p, m\,p) \cdot f_p(m\,p) \cdot f_p(n\,p) = (-1)^{m (p - 1)} \cdot C(-n, m) \cdot f_p(n\,p + m\,p)`,
+where $`f_p` is the {lean}`p`-free factorial and $`C` is {name}`Ring.choose` on the integers. -/
 theorem ringChoose_neg_mul_pFreeFactorial_mul_pFreeFactorial (hp : p ≠ 0) (n m : ℕ) :
     Ring.choose (-((n * p : ℕ) : ℤ)) (m * p) * pFreeFactorial p (m * p) *
         pFreeFactorial p (n * p) =

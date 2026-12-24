@@ -9,42 +9,48 @@ public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Data.Finsupp.Weight
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.Geometry.Convex.Cone.Alternative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many comparisons of a monomial order are realized by weights
 
-Let `m` be a monomial order on `σ →₀ ℕ`. A weight vector `w : σ → ℕ` orders monomials by
-`Finsupp.weight w`. In general no single weight represents `m`: for the lexicographic order on
-two variables, `X 0` exceeds every power of `X 1`, while `X 1 ^ n` eventually has the larger
-weight for every positive weight vector. Any *finite* set of comparisons in `m`, however, is
-represented by a weight vector with strictly positive entries. This is how a monomial order is
-replaced by a weight in the construction of flat degenerations to initial ideals and initial
-algebras: only the finitely many comparisons made by a Gröbner or SAGBI certificate matter.
+Let $`m` be a monomial order on {forward_lean}`σ →₀ ℕ`. A weight vector $`w : \sigma \to \mathbb{N}`
+orders monomials by {name}`Finsupp.weight` of $`w`. In general no single weight represents $`m`: for
+the lexicographic order on two variables, $`X(0)` exceeds every power of $`X(1)`, while $`X 1^n`
+eventually has the larger weight for every positive weight vector. Any _finite_ set of comparisons
+in $`m`, however, is represented by a weight vector with strictly positive entries. This is how a
+monomial order is replaced by a weight in the construction of flat degenerations to initial ideals
+and initial algebras: only the finitely many comparisons made by a Gröbner or SAGBI certificate
+matter.
 
-The proof is a theorem of the alternative. Given strict comparisons `a j ≺[m] b j`, Tucker's
-theorem over `ℤ` (`TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`), applied
-to the integer vectors `b j - a j` and the coordinate vectors, gives either an integral weight
-which is strictly positive on all of them, or a nontrivial relation with natural coefficients
-`c j`, `d i` such that `∑ j, c j • a j = ∑ j, c j • b j + ∑ i, d i • single i 1`. The second
-alternative is impossible: the comparisons `0 ≺[m] single i 1` are strict as well, and since `m` is
-compatible with addition, a nontrivial combination with natural coefficients of strict comparisons
-is again strict.
+The proof is a theorem of the alternative. Given strict comparisons $`a(j) \prec_{m} b(j)`, Tucker's
+theorem over $`\mathbb{Z}`
+({name}`TauCeti.exists_nat_sum_nsmul_eq_zero_and_forall_coeff_add_dual_pos`), applied to the integer
+vectors $`b(j) - a(j)` and the coordinate vectors, gives either an integral weight which is strictly
+positive on all of them, or a nontrivial relation with natural coefficients $`c(j)`, $`d(i)` such
+that
+$`\sum_j c(j) \cdot a(j) = \sum_j c(j) \cdot b(j) + \sum_i d(i) \cdot \operatorname{single}(i, 1)`.
+The second alternative is impossible: the comparisons $`0 \prec_{m} \operatorname{single}(i, 1)` are
+strict as well, and since $`m` is compatible with addition, a nontrivial combination with natural
+coefficients of strict comparisons is again strict.
 
 ## Main results
 
-* `MonomialOrder.exists_pos_weight_lt`: finitely many strict comparisons `a j ≺[m] b j` are
-  realized by a weight vector with positive entries.
-* `MonomialOrder.exists_pos_weight_lt_iff_lt`: on a finite set of monomials, some weight vector with
-  positive entries induces exactly the comparisons of `m`.
-* `MonomialOrder.exists_pos_weight_lt_iff_lt_of_degree_le`: for finitely many variables, some weight
-  vector with positive entries induces the comparisons of `m` among all monomials of total degree
-  at most `n`.
+* {forward}`MonomialOrder.exists_pos_weight_lt`: finitely many strict comparisons
+  $`a(j) \prec_{m} b(j)` are realized by a weight vector with positive entries.
+* {forward}`MonomialOrder.exists_pos_weight_lt_iff_lt`: on a finite set of monomials, some weight
+  vector with positive entries induces exactly the comparisons of $`m`.
+* {forward}`MonomialOrder.exists_pos_weight_lt_iff_lt_of_degree_le`: for finitely many variables,
+  some weight vector with positive entries induces the comparisons of $`m` among all monomials of
+  total degree at most $`n`.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 1.
-* A. W. Tucker, *Dual systems of homogeneous linear relations*, in *Linear Inequalities and
+* A. W. Tucker, _Dual systems of homogeneous linear relations_, in *Linear Inequalities and
   Related Systems*, Annals of Mathematics Studies 38, 1956.
 -/
 
@@ -56,9 +62,9 @@ namespace MonomialOrder
 
 variable {σ : Type*} (m : MonomialOrder σ)
 
-/-- Integral version of the weight realization: if the exponents `a j`, `b j` are supported in a
-finite set `s`, the strict comparisons `a j ≺[m] b j` are realized by an additive functional on
-the integer vectors indexed by `s`. -/
+/-- Integral version of the weight realization: if the exponents $`a(j)`, $`b(j)` are supported in a
+finite set {lean}`s`, the strict comparisons $`a(j) \prec_{m} b(j)` are realized by an additive
+functional on the integer vectors indexed by {lean}`s`. -/
 private theorem exists_addMonoidHom_lt {ι : Type*} [Finite ι] {a b : ι → σ →₀ ℕ}
     (h : ∀ j, a j ≺[m] b j) (s : Finset σ) (has : ∀ j, (a j).support ⊆ s)
     (hbs : ∀ j, (b j).support ⊆ s) :
@@ -88,8 +94,8 @@ private theorem exists_addMonoidHom_lt {ι : Type*} [Finite ι] {a b : ι → σ
   refine ⟨μ, fun j ↦ ?_⟩
   simpa [hx] using hpos j
 
-/-- **Weight realization of finitely many comparisons.** Finitely many strict comparisons
-`a j ≺[m] b j` of a monomial order are realized by a weight vector with positive entries. -/
+/-- *Weight realization of finitely many comparisons.* Finitely many strict comparisons
+$`a(j) \prec_{m} b(j)` of a monomial order are realized by a weight vector with positive entries. -/
 theorem exists_pos_weight_lt {ι : Type*} [Finite ι] {a b : ι → σ →₀ ℕ}
     (h : ∀ j, a j ≺[m] b j) :
     ∃ w : σ → ℕ, (∀ i, 0 < w i) ∧ ∀ j, weight w (a j) < weight w (b j) := by
@@ -128,9 +134,9 @@ theorem exists_pos_weight_lt {ι : Type*} [Finite ι] {a b : ι → σ →₀ �
     exact_mod_cast (natCast_weight_eq_of_support_subset μ hμw (has j)).trans_lt
       (this.trans_eq (natCast_weight_eq_of_support_subset μ hμw (hbs j)).symm)
 
-/-- **Weight realization on a finite set of monomials.** On a finite set `F` of monomials, some
+/-- *Weight realization on a finite set of monomials.* On a finite set {lean}`F` of monomials, some
 weight vector with positive entries induces exactly the strict comparisons of the monomial order
-`m`. -/
+{lean}`m`. -/
 theorem exists_pos_weight_lt_iff_lt {F : Set (σ →₀ ℕ)} (hF : F.Finite) :
     ∃ w : σ → ℕ, (∀ i, 0 < w i) ∧
       ∀ a ∈ F, ∀ b ∈ F, (a ≺[m] b ↔ weight w a < weight w b) := by
@@ -144,9 +150,9 @@ theorem exists_pos_weight_lt_iff_lt {F : Set (σ →₀ ℕ)} (hF : F.Finite) :
   · exact absurd (congrArg (weight w) (m.toSyn.injective h)) hab.ne
   · exact absurd (hlt ⟨(⟨b, hb⟩, ⟨a, ha⟩), h⟩) hab.not_gt
 
-/-- **Weight realization in bounded total degree.** For finitely many variables and every bound
-`n`, some weight vector with positive entries induces the strict comparisons of the monomial
-order `m` among all monomials of total degree at most `n`. -/
+/-- *Weight realization in bounded total degree.* For finitely many variables and every bound
+{lean}`n`, some weight vector with positive entries induces the strict comparisons of the monomial
+order {lean}`m` among all monomials of total degree at most {lean}`n`. -/
 theorem exists_pos_weight_lt_iff_lt_of_degree_le [Finite σ] (n : ℕ) :
     ∃ w : σ → ℕ, (∀ i, 0 < w i) ∧ ∀ a b : σ →₀ ℕ, degree a ≤ n → degree b ≤ n →
       (a ≺[m] b ↔ weight w a < weight w b) := by

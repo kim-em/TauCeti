@@ -8,26 +8,31 @@ module
 public import Mathlib.Data.Set.Operations
 import Mathlib.Data.Set.Insert
 public import Mathlib.Logic.Equiv.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairs of natural numbers with a given integer difference
 
-For an integer `n`, the pairs `(a, b)` of natural numbers with `a - b = n` in `ℤ` are the pairs
-`(k + n⁺, k + n⁻)`, `k : ℕ`, where `n⁺ = n.toNat` and `n⁻ = (-n).toNat`. The index `k` is
-`min a b`. This is the reindexing of a double series over `ℕ × ℕ` by the difference of the two
+For an integer $`n`, the pairs $`(a, b)` of natural numbers with $`a - b = n` in $`\mathbb{Z}` are
+the pairs $`(k + n^+, k + n^-)`, $`k : \mathbb{N}`, where $`n^+ = \operatorname{toNat}(n)` (see
+{name}`Int.toNat`) and $`n^- = \operatorname{toNat}(-n)`. The index $`k` is $`\min(a, b)`. This is
+the reindexing of a double series over $`\mathbb{N} \times \mathbb{N}` by the difference of the two
 indices, as in the Cauchy product of a Laurent series.
 
 ## Main definitions
 
-* `Int.subNatNatFiberEquiv n`: the equivalence between `ℕ` and the pairs `(a, b)` with `a - b = n`.
+* {forward_lean}`Int.subNatNatFiberEquiv n`: the equivalence between $`\mathbb{N}` and the pairs
+  $`(a, b)` with $`a - b = n`.
 -/
 
 public section
 
 namespace Int
 
-/-- The pairs `(a, b)` of natural numbers with integer difference `a - b = n` are the pairs
-`(k + n.toNat, k + (-n).toNat)`, indexed by `k = min a b`. -/
+/-- The pairs $`(a, b)` of natural numbers with integer difference $`a - b = n` are the pairs
+$`(k + \operatorname{toNat}(n), k + \operatorname{toNat}(-n))`, indexed by $`k = \min(a, b)`. -/
 def subNatNatFiberEquiv (n : ℤ) : ℕ ≃ ((fun p : ℕ × ℕ => (p.1 : ℤ) - p.2) ⁻¹' {n}) where
   toFun k := ⟨(k + n.toNat, k + (-n).toNat), by
     rw [Set.mem_preimage, Set.mem_singleton_iff]
@@ -40,13 +45,14 @@ def subNatNatFiberEquiv (n : ℤ) : ℕ ≃ ((fun p : ℕ × ℕ => (p.1 : ℤ) 
     apply Subtype.ext
     apply Prod.ext <;> dsimp <;> omega
 
-/-- The `k`-th pair with integer difference `n` is `(k + n.toNat, k + (-n).toNat)`. -/
+/-- The {lean}`k`-th pair with integer difference {lean}`n` is
+{lean}`(k + n.toNat, k + (-n).toNat)`. -/
 @[simp, grind =]
 theorem subNatNatFiberEquiv_apply (n : ℤ) (k : ℕ) :
     (subNatNatFiberEquiv n k : ℕ × ℕ) = (k + n.toNat, k + (-n).toNat) :=
   (rfl)
 
-/-- The index of a pair with integer difference `n` is the smaller of its two entries. -/
+/-- The index of a pair with integer difference {lean}`n` is the smaller of its two entries. -/
 @[simp, grind =]
 theorem subNatNatFiberEquiv_symm_apply (n : ℤ)
     (p : ((fun p : ℕ × ℕ => (p.1 : ℤ) - p.2) ⁻¹' {n})) :

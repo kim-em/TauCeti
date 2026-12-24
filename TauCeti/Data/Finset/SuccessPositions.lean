@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Order.Lattice.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Failures before a prescribed success
 
 A finite set of natural numbers records the zero-based positions of successful draws.
-`Finset.failuresBeforeSuccess s r` counts failures before the `r`th success, with zero
-for `r = 0` or when fewer than `r` successes occur. Its cumulative characterization
-relates this stopping count to the number of successes in a fixed draw prefix.
+{forward_lean}`Finset.failuresBeforeSuccess s r` counts failures before the $`r`th success, with
+zero for $`r = 0` or when fewer than $`r` successes occur. Its cumulative characterization relates
+this stopping count to the number of successes in a fixed draw prefix.
 -/
 
 public section
@@ -23,13 +26,13 @@ noncomputable section
 
 namespace Finset
 
-/-- The number of failures before success `r`, for zero-based success positions `s`.
-It is zero if `r = 0` or `s` contains fewer than `r` successes. -/
+/-- The number of failures before success {lean}`r`, for zero-based success positions {lean}`s`.
+It is zero if $`r = 0` or {lean}`s` contains fewer than {lean}`r` successes. -/
 def failuresBeforeSuccess (s : Finset ℕ) (r : ℕ) : ℕ :=
   sInf {k : ℕ | r ≤ (s ∩ range (k + r)).card}
 
-/-- If `r ≤ s.card`, the stopping count is the least failure allowance for which the
-corresponding prefix contains at least `r` successes. Otherwise, the count is zero. -/
+/-- If {lean}`r ≤ s.card`, the stopping count is the least failure allowance for which the
+corresponding prefix contains at least {lean}`r` successes. Otherwise, the count is zero. -/
 theorem failuresBeforeSuccess_def (s : Finset ℕ) (r : ℕ) :
     s.failuresBeforeSuccess r = sInf {k : ℕ | r ≤ (s ∩ range (k + r)).card} := (rfl)
 
@@ -41,8 +44,8 @@ private theorem nonempty_success_prefix (s : Finset ℕ) {r : ℕ} (hr : r ≤ s
     inter_eq_left.mpr (hn.trans (range_mono (Nat.le_add_right n r)))
   simpa only [Set.mem_ofPred_eq, hinter] using hr
 
-/-- At most `k` failures precede success `r` exactly when the first `k + r` draws
-contain at least `r` successes. The assumption ensures that success `r` exists. -/
+/-- At most {lean}`k` failures precede success {lean}`r` exactly when the first $`k + r` draws
+contain at least {lean}`r` successes. The assumption ensures that success {lean}`r` exists. -/
 @[simp]
 theorem failuresBeforeSuccess_le_iff (s : Finset ℕ) {r k : ℕ} (hr : r ≤ s.card) :
     s.failuresBeforeSuccess r ≤ k ↔ r ≤ (s ∩ range (k + r)).card := by

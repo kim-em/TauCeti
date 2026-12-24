@@ -15,60 +15,65 @@ import TauCeti.Computability.Primrec.List
 import TauCeti.Data.Set.Card
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple sets built under negative restraints
 
-Soare's finite-injury constructions of a low simple set [S, VII.1.1] and of a simple set avoiding
-the cone above a noncomputable c.e. set [S, VII.3.1] share their positive requirements and their
+Soare's finite-injury constructions of a low simple set \[S, VII.1.1\] and of a simple set avoiding
+the cone above a noncomputable c.e. set \[S, VII.3.1\] share their positive requirements and their
 enumeration rule; they differ only in the restraints held by the negative requirements. This file
 carries out that common construction for an arbitrary restraint function and proves the facts it
 supports on its own.
 
-The restraint is a function `R D s e`: the restraint of the negative requirement `N_e` at stage `s`
-when the current finite set is `D`. The positive requirement `P_i` is: if `W_i` is infinite then
-the constructed set meets `W_i`, where `W_i` is the domain of the code
-`Denumerable.ofNat Nat.Partrec.Code i`, with stages `W_{i,s}` given by
-`Nat.Partrec.Code.domStage`.
+The restraint is a function $`R(D, s, e)`: the restraint of the negative requirement $`N_e` at stage
+$`s` when the current finite set is $`D`. The positive requirement $`P_i` is: if $`W_i` is infinite
+then the constructed set meets $`W_i`, where $`W_i` is the domain of the code
+{forward_lean}`Denumerable.ofNat Nat.Partrec.Code i`, with stages $`W_{i,s}` given by
+{name}`Nat.Partrec.Code.domStage`.
 
-The stages `A_s = stage R s` start empty. At the transition to stage `s + 1`, the requirement `P_i`
-**requires attention** with the witness `x` when `W_{i,s}` is still disjoint from `A_s`, and `x` is
-an element of `W_{i,s}` with `x > 2i` and `x > R A_s s e` for every `e ≤ i`. The least `i` that
-requires attention enumerates its least witness. So at most one number enters per stage, and the
-entries of `P_i` never injure `N_e` for `e ≤ i`.
+The stages $`A_s = \operatorname{stage}(R, s)` start empty. At the transition to stage $`s + 1`, the
+requirement $`P_i` *requires attention* with the witness $`x` when $`W_{i,s}` is still disjoint from
+$`A_s`, and $`x` is an element of $`W_{i,s}` with $`x > 2i` and $`x > R A_s s e` for every
+$`e \le i`. The least $`i` that requires attention enumerates its least witness. So at most one
+number enters per stage, and the entries of $`P_i` never injure $`N_e` for $`e \le i`.
 
 The main results, valid for every restraint function:
 
-* each positive requirement acts at most once (`TauCeti.RestrainedSimple.eq_of_attention_eq_some`),
-  so the entries below `2n` come from the requirements `P_i` with `i < n`, which gives the counting
-  invariant `|A ∩ [0, 2n]| ≤ n` and coinfiniteness
-  (`TauCeti.RestrainedSimple.infinite_compl_stageLimit_stage`);
-* every injury to `N_e`, a number entering at or below the restraint `r(e, s)`, is caused by some
-  `P_i` with `i < e`, so `N_e` is injured by at most `e` numbers
-  (`TauCeti.RestrainedSimple.finite_injurySet_and_ncard_le`);
+* each positive requirement acts at most once
+  ({forward}`TauCeti.RestrainedSimple.eq_of_attention_eq_some`), so the entries below $`2n` come
+  from the requirements $`P_i` with $`i < n`, which gives the counting invariant
+  $`|A \cap [0, 2n]| \le n` and coinfiniteness
+  ({forward}`TauCeti.RestrainedSimple.infinite_compl_stageLimit_stage`);
+* every injury to $`N_e`, a number entering at or below the restraint $`r(e, s)`, is caused by some
+  $`P_i` with $`i < e`, so $`N_e` is injured by at most $`e` numbers
+  ({forward}`TauCeti.RestrainedSimple.finite_injurySet_and_ncard_le`);
 * when the restraints are primitive recursive in the binary code of the current set, so are the
   binary codes of the stages, and the constructed set is c.e.
-  (`TauCeti.RestrainedSimple.rePred_mem_stageLimit_stage`);
+  ({forward}`TauCeti.RestrainedSimple.rePred_mem_stageLimit_stage`);
 * when every restraint is eventually bounded along the construction, every positive requirement is
-  met (`TauCeti.RestrainedSimple.inter_stageLimit_stage_nonempty`); if the restraints are moreover
-  primitive recursive as above, the constructed set is simple
-  (`TauCeti.RestrainedSimple.simple_stageLimit_stage`).
+  met ({forward}`TauCeti.RestrainedSimple.inter_stageLimit_stage_nonempty`); if the restraints are
+  moreover primitive recursive as above, the constructed set is simple
+  ({forward}`TauCeti.RestrainedSimple.simple_stageLimit_stage`).
 
-Bounding the restraints is the task of the negative requirements, and uses the particular
-restraint function: for the low simple set it follows from preservation of the diagonal
-computations (`TauCeti.LowSimple.exists_eventually_diagRun_eq`).
+Bounding the restraints is the task of the negative requirements, and uses the particular restraint
+function: for the low simple set it follows from preservation of the diagonal computations
+({name (scope := "TauCeti.Computability.Simple.Low")}`TauCeti.LowSimple.exists_eventually_diagRun_eq`).
 
 ## Main definitions
 
-* `TauCeti.RestrainedSimple.RequiresAttention`, `TauCeti.RestrainedSimple.attention`: when a
-  positive requirement requires attention, and the action selected at a stage.
-* `TauCeti.RestrainedSimple.stage`: the finite stages `A_s`.
-* `TauCeti.RestrainedSimple.restraint`: the restraint `r(e, s)` of `N_e`, always active.
-* `TauCeti.RestrainedSimple.enumeratedBy`: the numbers enumerated by `P_i`.
+* {forward}`TauCeti.RestrainedSimple.RequiresAttention`,
+  {forward}`TauCeti.RestrainedSimple.attention`: when a positive requirement requires attention, and
+  the action selected at a stage.
+* {forward}`TauCeti.RestrainedSimple.stage`: the finite stages $`A_s`.
+* {forward}`TauCeti.RestrainedSimple.restraint`: the restraint $`r(e, s)` of $`N_e`, always active.
+* {forward}`TauCeti.RestrainedSimple.enumeratedBy`: the numbers enumerated by $`P_i`.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Theorems VII.1.1 and
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Theorems VII.1.1 and
   VII.3.1.
 -/
 
@@ -80,21 +85,23 @@ namespace TauCeti.RestrainedSimple
 
 variable {R : Finset ℕ → ℕ → ℕ → ℕ}
 
-/-- The positive requirement `P_i` **requires attention** at stage `s` with the witness `x`, when
-the current finite set is `D` and the negative requirements hold the restraints `R D s e`: the
-stage `W_{i,s}` of the domain of the code `Denumerable.ofNat Nat.Partrec.Code i` is disjoint from
-`D`, and `x` is an element of `W_{i,s}` with `2 * i < x` and `R D s e < x` for every `e ≤ i`. -/
+/-- The positive requirement $`P_i` *requires attention* at stage {lean}`s` with the witness
+{lean}`x`, when the current finite set is {lean}`D` and the negative requirements hold the
+restraints $`R(D, s, e)`: the stage $`W_{i,s}` of the domain of the code
+{lean}`Denumerable.ofNat Nat.Partrec.Code i` is disjoint from {lean}`D`, and {lean}`x` is an element
+of $`W_{i,s}` with $`2 \cdot i < x` and $`R(D, s, e) < x` for every $`e \le i`. -/
 structure RequiresAttention (R : Finset ℕ → ℕ → ℕ → ℕ) (D : Finset ℕ) (s i x : ℕ) : Prop where
-  /-- The stage `W_{i,s}` is disjoint from the current set. -/
+  /-- The stage $`W_{i,s}` is disjoint from the current set. -/
   disjoint : Disjoint ((Denumerable.ofNat Nat.Partrec.Code i).domStage s) D
-  /-- The witness lies in the stage `W_{i,s}`. -/
+  /-- The witness lies in the stage $`W_{i,s}`. -/
   mem_domStage : x ∈ (Denumerable.ofNat Nat.Partrec.Code i).domStage s
-  /-- The witness exceeds `2 * i`. -/
+  /-- The witness exceeds $`2 \cdot i`. -/
   two_mul_lt : 2 * i < x
-  /-- The witness exceeds the restraint of every negative requirement of priority at most `i`. -/
+  /-- The witness exceeds the restraint of every negative requirement of priority at most {lean}`i`.
+-/
   restraint_lt : ∀ e ≤ i, R D s e < x
 
-/-- Unfolding `RequiresAttention` into its four clauses. -/
+/-- Unfolding {name}`RequiresAttention` into its four clauses. -/
 theorem requiresAttention_iff {D : Finset ℕ} {s i x : ℕ} :
     RequiresAttention R D s i x ↔
       Disjoint ((Denumerable.ofNat Nat.Partrec.Code i).domStage s) D ∧
@@ -107,15 +114,15 @@ instance (R : Finset ℕ → ℕ → ℕ → ℕ) (D : Finset ℕ) (s i x : ℕ)
     Decidable (RequiresAttention R D s i x) :=
   decidable_of_iff' _ requiresAttention_iff
 
-/-- A witness lies below the stage, since `W_{i,s}` only contains numbers below `s`. -/
+/-- A witness lies below the stage, since $`W_{i,s}` only contains numbers below {lean}`s`. -/
 theorem RequiresAttention.lt {D : Finset ℕ} {s i x : ℕ} (h : RequiresAttention R D s i x) :
     x < s :=
   Finset.mem_range.1 (Nat.Partrec.Code.domStage_subset_range _ _ h.mem_domStage)
 
-/-- The **action** at stage `s` when the current set is `D`: the least `i` such that `P_i`
-requires attention, together with its least witness, or `none` when no positive requirement
-requires attention. Both searches are bounded by `s`, since witnesses lie below `s` and exceed
-`2 * i`. -/
+/-- The *action* at stage {lean}`s` when the current set is {lean}`D`: the least $`i` such that
+$`P_i` requires attention, together with its least witness, or {name}`none` when no positive
+requirement requires attention. Both searches are bounded by {lean}`s`, since witnesses lie below
+{lean}`s` and exceed $`2 \cdot i`. -/
 def attention (R : Finset ℕ → ℕ → ℕ → ℕ) (D : Finset ℕ) (s : ℕ) : Option (ℕ × ℕ) :=
   ((List.range s).find? fun i => decide (∃ x < s, RequiresAttention R D s i x)).bind fun i =>
     ((List.range s).find? fun x => decide (RequiresAttention R D s i x)).map (i, ·)
@@ -157,8 +164,8 @@ theorem attention_eq_none_iff {D : Finset ℕ} {s : ℕ} :
     obtain ⟨⟨x, -, hx⟩, -⟩ := List.find?_range_eq_some.1 hi |>.imp_left of_decide_eq_true
     exact absurd hx (h i x)
 
-/-- The **stages** `A_s` of the construction: `A_0 = ∅`, and `A_{s+1}` adds to `A_s` the witness
-of the action at stage `s`, if any. -/
+/-- The *stages* $`A_s` of the construction: $`A_0 = \emptyset`, and $`A_{s+1}` adds to $`A_s` the
+witness of the action at stage $`s`, if any. -/
 def stage (R : Finset ℕ → ℕ → ℕ → ℕ) : ℕ → Finset ℕ
   | 0 => ∅
   | s + 1 => (attention R (stage R s) s).elim (stage R s) fun p => insert p.2 (stage R s)
@@ -183,8 +190,8 @@ theorem monotone_stage (R : Finset ℕ → ℕ → ℕ → ℕ) : Monotone (stag
   · rw [stage_succ_of_attention_eq_some h]
     exact Finset.subset_insert _ _
 
-/-- **The fresh entries.** A number enters at stage `s + 1` exactly when it is the witness of the
-action at stage `s`. In particular at most one number enters at each stage. -/
+/-- *The fresh entries.* A number enters at stage $`s + 1` exactly when it is the witness of the
+action at stage {lean}`s`. In particular at most one number enters at each stage. -/
 theorem mem_fresh_stage {s x : ℕ} :
     x ∈ fresh (stage R) s ↔ ∃ i, attention R (stage R s) s = some (i, x) := by
   rw [mem_fresh]
@@ -200,35 +207,35 @@ theorem mem_fresh_stage {s x : ℕ} :
     rw [stage_succ_of_attention_eq_some h]
     exact ⟨Finset.mem_insert_self _ _, Finset.disjoint_left.1 hx.disjoint hx.mem_domStage⟩
 
-/-- The restraint `r(e, s)` of the negative requirement `N_e` at stage `s`: the value
-`R A_s s e` at the current stage. It is always active, and `some 0` still protects the
-number `0`. -/
+/-- The restraint $`r(e, s)` of the negative requirement $`N_e` at stage {lean}`s`: the value
+$`R A_s s e` at the current stage. It is always active, and {lean}`some 0` still protects the
+number $`0`. -/
 def restraint (R : Finset ℕ → ℕ → ℕ → ℕ) (e s : ℕ) : Option ℕ :=
   some (R (stage R s) s e)
 
-/-- The restraint of `N_e` at stage `s` is the value of the restraint function at the current
+/-- The restraint of $`N_e` at stage {lean}`s` is the value of the restraint function at the current
 stage. -/
 @[simp]
 theorem restraint_eq (e s : ℕ) : restraint R e s = some (R (stage R s) s e) :=
   (rfl)
 
-/-- The restraint `r(e, s)` is `b` exactly when `b` is the value of the restraint function at the
-current stage. -/
+/-- The restraint $`r(e, s)` is {lean}`b` exactly when {lean}`b` is the value of the restraint
+function at the current stage. -/
 theorem restraint_eq_some_iff {e s b : ℕ} : restraint R e s = some b ↔ R (stage R s) s e = b := by
   rw [restraint_eq, Option.some.injEq]
 
-/-- The numbers enumerated by the positive requirement `P_i`. -/
+/-- The numbers enumerated by the positive requirement $`P_i`. -/
 def enumeratedBy (R : Finset ℕ → ℕ → ℕ → ℕ) (i : ℕ) : Set ℕ :=
   {x | ∃ s, attention R (stage R s) s = some (i, x)}
 
-/-- A number is enumerated by `P_i` exactly when it is the witness of an action of `P_i`. -/
+/-- A number is enumerated by $`P_i` exactly when it is the witness of an action of $`P_i`. -/
 @[simp]
 theorem mem_enumeratedBy {i x : ℕ} :
     x ∈ enumeratedBy R i ↔ ∃ s, attention R (stage R s) s = some (i, x) :=
   Iff.rfl
 
-/-- An action at stage `s` is never repeated at a later stage by the same requirement, since its
-witness keeps `W_i` from being disjoint from the later stages. -/
+/-- An action at stage {lean}`s` is never repeated at a later stage by the same requirement, since
+its witness keeps $`W_i` from being disjoint from the later stages. -/
 private theorem not_lt_of_attention_eq_some {s t i x y : ℕ}
     (hs : attention R (stage R s) s = some (i, x))
     (ht : attention R (stage R t) t = some (i, y)) : ¬s < t := by
@@ -239,7 +246,7 @@ private theorem not_lt_of_attention_eq_some {s t i x y : ℕ}
   exact Finset.disjoint_left.1 (attention_eq_some_iff.1 ht).1.disjoint
     (Nat.Partrec.Code.monotone_domStage _ hst.le hxs) hxt
 
-/-- **Each positive requirement acts at most once.** -/
+/-- *Each positive requirement acts at most once.* -/
 theorem eq_of_attention_eq_some {s t i x y : ℕ} (hs : attention R (stage R s) s = some (i, x))
     (ht : attention R (stage R t) t = some (i, y)) : s = t ∧ x = y := by
   obtain rfl : s = t := le_antisymm (not_lt.1 (not_lt_of_attention_eq_some ht hs))
@@ -250,7 +257,7 @@ theorem eq_of_attention_eq_some {s t i x y : ℕ} (hs : attention R (stage R s) 
 theorem subsingleton_enumeratedBy (i : ℕ) : (enumeratedBy R i).Subsingleton :=
   fun _ ⟨_, hs⟩ _ ⟨_, ht⟩ => (eq_of_attention_eq_some hs ht).2
 
-/-- An entry of `P_i` exceeds `2 * i`. -/
+/-- An entry of $`P_i` exceeds $`2 \cdot i`. -/
 theorem lt_of_mem_enumeratedBy {i x : ℕ} (hx : x ∈ enumeratedBy R i) : 2 * i < x :=
   let ⟨_, hs⟩ := hx
   (attention_eq_some_iff.1 hs).1.two_mul_lt
@@ -331,8 +338,9 @@ private theorem primrec_attention :
   exact option_bind (list_find? (list_range.comp snd) hex.decide)
     (option_map (list_find? (list_range.comp (snd.comp fst)) hR''.decide) hpair)
 
-/-- The binary codes `∑ x ∈ A_s, 2 ^ x` of the stages are primitive recursive, when the restraints
-are primitive recursive in the binary code of the current set, the stage and the index. -/
+/-- The binary codes $`\sum_{x \in A_s} 2^x` of the stages are primitive recursive, when the
+restraints are primitive recursive in the binary code of the current set, the stage and the index.
+-/
 theorem primrec_stage : Primrec fun s => Finset.equivBitIndices.symm (stage R s) := by
   have hstep : Primrec₂ fun (s m : ℕ) =>
       (attention R (Finset.equivBitIndices m) s).elim m fun p => m ||| 2 ^ p.2 :=
@@ -358,8 +366,9 @@ end Effectivity
 
 /-! ### Coinfiniteness -/
 
-/-- **The counting invariant.** The constructed set has at most `n` elements up to `2 * n`: such an
-element is enumerated by some `P_i` with `i < n`, and each `P_i` enumerates at most one number. -/
+/-- *The counting invariant.* The constructed set has at most {lean}`n` elements up to $`2 \cdot n`:
+such an element is enumerated by some $`P_i` with $`i < n`, and each $`P_i` enumerates at most one
+number. -/
 theorem ncard_stageLimit_stage_inter_Iic_le (n : ℕ) :
     (stageLimit (stage R) ∩ Set.Iic (2 * n)).ncard ≤ n := by
   have hsub : stageLimit (stage R) ∩ Set.Iic (2 * n) ⊆ ⋃ i ∈ Finset.range n, enumeratedBy R i := by
@@ -379,8 +388,8 @@ theorem infinite_compl_stageLimit_stage : (stageLimit (stage R))ᶜ.Infinite :=
 
 /-! ### Finite injury -/
 
-/-- **Injury attribution.** A number injuring `N_e`, one entering at stage `s + 1` at or below the
-restraint `r(e, s)`, is the witness of an action of some `P_i` with `i < e`. -/
+/-- *Injury attribution.* A number injuring $`N_e`, one entering at stage $`s + 1` at or below the
+restraint $`r(e, s)`, is the witness of an action of some $`P_i` with $`i < e`. -/
 theorem exists_lt_of_mem_injuriesAt {e s x : ℕ} (hx : x ∈ injuriesAt (stage R) (restraint R) e s) :
     ∃ i < e, attention R (stage R s) s = some (i, x) := by
   obtain ⟨i, h⟩ := mem_fresh_stage.1 (injuriesAt_subset_fresh hx)
@@ -390,7 +399,7 @@ theorem exists_lt_of_mem_injuriesAt {e s x : ℕ} (hx : x ∈ injuriesAt (stage 
   by_contra hie
   exact absurd hxb (not_le.2 ((attention_eq_some_iff.1 h).1.restraint_lt e (not_lt.1 hie)))
 
-/-- **Finite injury.** At most `e` numbers ever injure the negative requirement `N_e`. -/
+/-- *Finite injury.* At most {lean}`e` numbers ever injure the negative requirement $`N_e`. -/
 theorem finite_injurySet_and_ncard_le (e : ℕ) :
     (injurySet (stage R) (restraint R) e).Finite ∧
       (injurySet (stage R) (restraint R) e).ncard ≤ e :=
@@ -412,7 +421,7 @@ private theorem eventually_attention_ne (i : ℕ) :
   · push Not at h
     exact Eventually.of_forall h
 
-/-- **The positive requirements are met** once the restraints are bounded: if every restraint is
+/-- *The positive requirements are met* once the restraints are bounded: if every restraint is
 eventually bounded along the construction, the constructed set meets the domain of every code
 whose domain is infinite. -/
 theorem inter_stageLimit_stage_nonempty (hR : ∀ e, ∃ b, ∀ᶠ s in atTop, R (stage R s) s e ≤ b)
@@ -461,7 +470,7 @@ theorem inter_stageLimit_stage_nonempty (hR : ∀ e, ∃ b, ∀ᶠ s in atTop, R
     exact subset_stageLimit _ s (hci ▸ hy.mem_domStage)
   exact Set.disjoint_left.1 hdisj hyW (mem_stageLimit_stage.2 ⟨i, s, hjy⟩)
 
-/-- **The constructed set is simple** when the restraints are primitive recursive in the binary
+/-- *The constructed set is simple* when the restraints are primitive recursive in the binary
 code of the current set and every restraint is eventually bounded along the construction. -/
 theorem simple_stageLimit_stage
     (hRp : Primrec fun q : ℕ × ℕ × ℕ => R (Finset.equivBitIndices q.1) q.2.1 q.2.2)

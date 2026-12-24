@@ -19,44 +19,54 @@ import Mathlib.Data.Multiset.Sort
 import Mathlib.Logic.Equiv.Fin.Basic
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic lemmas for symmetric powers
 
 This file records small API extensions for Mathlib's symmetric powers, and the map
-`Sym.ofFn` reading an ordered `n`-tuple `f : Fin n → α` as an unordered one.
+{forward}`Sym.ofFn` reading an ordered $`n`-tuple $`f` of type {forward_lean}`Fin n → α` as an
+unordered one.
 
-`ofFn` presents `Sym α n` as a quotient of `Fin n → α`: it is surjective, and its fibres are the
-orbits of the permutation action, by `Sym.ofFn_eq_ofFn_iff`. Nothing here is topological;
-`TauCeti/Topology/Sym/Basic.lean` uses this to give `Sym α n` the quotient topology coinduced along
-`ofFn`.
+{forward (full := Sym.ofFn)}`ofFn` presents $`\operatorname{Sym} \alpha n` as a quotient of
+{forward_lean}`Fin n → α`: it is surjective, and its fibres are the orbits of the permutation
+action, by {forward}`Sym.ofFn_eq_ofFn_iff`. Nothing here is topological;
+{module -checked}`TauCeti.Topology.Sym.Basic` uses this to give $`\operatorname{Sym} \alpha n` the
+quotient topology coinduced along {forward (full := Sym.ofFn)}`ofFn`.
 
 ## Main declarations
 
-* `Sym.ofFn`: the ordered tuple `f : Fin n → α` read as a point of `Sym α n`, and
-  `Sym.ofFn_surjective`, that every unordered tuple arises this way.
-* `Sym.fin_two_two_cases` and `Sym.fin_two_three_cases`: the unordered pairs and triples over
-  `Fin 2`, listed as values of `Sym.ofFn`.
-* `Sym.map_ofFn`, `Sym.map_comp_ofFn` and `Sym.ofFn_fin_append`: `ofFn` intertwines
-  postcomposition with `Sym.map`, and concatenation of ordered tuples with `Sym.append`.
-* `Sym.ofFn_eq_ofFn_iff`: two ordered tuples have the same underlying unordered tuple exactly when
-  one is a reindexing of the other by a permutation.
-* `Sym.rel_coe_ofFn_iff`: an unordered tuple is matched to `ofFn f` by a relation, in the sense of
-  `Multiset.Rel`, exactly when it is `ofFn g` for an ordered tuple `g` related to `f` entrywise.
-* `Sym.count_coe_ofFn`: the multiplicity of a value in an unordered tuple is the number of entries
-  of the ordered tuple taking that value.
-* `Sym.sum_single_eq_sum_single_iff`: two ordered tuples have the same letter counts
-  `∑ₜ single (f t) 1` exactly when they have the same underlying unordered tuple.
-* `Sym.monotoneEquiv`: over a linear order, `ofFn` restricts to an equivalence between the weakly
-  increasing words `Fin n → α` and `Sym α n`, inverted by sorting.
-* `Sym.basepointDivisor` is the set of unordered tuples containing a fixed point;
-  `Sym.range_cons` identifies it with the range of adjoining that point.
-* `Sym.exists_apply_notMem`: an unordered tuple misses some value of an injective map out of an
-  infinite type.
-* `Sym.exists_eq_cons_of_coe_le`: an unordered `(n + 1)`-tuple containing an `n`-tuple `s` is
-  `w ::ₛ s` for some point `w`.
-* `TauCeti.symFinTwoEquiv`: an unordered `d`-tuple over `Fin 2` is determined by how many of its
-  entries are `0`, so there are `d + 1` of them.
+* {forward}`Sym.ofFn`: the ordered tuple $`f` of type {forward_lean}`Fin n → α` read as a point of
+  $`\operatorname{Sym} \alpha n`, and {forward}`Sym.ofFn_surjective`, that every unordered tuple
+  arises this way.
+* {forward}`Sym.fin_two_two_cases` and {forward}`Sym.fin_two_three_cases`: the unordered pairs and
+  triples over {lean}`Fin 2`, listed as values of {forward}`Sym.ofFn`.
+* {forward}`Sym.map_ofFn`, {forward}`Sym.map_comp_ofFn` and {forward}`Sym.ofFn_fin_append`:
+  {forward (full := Sym.ofFn)}`ofFn` intertwines postcomposition with {name}`Sym.map`, and
+  concatenation of ordered tuples with {name}`Sym.append`.
+* {forward}`Sym.ofFn_eq_ofFn_iff`: two ordered tuples have the same underlying unordered tuple
+  exactly when one is a reindexing of the other by a permutation.
+* {forward}`Sym.rel_coe_ofFn_iff`: an unordered tuple is matched to
+  {forward_lean (ns := Sym)}`ofFn f` by a relation, in the sense of {name}`Multiset.Rel`, exactly
+  when it is {forward_lean (ns := Sym)}`ofFn g` for an ordered tuple $`g` related to $`f` entrywise.
+* {forward}`Sym.count_coe_ofFn`: the multiplicity of a value in an unordered tuple is the number of
+  entries of the ordered tuple taking that value.
+* {forward}`Sym.sum_single_eq_sum_single_iff`: two ordered tuples have the same letter counts
+  $`\sum_t \operatorname{single}(f(t), 1)` exactly when they have the same underlying unordered
+  tuple.
+* {forward}`Sym.monotoneEquiv`: over a linear order, {forward (full := Sym.ofFn)}`ofFn` restricts to
+  an equivalence between the weakly increasing words {forward_lean}`Fin n → α` and
+  $`\operatorname{Sym} \alpha n`, inverted by sorting.
+* {forward}`Sym.basepointDivisor` is the set of unordered tuples containing a fixed point;
+  {forward}`Sym.range_cons` identifies it with the range of adjoining that point.
+* {forward}`Sym.exists_apply_notMem`: an unordered tuple misses some value of an injective map out
+  of an infinite type.
+* {forward}`Sym.exists_eq_cons_of_coe_le`: an unordered $`(n + 1)`-tuple containing an $`n`-tuple
+  $`s` is {forward_lean}`w ::ₛ s` for some point $`w`.
+* {forward}`TauCeti.symFinTwoEquiv`: an unordered $`d`-tuple over {lean}`Fin 2` is determined by how
+  many of its entries are $`0`, so there are $`d + 1` of them.
 -/
 
 public section
@@ -76,25 +86,27 @@ variable {α β : Type*} {m n : ℕ}
 
 /-! ### Ordered tuples as unordered ones -/
 
-/-- The ordered `n`-tuple `f : Fin n → α` read as an unordered `n`-tuple.
+/-- The ordered {lean}`n`-tuple {lean}`f : Fin n → α` read as an unordered {lean}`n`-tuple.
 
-This is Mathlib's quotient map `Sym.ofVector` precomposed with `List.Vector.ofFn`; the `Fin n → α`
-form is the one that carries a product topology, so it is the map that `Sym α n` carries the
-quotient topology along in `TauCeti/Topology/Sym/Basic.lean`. -/
+This is Mathlib's quotient map {name}`Sym.ofVector` precomposed with {name}`List.Vector.ofFn`; the
+{lean}`Fin n → α` form is the one that carries a product topology, so it is the map that
+{lean}`Sym α n` carries the quotient topology along in
+{module -checked}`TauCeti.Topology.Sym.Basic`. -/
 def ofFn (f : Fin n → α) : Sym α n :=
   Sym.ofVector (List.Vector.ofFn f)
 
-/-- The multiset underlying `ofFn f` is the list of values of `f`. -/
+/-- The multiset underlying {lean}`ofFn f` is the list of values of {lean}`f`. -/
 @[simp]
 theorem coe_ofFn (f : Fin n → α) : (ofFn f : Multiset α) = ↑(List.ofFn f) :=
   congrArg _ (List.Vector.toList_ofFn f)
 
-/-- The multiplicity of a value in `ofFn f` is the number of entries of `f` equal to it. -/
+/-- The multiplicity of a value in {lean}`ofFn f` is the number of entries of {lean}`f` equal to it.
+-/
 theorem count_coe_ofFn [DecidableEq α] (f : Fin n → α) (a : α) :
     Multiset.count a (ofFn f : Multiset α) = (Finset.univ.filter fun i => f i = a).card := by
   simp
 
-/-- The points of `ofFn f` are exactly the values of `f`. -/
+/-- The points of {lean}`ofFn f` are exactly the values of {lean}`f`. -/
 @[simp]
 theorem mem_ofFn {a : α} {f : Fin n → α} : a ∈ ofFn f ↔ ∃ i, f i = a := by
   rw [← Sym.mem_coe, coe_ofFn]
@@ -105,14 +117,14 @@ theorem nodup_coe_ofFn_iff {f : Fin n → α} :
     (ofFn f : Multiset α).Nodup ↔ Function.Injective f := by
   rw [coe_ofFn, Multiset.coe_nodup, List.nodup_ofFn]
 
-/-- Every unordered `n`-tuple is the image of an ordered one: `ofFn` is the quotient map
-presenting `Sym α n` as a quotient of `Fin n → α`. -/
+/-- Every unordered {lean}`n`-tuple is the image of an ordered one: {name}`ofFn` is the quotient map
+presenting {lean}`Sym α n` as a quotient of {lean}`Fin n → α`. -/
 theorem ofFn_surjective : Function.Surjective (ofFn : (Fin n → α) → Sym α n) := by
   rintro ⟨s, hs⟩
   obtain ⟨f, hf⟩ := Multiset.exists_map_univ_eq (X := Fin n) s (hs.trans (Fintype.card_fin n).symm)
   exact ⟨f, Sym.coe_injective (by rw [coe_ofFn, ← Fin.univ_val_map, hf, Sym.coe_mk])⟩
 
-/-- **The unordered pairs over `Fin 2`** are `{0, 0}`, `{0, 1}` and `{1, 1}`. -/
+/-- *The unordered pairs over {lean}`Fin 2`* are $`\{0, 0\}`, $`\{0, 1\}` and $`\{1, 1\}`. -/
 theorem fin_two_two_cases (s : Sym (Fin 2) 2) :
     s = ofFn ![0, 0] ∨ s = ofFn ![0, 1] ∨ s = ofFn ![1, 1] := by
   obtain ⟨p, rfl⟩ := ofFn_surjective s
@@ -120,8 +132,8 @@ theorem fin_two_two_cases (s : Sym (Fin 2) 2) :
   revert p
   decide
 
-/-- **The unordered triples over `Fin 2`** are `{0, 0, 0}`, `{0, 0, 1}`, `{0, 1, 1}` and
-`{1, 1, 1}`. -/
+/-- *The unordered triples over {lean}`Fin 2`* are $`\{0, 0, 0\}`, $`\{0, 0, 1\}`, $`\{0, 1, 1\}`
+and $`\{1, 1, 1\}`. -/
 theorem fin_two_three_cases (s : Sym (Fin 2) 3) :
     s = ofFn ![0, 0, 0] ∨ s = ofFn ![0, 0, 1] ∨ s = ofFn ![0, 1, 1] ∨ s = ofFn ![1, 1, 1] := by
   obtain ⟨p, rfl⟩ := ofFn_surjective s
@@ -134,7 +146,7 @@ theorem fin_two_three_cases (s : Sym (Fin 2) 3) :
 theorem ofFn_cons (a : α) (f : Fin n → α) : ofFn (Fin.cons a f) = a ::ₛ ofFn f :=
   Subtype.ext <| by simp [Sym.coe_cons, List.ofFn_succ]
 
-/-- An ordered one-point tuple is the singleton `Sym.oneEquiv` of its entry. -/
+/-- An ordered one-point tuple is the singleton {name}`Sym.oneEquiv` of its entry. -/
 theorem ofFn_eq_oneEquiv (f : Fin 1 → α) : ofFn f = Sym.oneEquiv (f 0) :=
   Sym.coe_injective <| by simp [List.ofFn_succ]
 
@@ -144,7 +156,8 @@ unordered one. -/
 theorem map_ofFn (f : α → β) (g : Fin n → α) : Sym.map f (ofFn g) = ofFn (f ∘ g) :=
   Sym.coe_injective <| by simp [Sym.coe_map]
 
-/-- The compatibility of `Sym.map` with `ofFn`, as an equality of maps out of ordered tuples. -/
+/-- The compatibility of {name}`Sym.map` with {name}`ofFn`, as an equality of maps out of ordered
+tuples. -/
 theorem map_comp_ofFn (f : α → β) :
     (Sym.map f : Sym α n → Sym β n) ∘ ofFn = ofFn ∘ Pi.map fun _ : Fin n => f :=
   funext (map_ofFn f)
@@ -167,11 +180,13 @@ theorem ofFn_fin_append (f : Fin m → α) (g : Fin n → α) :
     ofFn (Fin.append f g) = (ofFn f).append (ofFn g) :=
   Sym.coe_injective <| by simp [Sym.coe_append, List.ofFn_fin_append]
 
-/-- The constant ordered tuple with value `a` is the unordered tuple of `n` copies of `a`. -/
+/-- The constant ordered tuple with value {lean}`a` is the unordered tuple of {lean}`n` copies of
+{lean}`a`. -/
 theorem ofFn_const (a : α) : ofFn (fun _ : Fin n => a) = replicate n a :=
   Sym.coe_injective <| by simp [List.ofFn_const, Sym.coe_replicate, Multiset.coe_replicate]
 
-/-- Mapping a function over `n` copies of `a` gives `n` copies of its value at `a`. -/
+/-- Mapping a function over {lean}`n` copies of {lean}`a` gives {lean}`n` copies of its value at
+{lean}`a`. -/
 @[simp]
 theorem map_replicate (f : α → β) (a : α) : Sym.map f (replicate n a) = replicate n (f a) :=
   Sym.coe_injective <| by simp [Sym.coe_map, Sym.coe_replicate, Multiset.map_replicate]
@@ -183,7 +198,7 @@ theorem ofFn_comp_perm (σ : Equiv.Perm (Fin n)) (f : Fin n → α) : ofFn (f �
   Sym.coe_injective <| by simpa using Multiset.coe_eq_coe.2 (σ.ofFn_comp_perm f)
 
 /-- Two ordered tuples have the same underlying unordered tuple exactly when one is a reindexing
-of the other: the fibres of `ofFn` are the orbits of the permutation action. -/
+of the other: the fibres of {name}`ofFn` are the orbits of the permutation action. -/
 theorem ofFn_eq_ofFn_iff {f g : Fin n → α} :
     ofFn f = ofFn g ↔ ∃ σ : Equiv.Perm (Fin n), f ∘ σ = g := by
   refine ⟨fun h => ?_, ?_⟩
@@ -195,9 +210,9 @@ theorem ofFn_eq_ofFn_iff {f g : Fin n → α} :
 
 /-! ### Matchings -/
 
-/-- **Matchings with an ordered tuple.** An unordered tuple `s` is matched to `ofFn f` by a
-relation `r`, in the sense of `Multiset.Rel`, exactly when `s = ofFn g` for an ordered tuple `g`
-whose entries are related to those of `f` index by index. -/
+/-- *Matchings with an ordered tuple.* An unordered tuple {lean}`s` is matched to {lean}`ofFn f` by
+a relation {lean}`r`, in the sense of {name}`Multiset.Rel`, exactly when {forward_lean}`s = ofFn g`
+for an ordered tuple $`g` whose entries are related to those of {lean}`f` index by index. -/
 theorem rel_coe_ofFn_iff {r : α → β → Prop} {f : Fin n → α} {s : Sym β n} :
     Multiset.Rel r (ofFn f : Multiset α) s ↔ ∃ g : Fin n → β, ofFn g = s ∧ ∀ i, r (f i) (g i) := by
   induction n with
@@ -237,7 +252,7 @@ theorem sum_single_eq_sum_single_iff {f g : Fin n → α} :
 
 /-! ### Adjoining a fixed point -/
 
-/-- The divisor of unordered tuples containing the fixed point `a`. -/
+/-- The divisor of unordered tuples containing the fixed point {lean}`a`. -/
 def basepointDivisor (a : α) : Set (Sym α n) := {s | a ∈ s}
 
 @[simp]
@@ -249,7 +264,7 @@ theorem mem_basepointDivisor {a : α} {s : Sym α n} :
 theorem basepointDivisor_zero (a : α) : (basepointDivisor a : Set (Sym α 0)) = ∅ :=
   Set.eq_empty_of_forall_notMem fun s => by simp [Sym.eq_nil_of_card_zero s]
 
-/-- The only one-point unordered tuple containing the point `a` is the singleton `{a}`. -/
+/-- The only one-point unordered tuple containing the point {lean}`a` is the singleton $`\{a\}`. -/
 @[simp]
 theorem basepointDivisor_one (a : α) :
     (basepointDivisor a : Set (Sym α 1)) = {Sym.oneEquiv a} := by
@@ -259,8 +274,8 @@ theorem basepointDivisor_one (a : α) :
   -- `simp` reads off the single point of `Sym.oneEquiv b`, leaving `a = b ↔ b = a`
   simp [eq_comm]
 
-/-- The unordered `(n + 1)`-tuples obtained by adjoining the point `a` are exactly those that
-contain `a`. -/
+/-- The unordered $`(n + 1)`-tuples obtained by adjoining the point {lean}`a` are exactly those that
+contain {lean}`a`. -/
 @[simp]
 theorem range_cons (a : α) :
     Set.range (Sym.cons a : Sym α n → Sym α (n + 1)) = basepointDivisor a := by
@@ -275,20 +290,20 @@ theorem exists_apply_notMem [Infinite α] {f : α → β} (hf : Function.Injecti
   obtain ⟨a, ha⟩ := Infinite.exists_notMem_finset (((s : Multiset β).toFinset).preimage f hf.injOn)
   exact ⟨a, fun h => ha (by simpa using h)⟩
 
-/-- If adjoining the point `b` to a tuple `s` not containing `a` gives a tuple containing `a`,
-then `b = a`. -/
+/-- If adjoining the point {lean}`b` to a tuple {lean}`s` not containing {lean}`a` gives a tuple
+containing {lean}`a`, then $`b = a`. -/
 theorem eq_of_cons_mem_basepointDivisor {a b : α} {s : Sym α n} (ha : a ∉ s)
     (h : b ::ₛ s ∈ basepointDivisor a) : b = a :=
   ((Sym.mem_cons.1 h).resolve_right ha).symm
 
-/-- If adjoining `k` copies of the point `b` to a tuple `s` not containing `a` gives a tuple
-containing `a`, then `b = a`. -/
+/-- If adjoining {lean}`k` copies of the point {lean}`b` to a tuple {lean}`s` not containing
+{lean}`a` gives a tuple containing {lean}`a`, then $`b = a`. -/
 theorem eq_of_replicate_append_mem_basepointDivisor {a b : α} {k : ℕ} {s : Sym α n} (ha : a ∉ s)
     (h : (Sym.replicate k b).append s ∈ basepointDivisor a) : b = a :=
   ((Sym.mem_replicate.1 ((Sym.mem_append_iff.1 h).resolve_right ha)).2).symm
 
-/-- An unordered `(n + 1)`-tuple `t` containing an `n`-tuple `s`, with multiplicity, is obtained
-from `s` by adjoining one point. -/
+/-- An unordered $`(n + 1)`-tuple {lean}`t` containing an {lean}`n`-tuple {lean}`s`, with
+multiplicity, is obtained from {lean}`s` by adjoining one point. -/
 theorem exists_eq_cons_of_coe_le {s : Sym α n} {t : Sym α (n + 1)}
     (h : (s : Multiset α) ≤ t) : ∃ w, t = w ::ₛ s := by
   classical
@@ -311,8 +326,8 @@ theorem ofFn_injOn_monotone : {f : Fin n → α | Monotone f}.InjOn ofFn := by
   exact List.ofFn_injective (List.Perm.eq_of_sortedLE (List.sortedLE_ofFn_iff.mpr hf)
     (List.sortedLE_ofFn_iff.mpr hg) (Multiset.coe_eq_coe.mp hfg))
 
-/-- Every multiset of `n` letters is that of a weakly increasing word, which lists it in sorted
-order. -/
+/-- Every multiset of {lean}`n` letters is that of a weakly increasing word, which lists it in
+sorted order. -/
 theorem exists_monotone_ofFn_eq (s : Sym α n) : ∃ f : Fin n → α, Monotone f ∧ ofFn f = s := by
   set l := (s : Multiset α).sort
   have hl : l.length = n := by rw [Multiset.length_sort]; exact s.property
@@ -323,8 +338,8 @@ theorem exists_monotone_ofFn_eq (s : Sym α n) : ∃ f : Fin n → α, Monotone 
     exact (Multiset.pairwise_sort (s : Multiset α) _).sortedLE
   · rw [coe_ofFn, hof, Multiset.sort_eq]
 
-/-- **Weakly increasing words are multisets**: reading a weakly increasing word `Fin n → α` as the
-multiset of its letters is an equivalence onto `Sym α n`. -/
+/-- *Weakly increasing words are multisets*: reading a weakly increasing word {lean}`Fin n → α` as
+the multiset of its letters is an equivalence onto {lean}`Sym α n`. -/
 noncomputable def monotoneEquiv (α : Type*) [LinearOrder α] (n : ℕ) :
     {f : Fin n → α // Monotone f} ≃ Sym α n :=
   Equiv.ofBijective (fun f => ofFn f.val)
@@ -332,7 +347,7 @@ noncomputable def monotoneEquiv (α : Type*) [LinearOrder α] (n : ℕ) :
       let ⟨f, hf, hfs⟩ := exists_monotone_ofFn_eq s
       ⟨⟨f, hf⟩, hfs⟩⟩
 
-/-- `Sym.monotoneEquiv` reads a weakly increasing word as the multiset of its letters. -/
+/-- {name}`Sym.monotoneEquiv` reads a weakly increasing word as the multiset of its letters. -/
 @[simp]
 theorem monotoneEquiv_apply (f : {f : Fin n → α // Monotone f}) :
     monotoneEquiv α n f = ofFn f.val :=
@@ -346,22 +361,23 @@ namespace TauCeti
 
 /-! ### Unordered tuples over a two-element type -/
 
-/-- **A multiset of size `d` over `Fin 2` is determined by how many of its entries are `0`**, and
-that count can be anything from `0` to `d`: the two counts sum to `d`, so the pair of them runs
-over the antidiagonal of `d`.  This is the rank-two instance of the count
-`#(Sym α d) = (#α + d - 1).choose d`. -/
+/-- *A multiset of size {lean}`d` over {lean}`Fin 2` is determined by how many of its entries are
+$`0`*, and that count can be anything from $`0` to {lean}`d`: the two counts sum to {lean}`d`, so
+the pair of them runs over the antidiagonal of {lean}`d`. This is the rank-two instance of the count
+$`\#(\operatorname{Sym} \alpha\, d) = \binom{\#\alpha + d - 1}{d}`. -/
 noncomputable def symFinTwoEquiv (d : ℕ) : Sym (Fin 2) d ≃ Fin (d + 1) :=
   (Sym.equivNatSumOfFintype (Fin 2) d).trans <|
     ((finTwoArrowEquiv ℕ).subtypeEquiv fun _ => by
       simp [Fin.sum_univ_two, Finset.mem_antidiagonal]).trans
         (Finset.Nat.antidiagonalEquivFin d)
 
-/-- `TauCeti.symFinTwoEquiv` is the number of entries equal to `0`. -/
+/-- {name}`TauCeti.symFinTwoEquiv` is the number of entries equal to $`0`. -/
 @[simp]
 theorem coe_symFinTwoEquiv_apply (d : ℕ) (s : Sym (Fin 2) d) :
     (symFinTwoEquiv d s : ℕ) = Multiset.count 0 (s : Multiset (Fin 2)) := (rfl)
 
-/-- The inverse of `TauCeti.symFinTwoEquiv` spelled out: `i` many `0`s and `d - i` many `1`s. -/
+/-- The inverse of {name}`TauCeti.symFinTwoEquiv` spelled out: {lean}`i` many $`0`s and $`d - i`
+many $`1`s. -/
 @[simp]
 theorem coe_symFinTwoEquiv_symm_apply (d : ℕ) (i : Fin (d + 1)) :
     (((symFinTwoEquiv d).symm i : Sym (Fin 2) d) : Multiset (Fin 2))

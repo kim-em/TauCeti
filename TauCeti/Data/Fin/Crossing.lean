@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steps of a tuple across a value
 
-A predicate on `Fin (k + 1)` that starts false and ends true changes from false to true at
-some step (`Fin.exists_not_castSucc_and_succ`). No monotonicity is required.
+A predicate on {forward_lean}`Fin (k + 1)` that starts false and ends true changes from false to
+true at some step ({forward}`Fin.exists_not_castSucc_and_succ`). No monotonicity is required.
 
-Read a tuple `f : Fin (k + 1) → α` in a linear order as the path `f 0 → f 1 → ⋯ → f k`. If the
-path starts at or below `c` and ends above `c`, one of its steps crosses `c`: some `l : Fin k`
-has `f l.castSucc ≤ c < f l.succ` (`Fin.exists_castSucc_le_and_lt_succ`). Along a monotone path
-at most one step crosses `c` (`Monotone.eq_of_castSucc_le_and_lt_succ`). So such a path either has
-a decreasing step or crosses `c` in exactly one step
-(`Fin.exists_succ_lt_castSucc_or_existsUnique_castSucc_le_and_lt_succ`).
+Read a tuple {forward_lean}`f : Fin (k + 1) → α` in a linear order as the path
+$`f 0 \to f 1 \to \cdots \to f k`. If the path starts at or below $`c` and ends above $`c`, one of
+its steps crosses $`c`: some {forward_lean}`l : Fin k` has
+$`f(\operatorname{castSucc}(l)) \le c < f(\operatorname{succ}(l))`
+({forward}`Fin.exists_castSucc_le_and_lt_succ`). Along a monotone path at most one step crosses $`c`
+({forward}`Monotone.eq_of_castSucc_le_and_lt_succ`). So such a path either has a decreasing step or
+crosses $`c` in exactly one step
+({forward}`Fin.exists_succ_lt_castSucc_or_existsUnique_castSucc_le_and_lt_succ`).
 
-A nondecreasing path `0 = x₀ ≤ x₁ ≤ ⋯ ≤ xₖ = n` cuts a tuple `a₁, …, aₙ` into the consecutive,
-possibly empty, blocks between the `xⱼ`; these two statements say that each input lies in
-exactly one block.
+A nondecreasing path $`0 = x_0 \le x_1 \le \cdots \le x_k = n` cuts a tuple $`a_1, \ldots, a_n` into
+the consecutive, possibly empty, blocks between the $`x_j`; these two statements say that each input
+lies in exactly one block.
 
-For a tuple in any type, a path whose values at two steps `i ≤ j` differ changes value at some
-step between them (`Fin.exists_le_castSucc_and_succ_le_and_ne`).
+For a tuple in any type, a path whose values at two steps $`i \le j` differ changes value at some
+step between them ({forward}`Fin.exists_le_castSucc_and_succ_le_and_ne`).
 -/
 
 public section
@@ -39,8 +44,9 @@ theorem exists_not_castSucc_and_succ {k : ℕ} (p : Fin (k + 1) → Prop)
   by_contra! h
   exact Fin.induction (motive := fun i ↦ ¬ p i) h0 h (last k) hk
 
-/-- **A path across `c` has a step across `c`.** A tuple `f : Fin (k + 1) → α` with
-`f 0 ≤ c < f (last k)` has a step `l` with `f l.castSucc ≤ c < f l.succ`. -/
+/-- *A path across {lean}`c` has a step across {lean}`c`.* A tuple {lean}`f : Fin (k + 1) → α` with
+$`f(0) \le c < f(\operatorname{last}(k))` has a step $`l` with
+$`f(\operatorname{castSucc}(l)) \le c < f(\operatorname{succ}(l))`. -/
 theorem exists_castSucc_le_and_lt_succ {α : Type*} [LinearOrder α] {k : ℕ}
     (f : Fin (k + 1) → α) {c : α} (h0 : f 0 ≤ c) (hk : c < f (last k)) :
     ∃ l : Fin k, f l.castSucc ≤ c ∧ c < f l.succ := by
@@ -49,7 +55,7 @@ theorem exists_castSucc_le_and_lt_succ {α : Type*} [LinearOrder α] {k : ℕ}
 
 end Fin
 
-/-- **Along a monotone path at most one step crosses `c`.** -/
+/-- *Along a monotone path at most one step crosses {lean}`c`.* -/
 theorem Monotone.eq_of_castSucc_le_and_lt_succ {α : Type*} [Preorder α] {k : ℕ}
     {f : Fin (k + 1) → α} (hf : Monotone f) {c : α} {l l' : Fin k}
     (h : f l.castSucc ≤ c ∧ c < f l.succ) (h' : f l'.castSucc ≤ c ∧ c < f l'.succ) : l = l' := by
@@ -60,9 +66,10 @@ theorem Monotone.eq_of_castSucc_le_and_lt_succ {α : Type*} [Preorder α] {k : �
 
 namespace Fin
 
-/-- **A path across `c` either has a decreasing step or crosses `c` in exactly one step.** A
-tuple `f : Fin (k + 1) → α` with `f 0 ≤ c < f (last k)` either has a step `l` with
-`f l.succ < f l.castSucc`, or has exactly one step `l` with `f l.castSucc ≤ c < f l.succ`. -/
+/-- *A path across {lean}`c` either has a decreasing step or crosses {lean}`c` in exactly one step.*
+A tuple {lean}`f : Fin (k + 1) → α` with $`f(0) \le c < f(\operatorname{last}(k))` either has a step
+$`l` with $`f(\operatorname{succ}(l)) < f(\operatorname{castSucc}(l))`, or has exactly one step $`l`
+with $`f(\operatorname{castSucc}(l)) \le c < f(\operatorname{succ}(l))`. -/
 theorem exists_succ_lt_castSucc_or_existsUnique_castSucc_le_and_lt_succ {α : Type*}
     [LinearOrder α] {k : ℕ} (f : Fin (k + 1) → α) {c : α} (h0 : f 0 ≤ c) (hk : c < f (last k)) :
     (∃ l : Fin k, f l.succ < f l.castSucc) ∨ ∃! l : Fin k, f l.castSucc ≤ c ∧ c < f l.succ := by
@@ -77,8 +84,9 @@ end Fin
 
 namespace Fin
 
-/-- **A path whose values at two steps differ changes value at a step in between.** If
-`f i ≠ f j` for `i ≤ j`, some step `l` between `i` and `j` has `f l.castSucc ≠ f l.succ`. -/
+/-- *A path whose values at two steps differ changes value at a step in between.* If
+{lean}`f i ≠ f j` for $`i \le j`, some step $`l` between {lean}`i` and {lean}`j` has
+$`f(\operatorname{castSucc}(l)) \ne f(\operatorname{succ}(l))`. -/
 theorem exists_le_castSucc_and_succ_le_and_ne {α : Type*} {k : ℕ} (f : Fin (k + 1) → α)
     {i j : Fin (k + 1)} (hij : i ≤ j) (h : f i ≠ f j) :
     ∃ l : Fin k, i ≤ l.castSucc ∧ l.succ ≤ j ∧ f l.castSucc ≠ f l.succ := by

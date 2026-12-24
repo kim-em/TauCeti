@@ -6,43 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entrywise matrix maps, products of coefficient rings and matrix subrings
 
-This file complements the `RingHom.mapMatrix`, `Matrix.prodEquiv`, `Matrix.piEquiv` and
-`Subring.matrix` API of `Mathlib.Data.Matrix.Basic`.
+This file complements the {name}`RingHom.mapMatrix`, {name}`Matrix.prodEquiv`,
+{name}`Matrix.piEquiv` and {name}`Subring.matrix` API of {module}`Mathlib.Data.Matrix.Basic`.
 
 ## Main results
 
-* `Subring.mem_matrix`: membership in the matrix subring `S.matrix` is entrywise membership.
-* `RingHom.mapMatrix_smul_one`: `f.mapMatrix` sends the scalar matrix `a • 1` to `f a • 1`.
-* `Matrix.map_sub_smul_one`: the entrywise image of `A - c • 1` under a ring homomorphism `φ` is
-  `A.map φ - φ c • 1`.
-* `Matrix.ext_of_map_injective_family`: two matrices are equal when their entrywise images under
-  a jointly injective family of maps agree at every index.
-* `Matrix.transpose_of_curry_comp_swap`: the matrix of a function `y ∘ swap` on `k × m` is the
-  transpose of the matrix of `y`.
-* `Matrix.map_fst_prodEquiv_symm`, `Matrix.map_snd_prodEquiv_symm`: the components of the matrix
-  over `α × β` built from a pair of matrices are the two matrices of the pair.
-* `Matrix.map_fst_mul_map_prod`, `Matrix.map_snd_mul_map_prod`: the components of
-  `P * Q.map (f.prod g)` are `P.map Prod.fst * Q.map f` and `P.map Prod.snd * Q.map g`.
-* `Matrix.mul_eq_of_map_fst_of_map_snd`: a product of matrices over `A × B` is determined by its
-  two components.
-* `Matrix.mul_eq_of_forall_map_apply`: a product of matrices over `Π j, A j` is determined by its
-  components.
-* `Matrix.map_evalRingHom_piEquiv_symm`: the image in a factor of the matrix over `Π j, A j`
-  assembled by `Matrix.piEquiv` is the member of the family.
-* `Matrix.map_comm` lifts a commuting square of functions to entrywise maps.
-* `Matrix.map_mul_mul_eq_mul_mul_of_map_mul_eq` composes solutions of the matrix equations
-  `σ(X) A = B X` and `σ(Y) B = C Y` to obtain `σ(Y X) A = C (Y X)`.
+* {forward}`Subring.mem_matrix`: membership in the matrix subring {name}`Subring.matrix` of $`S` is
+  entrywise membership.
+* {forward}`RingHom.mapMatrix_smul_one`: {name}`RingHom.mapMatrix` of $`f` sends the scalar matrix
+  $`a \cdot 1` to $`f a \cdot 1`.
+* {forward}`Matrix.map_sub_smul_one`: the entrywise image of $`A - c \cdot 1` under a ring
+  homomorphism $`\varphi` is $`\operatorname{map}(A, \varphi) - \varphi(c) \cdot 1`.
+* {forward}`Matrix.ext_of_map_injective_family`: two matrices are equal when their entrywise images
+  under a jointly injective family of maps agree at every index.
+* {forward}`Matrix.transpose_of_curry_comp_swap`: the matrix of a function
+  $`y \circ \operatorname{swap}` on $`k \times m` is the transpose of the matrix of $`y`.
+* {forward}`Matrix.map_fst_prodEquiv_symm`, {forward}`Matrix.map_snd_prodEquiv_symm`: the components
+  of the matrix over $`\alpha \times \beta` built from a pair of matrices are the two matrices of
+  the pair.
+* {forward}`Matrix.map_fst_mul_map_prod`, {forward}`Matrix.map_snd_mul_map_prod`: the components of
+  $`P * \operatorname{map}(Q, \operatorname{prod}(f, g))` are
+  $`\operatorname{map}(P, \operatorname{fst}) * \operatorname{map}(Q, f)` and
+  $`\operatorname{map}(P, \operatorname{snd}) * \operatorname{map}(Q, g)`.
+* {forward}`Matrix.mul_eq_of_map_fst_of_map_snd`: a product of matrices over $`A \times B` is
+  determined by its two components.
+* {forward}`Matrix.mul_eq_of_forall_map_apply`: a product of matrices over $`\Pi j, A j` is
+  determined by its components.
+* {forward}`Matrix.map_evalRingHom_piEquiv_symm`: the image in a factor of the matrix over
+  $`\Pi j, A j` assembled by {name}`Matrix.piEquiv` is the member of the family.
+* {forward}`Matrix.map_comm` lifts a commuting square of functions to entrywise maps.
+* {forward}`Matrix.map_mul_mul_eq_mul_mul_of_map_mul_eq` composes solutions of the matrix equations
+  $`\sigma(X) A = B X` and $`\sigma(Y) B = C Y` to obtain $`\sigma(Y X) A = C (Y X)`.
 -/
 
 public section
 
 namespace RingHom
 
-/-- `f.mapMatrix` sends the scalar matrix `a • 1` to `f a • 1`. -/
+/-- {name}`RingHom.mapMatrix` of $`f` sends the scalar matrix $`a \cdot 1` to $`f a \cdot 1`. -/
 theorem mapMatrix_smul_one {m α β : Type*} [Fintype m] [DecidableEq m]
     [NonAssocSemiring α] [NonAssocSemiring β] (f : α →+* β) (a : α) :
     f.mapMatrix (a • (1 : Matrix m m α)) = f a • 1 := by
@@ -53,7 +61,8 @@ end RingHom
 
 namespace Subring
 
-/-- A matrix lies in the matrix subring `S.matrix` exactly when all its entries lie in `S`. -/
+/-- A matrix lies in the matrix subring {name}`Subring.matrix` of $`S` exactly when all its entries
+lie in {lean}`S`. -/
 @[simp]
 theorem mem_matrix {n R : Type*} [Fintype n] [DecidableEq n] [NonAssocRing R] {S : Subring R}
     {M : Matrix n n R} : M ∈ S.matrix ↔ ∀ i j, M i j ∈ S :=
@@ -63,7 +72,8 @@ end Subring
 
 namespace Matrix
 
-/-- The entrywise image of `A - c • 1` under a ring homomorphism `φ` is `A.map φ - φ c • 1`. -/
+/-- The entrywise image of $`A - c \cdot 1` under a ring homomorphism {lean}`φ` is
+{lean}`A.map φ - φ c • 1`. -/
 @[simp]
 theorem map_sub_smul_one {n B C : Type*} [DecidableEq n] [NonAssocRing B] [NonAssocRing C]
     (A : Matrix n n B) (c : B) (φ : B →+* C) :
@@ -71,15 +81,16 @@ theorem map_sub_smul_one {n B C : Type*} [DecidableEq n] [NonAssocRing B] [NonAs
   ext i j
   by_cases h : i = j <;> simp [h]
 
-/-- Two matrices over `α` are equal when their entrywise images under a jointly injective family of
-maps `ψ : ∀ i, α → β i` agree at every index `i`. -/
+/-- Two matrices over {lean}`α` are equal when their entrywise images under a jointly injective
+family of maps {lean}`ψ : ∀ i, α → β i` agree at every index $`i`. -/
 theorem ext_of_map_injective_family {m n ι α : Type*} {β : ι → Type*} (ψ : ∀ i, α → β i)
     (hψ : Function.Injective fun a i ↦ ψ i a) {M N : Matrix m n α}
     (h : ∀ i, M.map (ψ i) = N.map (ψ i)) : M = N :=
   Matrix.ext fun r c ↦ hψ <| funext fun i ↦ by
     simpa only [map_apply] using congr_fun₂ (h i) r c
 
-/-- The matrix of a function `y ∘ swap` on `k × m` is the transpose of the matrix of `y`. -/
+/-- The matrix of a function $`y \circ \operatorname{swap}` on $`k \times m` is the transpose of the
+matrix of {lean}`y`. -/
 theorem transpose_of_curry_comp_swap {m k α : Type*} (y : m × k → α) :
     (of (Function.curry (y ∘ Prod.swap)))ᵀ = of (Function.curry y) := by
   ext
@@ -92,19 +103,21 @@ section Prod
 variable {m n : Type*}
 
 -- Not `@[simp]`: `Matrix.prodEquiv_symm_apply` already rewrites the left-hand side.
-/-- The first component of the matrix over `α × β` with components `p.1` and `p.2` is `p.1`. -/
+/-- The first component of the matrix over $`\alpha \times \beta` with components {lean}`p.1` and
+{lean}`p.2` is {lean}`p.1`. -/
 theorem map_fst_prodEquiv_symm {α β : Type*} (p : Matrix m n α × Matrix m n β) :
     ((prodEquiv m n α β).symm p).map Prod.fst = p.1 := by
   simpa only [prodEquiv_apply] using congrArg Prod.fst ((prodEquiv m n α β).apply_symm_apply p)
 
 -- Not `@[simp]`: `Matrix.prodEquiv_symm_apply` already rewrites the left-hand side.
-/-- The second component of the matrix over `α × β` with components `p.1` and `p.2` is `p.2`. -/
+/-- The second component of the matrix over $`\alpha \times \beta` with components {lean}`p.1` and
+{lean}`p.2` is {lean}`p.2`. -/
 theorem map_snd_prodEquiv_symm {α β : Type*} (p : Matrix m n α × Matrix m n β) :
     ((prodEquiv m n α β).symm p).map Prod.snd = p.2 := by
   simpa only [prodEquiv_apply] using congrArg Prod.snd ((prodEquiv m n α β).apply_symm_apply p)
 
-/-- A product of matrices over `A × B` is determined by its two components: both component maps
-are multiplicative. -/
+/-- A product of matrices over $`A \times B` is determined by its two components: both component
+maps are multiplicative. -/
 theorem mul_eq_of_map_fst_of_map_snd {A B ν : Type*} [NonUnitalNonAssocSemiring A]
     [NonUnitalNonAssocSemiring B] [Fintype ν] {P : Matrix m ν (A × B)} {Q : Matrix ν n (A × B)}
     {R : Matrix m n (A × B)} (hfst : P.map Prod.fst * Q.map Prod.fst = R.map Prod.fst)
@@ -116,11 +129,11 @@ theorem mul_eq_of_map_fst_of_map_snd {A B ν : Type*} [NonUnitalNonAssocSemiring
 variable {R A B ν : Type*} [NonAssocSemiring R] [NonAssocSemiring A] [NonAssocSemiring B]
   [Fintype ν] (P : Matrix m ν (A × B)) (f : R →+* A) (g : R →+* B) (Q : Matrix ν n R)
 
-/-- The first component of `P * Q.map (f.prod g)` is `P.map Prod.fst * Q.map f`. -/
+/-- The first component of {lean}`P * Q.map (f.prod g)` is {lean}`P.map Prod.fst * Q.map f`. -/
 theorem map_fst_mul_map_prod : (P * Q.map (f.prod g)).map Prod.fst = P.map Prod.fst * Q.map f := by
   rw [← RingHom.coe_fst, Matrix.map_mul, Matrix.map_map, ← RingHom.coe_comp, RingHom.fst_comp_prod]
 
-/-- The second component of `P * Q.map (f.prod g)` is `P.map Prod.snd * Q.map g`. -/
+/-- The second component of {lean}`P * Q.map (f.prod g)` is {lean}`P.map Prod.snd * Q.map g`. -/
 theorem map_snd_mul_map_prod : (P * Q.map (f.prod g)).map Prod.snd = P.map Prod.snd * Q.map g := by
   rw [← RingHom.coe_snd, Matrix.map_mul, Matrix.map_map, ← RingHom.coe_comp, RingHom.snd_comp_prod]
 
@@ -132,8 +145,8 @@ section Pi
 
 variable {m n : Type*}
 
-/-- A product of matrices over a product `Π j, A j` of semirings is determined by its
-components: evaluation at each `j` is multiplicative. -/
+/-- A product of matrices over a product {lean}`Π j, A j` of semirings is determined by its
+components: evaluation at each $`j` is multiplicative. -/
 theorem mul_eq_of_forall_map_apply {J ν : Type*} {A : J → Type*}
     [∀ j, NonUnitalNonAssocSemiring (A j)] [Fintype ν] {P : Matrix m ν (∀ j, A j)}
     {Q : Matrix ν n (∀ j, A j)} {R : Matrix m n (∀ j, A j)}
@@ -141,8 +154,8 @@ theorem mul_eq_of_forall_map_apply {J ν : Type*} {A : J → Type*}
   ext a b j
   simpa [Matrix.mul_apply] using congr_fun₂ (h j) a b
 
-/-- The image in the factor `A j` of the matrix over `Π j, A j` assembled by `Matrix.piEquiv` from
-a family of matrices is the member of the family at `j`. -/
+/-- The image in the factor {lean}`A j` of the matrix over {lean}`Π j, A j` assembled by
+{name}`Matrix.piEquiv` from a family of matrices is the member of the family at {lean}`j`. -/
 @[simp]
 theorem map_evalRingHom_piEquiv_symm {J : Type*} {A : J → Type*} [∀ j, NonAssocSemiring (A j)]
     (M : ∀ j, Matrix m n (A j)) (j : J) : (piEquiv.symm M).map (Pi.evalRingHom A j) = M j :=
@@ -172,7 +185,7 @@ end Matrix
 namespace TauCeti
 
 /-- Flattening equivalence identifying families of rectangular matrices with functions on
-`ι × m × n`. -/
+$`\iota \times m \times n`. -/
 def matrixTupleCoords (ι m n R : Type*) :
     (ι → Matrix m n R) ≃ (ι × m × n → R) where
   toFun X p := X p.1 p.2.1 p.2.2

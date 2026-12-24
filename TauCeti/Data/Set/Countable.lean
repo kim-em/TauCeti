@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Data.Finset.Lattice.Fold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable ranges, pigeonhole, and predicates with countable truth sides
@@ -15,61 +18,63 @@ This file collects elementary set-theoretic countability results (with no topolo
 machinery):
 
 * closure of countable-range functions under pointwise binary operations and finite folds/suprema;
-* extending a partially injective map to a left inverse into `α ⊕ ℕ` that stays injective on an
-  extra countable set;
+* extending a partially injective map to a left inverse into $`\alpha \oplus \mathbb{N}` that stays
+  injective on an extra countable set;
 * the uncountable pigeonhole principle for sets and countable witness selection for relations on a
   countable domain;
-* simultaneous constancy and countable-range results for countably many predicates `P i` on a type
-  `X`, each of which *splits* `X` with a countable side (either `{x | P i x}` or `{x | ¬ P i x}` is
-  countable). Off the union of the countable sides, every `P i` is constant, so anything determined
-  by their truth values takes countably many values. In descriptive set theory this bounds the
-  number of classes of an equivalence relation decided by countably many tests, such as the truth
-  values of countably many sentences.
+* simultaneous constancy and countable-range results for countably many predicates $`P(i)` on a type
+  $`X`, each of which _splits_ $`X` with a countable side (either $`\{x \mid P(i, x)\}` or
+  $`\{x \mid \neg P(i, x)\}` is countable). Off the union of the countable sides, every $`P(i)` is
+  constant, so anything determined by their truth values takes countably many values. In descriptive
+  set theory this bounds the number of classes of an equivalence relation decided by countably many
+  tests, such as the truth values of countably many sentences.
 
 ## Main results
 
-* `Set.Countable.range_comp₂`: combining two countable-range functions with any binary operation
-  yields a countable-range function.
-* `Finset.countable_range_fold`: the pointwise fold over a finset of countable-range functions has
-  countable range; `Finset.countable_range_sup` is the case of `Finset.sup`.
-* `Set.InjOn.exists_injOn_eq_inl`: a map `g : α → β` injective on `T` has a left inverse
-  `β → α ⊕ ℕ` on `T`, through `Sum.inl`, that is injective on `g '' T ∪ S` for a given countable
-  set `S`.
-* `TauCeti.exists_not_countable_inter_preimage_singleton_of_countable_image`: a map taking
+* {forward}`Set.Countable.range_comp₂`: combining two countable-range functions with any binary
+  operation yields a countable-range function.
+* {forward}`Finset.countable_range_fold`: the pointwise fold over a finset of countable-range
+  functions has countable range; {forward}`Finset.countable_range_sup` is the case of
+  {name}`Finset.sup`.
+* {forward}`Set.InjOn.exists_injOn_eq_inl`: a map $`g : \alpha \to \beta` injective on $`T` has a
+  left inverse $`\beta \to \alpha \oplus \mathbb{N}` on $`T`, through {name}`Sum.inl`, that is
+  injective on $`g '' T \cup S` for a given countable set $`S`.
+* {forward}`TauCeti.exists_not_countable_inter_preimage_singleton_of_countable_image`: a map taking
   countably many values on an uncountable set has an uncountable fiber in that set;
-  `TauCeti.exists_not_countable_inter_preimage_singleton` is the case of a countable codomain.
-* `TauCeti.exists_countable_forall_exists_mem`: for a relation between a countable type and an
-  arbitrary type, countably many elements of the second type serve as witnesses for every element
+  {forward}`TauCeti.exists_not_countable_inter_preimage_singleton` is the case of a countable
+  codomain.
+* {forward}`TauCeti.exists_countable_forall_exists_mem`: for a relation between a countable type and
+  an arbitrary type, countably many elements of the second type serve as witnesses for every element
   of the first that has a witness.
-* `TauCeti.exists_countable_exceptions_of_splits`: outside one countable set, every `P i` is
-  constant.
-* `TauCeti.countable_range_of_splits`: a map that depends only on the truth values of the `P i`
-  has countable range.
-* `TauCeti.constant_off_countable_of_splits`: on a nonempty type, such a map is constant off a
-  countable set; `TauCeti.constant_off_countable_of_separating_splits` is the case of a map whose
-  values are separated by countably many tests.
+* {forward}`TauCeti.exists_countable_exceptions_of_splits`: outside one countable set, every $`P(i)`
+  is constant.
+* {forward}`TauCeti.countable_range_of_splits`: a map that depends only on the truth values of the
+  $`P(i)` has countable range.
+* {forward}`TauCeti.constant_off_countable_of_splits`: on a nonempty type, such a map is constant
+  off a countable set; {forward}`TauCeti.constant_off_countable_of_separating_splits` is the case of
+  a map whose values are separated by countably many tests.
 
 ## References
 
-* Ported from `cameronfreer/infinitary-logic` at commit
-  `518a366cba97b1ae8c4dc64a297a396939bc3e0b`, `InfinitaryLogic/Descriptive/CountableSplits.lean`.
+* Ported from [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) at
+  commit 518a366cba97b1ae8c4dc64a297a396939bc3e0b,
+  [InfinitaryLogic/Descriptive/CountableSplits.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/CountableSplits.lean).
 * Divergences from that source: the constancy result is stated for any map determined by the
   predicates, with the separating-tests form as a corollary, and assumes only that the domain is
-  nonempty rather than uncountable.
-  `TauCeti.exists_countable_forall_exists_mem` is not from that source; it is the choice of
-  witnesses in the proof of Lemma 2.9 of V. Guirardel and G. Levitt, *JSJ decompositions of
-  groups*, Astérisque 395 (2017).
-  `TauCeti.exists_not_countable_inter_preimage_singleton_of_countable_image` and
-  `TauCeti.exists_not_countable_inter_preimage_singleton` are not from that source either; they
-  are the uncountable case of the infinite pigeonhole principle.
+  nonempty rather than uncountable. {forward}`TauCeti.exists_countable_forall_exists_mem` is not
+  from that source; it is the choice of witnesses in the proof of Lemma 2.9 of V. Guirardel and G.
+  Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017).
+  {forward}`TauCeti.exists_not_countable_inter_preimage_singleton_of_countable_image` and
+  {forward}`TauCeti.exists_not_countable_inter_preimage_singleton` are not from that source either;
+  they are the uncountable case of the infinite pigeonhole principle.
 -/
 
 public section
 
 /-! ### Countable ranges of pointwise operations -/
 
-/-- If `f` and `g` have countable ranges, then so does `fun x ↦ op (f x) (g x)` for any binary
-operation `op`. -/
+/-- If {lean}`f` and {lean}`g` have countable ranges, then so does {lean}`fun x ↦ op (f x) (g x)`
+for any binary operation {lean}`op`. -/
 theorem Set.Countable.range_comp₂ {α : Sort*} {β γ δ : Type*} {f : α → β} {g : α → γ}
     (hf : (Set.range f).Countable) (hg : (Set.range g).Countable) (op : β → γ → δ) :
     (Set.range fun x ↦ op (f x) (g x)).Countable :=
@@ -97,8 +102,9 @@ theorem Finset.countable_range_sup {κ α : Type*} {Ω : Sort*} [SemilatticeSup 
 
 /-! ### Extending injective maps over a countable set -/
 
-/-- A map `g : α → β` injective on `T` has a left inverse `p : β → α ⊕ ℕ` on `T`, through
-`Sum.inl`, that is injective on `g '' T ∪ S` for any countable set `S`. -/
+/-- A map $`g : \alpha \to \beta` injective on {lean}`T` has a left inverse
+$`p : \beta \to \alpha \oplus \mathbb{N}` on {lean}`T`, through {name}`Sum.inl`, that is injective
+on $`g '' T \cup S` for any countable set {lean}`S`. -/
 theorem Set.InjOn.exists_injOn_eq_inl {α β : Type*} {g : α → β} {T : Set α}
     (hg : T.InjOn g) {S : Set β} (hS : S.Countable) :
     ∃ p : β → α ⊕ ℕ, (g '' T ∪ S).InjOn p ∧ ∀ x ∈ T, p (g x) = Sum.inl x := by
@@ -126,7 +132,7 @@ open Set
 
 /-! ### Uncountable pigeonhole and countable witnesses -/
 
-/-- **Uncountable pigeonhole principle, countable image.** A map taking countably many values on an
+/-- *Uncountable pigeonhole principle, countable image.* A map taking countably many values on an
 uncountable set has an uncountable fiber in that set. -/
 theorem exists_not_countable_inter_preimage_singleton_of_countable_image {ι γ : Type*}
     {s : Set ι} (hs : ¬s.Countable) {g : ι → γ} (hg : (g '' s).Countable) :
@@ -135,15 +141,15 @@ theorem exists_not_countable_inter_preimage_singleton_of_countable_image {ι γ 
   exact hs ((hg.biUnion fun c _ ↦ h c).mono fun i hi ↦
     mem_biUnion (mem_image_of_mem g hi) (⟨hi, rfl⟩ : i ∈ s ∩ g ⁻¹' {g i}))
 
-/-- **Uncountable pigeonhole principle.** A map from an uncountable set to a countable type has an
+/-- *Uncountable pigeonhole principle.* A map from an uncountable set to a countable type has an
 uncountable fiber in that set. -/
 theorem exists_not_countable_inter_preimage_singleton {ι γ : Type*} [Countable γ] {s : Set ι}
     (hs : ¬s.Countable) (g : ι → γ) : ∃ c, ¬(s ∩ g ⁻¹' {c}).Countable :=
   exists_not_countable_inter_preimage_singleton_of_countable_image hs (to_countable _)
 
-/-- **Countably many witnesses.** For a relation `P` between a countable type and an arbitrary
-type, some countable set of elements of the second type contains, for every `a` with `P a i` for
-some `i`, an element `j` with `P a j`. -/
+/-- *Countably many witnesses.* For a relation {lean}`P` between a countable type and an arbitrary
+type, some countable set of elements of the second type contains, for every $`a` with $`P(a, i)` for
+some $`i`, an element $`j` with $`P(a, j)`. -/
 theorem exists_countable_forall_exists_mem {α : Sort*} {ι : Type*} [Countable α]
     (P : α → ι → Prop) : ∃ J : Set ι, J.Countable ∧ ∀ a i, P a i → ∃ j ∈ J, P a j :=
   ⟨range fun a : {a // ∃ i, P a i} => a.property.choose, countable_range _,
@@ -153,7 +159,7 @@ theorem exists_countable_forall_exists_mem {α : Sort*} {ι : Type*} [Countable 
 
 variable {X : Type*} {ι : Sort*} [Countable ι]
 
-/-- **Simultaneous constancy off a countable set.** If each of countably many predicates has a
+/-- *Simultaneous constancy off a countable set.* If each of countably many predicates has a
 countable truth side, then outside one countable set every predicate takes a single value. -/
 theorem exists_countable_exceptions_of_splits {P : ι → X → Prop}
     (hsplit : ∀ i, {x | P i x}.Countable ∨ {x | ¬ P i x}.Countable) :
@@ -165,7 +171,7 @@ theorem exists_countable_exceptions_of_splits {P : ι → X → Prop}
   exact ⟨⋃ i, S i, countable_iUnion hS, fun x hx y hy i ↦
     hoff i x (fun h ↦ hx (mem_iUnion_of_mem i h)) y (fun h ↦ hy (mem_iUnion_of_mem i h))⟩
 
-/-- **Countable range.** A map that depends only on the truth values of countably many predicates,
+/-- *Countable range.* A map that depends only on the truth values of countably many predicates,
 each with a countable truth side, has countable range: the countable exceptional set contributes
 countably many values, and its complement at most one. -/
 theorem countable_range_of_splits {Y : Type*} {P : ι → X → Prop} (g : X → Y)
@@ -179,7 +185,7 @@ theorem countable_range_of_splits {Y : Type*} {P : ι → X → Prop} (g : X →
   rw [← image_univ, ← union_compl_self N, image_union]
   exact (hN.image g).union hsub.countable
 
-/-- **Constant off a countable set.** On a nonempty type, a map that depends only on the truth
+/-- *Constant off a countable set.* On a nonempty type, a map that depends only on the truth
 values of countably many predicates, each with a countable truth side, agrees with one of its
 values outside a countable set. -/
 theorem constant_off_countable_of_splits [Nonempty X] {Y : Sort*} {P : ι → X → Prop}
@@ -194,7 +200,7 @@ theorem constant_off_countable_of_splits [Nonempty X] {Y : Sort*} {P : ι → X 
     push Not at h
     exact ⟨Classical.arbitrary X, hN.mono fun x _ ↦ h x⟩
 
-/-- **Constant off a countable set, separating tests.** On a nonempty type, a map whose values are
+/-- *Constant off a countable set, separating tests.* On a nonempty type, a map whose values are
 separated by countably many tests, each with a countable truth side along the map, agrees with
 one of its values outside a countable set. -/
 theorem constant_off_countable_of_separating_splits [Nonempty X] {Y : Sort*} (f : X → Y)

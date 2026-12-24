@@ -8,27 +8,30 @@ module
 public import Mathlib.Data.Fintype.CardEmbedding
 public import Mathlib.Data.Set.PowersetCard
 import TauCeti.Data.Set.PowersetCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embeddings with a prescribed image of a finite subset
 
-Fix two subsets of cardinality `r` in finite types. There are at most
-`r! * |β|^(|α| - r)` embeddings from `α` to `β` taking the first subset onto the second.
-This separates the choices on a prescribed subset from the unconstrained remaining vertices,
-as needed when bounding the number of copies affected by a hyperedge edit.
+Fix two subsets of cardinality $`r` in finite types. There are at most
+$`r! \cdot |\beta|^{|\alpha| - r}` embeddings from $`\alpha` to $`\beta` taking the first subset
+onto the second. This separates the choices on a prescribed subset from the unconstrained remaining
+vertices, as needed when bounding the number of copies affected by a hyperedge edit.
 
-When the source is `Fin r` itself, `Set.powersetCard.card_filter_ofFinEmb_eq` counts the `r!`
-injective `r`-tuples in a finite type with a prescribed unordered image `t`, and
-`Finset.card_filter_ofFinEmb_eq_sum_factorial` decomposes any unordered predicate count on a finite
-set of injective `r`-tuples by fiber multiplicity in `{1, …, r!}`.
+When the source is {forward_lean}`Fin r` itself, {forward}`Set.powersetCard.card_filter_ofFinEmb_eq`
+counts the $`r!` injective $`r`-tuples in a finite type with a prescribed unordered image $`t`, and
+{forward}`Finset.card_filter_ofFinEmb_eq_sum_factorial` decomposes any unordered predicate count on
+a finite set of injective $`r`-tuples by fiber multiplicity in $`\{1, \ldots, r!\}`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The embeddings taking one prescribed `r`-element subset onto another are bounded by the
-`r!` bijections on those subsets and arbitrary choices on the complement. -/
+/-- The embeddings taking one prescribed {lean}`r`-element subset onto another are bounded by the
+$`r!` bijections on those subsets and arbitrary choices on the complement. -/
 theorem card_embedding_map_eq_le {α β : Type*} [Fintype α] [Fintype β] {r : ℕ}
     {s : Set.powersetCard α r} {t : Set.powersetCard β r} :
     Nat.card {f : α ↪ β // Set.powersetCard.map r f s = t} ≤
@@ -59,8 +62,8 @@ end TauCeti
 
 namespace Set.powersetCard
 
-/-- Among injective `r`-tuples in a finite type, `r!` have a prescribed `r`-element subset `t` as
-unordered image. -/
+/-- Among injective {lean}`r`-tuples in a finite type, $`r!` have a prescribed {lean}`r`-element
+subset {lean}`t` as unordered image. -/
 theorem card_filter_ofFinEmb_eq {β : Type*} [Fintype β] [DecidableEq β] {r : ℕ}
     (t : Set.powersetCard β r) :
     Finset.card (Finset.univ.filter fun x : {x : Fin r → β // Function.Injective x} ↦
@@ -73,9 +76,10 @@ end Set.powersetCard
 
 namespace Finset
 
-/-- Partitioning a finite set `W` of injective `r`-tuples by unordered `r`-subset `ofFinEmb`
-expresses the count of tuples in `W` satisfying an unordered predicate `P` as a weighted sum over
-the `r!` possible positive fiber multiplicities `1, …, r!`. -/
+/-- Partitioning a finite set {lean}`W` of injective {lean}`r`-tuples by unordered {lean}`r`-subset
+{forward_lean (ns := Set.powersetCard)}`ofFinEmb` expresses the count of tuples in {lean}`W`
+satisfying an unordered predicate {lean}`P` as a weighted sum over the $`r!` possible positive fiber
+multiplicities $`1, \ldots, r!`. -/
 theorem card_filter_ofFinEmb_eq_sum_factorial {β : Type*} [Fintype β] [DecidableEq β] {r : ℕ}
     (W : Finset {x : Fin r → β // Function.Injective x})
     (P : Set.powersetCard β r → Prop) [DecidablePred P] :

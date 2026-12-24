@@ -8,6 +8,9 @@ module
 public import Mathlib.Data.Multiset.Filter
 public import TauCeti.Data.Sym.Basic
 import Mathlib.Data.List.FinRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tuples mapped into pairwise disjoint ranges
@@ -15,13 +18,13 @@ import Mathlib.Data.List.FinRange
 An ordered tuple mapped pointwise into pairwise disjoint ranges is determined by the unordered
 tuple it presents. This file proves that injectivity statement and characterizes the range by
 counting how many points lie in each component range. The corresponding topological open embedding
-is in `TauCeti/Topology/Sym/Disjoint.lean`.
+is in {module -checked}`TauCeti.Topology.Sym.Disjoint`.
 
 ## Main declarations
 
-* `Sym.ofFn_map_injective`: ordered tuples mapped into pairwise disjoint ranges are determined by
-  the unordered tuples they present, with `Sym.mem_range_ofFn_map` describing those unordered
-  tuples.
+* {forward}`Sym.ofFn_map_injective`: ordered tuples mapped into pairwise disjoint ranges are
+  determined by the unordered tuples they present, with {forward}`Sym.mem_range_ofFn_map` describing
+  those unordered tuples.
 -/
 
 public section

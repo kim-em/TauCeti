@@ -8,25 +8,28 @@ module
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Data.Fintype.Parity
 import Mathlib.Tactic.IntervalCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Squares modulo `5`
+# Squares modulo $`5`
 
-The squares in `ZMod 5` are `0`, `1` and `4`, so a natural number is a square modulo `5` exactly
-when its remainder modulo `5` is one of these.
+The squares in {lean}`ZMod 5` are $`0`, $`1` and $`4`, so a natural number is a square modulo $`5`
+exactly when its remainder modulo $`5` is one of these.
 
 ## Main results
 
-* `ZMod.isSquare_natCast_iff_mod_five`: `(r : ZMod 5)` is a square if and only if
-  `r % 5 = 0 ∨ r % 5 = 1 ∨ r % 5 = 4`.
+* {forward}`ZMod.isSquare_natCast_iff_mod_five`: {forward_lean}`(r : ZMod 5)` is a square if and
+  only if {forward_lean}`r % 5 = 0 ∨ r % 5 = 1 ∨ r % 5 = 4`.
 -/
 
 public section
 
 namespace ZMod
 
-/-- The squares in `ZMod 5` are `0`, `1` and `4`: a natural number `r` is a square modulo `5`
-exactly when `r % 5` is `0`, `1` or `4`. -/
+/-- The squares in {lean}`ZMod 5` are $`0`, $`1` and $`4`: a natural number {lean}`r` is a square
+modulo $`5` exactly when {lean}`r % 5` is $`0`, $`1` or $`4`. -/
 @[simp]
 theorem isSquare_natCast_iff_mod_five (r : ℕ) :
     IsSquare (r : ZMod 5) ↔ r % 5 = 0 ∨ r % 5 = 1 ∨ r % 5 = 4 := by

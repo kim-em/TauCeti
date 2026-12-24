@@ -8,43 +8,52 @@ module
 public import Mathlib.Data.Fintype.Fin
 
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the elements of a set of indices below a bound
 
-For a set `S` of indices of `Fin n` and a natural number `j`, the number `#{s ∈ S | s.val < j}` of
-elements of `S` with value below `j` grows with `j`: by `1` at each element of `S`, by at most
-`m - j` from `j` to `m`, and by exactly `m - j` when `S` contains every index in between.
+For a set $`S` of indices of {forward_lean}`Fin n` and a natural number $`j`, the number
+$`\#\{s \in S \mid \operatorname{val}(s) < j\}` of elements of $`S` with value below $`j` grows with
+$`j`: by $`1` at each element of $`S`, by at most $`m - j` from $`j` to $`m`, and by exactly
+$`m - j` when $`S` contains every index in between.
 
-Comparing these counts compares tuples of booleans: among the boolean tuples with a given number
-of `true` entries, the monotone one has the fewest `true` entries below every bound, and every
-tuple doing as well is monotone.
+Comparing these counts compares tuples of booleans: among the boolean tuples with a given number of
+{name}`true` entries, the monotone one has the fewest {name}`true` entries below every bound, and
+every tuple doing as well is monotone.
 
 ## Main results
 
-* `Finset.card_filter_castSucc_lt_succ`: counting the elements of `S` below `i.succ` rather than
-  `i.castSucc` adds `1` exactly when `i ∈ S`.
-* `Finset.card_filter_val_lt_le`: at most `j` elements of `S` have value below `j`.
-* `Finset.card_filter_val_lt_of_le`: below a bound `j ≥ n`, the count is the cardinality of `S`.
-* `Finset.card_filter_val_lt_add_one`: counting below `k + 1` rather than `k` adds `1` exactly when
-  `k ∈ S`.
-* `Finset.card_filter_val_lt_mono`: the count grows with the bound.
-* `Finset.card_filter_val_lt_le_add`: from `j` to `m` the count grows by at most `m - j`.
-* `Finset.card_filter_val_lt_eq_add`: it grows by exactly `m - j` when `S` contains every index
-  with value from `j` to `m`.
-* `Fin.card_subtype_le_of_forall_val_lt`: a property of indices that forces the value below `d`
-  holds for at most `d` indices.
-* `Fin.card_filter_le_val_lt`: `min n b - a` indices of `Fin n` have value in `[a, b)`.
-* `Fin.card_filter_val_lt_and_notMem_Ico`: when `a ≤ n`, `a - min (a - o) j` indices of `Fin n`
-  lie below `a` and outside `[o, o + j)`.
-* `Fin.monotone_of_card_filter_val_lt_le`: a boolean tuple with at least as many `true` entries as
-  a monotone one, and at most as many below every bound, is monotone.
-* `Fin.notMem_map_castLEEmb`, `Fin.card_insert_map_castLEEmb`: membership and cardinality when
-  inserting a maximum cut `j : Fin n` above `t : Finset (Fin j.val)`.
-* `Fin.card_filter_castSucc_lt_insert_max_eq_succ_iff`,
-  `Fin.card_filter_castSucc_lt_insert_max_of_le`, and
-  `Fin.card_filter_castSucc_lt_insert_max_last`: cut-set block cardinalities under inserting a
-  maximum cut `j`.
+* {forward}`Finset.card_filter_castSucc_lt_succ`: counting the elements of $`S` below
+  {name}`Fin.succ` of $`i` rather than {name}`Fin.castSucc` of $`i` adds $`1` exactly when
+  $`i \in S`.
+* {forward}`Finset.card_filter_val_lt_le`: at most $`j` elements of $`S` have value below $`j`.
+* {forward}`Finset.card_filter_val_lt_of_le`: below a bound $`j \ge n`, the count is the cardinality
+  of $`S`.
+* {forward}`Finset.card_filter_val_lt_add_one`: counting below $`k + 1` rather than $`k` adds $`1`
+  exactly when $`k \in S`.
+* {forward}`Finset.card_filter_val_lt_mono`: the count grows with the bound.
+* {forward}`Finset.card_filter_val_lt_le_add`: from $`j` to $`m` the count grows by at most
+  $`m - j`.
+* {forward}`Finset.card_filter_val_lt_eq_add`: it grows by exactly $`m - j` when $`S` contains every
+  index with value from $`j` to $`m`.
+* {forward}`Fin.card_subtype_le_of_forall_val_lt`: a property of indices that forces the value below
+  $`d` holds for at most $`d` indices.
+* {forward}`Fin.card_filter_le_val_lt`: $`\min(n, b) - a` indices of {forward_lean}`Fin n` have
+  value in $`[a, b)`.
+* {forward}`Fin.card_filter_val_lt_and_notMem_Ico`: when $`a \le n`, $`a - \min(a - o, j)` indices
+  of {forward_lean}`Fin n` lie below $`a` and outside $`[o, o + j)`.
+* {forward}`Fin.monotone_of_card_filter_val_lt_le`: a boolean tuple with at least as many
+  {name}`true` entries as a monotone one, and at most as many below every bound, is monotone.
+* {forward}`Fin.notMem_map_castLEEmb`, {forward}`Fin.card_insert_map_castLEEmb`: membership and
+  cardinality when inserting a maximum cut {forward_lean}`(j : Fin n)` above
+  {forward_lean}`fun (j : Fin n) (t : Finset (Fin j.val)) => t`.
+* {forward}`Fin.card_filter_castSucc_lt_insert_max_eq_succ_iff`,
+  {forward}`Fin.card_filter_castSucc_lt_insert_max_of_le`, and
+  {forward}`Fin.card_filter_castSucc_lt_insert_max_last`: cut-set block cardinalities under
+  inserting a maximum cut $`j`.
 -/
 
 public section
@@ -53,8 +62,8 @@ open Finset
 
 namespace Finset
 
-/-- Counting the elements of `S` below `i.succ` adds `1` to those below `i.castSucc` when
-`i ∈ S`. -/
+/-- Counting the elements of {lean}`S` below {lean}`i.succ` adds $`1` to those below
+{lean}`i.castSucc` when $`i \in S`. -/
 theorem card_filter_castSucc_lt_succ {n : ℕ} (S : Finset (Fin n)) (i : Fin n) :
     #{s ∈ S | s.castSucc < i.succ} =
       #{s ∈ S | s.castSucc < i.castSucc} + if i ∈ S then 1 else 0 := by
@@ -67,22 +76,22 @@ theorem card_filter_castSucc_lt_succ {n : ℕ} (S : Finset (Fin n)) (i : Fin n) 
   rw [h, card_union_of_disjoint (disjoint_filter.mpr fun s _ h h' ↦ by simp [h'] at h)]
   split_ifs with hi <;> simp [filter_eq', hi]
 
-/-- At most `j` elements of a set of indices have value below `j`. -/
+/-- At most {lean}`j` elements of a set of indices have value below {lean}`j`. -/
 theorem card_filter_val_lt_le {n : ℕ} (S : Finset (Fin n)) (j : ℕ) : #{s ∈ S | s.val < j} ≤ j :=
   calc #{s ∈ S | s.val < j} ≤ #{s : Fin n | s.val < j} :=
         card_le_card (filter_subset_filter _ (subset_univ S))
     _ = min n j := Fin.card_filter_val_lt
     _ ≤ j := min_le_right n j
 
-/-- Below a bound `j ≥ n`, the number of elements of `S` with value below `j` is the cardinality of
-`S`. -/
+/-- Below a bound $`j \ge n`, the number of elements of {lean}`S` with value below {lean}`j` is the
+cardinality of {lean}`S`. -/
 @[simp]
 theorem card_filter_val_lt_of_le {n : ℕ} (S : Finset (Fin n)) {j : ℕ} (hj : n ≤ j) :
     #{s ∈ S | s.val < j} = #S :=
   congrArg card (filter_true_of_mem fun s _ => s.isLt.trans_le hj)
 
-/-- Counting the elements of `S` with value below `k + 1` rather than `k` adds `1` exactly when
-`k ∈ S`. -/
+/-- Counting the elements of {lean}`S` with value below $`k + 1` rather than {lean}`k` adds $`1`
+exactly when $`k \in S`. -/
 theorem card_filter_val_lt_add_one {n : ℕ} (S : Finset (Fin n)) (k : Fin n) :
     #{s ∈ S | s.val < (k : ℕ) + 1} = #{s ∈ S | s.val < (k : ℕ)} + if k ∈ S then 1 else 0 := by
   have h : #{s ∈ S | s.val < (k : ℕ) + 1} = #{s ∈ S | s.castSucc < k.succ} := by
@@ -91,15 +100,15 @@ theorem card_filter_val_lt_add_one {n : ℕ} (S : Finset (Fin n)) (k : Fin n) :
     simp only [Fin.lt_def, Fin.val_castSucc]
   rw [h, h', card_filter_castSucc_lt_succ]
 
-/-- The number of elements of `S` with value below `j` grows with `j`. -/
+/-- The number of elements of {lean}`S` with value below $`j` grows with $`j`. -/
 theorem card_filter_val_lt_mono {n : ℕ} (S : Finset (Fin n)) :
     Monotone fun j : ℕ => #{s ∈ S | s.val < j} :=
   fun _ _ h => card_le_card fun s hs => by
     simp only [mem_filter] at hs ⊢
     exact ⟨hs.1, hs.2.trans_le h⟩
 
-/-- From `j` to `m` the number of elements of `S` with value below the bound grows by at most
-`m - j`. -/
+/-- From {lean}`j` to {lean}`m` the number of elements of {lean}`S` with value below the bound grows
+by at most $`m - j`. -/
 theorem card_filter_val_lt_le_add {n : ℕ} (S : Finset (Fin n)) (j m : ℕ) :
     #{s ∈ S | s.val < m} ≤ #{s ∈ S | s.val < j} + (m - j) := by
   calc #{s ∈ S | s.val < m}
@@ -115,8 +124,8 @@ theorem card_filter_val_lt_le_add {n : ℕ} (S : Finset (Fin n)) (j m : ℕ) :
         Nat.add_le_add_left ((card_le_card_of_injOn Fin.val (fun s hs => (mem_filter.1 hs).2)
           Fin.val_injective.injOn).trans (Nat.card_Ico j m).le) _
 
-/-- When `S` contains every index with value from `j` to `m ≤ n`, the number of its elements with
-value below the bound grows by exactly `m - j` from `j` to `m`. -/
+/-- When {lean}`S` contains every index with value from {lean}`j` to $`m \le n`, the number of its
+elements with value below the bound grows by exactly $`m - j` from {lean}`j` to {lean}`m`. -/
 theorem card_filter_val_lt_eq_add {n : ℕ} (S : Finset (Fin n)) {j m : ℕ} (hjm : j ≤ m)
     (hm : m ≤ n) (hS : ∀ s : Fin n, j ≤ s.val → s.val < m → s ∈ S) :
     #{s ∈ S | s.val < m} = #{s ∈ S | s.val < j} + (m - j) := by
@@ -132,13 +141,14 @@ end Finset
 
 namespace Fin
 
-/-- If every index satisfying `P` has value below `d`, then at most `d` indices satisfy `P`. -/
+/-- If every index satisfying {lean}`P` has value below {lean}`d`, then at most {lean}`d` indices
+satisfy {lean}`P`. -/
 theorem card_subtype_le_of_forall_val_lt {n d : ℕ} {P : Fin n → Prop}
     [Fintype {i // P i}] (h : ∀ i, P i → i.val < d) : Fintype.card {i // P i} ≤ d :=
   (Fintype.card_subtype_mono P (fun i ↦ i.val < d) h).trans
     ((Fintype.card_subtype _).trans_le (Finset.card_filter_val_lt_le univ d))
 
-/-- The number of indices of `Fin n` with value in `[a, b)` is `min n b - a`. -/
+/-- The number of indices of {lean}`Fin n` with value in $`[a, b)` is {lean}`min n b - a`. -/
 theorem card_filter_le_val_lt (n a b : ℕ) :
     #{l : Fin n | a ≤ (l : ℕ) ∧ (l : ℕ) < b} = min n b - a := by
   have h : ({l : Fin n | a ≤ (l : ℕ) ∧ (l : ℕ) < b} : Finset (Fin n)).map valEmbedding =
@@ -148,8 +158,8 @@ theorem card_filter_le_val_lt (n a b : ℕ) :
     exact ⟨fun ⟨l, hl, h⟩ ↦ h ▸ ⟨hl.1, l.isLt, hl.2⟩, fun h ↦ ⟨⟨x, h.2.1⟩, ⟨h.1, h.2.2⟩, rfl⟩⟩
   rw [← card_map, h, Nat.card_Ico]
 
-/-- The number of `l < a` in `Fin n` outside the interval `[o, o + j)`, for `a ≤ n`, is
-`a - min (a - o) j`. -/
+/-- The number of $`l < a` in {lean}`Fin n` outside the interval $`[o, o + j)`, for $`a \le n`, is
+{lean}`a - min (a - o) j`. -/
 theorem card_filter_val_lt_and_notMem_Ico {n a : ℕ} (o j : ℕ) (ha : a ≤ n) :
     #{l : Fin n | (l : ℕ) < a ∧ ¬(o ≤ (l : ℕ) ∧ (l : ℕ) < o + j)} = a - min (a - o) j := by
   have h : ({l : Fin n | (l : ℕ) < a ∧ ¬(o ≤ (l : ℕ) ∧ (l : ℕ) < o + j)} :
@@ -161,9 +171,9 @@ theorem card_filter_val_lt_and_notMem_Ico {n a : ℕ} (o j : ℕ) (ha : a ≤ n)
   rw [← card_map, h, card_sdiff, range_eq_Ico, Ico_inter_Ico, Nat.card_Ico, Nat.card_Ico]
   omega
 
-/-- A tuple `y` of booleans is monotone if it has at least as many `true` entries as a monotone
-tuple `z` and, below every bound `j`, at most as many: among the tuples with a given number of
-`true` entries, the monotone one has the fewest below every bound. -/
+/-- A tuple {lean}`y` of booleans is monotone if it has at least as many {name}`true` entries as a
+monotone tuple {lean}`z` and, below every bound $`j`, at most as many: among the tuples with a given
+number of {name}`true` entries, the monotone one has the fewest below every bound. -/
 theorem monotone_of_card_filter_val_lt_le {n : ℕ} {y z : Fin n → Bool} (hz : Monotone z)
     (h : ∀ j : ℕ, #{s ∈ ({k | y k = true} : Finset (Fin n)) | s.val < j} ≤
       #{s ∈ ({k | z k = true} : Finset (Fin n)) | s.val < j})
@@ -203,23 +213,24 @@ theorem monotone_of_card_filter_val_lt_le {n : ℕ} {y z : Fin n → Bool} (hz :
     simp only [hb, Bool.toNat_false] at hyb
     omega
 
-/-- An index `j : Fin n` does not lie in the image of any `t : Finset (Fin j.val)` under
-`Fin.castLEEmb j.isLt.le`. -/
+/-- An index {lean}`j : Fin n` does not lie in the image of any {lean}`t : Finset (Fin j.val)` under
+{lean}`Fin.castLEEmb j.isLt.le`. -/
 theorem notMem_map_castLEEmb {n : ℕ} (j : Fin n) (t : Finset (Fin j.val)) :
     j ∉ t.map (Fin.castLEEmb j.isLt.le) := by
   intro h
   obtain ⟨y, _, hy⟩ := Finset.mem_map.mp h
   exact absurd (congrArg Fin.val hy) (Nat.ne_of_lt y.isLt)
 
-/-- Inserting `j : Fin n` into `t.map (Fin.castLEEmb j.isLt.le)` increases the cardinality of `t`
-by `1`. -/
+/-- Inserting {lean}`j : Fin n` into {lean}`t.map (Fin.castLEEmb j.isLt.le)` increases the
+cardinality of {lean}`t` by $`1`. -/
 @[simp]
 theorem card_insert_map_castLEEmb {n : ℕ} (j : Fin n) (t : Finset (Fin j.val)) :
     (insert j (t.map (Fin.castLEEmb j.isLt.le))).card = t.card + 1 := by
   rw [Finset.card_insert_of_notMem (j.notMem_map_castLEEmb t), Finset.card_map]
 
-/-- For `s := insert j (t.map (Fin.castLEEmb j.isLt.le))`, an index `i : Fin (n + 1)` has all
-`t.card + 1` cuts of `s` strictly below it if and only if `j.castSucc < i`. -/
+/-- For $`s` defined as {lean}`insert j (t.map (Fin.castLEEmb j.isLt.le))`, an index
+{lean}`i : Fin (n + 1)` has all {lean}`t.card + 1` cuts of $`s` strictly below it if and only if
+{lean}`j.castSucc < i`. -/
 theorem card_filter_castSucc_lt_insert_max_eq_succ_iff {n : ℕ} (j : Fin n)
     (t : Finset (Fin j.val)) (i : Fin (n + 1)) :
     ((insert j (t.map (Fin.castLEEmb j.isLt.le))).filter (·.castSucc < i)).card = t.card + 1 ↔
@@ -240,9 +251,11 @@ theorem card_filter_castSucc_lt_insert_max_eq_succ_iff {n : ℕ} (j : Fin n)
         exact lt_trans (Fin.lt_def.mpr (by simp)) hgt
     rw [hall, j.card_insert_map_castLEEmb]
 
-/-- For `s := insert j (t.map (Fin.castLEEmb j.isLt.le))` and any block index `a ≤ t.card`, the
-`a`-th cut-set block `{i : Fin (n + 1) // (s.filter (·.castSucc < i)).card = a}` has the same
-cardinality as the `a`-th cut-set block of `t` in `Fin (j.val + 1)`. -/
+/-- For $`s` defined as {lean}`insert j (t.map (Fin.castLEEmb j.isLt.le))` and any block index
+{lean}`a ≤ t.card`, the {lean}`a`-th cut-set block
+{lean}`let s := insert j (t.map (Fin.castLEEmb j.isLt.le)); {i : Fin (n + 1) // (s.filter (·.castSucc < i)).card = a}`
+has the same cardinality as the {lean}`a`-th cut-set block of {lean}`t` in {lean}`Fin (j.val + 1)`.
+-/
 @[simp]
 theorem card_filter_castSucc_lt_insert_max_of_le {n : ℕ} (j : Fin n) (t : Finset (Fin j.val))
     {a : ℕ} (ha : a ≤ t.card) :
@@ -284,9 +297,9 @@ theorem card_filter_castSucc_lt_insert_max_of_le {n : ℕ} (j : Fin n) (t : Fins
       left_inv := fun _ ↦ Subtype.ext (Fin.ext (by simp))
       right_inv := fun _ ↦ Subtype.ext (Fin.ext (by simp)) }
 
-/-- For `s := insert j (t.map (Fin.castLEEmb j.isLt.le))`, the last cut-set block
-`{i : Fin (n + 1) // (s.filter (·.castSucc < i)).card = t.card + 1}` consists of the indices
-strictly above `j`, and thus has cardinality `n - j.val`. -/
+/-- For $`s` defined as {lean}`insert j (t.map (Fin.castLEEmb j.isLt.le))`, the last cut-set block
+{lean}`let s := insert j (t.map (Fin.castLEEmb j.isLt.le)); {i : Fin (n + 1) // (s.filter (·.castSucc < i)).card = t.card + 1}`
+consists of the indices strictly above {lean}`j`, and thus has cardinality {lean}`n - j.val`. -/
 @[simp]
 theorem card_filter_castSucc_lt_insert_max_last {n : ℕ} (j : Fin n) (t : Finset (Fin j.val)) :
     Fintype.card {i : Fin (n + 1) //
@@ -310,7 +323,7 @@ end Fin
 
 namespace Fin
 
-/-- The full set of cuts before a position in `Fin (n + 1)` has cardinality its index. -/
+/-- The full set of cuts before a position in {lean}`Fin (n + 1)` has cardinality its index. -/
 @[simp]
 theorem card_filter_castSucc_lt {n : ℕ} (i : Fin (n + 1)) :
     ((Finset.univ : Finset (Fin n)).filter (·.castSucc < i)).card = i.val :=

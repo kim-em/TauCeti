@@ -13,6 +13,9 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import TauCeti.Data.Nat.Factorial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of binomial coefficient ratios
@@ -20,16 +23,16 @@ import TauCeti.Data.Nat.Factorial.Basic
 The ratio choose k m / choose n m is the probability that m draws without
 replacement all land in a fixed k-subset of an n-element set. This is bounded by
 (k / n)^m, the corresponding probability for draws with replacement. In an ordered field
-the gap between the two is at most `C(m, 2) / n`.
+the gap between the two is at most $`C(m, 2) / n`.
 
 ## Main statements
 
-* `Nat.choose_mul_pow_le_choose_mul_pow`: `C(k, m) n ^ m ≤ C(n, m) k ^ m` for `k ≤ n`.
-* `Nat.choose_div_choose_le_div_pow`: `C(j, k) / C(n, k) ≤ (j / n) ^ k` for `j ≤ n`.
-* `Nat.div_pow_sub_choose_div_choose_le`: `(j / n) ^ k - C(j, k) / C(n, k) ≤ C(k, 2) / n` for
-  `j ≤ n`.
-* `Nat.choose_mul_choose_le_choose_mul_choose`: `C(n, j) C(m, k) ≤ C(n, k) C(m, j)` for
-  `k ≤ j` and `n ≤ m`: the ratio `C(m, j) / C(n, j)` is nondecreasing in `j`.
+* {forward}`Nat.choose_mul_pow_le_choose_mul_pow`: $`C(k, m) n^m \le C(n, m) k^m` for $`k \le n`.
+* {forward}`Nat.choose_div_choose_le_div_pow`: $`C(j, k) / C(n, k) \le (j / n)^k` for $`j \le n`.
+* {forward}`Nat.div_pow_sub_choose_div_choose_le`: $`(j / n)^k - C(j, k) / C(n, k) \le C(k, 2) / n`
+  for $`j \le n`.
+* {forward}`Nat.choose_mul_choose_le_choose_mul_choose`: $`C(n, j) C(m, k) \le C(n, k) C(m, j)` for
+  $`k \le j` and $`n \le m`: the ratio $`C(m, j) / C(n, j)` is nondecreasing in $`j`.
 -/
 
 public section
@@ -61,8 +64,8 @@ theorem pow_le_mul_pow_of_choose_le_mul_choose {k n m N : ℕ} (hm : m ≤ k) (h
     _ ≤ (N * k.choose m) * k ^ m := Nat.mul_le_mul_right _ h
     _ = k.choose m * (N * k ^ m) := by ac_rfl
 
-/-- Drawing without replacement is less likely to stay in a `j`-subset of an `n`-set than drawing
-with replacement: `C(j, k) / C(n, k) ≤ (j / n) ^ k` for `j ≤ n`. -/
+/-- Drawing without replacement is less likely to stay in a {lean}`j`-subset of an {lean}`n`-set
+than drawing with replacement: $`C(j, k) / C(n, k) \le (j / n)^k` for $`j \le n`. -/
 theorem choose_div_choose_le_div_pow {K : Type*} [Semifield K] [LinearOrder K]
     [IsStrictOrderedRing K] {j n : ℕ} (hjn : j ≤ n) (k : ℕ) :
     (j.choose k : K) / n.choose k ≤ ((j : K) / n) ^ k := by
@@ -75,8 +78,8 @@ theorem choose_div_choose_le_div_pow {K : Type*} [Semifield K] [LinearOrder K]
   rw [div_pow, div_le_div_iff₀ (by exact_mod_cast choose_pos hkn) (pow_pos hn k)]
   exact_mod_cast (choose_mul_pow_le_choose_mul_pow hjn k).trans_eq (Nat.mul_comm _ _)
 
-/-- The gap between drawing with and without replacement: for `j ≤ n`,
-`(j / n) ^ k - C(j, k) / C(n, k) ≤ C(k, 2) / n`. -/
+/-- The gap between drawing with and without replacement: for $`j \le n`,
+$`(j / n)^k - C(j, k) / C(n, k) \le C(k, 2) / n`. -/
 theorem div_pow_sub_choose_div_choose_le {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] {j n : ℕ} (hjn : j ≤ n) (k : ℕ) :
     ((j : K) / n) ^ k - (j.choose k : K) / n.choose k ≤ (k.choose 2 : K) / n := by
@@ -122,9 +125,9 @@ theorem div_pow_sub_choose_div_choose_le {K : Type*} [Field K] [LinearOrder K]
     _ = ((k + 1).choose 2 : K) / n := by
         rw [_root_.pow_succ', mul_div_mul_right _ _ (pow_pos hn k).ne']
 
-/-- The ratio `C(m, j) / C(n, j)` of binomial coefficients with `n ≤ m` is nondecreasing in `j`,
-in cross-multiplied form: `C(n, j) C(m, k) ≤ C(n, k) C(m, j)` for `k ≤ j`. Both sides vanish for
-`j > m`, and the left side for `j > n`. -/
+/-- The ratio $`C(m, j) / C(n, j)` of binomial coefficients with $`n \le m` is nondecreasing in
+{lean}`j`, in cross-multiplied form: $`C(n, j) C(m, k) \le C(n, k) C(m, j)` for $`k \le j`. Both
+sides vanish for $`j > m`, and the left side for $`j > n`. -/
 theorem choose_mul_choose_le_choose_mul_choose {n m j k : ℕ} (hnm : n ≤ m) (hkj : k ≤ j) :
     n.choose j * m.choose k ≤ n.choose k * m.choose j := by
   induction m, hnm using Nat.le_induction with

@@ -8,11 +8,13 @@ module
 public import Mathlib.Data.Nat.ModEq
 public import Mathlib.Order.Interval.Finset.Nat
 
+set_option doc.verso true
+
 /-!
 # Gluing periods on integer intervals
 
-A sequence with period `p` on one closed interval and positive period `q` on another retains
-period `p` on their union if the overlap contains at least `p + q` integer points. The periods
+A sequence with period $`p` on one closed interval and positive period $`q` on another retains
+period $`p` on their union if the overlap contains at least $`p + q` integer points. The periods
 need not be coprime, and either interval may contain the other. This allows local periods to be
 propagated along overlapping windows without replacing them by growing common multiples.
 
@@ -21,7 +23,7 @@ single interval. The gluing theorem counts both endpoints of the overlap.
 
 ## References
 
-Thijmen J. P. Krebs, *A more reasonable proof of Cobham's theorem* (2018), Lemma 7.
+Thijmen J. P. Krebs, _A more reasonable proof of Cobham's theorem_ (2018), Lemma 7.
 -/
 
 public section

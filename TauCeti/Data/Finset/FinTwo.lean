@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.Powerset
 public import Mathlib.Order.Fin.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Finite subsets as binary vectors
 
@@ -26,7 +28,7 @@ namespace Finset
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 /-- The order isomorphism sending a subset to its characteristic function with values in
-`Fin 2`. Its inverse takes the coordinates equal to one. -/
+{lean}`Fin 2`. Its inverse takes the coordinates equal to one. -/
 def finTwoOrderIso : Finset α ≃o (α → Fin 2) where
   toFun s i := if i ∈ s then 1 else 0
   invFun x := univ.filter fun i ↦ x i = 1

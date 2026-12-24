@@ -7,18 +7,23 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
 public import Mathlib.Basic.Countable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices over a countable type, with finitely many entries, are countable
 
-`Matrix m n α` is a semireducible definition rather than an abbreviation, so instance synthesis
-does not see through it to the underlying `m → n → α`: `Countable (m → n → α)` resolves and
-`Countable (Matrix m n α)` does not. This is the same reason Mathlib states the `Matrix` algebraic
-instances explicitly rather than inheriting them from `Pi`.
+{forward_lean}`Matrix m n α` is a semireducible definition rather than an abbreviation, so instance
+synthesis does not see through it to the underlying $`m \to n \to \alpha`:
+{forward_lean}`Countable (m → n → α)` resolves and {forward_lean}`Countable (Matrix m n α)` does
+not. This is the same reason Mathlib states the {name}`Matrix` algebraic instances explicitly rather
+than inheriting them from the instances on the function type $`m \to n \to \alpha`.
 
 ## Main results
 
-* `Matrix.instCountable`: `Matrix m n α` is countable for finite index types and countable entries.
+* {forward}`Matrix.instCountable`: {forward_lean}`Matrix m n α` is countable for finite index types
+  and countable entries.
 -/
 
 public section
@@ -27,7 +32,7 @@ variable {m n α : Type*}
 
 /-- Matrices indexed by finite types, with entries in a countable type, form a countable type.
 
-Stated because `Matrix` does not unfold during instance synthesis; the proof is just the
+Stated because {name}`Matrix` does not unfold during instance synthesis; the proof is just the
 corresponding fact for its underlying function type. -/
 instance Matrix.instCountable [Finite m] [Finite n] [Countable α] :
     Countable (Matrix m n α) :=

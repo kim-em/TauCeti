@@ -8,21 +8,26 @@ module
 public import Mathlib.Data.Finsupp.Lex
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Order.WellFoundedSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colexicographic order on exponents of bounded degree
 
-This file studies the colexicographic order `Colex (α →₀ ℕ)` through the largest index of the
-support.
+This file studies the colexicographic order {forward_lean}`Colex (α →₀ ℕ)` through the largest index
+of the support.
 
 ## Main declarations
 
-* `Finsupp.max'_lt_or_of_toColex_lt`: a colexicographic comparison of nonzero exponents compares
-  their largest support indices, then the exponents there, then the remainders after erasing them.
-* `Finsupp.wellFoundedOn_setOf_degree_le_toColex_gt`: when `α` has no infinite ascending chains,
-  there is no infinite strictly increasing colexicographic chain of exponents of bounded degree.
-  The bound on the degree is necessary, since `single a 1, single a 2, …` is colexicographically
-  increasing.
+* {forward}`Finsupp.max'_lt_or_of_toColex_lt`: a colexicographic comparison of nonzero exponents
+  compares their largest support indices, then the exponents there, then the remainders after
+  erasing them.
+* {forward}`Finsupp.wellFoundedOn_setOf_degree_le_toColex_gt`: when $`\alpha` has no infinite
+  ascending chains, there is no infinite strictly increasing colexicographic chain of exponents of
+  bounded degree. The bound on the degree is necessary, since
+  {forward_lean (ns := Finsupp)}`single a 1`, {forward_lean (ns := Finsupp)}`single a 2`, … is
+  colexicographically increasing.
 -/
 
 public section
@@ -31,9 +36,10 @@ namespace Finsupp
 
 variable {α : Type*} [LinearOrder α]
 
-/-- If `toColex y < toColex x` for nonzero `y`, compare the largest indices `mx`, `my` of the
-supports: either `my < mx`, or they agree and then either `y my < x mx`, or these exponents
-also agree and the comparison persists after erasing that index. -/
+/-- If {lean}`toColex y < toColex x` for nonzero {lean}`y`, compare the largest indices
+$`\mathit{mx}`, $`\mathit{my}` of the supports: either $`\mathit{my} < \mathit{mx}`, or they agree
+and then either $`y(\mathit{my}) < x(\mathit{mx})`, or these exponents also agree and the comparison
+persists after erasing that index. -/
 theorem max'_lt_or_of_toColex_lt {x y : α →₀ ℕ} (hx : x.support.Nonempty)
     (hy : y.support.Nonempty) (h : toColex y < toColex x) :
     y.support.max' hy < x.support.max' hx ∨ y.support.max' hy = x.support.max' hx ∧
@@ -65,8 +71,8 @@ theorem max'_lt_or_of_toColex_lt {x y : α →₀ ℕ} (hx : x.support.Nonempty)
       notMem_support_iff.1 fun h ↦ (x.support.le_max' _ h).not_gt hm
     exact mem_support_iff.1 (y.support.max'_mem hy) ((hi _ (hix.trans_lt hm)).trans hxm)
 
-/-- When `α` has no infinite ascending chains, the colexicographic order on exponents of degree
-at most `n` has no infinite ascending chains either. -/
+/-- When {lean}`α` has no infinite ascending chains, the colexicographic order on exponents of
+degree at most {lean}`n` has no infinite ascending chains either. -/
 theorem wellFoundedOn_setOf_degree_le_toColex_gt [WellFoundedGT α] (n : ℕ) :
     {a : α →₀ ℕ | a.degree ≤ n}.WellFoundedOn (fun a b ↦ toColex b < toColex a) := by
   induction n with

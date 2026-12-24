@@ -9,13 +9,18 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.EReal.Basic
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.EReal.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite sums in `EReal`
+# Finite sums in {name}`EReal`
 
-`EReal.coe_div_le_sum` transfers a real lower bound `c ≤ ∑ i, w i * v i`, valid for every real
-vector `v` representing a family `a` of extended reals that are never `⊥`, to the normalized
-weighted sum `∑ i, (w i / ∑ j, w j) * a i` in `EReal`, where some `a i` may be `⊤`.
+{forward}`EReal.coe_div_le_sum` transfers a real lower bound
+{lean}`∀ (ι : Type) [Fintype ι] (c : ℝ) (w v : ι → ℝ), c ≤ ∑ i, w i * v i`, valid for every real
+vector $`v` representing a family $`a` of extended reals that are never {lean}`(⊥ : EReal)`, to the
+normalized weighted sum $`\sum_i \frac{w(i)}{\sum_j w(j)} a(i)` in {name}`EReal`, where some $`a(i)`
+may be {lean}`(⊤ : EReal)`.
 -/
 
 public section
@@ -24,8 +29,10 @@ open Finset
 
 namespace EReal
 
-/-- A lower bound `c ≤ ∑ i, w i * a i` for finite values `a i` gives the lower bound
-`c / ∑ i, w i` for the normalized weighted sum in `EReal`, where some `a i` may be `⊤`. -/
+/-- A lower bound {lean}`c ≤ ∑ i, w i * a i` for finite values $`a(i)` gives the lower bound
+{lean}`c / ∑ i, w i` for the normalized weighted sum in {name}`EReal`, where some $`a(i)` may be
+{lean}`(⊤ : EReal)`.
+-/
 theorem coe_div_le_sum {ι : Type*} [Fintype ι] {w : ι → ℝ} (hw : ∀ i, 0 < w i) {c : ℝ}
     {a : ι → EReal} (ha : ∀ i, a i ≠ ⊥)
     (hc : ∀ v : ι → ℝ, (∀ i, a i = v i) → c ≤ ∑ i, w i * v i) :

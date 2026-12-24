@@ -10,33 +10,43 @@ public import TauCeti.Computability.TuringDegree
 import TauCeti.Computability.SingleOracle.Primrec
 import TauCeti.Computability.SingleOracle.Staged.Search
 import TauCeti.Data.PFun.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform domain compilers for oracle programs
 
 This file provides primitive-recursive domain combinators on oracle programs
-`TauCeti.Oracle.Single.Code`: finite unions (`unionList`, `union`), range-to-domain conversion
-(`rangeDom`), partial images (`imageDom`), and existential projections (`projDom`). They are built
-from a single uniform dovetailing search over finite oracle prefixes via
-`exists_code_dom_iff_exists_answers` and `curry`. Every index compiler is primitive recursive and
-oracle-independent; the dovetailing compilers require a total oracle because prefix search queries
-oracle addresses below the current fuel bound.
+{name}`TauCeti.Oracle.Single.Code`: finite unions
+({forward (full := TauCeti.Oracle.Single.Code.unionList)}`unionList`,
+{forward (full := TauCeti.Oracle.Single.Code.union)}`union`), range-to-domain conversion
+({forward (full := TauCeti.Oracle.Single.Code.rangeDom)}`rangeDom`), partial images
+({forward (full := TauCeti.Oracle.Single.Code.imageDom)}`imageDom`), and existential projections
+({forward (full := TauCeti.Oracle.Single.Code.projDom)}`projDom`). They are built from a single
+uniform dovetailing search over finite oracle prefixes via
+{name (full := TauCeti.Oracle.Single.Code.exists_code_dom_iff_exists_answers)}`exists_code_dom_iff_exists_answers`
+and {forward_lean (ns := TauCeti.Oracle.Single.Code)}`curry`. Every index compiler is primitive
+recursive and oracle-independent; the dovetailing compilers require a total oracle because prefix
+search queries oracle addresses below the current fuel bound.
 
-Direct domain combinators (`interList`, `restrictId`) live alongside the basic code equations in
-`TauCeti.Computability.SingleOracle.Code`, and the corresponding constant-zero-oracle
-specializations for ordinary `Nat.Partrec.Code` live in `TauCeti.Computability.Partrec.Domain`.
+Direct domain combinators ({forward_lean (ns := TauCeti.Oracle.Single.Code)}`interList`,
+{forward_lean (ns := TauCeti.Oracle.Single.Code)}`restrictId`) live alongside the basic code
+equations in {module}`TauCeti.Computability.SingleOracle.Code`, and the corresponding
+constant-zero-oracle specializations for ordinary {name}`Nat.Partrec.Code` live in
+{module -checked}`TauCeti.Computability.Partrec.Domain`.
 
 ## Main definitions
 
-* `TauCeti.Oracle.Single.Code.unionList`, `TauCeti.Oracle.Single.Code.union`: uniform
-  finite-union compilers.
-* `TauCeti.Oracle.Single.Code.rangeDom`: uniform range-to-domain compiler.
-* `TauCeti.Oracle.Single.Code.imageDom`: uniform partial-image compiler.
-* `TauCeti.Oracle.Single.Code.projDom`: uniform projection compiler.
+* {forward}`TauCeti.Oracle.Single.Code.unionList`, {forward}`TauCeti.Oracle.Single.Code.union`:
+  uniform finite-union compilers.
+* {forward}`TauCeti.Oracle.Single.Code.rangeDom`: uniform range-to-domain compiler.
+* {forward}`TauCeti.Oracle.Single.Code.imageDom`: uniform partial-image compiler.
+* {forward}`TauCeti.Oracle.Single.Code.projDom`: uniform projection compiler.
 
 ## References
 
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapters II.1–2 and
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapters II.1–2 and
   III.1.
 -/
 
@@ -48,8 +58,8 @@ namespace TauCeti.Oracle.Single.Code
 
 /-! ### Uniform dovetailing compilers for total oracles -/
 
-/-- Bounded predicate for finite list union: at fuel `k` against oracle prefix `l`, some program in
-the coded list halts on the given input. -/
+/-- Bounded predicate for finite list union: at fuel $`k` against oracle prefix $`l`, some program
+in the coded list halts on the given input. -/
 private def unionSearchPred (q : ℕ × ℕ × List ℕ) : Bool :=
   (ofNat (List Code) q.1.unpair.1).any fun c =>
     (evaln (fun z => q.2.2[z]?) q.2.1 c q.1.unpair.2).isSome
@@ -75,8 +85,8 @@ private theorem exists_unionListBody :
   exact ⟨fun ⟨k, c, hc, d, hd⟩ => ⟨c, hc, d.output, k, d, hd, rfl⟩,
     fun ⟨c, hc, _, k, d, hd, _⟩ => ⟨k, c, hc, d, hd⟩⟩
 
-/-- Uniform finite-union compiler on lists of oracle programs. Relative to every total oracle `O`,
-its domain is the union of the domains of the programs in `cs`. -/
+/-- Uniform finite-union compiler on lists of oracle programs. Relative to every total oracle $`O`,
+its domain is the union of the domains of the programs in {lean}`cs`. -/
 noncomputable def unionList (cs : List Code) : Code :=
   curry exists_unionListBody.choose (encode cs)
 
@@ -84,8 +94,8 @@ noncomputable def unionList (cs : List Code) : Code :=
 theorem primrec_unionList : Primrec unionList :=
   primrec₂_curry.comp (Primrec.const _) Primrec.encode
 
-/-- Relative to every total oracle, the domain of `unionList cs` is the union of the domains of
-the programs in `cs`. -/
+/-- Relative to every total oracle, the domain of {lean}`unionList cs` is the union of the domains
+of the programs in {lean}`cs`. -/
 @[simp]
 theorem dom_eval_unionList (O : ℕ → ℕ) (cs : List Code) :
     (eval (O : ℕ →. ℕ) (unionList cs)).Dom = ⋃ c ∈ cs, (eval (O : ℕ →. ℕ) c).Dom := by
@@ -93,8 +103,8 @@ theorem dom_eval_unionList (O : ℕ → ℕ) (cs : List Code) :
   simp only [PFun.Dom, Set.mem_ofPred_eq, unionList, eval_curry,
     exists_unionListBody.choose_spec, Set.mem_iUnion, exists_prop]
 
-/-- Relative to the oracle of a set `Z`, the domain of `unionList cs` is the union of the
-domains of the programs in `cs`. -/
+/-- Relative to the oracle of a set {lean}`Z`, the domain of {lean}`unionList cs` is the union of
+the domains of the programs in {lean}`cs`. -/
 @[simp]
 theorem dom_eval_unionList_oracle (Z : Set ℕ) (cs : List Code) :
     (eval Z.oracle (unionList cs)).Dom = ⋃ c ∈ cs, (eval Z.oracle c).Dom := by
@@ -104,7 +114,7 @@ theorem dom_eval_unionList_oracle (Z : Set ℕ) (cs : List Code) :
 noncomputable def union (cf cg : Code) : Code :=
   unionList [cf, cg]
 
-/-- Unfolding equation for `union` as a two-element list union. -/
+/-- Unfolding equation for {name}`union` as a two-element list union. -/
 theorem union_def (cf cg : Code) : union cf cg = unionList [cf, cg] :=
   (rfl)
 
@@ -114,7 +124,8 @@ theorem primrec₂_union : Primrec₂ union :=
     (Primrec.list_cons.comp Primrec.fst
       (Primrec.list_cons.comp Primrec.snd (Primrec.const [])))
 
-/-- Relative to every total oracle, the domain of `union cf cg` is the union of the two domains. -/
+/-- Relative to every total oracle, the domain of {lean}`union cf cg` is the union of the two
+domains. -/
 @[simp]
 theorem dom_eval_union (O : ℕ → ℕ) (cf cg : Code) :
     (eval (O : ℕ →. ℕ) (union cf cg)).Dom =
@@ -122,15 +133,15 @@ theorem dom_eval_union (O : ℕ → ℕ) (cf cg : Code) :
   ext x
   simp [union]
 
-/-- Relative to the oracle of a set `Z`, the domain of `union cf cg` is the union of the two
-domains. -/
+/-- Relative to the oracle of a set {lean}`Z`, the domain of {lean}`union cf cg` is the union of the
+two domains. -/
 @[simp]
 theorem dom_eval_union_oracle (Z : Set ℕ) (cf cg : Code) :
     (eval Z.oracle (union cf cg)).Dom = (eval Z.oracle cf).Dom ∪ (eval Z.oracle cg).Dom := by
   simp [Set.oracle_eq_indicator]
 
-/-- Bounded predicate for range-to-domain conversion: at fuel `k` against oracle prefix `l`, the
-coded program halts on input `k.unpair.1` with output `y`. -/
+/-- Bounded predicate for range-to-domain conversion: at fuel $`k` against oracle prefix $`l`, the
+coded program halts on input $`(\operatorname{unpair}(k))_1` with output $`y`. -/
 private def rangeSearchPred (q : ℕ × ℕ × List ℕ) : Bool :=
   (evaln (fun z => q.2.2[z]?) q.2.1 (ofNat Code q.1.unpair.1) q.2.1.unpair.1).casesOn
     false fun d => decide (d.output = q.1.unpair.2)
@@ -170,8 +181,8 @@ private theorem exists_rangeDomBody :
       exact evaln_mono (Nat.right_le_pair x s) hs
     simp only [Nat.unpair_pair, hmon, hout, decide_true]
 
-/-- Uniform range-to-domain compiler: relative to every total oracle `O`, the domain of
-`rangeDom f` is the range of `eval O f`. -/
+/-- Uniform range-to-domain compiler: relative to every total oracle $`O`, the domain of
+{lean}`rangeDom f` is the range of {forward_lean}`eval O f`. -/
 noncomputable def rangeDom (f : Code) : Code :=
   curry exists_rangeDomBody.choose (encode f)
 
@@ -179,25 +190,27 @@ noncomputable def rangeDom (f : Code) : Code :=
 theorem primrec_rangeDom : Primrec rangeDom :=
   primrec₂_curry.comp (Primrec.const _) Primrec.encode
 
-/-- Relative to every total oracle, the domain of `rangeDom f` is the range of `f`. -/
+/-- Relative to every total oracle, the domain of {lean}`rangeDom f` is the range of {lean}`f`. -/
 @[simp]
 theorem dom_eval_rangeDom (O : ℕ → ℕ) (f : Code) :
     (eval (O : ℕ →. ℕ) (rangeDom f)).Dom = (eval (O : ℕ →. ℕ) f).ran := by
   ext y
   simp only [PFun.Dom, Set.mem_ofPred_eq, rangeDom, eval_curry, exists_rangeDomBody.choose_spec]
 
-/-- Relative to the oracle of a set `Z`, the domain of `rangeDom f` is the range of `f`. -/
+/-- Relative to the oracle of a set {lean}`Z`, the domain of {lean}`rangeDom f` is the range of
+{lean}`f`. -/
 @[simp]
 theorem dom_eval_rangeDom_oracle (Z : Set ℕ) (f : Code) :
     (eval Z.oracle (rangeDom f)).Dom = (eval Z.oracle f).ran := by
   simp [Set.oracle_eq_indicator]
 
-/-- Uniform partial-image compiler: relative to every total oracle `O`, the domain of
-`imageDom f c` is the image of `(eval O c).Dom` under `eval O f`. -/
+/-- Uniform partial-image compiler: relative to every total oracle $`O`, the domain of
+{lean}`imageDom f c` is the image of {forward_lean}`(eval O c).Dom` under {forward_lean}`eval O f`.
+-/
 noncomputable def imageDom (f c : Code) : Code :=
   rangeDom (comp f (restrictId c))
 
-/-- Unfolding equation for `imageDom` as `rangeDom (comp f (restrictId c))`. -/
+/-- Unfolding equation for {name}`imageDom` as {lean}`rangeDom (comp f (restrictId c))`. -/
 theorem imageDom_def (f c : Code) : imageDom f c = rangeDom (comp f (restrictId c)) :=
   (rfl)
 
@@ -206,8 +219,8 @@ theorem primrec₂_imageDom : Primrec₂ imageDom :=
   primrec_rangeDom.comp
     (primrec₂_comp.comp Primrec.fst (primrec_restrictId.comp Primrec.snd))
 
-/-- Relative to every total oracle, the domain of `imageDom f c` is the partial image of the
-domain of `c` under `f`. -/
+/-- Relative to every total oracle, the domain of {lean}`imageDom f c` is the partial image of the
+domain of {lean}`c` under {lean}`f`. -/
 @[simp]
 theorem dom_eval_imageDom (O : ℕ → ℕ) (f c : Code) :
     (eval (O : ℕ →. ℕ) (imageDom f c)).Dom =
@@ -217,19 +230,20 @@ theorem dom_eval_imageDom (O : ℕ → ℕ) (f c : Code) :
     funext (eval_restrictId (O : ℕ →. ℕ) c)
   rw [imageDom, dom_eval_rangeDom, eval_comp_eq, PFun.ran_comp, hrestrict, PFun.ran_map_const]
 
-/-- Relative to the oracle of a set `Z`, the domain of `imageDom f c` is the partial image of the
-domain of `c` under `f`. -/
+/-- Relative to the oracle of a set {lean}`Z`, the domain of {lean}`imageDom f c` is the partial
+image of the domain of {lean}`c` under {lean}`f`. -/
 @[simp]
 theorem dom_eval_imageDom_oracle (Z : Set ℕ) (f c : Code) :
     (eval Z.oracle (imageDom f c)).Dom = (eval Z.oracle f).image (eval Z.oracle c).Dom := by
   simp [Set.oracle_eq_indicator]
 
-/-- Uniform existential-projection compiler: relative to every total oracle `O`, `x` lies in the
-domain of `projDom c` iff `Nat.pair x y` lies in the domain of `c` for some `y`. -/
+/-- Uniform existential-projection compiler: relative to every total oracle $`O`, $`x` lies in the
+domain of {lean}`projDom c` iff {forward_lean}`Nat.pair x y` lies in the domain of {lean}`c` for
+some $`y`. -/
 noncomputable def projDom (c : Code) : Code :=
   imageDom left c
 
-/-- Unfolding equation for `projDom` as `imageDom left c`. -/
+/-- Unfolding equation for {name}`projDom` as {lean}`imageDom left c`. -/
 theorem projDom_def (c : Code) : projDom c = imageDom left c :=
   (rfl)
 
@@ -237,8 +251,8 @@ theorem projDom_def (c : Code) : projDom c = imageDom left c :=
 theorem primrec_projDom : Primrec projDom :=
   primrec₂_imageDom.comp (Primrec.const left) Primrec.id
 
-/-- Relative to every total oracle, the domain of `projDom c` is the first-coordinate projection of
-the domain of `c` under Mathlib's `Nat.pair`. -/
+/-- Relative to every total oracle, the domain of {lean}`projDom c` is the first-coordinate
+projection of the domain of {lean}`c` under Mathlib's {name}`Nat.pair`. -/
 @[simp]
 theorem dom_eval_projDom (O : ℕ → ℕ) (c : Code) :
     (eval (O : ℕ →. ℕ) (projDom c)).Dom =
@@ -252,8 +266,8 @@ theorem dom_eval_projDom (O : ℕ → ℕ) (c : Code) :
   · rintro ⟨y, hy⟩
     exact ⟨Nat.pair x y, hy, by simp⟩
 
-/-- Relative to the oracle of a set `Z`, the domain of `projDom c` is the first-coordinate
-projection of the domain of `c` under Mathlib's `Nat.pair`. -/
+/-- Relative to the oracle of a set {lean}`Z`, the domain of {lean}`projDom c` is the
+first-coordinate projection of the domain of {lean}`c` under Mathlib's {name}`Nat.pair`. -/
 @[simp]
 theorem dom_eval_projDom_oracle (Z : Set ℕ) (c : Code) :
     (eval Z.oracle (projDom c)).Dom =

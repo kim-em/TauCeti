@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Data.Finset.Option
 public import Mathlib.Order.Monotone.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Monotone maps on the subsets of `Option α`
+# Monotone maps on the subsets of {forward_lean}`Option α`
 
-A subset of `Option α` is a subset `s` of `α`, embedded through `some`, together with the choice
-of whether `none` belongs to it. Accordingly, a monotone map `f` on `Finset (Option α)` is the same
-as a pair `g ≤ h` of monotone maps on `Finset α`: `g s = f (s.map some)` and
-`h s = f (insertNone s)`. Iterating this over `Option (Fin n) ≃ Fin (n + 1)` describes monotone
-Boolean functions of `n + 1` variables through pairs of monotone Boolean functions of `n`
-variables, which gives the standard recursion for Dedekind numbers.
+A subset of {forward_lean}`Option α` is a subset $`s` of $`\alpha`, embedded through {name}`some`,
+together with the choice of whether {name}`none` belongs to it. Accordingly, a monotone map $`f` on
+{forward_lean}`Finset (Option α)` is the same as a pair $`g \le h` of monotone maps on
+{forward_lean}`Finset α`: $`g(s) = f(\operatorname{map}(\operatorname{some}, s))` and
+$`h(s) = f(\operatorname{insertNone}(s))`. Iterating this over
+{forward_lean}`Option (Fin n) ≃ Fin (n + 1)` describes monotone Boolean functions of $`n + 1`
+variables through pairs of monotone Boolean functions of $`n` variables, which gives the standard
+recursion for Dedekind numbers.
 
-The file also records how erasing an element interacts with `Finset.eraseNone` and
-`Finset.insertNone`.
+The file also records how erasing an element interacts with {name}`Finset.eraseNone` and
+{name}`Finset.insertNone`.
 
 ## Main definitions
 
-* `Finset.monotoneOptionEquiv`: monotone maps on `Finset (Option α)` correspond to pairs `g ≤ h` of
-  monotone maps on `Finset α`.
+* {forward}`Finset.monotoneOptionEquiv`: monotone maps on {forward_lean}`Finset (Option α)`
+  correspond to pairs $`g \le h` of monotone maps on {forward_lean}`Finset α`.
 
 ## Main results
 
-* `Finset.eraseNone_erase_some`, `Finset.insertNone_erase_some`, `Finset.insertNone_erase_none`,
-  `Finset.insertNone_erase_eraseNone`: erasing an element commutes with `Finset.eraseNone` and
-  `Finset.insertNone`.
+* {forward}`Finset.eraseNone_erase_some`, {forward}`Finset.insertNone_erase_some`,
+  {forward}`Finset.insertNone_erase_none`, {forward}`Finset.insertNone_erase_eraseNone`: erasing an
+  element commutes with {name}`Finset.eraseNone` and {name}`Finset.insertNone`.
 -/
 
 public section
@@ -39,9 +44,9 @@ namespace Finset
 
 variable {α β : Type*} [DecidableEq α] [Preorder β]
 
-/-- Monotone maps on the subsets of `Option α` correspond to pairs `g ≤ h` of monotone maps on the
-subsets of `α`: `g` records the values on the subsets not containing `none`, and `h` those on the
-subsets containing it. -/
+/-- Monotone maps on the subsets of {lean}`Option α` correspond to pairs $`g \le h` of monotone maps
+on the subsets of {lean}`α`: $`g` records the values on the subsets not containing {name}`none`, and
+$`h` those on the subsets containing it. -/
 def monotoneOptionEquiv :
     {f : Finset (Option α) → β // Monotone f} ≃
       {p : {g : Finset α → β // Monotone g} × {g : Finset α → β // Monotone g} // p.1 ≤ p.2} where
@@ -90,27 +95,30 @@ section Erase
 
 variable {α : Type*} [DecidableEq α]
 
-/-- Erasing `some a` and then forgetting `none` is forgetting `none` and then erasing `a`. -/
+/-- Erasing {lean}`some a` and then forgetting {name}`none` is forgetting {name}`none` and then
+erasing {lean}`a`. -/
 @[simp]
 theorem eraseNone_erase_some (s : Finset (Option α)) (a : α) :
     (s.erase (some a)).eraseNone = s.eraseNone.erase a := by
   ext b
   simp
 
-/-- Erasing `some a` from `insertNone s` is inserting `none` into `s.erase a`. -/
+/-- Erasing {lean}`some a` from {lean}`insertNone s` is inserting {name}`none` into
+{lean}`s.erase a`. -/
 @[simp]
 theorem insertNone_erase_some (s : Finset α) (a : α) :
     (insertNone s).erase (some a) = insertNone (s.erase a) := by
   ext (_ | b) <;> simp
 
-/-- Erasing `none` from `insertNone s` leaves the image of `s` under `some`. -/
+/-- Erasing {name}`none` from {lean}`insertNone s` leaves the image of {lean}`s` under {name}`some`.
+-/
 @[simp]
 theorem insertNone_erase_none (s : Finset α) :
     (insertNone s).erase none = s.map Function.Embedding.some := by
   ext (_ | b) <;> simp
 
-/-- Forgetting `none`, erasing `a` and inserting `none` back is erasing `some a` and inserting
-`none`. -/
+/-- Forgetting {name}`none`, erasing {lean}`a` and inserting {name}`none` back is erasing
+{lean}`some a` and inserting {name}`none`. -/
 theorem insertNone_erase_eraseNone (s : Finset (Option α)) (a : α) :
     insertNone (s.eraseNone.erase a) = insert none (s.erase (some a)) := by
   ext (_ | b) <;> simp

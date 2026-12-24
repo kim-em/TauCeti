@@ -14,6 +14,9 @@ import Mathlib.Data.Nat.Choose.Factorization
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.Algebra.BigOperators.Finset.Fiber.Basic
 import TauCeti.Data.Fintype.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multinomial coefficients
@@ -21,35 +24,40 @@ import TauCeti.Data.Fintype.Fiber
 * Successively choosing the parts of a multinomial coefficient lets us apply the binomial
   multiplicity bound from Kummer's theorem to each choice. The resulting size bound is useful
   for clearing multinomial denominators in a local ring.
-* Grouping the ordered `k`-tuples `t` with entries in a finite set `s` by their occurrence counts
-  `i ↦ #{j | t j = i}` turns a sum over tuples of a function of these counts into a sum over the
-  antidiagonal `s.piAntidiag k`, in which the count vector `α` has multiplicity
-  `Nat.multinomial s α`. For `f i e = x i ^ e` this is the multinomial theorem. In the method of
-  moments it regroups the expansion of a `k`-th power of a sum of independent variables by the
-  multiplicity with which each variable occurs. In particular, the number of words of length `k`
-  in which each letter `c` occurs `α c` times is `Nat.multinomial univ α` when `∑ c, α c = k`,
-  and `0` otherwise (`Finset.card_filter_forall_card_filter_eq`). Summing `∏ j, f (t j)` over the
-  `k`-tuples with a fixed count vector `α` gives `Nat.multinomial univ α * ∏ i, f i ^ α i` when
-  `∑ i, α i = k`, and `0` otherwise (`TauCeti.sum_filter_card_filter_prod_eq`). Splitting the words
-  of length `∑ i, D i` into consecutive blocks of lengths `D i` along `finSigmaFinEquiv`, the same
-  sum over the words with a fixed count vector `d i` in each block `i` factors over the blocks
-  (`TauCeti.sum_filter_card_filter_finSigmaFinEquiv_prod_eq`).
-* The number of lists representing a multiset `s`, its orderings, is `s.countPerms`
-  (`Multiset.natCard_coe_eq_countPerms`): through `List.ofFn` they are the arrangements of `s` along
-  `Fin s.card`, counted by `Nat.card_subtype_map_univ_eq_mul_prod_factorial`.
-* Repeating every part `f i` once for each element of a finite type `κ` multiplies the
-  multinomial coefficient of the total over `κ` by the `card κ`-th power of the original
-  coefficient (`Nat.multinomial_univ_comp_fst`). For two copies this is the count
-  `centralBinom n * multinomial(m)²` of closed lattice paths with `mⱼ` steps each way along the
-  `j`-th axis.
+* Grouping the ordered $`k`-tuples $`t` with entries in a finite set $`s` by their occurrence counts
+  $`i \mapsto \#\{j \mid t(j) = i\}` turns a sum over tuples of a function of these counts into a
+  sum over the antidiagonal {name}`Finset.piAntidiag` of $`s` and $`k`, in which the count vector
+  $`\alpha` has multiplicity {forward_lean}`Nat.multinomial s α`. For $`f i e = x i^e` this is the
+  multinomial theorem. In the method of moments it regroups the expansion of a $`k`-th power of a
+  sum of independent variables by the multiplicity with which each variable occurs. In particular,
+  the number of words of length $`k` in which each letter $`c` occurs $`\alpha c` times is
+  $`\operatorname{multinomial}(\operatorname{univ}, \alpha)` when $`\sum_c \alpha(c) = k`, and $`0`
+  otherwise ({forward}`Finset.card_filter_forall_card_filter_eq`). Summing $`\prod_j f(t(j))` over
+  the $`k`-tuples with a fixed count vector $`\alpha` gives
+  $`\operatorname{multinomial}(\operatorname{univ}, \alpha) \cdot \prod_i f(i)^{\alpha(i)}` when
+  $`\sum_i \alpha(i) = k`, and $`0` otherwise ({forward}`TauCeti.sum_filter_card_filter_prod_eq`).
+  Splitting the words of length $`\sum_i D(i)` into consecutive blocks of lengths $`D(i)` along
+  {name}`finSigmaFinEquiv`, the same sum over the words with a fixed count vector $`d(i)` in each
+  block $`i` factors over the blocks
+  ({forward}`TauCeti.sum_filter_card_filter_finSigmaFinEquiv_prod_eq`).
+* The number of lists representing a multiset $`s`, its orderings, is
+  {name (scope := "Mathlib.Data.Nat.Choose.Multinomial")}`Multiset.countPerms` of $`s`
+  ({forward}`Multiset.natCard_coe_eq_countPerms`): through {name}`List.ofFn` they are the
+  arrangements of $`s` along $`\operatorname{Fin}(\operatorname{card}(s))`, counted by
+  {name}`Nat.card_subtype_map_univ_eq_mul_prod_factorial`.
+* Repeating every part $`f(i)` once for each element of a finite type $`\kappa` multiplies the
+  multinomial coefficient of the total over $`\kappa` by the $`\operatorname{card} \kappa`-th power
+  of the original coefficient ({forward}`Nat.multinomial_univ_comp_fst`). For two copies this is the
+  count $`\operatorname{centralBinom}(n) \cdot \operatorname{multinomial}(m)^2` of closed lattice
+  paths with $`m_j` steps each way along the $`j`-th axis.
 -/
 
 public section
 
 namespace Finset
 
-/-- The multiplicity of `p` in a multinomial coefficient for `s.card` parts is bounded by
-`s.card - 1` times the base-`p` logarithm of the sum of the parts. -/
+/-- The multiplicity of {lean}`p` in a multinomial coefficient for {lean}`s.card` parts is bounded
+by {lean}`s.card - 1` times the base-{lean}`p` logarithm of the sum of the parts. -/
 theorem factorization_multinomial_le_mul_log {ι : Type*} (s : Finset ι) (a : ι → ℕ) (p : ℕ) :
     (Nat.multinomial s a).factorization p ≤ (s.card - 1) * Nat.log p (∑ i ∈ s, a i) := by
   induction s using Finset.cons_induction with
@@ -67,11 +75,13 @@ theorem factorization_multinomial_le_mul_log {ι : Type*} (s : Finset ι) (a : �
           (ih.trans (Nat.mul_le_mul_left _ (Nat.log_mono_right (Nat.le_add_left _ _))))
       _ = _ := by rw [← one_add_mul, Nat.add_comm 1, Nat.sub_add_cancel hcard]
 
-/-- A sum over the ordered `k`-tuples `t` with entries in `s` of a product of terms
-`f i (#{j | t j = i})`, depending only on how often each `i ∈ s` occurs in `t`, is the sum over the
-count vectors `α ∈ s.piAntidiag k` of `Nat.multinomial s α * ∏ i ∈ s, f i (α i)`: exactly
-`Nat.multinomial s α` tuples have count vector `α`. For `f i e = x i ^ e` both sides are expansions
-of `(∑ i ∈ s, x i) ^ k`, by `Finset.sum_pow'` and `Finset.sum_pow_eq_sum_piAntidiag`. -/
+/-- A sum over the ordered {lean}`k`-tuples $`t` with entries in {lean}`s` of a product of terms
+$`f(i, \#\{j \mid t(j) = i\})`, depending only on how often each $`i \in s` occurs in $`t`, is the
+sum over the count vectors $`\alpha \in \operatorname{piAntidiag}(s, k)` of
+$`\operatorname{multinomial}(s, \alpha) \cdot \prod_{i \in s} f(i, \alpha(i))`: exactly
+{forward_lean}`Nat.multinomial s α` tuples have count vector $`\alpha`. For $`f i e = x i^e` both
+sides are expansions of $`\left(\sum_{i \in s} x(i)\right)^k`, by {name}`Finset.sum_pow'` and
+{name}`Finset.sum_pow_eq_sum_piAntidiag`. -/
 theorem sum_piFinset_prod_card_filter_eq_sum_piAntidiag {ι R : Type*} [DecidableEq ι]
     [CommSemiring R] (s : Finset ι) (f : ι → ℕ → R) (k : ℕ) :
     ∑ t ∈ Fintype.piFinset fun _ : Fin k => s, ∏ i ∈ s, f i #{j | t j = i} =
@@ -94,8 +104,9 @@ theorem sum_piFinset_prod_card_filter_eq_sum_piAntidiag {ι R : Type*} [Decidabl
   rw [← prod_fiberwise_of_maps_to' fun j _ => Fintype.mem_piFinset.1 ht j]
   simp only [prod_const, hL]
 
-/-- The number of words `w : Fin n → ι` in which each letter `c` occurs exactly `k c` times is the
-multinomial coefficient `Nat.multinomial univ k` when `∑ c, k c = n`, and `0` otherwise. -/
+/-- The number of words $`w : \operatorname{Fin}(n) \to \iota` in which each letter $`c` occurs
+exactly $`k(c)` times is the multinomial coefficient {lean}`Nat.multinomial univ k` when
+{lean}`∑ c, k c = n`, and $`0` otherwise. -/
 theorem card_filter_forall_card_filter_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (n : ℕ)
     (k : ι → ℕ) :
     #{w : Fin n → ι | ∀ c, #{i | w i = c} = k c} =
@@ -111,9 +122,9 @@ end Finset
 
 namespace Multiset
 
-/-- The number of lists `l` with `(l : Multiset α) = s`, that is, of the orderings of the
-elements of the multiset `s`, is `s.countPerms`, the multinomial coefficient of the multiplicities
-of `s`. -/
+/-- The number of lists $`l` with {forward_lean}`(l : Multiset α) = s`, that is, of the orderings of
+the elements of the multiset {lean}`s`, is {lean}`s.countPerms`, the multinomial coefficient of the
+multiplicities of {lean}`s`. -/
 theorem natCard_coe_eq_countPerms {α : Type*} [DecidableEq α] (s : Multiset α) :
     Nat.card {l : List α // (l : Multiset α) = s} = s.countPerms := by
   let e : {v : Fin s.card → α // Finset.univ.val.map v = s} ≃
@@ -142,10 +153,11 @@ namespace Nat
 
 open Finset
 
-/-- **Repeating every part.** Repeating each part `f i` of a multinomial coefficient once for each
-`k : κ` gives the coefficient that first distributes the `card κ` copies of the total `∑ i, f i`,
-times the `card κ`-th power of the original coefficient: both count the words of length
-`card κ * ∑ i, f i` in the letters `ι × κ` in which `(i, k)` occurs `f i` times. -/
+/-- *Repeating every part.* Repeating each part $`f(i)` of a multinomial coefficient once for each
+$`k : \kappa` gives the coefficient that first distributes the $`\operatorname{card} \kappa` copies
+of the total {lean}`∑ i, f i`, times the $`\operatorname{card} \kappa`-th power of the original
+coefficient: both count the words of length $`\operatorname{card}(\kappa) \cdot \sum_i f(i)` in the
+letters $`\iota \times \kappa` in which $`(i, k)` occurs $`f(i)` times. -/
 theorem multinomial_univ_comp_fst {ι κ : Type*} [Fintype ι] [Fintype κ] (f : ι → ℕ) :
     multinomial univ (fun c : ι × κ ↦ f c.1) =
       multinomial univ (fun _ : κ ↦ ∑ i, f i) * multinomial univ f ^ Fintype.card κ := by
@@ -169,10 +181,11 @@ namespace TauCeti
 
 open Finset
 
-/-- Summing `∏ j, f (t j)` over the `k`-tuples `t` in which each `i` occurs exactly `α i` times
-gives `Nat.multinomial univ α * ∏ i, f i ^ α i` when the counts add up to `k`, and `0` otherwise:
-when `∑ i, α i = k`, exactly `Nat.multinomial univ α` tuples have the count vector `α`, and each
-contributes `∏ i, f i ^ α i`; otherwise no tuple has the count vector `α`. -/
+/-- Summing $`\prod_j f(t(j))` over the {lean}`k`-tuples $`t` in which each $`i` occurs exactly
+$`\alpha i` times gives {lean}`Nat.multinomial univ α * ∏ i, f i ^ α i` when the counts add up to
+{lean}`k`, and $`0` otherwise: when {lean}`∑ i, α i = k`, exactly {lean}`Nat.multinomial univ α`
+tuples have the count vector {lean}`α`, and each contributes {lean}`∏ i, f i ^ α i`; otherwise no
+tuple has the count vector {lean}`α`. -/
 theorem sum_filter_card_filter_prod_eq {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [CommSemiring R] (f : ι → R) (k : ℕ) (α : ι → ℕ) :
     ∑ t : Fin k → ι with ∀ i, #{j | t j = i} = α i, ∏ j, f (t j) =
@@ -185,10 +198,11 @@ theorem sum_filter_card_filter_prod_eq {ι R : Type*} [Fintype ι] [DecidableEq 
     card_filter_forall_card_filter_eq, nsmul_eq_mul]
   split_ifs <;> simp
 
-/-- **Weighted word counts in blocks.** Split the words `w` of length `∑ i, D i` into consecutive
-blocks of lengths `D i` along `finSigmaFinEquiv`. If `∑ c, d i c = D i` for every `i`, then summing
-`∏ k, f (w k)` over the words whose block `i` contains each letter `c` exactly `d i c` times gives
-`∏ i, Nat.multinomial univ (d i) * ∏ c, f c ^ d i c`. -/
+/-- *Weighted word counts in blocks.* Split the words $`w` of length {lean}`∑ i, D i` into
+consecutive blocks of lengths $`D(i)` along {name}`finSigmaFinEquiv`. If
+{lean}`∀ i, ∑ c, d i c = D i` for every $`i`, then summing $`\prod_k f(w(k))` over the words whose
+block $`i` contains each letter $`c` exactly $`d(i, c)` times gives
+{lean}`∏ i, Nat.multinomial univ (d i) * ∏ c, f c ^ d i c`. -/
 theorem sum_filter_card_filter_finSigmaFinEquiv_prod_eq {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [CommSemiring R] {m : ℕ} (D : Fin m → ℕ) (d : Fin m → ι → ℕ) (hd : ∀ i, ∑ c, d i c = D i)
     (f : ι → R) :

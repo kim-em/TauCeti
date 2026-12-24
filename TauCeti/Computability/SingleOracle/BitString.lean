@@ -11,73 +11,102 @@ import TauCeti.Computability.Partrec.Search
 import TauCeti.Computability.Primrec.Basic
 import TauCeti.Computability.RecursiveIn
 import TauCeti.Data.List.Infix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite binary oracle strings, forcing alternatives, and growing bit chains
 
-In finite-extension constructions of sets `A ⊆ ℕ`, a stage specifies a finite binary initial
-segment `σ : List Bool` of a characteristic function rather than a finite set: coordinates below
-`σ.length` have committed membership bits, while coordinates at or above `σ.length` are still
-uncommitted and supply `none` (no answer) to bounded oracle evaluations. Returning `none` beyond
-`σ.length`, rather than `some 0`, ensures that a computation succeeding against `σ` genuinely reads
-only committed coordinates and therefore persists on *every* total set extending `σ`.
+In finite-extension constructions of sets $`A \subseteq \mathbb{N}`, a stage specifies a finite
+binary initial segment {forward_lean}`(σ : List Bool)` of a characteristic function rather than a
+finite set: coordinates below {forward_lean}`(σ : List Bool).length` have committed membership bits,
+while coordinates at or above {forward_lean}`(σ : List Bool).length` are still uncommitted and
+supply {name}`none` (no answer) to bounded oracle evaluations. Returning {name}`none` beyond
+{forward_lean}`(σ : List Bool).length`, rather than {lean}`some 0`, ensures that a computation
+succeeding against $`\sigma` genuinely reads only committed coordinates and therefore persists on
+_every_ total set extending $`\sigma`.
 
 This file develops the three components of that finite-extension machinery:
 
-1. **Set extensions and bounded evaluation against binary strings.** `Set.ExtendsBits A σ` asserts
-   that `A` agrees with `σ` below `σ.length`, and `TauCeti.Oracle.Single.Code.bitAnswers σ` turns
-   `σ` into partial oracle answers `(σ[z]?).map Bool.toNat`. A successful run against `bitAnswers σ`
-   has use at most `σ.length`, persists under prefix extension of `σ`, and computes a value of
-   `eval A.oracle` for every set `A` extending `σ`; conversely, every value of `eval A.oracle` is
-   already witnessed by some finite binary extension of `σ` consistent with `A`.
-2. **The extension-or-permanent-divergence alternative and effective search.** For a program `c`,
-   input `x`, and string `β`, `HasConvergentExt c x β` asserts that some finite binary extension
-   `β ++ δ` makes `evaln` halt on `x`. Either such an extension exists—forcing a single output on
-   every set extending `β ++ δ`—or `eval Y.oracle c x = Part.none` for *every* set `Y` extending
-   `β` (`exists_prefix_mem_eval_or_forall_eval_eq_none`). Unbounded search `findConvergentExt` via
-   `Nat.rfindOpt` makes witness extraction partial recursive (`partrec_findConvergentExt`) and
-   shows that `HasConvergentExt` is c.e. (`rePred_hasConvergentExt`).
-3. **Coherent growing chains of binary strings.** Given a prefix-monotone sequence
-   `σs : ℕ → List Bool` covering every coordinate, the partial union `bitChainOracle σs` is total
-   (`Dom = Set.univ`) and equals `(bitLimit σs).oracle`, `bitLimit σs` is the unique set in
-   `Set ℕ` extending every stage `σs s`, and `O`-computability of `σs` gives `O`-computability of
-   `bitLimit σs`.
+1. *Set extensions and bounded evaluation against binary strings.*
+   {forward_lean}`Set.ExtendsBits A σ` asserts that $`A` agrees with $`\sigma` below
+   {forward_lean}`(σ : List Bool).length`, and
+   {forward_lean}`TauCeti.Oracle.Single.Code.bitAnswers σ` turns $`\sigma` into partial oracle
+   answers {forward_lean}`((σ : List Bool)[(z : ℕ)]?).map Bool.toNat`. A successful run against
+   {forward_lean (ns := TauCeti.Oracle.Single.Code)}`bitAnswers σ` has use at most
+   {forward_lean}`(σ : List Bool).length`, persists under prefix extension of $`\sigma`, and
+   computes a value of {forward_lean (ns := TauCeti.Oracle.Single.Code)}`eval (A : Set ℕ).oracle`
+   for every set $`A` extending $`\sigma`; conversely, every value of
+   {forward_lean (ns := TauCeti.Oracle.Single.Code)}`eval (A : Set ℕ).oracle` is already witnessed
+   by some finite binary extension of $`\sigma` consistent with $`A`.
+2. *The extension-or-permanent-divergence alternative and effective search.* For a program $`c`,
+   input $`x`, and string $`\beta`,
+   {forward_lean (ns := TauCeti.Oracle.Single.Code)}`HasConvergentExt c x β` asserts that some
+   finite binary extension $`\beta ++ \delta` makes
+   {forward_lean (ns := TauCeti.Oracle.Single.Code)}`evaln` halt on $`x`. Either such an extension
+   exists—forcing a single output on every set extending $`\beta ++ \delta`—or
+   {forward_lean (ns := TauCeti.Oracle.Single.Code)}`eval (Y : Set ℕ).oracle c x = Part.none` for
+   _every_ set $`Y` extending $`\beta`
+   ({forward (full := TauCeti.Oracle.Single.Code.exists_prefix_mem_eval_or_forall_eval_eq_none)}`exists_prefix_mem_eval_or_forall_eval_eq_none`).
+   Unbounded search
+   {forward (full := TauCeti.Oracle.Single.Code.findConvergentExt)}`findConvergentExt` via
+   {name}`Nat.rfindOpt` makes witness extraction partial recursive
+   ({forward (full := TauCeti.Oracle.Single.Code.partrec_findConvergentExt)}`partrec_findConvergentExt`)
+   and shows that {forward (full := TauCeti.Oracle.Single.Code.HasConvergentExt)}`HasConvergentExt`
+   is c.e.
+   ({forward (full := TauCeti.Oracle.Single.Code.rePred_hasConvergentExt)}`rePred_hasConvergentExt`).
+3. *Coherent growing chains of binary strings.* Given a prefix-monotone sequence $`\sigma s` of type
+   {lean}`ℕ → List Bool` covering every coordinate, the partial union
+   {forward}`TauCeti.bitChainOracle` applied to σs is total ({name}`PFun.Dom` equal to
+   {name}`Set.univ`) and equals {forward}`TauCeti.bitLimit` σs, viewed as an oracle,
+   {forward}`TauCeti.bitLimit` σs is the unique set in {lean}`Set ℕ` extending every stage
+   $`\sigma s(s)`, and $`O`-computability of $`\sigma s` gives $`O`-computability of
+   {forward}`TauCeti.bitLimit` σs.
 
 ## Main definitions
 
-* `Set.ExtendsBits`: a set `A ⊆ ℕ` agrees with a finite binary string `σ : List Bool` below
-  `σ.length`.
-* `TauCeti.Oracle.Single.Code.bitAnswers`: partial `0`/`1` oracle answers of a `List Bool`,
-  answering `none` beyond `σ.length`.
-* `TauCeti.Oracle.Single.Code.HasConvergentExt`: existence of a finite binary extension of `β` on
-  which `c` halts at `x`.
-* `TauCeti.Oracle.Single.Code.findConvergentExt`: partial recursive search returning a convergent
-  extension `δ` together with its `Halt` record.
-* `TauCeti.bitLimit`: the limit set `{x | ∃ s, (σs s)[x]? = some true}` of a chain of bit strings.
-* `TauCeti.bitChainOracle`: the partial oracle `fun x => Nat.rfindOpt fun s => bitAnswers (σs s) x`
-  formed by taking the first stage defining coordinate `x`.
+* {forward}`Set.ExtendsBits`: a set $`A \subseteq \mathbb{N}` agrees with a finite binary string
+  {forward_lean}`(σ : List Bool)` below {forward_lean}`(σ : List Bool).length`.
+* {forward}`TauCeti.Oracle.Single.Code.bitAnswers`: partial $`0`/$`1` oracle answers of a
+  {lean}`List Bool`, answering {name}`none` beyond {forward_lean}`(σ : List Bool).length`.
+* {forward}`TauCeti.Oracle.Single.Code.HasConvergentExt`: existence of a finite binary extension of
+  $`\beta` on which $`c` halts at $`x`.
+* {forward}`TauCeti.Oracle.Single.Code.findConvergentExt`: partial recursive search returning a
+  convergent extension $`\delta` together with its
+  {forward_lean (ns := TauCeti.Oracle.Single.Code)}`Halt` record.
+* {forward}`TauCeti.bitLimit`: the limit set
+  $`\{x \mid \exists s,\ \sigma s(s)[x]? = \operatorname{some}(\mathrm{true})\}` of a chain of bit
+  strings.
+* {forward}`TauCeti.bitChainOracle`: the partial oracle
+  {forward_lean (ns := TauCeti.Oracle.Single.Code)}`fun (σs : ℕ → List Bool) x =>
+  Nat.rfindOpt fun s => bitAnswers (σs s) x` formed by taking the first stage defining
+  coordinate $`x`.
 
 ## Main results
 
-* `TauCeti.Oracle.Single.Code.evaln_bitAnswers_use_le_length`,
-  `TauCeti.Oracle.Single.Code.evaln_bitAnswers_of_prefix`,
-  `TauCeti.Oracle.Single.Code.mem_eval_oracle_of_evaln_bitAnswers`,
-  `TauCeti.Oracle.Single.Code.exists_append_evaln_bitAnswers_of_mem_eval_oracle`: use bound,
-  persistence, soundness, and completeness of bounded evaluation on binary oracle strings.
-* `TauCeti.Oracle.Single.Code.exists_prefix_mem_eval_or_forall_eval_eq_none`: the
-  **extension-or-permanent-divergence alternative**.
-* `TauCeti.Oracle.Single.Code.partrec_findConvergentExt`,
-  `TauCeti.Oracle.Single.Code.rePred_hasConvergentExt`: effectivity of convergent-extension search.
-* `TauCeti.dom_bitChainOracle_iff`, `TauCeti.dom_bitChainOracle_eq_univ_iff`,
-  `TauCeti.bitChainOracle_eq_oracle_bitLimit`, `TauCeti.forall_extendsBits_iff_eq_bitLimit`,
-  `TauCeti.recursiveIn_bitChainOracle`, `TauCeti.turingReducible_bitLimit_of_computableIn`:
-  totality, uniqueness, and Turing reducibility of the limit of a coherent covering bit chain.
+* {forward}`TauCeti.Oracle.Single.Code.evaln_bitAnswers_use_le_length`,
+  {forward}`TauCeti.Oracle.Single.Code.evaln_bitAnswers_of_prefix`,
+  {forward}`TauCeti.Oracle.Single.Code.mem_eval_oracle_of_evaln_bitAnswers`,
+  {forward}`TauCeti.Oracle.Single.Code.exists_append_evaln_bitAnswers_of_mem_eval_oracle`: use
+  bound, persistence, soundness, and completeness of bounded evaluation on binary oracle strings.
+* {forward}`TauCeti.Oracle.Single.Code.exists_prefix_mem_eval_or_forall_eval_eq_none`: the
+  *extension-or-permanent-divergence alternative*.
+* {forward}`TauCeti.Oracle.Single.Code.partrec_findConvergentExt`,
+  {forward}`TauCeti.Oracle.Single.Code.rePred_hasConvergentExt`: effectivity of convergent-extension
+  search.
+* {forward}`TauCeti.dom_bitChainOracle_iff`, {forward}`TauCeti.dom_bitChainOracle_eq_univ_iff`,
+  {forward}`TauCeti.bitChainOracle_eq_oracle_bitLimit`,
+  {forward}`TauCeti.forall_extendsBits_iff_eq_bitLimit`,
+  {forward}`TauCeti.recursiveIn_bitChainOracle`,
+  {forward}`TauCeti.turingReducible_bitLimit_of_computableIn`: totality, uniqueness, and Turing
+  reducibility of the limit of a coherent covering bit chain.
 
 ## References
 
-* S. C. Kleene and E. L. Post, *The upper semi-lattice of degrees of recursive unsolvability*,
-  Ann. of Math. (2) **59** (1954), 379–407.
-* R. I. Soare, *Recursively Enumerable Sets and Degrees*, Springer, 1987, Chapter VI.1.
+* S. C. Kleene and E. L. Post, _The upper semi-lattice of degrees of recursive unsolvability_,
+  Ann. of Math. (2) *59* (1954), 379–407.
+* R. I. Soare, _Recursively Enumerable Sets and Degrees_, Springer, 1987, Chapter VI.1.
 -/
 
 public section
@@ -88,27 +117,29 @@ open Encodable Primrec
 
 namespace Set
 
-/-- A set `A : Set ℕ` **extends** a finite binary string `σ : List Bool` when membership in `A`
-below `σ.length` agrees with the bits of `σ`: whenever `σ[z]? = some b`, `z ∈ A ↔ b = true`. -/
+/-- A set {lean}`A : Set ℕ` *extends* a finite binary string {lean}`σ : List Bool` when membership
+in {lean}`A` below {lean}`σ.length` agrees with the bits of {lean}`σ`: whenever
+$`\sigma[z]? = \operatorname{some}(b)`, $`z \in A \iff b = \mathrm{true}`. -/
 def ExtendsBits (A : Set ℕ) (σ : List Bool) : Prop :=
   ∀ ⦃z : ℕ⦄ ⦃b : Bool⦄, σ[z]? = some b → (z ∈ A ↔ b = true)
 
-/-- Unfolding `Set.ExtendsBits`. -/
+/-- Unfolding {name}`Set.ExtendsBits`. -/
 theorem extendsBits_def (A : Set ℕ) (σ : List Bool) :
     A.ExtendsBits σ ↔ ∀ ⦃z : ℕ⦄ ⦃b : Bool⦄, σ[z]? = some b → (z ∈ A ↔ b = true) :=
   Iff.rfl
 
-/-- If `A` extends `σ` and `σ[z]? = some b`, then `z ∈ A ↔ b = true`. -/
+/-- If {lean}`A` extends {lean}`σ` and {lean}`σ[z]? = some b`, then {lean}`z ∈ A ↔ b = true`. -/
 theorem ExtendsBits.mem_iff {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {z : ℕ} {b : Bool} (hz : σ[z]? = some b) : z ∈ A ↔ b = true :=
   hA hz
 
-/-- If `A` extends `σ` and `z < σ.length`, then `z ∈ A ↔ σ[z] = true`. -/
+/-- If {lean}`A` extends {lean}`σ` and {lean}`z < σ.length`, then {lean}`z ∈ A ↔ σ[z] = true`. -/
 theorem ExtendsBits.mem_iff_getElem {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {z : ℕ} (hz : z < σ.length) : z ∈ A ↔ σ[z] = true :=
   hA (List.getElem?_eq_getElem hz)
 
-/-- `A` extends `σ` exactly when membership in `A` at every index `z < σ.length` matches `σ[z]`. -/
+/-- {lean}`A` extends {lean}`σ` exactly when membership in {lean}`A` at every index
+$`z < \operatorname{length}(\sigma)` matches $`\sigma[z]`. -/
 theorem extendsBits_iff_getElem {A : Set ℕ} {σ : List Bool} :
     A.ExtendsBits σ ↔ ∀ (z : ℕ) (hz : z < σ.length), z ∈ A ↔ σ[z] = true := by
   constructor
@@ -124,14 +155,16 @@ theorem extendsBits_nil (A : Set ℕ) : A.ExtendsBits [] := by
   intro _ _ hz
   simp at hz
 
-/-- If `A` extends `τ` and `σ` is a prefix of `τ`, then `A` extends `σ`. -/
+/-- If {lean}`A` extends {lean}`τ` and {lean}`σ` is a prefix of {lean}`τ`, then {lean}`A` extends
+{lean}`σ`. -/
 theorem ExtendsBits.of_prefix {A : Set ℕ} {σ τ : List Bool} (hA : A.ExtendsBits τ)
     (hστ : σ <+: τ) : A.ExtendsBits σ := by
   intro z b hz
   obtain ⟨hlt, rfl⟩ := List.getElem?_eq_some_iff.1 hz
   exact hA (List.prefix_iff_getElem?.1 hστ z hlt)
 
-/-- Extending `σ ++ τ` means extending `σ` and agreeing with `τ` shifted by `σ.length`. -/
+/-- Extending $`\sigma ++ \tau` means extending {lean}`σ` and agreeing with {lean}`τ` shifted by
+{lean}`σ.length`. -/
 theorem extendsBits_append {A : Set ℕ} {σ τ : List Bool} :
     A.ExtendsBits (σ ++ τ) ↔
       A.ExtendsBits σ ∧ ∀ ⦃z : ℕ⦄ ⦃b : Bool⦄, τ[z]? = some b → (σ.length + z ∈ A ↔ b = true) := by
@@ -149,7 +182,8 @@ theorem extendsBits_append {A : Set ℕ} {σ τ : List Bool} :
       have heq : σ.length + (z - σ.length) = z := Nat.add_sub_cancel' hle
       exact heq ▸ hτ hz
 
-/-- Extending `σ ++ [b]` means extending `σ` and matching `b` at coordinate `σ.length`. -/
+/-- Extending $`\sigma ++ [b]` means extending {lean}`σ` and matching {lean}`b` at coordinate
+{lean}`σ.length`. -/
 @[simp]
 theorem extendsBits_concat {A : Set ℕ} {σ : List Bool} {b : Bool} :
     A.ExtendsBits (σ ++ [b]) ↔ A.ExtendsBits σ ∧ (σ.length ∈ A ↔ b = true) := by
@@ -161,40 +195,41 @@ theorem extendsBits_concat {A : Set ℕ} {σ : List Bool} {b : Bool} :
     simpa using h
   | succ z => simp at hz
 
-/-- Extending a singleton binary string `[b]` means matching `b` at coordinate `0`. -/
+/-- Extending a singleton binary string $`[b]` means matching {lean}`b` at coordinate $`0`. -/
 @[simp]
 theorem extendsBits_singleton {A : Set ℕ} {b : Bool} :
     A.ExtendsBits [b] ↔ (0 ∈ A ↔ b = true) := by
   simpa using extendsBits_concat (A := A) (σ := []) (b := b)
 
-/-- At an address where `σ[z]? = some b`, the characteristic function `A.indicator 1` of any set
-`A` extending `σ` equals `b.toNat`. -/
+/-- At an address where {lean}`σ[z]? = some b`, the characteristic function
+{lean}`A.indicator (1 : ℕ → ℕ)` of any set {lean}`A` extending {lean}`σ` equals {lean}`b.toNat`. -/
 theorem ExtendsBits.indicator_eq_toNat {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {z : ℕ} {b : Bool} (hz : σ[z]? = some b) : A.indicator (1 : ℕ → ℕ) z = b.toNat := by
   have hmem := hA hz
   by_cases h : z ∈ A <;> cases b <;> simp_all
 
-/-- At an address where `σ[z]? = some b`, the set oracle `A.oracle` of any set `A` extending `σ`
-answers `Part.some b.toNat`. -/
+/-- At an address where {lean}`σ[z]? = some b`, the set oracle {lean}`A.oracle` of any set {lean}`A`
+extending {lean}`σ` answers {lean}`Part.some b.toNat`. -/
 theorem ExtendsBits.oracle_eq_some_toNat {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {z : ℕ} {b : Bool} (hz : σ[z]? = some b) : A.oracle z = Part.some b.toNat := by
   simp [hA.indicator_eq_toNat hz]
 
-/-- The finite set `{z | σ[z]? = some true}` extends `σ`. -/
+/-- The finite set {lean}`({z : ℕ | σ[z]? = some true} : Set ℕ)` extends {lean}`σ`. -/
 @[simp]
 theorem extendsBits_setOf_getElem?_eq_some_true {σ : List Bool} :
     {z : ℕ | σ[z]? = some true}.ExtendsBits σ := by
   intro z b hz
   simp [hz]
 
-/-- Every set `A` extends its length-`m` membership prefix `(List.range m).map (decide (· ∈ A))`. -/
+/-- Every set {lean}`A` extends its length-{lean}`m` membership prefix
+{lean}`(List.range m).map fun z => decide (z ∈ A)`. -/
 theorem extendsBits_map_range (A : Set ℕ) [DecidablePred (· ∈ A)] (m : ℕ) :
     A.ExtendsBits ((List.range m).map fun z => decide (z ∈ A)) := by
   rw [extendsBits_iff_getElem]
   simp
 
-/-- If `A` extends `σ` and `σ.length ≤ m`, then `σ` is a prefix of the length-`m` membership
-prefix of `A`. -/
+/-- If {lean}`A` extends {lean}`σ` and {lean}`σ.length ≤ m`, then {lean}`σ` is a prefix of the
+length-{lean}`m` membership prefix of {lean}`A`. -/
 theorem ExtendsBits.prefix_map_range {A : Set ℕ} [DecidablePred (· ∈ A)] {σ : List Bool}
     (hA : A.ExtendsBits σ) {m : ℕ} (hm : σ.length ≤ m) :
     σ <+: (List.range m).map fun z => decide (z ∈ A) := by
@@ -209,12 +244,13 @@ end Set
 
 namespace TauCeti.Oracle.Single.Code
 
-/-- The partial oracle answers supplied by a finite binary string `σ : List Bool`: `some b.toNat`
-when `σ[z]? = some b`, and `none` for addresses `z ≥ σ.length`. -/
+/-- The partial oracle answers supplied by a finite binary string {lean}`σ : List Bool`:
+{forward_lean}`some (b : Bool).toNat` when $`\sigma[z]? = \operatorname{some}(b)`, and {name}`none`
+for addresses {lean}`z ≥ σ.length`. -/
 def bitAnswers (σ : List Bool) (z : ℕ) : Option ℕ :=
   (σ[z]?).map Bool.toNat
 
-/-- Unfolding `bitAnswers`. -/
+/-- Unfolding {name}`bitAnswers`. -/
 theorem bitAnswers_def (σ : List Bool) (z : ℕ) : bitAnswers σ z = (σ[z]?).map Bool.toNat :=
   (rfl)
 
@@ -222,25 +258,25 @@ theorem bitAnswers_def (σ : List Bool) (z : ℕ) : bitAnswers σ z = (σ[z]?).m
 theorem bitAnswers_nil (z : ℕ) : bitAnswers [] z = none :=
   (rfl)
 
-/-- `bitAnswers σ z = none` iff `z` is at or beyond `σ.length`. -/
+/-- {lean}`bitAnswers σ z = none` iff {lean}`z` is at or beyond {lean}`σ.length`. -/
 @[simp]
 theorem bitAnswers_eq_none_iff {σ : List Bool} {z : ℕ} :
     bitAnswers σ z = none ↔ σ.length ≤ z := by
   simp [bitAnswers]
 
-/-- Beyond `σ.length`, `bitAnswers σ` answers `none`. -/
+/-- Beyond {lean}`σ.length`, {lean}`bitAnswers σ` answers {name}`none`. -/
 @[simp]
 theorem bitAnswers_eq_none_of_le {σ : List Bool} {z : ℕ} (hz : σ.length ≤ z) :
     bitAnswers σ z = none :=
   bitAnswers_eq_none_iff.2 hz
 
-/-- Below `σ.length`, `bitAnswers σ` answers `some σ[z].toNat`. -/
+/-- Below {lean}`σ.length`, {lean}`bitAnswers σ` answers {lean}`some σ[z].toNat`. -/
 @[simp]
 theorem bitAnswers_of_lt {σ : List Bool} {z : ℕ} (hz : z < σ.length) :
     bitAnswers σ z = some σ[z].toNat := by
   simp [bitAnswers, hz]
 
-/-- `bitAnswers σ z` is defined iff `z < σ.length`. -/
+/-- {lean}`bitAnswers σ z` is defined iff {lean}`z < σ.length`. -/
 @[simp]
 theorem isSome_bitAnswers (σ : List Bool) (z : ℕ) :
     (bitAnswers σ z).isSome = decide (z < σ.length) := by
@@ -248,12 +284,13 @@ theorem isSome_bitAnswers (σ : List Bool) (z : ℕ) :
   · simp [hz]
   · simp [hz, Nat.le_of_not_lt hz]
 
-/-- `bitAnswers σ z = some y` iff `σ` defines a bit `b` at `z` with `b.toNat = y`. -/
+/-- {lean}`bitAnswers σ z = some y` iff {lean}`σ` defines a bit $`b` at {lean}`z` with
+{forward_lean}`(b : Bool).toNat = y`. -/
 theorem bitAnswers_eq_some_iff {σ : List Bool} {z y : ℕ} :
     bitAnswers σ z = some y ↔ ∃ b : Bool, σ[z]? = some b ∧ b.toNat = y :=
   Option.map_eq_some_iff
 
-/-- When `σ[z]? = some b`, `bitAnswers σ z = some b.toNat`. -/
+/-- When {lean}`σ[z]? = some b`, {lean}`bitAnswers σ z = some b.toNat`. -/
 theorem bitAnswers_of_getElem? {σ : List Bool} {z : ℕ} {b : Bool} (h : σ[z]? = some b) :
     bitAnswers σ z = some b.toNat := by
   simp [bitAnswers, h]
@@ -264,37 +301,38 @@ theorem bitAnswers_of_prefix {σ τ : List Bool} (hστ : σ <+: τ) {z : ℕ} (
   have hget : τ[z]? = some σ[z] := List.prefix_iff_getElem?.1 hστ z hz
   simp [bitAnswers, hz, hget]
 
-/-- If `A` extends `σ`, then `setAnswers A` agrees with `bitAnswers σ` below `σ.length`. -/
+/-- If {lean}`A` extends {lean}`σ`, then {lean}`setAnswers A` agrees with {lean}`bitAnswers σ` below
+{lean}`σ.length`. -/
 theorem setAnswers_eq_bitAnswers_of_extendsBits {A : Set ℕ} {σ : List Bool}
     (hA : A.ExtendsBits σ) {z : ℕ} (hz : z < σ.length) :
     setAnswers A z = bitAnswers σ z := by
   rw [setAnswers_apply, bitAnswers_of_lt hz, hA.indicator_eq_toNat (List.getElem?_eq_getElem hz)]
 
-/-- `bitAnswers` is primitive recursive in the binary string and the address. -/
+/-- {name}`bitAnswers` is primitive recursive in the binary string and the address. -/
 theorem primrec₂_bitAnswers : Primrec₂ bitAnswers :=
   option_map list_getElem? (bool_toNat.comp snd).to₂
 
-/-- Bounded evaluation against `bitAnswers σ` is primitive recursive in `σ`, the fuel, the program,
-and the input. -/
+/-- Bounded evaluation against {forward_lean}`bitAnswers σ` is primitive recursive in $`\sigma`, the
+fuel, the program, and the input. -/
 theorem primrec_evaln_bitAnswers :
     Primrec fun p : List Bool × ℕ × Code × ℕ => evaln (bitAnswers p.1) p.2.1 p.2.2.1 p.2.2.2 :=
   primrec_evaln primrec₂_bitAnswers
 
-/-- A successful bounded run against `bitAnswers σ` has use at most `σ.length`. -/
+/-- A successful bounded run against {lean}`bitAnswers σ` has use at most {lean}`σ.length`. -/
 theorem evaln_bitAnswers_use_le_length {σ : List Bool} {k : ℕ} {c : Code} {n : ℕ} {d : Halt}
     (h : evaln (bitAnswers σ) k c n = some d) : d.use ≤ σ.length :=
   evaln_use_le_of_forall_eq_none (fun _ hz => bitAnswers_eq_none_of_le hz) h
 
-/-- **Persistence along binary extensions.** A successful run against `bitAnswers σ` succeeds with
-the same output and use against `bitAnswers τ` whenever `σ <+: τ`. -/
+/-- *Persistence along binary extensions.* A successful run against {lean}`bitAnswers σ` succeeds
+with the same output and use against {lean}`bitAnswers τ` whenever $`\sigma <+: \tau`. -/
 theorem evaln_bitAnswers_of_prefix {σ τ : List Bool} (hστ : σ <+: τ) {k : ℕ} {c : Code} {n : ℕ}
     {d : Halt} (h : evaln (bitAnswers σ) k c n = some d) :
     evaln (bitAnswers τ) k c n = some d :=
   evaln_eq_some_of_eqOn h fun _ hz =>
     (bitAnswers_of_prefix hστ ((Set.mem_Iio.1 hz).trans_le (evaln_bitAnswers_use_le_length h))).symm
 
-/-- A successful run against `bitAnswers σ` succeeds with the same output and use against
-`setAnswers A` for every set `A` extending `σ`. -/
+/-- A successful run against {lean}`bitAnswers σ` succeeds with the same output and use against
+{lean}`setAnswers A` for every set {lean}`A` extending {lean}`σ`. -/
 theorem evaln_setAnswers_of_evaln_bitAnswers {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {k : ℕ} {c : Code} {n : ℕ} {d : Halt} (h : evaln (bitAnswers σ) k c n = some d) :
     evaln (setAnswers A) k c n = some d :=
@@ -302,16 +340,18 @@ theorem evaln_setAnswers_of_evaln_bitAnswers {A : Set ℕ} {σ : List Bool} (hA 
     (setAnswers_eq_bitAnswers_of_extendsBits hA
       ((Set.mem_Iio.1 hz).trans_le (evaln_bitAnswers_use_le_length h))).symm
 
-/-- **Soundness on all set extensions.** If `evaln (bitAnswers σ) k c n = some d`, then `d.output`
-belongs to `eval A.oracle c n` for every set `A` extending `σ`. -/
+/-- *Soundness on all set extensions.* If {lean}`evaln (bitAnswers σ) k c n = some d`, then
+{lean}`d.output` belongs to {lean}`eval A.oracle c n` for every set {lean}`A` extending {lean}`σ`.
+-/
 theorem mem_eval_oracle_of_evaln_bitAnswers {A : Set ℕ} {σ : List Bool} (hA : A.ExtendsBits σ)
     {k : ℕ} {c : Code} {n : ℕ} {d : Halt} (h : evaln (bitAnswers σ) k c n = some d) :
     d.output ∈ eval A.oracle c n :=
   evaln_sound (evaln_setAnswers_of_evaln_bitAnswers hA h) (by simp)
 
-/-- **Completeness by finite extension.** If `A` extends `σ` and `y ∈ eval A.oracle c n`, then `σ`
-has a finite suffix `δ` such that `A` extends `σ ++ δ` and `evaln (bitAnswers (σ ++ δ))` halts on
-`n` with output `y`. -/
+/-- *Completeness by finite extension.* If {lean}`A` extends {lean}`σ` and
+{lean}`y ∈ eval A.oracle c n`, then {lean}`σ` has a finite suffix $`\delta` such that {lean}`A`
+extends $`\sigma ++ \delta` and {forward_lean}`evaln (bitAnswers (σ ++ δ))` halts on {lean}`n` with
+output {lean}`y`. -/
 theorem exists_append_evaln_bitAnswers_of_mem_eval_oracle {A : Set ℕ} {σ : List Bool}
     (hA : A.ExtendsBits σ) {c : Code} {n y : ℕ} (hy : y ∈ eval A.oracle c n) :
     ∃ (δ : List Bool) (k : ℕ) (d : Halt),
@@ -330,19 +370,20 @@ theorem exists_append_evaln_bitAnswers_of_mem_eval_oracle {A : Set ℕ} {σ : Li
     exact (Set.mem_Iio.1 hz).trans_le (huse.trans ((le_max_right _ _).trans_eq hlen.symm))
   exact setAnswers_eq_bitAnswers_of_extendsBits hAτ hzlen
 
-/-- `HasConvergentExt c x β` holds when some finite binary extension `β ++ δ` makes bounded
-evaluation of `c` at `x` succeed at some fuel `k`. -/
+/-- {lean}`HasConvergentExt c x β` holds when some finite binary extension $`\beta ++ \delta` makes
+bounded evaluation of {lean}`c` at {lean}`x` succeed at some fuel $`k`. -/
 def HasConvergentExt (c : Code) (x : ℕ) (β : List Bool) : Prop :=
   ∃ (δ : List Bool) (k : ℕ), (evaln (bitAnswers (β ++ δ)) k c x).isSome
 
-/-- Unfolding `HasConvergentExt`. -/
+/-- Unfolding {name}`HasConvergentExt`. -/
 theorem hasConvergentExt_def (c : Code) (x : ℕ) (β : List Bool) :
     HasConvergentExt c x β ↔
       ∃ (δ : List Bool) (k : ℕ), (evaln (bitAnswers (β ++ δ)) k c x).isSome :=
   Iff.rfl
 
-/-- `HasConvergentExt c x β` holds exactly when some prefix extension `β'` of `β` forces `eval` at
-`x` to converge to a single value `y` on every set extending `β'`. -/
+/-- {lean}`HasConvergentExt c x β` holds exactly when some prefix extension $`\beta'` of {lean}`β`
+forces {name}`eval` at {lean}`x` to converge to a single value $`y` on every set extending
+$`\beta'`. -/
 theorem hasConvergentExt_iff_exists_prefix {c : Code} {x : ℕ} {β : List Bool} :
     HasConvergentExt c x β ↔
       ∃ β' : List Bool, β <+: β' ∧
@@ -360,8 +401,8 @@ theorem hasConvergentExt_iff_exists_prefix {c : Code} {x : ℕ} {β : List Bool}
     rw [List.append_assoc] at hd
     exact ⟨δ ++ δ', k, by simp [hd]⟩
 
-/-- `HasConvergentExt c x β` holds exactly when `eval Y.oracle c x` halts for at least one set `Y`
-extending `β`. -/
+/-- {lean}`HasConvergentExt c x β` holds exactly when {forward_lean}`eval (Y : Set ℕ).oracle c x`
+halts for at least one set $`Y` extending {lean}`β`. -/
 theorem hasConvergentExt_iff_exists_extendsBits_dom {c : Code} {x : ℕ} {β : List Bool} :
     HasConvergentExt c x β ↔ ∃ Y : Set ℕ, Y.ExtendsBits β ∧ (eval Y.oracle c x).Dom := by
   constructor
@@ -376,18 +417,20 @@ theorem hasConvergentExt_iff_exists_extendsBits_dom {c : Code} {x : ℕ} {β : L
     obtain ⟨δ, k, d, -, hd, -⟩ := exists_append_evaln_bitAnswers_of_mem_eval_oracle hY hy
     exact ⟨δ, k, by simp [hd]⟩
 
-/-- Negating `HasConvergentExt`: when no finite binary extension makes `evaln` succeed, `c`
-diverges (`Part.none`) at `x` relative to *every* set `Y` extending `β`. -/
+/-- Negating {name}`HasConvergentExt`: when no finite binary extension makes {name}`evaln` succeed,
+{lean}`c` diverges ({name}`Part.none`) at {lean}`x` relative to _every_ set $`Y` extending
+{lean}`β`. -/
 theorem not_hasConvergentExt_iff {c : Code} {x : ℕ} {β : List Bool} :
     ¬HasConvergentExt c x β ↔ ∀ Y : Set ℕ, Y.ExtendsBits β → eval Y.oracle c x = Part.none := by
   rw [hasConvergentExt_iff_exists_extendsBits_dom]
   push Not
   exact forall₂_congr fun _ _ => Part.eq_none_iff'.symm
 
-/-- **The extension-or-permanent-divergence alternative.** Given a program `c`, input `x`, and
-finite binary string `β`, either some finite binary extension `β'` of `β` forces `eval Y.oracle c x`
-to converge to a common output `y` for all `Y` extending `β'`, or `eval Y.oracle c x` diverges for
-every `Y` extending `β`. -/
+/-- *The extension-or-permanent-divergence alternative.* Given a program {lean}`c`, input {lean}`x`,
+and finite binary string {lean}`β`, either some finite binary extension $`\beta'` of {lean}`β`
+forces {forward_lean}`eval (Y : Set ℕ).oracle c x` to converge to a common output $`y` for all $`Y`
+extending $`\beta'`, or {forward_lean}`eval (Y : Set ℕ).oracle c x` diverges for every $`Y`
+extending {lean}`β`. -/
 theorem exists_prefix_mem_eval_or_forall_eval_eq_none (c : Code) (x : ℕ) (β : List Bool) :
     (∃ β' : List Bool, β <+: β' ∧
         ∃ y : ℕ, ∀ Y : Set ℕ, Y.ExtendsBits β' → y ∈ eval Y.oracle c x) ∨
@@ -396,16 +439,16 @@ theorem exists_prefix_mem_eval_or_forall_eval_eq_none (c : Code) (x : ℕ) (β :
   · exact Or.inl (hasConvergentExt_iff_exists_prefix.1 h)
   · exact Or.inr (not_hasConvergentExt_iff.1 h)
 
-/-- `Code.zero` has a convergent binary extension over every `β` at every input `x` (already with
-empty suffix `[]` at fuel `x + 1`). -/
+/-- {name}`Code.zero` has a convergent binary extension over every {lean}`β` at every input
+{lean}`x` (already with empty suffix {lean}`[]` at fuel $`x + 1`). -/
 theorem hasConvergentExt_zero (x : ℕ) (β : List Bool) : HasConvergentExt zero x β := by
   rw [hasConvergentExt_def]
   refine ⟨[], x + 1, ?_⟩
   rw [List.append_nil, Option.isSome_iff_exists]
   exact ⟨⟨0, 0⟩, evaln_succ_zero_eq_some.2 ⟨Nat.le_refl _, rfl⟩⟩
 
-/-- `Code.oracle` has a convergent binary extension over every `β` at every input `x`, obtained by
-padding `β` with `false` bits past coordinate `x`. -/
+/-- {name}`Code.oracle` has a convergent binary extension over every {lean}`β` at every input
+{lean}`x`, obtained by padding {lean}`β` with {name}`false` bits past coordinate {lean}`x`. -/
 theorem hasConvergentExt_oracle (x : ℕ) (β : List Bool) : HasConvergentExt oracle x β := by
   let δ := List.replicate (x + 1 - β.length) false
   have hx : x < (β ++ δ).length := by simp [δ]; omega
@@ -415,14 +458,14 @@ theorem hasConvergentExt_oracle (x : ℕ) (β : List Bool) : HasConvergentExt or
   exact ⟨⟨(β ++ δ)[x].toNat, x + 1⟩,
     evaln_succ_oracle_eq_some.2 ⟨Nat.le_refl _, _, bitAnswers_of_lt hx, rfl⟩⟩
 
-/-- Partial recursive search for a finite binary suffix `δ` and halting record `d` witnessing a
-convergent run of `c` at `x` over `β ++ δ`. -/
+/-- Partial recursive search for a finite binary suffix $`\delta` and halting record $`d` witnessing
+a convergent run of {lean}`c` at {lean}`x` over $`\beta ++ \delta`. -/
 def findConvergentExt (c : Code) (x : ℕ) (β : List Bool) : Part (List Bool × Halt) :=
   Nat.rfindOpt fun n =>
     (decode (α := List Bool × ℕ) n).bind fun p =>
       (evaln (bitAnswers (β ++ p.1)) p.2 c x).map fun d => (p.1, d)
 
-/-- Unfolding `findConvergentExt`. -/
+/-- Unfolding {name}`findConvergentExt`. -/
 theorem findConvergentExt_def (c : Code) (x : ℕ) (β : List Bool) :
     findConvergentExt c x β =
       Nat.rfindOpt fun n =>
@@ -430,7 +473,7 @@ theorem findConvergentExt_def (c : Code) (x : ℕ) (β : List Bool) :
           (evaln (bitAnswers (β ++ p.1)) p.2 c x).map fun d => (p.1, d) :=
   (rfl)
 
-/-- `findConvergentExt` is partial recursive uniformly in `(c, x, β)`. -/
+/-- {name}`findConvergentExt` is partial recursive uniformly in $`(c, x, \beta)`. -/
 theorem partrec_findConvergentExt :
     Partrec fun q : Code × ℕ × List Bool => findConvergentExt q.1 q.2.1 q.2.2 := by
   have heval : Primrec fun r : ((Code × ℕ × List Bool) × ℕ) × (List Bool × ℕ) =>
@@ -448,7 +491,7 @@ theorem partrec_findConvergentExt :
     (Primrec.decode (α := List Bool × ℕ)).comp snd
   exact Partrec.rfindOpt (option_bind hdec hbody).to₂.to_comp
 
-/-- `findConvergentExt c x β` halts if and only if `HasConvergentExt c x β` holds. -/
+/-- {lean}`findConvergentExt c x β` halts if and only if {lean}`HasConvergentExt c x β` holds. -/
 @[simp]
 theorem dom_findConvergentExt_iff {c : Code} {x : ℕ} {β : List Bool} :
     (findConvergentExt c x β).Dom ↔ HasConvergentExt c x β := by
@@ -462,13 +505,14 @@ theorem dom_findConvergentExt_iff {c : Code} {x : ℕ} {β : List Bool} :
     obtain ⟨d, hd⟩ := Option.isSome_iff_exists.1 hk
     exact ⟨encode (δ, k), (δ, d), by simp [hd]⟩
 
-/-- Existence of a convergent binary extension is a c.e. predicate uniformly in `(c, x, β)`. -/
+/-- Existence of a convergent binary extension is a c.e. predicate uniformly in $`(c, x, \beta)`. -/
 theorem rePred_hasConvergentExt :
     REPred fun q : Code × ℕ × List Bool => HasConvergentExt q.1 q.2.1 q.2.2 :=
   partrec_findConvergentExt.dom_re.of_eq fun _ => dom_findConvergentExt_iff
 
-/-- `w ∈ findConvergentExt c x β` iff `w` comes from the least code `n` decoding to `(w.1, k)` for
-which `evaln (bitAnswers (β ++ w.1)) k c x = some w.2`. -/
+/-- {lean}`w ∈ findConvergentExt c x β` iff {lean}`w` comes from the least code $`n` decoding to
+$`(w_1, k)` for which
+$`\operatorname{evaln}(\operatorname{bitAnswers}(\beta \mathbin{+\!\!+} w_1), k, c, x) = \operatorname{some}(w_2)`. -/
 theorem mem_findConvergentExt_iff {c : Code} {x : ℕ} {β : List Bool} {w : List Bool × Halt} :
     w ∈ findConvergentExt c x β ↔
       ∃ n k, decode (α := List Bool × ℕ) n = some (w.1, k) ∧
@@ -487,16 +531,16 @@ theorem mem_findConvergentExt_iff {c : Code} {x : ℕ} {β : List Bool} {w : Lis
     | none => simp
     | some p => simp [hmin m hm p.1 p.2 hdecm]
 
-/-- Every output `(δ, d)` of `findConvergentExt c x β` comes from a successful run of `evaln`
-against `bitAnswers (β ++ δ)` at some fuel `k`. -/
+/-- Every output $`(\delta, d)` of {lean}`findConvergentExt c x β` comes from a successful run of
+{name}`evaln` against {forward_lean}`bitAnswers (β ++ δ)` at some fuel $`k`. -/
 theorem exists_evaln_of_mem_findConvergentExt {c : Code} {x : ℕ} {β : List Bool}
     {w : List Bool × Halt} (hw : w ∈ findConvergentExt c x β) :
     ∃ k : ℕ, evaln (bitAnswers (β ++ w.1)) k c x = some w.2 := by
   obtain ⟨_, k, -, hk, -⟩ := mem_findConvergentExt_iff.1 hw
   exact ⟨k, hk⟩
 
-/-- If `w ∈ findConvergentExt c x β`, then `w.2.output ∈ eval Y.oracle c x` for every set `Y`
-extending `β ++ w.1`. -/
+/-- If {lean}`w ∈ findConvergentExt c x β`, then {lean}`w.2.output ∈ eval Y.oracle c x` for every
+set {lean}`Y` extending {lean}`β ++ w.1`. -/
 theorem mem_eval_oracle_of_mem_findConvergentExt {c : Code} {x : ℕ} {β : List Bool}
     {w : List Bool × Halt} (hw : w ∈ findConvergentExt c x β) {Y : Set ℕ}
     (hY : Y.ExtendsBits (β ++ w.1)) : w.2.output ∈ eval Y.oracle c x := by
@@ -511,12 +555,13 @@ namespace TauCeti
 
 open Oracle.Single
 
-/-- The limit set of a sequence of binary strings `σs : ℕ → List Bool`: the coordinates assigned
-`true` at some stage. -/
+/-- The limit set of a sequence of binary strings {lean}`σs : ℕ → List Bool`: the coordinates
+assigned {name}`true` at some stage. -/
 def bitLimit (σs : ℕ → List Bool) : Set ℕ :=
   {x | ∃ s, (σs s)[x]? = some true}
 
-/-- `x ∈ bitLimit σs` exactly when `(σs s)[x]? = some true` at some stage `s`. -/
+/-- {lean}`x ∈ bitLimit σs` exactly when $`\sigma s(s)[x]? = \operatorname{some}(\mathrm{true})` at
+some stage $`s`. -/
 @[simp]
 theorem mem_bitLimit {σs : ℕ → List Bool} {x : ℕ} :
     x ∈ bitLimit σs ↔ ∃ s, (σs s)[x]? = some true :=
@@ -527,12 +572,13 @@ first stage whose length covers the queried coordinate. -/
 def bitChainOracle (σs : ℕ → List Bool) : ℕ →. ℕ :=
   fun x => Nat.rfindOpt fun s => Code.bitAnswers (σs s) x
 
-/-- Evaluating `bitChainOracle` at `x`. -/
+/-- Evaluating {name}`bitChainOracle` at {lean}`x`. -/
 theorem bitChainOracle_apply (σs : ℕ → List Bool) (x : ℕ) :
     bitChainOracle σs x = Nat.rfindOpt fun s => Code.bitAnswers (σs s) x :=
   (rfl)
 
-/-- Along a prefix-monotone sequence of binary strings, `bitLimit σs` extends every stage `σs s`. -/
+/-- Along a prefix-monotone sequence of binary strings, {lean}`bitLimit σs` extends every stage
+{lean}`σs s`. -/
 theorem extendsBits_bitLimit {σs : ℕ → List Bool} (hpref : ∀ s, σs s <+: σs (s + 1)) (s : ℕ) :
     (bitLimit σs).ExtendsBits (σs s) := by
   intro x b hxs
@@ -540,23 +586,24 @@ theorem extendsBits_bitLimit {σs : ℕ → List Bool} (hpref : ∀ s, σs s <+:
   exact ⟨fun ⟨t, hxt⟩ => List.eq_of_forall_prefix_succ_of_getElem?_eq_some hpref hxs hxt,
     fun hb => ⟨s, hb ▸ hxs⟩⟩
 
-/-- Along a prefix-monotone sequence, at any stage `s` covering `x`, `x ∈ bitLimit σs` iff
-`(σs s)[x]? = some true`. -/
+/-- Along a prefix-monotone sequence, at any stage {lean}`s` covering {lean}`x`,
+{lean}`x ∈ bitLimit σs` iff {lean}`(σs s)[x]? = some true`. -/
 theorem mem_bitLimit_iff_getElem?_of_lt {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) {s x : ℕ} (hx : x < (σs s).length) :
     x ∈ bitLimit σs ↔ (σs s)[x]? = some true :=
   extendsBits_bitLimit hpref s (List.getElem?_eq_getElem hx) |>.trans
     ⟨fun h => by simp [hx, h], fun h => by simpa [hx] using h⟩
 
-/-- Along a prefix-monotone sequence, at any stage `s` covering `x`, `x ∉ bitLimit σs` iff
-`(σs s)[x]? = some false`. -/
+/-- Along a prefix-monotone sequence, at any stage {lean}`s` covering {lean}`x`,
+{lean}`x ∉ bitLimit σs` iff {lean}`(σs s)[x]? = some false`. -/
 theorem notMem_bitLimit_iff_getElem?_of_lt {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) {s x : ℕ} (hx : x < (σs s).length) :
     x ∉ bitLimit σs ↔ (σs s)[x]? = some false := by
   rw [mem_bitLimit_iff_getElem?_of_lt hpref hx, List.getElem?_eq_getElem hx]
   cases (σs s)[x] <;> simp
 
-/-- `bitChainOracle σs` is defined at `x` iff some stage `σs s` covers coordinate `x`. -/
+/-- {lean}`bitChainOracle σs` is defined at {lean}`x` iff some stage $`\sigma s(s)` covers
+coordinate {lean}`x`. -/
 @[simp]
 theorem dom_bitChainOracle_iff {σs : ℕ → List Bool} {x : ℕ} :
     (bitChainOracle σs x).Dom ↔ ∃ s, x < (σs s).length := by
@@ -568,8 +615,8 @@ theorem dom_bitChainOracle_iff {σs : ℕ → List Bool} {x : ℕ} :
   · rintro ⟨s, hs⟩
     exact ⟨s, (σs s)[x].toNat, Code.bitAnswers_of_lt hs⟩
 
-/-- Along a prefix-monotone chain of binary strings, `y ∈ bitChainOracle σs x` iff some stage
-supplies `Code.bitAnswers (σs s) x = some y`. -/
+/-- Along a prefix-monotone chain of binary strings, {lean}`y ∈ bitChainOracle σs x` iff
+{lean}`∃ s, Code.bitAnswers (σs s) x = some y`, i.e. some stage supplies {lean}`y`. -/
 theorem mem_bitChainOracle_iff {σs : ℕ → List Bool} (hpref : ∀ s, σs s <+: σs (s + 1))
     {x y : ℕ} :
     y ∈ bitChainOracle σs x ↔ ∃ s, Code.bitAnswers (σs s) x = some y := by
@@ -582,13 +629,14 @@ theorem mem_bitChainOracle_iff {σs : ℕ → List Bool} (hpref : ∀ s, σs s <
     obtain ⟨b, hb, rfl⟩ := Code.bitAnswers_eq_some_iff.1 hm
     exact (Code.bitAnswers_of_prefix (hle hmn) (List.getElem?_eq_some_iff.1 hb).1).trans hm
 
-/-- **Totality of the partial stage-union oracle.** `bitChainOracle σs` has total domain `Set.univ`
-iff every coordinate is covered at some stage. -/
+/-- *Totality of the partial stage-union oracle.* {lean}`bitChainOracle σs` has total domain
+{name}`Set.univ` iff every coordinate is covered at some stage. -/
 theorem dom_bitChainOracle_eq_univ_iff {σs : ℕ → List Bool} :
     PFun.Dom (bitChainOracle σs) = Set.univ ↔ ∀ x, ∃ s, x < (σs s).length := by
   simp only [Set.eq_univ_iff_forall, PFun.Dom, Set.mem_ofPred_eq, dom_bitChainOracle_iff]
 
-/-- **Coherence and totality identify `bitChainOracle σs` with `(bitLimit σs).oracle`.** -/
+/-- *Coherence and totality identify {lean}`bitChainOracle σs` with {lean}`(bitLimit σs).oracle`.*
+-/
 theorem bitChainOracle_eq_oracle_bitLimit {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) (hcovers : ∀ x, ∃ s, x < (σs s).length) :
     bitChainOracle σs = (bitLimit σs).oracle := by
@@ -605,8 +653,8 @@ theorem bitChainOracle_eq_oracle_bitLimit {σs : ℕ → List Bool}
     rw [(extendsBits_bitLimit hpref s).oracle_eq_some_toNat hget, Part.mem_some_iff] at hy
     exact ⟨s, hy ▸ Code.bitAnswers_of_lt hs⟩
 
-/-- **Uniqueness of the limit set.** Along a prefix-monotone chain covering every coordinate, a set
-`A` extends `σs s` for every `s` if and only if `A = bitLimit σs`. -/
+/-- *Uniqueness of the limit set.* Along a prefix-monotone chain covering every coordinate, a set
+{lean}`A` extends $`\sigma s(s)` for every $`s` if and only if {lean}`A = bitLimit σs`. -/
 theorem forall_extendsBits_iff_eq_bitLimit {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) (hcovers : ∀ x, ∃ s, x < (σs s).length) {A : Set ℕ} :
     (∀ s, A.ExtendsBits (σs s)) ↔ A = bitLimit σs := by
@@ -615,25 +663,26 @@ theorem forall_extendsBits_iff_eq_bitLimit {σs : ℕ → List Bool}
   have hget := List.getElem?_eq_getElem hs
   exact (hA s hget).trans (extendsBits_bitLimit hpref s hget).symm
 
-/-- Along a prefix-monotone chain covering every coordinate, `bitLimit σs` is the unique set in
-`Set ℕ` extending every stage. -/
+/-- Along a prefix-monotone chain covering every coordinate, {lean}`bitLimit σs` is the unique set
+in {lean}`Set ℕ` extending every stage. -/
 theorem existsUnique_extendsBits {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) (hcovers : ∀ x, ∃ s, x < (σs s).length) :
     ∃! A : Set ℕ, ∀ s, A.ExtendsBits (σs s) :=
   ⟨bitLimit σs, extendsBits_bitLimit hpref,
     fun _ hA => (forall_extendsBits_iff_eq_bitLimit hpref hcovers).1 hA⟩
 
-/-- **Oracle-computability of `bitChainOracle`.** If `σs : ℕ → List Bool` is computable in `O`,
-then `bitChainOracle σs` is recursive in `O`. -/
+/-- *Oracle-computability of {name}`bitChainOracle`.* If {lean}`σs : ℕ → List Bool` is computable in
+{lean}`O`, then {lean}`bitChainOracle σs` is recursive in {lean}`O`. -/
 theorem recursiveIn_bitChainOracle {O : Set (ℕ →. ℕ)} {σs : ℕ → List Bool}
     (hσs : ComputableIn O σs) : RecursiveIn O (bitChainOracle σs) :=
   RecursiveIn.rfindOpt <|
     Code.primrec₂_bitAnswers.computableIn.comp
       ((hσs.comp ComputableIn.snd).pair ComputableIn.fst)
 
-/-- **Computing the limit characteristic function from the stages.** If a prefix-monotone covering
-sequence `σs : ℕ → List Bool` is computable in `O`, then the characteristic function of
-`bitLimit σs` is computable in `O`: search for the first stage `s` covering `x` and read its bit. -/
+/-- *Computing the limit characteristic function from the stages.* If a prefix-monotone covering
+sequence {lean}`σs : ℕ → List Bool` is computable in {lean}`O`, then the characteristic function of
+{lean}`bitLimit σs` is computable in {lean}`O`: search for the first stage $`s` covering $`x` and
+read its bit. -/
 theorem computableIn_indicator_bitLimit {O : Set (ℕ →. ℕ)} {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) (hcovers : ∀ x, ∃ s, x < (σs s).length)
     (hσs : ComputableIn O σs) :
@@ -642,8 +691,9 @@ theorem computableIn_indicator_bitLimit {O : Set (ℕ →. ℕ)} {σs : ℕ → 
     (congrFun (bitChainOracle_eq_oracle_bitLimit hpref hcovers) x).trans
       ((bitLimit σs).oracle_apply x)
 
-/-- **Turing reducibility of `bitLimit σs`.** If a prefix-monotone covering sequence `σs` is
-computable in `{g}`, then `(bitLimit σs).oracle` is Turing reducible to `g`. -/
+/-- *Turing reducibility of {lean}`bitLimit σs`.* If a prefix-monotone covering sequence {lean}`σs`
+is computable in {lean}`({g} : Set (ℕ →. ℕ))`, then {lean}`(bitLimit σs).oracle` is Turing reducible
+to {lean}`g`. -/
 theorem turingReducible_bitLimit_of_computableIn {g : ℕ →. ℕ} {σs : ℕ → List Bool}
     (hpref : ∀ s, σs s <+: σs (s + 1)) (hcovers : ∀ x, ∃ s, x < (σs s).length)
     (hσs : ComputableIn {g} σs) :

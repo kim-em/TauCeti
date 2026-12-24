@@ -15,69 +15,79 @@ import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Density
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Rat.Cast.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cardinality bounds for finsets
 
-* `Finset.card_div_fintype_card_mem_Icc`: the normalized cardinality of a finset is in
-  the unit interval, by the density bounds in `Mathlib.Data.Finset.Density`.
-* `Finset.card_compl_of_card_eq`: in a finite type with `m + n` elements, the complement of an
-  `m`-element finset has `n` elements.
-* `Equiv.card_image_comp_inl`: the left block of a bijection `e : α ⊕ β ≃ γ` occupies
-  `Fintype.card α` elements of `γ`.
-* `Finset.card_filter_eq_of_forall_ne`: two maps on a finite type whose fibers over every value
-  other than `c` have equal cardinalities also have fibers of equal cardinality over `c`.
-* `Finset.two_le_card_filter_eq_of_no_singleton_fiber_on` and
-  `TauCeti.two_le_card_filter_eq_of_no_singleton_fiber`: if every element of a finset (or finite
-  type) shares its value under a map with another element, every fiber over the image has at least
-  two elements.
-* `TauCeti.two_mul_card_image_le_of_no_singleton_fiber`: a map with no singleton fiber has
+* {forward}`Finset.card_div_fintype_card_mem_Icc`: the normalized cardinality of a finset is in
+  the unit interval, by the density bounds in {module}`Mathlib.Data.Finset.Density`.
+* {forward}`Finset.card_compl_of_card_eq`: in a finite type with $`m + n` elements, the complement
+  of an $`m`-element finset has $`n` elements.
+* {forward}`Equiv.card_image_comp_inl`: the left block of a bijection
+  $`e : \alpha \oplus \beta \simeq \gamma` occupies $`\operatorname{card}(\alpha)` elements of
+  $`\gamma`.
+* {forward}`Finset.card_filter_eq_of_forall_ne`: two maps on a finite type whose fibers over every
+  value other than $`c` have equal cardinalities also have fibers of equal cardinality over $`c`.
+* {forward}`Finset.two_le_card_filter_eq_of_no_singleton_fiber_on` and
+  {forward}`TauCeti.two_le_card_filter_eq_of_no_singleton_fiber`: if every element of a finset (or
+  finite type) shares its value under a map with another element, every fiber over the image has at
+  least two elements.
+* {forward}`TauCeti.two_mul_card_image_le_of_no_singleton_fiber`: a map with no singleton fiber has
   at most half as many image elements as domain elements.
-* `TauCeti.card_filter_eq_true_eq_card_filter_eq_false` and
-  `TauCeti.two_mul_card_filter_eq_true`: a permutation exchanging the two values of a `Bool`-valued
-  function, such as a colour-exchanging graph automorphism, matches its two fibres, so the number of
-  elements is even.
-* `Finset.exists_mem_notMem_ne_of_card_add_one_lt_card`: a finset with at least two more elements
-  than `s` has two distinct elements outside `s`.
-* `Finset.card_sdiff_insert_add_one`: adding an element `a ∈ T \ S` to `S` lowers the number of
-  elements of `T` outside `S` by one.
-* `Finset.card_insert_erase`: exchanging an element of `s` for one outside `s` keeps `#s`.
-* `Finset.card_inter_insert_erase`: exchanging `a ∈ t` for `b ∉ t` changes `#(s ∩ t)` by `+1` if
-  `b ∈ s` and by `-1` if `a ∈ s`.
-* `Finset.subset_induction`: downward induction on `S ⊆ T`, from `T` itself and steps from
-  `S ∪ {a}` to `S`. Mathlib's `Finset.induction_on'` is the upward analogue.
-* `Finset.card_sdiff_lt_of_card_eq_min`: if `F ⊆ U` has `min k #U` elements of a nonempty `U`
-  and `T ⊆ U` has fewer than `k`, then fewer elements of `T` lie outside `F` than in `F`.
-* `Finset.card_lt_card_of_subset_sdiff`: a subset of `s \ u` has strictly smaller cardinality
-  than `s` when `u` meets `s`.
-* `Finset.card_sdiff_lt_card_sdiff_of_ssubset_left` and
-  `Finset.card_sdiff_lt_card_sdiff_of_ssubset_right`: for `S ⊆ U ⊆ T`, raising the bottom or
-  lowering the top of the pair `S ⊆ T` strictly to `U` lowers the number of elements of the top
-  outside the bottom.
-* `Finset.disjoint_and_injOn_of_add_le_card_image_union`: if `#S + #B ≤ #(S.image f ∪ B)`, then
-  `S.image f` and `B` are disjoint and `f` is injective on `S`.
-* `Finset.card_filter_lt_lt_of_lt`: lowering the threshold of `{i ∈ s | x < f i}` below `f k`
-  (`k ∈ s`) strictly increases its cardinality.
-* `Finset.card_filter_ne_eq_card_filter_lt_add_card_filter_lt`: the number of elements at which
-  `f` differs from `x` is the number above `x` plus the number below `x`.
-* `Finset.card_filter_le_card_filter_of_subset_union`: trading elements of `s` for elements of a
-  set `u` lying below all of `s` leaves at least as many elements in every lower set.
-* `Finset.card_filter_mul_right_eq` and `Finset.card_filter_add_right_eq`: right multiplication
-  (translation) by an element under which a finset is invariant preserves the number of its
-  elements satisfying a predicate.
-* `Finset.even_card_of_subset_pair`: a subset of a pair `{a, b}` containing `a` exactly when it
-  contains `b` has even size.
-* `Finset.even_card_filter_image_erase_eq` and `Finset.odd_card_filter_image_erase_eq_iff`:
-  a self-map of a finite type has an odd number of points whose removal leaves exactly the values
-  other than `b` exactly when it is injective. This is the door count of Sperner's lemma.
-* `Finset.card_filter_ne_and_not_disjoint_le`: if every element of `f a` lies in `f b` for at most
-  `t` elements `b ∈ s`, then at most `#(f a) * (t - 1)` elements `b ≠ a` of `s` have `f b`
-  meeting `f a`.
-* `Finset.exists_inl_notMem_and_inr_notMem_of_card_lt`: a finset with fewer elements than there
-  are disjoint pairs of points misses both points of some pair.
-* `TauCeti.mem_compl_map_univ_iff` and `TauCeti.card_compl_map_univ`: for an embedding
-  `I : α ↪ β` of finite types, the complement of the image of `I` consists of the
-  `Fintype.card β - Fintype.card α` elements off the range of `I`.
+* {forward}`TauCeti.card_filter_eq_true_eq_card_filter_eq_false` and
+  {forward}`TauCeti.two_mul_card_filter_eq_true`: a permutation exchanging the two values of a
+  {name}`Bool`-valued function, such as a colour-exchanging graph automorphism, matches its two
+  fibres, so the number of elements is even.
+* {forward}`Finset.exists_mem_notMem_ne_of_card_add_one_lt_card`: a finset with at least two more
+  elements than $`s` has two distinct elements outside $`s`.
+* {forward}`Finset.card_sdiff_insert_add_one`: adding an element $`a \in T \setminus S` to $`S`
+  lowers the number of elements of $`T` outside $`S` by one.
+* {forward}`Finset.card_insert_erase`: exchanging an element of $`s` for one outside $`s` keeps
+  $`\#s`.
+* {forward}`Finset.card_inter_insert_erase`: exchanging $`a \in t` for $`b \notin t` changes
+  $`\#(s \cap t)` by $`+1` if $`b \in s` and by $`-1` if $`a \in s`.
+* {forward}`Finset.subset_induction`: downward induction on $`S \subseteq T`, from $`T` itself and
+  steps from $`S \cup \{a\}` to $`S`. Mathlib's {name}`Finset.induction_on'` is the upward analogue.
+* {forward}`Finset.card_sdiff_lt_of_card_eq_min`: if $`F \subseteq U` has $`\min(k, \#U)` elements
+  of a nonempty $`U` and $`T \subseteq U` has fewer than $`k`, then fewer elements of $`T` lie
+  outside $`F` than in $`F`.
+* {forward}`Finset.card_lt_card_of_subset_sdiff`: a subset of $`s \setminus u` has strictly smaller
+  cardinality than $`s` when $`u` meets $`s`.
+* {forward}`Finset.card_sdiff_lt_card_sdiff_of_ssubset_left` and
+  {forward}`Finset.card_sdiff_lt_card_sdiff_of_ssubset_right`: for $`S \subseteq U \subseteq T`,
+  raising the bottom or lowering the top of the pair $`S \subseteq T` strictly to $`U` lowers the
+  number of elements of the top outside the bottom.
+* {forward}`Finset.disjoint_and_injOn_of_add_le_card_image_union`: if
+  $`\#S + \#B \le \#(f(S) \cup B)`, then $`f(S)` and $`B` are disjoint and $`f` is injective on
+  $`S`.
+* {forward}`Finset.card_filter_lt_lt_of_lt`: lowering the threshold of $`\{i \in s \mid x < f(i)\}`
+  below $`f(k)` ($`k \in s`) strictly increases its cardinality.
+* {forward}`Finset.card_filter_ne_eq_card_filter_lt_add_card_filter_lt`: the number of elements at
+  which $`f` differs from $`x` is the number above $`x` plus the number below $`x`.
+* {forward}`Finset.card_filter_le_card_filter_of_subset_union`: trading elements of $`s` for
+  elements of a set $`u` lying below all of $`s` leaves at least as many elements in every lower
+  set.
+* {forward}`Finset.card_filter_mul_right_eq` and {forward}`Finset.card_filter_add_right_eq`: right
+  multiplication (translation) by an element under which a finset is invariant preserves the number
+  of its elements satisfying a predicate.
+* {forward}`Finset.even_card_of_subset_pair`: a subset of a pair $`\{a, b\}` containing $`a` exactly
+  when it contains $`b` has even size.
+* {forward}`Finset.even_card_filter_image_erase_eq` and
+  {forward}`Finset.odd_card_filter_image_erase_eq_iff`: a self-map of a finite type has an odd
+  number of points whose removal leaves exactly the values other than $`b` exactly when it is
+  injective. This is the door count of Sperner's lemma.
+* {forward}`Finset.card_filter_ne_and_not_disjoint_le`: if every element of $`f(a)` lies in $`f(b)`
+  for at most $`t` elements $`b \in s`, then at most $`\#(f(a)) \cdot (t - 1)` elements $`b \ne a`
+  of $`s` have $`f(b)` meeting $`f(a)`.
+* {forward}`Finset.exists_inl_notMem_and_inr_notMem_of_card_lt`: a finset with fewer elements than
+  there are disjoint pairs of points misses both points of some pair.
+* {forward}`TauCeti.mem_compl_map_univ_iff` and {forward}`TauCeti.card_compl_map_univ`: for an
+  embedding $`I : \alpha \hookrightarrow \beta` of finite types, the complement of the image of $`I`
+  consists of the $`\operatorname{card}(\beta) - \operatorname{card}(\alpha)` elements off the range
+  of $`I`.
 -/
 
 public section
@@ -85,26 +95,27 @@ public section
 namespace Finset
 
 /-- The cardinality of a finset divided by the size of its ambient finite type lies in
-`Set.Icc 0 1`, including when the type is empty. -/
+{lean}`Set.Icc 0 1`, including when the type is empty. -/
 theorem card_div_fintype_card_mem_Icc {α K : Type*} [Fintype α]
     [Semifield K] [LinearOrder K] [IsStrictOrderedRing K] (s : Finset α) :
     (s.card : K) / Fintype.card α ∈ Set.Icc 0 1 := by
   rw [← nnratCast_dens]
   exact ⟨NNRat.cast_nonneg _, NNRat.cast_le_one.mpr s.dens_le_one⟩
 
-/-- In a finite type with `m + n` elements, the complement of an `m`-element finset has `n`
-elements. -/
+/-- In a finite type with $`m + n` elements, the complement of an {lean}`m`-element finset has
+{lean}`n` elements. -/
 theorem card_compl_of_card_eq {α : Type*} [Fintype α] [DecidableEq α] {m n : ℕ} {s : Finset α}
     (hα : Fintype.card α = m + n) (h : #s = m) : #sᶜ = n := by
   rw [card_compl, hα, h, Nat.add_sub_cancel_left]
 
-/-- The left block of a bijection `e : α ⊕ β ≃ γ` occupies `Fintype.card α` elements of `γ`. -/
+/-- The left block of a bijection $`e : \alpha \oplus \beta \simeq \gamma` occupies
+{lean}`Fintype.card α` elements of {lean}`γ`. -/
 theorem _root_.Equiv.card_image_comp_inl {α β γ : Type*} [Fintype α] [DecidableEq γ]
     (e : α ⊕ β ≃ γ) : #(univ.image (e ∘ Sum.inl)) = Fintype.card α := by
   rw [card_image_of_injective _ (e.injective.comp Sum.inl_injective), card_univ]
 
-/-- If two maps on a finite type take every value other than `c` equally often, then they also
-take the value `c` equally often. -/
+/-- If two maps on a finite type take every value other than {lean}`c` equally often, then they also
+take the value {lean}`c` equally often. -/
 theorem card_filter_eq_of_forall_ne {ι α : Type*} [Fintype ι] [DecidableEq α] {f g : ι → α}
     {c : α} (h : ∀ a ≠ c, #{i | f i = a} = #{i | g i = a}) :
     #{i | f i = c} = #{i | g i = c} := by
@@ -126,8 +137,9 @@ theorem card_filter_eq_of_forall_ne {ι α : Type*} [Fintype ι] [DecidableEq α
   simp only [ne_eq] at hf hg
   omega
 
-/-- If every element of `s` shares its value under `f` with another element of `s`, then
-every fiber of `f` on `s` over `s.image f` has at least two elements. -/
+/-- If every element of {lean}`s` shares its value under {lean}`f` with another element of
+{lean}`s`, then every fiber of {lean}`f` on {lean}`s` over {lean}`s.image f` has at least two
+elements. -/
 theorem two_le_card_filter_eq_of_no_singleton_fiber_on {ι β : Type*} [DecidableEq β]
     {f : ι → β} (s : Finset ι) (h : ∀ a ∈ s, ∃ b ≠ a, b ∈ s ∧ f b = f a) :
     ∀ y ∈ s.image f, 2 ≤ #{a ∈ s | f a = y} := by
@@ -136,8 +148,8 @@ theorem two_le_card_filter_eq_of_no_singleton_fiber_on {ι β : Type*} [Decidabl
   obtain ⟨b, hba, hb, hfb⟩ := h a ha
   exact one_lt_card.2 ⟨a, mem_filter.2 ⟨ha, rfl⟩, b, mem_filter.2 ⟨hb, hfb⟩, hba.symm⟩
 
-/-- Lowering the threshold of `{i ∈ s | x < f i}` below `f k` (for `k ∈ s`) strictly increases
-its cardinality. -/
+/-- Lowering the threshold of {lean}`{i ∈ s | x < f i}` below {lean}`f k` (for $`k \in s`) strictly
+increases its cardinality. -/
 theorem card_filter_lt_lt_of_lt {α β : Type*} [Preorder β] {s : Finset α} {f : α → β} {x : β}
     {k : α} [DecidablePred fun i ↦ f k < f i] [DecidablePred fun i ↦ x < f i]
     (hk : k ∈ s) (h : x < f k) :
@@ -146,8 +158,8 @@ theorem card_filter_lt_lt_of_lt {α β : Type*} [Preorder β] {s : Finset α} {f
     (fun _ hi ↦ mem_filter.mpr ⟨(mem_filter.mp hi).1, h.trans (mem_filter.mp hi).2⟩)
     |>.mpr ⟨k, mem_filter.mpr ⟨hk, h⟩, by simp⟩
 
-/-- The number of elements of `s` at which `f` differs from `x` is the number at which it lies
-above `x` plus the number at which it lies below `x`. -/
+/-- The number of elements of {lean}`s` at which {lean}`f` differs from {lean}`x` is the number at
+which it lies above {lean}`x` plus the number at which it lies below {lean}`x`. -/
 theorem card_filter_ne_eq_card_filter_lt_add_card_filter_lt {α β : Type*} [LinearOrder β]
     (s : Finset α) (f : α → β) (x : β) :
     #{i ∈ s | f i ≠ x} = #{i ∈ s | x < f i} + #{i ∈ s | f i < x} := by
@@ -155,8 +167,9 @@ theorem card_filter_ne_eq_card_filter_lt_add_card_filter_lt {α β : Type*} [Lin
   rw [← card_union_of_disjoint (disjoint_filter.2 fun _ _ h ↦ (lt_asymm h).elim), ← filter_or]
   exact congrArg card (filter_congr fun _ _ ↦ ne_iff_gt_or_lt)
 
-/-- A finset with at least two more elements than `s` has two distinct elements outside `s`.
-Mathlib's `Finset.exists_mem_notMem_of_card_lt_card` gives one such element when `#s < #t`. -/
+/-- A finset with at least two more elements than {lean}`s` has two distinct elements outside
+{lean}`s`. Mathlib's {name}`Finset.exists_mem_notMem_of_card_lt_card` gives one such element when
+{lean}`#s < #t`. -/
 theorem exists_mem_notMem_ne_of_card_add_one_lt_card {α : Type*} {s t : Finset α}
     (h : #s + 1 < #t) : ∃ a ∈ t, ∃ b ∈ t, a ∉ s ∧ b ∉ s ∧ a ≠ b := by
   classical
@@ -169,19 +182,19 @@ theorem exists_mem_notMem_ne_of_card_add_one_lt_card {α : Type*} {s t : Finset 
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- Adding an element `a ∈ T \ S` to `S` lowers the number of elements of `T` outside `S` by
-one. -/
+/-- Adding an element {lean}`a ∈ T \ S` to {lean}`S` lowers the number of elements of {lean}`T`
+outside {lean}`S` by one. -/
 theorem card_sdiff_insert_add_one {S T : Finset ι} {a : ι} (ha : a ∈ T \ S) :
     #(T \ insert a S) + 1 = #(T \ S) := by
   rw [sdiff_insert, card_erase_add_one ha]
 
-/-- Exchanging an element `a ∈ s` for an element `b ∉ s` keeps the number of elements. -/
+/-- Exchanging an element $`a \in s` for an element $`b \notin s` keeps the number of elements. -/
 theorem card_insert_erase {s : Finset ι} {a b : ι} (ha : a ∈ s) (hb : b ∉ s) :
     #(insert b (s.erase a)) = #s := by
   rw [card_insert_of_notMem fun h ↦ hb (mem_of_mem_erase h), card_erase_add_one ha]
 
 /-- Exchanging a member for a nonmember preserves the filtered count if both satisfy
-`p` or neither does. -/
+{lean}`p` or neither does. -/
 theorem card_filter_insert_erase (s : Finset ι) {a b : ι} (p : ι → Prop) [DecidablePred p]
     (ha : a ∈ s) (hb : b ∉ s) (h : p a ↔ p b) :
     #((insert b (s.erase a)).filter p) = #(s.filter p) := by
@@ -191,8 +204,8 @@ theorem card_filter_insert_erase (s : Finset ι) {a b : ι} (p : ι → Prop) [D
     exact card_insert_erase (mem_filter.mpr ⟨ha, h.mpr hp⟩) fun hx ↦ hb (mem_filter.mp hx).1
   · rw [ite_eq_right hp, erase_eq_of_notMem fun hx ↦ hp (h.mp (mem_filter.mp hx).2)]
 
-/-- Exchanging an element `a ∈ t` for an element `b ∉ t` changes the size of the intersection with
-a set `s` by `+1` if `b ∈ s` and by `-1` if `a ∈ s`. -/
+/-- Exchanging an element $`a \in t` for an element $`b \notin t` changes the size of the
+intersection with a set {lean}`s` by $`+1` if $`b \in s` and by $`-1` if $`a \in s`. -/
 theorem card_inter_insert_erase (s : Finset ι) {t : Finset ι} {a b : ι} (ha : a ∈ t)
     (hb : b ∉ t) :
     #(s ∩ insert b (t.erase a)) + (if a ∈ s then 1 else 0) =
@@ -209,8 +222,8 @@ theorem card_inter_insert_erase (s : Finset ι) {t : Finset ι} {a b : ι} (ha :
     · rw [erase_eq_of_notMem fun h ↦ has (mem_inter.1 h).1, add_zero]
   omega
 
-/-- Downward induction on `S ⊆ T`: a property holding at `T`, and passing from `S ∪ {a}` to `S`,
-holds for every `S ⊆ T`. -/
+/-- Downward induction on $`S \subseteq T`: a property holding at {lean}`T`, and passing from
+$`S \cup \{a\}` to {lean}`S`, holds for every $`S \subseteq T`. -/
 theorem subset_induction {T : Finset ι} {P : ∀ S, S ⊆ T → Prop}
     (self : P T Subset.rfl)
     (step : ∀ S a, a ∉ S → ∀ h : insert a S ⊆ T,
@@ -226,8 +239,9 @@ theorem subset_induction {T : Finset ι} {P : ∀ S, S ⊆ T → Prop}
     exact step S a (mem_sdiff.1 ha).2 h'
       (ih _ h' (by have := card_sdiff_insert_add_one ha; omega))
 
-/-- If `F` has `min k #U` of the elements of a nonempty set `U`, and `T ⊆ U` has fewer than `k`
-elements, then fewer elements of `T` lie outside `F` than in `F`. -/
+/-- If {lean}`F` has {lean}`min k #U` of the elements of a nonempty set {lean}`U`, and
+$`T \subseteq U` has fewer than {lean}`k` elements, then fewer elements of {lean}`T` lie outside
+{lean}`F` than in {lean}`F`. -/
 theorem card_sdiff_lt_of_card_eq_min {F T U : Finset ι} {k : ℕ}
     (hFU : F ⊆ U) (hTU : T ⊆ U) (hU : U.Nonempty) (hF : #F = min k #U) (hT : #T < k) :
     #(T \ F) < #F := by
@@ -236,13 +250,15 @@ theorem card_sdiff_lt_of_card_eq_min {F T U : Finset ι} {k : ℕ}
   · rw [eq_of_subset_of_card_le hFU (by omega), sdiff_eq_empty_iff_subset.2 hTU, card_empty]
     exact hU.card_pos
 
-/-- A subset of `s \ u` has strictly smaller cardinality than `s` whenever `u` meets `s`. -/
+/-- A subset of {lean}`s \ u` has strictly smaller cardinality than {lean}`s` whenever {lean}`u`
+meets {lean}`s`. -/
 theorem card_lt_card_of_subset_sdiff {t s u : Finset ι}
     (hsub : t ⊆ s \ u) {v : ι} (hvs : v ∈ s) (hvu : v ∈ u) : #t < #s :=
   card_lt_card (ssubset_iff_exists_subset_erase.2
     ⟨v, hvs, subset_erase.2 ⟨hsub.trans sdiff_subset, fun hv => (mem_sdiff.1 (hsub hv)).2 hvu⟩⟩)
 
-/-- Raising the bottom of a pair `S ⊂ U ⊆ T` shortens it: `#(T \ U) < #(T \ S)`. -/
+/-- Raising the bottom of a pair $`S \subset U \subseteq T` shortens it:
+{lean}`#(T \ U) < #(T \ S)`. -/
 theorem card_sdiff_lt_card_sdiff_of_ssubset_left {S U T : Finset ι} (hSU : S ⊂ U)
     (hUT : U ⊆ T) : #(T \ U) < #(T \ S) := by
   have := card_lt_card hSU
@@ -250,13 +266,14 @@ theorem card_sdiff_lt_card_sdiff_of_ssubset_left {S U T : Finset ι} (hSU : S �
   rw [card_sdiff_of_subset hUT, card_sdiff_of_subset (hSU.subset.trans hUT)]
   omega
 
-/-- Lowering the top of a pair `S ⊆ U ⊂ T` shortens it: `#(U \ S) < #(T \ S)`. -/
+/-- Lowering the top of a pair $`S \subseteq U \subset T` shortens it: {lean}`#(U \ S) < #(T \ S)`.
+-/
 theorem card_sdiff_lt_card_sdiff_of_ssubset_right {S U T : Finset ι} (hSU : S ⊆ U)
     (hUT : U ⊂ T) : #(U \ S) < #(T \ S) :=
   card_lt_card (sdiff_lt_sdiff_right hUT hSU)
 
-/-- If `#S + #B ≤ #(S.image f ∪ B)`, then `S.image f` and `B` are disjoint and `f` is injective
-on `S`. -/
+/-- If {lean}`#S + #B ≤ #(S.image f ∪ B)`, then {lean}`S.image f` and {lean}`B` are disjoint and
+{lean}`f` is injective on {lean}`S`. -/
 theorem disjoint_and_injOn_of_add_le_card_image_union {α β : Type*} [DecidableEq β]
     {S : Finset α} {B : Finset β} {f : α → β} (h : #S + #B ≤ #(S.image f ∪ B)) :
     Disjoint (S.image f) B ∧ Set.InjOn f S := by
@@ -265,10 +282,10 @@ theorem disjoint_and_injOn_of_add_le_card_image_union {α β : Type*} [Decidable
   refine ⟨disjoint_iff_inter_eq_empty.2 (card_eq_zero.1 (by omega)),
     card_image_iff.1 (by omega)⟩
 
-/-- Trading elements for smaller ones keeps them in a lower set: if `t ⊆ s ∪ u` has at least as
-many elements as `s`, and every element of `u` lies below every element of `s`, then for every
-predicate `p` closed under passing to smaller elements, such as `· < m`, at least as many elements
-of `t` as of `s` satisfy `p`. -/
+/-- Trading elements for smaller ones keeps them in a lower set: if $`t \subseteq s \cup u` has at
+least as many elements as {lean}`s`, and every element of {lean}`u` lies below every element of
+{lean}`s`, then for every predicate {lean}`p` closed under passing to smaller elements, such as
+$`\cdot < m`, at least as many elements of {lean}`t` as of {lean}`s` satisfy {lean}`p`. -/
 theorem card_filter_le_card_filter_of_subset_union {α : Type*} [Preorder α] [DecidableEq α]
     {s t u : Finset α} (hts : t ⊆ s ∪ u) (hcard : #s ≤ #t) (hle : ∀ a ∈ s, ∀ b ∈ u, b ≤ a)
     (p : α → Prop) [DecidablePred p] (hp : ∀ ⦃x y⦄, x ≤ y → p y → p x) :
@@ -299,10 +316,10 @@ theorem card_filter_le_card_filter_of_subset_union {α : Type*} [Preorder α] [D
     have := card_sdiff_le_card_sdiff_iff.mpr hcard
     omega
 
-/-- Right multiplication by `g`, under which membership in `B` is invariant, does not change the
-number of elements of `B` satisfying a predicate. -/
-@[to_additive /-- Translation by `g`, under which membership in `B` is invariant, does not change
-the number of elements of `B` satisfying a predicate. -/]
+/-- Right multiplication by {lean}`g`, under which membership in {lean}`B` is invariant, does not
+change the number of elements of {lean}`B` satisfying a predicate. -/
+@[to_additive /-- Translation by {lean}`g`, under which membership in {lean}`B` is invariant, does
+not change the number of elements of {lean}`B` satisfying a predicate. -/]
 theorem card_filter_mul_right_eq {G : Type*} [Group G] {B : Finset G} {g : G}
     (hB : ∀ x, x * g ∈ B ↔ x ∈ B) (p : G → Prop) [DecidablePred p] :
     #{x ∈ B | p (x * g)} = #{x ∈ B | p x} := by
@@ -314,8 +331,8 @@ theorem card_filter_mul_right_eq {G : Type*} [Group G] {B : Finset G} {g : G}
     rw [inv_mul_cancel_right]
     exact ⟨(hB _).mp (by rw [inv_mul_cancel_right]; exact hy.1), hy.2⟩
 
-/-- A subset of a pair `{a, b}` of distinct elements that contains `a` exactly when it contains `b`
-has even size: it is empty or the whole pair. -/
+/-- A subset of a pair $`\{a, b\}` of distinct elements that contains {lean}`a` exactly when it
+contains {lean}`b` has even size: it is empty or the whole pair. -/
 theorem even_card_of_subset_pair {α : Type*} [DecidableEq α] {a b : α} {D : Finset α}
     (hab : a ≠ b) (hD : D ⊆ {a, b}) (h : a ∈ D ↔ b ∈ D) : Even #D := by
   by_cases ha : a ∈ D
@@ -328,7 +345,7 @@ theorem even_card_of_subset_pair {α : Type*} [DecidableEq α] {a b : α} {D : F
     simp
 
 /-- A self-map of a finite type that is not injective has an even number of points whose removal
-leaves exactly the values other than `b`: none, or the two points of its only collision. -/
+leaves exactly the values other than {lean}`b`: none, or the two points of its only collision. -/
 theorem even_card_filter_image_erase_eq {α : Type*} [Fintype α] [DecidableEq α] {f : α → α}
     {b : α} (hinj : ¬Function.Injective f) :
     Even #{t | (univ.erase t).image f = univ.erase b} := by
@@ -357,7 +374,8 @@ theorem even_card_filter_image_erase_eq {α : Type*} [Fintype α] [DecidableEq �
   exact even_card_of_subset_pair hxy hD hxyD
 
 /-- A self-map of a finite type has an odd number of points whose removal leaves exactly the values
-other than `b` exactly when it is injective; it then has one, the point mapped to `b`. -/
+other than {lean}`b` exactly when it is injective; it then has one, the point mapped to {lean}`b`.
+-/
 theorem odd_card_filter_image_erase_eq_iff {α : Type*} [Fintype α] [DecidableEq α] (f : α → α)
     (b : α) : Odd #{t | (univ.erase t).image f = univ.erase b} ↔ Function.Injective f := by
   refine ⟨fun hodd => by_contra fun hinj =>
@@ -371,8 +389,9 @@ theorem odd_card_filter_image_erase_eq_iff {α : Type*} [Fintype α] [DecidableE
     image_univ_of_surjective hsurj, erase_inj _ (mem_univ _)]
   exact ⟨fun h => hinj (h.trans ha.symm), fun h => h ▸ ha⟩
 
-/-- If every element of `f a` lies in `f b` for at most `t` elements `b` of `s`, and `a ∈ s`, then
-at most `#(f a) * (t - 1)` elements `b ≠ a` of `s` have `f b` meeting `f a`. -/
+/-- If every element of {lean}`f a` lies in $`f(b)` for at most {lean}`t` elements $`b` of
+{lean}`s`, and $`a \in s`, then at most {lean}`#(f a) * (t - 1)` elements $`b \ne a` of {lean}`s`
+have $`f(b)` meeting {lean}`f a`. -/
 theorem card_filter_ne_and_not_disjoint_le {α β : Type*} [DecidableEq α] [DecidableEq β]
     {s : Finset α} {f : α → Finset β} {a : α} {t : ℕ} (ha : a ∈ s)
     (ht : ∀ v ∈ f a, #{b ∈ s | v ∈ f b} ≤ t) :
@@ -387,8 +406,9 @@ theorem card_filter_ne_and_not_disjoint_le {α β : Type*} [DecidableEq α] [Dec
         rw [card_erase_of_mem (mem_filter.2 ⟨ha, hv⟩)]
         exact Nat.sub_le_sub_right (ht v hv) 1
 
-/-- A finset with fewer elements than there are disjoint pairs `{p (.inl r), p (.inr r)}` of points
-misses both points of some pair. -/
+/-- A finset with fewer elements than there are disjoint pairs
+$`\{p(\operatorname{inl}(r)), p(\operatorname{inr}(r))\}` of points misses both points of some pair.
+-/
 theorem exists_inl_notMem_and_inr_notMem_of_card_lt {α ι : Type*} [Fintype ι]
     (p : ι ⊕ ι ↪ α) {s : Finset α} (hs : #s < Fintype.card ι) :
     ∃ r, p (.inl r) ∉ s ∧ p (.inr r) ∉ s := by
@@ -417,16 +437,16 @@ section BoolFibres
 
 variable {V : Type*} [Fintype V]
 
-/-- **A permutation exchanging the two values of a `Bool`-valued function matches its two fibres**:
-if `c (f v) = !c v` for every `v`, then `c` takes the values `true` and `false` equally often. For
-a two-colouring of a graph, this says that a colour-exchanging permutation matches the two colour
-classes. -/
+/-- *A permutation exchanging the two values of a {name}`Bool`-valued function matches its two
+fibres*: if {lean}`∀ v, c (f v) = !c v` for every $`v`, then {lean}`c` takes the values {name}`true`
+and {name}`false` equally often. For a two-colouring of a graph, this says that a colour-exchanging
+permutation matches the two colour classes. -/
 theorem card_filter_eq_true_eq_card_filter_eq_false (c : V → Bool) (f : V ≃ V)
     (h : ∀ v, c (f v) = !c v) : #{v | c v = true} = #{v | c v = false} :=
   Finset.card_equiv f fun v ↦ by simp [h]
 
-/-- **A finite type with a permutation exchanging the two values of a `Bool`-valued function has
-even cardinality**: each fibre holds half of the elements. In particular, a finite graph with a
+/-- *A finite type with a permutation exchanging the two values of a {name}`Bool`-valued function
+has even cardinality*: each fibre holds half of the elements. In particular, a finite graph with a
 colour-exchanging automorphism has an even number of vertices. -/
 theorem two_mul_card_filter_eq_true (c : V → Bool) (f : V ≃ V) (h : ∀ v, c (f v) = !c v) :
     2 * #{v | c v = true} = Fintype.card V := by
@@ -443,12 +463,12 @@ section ComplMapUniv
 
 variable {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
 
-/-- The elements off the image of `I` are the complement of the image of `I`. -/
+/-- The elements off the image of {lean}`I` are the complement of the image of {lean}`I`. -/
 theorem mem_compl_map_univ_iff {I : α ↪ β} {m : β} :
     m ∈ (univ.map I)ᶜ ↔ m ∉ Set.range I := by
   simp
 
-/-- There are `Fintype.card β - Fintype.card α` elements off the image of `I`. -/
+/-- There are {lean}`Fintype.card β - Fintype.card α` elements off the image of {lean}`I`. -/
 theorem card_compl_map_univ (I : α ↪ β) :
     #(univ.map I)ᶜ = Fintype.card β - Fintype.card α := by
   rw [card_compl, card_map, card_univ]
@@ -457,8 +477,8 @@ end ComplMapUniv
 
 variable {ι β : Type*} [Fintype ι] [DecidableEq β] {f : ι → β}
 
-/-- If every element of a finite type shares its value under `f` with another element, then
-every fiber of `f` over its image has at least two elements. -/
+/-- If every element of a finite type shares its value under {lean}`f` with another element, then
+every fiber of {lean}`f` over its image has at least two elements. -/
 theorem two_le_card_filter_eq_of_no_singleton_fiber (h : ∀ a, ∃ b ≠ a, f b = f a) :
     ∀ y ∈ univ.image f, 2 ≤ #{a | f a = y} :=
   univ.two_le_card_filter_eq_of_no_singleton_fiber_on fun a _ ↦

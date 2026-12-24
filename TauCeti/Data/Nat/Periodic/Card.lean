@@ -13,33 +13,39 @@ public import Mathlib.Order.Interval.Finset.Nat
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting a periodic predicate on an interval
 
-A predicate `p` on `ℕ` of period `a` holds on `a.count p` of the naturals in every block of `a`
-consecutive naturals (`Nat.filter_Ico_card_eq_of_periodic`). Splitting an interval into whole
-blocks, an interval of length `M` contains between `⌊M / a⌋ · a.count p` and
-`(⌊M / a⌋ + 1) · a.count p` naturals satisfying `p`. Hence the number of naturals in `[n, n + ⌊x⌋)`,
-or in `(n, n + ⌊x⌋]`, satisfying `p` is `x · a.count p / a` up to an error of at most
-`a.count p`, for `x ≥ 0` in any ordered field with a floor.
+A predicate $`p` on $`\mathbb{N}` of period $`a` holds on $`\operatorname{count}(p, a)` of the
+naturals in every block of $`a` consecutive naturals ({name}`Nat.filter_Ico_card_eq_of_periodic`).
+Splitting an interval into whole blocks, an interval of length $`M` contains between
+$`\lfloor M / a\rfloor \cdot \operatorname{count}(p, a)` and
+$`(\lfloor M / a\rfloor + 1) \cdot \operatorname{count}(p, a)` naturals satisfying $`p`. Hence the
+number of naturals in $`[n, n + \lfloor x\rfloor)`, or in $`(n, n + \lfloor x\rfloor]`, satisfying
+$`p` is $`x \cdot \operatorname{count}(p, a) / a` up to an error of at most
+$`\operatorname{count}(p, a)`, for $`x \ge 0` in any ordered field with a floor.
 
-In a sieve, `p` is a set of residue classes modulo a squarefree `d`, and this error bound is the
+In a sieve, $`p` is a set of residue classes modulo a squarefree $`d`, and this error bound is the
 remainder of the sieve that counts the integers of an interval in those classes.
 
 ## Main results
 
-* `Function.Periodic.card_filter_Ico_add_mul_eq`: `q` whole periods contain `q · a.count p`
-  naturals satisfying `p`.
-* `Function.Periodic.div_mul_count_le_card_filter_Ico`,
-  `Function.Periodic.card_filter_Ico_le_div_add_one_mul_count`: the two bounds on an interval of
-  length `M`.
-* `Function.Periodic.abs_card_filter_Ico_floor_sub_le_count`: the count on `[n, n + ⌊x⌋)`
-  differs from `x · a.count p / a` by at most `a.count p`;
-  `Function.Periodic.abs_card_filter_Ioc_floor_sub_le_count` is the same bound on
-  `(n, n + ⌊x⌋]`.
-* `Nat.abs_card_filter_coprime_Ioc_floor_sub_le`: the naturals in `(0, x]` coprime to `q > 0`
-  number `x · φ(q) / q` up to an error of at most `φ(q)`.
+* {forward}`Function.Periodic.card_filter_Ico_add_mul_eq`: $`q` whole periods contain
+  $`q \cdot \operatorname{count}(p, a)` naturals satisfying $`p`.
+* {forward}`Function.Periodic.div_mul_count_le_card_filter_Ico`,
+  {forward}`Function.Periodic.card_filter_Ico_le_div_add_one_mul_count`: the two bounds on an
+  interval of length $`M`.
+* {forward}`Function.Periodic.abs_card_filter_Ico_floor_sub_le_count`: the count on
+  $`[n, n + \lfloor x\rfloor)` differs from $`x \cdot \operatorname{count}(p, a) / a` by at most
+  $`\operatorname{count}(p, a)`;
+  {forward}`Function.Periodic.abs_card_filter_Ioc_floor_sub_le_count` is the same bound on
+  $`(n, n + \lfloor x\rfloor]`.
+* {forward}`Nat.abs_card_filter_coprime_Ioc_floor_sub_le`: the naturals in $`(0, x]` coprime to
+  $`q > 0` number $`x \cdot \varphi(q) / q` up to an error of at most $`\varphi(q)`.
 -/
 
 public section
@@ -50,8 +56,8 @@ namespace Function.Periodic
 
 variable {p : ℕ → Prop} [DecidablePred p] {a : ℕ}
 
-/-- **Whole periods.** For a predicate of period `a`, the `q` consecutive blocks of length `a`
-starting at `n` contain `q · a.count p` naturals satisfying it. -/
+/-- *Whole periods.* For a predicate of period {lean}`a`, the {lean}`q` consecutive blocks of length
+{lean}`a` starting at {lean}`n` contain {lean}`q * a.count p` naturals satisfying it. -/
 theorem card_filter_Ico_add_mul_eq (pp : Function.Periodic p a) (n q : ℕ) :
     #{k ∈ Ico n (n + q * a) | p k} = q * a.count p := by
   induction q generalizing n with
@@ -63,16 +69,17 @@ theorem card_filter_Ico_add_mul_eq (pp : Function.Periodic p a) (n q : ℕ) :
       Nat.filter_Ico_card_eq_of_periodic n a p pp, ih]
     ring
 
-/-- **Lower bound by whole periods.** An interval of length `M` contains at least
-`⌊M / a⌋ · a.count p` naturals satisfying a predicate of period `a`. -/
+/-- *Lower bound by whole periods.* An interval of length {lean}`M` contains at least
+{lean}`M / a * a.count p` naturals satisfying a predicate of period {lean}`a`. -/
 theorem div_mul_count_le_card_filter_Ico (pp : Function.Periodic p a) (n M : ℕ) :
     M / a * a.count p ≤ #{k ∈ Ico n (n + M) | p k} := by
   rw [← pp.card_filter_Ico_add_mul_eq]
   exact card_le_card (filter_subset_filter _
     (Ico_subset_Ico_right (Nat.add_le_add_left (Nat.div_mul_le_self M a) n)))
 
-/-- **Upper bound by whole periods.** For a positive period `a`, an interval of length `M`
-contains at most `(⌊M / a⌋ + 1) · a.count p` naturals satisfying a predicate of period `a`. -/
+/-- *Upper bound by whole periods.* For a positive period {lean}`a`, an interval of length {lean}`M`
+contains at most {lean}`(M / a + 1) * a.count p` naturals satisfying a predicate of period
+{lean}`a`. -/
 theorem card_filter_Ico_le_div_add_one_mul_count (pp : Function.Periodic p a)
     (ha : 0 < a) (n M : ℕ) :
     #{k ∈ Ico n (n + M) | p k} ≤ (M / a + 1) * a.count p := by
@@ -85,9 +92,9 @@ section Floor
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorSemiring K]
 
-/-- **Frequency of a periodic predicate.** For a predicate of positive period `a` and `x ≥ 0` in
-an ordered field with a floor, the number of naturals in `[n, n + ⌊x⌋)` satisfying it differs from
-`x · a.count p / a` by at most `a.count p`. -/
+/-- *Frequency of a periodic predicate.* For a predicate of positive period {lean}`a` and $`x \ge 0`
+in an ordered field with a floor, the number of naturals in $`[n, n + \lfloor x\rfloor)` satisfying
+it differs from {lean}`x * a.count p / a` by at most {lean}`a.count p`. -/
 theorem abs_card_filter_Ico_floor_sub_le_count (pp : Function.Periodic p a)
     (ha : 0 < a) (n : ℕ) {x : K} (hx : 0 ≤ x) :
     |(#{k ∈ Ico n (n + ⌊x⌋₊) | p k} : K) - x * a.count p / a| ≤ a.count p := by
@@ -117,9 +124,10 @@ theorem abs_card_filter_Ico_floor_sub_le_count (pp : Function.Periodic p a)
   rw [abs_sub_le_iff]
   constructor <;> linarith
 
-/-- **Frequency of a periodic predicate on `(n, n + ⌊x⌋]`.** For a predicate of positive period
-`a` and `x ≥ 0` in an ordered field with a floor, the number of naturals in `(n, n + ⌊x⌋]`, in
-particular in `(0, x]`, satisfying it differs from `x · a.count p / a` by at most `a.count p`. -/
+/-- *Frequency of a periodic predicate on $`(n, n + \lfloor x\rfloor]`.* For a predicate of positive
+period {lean}`a` and $`x \ge 0` in an ordered field with a floor, the number of naturals in
+$`(n, n + \lfloor x\rfloor]`, in particular in $`(0, x]`, satisfying it differs from
+{lean}`x * a.count p / a` by at most {lean}`a.count p`. -/
 theorem abs_card_filter_Ioc_floor_sub_le_count (pp : Function.Periodic p a)
     (ha : 0 < a) (n : ℕ) {x : K} (hx : 0 ≤ x) :
     |(#{k ∈ Ioc n (n + ⌊x⌋₊) | p k} : K) - x * a.count p / a| ≤ a.count p := by
@@ -134,9 +142,9 @@ end Floor
 
 end Function.Periodic
 
-/-- **Integers coprime to `q` in an interval.** For `q > 0` and `x ≥ 0` in an ordered field with a
-floor, the number of naturals in `(0, x]` coprime to `q` differs from `x · φ(q) / q` by at most
-`φ(q)`. -/
+/-- *Integers coprime to {lean}`q` in an interval.* For $`q > 0` and $`x \ge 0` in an ordered field
+with a floor, the number of naturals in $`(0, x]` coprime to {lean}`q` differs from
+$`x \cdot \varphi(q) / q` by at most $`\varphi(q)`. -/
 theorem Nat.abs_card_filter_coprime_Ioc_floor_sub_le {K : Type*} [Field K] [LinearOrder K]
     [IsStrictOrderedRing K] [FloorSemiring K] {q : ℕ} (hq : 0 < q) {x : K} (hx : 0 ≤ x) :
     |(#{k ∈ Ioc 0 ⌊x⌋₊ | q.Coprime k} : K) - x * q.totient / q| ≤ q.totient := by

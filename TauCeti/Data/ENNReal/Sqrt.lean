@@ -8,20 +8,27 @@ module
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Basic.ENNReal.Real
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square-root identities in `ℝ≥0∞`
+# Square-root identities in $`\mathbb{R}\ge0\infty`
 
-For `a b : ℝ≥0`, the identity `(√b - √a)² + 2 √(a b) = a + b` and the inequality
-`√(a b) ≤ (√b - √a)² + 2 a` hold in `ℝ≥0∞`, with `(√b - √a)²` computed in `ℝ` and mapped by
-`ENNReal.ofReal`. They are the pointwise steps that turn integrals of `√(ρ₀ ρ₁)` into integrals
-of `ρ₀ + ρ₁` and of the squared Hellinger integrand `(√ρ₁ - √ρ₀)²`.
+For $`a b : \mathbb{R}\ge0`, the identity $`(\sqrt{b} - \sqrt{a})^2 + 2 \sqrt{a b} = a + b` and the
+inequality $`\sqrt{a b} \le (\sqrt{b} - \sqrt{a})^2 + 2 a` hold in $`\mathbb{R}\ge0\infty`, with
+$`(\sqrt{b} - \sqrt{a})^2` computed in $`\mathbb{R}` and mapped by {name}`ENNReal.ofReal`. They are
+the pointwise steps that turn integrals of $`\sqrt{\rho_0 \rho_1}` into integrals of
+$`\rho_0 + \rho_1` and of the squared Hellinger integrand $`(\sqrt{\rho}_1 - \sqrt{\rho}_0)^2`.
 
 ## Main results
 
-* `ENNReal.coe_sqrt_mul_eq_ofReal`: `√(a b) = ENNReal.ofReal (√a √b)`.
-* `ENNReal.ofReal_sq_sqrt_sub_sqrt_add_two_mul_sqrt`: `(√b - √a)² + 2 √(a b) = a + b`.
-* `ENNReal.coe_sqrt_mul_le_ofReal_sq_sqrt_sub_sqrt_add`: `√(a b) ≤ (√b - √a)² + 2 a`.
+* {forward}`ENNReal.coe_sqrt_mul_eq_ofReal`:
+  $`\sqrt{a b} = \operatorname{ENNReal.ofReal}(\sqrt{a} \sqrt{b})`.
+* {forward}`ENNReal.ofReal_sq_sqrt_sub_sqrt_add_two_mul_sqrt`:
+  $`(\sqrt{b} - \sqrt{a})^2 + 2 \sqrt{a b} = a + b`.
+* {forward}`ENNReal.coe_sqrt_mul_le_ofReal_sq_sqrt_sub_sqrt_add`:
+  $`\sqrt{a b} \le (\sqrt{b} - \sqrt{a})^2 + 2 a`.
 -/
 
 public section
@@ -30,12 +37,14 @@ open scoped ENNReal NNReal
 
 namespace ENNReal
 
-/-- For `a b : ℝ≥0`, the square root of `a b` in `ℝ≥0∞` is `ENNReal.ofReal (√a * √b)`. -/
+/-- For $`a b : \mathbb{R}\ge0`, the square root of {lean}`a * b` in $`\mathbb{R}\ge0\infty` is
+{lean}`ENNReal.ofReal (√a * √b)`. -/
 theorem coe_sqrt_mul_eq_ofReal (a b : ℝ≥0) :
     (NNReal.sqrt (a * b) : ℝ≥0∞) = ENNReal.ofReal (√(a : ℝ) * √(b : ℝ)) := by
   rw [← Real.sqrt_mul a.coe_nonneg, ← NNReal.coe_mul, ← Real.coe_sqrt, ENNReal.ofReal_coe_nnreal]
 
-/-- For `a b : ℝ≥0`, `(√b - √a)² + 2 √(a b) = a + b` in `ℝ≥0∞`. -/
+/-- For $`a b : \mathbb{R}\ge0`, $`(\sqrt{b} - \sqrt{a})^2 + 2 \sqrt{a b} = a + b` in
+$`\mathbb{R}\ge0\infty`. -/
 theorem ofReal_sq_sqrt_sub_sqrt_add_two_mul_sqrt (a b : ℝ≥0) :
     ENNReal.ofReal ((√(b : ℝ) - √(a : ℝ)) ^ 2) + 2 * (NNReal.sqrt (a * b) : ℝ≥0∞) = a + b := by
   -- The identity in `ℝ`, mapped by `ENNReal.ofReal`.
@@ -46,7 +55,8 @@ theorem ofReal_sq_sqrt_sub_sqrt_add_two_mul_sqrt (a b : ℝ≥0) :
   simpa (disch := positivity) [ENNReal.ofReal_add, ENNReal.ofReal_mul] using
     congrArg ENNReal.ofReal h
 
-/-- For `a b : ℝ≥0`, `√(a b) ≤ (√b - √a)² + 2 a` in `ℝ≥0∞`. -/
+/-- For $`a b : \mathbb{R}\ge0`, $`\sqrt{a b} \le (\sqrt{b} - \sqrt{a})^2 + 2 a` in
+$`\mathbb{R}\ge0\infty`. -/
 theorem coe_sqrt_mul_le_ofReal_sq_sqrt_sub_sqrt_add (a b : ℝ≥0) :
     (NNReal.sqrt (a * b) : ℝ≥0∞) ≤ ENNReal.ofReal ((√(b : ℝ) - √(a : ℝ)) ^ 2) + 2 * a := by
   -- The inequality in `ℝ`: `(√b - √a)² + 2 a - √a √b = (√b - 3 √a / 2)² + 3 a / 4`.

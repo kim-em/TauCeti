@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.ENat.Monoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successor bounds and cancellation in extended natural numbers
 
-Krull dimensions take values in `WithBot ℕ∞`, and a dimension formula often has the shape
-`c + 1 = k` for a natural number `k`. In `WithBot ℕ∞` the inequality `c < c + 1` fails for
-`c = ⊥` and `c = ⊤`, but a successor equal to a natural number rules both cases out, so `c < k`.
+Krull dimensions take values in {lean}`WithBot ℕ∞`, and a dimension formula often has the shape
+$`c + 1 = k` for a natural number $`k`. In {lean}`WithBot ℕ∞` the inequality $`c < c + 1` fails for
+$`c = \bot` and $`c = \top`, but a successor equal to a natural number rules both cases out, so
+$`c < k`.
 
-A successor bound in `ℕ∞` also gives a nonzero order after coercion to `WithTop ℕ∞`.
+A successor bound in {lean}`ℕ∞` also gives a nonzero order after coercion to {lean}`WithTop ℕ∞`.
 
-Two dimension formulas `a + b = N` and `a' + b' = N` with the same finite nonnegative total can
-be compared: the first summands compare in the opposite direction to the second summands.
-Additive cancellation fails in `WithBot ℕ∞` in general, because of `⊥` and `⊤`.
+Two dimension formulas $`a + b = N` and $`a' + b' = N` with the same finite nonnegative total can be
+compared: the first summands compare in the opposite direction to the second summands. Additive
+cancellation fails in {lean}`WithBot ℕ∞` in general, because of {lean}`(⊥ : WithBot ℕ∞)` and
+{lean}`(⊤ : WithBot ℕ∞)`.
 
 ## Main results
 
-* `ENat.coe_ne_zero_of_add_one_le`: a successor bound gives a nonzero extended order.
-* `ENat.WithBot.lt_natCast_of_add_one_eq`: if `c + 1 = k` with `k : ℕ`, then `c < k`.
-* `ENat.WithBot.le_iff_le_of_add_eq`: if `a + b = N = a' + b'` with `0 ≤ N < ⊤`, then
-  `a ≤ a' ↔ b' ≤ b`.
-* `ENat.WithBot.add_lt_top_of_lt_top`: `x + y < ⊤` in `WithBot ℕ∞` when `x < ⊤` and `y < ⊤`.
+* {forward}`ENat.coe_ne_zero_of_add_one_le`: a successor bound gives a nonzero extended order.
+* {forward}`ENat.WithBot.lt_natCast_of_add_one_eq`: if $`c + 1 = k` with $`k : \mathbb{N}`, then
+  $`c < k`.
+* {forward}`ENat.WithBot.le_iff_le_of_add_eq`: if $`a + b = N = a' + b'` with $`0 \le N < \top`,
+  then $`a \le a' \leftrightarrow b' \le b`.
+* {forward}`ENat.WithBot.add_lt_top_of_lt_top`: $`x + y < \top` in {lean}`WithBot ℕ∞` when
+  $`x < \top` and $`y < \top`.
 -/
 
 public section
@@ -42,12 +49,12 @@ end ENat
 
 namespace ENat.WithBot
 
-/-- In `WithBot ℕ∞`, an element whose successor is a natural number is smaller than it. -/
+/-- In {lean}`WithBot ℕ∞`, an element whose successor is a natural number is smaller than it. -/
 theorem lt_natCast_of_add_one_eq {c : WithBot ℕ∞} {k : ℕ} (h : c + 1 = k) : c < k :=
   (le_add_of_nonneg_right zero_le_one).trans_eq h |>.lt_of_ne (by rintro rfl; norm_cast at h; omega)
 
-/-- Comparison in `WithBot ℕ∞`: if `a + b = N = a' + b'` with `N` finite and nonnegative, then
-`a ≤ a'` exactly when `b' ≤ b`. -/
+/-- Comparison in {lean}`WithBot ℕ∞`: if $`a + b = N = a' + b'` with {lean}`N` finite and
+nonnegative, then $`a \le a'` exactly when $`b' \le b`. -/
 theorem le_iff_le_of_add_eq {a b a' b' N : WithBot ℕ∞} (h : a + b = N) (h' : a' + b' = N)
     (hbot : 0 ≤ N) (htop : N < ⊤) : a ≤ a' ↔ b' ≤ b := by
   lift N to ℕ∞ using ((WithBot.bot_lt_coe 0).trans_le hbot).ne'
@@ -64,8 +71,9 @@ theorem le_iff_le_of_add_eq {a b a' b' N : WithBot ℕ∞} (h : a + b = N) (h' :
   norm_cast at hN hN' ⊢
   omega
 
-/-- Addition in `WithBot ℕ∞` stays strictly below `⊤` when both summands are below `⊤`.
-The converse fails because `⊥ + ⊤ = ⊥ < ⊤`. -/
+/-- Addition in {lean}`WithBot ℕ∞` stays strictly below {lean}`(⊤ : WithBot ℕ∞)` when both summands
+are below {lean}`(⊤ : WithBot ℕ∞)`. The converse fails because {lean}`(⊥ : WithBot ℕ∞) + ⊤ = ⊥` and
+{lean}`(⊥ : WithBot ℕ∞) < ⊤`. -/
 theorem add_lt_top_of_lt_top {x y : WithBot ℕ∞} (hx : x < ⊤) (hy : y < ⊤) : x + y < ⊤ := by
   cases x with
   | bot => simp [← WithBot.coe_top]

@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Order.Setoid.Basic
 public import Mathlib.Data.Set.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small sides of equivalence-class partitions
 
 Suppose a set meets countably many classes of an equivalence relation, and small sets are closed
 under countable unions. If the set is not small, some class has a non-small intersection with it
-(`Setoid.exists_class_not_small`); in particular, if the image of the set under a map is
+({forward}`Setoid.exists_class_not_small`); in particular, if the image of the set under a map is
 uncountable, some class meets the set in a subset with uncountable image
-(`Setoid.exists_class_not_countable_image`). If every class cut also has a small side, the
-complement of that intersection is small (`Setoid.exists_class_not_small_and_small_sdiff`).
+({forward}`Setoid.exists_class_not_countable_image`). If every class cut also has a small side, the
+complement of that intersection is small ({forward}`Setoid.exists_class_not_small_and_small_sdiff`).
 
 This is a combinatorial way to select a large class in a countable partition, whether to build a
 splitting tree of large classes or to find a centre for a concentrated family. The smallness
@@ -56,8 +59,9 @@ theorem exists_class_not_small {X : Type*} (E : Setoid X) (K : Set X)
   obtain ⟨q, hq⟩ := hex
   exact ⟨q.out.val, q.out.prop, hq⟩
 
-/-- If the image of `K` under `f` is uncountable and `K` meets countably many `E`-classes, then
-some `E`-class meets `K` in a subset whose image under `f` is uncountable. -/
+/-- If the image of {lean}`K` under {lean}`f` is uncountable and {lean}`K` meets countably many
+{lean}`E`-classes, then some {lean}`E`-class meets {lean}`K` in a subset whose image under {lean}`f`
+is uncountable. -/
 theorem exists_class_not_countable_image {X Y : Type*} (E : Setoid X) {K : Set X} {f : X → Y}
     [Countable (Quotient (E.comap (Subtype.val : K → X)))] (hK : ¬ (f '' K).Countable) :
     ∃ x ∈ K, ¬ (f '' (K ∩ {y | E x y})).Countable := by

@@ -9,6 +9,8 @@ public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.Infix
 public import Mathlib.Logic.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Enumerating an increasing union of finite lists
 

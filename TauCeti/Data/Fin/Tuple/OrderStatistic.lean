@@ -7,34 +7,38 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order statistics of finite tuples
 
-The `k`-th order statistic of a tuple `x : Fin n → α` in a linear order is the entry in
-position `k` once the entries of `x` are sorted increasingly, keeping repeated values with their
-multiplicity. Positions are counted from `0`, so position `0` holds the minimum and position
-`Fin.last _` the maximum. The sort is `Tuple.sort`, and the order statistics of `x` are the
-entries of the sorted tuple `x ∘ Tuple.sort x`.
+The $`k`-th order statistic of a tuple $`x : \operatorname{Fin}(n) \to \alpha` in a linear order is
+the entry in position $`k` once the entries of $`x` are sorted increasingly, keeping repeated values
+with their multiplicity. Positions are counted from $`0`, so position $`0` holds the minimum and
+position {lean}`Fin.last _` the maximum. The sort is {name}`Tuple.sort`, and the order statistics of
+$`x` are the entries of the sorted tuple $`x \circ \operatorname{Tuple.sort}(x)`.
 
-The order statistics are characterized by counting: `orderStatistic k x ≤ t` exactly
-when more than `k` entries of `x` are at most `t`. They commute with monotone maps and are
-measurable whenever the binary minimum and maximum operations are measurable.
+The order statistics are characterized by counting: $`\operatorname{orderStatistic}(k, x) \le t`
+exactly when more than $`k` entries of $`x` are at most $`t`. They commute with monotone maps and
+are measurable whenever the binary minimum and maximum operations are measurable.
 
 ## Main definitions
 
-* `TauCeti.orderStatistic` — the `k`-th order statistic of a finite tuple.
+* {forward}`TauCeti.orderStatistic` — the $`k`-th order statistic of a finite tuple.
 
 ## Main results
 
-* `TauCeti.orderStatistic_comp_of_monotoneOn`, `TauCeti.orderStatistic_comp_of_monotone` — order
-  statistics commute with maps that are monotone on the entries of the tuple;
-* `TauCeti.orderStatistic_le_iff`, `TauCeti.orderStatistic_lt_iff` — the counting
+* {forward}`TauCeti.orderStatistic_comp_of_monotoneOn`,
+  {forward}`TauCeti.orderStatistic_comp_of_monotone` — order statistics commute with maps that are
+  monotone on the entries of the tuple;
+* {forward}`TauCeti.orderStatistic_le_iff`, {forward}`TauCeti.orderStatistic_lt_iff` — the counting
   characterizations;
-* `TauCeti.orderStatistic_zero`, `TauCeti.orderStatistic_last` — the extreme order statistics
-  are the minimum and the maximum;
-* `TauCeti.measurable_orderStatistic`, `TauCeti.measurable_orderStatistics` — measurability of
-  each order statistic and of the vector of order statistics.
+* {forward}`TauCeti.orderStatistic_zero`, {forward}`TauCeti.orderStatistic_last` — the extreme order
+  statistics are the minimum and the maximum;
+* {forward}`TauCeti.measurable_orderStatistic`, {forward}`TauCeti.measurable_orderStatistics` —
+  measurability of each order statistic and of the vector of order statistics.
 -/
 
 public section
@@ -47,10 +51,11 @@ namespace TauCeti
 
 variable {α : Type*} [LinearOrder α] {n : ℕ}
 
-/-- The `k`-th **order statistic** of a tuple `x : Fin n → α`: the entry in position `k` once the
-entries of `x` are sorted increasingly, repeated values kept with their multiplicity. Positions
-are counted from `0`, so `orderStatistic 0 x` is the least entry of `x` and
-`orderStatistic (Fin.last _) x` the greatest. -/
+/-- The {lean}`k`-th *order statistic* of a tuple {lean}`x : Fin n → α`: the entry in position
+{lean}`k` once the entries of {lean}`x` are sorted increasingly, repeated values kept with their
+multiplicity. Positions are counted from $`0`, so $`\operatorname{orderStatistic}(0, x)` is the
+least entry of {lean}`x` and $`\operatorname{orderStatistic}(\operatorname{Fin.last}(\_), x)` the
+greatest. -/
 def orderStatistic (k : Fin n) (x : Fin n → α) : α :=
   x (Tuple.sort x k)
 
@@ -83,8 +88,9 @@ theorem orderStatistic_comp_perm (k : Fin n) (x : Fin n → α) (σ : Equiv.Perm
   simpa only [orderStatistic_def, Function.comp_apply] using
     congrFun (Tuple.comp_perm_comp_sort_eq_comp_sort (f := x) (σ := σ)) k
 
-/-- **The counting characterization of order statistics.** The `k`-th order statistic of `x` is
-at most `t` exactly when more than `k` entries of `x` are at most `t`. -/
+/-- *The counting characterization of order statistics.* The {lean}`k`-th order statistic of
+{lean}`x` is at most {lean}`t` exactly when more than {lean}`k` entries of {lean}`x` are at most
+{lean}`t`. -/
 @[simp]
 theorem orderStatistic_le_iff (k : Fin n) (x : Fin n → α) (t : α) :
     orderStatistic k x ≤ t ↔ (k : ℕ) < #{i | x i ≤ t} := by
@@ -93,8 +99,9 @@ theorem orderStatistic_le_iff (k : Fin n) (x : Fin n → α) (t : α) :
   rw [← hcard]
   exact (Tuple.lt_card_le_iff_apply_le_of_monotone (Tuple.monotone_sort x)).symm
 
-/-- The strict form of `TauCeti.orderStatistic_le_iff`: the `k`-th order statistic of `x` is
-below `t` exactly when more than `k` entries of `x` are below `t`. -/
+/-- The strict form of {name}`TauCeti.orderStatistic_le_iff`: the {lean}`k`-th order statistic of
+{lean}`x` is below {lean}`t` exactly when more than {lean}`k` entries of {lean}`x` are below
+{lean}`t`. -/
 @[simp]
 theorem orderStatistic_lt_iff (k : Fin n) (x : Fin n → α) (t : α) :
     orderStatistic k x < t ↔ (k : ℕ) < #{i | x i < t} := by
@@ -122,7 +129,7 @@ theorem orderStatistic_last (x : Fin (n + 1) → α) :
   simp [hcard, Finset.filter_eq_self]
 
 /-- The sublevel sets of an order statistic, by the counting characterization
-`TauCeti.orderStatistic_le_iff`. -/
+{name}`TauCeti.orderStatistic_le_iff`. -/
 theorem preimage_orderStatistic_Iic (k : Fin n) (t : α) :
     orderStatistic k ⁻¹' Iic t = {x | (k : ℕ) < #{i | x i ≤ t}} := by
   ext x

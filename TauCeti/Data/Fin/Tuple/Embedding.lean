@@ -8,18 +8,21 @@ module
 public import Mathlib.Data.Fin.Tuple.Embedding
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over injective pairs
 
-The injective maps `Fin 2 ↪ ι` are the ordered pairs of distinct elements of `ι`
-(`Function.Embedding.twoEmbeddingEquiv`). Summing over them splits a product of two sums into
+The injective maps {forward_lean}`Fin 2 ↪ ι` are the ordered pairs of distinct elements of $`\iota`
+({name}`Function.Embedding.twoEmbeddingEquiv`). Summing over them splits a product of two sums into
 its diagonal and off-diagonal parts:
-`(∑ᵢ uᵢ) (∑ⱼ vⱼ) = ∑ᵢ uᵢ vᵢ + ∑_{a : Fin 2 ↪ ι} u_{a 0} v_{a 1}`.
+$`\left(\sum_i u_i\right)\left(\sum_j v_j\right) = \sum_i u_i v_i + \sum_{a : \operatorname{Fin} 2 \hookrightarrow \iota} u_{a(0)} v_{a(1)}`.
 
 ## Main statements
 
-* `TauCeti.sum_mul_sum_eq_sum_add_sum_embedding`: the diagonal and off-diagonal split.
+* {forward}`TauCeti.sum_mul_sum_eq_sum_add_sum_embedding`: the diagonal and off-diagonal split.
 -/
 
 public section
@@ -29,7 +32,7 @@ open Finset
 namespace TauCeti
 
 /-- A product of two finite sums is the sum of its diagonal terms plus the sum over the
-injective choices `a : Fin 2 ↪ ι` of the off-diagonal terms `u (a 0) * v (a 1)`. -/
+injective choices $`a` in {lean}`Fin 2 ↪ ι` of the off-diagonal terms $`u(a(0)) \cdot v(a(1))`. -/
 theorem sum_mul_sum_eq_sum_add_sum_embedding {ι R : Type*} [Fintype ι]
     [NonUnitalNonAssocSemiring R] (u v : ι → R) :
     (∑ i, u i) * ∑ j, v j = ∑ i, u i * v i + ∑ a : Fin 2 ↪ ι, u (a 0) * v (a 1) := by

@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Data.Nat.Choose.Lucas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lucas' theorem for a lower index divisible by `p ^ k`
+# Lucas' theorem for a lower index divisible by $`p^k`
 
-Mathlib's `Choose.choose_mul_mul_modEq_choose_nat` reduces `choose (p * a) (p * b)` modulo a prime
-`p` to `choose a b`, and `Choose.choose_pow_mul_pow_mul_modEq_choose_nat` reduces
-`choose (p ^ k * a) (p ^ k * b)` to `choose a b`. This file generalises the latter to an arbitrary
-upper index: a lower index `p ^ k * b` has `k` vanishing last base-`p` digits, so modulo `p`,
-`choose n (p ^ k * b)` depends only on the digits of `n` at positions `k` and higher, that is on
-`n / p ^ k`. At `b = 1` it is congruent modulo `p` to the digit of `n` in position `k`. The proof
-specialises Mathlib's iterated Lucas theorem `Choose.choose_modEq_choose_mul_prod_range_choose`.
+Mathlib's {name}`Choose.choose_mul_mul_modEq_choose_nat` reduces
+{forward_lean}`Nat.choose (p * a) (p * b)` modulo a prime $`p` to {tactic}`choose a b`, and
+{name}`Choose.choose_pow_mul_pow_mul_modEq_choose_nat` reduces
+{forward_lean}`Nat.choose (p ^ k * a) (p ^ k * b)` to {tactic}`choose a b`. This file generalises
+the latter to an arbitrary upper index: a lower index $`p^k \cdot b` has $`k` vanishing last
+base-$`p` digits, so modulo $`p`, {forward_lean}`Nat.choose n (p ^ k * b)` depends only on the
+digits of $`n` at positions $`k` and higher, that is on $`n / p^k`. At $`b = 1` it is congruent
+modulo $`p` to the digit of $`n` in position $`k`. The proof specialises Mathlib's iterated Lucas
+theorem {name}`Choose.choose_modEq_choose_mul_prod_range_choose`.
 
-The case `k = 1`, `n = p * a + c` with `c < p` is the case in which the upper index has a nonzero
-last base-`p` digit `c` and the lower index is still divisible by `p`: the extra digit contributes
-the factor `choose c 0 = 1`. At `p = 2` it computes the parity of `choose (2a + 1) (2b)`, which is
-what sign bookkeeping with binomial exponents of odd upper index needs.
+The case $`k = 1`, $`n = p \cdot a + c` with $`c < p` is the case in which the upper index has a
+nonzero last base-$`p` digit $`c` and the lower index is still divisible by $`p`: the extra digit
+contributes the factor {forward_lean}`Nat.choose c 0 = 1`. At $`p = 2` it computes the parity of
+$`\binom{2a + 1}{2b}`, which is what sign bookkeeping with binomial exponents of odd upper index
+needs.
 
-When `p` divides `n ≠ 0`, the last base-`p` digit of `n - 1` is `p - 1`, so Mathlib's one-digit
-Lucas step `Choose.choose_modEq_choose_mod_mul_choose_div_nat` also gives
-`choose (n - 1) (p - 1) ≡ 1 [MOD p]`; this is the congruence behind Frobenius descent for
-symmetric 2-cocycles.
+When $`p` divides $`n \ne 0`, the last base-$`p` digit of $`n - 1` is $`p - 1`, so Mathlib's
+one-digit Lucas step {name}`Choose.choose_modEq_choose_mod_mul_choose_div_nat` also gives
+{forward_lean}`Nat.choose (n - 1) (p - 1) ≡ 1 [MOD p]`; this is the congruence behind Frobenius
+descent for symmetric 2-cocycles.
 
 ## Main results
 
-* `Choose.choose_pow_mul_modEq_choose_div_nat`:
-  `choose n (p ^ k * b) ≡ choose (n / p ^ k) b [MOD p]`.
-* `Choose.choose_mul_add_mul_modEq_choose_nat`: `choose (p * a + c) (p * b) ≡ choose a b [MOD p]`
-  for `c < p`.
-* `Choose.choose_sub_one_sub_one_modEq_one`: `choose (n - 1) (p - 1) ≡ 1 [MOD p]` when `p ∣ n`
-  and `n ≠ 0`.
-* `TauCeti.Choose.choose_mul_choose_add_choose_modEq`: the parity identity
-  `C(2m, 2) C(2m - 1, 2) + C(2m + 1, 4) ≡ C(m, 2) [MOD 2]`.
+* {forward}`Choose.choose_pow_mul_modEq_choose_div_nat`:
+  {forward_lean}`Nat.choose n (p ^ k * b) ≡ Nat.choose (n / p ^ k) b [MOD p]`.
+* {forward}`Choose.choose_mul_add_mul_modEq_choose_nat`:
+  {forward_lean}`Nat.choose (p * a + c) (p * b) ≡ Nat.choose a b [MOD p]` for $`c < p`.
+* {forward}`Choose.choose_sub_one_sub_one_modEq_one`:
+  {forward_lean}`Nat.choose (n - 1) (p - 1) ≡ 1 [MOD p]` when $`p \mid n` and $`n \ne 0`.
+* {forward}`TauCeti.Choose.choose_mul_choose_add_choose_modEq`: the parity identity
+  $`C(2m, 2) C(2m - 1, 2) + C(2m + 1, 4) \equiv C(m, 2) \pmod{2}`.
 -/
 
 public section
@@ -46,11 +52,12 @@ namespace Choose
 
 variable {p a b c : ℕ} [Fact p.Prime]
 
-/-- For a prime `p`, `choose n (p ^ k * b)` is congruent to `choose (n / p ^ k) b` modulo `p`:
-the last `k` base-`p` digits of the lower index vanish, so by Lucas' theorem only the digits of `n`
-at positions `k` and higher matter. At `b = 1` it says that `choose n (p ^ k)` is congruent to
-`n / p ^ k`, whose residue is the base-`p` digit of `n` in position `k`; so at `p = 2`,
-`choose n (2 ^ k)` is odd exactly when bit `k` of `n` is set. -/
+/-- For a prime {lean}`p`, {lean}`Nat.choose n (p ^ k * b)` is congruent to
+{lean}`Nat.choose (n / p ^ k) b` modulo {lean}`p`: the last {lean}`k` base-{lean}`p` digits of the
+lower index vanish, so by Lucas' theorem only the digits of {lean}`n` at positions {lean}`k` and
+higher matter. At $`b = 1` it says that {lean}`Nat.choose n (p ^ k)` is congruent to $`n / p^k`,
+whose residue is the base-{lean}`p` digit of {lean}`n` in position {lean}`k`; so at $`p = 2`,
+{lean}`Nat.choose n (2 ^ k)` is odd exactly when bit {lean}`k` of {lean}`n` is set. -/
 theorem choose_pow_mul_modEq_choose_div_nat (n k b : ℕ) :
     Nat.choose n (p ^ k * b) ≡ Nat.choose (n / p ^ k) b [MOD p] := by
   have hp : 0 < p := (Fact.out : p.Prime).pos
@@ -64,17 +71,18 @@ theorem choose_pow_mul_modEq_choose_div_nat (n k b : ℕ) :
     Nat.mod_eq_zero_of_dvd ((dvd_pow_self p (Nat.sub_ne_zero_of_lt hi)).mul_right b),
     Nat.choose_zero_right]
 
-/-- For primes `p` and `c < p`, `choose (p * a + c) (p * b)` is congruent to `choose a b` modulo
-`p`. This is Lucas' theorem for a lower index divisible by `p`: the case `k = 1` of
-`choose_pow_mul_modEq_choose_div_nat`. -/
+/-- For primes {lean}`p` and $`c < p`, {lean}`Nat.choose (p * a + c) (p * b)` is congruent to
+{tactic}`choose a b` modulo {lean}`p`. This is Lucas' theorem for a lower index divisible by
+{lean}`p`: the case $`k = 1` of {name}`choose_pow_mul_modEq_choose_div_nat`. -/
 theorem choose_mul_add_mul_modEq_choose_nat (hc : c < p) :
     Nat.choose (p * a + c) (p * b) ≡ Nat.choose a b [MOD p] := by
   have hp : 0 < p := (Fact.out : p.Prime).pos
   simpa [Nat.mul_add_div hp, Nat.div_eq_of_lt hc] using
     choose_pow_mul_modEq_choose_div_nat (p := p) (p * a + c) 1 b
 
-/-- For a prime `p` dividing `n ≠ 0`, `choose (n - 1) (p - 1)` is congruent to `1` modulo `p`:
-the last base-`p` digit of `n - 1` is `p - 1`, and Lucas' theorem applies. -/
+/-- For a prime {lean}`p` dividing $`n \ne 0`, {lean}`Nat.choose (n - 1) (p - 1)` is congruent to
+$`1` modulo {lean}`p`: the last base-{lean}`p` digit of $`n - 1` is $`p - 1`, and Lucas' theorem
+applies. -/
 theorem choose_sub_one_sub_one_modEq_one {n : ℕ} (hpn : p ∣ n) (hn : n ≠ 0) :
     Nat.choose (n - 1) (p - 1) ≡ 1 [MOD p] := by
   have hp : 0 < p := (Fact.out : p.Prime).pos
@@ -92,7 +100,7 @@ end Choose
 namespace TauCeti.Choose
 
 /-- The parity identity
-`C(2m, 2) C(2m - 1, 2) + C(2m + 1, 4) ≡ C(m, 2) [MOD 2]`. -/
+$`C(2m, 2) C(2m - 1, 2) + C(2m + 1, 4) \equiv C(m, 2) \pmod{2}`. -/
 theorem choose_mul_choose_add_choose_modEq (m : ℕ) :
     (2 * m).choose 2 * (2 * m - 1).choose 2 + (2 * m + 1).choose 4 ≡ m.choose 2 [MOD 2] := by
   rcases m with _ | k

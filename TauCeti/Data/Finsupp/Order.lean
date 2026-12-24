@@ -9,44 +9,50 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Data.Finsupp.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order decompositions and vanishing criteria for finitely supported functions
 
-A nonnegative finitely supported function into an ordered additive monoid has total sum zero
-exactly when it vanishes (`Finsupp.sum_eq_zero_iff_of_nonneg`). If the monoid is moreover
+A nonnegative finitely supported function into an ordered additive monoid has total sum zero exactly
+when it vanishes ({forward}`Finsupp.sum_eq_zero_iff_of_nonneg`). If the monoid is moreover
 cancellative, its total sum equals its value at a single index exactly when all off-index values
-vanish (`Finsupp.sum_eq_apply_iff_of_nonneg`). Reindexing along a bijection of indices preserves
-and reflects nonnegativity (`Finsupp.equivMapDomain_nonneg_iff`). A sum of single-coordinate
-functions at distinct indices is bounded by a nonnegative finitely supported function exactly when
-each summand fits at its own coordinate (`Finsupp.sum_single_le_iff_of_injective`).
+vanish ({forward}`Finsupp.sum_eq_apply_iff_of_nonneg`). Reindexing along a bijection of indices
+preserves and reflects nonnegativity ({forward}`Finsupp.equivMapDomain_nonneg_iff`). A sum of
+single-coordinate functions at distinct indices is bounded by a nonnegative finitely supported
+function exactly when each summand fits at its own coordinate
+({forward}`Finsupp.sum_single_le_iff_of_injective`).
 
 On a linearly ordered index type, a finitely supported function splits into its coordinates below a
 chosen index, its value at that index, and its coordinates above it. A natural-valued finitely
-supported function with an index below `l` in its support splits as `single i 1 + g`, where `i < l`
-and every index in the support of `g` is at least `i`. This decomposition supports induction on
-ordered monomials by removing one occurrence of their least variable.
+supported function with an index below $`l` in its support splits as
+{forward_lean (ns := Finsupp)}`single i 1 + g`, where $`i < l` and every index in the support of
+$`g` is at least $`i`. This decomposition supports induction on ordered monomials by removing one
+occurrence of their least variable.
 
 It also contains the residual step of the staircase argument: two nonnegative finitely supported
-functions of equal mass lose their smaller matched weight, leaving smaller supports; the
-support characterization `Finsupp.single_one_add_single_one_le_iff` of division by a squarefree
-quadratic monomial `single u 1 + single v 1` (`u ≠ v`); and subadditive/scaling `Finsupp.sum`
-estimates (`Finsupp.sum_add_index_le`, `Finsupp.sum_finset_sum_index_le`,
-`Finsupp.sum_smul_index_le`).
+functions of equal mass lose their smaller matched weight, leaving smaller supports; the support
+characterization {forward}`Finsupp.single_one_add_single_one_le_iff` of division by a squarefree
+quadratic monomial {forward_lean (ns := Finsupp)}`single u 1 + single v 1` ($`u \ne v`); and
+subadditive/scaling {name}`Finsupp.sum` estimates ({forward}`Finsupp.sum_add_index_le`,
+{forward}`Finsupp.sum_finset_sum_index_le`, {forward}`Finsupp.sum_smul_index_le`).
 -/
 
 public section
 
 namespace Finsupp
 
-/-- For a natural-valued finitely supported function `f`, `single u 1 ≤ f` holds if and only if
-`u ∈ f.support`. -/
+/-- For a natural-valued finitely supported function {lean}`f`, {lean}`single u 1 ≤ f` holds if and
+only if {lean}`u ∈ f.support`. -/
 theorem single_one_le_iff {σ : Type*} {f : σ →₀ ℕ} {u : σ} :
     single u 1 ≤ f ↔ u ∈ f.support := by
   rw [single_le_iff, Nat.one_le_iff_ne_zero, mem_support_iff]
 
-/-- For distinct indices `u ≠ v`, a natural-valued finitely supported function `f` bounds
-`single u 1 + single v 1` if and only if both `u` and `v` lie in `f.support`. -/
+/-- For distinct indices $`u \ne v`, a natural-valued finitely supported function {lean}`f` bounds
+{lean}`single u 1 + single v 1` if and only if both {lean}`u` and {lean}`v` lie in
+{lean}`f.support`. -/
 theorem single_one_add_single_one_le_iff {σ : Type*} {f : σ →₀ ℕ} {u v : σ} (huv : u ≠ v) :
     single u 1 + single v 1 ≤ f ↔ u ∈ f.support ∧ v ∈ f.support := by
   classical
@@ -75,14 +81,14 @@ theorem sum_single_le_iff_of_injective {ι σ M : Type*} [Fintype ι] [AddCommMo
       · exact fun i _ ↦ single_eq_of_ne (fun h ↦ hx ⟨i, h.symm⟩)
 
 /-- Mapping values along a strictly monotone zero-preserving map reflects and preserves the
-pointwise `≤` order on finitely supported functions. -/
+pointwise $`\le` order on finitely supported functions. -/
 theorem mapRange_le_mapRange_iff {ι α β : Type*} [Zero α] [Zero β] [LinearOrder α] [Preorder β]
     {f : α → β} (hf : StrictMono f) (hf₀ : f 0 = 0) {g₁ g₂ : ι →₀ α} :
     g₁.mapRange f hf₀ ≤ g₂.mapRange f hf₀ ↔ g₁ ≤ g₂ := by
   simp [Finsupp.le_def, hf.le_iff_le]
 
 /-- Mapping values along a strictly monotone zero-preserving map reflects and preserves the
-pointwise `<` order on finitely supported functions. -/
+pointwise $`<` order on finitely supported functions. -/
 theorem mapRange_lt_mapRange_iff {ι α β : Type*} [Zero α] [Zero β] [LinearOrder α] [Preorder β]
     {f : α → β} (hf : StrictMono f) (hf₀ : f 0 = 0) {g₁ g₂ : ι →₀ α} :
     g₁.mapRange f hf₀ < g₂.mapRange f hf₀ ↔ g₁ < g₂ := by
@@ -104,7 +110,8 @@ theorem sum_eq_zero_iff_of_nonneg {ι M : Type*} [AddCommMonoid M] [PartialOrder
   simp [Finsupp.ext_iff]
 
 /-- A nonnegative finitely supported function into a cancellative ordered additive commutative
-monoid has total sum equal to its value at `a` if and only if it vanishes away from `a`. -/
+monoid has total sum equal to its value at {lean}`a` if and only if it vanishes away from {lean}`a`.
+-/
 theorem sum_eq_apply_iff_of_nonneg {ι M : Type*} [AddCommMonoid M] [IsLeftCancelAdd M]
     [PartialOrder M] [IsOrderedAddMonoid M] {f : ι →₀ M} (hf : 0 ≤ f) {a : ι} :
     (f.sum fun _ c ↦ c) = f a ↔ ∀ b ≠ a, f b = 0 := by
@@ -116,8 +123,8 @@ theorem sum_eq_apply_iff_of_nonneg {ι M : Type*} [AddCommMonoid M] [IsLeftCance
   refine forall_congr' fun b ↦ ?_
   by_cases hb : b = a <;> simp [hb]
 
-/-- Subadditivity of `Finsupp.sum` under `f + g` for an index-dependent map `h : α → M → N`
-vanishing at `0` and subadditive in its second argument. -/
+/-- Subadditivity of {name}`Finsupp.sum` under $`f + g` for an index-dependent map
+$`h : \alpha \to M \to N` vanishing at $`0` and subadditive in its second argument. -/
 theorem sum_add_index_le {α M N : Type*} [AddCommMonoid M] [AddCommMonoid N] [Preorder N]
     [IsOrderedAddMonoid N] {f g : α →₀ M} {h : α → M → N} (h_zero : ∀ a, h a 0 = 0)
     (h_add : ∀ a x y, h a (x + y) ≤ h a x + h a y) :
@@ -131,8 +138,9 @@ theorem sum_add_index_le {α M N : Type*} [AddCommMonoid M] [AddCommMonoid N] [P
   rw [add_apply]
   exact h_add a (f a) (g a)
 
-/-- Subadditivity of `Finsupp.sum` under a finite sum `∑ j ∈ s, f j` for an index-dependent map
-`h : α → M → N` vanishing at `0` and subadditive in its second argument. -/
+/-- Subadditivity of {name}`Finsupp.sum` under a finite sum {lean}`∑ j ∈ s, f j` for an
+index-dependent map $`h : \alpha \to M \to N` vanishing at $`0` and subadditive in its second
+argument. -/
 theorem sum_finset_sum_index_le {α β M N : Type*} [AddCommMonoid M] [AddCommMonoid N]
     [Preorder N] [IsOrderedAddMonoid N] {s : Finset β} {f : β → α →₀ M} {h : α → M → N}
     (h_zero : ∀ a, h a 0 = 0) (h_add : ∀ a x y, h a (x + y) ≤ h a x + h a y) :
@@ -140,8 +148,8 @@ theorem sum_finset_sum_index_le {α β M N : Type*} [AddCommMonoid M] [AddCommMo
   Finset.le_sum_of_subadditive (fun g : α →₀ M ↦ g.sum h) (by simp)
     (fun _ _ ↦ Finsupp.sum_add_index_le h_zero h_add) s f
 
-/-- Scaling estimate for `Finsupp.sum` under `c • f`: if `h a 0 = 0` and
-`h a (c • x) ≤ d * h a x`, then `(c • f).sum h ≤ d * f.sum h`. -/
+/-- Scaling estimate for {name}`Finsupp.sum` under $`c \cdot f`: if $`h(a, 0) = 0` and
+$`h(a, c \cdot x) \le d \cdot h(a, x)`, then {lean}`(c • f).sum h ≤ d * f.sum h`. -/
 theorem sum_smul_index_le {α R M N : Type*} [AddCommMonoid M] [SMulZeroClass R M]
     [NonUnitalNonAssocSemiring N] [Preorder N] [IsOrderedAddMonoid N]
     {c : R} {f : α →₀ M} {h : α → M → N} {d : N}
@@ -153,7 +161,8 @@ theorem sum_smul_index_le {α R M N : Type*} [AddCommMonoid M] [SMulZeroClass R 
 
 variable {ι : Type*} [LinearOrder ι]
 
-/-- A finitely supported function splits into its values before `i`, at `i`, and after `i`. -/
+/-- A finitely supported function splits into its values before {lean}`i`, at {lean}`i`, and after
+{lean}`i`. -/
 theorem filter_lt_add_single_add_filter_gt {M : Type*} [AddZeroClass M] (f : ι →₀ M) (i : ι) :
     f.filter (· < i) + single i (f i) + f.filter (i < ·) = f := by
   ext j
@@ -162,8 +171,8 @@ theorem filter_lt_add_single_add_filter_gt {M : Type*} [AddZeroClass M] (f : ι 
   · simp
   · simp [hj, hj.not_gt, single_eq_of_ne hj.ne']
 
-/-- If the support of `f` is not bounded below by `l`, split off one occurrence of its least
-index `i < l`. Every index in the remaining support is at least `i`. -/
+/-- If the support of {lean}`f` is not bounded below by {lean}`l`, split off one occurrence of its
+least index $`i < l`. Every index in the remaining support is at least $`i`. -/
 theorem exists_eq_single_add_of_not_forall_le (f : ι →₀ ℕ) {l : ι}
     (h : ¬ ∀ i ∈ f.support, l ≤ i) :
     ∃ (i : ι) (g : ι →₀ ℕ), i < l ∧ (∀ j ∈ g.support, i ≤ j) ∧ f = single i 1 + g := by
@@ -183,8 +192,8 @@ open Finset
 variable {α β R : Type*} [AddCommMonoid R] [LinearOrder R] [IsOrderedCancelAddMonoid R]
   [ExistsAddOfLE R]
 
-/-- Removing the smaller of the weights at `a` and `b` from both marginals leaves nonnegative
-residuals with smaller supports, and equal masses. -/
+/-- Removing the smaller of the weights at {lean}`a` and {lean}`b` from both marginals leaves
+nonnegative residuals with smaller supports, and equal masses. -/
 theorem exists_residual_marginals (f : α →₀ R) (g : β →₀ R) (hf : 0 ≤ f) (hg : 0 ≤ g)
     (hmass : f.sum (fun _ r => r) = g.sum (fun _ r => r)) {a : α} {b : β}
     (ha : a ∈ f.support) (hb : b ∈ g.support) :

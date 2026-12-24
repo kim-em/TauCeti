@@ -7,12 +7,16 @@ module
 
 public import Mathlib.Analysis.Complex.Order
 public import Mathlib.Basic.Sign.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of real complex numbers
 
-A nonzero real complex number `x` becomes positive, in the complex order `ComplexOrder`, after
-multiplication by the sign of its real part (`Complex.sign_re_mul_pos`).
+A nonzero real complex number $`x` becomes positive, in the scoped complex order
+{name}`Complex.partialOrder`, after multiplication by the sign of its real part
+({forward}`Complex.sign_re_mul_pos`).
 -/
 
 public section
@@ -21,8 +25,8 @@ open scoped ComplexOrder
 
 namespace Complex
 
-/-- A nonzero complex number `x` with zero imaginary part satisfies `0 < sign (re x) * x` in the
-complex order. -/
+/-- A nonzero complex number {lean}`x` with zero imaginary part satisfies
+{lean}`0 < (SignType.sign (re x) : ℂ) * x` in the complex order. -/
 theorem sign_re_mul_pos {x : ℂ} (him : x.im = 0) (hx : x ≠ 0) :
     0 < (SignType.sign x.re : ℂ) * x := by
   have hre : x.re ≠ 0 := fun h0 ↦ hx (Complex.ext h0 him)

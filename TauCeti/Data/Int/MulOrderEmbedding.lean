@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Order.Ring.Int
 public import Mathlib.Data.PNat.Defs
 public import Mathlib.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by a positive integer as an order embedding of `ℤ`
+# Multiplication by a positive integer as an order embedding of $`\mathbb{Z}`
 
-Mathlib's `OrderEmbedding.mulLeft` needs strict monotonicity of multiplication on the left in
-every factor, which `ℤ` lacks because of `0` and the negative integers. Multiplication by a
-positive integer `d` is still strictly monotone, so it is an order embedding of `ℤ`.
+Mathlib's {name (scope := "Mathlib.Algebra.Order.Monoid.Basic")}`OrderEmbedding.mulLeft` needs
+strict monotonicity of multiplication on the left in every factor, which $`\mathbb{Z}` lacks because
+of $`0` and the negative integers. Multiplication by a positive integer $`d` is still strictly
+monotone, so it is an order embedding of $`\mathbb{Z}`.
 
 ## Main definitions
 
-* `Int.mulOrderEmbedding d`: the order embedding `k ↦ d * k` of `ℤ` for `d : ℕ+`.
+* {forward_lean}`Int.mulOrderEmbedding d`: the order embedding $`k \mapsto d \cdot k` of
+  $`\mathbb{Z}` for $`d : \mathbb{N}+`.
 -/
 
 public section
 
 namespace Int
 
-/-- Multiplication by a positive integer as an order embedding of `ℤ`. -/
+/-- Multiplication by a positive integer as an order embedding of $`\mathbb{Z}`. -/
 def mulOrderEmbedding (d : ℕ+) : ℤ ↪o ℤ :=
   OrderEmbedding.ofStrictMono (fun k ↦ (d : ℤ) * k)
     (strictMono_mul_left_of_pos (by exact_mod_cast d.pos))
 
-/-- `Int.mulOrderEmbedding d` sends `k` to `d * k`. -/
+/-- {lean}`Int.mulOrderEmbedding d` sends {lean}`k` to $`d \cdot k`. -/
 @[simp]
 theorem mulOrderEmbedding_apply (d : ℕ+) (k : ℤ) : mulOrderEmbedding d k = d * k :=
   (rfl)

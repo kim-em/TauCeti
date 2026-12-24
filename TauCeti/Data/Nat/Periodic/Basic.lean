@@ -7,28 +7,32 @@ module
 
 public import Mathlib.Data.Nat.Periodic
 public import Mathlib.Order.Filter.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eventually periodic sequences on `ℕ`
+# Eventually periodic sequences on $`\mathbb{N}`
 
-A sequence `a : ℕ → α` with `a (n + p) = a n` for all `n ≥ N` is periodic of period `p` beyond
-the preperiod `N`. This file reduces its values beyond `N` to the window `[N, N + p)`, the
-eventually periodic variant of Mathlib's `Function.Periodic.map_mod_nat`.
+A sequence $`a : \mathbb{N} \to \alpha` with $`a(n + p) = a(n)` for all $`n \ge N` is periodic of
+period $`p` beyond the preperiod $`N`. This file reduces its values beyond $`N` to the window
+$`[N, N + p)`, the eventually periodic variant of Mathlib's {name}`Function.Periodic.map_mod_nat`.
 
 ## Main results
 
-* `TauCeti.Nat.apply_eq_apply_add_sub_mod`: beyond the preperiod `N`, the value at `n` is the
-  value at `N + (n - N) % p`.
-* `Function.Periodic.eventuallyEq_comp_of_eventually_mod`: if `f : ℕ → α` is `d`-periodic and
-  `a m % d = b % d` eventually along a filter `l`, then `f (a m)` is eventually equal to `f b`.
+* {forward}`TauCeti.Nat.apply_eq_apply_add_sub_mod`: beyond the preperiod $`N`, the value at $`n` is
+  the value at $`N + (n - N) \bmod p`.
+* {forward}`Function.Periodic.eventuallyEq_comp_of_eventually_mod`: if $`f : \mathbb{N} \to \alpha`
+  is $`d`-periodic and $`a(m) \bmod d = b \bmod d` eventually along a filter $`l`, then $`f(a(m))`
+  is eventually equal to $`f(b)`.
 -/
 
 public section
 
 namespace TauCeti.Nat
 
-/-- Beyond the preperiod `N`, an eventually periodic sequence takes at `n` its value at the
-representative of `n` modulo `p` in `[N, N + p)`. -/
+/-- Beyond the preperiod {lean}`N`, an eventually periodic sequence takes at {lean}`n` its value at
+the representative of {lean}`n` modulo {lean}`p` in $`[N, N + p)`. -/
 theorem apply_eq_apply_add_sub_mod {α : Type*} {a : ℕ → α} {N p : ℕ}
     (h : ∀ n, N ≤ n → a (n + p) = a n) {n : ℕ} (hn : N ≤ n) : a n = a (N + (n - N) % p) := by
   have hper : Function.Periodic (fun m ↦ a (N + m)) p := fun m ↦
@@ -37,8 +41,8 @@ theorem apply_eq_apply_add_sub_mod {α : Type*} {a : ℕ → α} {N p : ℕ}
 
 end TauCeti.Nat
 
-/-- If `f : ℕ → α` is `d`-periodic and `a m % d = b % d` eventually along a filter `l`, then
-`f (a m)` is eventually equal to `f b` along `l`. -/
+/-- If $`f : \mathbb{N} \to \alpha` is {lean}`d`-periodic and $`a(m) \bmod d = b \bmod d` eventually
+along a filter {lean}`l`, then $`f(a(m))` is eventually equal to {lean}`f b` along {lean}`l`. -/
 theorem Function.Periodic.eventuallyEq_comp_of_eventually_mod {α β : Type*} {f : ℕ → α} {d : ℕ}
     (hd : Function.Periodic f d) {l : Filter β} {a : β → ℕ} {b : ℕ}
     (ha : ∀ᶠ m in l, a m % d = b % d) :

@@ -12,13 +12,16 @@ import TauCeti.CategoryTheory.Monoidal.Closed.Preadditive
 import TauCeti.Topology.Category.LightProfinite.Cartesian
 import TauCeti.Topology.LocallyConstant.Product
 
+set_option doc.verso true
+
 /-!
 # Internal Hom with discrete coefficients
 
-For light profinite spaces `S` and `T`, sections on `T` of internal Hom from the free
-source `R[S]` to a discrete target module `M` are locally constant maps from `T` into
-the discrete module `LocallyConstant S M`. The product comparison first identifies these
-sections with locally constant functions on `S × T`; compactness supplies the exponential law.
+For light profinite spaces $`S` and $`T`, sections on $`T` of internal Hom from the free source
+$`R[S]` to a discrete target module $`M` are locally constant maps from $`T` into the discrete
+module {name}`LocallyConstant` of locally constant maps from $`S` to $`M`. The product comparison
+first identifies these sections with locally constant functions on $`S \times T`; compactness
+supplies the exponential law.
 -/
 
 public section
@@ -45,7 +48,7 @@ noncomputable def lightCondFreeInternalHomProductEquiv (M : ModuleCat.{u} R)
         (ModuleCat.lightLocallyConstantSectionsEquiv M (S ⊗ T)).toAddEquiv))
 
 /-- Uncurry the section map, precompose with the inverse free monoidal comparison, and
-then evaluate the resulting free-module map as a section on `S × T`. -/
+then evaluate the resulting free-module map as a section on $`S \times T`. -/
 lemma lightCondFreeInternalHomProductEquiv_apply (M : ModuleCat.{u} R)
     (S T : LightProfinite.{u})
     (s : (((LightCondensed.free R).obj S.toCondensed ⟶[LightCondMod R]
@@ -66,7 +69,7 @@ lemma lightCondFreeInternalHomProductEquiv_apply (M : ModuleCat.{u} R)
       rw [Linear.homCongr_apply, Iso.refl_hom, Category.comp_id,
         tensorHomSectionsAddEquiv_symm_apply]
 
-/-- Restriction of product sections is precomposition by `id × f`. -/
+/-- Restriction of product sections is precomposition by $`id \times f`. -/
 lemma lightCondFreeInternalHomProductEquiv_naturality (M : ModuleCat.{u} R)
     (S : LightProfinite.{u}) {T U : LightProfinite.{u}} (f : T ⟶ U)
     (s : (((LightCondensed.free R).obj S.toCondensed ⟶[LightCondMod R]
@@ -112,8 +115,8 @@ lemma lightCondFreeInternalHomProductEquiv_smul (M : ModuleCat.{u} R)
     TauCeti.uncurry_smul, Linear.comp_smul, LightProfinite.freeModuleHomEquiv_smul]
   exact (lightLocallyConstantSectionsEquiv M (S ⊗ T)).map_smul r _
 
-/-- For free source `R[S]` and discrete target `M`, internal Hom sections on `T` are
-locally constant maps from `T` into the discrete module `LocallyConstant S M`. -/
+/-- For free source $`R[S]` and discrete target {lean}`M`, internal Hom sections on {lean}`T` are
+locally constant maps from {lean}`T` into the discrete module {lean}`LocallyConstant S M`. -/
 noncomputable def lightCondFreeInternalHomSectionsEquiv (M : ModuleCat.{u} R)
     (S T : LightProfinite.{u}) :
     (((LightCondensed.free R).obj S.toCondensed ⟶[LightCondMod R]

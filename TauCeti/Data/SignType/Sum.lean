@@ -9,19 +9,22 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Basic.Sign.Basic
 public import Mathlib.Data.Fintype.Pi
 public import TauCeti.Data.SignType.Specializes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating counts of sign vectors
 
-The sign vectors `r : ι → SignType` that a fixed sign vector `p` specializes
-(`TauCeti.SignSpecializes p r`: they agree with `p` at its nonzero coordinates), counted with the
-sign `(-1)` to the number of zero coordinates of `r`, add up to `1`: the sum is a product with one
-factor `-1 + 1 + 1 = 1` for each zero coordinate of `p`.
+The sign vectors {forward_lean (ns := TauCeti)}`(r : ι → SignType)` that a fixed sign vector $`p`
+specializes ({forward_lean}`TauCeti.SignSpecializes p r`: they agree with $`p` at its nonzero
+coordinates), counted with the sign $`(-1)` to the number of zero coordinates of $`r`, add up to
+$`1`: the sum is a product with one factor $`-1 + 1 + 1 = 1` for each zero coordinate of $`p`.
 
 ## Main results
 
-* `TauCeti.sum_signSpecializes_neg_one_pow_card_filter_eq_zero_eq_one`: the alternating count is
-  `1`.
+* {forward}`TauCeti.sum_signSpecializes_neg_one_pow_card_filter_eq_zero_eq_one`: the alternating
+  count is $`1`.
 -/
 
 public section
@@ -30,9 +33,9 @@ open Finset
 
 namespace TauCeti
 
-/-- The sign vectors `r` that `p` specializes, obtained from `p` by replacing some zero coordinates
-by `±1`, satisfy `∑ (-1) ^ #{i | r i = 0} = 1`: the sum is a product with one factor `-1 + 1 + 1`
-for each zero coordinate of `p`. -/
+/-- The sign vectors $`r` that {lean}`p` specializes, obtained from {lean}`p` by replacing some zero
+coordinates by $`\pm1`, satisfy $`\sum (-1)^{\#\{i \mid r(i) = 0\}} = 1`: the sum is a product with
+one factor $`-1 + 1 + 1` for each zero coordinate of {lean}`p`. -/
 theorem sum_signSpecializes_neg_one_pow_card_filter_eq_zero_eq_one {ι : Type*} [Fintype ι]
     [DecidableEq ι] (p : ι → SignType) :
     ∑ r : ι → SignType with SignSpecializes p r, (-1 : ℤ) ^ #{i | r i = 0} = 1 := by

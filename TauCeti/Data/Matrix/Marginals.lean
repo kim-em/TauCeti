@@ -8,18 +8,21 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.LinearAlgebra.Matrix.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prescribed matrix marginals
 
-`Matrix.HasMarginals` records the row and column sums used in matrix scaling and transportation.
-`Matrix.transportPolytope` consists of the nonnegative matrices with those sums.
-The two families of sums have the same total (`Matrix.HasMarginals.sum_eq`).
-These sums bound the entries of a nonnegative matrix and determine its cost whenever each
-entry's unit cost splits into a row price and a column price.
+{forward}`Matrix.HasMarginals` records the row and column sums used in matrix scaling and
+transportation. {forward}`Matrix.transportPolytope` consists of the nonnegative matrices with those
+sums. The two families of sums have the same total ({forward}`Matrix.HasMarginals.sum_eq`). These
+sums bound the entries of a nonnegative matrix and determine its cost whenever each entry's unit
+cost splits into a row price and a column price.
 
-Transposing a matrix exchanges its marginals (`Matrix.hasMarginals_transpose`), and relabelling the
-rows and columns relabels them (`Matrix.hasMarginals_submatrix_equiv`).
+Transposing a matrix exchanges its marginals ({forward}`Matrix.hasMarginals_transpose`), and
+relabelling the rows and columns relabels them ({forward}`Matrix.hasMarginals_submatrix_equiv`).
 -/
 
 public section
@@ -28,8 +31,8 @@ namespace Matrix
 
 variable {ι κ R : Type*} [Fintype ι] [Fintype κ]
 
-/-- `P` has row sums `a` and column sums `b`, that is `(∑ j, P i j) = a i` and
-`(∑ i, P i j) = b j` for all `i` and `j`.
+/-- {lean}`P` has row sums {lean}`a` and column sums {lean}`b`, that is
+{lean}`∀ i, (∑ j, P i j) = a i` and {lean}`∀ j, (∑ i, P i j) = b j` for all $`i` and $`j`.
 
 This is the two sum equalities only. The nonnegativity of a matrix with these marginals is a
 separate hypothesis, as it is in the results below. -/
@@ -58,9 +61,10 @@ theorem hasMarginals_submatrix_equiv [AddCommMonoid R] {ι' κ' : Type*} [Fintyp
   exact and_congr (e.forall_congr fun i => by rw [Equiv.sum_comp f (P (e i))])
     (f.forall_congr fun j => by rw [Equiv.sum_comp e (P · (f j))])
 
-/-- The transport polytope of `a` and `b` consists of the nonnegative matrices with row sums
-`a` and column sums `b`. For real probability marginals, `TauCeti.RealPlans μ ν` describes
-the same set with plans written as functions on `ι × κ`. -/
+/-- The transport polytope of {lean}`a` and {lean}`b` consists of the nonnegative matrices with row
+sums {lean}`a` and column sums {lean}`b`. For real probability marginals,
+$`\operatorname{RealPlans}(\mu, \nu)` describes the same set with plans written as functions on
+$`\iota \times \kappa`. -/
 def transportPolytope [AddCommMonoid R] [LE R] (a : ι → R) (b : κ → R) : Set (Matrix ι κ R) :=
   {P | (∀ i j, 0 ≤ P i j) ∧ HasMarginals P a b}
 
@@ -77,9 +81,9 @@ theorem HasMarginals.apply_le [AddCommMonoid R] [Preorder R] [AddLeftMono R]
   ⟨hP.1 i ▸ Finset.single_le_sum (fun j' _ ↦ h0 i j') (Finset.mem_univ j),
     hP.2 j ▸ Finset.single_le_sum (fun i' _ ↦ h0 i' j) (Finset.mem_univ i)⟩
 
-/-- Summed against a matrix with row sums `a` and column sums `b`, a function `f i + g j` of the
-row plus a function of the column gives `∑ i, a i * f i + ∑ j, b j * g j`: only the marginals of
-the matrix enter. -/
+/-- Summed against a matrix with row sums {lean}`a` and column sums {lean}`b`, a function
+{lean}`fun i j => f i + g j` of the row plus a function of the column gives
+{lean}`∑ i, a i * f i + ∑ j, b j * g j`: only the marginals of the matrix enter. -/
 theorem HasMarginals.sum_sum_mul_add [NonUnitalNonAssocSemiring R]
     {Q : Matrix ι κ R} {a : ι → R} {b : κ → R}
     (hQ : HasMarginals Q a b) (f : ι → R) (g : κ → R) :

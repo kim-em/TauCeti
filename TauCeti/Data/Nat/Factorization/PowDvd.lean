@@ -7,30 +7,34 @@ module
 
 public import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility from divisibility of all powers up to a fixed factor
 
-If `d ^ (m + 1)` divides `c * i ^ (m + 1)` for every `m`, with `c` nonzero, then `d` divides
-`i`. At each prime `p` the hypothesis gives
-`(m + 1) v_p(d) ≤ v_p(c) + (m + 1) v_p(i)`, and for `m + 1 > v_p(c)` this forces
-`v_p(d) ≤ v_p(i)`. The fixed factor `c` is thus washed out by taking powers. This is how the
-tensor-power argument turns `χ(1)^m ∣ |Z| · |H : Z|^m` for all `m` into `χ(1) ∣ |H : Z|`.
+If $`d^{m + 1}` divides $`c \cdot i^{m + 1}` for every $`m`, with $`c` nonzero, then $`d` divides
+$`i`. At each prime $`p` the hypothesis gives $`(m + 1) v_p(d) \le v_p(c) + (m + 1) v_p(i)`, and for
+$`m + 1 > v_p(c)` this forces $`v_p(d) \le v_p(i)`. The fixed factor $`c` is thus washed out by
+taking powers. This is how the tensor-power argument turns $`\chi(1)^m \mid |Z| \cdot |H : Z|^m` for
+all $`m` into $`\chi(1) \mid |H : Z|`.
 
 ## Main results
 
-* `Nat.dvd_of_forall_pow_dvd_mul_pow`: if `d ^ (m + 1) ∣ c * i ^ (m + 1)` for every `m`, with
-  `c ≠ 0`, then `d ∣ i`.
-* `Nat.pow_dvd_of_pow_add_dvd_mul`: if `ℓ ^ (n + d) ∣ d * e` with `d ≠ 0`, then `ℓ ^ n ∣ e`.
+* {forward}`Nat.dvd_of_forall_pow_dvd_mul_pow`: if $`d^{m + 1} \mid c \cdot i^{m + 1}` for every
+  $`m`, with $`c \ne 0`, then $`d \mid i`.
+* {forward}`Nat.pow_dvd_of_pow_add_dvd_mul`: if $`\mathcal{l}^{n + d} \mid d \cdot e` with
+  $`d \ne 0`, then $`\mathcal{l}^n \mid e`.
 -/
 
 public section
 
 namespace Nat
 
-/-- **A fixed factor does not survive taking powers.** If `d ^ (m + 1)` divides `c * i ^ (m + 1)`
-for every `m`, with `c` nonzero, then `d` divides `i`: for each prime the exponent in `d`
-exceeds that in `i` by at most `v_p(c) / (m + 1)`. -/
+/-- *A fixed factor does not survive taking powers.* If $`d^{m + 1}` divides $`c \cdot i^{m + 1}`
+for every $`m`, with {lean}`c` nonzero, then {lean}`d` divides {lean}`i`: for each prime the
+exponent in {lean}`d` exceeds that in {lean}`i` by at most $`v_p(c) / (m + 1)`. -/
 theorem dvd_of_forall_pow_dvd_mul_pow {d c i : ℕ} (hc : c ≠ 0)
     (h : ∀ m : ℕ, d ^ (m + 1) ∣ c * i ^ (m + 1)) : d ∣ i := by
   rcases eq_or_ne i 0 with rfl | hi
@@ -47,8 +51,9 @@ theorem dvd_of_forall_pow_dvd_mul_pow {d c i : ℕ} (hc : c ≠ 0)
   by_contra hlt
   nlinarith [not_le.mp hlt]
 
-/-- **A fixed factor is absorbed by its own size.** If `ℓ ^ (n + d) ∣ d * e` with `d ≠ 0`, then
-`ℓ ^ n ∣ e`: at each prime `p`, the exponent of `p` in `d` is less than `d`. -/
+/-- *A fixed factor is absorbed by its own size.* If $`\mathcal{l}^{n + d} \mid d \cdot e` with
+$`d \ne 0`, then $`\mathcal{l}^n \mid e`: at each prime $`p`, the exponent of $`p` in {lean}`d` is
+less than {lean}`d`. -/
 theorem pow_dvd_of_pow_add_dvd_mul {ℓ n d e : ℕ} (hd : d ≠ 0)
     (h : ℓ ^ (n + d) ∣ d * e) : ℓ ^ n ∣ e := by
   rcases eq_or_ne e 0 with rfl | he

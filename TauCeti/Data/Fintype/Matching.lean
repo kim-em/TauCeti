@@ -9,6 +9,8 @@ public import TauCeti.Data.Fintype.Fiber
 import Mathlib.Logic.Equiv.Fintype
 import Mathlib.Data.Fin.Embedding
 
+set_option doc.verso true
+
 /-!
 # Matching finite families with different multiplicities
 
@@ -18,7 +20,7 @@ bounded by the sum of the positive multiplicity differences. Applied to cell lab
 this bounds the number of vertices that must move when a partition is rebalanced.
 
 The construction extends a fiberwise partial matching using
-`Equiv.Perm.exists_extending_pair`.
+{name}`Equiv.Perm.exists_extending_pair`.
 -/
 
 public section

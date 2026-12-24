@@ -8,19 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transferring the least mass of a finite set to a new coordinate
 
-Given a nonnegative vector `x : ι →₀ ℝ`, a finite set `σ` of coordinates and a coordinate
-`v ∉ σ`, move the mass `x a` of a least coordinate `a ∈ σ` off `σ` by subtracting it
-from every coordinate of `σ` and adding `σ.card` times it to `v`. The result is nonnegative, has
-the same total mass as `x`, and vanishes at `a`.
+Given a nonnegative vector $`x`, a finitely supported function from $`\iota` to $`\mathbb{R}`, a
+finite set $`\sigma` of coordinates and a coordinate $`v \notin \sigma`, move the mass $`x(a)` of a
+least coordinate $`a \in \sigma` off $`\sigma` by subtracting it from every coordinate of $`\sigma`
+and adding $`|\sigma|` times it to $`v`. The result is nonnegative, has the same total mass as $`x`,
+and vanishes at $`a`.
 
 ## Main declarations
 
-* `Finsupp.exists_transfer_vector`: the transferred vector, with its coordinate formula,
-  nonnegativity, vanishing at `a`, and preservation of the total mass.
+* {forward}`Finsupp.exists_transfer_vector`: the transferred vector, with its coordinate formula,
+  nonnegativity, vanishing at $`a`, and preservation of the total mass.
 -/
 
 public section
@@ -29,8 +33,9 @@ namespace Finsupp
 
 variable {ι : Type*} [DecidableEq ι] {σ : Finset ι} {v : ι}
 
-/-- Moving the mass `x a` of a least coordinate `a` on the starred face `σ` to the new vertex `v`
-gives a nonnegative vector of the same total mass whose coordinate at `a` is zero. -/
+/-- Moving the mass {lean}`x a` of a least coordinate {lean}`a` on the starred face {lean}`σ` to the
+new vertex {lean}`v` gives a nonnegative vector of the same total mass whose coordinate at {lean}`a`
+is zero. -/
 theorem exists_transfer_vector (hvσ : v ∉ σ) {x : ι →₀ ℝ} (hxpos : ∀ i, 0 ≤ x i)
     {a : ι} (haσ : a ∈ σ)
     (hmin : ∀ i ∈ σ, x a ≤ x i) :

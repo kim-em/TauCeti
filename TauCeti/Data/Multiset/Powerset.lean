@@ -10,16 +10,20 @@ public import Mathlib.Algebra.BigOperators.Ring.Multiset
 public import Mathlib.Data.Multiset.Powerset
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Multiset.Bind
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting sub-multisets
 
-`Multiset.powersetCard n s` lists the sub-multisets of `s` of cardinality `n`, one for each choice
-of `n` of the copies of elements in `s`, so a sub-multiset may occur several times. This file counts
-the occurrences of a sub-multiset without repetition
-(`Multiset.count_powersetCard_of_nodup`): it is the number of ways to choose one copy in `s` of each
-of its elements. It also describes the sub-multisets of a sum `s + t`, and their products, through
-those of `s` and `t` (`Multiset.powersetCard_add`, `Multiset.map_prod_powersetCard_add`).
+{forward_lean}`Multiset.powersetCard n s` lists the sub-multisets of $`s` of cardinality $`n`, one
+for each choice of $`n` of the copies of elements in $`s`, so a sub-multiset may occur several
+times. This file counts the occurrences of a sub-multiset without repetition
+({forward}`Multiset.count_powersetCard_of_nodup`): it is the number of ways to choose one copy in
+$`s` of each of its elements. It also describes the sub-multisets of a sum $`s + t`, and their
+products, through those of $`s` and $`t` ({forward}`Multiset.powersetCard_add`,
+{forward}`Multiset.map_prod_powersetCard_add`).
 -/
 
 public section
@@ -28,8 +32,9 @@ namespace Multiset
 
 variable {α : Type*}
 
-/-- **Sub-multisets of a sum.** A sub-multiset of cardinality `n` of `s + t` is a sub-multiset of
-`s` of cardinality `i` together with one of `t` of cardinality `j`, for `i + j = n`. -/
+/-- *Sub-multisets of a sum.* A sub-multiset of cardinality {lean}`n` of $`s + t` is a sub-multiset
+of {lean}`s` of cardinality $`i` together with one of {lean}`t` of cardinality $`j`, for
+$`i + j = n`. -/
 theorem powersetCard_add (n : ℕ) (s t : Multiset α) :
     (s + t).powersetCard n = ∑ p ∈ Finset.antidiagonal n,
       (s.powersetCard p.1 ×ˢ t.powersetCard p.2).map fun x ↦ x.1 + x.2 := by
@@ -53,9 +58,9 @@ theorem powersetCard_add (n : ℕ) (s t : Multiset α) :
       rw [← map_id (t.powersetCard p.2), ← prodMap_map_product, map_map]
       simp
 
-/-- **Products of sub-multisets of a sum.** The products of the `n`-element sub-multisets of
-`s + t` are the products `x * y` with `x` the product of an `i`-element sub-multiset of `s` and `y`
-that of a `j`-element sub-multiset of `t`, for `i + j = n`. -/
+/-- *Products of sub-multisets of a sum.* The products of the {lean}`n`-element sub-multisets of
+$`s + t` are the products $`x \cdot y` with $`x` the product of an $`i`-element sub-multiset of
+{lean}`s` and $`y` that of a $`j`-element sub-multiset of {lean}`t`, for $`i + j = n`. -/
 theorem map_prod_powersetCard_add {M : Type*} [CommMonoid M] (n : ℕ) (s t : Multiset M) :
     ((s + t).powersetCard n).map prod = ∑ p ∈ Finset.antidiagonal n,
       ((s.powersetCard p.1).map prod ×ˢ (t.powersetCard p.2).map prod).map fun x ↦ x.1 * x.2 := by
@@ -64,9 +69,10 @@ theorem map_prod_powersetCard_add {M : Type*} [CommMonoid M] (n : ℕ) (s t : Mu
 
 variable [DecidableEq α]
 
-/-- **Counting sub-multisets.** A multiset `t` without repetition occurs in the multiset of
-sub-multisets of `s` of cardinality `card t` exactly `∏_{a ∈ t} count a s` times: one occurrence for
-each choice of a copy in `s` of every element of `t`. -/
+/-- *Counting sub-multisets.* A multiset {lean}`t` without repetition occurs in the multiset of
+sub-multisets of {lean}`s` of cardinality {lean}`card t` exactly
+$`\prod_{a \in t} \operatorname{count}(a, s)` times: one occurrence for each choice of a copy in
+{lean}`s` of every element of {lean}`t`. -/
 theorem count_powersetCard_of_nodup {t : Multiset α} (ht : t.Nodup) (s : Multiset α) :
     (s.powersetCard (card t)).count t = (t.map fun a ↦ s.count a).prod := by
   induction s using Multiset.induction_on generalizing t with

@@ -8,32 +8,38 @@ module
 public import Mathlib.Algebra.Group.Defs
 import Mathlib.Algebra.Order.Ring.Int
 import Mathlib.Tactic.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness for the Pascal recurrence on `ℤ × ℤ × ℤ`
+# Uniqueness for the Pascal recurrence on $`\mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}`
 
-An `AddZeroClass`-valued function `D : ℤ → ℤ → ℤ → G` satisfying the Pascal-type recurrence
+An {name}`AddZeroClass`-valued function $`D : \mathbb{Z} \to \mathbb{Z} \to \mathbb{Z} \to G`
+satisfying the Pascal-type recurrence
 
-`D (p + 1) q s = D p q (s + 1) + D p (q + 1) s`
+$`D(p + 1, q, s) = D(p, q, s + 1) + D(p, q + 1, s)`
 
-and vanishing on the two coordinate planes `p = 0` and `q = 0` vanishes identically on `ℤ × ℤ × ℤ`.
-Starting from `p = 0` and `q = 0`, upward induction on `p : ℕ` and `q : ℕ` covers the nonnegative
-quadrant, while downward induction on `-p : ℕ` and `-q : ℕ` using `D (p + 1) q (s - 1) = ...`
-covers negative indices.
+and vanishing on the two coordinate planes $`p = 0` and $`q = 0` vanishes identically on
+$`\mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}`. Starting from $`p = 0` and $`q = 0`, upward
+induction on $`p : \mathbb{N}` and $`q : \mathbb{N}` covers the nonnegative quadrant, while downward
+induction on $`-p : \mathbb{N}` and $`-q : \mathbb{N}` using $`D(p + 1, q, s - 1) = \dots` covers
+negative indices.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_pascal_recurrence`: uniqueness of the zero solution to the Pascal
-  recurrence on `ℤ × ℤ × ℤ` vanishing on both coordinate planes.
+* {forward}`TauCeti.eq_zero_of_pascal_recurrence`: uniqueness of the zero solution to the Pascal
+  recurrence on $`\mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}` vanishing on both coordinate
+  planes.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- An `AddZeroClass`-valued function on `ℤ × ℤ × ℤ` satisfying the Pascal recurrence
-`D (p + 1) q s = D p q (s + 1) + D p (q + 1) s` and vanishing on the two axes `p = 0` and `q = 0`
-vanishes everywhere. -/
+/-- An {name}`AddZeroClass`-valued function on $`\mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}`
+satisfying the Pascal recurrence $`D(p + 1, q, s) = D(p, q, s + 1) + D(p, q + 1, s)` and vanishing
+on the two axes $`p = 0` and $`q = 0` vanishes everywhere. -/
 theorem eq_zero_of_pascal_recurrence {G : Type*} [AddZeroClass G] (D : ℤ → ℤ → ℤ → G)
     (hrec : ∀ p q s : ℤ, D (p + 1) q s = D p q (s + 1) + D p (q + 1) s)
     (h0n : ∀ q s : ℤ, D 0 q s = 0) (hm0 : ∀ p s : ℤ, D p 0 s = 0) (m n r : ℤ) :

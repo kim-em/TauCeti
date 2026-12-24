@@ -9,16 +9,20 @@ public import TauCeti.Algebra.Order.Quantale
 public import TauCeti.Data.EReal.Operations
 import Mathlib.Order.GaloisConnection.Basic
 
+set_option doc.verso true
+
 /-!
 # Additive residuation on extended real numbers
 
-Extended real addition distributes over arbitrary suprema, including the empty supremum:
-Mathlib's convention makes `⊥` absorbing. Thus `EReal` is an additive quantale, and Mathlib's
-`AddQuantale.rightAddResiduation a c` is the largest `b` with `a + b ≤ c`.
+Extended real addition distributes over arbitrary suprema, including the empty supremum: Mathlib's
+convention makes {lean}`(⊥ : EReal)` absorbing. Thus {name}`EReal` is an additive quantale, and
+Mathlib's {lean}`fun a c : EReal => AddQuantale.rightAddResiduation a c` is the largest $`b` with
+$`a + b \le c`.
 
-This residual is safe subtraction for extended-cost dual constraints. It agrees with `c - a`
-except that it is `⊤` when `c = ⊤` or `a = ⊥`. In particular the residual of `⊤` by `⊤`
-is `⊤`, whereas ordinary `EReal` subtraction gives `⊥`.
+This residual is safe subtraction for extended-cost dual constraints. It agrees with $`c - a` except
+that it is {lean}`(⊤ : EReal)` when $`c = \top` or $`a = \bot`. In particular the residual of
+{lean}`(⊤ : EReal)` by {lean}`(⊤ : EReal)` is {lean}`(⊤ : EReal)`, whereas ordinary {name}`EReal`
+subtraction gives {lean}`(⊥ : EReal)`.
 
 The construction uses Mathlib's additive quantale and Galois connection APIs.
 -/

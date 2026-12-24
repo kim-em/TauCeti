@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Data.Finsupp.MonomialOrder
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about monomial orders
 
-* `MonomialOrder.toSyn_lt_toSyn_add`: a proper multiple of an exponent is larger in every monomial
-  order.
-* `MonomialOrder.toSyn_lt_toSyn_mapDomain_swap`: exchanging the exponents of two variables so that
-  the larger variable carries the larger exponent gives a larger exponent.
-* `MonomialOrder.toSyn_sum_single_lt_of_card_eq`: among the subsets of a finite set `s` of
-  variables with a given number of elements, the subset closed upwards in `s` has the largest
-  squarefree exponent `∑ i ∈ t, single i 1`.
+* {forward}`MonomialOrder.toSyn_lt_toSyn_add`: a proper multiple of an exponent is larger in every
+  monomial order.
+* {forward}`MonomialOrder.toSyn_lt_toSyn_mapDomain_swap`: exchanging the exponents of two variables
+  so that the larger variable carries the larger exponent gives a larger exponent.
+* {forward}`MonomialOrder.toSyn_sum_single_lt_of_card_eq`: among the subsets of a finite set $`s` of
+  variables with a given number of elements, the subset closed upwards in $`s` has the largest
+  squarefree exponent {forward_lean (ns := Finsupp)}`∑ i ∈ t, single i (1 : ℕ)`.
 
 The last two statements are the exchange argument computing the leading exponents of elementary
 symmetric polynomials and of polynomials invariant under transpositions of variables.
 
-Finally, `MonomialOrder.single_lex_lt_single_of_lt` says that for the lexicographic order every
-power of a variable `Xⱼ` lies below every power `Xᵢ ^ d`, `d ≠ 0`, of a larger variable (`i < j`).
+Finally, {forward}`MonomialOrder.single_lex_lt_single_of_lt` says that for the lexicographic order
+every power of a variable $`X_j` lies below every power $`X_i^d`, $`d \ne 0`, of a larger variable
+($`i < j`).
 -/
 
 public section
@@ -39,8 +43,8 @@ theorem toSyn_lt_toSyn_add (m : MonomialOrder σ) (k : σ →₀ ℕ) {s : σ �
     m.toSyn k < m.toSyn (k + s) :=
   m.toSyn_strictMono (lt_add_of_pos_right k (pos_iff_ne_zero.mpr hs))
 
-/-- Exchanging the exponents of two variables `X i > X j` increases an exponent `e` with
-`e i < e j`: the larger variable then carries the larger exponent. -/
+/-- Exchanging the exponents of two variables $`X_i > X_j` increases an exponent {lean}`e` with
+{lean}`e i < e j`: the larger variable then carries the larger exponent. -/
 theorem toSyn_lt_toSyn_mapDomain_swap [DecidableEq σ] (m : MonomialOrder σ) {i j : σ}
     {e : σ →₀ ℕ} (hij : m.toSyn (single j 1) < m.toSyn (single i 1)) (he : e i < e j) :
     m.toSyn e < m.toSyn (e.mapDomain (Equiv.swap i j)) := by
@@ -74,9 +78,10 @@ theorem toSyn_lt_toSyn_mapDomain_swap [DecidableEq σ] (m : MonomialOrder σ) {i
   rw [map_add, map_add, ← smul_single_one j k, ← smul_single_one i k, map_nsmul, map_nsmul]
   exact add_lt_add_right (nsmul_lt_nsmul_right (Nat.sub_ne_zero_of_lt he) hij) _
 
-/-- Among the subsets `u` of a finite set `s` of variables with as many elements as `t ⊆ s`, the
-subset `t` has the largest squarefree exponent `∑ i ∈ t, single i 1` if it is closed upwards in
-`s`: every variable of `s` larger than a variable of `t` belongs to `t`. -/
+/-- Among the subsets {lean}`u` of a finite set {lean}`s` of variables with as many elements as
+$`t \subseteq s`, the subset {lean}`t` has the largest squarefree exponent
+{lean}`∑ i ∈ t, single i 1` if it is closed upwards in {lean}`s`: every variable of {lean}`s` larger
+than a variable of {lean}`t` belongs to {lean}`t`. -/
 theorem toSyn_sum_single_lt_of_card_eq (m : MonomialOrder σ) {s t u : Finset σ} (ht : t ⊆ s)
     (hup : ∀ i ∈ t, ∀ j ∈ s, m.toSyn (single i 1) < m.toSyn (single j 1) → j ∈ t)
     (hu : u ⊆ s) (hcard : u.card = t.card) (hut : u ≠ t) :
@@ -117,8 +122,8 @@ theorem toSyn_sum_single_lt_of_card_eq (m : MonomialOrder σ) {s t u : Finset σ
     have := Finset.card_pos.2 ⟨j, hju⟩
     omega
 
-/-- For the lexicographic order, every power of a variable `Xⱼ` lies below every power `Xᵢ ^ d`,
-`d ≠ 0`, of a larger variable `Xᵢ`, that is, one with `i < j`. -/
+/-- For the lexicographic order, every power of a variable $`X_j` lies below every power $`X_i^d`,
+$`d \ne 0`, of a larger variable $`X_i`, that is, one with $`i < j`. -/
 theorem single_lex_lt_single_of_lt [LinearOrder σ] [WellFoundedGT σ] {i j : σ} (hij : i < j)
     (e : ℕ) {d : ℕ} (hd : d ≠ 0) : single j e ≺[lex] single i d := by
   rw [lex_lt_iff, Finsupp.Lex.lt_iff]

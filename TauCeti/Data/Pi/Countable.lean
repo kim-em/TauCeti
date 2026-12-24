@@ -9,21 +9,24 @@ public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Set.Countable
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countability of sequence spaces
 
-Sequence spaces such as Cantor space `ℕ → Bool` are uncountable, while their eventually constant
-points form a countable set. Together these let a point of Cantor space be chosen outside any
-countable family of translates of the eventually constant sequences, as in the proof of
+Sequence spaces such as Cantor space {lean}`ℕ → Bool` are uncountable, while their eventually
+constant points form a countable set. Together these let a point of Cantor space be chosen outside
+any countable family of translates of the eventually constant sequences, as in the proof of
 Sierpiński's characterization of the rationals.
 
 ## Main results
 
-* `Pi.uncountable_of_left`: a product of nontrivial types over an infinite index type is
+* {forward}`Pi.uncountable_of_left`: a product of nontrivial types over an infinite index type is
   uncountable, by Cantor's diagonal argument.
-* `TauCeti.countable_setOf_eventually_eq`: the sequences in a countable type that are eventually
-  equal to a given value form a countable set.
+* {forward}`TauCeti.countable_setOf_eventually_eq`: the sequences in a countable type that are
+  eventually equal to a given value form a countable set.
 -/
 
 public section
@@ -48,8 +51,8 @@ instance Pi.uncountable_of_left {ι : Type*} {π : ι → Type*} [∀ i, Nontriv
 
 namespace TauCeti
 
-/-- The sequences in a countable type `α` that are eventually equal to `b` form a countable
-set. -/
+/-- The sequences in a countable type {lean}`α` that are eventually equal to {lean}`b` form a
+countable set. -/
 theorem countable_setOf_eventually_eq {α : Type*} [Countable α] (b : α) :
     {s : ℕ → α | ∀ᶠ n in atTop, s n = b}.Countable := by
   refine (countable_range fun l : List α => fun n => l.getD n b).mono fun s hs => ?_

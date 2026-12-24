@@ -8,25 +8,30 @@ module
 public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Order.Prod.Lex.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lexicographic order on `Fin a × Fin b`
+# The lexicographic order on {forward_lean}`Fin a × Fin b`
 
-The equivalence `finProdFinEquiv : Fin a × Fin b ≃ Fin (a * b)`, which sends `(u, v)` to
-`v + b * u`, is strictly monotone for the lexicographic order on `Fin a × Fin b`.
+The equivalence {forward_lean}`(finProdFinEquiv : Fin a × Fin b ≃ Fin (a * b))`, which sends
+$`(u, v)` to $`v + b \cdot u`, is strictly monotone for the lexicographic order on
+{forward_lean}`Fin a × Fin b`.
 
 ## Main statements
 
-* `TauCeti.strictMono_finProdFinEquiv_ofLex`: `p ↦ finProdFinEquiv (ofLex p)` is strictly
-  monotone on `Fin a ×ₗ Fin b`.
+* {forward}`TauCeti.strictMono_finProdFinEquiv_ofLex`:
+  {forward_lean}`fun (p : Fin a ×ₗ Fin b) ↦ finProdFinEquiv (ofLex p)` is strictly monotone on
+  {forward_lean}`Fin a ×ₗ Fin b`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The equivalence `finProdFinEquiv`, which sends `(u, v)` to `v + b * u`, is strictly monotone
-for the lexicographic order on `Fin a × Fin b`. -/
+/-- The equivalence {name}`finProdFinEquiv`, which sends $`(u, v)` to $`v + b \cdot u`, is strictly
+monotone for the lexicographic order on {forward_lean}`Fin a × Fin b`. -/
 theorem strictMono_finProdFinEquiv_ofLex {a b : ℕ} :
     StrictMono fun p : Fin a ×ₗ Fin b ↦ finProdFinEquiv (ofLex p) := by
   intro p q hpq

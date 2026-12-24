@@ -8,41 +8,47 @@ module
 public import Mathlib.Algebra.BigOperators.Fin
 
 import Mathlib.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial products of tuples
 
-This file collects facts about the partial products `Fin.partialProd` and partial sums
-`Fin.partialSum` of a tuple, and about products over `Fin n` of families equal to `1` beyond an
-index.
+This file collects facts about the partial products {name}`Fin.partialProd` and partial sums
+{name}`Fin.partialSum` of a tuple, and about products over {forward_lean}`Fin n` of families equal
+to $`1` beyond an index.
 
 ## Main results
 
-* `Fin.sum_univ_eq_sum_castLE_add`: a sum over `Fin n` of a family vanishing beyond `i`
-  splits as its sum over the first `i` indices plus its value at `i`.
-* `Fin.map_partialProd`, `Fin.comp_partialProd`: applying a monoid homomorphism entrywise commutes
-  with `Fin.partialProd` (`Fin.map_partialSum` and `Fin.comp_partialSum` for `Fin.partialSum`).
-* `Fin.forall_eq_prod_Iio_iff`, `Fin.forall_eq_sum_Iio_iff`: a family on `Fin k` is the family of
-  partial products (sums) over `Finset.Iio` of `f` exactly when it starts at `1` (`0`) and each
-  step multiplies by (adds) the corresponding value of `f`.
-* `Fin.partialProd_one`, `Fin.partialSum_one`: the first partial product (sum) of a tuple in a
-  monoid is its first entry.
-* `Fin.partialProd_last_eq_mul_tail`, `Fin.partialProd_last_eq_init_mul`: the final partial
-  product of a tuple in a monoid, split at its first or its last entry.
-* `Fin.partialProd_last_eq_prod_ofFn` and `Fin.partialSum_last_eq_sum_ofFn`: the final partial
-  product (sum) is the ordered product (sum) of all the entries, in any monoid.
-* `Fin.partialProd_last`: the final partial product is the product of all the entries.
-* `Fin.partialSum_last`: the final partial sum is the sum of all the entries.
-* `Fin.last_mul_partialProd`: the last entry times the final partial product of the initial
+* {forward}`Fin.sum_univ_eq_sum_castLE_add`: a sum over {forward_lean}`Fin n` of a family vanishing
+  beyond $`i` splits as its sum over the first $`i` indices plus its value at $`i`.
+* {forward}`Fin.map_partialProd`, {forward}`Fin.comp_partialProd`: applying a monoid homomorphism
+  entrywise commutes with {name}`Fin.partialProd` ({forward}`Fin.map_partialSum` and
+  {forward}`Fin.comp_partialSum` for {name}`Fin.partialSum`).
+* {forward}`Fin.forall_eq_prod_Iio_iff`, {forward}`Fin.forall_eq_sum_Iio_iff`: a family on
+  {forward_lean}`Fin k` is the family of partial products (sums) over {name}`Finset.Iio` of $`f`
+  exactly when it starts at $`1` ($`0`) and each step multiplies by (adds) the corresponding value
+  of $`f`.
+* {forward}`Fin.partialProd_one`, {forward}`Fin.partialSum_one`: the first partial product (sum) of
+  a tuple in a monoid is its first entry.
+* {forward}`Fin.partialProd_last_eq_mul_tail`, {forward}`Fin.partialProd_last_eq_init_mul`: the
+  final partial product of a tuple in a monoid, split at its first or its last entry.
+* {forward}`Fin.partialProd_last_eq_prod_ofFn` and {forward}`Fin.partialSum_last_eq_sum_ofFn`: the
+  final partial product (sum) is the ordered product (sum) of all the entries, in any monoid.
+* {forward}`Fin.partialProd_last`: the final partial product is the product of all the entries.
+* {forward}`Fin.partialSum_last`: the final partial sum is the sum of all the entries.
+* {forward}`Fin.last_mul_partialProd`: the last entry times the final partial product of the initial
   segment is the product of all the entries of a tuple in a commutative monoid.
-* `Fin.apply_last_mul_inv_mul_partialProd_last`: in a group, for a tuple `y` and an element `g`,
-  `y (last n) * (g * partialProd y (last (n + 1)))⁻¹ = (g * partialProd (init y) (last n))⁻¹`,
-  that is, the last entry of `y` cancels on the left of the inverse of `g` times the final partial
+* {forward}`Fin.apply_last_mul_inv_mul_partialProd_last`: in a group, for a tuple $`y` and an
+  element $`g`,
+  {forward_lean (ns := Fin)}`∀ {G : Type} [Group G] {n : ℕ} (y : Fin (n + 1) → G) (g : G), y (last n) * (g * partialProd y (last (n + 1)))⁻¹ = (g * partialProd (init y) (last n))⁻¹`,
+  that is, the last entry of $`y` cancels on the left of the inverse of $`g` times the final partial
   product.
-* `Fin.partialProd_contractNth_castSucc`: multiplying two adjacent entries of a tuple does not
-  change its final partial product.
-* `Fin.prod_contractNth_castSucc` and `Fin.sum_contractNth_castSucc`: multiplying (adding) two
-  adjacent entries of a tuple does not change the product (sum) of all its entries.
+* {forward}`Fin.partialProd_contractNth_castSucc`: multiplying two adjacent entries of a tuple does
+  not change its final partial product.
+* {forward}`Fin.prod_contractNth_castSucc` and {forward}`Fin.sum_contractNth_castSucc`: multiplying
+  (adding) two adjacent entries of a tuple does not change the product (sum) of all its entries.
 -/
 
 public section
@@ -61,10 +67,10 @@ theorem partialProd_last {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin n → M) 
     partialProd f (last n) = ∏ i, f i := by
   rw [partialProd_last_eq_prod_ofFn, prod_ofFn]
 
-/-- The partial product up to the `i`-th entry is the product of the entries of index less than
-`i`. -/
-@[to_additive /-- The partial sum up to the `i`-th entry is the sum of the entries of index less
-than `i`. -/]
+/-- The partial product up to the {lean}`i`-th entry is the product of the entries of index less
+than {lean}`i`. -/
+@[to_additive /-- The partial sum up to the {lean}`i`-th entry is the sum of the entries of index
+less than {lean}`i`. -/]
 theorem partialProd_castSucc {M : Type*} [CommMonoid M] {n : ℕ} (f : Fin (n + 1) → M)
     (i : Fin (n + 1)) : partialProd f i.castSucc = ∏ k < i, f k := by
   rw [partialProd, val_castSucc, List.prod_take_ofFn]
@@ -108,7 +114,7 @@ theorem partialProd_last_eq_init_mul {M : Type*} [Monoid M] {n : ℕ} (y : Fin (
     partialProd y (last (n + 1)) = partialProd (init y) (last n) * y (last n) := by
   rw [← succ_last, partialProd_succ, partialProd_init]
 
-/-- The last entry of a tuple cancels against the inverse of `g` times the final partial
+/-- The last entry of a tuple cancels against the inverse of {lean}`g` times the final partial
 product. -/
 theorem apply_last_mul_inv_mul_partialProd_last {G : Type*} [Group G] {n : ℕ}
     (y : Fin (n + 1) → G) (g : G) :
@@ -131,18 +137,18 @@ theorem map_partialProd {G H F : Type*} [Monoid G] [Monoid H] [FunLike F G H]
     φ (partialProd x i) = partialProd (φ ∘ x) i := by
   simp [partialProd, map_list_prod, List.map_take, List.map_ofFn]
 
-/-- Composing a monoid homomorphism with `Fin.partialProd` applies it entrywise. -/
-@[to_additive /-- Composing an additive monoid homomorphism with `Fin.partialSum` applies it
+/-- Composing a monoid homomorphism with {name}`Fin.partialProd` applies it entrywise. -/
+@[to_additive /-- Composing an additive monoid homomorphism with {name}`Fin.partialSum` applies it
 entrywise. -/]
 theorem comp_partialProd {G H F : Type*} [Monoid G] [Monoid H] [FunLike F G H]
     [MonoidHomClass F G H] (φ : F) {n : ℕ} (x : Fin n → G) :
     φ ∘ partialProd x = partialProd (φ ∘ x) :=
   funext (map_partialProd φ x)
 
-/-- A product over `Fin n` of a family equal to `1` beyond `i` is its product over the first
-`i` indices times its value at `i`. -/
-@[to_additive /-- A sum over `Fin n` of a family vanishing beyond `i` is its sum over the
-first `i` indices plus its value at `i`. -/]
+/-- A product over {lean}`Fin n` of a family equal to $`1` beyond {lean}`i` is its product over the
+first {lean}`i` indices times its value at {lean}`i`. -/
+@[to_additive /-- A sum over {lean}`Fin n` of a family vanishing beyond {lean}`i` is its sum over
+the first {lean}`i` indices plus its value at {lean}`i`. -/]
 theorem prod_univ_eq_prod_castLE_mul {M : Type*} [CommMonoid M] {n : ℕ} (i : Fin n)
     (f : Fin n → M) (hf : ∀ j, i < j → f j = 1) :
     ∏ j, f j = (∏ j : Fin i, f (castLE i.is_lt.le j)) * f i := by
@@ -154,12 +160,12 @@ theorem prod_univ_eq_prod_castLE_mul {M : Type*} [CommMonoid M] {n : ℕ} (i : F
     Finset.prod_map]
   simp only [castLEEmb_apply]
 
-/-- A family on `Fin k` is the family of partial products over `Finset.Iio` of `f` exactly when
-it starts at `1` and each successive term is the previous one times the corresponding value
-of `f`. -/
-@[to_additive /-- A family on `Fin k` is the family of partial sums over `Finset.Iio` of `f`
-exactly when it starts at `0` and each successive term is the previous one plus the
-corresponding value of `f`. -/]
+/-- A family on {lean}`Fin k` is the family of partial products over {name}`Finset.Iio` of {lean}`f`
+exactly when it starts at $`1` and each successive term is the previous one times the corresponding
+value of {lean}`f`. -/
+@[to_additive /-- A family on {lean}`Fin k` is the family of partial sums over {name}`Finset.Iio` of
+{lean}`f` exactly when it starts at $`0` and each successive term is the previous one plus the
+corresponding value of {lean}`f`. -/]
 theorem forall_eq_prod_Iio_iff {M : Type*} [CommMonoid M] {k : ℕ} (s f : Fin k → M) :
     (∀ i, s i = ∏ l ∈ Finset.Iio i, f l) ↔
       (∀ i : Fin k, i.val = 0 → s i = 1) ∧
