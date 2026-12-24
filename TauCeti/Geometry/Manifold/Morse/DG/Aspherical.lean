@@ -10,82 +10,86 @@ public import TauCeti.Geometry.Manifold.Morse.DG.Fibration
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Representing
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 import TauCeti.Geometry.Manifold.Morse.DG.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibration comparison of the DG Morse complex over an aspherical space
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient, `θ : M → Y` a map sending every critical point to `y₀`, and `m` the
-Barraud–Cornea cocycle of a twisting chain system, over the chains `C_*(Ω_{y₀} Y)` on the Moore
-loops at `y₀`. Brown's theorem makes the Morse fibration comparison of a map `p : Z → Y` a
-quasi-isomorphism, when the end points of its Moore-path replacement lie in a CW complex `W ⊆ Y`
-containing the path component of `y₀`, as soon as the path-loop fibration has the homology of a
-point (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
-When a critical point `q` lies below all the others, this reduces to a statement about the DG
-Morse complex with coefficients in the loop chains themselves: its cycles whose coefficient at `q`
-has augmentation zero are boundaries (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient, $`\theta : M \to Y` a map sending every critical point to $`y_0`, and $`m` the
+Barraud–Cornea cocycle of a twisting chain system, over the chains $`C_*(\Omega_{y_0} Y)` on the
+Moore loops at $`y_0`. Brown's theorem makes the Morse fibration comparison of a map $`p : Z \to Y`
+a quasi-isomorphism, when the end points of its Moore-path replacement lie in a CW complex
+$`W \subseteq Y` containing the path component of $`y_0`, as soon as the path-loop fibration has the
+homology of a point (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
+When a critical point $`q` lies below all the others, this reduces to a statement about the DG Morse
+complex with coefficients in the loop chains themselves: its cycles whose coefficient at $`q` has
+augmentation zero are boundaries (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`).
 
-When `Y` is aspherical, `π_(n + 2)(Y, y₀) = 0` for every `n`, the loop chains are quasi-isomorphic
-to the group ring `R[π₁(Y, y₀)]` through the degree-zero truncation, and so is the DG Morse complex
-with coefficients in the loop chains to the twisted complex over the group ring of the truncated
-cocycle (in the namespace `TauCeti.TwistingCocycle`,
-`exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`).
-That complex is the module of functions from the critical points to `R[π₁(Y, y₀)]` with the
-differential `(D v) y = Σ_x v x * T (m x y)`, where `T` is the truncation; the entries
-`T (m x y)` vanish unless `ind x - ind y = 1`, since the truncation kills the chains of positive
-dimension. So over an
-aspherical space the path-loop hypothesis, and with it the fibration theorem, reduce to the
-statement that the cycles of this complex over the group ring whose coefficient at `q` has
-augmentation zero are boundaries (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra`). For a
-closed aspherical manifold `Y = M` and `θ` homotopic to the identity and sending every critical
-point to `y₀`, that statement is the acyclicity, away from the minimum, of the Morse complex of the
-contractible universal cover; it is not proved here.
+When $`Y` is aspherical, $`\pi_{n + 2}(Y, y_0) = 0` for every $`n`, the loop chains are
+quasi-isomorphic to the group ring $`R[\pi_1(Y, y_0)]` through the degree-zero truncation, and so is
+the DG Morse complex with coefficients in the loop chains to the twisted complex over the group ring
+of the truncated cocycle (in the namespace {name}`TauCeti.TwistingCocycle`,
+{name (full := TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom)}`exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`).
+That complex is the module of functions from the critical points to $`R[\pi_1(Y, y_0)]` with the
+differential $`(D(v))(y) = \Sigma_x(v, x) \cdot T(m(x, y))`, where $`T` is the truncation; the
+entries $`T(m(x, y))` vanish unless $`\operatorname{ind}(x) - \operatorname{ind}(y) = 1`, since the
+truncation kills the chains of positive dimension. So over an aspherical space the path-loop
+hypothesis, and with it the fibration theorem, reduce to the statement that the cycles of this
+complex over the group ring whose coefficient at $`q` has augmentation zero are boundaries (in the
+namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra`).
+For a closed aspherical manifold $`Y = M` and $`\theta` homotopic to the identity and sending every
+critical point to $`y_0`, that statement is the acyclicity, away from the minimum, of the Morse
+complex of the contractible universal cover; it is not proved here.
 
-The two hypotheses at `q` hold for the Morse index and the mod-two chain systems as soon as `q` is
-the only critical point of index `0`: then every critical point of index `1` has two trajectories
-to `q`, so with coefficients in which `2 = 0` and every trajectory weighted `1` the entries `m x q`
-have augmentation zero, and the Latour cell of `q` is a point, whose fundamental chains have unit
-augmentation. So with the Morse index as grading, coefficients in which `2 = 0`, and chain systems
-giving every trajectory into `q` the coefficient `1` and the cell of `q` a fundamental chain, the
-fibration comparison over an aspherical space is a quasi-isomorphism as soon as the twisted complex
-over the group ring is acyclic away from `q` (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero`).
+The two hypotheses at $`q` hold for the Morse index and the mod-two chain systems as soon as $`q` is
+the only critical point of index $`0`: then every critical point of index $`1` has two trajectories
+to $`q`, so with coefficients in which $`2 = 0` and every trajectory weighted $`1` the entries
+$`m(x, q)` have augmentation zero, and the Latour cell of $`q` is a point, whose fundamental chains
+have unit augmentation. So with the Morse index as grading, coefficients in which $`2 = 0`, and
+chain systems giving every trajectory into $`q` the coefficient $`1` and the cell of $`q` a
+fundamental chain, the fibration comparison over an aspherical space is a quasi-isomorphism as soon
+as the twisted complex over the group ring is acyclic away from $`q` (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero`).
 
-The same holds over every commutative ring, with no condition on `2`, for the integral chain
+The same holds over every commutative ring, with no condition on $`2`, for the integral chain
 systems, which give every trajectory between critical points of consecutive index its sign for
-orientations of the unstable manifolds: the two trajectories from a critical point of index `1` to
-`q` then carry opposite signs, so the entries `m x q` still have augmentation zero (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`).
+orientations of the unstable manifolds: the two trajectories from a critical point of index $`1` to
+$`q` then carry opposite signs, so the entries $`m(x, q)` still have augmentation zero (in the
+namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_groupAlgebra`: over an
-  aspherical space, the path-loop hypothesis of the Morse Brown model from the twisted complex
-  over the group ring.
-* `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra`: over an
-  aspherical space, the Morse fibration comparison of a map whose Moore-path replacement ends in a
-  CW complex containing the path component of `y₀` is a quasi-isomorphism, given a critical point
-  `q` of minimal index whose Latour cell carries a chain of unit augmentation and at which every
-  entry of the cocycle has augmentation zero, as soon as the twisted complex over the group ring is
-  acyclic away from `q`.
-* `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero`:
-  the same with the Morse index as grading and coefficients in which `2 = 0`, when `q` is the only
-  critical point of index `0`, every trajectory into `q` has the coefficient `1` and the cell of `q`
-  carries a fundamental chain; only the acyclicity of the twisted complex over the group ring
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_groupAlgebra)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_groupAlgebra`:
+  over an aspherical space, the path-loop hypothesis of the Morse Brown model from the twisted
+  complex over the group ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra`:
+  over an aspherical space, the Morse fibration comparison of a map whose Moore-path replacement
+  ends in a CW complex containing the path component of $`y_0` is a quasi-isomorphism, given a
+  critical point $`q` of minimal index whose Latour cell carries a chain of unit augmentation and at
+  which every entry of the cocycle has augmentation zero, as soon as the twisted complex over the
+  group ring is acyclic away from $`q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero`:
+  the same with the Morse index as grading and coefficients in which $`2 = 0`, when $`q` is the only
+  critical point of index $`0`, every trajectory into $`q` has the coefficient $`1` and the cell of
+  $`q` carries a fundamental chain; only the acyclicity of the twisted complex over the group ring
   remains as a hypothesis.
-* `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`: the
-  same over every commutative ring, when every trajectory into `q` carries its sign for
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`:
+  the same over every commutative ring, when every trajectory into $`q` carries its sign for
   orientations of the unstable manifolds.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1).
 -/
@@ -119,15 +123,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R}
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S)
 
-/-- **The path-loop hypothesis of the Morse Brown model over an aspherical space, from the group
-ring.** Suppose that `π_(n + 2)(Y, y₀)` vanishes for every `n`. Let `q` be a critical point with
-`ind q < ind x` for every other critical point `x`, whose Latour cell carries a chain of unit
-augmentation, and suppose that every entry `m x q` of the Barraud–Cornea cocycle ending at `q` has
-augmentation zero. If every cycle `v` of the twisted complex over `R[π₁(Y, y₀)]` of the truncated
-cocycle whose coefficient at `q` has augmentation zero is a boundary, then the augmentation
-`u ↦ ε(g(u))` of the evaluated Latour cells is a quasi-isomorphism from the DG Morse complex with
-coefficients in the loop chains onto the ground ring. This is the hypothesis `hε` of
-`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
+/-- *The path-loop hypothesis of the Morse Brown model over an aspherical space, from the group
+ring.* Suppose that $`\pi_{n + 2}(Y, y_0)` vanishes for every $`n`. Let {lean}`q` be a critical
+point with $`\operatorname{ind}(q) < \operatorname{ind}(x)` for every other critical point $`x`,
+whose Latour cell carries a chain of unit augmentation, and suppose that every entry $`m(x, q)` of
+the Barraud–Cornea cocycle ending at {lean}`q` has augmentation zero. If every cycle $`v` of the
+twisted complex over $`R[\pi_1(Y, y_0)]` of the truncated cocycle whose coefficient at {lean}`q` has
+augmentation zero is a boundary, then the augmentation $`u \mapsto \varepsilon(g(u))` of the
+evaluated Latour cells is a quasi-isomorphism from the DG Morse complex with coefficients in the
+loop chains onto the ground ring. This is the hypothesis hε of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
 theorem exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_groupAlgebra
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : ∀ x, x ≠ q → ind q < ind x)
@@ -192,16 +197,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R}
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S) {W : Set Y} [CWComplex W]
 
-/-- **Brown's theorem for the Morse fibration comparison over an aspherical space.** Suppose that
-`π_(n + 2)(Y, y₀)` vanishes for every `n`, that `q` is a critical point with `ind q < ind x` for
-every other critical point `x`, whose Latour cell carries a chain of unit augmentation, that every
-entry `m x q` of the Barraud–Cornea cocycle ending at `q` has augmentation zero, and that every
-cycle of the twisted complex over `R[π₁(Y, y₀)]` of the truncated cocycle whose coefficient at `q`
-has augmentation zero is a boundary. Let `W ⊆ Y` be a CW complex containing the path component of
-`y₀`, with Moore paths `τ` from `y₀` to the centres of its cells, and `p : Z → Y` a map whose
-Moore-path replacement has its end points in `W`. Then the Morse fibration comparison of `p` is a
-quasi-isomorphism: every relative cycle `(u, w)`, with `D u = 0` and `Ψ u = ∂ w`, is a relative
-boundary `(D u', Ψ u' + ∂ w')`. -/
+/-- *Brown's theorem for the Morse fibration comparison over an aspherical space.* Suppose that
+$`\pi_{n + 2}(Y, y_0)` vanishes for every $`n`, that {lean}`q` is a critical point with
+$`\operatorname{ind}(q) < \operatorname{ind}(x)` for every other critical point $`x`, whose Latour
+cell carries a chain of unit augmentation, that every entry $`m(x, q)` of the Barraud–Cornea cocycle
+ending at {lean}`q` has augmentation zero, and that every cycle of the twisted complex over
+$`R[\pi_1(Y, y_0)]` of the truncated cocycle whose coefficient at {lean}`q` has augmentation zero is
+a boundary. Let $`W \subseteq Y` be a CW complex containing the path component of {lean}`y₀`, with
+Moore paths {lean}`τ` from {lean}`y₀` to the centres of its cells, and $`p : Z \to Y` a map whose
+Moore-path replacement has its end points in {lean}`W`. Then the Morse fibration comparison of
+{lean}`p` is a quasi-isomorphism: every relative cycle $`(u, w)`, with $`D u = 0` and
+$`\Psi u = \partial w`, is a relative boundary $`(D u', \Psi u' + \partial w')`. -/
 theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_groupAlgebra
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : ∀ x, x ≠ q → ind q < ind x)
@@ -255,18 +261,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R}
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S) {W : Set Y} [CWComplex W]
 
-/-- **Brown's theorem for the Morse fibration comparison over an aspherical space, at a unique
-minimum and modulo two.** Suppose that `π_(n + 2)(Y, y₀)` vanishes for every `n`, that the index of
-the twisting chain system `S` is the Morse index, that `2 = 0` in `R`, and that `q` is a critical
-point with `ind q < ind x` for every other critical point `x`, so that `q` is the only critical
-point of index `0`. Let the chain of `S` give every trajectory into `q` from a critical point of
-index `1` the coefficient `1`, and let the chain of the Latour cell of `q` in `Γ` represent a
-fundamental class `μ` of the cell relative to its boundary, as the mod-two representing chain
-systems do. If every cycle of the twisted complex over `R[π₁(Y, y₀)]` of the truncated cocycle whose
-coefficient at `q` has augmentation zero is a boundary, then for every map `p : Z → Y` whose
-Moore-path replacement has its end points in a CW complex `W ⊆ Y` containing the path component of
-`y₀`, the Morse fibration comparison of `p` is a quasi-isomorphism: every relative cycle `(u, w)`,
-with `D u = 0` and `Ψ u = ∂ w`, is a relative boundary `(D u', Ψ u' + ∂ w')`. -/
+/-- *Brown's theorem for the Morse fibration comparison over an aspherical space, at a unique
+minimum and modulo two.* Suppose that $`\pi_{n + 2}(Y, y_0)` vanishes for every $`n`, that the index
+of the twisting chain system {lean}`S` is the Morse index, that $`2 = 0` in {lean}`R`, and that
+{lean}`q` is a critical point with $`\operatorname{ind}(q) < \operatorname{ind}(x)` for every other
+critical point $`x`, so that {lean}`q` is the only critical point of index $`0`. Let the chain of
+{lean}`S` give every trajectory into {lean}`q` from a critical point of index $`1` the coefficient
+$`1`, and let the chain of the Latour cell of {lean}`q` in {lean}`Γ` represent a fundamental class
+{lean}`μ` of the cell relative to its boundary, as the mod-two representing chain systems do. If
+every cycle of the twisted complex over $`R[\pi_1(Y, y_0)]` of the truncated cocycle whose
+coefficient at {lean}`q` has augmentation zero is a boundary, then for every map $`p : Z \to Y`
+whose Moore-path replacement has its end points in a CW complex $`W \subseteq Y` containing the path
+component of {lean}`y₀`, the Morse fibration comparison of {lean}`p` is a quasi-isomorphism: every
+relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. -/
 theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_unique_index_zero
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : ∀ x, x ≠ q → ind q < ind x) (hind : ∀ x, ind x = manifoldMorseIndex 𝓘(ℝ, E) f x)
@@ -316,19 +324,21 @@ theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of
       (manifoldMorseIndex_eq_zero_of_unique_index_zero (hf.contMDiff.of_le (by simp)) huniq) hμ hΓ)
     hres τ hW hpW u w hu hw
 
-/-- **Brown's theorem for the Morse fibration comparison over an aspherical space, at a unique
-minimum and with integral signs.** Suppose that `π_(n + 2)(Y, y₀)` vanishes for every `n`, that the
-index of the twisting chain system `S` is the Morse index, and that `q` is a critical point with
-`ind q < ind x` for every other critical point `x`, so that `q` is the only critical point of index
-`0`. Let the chain of `S` give every trajectory into `q` from a critical point of index `1` its sign
-for orientations `𝔬` of the unstable manifolds, and let the chain of the Latour cell of `q` in `Γ`
-represent a fundamental class `μ` of the cell relative to its boundary, as the integral
-representing chain systems do. If every cycle of the twisted complex over `R[π₁(Y, y₀)]` of the
-truncated cocycle whose coefficient at `q` has augmentation zero is a boundary, then for every map
-`p : Z → Y` whose Moore-path replacement has its end points in a CW complex `W ⊆ Y` containing the
-path component of `y₀`, the Morse fibration comparison of `p` is a quasi-isomorphism: every
-relative cycle `(u, w)`, with `D u = 0` and `Ψ u = ∂ w`, is a relative boundary
-`(D u', Ψ u' + ∂ w')`. This holds over every commutative ring `R`, with no condition on `2`. -/
+/-- *Brown's theorem for the Morse fibration comparison over an aspherical space, at a unique
+minimum and with integral signs.* Suppose that $`\pi_{n + 2}(Y, y_0)` vanishes for every $`n`, that
+the index of the twisting chain system {lean}`S` is the Morse index, and that {lean}`q` is a
+critical point with $`\operatorname{ind}(q) < \operatorname{ind}(x)` for every other critical point
+$`x`, so that {lean}`q` is the only critical point of index $`0`. Let the chain of {lean}`S` give
+every trajectory into {lean}`q` from a critical point of index $`1` its sign for orientations
+{lean}`𝔬` of the unstable manifolds, and let the chain of the Latour cell of {lean}`q` in {lean}`Γ`
+represent a fundamental class {lean}`μ` of the cell relative to its boundary, as the integral
+representing chain systems do. If every cycle of the twisted complex over $`R[\pi_1(Y, y_0)]` of the
+truncated cocycle whose coefficient at {lean}`q` has augmentation zero is a boundary, then for every
+map $`p : Z \to Y` whose Moore-path replacement has its end points in a CW complex $`W \subseteq Y`
+containing the path component of {lean}`y₀`, the Morse fibration comparison of {lean}`p` is a
+quasi-isomorphism: every relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a
+relative boundary $`(D u', \Psi u' + \partial w')`. This holds over every commutative ring
+{lean}`R`, with no condition on $`2`. -/
 theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀)) {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : ∀ x, x ≠ q → ind q < ind x) (hind : ∀ x, ind x = manifoldMorseIndex 𝓘(ℝ, E) f x)

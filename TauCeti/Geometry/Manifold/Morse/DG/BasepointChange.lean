@@ -10,76 +10,86 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.MarkedEvaluation
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Monodromy
 public import TauCeti.Geometry.Manifold.Morse.DG.CollapseMap
 public import TauCeti.Geometry.Manifold.Morse.DG.TopColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the DG Morse complex in the basepoint
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X`, and let `S` be a twisting chain system on the trajectory spaces of `f`. The
-Barraud–Cornea cocycle (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates the chains
-of `S` into the Moore loops of a space `Y` at a basepoint `y₀`, through a map `θ : M → Y` sending
-every critical point to `y₀`, and the DG Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) takes coefficients in DG local systems at `y₀`.
-This file compares the DG Morse complexes for two such maps with different basepoints.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X`, and let $`S` be a twisting chain system on the trajectory spaces of $`f`. The
+Barraud–Cornea cocycle ({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates the
+chains of $`S` into the Moore loops of a space $`Y` at a basepoint $`y_0`, through a map
+$`\theta : M \to Y` sending every critical point to $`y_0`, and the DG Morse complex
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) takes coefficients in DG local systems at
+$`y_0`. This file compares the DG Morse complexes for two such maps with different basepoints.
 
-Let `θ₀` send every critical point to `y₀` and `θ₁` every critical point to `y₁`, and let `H` be a
-homotopy from `θ₀` to `θ₁`, such as the collapses of two trees through the critical points onto two
-different points, which are homotopic to the identity of `M`. Its tracks `t ↦ H (t, x)` at the
-critical points are Moore paths from `y₀` to `y₁`. A marked homotopy `T` of `S`
-(`TauCeti.TwistingChainSystem.MarkedHomotopy`), which always exists, gives a continuation cocycle
-through the chain bimodule `C_*(P_{y₀→y₁} Y)` of Moore paths
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaBasepointCocycle`): its diagonal entries are the
-point chains of the tracks. For a DG local system `𝓕` at `y₀`, its continuation map
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom`) goes from the DG Morse complex for
-`θ₀` with coefficients in `𝓕` to the DG Morse complex for `θ₁` with coefficients in the basepoint
-change `𝓕 ⊗ C_*(P_{y₀→y₁} Y)` of `𝓕` (`TauCeti.DGLocalSystem.basepointChange`).
+Let $`\theta_0` send every critical point to $`y_0` and $`\theta_1` every critical point to $`y_1`,
+and let $`H` be a homotopy from $`\theta_0` to $`\theta_1`, such as the collapses of two trees
+through the critical points onto two different points, which are homotopic to the identity of $`M`.
+Its tracks $`t \mapsto H (t, x)` at the critical points are Moore paths from $`y_0` to $`y_1`. A
+marked homotopy $`T` of $`S` ({name}`TauCeti.TwistingChainSystem.MarkedHomotopy`), which always
+exists, gives a continuation cocycle through the chain bimodule $`C_*(P_{y_0 \to y_1} Y)` of Moore
+paths ({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaBasepointCocycle`): its diagonal
+entries are the point chains of the tracks. For a DG local system $`\mathcal{F}` at $`y_0`, its
+continuation map ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom`) goes from
+the DG Morse complex for $`\theta_0` with coefficients in $`\mathcal{F}` to the DG Morse complex for
+$`\theta_1` with coefficients in the basepoint change $`\mathcal{F} \otimes C_*(P_{y_0 \to y_1} Y)`
+of $`\mathcal{F}` ({name}`TauCeti.DGLocalSystem.basepointChange`).
 
 Under the Morse–Smale condition this morphism is a quasi-isomorphism
-(`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexBasepointHom`): the trajectory spaces
-between critical points of equal index are empty, so the cocycle vanishes between distinct critical
-points of equal index, and tensoring with the point chain of a Moore path is a homotopy equivalence
-(`TauCeti.isHomotopyEquivTmul_pathChainPoint`). So the DG Morse homology at `y₀` with coefficients
-in `𝓕` is identified with the DG Morse homology at `y₁` with coefficients in the basepoint change of
-`𝓕` (`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyBasepointIso`). For `y₀ = y₁` the comparison
-of `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom` keeps the same coefficients instead.
+({forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexBasepointHom`): the trajectory
+spaces between critical points of equal index are empty, so the cocycle vanishes between distinct
+critical points of equal index, and tensoring with the point chain of a Moore path is a homotopy
+equivalence ({name}`TauCeti.isHomotopyEquivTmul_pathChainPoint`). So the DG Morse homology at $`y_0`
+with coefficients in $`\mathcal{F}` is identified with the DG Morse homology at $`y_1` with
+coefficients in the basepoint change of $`\mathcal{F}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyBasepointIso`). For $`y_0 = y_1` the
+comparison of {name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom` keeps the same
+coefficients instead.
 
 The comparison is compatible with the component at the maximum
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`), the Morse model of the shriek map of the
-inclusion of a point that Barraud–Damian–Humilière–Oancea use to say when a class lives over the
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`), the Morse model of the shriek map of
+the inclusion of a point that Barraud–Damian–Humilière–Oancea use to say when a class lives over the
 fundamental class (their Proposition 2.5). Under the Morse–Smale condition no other critical point
-of index `n` has an entry into `x_max`, so the component at the maximum of the image of a class
-with component `a ∈ H(𝓕)` is `a ⊗ [γ]`, for the point chain `[γ]` of the track
-`γ = (t ↦ H (t, x_max))`, a Moore path from `y₀` to `y₁`, which is the image of `a` under the
-change of basepoint isomorphism `TauCeti.tensorPathChainPointCohomologyEquiv`
-(`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). So whether the component at the maximum vanishes does not
-depend on the basepoint (`dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff`,
+of index $`n` has an entry into $`x_{\max}`, so the component at the maximum of the image of a class
+with component $`a \in H(\mathcal{F})` is $`a \otimes [\gamma]`, for the point chain $`[\gamma]` of
+the track $`\gamma = (t \mapsto H(t, x_{\max}))`, a Moore path from $`y_0` to $`y_1`, which is the
+image of $`a` under the change of basepoint isomorphism
+{name}`TauCeti.tensorPathChainPointCohomologyEquiv`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom)}`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). So whether the component at the maximum
+vanishes does not depend on the basepoint
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff)}`dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff`,
 in the same namespace).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaBasepointCocycle`: the continuation cocycle through
-  the path chains between the Barraud–Cornea cocycles of two collapse maps onto different points.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom`: its continuation map of DG Morse
-  complexes, into the DG Morse complex with coefficients in the basepoint change.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyBasepointIso`: the induced isomorphism of DG
-  Morse homology, under the Morse–Smale condition.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaBasepointCocycle`: the continuation cocycle
+  through the path chains between the Barraud–Cornea cocycles of two collapse maps onto different
+  points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom`: its continuation map of DG
+  Morse complexes, into the DG Morse complex with coefficients in the basepoint change.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyBasepointIso`: the induced isomorphism of
+  DG Morse homology, under the Morse–Smale condition.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexBasepointHom`: under the Morse–Smale
-  condition, the continuation map of a homotopy of collapse maps onto different points is a
-  quasi-isomorphism.
-* `TauCeti.IsAdaptedPseudoGradient.exists_quasiIso_dgMorseComplex_basepointChange_of_homotopic`:
-  homotopic collapse maps onto `y₀` and `y₁` give quasi-isomorphic DG Morse complexes, with
-  coefficients in a DG local system at `y₀` and in its basepoint change to `y₁`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexBasepointHom`: under the
+  Morse–Smale condition, the continuation map of a homotopy of collapse maps onto different points
+  is a quasi-isomorphism.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_quasiIso_dgMorseComplex_basepointChange_of_homotopic`:
+  homotopic collapse maps onto $`y_0` and $`y_1` give quasi-isomorphic DG Morse complexes, with
+  coefficients in a DG local system at $`y_0` and in its basepoint change to $`y_1`.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom`: changing the basepoint
-  tensors the component at the maximum with the point chain of the track at `x_max`.
-* `dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff`: whether the
-  component at the maximum vanishes does not depend on the basepoint.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom)}`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom`:
+  changing the basepoint tensors the component at the maximum with the point chain of the track at
+  $`x_{\max}`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff)}`dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff`:
+  whether the component at the maximum vanishes does not depend on the basepoint.
 
 ## References
 
@@ -124,13 +134,14 @@ section Cocycle
 variable {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
   {S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R}
 
-/-- **The continuation cocycle of a homotopy of collapse maps onto different points**, through the
-chain bimodule `C_*(P_{y₀→y₁} Y)`, between the Barraud–Cornea cocycles of `S` for `θ₀` and for
-`θ₁`, given by a homotopy `H` from `θ₀` to `θ₁` and a marked homotopy `T` of `S`: the point chains
-of the track paths of `H` at the critical points on the diagonal, plus the push-forwards of the
-chains of `T` along the evaluation of the marked trajectory spaces into Moore paths, which switches
-from `θ₀` to `θ₁` at the mark through `H`
-(`TauCeti.TwistingChainSystem.MarkedHomotopy.moorePathHomotopyCocycle`). -/
+/-- *The continuation cocycle of a homotopy of collapse maps onto different points*, through the
+chain bimodule $`C_*(P_{y_0 \to y_1} Y)`, between the Barraud–Cornea cocycles of {lean}`S` for
+{lean}`θ₀` and for {lean}`θ₁`, given by a homotopy {lean}`H` from {lean}`θ₀` to {lean}`θ₁` and a
+marked homotopy {lean}`T` of {lean}`S`: the point chains of the track paths of {lean}`H` at the
+critical points on the diagonal, plus the push-forwards of the chains of {lean}`T` along the
+evaluation of the marked trajectory spaces into Moore paths, which switches from {lean}`θ₀` to
+{lean}`θ₁` at the mark through {lean}`H`
+({name}`TauCeti.TwistingChainSystem.MarkedHomotopy.moorePathHomotopyCocycle`). -/
 def barraudCorneaBasepointCocycle
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc)) :
@@ -149,8 +160,9 @@ def barraudCorneaBasepointCocycle
       simpa only [barraudCorneaCocycle_eq_mooreTwistingCocycle] using ν.continuation x y }
 
 /-- The entries of the continuation cocycle of a homotopy of collapse maps onto different points:
-the point chain of the track path of `H` at `x` on the diagonal, plus the push-forward of the chain
-of the marked homotopy along the evaluation of the marked trajectory space into Moore paths. -/
+the point chain of the track path of {lean}`H` at {lean}`x` on the diagonal, plus the push-forward
+of the chain of the marked homotopy along the evaluation of the marked trajectory space into Moore
+paths. -/
 @[simp]
 theorem barraudCorneaBasepointCocycle_ν
     (T : S.MarkedHomotopy
@@ -167,10 +179,10 @@ theorem barraudCorneaBasepointCocycle_ν
             hθ₀ hθ₁ H x y) (T.chain x y)) :=
   TwistingChainSystem.MarkedHomotopy.moorePathHomotopyCocycle_ν ..
 
-/-- The entries of the continuation cocycle of a homotopy of collapse maps onto different points
-are those of the continuation cocycle
-`TauCeti.TwistingChainSystem.MarkedHomotopy.moorePathHomotopyCocycle` of `H` for the evaluations of
-the trajectory spaces into Moore paths. -/
+/-- The entries of the continuation cocycle of a homotopy of collapse maps onto different points are
+those of the continuation cocycle
+{name}`TauCeti.TwistingChainSystem.MarkedHomotopy.moorePathHomotopyCocycle` of {lean}`H` for the
+evaluations of the trajectory spaces into Moore paths. -/
 theorem barraudCorneaBasepointCocycle_ν_eq_moorePathHomotopyCocycle_ν
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -195,10 +207,12 @@ section BasepointChange
 variable {S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
   (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R}
 
-/-- **The continuation map of a homotopy of collapse maps onto different points** from the DG Morse
-complex of `S` for `θ₀` with coefficients in a DG local system `𝓕` at `y₀` to the DG Morse complex
-of `S` for `θ₁` with coefficients in the basepoint change `𝓕 ⊗ C_*(P_{y₀→y₁} Y)` of `𝓕`: the
-continuation map of `barraudCorneaBasepointCocycle`. -/
+/-- *The continuation map of a homotopy of collapse maps onto different points* from the DG Morse
+complex of {lean}`S` for {lean}`θ₀` with coefficients in a DG local system {lean}`𝓕` at {lean}`y₀`
+to the DG Morse complex of {lean}`S` for {lean}`θ₁` with coefficients in the basepoint change
+$`\mathcal{F} \otimes C_*(P_{y_0 \to y_1} Y)` of {lean}`𝓕`: the continuation map of
+{name}`barraudCorneaBasepointCocycle`.
+-/
 def dgMorseComplexBasepointHom
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -218,12 +232,12 @@ theorem dgMorseComplexBasepointHom_def
       (hX.barraudCorneaBasepointCocycle hf hdense hθ₀ hθ₁ hc H T).continuationHom 𝓕 :=
   (rfl)
 
-/-- **Changing the basepoint gives a quasi-isomorphism of DG Morse complexes**, under the
-Morse–Smale condition: the continuation map of a homotopy `H` from a collapse map onto `y₀` to a
-collapse map onto `y₁` is a quasi-isomorphism from the DG Morse complex with coefficients in `𝓕` to
-the one with coefficients in the basepoint change of `𝓕`. The diagonal entries of its cocycle are
-the point chains of the track paths of `H`, along which tensoring is a homotopy equivalence, and the
-trajectory spaces between critical points of equal index are empty. -/
+/-- *Changing the basepoint gives a quasi-isomorphism of DG Morse complexes*, under the Morse–Smale
+condition: the continuation map of a homotopy {lean}`H` from a collapse map onto {lean}`y₀` to a
+collapse map onto {lean}`y₁` is a quasi-isomorphism from the DG Morse complex with coefficients in
+{lean}`𝓕` to the one with coefficients in the basepoint change of {lean}`𝓕`. The diagonal entries of
+its cocycle are the point chains of the track paths of {lean}`H`, along which tensoring is a
+homotopy equivalence, and the trajectory spaces between critical points of equal index are empty. -/
 theorem quasiIso_dgMorseComplexBasepointHom (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -238,10 +252,11 @@ theorem quasiIso_dgMorseComplexBasepointHom (hMS : hX.IsMorseSmale)
       (fun _ _ hxy ↦ hMS.isEmpty_morseBrokenTrajectorySpace_of_le hf (by exact_mod_cast hxy.le))
       T 𝓕)
 
-/-- **The isomorphism of DG Morse homology given by a homotopy of collapse maps onto different
-points**, under the Morse–Smale condition: the map induced in each degree by the quasi-isomorphism
-`dgMorseComplexBasepointHom`, from the DG Morse homology at `y₀` with coefficients in `𝓕` to the
-DG Morse homology at `y₁` with coefficients in the basepoint change of `𝓕`. -/
+/-- *The isomorphism of DG Morse homology given by a homotopy of collapse maps onto different
+points*, under the Morse–Smale condition: the map induced in each degree by the quasi-isomorphism
+{name}`dgMorseComplexBasepointHom`, from the DG Morse homology at {lean}`y₀` with coefficients in
+{lean}`𝓕` to the DG Morse homology at {lean}`y₁` with coefficients in the basepoint change of
+{lean}`𝓕`. -/
 def dgMorseHomologyBasepointIso (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -266,13 +281,14 @@ theorem dgMorseHomologyBasepointIso_hom (hMS : hX.IsMorseSmale)
   (rfl)
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] in
-/-- **Homotopic collapse maps onto different points give quasi-isomorphic DG Morse complexes**,
-under the Morse–Smale condition: if a map `θ₀ : M → Y` sending all critical points to `y₀` is
-homotopic to a map `θ₁` sending all critical points to `y₁`, then for every DG local system `𝓕` at
-`y₀` some morphism from the DG Morse complex of `S` for `θ₀` with coefficients in `𝓕` to the one
-for `θ₁` with coefficients in the basepoint change of `𝓕` is a quasi-isomorphism. Marked homotopies
-of `S` exist (`TauCeti.TwistingChainSystem.nonempty_markedHomotopy`), since the composition maps of
-the trajectory spaces are associative. -/
+/-- *Homotopic collapse maps onto different points give quasi-isomorphic DG Morse complexes*, under
+the Morse–Smale condition: if a map $`\theta_0 : M \to Y` sending all critical points to {lean}`y₀`
+is homotopic to a map {lean}`θ₁` sending all critical points to {lean}`y₁`, then for every DG local
+system {lean}`𝓕` at {lean}`y₀` some morphism from the DG Morse complex of {lean}`S` for {lean}`θ₀`
+with coefficients in {lean}`𝓕` to the one for {lean}`θ₁` with coefficients in the basepoint change
+of {lean}`𝓕` is a quasi-isomorphism. Marked homotopies of {lean}`S` exist
+({name}`TauCeti.TwistingChainSystem.nonempty_markedHomotopy`), since the composition maps of the
+trajectory spaces are associative. -/
 theorem exists_quasiIso_dgMorseComplex_basepointChange_of_homotopic (hMS : hX.IsMorseSmale)
     (hθ : θ₀.Homotopic θ₁) (𝓕 : DGLocalSystem.{max u v} Y y₀ R) :
     ∃ φ : hX.dgMorseComplex hf hdense hθ₀ hc S 𝓕 ⟶
@@ -297,14 +313,16 @@ variable {S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
 
 -- `open ... in` shortens the name of the general bimodule statement applied in the proof.
 open BimoduleContinuationCocycle in
-/-- **The component at the maximum under a change of basepoint.** Under the Morse–Smale
-condition, let `H` be a homotopy from a collapse map `θ₀` onto `y₀` to a collapse map `θ₁` onto
-`y₁`. The continuation map `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom` of `H`, from
-the DG Morse complex with coefficients in `𝓕` to the one with coefficients in the basepoint change
-`𝓕 ⊗ C_*(P_{y₀→y₁} Y)`, sends a class with component `a ∈ H(𝓕)` at the maximum to a class with
-component `a ⊗ [γ]` at the maximum: the image of `a` under the change of basepoint isomorphism
-`TauCeti.tensorPathChainPointCohomologyEquiv` along the track `γ = (t ↦ H (t, x_max))` of the
-homotopy at `x_max`, a Moore path from `y₀` to `y₁`. -/
+/-- *The component at the maximum under a change of basepoint.* Under the Morse–Smale condition, let
+{lean}`H` be a homotopy from a collapse map {lean}`θ₀` onto {lean}`y₀` to a collapse map {lean}`θ₁`
+onto {lean}`y₁`. The continuation map
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexBasepointHom` of {lean}`H`, from the DG Morse
+complex with coefficients in {lean}`𝓕` to the one with coefficients in the basepoint change
+$`\mathcal{F} \otimes C_*(P_{y_0 \to y_1} Y)`, sends a class with component $`a \in H(\mathcal{F})`
+at the maximum to a class with component $`a \otimes [\gamma]` at the maximum: the image of $`a`
+under the change of basepoint isomorphism {name}`TauCeti.tensorPathChainPointCohomologyEquiv` along
+the track $`\gamma = (t \mapsto H(t, x_{\max}))` of the homotopy at $`x_{\max}`, a Moore path from
+{lean}`y₀` to {lean}`y₁`. -/
 theorem coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom
     (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
@@ -356,11 +374,11 @@ theorem coe_dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom
     simp only [LinearMap.flip_apply, BalancedTensorProduct.mk_apply, hdiag]
     exact (tensorPathChainPoint_apply _ _ _).symm
 
-/-- **Whether the component at the maximum vanishes does not depend on the basepoint.** Under the
-Morse–Smale condition, the continuation map of a homotopy from a collapse map onto `y₀` to a
-collapse map onto `y₁` sends a class with zero component at the maximum to one with zero component
-at the maximum, and conversely: it carries the component along the change of basepoint isomorphism
-`TauCeti.tensorPathChainPointCohomologyEquiv`. -/
+/-- *Whether the component at the maximum vanishes does not depend on the basepoint.* Under the
+Morse–Smale condition, the continuation map of a homotopy from a collapse map onto {lean}`y₀` to a
+collapse map onto {lean}`y₁` sends a class with zero component at the maximum to one with zero
+component at the maximum, and conversely: it carries the component along the change of basepoint
+isomorphism {name}`TauCeti.tensorPathChainPointCohomologyEquiv`. -/
 theorem dgMorseMaxComponent_homologyMap_dgMorseComplexBasepointHom_eq_zero_iff
     (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy

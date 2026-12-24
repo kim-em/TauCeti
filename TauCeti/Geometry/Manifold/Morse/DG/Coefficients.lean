@@ -8,53 +8,57 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Coefficients
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Transport
 public import TauCeti.Geometry.Manifold.Morse.DG.TwistedComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse complex is functorial in its coefficients
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted
-pseudo-gradient, and `S` a twisting chain system on its trajectory spaces, evaluated into the
-Moore loops of a space `Y` at `y₀`. The DG Morse complex `𝓕 ⊗ ⟨Crit f⟩`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is defined for every DG local system `𝓕` on
-`(Y, y₀)`. This file makes it a functor of `𝓕`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor`): a morphism of DG local systems acts on
-the coefficients of every critical point, which commutes with the twisted differential.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted
+pseudo-gradient, and $`S` a twisting chain system on its trajectory spaces, evaluated into the Moore
+loops of a space $`Y` at $`y_0`. The DG Morse complex
+$`\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is defined for every DG local system
+$`\mathcal{F}` on $`(Y, y_0)`. This file makes it a functor of $`\mathcal{F}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor`): a morphism of DG local systems
+acts on the coefficients of every critical point, which commutes with the twisted differential.
 
-Two properties of DG Morse homology `H_*(M; 𝓕)` of Barraud, Damian, Humilière and Oancea follow.
+Two properties of DG Morse homology $`H_*(M; \mathcal{F})` of Barraud, Damian, Humilière and Oancea
+follow.
 
-* **Invariance under quasi-isomorphisms of DG local systems.** A quasi-isomorphism `𝓕 → 𝓖`
-  induces a quasi-isomorphism of DG Morse complexes
-  (`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map`), since the Barraud–Cornea
-  cocycle is a twisting cocycle on the finite set of critical points, hence semi-free
-  (`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). For a map `p : E' → Y` with a
-  transitive Moore lifting function `Φ`, transport `C_*(F') → C_*(F)_Φ` is a quasi-isomorphism of
-  DG local systems (`TauCeti.isQuasiIso_transportLocalSystemHom`), so the DG Morse complexes with
-  coefficients in the chains on the fibre of the Moore-path replacement and in the chains on the
-  fibre of `p` are quasi-isomorphic
-  (`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`).
-  So transport does not change DG Morse homology, which is what the transport step of the
-  fibration theorem `H_*(Y; C_*(F')) ≅ H_*(E')` uses to pass from fibrations with a transitive
-  lifting function to all Hurewicz fibrations.
-* **Naturality of the independence of the chain system.** Under the Morse–Smale condition, a
-  homotopy `T` of chain systems gives an isomorphism of DG Morse complexes
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy`). It acts on the critical points
-  only, so it is natural in the coefficients: these isomorphisms form a natural isomorphism of
-  functors (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorIsoOfHomotopy`).
+* *Invariance under quasi-isomorphisms of DG local systems.* A quasi-isomorphism
+  $`\mathcal{F} \to \mathcal{G}` induces a quasi-isomorphism of DG Morse complexes
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map`), since the
+  Barraud–Cornea cocycle is a twisting cocycle on the finite set of critical points, hence semi-free
+  ({name}`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). For a map $`p : E' \to Y`
+  with a transitive Moore lifting function $`\Phi`, transport $`C_*(F') \to C_*(F)_\Phi` is a
+  quasi-isomorphism of DG local systems ({name}`TauCeti.isQuasiIso_transportLocalSystemHom`), so the
+  DG Morse complexes with coefficients in the chains on the fibre of the Moore-path replacement and
+  in the chains on the fibre of $`p` are quasi-isomorphic
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`).
+  So transport does not change DG Morse homology, which is what the transport step of the fibration
+  theorem $`H_*(Y; C_*(F')) \cong H_*(E')` uses to pass from fibrations with a transitive lifting
+  function to all Hurewicz fibrations.
+* *Naturality of the independence of the chain system.* Under the Morse–Smale condition, a homotopy
+  $`T` of chain systems gives an isomorphism of DG Morse complexes
+  ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy`). It acts on the critical
+  points only, so it is natural in the coefficients: these isomorphisms form a natural isomorphism
+  of functors ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorIsoOfHomotopy`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor`: the DG Morse complex as a functor of the
-  DG local system.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorIsoOfHomotopy`: the natural isomorphism of
-  DG Morse complex functors induced by a homotopy of chain systems.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor`: the DG Morse complex as a
+  functor of the DG local system.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorIsoOfHomotopy`: the natural
+  isomorphism of DG Morse complex functors induced by a homotopy of chain systems.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map`: quasi-isomorphisms of DG
-  local systems induce quasi-isomorphisms of DG Morse complexes.
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`:
-  transport along a transitive lifting function induces a quasi-isomorphism of DG Morse
-  complexes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map`: quasi-isomorphisms
+  of DG local systems induce quasi-isomorphisms of DG Morse complexes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`:
+  transport along a transitive lifting function induces a quasi-isomorphism of DG Morse complexes.
 
 ## References
 
@@ -99,9 +103,10 @@ section Functor
 variable (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
   (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The DG Morse complex as a functor of the coefficients**: a DG local system `𝓕` on `(Y, y₀)`
-goes to the DG Morse complex `𝓕 ⊗ ⟨Crit f⟩` of the chain system `S`, and a morphism of DG local
-systems acts on the coefficient of every critical point. -/
+/-- *The DG Morse complex as a functor of the coefficients*: a DG local system $`\mathcal{F}` on
+$`(Y, y_0)` goes to the DG Morse complex
+$`\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle` of the chain system {lean}`S`, and a
+morphism of DG local systems acts on the coefficient of every critical point. -/
 @[expose] def dgMorseComplexFunctor :
     DGLocalSystem.{uM} Y y₀ R ⥤ CochainComplex (ModuleCat R) ℤ where
   obj 𝓕 := hX.dgMorseComplex hf hdense hθ hc S 𝓕
@@ -125,8 +130,9 @@ theorem dgMorseComplexFunctor_map {𝓕 𝓖 : DGLocalSystem.{uM} Y y₀ R} (φ 
         𝓕.isDGRightModule 𝓖.isDGRightModule φ :=
   (rfl)
 
-/-- **DG Morse homology is invariant under quasi-isomorphisms of DG local systems**: a
-quasi-isomorphism `𝓕 → 𝓖` induces a quasi-isomorphism of DG Morse complexes. -/
+/-- *DG Morse homology is invariant under quasi-isomorphisms of DG local systems*: a
+quasi-isomorphism $`\mathcal{F} \to \mathcal{G}` induces a quasi-isomorphism of DG Morse complexes.
+-/
 theorem quasiIso_dgMorseComplexFunctor_map {𝓕 𝓖 : DGLocalSystem.{uM} Y y₀ R} {φ : 𝓕 ⟶ 𝓖}
     (hφ : DGRightModuleCat.IsQuasiIso φ) :
     QuasiIso ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map φ) :=
@@ -142,10 +148,11 @@ variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
   {S S' : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R}
 
-/-- **The continuation isomorphisms of a homotopy of chain systems are natural in the
-coefficients**: under the Morse–Smale condition, the isomorphisms
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy` induced by a homotopy `T` from `S`
-to `S'` form a natural isomorphism between the DG Morse complex functors of `S` and `S'`. -/
+/-- *The continuation isomorphisms of a homotopy of chain systems are natural in the coefficients*:
+under the Morse–Smale condition, the isomorphisms
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy` induced by a homotopy {lean}`T`
+from {lean}`S` to {lean}`S'` form a natural isomorphism between the DG Morse complex functors of
+{lean}`S` and {lean}`S'`. -/
 @[simps!]
 def dgMorseComplexFunctorIsoOfHomotopy (hMS : hX.IsMorseSmale) (T : S.Homotopy S') :
     hX.dgMorseComplexFunctor.{uM} hf hdense hθ hc S ≅
@@ -173,11 +180,11 @@ variable {Y : Type u} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
   {E' : Type u} [TopologicalSpace E'] {p : C(E', Y)} {Φ : MooreLiftingFunction p}
 
-/-- **Transport along a transitive lifting function induces a quasi-isomorphism of DG Morse
-complexes**: for a map `p : E' → Y` with a transitive Moore lifting function `Φ`, the DG Morse
-complex with coefficients in the chains `C_*(F')` on the fibre of the Moore-path replacement of `p`
-is quasi-isomorphic, through transport, to the DG Morse complex with coefficients in the chains
-`C_*(F)_Φ` on the fibre of `p`. -/
+/-- *Transport along a transitive lifting function induces a quasi-isomorphism of DG Morse
+complexes*: for a map $`p : E' \to Y` with a transitive Moore lifting function {lean}`Φ`, the DG
+Morse complex with coefficients in the chains $`C_*(F')` on the fibre of the Moore-path replacement
+of {lean}`p` is quasi-isomorphic, through transport, to the DG Morse complex with coefficients in
+the chains $`C_*(F)_\Phi` on the fibre of {lean}`p`. -/
 theorem quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom (hΦ : Φ.IsTransitive) :
     QuasiIso ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map (transportLocalSystemHom hΦ y₀)) :=
   hX.quasiIso_dgMorseComplexFunctor_map hf hdense hθ hc S (isQuasiIso_transportLocalSystemHom hΦ y₀)

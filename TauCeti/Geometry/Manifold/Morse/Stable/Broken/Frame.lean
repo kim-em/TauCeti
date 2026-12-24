@@ -8,97 +8,102 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unstable frames and normal coordinates near a broken trajectory
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold, linear in
-Morse charts `φp` at a critical point `p` and `φr` at a critical point `r`. Write `F_p` and `F_r`
-for the unstable frames of `W^u(p)` and `W^u(r)`, and `N_r` for the normal coordinates of
-`W^s(r)` (`TauCeti.Geometry.Manifold.Morse.Stable.Frame`).
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold, linear in
+Morse charts $`\varphi_p` at a critical point $`p` and $`\varphi_r` at a critical point $`r`. Write
+$`F_p` and $`F_r` for the unstable frames of $`W^u(p)` and $`W^u(r)`, and $`N_r` for the normal
+coordinates of $`W^s(r)` ({module}`TauCeti.Geometry.Manifold.Morse.Stable.Frame`).
 
-Consider a point `y₀` of `W^s(r)`, and a point `z₀` of `W^u(r)`, on a trajectory `v` leaving `r`.
-Points `yₙ` converging to `y₀` whose orbits pass close to `r` and arrive, at times `Tₙ → ∞`, at
-points `zₙ = Φ_{Tₙ} yₙ` converging to `z₀` follow the broken trajectory through `y₀`, `r` and `z₀`.
-This file shows that the derivatives of the flow along such orbits, rescaled by `e^{-Tₙ}`,
-converge to the passage through the normal coordinates of `W^s(r)` onto the unstable frame of `r`.
-For frames `Lₙ` at `yₙ` converging to a frame `L₀` at `y₀`, tested against any function `g` that is
-`C¹` at `z₀`,
+Consider a point $`y_0` of $`W^s(r)`, and a point $`z_0` of $`W^u(r)`, on a trajectory $`v` leaving
+$`r`. Points $`y_n` converging to $`y_0` whose orbits pass close to $`r` and arrive, at times
+$`T_n \to \infty`, at points $`z_n = \Phi_{T_n} y_n` converging to $`z_0` follow the broken
+trajectory through $`y_0`, $`r` and $`z_0`. This file shows that the derivatives of the flow along
+such orbits, rescaled by $`e^{-T_n}`, converge to the passage through the normal coordinates of
+$`W^s(r)` onto the unstable frame of $`r`. For frames $`L_n` at $`y_n` converging to a frame $`L_0`
+at $`y_0`, tested against any function $`g` that is $`C^1` at $`z_0`,
 
-`e^{-Tₙ} d(g ∘ Φ_{Tₙ})_{yₙ} ∘ Lₙ → dg_{z₀} ∘ F_r(z₀) ∘ N_r(y₀) ∘ L₀`
+$`e^{-T_n} d(g \circ \Phi_{T_n})_{y_n} \circ L_n \to dg_{z_0} \circ F_r(z_0) \circ N_r(y_0) \circ L_0`
 
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`). The composites with
-`dg` are maps between fixed spaces, so the statement does not depend on charts of `M`. This is the
-`C¹` λ-lemma at `r` read on frames: the directions transverse to `W^s(r)` are carried by the
-passage near `r` onto `W^u(r)`, through their normal coordinates `N_r`, while those along `W^s(r)`
-are crushed. The λ-lemma for discs in the split model of the flow near `r`, whose forward images
-become graphs over the unstable set converging in `C^n`, is
-`TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`; the statement here
-concerns instead the derivative of the flow of `X` along single orbits on `M`, read directly from
-the linear flow in the Morse chart. Two cases are used.
+({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`). The
+composites with $`dg` are maps between fixed spaces, so the statement does not depend on charts of
+$`M`. This is the $`C^1` λ-lemma at $`r` read on frames: the directions transverse to $`W^s(r)` are
+carried by the passage near $`r` onto $`W^u(r)`, through their normal coordinates $`N_r`, while
+those along $`W^s(r)` are crushed. The λ-lemma for discs in the split model of the flow near $`r`,
+whose forward images become graphs over the unstable set converging in $`C^n`, is
+{name (scope := "TauCeti.Analysis.Calculus.Morse.LambdaLemma")}`TauCeti.exists_splitQuadraticFlow_graph_tendstoUniformlyOn_iteratedFDeriv`;
+the statement here concerns instead the derivative of the flow of $`X` along single orbits on $`M`,
+read directly from the linear flow in the Morse chart. Two cases are used.
 
-* **Unstable frames.** For `y₀ ∈ W^u(p) ∩ W^s(r)`, on a trajectory `u` from `p` to `r`, and
-  `yₙ ∈ W^u(p)`, the unstable frame of `p` is carried by the flow onto itself up to the factor
-  `e^{-Tₙ}`, so
+* *Unstable frames.* For $`y_0 \in W^u(p) \cap W^s(r)`, on a trajectory $`u` from $`p` to $`r`, and
+  $`y_n \in W^u(p)`, the unstable frame of $`p` is carried by the flow onto itself up to the factor
+  $`e^{-T_n}`, so
 
-  `dg_{zₙ} ∘ F_p(zₙ) → dg_{z₀} ∘ F_r(z₀) ∘ N_r(y₀) ∘ F_p(y₀)`
+  $`dg_{z_n} \circ F_p(z_n) \to dg_{z_0} \circ F_r(z_0) \circ N_r(y_0) \circ F_p(y_0)`
 
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`): the tangent spaces
-  of `W^u(p)` along such orbits converge to the image of a tangent space of `W^u(r)`.
-* **Normal coordinates.** For `z₀ ∈ W^s(q)`, on a trajectory `v` from `r` to `q`, and
-  `yₙ ∈ W^s(q)`, the normal coordinates of `W^s(q)` at `yₙ` are those at `zₙ` after the derivative
-  of the flow, up to the factor `e^{-Tₙ}`, so
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`): the tangent
+  spaces of $`W^u(p)` along such orbits converge to the image of a tangent space of $`W^u(r)`.
+* *Normal coordinates.* For $`z_0 \in W^s(q)`, on a trajectory $`v` from $`r` to $`q`, and
+  $`y_n \in W^s(q)`, the normal coordinates of $`W^s(q)` at $`y_n` are those at $`z_n` after the
+  derivative of the flow, up to the factor $`e^{-T_n}`, so
 
-  `N_q(yₙ) ∘ Lₙ → N_q(z₀) ∘ F_r(z₀) ∘ N_r(y₀) ∘ L₀`
+  $`N_q(y_n) \circ L_n \to N_q(z_0) \circ F_r(z_0) \circ N_r(y_0) \circ L_0`
 
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`): near `y₀`, the stable
-  manifold of `q` accumulates on that of `r`. This dual statement is the one needed where the frame
-  `Lₙ` is not carried by the flow onto itself, as for the unstable frame of a second
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`): near $`y_0`, the
+  stable manifold of $`q` accumulates on that of $`r`. This dual statement is the one needed where
+  the frame $`L_n` is not carried by the flow onto itself, as for the unstable frame of a second
   pseudo-gradient.
 
-The orbits must cross the Morse chart of `r` along its linear flow: for times `a` of linear
-forward flow of `y₀` and `b` of linear backward flow of `z₀`, the linear orbit of the point
-`Φ_a yₙ`, read in the coordinates of `φr`, stays in the chart for the times between `0` and
-`Tₙ - a - b`. This is how trajectories near a broken trajectory cross a Morse box
-(`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime`).
+The orbits must cross the Morse chart of $`r` along its linear flow: for times $`a` of linear
+forward flow of $`y_0` and $`b` of linear backward flow of $`z_0`, the linear orbit of the point
+$`\Phi_a y_n`, read in the coordinates of $`\varphi_r`, stays in the chart for the times between
+$`0` and $`T_n - a - b`. This is how trajectories near a broken trajectory cross a Morse box
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.BoxCrossing")}`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime`).
 
 ## Proof
 
-Read the passage through `r` in the chart `φr`. At time `a` the orbit of `yₙ` has entered the
-chart and at time `Tₙ - b` it is about to leave it towards `zₙ`. In between, the flow is linear,
-so the derivative of `g ∘ Φ_{Tₙ}` at `yₙ` factors as the derivative of `g ∘ Φ_b ∘ φr⁻¹`, the
-linear flow `Λ_s` for the time `s = Tₙ - a - b` and the derivative of `φr ∘ Φ_a`
-(`TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_flow_eq`). The linear flow multiplies the
-coordinates of negative weight by `e^{s}` and those of positive weight by `e^{-s}`, so
-`e^{-s} Λ_s = P + e^{-2s} (1 - P)`, where `P` keeps the coordinates of negative weight
-(`TauCeti.MorseChart.exp_neg_smul_coord_symm_linearFlow`). As `s → ∞` this tends to `P`. The outer
-derivatives and the frames converge by continuity. Finally `P` composed with the derivative of
-`φr ∘ Φ_a` at `y₀` is `e^{a}` times `N_r(y₀)`, and the derivative of `g ∘ Φ_b ∘ φr⁻¹` on the
-coordinates of negative weight is `e^{b}` times `dg_{z₀} ∘ F_r(z₀)`, and the three exponentials
-cancel. For unstable frames, the unstable frame of `p` at `zₙ` is `e^{-Tₙ}` times the derivative
-of `Φ_{Tₙ}` applied to the frame at `yₙ`, and it converges along `W^u(p)`
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`). For normal
-coordinates, those of `W^s(q)` at `yₙ` are read at a time `c + Tₙ` of linear forward flow in a
-Morse chart `φq` of `q`, through `g = φq ∘ Φ_c`.
+Read the passage through $`r` in the chart $`\varphi_r`. At time $`a` the orbit of $`y_n` has
+entered the chart and at time $`T_n - b` it is about to leave it towards $`z_n`. In between, the
+flow is linear, so the derivative of $`g \circ \Phi_{T_n}` at $`y_n` factors as the derivative of
+$`g \circ \Phi_b \circ \varphi_r^{-1}`, the linear flow $`\Lambda_s` for the time $`s = T_n - a - b`
+and the derivative of $`\varphi_r \circ \Phi_a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_flow_eq`). The linear flow multiplies the
+coordinates of negative weight by $`e^s` and those of positive weight by $`e^{-s}`, so
+$`e^{-s} \Lambda_s = P + e^{-2s} (1 - P)`, where $`P` keeps the coordinates of negative weight
+({name}`TauCeti.MorseChart.exp_neg_smul_coord_symm_linearFlow`). As $`s \to \infty` this tends to
+$`P`. The outer derivatives and the frames converge by continuity. Finally $`P` composed with the
+derivative of $`\varphi_r \circ \Phi_a` at $`y_0` is $`e^a` times $`N_r(y_0)`, and the derivative of
+$`g \circ \Phi_b \circ \varphi_r^{-1}` on the coordinates of negative weight is $`e^b` times
+$`dg_{z_0} \circ F_r(z_0)`, and the three exponentials cancel. For unstable frames, the unstable
+frame of $`p` at $`z_n` is $`e^{-T_n}` times the derivative of $`\Phi_{T_n}` applied to the frame at
+$`y_n`, and it converges along $`W^u(p)`
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_unstableFrame`). For normal
+coordinates, those of $`W^s(q)` at $`y_n` are read at a time $`c + T_n` of linear forward flow in a
+Morse chart $`\varphi_q` of $`q`, through $`g = \varphi_q \circ \Phi_c`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_flow_eq`: after a linear crossing of the chart
-  of `r`, the derivative of `g ∘ Φ_T` is read off the linear flow.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`: the λ-lemma on
-  frames along orbits near a broken trajectory through `r`.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`: the unstable
-  frames of `p` along such orbits converge to `F_r(z₀) ∘ N_r(y₀) ∘ F_p(y₀)`.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_toChart_comp_flow_comp_unstableFrame`: the
-  unstable frames of a pseudo-gradient, read in the chart of `r` through the flow, converge along
-  its unstable manifold, as the λ-lemmas require of their frames.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`: the normal coordinates
-  of `W^s(q)` along frames `Lₙ → L₀` at points of such orbits converge to
-  `N_q(z₀) ∘ F_r(z₀) ∘ N_r(y₀) ∘ L₀`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mvfderiv_comp_flow_eq`: after a linear crossing of the
+  chart of $`r`, the derivative of $`g \circ \Phi_T` is read off the linear flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`: the λ-lemma
+  on frames along orbits near a broken trajectory through $`r`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`: the unstable
+  frames of $`p` along such orbits converge to $`F_r(z_0) \circ N_r(y_0) \circ F_p(y_0)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_toChart_comp_flow_comp_unstableFrame`:
+  the unstable frames of a pseudo-gradient, read in the chart of $`r` through the flow, converge
+  along its unstable manifold, as the λ-lemmas require of their frames.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`: the normal
+  coordinates of $`W^s(q)` along frames $`L_n \to L_0` at points of such orbits converge to
+  $`N_q(z_0) \circ F_r(z_0) \circ N_r(y_0) \circ L_0`.
 
 ## References
 
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations near broken trajectories).
@@ -129,11 +134,12 @@ variable {hX : IsAdaptedPseudoGradient f X} {p r : M} {φp : MorseChart E f p}
 include hφp hφr
 
 omit hφp in
-/-- **The derivative of the flow after a linear crossing.** Let the orbit of `y` lie in the Morse
-chart `φr` at time `a` and cross it along the linear flow for the time `s = T - a - b ≥ 0`. Then the
-derivative of `g ∘ Φ_T` at `y` is read off the linear flow: it is the derivative of `g ∘ e⁻¹`, for
-the chart `e = φr ∘ Φ_{-b}`, applied to the vector of the model space whose coordinates are those of
-the derivative of `φr ∘ Φ_a` at `y`, moved by the linear flow for the time `s`. -/
+/-- *The derivative of the flow after a linear crossing.* Let the orbit of {lean}`y` lie in the
+Morse chart {lean}`φr` at time {lean}`a` and cross it along the linear flow for the time
+$`s = T - a - b \ge 0`. Then the derivative of $`g \circ \Phi_T` at {lean}`y` is read off the linear
+flow: it is the derivative of $`g \circ e^{-1}`, for the chart $`e = \varphi_r \circ \Phi_{-b}`,
+applied to the vector of the model space whose coordinates are those of the derivative of
+$`\varphi_r \circ \Phi_a` at {lean}`y`, moved by the linear flow for the time $`s`. -/
 theorem mvfderiv_comp_flow_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : M → F} {y : M} {a b T : ℝ} (hya : hX.flow a y ∈ φr.toChart.source) (hT : a + b ≤ T)
     (hcross : ∀ t ∈ Icc 0 (T - a - b),
@@ -192,9 +198,9 @@ theorem mvfderiv_comp_flow_eq {F : Type*} [NormedAddCommGroup F] [NormedSpace �
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply]
 
 omit hφp in
-/-- The limit in the λ-lemma, read in the charts: the derivative of `g ∘ e⁻¹`, for the chart
-`e = φr ∘ Φ_{-b}`, on the coordinates of negative weight of the derivative of `φr ∘ Φ_a` along a
-vector `w` at `y₀`, rescaled by `e^{-(a + b)}`. -/
+/-- The limit in the λ-lemma, read in the charts: the derivative of $`g \circ e^{-1}`, for the chart
+$`e = \varphi_r \circ \Phi_{-b}`, on the coordinates of negative weight of the derivative of
+$`\varphi_r \circ \Phi_a` along a vector {lean}`w` at {lean}`y₀`, rescaled by $`e^{-(a + b)}`. -/
 private theorem exp_smul_fderiv_negativeExtend_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : M → F} {y₀ z₀ : M} {a b : ℝ} (ha : a ∈ hX.linearForwardTimes φr y₀)
     (hb : b ∈ hX.linearBackwardTimes φr z₀)
@@ -223,17 +229,19 @@ private theorem exp_smul_fderiv_negativeExtend_eq {F : Type*} [NormedAddCommGrou
     show -(a + b) + a = -b by ring]
 
 omit hφp in
-/-- **The λ-lemma on frames along the flow.** Let `y₀` have a time `a` of linear forward flow in
-the Morse chart `φr` of `r`, so that `y₀ ∈ W^s(r)`, and `z₀` a time `b` of linear backward flow in
-`φr`, so that `z₀ ∈ W^u(r)`. Let `yₙ` tend to `y₀`, and `Tₙ → ∞` with `Φ_{Tₙ} yₙ → z₀`, the orbits
-crossing the chart of `r` linearly between the times `a` and `Tₙ - b`. Let `Lₙ` be frames at `yₙ`
-converging to a frame `L₀` at `y₀`, in the sense that their images under the derivative of
-`φr ∘ Φ_a` converge. Then for every function `g` which is `C¹` at `z₀`,
+/-- *The λ-lemma on frames along the flow.* Let {lean}`y₀` have a time {lean}`a` of linear forward
+flow in the Morse chart {lean}`φr` of {lean}`r`, so that $`y_0 \in W^s(r)`, and {lean}`z₀` a time
+{lean}`b` of linear backward flow in {lean}`φr`, so that $`z_0 \in W^u(r)`. Let $`y_n` tend to
+{lean}`y₀`, and $`T_n \to \infty` with $`\Phi_{T_n} y_n \to z_0`, the orbits crossing the chart of
+{lean}`r` linearly between the times {lean}`a` and $`T_n - b`. Let $`L_n` be frames at $`y_n`
+converging to a frame {lean}`L₀` at {lean}`y₀`, in the sense that their images under the derivative
+of $`\varphi_r \circ \Phi_a` converge. Then for every function {lean}`g` which is $`C^1` at
+{lean}`z₀`,
 
-`e^{-Tₙ} d(g ∘ Φ_{Tₙ})_{yₙ} ∘ Lₙ → dg_{z₀} ∘ F_r(z₀) ∘ N_r(y₀) ∘ L₀`:
+$`e^{-T_n} d(g \circ \Phi_{T_n})_{y_n} \circ L_n \to dg_{z_0} \circ F_r(z_0) \circ N_r(y_0) \circ L_0`:
 
-the passage near `r` carries the directions transverse to `W^s(r)` onto `W^u(r)` through their
-normal coordinates `N_r`, stretched by `e^{Tₙ}`, and crushes those along `W^s(r)`. -/
+the passage near {lean}`r` carries the directions transverse to $`W^s(r)` onto $`W^u(r)` through
+their normal coordinates $`N_r`, stretched by $`e^{T_n}`, and crushes those along $`W^s(r)`. -/
 theorem tendsto_exp_smul_mvfderiv_comp_flow_comp {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : M → F} {y₀ z₀ : M} {a b : ℝ} (ha : a ∈ hX.linearForwardTimes φr y₀)
     (hb : b ∈ hX.linearBackwardTimes φr z₀) (hg : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ, F) 1 g z₀)
@@ -297,13 +305,15 @@ theorem tendsto_exp_smul_mvfderiv_comp_flow_comp {F : Type*} [NormedAddCommGroup
   ring
 
 omit hφp hφr in
-/-- **Unstable frames read through the flow converge.** Let `Y` be a pseudo-gradient adapted to a
-Morse function `f'`, linear in a Morse chart `φ` at a critical point `x`, and `y₀` a point of
-`W^u_Y(x)` whose orbit under the flow `Φ` of `X` lies in the Morse chart `φr` at time `a`. Then
-along points `yₙ ∈ W^u_Y(x)` tending to `y₀`, the unstable frames of `W^u_Y(x)` read through the
-derivative of `φr ∘ Φ_a` converge. This is the convergence of frames that the λ-lemmas
-`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp` and
-`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken` take as hypothesis. -/
+/-- *Unstable frames read through the flow converge.* Let {lean}`Y` be a pseudo-gradient adapted to
+a Morse function {lean}`f'`, linear in a Morse chart {lean}`φ` at a critical point {lean}`x`, and
+{lean}`y₀` a point of $`W^u_Y(x)` whose orbit under the flow $`\Phi` of {lean}`X` lies in the Morse
+chart {lean}`φr` at time {lean}`a`. Then along points $`y_n \in W^u_Y(x)` tending to {lean}`y₀`, the
+unstable frames of $`W^u_Y(x)` read through the derivative of $`\varphi_r \circ \Phi_a` converge.
+This is the convergence of frames that the λ-lemmas
+{name}`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp` and
+{forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken` take as hypothesis.
+-/
 theorem tendsto_mvfderiv_toChart_comp_flow_comp_unstableFrame {f' : M → ℝ}
     {Y : (x : M) → TangentSpace 𝓘(ℝ, E) x} {hY : IsAdaptedPseudoGradient f' Y} {x : M}
     {φ : MorseChart E f' x}
@@ -320,17 +330,19 @@ theorem tendsto_mvfderiv_toChart_comp_flow_comp_unstableFrame {f' : M → ℝ}
     (contMDiffAt_one_toChart_comp_flow ha) hy₀).tendsto.comp
       (tendsto_nhdsWithin_iff.2 ⟨hy, hyu⟩)
 
-/-- **Unstable frames near a broken trajectory (the λ-lemma on frames).** Let `y₀` be a point of
-`W^u(p)` with a time `a` of linear forward flow in the Morse chart `φr` of `r`, so that
-`y₀ ∈ W^s(r)`, and `z₀` a point with a time `b` of linear backward flow in `φr`, so that
-`z₀ ∈ W^u(r)`. Let `yₙ ∈ W^u(p)` tend to `y₀`, and `Tₙ → ∞` with `zₙ = Φ_{Tₙ} yₙ → z₀`, the orbits
-crossing the chart of `r` linearly between the times `a` and `Tₙ - b`. Then for every function `g`
-which is `C¹` at `z₀`, the derivative of `g` along the unstable frame of `p` at `zₙ` tends to
+/-- *Unstable frames near a broken trajectory (the λ-lemma on frames).* Let {lean}`y₀` be a point of
+$`W^u(p)` with a time {lean}`a` of linear forward flow in the Morse chart {lean}`φr` of {lean}`r`,
+so that $`y_0 \in W^s(r)`, and {lean}`z₀` a point with a time {lean}`b` of linear backward flow in
+{lean}`φr`, so that $`z_0 \in W^u(r)`. Let $`y_n \in W^u(p)` tend to {lean}`y₀`, and
+$`T_n \to \infty` with $`z_n = \Phi_{T_n} y_n \to z_0`, the orbits crossing the chart of {lean}`r`
+linearly between the times {lean}`a` and $`T_n - b`. Then for every function {lean}`g` which is
+$`C^1` at {lean}`z₀`, the derivative of {lean}`g` along the unstable frame of {lean}`p` at $`z_n`
+tends to
 
-`dg_{z₀} ∘ F_r(z₀) ∘ N_r(y₀) ∘ F_p(y₀)`,
+$`dg_{z_0} \circ F_r(z_0) \circ N_r(y_0) \circ F_p(y_0)`,
 
-the derivative of `g` along the unstable frame of `r` at `z₀`, applied to the normal coordinates of
-`W^s(r)` at `y₀` of the unstable frame of `p` at `y₀`. -/
+the derivative of {lean}`g` along the unstable frame of {lean}`r` at {lean}`z₀`, applied to the
+normal coordinates of $`W^s(r)` at {lean}`y₀` of the unstable frame of {lean}`p` at {lean}`y₀`. -/
 theorem tendsto_mvfderiv_comp_unstableFrame_flow (hf : IsMorse 𝓘(ℝ, E) f) {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {g : M → F} {y₀ z₀ : M} {a b : ℝ}
     (hy₀ : y₀ ∈ hX.flow.unstableSet p) (ha : a ∈ hX.linearForwardTimes φr y₀)
@@ -372,19 +384,20 @@ variable {q : M} {φq : MorseChart E f q}
 include hφq
 
 omit hφp in
-/-- **Normal coordinates near a broken trajectory (the dual λ-lemma).** Let `y₀` be a point with a
-time `a` of linear forward flow in the Morse chart `φr` of `r`, so that `y₀ ∈ W^s(r)`, and `z₀` a
-point of `W^s(q)` with a time `b` of linear backward flow in `φr`, so that `z₀ ∈ W^u(r)`. Let
-`yₙ ∈ W^s(q)` tend to `y₀`, and `Tₙ → ∞` with `Φ_{Tₙ} yₙ → z₀`, the orbits crossing the chart of
-`r` linearly between the times `a` and `Tₙ - b`. Let `Lₙ` be frames at `yₙ` converging to a frame
-`L₀` at `y₀`, in the sense that their images under the derivative of `φr ∘ Φ_a` converge. Then the
-normal coordinates of `W^s(q)` along `Lₙ` tend to
+/-- *Normal coordinates near a broken trajectory (the dual λ-lemma).* Let {lean}`y₀` be a point with
+a time {lean}`a` of linear forward flow in the Morse chart {lean}`φr` of {lean}`r`, so that
+$`y_0 \in W^s(r)`, and {lean}`z₀` a point of $`W^s(q)` with a time {lean}`b` of linear backward flow
+in {lean}`φr`, so that $`z_0 \in W^u(r)`. Let $`y_n \in W^s(q)` tend to {lean}`y₀`, and
+$`T_n \to \infty` with $`\Phi_{T_n} y_n \to z_0`, the orbits crossing the chart of {lean}`r`
+linearly between the times {lean}`a` and $`T_n - b`. Let $`L_n` be frames at $`y_n` converging to a
+frame {lean}`L₀` at {lean}`y₀`, in the sense that their images under the derivative of
+$`\varphi_r \circ \Phi_a` converge. Then the normal coordinates of $`W^s(q)` along $`L_n` tend to
 
-`N_q(z₀) ∘ F_r(z₀) ∘ N_r(y₀) ∘ L₀`:
+$`N_q(z_0) \circ F_r(z_0) \circ N_r(y_0) \circ L_0`:
 
-near `y₀`, the stable manifold of `q` accumulates on the stable manifold of `r`, and its normal
-coordinates are those of `W^s(r)` followed by the normal coordinates at `z₀` of the corresponding
-directions of `W^u(r)`. -/
+near {lean}`y₀`, the stable manifold of {lean}`q` accumulates on the stable manifold of {lean}`r`,
+and its normal coordinates are those of $`W^s(r)` followed by the normal coordinates at {lean}`z₀`
+of the corresponding directions of $`W^u(r)`. -/
 theorem tendsto_stableNormal_comp_of_broken {y₀ z₀ : M} {a b : ℝ}
     (ha : a ∈ hX.linearForwardTimes φr y₀) (hb : b ∈ hX.linearBackwardTimes φr z₀)
     (hz₀ : z₀ ∈ hX.flow.stableSet q) {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

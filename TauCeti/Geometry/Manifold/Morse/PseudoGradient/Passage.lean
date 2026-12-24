@@ -7,56 +7,62 @@ module
 
 public import TauCeti.Analysis.Calculus.Morse.Passage
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The passage of an adapted pseudo-gradient through a Morse box
 
-Near a critical point `x` of `f`, an adapted pseudo-gradient `X` reads in a Morse chart `φ` as the
-linear field `z ↦ (-wᵢ zᵢ)ᵢ` with weights `wᵢ = ±1`. Splitting the coordinates into those of
-positive weight, on which the linear flow contracts, and those of negative weight, on which it
-expands (`TauCeti.MorseChart.splitCoord`), turns the linear flow into the split hyperbolic flow
-`φ t (u, v) = (e^{-t} u, e^t v)` (`TauCeti.splitQuadraticFlow`). Each factor carries the sup norm,
-so the coordinate cube `‖z‖ ≤ ε` is the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` of
-`TauCeti.Analysis.Calculus.Morse.Passage`.
+Near a critical point $`x` of $`f`, an adapted pseudo-gradient $`X` reads in a Morse chart
+$`\varphi` as the linear field $`z \mapsto (-w_i z_i)_i` with weights $`w_i = \pm1`. Splitting the
+coordinates into those of positive weight, on which the linear flow contracts, and those of negative
+weight, on which it expands ({name}`TauCeti.MorseChart.splitCoord`), turns the linear flow into the
+split hyperbolic flow $`\varphi t (u, v) = (e^{-t} u, e^t v)` ({name}`TauCeti.splitQuadraticFlow`).
+Each factor carries the sup norm, so the coordinate cube $`\|z\| \le \varepsilon` is the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` of
+{module}`TauCeti.Analysis.Calculus.Morse.Passage`.
 
-When the box lies in the chart, the flow of `X` is the split hyperbolic flow for as long as the
-model orbit stays in the box. In particular, at the model exit time, the flow carries a point of
-the entrance face `‖u‖ = ε` off the stable set to the point of the exit face `‖v‖ = ε` given by the
-model passage map `TauCeti.splitPassage`. This identification is what lets
-the local analysis of broken and glued trajectories in the split model (breaking, the linear
-λ-lemma, and the gluing of transverse discs in `TauCeti.Analysis.Calculus.Morse.Gluing.Basic`) be
-applied to the flow of an adapted pseudo-gradient on a compact manifold.
+When the box lies in the chart, the flow of $`X` is the split hyperbolic flow for as long as the
+model orbit stays in the box. In particular, at the model exit time, the flow carries a point of the
+entrance face $`\|u\| = \varepsilon` off the stable set to the point of the exit face
+$`\|v\| = \varepsilon` given by the model passage map {name}`TauCeti.splitPassage`. This
+identification is what lets the local analysis of broken and glued trajectories in the split model
+(breaking, the linear λ-lemma, and the gluing of transverse discs in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Gluing.Basic`) be applied to the flow of an
+adapted pseudo-gradient on a compact manifold.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.splitCoord_linearFlow`: the split coordinates conjugate the linear flow to
-  the split hyperbolic flow.
-* `TauCeti.MorseChart.eq_of_splitEntryTime_eq`: a point of the chart is determined by the point
-  where its model orbit enters the box and the norm of its contracting coordinate.
-* `TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm`: while the model orbit stays
-  in a box contained in the chart, the flow of `X` is the split hyperbolic flow. In particular
-  (`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_abs_le`) it is so for
-  times `|s| ≤ log 2` from a point of the box of half the radius.
-* `TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_nonneg`,
-  `TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_nonpos`: the same forward
-  and backward in time, from norm bounds at the two ends of the model orbit.
-* `TauCeti.IsAdaptedPseudoGradient.flow_neg_log_toChart_symm_splitCoord_symm`: the flow for the
-  time `-log σ` carries the point `(x₀, σ v)` of the box to `(σ x₀, v)`.
-* `TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime`: the flow carries a point of the entrance
-  face to its image under the passage map, at the exit time.
-* `TauCeti.IsAdaptedPseudoGradient.flow_splitEntryTime`: backward in time, the flow carries a point
-  of the exit face to its image under the inverse passage map, at the entry time.
-* `TauCeti.IsAdaptedPseudoGradient.flow_splitEntryTime_of_norm_lt` and
-  `TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime_of_norm_lt`: near the entrance and exit
-  faces, the flow at the model entry and exit times is the split hyperbolic flow; so two points
+* {forward}`TauCeti.MorseChart.splitCoord_linearFlow`: the split coordinates conjugate the linear
+  flow to the split hyperbolic flow.
+* {forward}`TauCeti.MorseChart.eq_of_splitEntryTime_eq`: a point of the chart is determined by the
+  point where its model orbit enters the box and the norm of its contracting coordinate.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm`: while the model
+  orbit stays in a box contained in the chart, the flow of $`X` is the split hyperbolic flow. In
+  particular
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_abs_le`) it is so
+  for times $`|s| \le \log 2` from a point of the box of half the radius.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_nonneg`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_splitCoord_symm_of_nonpos`: the same
+  forward and backward in time, from norm bounds at the two ends of the model orbit.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_neg_log_toChart_symm_splitCoord_symm`: the flow for
+  the time $`-\log \sigma` carries the point $`(x_0, \sigma v)` of the box to $`(\sigma x_0, v)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime`: the flow carries a point of the
+  entrance face to its image under the passage map, at the exit time.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_splitEntryTime`: backward in time, the flow carries
+  a point of the exit face to its image under the inverse passage map, at the entry time.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_splitEntryTime_of_norm_lt` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.flow_splitExitTime_of_norm_lt`: near the entrance and
+  exit faces, the flow at the model entry and exit times is the split hyperbolic flow; so two points
   near the entrance face on one level with the same entry point are equal
-  (`TauCeti.IsAdaptedPseudoGradient.eq_of_splitEntryTime_eq_of_apply_eq`).
-* `TauCeti.IsAdaptedPseudoGradient.contDiffAt_splitCoord_flow`: a time map of the flow, read
-  between the split coordinates of two Morse charts, is smooth.
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.eq_of_splitEntryTime_eq_of_apply_eq`).
+* {forward}`TauCeti.IsAdaptedPseudoGradient.contDiffAt_splitCoord_flow`: a time map of the flow,
+  read between the split coordinates of two Morse charts, is smooth.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness and gluing of trajectories, using a pseudo-gradient that is linear near
   the critical points).
 -/
@@ -76,7 +82,7 @@ namespace MorseChart
 
 variable (φ : MorseChart E f x)
 
-/-- **The split coordinates conjugate the linear flow to the split hyperbolic flow.** -/
+/-- *The split coordinates conjugate the linear flow to the split hyperbolic flow.* -/
 theorem splitCoord_linearFlow (t : ℝ) (z : Fin (Module.finrank ℝ E) → ℝ) :
     φ.splitCoord (φ.linearFlow t z) = splitQuadraticFlow t (φ.splitCoord z) := by
   apply WithLp.ofLp_injective
@@ -84,10 +90,10 @@ theorem splitCoord_linearFlow (t : ℝ) (z : Fin (Module.finrank ℝ E) → ℝ)
   · simp [splitQuadraticFlow_apply, i.property]
   · simp [splitQuadraticFlow_apply, (φ.weight_eq_neg_one_or_eq_one i).resolve_right i.property]
 
-/-- **A point of a Morse chart is determined by its model entry point and the norm of its
-contracting coordinate.** Two points `e`, `e'` of a Morse chart whose model orbits enter the box of
-radius `ε` at the same point, with the same norm of contracting coordinate, are equal: both are the
-image, at the same time, of that point. -/
+/-- *A point of a Morse chart is determined by its model entry point and the norm of its contracting
+coordinate.* Two points {lean}`e`, {lean}`e'` of a Morse chart whose model orbits enter the box of
+radius {lean}`ε` at the same point, with the same norm of contracting coordinate, are equal: both
+are the image, at the same time, of that point. -/
 theorem eq_of_splitEntryTime_eq {e e' : M} {ε : ℝ}
     (heφ : e ∈ φ.toChart.source) (he'φ : e' ∈ φ.toChart.source)
     (hE : splitQuadraticFlow (splitEntryTime ε (φ.splitCoord (φ.coord (φ.toChart e))))
@@ -115,11 +121,12 @@ namespace IsAdaptedPseudoGradient
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **In a Morse box the flow is the split hyperbolic flow.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, and let the coordinate cube of radius `ε` lie in the chart.
-If the split hyperbolic orbit of `w` stays in the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` for all times between `0`
-and `t`, then at time `t` the flow of `X` from the point with split coordinates `w` is the point
-with split coordinates `(e^{-t} u, e^t v)`. -/
+/-- *In a Morse box the flow is the split hyperbolic flow.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let the coordinate cube of radius
+{lean}`ε` lie in the chart. If the split hyperbolic orbit of {lean}`w` stays in the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` for all times between $`0` and {lean}`t`, then at
+time {lean}`t` the flow of {lean}`X` from the point with split coordinates {lean}`w` is the point
+with split coordinates $`(e^{-t} u, e^t v)`. -/
 theorem flow_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -138,11 +145,12 @@ theorem flow_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudoGradient f X)
   rw [hlin, ← φ.max_norm_fst_norm_snd_splitCoord, LinearEquiv.apply_symm_apply, max_le_iff]
   exact hw s hs
 
-/-- **In a Morse box the flow is the split hyperbolic flow, forward in time.** Let `X` be linear in
-the Morse chart `φ`, whose coordinate cube of radius `ε` lies in the chart. If the split
-coordinates `z` have contracting part of norm at most `ε`, and the split hyperbolic orbit of `z`
-has expanding part of norm at most `ε` at a time `t ≥ 0`, then at time `t` the flow of `X` from the
-point with split coordinates `z` is the point with split coordinates `splitQuadraticFlow t z`. -/
+/-- *In a Morse box the flow is the split hyperbolic flow, forward in time.* Let {lean}`X` be linear
+in the Morse chart {lean}`φ`, whose coordinate cube of radius {lean}`ε` lies in the chart. If the
+split coordinates {lean}`z` have contracting part of norm at most {lean}`ε`, and the split
+hyperbolic orbit of {lean}`z` has expanding part of norm at most {lean}`ε` at a time $`t \ge 0`,
+then at time {lean}`t` the flow of {lean}`X` from the point with split coordinates {lean}`z` is the
+point with split coordinates {lean}`splitQuadraticFlow t z`. -/
 theorem flow_toChart_symm_splitCoord_symm_of_nonneg (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -155,11 +163,12 @@ theorem flow_toChart_symm_splitCoord_symm_of_nonneg (hX : IsAdaptedPseudoGradien
   hX.flow_toChart_symm_splitCoord_symm φ hφ hε fun s hs ↦
     norm_fst_le_and_norm_snd_le_splitQuadraticFlow hz hzt (by rwa [uIcc_of_le ht] at hs)
 
-/-- **In a Morse box the flow is the split hyperbolic flow, backward in time.** Let `X` be linear
-in the Morse chart `φ`, whose coordinate cube of radius `ε` lies in the chart. If the split
-coordinates `z` have expanding part of norm at most `ε`, and the split hyperbolic orbit of `z` has
-contracting part of norm at most `ε` at a time `t ≤ 0`, then at time `t` the flow of `X` from the
-point with split coordinates `z` is the point with split coordinates `splitQuadraticFlow t z`. -/
+/-- *In a Morse box the flow is the split hyperbolic flow, backward in time.* Let {lean}`X` be
+linear in the Morse chart {lean}`φ`, whose coordinate cube of radius {lean}`ε` lies in the chart. If
+the split coordinates {lean}`z` have expanding part of norm at most {lean}`ε`, and the split
+hyperbolic orbit of {lean}`z` has contracting part of norm at most {lean}`ε` at a time $`t \le 0`,
+then at time {lean}`t` the flow of {lean}`X` from the point with split coordinates {lean}`z` is the
+point with split coordinates {lean}`splitQuadraticFlow t z`. -/
 theorem flow_toChart_symm_splitCoord_symm_of_nonpos (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -176,9 +185,10 @@ theorem flow_toChart_symm_splitCoord_symm_of_nonpos (hX : IsAdaptedPseudoGradien
   exact ⟨(mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (neg_le_neg hs.1)) (norm_nonneg _)).trans
     hzt, (mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.2 hs.2)).trans hz⟩
 
-/-- **Near a Morse box the flow is the model flow for short times.** If `X` is linear in the Morse
-chart `φ`, whose cube of radius `2 ε` lies in the chart, then from a point of the box of radius `ε`
-the flow of `X` for a time `|s| ≤ log 2` is the split hyperbolic flow. -/
+/-- *Near a Morse box the flow is the model flow for short times.* If {lean}`X` is linear in the
+Morse chart {lean}`φ`, whose cube of radius $`2 \varepsilon` lies in the chart, then from a point of
+the box of radius {lean}`ε` the flow of {lean}`X` for a time $`|s| \le \log 2` is the split
+hyperbolic flow. -/
 theorem flow_toChart_symm_splitCoord_symm_of_abs_le (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -192,10 +202,11 @@ theorem flow_toChart_symm_splitCoord_symm_of_abs_le (hX : IsAdaptedPseudoGradien
     norm_fst_le_and_norm_snd_le_splitQuadraticFlow_of_abs_le ha₁ ha₂ <| by
       simpa using (abs_sub_left_of_mem_uIcc hs').trans (by simpa using hs)
 
-/-- **Flowing towards the centre.** Let `X` be linear in the Morse chart `φ` at `x`, whose
-coordinate cube of radius `ε` lies in the chart. From the point `(x₀, σ v)` of the box, with
-`‖x₀‖ ≤ ε`, `0 < σ ≤ 1` and `‖v‖ ≤ ε`, the flow for the time `-log σ` carries it to the point
-`(σ x₀, v)`. In particular this applies on the entrance face `‖x₀‖ = ε`. -/
+/-- *Flowing towards the centre.* Let {lean}`X` be linear in the Morse chart {lean}`φ` at {lean}`x`,
+whose coordinate cube of radius {lean}`ε` lies in the chart. From the point $`(x_0, \sigma v)` of
+the box, with $`\|x_0\| \le \varepsilon`, $`0 < \sigma \le 1` and $`\|v\| \le \varepsilon`, the flow
+for the time $`-\log \sigma` carries it to the point $`(\sigma x_0, v)`. In particular this applies
+on the entrance face $`\|x_0\| = \varepsilon`. -/
 theorem flow_neg_log_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -224,11 +235,11 @@ theorem flow_neg_log_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudoGradient 
           inv_mul_cancel₀ hσ.ne', one_mul]
     _ ≤ ε := hv
 
-/-- **Passage through a Morse box.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart
-`φ`, and let the coordinate cube of radius `ε` lie in the chart. At the exit time
-`TauCeti.splitExitTime`, the flow of `X` carries a point of the entrance face
-`‖u‖ = ε, 0 < ‖v‖ ≤ ε` to its image under the passage map `TauCeti.splitPassage`, on the exit
-face. -/
+/-- *Passage through a Morse box.* Let {lean}`X` be the linear field $`z \mapsto (-w_i z_i)_i` in
+the Morse chart {lean}`φ`, and let the coordinate cube of radius {lean}`ε` lie in the chart. At the
+exit time {name}`TauCeti.splitExitTime`, the flow of {lean}`X` carries a point of the entrance face
+$`\|u\| = \varepsilon, 0 < \|v\| \le \varepsilon` to its image under the passage map
+{name}`TauCeti.splitPassage`, on the exit face. -/
 theorem flow_splitExitTime (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -243,10 +254,11 @@ theorem flow_splitExitTime (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E
   rw [uIcc_of_le (splitExitTime_nonneg hyε)] at hs
   exact (norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_source hw).2 hs
 
-/-- **Backward passage through a Morse box.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the
-Morse chart `φ`, and let the coordinate cube of radius `ε` lie in the chart. At the nonpositive
-entry time `TauCeti.splitEntryTime`, the flow of `X` carries a point of the exit face
-`‖v‖ = ε, 0 < ‖u‖ ≤ ε` to its image under the inverse passage map, on the entrance face. -/
+/-- *Backward passage through a Morse box.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let the coordinate cube of radius
+{lean}`ε` lie in the chart. At the nonpositive entry time {name}`TauCeti.splitEntryTime`, the flow
+of {lean}`X` carries a point of the exit face $`\|v\| = \varepsilon, 0 < \|u\| \le \varepsilon` to
+its image under the inverse passage map, on the entrance face. -/
 theorem flow_splitEntryTime (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -261,10 +273,11 @@ theorem flow_splitEntryTime (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart 
   rw [uIcc_of_ge (splitEntryTime_nonpos hxε)] at hs
   exact (norm_fst_le_and_norm_snd_le_iff_of_mem_splitPassage_target hw).2 hs
 
-/-- **Entering the Morse box.** Let `X` be linear in the Morse chart `φ`, whose coordinate cube of
-radius `2 ε` lies in the chart. Near the entrance face, at a point `w` whose contracting split
-coordinate has norm less than `2 ε` and whose expanding one has norm less than `ε`, the flow of `X`
-at the model entry time is the split hyperbolic flow. -/
+/-- *Entering the Morse box.* Let {lean}`X` be linear in the Morse chart {lean}`φ`, whose coordinate
+cube of radius $`2 \varepsilon` lies in the chart. Near the entrance face, at a point {lean}`w`
+whose contracting split coordinate has norm less than $`2 \varepsilon` and whose expanding one has
+norm less than {lean}`ε`, the flow of {lean}`X` at the model entry time is the split hyperbolic
+flow. -/
 theorem flow_splitEntryTime_of_norm_lt (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -310,10 +323,10 @@ theorem flow_splitEntryTime_of_norm_lt (hX : IsAdaptedPseudoGradient f X) (φ : 
 
 
 
-/-- **Two points near the entrance face of a Morse box on one level are determined by their entry
-point.** Two points near the entrance face of the box of radius `ε` of a Morse chart at `x`, in
-which `X` is linear, whose model orbits enter the box at the same point and which lie on the same
-level, are equal: they lie on one orbit, which crosses the level once. -/
+/-- *Two points near the entrance face of a Morse box on one level are determined by their entry
+point.* Two points near the entrance face of the box of radius {lean}`ε` of a Morse chart at
+{lean}`x`, in which {lean}`X` is linear, whose model orbits enter the box at the same point and
+which lie on the same level, are equal: they lie on one orbit, which crosses the level once. -/
 theorem eq_of_splitEntryTime_eq_of_apply_eq (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -339,10 +352,10 @@ theorem eq_of_splitEntryTime_eq_of_apply_eq (hX : IsAdaptedPseudoGradient f X)
     rw [Flow.map_add, h₁, Flow.map_neg_apply_map]
   exact (hX.flow_eq_self_of_apply_flow_eq (by rw [key, hqf])).symm.trans key
 
-/-- **Leaving the Morse box.** Let `X` be linear in the Morse chart `φ`, whose coordinate cube of
-radius `2 ε` lies in the chart. Near the exit face, at a point `w` whose expanding split
-coordinate has norm less than `2 ε` and whose contracting one has norm less than `ε`, the flow of
-`X` at the model exit time is the split hyperbolic flow. -/
+/-- *Leaving the Morse box.* Let {lean}`X` be linear in the Morse chart {lean}`φ`, whose coordinate
+cube of radius $`2 \varepsilon` lies in the chart. Near the exit face, at a point {lean}`w` whose
+expanding split coordinate has norm less than $`2 \varepsilon` and whose contracting one has norm
+less than {lean}`ε`, the flow of {lean}`X` at the model exit time is the split hyperbolic flow. -/
 theorem flow_splitExitTime_of_norm_lt (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -386,8 +399,8 @@ theorem flow_splitExitTime_of_norm_lt (hX : IsAdaptedPseudoGradient f X) (φ : M
         · rw [max_eq_right h, div_mul_cancel₀ _ h0.ne']; linarith
         · rw [max_eq_left h]; linarith
 
-/-- The time-`t` map of the flow, read from the split coordinates of one Morse chart to those of
-another, is smooth at the coordinates of every point of the first chart sent into the second. -/
+/-- The time-{lean}`t` map of the flow, read from the split coordinates of one Morse chart to those
+of another, is smooth at the coordinates of every point of the first chart sent into the second. -/
 theorem contDiffAt_splitCoord_flow (hX : IsAdaptedPseudoGradient f X) {x x' : M}
     (φ : MorseChart E f x) (φ' : MorseChart E f x') {t : ℝ} {m : M} (hm : m ∈ φ.toChart.source)
     (htm : hX.flow t m ∈ φ'.toChart.source) :

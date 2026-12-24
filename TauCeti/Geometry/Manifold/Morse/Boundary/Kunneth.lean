@@ -20,8 +20,9 @@ set_option doc.verso true
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
 pseudo-gradient $`X`, and likewise $`g`, $`Y` on $`N`. The separated sum
-`f ∘ Prod.fst + g ∘ Prod.snd` is a Morse function on $`M \times N` and the product field $`(X, Y)`
-is a Morse–Smale pseudo-gradient adapted to it, so $`M \times N` has a mod-two Morse chain complex
+$`f \circ \mathrm{pr}_1 + g \circ \mathrm{pr}_2` is a Morse function on $`M \times N` and the
+product field $`(X, Y)` is a Morse–Smale pseudo-gradient adapted to it, so $`M \times N` has a
+mod-two Morse chain complex
 ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`). This file identifies it with
 the tensor product of the mod-two Morse chain complexes of $`M` and of $`N`, and deduces the Künneth
 formula for mod-two Morse homology.
@@ -33,8 +34,8 @@ $`p \otimes q` and the boundary of the product to $`\partial \otimes 1 + 1 \otim
 this is graded by the Morse index: the critical point $`(p, q)` has index
 $`\operatorname{ind}(p) + \operatorname{ind}(q)`, so in degree $`n` the comparison sends the summand
 $`C_p(f) \otimes C_q(g)` with $`p + q = n` of the tensor product complex into the chains
-`Cₙ(f ∘ Prod.fst + g ∘ Prod.snd)` of the product by $`p \otimes q \mapsto (p, q)`. These maps
-assemble into an isomorphism of chain complexes
+$`C_n(f \circ \mathrm{pr}_1 + g \circ \mathrm{pr}_2)` of the product by
+$`p \otimes q \mapsto (p, q)`. These maps assemble into an isomorphism of chain complexes
 ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplexTensorIso`); over {lean}`ZMod 2`
 the Koszul sign $`(-1)^p` of the tensor product differential is $`1`
 ({name}`TauCeti.ZModModule.neg_one_pow_zsmul`). The construction follows
@@ -47,7 +48,7 @@ Over the field {lean}`ZMod 2` the algebraic Künneth theorem
 ({name}`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`) then gives the
 *Künneth isomorphism*
 
-`⨁_{p + q = n} Hₚ(f, X) ⊗ H_q(g, Y) ≅ Hₙ(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y))`,
+$`\bigoplus_{p + q = n} H_p(f, X) \otimes H_q(g, Y) \cong H_n(f \circ \mathrm{pr}_1 + g \circ \mathrm{pr}_2, (X, Y))`,
 
 induced by the homology cross product
 ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseHomologyKunnethIso`), and the formula
@@ -458,10 +459,10 @@ theorem morseComplexTensorIso_hom_f_ιTensorObj_single_tmul_single {p q n : ℕ}
 
 variable (hXs hYs hf hg) in
 /-- *The Künneth isomorphism for mod-two Morse homology*
-`⨁_{p + q = n} Hₚ(f, X) ⊗ H_q(g, Y) ≅ Hₙ(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y))`. It is the algebraic
-Künneth map of the Morse complexes of {lean}`M` and {lean}`N`, induced by the homology cross
-product, which is an isomorphism over the field {lean}`ZMod 2`, followed by the map induced on
-homology by the isomorphism {name}`morseComplexTensorIso` of chain complexes. -/
+$`\bigoplus_{p + q = n} H_p(f, X) \otimes H_q(g, Y) \cong H_n(f \circ \mathrm{pr}_1 + g \circ \mathrm{pr}_2, (X, Y))`.
+It is the algebraic Künneth map of the Morse complexes of {lean}`M` and {lean}`N`, induced by the
+homology cross product, which is an isomorphism over the field {lean}`ZMod 2`, followed by the map
+induced on homology by the isomorphism {name}`morseComplexTensorIso` of chain complexes. -/
 def morseHomologyKunnethIso (n : ℕ) :
     GradedObject.Monoidal.tensorObj (fun p ↦ (𝒦).homology p) (fun q ↦ (ℒ).homology q) n ≅
       (𝒫).homology n :=

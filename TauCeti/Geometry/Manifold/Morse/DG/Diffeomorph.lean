@@ -7,56 +7,65 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.TwistedComplex
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse complex under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds, `f'` a Morse function
-on `M'` with an adapted pseudo-gradient `X'`, and `X` a pseudo-gradient adapted to `f' ∘ σ` which
-`σ` intertwines with `X'`, such as the pullback `σ^* X'`
-(`TauCeti.IsAdaptedPseudoGradient.mpullback`). The DG Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) of `f'` is built from a twisting chain system
-`S'` on the trajectory spaces of `X'` and a map `θ : M' → Y` sending every critical point to `y₀`,
-through which trajectories are evaluated into Moore loops. This file transports it to `M`.
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds, $`f'` a Morse
+function on $`M'` with an adapted pseudo-gradient $`X'`, and $`X` a pseudo-gradient adapted to
+$`f' \circ \sigma` which $`\sigma` intertwines with $`X'`, such as the pullback $`\sigma^* X'`
+({name}`TauCeti.IsAdaptedPseudoGradient.mpullback`). The DG Morse complex
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) of $`f'` is built from a twisting chain
+system $`S'` on the trajectory spaces of $`X'` and a map $`\theta : M' \to Y` sending every critical
+point to $`y_0`, through which trajectories are evaluated into Moore loops. This file transports it
+to $`M`.
 
-`σ` matches the critical points of `f' ∘ σ` with those of `f'`
-(`TauCeti.criticalPointsEquivOfComp`), preserving the Morse indices
-(`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_criticalPointsEquivOfComp`), and carries the
-trajectory spaces of `X` homeomorphically onto those of `X'`, compatibly with the composition maps
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceCriticalPointsHomeomorphOfDiffeomorph`).
-So `S'`, reindexed along the bijection of critical points and pushed forward along the inverse
-homeomorphisms, is a twisting chain system on the trajectory spaces of `X`, the **pullback** of
-`S'` (`TauCeti.IsAdaptedPseudoGradient.chainSystemPullback`). The Moore path of a broken trajectory
-of `X` is carried by `σ` to the Moore path of its image
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_comp`), so its loop through `θ ∘ σ` is the loop of
-its image through `θ` (`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_comp_diffeomorph`).
-Hence the Barraud–Cornea cocycle of the pullback, evaluated through `θ ∘ σ`, has at `(x, y)` the
-entry of the Barraud–Cornea cocycle of `S'` at `(σ x, σ y)`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_chainSystemPullback_m`), and the two DG Morse
-complexes are isomorphic, with coefficients in every DG local system on `(Y, y₀)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexChainSystemPullbackIso`), by the continuation
-isomorphism of the bijection of critical points
-(`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`), `α ⊗ x ↦ α ⊗ σ x`.
+$`\sigma` matches the critical points of $`f' \circ \sigma` with those of $`f'`
+({name}`TauCeti.criticalPointsEquivOfComp`), preserving the Morse indices
+({name}`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_criticalPointsEquivOfComp`), and carries
+the trajectory spaces of $`X` homeomorphically onto those of $`X'`, compatibly with the composition
+maps
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceCriticalPointsHomeomorphOfDiffeomorph`).
+So $`S'`, reindexed along the bijection of critical points and pushed forward along the inverse
+homeomorphisms, is a twisting chain system on the trajectory spaces of $`X`, the *pullback* of $`S'`
+({forward}`TauCeti.IsAdaptedPseudoGradient.chainSystemPullback`). The Moore path of a broken
+trajectory of $`X` is carried by $`\sigma` to the Moore path of its image
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_comp`), so its loop through
+$`\theta \circ \sigma` is the loop of its image through $`\theta`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_comp_diffeomorph`). Hence the
+Barraud–Cornea cocycle of the pullback, evaluated through $`\theta \circ \sigma`, has at $`(x, y)`
+the entry of the Barraud–Cornea cocycle of $`S'` at $`(\sigma x, \sigma y)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_chainSystemPullback_m`), and the two
+DG Morse complexes are isomorphic, with coefficients in every DG local system on $`(Y, y_0)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexChainSystemPullbackIso`), by the
+continuation isomorphism of the bijection of critical points
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`),
+$`\alpha \otimes x \mapsto \alpha \otimes \sigma x`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.chainSystemPullback`: the pullback along `σ` of a twisting chain
-  system on the trajectory spaces of `X'`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexChainSystemPullbackIso`: the isomorphism of DG
-  Morse complexes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.chainSystemPullback`: the pullback along $`\sigma` of a
+  twisting chain system on the trajectory spaces of $`X'`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexChainSystemPullbackIso`: the isomorphism
+  of DG Morse complexes.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLoopEvaluation_comp_diffeomorph`: the loop of a broken trajectory through `θ ∘ σ` is the
-  loop of its image through `θ`.
-* `barraudCorneaCocycle_chainSystemPullback_m`: the Barraud–Cornea cocycle of the pullback is the
-  Barraud–Cornea cocycle of `S'`, read along the bijection of critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_comp_diffeomorph)}`morseLoopEvaluation_comp_diffeomorph`:
+  the loop of a broken trajectory through $`\theta \circ \sigma` is the loop of its image through
+  $`\theta`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_chainSystemPullback_m)}`barraudCorneaCocycle_chainSystemPullback_m`:
+  the Barraud–Cornea cocycle of the pullback is the Barraud–Cornea cocycle of $`S'`, read along the
+  bijection of critical points.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5, 6 and 9.
@@ -92,10 +101,11 @@ variable (hX : IsAdaptedPseudoGradient (f' ∘ σ) X) (hX' : IsAdaptedPseudoGrad
 
 include hσX
 
-/-- **The loop of a broken trajectory through `θ ∘ σ` is the loop of its image through `θ`**: for
-critical points `x`, `y` of `f' ∘ σ`, evaluating a broken trajectory of `X` from `x` to `y` into
-Moore loops through `θ ∘ σ` gives the loop of its image under `σ`, a broken trajectory of `X'` from
-`σ x` to `σ y`, through `θ`. -/
+/-- *The loop of a broken trajectory through $`\theta \circ \sigma` is the loop of its image through
+{lean}`θ`*: for critical points {lean}`x`, {lean}`y` of $`f' \circ \sigma`, evaluating a broken
+trajectory of {lean}`X` from {lean}`x` to {lean}`y` into Moore loops through $`\theta \circ \sigma`
+gives the loop of its image under {lean}`σ`, a broken trajectory of {lean}`X'` from {lean}`σ x` to
+{lean}`σ y`, through {lean}`θ`. -/
 theorem morseLoopEvaluation_comp_diffeomorph (x y : criticalPoints 𝓘(ℝ, E) (f' ∘ σ))
     (w : hX.morseBrokenTrajectorySpace c x y) :
     hX'.morseLoopEvaluation hf hdense hθ (criticalPointsEquivOfComp rfl x)
@@ -126,11 +136,12 @@ theorem morseLoopEvaluation_comp_diffeomorph (x y : criticalPoints 𝓘(ℝ, E) 
 variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) (f' ∘ σ))]
   [Fintype (criticalPoints 𝓘(ℝ, E) f')]
 
-/-- **The pullback of a twisting chain system along a diffeomorphism.** A twisting chain system
-`S'` on the trajectory spaces of `X'`, graded by the Morse index of `f'`, reindexed along the
-bijection of critical points `σ` and pushed forward along the inverses of the homeomorphisms
-`L(x, y) ≃ₜ L'(σ x, σ y)` of trajectory spaces, is a twisting chain system on the trajectory spaces
-of `X`, graded by the Morse index of `f' ∘ σ`. -/
+/-- *The pullback of a twisting chain system along a diffeomorphism.* A twisting chain system
+{lean}`S'` on the trajectory spaces of {lean}`X'`, graded by the Morse index of {lean}`f'`,
+reindexed along the bijection of critical points {lean}`σ` and pushed forward along the inverses of
+the homeomorphisms $`L(x, y) \simeq_t L'(\sigma(x), \sigma(y))` of trajectory spaces, is a twisting
+chain system on the trajectory spaces of {lean}`X`, graded by the Morse index of $`f' \circ \sigma`.
+-/
 def chainSystemPullback
     (S' : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f' ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f' x : ℤ)) (hX'.morseBrokenTrajectorySpaceComp hc) R) :
@@ -161,9 +172,9 @@ theorem chainSystemPullback_chain
   exact (TwistingChainSystem.map_chain _ _ _ _).trans
     (congrArg _ (TwistingChainSystem.reindex_chain _ _ _ x y))
 
-/-- **The Barraud–Cornea cocycle of the pullback** of a twisting chain system, evaluated through
-`θ ∘ σ`, has at `(x, y)` the entry at `(σ x, σ y)` of the Barraud–Cornea cocycle of the system,
-evaluated through `θ`. -/
+/-- *The Barraud–Cornea cocycle of the pullback* of a twisting chain system, evaluated through
+$`\theta \circ \sigma`, has at $`(x, y)` the entry at {lean}`(σ x, σ y)` of the Barraud–Cornea
+cocycle of the system, evaluated through {lean}`θ`. -/
 theorem barraudCorneaCocycle_chainSystemPullback_m
     (S' : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f' ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f' x : ℤ)) (hX'.morseBrokenTrajectorySpaceComp hc) R)
@@ -184,10 +195,11 @@ theorem barraudCorneaCocycle_chainSystemPullback_m
 
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) (f' ∘ σ))] [DecidableEq (criticalPoints 𝓘(ℝ, E) f')]
 
-/-- **The DG Morse complex under a diffeomorphism.** The DG Morse complex of `f' ∘ σ` of the
-pullback of a twisting chain system `S'`, evaluated through `θ ∘ σ`, is isomorphic to the DG Morse
-complex of `f'` of `S'`, evaluated through `θ`, with coefficients in every DG local system `𝓕` on
-`(Y, y₀)`: the isomorphism sends `α ⊗ x` to `α ⊗ σ x`. -/
+/-- *The DG Morse complex under a diffeomorphism.* The DG Morse complex of $`f' \circ \sigma` of the
+pullback of a twisting chain system {lean}`S'`, evaluated through $`\theta \circ \sigma`, is
+isomorphic to the DG Morse complex of {lean}`f'` of {lean}`S'`, evaluated through {lean}`θ`, with
+coefficients in every DG local system {lean}`𝓕` on $`(Y, y_0)`: the isomorphism sends
+$`\alpha \otimes x` to $`\alpha \otimes \sigma x`. -/
 def dgMorseComplexChainSystemPullbackIso
     (S' : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f' ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f' x : ℤ)) (hX'.morseBrokenTrajectorySpaceComp hc) R)

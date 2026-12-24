@@ -12,60 +12,64 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of adapted pseudo-gradients
 
-A smooth function whose critical points on a compact set `K` are nondegenerate has a smooth
-pseudo-gradient on a neighbourhood of `K`, equal to the linear Morse-chart field on smaller charts
-around the critical points of `K` (`IsCompact.exists_contMDiff_pseudoGradientOn_nhds`). This local
-form does not require the ambient manifold to be compact and imposes no condition on critical
-points away from `K`; it supplies pseudo-gradients on compact level bands for the deformation and
-handle-attachment constructions of Morse theory. Taking `K` to be the whole of a compact
-boundaryless manifold, modelled on a finite-dimensional real normed space, every Morse function
-has a pseudo-gradient field adapted to it (`TauCeti.IsMorse.exists_isAdaptedPseudoGradient`).
+A smooth function whose critical points on a compact set $`K` are nondegenerate has a smooth
+pseudo-gradient on a neighbourhood of $`K`, equal to the linear Morse-chart field on smaller charts
+around the critical points of $`K` ({forward}`IsCompact.exists_contMDiff_pseudoGradientOn_nhds`).
+This local form does not require the ambient manifold to be compact and imposes no condition on
+critical points away from $`K`; it supplies pseudo-gradients on compact level bands for the
+deformation and handle-attachment constructions of Morse theory. Taking $`K` to be the whole of a
+compact boundaryless manifold, modelled on a finite-dimensional real normed space, every Morse
+function has a pseudo-gradient field adapted to it
+({forward}`TauCeti.IsMorse.exists_isAdaptedPseudoGradient`).
 
 The proof follows Audin and Damian. Near each critical point the field is the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` of a Morse chart, pulled back to the manifold (`TauCeti.MorseChart.field`). Near a
-regular point it is a constant field in a chart, chosen in a direction in which `f` decreases
-(`TauCeti.chartConstField`). These local fields are glued by Mathlib's
-partition-of-unity theorem for sections with values in fibrewise convex sets,
-`exists_contMDiffSection_forall_mem_convex_of_local`. The convex set at a point asks for
-`df(X) < 0` on a closed regular core, and for equality with the Morse field if the point lies in a
-closed neighbourhood of a critical point. These neighbourhoods are chosen pairwise disjoint, which
-is possible because nondegenerate critical points are isolated, so a compact set contains only
-finitely many of them. Continuity enlarges the strict-decrease locus around the regular core; its
-union with the interiors of the critical-point neighbourhoods is the returned neighbourhood of
-`K`.
+$`z \mapsto (-w_i z_i)_i` of a Morse chart, pulled back to the manifold
+({forward}`TauCeti.MorseChart.field`). Near a regular point it is a constant field in a chart,
+chosen in a direction in which $`f` decreases ({name}`TauCeti.chartConstField`). These local fields
+are glued by Mathlib's partition-of-unity theorem for sections with values in fibrewise convex sets,
+{name}`exists_contMDiffSection_forall_mem_convex_of_local`. The convex set at a point asks for
+$`\operatorname{df}(X) < 0` on a closed regular core, and for equality with the Morse field if the
+point lies in a closed neighbourhood of a critical point. These neighbourhoods are chosen pairwise
+disjoint, which is possible because nondegenerate critical points are isolated, so a compact set
+contains only finitely many of them. Continuity enlarges the strict-decrease locus around the
+regular core; its union with the interiors of the critical-point neighbourhoods is the returned
+neighbourhood of $`K`.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.field`: the linear field of a Morse chart, on the manifold, with
-  `TauCeti.MorseChart.mvfderiv_field_apply_lt_zero` and `TauCeti.MorseChart.mfderiv_eq_zero_iff`;
-  it is the only field that reads `(-wᵢ zᵢ)ᵢ` in the chart
-  (`TauCeti.MorseChart.eq_field_of_coord_mfderiv`).
-  The differential of `f` in a Morse chart is `TauCeti.MorseBottChart.mvfderiv_apply`.
-* `TauCeti.MorseChart.hessianQuadraticForm_quadratic` and
-  `TauCeti.MorseChart.hessianQuadraticForm_extChartAt`: the Hessian of the quadratic normal form,
-  and the Hessian of `f` at the centre of a Morse chart, read in the preferred chart.
-* `IsCompact.exists_morseChart_closed_nhds`: Morse charts at the finitely many critical points of a
-  compact set, with pairwise disjoint closed neighbourhoods inside them.
-* `IsCompact.exists_contMDiff_pseudoGradientOn_nhds`: existence of a pseudo-gradient near a
+* {forward}`TauCeti.MorseChart.field`: the linear field of a Morse chart, on the manifold, with
+  {forward}`TauCeti.MorseChart.mvfderiv_field_apply_lt_zero` and
+  {forward}`TauCeti.MorseChart.mfderiv_eq_zero_iff`; it is the only field that reads $`(-w_i z_i)_i`
+  in the chart ({forward}`TauCeti.MorseChart.eq_field_of_coord_mfderiv`). The differential of $`f`
+  in a Morse chart is {name}`TauCeti.MorseBottChart.mvfderiv_apply`.
+* {forward}`TauCeti.MorseChart.hessianQuadraticForm_quadratic` and
+  {forward}`TauCeti.MorseChart.hessianQuadraticForm_extChartAt`: the Hessian of the quadratic normal
+  form, and the Hessian of $`f` at the centre of a Morse chart, read in the preferred chart.
+* {forward}`IsCompact.exists_morseChart_closed_nhds`: Morse charts at the finitely many critical
+  points of a compact set, with pairwise disjoint closed neighbourhoods inside them.
+* {forward}`IsCompact.exists_contMDiff_pseudoGradientOn_nhds`: existence of a pseudo-gradient near a
   compact set whose critical points are nondegenerate, and its Morse-function specialization
-  `TauCeti.IsMorse.exists_contMDiff_pseudoGradientOn_nhds`.
-* `TauCeti.IsMorse.exists_isAdaptedPseudoGradient`: existence of adapted pseudo-gradients.
-* `TauCeti.IsAdaptedPseudoGradient.mdifferentiable`: differentiability of `f` follows from the
-  Morse-chart condition of an adapted pseudo-gradient.
-* `TauCeti.IsAdaptedPseudoGradient.antitone_comp`: `f` is antitone along every integral curve of an
-  adapted pseudo-gradient.
+  {forward}`TauCeti.IsMorse.exists_contMDiff_pseudoGradientOn_nhds`.
+* {forward}`TauCeti.IsMorse.exists_isAdaptedPseudoGradient`: existence of adapted pseudo-gradients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mdifferentiable`: differentiability of $`f` follows from
+  the Morse-chart condition of an adapted pseudo-gradient.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.antitone_comp`: $`f` is antitone along every integral
+  curve of an adapted pseudo-gradient.
 
 The chart calculus used here is general and lives in
-`TauCeti/Geometry/Manifold/MFDeriv/ModelChart.lean` and
-`TauCeti/Geometry/Manifold/VectorField/ModelChart.lean`.
+{module}`TauCeti.Geometry.Manifold.MFDeriv.ModelChart` and
+{module}`TauCeti.Geometry.Manifold.VectorField.ModelChart`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Proposition 2.2.3 and its proof.
 -/
 
@@ -85,8 +89,8 @@ section Basic
 
 variable (φ : MorseChart E f x)
 
-/-- The negative gradient `z ↦ L⁻¹ (-(wᵢ (L z)ᵢ)ᵢ)` of the quadratic normal form, read in the
-coordinates of the Morse chart. -/
+/-- The negative gradient $`z \mapsto L^{-1}\left(\left(-w_i \, L(z)_i\right)_i\right)` of the
+quadratic normal form, read in the coordinates of the Morse chart. -/
 noncomputable def linearField (z : E) : E :=
   φ.coord.symm fun i ↦ -(φ.weight i * φ.coord z i)
 
@@ -106,7 +110,7 @@ theorem restr_field {s : Set M} (hs : IsOpen s) (hx : x ∈ s) : (φ.restr hs hx
   rw [field, field, linearVectorField, linearVectorField, hlin, restr_toChart,
     OpenPartialHomeomorph.restr_apply]
 
-/-- In the coordinates of the Morse chart, the field is `z ↦ (-wᵢ zᵢ)ᵢ`. -/
+/-- In the coordinates of the Morse chart, the field is $`z \mapsto (-w_i z_i)_i`. -/
 theorem coord_mfderiv_field {y : M} (hy : y ∈ φ.toChart.source) :
     φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (φ.field y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i) := by
@@ -114,8 +118,8 @@ theorem coord_mfderiv_field {y : M} (hy : y ∈ φ.toChart.source) :
     (IsManifold.maximalAtlas_subset_of_le (by simp) φ.mem_maximalAtlas) _ hy]
   simp [linearVectorField, linearField]
 
-/-- A tangent vector that reads `(-wᵢ zᵢ)ᵢ` in the coordinates of the Morse chart is the value of
-the field of the chart. -/
+/-- A tangent vector that reads $`(-w_i z_i)_i` in the coordinates of the Morse chart is the value
+of the field of the chart. -/
 theorem eq_field_of_coord_mfderiv {y : M} (hy : y ∈ φ.toChart.source)
     {v : TangentSpace 𝓘(ℝ, E) y}
     (hv : φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y v) =
@@ -137,7 +141,7 @@ theorem fderiv_quadratic_eq_zero_iff {z : E} : fderiv ℝ φ.quadratic z = 0 ↔
   exact forall_congr' fun i ↦ ⟨fun h ↦ h (φ.weight_ne_zero i), fun h _ ↦ h⟩
 
 /-- The derivative of the quadratic normal form is a continuous linear function of the point,
-`z ↦ Σᵢ wᵢ (L z)ᵢ (L ·)ᵢ`. -/
+$`z \mapsto \sum_i w_i \, L(z)_i \, L(\cdot)_i`. -/
 private theorem exists_fderiv_quadratic_eq :
     ∃ B : E →L[ℝ] E →L[ℝ] ℝ, fderiv ℝ φ.quadratic = B ∧
       ∀ u, B u u = ∑ i, φ.weight i * φ.coord u i ^ 2 := by
@@ -150,14 +154,14 @@ private theorem exists_fderiv_quadratic_eq :
     simp [ℓ, φ.fderiv_quadratic_apply, MorseBottChart.coordL_apply, mul_assoc]
   · simp [ℓ, MorseBottChart.coordL_apply, sq]
 
-/-- **The Hessian of the quadratic normal form** `f x + (1/2) Σᵢ wᵢ (L z)ᵢ²` is `Σᵢ wᵢ (L u)ᵢ²`, at
-every point. -/
+/-- *The Hessian of the quadratic normal form* $`f x + (1/2) \Sigma_i w_i (L z)_i^2` is
+$`\Sigma_i w_i (L u)_i^2`, at every point. -/
 theorem hessianQuadraticForm_quadratic (z u : E) :
     hessianQuadraticForm φ.quadratic z u = ∑ i, φ.weight i * φ.coord u i ^ 2 := by
   obtain ⟨B, hB, hBu⟩ := φ.exists_fderiv_quadratic_eq
   rw [hessianQuadraticForm_apply, hB, B.fderiv, hBu]
 
-/-- The derivative of the quadratic normal form along the linear field is `-Σᵢ (L z)ᵢ²`. -/
+/-- The derivative of the quadratic normal form along the linear field is $`-\Sigma_i (L z)_i^2`. -/
 theorem fderiv_quadratic_linearField (z : E) :
     fderiv ℝ φ.quadratic z (φ.linearField z) = -∑ i, (φ.coord z i) ^ 2 := by
   rw [MorseBottChart.fderiv_quadratic_apply]
@@ -177,14 +181,15 @@ theorem contDiff_linearField : ContDiff ℝ ∞ φ.linearField := by
   rw [this]
   exact φ.coordL.symm.contDiff.comp h1
 
-/-- The derivative of `f` along the field of a Morse chart is `-Σᵢ (L (ψ y))ᵢ²`. -/
+/-- The derivative of {lean}`f` along the field of a Morse chart is $`-\Sigma_i (L (\psi y))_i^2`.
+-/
 theorem mvfderiv_field_apply {y : M} (hy : y ∈ φ.toChart.source) :
     mvfderiv 𝓘(ℝ, E) f y (φ.field y) = -∑ i, (φ.coord (φ.toChart y) i) ^ 2 := by
   rw [field, mvfderiv_mpullback_apply
     (IsManifold.maximalAtlas_subset_of_le (by simp) φ.mem_maximalAtlas) φ.eqOn_quadratic _ hy]
   exact φ.fderiv_quadratic_linearField _
 
-/-- `f` strictly decreases along the field away from the centre of the chart. -/
+/-- {lean}`f` strictly decreases along the field away from the centre of the chart. -/
 theorem mvfderiv_field_apply_lt_zero {y : M} (hy : y ∈ φ.toChart.source) (hyx : y ≠ x) :
     mvfderiv 𝓘(ℝ, E) f y (φ.field y) < 0 := by
   rw [φ.mvfderiv_field_apply hy, neg_lt_zero]
@@ -195,7 +200,7 @@ theorem mvfderiv_field_apply_lt_zero {y : M} (hy : y ∈ φ.toChart.source) (hyx
   exact Finset.sum_pos' (fun j _ ↦ sq_nonneg _)
     ⟨i, Finset.mem_univ _, by simpa using (sq_pos_of_ne_zero hi : (0 : ℝ) < _)⟩
 
-/-- The centre is the only critical point of `f` in the source of a Morse chart. -/
+/-- The centre is the only critical point of {lean}`f` in the source of a Morse chart. -/
 theorem mfderiv_eq_zero_iff {y : M} (hy : y ∈ φ.toChart.source) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 ↔ y = x := by
   rw [mfderiv_eq_zero_iff_of_eqOn
@@ -208,9 +213,10 @@ section IsManifold
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] (φ : MorseChart E f x)
 
-/-- **The Hessian in the preferred chart.** At the centre `x` of a Morse chart `φ`, the Hessian of
-`f` read in the preferred chart at `x` is `v ↦ Σᵢ wᵢ (L (dφ v))ᵢ²`, where `dφ` is the derivative of
-the Morse chart at `x`. -/
+/-- *The Hessian in the preferred chart.* At the centre {lean}`x` of a Morse chart {lean}`φ`, the
+Hessian of {lean}`f` read in the preferred chart at {lean}`x` is
+$`v \mapsto \sum_i w_i \, L(d\varphi(v))_i^2`, where $`d\varphi` is the derivative of the Morse
+chart at {lean}`x`. -/
 theorem hessianQuadraticForm_extChartAt (v : E) :
     hessianQuadraticForm (f ∘ (extChartAt 𝓘(ℝ, E) x).symm) (extChartAt 𝓘(ℝ, E) x x) v =
       ∑ i, φ.weight i * φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart x v) i ^ 2 := by
@@ -264,12 +270,12 @@ namespace IsAdaptedPseudoGradient
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
-/-- If `X` is an adapted pseudo-gradient for `f`, then `f` is differentiable; this hypothesis need
-not be assumed separately. -/
+/-- If {lean}`X` is an adapted pseudo-gradient for {lean}`f`, then {lean}`f` is differentiable; this
+hypothesis need not be assumed separately. -/
 theorem mdifferentiable (hX : IsAdaptedPseudoGradient f X) : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ) f :=
   hX.isBottAdaptedPseudoGradient.mdifferentiable
 
-/-- **`f` is antitone along every integral curve of an adapted pseudo-gradient.** -/
+/-- *{lean}`f` is antitone along every integral curve of an adapted pseudo-gradient.* -/
 theorem antitone_comp {γ : ℝ → M} (hX : IsAdaptedPseudoGradient f X) (hγ : IsMIntegralCurve γ X) :
     Antitone (f ∘ γ) :=
   hX.isBottAdaptedPseudoGradient.antitone_comp hγ
@@ -281,10 +287,10 @@ section LocalField
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
   {C : Set M} {φ : ∀ c : C, MorseChart E f c} {A : C → Set M} {D : Set M}
 
-/-- Near a point of the neighbourhood `A c₀` of a critical point, the Morse field of `c₀` is a
-local candidate for the pseudo-gradient: it decreases `f` at the regular points of `D`, and it
-agrees with the Morse field of every `c` at the points of `A c`, because the sets `A c` lie in
-pairwise disjoint sets `W c`. -/
+/-- Near a point of the neighbourhood {lean}`A c₀` of a critical point, the Morse field of
+{lean}`c₀` is a local candidate for the pseudo-gradient: it decreases {lean}`f` at the regular
+points of {lean}`D`, and it agrees with the Morse field of every $`c` at the points of $`A(c)`,
+because the sets $`A(c)` lie in pairwise disjoint sets $`W(c)`. -/
 private theorem exists_nhds_contMDiffOn_field_of_mem {W : C → Set M}
     (hCcrit : ∀ c : C, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f c = 0) (hW : ∀ c, IsOpen (W c))
     (hWdisj : ∀ c c' : C, c ≠ c' → Disjoint (W c) (W c'))
@@ -306,7 +312,7 @@ private theorem exists_nhds_contMDiffOn_field_of_mem {W : C → Set M}
       exact (hWdisj c₀ c hne).le_bot ⟨hy.2, (hAsub c hyA).2⟩
     rfl
 
-/-- Away from the regular core `D` and the neighbourhoods `A c`, the zero field is a local
+/-- Away from the regular core {lean}`D` and the neighbourhoods $`A(c)`, the zero field is a local
 candidate for the pseudo-gradient. -/
 private theorem exists_nhds_contMDiffOn_field_of_notMem_of_notMem_iUnion
     (hDc : IsClosed D) (hAclosed : IsClosed (⋃ c, A c))
@@ -321,11 +327,12 @@ private theorem exists_nhds_contMDiffOn_field_of_notMem_of_notMem_iUnion
       (TangentSpace 𝓘(ℝ, E) : M → Type _)).contMDiffOn,
     fun _ hy ↦ ⟨fun hyD ↦ (hy.1 hyD).elim, fun c hyA ↦ (hy.2 (mem_iUnion.2 ⟨c, hyA⟩)).elim⟩⟩
 
-/-- **The pseudo-gradient property on a neighbourhood of `K`.** Let `s` be a smooth field along
-which `f` decreases on `D`, equal to the Morse field of `c` on the neighbourhood `A c` of `c`. If
-`K` lies in the union of `D` and the interiors of the `A c`, and every critical point of `f` in `K`
-is one of the `c`, then `s` is a pseudo-gradient on an open neighbourhood of `K`, equal to the
-Morse field on a smaller Morse chart around each critical point in `K`. -/
+/-- *The pseudo-gradient property on a neighbourhood of {lean}`K`.* Let {lean}`s` be a smooth field
+along which {lean}`f` decreases on {lean}`D`, equal to the Morse field of $`c` on the neighbourhood
+$`A(c)` of $`c`. If {lean}`K` lies in the union of {lean}`D` and the interiors of the $`A(c)`, and
+every critical point of {lean}`f` in {lean}`K` is one of the $`c`, then {lean}`s` is a
+pseudo-gradient on an open neighbourhood of {lean}`K`, equal to the Morse field on a smaller Morse
+chart around each critical point in {lean}`K`. -/
 private theorem exists_isOpen_pseudoGradientOn_of_field {K : Set M}
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hCcrit : ∀ c : C, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f c = 0)
     (hCK : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 → x ∈ C)
@@ -380,8 +387,8 @@ section Glue
 
 variable {C : Set M} {φ : ∀ c : C, MorseChart E f c} {A : C → Set M} {D : Set M}
 
-/-- Near a point of the regular core `D` that is outside the neighbourhoods `A c`, a constant
-field in a chart is a local candidate for the pseudo-gradient. -/
+/-- Near a point of the regular core {lean}`D` that is outside the neighbourhoods $`A(c)`, a
+constant field in a chart is a local candidate for the pseudo-gradient. -/
 private theorem exists_nhds_contMDiffOn_field_of_mem_of_notMem_iUnion
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hAclosed : IsClosed (⋃ c, A c))
     (hDreg : D ⊆ (criticalPoints 𝓘(ℝ, E) f)ᶜ) {y₀ : M} (hy₀D : y₀ ∈ D) (hy₀A : y₀ ∉ ⋃ c, A c) :
@@ -399,10 +406,11 @@ private theorem exists_nhds_contMDiffOn_field_of_mem_of_notMem_iUnion
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- **A pseudo-gradient on a regular core, equal to the Morse fields near the critical points.**
-Let `D` be a closed set of regular points and `A c` closed neighbourhoods of finitely many critical
-points `c`, inside Morse charts and pairwise disjoint open sets `W c`. Then there is a smooth vector
-field along which `f` decreases on `D` and which equals the Morse field of `c` on `A c`. -/
+/-- *A pseudo-gradient on a regular core, equal to the Morse fields near the critical points.* Let
+{lean}`D` be a closed set of regular points and $`A(c)` closed neighbourhoods of finitely many
+critical points $`c`, inside Morse charts and pairwise disjoint open sets $`W(c)`. Then there is a
+smooth vector field along which {lean}`f` decreases on {lean}`D` and which equals the Morse field of
+$`c` on $`A(c)`. -/
 private theorem exists_contMDiff_field_lt_zero_and_eq_field
     {W : C → Set M} (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hCcrit : ∀ c : C, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f c = 0) (hW : ∀ c, IsOpen (W c))
@@ -444,11 +452,11 @@ private theorem exists_contMDiff_field_lt_zero_and_eq_field
 end Glue
 
 open Filter in
-/-- **Morse charts on disjoint closed neighbourhoods of critical points.** Let `K` be a compact
-subset of a Hausdorff manifold and let `f` be smooth. If every critical point of `f` in `K` is
-nondegenerate, then `K` contains only finitely many critical points `c`. Moreover there are Morse
-charts `φ c` at them, pairwise disjoint open sets `W c`, and closed neighbourhoods `A c` of `c`
-inside both the source of `φ c` and `W c`. -/
+/-- *Morse charts on disjoint closed neighbourhoods of critical points.* Let {lean}`K` be a compact
+subset of a Hausdorff manifold and let {lean}`f` be smooth. If every critical point of {lean}`f` in
+{lean}`K` is nondegenerate, then {lean}`K` contains only finitely many critical points $`c`.
+Moreover there are Morse charts $`\varphi c` at them, pairwise disjoint open sets $`W(c)`, and
+closed neighbourhoods $`A(c)` of $`c` inside both the source of $`\varphi c` and $`W(c)`. -/
 theorem _root_.IsCompact.exists_morseChart_closed_nhds [T2Space M] {K : Set M} (hK : IsCompact K)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hnd : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 →
@@ -478,15 +486,16 @@ theorem _root_.IsCompact.exists_morseChart_closed_nhds [T2Space M] {K : Set M} (
 variable [T2Space M] [SigmaCompactSpace M]
 
 open Filter in
-/-- **Existence of a pseudo-gradient near a compact set.** Let `K` be a compact subset of a
-regular Hausdorff sigma-compact manifold and let `f` be smooth. If every critical point of `f` in
-`K` is nondegenerate,
-then on an open neighbourhood `U` of `K` there is a smooth vector field along which `f` strictly
-decreases at every regular point. Around each critical point in `K`, the field agrees on the
-whole source of a smaller Morse chart with that chart's linear pseudo-gradient field.
+/-- *Existence of a pseudo-gradient near a compact set.* Let {lean}`K` be a compact subset of a
+regular Hausdorff sigma-compact manifold and let {lean}`f` be smooth. If every critical point of
+{lean}`f` in {lean}`K` is nondegenerate, then on an open neighbourhood $`U` of {lean}`K` there is a
+smooth vector field along which {lean}`f` strictly decreases at every regular point. Around each
+critical point in {lean}`K`, the field agrees on the whole source of a smaller Morse chart with that
+chart's linear pseudo-gradient field.
 
-The field is defined globally, but no condition is imposed away from `U`. In particular the
-ambient manifold need not be compact and `f` may have arbitrary critical points away from `K`. -/
+The field is defined globally, but no condition is imposed away from $`U`. In particular the ambient
+manifold need not be compact and {lean}`f` may have arbitrary critical points away from {lean}`K`.
+-/
 theorem _root_.IsCompact.exists_contMDiff_pseudoGradientOn_nhds {K : Set M}
     (hK : IsCompact K) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hnd : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 →
@@ -547,7 +556,7 @@ section AdaptedPseudoGradient
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **Existence of adapted pseudo-gradients** (Audin--Damian, Proposition 2.2.3). Every Morse
+/-- *Existence of adapted pseudo-gradients* (Audin--Damian, Proposition 2.2.3). Every Morse
 function on a compact manifold has a pseudo-gradient field adapted to it. -/
 theorem IsMorse.exists_isAdaptedPseudoGradient (hf : IsMorse 𝓘(ℝ, E) f) :
     ∃ X : (x : M) → TangentSpace 𝓘(ℝ, E) x, IsAdaptedPseudoGradient f X := by

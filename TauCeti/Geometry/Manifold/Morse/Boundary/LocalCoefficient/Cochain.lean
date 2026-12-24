@@ -23,9 +23,10 @@ Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimensio
 Morse–Smale pseudo-gradient $`X` adapted to $`f`, orientations $`\mathfrak{o}` of its unstable
 manifolds, and a local system $`L` of modules over a ring $`R` on $`M`. For commutative $`R` in the
 universe specified below, we identify Morse cochains of $`f` with values in $`L` with Morse chains
-of $`-f` in complementary degrees with coefficients in `L ⊗ o(TM)`, where `o(TM)` is the orientation
-local system. This gives the Morse version of Poincaré duality `H^k(M; L) ≅ H_{n-k}(M; L ⊗ o(TM))`.
-The identification with singular (co)homology is a separate problem.
+of $`-f` in complementary degrees with coefficients in $`L \otimes o(TM)`, where $`o(TM)` is the
+orientation local system. This gives the Morse version of Poincaré duality
+$`H^k(M; L) \cong H_{n-k}(M; L \otimes o(TM))`. The identification with singular (co)homology is a
+separate problem.
 
 ## Cochains and the coboundary
 
@@ -37,35 +38,36 @@ hypothesis. Nonbijective trajectory comparisons contribute zero, and {name}`fins
 infinite support. For Morse–Smale data with constant coefficients in $`R`, this is precomposition by
 the integral Morse boundary. See
 {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Constant.Cochain` for
-the comparison with `Hom_ℤ(CM_*(f; ℤ), R)`.
+the comparison with $`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`.
 
 Taking values directly in $`L` requires no finiteness, flatness or reflexivity of its fibres. Over a
-commutative ring, the direct coboundary $`\delta` with values in `L^∨` satisfies
+commutative ring, the direct coboundary $`\delta` with values in $`L^\vee` satisfies
 $`\langle\delta a, x\rangle = \langle a, \partial x\rangle` for the pairing
-`⟨a, x⟩ = ∑_q a q (x q)`, giving $`\delta^2 = 0` in any universe. Restricting forms on the Morse
-chains to the fibres identifies the graded modules of the dual complex and these direct cochains.
-Under restriction the dual differential in degree $`i` is $`(-1)^{i + 1}` times $`\delta`. For the
-sign correction giving an isomorphism of complexes, see
+$`\langle a, x\rangle = \sum_q a(q)(x(q))`, giving $`\delta^2 = 0` in any universe. Restricting
+forms on the Morse chains to the fibres identifies the graded modules of the dual complex and these
+direct cochains. Under restriction the dual differential in degree $`i` is $`(-1)^{i + 1}` times
+$`\delta`. For the sign correction giving an isomorphism of complexes, see
 {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.LinearDual`. For direct
-cochains, the evaluation map to `L^∨∨` induces an isomorphism exactly when the fibres at critical
-points are reflexive
+cochains, the evaluation map to $`L^{\vee\vee}` induces an isomorphism exactly when the fibres at
+critical points are reflexive
 ({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.DoubleDual`).
 
 ## Comparison with the reversed flow
 
 Suppose fibre identifications $`e q : N(q) \simeq L(q)` carry the boundary of $`-f` with
-coefficients in $`N` to the coboundary of $`f` up to the sign `(-1) ^ ind_f p` at the output $`p`.
-Multiplying the cochain at $`q` by `(-1) ^ ((ind_f q + 1).choose 2)` before applying $`(e q)^{-1}`
-absorbs this sign. The resulting bijection intertwines the two differentials, so they square to zero
-together. It sends degree $`k` to index $`n - k` and induces the duality on homology.
+coefficients in $`N` to the coboundary of $`f` up to the sign $`(-1)^{\operatorname{ind}_f(p)}` at
+the output $`p`. Multiplying the cochain at $`q` by $`(-1)^{\binom{\operatorname{ind}_f(q) + 1}{2}}`
+before applying $`(e q)^{-1}` absorbs this sign. The resulting bijection intertwines the two
+differentials, so they square to zero together. It sends degree $`k` to index $`n - k` and induces
+the duality on homology.
 
-For the orientation twist `N = L ⊗ o(TM)`, take $`R` commutative and both $`R` and the fibres in the
-maximum of the universes of $`M` and its model space. Choose an orientation at each critical point
-to identify the fibres by
+For the orientation twist $`N = L \otimes o(TM)`, take $`R` commutative and both $`R` and the fibres
+in the maximum of the universes of $`M` and its model space. Choose an orientation at each critical
+point to identify the fibres by
 {name}`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`. Reversing a trajectory
-gives a trajectory of $`-X`, and transport in `o(TM)` cancels the orientation twist in its sign
+gives a trajectory of $`-X`, and transport in $`o(TM)` cancels the orientation twist in its sign
 ({name (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport)}`trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport`).
-No global orientation is needed. Under these hypotheses, `∂² = 0` for $`-X` discharges the
+No global orientation is needed. Under these hypotheses, $`\partial^2 = 0` for $`-X` discharges the
 $`\delta^2 = 0` hypothesis of the cochain complex.
 
 ## Main definitions
@@ -92,12 +94,12 @@ In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
   the restrictions of a form on the Morse chains of index $`i` to the fibres of $`L` at the critical
   points.
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
 * {forward (full := TauCeti.twistedMorseCochainGrading)}`twistedMorseCochainGrading`: the
   Morse-index grading of the cochains with values in $`L`.
 * {forward (full := TauCeti.twistedMorseDualPairing)}`twistedMorseDualPairing`: the pairing of
-  cochains with values in `L^∨` with chains with coefficients in $`L`.
+  cochains with values in $`L^\vee` with chains with coefficients in $`L`.
 
 ## Main results
 
@@ -109,48 +111,50 @@ In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
   {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap_constant)}`twistedMorseCoboundaryMap_constant`:
   component formulas for arbitrary trajectory slices.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundary_constant)}`twistedMorseCoboundary_constant`:
-  with constant coefficients the coboundary is given by `signedMorseBoundaryCoeff`;
+  with constant coefficients the coboundary is given by
+  {name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff)}`signedMorseBoundaryCoeff`;
   {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_constant_eq_zero)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_constant_eq_zero`:
   it squares to zero.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg)}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg`
   and
   {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_apply)}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_apply`:
-  the Morse boundary of $`-f` with coefficients in `L ⊗ o(TM)` is the signed coboundary of $`f` with
-  values in $`L`.
+  the Morse boundary of $`-f` with coefficients in $`L \otimes o(TM)` is the signed coboundary of
+  $`f` with values in $`L`.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundary_piMap)}`twistedMorseCoboundary_piMap`:
   a morphism of local systems, applied at every critical point, commutes with the coboundaries;
   {forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_twistedMorseCochainComplexMap_iff)}`isIso_twistedMorseCochainComplexMap_iff`:
   its cochain map is an isomorphism exactly when it is bijective at every critical point.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap_dual)}`twistedMorseCoboundaryMap_dual`:
-  the coboundary with values in `L^∨` is the transpose of the boundary with coefficients in $`L`;
+  the coboundary with values in $`L^\vee` is the transpose of the boundary with coefficients in
+  $`L`;
   {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseDualPairing_twistedMorseCoboundary)}`twistedMorseDualPairing_twistedMorseCoboundary`:
   it is adjoint to the boundary.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual`:
-  $`\delta^2 = 0` with values in `L^∨`, for commutative coefficient rings and fibres in any
+  $`\delta^2 = 0` with values in $`L^\vee`, for commutative coefficient rings and fibres in any
   universe.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseDualRestriction_injective)}`IsMorseSmale.twistedMorseDualRestriction_injective`
   and
   {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_twistedMorseDualRestriction_eq)}`IsMorseSmale.exists_twistedMorseDualRestriction_eq`:
-  the cochains of degree $`i` with values in `L^∨` are exactly the restrictions of the forms on the
-  Morse chains of index $`i`.
+  the cochains of degree $`i` with values in $`L^\vee` are exactly the restrictions of the forms on
+  the Morse chains of index $`i`.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual)}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual`
   and
   {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_dual_apply)}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_dual_apply`:
-  the Morse boundary of $`-f` with coefficients in `L^∨ ⊗ o(TM)` is the signed transpose of the
-  Morse boundary of $`f` with coefficients in $`L`.
+  the Morse boundary of $`-f` with coefficients in $`L^\vee \otimes o(TM)` is the signed transpose
+  of the Morse boundary of $`f` with coefficients in $`L`.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff)}`twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff`
   and
   {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology)}`twistedMorseCochainCohomologyEquivNegHomology`:
   $`\delta^2 = 0` and duality for a boundary of $`-f` matching the signed coboundary of $`f`.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff_tensorSign)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff_tensorSign`:
-  $`\delta^2 = 0` exactly when the boundary of $`-f` with coefficients in `L ⊗ o(TM)` squares to
-  zero.
+  $`\delta^2 = 0` exactly when the boundary of $`-f` with coefficients in $`L \otimes o(TM)` squares
+  to zero.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`:
   $`\delta^2 = 0` with values in $`L`, for a commutative coefficient ring and fibres in the maximum
   of the universes of $`M` and its model space.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology)}`IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`:
   under the same ring and universe hypotheses, Poincaré duality with coefficients in $`L` and
-  `L ⊗ o(TM)`.
+  $`L \otimes o(TM)`.
 
 ## References
 
@@ -183,13 +187,14 @@ variable (f) {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, uM, w} R (Top
 
 /-- *The Morse-index grading of the cochains with values in {lean}`L`.* In degree {lean}`k`, the
 families $`a` with $`a p \in L(p)` supported on the critical points $`p` of Morse index {lean}`k`:
-the grading of the product by the degree `p ↦ ind p` ({name}`TauCeti.piDegreePiece`). -/
+the grading of the product by the degree $`p \mapsto \operatorname{ind}(p)`
+({name}`TauCeti.piDegreePiece`). -/
 noncomputable def twistedMorseCochainGrading (k : ℤ) :
     Submodule R ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) :=
   piDegreePiece R _ (fun p ↦ (manifoldMorseIndex 𝓘(ℝ, E) f p : ℤ)) k
 
 /-- The Morse-index grading of the cochains is the grading of the product by the degree
-`p ↦ ind p`. -/
+$`p \mapsto \operatorname{ind}(p)`. -/
 theorem twistedMorseCochainGrading_eq_piDegreePiece :
     twistedMorseCochainGrading f L =
       piDegreePiece R _ fun p : criticalPoints 𝓘(ℝ, E) f ↦
@@ -215,16 +220,16 @@ section DualPairing
 
 variable {R : Type u} [CommRing R] {L : LocalCoefficientSystem.{u, uM, w} R (TopCat.of M)}
 
-/-- *The pairing of cochains with values in `L^∨` with chains with coefficients in {lean}`L`.* The
-pairing of a family {lean}`a` of forms `a q` on the fibres of {lean}`L` at the critical points $`q`
-of {lean}`f` with a family {lean}`x` of elements `x q` of these fibres is the sum over the critical
-points $`q` of `a q (x q)`. -/
+/-- *The pairing of cochains with values in $`L^\vee` with chains with coefficients in {lean}`L`.*
+The pairing of a family {lean}`a` of forms $`a(q)` on the fibres of {lean}`L` at the critical points
+$`q` of {lean}`f` with a family {lean}`x` of elements $`x(q)` of these fibres is the sum over the
+critical points $`q` of $`a(q)(x(q))`. -/
 noncomputable def twistedMorseDualPairing
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M))))
     (x : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))) : R :=
   ∑ᶠ q, a q (x q)
 
-/-- The pairing is the sum over the critical points $`q` of `a q (x q)`. -/
+/-- The pairing is the sum over the critical points $`q` of $`a(q)(x(q))`. -/
 theorem twistedMorseDualPairing_def
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M))))
     (x : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))) :
@@ -241,8 +246,8 @@ theorem twistedMorseDualPairing_single [DecidableEq (criticalPoints 𝓘(ℝ, E)
   rw [twistedMorseDualPairing, finsum_eq_single _ q fun r hr ↦ by
     rw [Pi.single_eq_of_ne hr, map_zero], Pi.single_eq_same]
 
-/-- The pairing is nondegenerate in its first argument: cochains with values in `L^∨` with the same
-pairings with all chains with coefficients in {lean}`L` are equal. -/
+/-- The pairing is nondegenerate in its first argument: cochains with values in $`L^\vee` with the
+same pairings with all chains with coefficients in {lean}`L` are equal. -/
 theorem twistedMorseDualPairing_ext
     {a b : (q : criticalPoints 𝓘(ℝ, E) f) →
       Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M)))}
@@ -268,8 +273,8 @@ theorem twistedMorseDualPairing_zero_right
     twistedMorseDualPairing a 0 = 0 :=
   finsum_eq_zero_of_forall_eq_zero fun q ↦ map_zero (a q)
 
-/-- Multiplying the value of a cochain at each critical point $`q` by an integer `s q` before
-pairing is multiplying the value of the chain at $`q` by `s q`. -/
+/-- Multiplying the value of a cochain at each critical point $`q` by an integer $`s(q)` before
+pairing is multiplying the value of the chain at $`q` by $`s(q)`. -/
 theorem twistedMorseDualPairing_zsmul_left (s : criticalPoints 𝓘(ℝ, E) f → ℤ)
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M))))
     (x : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))) :
@@ -294,7 +299,8 @@ variable {S : Type u} [Ring S] (hf : IsMorse 𝓘(ℝ, E) f)
 
 /-- *A cochain of {lean}`f` read as a chain of $`-f`.* The value at a critical point $`q` of the
 chain associated with a cochain $`a` of {lean}`f` with values in {lean}`L` is the element of the
-fibre of {lean}`N` at $`q` corresponding under `e q` to `(-1) ^ ((ind_f q + 1).choose 2) • a q`. -/
+fibre of {lean}`N` at $`q` corresponding under $`e(q)` to
+$`(-1)^{\binom{\operatorname{ind}_f(q) + 1}{2}} \cdot a(q)`. -/
 noncomputable def twistedMorseCochainToNegChainEquiv :
     ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) ≃ₗ[S]
       ((q : criticalPoints 𝓘(ℝ, E) (-f)) → N.obj (FundamentalGroupoid.mk (q : M))) :=
@@ -305,7 +311,7 @@ noncomputable def twistedMorseCochainToNegChainEquiv :
         ((-1 : ℤˣ) ^ (manifoldMorseIndex 𝓘(ℝ, E) f q + 1).choose 2) • (e q).symm
 
 /-- Under {lean}`e q`, the value at {lean}`q` of the chain of $`-f` associated with a cochain
-{lean}`a` of {lean}`f` is `(-1) ^ ((ind_f q + 1).choose 2) • a q`. -/
+{lean}`a` of {lean}`f` is $`(-1)^{\binom{\operatorname{ind}_f(q) + 1}{2}} \cdot a(q)`. -/
 @[simp]
 theorem apply_twistedMorseCochainToNegChainEquiv_apply
     (a : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M)))
@@ -441,8 +447,8 @@ variable (hX 𝔬 L) in
 families $`a` with $`a q \in L(q)` at each critical point $`q` whose $`p`-component is the sum over
 the critical points $`q` of the components
 {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCoboundaryMap` from $`q` to $`p` applied to
-`a q`. For finite trajectory slices, these components are finite sums of signed transports along the
-reversed trajectories from $`p` to $`q`. -/
+$`a(q)`. For finite trajectory slices, these components are finite sums of signed transports along
+the reversed trajectories from $`p` to $`q`. -/
 noncomputable def twistedMorseCoboundary (hf : IsMorse 𝓘(ℝ, E) f) :
     ((q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))) →ₗ[R]
       ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) where
@@ -461,7 +467,7 @@ noncomputable def twistedMorseCoboundary (hf : IsMorse 𝓘(ℝ, E) f) :
 variable (hf : IsMorse 𝓘(ℝ, E) f)
 
 /-- The {lean}`p`-component of the coboundary of a cochain {lean}`a` is the sum over the critical
-points $`q` of the components from $`q` to {lean}`p` applied to `a q`. -/
+points $`q` of the components from $`q` to {lean}`p` applied to $`a(q)`. -/
 theorem twistedMorseCoboundary_apply
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M)))
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -480,8 +486,9 @@ theorem twistedMorseCoboundary_single_apply [DecidableEq (criticalPoints 𝓘(�
     rw [Pi.single_eq_of_ne hq', map_zero], Pi.single_eq_same]
 
 /-- *The parity sign anticommutes with the coboundary.* The coboundary raises the Morse index by
-one, so multiplying the value of a cochain at each critical point $`q` by `(-1) ^ ind q` before
-taking the coboundary gives the opposite of doing so after. -/
+one, so multiplying the value of a cochain at each critical point $`q` by
+$`(-1)^{\operatorname{ind}(q)}` before taking the coboundary gives the opposite of doing so after.
+-/
 theorem twistedMorseCoboundary_neg_one_pow_smul
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M)))
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -566,7 +573,7 @@ theorem twistedMorseCoboundaryMap_constant (N : ModuleCat.{w} R)
 
 /-- *Constant coefficients.* For the constant local system with fibre {lean}`N`, the coboundary of a
 cochain {lean}`a` at {lean}`p` is the sum over critical points $`q` of
-{name}`signedMorseBoundaryCoeff` from {lean}`p` to $`q` times `a q`. For Morse–Smale data this is
+{name}`signedMorseBoundaryCoeff` from {lean}`p` to $`q` times $`a(q)`. For Morse–Smale data this is
 $`a \circ \partial` evaluated at {lean}`p`. -/
 theorem twistedMorseCoboundary_constant (N : ModuleCat.{w} R) (a : criticalPoints 𝓘(ℝ, E) f → N)
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -804,10 +811,10 @@ variable {R : Type u} [CommRing R] {hX : IsAdaptedPseudoGradient f X} (𝔬 : Mo
   (h : hX.IsMorseSmale)
 
 /-- *The coboundary with values in the dual system is the transpose of the boundary.* The component
-from {lean}`q` to {lean}`p` of the coboundary with values in `L^∨` is the dual map of the component
-from {lean}`p` to {lean}`q` of the Morse boundary with coefficients in {lean}`L`: transport in `L^∨`
-along a reversed trajectory is the dual map of transport in {lean}`L` along it
-({name}`TauCeti.LocalCoefficientSystem.transport_dual_symm`). -/
+from {lean}`q` to {lean}`p` of the coboundary with values in $`L^\vee` is the dual map of the
+component from {lean}`p` to {lean}`q` of the Morse boundary with coefficients in {lean}`L`:
+transport in $`L^\vee` along a reversed trajectory is the dual map of transport in {lean}`L` along
+it ({name}`TauCeti.LocalCoefficientSystem.transport_dual_symm`). -/
 theorem twistedMorseCoboundaryMap_dual
     (q p : criticalPoints 𝓘(ℝ, E) f) :
     hX.twistedMorseCoboundaryMap 𝔬 L.dual q p = (hX.twistedMorseBoundaryMap 𝔬 L p q).dualMap := by
@@ -832,9 +839,9 @@ theorem twistedMorseCoboundaryMap_dual
 
 variable {L}
 
-/-- The coboundary with values in `L^∨` of a cochain {lean}`a`, at a critical point {lean}`p`, is
-the sum over the critical points $`q` of the dual maps of the components $`L(p) \to L(q)` of the
-boundary applied to `a q`. -/
+/-- The coboundary with values in $`L^\vee` of a cochain {lean}`a`, at a critical point {lean}`p`,
+is the sum over the critical points $`q` of the dual maps of the components $`L(p) \to L(q)` of the
+boundary applied to $`a(q)`. -/
 theorem twistedMorseCoboundary_dual_apply
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M))))
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -843,9 +850,9 @@ theorem twistedMorseCoboundary_dual_apply
   (twistedMorseCoboundary_apply (hX := hX) (𝔬 := 𝔬) (L := L.dual) hf a p).trans
     (finsum_congr fun q ↦ LinearMap.congr_fun (twistedMorseCoboundaryMap_dual 𝔬 L q p) (a q))
 
-/-- *The coboundary with values in `L^∨` is adjoint to the boundary with coefficients in {lean}`L`.*
-For a cochain {lean}`a` with values in `L^∨` and a chain {lean}`x` with coefficients in {lean}`L`,
-$`\langle\delta a, x\rangle = \langle a, \partial x\rangle` for the pairing
+/-- *The coboundary with values in $`L^\vee` is adjoint to the boundary with coefficients in
+{lean}`L`.* For a cochain {lean}`a` with values in $`L^\vee` and a chain {lean}`x` with coefficients
+in {lean}`L`, $`\langle\delta a, x\rangle = \langle a, \partial x\rangle` for the pairing
 {name}`TauCeti.twistedMorseDualPairing`. -/
 theorem twistedMorseDualPairing_twistedMorseCoboundary
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Module.Dual R (L.obj (FundamentalGroupoid.mk (q : M))))
@@ -860,9 +867,10 @@ theorem twistedMorseDualPairing_twistedMorseCoboundary
   exact Finset.sum_comm
 
 include h in
-/-- *$`\delta^2 = 0` with values in `L^∨`.* The Morse coboundary with values in the dual `L^∨` of a
-local system {lean}`L` squares to zero, for coefficient rings and fibres in any universe: it is the
-transpose of the Morse boundary with coefficients in {lean}`L`, which squares to zero
+/-- *$`\delta^2 = 0` with values in $`L^\vee`.* The Morse coboundary with values in the dual
+$`L^\vee` of a local system {lean}`L` squares to zero, for coefficient rings and fibres in any
+universe: it is the transpose of the Morse boundary with coefficients in {lean}`L`, which squares to
+zero
 ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
 -/
 theorem IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual :
@@ -997,9 +1005,10 @@ variable {S : Type u} [Ring S] {hX : IsAdaptedPseudoGradient f X} {𝔬 : MorseO
   -- category of modules.
   {N : LocalCoefficientSystem.{u, uM, _} S (TopCat.of M)}
 
-/-- *The sign `(-1) ^ ((ind + 1).choose 2)` against the coboundary.* Multiplying the value of a
-cochain at each critical point $`q` by `(-1) ^ ((ind q + 1).choose 2)` before taking the coboundary
-gives, at {lean}`p`, the coboundary multiplied by `(-1) ^ ((ind p + 1).choose 2) * (-1) ^ ind p`. -/
+/-- *The sign $`(-1)^{\binom{\operatorname{ind} + 1}{2}}` against the coboundary.* Multiplying the
+value of a cochain at each critical point $`q` by $`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}`
+before taking the coboundary gives, at {lean}`p`, the coboundary multiplied by
+$`(-1)^{\binom{\operatorname{ind}(p) + 1}{2}} \cdot (-1)^{\operatorname{ind}(p)}`. -/
 theorem twistedMorseCoboundary_neg_one_pow_choose_smul
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M)))
     (p : criticalPoints 𝓘(ℝ, E) f) :
@@ -1048,11 +1057,11 @@ theorem twistedMorseBoundary_neg_twistedMorseCochainToNegChainEquiv
   exact congrArg _ (finsum_congr fun p ↦
     congrArg _ (apply_twistedMorseCochainToNegChainEquiv_apply e a p))
 
-/-- *$`\delta^2 = 0` exactly when `∂² = 0` for a matching boundary of $`-f`.* If, under
+/-- *$`\delta^2 = 0` exactly when $`\partial^2 = 0` for a matching boundary of $`-f`.* If, under
 identifications {lean}`e` of the fibres of {lean}`N` at the critical points with those of {lean}`L`,
 the boundary of $`-f` with coefficients in {lean}`N` is the coboundary of {lean}`f` with values in
-{lean}`L` up to the sign `(-1) ^ ind_f p`, then the coboundary of {lean}`f` squares to zero exactly
-when the boundary of $`-f` does. -/
+{lean}`L` up to the sign $`(-1)^{\operatorname{ind}_f(p)}`, then the coboundary of {lean}`f` squares
+to zero exactly when the boundary of $`-f` does. -/
 theorem twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff :
     hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0 ↔
       (hX.neg hf).twistedMorseBoundary 𝔬' N hf.neg ∘ₗ
@@ -1146,12 +1155,13 @@ theorem d_comp_twistedMorseCochainNegHom {i i' j j' : ℤ} (hi : i + 1 = i') (hj
 
 /-- *Duality for a matching boundary of $`-f`.* If, under identifications {lean}`e` of the fibres of
 {lean}`N` at the critical points with those of {lean}`L`, the boundary of $`-f` with coefficients in
-{lean}`N` is the coboundary of {lean}`f` with values in {lean}`L` up to the sign `(-1) ^ ind_f p`,
-then for $`i + k = n` the cohomology in degree {lean}`i` of the Morse cochain complex of {lean}`f`
-with values in {lean}`L` is isomorphic to the Morse homology of $`-f` with coefficients in {lean}`N`
-in degree {lean}`k`, the cohomology of its Morse complex in degree $`-k`. The cochain complex of
-{lean}`f` takes the hypothesis `hδ : δ² = 0`; the Morse complex of $`-f` is the Morse–Smale complex
-of $`-X`, whose boundary squares to zero unconditionally. -/
+{lean}`N` is the coboundary of {lean}`f` with values in {lean}`L` up to the sign
+$`(-1)^{\operatorname{ind}_f(p)}`, then for $`i + k = n` the cohomology in degree {lean}`i` of the
+Morse cochain complex of {lean}`f` with values in {lean}`L` is isomorphic to the Morse homology of
+$`-f` with coefficients in {lean}`N` in degree {lean}`k`, the cohomology of its Morse complex in
+degree $`-k`. The cochain complex of {lean}`f` takes the hypothesis $`h_\delta : \delta^2 = 0`; the
+Morse complex of $`-f` is the Morse–Smale complex of $`-X`, whose boundary squares to zero
+unconditionally. -/
 noncomputable def twistedMorseCochainCohomologyEquivNegHomology {i k : ℤ}
     (hik : i + k = Module.finrank ℝ E) :
     (hX.twistedMorseCochainComplex 𝔬 L hf hδ).homology i ≃ₗ[S]
@@ -1184,7 +1194,7 @@ end Complex
 
 end Comparison
 
-/-! ### Duality with coefficients in `L ⊗ o(TM)` -/
+/-! ### Duality with coefficients in $`L \otimes o(TM)` -/
 
 section TensorSign
 
@@ -1202,17 +1212,18 @@ variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : 
 
 include hMS
 
-/-- *The Morse boundary of $`-f` with coefficients in `L ⊗ o(TM)`.* Let {lean}`L` be a local system
-on {lean}`M` and `o(TM)` the orientation local system of {lean}`M`. Orient $`T_p M`, at each
-critical point {lean}`p`, by `𝔬.orientation p` followed by {lean}`o' p`
-({name}`criticalOrientation`), and read the fibre of `L ⊗ o(TM)` at {lean}`p` as the fibre of
-{lean}`L` by evaluation at this orientation
+/-- *The Morse boundary of $`-f` with coefficients in $`L \otimes o(TM)`.* Let {lean}`L` be a local
+system on {lean}`M` and $`o(TM)` the orientation local system of {lean}`M`. Orient $`T_p M`, at each
+critical point {lean}`p`, by {name}`TauCeti.MorseOrientation.orientation` of {lean}`𝔬` at {lean}`p`
+followed by {lean}`o' p` ({name}`criticalOrientation`), and read the fibre of $`L \otimes o(TM)` at
+{lean}`p` as the fibre of {lean}`L` by evaluation at this orientation
 ({name}`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`). Then the component
 from {lean}`q` to {lean}`p` of the Morse boundary of $`-f`, for the orientation data
-{lean}`𝔬.neg hf o'` and with coefficients in `L ⊗ o(TM)`, is `(-1) ^ ind_f p` times the component
-from {lean}`q` to {lean}`p` of the coboundary of {lean}`f` with values in {lean}`L`. No orientation
-of {lean}`M` is assumed: the transport of `o(TM)` along each trajectory cancels the twist in its
-sign ({name}`neg_trajectorySign_eq_ite_orientationTransport`). -/
+{lean}`𝔬.neg hf o'` and with coefficients in $`L \otimes o(TM)`, is
+$`(-1)^{\operatorname{ind}_f(p)}` times the component from {lean}`q` to {lean}`p` of the coboundary
+of {lean}`f` with values in {lean}`L`. No orientation of {lean}`M` is assumed: the transport of
+$`o(TM)` along each trajectory cancels the twist in its sign
+({name}`neg_trajectorySign_eq_ite_orientationTransport`). -/
 theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg
     (q p : criticalPoints 𝓘(ℝ, E) (-f))
     (c : (L ⊗ VectorBundleOrientationCover.signLocalSystem E
@@ -1276,12 +1287,12 @@ theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg
       LinearMap.zero_apply, LinearMap.zero_apply]
     exact (map_zero _).trans (smul_zero _).symm
 
-/-- *The Morse boundary of $`-f` with coefficients in `L ⊗ o(TM)` is the signed coboundary.* Reading
-the fibres of `L ⊗ o(TM)` at the critical points as those of {lean}`L` by evaluation at the
-orientations given by {lean}`𝔬` and {lean}`o'`, the {lean}`p`-component of the twisted Morse
-boundary of $`-f` of a chain {lean}`c` is `(-1) ^ ind_f p` times the sum over the critical points
-$`q` of the components of the coboundary of {lean}`f` with values in {lean}`L` from $`q` to
-{lean}`p` applied to `c q`. -/
+/-- *The Morse boundary of $`-f` with coefficients in $`L \otimes o(TM)` is the signed coboundary.*
+Reading the fibres of $`L \otimes o(TM)` at the critical points as those of {lean}`L` by evaluation
+at the orientations given by {lean}`𝔬` and {lean}`o'`, the {lean}`p`-component of the twisted Morse
+boundary of $`-f` of a chain {lean}`c` is $`(-1)^{\operatorname{ind}_f(p)}` times the sum over the
+critical points $`q` of the components of the coboundary of {lean}`f` with values in {lean}`L` from
+$`q` to {lean}`p` applied to $`c(q)`. -/
 theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_apply
     (c : (q : criticalPoints 𝓘(ℝ, E) (-f)) → (L ⊗ VectorBundleOrientationCover.signLocalSystem
       E (TangentSpace 𝓘(ℝ, E) : M → Type _) S (Fintype.card_fin (Module.finrank ℝ E))).obj
@@ -1309,16 +1320,16 @@ theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_ap
     hMS.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg 𝔬 hf o' L q p (c q)).trans
       (smul_finsum' _ (Set.toFinite _)).symm)
 
-/-- *The Morse boundary of $`-f` with coefficients in `L^∨ ⊗ o(TM)`.* Let `L^∨` be the dual of a
-local system {lean}`L` on {lean}`M`. Reading the fibres of `L^∨ ⊗ o(TM)` at the critical points as
-those of `L^∨` as in
+/-- *The Morse boundary of $`-f` with coefficients in $`L^\vee \otimes o(TM)`.* Let $`L^\vee` be the
+dual of a local system {lean}`L` on {lean}`M`. Reading the fibres of $`L^\vee \otimes o(TM)` at the
+critical points as those of $`L^\vee` as in
 {name}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg`, the component from
 {lean}`q` to {lean}`p` of the Morse boundary of $`-f`, for the orientation data {lean}`𝔬.neg hf o'`
-and with coefficients in `L^∨ ⊗ o(TM)`, is `(-1) ^ ind_f p` times the dual map of the component from
-{lean}`p` to {lean}`q` of the Morse boundary of {lean}`f` with coefficients in {lean}`L`. No
-orientation of {lean}`M` is assumed. This is the case `L^∨` of the comparison with the coboundary,
-since the coboundary with values in `L^∨` is the transpose of the boundary with coefficients in
-{lean}`L` ({name}`twistedMorseCoboundaryMap_dual`). -/
+and with coefficients in $`L^\vee \otimes o(TM)`, is $`(-1)^{\operatorname{ind}_f(p)}` times the
+dual map of the component from {lean}`p` to {lean}`q` of the Morse boundary of {lean}`f` with
+coefficients in {lean}`L`. No orientation of {lean}`M` is assumed. This is the case $`L^\vee` of the
+comparison with the coboundary, since the coboundary with values in $`L^\vee` is the transpose of
+the boundary with coefficients in {lean}`L` ({name}`twistedMorseCoboundaryMap_dual`). -/
 theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual
     (q p : criticalPoints 𝓘(ℝ, E) (-f))
     (c : (L.dual ⊗ VectorBundleOrientationCover.signLocalSystem E
@@ -1343,12 +1354,13 @@ theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg
   (hMS.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg 𝔬 hf o' L.dual q p c).trans
     (congrArg (_ • ·) (LinearMap.congr_fun (twistedMorseCoboundaryMap_dual 𝔬 L _ _) _))
 
-/-- *The Morse boundary of $`-f` with coefficients in `L^∨ ⊗ o(TM)` is the signed transpose.*
-Reading the fibres of `L^∨ ⊗ o(TM)` at the critical points as those of `L^∨` by evaluation at the
-orientations given by {lean}`𝔬` and {lean}`o'`, the {lean}`p`-component of the twisted Morse
-boundary of $`-f` of a chain {lean}`c` is `(-1) ^ ind_f p` times the sum over the critical points
-$`q` of the forms `c q` composed with the components of the twisted Morse boundary of {lean}`f` with
-coefficients in {lean}`L` from {lean}`p` to $`q`. -/
+/-- *The Morse boundary of $`-f` with coefficients in $`L^\vee \otimes o(TM)` is the signed
+transpose.* Reading the fibres of $`L^\vee \otimes o(TM)` at the critical points as those of
+$`L^\vee` by evaluation at the orientations given by {lean}`𝔬` and {lean}`o'`, the
+{lean}`p`-component of the twisted Morse boundary of $`-f` of a chain {lean}`c` is
+$`(-1)^{\operatorname{ind}_f(p)}` times the sum over the critical points $`q` of the forms $`c(q)`
+composed with the components of the twisted Morse boundary of {lean}`f` with coefficients in
+{lean}`L` from {lean}`p` to $`q`. -/
 theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_dual_apply
     (c : (q : criticalPoints 𝓘(ℝ, E) (-f)) → (L.dual ⊗ VectorBundleOrientationCover.signLocalSystem
       E (TangentSpace 𝓘(ℝ, E) : M → Type _) S (Fintype.card_fin (Module.finrank ℝ E))).obj
@@ -1376,8 +1388,8 @@ theorem IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundary_neg_du
     hMS.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual 𝔬 hf o' L q p (c q)).trans
       (smul_finsum' _ (Set.toFinite _)).symm)
 
-/-- *$`\delta^2 = 0` with values in {lean}`L` exactly when `∂² = 0` for $`-f` with coefficients in
-`L ⊗ o(TM)`.* No orientation of {lean}`M` is assumed. -/
+/-- *$`\delta^2 = 0` with values in {lean}`L` exactly when $`\partial^2 = 0` for $`-f` with
+coefficients in $`L \otimes o(TM)`.* No orientation of {lean}`M` is assumed. -/
 theorem IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff_tensorSign :
     hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0 ↔
       (hX.neg hf).twistedMorseBoundary (𝔬.neg hf o')
@@ -1392,8 +1404,8 @@ theorem IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_
 
 /-- *$`\delta^2 = 0` with values in a local system.* The Morse coboundary of {lean}`f` with values
 in {lean}`L` squares to zero. No orientation of {lean}`M` is assumed: for any orientations of the
-negated Morse charts, it does exactly when the boundary of $`-f` with coefficients in `L ⊗ o(TM)`
-does
+negated Morse charts, it does exactly when the boundary of $`-f` with coefficients in
+$`L \otimes o(TM)` does
 ({name}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_eq_zero_iff_tensorSign`),
 which it does, $`-X` being Morse–Smale
 ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
@@ -1407,8 +1419,8 @@ theorem IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary :
 /-- *Poincaré duality with values in a local system.* On a compact manifold of dimension $`n`, not
 assumed orientable, for $`i + k = n`, the cohomology in degree {lean}`i` of the Morse cochain
 complex of {lean}`f` with values in {lean}`L` is isomorphic to the Morse homology of $`-f`, for the
-pseudo-gradient $`-X` and the orientation data {lean}`𝔬.neg hf o'`, with coefficients in `L ⊗ o(TM)`
-in degree {lean}`k`. The coboundary of {lean}`f` squares to zero
+pseudo-gradient $`-X` and the orientation data {lean}`𝔬.neg hf o'`, with coefficients in
+$`L \otimes o(TM)` in degree {lean}`k`. The coboundary of {lean}`f` squares to zero
 ({name}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary`). -/
 noncomputable def IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology {i k : ℤ}
     (hik : i + k = Module.finrank ℝ E) :
@@ -1423,8 +1435,9 @@ noncomputable def IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHo
 
 /-- Poincaré duality with values in {lean}`L` is
 {name}`twistedMorseCochainCohomologyEquivNegHomology` for the fibre identifications
-`tensorSignLocalSystemFiberEquiv` of `L ⊗ o(TM)` with {lean}`L` at the critical points; it is
-computed on classes by {name}`twistedMorseCochainCohomologyEquivNegHomology_homologyπ`. -/
+{name (full := TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv)}`tensorSignLocalSystemFiberEquiv`
+of $`L \otimes o(TM)` with {lean}`L` at the critical points; it is computed on classes by
+{name}`twistedMorseCochainCohomologyEquivNegHomology_homologyπ`. -/
 theorem IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology_def {i k : ℤ}
     (hik : i + k = Module.finrank ℝ E) :
     hMS.twistedMorseCochainCohomologyEquivNegTensorSignHomology 𝔬 hf o' L hik =

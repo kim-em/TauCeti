@@ -7,53 +7,61 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Cell.Comparison
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse cells of the double-well function
 
-The double-well function `f(x) = (x² - 1)²` on `ℝ` has minima at `±1`, at the level `0`, and a
-local maximum at `0`, at the level `1`. This file works out the cell attached at that maximum
-for the width `ε = 1/2`, in two different normal-form charts, as a concrete test of the attaching
-maps `OpenPartialHomeomorph.morseAttachingMap` and the cell attachments
-`TauCeti.morseCellAttachment`.
+The double-well function $`f(x) = (x^2 - 1)^2` on $`\mathbb{R}` has minima at $`\pm1`, at the level
+$`0`, and a local maximum at $`0`, at the level $`1`. This file works out the cell attached at that
+maximum for the width $`\varepsilon = 1/2`, in two different normal-form charts, as a concrete test
+of the attaching maps {name}`OpenPartialHomeomorph.morseAttachingMap` and the cell attachments
+{name}`TauCeti.morseCellAttachment`.
 
-In the charts `ψ± : x ↦ ±x √(2 - x²)` of `(-1, 1)` the function reads `f = 1 - y²`, so `0` is a
-critical point of index `1`. The width `ε = 1/2` is admissible: the band `f⁻¹[1/2, 3/2]` is
-compact (`TauCeti.isCompact_doubleWell_preimage_Icc`), its only critical point is `0`
-(`TauCeti.criticalPoints_doubleWell_inter_preimage_Icc`), and both chart targets contain the
-closed ball of radius `√(1/2)`. The attaching maps `α± : S⁰ → {f ≤ 1/2}` of the two charts are
+In the charts $`\psi\pm : x \mapsto \pm x \sqrt{2 - x^2}` of $`(-1, 1)` the function reads
+$`f = 1 - y^2`, so $`0` is a critical point of index $`1`. The width $`\varepsilon = 1/2` is
+admissible: the band $`f^{-1}[1/2, 3/2]` is compact
+({forward}`TauCeti.isCompact_doubleWell_preimage_Icc`), its only critical point is $`0`
+({forward}`TauCeti.criticalPoints_doubleWell_inter_preimage_Icc`), and both chart targets contain
+the closed ball of radius $`\sqrt{1/2}`. The attaching maps $`\alpha_\pm : S^0 \to \{f \le 1/2\}` of
+the two charts are
 
-`α±(s) = ±s √(1 - 1/√2)`.
+$`\alpha\pm(s) = \pm s \sqrt{1 - 1/\sqrt{2}}`.
 
-The lower sublevel `{f ≤ 1/2}` consists of two intervals, one on each side of the omitted point
-`0`, and `α₊(1)`, `α₋(1)` lie in different ones. So `α₊` and `α₋` are not homotopic with their
-labelled source fixed, even though the two charts present the same critical point. They differ
-instead by the reflection `r = -id` of the disc, strictly: `α₋ = α₊ ∘ r`. Hence the identity on
-`{f ≤ 1/2}` together with `r` on the disc is a homeomorphism between the two cell attachments,
-relative to the lower sublevel (`TauCeti.morseCellAttachmentIso`). The characteristic maps
-are strictly related by the same reflection, `χ₋ = χ₊ ∘ r`, so this homeomorphism also
-intertwines the handle-to-cell comparisons into `{f ≤ 3/2}`. The comparison of cell
-attachments in different charts must therefore allow a reparametrization of the disc: the
-attaching map alone is not determined up to homotopy by the critical point.
+The lower sublevel $`\{f \le 1/2\}` consists of two intervals, one on each side of the omitted point
+$`0`, and $`\alpha_+(1)`, $`\alpha_-(1)` lie in different ones. So $`\alpha_+` and $`\alpha_-` are
+not homotopic with their labelled source fixed, even though the two charts present the same critical
+point. They differ instead by the reflection $`r = -\operatorname{id}` of the disc, strictly:
+$`\alpha_- = \alpha_+ \circ r`. Hence the identity on $`\{f \le 1/2\}` together with $`r` on the
+disc is a homeomorphism between the two cell attachments, relative to the lower sublevel
+({name}`TauCeti.morseCellAttachmentIso`). The characteristic maps are strictly related by the same
+reflection, $`\chi_- = \chi_+ \circ r`, so this homeomorphism also intertwines the handle-to-cell
+comparisons into $`\{f \le 3/2\}`. The comparison of cell attachments in different charts must
+therefore allow a reparametrization of the disc: the attaching map alone is not determined up to
+homotopy by the critical point.
 
 ## Main results
 
-* `TauCeti.coe_morseAttachingMap_doubleWellChart_apply`,
-  `TauCeti.coe_morseAttachingMap_doubleWellNegChart_apply`: the attaching maps
-  `α±(s) = ±s √(1 - 1/√2)`.
-* `TauCeti.not_homotopic_morseAttachingMap_doubleWellChart_doubleWellNegChart`: `α₊` and `α₋`
-  are not homotopic.
-* `TauCeti.morseAttachingMap_doubleWellNegChart`: `α₋ = α₊ ∘ r` for the reflection `r = -id`.
-* `TauCeti.morseCharacteristicMap_doubleWellNegChart`: `χ₋ = χ₊ ∘ r`.
-* `TauCeti.exists_iso_morseCellAttachment_doubleWellNegChart_doubleWellChart`: the two cell
-  attachments are homeomorphic relative to `{f ≤ 1/2}`, by the identity and `r`, compatibly with
-  the handle-to-cell comparisons.
-* `TauCeti.criticalPoints_doubleWell`, `TauCeti.isCompact_doubleWell_preimage_Icc` and
-  `TauCeti.criticalPoints_doubleWell_inter_preimage_Icc`: the width `ε = 1/2` is admissible.
+* {forward}`TauCeti.coe_morseAttachingMap_doubleWellChart_apply`,
+  {forward}`TauCeti.coe_morseAttachingMap_doubleWellNegChart_apply`: the attaching maps
+  $`\alpha\pm(s) = \pm s \sqrt{1 - 1/\sqrt{2}}`.
+* {forward}`TauCeti.not_homotopic_morseAttachingMap_doubleWellChart_doubleWellNegChart`: $`\alpha_+`
+  and $`\alpha_-` are not homotopic.
+* {forward}`TauCeti.morseAttachingMap_doubleWellNegChart`: $`\alpha_- = \alpha_+ \circ r` for the
+  reflection $`r = -\operatorname{id}`.
+* {forward}`TauCeti.morseCharacteristicMap_doubleWellNegChart`: $`\chi_- = \chi_+ \circ r`.
+* {forward}`TauCeti.exists_iso_morseCellAttachment_doubleWellNegChart_doubleWellChart`: the two cell
+  attachments are homeomorphic relative to $`\{f \le 1/2\}`, by the identity and $`r`, compatibly
+  with the handle-to-cell comparisons.
+* {forward}`TauCeti.criticalPoints_doubleWell`, {forward}`TauCeti.isCompact_doubleWell_preimage_Icc`
+  and {forward}`TauCeti.criticalPoints_doubleWell_inter_preimage_Icc`: the width
+  $`\varepsilon = 1/2` is admissible.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Lemma 3.6.
 -/
 
@@ -66,10 +74,10 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- The double-well function `x ↦ (x² - 1)²` on `ℝ`. -/
+/-- The double-well function $`x \mapsto (x^2 - 1)^2` on $`\mathbb{R}`. -/
 def doubleWell (x : ℝ) : ℝ := (x ^ 2 - 1) ^ 2
 
-/-- `TauCeti.doubleWell x` is `(x² - 1)²`. -/
+/-- {lean}`TauCeti.doubleWell x` is $`(x^2 - 1)^2`. -/
 theorem doubleWell_def (x : ℝ) : doubleWell x = (x ^ 2 - 1) ^ 2 := (rfl)
 
 private theorem sqrt_one_sub_sq_mul (x : ℝ) (hx : x ∈ Ioo (-1 : ℝ) 1) :
@@ -81,8 +89,9 @@ private theorem sqrt_one_sub_sq_mul (x : ℝ) (hx : x ∈ Ioo (-1 : ℝ) 1) :
   rw [h]
   exact Real.sqrt_sq (by linarith)
 
-/-- The coordinate `y = x √(2 - x²)` on `(-1, 1)`, in which `doubleWell = 1 - y²`. It is a
-homeomorphism of `(-1, 1)` onto itself with inverse `y ↦ y / √(1 + √(1 - y²))`. -/
+/-- The coordinate $`y = x \sqrt{2 - x^2}` on $`(-1, 1)`, in which
+$`\operatorname{doubleWell} = 1 - y^2`. It is a homeomorphism of $`(-1, 1)` onto itself with inverse
+$`y \mapsto y / \sqrt{1 + \sqrt{1 - y^2}}`. -/
 def doubleWellCoord : OpenPartialHomeomorph ℝ ℝ where
   toFun x := x * √(2 - x ^ 2)
   invFun y := y / √(1 + √(1 - y ^ 2))
@@ -136,10 +145,11 @@ theorem doubleWellCoord_source : doubleWellCoord.source = Ioo (-1) 1 := (rfl)
 @[simp]
 theorem doubleWellCoord_target : doubleWellCoord.target = Ioo (-1) 1 := (rfl)
 
-/-- The normal-form chart `ψ₊ : x ↦ x √(2 - x²)` of the double-well function at its local maximum
-`0`, from `(-1, 1)` onto the open unit ball of `ℝ¹ = EuclideanSpace ℝ (Fin 1)`. In it
-`doubleWell = 1 - y²` (`TauCeti.doubleWell_eq_one_add_sum_doubleWellChart`), so `0` is a critical
-point of index `1` at the level `1`. -/
+/-- The normal-form chart $`\psi_+ : x \mapsto x \sqrt{2 - x^2}` of the double-well function at its
+local maximum $`0`, from $`(-1, 1)` onto the open unit ball of $`\mathbb{R}^1` =
+{lean}`EuclideanSpace ℝ (Fin 1)`. In it $`\operatorname{doubleWell} = 1 - y^2`
+({forward}`TauCeti.doubleWell_eq_one_add_sum_doubleWellChart`), so $`0` is a critical point of index
+$`1` at the level $`1`. -/
 def doubleWellChart : OpenPartialHomeomorph ℝ (EuclideanSpace ℝ (Fin 1)) :=
   doubleWellCoord.transHomeomorph (PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ).symm.toHomeomorph
 
@@ -150,18 +160,18 @@ theorem doubleWellChart_apply (x : ℝ) (j : Fin 1) :
 @[simp]
 theorem doubleWellChart_source : doubleWellChart.source = Ioo (-1) 1 := (rfl)
 
-/-- The chart `ψ₊` maps `(-1, 1)` onto the open unit ball of `ℝ¹`. -/
+/-- The chart $`\psi_+` maps $`(-1, 1)` onto the open unit ball of $`\mathbb{R}^1`. -/
 @[simp]
 theorem doubleWellChart_target : doubleWellChart.target = ball 0 1 := by
   ext y
   simp [doubleWellChart, EuclideanSpace.norm_eq, Real.sqrt_sq_eq_abs, abs_lt]
 
-/-- The inverse of `ψ₊` is the inverse of `TauCeti.doubleWellCoord` on the coordinate. -/
+/-- The inverse of $`\psi_+` is the inverse of {name}`TauCeti.doubleWellCoord` on the coordinate. -/
 @[simp]
 theorem doubleWellChart_symm_apply (y : EuclideanSpace ℝ (Fin 1)) :
     doubleWellChart.symm y = doubleWellCoord.symm (y 0) := (rfl)
 
-/-- The double-well function reads `1 - y²` in the chart `ψ₊`. -/
+/-- The double-well function reads $`1 - y^2` in the chart $`\psi_+`. -/
 theorem doubleWell_eq_one_add_sum_doubleWellChart :
     ∀ x ∈ doubleWellChart.source, doubleWell x =
       1 + ∑ j : Fin 1, (if j.val < 1 then -1 else 1) * doubleWellChart x j ^ 2 := by
@@ -172,8 +182,9 @@ theorem doubleWell_eq_one_add_sum_doubleWellChart :
     mul_pow, Real.sq_sqrt h0, doubleWell_def]
   ring
 
-/-- The target of `ψ₊` contains the closed negative-coordinate disc of radius `√(1/2)`, which in
-dimension and index `1` is the whole closed ball, so the width `ε = 1/2` fits the chart. -/
+/-- The target of $`\psi_+` contains the closed negative-coordinate disc of radius $`\sqrt{1/2}`,
+which in dimension and index $`1` is the whole closed ball, so the width $`\varepsilon = 1/2` fits
+the chart. -/
 theorem closedBall_inter_subset_doubleWellChart_target :
     closedBall 0 √(1 / 2) ∩ {y | ∀ j : Fin 1, 1 ≤ j.val → y j = 0} ⊆ doubleWellChart.target := by
   rw [doubleWellChart_target]
@@ -181,8 +192,8 @@ theorem closedBall_inter_subset_doubleWellChart_target :
   rw [Real.sqrt_lt' one_pos]
   norm_num
 
-/-- The opposite normal-form chart `ψ₋ : x ↦ -x √(2 - x²)` of the double-well function at `0`,
-the chart `ψ₊` followed by the reflection of `ℝ¹`. -/
+/-- The opposite normal-form chart $`\psi_- : x \mapsto -x \sqrt{2 - x^2}` of the double-well
+function at $`0`, the chart $`\psi_+` followed by the reflection of $`\mathbb{R}^1`. -/
 def doubleWellNegChart : OpenPartialHomeomorph ℝ (EuclideanSpace ℝ (Fin 1)) :=
   doubleWellChart.transHomeomorph (LinearIsometryEquiv.neg ℝ).toHomeomorph
 
@@ -193,18 +204,19 @@ theorem doubleWellNegChart_apply (x : ℝ) (j : Fin 1) :
 @[simp]
 theorem doubleWellNegChart_source : doubleWellNegChart.source = Ioo (-1) 1 := (rfl)
 
-/-- The chart `ψ₋` maps `(-1, 1)` onto the open unit ball of `ℝ¹`. -/
+/-- The chart $`\psi_-` maps $`(-1, 1)` onto the open unit ball of $`\mathbb{R}^1`. -/
 @[simp]
 theorem doubleWellNegChart_target : doubleWellNegChart.target = ball 0 1 := by
   ext y
   simp [doubleWellNegChart, doubleWellChart_target]
 
-/-- The inverse of `ψ₋` is the inverse of `TauCeti.doubleWellCoord` on the negated coordinate. -/
+/-- The inverse of $`\psi_-` is the inverse of {name}`TauCeti.doubleWellCoord` on the negated
+coordinate. -/
 @[simp]
 theorem doubleWellNegChart_symm_apply (y : EuclideanSpace ℝ (Fin 1)) :
     doubleWellNegChart.symm y = doubleWellCoord.symm (-y 0) := (rfl)
 
-/-- The double-well function reads `1 - y²` in the chart `ψ₋`. -/
+/-- The double-well function reads $`1 - y^2` in the chart $`\psi_-`. -/
 theorem doubleWell_eq_one_add_sum_doubleWellNegChart :
     ∀ x ∈ doubleWellNegChart.source, doubleWell x =
       1 + ∑ j : Fin 1, (if j.val < 1 then -1 else 1) * doubleWellNegChart x j ^ 2 := by
@@ -212,7 +224,7 @@ theorem doubleWell_eq_one_add_sum_doubleWellNegChart :
   simpa only [doubleWellNegChart_apply, doubleWellChart_apply, neg_sq] using
     doubleWell_eq_one_add_sum_doubleWellChart x hx
 
-/-- The target of `ψ₋` contains the closed negative-coordinate disc of radius `√(1/2)`. -/
+/-- The target of $`\psi_-` contains the closed negative-coordinate disc of radius $`\sqrt{1/2}`. -/
 theorem closedBall_inter_subset_doubleWellNegChart_target :
     closedBall 0 √(1 / 2) ∩ {y | ∀ j : Fin 1, 1 ≤ j.val → y j = 0} ⊆ doubleWellNegChart.target :=
   doubleWellNegChart_target ▸ doubleWellChart_target ▸
@@ -242,20 +254,21 @@ private theorem smul_piLpExtendByZero_apply_zero (ε : ℝ) (w : EuclideanSpace 
   rw [PiLp.smul_apply, LinearIsometry.piLpExtendByZero_castLEEmb_apply]
   simp
 
-/-- The cell parametrization of `ψ₊` is `w ↦ ψ₊⁻¹(√ε w)`. -/
+/-- The cell parametrization of $`\psi_+` is $`w \mapsto \psi_+^{-1}(\sqrt{\varepsilon} w)`. -/
 theorem morseCellMap_doubleWellChart (ε : ℝ) (w : EuclideanSpace ℝ (Fin 1)) :
     doubleWellChart.morseCellMap le_rfl ε w = doubleWellCoord.symm (√ε * w 0) := by
   rw [OpenPartialHomeomorph.morseCellMap_def, doubleWellChart_symm_apply,
     smul_piLpExtendByZero_apply_zero]
 
-/-- The cell parametrization of `ψ₋` is `w ↦ ψ₊⁻¹(-√ε w)`. -/
+/-- The cell parametrization of $`\psi_-` is $`w \mapsto \psi_+^{-1}(-\sqrt{\varepsilon} w)`. -/
 theorem morseCellMap_doubleWellNegChart (ε : ℝ) (w : EuclideanSpace ℝ (Fin 1)) :
     doubleWellNegChart.morseCellMap le_rfl ε w = doubleWellCoord.symm (-(√ε * w 0)) := by
   rw [OpenPartialHomeomorph.morseCellMap_def, doubleWellNegChart_symm_apply,
     smul_piLpExtendByZero_apply_zero]
 
-/-- The attaching map `α₊ : S⁰ → {doubleWell ≤ 1/2}` of the chart `ψ₊` at the level `c = 1` with
-width `ε = 1/2` is `α₊(s) = s √(1 - 1/√2)`. -/
+/-- The attaching map $`\alpha_+ : S^0 \to \{\operatorname{doubleWell} \le 1/2\}` of the chart
+$`\psi_+` at the level $`c = 1` with width $`\varepsilon = 1/2` is
+$`\alpha_+(s) = s \sqrt{1 - 1/\sqrt{2}}`. -/
 @[simp]
 theorem coe_morseAttachingMap_doubleWellChart_apply (s : TopCat.diskBoundary.{0} 1) :
     (doubleWellChart.morseAttachingMap le_rfl one_half_pos.le
@@ -265,8 +278,9 @@ theorem coe_morseAttachingMap_doubleWellChart_apply (s : TopCat.diskBoundary.{0}
   rw [OpenPartialHomeomorph.coe_morseAttachingMap_apply, morseCellMap_doubleWellChart, mul_comm,
     doubleWellCoord_symm_mul_sqrt (sq_diskBoundary_one_eq_one s)]
 
-/-- The attaching map `α₋ : S⁰ → {doubleWell ≤ 1/2}` of the chart `ψ₋` at the level `c = 1` with
-width `ε = 1/2` is `α₋(s) = -s √(1 - 1/√2)`. -/
+/-- The attaching map $`\alpha_- : S^0 \to \{\operatorname{doubleWell} \le 1/2\}` of the chart
+$`\psi_-` at the level $`c = 1` with width $`\varepsilon = 1/2` is
+$`\alpha_-(s) = -s \sqrt{1 - 1/\sqrt{2}}`. -/
 @[simp]
 theorem coe_morseAttachingMap_doubleWellNegChart_apply (s : TopCat.diskBoundary.{0} 1) :
     (doubleWellNegChart.morseAttachingMap le_rfl one_half_pos.le
@@ -277,9 +291,10 @@ theorem coe_morseAttachingMap_doubleWellNegChart_apply (s : TopCat.diskBoundary.
     mul_comm, ← neg_mul, doubleWellCoord_symm_mul_sqrt (by rw [neg_sq, sq_diskBoundary_one_eq_one]),
     neg_mul]
 
-/-- The two attaching maps `α₊` and `α₋` are not homotopic as maps `S⁰ → {doubleWell ≤ 1/2}` with
-their labelled source fixed. Their values `±√(1 - 1/√2)` at `s = 1` lie on either side of the
-point `0`, which the sublevel omits. -/
+/-- The two attaching maps $`\alpha_+` and $`\alpha_-` are not homotopic as maps
+$`S^0 \to \{\operatorname{doubleWell} \le 1/2\}` with their labelled source fixed. Their values
+$`\pm\sqrt{1 - 1/\sqrt{2}}` at $`s = 1` lie on either side of the point $`0`, which the sublevel
+omits. -/
 theorem not_homotopic_morseAttachingMap_doubleWellChart_doubleWellNegChart :
     ¬ (doubleWellChart.morseAttachingMap le_rfl one_half_pos.le
         closedBall_inter_subset_doubleWellChart_target
@@ -310,8 +325,8 @@ theorem not_homotopic_morseAttachingMap_doubleWellChart_doubleWellNegChart :
   rw [ht0, doubleWell_def] at hmem
   norm_num at hmem
 
-/-- The attaching maps of the two charts differ strictly by the reflection `r = -id` of the disc:
-`α₋ = α₊ ∘ r` on `S⁰`. -/
+/-- The attaching maps of the two charts differ strictly by the reflection $`r = -\operatorname{id}`
+of the disc: $`\alpha_- = \alpha_+ \circ r` on $`S^0`. -/
 theorem morseAttachingMap_doubleWellNegChart :
     doubleWellNegChart.morseAttachingMap le_rfl one_half_pos.le
         closedBall_inter_subset_doubleWellNegChart_target
@@ -324,8 +339,8 @@ theorem morseAttachingMap_doubleWellNegChart :
     coe_morseAttachingMap_doubleWellChart_apply, diskBoundaryNeg_apply_down]
   simp [neg_mul]
 
-/-- The characteristic maps of the two charts differ strictly by the reflection `r = -id` of the
-disc: `χ₋ = χ₊ ∘ r` on `D¹`. -/
+/-- The characteristic maps of the two charts differ strictly by the reflection
+$`r = -\operatorname{id}` of the disc: $`\chi_- = \chi_+ \circ r` on $`D^1`. -/
 theorem morseCharacteristicMap_doubleWellNegChart :
     doubleWellNegChart.morseCharacteristicMap le_rfl one_half_pos.le
         closedBall_inter_subset_doubleWellNegChart_target
@@ -339,11 +354,12 @@ theorem morseCharacteristicMap_doubleWellNegChart :
     morseCellMap_doubleWellChart, LinearIsometryEquiv.coe_diskIso_hom_apply_down]
   simp
 
-/-- Since `α₋ = α₊ ∘ r` strictly, the map which is the identity on `{doubleWell ≤ 1/2}` and the
-reflection `r = -id` on the disc is a homeomorphism between the two cell attachments
-`{doubleWell ≤ 1/2} ∪_{α₋} D¹ ≅ {doubleWell ≤ 1/2} ∪_{α₊} D¹`, relative to the lower sublevel.
-Since also `χ₋ = χ₊ ∘ r`, it intertwines the handle-to-cell comparisons into
-`{doubleWell ≤ 3/2}`. -/
+/-- Since $`\alpha_- = \alpha_+ \circ r` strictly, the map which is the identity on
+$`\{\operatorname{doubleWell} \le 1/2\}` and the reflection $`r = -\operatorname{id}` on the disc is
+a homeomorphism between the two cell attachments
+$`\{\operatorname{doubleWell} \le 1/2\} \cup_{\alpha_-} D^1 \cong \{\operatorname{doubleWell} \le 1/2\} \cup_{\alpha_+} D^1`,
+relative to the lower sublevel. Since also $`\chi_- = \chi_+ \circ r`, it intertwines the
+handle-to-cell comparisons into $`\{\operatorname{doubleWell} \le 3/2\}`. -/
 theorem exists_iso_morseCellAttachment_doubleWellNegChart_doubleWellChart :
     ∃ Φ : morseCellAttachment (fun _ : Unit ↦ doubleWellNegChart) (fun _ ↦ 1) (fun _ ↦ le_rfl)
         one_half_pos.le (fun _ ↦ closedBall_inter_subset_doubleWellNegChart_target)
@@ -383,9 +399,9 @@ theorem exists_iso_morseCellAttachment_doubleWellNegChart_doubleWellChart :
     by simp, by simp, morseCellAttachmentIso_hom_comp_morseCellComparison _ _ _ _ _ _ _ _ _ _ _ _ _
       fun _ ↦ morseCharacteristicMap_doubleWellNegChart⟩
 
-/-! ### Admissibility of the width `ε = 1/2` -/
+/-! ### Admissibility of the width $`\varepsilon = 1/2` -/
 
-/-- The derivative of the double-well function is `4x(x² - 1)`. -/
+/-- The derivative of the double-well function is $`4x(x^2 - 1)`. -/
 theorem hasDerivAt_doubleWell (x : ℝ) : HasDerivAt doubleWell (4 * x * (x ^ 2 - 1)) x := by
   have h := ((hasDerivAt_pow 2 x).sub_const 1).pow 2
   convert h using 1
@@ -393,8 +409,8 @@ theorem hasDerivAt_doubleWell (x : ℝ) : HasDerivAt doubleWell (4 * x * (x ^ 2 
   · push_cast
     ring
 
-/-- The critical points of the double-well function are the minima `±1` and the local maximum
-`0`. -/
+/-- The critical points of the double-well function are the minima $`\pm1` and the local maximum
+$`0`. -/
 theorem criticalPoints_doubleWell : criticalPoints 𝓘(ℝ) doubleWell = {-1, 0, 1} := by
   ext x
   have hfac : 4 * x * (x ^ 2 - 1) = 4 * (x * ((x + 1) * (x - 1))) := by ring
@@ -403,7 +419,8 @@ theorem criticalPoints_doubleWell : criticalPoints 𝓘(ℝ) doubleWell = {-1, 0
   simp [add_eq_zero_iff_eq_neg, sub_eq_zero]
   tauto
 
-/-- The band `doubleWell⁻¹[1/2, 3/2]` around the critical level `1` is compact. -/
+/-- The band $`\operatorname{doubleWell}^{-1}[1/2, 3/2]` around the critical level $`1` is compact.
+-/
 theorem isCompact_doubleWell_preimage_Icc :
     IsCompact (doubleWell ⁻¹' Icc (1 - 1 / 2) (1 + 1 / 2)) := by
   refine (isCompact_Icc (a := -2) (b := 2)).of_isClosed_subset
@@ -412,8 +429,8 @@ theorem isCompact_doubleWell_preimage_Icc :
   have h : x ^ 2 - 1 ≤ 2 := by nlinarith [hx.2]
   constructor <;> nlinarith
 
-/-- The only critical point of the double-well function in the band `doubleWell⁻¹[1/2, 3/2]` is the
-local maximum `0`, at the level `1`. -/
+/-- The only critical point of the double-well function in the band
+$`\operatorname{doubleWell}^{-1}[1/2, 3/2]` is the local maximum $`0`, at the level $`1`. -/
 theorem criticalPoints_doubleWell_inter_preimage_Icc :
     criticalPoints 𝓘(ℝ) doubleWell ∩ doubleWell ⁻¹' Icc (1 - 1 / 2) (1 + 1 / 2) = {0} := by
   rw [criticalPoints_doubleWell]

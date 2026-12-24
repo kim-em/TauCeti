@@ -12,72 +12,80 @@ import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.IntegralCurve.Prod
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectories of a continuation field in the slab
 
-Let `f : M × ℝ → ℝ` be a path `f_t = f (·, t)` of functions on a manifold `M`, independent of `t`
-for `t < δ` and for `t > 1 - δ`, and let `F(x, t) = C h(t) + f(x, t)` be its continuation
-potential (`TauCeti.continuationPotential`). A *continuation field* is a vector field `V` on
-`M × ℝ` whose time component is `C t (1 - t²) - ∂ₜ f`, as for the negative gradient of `F` for
-any metric of the form `dt² + g_t`. Such a field is in general not complete on `M × ℝ`: above
-`t = 1` its time component behaves like `-C t³`, so backward trajectories escape in finite time.
-The continuation map counts trajectories in the slab `M × [0, 1]`, and this file shows that they
+Let $`f : M \times \mathbb{R} \to \mathbb{R}` be a path $`f_t = f (\cdot, t)` of functions on a
+manifold $`M`, independent of $`t` for $`t < \delta` and for $`t > 1 - \delta`, and let
+$`F(x, t) = C h(t) + f(x, t)` be its continuation potential ({name}`TauCeti.continuationPotential`).
+A _continuation field_ is a vector field $`V` on $`M \times \mathbb{R}` whose time component is
+$`C t (1 - t^2) - \partial_t f`, as for the negative gradient of $`F` for any metric of the form
+$`dt^2 + g_t`. Such a field is in general not complete on $`M \times \mathbb{R}`: above $`t = 1` its
+time component behaves like $`-C t^3`, so backward trajectories escape in finite time. The
+continuation map counts trajectories in the slab $`M \times [0, 1]`, and this file shows that they
 are well behaved there.
 
-* **Invariance.** The time component `τ` of a trajectory solves `τ' = C τ (1 - τ²) - ∂ₜ f`, which
-  is the base equation `τ' = C τ (1 - τ²)` near `τ = 0` and `τ = 1`. By uniqueness for the base
-  equation, the two end levels `M × {0}` and `M × {1}` and the open slab `M × (0, 1)` are each
-  invariant, so the slab `M × [0, 1]` is invariant.
-* **Completeness in the slab.** On a compact manifold `M` the slab is compact, so the trajectories
+* *Invariance.* The time component $`\tau` of a trajectory solves
+  $`\tau' = C \tau (1 - \tau^2) - \partial_t f`, which is the base equation
+  $`\tau' = C \tau (1 - \tau^2)` near $`\tau = 0` and $`\tau = 1`. By uniqueness for the base
+  equation, the two end levels $`M \times \{0\}` and $`M \times \{1\}` and the open slab
+  $`M \times (0, 1)` are each invariant, so the slab $`M \times [0, 1]` is invariant.
+* *Completeness in the slab.* On a compact manifold $`M` the slab is compact, so the trajectories
   through its points are defined for all time, although nothing is asserted outside the slab.
-* **Ends of the trajectories.** If moreover `V` decreases `F` away from its critical points and
-  `f₀ = f (·, 0)` and `f₁ = f (·, 1)` have finitely many critical points, then every trajectory in
-  the slab converges in both directions of time to critical points of `F` in the slab, that is, to
-  points `(p, 0)` with `p` a critical point of `f₀` or `(q, 1)` with `q` a critical point of `f₁`,
-  provided `∂ₜ f < C t (1 - t²)` in the open slab. A trajectory in the open slab starts at such a
-  `(p, 0)` and ends at such a `(q, 1)`: its time component increases, since
-  `τ' = C τ (1 - τ²) - ∂ₜ f > 0`, so it can neither end on `M × {0}` nor start on `M × {1}`. For
-  its forward end only the critical points of `f₁` need to be finitely many, and for its backward
-  end only those of `f₀`. These are the trajectories counted by the continuation map from the
-  Morse complex of `f₀` to that of `f₁`.
+* *Ends of the trajectories.* If moreover $`V` decreases $`F` away from its critical points and
+  $`f_0 = f (\cdot, 0)` and $`f_1 = f (\cdot, 1)` have finitely many critical points, then every
+  trajectory in the slab converges in both directions of time to critical points of $`F` in the
+  slab, that is, to points $`(p, 0)` with $`p` a critical point of $`f_0` or $`(q, 1)` with $`q` a
+  critical point of $`f_1`, provided $`\partial_t f < C t (1 - t^2)` in the open slab. A trajectory
+  in the open slab starts at such a $`(p, 0)` and ends at such a $`(q, 1)`: its time component
+  increases, since $`\tau' = C \tau (1 - \tau^2) - \partial_t f > 0`, so it can neither end on
+  $`M \times \{0\}` nor start on $`M \times \{1\}`. For its forward end only the critical points of
+  $`f_1` need to be finitely many, and for its backward end only those of $`f_0`. These are the
+  trajectories counted by the continuation map from the Morse complex of $`f_0` to that of $`f_1`.
 
-The convergence applies the Lyapunov argument of `Flow.exists_tendsto_atTop_of_antitone` and
-`Flow.exists_tendsto_atBot_of_antitone` to the flow of `V` on the compact slab
-(`TauCeti.continuationSlabFlow`, an instance of `TauCeti.globalFlowOn`), with `F` as the Lyapunov
-function.
+The convergence applies the Lyapunov argument of {name}`Flow.exists_tendsto_atTop_of_antitone` and
+{name}`Flow.exists_tendsto_atBot_of_antitone` to the flow of $`V` on the compact slab
+({forward}`TauCeti.continuationSlabFlow`, an instance of {name}`TauCeti.globalFlowOn`), with $`F` as
+the Lyapunov function.
 
 ## Main results
 
-* `IsMIntegralCurveOn.snd_eq_zero_of_snd_eq_zero_of_intervalBase`,
-  `IsMIntegralCurveOn.snd_eq_one_of_snd_eq_one_of_intervalBase`,
-  `IsMIntegralCurveOn.snd_mem_Ioo_of_snd_mem_Ioo_of_intervalBase` and
-  `IsMIntegralCurveOn.snd_mem_Icc_of_snd_mem_Icc_of_intervalBase`: invariance of the two end
-  levels, of the open slab and of the slab.
-* `TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`: on a compact
-  manifold the trajectories through the slab are defined for all time.
-* `TauCeti.snd_maximalIntegralCurve_eq_zero_of_intervalBase`,
-  `TauCeti.snd_maximalIntegralCurve_eq_one_of_intervalBase`,
-  `TauCeti.snd_maximalIntegralCurve_mem_Ioo_of_intervalBase` and
-  `TauCeti.snd_maximalIntegralCurve_mem_Icc_of_intervalBase`: these trajectories stay in the end
-  level, the open slab or the slab through which they pass.
-* `TauCeti.strictMono_snd_maximalIntegralCurve_of_intervalBase`: the time increases along a
+* {forward}`IsMIntegralCurveOn.snd_eq_zero_of_snd_eq_zero_of_intervalBase`,
+  {forward}`IsMIntegralCurveOn.snd_eq_one_of_snd_eq_one_of_intervalBase`,
+  {forward}`IsMIntegralCurveOn.snd_mem_Ioo_of_snd_mem_Ioo_of_intervalBase` and
+  {forward}`IsMIntegralCurveOn.snd_mem_Icc_of_snd_mem_Icc_of_intervalBase`: invariance of the two
+  end levels, of the open slab and of the slab.
+* {forward}`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`: on a
+  compact manifold the trajectories through the slab are defined for all time.
+* {forward}`TauCeti.snd_maximalIntegralCurve_eq_zero_of_intervalBase`,
+  {forward}`TauCeti.snd_maximalIntegralCurve_eq_one_of_intervalBase`,
+  {forward}`TauCeti.snd_maximalIntegralCurve_mem_Ioo_of_intervalBase` and
+  {forward}`TauCeti.snd_maximalIntegralCurve_mem_Icc_of_intervalBase`: these trajectories stay in
+  the end level, the open slab or the slab through which they pass.
+* {forward}`TauCeti.strictMono_snd_maximalIntegralCurve_of_intervalBase`: the time increases along a
   trajectory in the open slab.
-* `TauCeti.continuationSlabFlow`: the flow of `V` on the slab, with
-  `TauCeti.coe_continuationSlabFlow_apply` identifying it with the maximal integral curves.
-* `TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Icc` and
-  `TauCeti.exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Icc`: the
-  trajectories through the slab converge to critical points of `f₀` or `f₁` on the end levels.
-* `TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Ioo` and
-  `TauCeti.exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Ioo`: a
-  trajectory in the open slab runs from a critical point `(p, 0)` of `f₀` to a critical point
-  `(q, 1)` of `f₁`.
+* {forward}`TauCeti.continuationSlabFlow`: the flow of $`V` on the slab, with
+  {forward}`TauCeti.coe_continuationSlabFlow_apply` identifying it with the maximal integral curves.
+* {forward}`TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Icc`
+  and
+  {forward}`TauCeti.exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Icc`:
+  the trajectories through the slab converge to critical points of $`f_0` or $`f_1` on the end
+  levels.
+* {forward}`TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Ioo`
+  and
+  {forward}`TauCeti.exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Ioo`:
+  a trajectory in the open slab runs from a critical point $`(p, 0)` of $`f_0` to a critical point
+  $`(q, 1)` of $`f_1`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 (convergence of the trajectories of a pseudo-gradient field).
 -/
 
@@ -95,8 +103,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Invariance of the slab -/
 
-/-- The time component `τ` of an integral curve of a continuation field solves
-`τ' = C τ (1 - τ²) - ∂ₜ f`. -/
+/-- The time component $`\tau` of an integral curve of a continuation field solves
+$`\tau' = C \tau (1 - \tau^2) - \partial_t f`. -/
 private theorem _root_.IsMIntegralCurveOn.hasDerivAt_snd_of_intervalBase
     (hγ : IsMIntegralCurveOn γ V s)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -106,9 +114,9 @@ private theorem _root_.IsMIntegralCurveOn.hasDerivAt_snd_of_intervalBase
   rw [← hV]
   exact hγ.hasDerivAt_snd hs
 
-/-- **Invariance of the source level.** Let `V` be a continuation field for a path `f` independent
-of the time for `t < δ`. An integral curve of `V` on an open preconnected set which meets the level
-`M × {0}` stays in it. -/
+/-- *Invariance of the source level.* Let {lean}`V` be a continuation field for a path {lean}`f`
+independent of the time for $`t < \delta`. An integral curve of {lean}`V` on an open preconnected
+set which meets the level $`M \times \{0\}` stays in it. -/
 theorem _root_.IsMIntegralCurveOn.snd_eq_zero_of_snd_eq_zero_of_intervalBase
     (hγ : IsMIntegralCurveOn γ V s) (hs : IsOpen s) (hs' : IsPreconnected s)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -118,9 +126,9 @@ theorem _root_.IsMIntegralCurveOn.snd_eq_zero_of_snd_eq_zero_of_intervalBase
     (fun r hr ↦ hγ.hasDerivAt_snd_of_intervalBase hV (hs.mem_nhds hr))
     (fun _ _ hr ↦ deriv_prodMk_eq_zero_of_lt hf₀ (by simpa using (abs_lt.1 hr).2)) hs₀ h₀ ht
 
-/-- **Invariance of the target level.** Let `V` be a continuation field for a path `f` independent
-of the time for `t > 1 - δ`. An integral curve of `V` on an open preconnected set which meets the
-level `M × {1}` stays in it. -/
+/-- *Invariance of the target level.* Let {lean}`V` be a continuation field for a path {lean}`f`
+independent of the time for $`t > 1 - \delta`. An integral curve of {lean}`V` on an open
+preconnected set which meets the level $`M \times \{1\}` stays in it. -/
 theorem _root_.IsMIntegralCurveOn.snd_eq_one_of_snd_eq_one_of_intervalBase
     (hγ : IsMIntegralCurveOn γ V s) (hs : IsOpen s) (hs' : IsPreconnected s)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -130,9 +138,9 @@ theorem _root_.IsMIntegralCurveOn.snd_eq_one_of_snd_eq_one_of_intervalBase
     (fun r hr ↦ hγ.hasDerivAt_snd_of_intervalBase hV (hs.mem_nhds hr))
     (fun _ _ hr ↦ deriv_prodMk_eq_zero_of_gt hf₁ (by linarith [(abs_lt.1 hr).1])) hs₀ h₁ ht
 
-/-- **Invariance of the open slab.** Let `V` be a continuation field for a path `f` independent of
-the time for `t < δ` and for `t > 1 - δ`. An integral curve of `V` on an open preconnected set which
-meets the open slab `M × (0, 1)` stays in it. -/
+/-- *Invariance of the open slab.* Let {lean}`V` be a continuation field for a path {lean}`f`
+independent of the time for $`t < \delta` and for $`t > 1 - \delta`. An integral curve of {lean}`V`
+on an open preconnected set which meets the open slab $`M \times (0, 1)` stays in it. -/
 theorem _root_.IsMIntegralCurveOn.snd_mem_Ioo_of_snd_mem_Ioo_of_intervalBase
     (hγ : IsMIntegralCurveOn γ V s) (hs : IsOpen s) (hs' : IsPreconnected s)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -144,9 +152,9 @@ theorem _root_.IsMIntegralCurveOn.snd_mem_Ioo_of_snd_mem_Ioo_of_intervalBase
     (fun _ _ hr ↦ deriv_prodMk_eq_zero_of_lt hf₀ (by simpa using (abs_lt.1 hr).2))
     (fun _ _ hr ↦ deriv_prodMk_eq_zero_of_gt hf₁ (by linarith [(abs_lt.1 hr).1])) hs₀ h ht
 
-/-- **Invariance of the slab.** Let `V` be a continuation field for a path `f` independent of the
-time for `t < δ` and for `t > 1 - δ`. An integral curve of `V` on an open preconnected set which
-meets the slab `M × [0, 1]` stays in it. -/
+/-- *Invariance of the slab.* Let {lean}`V` be a continuation field for a path {lean}`f` independent
+of the time for $`t < \delta` and for $`t > 1 - \delta`. An integral curve of {lean}`V` on an open
+preconnected set which meets the slab $`M \times [0, 1]` stays in it. -/
 theorem _root_.IsMIntegralCurveOn.snd_mem_Icc_of_snd_mem_Icc_of_intervalBase
     (hγ : IsMIntegralCurveOn γ V s) (hs : IsOpen s) (hs' : IsPreconnected s)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -174,10 +182,10 @@ variable [T2Space M] [IsManifold I 1 M] [BoundarylessManifold I M] [CompactSpace
 include hv hV hδ hf₀ hf₁
 
 omit hV hδ hf₀ hf₁ in
-/-- **Trajectories trapped in a compact range of times.** Let `T` be a compact set of times such
-that an integral curve of `V` on an open preconnected set which meets `M × T` stays in it. Then the
-maximal integral curve of `V` through a point of `M × T` is defined for all time and stays in
-`M × T`, since it is confined to the compact set `M × T`. -/
+/-- *Trajectories trapped in a compact range of times.* Let {lean}`T` be a compact set of times such
+that an integral curve of {lean}`V` on an open preconnected set which meets $`M \times T` stays in
+it. Then the maximal integral curve of {lean}`V` through a point of $`M \times T` is defined for all
+time and stays in $`M \times T`, since it is confined to the compact set $`M \times T`. -/
 private theorem maximalIntegralCurveInterval_eq_univ_and_snd_mem {T : Set ℝ} (hT : IsCompact T)
     (hinv : ∀ {γ : ℝ → M × ℝ} {s : Set ℝ}, IsMIntegralCurveOn γ V s → IsOpen s →
       IsPreconnected s → ∀ {s₀ t : ℝ}, s₀ ∈ s → (γ s₀).2 ∈ T → t ∈ s → (γ t).2 ∈ T)
@@ -194,10 +202,10 @@ private theorem maximalIntegralCurveInterval_eq_univ_and_snd_mem {T : Set ℝ} (
     (isCompact_univ.prod hT) fun t ht ↦ ⟨mem_univ _, h t ht⟩
   exact ⟨huniv, fun t ↦ h t (huniv ▸ mem_univ t)⟩
 
-/-- **The trajectories through the slab are complete.** Let `M` be a compact boundaryless
-manifold and `V` a `C¹` continuation field for a path `f` independent of the time for `t < δ` and
-for `t > 1 - δ`. The maximal integral curve of `V` through a point of the slab `M × [0, 1]` is
-defined for all time. -/
+/-- *The trajectories through the slab are complete.* Let {lean}`M` be a compact boundaryless
+manifold and {lean}`V` a $`C^1` continuation field for a path {lean}`f` independent of the time for
+$`t < \delta` and for $`t > 1 - \delta`. The maximal integral curve of {lean}`V` through a point of
+the slab $`M \times [0, 1]` is defined for all time. -/
 theorem maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase {z : M × ℝ}
     (hz : z.2 ∈ Icc 0 1) : maximalIntegralCurveInterval V z = univ :=
   (maximalIntegralCurveInterval_eq_univ_and_snd_mem hv isCompact_Icc
@@ -211,27 +219,29 @@ private theorem isMIntegralCurveOn_univ_maximalIntegralCurve_of_intervalBase {z 
       hz)).isMIntegralCurveOn univ
 
 omit hf₁ in
-/-- **The trajectories through the source level stay in it.** Let `M` be a compact boundaryless
-manifold and `V` a `C¹` continuation field for a path `f` independent of the time for `t < δ`. The
-maximal integral curve of `V` through a point of `M × {0}` stays in `M × {0}` for all time. -/
+/-- *The trajectories through the source level stay in it.* Let {lean}`M` be a compact boundaryless
+manifold and {lean}`V` a $`C^1` continuation field for a path {lean}`f` independent of the time for
+$`t < \delta`. The maximal integral curve of {lean}`V` through a point of $`M \times \{0\}` stays in
+$`M \times \{0\}` for all time. -/
 theorem snd_maximalIntegralCurve_eq_zero_of_intervalBase {z : M × ℝ} (hz : z.2 = 0) (t : ℝ) :
     (maximalIntegralCurve V z t).2 = 0 :=
   (maximalIntegralCurveInterval_eq_univ_and_snd_mem hv isCompact_singleton
     (fun hγ hs hs' ↦ hγ.snd_eq_zero_of_snd_eq_zero_of_intervalBase hs hs' hV hδ hf₀) hz).2 t
 
 omit hf₀ in
-/-- **The trajectories through the target level stay in it.** Let `M` be a compact boundaryless
-manifold and `V` a `C¹` continuation field for a path `f` independent of the time for
-`t > 1 - δ`. The maximal integral curve of `V` through a point of `M × {1}` stays in `M × {1}` for
-all time. -/
+/-- *The trajectories through the target level stay in it.* Let {lean}`M` be a compact boundaryless
+manifold and {lean}`V` a $`C^1` continuation field for a path {lean}`f` independent of the time for
+$`t > 1 - \delta`. The maximal integral curve of {lean}`V` through a point of $`M \times \{1\}`
+stays in $`M \times \{1\}` for all time. -/
 theorem snd_maximalIntegralCurve_eq_one_of_intervalBase {z : M × ℝ} (hz : z.2 = 1) (t : ℝ) :
     (maximalIntegralCurve V z t).2 = 1 :=
   (maximalIntegralCurveInterval_eq_univ_and_snd_mem hv isCompact_singleton
     (fun hγ hs hs' ↦ hγ.snd_eq_one_of_snd_eq_one_of_intervalBase hs hs' hV hδ hf₁) hz).2 t
 
-/-- **The trajectories through the open slab stay in it.** Under the hypotheses of
-`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, the maximal integral
-curve of `V` through a point of the open slab `M × (0, 1)` stays in the open slab for all time. -/
+/-- *The trajectories through the open slab stay in it.* Under the hypotheses of
+{name}`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, the maximal
+integral curve of {lean}`V` through a point of the open slab $`M \times (0, 1)` stays in the open
+slab for all time. -/
 theorem snd_maximalIntegralCurve_mem_Ioo_of_intervalBase {z : M × ℝ} (hz : z.2 ∈ Ioo 0 1)
     (t : ℝ) : (maximalIntegralCurve V z t).2 ∈ Ioo 0 1 :=
   (isMIntegralCurveOn_univ_maximalIntegralCurve_of_intervalBase hv hV hδ hf₀ hf₁
@@ -239,19 +249,20 @@ theorem snd_maximalIntegralCurve_mem_Ioo_of_intervalBase {z : M × ℝ} (hz : z.
     isPreconnected_univ hV hδ hf₀ hf₁ (mem_univ 0) (by rwa [maximalIntegralCurve_zero])
     (mem_univ t)
 
-/-- **The trajectories through the slab stay in it.** Under the hypotheses of
-`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, the maximal integral
-curve of `V` through a point of the slab `M × [0, 1]` stays in the slab for all time. -/
+/-- *The trajectories through the slab stay in it.* Under the hypotheses of
+{name}`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, the maximal
+integral curve of {lean}`V` through a point of the slab $`M \times [0, 1]` stays in the slab for all
+time. -/
 theorem snd_maximalIntegralCurve_mem_Icc_of_intervalBase {z : M × ℝ} (hz : z.2 ∈ Icc 0 1)
     (t : ℝ) : (maximalIntegralCurve V z t).2 ∈ Icc 0 1 :=
   (maximalIntegralCurveInterval_eq_univ_and_snd_mem hv isCompact_Icc
     (fun hγ hs hs' ↦ hγ.snd_mem_Icc_of_snd_mem_Icc_of_intervalBase hs hs' hV hδ hf₀ hf₁) hz).2 t
 
-/-- **The time increases along a trajectory in the open slab.** Under the hypotheses of
-`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, if
-`∂ₜ f < C t (1 - t²)` in the open slab, then along the maximal integral curve of `V` through a
-point of the open slab `M × (0, 1)` the time component `τ` is strictly increasing, since
-`τ' = C τ (1 - τ²) - ∂ₜ f > 0`. -/
+/-- *The time increases along a trajectory in the open slab.* Under the hypotheses of
+{name}`TauCeti.maximalIntegralCurveInterval_eq_univ_of_snd_mem_Icc_of_intervalBase`, if
+$`\partial_t f < C t (1 - t^2)` in the open slab, then along the maximal integral curve of {lean}`V`
+through a point of the open slab $`M \times (0, 1)` the time component $`\tau` is strictly
+increasing, since $`\tau' = C \tau (1 - \tau^2) - \partial_t f > 0`. -/
 theorem strictMono_snd_maximalIntegralCurve_of_intervalBase
     (hlt : ∀ x, ∀ t ∈ Ioo (0 : ℝ) 1, deriv (fun s ↦ f (x, s)) t < C * t * (1 - t ^ 2))
     {z : M × ℝ} (hz : z.2 ∈ Ioo 0 1) : StrictMono fun t ↦ (maximalIntegralCurve V z t).2 :=
@@ -262,10 +273,11 @@ theorem strictMono_snd_maximalIntegralCurve_of_intervalBase
     linarith [hlt (maximalIntegralCurve V z t).1 _
       (snd_maximalIntegralCurve_mem_Ioo_of_intervalBase hv hV hδ hf₀ hf₁ hz t)]
 
-/-- **The flow of a continuation field on the slab.** Let `M` be a compact boundaryless manifold
-and `V` a `C¹` continuation field for a path `f` independent of the time for `t < δ` and for
-`t > 1 - δ`. The trajectories of `V` through the slab `M × [0, 1]` are defined for all time and
-stay in the slab, so they form a flow of `ℝ` on the slab, although `V` need not be complete. -/
+/-- *The flow of a continuation field on the slab.* Let {lean}`M` be a compact boundaryless manifold
+and {lean}`V` a $`C^1` continuation field for a path {lean}`f` independent of the time for
+$`t < \delta` and for $`t > 1 - \delta`. The trajectories of {lean}`V` through the slab
+$`M \times [0, 1]` are defined for all time and stay in the slab, so they form a flow of
+$`\mathbb{R}` on the slab, although {lean}`V` need not be complete. -/
 noncomputable def continuationSlabFlow [CompleteSpace E] :
     Flow ℝ (univ ×ˢ Icc (0 : ℝ) 1 : Set (M × ℝ)) :=
   globalFlowOn V hv _
@@ -324,10 +336,10 @@ private theorem continuationSlabFlow_lyapunov [CompleteSpace E]
     rw [Flow.map_zero_apply] at h
     exact (hVF y y.property.2 hc).ne h
 
-/-- **Ends of the trajectories in the slab, relative to a finite set.** Let `l` be `atTop` or
-`atBot`. If the critical points of the continuation potential in the slab which are cluster points
-of the trajectory of `V` through `z` along `l` lie in a finite set `S`, the trajectory converges
-along `l` to a point of `S`. -/
+/-- *Ends of the trajectories in the slab, relative to a finite set.* Let {lean}`l` be {name}`atTop`
+or {name}`atBot`. If the critical points of the continuation potential in the slab which are cluster
+points of the trajectory of {lean}`V` through {lean}`z` along {lean}`l` lie in a finite set
+{lean}`S`, the trajectory converges along {lean}`l` to a point of {lean}`S`. -/
 private theorem exists_tendsto_maximalIntegralCurve_of_finite {l : Filter ℝ}
     (hl : l = atTop ∨ l = atBot)
     (hv : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent 1
@@ -371,13 +383,14 @@ private theorem exists_tendsto_maximalIntegralCurve_of_finite {l : Filter ℝ}
   rw [← hcoe]
   exact (continuous_subtypeVal.tendsto w).comp hlim
 
-/-- **Forward ends of the trajectories in the slab.** Let `M` be a compact boundaryless manifold,
-`f` a differentiable path independent of the time for `t < δ` and for `t > 1 - δ`, with
-`∂ₜ f < C t (1 - t²)` in the open slab, whose ends `f₀` and `f₁` have finitely many critical points.
-Let `V` be a `C¹` continuation field for `f` which decreases the continuation potential `F` at the
-points of the slab that are not critical for `F`. Then the trajectory of `V` through a point of the
-slab `M × [0, 1]` converges at `+∞` to a point `(p, 0)` with `p` a critical point of `f₀` or
-`(p, 1)` with `p` a critical point of `f₁`. -/
+/-- *Forward ends of the trajectories in the slab.* Let {lean}`M` be a compact boundaryless
+manifold, {lean}`f` a differentiable path independent of the time for $`t < \delta` and for
+$`t > 1 - \delta`, with $`\partial_t f < C t (1 - t^2)` in the open slab, whose ends $`f_0` and
+$`f_1` have finitely many critical points. Let {lean}`V` be a $`C^1` continuation field for
+{lean}`f` which decreases the continuation potential $`F` at the points of the slab that are not
+critical for $`F`. Then the trajectory of {lean}`V` through a point of the slab $`M \times [0, 1]`
+converges at $`+\infty` to a point $`(p, 0)` with $`p` a critical point of $`f_0` or $`(p, 1)` with
+$`p` a critical point of $`f_1`. -/
 theorem exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Icc
     (hv : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent 1
       (fun z ↦ (⟨z, V z⟩ : TangentBundle (I.prod 𝓘(ℝ)) (M × ℝ))))
@@ -400,10 +413,11 @@ theorem exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_sn
         hlt hw).1 hc
   exact ⟨w, hw.1, hw.2, hlim⟩
 
-/-- **Backward ends of the trajectories in the slab.** Under the hypotheses of
-`TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Icc`, the
-trajectory of `V` through a point of the slab `M × [0, 1]` converges at `-∞` to a point `(p, 0)`
-with `p` a critical point of `f₀` or `(p, 1)` with `p` a critical point of `f₁`. -/
+/-- *Backward ends of the trajectories in the slab.* Under the hypotheses of
+{name}`TauCeti.exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Icc`,
+the trajectory of {lean}`V` through a point of the slab $`M \times [0, 1]` converges at $`-\infty`
+to a point $`(p, 0)` with $`p` a critical point of $`f_0` or $`(p, 1)` with $`p` a critical point of
+$`f_1`. -/
 theorem exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Icc
     (hv : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent 1
       (fun z ↦ (⟨z, V z⟩ : TangentBundle (I.prod 𝓘(ℝ)) (M × ℝ))))
@@ -426,12 +440,13 @@ theorem exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_sn
         hlt hw).1 hc
   exact ⟨w, hw.1, hw.2, hlim⟩
 
-/-- **A trajectory in the open slab ends on the target level.** Let `M` be a compact boundaryless
-manifold, `f` a differentiable path independent of the time for `t < δ` and for `t > 1 - δ`, with
-`∂ₜ f < C t (1 - t²)` in the open slab, whose end `f₁` has finitely many critical points. Let `V`
-be a `C¹` continuation field for `f` which decreases the continuation potential `F` at the points
-of the slab that are not critical for `F`. Then the trajectory of `V` through a point of the open
-slab `M × (0, 1)` converges at `+∞` to `(q, 1)` for a critical point `q` of `f₁`. -/
+/-- *A trajectory in the open slab ends on the target level.* Let {lean}`M` be a compact
+boundaryless manifold, {lean}`f` a differentiable path independent of the time for $`t < \delta` and
+for $`t > 1 - \delta`, with $`\partial_t f < C t (1 - t^2)` in the open slab, whose end $`f_1` has
+finitely many critical points. Let {lean}`V` be a $`C^1` continuation field for {lean}`f` which
+decreases the continuation potential $`F` at the points of the slab that are not critical for $`F`.
+Then the trajectory of {lean}`V` through a point of the open slab $`M \times (0, 1)` converges at
+$`+\infty` to $`(q, 1)` for a critical point $`q` of $`f_1`. -/
 theorem exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_snd_mem_Ioo
     (hv : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent 1
       (fun z ↦ (⟨z, V z⟩ : TangentBundle (I.prod 𝓘(ℝ)) (M × ℝ))))
@@ -461,12 +476,13 @@ theorem exists_tendsto_maximalIntegralCurve_atTop_of_continuationPotential_of_sn
       exact ⟨by rwa [h] at hw1, h⟩
   exact ⟨q, hq, hlim⟩
 
-/-- **A trajectory in the open slab starts on the source level.** Let `M` be a compact boundaryless
-manifold, `f` a differentiable path independent of the time for `t < δ` and for `t > 1 - δ`, with
-`∂ₜ f < C t (1 - t²)` in the open slab, whose end `f₀` has finitely many critical points. Let `V`
-be a `C¹` continuation field for `f` which decreases the continuation potential `F` at the points
-of the slab that are not critical for `F`. Then the trajectory of `V` through a point of the open
-slab `M × (0, 1)` converges at `-∞` to `(p, 0)` for a critical point `p` of `f₀`. -/
+/-- *A trajectory in the open slab starts on the source level.* Let {lean}`M` be a compact
+boundaryless manifold, {lean}`f` a differentiable path independent of the time for $`t < \delta` and
+for $`t > 1 - \delta`, with $`\partial_t f < C t (1 - t^2)` in the open slab, whose end $`f_0` has
+finitely many critical points. Let {lean}`V` be a $`C^1` continuation field for {lean}`f` which
+decreases the continuation potential $`F` at the points of the slab that are not critical for $`F`.
+Then the trajectory of {lean}`V` through a point of the open slab $`M \times (0, 1)` converges at
+$`-\infty` to $`(p, 0)` for a critical point $`p` of $`f_0`. -/
 theorem exists_tendsto_maximalIntegralCurve_atBot_of_continuationPotential_of_snd_mem_Ioo
     (hv : ContMDiff (I.prod 𝓘(ℝ)) (I.prod 𝓘(ℝ)).tangent 1
       (fun z ↦ (⟨z, V z⟩ : TangentBundle (I.prod 𝓘(ℝ)) (M × ℝ))))

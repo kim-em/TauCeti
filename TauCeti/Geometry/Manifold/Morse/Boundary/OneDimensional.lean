@@ -8,74 +8,81 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
 import TauCeti.Geometry.Manifold.Morse.Stable.Manifold
 import TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse boundary on a one-dimensional manifold
 
-Let `f` be a Morse function on a compact connected boundaryless manifold `M` of dimension `1`, and
-`X` a pseudo-gradient adapted to `f`. Every critical point has index `0` or `1`, so `X` is
-Morse–Smale (`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one`), and the Morse
-boundary only sends critical points of index `1` to combinations of critical points of index `0`.
-The unstable manifold of a critical point `p` of index `1` is `p` together with two trajectories,
-each ending at a critical point of index `0`. This file shows that the two ends are different as
-soon as `f` has a third critical point.
+Let $`f` be a Morse function on a compact connected boundaryless manifold $`M` of dimension $`1`,
+and $`X` a pseudo-gradient adapted to $`f`. Every critical point has index $`0` or $`1`, so $`X` is
+Morse–Smale ({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one`), and the
+Morse boundary only sends critical points of index $`1` to combinations of critical points of index
+$`0`. The unstable manifold of a critical point $`p` of index $`1` is $`p` together with two
+trajectories, each ending at a critical point of index $`0`. This file shows that the two ends are
+different as soon as $`f` has a third critical point.
 
-Indeed, suppose that both trajectories leaving `p` end at the same critical point `q`. In dimension
-one the stable manifold of `q` is also `q` together with two trajectories, which must be these two,
-so `W^u(p) ∪ W^s(q)` consists of `p`, `q` and the two trajectories between them. This set is open,
-since `W^u(p)` and `W^s(q)` are open in dimension one. Its complement is the union of the open
-unstable manifolds of the other critical points of index `1` and the open stable manifolds of the
-other critical points of index `0`, so it is closed. On a connected manifold it is everything, and
-`p` and `q` are the only critical points
-(`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_mem_unstableSet_inter_stableSet`).
+Indeed, suppose that both trajectories leaving $`p` end at the same critical point $`q`. In
+dimension one the stable manifold of $`q` is also $`q` together with two trajectories, which must be
+these two, so $`W^u(p) \cup W^s(q)` consists of $`p`, $`q` and the two trajectories between them.
+This set is open, since $`W^u(p)` and $`W^s(q)` are open in dimension one. Its complement is the
+union of the open unstable manifolds of the other critical points of index $`1` and the open stable
+manifolds of the other critical points of index $`0`, so it is closed. On a connected manifold it is
+everything, and $`p` and $`q` are the only critical points
+({forward}`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_mem_unstableSet_inter_stableSet`).
 
-Consequently, when `f` has a critical point other than `p` and the ends of its trajectories, there
-is exactly one trajectory from `p` to each of two distinct critical points `q₀` and `q₁` of index
-`0`, and none to any other critical point. So the mod-two Morse boundary of `p` is `q₀ + q₁`, and
-the integral Morse boundary of `p` has coefficients `±1` at `q₀` and `q₁`, opposite once weighted by
-the augmentation signs, and `0` elsewhere. On the circle with two maxima and two minima this
-determines the Morse differential up to the orientations of the unstable manifolds.
+Consequently, when $`f` has a critical point other than $`p` and the ends of its trajectories, there
+is exactly one trajectory from $`p` to each of two distinct critical points $`q_0` and $`q_1` of
+index $`0`, and none to any other critical point. So the mod-two Morse boundary of $`p` is
+$`q_0 + q_1`, and the integral Morse boundary of $`p` has coefficients $`\pm1` at $`q_0` and $`q_1`,
+opposite once weighted by the augmentation signs, and $`0` elsewhere. On the circle with two maxima
+and two minima this determines the Morse differential up to the orientations of the unstable
+manifolds.
 
-**Morse cohomology in degree zero.** Let `η` be a linear form of degree zero on the Morse chains
-with coefficients in a commutative ring `R`, with `η ∘ ∂ = 0`. At the two ends `q₀ ≠ q₁` of a
-critical point `p` of index `1` the boundary of `p` is `c₀ q₀ + c₁ q₁` with `c₀, c₁ = ±1` and
-`ε(q₀) c₀ + ε(q₁) c₁ = 0`, where `ε` is the augmentation sign; so `η(∂p) = 0` forces
-`ε(q₀) η(q₀) = ε(q₁) η(q₁)`. The values `ε(q) η(q)` are then the same at every critical point of
-index `0`, by connectedness. For a value `κ`, the points flowing to a critical point `q` of index
-`0` with `ε(q) η(q) = κ`, together with the unstable manifolds of the critical points of index `1`
-whose trajectories end there, form an open set, and so do those defined by the other values. In
-dimension one the stable manifolds of the critical points of index `0` and the unstable manifolds
-of those of index `1` cover `M`, so these two open sets cover `M`, and they are disjoint. On a
-connected manifold the second one is empty. Hence `η` is a multiple of the augmentation
-(`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`): the Morse
-cohomology of degree zero is spanned by the augmentation, for every Morse function, every adapted
-pseudo-gradient and all orientation data.
+*Morse cohomology in degree zero.* Let $`\eta` be a linear form of degree zero on the Morse chains
+with coefficients in a commutative ring $`R`, with $`\eta \circ \partial = 0`. At the two ends
+$`q_0 \ne q_1` of a critical point $`p` of index $`1` the boundary of $`p` is $`c_0 q_0 + c_1 q_1`
+with $`c_0, c_1 = \pm1` and $`\varepsilon(q_0) c_0 + \varepsilon(q_1) c_1 = 0`, where $`\varepsilon`
+is the augmentation sign; so $`\eta(\partial p) = 0` forces
+$`\varepsilon(q_0) \eta(q_0) = \varepsilon(q_1) \eta(q_1)`. The values $`\varepsilon(q) \eta(q)` are
+then the same at every critical point of index $`0`, by connectedness. For a value $`\kappa`, the
+points flowing to a critical point $`q` of index $`0` with $`\varepsilon(q) \eta(q) = \kappa`,
+together with the unstable manifolds of the critical points of index $`1` whose trajectories end
+there, form an open set, and so do those defined by the other values. In dimension one the stable
+manifolds of the critical points of index $`0` and the unstable manifolds of those of index $`1`
+cover $`M`, so these two open sets cover $`M`, and they are disjoint. On a connected manifold the
+second one is empty. Hence $`\eta` is a multiple of the augmentation
+({forward}`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`): the
+Morse cohomology of degree zero is spanned by the augmentation, for every Morse function, every
+adapted pseudo-gradient and all orientation data.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isMorseSmale_of_finrank_eq_one`: on a one-dimensional manifold every adapted pseudo-gradient is
-  Morse–Smale.
-* `eq_or_eq_of_mem_unstableSet_inter_stableSet`: if two different trajectories leaving a critical
-  point `p` of index `1` both end at `q`, then `p` and `q` are the only critical points.
-* `exists_ne_morseTrajectorySlice_eq_singleton_of_finrank_eq_one`: otherwise there is exactly one
-  trajectory from `p` to each of two distinct critical points of index `0`, and none to any other
-  point.
-* `IsMorseSmale.exists_ne_morseBoundary_single_of_finrank_eq_one`: the mod-two Morse boundary of
-  `p` is the sum of these two critical points.
-* `exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one`: the integral Morse boundary of `p` has
-  coefficients `±1` at these two critical points, cancelling under the augmentation, and `0`
-  elsewhere.
-* `eq_smul_signedMorseAugmentation_of_finrank_eq_one`: a linear form of degree zero vanishing on
-  boundaries is a multiple of the augmentation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmale_of_finrank_eq_one)}`isMorseSmale_of_finrank_eq_one`:
+  on a one-dimensional manifold every adapted pseudo-gradient is Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_mem_unstableSet_inter_stableSet)}`eq_or_eq_of_mem_unstableSet_inter_stableSet`:
+  if two different trajectories leaving a critical point $`p` of index $`1` both end at $`q`, then
+  $`p` and $`q` are the only critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_ne_morseTrajectorySlice_eq_singleton_of_finrank_eq_one)}`exists_ne_morseTrajectorySlice_eq_singleton_of_finrank_eq_one`:
+  otherwise there is exactly one trajectory from $`p` to each of two distinct critical points of
+  index $`0`, and none to any other point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_ne_morseBoundary_single_of_finrank_eq_one)}`IsMorseSmale.exists_ne_morseBoundary_single_of_finrank_eq_one`:
+  the mod-two Morse boundary of $`p` is the sum of these two critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one)}`exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one`:
+  the integral Morse boundary of $`p` has coefficients $`\pm1` at these two critical points,
+  cancelling under the augmentation, and $`0` elsewhere.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one)}`eq_smul_signedMorseAugmentation_of_finrank_eq_one`:
+  a linear form of degree zero vanishing on boundaries is a multiple of the augmentation.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1–4.2 (the Morse complex of the circle in the continuation
   examples).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex, and its computation for the circle).
 -/
 
@@ -95,17 +102,17 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **Pseudo-gradients on a one-dimensional manifold are Morse–Smale.** On a manifold of dimension
-`1` every critical point has index `0` or `1`, so the Morse–Smale condition holds for every
+/-- *Pseudo-gradients on a one-dimensional manifold are Morse–Smale.* On a manifold of dimension
+$`1` every critical point has index $`0` or $`1`, so the Morse–Smale condition holds for every
 adapted pseudo-gradient. -/
 theorem isMorseSmale_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1) :
     hX.IsMorseSmale :=
   IsMorseSmale.of_manifoldMorseIndex_eq_zero_or_eq_finrank hf fun x _ ↦
     manifoldMorseIndex_eq_zero_or_eq_finrank_of_finrank_eq_one hE f x
 
-/-- The **other basins** of a pair of critical points `p` and `q`: the union of the unstable
-manifolds of the critical points of index `1` other than `p` and the stable manifolds of the
-critical points of index `0` other than `q`. -/
+/-- The *other basins* of a pair of critical points {lean}`p` and {lean}`q`: the union of the
+unstable manifolds of the critical points of index $`1` other than {lean}`p` and the stable
+manifolds of the critical points of index $`0` other than {lean}`q`. -/
 private noncomputable def otherBasins (p q : M) : Set M :=
   (⋃ a ∈ {a | mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f a = 0 ∧ manifoldMorseIndex 𝓘(ℝ, E) f a = 1 ∧ a ≠ p},
     hX.flow.unstableSet a) ∪
@@ -121,9 +128,9 @@ private theorem isOpen_otherBasins (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank �
   · rintro b ⟨hb, hb0, -⟩
     exact hX.isOpen_stableSet_of_manifoldMorseIndex_eq_zero hb hb0
 
-/-- In dimension one, every point lies on `W^u(p)`, on `W^s(q)` or in the other basins: it lies on
-a trajectory from a critical point `a` to a critical point `b`, and no trajectory runs from a
-critical point of index `0` to a different one of index `1`. -/
+/-- In dimension one, every point lies on $`W^u(p)`, on $`W^s(q)` or in the other basins: it lies on
+a trajectory from a critical point $`a` to a critical point $`b`, and no trajectory runs from a
+critical point of index $`0` to a different one of index $`1`. -/
 private theorem mem_or_mem_otherBasins (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1)
     (p q z : M) :
     z ∈ hX.flow.unstableSet p ∪ hX.flow.stableSet q ∨ z ∈ hX.otherBasins p q := by
@@ -147,10 +154,10 @@ private theorem mem_or_mem_otherBasins (hf : IsMorse 𝓘(ℝ, E) f) (hE : finra
     ((hX.isMorseSmale_of_finrank_eq_one hf hE).span_mtangentConeAt_sup_eq_top hz)
   omega
 
-/-- If `W^u(p) - {p}` and `W^s(q) - {q}` are the same set `O` of points, for critical points `p`
-of index `1` and `q` of index `0`, then `W^u(p) ∪ W^s(q)` does not meet the other basins: a point
-of the unstable manifold of another critical point of index `1` cannot lie on `O`, nor be `q`, and
-likewise on the stable side. -/
+/-- If $`W^u(p) \setminus \{p\}` and $`W^s(q) \setminus \{q\}` are the same set {lean}`O` of points,
+for critical points {lean}`p` of index $`1` and {lean}`q` of index $`0`, then $`W^u(p) \cup W^s(q)`
+does not meet the other basins: a point of the unstable manifold of another critical point of index
+$`1` cannot lie on {lean}`O`, nor be {lean}`q`, and likewise on the stable side. -/
 private theorem disjoint_otherBasins {p q : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hqi : manifoldMorseIndex 𝓘(ℝ, E) f q = 0) {O : Set M}
@@ -177,8 +184,9 @@ private theorem disjoint_otherBasins {p q : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(�
     rw [← Flow.eq_of_mem_stableSet (hX.flow_apply_of_mfderiv_eq_zero hp) hzb, hpi] at hb0
     exact one_ne_zero hb0
 
-/-- If a set `W` is a point `x` together with two orbits, and two points of `W` other than `x` lie
-on different orbits, then `W` is `x` together with their orbits. -/
+/-- If a set {lean}`W` is a point {lean}`x` together with two orbits, and two points of {lean}`W`
+other than {lean}`x` lie on different orbits, then {lean}`W` is {lean}`x` together with their
+orbits. -/
 private theorem eq_insert_orbit_union_orbit {W : Set M} {x y₁ y₂ : M}
     (hW : ∃ u₁ u₂, W = insert x (hX.flow.orbit u₁ ∪ hX.flow.orbit u₂)) (hy₁ : y₁ ∈ W \ {x})
     (hy₂ : y₂ ∈ W \ {x}) (hne : y₂ ∉ hX.flow.orbit y₁) :
@@ -189,10 +197,11 @@ private theorem eq_insert_orbit_union_orbit {W : Set M} {x y₁ y₂ : M}
 
 variable [ConnectedSpace M]
 
-/-- **A pair of trajectories with common ends fills a connected one-dimensional manifold.** Let `p`
-be a critical point of index `1` and `q` one of index `0` on a compact connected manifold of
-dimension `1`. If two points `y₁` and `y₂` on different orbits both lie on trajectories from `p`
-to `q`, then `p` and `q` are the only critical points of `f`. -/
+/-- *A pair of trajectories with common ends fills a connected one-dimensional manifold.* Let
+{lean}`p` be a critical point of index $`1` and {lean}`q` one of index $`0` on a compact connected
+manifold of dimension $`1`. If two points {lean}`y₁` and {lean}`y₂` on different orbits both lie on
+trajectories from {lean}`p` to {lean}`q`, then {lean}`p` and {lean}`q` are the only critical points
+of {lean}`f`. -/
 theorem eq_or_eq_of_mem_unstableSet_inter_stableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) {p q y₁ y₂ : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
@@ -233,10 +242,10 @@ theorem eq_or_eq_of_mem_unstableSet_inter_stableSet (hf : IsMorse 𝓘(ℝ, E) f
   · exact Or.inr (Flow.eq_of_mem_stableSet (hX.flow_apply_of_mfderiv_eq_zero hc) hcS)
 
 omit [ConnectedSpace M] in
-/-- **The trajectories leaving a maximum with two different ends.** Let `p` be a point of index `1`
-whose trajectory slices are `W(p, q) = w '' {i | b i = q}` for all `q ≠ p`, where `b 0 ≠ b 1` are
-points of index `0`. Then there is exactly one trajectory from `p` to each `b i`, and none from `p`
-to any other point but `p` itself. -/
+/-- *The trajectories leaving a maximum with two different ends.* Let {lean}`p` be a point of index
+$`1` whose trajectory slices are $`W(p, q) = w(\{i \mid b(i) = q\})` for all $`q \ne p`, where
+{lean}`b 0 ≠ b 1` are points of index $`0`. Then there is exactly one trajectory from {lean}`p` to
+each $`b(i)`, and none from {lean}`p` to any other point but {lean}`p` itself. -/
 private theorem morseTrajectorySlice_eq_singleton_and_eq_empty {p : M}
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) {w b : Fin 2 → M}
     (hb : ∀ i, manifoldMorseIndex 𝓘(ℝ, E) f (b i) = 0) (hb01 : b 0 ≠ b 1)
@@ -260,11 +269,12 @@ private theorem morseTrajectorySlice_eq_singleton_and_eq_empty {p : M}
   · exact hq₀ hj.symm
   · exact hq₁ hj.symm
 
-/-- **The two trajectories leaving a maximum end at two different minima.** Let `p` be a critical
-point of index `1` on a compact connected manifold of dimension `1`, and suppose that `f` has a
-critical point `c` other than `p` whose index is not `0`. Then there are two distinct critical
-points `q₀` and `q₁` of index `0` such that there is exactly one trajectory from `p` to each of
-them, and none from `p` to any other point but `p` itself. -/
+/-- *The two trajectories leaving a maximum end at two different minima.* Let {lean}`p` be a
+critical point of index $`1` on a compact connected manifold of dimension $`1`, and suppose that
+{lean}`f` has a critical point {lean}`c` other than {lean}`p` whose index is not $`0`. Then there
+are two distinct critical points $`q_0` and $`q_1` of index $`0` such that there is exactly one
+trajectory from {lean}`p` to each of them, and none from {lean}`p` to any other point but {lean}`p`
+itself. -/
 theorem exists_ne_morseTrajectorySlice_eq_singleton_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) {p c : criticalPoints 𝓘(ℝ, E) f}
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hcp : c ≠ p)
@@ -297,10 +307,10 @@ namespace IsMorseSmale
 variable {hX} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 include h hf
 
-/-- **The mod-two Morse boundary of a maximum on a one-dimensional manifold.** Let `p` be a
-critical point of index `1` on a compact connected manifold of dimension `1`, and suppose that `f`
-has a critical point `c` other than `p` whose index is not `0`. Then the mod-two Morse boundary of
-`p` is the sum of two distinct critical points of index `0`. -/
+/-- *The mod-two Morse boundary of a maximum on a one-dimensional manifold.* Let {lean}`p` be a
+critical point of index $`1` on a compact connected manifold of dimension $`1`, and suppose that
+{lean}`f` has a critical point {lean}`c` other than {lean}`p` whose index is not $`0`. Then the
+mod-two Morse boundary of {lean}`p` is the sum of two distinct critical points of index $`0`. -/
 theorem exists_ne_morseBoundary_single_of_finrank_eq_one (hE : finrank ℝ E = 1)
     {p c : criticalPoints 𝓘(ℝ, E) f} (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hcp : c ≠ p)
     (hci : manifoldMorseIndex 𝓘(ℝ, E) f c ≠ 0) :
@@ -332,11 +342,12 @@ theorem exists_ne_morseBoundary_single_of_finrank_eq_one (hE : finrank ℝ E = 1
 end IsMorseSmale
 
 omit [ConnectedSpace M] in
-/-- **The integral Morse boundary of a maximum from its trajectories.** Let `p` be a critical point
-of index `1`, with exactly one trajectory to a critical point `q₀` of index `0`, some trajectories
-to another critical point `q₁` of index `0`, and none to any other point but `p`. Then the integral
-Morse boundary of `p` has coefficient `±1` at `q₀`, coefficients cancelling at `q₀` and `q₁` once
-weighted by the augmentation signs, and `0` elsewhere. -/
+/-- *The integral Morse boundary of a maximum from its trajectories.* Let {lean}`p` be a critical
+point of index $`1`, with exactly one trajectory to a critical point {lean}`q₀` of index $`0`, some
+trajectories to another critical point {lean}`q₁` of index $`0`, and none to any other point but
+{lean}`p`. Then the integral Morse boundary of {lean}`p` has coefficient $`\pm1` at {lean}`q₀`,
+coefficients cancelling at {lean}`q₀` and {lean}`q₁` once weighted by the augmentation signs, and
+$`0` elsewhere. -/
 private theorem signedMorseBoundaryCoeff_of_morseTrajectorySlice (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) (𝔬 : MorseOrientation f X) {p q₀ q₁ : criticalPoints 𝓘(ℝ, E) f}
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hQ : q₀ ≠ q₁)
@@ -380,12 +391,13 @@ private theorem signedMorseBoundaryCoeff_of_morseTrajectorySlice (hf : IsMorse �
     Finset.sum_pair hQ] at hsum
   exact ⟨hsign, eq_neg_of_add_eq_zero_right hsum, hzero⟩
 
-/-- **The integral Morse boundary of a maximum on a one-dimensional manifold.** Let `p` be a
-critical point of index `1` on a compact connected manifold of dimension `1`, and suppose that `f`
-has a critical point `c` other than `p` whose index is not `0`. For every choice of orientations,
-the integral Morse boundary of `p` has coefficients `±1` at two distinct critical points `q₀` and
-`q₁` of index `0` and `0` elsewhere, and the two coefficients cancel once weighted by the
-augmentation signs: the two trajectories leave `p` in opposite directions. -/
+/-- *The integral Morse boundary of a maximum on a one-dimensional manifold.* Let {lean}`p` be a
+critical point of index $`1` on a compact connected manifold of dimension $`1`, and suppose that
+{lean}`f` has a critical point {lean}`c` other than {lean}`p` whose index is not $`0`. For every
+choice of orientations, the integral Morse boundary of {lean}`p` has coefficients $`\pm1` at two
+distinct critical points $`q_0` and $`q_1` of index $`0` and $`0` elsewhere, and the two
+coefficients cancel once weighted by the augmentation signs: the two trajectories leave {lean}`p` in
+opposite directions. -/
 theorem exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) (𝔬 : MorseOrientation f X) {p c : criticalPoints 𝓘(ℝ, E) f}
     (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1) (hcp : c ≠ p)
@@ -404,10 +416,11 @@ theorem exists_ne_signedMorseBoundaryCoeff_of_finrank_eq_one (hf : IsMorse 𝓘(
 /-! ### Morse cocycles of degree zero -/
 
 omit [ConnectedSpace M] in
-/-- **The boundary of a maximum with two different ends.** Let `p` be a critical point of index
-`1` on a one-dimensional manifold whose two trajectories end at different critical points `q₀` and
-`q₁`. Then the integral Morse boundary of `p` is `c₀ q₀ + c₁ q₁` with `c₀² = c₁² = 1` and
-`ε(q₀) c₀ + ε(q₁) c₁ = 0`, where `ε` is the augmentation sign. -/
+/-- *The boundary of a maximum with two different ends.* Let {lean}`p` be a critical point of index
+$`1` on a one-dimensional manifold whose two trajectories end at different critical points
+{lean}`q₀` and {lean}`q₁`. Then the integral Morse boundary of {lean}`p` is $`c_0 q_0 + c_1 q_1`
+with $`c_0^2 = c_1^2 = 1` and $`\varepsilon(q_0) c_0 + \varepsilon(q_1) c_1 = 0`, where
+$`\varepsilon` is the augmentation sign. -/
 private theorem exists_signedMorseBoundary_single_eq (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) (𝔬 : MorseOrientation f X) (R : Type*) [CommRing R]
     {p q₀ q₁ : criticalPoints 𝓘(ℝ, E) f} (hpi : manifoldMorseIndex 𝓘(ℝ, E) f p = 1)
@@ -444,10 +457,11 @@ private theorem exists_signedMorseBoundary_single_eq (hf : IsMorse 𝓘(ℝ, E) 
     Int.cast_zero]
 
 omit [ConnectedSpace M] in
-/-- **A degree-zero cocycle is balanced at the two ends of a maximum.** Let `η` be a linear form of
-degree zero on the Morse chains with coefficients in a commutative ring `R`, with `η ∘ ∂ = 0`. If
-`p` is a critical point of index `1` on a one-dimensional manifold and `q`, `q'` are critical points
-of index `0` reached by trajectories leaving `p`, then `ε(q) η(q) = ε(q') η(q')`, where `ε` is the
+/-- *A degree-zero cocycle is balanced at the two ends of a maximum.* Let {lean}`η` be a linear form
+of degree zero on the Morse chains with coefficients in a commutative ring {lean}`R`, with
+$`\eta \circ \partial = 0`. If {lean}`p` is a critical point of index $`1` on a one-dimensional
+manifold and {lean}`q`, {lean}`q'` are critical points of index $`0` reached by trajectories leaving
+{lean}`p`, then $`\varepsilon(q) \eta(q) = \varepsilon(q') \eta(q')`, where $`\varepsilon` is the
 augmentation sign. -/
 private theorem augmentationSign_mul_eq_of_comp_signedMorseBoundary_eq_zero
     (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1) (𝔬 : MorseOrientation f X) {R : Type*}
@@ -502,8 +516,9 @@ private theorem augmentationSign_mul_eq_of_comp_signedMorseBoundary_eq_zero
     (𝔬.augmentationSign (B 0) : R) * η (Finsupp.single (B 0) 1) * hc₀ +
     (𝔬.augmentationSign (B 1) : R) * η (Finsupp.single (B 1) 1) * hc₁
 
-/-- The **basin** of a set `T` of critical points of index `0`: the points flowing to `T`, together
-with the unstable manifolds of the critical points of index `1` with a trajectory ending in `T`. -/
+/-- The *basin* of a set {lean}`T` of critical points of index $`0`: the points flowing to
+{lean}`T`, together with the unstable manifolds of the critical points of index $`1` with a
+trajectory ending in {lean}`T`. -/
 private noncomputable def indexZeroBasin (T : Set (criticalPoints 𝓘(ℝ, E) f)) : Set M :=
   (⋃ q ∈ T, hX.flow.stableSet (q : M)) ∪
     ⋃ p ∈ {p : criticalPoints 𝓘(ℝ, E) f | manifoldMorseIndex 𝓘(ℝ, E) f p = 1 ∧
@@ -511,7 +526,7 @@ private noncomputable def indexZeroBasin (T : Set (criticalPoints 𝓘(ℝ, E) f
       hX.flow.unstableSet (p : M)
 
 omit [ConnectedSpace M] in
-/-- In dimension one, the basin of a set of critical points of index `0` is open. -/
+/-- In dimension one, the basin of a set of critical points of index $`0` is open. -/
 private theorem isOpen_indexZeroBasin (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1)
     {T : Set (criticalPoints 𝓘(ℝ, E) f)} (hT : ∀ q ∈ T, manifoldMorseIndex 𝓘(ℝ, E) f q = 0) :
     IsOpen (hX.indexZeroBasin T) := by
@@ -522,9 +537,9 @@ private theorem isOpen_indexZeroBasin (hf : IsMorse 𝓘(ℝ, E) f) (hE : finran
       (mem_criticalPoints_iff_mfderiv_eq_zero.1 p.property) (hp.1.trans hE.symm)
 
 omit [ConnectedSpace M] in
-/-- In dimension one, every point lies in the basin of the critical points of index `0` satisfying
-a predicate `P` or in that of those not satisfying it: it flows to a critical point of index `0`,
-or it is a critical point of index `1`. -/
+/-- In dimension one, every point lies in the basin of the critical points of index $`0` satisfying
+a predicate {lean}`P` or in that of those not satisfying it: it flows to a critical point of index
+$`0`, or it is a critical point of index $`1`. -/
 private theorem mem_indexZeroBasin_or (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1)
     (P : criticalPoints 𝓘(ℝ, E) f → Prop) (z : M) :
     z ∈ hX.indexZeroBasin {q | manifoldMorseIndex 𝓘(ℝ, E) f q = 0 ∧ P q} ∨
@@ -552,9 +567,9 @@ private theorem mem_indexZeroBasin_or (hf : IsMorse 𝓘(ℝ, E) f) (hE : finran
   · exact .inr (.inr (mem_biUnion (x := B) ⟨hb1, C, ⟨(hc 0).2, hPC⟩, w 0, hwmem 0⟩ hzu))
 
 omit [ConnectedSpace M] in
-/-- If a predicate `P` on the critical points of index `0` holds at both ends of every maximum or at
-neither, the basins of the critical points of index `0` satisfying `P` and of those not satisfying
-it are disjoint. -/
+/-- If a predicate {lean}`P` on the critical points of index $`0` holds at both ends of every
+maximum or at neither, the basins of the critical points of index $`0` satisfying {lean}`P` and of
+those not satisfying it are disjoint. -/
 private theorem disjoint_indexZeroBasin {P : criticalPoints 𝓘(ℝ, E) f → Prop}
     (hP : ∀ p q q' : criticalPoints 𝓘(ℝ, E) f, manifoldMorseIndex 𝓘(ℝ, E) f p = 1 →
       manifoldMorseIndex 𝓘(ℝ, E) f q = 0 → manifoldMorseIndex 𝓘(ℝ, E) f q' = 0 →
@@ -581,10 +596,11 @@ private theorem disjoint_indexZeroBasin {P : criticalPoints 𝓘(ℝ, E) f → P
       (Flow.mem_unstableSet.1 hz₂))
     exact hP₂ (hP p₁ q₁ q₂ hp₁ hq₁ hq₂ hy₁ hy₂ hP₁)
 
-/-- **The minima are joined through the maxima.** On a compact connected manifold of dimension
-`1`, a predicate `P` on the critical points of index `0` that holds at both ends of every critical
-point of index `1` or at neither holds at all of them or at none: the basins of the critical points
-of index `0` satisfying `P` and of those not satisfying it are disjoint open sets covering `M`. -/
+/-- *The minima are joined through the maxima.* On a compact connected manifold of dimension $`1`, a
+predicate {lean}`P` on the critical points of index $`0` that holds at both ends of every critical
+point of index $`1` or at neither holds at all of them or at none: the basins of the critical points
+of index $`0` satisfying {lean}`P` and of those not satisfying it are disjoint open sets covering
+{lean}`M`. -/
 private theorem forall_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f) (hE : finrank ℝ E = 1)
     {P : criticalPoints 𝓘(ℝ, E) f → Prop}
     (hP : ∀ p q q' : criticalPoints 𝓘(ℝ, E) f, manifoldMorseIndex 𝓘(ℝ, E) f p = 1 →
@@ -609,11 +625,13 @@ private theorem forall_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f) (hE : fin
   exact Set.disjoint_left.1 hdisj (huniv ▸ mem_univ (q : M))
     (.inl (mem_biUnion (x := q) ⟨hq, hPq⟩ (hself q)))
 
-/-- **Degree-zero Morse cocycles in dimension one.** On a compact connected manifold of dimension
-`1`, let `f` be a Morse function, `X` an adapted pseudo-gradient and `𝔬` orientation data. A linear
-form `η` of degree zero on the Morse chains with coefficients in a commutative ring `R`, with
-`η ∘ ∂ = 0`, is the multiple `(ε(q₀) η(q₀)) • ε` of the augmentation `ε`, for every critical point
-`q₀` of index `0`. So the Morse cohomology of degree zero is spanned by the augmentation. -/
+/-- *Degree-zero Morse cocycles in dimension one.* On a compact connected manifold of dimension
+$`1`, let {lean}`f` be a Morse function, {lean}`X` an adapted pseudo-gradient and {lean}`𝔬`
+orientation data. A linear form {lean}`η` of degree zero on the Morse chains with coefficients in a
+commutative ring {lean}`R`, with $`\eta \circ \partial = 0`, is the multiple
+$`(\varepsilon(q_0) \eta(q_0)) \cdot \varepsilon` of the augmentation $`\varepsilon`, for every
+critical point {lean}`q₀` of index $`0`. So the Morse cohomology of degree zero is spanned by the
+augmentation. -/
 theorem eq_smul_signedMorseAugmentation_of_finrank_eq_one (hf : IsMorse 𝓘(ℝ, E) f)
     (hE : finrank ℝ E = 1) (𝔬 : MorseOrientation f X) {R : Type*} [CommRing R]
     {η : (criticalPoints 𝓘(ℝ, E) f →₀ R) →ₗ[R] R}

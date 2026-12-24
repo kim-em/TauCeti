@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.LivesOver
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.Fibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes living over the fundamental class of the sphere, read at the north pole
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`S^{m+2}`, with its maximum at the north pole `p = v` and its minimum at the south pole `q = -v`,
-and `θ : S^{m+2} → S^{m+2}` a map homotopic to the identity sending both critical points to the pole
-`b` of the two-cell decomposition. Under the hypotheses of the fibration theorem for the sphere
-(`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`), the
-Barraud–Cornea cocycle with the evaluated Latour cells is a Brown model at `b`, the north pole is
-the only critical point of index `m + 2`, and every critical point has index at most `m + 2`.
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^{m+2}`, with its maximum at the north pole $`p = v` and its minimum at the south
+pole $`q = -v`, and $`\theta : S^{m+2} \to S^{m+2}` a map homotopic to the identity sending both
+critical points to the pole $`b` of the two-cell decomposition. Under the hypotheses of the
+fibration theorem for the sphere
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`),
+the Barraud–Cornea cocycle with the evaluated Latour cells is a Brown model at $`b`, the north pole
+is the only critical point of index $`m + 2`, and every critical point has index at most $`m + 2`.
 
-So for a Hurewicz fibration `p' : Z → S^{m+2}` and a CW structure on `S^{m+2}` with a single
-`(m + 2)`-cell `j`, a class of `Z` represented through the Morse fibration comparison by a cycle `u`
-of the DG Morse complex with coefficients in the chains on the fibre lives over the fundamental
-class of the sphere exactly when the coefficient of `u` at the north pole is not a boundary of the
+So for a Hurewicz fibration $`p' : Z \to S^{m+2}` and a CW structure on $`S^{m+2}` with a single
+$`(m + 2)`-cell $`j`, a class of $`Z` represented through the Morse fibration comparison by a cycle
+$`u` of the DG Morse complex with coefficients in the chains on the fibre lives over the fundamental
+class of the sphere exactly when the coefficient of $`u` at the north pole is not a boundary of the
 chains on the fibre
-(`livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight`). This is
-Proposition 2.5 of Barraud, Damian, Humilière and Oancea on the sphere, with every hypothesis on the
-Morse model discharged: the fundamental class of the trajectory space `L(p, q) ≅ S^{m+1}` and the
-unit augmentation of the Latour cell of the south pole are the only inputs.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight)}`livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight`).
+This is Proposition 2.5 of Barraud, Damian, Humilière and Oancea on the sphere, with every
+hypothesis on the Morse model discharged: the fundamental class of the trajectory space
+$`L(p, q) \cong S^{m+1}` and the unit augmentation of the Latour cell of the south pole are the only
+inputs.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight`: a class
-  of the total space of a Hurewicz fibration over the sphere lives over the fundamental class
-  exactly when its coefficient at the north pole is not a boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight)}`livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight`:
+  a class of the total space of a Hurewicz fibration over the sphere lives over the fundamental
+  class exactly when its coefficient at the north pole is not a boundary.
 
 ## References
 
@@ -75,19 +80,21 @@ variable {ι : Type} [Fintype ι] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace �
 
 open MooreReplacement in
 include hp hq in
-/-- **Classes living over the fundamental class of the sphere are read at the north pole**
-(Barraud–Damian–Humilière–Oancea, Proposition 2.5, for `B = S^{m+2}`). Let `p` and `q` be the north
-and south poles, as critical points, and `θ` a map homotopic to the identity and sending them to the
-pole `b = spherePolePoint h` of the two-cell decomposition. Suppose that the chain of `S` on the
-trajectory space `L(p, q) ≅ S^{m+1}` represents a class `μ` generating the local homology of
-`L(p, q)` at some trajectory, as a fundamental class does, and that the chain of the Latour cell of
-the south pole has unit augmentation. Let `W` be a CW structure on the sphere with a single
-`(m + 2)`-cell `j`, and `p' : Z → S^{m+2}` a Hurewicz fibration. Let `u` be a cycle of the DG Morse
-complex with coefficients in the chains on the fibre `F'_b` of the Moore-path replacement `Z'`,
-whose image under the Morse fibration comparison is a cubical `n`-cycle `z` of `Z'` with
-coefficients in `k`. A class `α ∈ H_n(Z)` whose image under the inclusion `Z → Z'` is the singular
-class of `z` lives over the fundamental class at the centre of `j` exactly when the coefficient of
-`u` at the north pole is not a boundary of the chains on `F'_b`. -/
+/-- *Classes living over the fundamental class of the sphere are read at the north pole*
+(Barraud–Damian–Humilière–Oancea, Proposition 2.5, for $`B = S^{m+2}`). Let {lean}`p` and {lean}`q`
+be the north and south poles, as critical points, and {lean}`θ` a map homotopic to the identity and
+sending them to the pole $`b = \operatorname{spherePolePoint}(h)` of the two-cell decomposition.
+Suppose that the chain of {lean}`S` on the trajectory space $`L(p, q) \cong S^{m+1}` represents a
+class {lean}`μ` generating the local homology of $`L(p, q)` at some trajectory, as a fundamental
+class does, and that the chain of the Latour cell of the south pole has unit augmentation. Let
+{lean}`W` be a CW structure on the sphere with a single $`(m + 2)`-cell {lean}`j`, and
+$`p' : Z \to S^{m+2}` a Hurewicz fibration. Let {lean}`u` be a cycle of the DG Morse complex with
+coefficients in the chains on the fibre $`F'_b` of the Moore-path replacement $`Z'`, whose image
+under the Morse fibration comparison is a cubical {lean}`n`-cycle {lean}`z` of $`Z'` with
+coefficients in {lean}`k`. A class $`\alpha \in H_n(Z)` whose image under the inclusion $`Z \to Z'`
+is the singular class of {lean}`z` lives over the fundamental class at the centre of {lean}`j`
+exactly when the coefficient of {lean}`u` at the north pole is not a boundary of the chains on
+$`F'_b`. -/
 theorem livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight
     (hθh : θ.Homotopic (ContinuousMap.id _))
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c p q))

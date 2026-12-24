@@ -12,112 +12,128 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 public import TauCeti.Topology.Order.Sublevel
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic and attaching maps of Morse cells
 
-Let `ψ` be a chart of `M` with values in `ℝⁿ` in which a function `f` has the normal form
+Let $`\psi` be a chart of $`M` with values in $`\mathbb{R}^n` in which a function $`f` has the
+normal form
 
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`,
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`,
 
-and suppose the target of `ψ` contains the closed negative-coordinate disc of radius `√ε`,
-`{‖y‖ ≤ √ε, yⱼ = 0 for j ≥ k}`, for some `0 < ε`; the chart need not contain the whole ball of
-radius `√ε`. When the centre of `ψ` is the only critical point of `f` in the compact region
-`f⁻¹[c - ε, c + ε]` and `ε` is small, Milnor's *Morse Theory*, Theorem 3.2, shows that passing
-the level `c` attaches, up to homotopy, the cell `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k}` of the negative
-coordinates, read in `M` through `ψ`. The constructions here use only the chart hypotheses. This
-file parametrizes that cell by the unit disc `D^k ⊆ ℝᵏ`:
+and suppose the target of $`\psi` contains the closed negative-coordinate disc of radius
+$`\sqrt{\varepsilon}`, $`\{\lVert y \rVert \le \sqrt{\varepsilon},\ y_j = 0 \text{ for } j \ge k\}`,
+for some $`0 < \varepsilon`; the chart need not contain the whole ball of radius
+$`\sqrt{\varepsilon}`. When the centre of $`\psi` is the only critical point of $`f` in the compact
+region $`f^{-1}[c - \varepsilon, c + \varepsilon]` and $`\varepsilon` is small, Milnor's _Morse
+Theory_, Theorem 3.2, shows that passing the level $`c` attaches, up to homotopy, the cell
+$`\{\lVert y \rVert^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k\}` of the negative coordinates,
+read in $`M` through $`\psi`. The constructions here use only the chart hypotheses. This file
+parametrizes that cell by the unit disc $`D^k \subseteq \mathbb{R}^k`:
 
-`χ(w) = ψ⁻¹(√ε • (w, 0))`,
+$`\chi(w) = \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`,
 
-where `(w, 0) ∈ ℝⁿ` extends `w` by zero onto the first `k` coordinates. Then
-`f (χ w) = c - ε ‖w‖²`, so `χ` maps the disc into the sublevel `M_c = {f ≤ c}` and its boundary
-sphere into the level `f⁻¹(c - ε)`; a point of the disc is sent into the lower sublevel
-`M_{c-ε} = {f ≤ c - ε}` exactly when it lies on the boundary sphere. The map `χ` is injective on
-the disc, its image there is the cell, and it is a closed embedding of the disc into a Hausdorff
-`M`.
+where $`(w, 0) \in \mathbb{R}^n` extends $`w` by zero onto the first $`k` coordinates. Then
+$`f(\chi(w)) = c - \varepsilon \lVert w \rVert^2`, so $`\chi` maps the disc into the sublevel
+$`M_c = \{f \le c\}` and its boundary sphere into the level $`f^{-1}(c - \varepsilon)`; a point of
+the disc is sent into the lower sublevel $`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` exactly
+when it lies on the boundary sphere. The map $`\chi` is injective on the disc, its image there is
+the cell, and it is a closed embedding of the disc into a Hausdorff $`M`.
 
-Bundled as morphisms of topological spaces, `χ` is the characteristic map
-`(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})` of the cell and its restriction to the boundary sphere is the
-attaching map `∂D^k → M_{c-ε}`. These are the maps out of which the comparison between
-`M_{c-ε}` with cells attached along the attaching maps and the sublevel `M_{c+ε}` is built, as
-the map induced on the pushout by the inclusion of `M_{c-ε}` and the characteristic maps.
+Bundled as morphisms of topological spaces, $`\chi` is the characteristic map
+$`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})` of the cell and its restriction to
+the boundary sphere is the attaching map $`\partial D^k \to M_{c-\varepsilon}`. These are the maps
+out of which the comparison between $`M_{c-\varepsilon}` with cells attached along the attaching
+maps and the sublevel $`M_{c+\varepsilon}` is built, as the map induced on the pushout by the
+inclusion of $`M_{c-\varepsilon}` and the characteristic maps.
 
 Two normal-form charts of the same index may parametrize the cell differently. Suppose the
-characteristic map `χ₁` of one is homotopic as a map of pairs to `χ₀ ∘ g` for the characteristic
-map `χ₀` of the other and an orthogonal map `g` (in Milnor's comparison of two charts, the polar
-factor of the negative block of the transition). Then the attaching map `α₁` is homotopic to
-`α₀ ∘ g`. If `det g = 1`, then `g` can be removed: it is joined to the identity in the special
-orthogonal group, so `χ₁` is homotopic to `χ₀` as a map of pairs, and the two attaching maps are
-homotopic. If the cell has index `1` and `det g = -1`, then `g = -1`, and `α₁` is homotopic to
-`α₀` composed with the swap of the two points of `∂D¹ = {-1, 1}`. In every index, `det g = -1`
-changes the sign of the attaching map in reduced homology
-(`TauCeti.reducedSingularHomologyFunctor_map_morseAttachingMap_of_det_eq_neg_one`).
+characteristic map $`\chi_1` of one is homotopic as a map of pairs to $`\chi_0 \circ g` for the
+characteristic map $`\chi_0` of the other and an orthogonal map $`g` (in Milnor's comparison of two
+charts, the polar factor of the negative block of the transition). Then the attaching map
+$`\alpha_1` is homotopic to $`\alpha_0 \circ g`. If $`\det g = 1`, then $`g` can be removed: it is
+joined to the identity in the special orthogonal group, so $`\chi_1` is homotopic to $`\chi_0` as a
+map of pairs, and the two attaching maps are homotopic. If the cell has index $`1` and
+$`\det g = -1`, then $`g = -1`, and $`\alpha_1` is homotopic to $`\alpha_0` composed with the swap
+of the two points of $`\partial D^1 = \{-1, 1\}`. In every index, $`\det g = -1` changes the sign of
+the attaching map in reduced homology
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Degree")}`TauCeti.reducedSingularHomologyFunctor_map_morseAttachingMap_of_det_eq_neg_one`).
 
-For charts `ψ p i`, indexed by `p` in a parameter space `P` and `i` in an index type `ι`, whose
-inverses are jointly continuous in `p`, the characteristic and attaching maps assemble into
-families `P × D^{k i} → M_{c+ε}` and `P × ∂D^{k i} → M_{c-ε}` over `P`. These are the data of the
-fiberwise adjunction space `(P × M_{c-ε}) ∪_α ⨆ᵢ (P × D^{k i})` (`TauCeti.fiberwiseCellAttachment`)
-and of its comparison map to `P × M_{c+ε}` (`TauCeti.fiberwiseCellComparison`). Restricting the
-charts along a map `P' → P` restricts these families, so the fiberwise constructions over `P`
-restrict to the same constructions over `P'` (`TauCeti.fiberwiseCellAttachmentMap`). A family of
-charts `φ i` not depending on `p` has jointly continuous inverses
-(`TauCeti.continuousOn_symm_const`), and its attaching maps over each `p` are those of `φ`
-(`TauCeti.morseFamilyAttachingMap_const_apply`).
+For charts $`\psi p i`, indexed by $`p` in a parameter space $`P` and $`i` in an index type
+$`\iota`, whose inverses are jointly continuous in $`p`, the characteristic and attaching maps
+assemble into families $`P \times D^{k i} \to M_{c+\varepsilon}` and
+$`P \times \partial D^{k i} \to M_{c-\varepsilon}` over $`P`. These are the data of the fiberwise
+adjunction space $`(P \times M_{c-\varepsilon}) \cup_\alpha \bigsqcup_i (P \times D^{k i})`
+({name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Attachment")}`TauCeti.fiberwiseCellAttachment`)
+and of its comparison map to $`P \times M_{c+\varepsilon}`
+({name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Attachment")}`TauCeti.fiberwiseCellComparison`).
+Restricting the charts along a map $`P' \to P` restricts these families, so the fiberwise
+constructions over $`P` restrict to the same constructions over $`P'`
+({name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Attachment")}`TauCeti.fiberwiseCellAttachmentMap`).
+A family of charts $`\varphi i` not depending on $`p` has jointly continuous inverses
+({forward}`TauCeti.continuousOn_symm_const`), and its attaching maps over each $`p` are those of
+$`\varphi` ({forward}`TauCeti.morseFamilyAttachingMap_const_apply`).
 
 ## Main definitions
 
-* `OpenPartialHomeomorph.morseCellMap`: the parametrization `w ↦ ψ⁻¹(√ε • (w, 0))` of the cell
-  of a normal-form chart.
-* `OpenPartialHomeomorph.morseCharacteristicMap`: the characteristic map `D^k ⟶ M_{c+ε}` of the
-  cell.
-* `OpenPartialHomeomorph.morseAttachingMap`: the attaching map `∂D^k ⟶ M_{c-ε}` of the cell.
-* `OpenPartialHomeomorph.morseCharacteristicPairMap`: the characteristic map as a map of pairs
-  `(D^k, ∂D^k) ⟶ (M_{c+ε}, M_{c-ε})`.
-* `TauCeti.morseFamilyCharacteristicMap`, `TauCeti.morseFamilyAttachingMap`: the characteristic
-  and attaching maps of the cells of a family of charts `ψ p i`, as families over `P`.
+* {forward}`OpenPartialHomeomorph.morseCellMap`: the parametrization
+  $`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the cell of a normal-form chart.
+* {forward}`OpenPartialHomeomorph.morseCharacteristicMap`: the characteristic map
+  $`D^k \longrightarrow M_{c+\varepsilon}` of the cell.
+* {forward}`OpenPartialHomeomorph.morseAttachingMap`: the attaching map
+  $`\partial D^k \longrightarrow M_{c-\varepsilon}` of the cell.
+* {forward}`OpenPartialHomeomorph.morseCharacteristicPairMap`: the characteristic map as a map of
+  pairs $`(D^k, \partial D^k) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})`.
+* {forward}`TauCeti.morseFamilyCharacteristicMap`, {forward}`TauCeti.morseFamilyAttachingMap`: the
+  characteristic and attaching maps of the cells of a family of charts $`\psi p i`, as families over
+  $`P`.
 
 ## Main results
 
-* `TauCeti.closedBall_sqrt_inter_subset_of_le`,
-  `TauCeti.closedBall_sqrt_inter_subset_of_closedBall_sqrt_two_mul`: the negative-coordinate disc
-  hypothesis on a chart passes to smaller widths, and follows from the closed ball of radius
-  `√(2ε)` in the target.
-* `OpenPartialHomeomorph.morseCellMap_image_closedBall`: the image of the unit disc is the cell
-  `{‖ψ x‖² ≤ ε, (ψ x)ⱼ = 0 for j ≥ k}`.
-* `OpenPartialHomeomorph.closedBall_inter_preimage_morseCellMap_sublevel`: a point of the disc
-  lands in `M_{c-ε}` exactly when it lies on the boundary sphere.
-* `OpenPartialHomeomorph.preimage_morseCharacteristicMap_sublevel`: the characteristic map is a
-  map of pairs `(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})`.
-* `OpenPartialHomeomorph.isClosedEmbedding_morseCharacteristicMap`: the characteristic map is a
-  closed embedding.
-* `OpenPartialHomeomorph.disjoint_range_morseCharacteristicMap`: the cells of two charts with
-  disjoint sources are disjoint.
-* `OpenPartialHomeomorph.morseAttachingMap_comp_sublevelInclusion`: the attaching map is the
-  restriction of the characteristic map to the boundary sphere.
-* `TauCeti.continuousOn_morseCellMap_family`: for a family of charts whose inverses are jointly
-  continuous, the cells depend continuously on the parameter.
-* `TauCeti.sublevel_union_cells_subset_sublevel`: the lower sublevel with the cells attached lies in
-  the upper sublevel.
-* `TauCeti.mapsTo_range_diskBoundaryInclusion_of_morseCharacteristicMap_le`,
-  `TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseCharacteristicMap`: for `0 < ε`, a
-  self-map `h` of the disc such that `χ ∘ h` sends the boundary sphere into the lower sublevel, for
-  instance the end of a homotopy of maps of pairs, preserves the boundary sphere.
-* `TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseFamilyCharacteristicMap`: the same
-  for families over `P`, in the form of the hypotheses of `TauCeti.fiberwiseCellReattachment`.
-* `TauCeti.homotopic_morseAttachingMap_diskBoundaryMap_comp`: a homotopy of pairs from `χ₁` to
-  `χ₀ ∘ g` gives a homotopy from `α₁` to `α₀ ∘ g`.
-* `TauCeti.exists_homotopy_morseCharacteristicMap_of_det_eq_one`,
-  `TauCeti.homotopic_morseAttachingMap_of_det_eq_one`: an orthogonal change of parametrization of
-  determinant `1` is removed from a homotopy of characteristic maps, and the attaching maps are
-  then homotopic.
-* `TauCeti.homotopic_morseAttachingMap_diskBoundaryNeg_comp_of_det_eq_neg_one`: for a cell of
-  index `1`, an orthogonal change of parametrization of determinant `-1` swaps the two attaching
-  points.
+* {forward}`TauCeti.closedBall_sqrt_inter_subset_of_le`,
+  {forward}`TauCeti.closedBall_sqrt_inter_subset_of_closedBall_sqrt_two_mul`: the
+  negative-coordinate disc hypothesis on a chart passes to smaller widths, and follows from the
+  closed ball of radius $`\sqrt{2\varepsilon}` in the target.
+* {forward}`OpenPartialHomeomorph.morseCellMap_image_closedBall`: the image of the unit disc is the
+  cell $`\{\lVert \psi(x) \rVert^2 \le \varepsilon,\ (\psi(x))_j = 0 \text{ for } j \ge k\}`.
+* {forward}`OpenPartialHomeomorph.closedBall_inter_preimage_morseCellMap_sublevel`: a point of the
+  disc lands in $`M_{c-\varepsilon}` exactly when it lies on the boundary sphere.
+* {forward}`OpenPartialHomeomorph.preimage_morseCharacteristicMap_sublevel`: the characteristic map
+  is a map of pairs $`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`.
+* {forward}`OpenPartialHomeomorph.isClosedEmbedding_morseCharacteristicMap`: the characteristic map
+  is a closed embedding.
+* {forward}`OpenPartialHomeomorph.disjoint_range_morseCharacteristicMap`: the cells of two charts
+  with disjoint sources are disjoint.
+* {forward}`OpenPartialHomeomorph.morseAttachingMap_comp_sublevelInclusion`: the attaching map is
+  the restriction of the characteristic map to the boundary sphere.
+* {forward}`TauCeti.continuousOn_morseCellMap_family`: for a family of charts whose inverses are
+  jointly continuous, the cells depend continuously on the parameter.
+* {forward}`TauCeti.sublevel_union_cells_subset_sublevel`: the lower sublevel with the cells
+  attached lies in the upper sublevel.
+* {forward}`TauCeti.mapsTo_range_diskBoundaryInclusion_of_morseCharacteristicMap_le`,
+  {forward}`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseCharacteristicMap`: for
+  $`0 < \varepsilon`, a self-map $`h` of the disc such that $`\chi \circ h` sends the boundary
+  sphere into the lower sublevel, for instance the end of a homotopy of maps of pairs, preserves the
+  boundary sphere.
+* {forward}`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseFamilyCharacteristicMap`:
+  the same for families over $`P`, in the form of the hypotheses of
+  {name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic")}`TauCeti.fiberwiseCellReattachment`.
+* {forward}`TauCeti.homotopic_morseAttachingMap_diskBoundaryMap_comp`: a homotopy of pairs from
+  $`\chi_1` to $`\chi_0 \circ g` gives a homotopy from $`\alpha_1` to $`\alpha_0 \circ g`.
+* {forward}`TauCeti.exists_homotopy_morseCharacteristicMap_of_det_eq_one`,
+  {forward}`TauCeti.homotopic_morseAttachingMap_of_det_eq_one`: an orthogonal change of
+  parametrization of determinant $`1` is removed from a homotopy of characteristic maps, and the
+  attaching maps are then homotopic.
+* {forward}`TauCeti.homotopic_morseAttachingMap_diskBoundaryNeg_comp_of_det_eq_neg_one`: for a cell
+  of index $`1`, an orthogonal change of parametrization of determinant $`-1` swaps the two
+  attaching points.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -137,18 +153,18 @@ section NegativeDisc
 
 variable {E : Type*} [SeminormedAddCommGroup E] {x : E} {s t : Set E}
 
-/-- If the part in `s` of the closed ball of radius `√ε₁` lies in `t`, so does the part in `s` of
-the closed ball of radius `√ε₀` for every `ε₀ ≤ ε₁`. For `s` the vanishing locus of the last
-coordinates, this moves the negative-coordinate disc hypothesis on the target of a chart to a
-smaller width. -/
+/-- If the part in {lean}`s` of the closed ball of radius $`\sqrt{\varepsilon}_1` lies in {lean}`t`,
+so does the part in {lean}`s` of the closed ball of radius $`\sqrt{\varepsilon}_0` for every
+$`\varepsilon_0 \le \varepsilon_1`. For {lean}`s` the vanishing locus of the last coordinates, this
+moves the negative-coordinate disc hypothesis on the target of a chart to a smaller width. -/
 theorem closedBall_sqrt_inter_subset_of_le {ε₀ ε₁ : ℝ} (hε : ε₀ ≤ ε₁)
     (h : closedBall x √ε₁ ∩ s ⊆ t) : closedBall x √ε₀ ∩ s ⊆ t :=
   (inter_subset_inter_left s (closedBall_subset_closedBall (Real.sqrt_le_sqrt hε))).trans h
 
-/-- A set containing the closed ball of radius `√(2ε)` contains the part in any `s` of the closed
-ball of radius `√ε`. For `s` the vanishing locus of the last coordinates, this gives the
-negative-coordinate disc of radius `√ε` in the target of a chart containing the closed ball of
-radius `√(2ε)`. -/
+/-- A set containing the closed ball of radius $`\sqrt{2\varepsilon}` contains the part in any
+{lean}`s` of the closed ball of radius $`\sqrt{\varepsilon}`. For {lean}`s` the vanishing locus of
+the last coordinates, this gives the negative-coordinate disc of radius $`\sqrt{\varepsilon}` in the
+target of a chart containing the closed ball of radius $`\sqrt{2\varepsilon}`. -/
 theorem closedBall_sqrt_inter_subset_of_closedBall_sqrt_two_mul {ε : ℝ}
     (h : closedBall x √(2 * ε) ⊆ t) : closedBall x √ε ∩ s ⊆ t :=
   (inter_subset_left.trans (closedBall_subset_closedBall (Real.sqrt_le_sqrt_two_mul ε))).trans h
@@ -165,20 +181,23 @@ variable {M : Type u} [TopologicalSpace M] {n k : ℕ}
   {ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {f : M → ℝ} {c ε : ℝ}
   {w : EuclideanSpace ℝ (Fin k)}
 
-/-- The parametrization `w ↦ ψ⁻¹(√ε • (w, 0))` of the cell `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k}` of a
-chart `ψ`, where `(w, 0)` extends `w ∈ ℝᵏ` by zero onto the first `k` coordinates of `ℝⁿ`. On the
-unit disc it is the characteristic map of the cell; see
-`OpenPartialHomeomorph.morseCellMap_image_closedBall`. -/
+/-- The parametrization $`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the cell
+$`\{\lVert y \rVert^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k\}` of a chart {lean}`ψ`, where
+$`(w, 0)` extends $`w \in \mathbb{R}^k` by zero onto the first {lean}`k` coordinates of
+$`\mathbb{R}^n`. On the unit disc it is the characteristic map of the cell; see
+{forward}`OpenPartialHomeomorph.morseCellMap_image_closedBall`.
+-/
 def morseCellMap (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n) (ε : ℝ)
     (w : EuclideanSpace ℝ (Fin k)) : M :=
   ψ.symm (√ε • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w)
 
-/-- `OpenPartialHomeomorph.morseCellMap ψ hk ε w` is `ψ⁻¹(√ε • (w, 0))`. -/
+/-- {lean}`OpenPartialHomeomorph.morseCellMap ψ hk ε w` is
+$`\psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`. -/
 theorem morseCellMap_def (hk : k ≤ n) (w : EuclideanSpace ℝ (Fin k)) :
     morseCellMap ψ hk ε w = ψ.symm (√ε • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w) :=
   (rfl)
 
-/-- The centre of the cell is the centre `ψ⁻¹ 0` of the chart. -/
+/-- The centre of the cell is the centre $`\psi^{-1} 0` of the chart. -/
 @[simp]
 theorem morseCellMap_zero (hk : k ≤ n) : morseCellMap ψ hk ε 0 = ψ.symm 0 := by
   simp [morseCellMap_def]
@@ -204,8 +223,8 @@ private theorem smul_piLpExtendByZero_apply_of_le (hk : k ≤ n) (a : ℝ)
     (a • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w) j = 0 := by
   rw [PiLp.smul_apply, piLpExtendByZero_castLEEmb_apply, dite_eq_right (not_lt.2 hj), smul_zero]
 
-/-- A point `√ε • (w, 0)` with `w` in the unit disc lies in the closed negative-coordinate disc
-of radius `√ε`. -/
+/-- A point $`\sqrt{\varepsilon} \cdot (w, 0)` with {lean}`w` in the unit disc lies in the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`. -/
 private theorem smul_piLpExtendByZero_mem_negativeDisc (hk : k ≤ n) (hw : ‖w‖ ≤ 1) :
     √ε • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w ∈
       closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} :=
@@ -225,17 +244,19 @@ private theorem smul_piLpExtendByZero_mem_target (hk : k ≤ n) (hw : ‖w‖ �
 theorem morseCellMap_mem_source (hk : k ≤ n) (hw : ‖w‖ ≤ 1) : morseCellMap ψ hk ε w ∈ ψ.source :=
   ψ.map_target (smul_piLpExtendByZero_mem_target hdisc hk hw)
 
-/-- In the chart, a point of the unit disc is sent to `√ε • (w, 0)`. -/
+/-- In the chart, a point of the unit disc is sent to $`\sqrt{\varepsilon} \cdot (w, 0)`. -/
 theorem apply_morseCellMap (hk : k ≤ n) (hw : ‖w‖ ≤ 1) :
     ψ (morseCellMap ψ hk ε w) = √ε • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w :=
   ψ.right_inv (smul_piLpExtendByZero_mem_target hdisc hk hw)
 
-/-- In the chart, the coordinates of a point of the cell vanish beyond the first `k`. -/
+/-- In the chart, the coordinates of a point of the cell vanish beyond the first {lean}`k`. -/
 theorem apply_morseCellMap_apply_eq_zero (hk : k ≤ n) (hw : ‖w‖ ≤ 1) {j : Fin n}
     (hj : k ≤ j.val) : ψ (morseCellMap ψ hk ε w) j = 0 := by
   rw [apply_morseCellMap hdisc hk hw, smul_piLpExtendByZero_apply_of_le hk _ _ hj]
 
-/-- In the chart, the squared norm of the image of a point `w` of the unit disc is `ε ‖w‖²`. -/
+/-- In the chart, the squared norm of the image of a point {lean}`w` of the unit disc is
+$`\varepsilon \lVert w \rVert^2`.
+-/
 theorem norm_apply_morseCellMap_sq (hk : k ≤ n) (hε : 0 ≤ ε) (hw : ‖w‖ ≤ 1) :
     ‖ψ (morseCellMap ψ hk ε w)‖ ^ 2 = ε * ‖w‖ ^ 2 := by
   rw [apply_morseCellMap hdisc hk hw, norm_smul_piLpExtendByZero_sq hk hε]
@@ -264,7 +285,9 @@ theorem isClosedEmbedding_domRestrict_morseCellMap [T2Space M] (hk : k ≤ n) (h
   ((continuousOn_morseCellMap hdisc hk).domRestrict).isClosedEmbedding
     ((injOn_morseCellMap hdisc hk hε).injective)
 
-/-- The image of the unit disc is the cell `{‖ψ x‖² ≤ ε, (ψ x)ⱼ = 0 for j ≥ k}` of the chart. -/
+/-- The image of the unit disc is the cell
+$`\{\lVert \psi(x) \rVert^2 \le \varepsilon,\ (\psi(x))_j = 0 \text{ for } j \ge k\}` of the chart.
+-/
 theorem morseCellMap_image_closedBall (hk : k ≤ n) (hε : 0 < ε) :
     morseCellMap ψ hk ε '' closedBall 0 1 =
       ψ.source ∩ ψ ⁻¹' {y | ‖y‖ ^ 2 ≤ ε ∧ ∀ j : Fin n, k ≤ j.val → y j = 0} := by
@@ -288,8 +311,9 @@ theorem morseCellMap_image_closedBall (hk : k ≤ n) (hε : 0 < ε) :
 variable (hf : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2)
 include hf
 
-/-- Where `f` has the normal form `c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` in the chart, `f` takes the
-value `c - ε ‖w‖²` at the image of a point `w` of the unit disc. -/
+/-- Where {lean}`f` has the normal form $`c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` in the
+chart, {lean}`f` takes the value $`c - \varepsilon \lVert w \rVert^2` at the image of a point
+{lean}`w` of the unit disc. -/
 theorem apply_morseCellMap_eq_sub_mul_norm_sq (hk : k ≤ n) (hε : 0 ≤ ε) (hw : ‖w‖ ≤ 1) :
     f (morseCellMap ψ hk ε w) = c - ε * ‖w‖ ^ 2 := by
   set y := √ε • piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb hk) w
@@ -303,8 +327,8 @@ theorem apply_morseCellMap_eq_sub_mul_norm_sq (hk : k ≤ n) (hε : 0 ≤ ε) (h
     EuclideanSpace.sum_ite_neg_one_mul_sq_eq, hv, hnorm, norm_zero]
   ring
 
-/-- The unit disc is sent into the sublevel `{f ≤ c}`. For `ε < 0` the whole disc is sent to the
-centre `ψ⁻¹ 0` of the chart, where `f = c`. -/
+/-- The unit disc is sent into the sublevel $`\{f \le c\}`. For $`\varepsilon < 0` the whole disc is
+sent to the centre $`\psi^{-1} 0` of the chart, where $`f = c`. -/
 theorem apply_morseCellMap_le (hk : k ≤ n) (hw : ‖w‖ ≤ 1) :
     f (morseCellMap ψ hk ε w) ≤ c := by
   by_cases hε : 0 ≤ ε
@@ -316,13 +340,13 @@ theorem apply_morseCellMap_le (hk : k ≤ n) (hw : ‖w‖ ≤ 1) :
       hf _ (ψ.map_target h0), ψ.right_inv h0]
     simp
 
-/-- The boundary sphere of the unit disc is sent into the level `f⁻¹(c - ε)`. -/
+/-- The boundary sphere of the unit disc is sent into the level $`f^{-1}(c - \varepsilon)`. -/
 theorem apply_morseCellMap_of_norm_eq_one (hk : k ≤ n) (hε : 0 ≤ ε) (hw : ‖w‖ = 1) :
     f (morseCellMap ψ hk ε w) = c - ε := by
   rw [apply_morseCellMap_eq_sub_mul_norm_sq hdisc hf hk hε hw.le, hw, one_pow, mul_one]
 
-/-- A point of the unit disc is sent into the lower sublevel `{f ≤ c - ε}` exactly when it lies
-on the boundary sphere. -/
+/-- A point of the unit disc is sent into the lower sublevel $`\{f \le c - \varepsilon\}` exactly
+when it lies on the boundary sphere. -/
 theorem closedBall_inter_preimage_morseCellMap_sublevel (hk : k ≤ n) (hε : 0 < ε) :
     closedBall 0 1 ∩ morseCellMap ψ hk ε ⁻¹' {x | f x ≤ c - ε} = sphere 0 1 := by
   refine Set.ext fun w ↦ ⟨fun ⟨hw, hwε⟩ ↦ ?_, fun hw ↦ ?_⟩
@@ -336,10 +360,11 @@ theorem closedBall_inter_preimage_morseCellMap_sublevel (hk : k ≤ n) (hε : 0 
     exact ⟨mem_closedBall_zero_iff.2 hw.le,
       (apply_morseCellMap_of_norm_eq_one hdisc hf hk hε.le hw).le⟩
 
-/-- The characteristic map `(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})` of the cell of a chart `ψ` in which
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` and whose target contains the closed negative-coordinate
-disc of radius `√ε`: the map `w ↦ ψ⁻¹(√ε • (w, 0))` from the unit disc into the sublevel
-`{f ≤ c + ε}`. -/
+/-- The characteristic map $`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})` of the
+cell of a chart {lean}`ψ` in which $`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` and
+whose target contains the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`: the map
+$`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` from the unit disc into the sublevel
+$`\{f \le c + \varepsilon\}`. -/
 def morseCharacteristicMap (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (hε : 0 ≤ ε)
     (hdisc : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ.target)
@@ -351,10 +376,11 @@ def morseCharacteristicMap (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fi
       continuous_toFun := ((continuousOn_morseCellMap hdisc hk).comp_continuous
         (continuous_subtypeVal.comp continuous_uliftDown) fun w ↦ w.down.property).subtype_mk _ }
 
-/-- The attaching map `∂D^k → M_{c-ε}` of the cell of a chart `ψ` in which
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` and whose target contains the closed negative-coordinate
-disc of radius `√ε`: the restriction of `w ↦ ψ⁻¹(√ε • (w, 0))` to the unit sphere, which it maps
-into the level `f⁻¹(c - ε)`. -/
+/-- The attaching map $`\partial D^k \to M_{c-\varepsilon}` of the cell of a chart {lean}`ψ` in
+which $`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` and whose target contains the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`: the restriction of
+$`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` to the unit sphere, which it maps into the
+level $`f^{-1}(c - \varepsilon)`. -/
 def morseAttachingMap (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (hε : 0 ≤ ε)
     (hdisc : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ.target)
@@ -378,7 +404,7 @@ theorem coe_morseAttachingMap_apply (hk : k ≤ n) (hε : 0 ≤ ε) (w : TopCat.
   (rfl)
 
 /-- On the boundary sphere, the characteristic map of the cell is its attaching map. This is the
-pointwise form of `OpenPartialHomeomorph.morseAttachingMap_comp_sublevelInclusion`. -/
+pointwise form of {forward}`OpenPartialHomeomorph.morseAttachingMap_comp_sublevelInclusion`. -/
 theorem coe_morseCharacteristicMap_diskBoundaryInclusion (hk : k ≤ n) (hε : 0 ≤ ε)
     (s : TopCat.diskBoundary.{u} k) :
     (morseCharacteristicMap ψ hk hε hdisc hf (TopCat.diskBoundaryInclusion k s) : M) =
@@ -386,9 +412,10 @@ theorem coe_morseCharacteristicMap_diskBoundaryInclusion (hk : k ≤ n) (hε : 0
   congrArg (morseCellMap ψ hk ε) (TauCeti.TopCat.coe_diskBoundaryInclusion_apply_down k s)
 
 /-- The attaching map is the restriction of the characteristic map to the boundary sphere: the
-square formed with the inclusions `∂D^k ⊆ D^k` and `M_{c-ε} ⊆ M_{c+ε}` commutes. This is the
-compatibility needed to glue the inclusion of `M_{c-ε}` and the characteristic map into a map
-out of `M_{c-ε}` with the cell attached. -/
+square formed with the inclusions $`\partial D^k \subseteq D^k` and
+$`M_{c-\varepsilon} \subseteq M_{c+\varepsilon}` commutes. This is the compatibility needed to glue
+the inclusion of $`M_{c-\varepsilon}` and the characteristic map into a map out of
+$`M_{c-\varepsilon}` with the cell attached. -/
 @[reassoc]
 theorem morseAttachingMap_comp_sublevelInclusion (hk : k ≤ n) (hε : 0 ≤ ε) :
     morseAttachingMap ψ hk hε hdisc hf ≫
@@ -400,10 +427,11 @@ theorem morseAttachingMap_comp_sublevelInclusion (hk : k ≤ n) (hε : 0 ≤ ε)
   exact congrArg (morseCellMap ψ hk ε)
     (TauCeti.TopCat.coe_diskBoundaryInclusion_apply_down k w).symm
 
-/-- The characteristic map of the cell as a map of pairs `(D^k, ∂D^k) ⟶ (M_{c+ε}, M_{c-ε})` from
-the Euclidean disc pair to the sublevel pair: on the disc it is
-`OpenPartialHomeomorph.morseCharacteristicMap` and on the boundary sphere the attaching map
-`OpenPartialHomeomorph.morseAttachingMap`. -/
+/-- The characteristic map of the cell as a map of pairs
+$`(D^k, \partial D^k) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})` from the Euclidean
+disc pair to the sublevel pair: on the disc it is
+{name}`OpenPartialHomeomorph.morseCharacteristicMap` and on the boundary sphere the attaching map
+{name}`OpenPartialHomeomorph.morseAttachingMap`. -/
 def morseCharacteristicPairMap (hk : k ≤ n) (hε : 0 ≤ ε) :
     diskBoundaryPair.{u} k ⟶ sublevelPair f (a := c - ε) (b := c + ε) (by linarith) :=
   TopPair.ofHom (morseCharacteristicMap ψ hk hε hdisc hf) (morseAttachingMap ψ hk hε hdisc hf)
@@ -411,15 +439,16 @@ def morseCharacteristicPairMap (hk : k ≤ n) (hε : 0 ≤ ε) :
       ext w
       exact Subtype.ext (coe_morseCharacteristicMap_diskBoundaryInclusion hdisc hf hk hε w).symm)
 
-/-- On the disc, `OpenPartialHomeomorph.morseCharacteristicPairMap` is the characteristic map. -/
+/-- On the disc, {name}`OpenPartialHomeomorph.morseCharacteristicPairMap` is the characteristic map.
+-/
 @[simp]
 theorem morseCharacteristicPairMap_fst (hk : k ≤ n) (hε : 0 ≤ ε) :
     TopPair.Hom.fst (morseCharacteristicPairMap hdisc hf hk hε) =
       morseCharacteristicMap ψ hk hε hdisc hf :=
   (rfl)
 
-/-- On the boundary sphere, `OpenPartialHomeomorph.morseCharacteristicPairMap` is the attaching
-map. -/
+/-- On the boundary sphere, {name}`OpenPartialHomeomorph.morseCharacteristicPairMap` is the
+attaching map. -/
 @[simp]
 theorem morseCharacteristicPairMap_snd (hk : k ≤ n) (hε : 0 ≤ ε) :
     TopPair.Hom.snd (morseCharacteristicPairMap hdisc hf hk hε) =
@@ -433,15 +462,15 @@ theorem morseCharacteristicMap_injective (hk : k ≤ n) (hε : 0 < ε) :
       congr(($hvw : M))
 
 /-- The characteristic map of the cell is a closed embedding of the unit disc into the sublevel
-`M_{c+ε}`, when `M` is Hausdorff. -/
+$`M_{c+\varepsilon}`, when {lean}`M` is Hausdorff. -/
 theorem isClosedEmbedding_morseCharacteristicMap [T2Space M] (hk : k ≤ n) (hε : 0 < ε) :
     IsClosedEmbedding (morseCharacteristicMap ψ hk hε.le hdisc hf) :=
   (morseCharacteristicMap ψ hk hε.le hdisc hf).hom.continuous.isClosedEmbedding
     (morseCharacteristicMap_injective hdisc hf hk hε)
 
-/-- A point of the disc is sent by the characteristic map into the lower sublevel `M_{c-ε}`
-exactly when it lies on the boundary sphere: the characteristic map is a map of pairs
-`(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})`. -/
+/-- A point of the disc is sent by the characteristic map into the lower sublevel
+$`M_{c-\varepsilon}` exactly when it lies on the boundary sphere: the characteristic map is a map of
+pairs $`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`. -/
 theorem preimage_morseCharacteristicMap_sublevel (hk : k ≤ n) (hε : 0 < ε) :
     morseCharacteristicMap ψ hk hε.le hdisc hf ⁻¹' {x | f x ≤ c - ε} =
       range (TopCat.diskBoundaryInclusion.{u} k) := by
@@ -450,8 +479,8 @@ theorem preimage_morseCharacteristicMap_sublevel (hk : k ≤ n) (hε : 0 < ε) :
     ← closedBall_inter_preimage_morseCellMap_sublevel hdisc hf hk hε]
   exact ⟨fun h ↦ ⟨w.down.property, h⟩, fun h ↦ h.2⟩
 
-/-- A point of the disc carried by the characteristic map into the lower sublevel `M_{c-ε}`,
-viewed inside `M_{c+ε}`, lies on the boundary sphere. -/
+/-- A point of the disc carried by the characteristic map into the lower sublevel
+$`M_{c-\varepsilon}`, viewed inside $`M_{c+\varepsilon}`, lies on the boundary sphere. -/
 theorem mem_range_diskBoundaryInclusion_of_morseCharacteristicMap (hk : k ≤ n) (hε : 0 < ε)
     (v : TopCat.disk.{u} k)
     (hv : morseCharacteristicMap ψ hk hε.le hdisc hf v ∈
@@ -474,8 +503,9 @@ theorem disjoint_range_morseCharacteristicMap {k' : ℕ}
     (morseCellMap_mem_source hdisc' hk' (mem_closedBall_zero_iff.1 w.down.property))
     congr(($(hv.trans hw.symm) : M))
 
-/-- The image of the characteristic map is the cell `{‖ψ x‖² ≤ ε, (ψ x)ⱼ = 0 for j ≥ k}` of the
-chart, viewed in the sublevel `M_{c+ε}`. -/
+/-- The image of the characteristic map is the cell
+$`\{\lVert \psi(x) \rVert^2 \le \varepsilon,\ (\psi(x))_j = 0 \text{ for } j \ge k\}` of the chart,
+viewed in the sublevel $`M_{c+\varepsilon}`. -/
 theorem range_morseCharacteristicMap (hk : k ≤ n) (hε : 0 < ε) :
     range (morseCharacteristicMap ψ hk hε.le hdisc hf) =
       {x : ↥{x | f x ≤ c + ε} |
@@ -495,9 +525,9 @@ section Family
 
 variable {M : Type u} [TopologicalSpace M] {n k : ℕ} {ε : ℝ} {P : Type*} [TopologicalSpace P]
 
-/-- The cells `(p, w) ↦ (ψ p)⁻¹(√ε • (w, 0))` of a family of charts whose inverses are jointly
-continuous on the closed negative-coordinate disc of radius `√ε` depend continuously on the
-parameter and the point of the unit disc. -/
+/-- The cells $`(p, w) \mapsto (\psi p)^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of a family of charts
+whose inverses are jointly continuous on the closed negative-coordinate disc of radius
+$`\sqrt{\varepsilon}` depend continuously on the parameter and the point of the unit disc. -/
 theorem continuousOn_morseCellMap_family
     {ψ : P → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} (hk : k ≤ n)
     (hs : ContinuousOn (fun q : P × EuclideanSpace ℝ (Fin n) ↦ (ψ q.1).symm q.2)
@@ -517,8 +547,9 @@ section Sublevel
 
 variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type*} {f : M → ℝ} {c ε : ℝ}
 
-/-- The lower sublevel `{f ≤ c - ε}` with the cells of normal-form charts attached lies in the
-sublevel `{f ≤ c + ε}`: on the cell of `φ i`, `f = c - ε ‖w‖² ≤ c`. -/
+/-- The lower sublevel $`\{f \le c - \varepsilon\}` with the cells of normal-form charts attached
+lies in the sublevel $`\{f \le c + \varepsilon\}`: on the cell of $`\varphi i`,
+$`f = c - \varepsilon \lVert w \rVert^2 \le c`. -/
 theorem sublevel_union_cells_subset_sublevel
     (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) {k : ι → ℕ}
     (hk : ∀ i, k i ≤ n) (hε : 0 < ε)
@@ -548,11 +579,12 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {f : M → ℝ} {c ε : ℝ
   (hf : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2)
   {h : TopCat.disk.{u} k ⟶ TopCat.disk.{u} k}
 
-/-- **A self-map of the disc whose composite with a characteristic map sends the boundary sphere
-into the lower sublevel preserves the boundary sphere.** Let `χ` be the characteristic map of the
-cell of a normal-form chart, with `0 < ε`. If `h` is a self-map of the disc such that `χ ∘ h` sends
-the boundary sphere into the lower sublevel `M_{c-ε}`, then `h` sends the boundary sphere into
-itself, so `h` is a self-map of the pair `(D^k, ∂D^k)`. -/
+/-- *A self-map of the disc whose composite with a characteristic map sends the boundary sphere into
+the lower sublevel preserves the boundary sphere.* Let $`\chi` be the characteristic map of the cell
+of a normal-form chart, with $`0 < \varepsilon`. If {lean}`h` is a self-map of the disc such that
+$`\chi \circ h` sends the boundary sphere into the lower sublevel $`M_{c-\varepsilon}`, then
+{lean}`h` sends the boundary sphere into itself, so {lean}`h` is a self-map of the pair
+$`(D^k, \partial D^k)`. -/
 theorem mapsTo_range_diskBoundaryInclusion_of_morseCharacteristicMap_le
     (hh : ∀ s : TopCat.diskBoundary.{u} k,
       f (ψ.morseCharacteristicMap hk hε.le hdisc hf (h (TopCat.diskBoundaryInclusion k s))) ≤
@@ -562,11 +594,14 @@ theorem mapsTo_range_diskBoundaryInclusion_of_morseCharacteristicMap_le
   rw [← OpenPartialHomeomorph.preimage_morseCharacteristicMap_sublevel hdisc hf hk hε]
   exact hh s
 
-/-- **A homotopy of maps of pairs into `χ ∘ h` forces `h` to preserve the boundary sphere.** Let
-`χ` be the characteristic map of the cell of a normal-form chart, with `0 < ε`, and let `h` be a
-self-map of the disc. If `K` is a homotopy from some map `g : D^k → M_{c+ε}` to `χ ∘ h` keeping the
-boundary sphere in the lower sublevel `M_{c-ε}`, then `h` sends the boundary sphere into itself.
-This is the form of the hypotheses of `TauCeti.morseCellReattachment`. -/
+/-- *A homotopy of maps of pairs into $`\chi \circ h` forces {lean}`h` to preserve the boundary
+sphere.* Let $`\chi` be the characteristic map of the cell of a normal-form chart, with
+$`0 < \varepsilon`, and let {lean}`h` be a self-map of the disc. If {lean}`K` is a homotopy from
+some map $`g : D^k \to M_{c+\varepsilon}` to $`\chi \circ h` keeping the boundary sphere in the
+lower sublevel $`M_{c-\varepsilon}`, then {lean}`h` sends the boundary sphere into itself. This is
+the form of the hypotheses of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.morseCellReattachment`.
+-/
 theorem mapsTo_range_diskBoundaryInclusion_of_homotopy_morseCharacteristicMap
     {g : TopCat.disk.{u} k ⟶ TopCat.of {x | f x ≤ c + ε}}
     (K : g.hom.Homotopy (h ≫ ψ.morseCharacteristicMap hk hε.le hdisc hf).hom)
@@ -591,11 +626,12 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type*} {f : M → ℝ
     (univ ×ˢ (closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0})))
 
 include hs in
-/-- The characteristic maps `P × D^{k i} → M_{c+ε}`, `(p, w) ↦ (ψ p i)⁻¹(√ε • (w, 0))`, of the
-cells of a family of charts `ψ p i` in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, whose
-targets contain the closed negative-coordinate disc of radius `√ε` and whose inverses are jointly
-continuous in `p` and the point of that disc. Over each `p` it is
-`OpenPartialHomeomorph.morseCharacteristicMap` of `ψ p i`. -/
+/-- The characteristic maps $`P \times D^{k i} \to M_{c+\varepsilon}`,
+$`(p, w) \mapsto (\psi p i)^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`, of the cells of a family of
+charts $`\psi p i` in which $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`, whose
+targets contain the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}` and whose
+inverses are jointly continuous in $`p` and the point of that disc. Over each $`p` it is
+{name}`OpenPartialHomeomorph.morseCharacteristicMap` of $`\psi p i`. -/
 def morseFamilyCharacteristicMap (i : ι) : C(P × TopCat.disk.{u} (k i), {x | f x ≤ c + ε}) where
   toFun q := (ψ q.1 i).morseCharacteristicMap (hk i) hε (hdisc q.1 i) (hf q.1 i) q.2
   continuous_toFun := Topology.IsInducing.subtypeVal.continuous_iff.2 <|
@@ -612,10 +648,10 @@ theorem morseFamilyCharacteristicMap_apply (i : ι) (q : P × TopCat.disk.{u} (k
   (rfl)
 
 include hs in
-/-- The attaching maps `P × ∂D^{k i} → M_{c-ε}` of the cells of a family of charts: the
-restrictions of `TauCeti.morseFamilyCharacteristicMap` to the boundary spheres, which they send
-into the lower sublevel `M_{c-ε}`, viewed inside `M_{c+ε}`. Over each `p` it is
-`OpenPartialHomeomorph.morseAttachingMap` of `ψ p i`. -/
+/-- The attaching maps $`P \times \partial D^{k i} \to M_{c-\varepsilon}` of the cells of a family
+of charts: the restrictions of {name}`TauCeti.morseFamilyCharacteristicMap` to the boundary spheres,
+which they send into the lower sublevel $`M_{c-\varepsilon}`, viewed inside $`M_{c+\varepsilon}`.
+Over each $`p` it is {name}`OpenPartialHomeomorph.morseAttachingMap` of $`\psi p i`. -/
 def morseFamilyAttachingMap (i : ι) :
     C(P × TopCat.diskBoundary.{u} (k i), {y : {x | f x ≤ c + ε} | f y ≤ c - ε}) where
   toFun q := ⟨morseFamilyCharacteristicMap ψ k hk hε hdisc hf hs i
@@ -628,7 +664,11 @@ def morseFamilyAttachingMap (i : ι) :
       continuous_snd))).subtype_mk _
 
 /-- On the boundary spheres, the characteristic maps are the attaching maps. This is the
-compatibility `TauCeti.fiberwiseCellComparison` and `TauCeti.fiberwiseCellReattachment` require. -/
+compatibility
+{name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Attachment")}`TauCeti.fiberwiseCellComparison`
+and
+{name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic")}`TauCeti.fiberwiseCellReattachment`
+require. -/
 theorem morseFamilyCharacteristicMap_diskBoundaryInclusion (i : ι) (p : P)
     (s : TopCat.diskBoundary.{u} (k i)) :
     morseFamilyCharacteristicMap ψ k hk hε hdisc hf hs i (p, TopCat.diskBoundaryInclusion (k i) s) =
@@ -646,28 +686,31 @@ variable {P' : Type*} [TopologicalSpace P'] (g : P' → P)
   (hs' : ∀ i, ContinuousOn (fun q : P' × EuclideanSpace ℝ (Fin n) ↦ (ψ (g q.1) i).symm q.2)
     (univ ×ˢ (closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0})))
 
-/-- The characteristic maps of the charts restricted along a map `g : P' → P` of parameter spaces
-are the characteristic maps over `P` restricted along `g`. -/
+/-- The characteristic maps of the charts restricted along a map $`g : P' \to P` of parameter spaces
+are the characteristic maps over {lean}`P` restricted along {lean}`g`. -/
 theorem morseFamilyCharacteristicMap_comp_apply (i : ι) (p : P') (w : TopCat.disk.{u} (k i)) :
     morseFamilyCharacteristicMap (fun p ↦ ψ (g p)) k hk hε (fun p ↦ hdisc (g p))
         (fun p ↦ hf (g p)) hs' i (p, w) =
       morseFamilyCharacteristicMap ψ k hk hε hdisc hf hs i (g p, w) :=
   (rfl)
 
-/-- The attaching maps of the charts restricted along a map `g : P' → P` of parameter spaces are
-the attaching maps over `P` restricted along `g`. -/
+/-- The attaching maps of the charts restricted along a map $`g : P' \to P` of parameter spaces are
+the attaching maps over {lean}`P` restricted along {lean}`g`. -/
 theorem morseFamilyAttachingMap_comp_apply (i : ι) (p : P') (s : TopCat.diskBoundary.{u} (k i)) :
     morseFamilyAttachingMap (fun p ↦ ψ (g p)) k hk hε (fun p ↦ hdisc (g p))
         (fun p ↦ hf (g p)) hs' i (p, s) =
       morseFamilyAttachingMap ψ k hk hε hdisc hf hs i (g p, s) :=
   (rfl)
 
-/-- **A homotopy of families of maps of pairs into `χ ∘ h` forces `h` to preserve the boundary
-spheres.** Let `χ i` be the characteristic maps of the cells of a family of charts, with
-`0 < ε`, and let `h` be a family over `P` of self-maps of the disc `D^{k i}`. If `K` is a homotopy
-from some family `g'` to `(p, w) ↦ χ i (p, h (p, w))` keeping the boundary spheres in the lower
-sublevel `M_{c-ε}` over a point `p`, then `h (p, ·)` sends the boundary sphere into itself. This
-is the form of the hypotheses of `TauCeti.fiberwiseCellReattachment`. -/
+/-- *A homotopy of families of maps of pairs into $`\chi \circ h` forces {lean}`h` to preserve the
+boundary spheres.* Let $`\chi i` be the characteristic maps of the cells of a family of charts, with
+$`0 < \varepsilon`, and let {lean}`h` be a family over {lean}`P` of self-maps of the disc
+$`D^{k i}`. If {lean}`K` is a homotopy from some family {lean}`g'` to
+$`(p, w) \mapsto \chi i (p, h (p, w))` keeping the boundary spheres in the lower sublevel
+$`M_{c-\varepsilon}` over a point {lean}`p`, then $`h (p, \cdot)` sends the boundary sphere into
+itself. This is the form of the hypotheses of
+{name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic")}`TauCeti.fiberwiseCellReattachment`.
+-/
 theorem mapsTo_range_diskBoundaryInclusion_of_homotopy_morseFamilyCharacteristicMap
     (hε : 0 < ε) {i : ι}
     {h : C(P × TopCat.disk.{u} (k i), TopCat.disk.{u} (k i))}
@@ -694,17 +737,19 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type*} {f : M → ℝ
   (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
   (hf : ∀ i, ∀ y ∈ (φ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ i y j ^ 2)
 
-/-- The inverses of a family of charts `φ i` not depending on a parameter in `P` are jointly
-continuous in the parameter and the point of subsets `s i` of their targets. For `s i` the closed
-negative-coordinate discs of radius `√ε`, this is the joint continuity hypothesis of
-`TauCeti.morseFamilyCharacteristicMap` for the constant family `fun _ : P ↦ φ`. -/
+/-- The inverses of a family of charts {lean}`φ i` not depending on a parameter in {lean}`P` are
+jointly continuous in the parameter and the point of subsets {lean}`s i` of their targets. For
+{lean}`s i` the closed negative-coordinate discs of radius $`\sqrt{\varepsilon}`, this is the joint
+continuity hypothesis of {name}`TauCeti.morseFamilyCharacteristicMap` for the constant family
+{lean}`fun _ : P ↦ φ`. -/
 theorem continuousOn_symm_const {s : ι → Set (EuclideanSpace ℝ (Fin n))}
     (hs : ∀ i, s i ⊆ (φ i).target) (i : ι) :
     ContinuousOn (fun q : P × EuclideanSpace ℝ (Fin n) ↦ (φ i).symm q.2) (univ ×ˢ s i) :=
   ((φ i).continuousOn_symm.mono (hs i)).comp continuousOn_snd fun _ hq ↦ hq.2
 
-/-- Over each `p`, the attaching maps of the constant family `fun _ : P ↦ φ` are the attaching maps
-of `φ`, with the lower sublevel `M_{c-ε}` viewed inside `M_{c+ε}`. -/
+/-- Over each {lean}`p`, the attaching maps of the constant family {lean}`fun _ : P ↦ φ` are the
+attaching maps of {lean}`φ`, with the lower sublevel $`M_{c-\varepsilon}` viewed inside
+$`M_{c+\varepsilon}`. -/
 theorem morseFamilyAttachingMap_const_apply (i : ι) (p : P) (s : TopCat.diskBoundary.{u} (k i)) :
     morseFamilyAttachingMap (fun _ : P ↦ φ) k hk hε (fun _ ↦ hdisc) (fun _ ↦ hf)
         (continuousOn_symm_const φ hdisc) i (p, s) =
@@ -727,12 +772,14 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {f : M → ℝ} {c ε : ℝ
   (hf₁ : ∀ y ∈ ψ₁.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ₁ y j ^ 2)
   {g : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)}
 
-/-- **An orientation-preserving change of parametrization of a Morse cell can be removed.** Let
-`χ₀` and `χ₁` be the characteristic maps of the cells of two normal-form charts of the same index
-`k`, and let `g` be a linear isometry of `ℝᵏ` with `det g = 1`. A homotopy of maps of pairs from
-`χ₁` to `χ₀ ∘ g`, keeping the boundary sphere in the lower sublevel `M_{c-ε}`, can be replaced by
-a homotopy of maps of pairs from `χ₁` to `χ₀` with the same property. Then
-`TauCeti.morseCellReattachment` applies with the identity of the disc. -/
+/-- *An orientation-preserving change of parametrization of a Morse cell can be removed.* Let
+$`\chi_0` and $`\chi_1` be the characteristic maps of the cells of two normal-form charts of the
+same index {lean}`k`, and let {lean}`g` be a linear isometry of $`\mathbb{R}^k` with $`\det g = 1`.
+A homotopy of maps of pairs from $`\chi_1` to $`\chi_0 \circ g`, keeping the boundary sphere in the
+lower sublevel $`M_{c-\varepsilon}`, can be replaced by a homotopy of maps of pairs from $`\chi_1`
+to $`\chi_0` with the same property. Then
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.morseCellReattachment`
+applies with the identity of the disc. -/
 theorem exists_homotopy_morseCharacteristicMap_of_det_eq_one (hg : LinearMap.det g.toLinearMap = 1)
     (K : (ψ₁.morseCharacteristicMap hk hε hdisc₁ hf₁).hom.Homotopy
       (g.diskMap ≫ ψ₀.morseCharacteristicMap hk hε hdisc₀ hf₀).hom)
@@ -751,11 +798,12 @@ theorem exists_homotopy_morseCharacteristicMap_of_det_eq_one (hg : LinearMap.det
   split_ifs
   exacts [hK _ s, hH _ s]
 
-/-- **A homotopy of characteristic maps restricts to the attaching maps.** If the characteristic
-map `χ₁` of one normal-form chart is homotopic, as a map of pairs into `(M_{c+ε}, M_{c-ε})`, to
-`χ₀ ∘ g` for the characteristic map `χ₀` of another chart of the same index and a linear isometry
-`g`, then the attaching map `α₁ : ∂D^k → M_{c-ε}` is homotopic to `α₀ ∘ g`, where `g` acts on the
-boundary sphere by `LinearIsometryEquiv.diskBoundaryMap`. -/
+/-- *A homotopy of characteristic maps restricts to the attaching maps.* If the characteristic map
+$`\chi_1` of one normal-form chart is homotopic, as a map of pairs into
+$`(M_{c+\varepsilon}, M_{c-\varepsilon})`, to $`\chi_0 \circ g` for the characteristic map $`\chi_0`
+of another chart of the same index and a linear isometry {lean}`g`, then the attaching map
+$`\alpha_1 : \partial D^k \to M_{c-\varepsilon}` is homotopic to $`\alpha_0 \circ g`, where
+{lean}`g` acts on the boundary sphere by {name}`LinearIsometryEquiv.diskBoundaryMap`. -/
 theorem homotopic_morseAttachingMap_diskBoundaryMap_comp
     (K : (ψ₁.morseCharacteristicMap hk hε hdisc₁ hf₁).hom.Homotopy
       (g.diskMap ≫ ψ₀.morseCharacteristicMap hk hε hdisc₀ hf₀).hom)
@@ -775,11 +823,11 @@ theorem homotopic_morseAttachingMap_diskBoundaryMap_comp
          (OpenPartialHomeomorph.coe_morseCharacteristicMap_diskBoundaryInclusion hdisc₀ hf₀ hk hε
            _))) }⟩
 
-/-- **Orientation-preserving changes of chart give homotopic attaching maps.** If the
-characteristic map `χ₁` of one normal-form chart is homotopic, as a map of pairs into
-`(M_{c+ε}, M_{c-ε})`, to `χ₀ ∘ g` for the characteristic map `χ₀` of another chart of the same
-index and a linear isometry `g` with `det g = 1`, then the two attaching maps
-`∂D^k → M_{c-ε}` are homotopic. -/
+/-- *Orientation-preserving changes of chart give homotopic attaching maps.* If the characteristic
+map $`\chi_1` of one normal-form chart is homotopic, as a map of pairs into
+$`(M_{c+\varepsilon}, M_{c-\varepsilon})`, to $`\chi_0 \circ g` for the characteristic map $`\chi_0`
+of another chart of the same index and a linear isometry {lean}`g` with $`\det g = 1`, then the two
+attaching maps $`\partial D^k \to M_{c-\varepsilon}` are homotopic. -/
 theorem homotopic_morseAttachingMap_of_det_eq_one (hg : LinearMap.det g.toLinearMap = 1)
     (K : (ψ₁.morseCharacteristicMap hk hε hdisc₁ hf₁).hom.Homotopy
       (g.diskMap ≫ ψ₀.morseCharacteristicMap hk hε hdisc₀ hf₀).hom)
@@ -805,11 +853,12 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {f : M → ℝ} {c ε : ℝ
   (hf₁ : ∀ y ∈ ψ₁.source, f y = c + ∑ j, (if j.val < 1 then -1 else 1) * ψ₁ y j ^ 2)
   {g : EuclideanSpace ℝ (Fin 1) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 1)}
 
-/-- **An orientation-reversing change of chart swaps the attaching points of a cell of index
-`1`.** If the characteristic map `χ₁` of one normal-form chart of index `1` is homotopic, as a map
-of pairs into `(M_{c+ε}, M_{c-ε})`, to `χ₀ ∘ g` for the characteristic map `χ₀` of another and a
-linear isometry `g` of `ℝ` with `det g = -1`, then the attaching map `α₁` is homotopic to `α₀`
-composed with the antipodal map of `∂D¹ = {-1, 1}`, which swaps the two points. -/
+/-- *An orientation-reversing change of chart swaps the attaching points of a cell of index $`1`.*
+If the characteristic map $`\chi_1` of one normal-form chart of index $`1` is homotopic, as a map of
+pairs into $`(M_{c+\varepsilon}, M_{c-\varepsilon})`, to $`\chi_0 \circ g` for the characteristic
+map $`\chi_0` of another and a linear isometry {lean}`g` of $`\mathbb{R}` with $`\det g = -1`, then
+the attaching map $`\alpha_1` is homotopic to $`\alpha_0` composed with the antipodal map of
+$`\partial D^1 = \{-1, 1\}`, which swaps the two points. -/
 theorem homotopic_morseAttachingMap_diskBoundaryNeg_comp_of_det_eq_neg_one
     (hg : LinearMap.det g.toLinearMap = -1)
     (K : (ψ₁.morseCharacteristicMap hk hε hdisc₁ hf₁).hom.Homotopy

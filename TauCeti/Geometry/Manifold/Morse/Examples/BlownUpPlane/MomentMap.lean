@@ -10,52 +10,58 @@ public import TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.DiagonalCircle
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height of the blown-up plane is the moment map of its circle action
 
-The plane blown up at `[0 : 1 : 0]` is the incidence surface
+The plane blown up at $`[0 : 1 : 0]` is the incidence surface
 
-`B = {([z₀ : z₁ : z₂], [w₀ : w₁]) | z₀ w₁ = z₂ w₀} ⊆ ℂP² × ℂP¹`
+$`B = \{([z_0 : z_1 : z_2], [w_0 : w_1]) \mid z_0 w_1 = z_2 w_0\} \subseteq \mathbb{C}P^2 \times \mathbb{C}P^1`
 
-(`TauCeti.projectiveBlownUpPlane`), with the Kähler form `Ω_ε`, the restriction of
-`2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` (`TauCeti.projectiveBlownUpPlaneKahlerForm ε`). The circle acts on
-it by
+({name}`TauCeti.projectiveBlownUpPlane`), with the Kähler form $`\Omega_{\varepsilon}`, the
+restriction of
+$`2\pi (\operatorname{pr}_1^* \omega_{FS} + \varepsilon \operatorname{pr}_2^* \omega_{FS})`
+({forward_lean}`TauCeti.projectiveBlownUpPlaneKahlerForm ε`). The circle acts on it by
 
-`t • ([z₀ : z₁ : z₂], [w₀ : w₁]) = ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} w₀ : e^{-it} w₁])`
+$`t \cdot ([z_0 : z_1 : z_2], [w_0 : w_1]) = ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`
 
-(`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`). This file shows, for every real `ε`, that
-this action preserves `Ω_ε` and that, with the convention `ι_{X_f} Ω = df`, the circle-invariant
+({name}`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`). This file shows, for every real
+$`\varepsilon`, that this action preserves $`\Omega_{\varepsilon}` and that, with the convention
+$`\iota_{X_f} \Omega = df`, the circle-invariant height
+
+$`f = -\frac{|z_0|^2 - |z_2|^2}{|z_0|^2 + |z_1|^2 + |z_2|^2} - \varepsilon \frac{|w_0|^2 - |w_1|^2}{|w_0|^2 + |w_1|^2}`
+
+({forward_lean}`TauCeti.projectiveBlownUpPlaneHeight ε`) is its moment map: the velocity $`X` of the
+action at $`t = 0` ({forward}`TauCeti.projectiveBlownUpPlaneCircleVectorField`) satisfies
+$`\iota_X \Omega_{\varepsilon} = df`. The factor $`2\pi` and the parametrization $`t \mapsto e^{it}`
+of the circle are exactly the normalization under which this holds with no further constant.
+
+On $`\mathbb{C}P^2 \times \mathbb{C}P^1` the action is the product of the diagonal circle actions
+with weights $`(1, 0, -1)` and $`(1, -1)`
+({forward}`TauCeti.projectiveBlownUpPlaneCircleAction_eq_prodMap_projectiveDiagonalAction`), whose
+velocities are the Hamiltonian vector fields, for $`2\pi \omega_{FS}`, of the two terms of the
 height
-
-`f = -(|z₀|² - |z₂|²) / (|z₀|² + |z₁|² + |z₂|²) - ε (|w₀|² - |w₁|²) / (|w₀|² + |w₁|²)`
-
-(`TauCeti.projectiveBlownUpPlaneHeight ε`) is its moment map: the velocity `X` of the action at
-`t = 0` (`TauCeti.projectiveBlownUpPlaneCircleVectorField`) satisfies `ι_X Ω_ε = df`. The factor
-`2π` and the parametrization `t ↦ e^{it}` of the circle are exactly the normalization under which
-this holds with no further constant.
-
-On `ℂP² × ℂP¹` the action is the product of the diagonal circle actions with weights `(1, 0, -1)`
-and `(1, -1)` (`TauCeti.projectiveBlownUpPlaneCircleAction_eq_prodMap_projectiveDiagonalAction`),
-whose velocities are the Hamiltonian vector fields, for `2π ω_FS`, of the two terms of the height
-(`TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`). The
+({name}`TauCeti.ComplexProjectiveSpace.isHamiltonianVectorField_projectiveDiagonalVectorField`). The
 product field is therefore the Hamiltonian vector field of the ambient height for the ambient form
-`2π (pr₁^* ω_FS + ε pr₂^* ω_FS)`. Since `B` is invariant, the inclusion of `B` carries the
-velocity of the action on `B` to that product field
-(`TauCeti.mfderiv_subtypeVal_projectiveBlownUpPlaneCircleVectorField`), and both statements
-restrict to `B`.
+$`2\pi (\operatorname{pr}_1^* \omega_{FS} + \varepsilon \operatorname{pr}_2^* \omega_{FS})`. Since
+$`B` is invariant, the inclusion of $`B` carries the velocity of the action on $`B` to that product
+field ({forward}`TauCeti.mfderiv_subtypeVal_projectiveBlownUpPlaneCircleVectorField`), and both
+statements restrict to $`B`.
 
 ## Main declarations
 
-* `TauCeti.mpullback_projectiveBlownUpPlaneCircleDiffeomorph_projectiveBlownUpPlaneKahlerForm`:
-  the circle action preserves `Ω_ε`.
-* `TauCeti.projectiveBlownUpPlaneCircleVectorField`: the velocity of the circle action.
-* `TauCeti.isHamiltonianVectorField_projectiveBlownUpPlaneCircleVectorField`: it is the
-  Hamiltonian vector field of the height, `ι_X Ω_ε = df`.
+* {forward}`TauCeti.mpullback_projectiveBlownUpPlaneCircleDiffeomorph_projectiveBlownUpPlaneKahlerForm`:
+  the circle action preserves $`\Omega_{\varepsilon}`.
+* {forward}`TauCeti.projectiveBlownUpPlaneCircleVectorField`: the velocity of the circle action.
+* {forward}`TauCeti.isHamiltonianVectorField_projectiveBlownUpPlaneCircleVectorField`: it is the
+  Hamiltonian vector field of the height, $`\iota_X \Omega_{\varepsilon} = df`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 7.1 (blowing up, and the Kähler forms of blow-ups) and
   Example 5.2.8 (circle actions on projective spaces).
 -/
@@ -73,10 +79,11 @@ open ComplexProjectiveSpace
 
 variable {ε : ℝ}
 
-/-! ### The action on `ℂP² × ℂP¹` as a product of diagonal circle actions -/
+/-! ### The action on $`\mathbb{C}P^2 \times \mathbb{C}P^1` as a product of diagonal circle actions
+-/
 
-/-- The circle action on `ℂP² × ℂP¹` is the product of the diagonal circle actions with weights
-`(1, 0, -1)` on `ℂP²` and `(1, -1)` on `ℂP¹`. -/
+/-- The circle action on $`\mathbb{C}P^2 \times \mathbb{C}P^1` is the product of the diagonal circle
+actions with weights $`(1, 0, -1)` on $`\mathbb{C}P^2` and $`(1, -1)` on $`\mathbb{C}P^1`. -/
 theorem projectiveBlownUpPlaneCircleAction_eq_prodMap_projectiveDiagonalAction (t : ℝ) :
     projectiveBlownUpPlaneCircleAction t =
       Prod.map (projectiveDiagonalAction ![1, 0, -1] t) (projectiveDiagonalAction ![1, -1] t) := by
@@ -87,15 +94,17 @@ theorem projectiveBlownUpPlaneCircleAction_eq_prodMap_projectiveDiagonalAction (
     projectiveDiagonalAction_mk]
   congr 2 <;> funext i <;> fin_cases i <;> simp
 
-/-- The circle action on `ℂP² × ℂP¹` is smooth for the underlying real manifold structure. -/
+/-- The circle action on $`\mathbb{C}P^2 \times \mathbb{C}P^1` is smooth for the underlying real
+manifold structure. -/
 theorem contMDiff_projectiveBlownUpPlaneCircleAction_real (t : ℝ) :
     ContMDiff (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) ∞
       (projectiveBlownUpPlaneCircleAction t) := by
   simpa only [ModelWithCorners.restrictScalars_prod, modelWithCornersSelf_restrictScalars] using
     (contMDiff_projectiveBlownUpPlaneCircleAction t ∞).restrictScalars ℝ
 
-/-- **The circle action preserves the ambient form** `2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` of
-`ℂP² × ℂP¹`. -/
+/-- *The circle action preserves the ambient form*
+$`2\pi (\operatorname{pr}_1^* \omega_{FS} + \varepsilon \operatorname{pr}_2^* \omega_{FS})` of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`. -/
 @[simp]
 theorem mpullback_projectiveBlownUpPlaneCircleAction_projectiveBlownUpPlaneAmbientForm (t ε : ℝ) :
     SmoothForm.mpullback (projectiveBlownUpPlaneCircleAction t)
@@ -110,8 +119,8 @@ theorem mpullback_projectiveBlownUpPlaneCircleAction_projectiveBlownUpPlaneAmbie
   simp only [projectiveBlownUpPlaneAmbientForm_def, SmoothForm.mpullback_smul,
     projectiveBlownUpPlaneCircleAction_eq_prodMap_projectiveDiagonalAction, h]
 
-/-- **The circle action preserves the Kähler form of the blown-up plane**: each rotation is a
-symplectomorphism of `(B, Ω_ε)`. -/
+/-- *The circle action preserves the Kähler form of the blown-up plane*: each rotation is a
+symplectomorphism of $`(B, \Omega_{\varepsilon})`. -/
 @[simp]
 theorem mpullback_projectiveBlownUpPlaneCircleDiffeomorph_projectiveBlownUpPlaneKahlerForm
     (t ε : ℝ) :
@@ -126,8 +135,8 @@ theorem mpullback_projectiveBlownUpPlaneCircleDiffeomorph_projectiveBlownUpPlane
 
 /-! ### The velocity of the action and the moment map -/
 
-/-- The **velocity of the circle action** on the blown-up plane: at `x`, the velocity at `t = 0`
-of the orbit `t ↦ t • x`. -/
+/-- The *velocity of the circle action* on the blown-up plane: at {lean}`x`, the velocity at
+$`t = 0` of the orbit $`t \mapsto t \cdot x`. -/
 def projectiveBlownUpPlaneCircleVectorField (x : projectiveBlownUpPlane) :
     TangentSpace 𝓘(ℝ, ℂ × ℂ) x :=
   Manifold.curveVelocity 𝓘(ℝ, ℂ × ℂ) (fun t ↦ projectiveBlownUpPlaneCircleDiffeomorph t x) 0
@@ -137,8 +146,8 @@ theorem projectiveBlownUpPlaneCircleVectorField_def (x : projectiveBlownUpPlane)
       Manifold.curveVelocity 𝓘(ℝ, ℂ × ℂ) (fun t ↦ projectiveBlownUpPlaneCircleDiffeomorph t x) 0 :=
   (rfl)
 
-/-- In `ℂP² × ℂP¹`, the orbit of a point of the blown-up plane is the pair of its orbits under the
-diagonal circle actions with weights `(1, 0, -1)` and `(1, -1)`. -/
+/-- In $`\mathbb{C}P^2 \times \mathbb{C}P^1`, the orbit of a point of the blown-up plane is the pair
+of its orbits under the diagonal circle actions with weights $`(1, 0, -1)` and $`(1, -1)`. -/
 private theorem subtypeVal_comp_projectiveBlownUpPlaneCircleDiffeomorph_apply
     (x : projectiveBlownUpPlane) :
     Subtype.val ∘ (fun t ↦ projectiveBlownUpPlaneCircleDiffeomorph t x) =
@@ -156,9 +165,9 @@ theorem contMDiff_projectiveBlownUpPlaneCircleDiffeomorph_apply (x : projectiveB
   exact (contMDiff_projectiveDiagonalAction_apply _ _).prodMk
     (contMDiff_projectiveDiagonalAction_apply _ _)
 
-/-- **The velocity of the action on `B` is the restriction of the ambient one**: the inclusion of
+/-- *The velocity of the action on $`B` is the restriction of the ambient one*: the inclusion of
 the blown-up plane carries it to the pair of the velocities of the diagonal circle actions with
-weights `(1, 0, -1)` on `ℂP²` and `(1, -1)` on `ℂP¹`. -/
+weights $`(1, 0, -1)` on $`\mathbb{C}P^2` and $`(1, -1)` on $`\mathbb{C}P^1`. -/
 theorem mfderiv_subtypeVal_projectiveBlownUpPlaneCircleVectorField (x : projectiveBlownUpPlane) :
     mfderiv 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) Subtype.val x
         (projectiveBlownUpPlaneCircleVectorField x) =
@@ -186,9 +195,11 @@ theorem mfderiv_subtypeVal_projectiveBlownUpPlaneCircleVectorField (x : projecti
       (Manifold.tangentSpaceProdEquiv_apply _ _)).trans
         (Manifold.tangentSpaceProdEquiv_apply _ _).symm))
 
-/-- The ambient height `-(|z₀|² - |z₂|²) / ∑ⱼ |zⱼ|² - ε (|w₀|² - |w₁|²) / ∑ⱼ |wⱼ|²` on
-`ℂP² × ℂP¹` has the pair of the velocities of the diagonal circle actions as Hamiltonian vector
-field, for the ambient form `2π (pr₁^* ω_FS + ε pr₂^* ω_FS)`. -/
+/-- The ambient height
+$`-\frac{|z_0|^2 - |z_2|^2}{\sum_j |z_j|^2} - \varepsilon \frac{|w_0|^2 - |w_1|^2}{\sum_j |w_j|^2}`
+on $`\mathbb{C}P^2 \times \mathbb{C}P^1` has the pair of the velocities of the diagonal circle
+actions as Hamiltonian vector field, for the ambient form
+$`2\pi (\operatorname{pr}_1^* \omega_{FS} + \varepsilon \operatorname{pr}_2^* \omega_{FS})`. -/
 private theorem isHamiltonianVectorField_projectiveBlownUpPlaneAmbientForm (ε : ℝ) :
     (projectiveBlownUpPlaneAmbientForm ε).IsHamiltonianVectorField
       (fun p ↦ projectiveMomentFunction ℂ ![-1, 0, 1] p.1 +
@@ -216,9 +227,9 @@ private theorem isHamiltonianVectorField_projectiveBlownUpPlaneAmbientForm (ε :
   -- Rescaling the form on `ℂP¹` by `ε` rescales its Hamiltonian by `ε`.
   exact h₂.prod (h₁.smul_form ε) (hM₂.mdifferentiable (by simp)) (hM₁.mdifferentiable (by simp))
 
-/-- **The height is the moment map of the circle action on the blown-up plane.** For every real
-`ε`, the velocity `X` of the circle action is the Hamiltonian vector field of the height `f` for
-the Kähler form `Ω_ε`: `ι_X Ω_ε = df`. -/
+/-- *The height is the moment map of the circle action on the blown-up plane.* For every real
+{lean}`ε`, the velocity $`X` of the circle action is the Hamiltonian vector field of the height $`f`
+for the Kähler form $`\Omega_{\varepsilon}`: $`\iota_X \Omega_{\varepsilon} = df`. -/
 theorem isHamiltonianVectorField_projectiveBlownUpPlaneCircleVectorField (ε : ℝ) :
     (projectiveBlownUpPlaneKahlerForm ε).IsHamiltonianVectorField
       (projectiveBlownUpPlaneHeight ε) projectiveBlownUpPlaneCircleVectorField := by

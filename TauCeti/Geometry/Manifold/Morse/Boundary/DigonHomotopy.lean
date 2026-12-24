@@ -32,8 +32,9 @@ $`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`: the dimension of the conti
 of a single field, plus one for the parameter. They are recorded by the parameter and the point of
 $`\gamma` on the middle level $`t = 1 / 2` ({forward}`TauCeti.morseDigonSlice`). They are rigid when
 $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`: such trajectories, of continuation index
-$`-1`, appear only at isolated parameters. The homotopy
-`K = TauCeti.morseDegreeOneMap f₀ hf₁ (morseDigonSlice V)`, of degree $`+1`, counts them modulo two.
+$`-1`, appear only at isolated parameters. The homotopy $`K`, the map
+{name}`TauCeti.morseDegreeOneMap` built from the slices {forward}`TauCeti.morseDigonSlice` of
+$`V`, of degree $`+1`, counts them modulo two.
 As for the continuation map, the definitions take no hypothesis on $`V`; they are the trajectory
 counts only when the slices are finite, which holds for transverse families of $`C^1` continuation
 fields between Morse–Smale pseudo-gradients of Morse functions whose transition maps are continuous

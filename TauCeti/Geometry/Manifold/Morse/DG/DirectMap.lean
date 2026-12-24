@@ -8,132 +8,150 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.CollapseMap
 public import TauCeti.Geometry.Manifold.Morse.DG.Continuation
 public import TauCeti.Geometry.Manifold.Morse.DG.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct map of DG Morse complexes with pulled-back coefficients
 
-Let `φ : M → M'` be a continuous map between compact boundaryless manifolds carrying Morse
-functions `f₀` and `f₁` with Morse–Smale adapted pseudo-gradients. Barraud, Damian, Humilière and
-Oancea define the direct map
+Let $`\varphi : M \to M'` be a continuous map between compact boundaryless manifolds carrying Morse
+functions $`f_0` and $`f_1` with Morse–Smale adapted pseudo-gradients. Barraud, Damian, Humilière
+and Oancea define the direct map
 
-`φ_* : H_*(M; φ^* 𝓕) → H_*(M'; 𝓕)`
+$`\varphi_* : H_*(M; \varphi^* \mathcal{F}) \to H_*(M'; \mathcal{F})`
 
-for a DG local system `𝓕` on `M'`. Its source is DG Morse homology of `M` with coefficients in the
-pullback of `𝓕`, a DG local system on `M`. This file builds the chain-level map with this source
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), in the following generality.
+for a DG local system $`\mathcal{F}` on $`M'`. Its source is DG Morse homology of $`M` with
+coefficients in the pullback of $`\mathcal{F}`, a DG local system on $`M`. This file builds the
+chain-level map with this source
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), in the following generality.
 
-The DG Morse complex of `M` evaluates the trajectories of `f₀` into the Moore loops of a space
-`Y₀` at `x₀` through a map `θ₀ : M → Y₀` sending every critical point of `f₀` to `x₀`, and takes
-coefficients in DG local systems on `(Y₀, x₀)`; that of `M'` does the same through `θ : M' → Y`
-at `y₀`. A based map `g : (Y₀, x₀) → (Y, y₀)` pulls a DG local system `𝓕` on `(Y, y₀)` back to
-`g^* 𝓕` on `(Y₀, x₀)`, and a homotopy `H` from `g ∘ θ₀` to `θ ∘ φ` compares the two evaluations.
-For `Y₀ = M`, `Y = M'`, `g = φ` and collapse maps `θ₀`, `θ` homotopic to the identities, such a
-homotopy exists (`φ ∘ θ₀ ≃ φ ≃ θ ∘ φ`), and the source is the DG Morse complex of `M` with
-coefficients in `φ^* 𝓕`. The direct map is the composite of three maps:
+The DG Morse complex of $`M` evaluates the trajectories of $`f_0` into the Moore loops of a space
+$`Y_0` at $`x_0` through a map $`\theta_0 : M \to Y_0` sending every critical point of $`f_0` to
+$`x_0`, and takes coefficients in DG local systems on $`(Y_0, x_0)`; that of $`M'` does the same
+through $`\theta : M' \to Y` at $`y_0`. A based map $`g : (Y_0, x_0) \to (Y, y_0)` pulls a DG local
+system $`\mathcal{F}` on $`(Y, y_0)` back to $`g^* \mathcal{F}` on $`(Y_0, x_0)`, and a homotopy
+$`H` from $`g \circ \theta_0` to $`\theta \circ \varphi` compares the two evaluations. For
+$`Y_0 = M`, $`Y = M'`, $`g = \varphi` and collapse maps $`\theta_0`, $`\theta` homotopic to the
+identities, such a homotopy exists
+($`\varphi \circ \theta_0 \simeq \varphi \simeq \theta \circ \varphi`), and the source is the DG
+Morse complex of $`M` with coefficients in $`\varphi^* \mathcal{F}`. The direct map is the composite
+of three maps:
 
-* the isomorphism `𝓕 ⊗_{θ₀} ⟨Crit f₀⟩` with coefficients `g^* 𝓕` `≅` `𝓕 ⊗_{g ∘ θ₀} ⟨Crit f₀⟩`
-  which reads the pulled-back coefficients through the pushed-forward cocycle
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`);
-* the change of collapse map along `H`, from `g ∘ θ₀` to `θ ∘ φ`
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`), a quasi-isomorphism;
-* the continuation map along `φ` of a continuation chain system `T` on the continuation spaces of
-  the pair of Morse functions (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`),
-  which counts the trajectories of `f₀` followed by `φ` and trajectories of `f₁`. When `T` is given
-  by fundamental chains of the continuation spaces, which these files do not construct, the
-  composite models `φ_*`.
+* the isomorphism $`\mathcal{F} \otimes_{\theta_0} \langle \operatorname{Crit} f_0 \rangle` with
+  coefficients $`g^* \mathcal{F}` $`\cong`
+  $`\mathcal{F} \otimes_{g \circ \theta_0} \langle \operatorname{Crit} f_0 \rangle` which reads the
+  pulled-back coefficients through the pushed-forward cocycle
+  ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`);
+* the change of collapse map along $`H`, from $`g \circ \theta_0` to $`\theta \circ \varphi`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`), a quasi-isomorphism;
+* the continuation map along $`\varphi` of a continuation chain system $`T` on the continuation
+  spaces of the pair of Morse functions
+  ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`), which counts the
+  trajectories of $`f_0` followed by $`\varphi` and trajectories of $`f_1`. When $`T` is given by
+  fundamental chains of the continuation spaces, which these files do not construct, the composite
+  models $`\varphi_*`.
 
 The direct map is natural in the coefficients
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_naturality`,
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorDirectHom`): it retains every morphism of DG
-local systems, pulled back on the source. Since the first two factors are quasi-isomorphisms, it
-is a quasi-isomorphism exactly when the continuation map along `φ` is one
-(`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectHom_iff`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_naturality`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorDirectHom`): it retains every
+morphism of DG local systems, pulled back on the source. Since the first two factors are
+quasi-isomorphisms, it is a quasi-isomorphism exactly when the continuation map along $`\varphi` is
+one ({forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectHom_iff`).
 
 The two continuation maps compose to the continuation map of a single continuation cocycle
-(`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`), the matrix product of the cocycle of the
-homotopy of collapse maps and of the cocycle along `φ`, from the Barraud–Cornea cocycle of `M` for
-`g ∘ θ₀` to that of `M'` for `θ`. So the direct map is the isomorphism with pulled-back
-coefficients followed by one continuation map
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`), the matrix product of the cocycle
+of the homotopy of collapse maps and of the cocycle along $`\varphi`, from the Barraud–Cornea
+cocycle of $`M` for $`g \circ \theta_0` to that of $`M'` for $`\theta`. So the direct map is the
+isomorphism with pulled-back coefficients followed by one continuation map
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`).
 
 The first two factors form the comparison
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackCollapseHom`) of the DG Morse complex for
-`θ₀` with coefficients `g^* 𝓕` with the one for any map homotopic to `g ∘ θ₀`, with coefficients
-`𝓕`; it is a quasi-isomorphism under the Morse–Smale condition, natural in `𝓕`, and induces an
-isomorphism of DG Morse homology
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyPullbackCollapseIso`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackCollapseHom`) of the DG Morse
+complex for $`\theta_0` with coefficients $`g^* \mathcal{F}` with the one for any map homotopic to
+$`g \circ \theta_0`, with coefficients $`\mathcal{F}`; it is a quasi-isomorphism under the
+Morse–Smale condition, natural in $`\mathcal{F}`, and induces an isomorphism of DG Morse homology
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyPullbackCollapseIso`).
 
-More generally, the **direct map with coefficient morphism** `α : 𝓖 → g^* 𝓕`, for a DG local
-system `𝓖` on `(Y₀, x₀)` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`), is the map
-induced by `α` followed by the direct map. It is natural in both coefficients, and when `α` is a
-quasi-isomorphism, it is a quasi-isomorphism exactly when the continuation map along `φ` is
-(`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectMap_iff`).
+More generally, the *direct map with coefficient morphism*
+$`\alpha : \mathcal{G} \to g^* \mathcal{F}`, for a DG local system $`\mathcal{G}` on $`(Y_0, x_0)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`), is the map induced by
+$`\alpha` followed by the direct map. It is natural in both coefficients, and when $`\alpha` is a
+quasi-isomorphism, it is a quasi-isomorphism exactly when the continuation map along $`\varphi` is
+({forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectMap_iff`).
 
-The direct map is also natural in the target: for a based map `g' : (Y, y₀) → (Y', y₁)` and a DG
-local system `𝓖` on `(Y', y₁)`, the direct map for `θ` and `g` with coefficients in `g'^* 𝓖` is
-the direct map for `g' ∘ θ` and `g' ∘ g` with coefficients in `𝓖`, up to the pullback isomorphism
-on `M'` and the composition isomorphism of pullbacks on `M`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_comp_dgMorseComplexPullbackIso_hom`).
-This rests on the naturality in the target of the continuation cocycle along `φ` and of the
-continuation cocycle of a homotopy of collapse maps: their entries for `g' ∘ θ` are the images of
-their entries for `θ` under `C_*(Ωg')`.
+The direct map is also natural in the target: for a based map $`g' : (Y, y_0) \to (Y', y_1)` and a
+DG local system $`\mathcal{G}` on $`(Y', y_1)`, the direct map for $`\theta` and $`g` with
+coefficients in $`g'^* \mathcal{G}` is the direct map for $`g' \circ \theta` and $`g' \circ g` with
+coefficients in $`\mathcal{G}`, up to the pullback isomorphism on $`M'` and the composition
+isomorphism of pullbacks on $`M`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_comp_dgMorseComplexPullbackIso_hom`).
+This rests on the naturality in the target of the continuation cocycle along $`\varphi` and of the
+continuation cocycle of a homotopy of collapse maps: their entries for $`g' \circ \theta` are the
+images of their entries for $`\theta` under $`C_*(\Omega g')`.
 
-The continuation chain system along `φ` and the marked homotopy of the chain system of `f₀` are
-inputs, as for `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` and
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`. The manifolds lie in one universe, as
-the continuation map along `φ` requires, and the target space and the ground ring in another, as
-the change of collapse map requires.
+The continuation chain system along $`\varphi` and the marked homotopy of the chain system of $`f_0`
+are inputs, as for {name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` and
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`. The manifolds lie in one
+universe, as the continuation map along $`\varphi` requires, and the target space and the ground
+ring in another, as the change of collapse map requires.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`: the direct map
-  `𝓕 ⊗ ⟨Crit f₀⟩` with coefficients `g^* 𝓕` `⟶` `𝓕 ⊗ ⟨Crit f₁⟩`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorDirectHom`: the direct maps as a natural
-  transformation between the DG Morse complex functors.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackCollapseHom`: the comparison of the DG
-  Morse complex for `θ₀` with coefficients `g^* 𝓕` with the one for a map homotopic to `g ∘ θ₀`,
-  with coefficients `𝓕`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyPullbackCollapseIso`: the induced isomorphism of
-  DG Morse homology.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`: the direct map with a coefficient
-  morphism `𝓖 → g^* 𝓕`.
-* `TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`: the continuation cocycle of the direct
-  map.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`: the direct map
+  $`\mathcal{F} \otimes \langle \operatorname{Crit} f_0 \rangle` with coefficients
+  $`g^* \mathcal{F}` $`\longrightarrow`
+  $`\mathcal{F} \otimes \langle \operatorname{Crit} f_1 \rangle`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorDirectHom`: the direct maps as a
+  natural transformation between the DG Morse complex functors.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackCollapseHom`: the comparison of
+  the DG Morse complex for $`\theta_0` with coefficients $`g^* \mathcal{F}` with the one for a map
+  homotopic to $`g \circ \theta_0`, with coefficients $`\mathcal{F}`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyPullbackCollapseIso`: the induced
+  isomorphism of DG Morse homology.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`: the direct map with a
+  coefficient morphism $`\mathcal{G} \to g^* \mathcal{F}`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`: the continuation cocycle of the
+  direct map.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`: the direct
-  map is the isomorphism with pulled-back coefficients followed by the continuation map of
-  `morseDirectCocycle`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_naturality`: the direct map is natural
-  in the coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexPullbackCollapseHom` and
-  `dgMorseComplexFunctor_map_pullback_comp_dgMorseComplexPullbackCollapseHom` (in the same
-  namespace): the comparison is a quasi-isomorphism, natural in the coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectHom_iff`: the direct map is a
-  quasi-isomorphism exactly when the continuation map along `φ` is.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor_map_comp_dgMorseComplexDirectMap` and
-  `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_comp_dgMorseComplexFunctor_map`: the
-  direct map with a coefficient morphism is natural in both coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectMap_iff`: for a quasi-isomorphism
-  of coefficients, it is a quasi-isomorphism exactly when the continuation map along `φ` is.
-* `TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_morseDirectCocycle_ν`: in degree zero,
-  the continuation cocycle of the direct map has the augmentations of the continuation cocycle
-  along `φ`.
-* `TauCeti.IsAdaptedPseudoGradient.loopChainMap_morseContinuationCocycle_ν` and
-  `loopChainMap_barraudCorneaCollapseCocycle_ν` (in the same namespace): the continuation cocycle
-  along `φ` and the continuation cocycle of a homotopy of collapse maps are natural in the target.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexContinuationHom`
-  and `dgMorseComplexPullbackIso_hom_comp_dgMorseComplexCollapseHom` (in the same namespace): their
-  continuation maps commute with the pulled-back DG Morse complexes.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_comp_dgMorseComplexPullbackIso_hom`: the
-  direct map is natural in the target.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`: the
+  direct map is the isomorphism with pulled-back coefficients followed by the continuation map of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle)}`morseDirectCocycle`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_naturality`: the direct map is
+  natural in the coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexPullbackCollapseHom` and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor_map_pullback_comp_dgMorseComplexPullbackCollapseHom)}`dgMorseComplexFunctor_map_pullback_comp_dgMorseComplexPullbackCollapseHom`
+  (in the same namespace): the comparison is a quasi-isomorphism, natural in the coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectHom_iff`: the direct map is
+  a quasi-isomorphism exactly when the continuation map along $`\varphi` is.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctor_map_comp_dgMorseComplexDirectMap`
+  and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_comp_dgMorseComplexFunctor_map`:
+  the direct map with a coefficient morphism is natural in both coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexDirectMap_iff`: for a
+  quasi-isomorphism of coefficients, it is a quasi-isomorphism exactly when the continuation map
+  along $`\varphi` is.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_morseDirectCocycle_ν`: in degree
+  zero, the continuation cocycle of the direct map has the augmentations of the continuation cocycle
+  along $`\varphi`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.loopChainMap_morseContinuationCocycle_ν` and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainMap_barraudCorneaCollapseCocycle_ν)}`loopChainMap_barraudCorneaCollapseCocycle_ν`
+  (in the same namespace): the continuation cocycle along $`\varphi` and the continuation cocycle of
+  a homotopy of collapse maps are natural in the target.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexContinuationHom`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexCollapseHom)}`dgMorseComplexPullbackIso_hom_comp_dgMorseComplexCollapseHom`
+  (in the same namespace): their continuation maps commute with the pulled-back DG Morse complexes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_comp_dgMorseComplexPullbackIso_hom`:
+  the direct map is natural in the target.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 6, 7 and 9.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §§1.4 and 2.1.
@@ -173,11 +191,12 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   {S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R}
 
-/-- **The DG Morse complex with pulled-back coefficients, compared with a homotopic evaluation.**
-For a based map `g : (Z, z₀) → (Y, y₀)` and a homotopy `H` from `g ∘ θ` to a map `ψ : M → Y`
-sending every critical point to `y₀`, the isomorphism `dgMorseComplexPullbackIso` from the DG
-Morse complex for `θ` with coefficients `g^* 𝓕` to the one for `g ∘ θ` with coefficients `𝓕`,
-followed by the continuation map `dgMorseComplexCollapseHom` of `H` to the one for `ψ`. -/
+/-- *The DG Morse complex with pulled-back coefficients, compared with a homotopic evaluation.* For
+a based map $`g : (Z, z_0) \to (Y, y_0)` and a homotopy {lean}`H` from $`g \circ \theta` to a map
+$`\psi : M \to Y` sending every critical point to {lean}`y₀`, the isomorphism
+{name}`dgMorseComplexPullbackIso` from the DG Morse complex for {lean}`θ` with coefficients
+$`g^* \mathcal{F}` to the one for $`g \circ \theta` with coefficients {lean}`𝓕`, followed by the
+continuation map {name}`dgMorseComplexCollapseHom` of {lean}`H` to the one for {lean}`ψ`. -/
 def dgMorseComplexPullbackCollapseHom
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -187,7 +206,7 @@ def dgMorseComplexPullbackCollapseHom
   (hX.dgMorseComplexPullbackIso hf hdense hθ g hg hc S 𝓕).hom ≫
     hX.dgMorseComplexCollapseHom hf hdense (comp_apply_criticalPoints_eq hθ g hg) hψ hc H T 𝓕
 
-/-- The comparison `dgMorseComplexPullbackCollapseHom` is the isomorphism with pulled-back
+/-- The comparison {name}`dgMorseComplexPullbackCollapseHom` is the isomorphism with pulled-back
 coefficients followed by the continuation map of the homotopy. -/
 @[simp]
 theorem dgMorseComplexPullbackCollapseHom_def
@@ -200,9 +219,9 @@ theorem dgMorseComplexPullbackCollapseHom_def
           𝓕 :=
   (rfl)
 
-/-- **The comparison with pulled-back coefficients is a quasi-isomorphism**, under the Morse–Smale
+/-- *The comparison with pulled-back coefficients is a quasi-isomorphism*, under the Morse–Smale
 condition: it is an isomorphism followed by the continuation map of a homotopy of collapse maps
-(`quasiIso_dgMorseComplexCollapseHom`). -/
+({name}`quasiIso_dgMorseComplexCollapseHom`). -/
 theorem quasiIso_dgMorseComplexPullbackCollapseHom (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -212,9 +231,9 @@ theorem quasiIso_dgMorseComplexPullbackCollapseHom (hMS : hX.IsMorseSmale)
     hψ hc H hMS T 𝓕
   quasiIso_comp _ _
 
-/-- **The comparison with pulled-back coefficients is natural in the coefficients**: for a
-morphism `β : 𝓕 → 𝓕'` of DG local systems on `(Y, y₀)`, it intertwines the map induced by the
-pullback `g^* β` with the map induced by `β`. -/
+/-- *The comparison with pulled-back coefficients is natural in the coefficients*: for a morphism
+$`\beta : \mathcal{F} \to \mathcal{F}'` of DG local systems on $`(Y, y_0)`, it intertwines the map
+induced by the pullback $`g^* \beta` with the map induced by {lean}`β`. -/
 @[reassoc]
 theorem dgMorseComplexFunctor_map_pullback_comp_dgMorseComplexPullbackCollapseHom
     (T : S.MarkedHomotopy
@@ -234,10 +253,10 @@ theorem dgMorseComplexFunctor_map_pullback_comp_dgMorseComplexPullbackCollapseHo
   exact (Category.assoc _ _ _).symm.trans ((eq_whisker hP _).trans
     ((Category.assoc _ _ _).trans ((whisker_eq _ hC).trans (Category.assoc _ _ _).symm)))
 
-/-- **The isomorphism of DG Morse homology with pulled-back coefficients**, under the Morse–Smale
-condition: the DG Morse homology for `θ` with coefficients `g^* 𝓕` is the DG Morse homology for
-any map `ψ` homotopic to `g ∘ θ`, with coefficients `𝓕`, through the map induced by the
-quasi-isomorphism `dgMorseComplexPullbackCollapseHom`. -/
+/-- *The isomorphism of DG Morse homology with pulled-back coefficients*, under the Morse–Smale
+condition: the DG Morse homology for {lean}`θ` with coefficients $`g^* \mathcal{F}` is the DG Morse
+homology for any map {lean}`ψ` homotopic to $`g \circ \theta`, with coefficients {lean}`𝓕`, through
+the map induced by the quasi-isomorphism {name}`dgMorseComplexPullbackCollapseHom`. -/
 def dgMorseHomologyPullbackCollapseIso (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -249,7 +268,7 @@ def dgMorseHomologyPullbackCollapseIso (hMS : hX.IsMorseSmale)
     (hX.dgMorseComplexPullbackCollapseHom hf hdense hc hθ g hg hψ H T 𝓕) n)
 
 /-- The isomorphism of DG Morse homology with pulled-back coefficients is the map induced by the
-comparison `dgMorseComplexPullbackCollapseHom`. -/
+comparison {name}`dgMorseComplexPullbackCollapseHom`. -/
 @[simp]
 theorem dgMorseHomologyPullbackCollapseIso_hom (hMS : hX.IsMorseSmale)
     (T : S.MarkedHomotopy
@@ -304,15 +323,17 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The direct map of DG Morse complexes along `φ`**, from the DG Morse complex of `S₀` for `θ₀`
-with coefficients in the pullback `g^* 𝓕` to the DG Morse complex of `S₁` for `θ` with
-coefficients in `𝓕`: read the pulled-back coefficients through the cocycle pushed forward by `g`
-(`dgMorseComplexPullbackIso`), change the collapse map from `g ∘ θ₀` to `θ ∘ φ` along the
-homotopy `H` (`dgMorseComplexCollapseHom`), these two steps forming the comparison
-`dgMorseComplexPullbackCollapseHom`, and apply the continuation map along `φ` of the
-continuation chain system `T` (`dgMorseComplexContinuationHom`). For `Y₀ = M`, `Y = M'`, `g = φ`
-and `T` given by fundamental chains of the continuation spaces, it models the chain-level direct
-map `φ_* : H_*(M; φ^* 𝓕) → H_*(M'; 𝓕)`. -/
+/-- *The direct map of DG Morse complexes along {lean}`φ`*, from the DG Morse complex of {lean}`S₀`
+for {lean}`θ₀` with coefficients in the pullback $`g^* \mathcal{F}` to the DG Morse complex of
+{lean}`S₁` for {lean}`θ` with coefficients in {lean}`𝓕`: read the pulled-back coefficients through
+the cocycle pushed forward by {lean}`g` ({name}`dgMorseComplexPullbackIso`), change the collapse map
+from $`g \circ \theta_0` to $`\theta \circ \varphi` along the homotopy {lean}`H`
+({name}`dgMorseComplexCollapseHom`), these two steps forming the comparison
+{name}`dgMorseComplexPullbackCollapseHom`, and apply the continuation map along {lean}`φ` of the
+continuation chain system {lean}`T` ({name}`dgMorseComplexContinuationHom`). For $`Y_0 = M`,
+$`Y = M'`, $`g = \varphi` and {lean}`T` given by fundamental chains of the continuation spaces, it
+models the chain-level direct map
+$`\varphi_* : H_*(M; \varphi^* \mathcal{F}) \to H_*(M'; \mathcal{F})`. -/
 def dgMorseComplexDirectHom (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplex hf₀ hdense₀ hθ₀ hc₀ S₀ ((DGLocalSystem.pullback R g hg).obj 𝓕) ⟶
       hX₁.dgMorseComplex hf₁ hdense₁ hθ hc₁ S₁ 𝓕 :=
@@ -320,7 +341,7 @@ def dgMorseComplexDirectHom (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplexContinuationHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ T 𝓕
 
 /-- The direct map is the pulled-back coefficient isomorphism, followed by the change of collapse
-map and the continuation map along `φ`. -/
+map and the continuation map along {lean}`φ`. -/
 theorem dgMorseComplexDirectHom_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm
         T 𝓕 =
@@ -332,7 +353,7 @@ theorem dgMorseComplexDirectHom_def (𝓕 : DGLocalSystem Y y₀ R) :
   (rfl)
 
 /-- The direct map is the comparison with pulled-back coefficients
-(`dgMorseComplexPullbackCollapseHom`) followed by the continuation map along `φ`. -/
+({name}`dgMorseComplexPullbackCollapseHom`) followed by the continuation map along {lean}`φ`. -/
 theorem dgMorseComplexDirectHom_eq_comp (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm
         T 𝓕 =
@@ -341,11 +362,12 @@ theorem dgMorseComplexDirectHom_eq_comp (𝓕 : DGLocalSystem Y y₀ R) :
           𝓕 := by
   rw [dgMorseComplexDirectHom_def, dgMorseComplexPullbackCollapseHom_def, Category.assoc]
 
-/-- **The continuation cocycle of the direct map**: the composite of the continuation cocycle of
-the homotopy `H` of collapse maps, from the Barraud–Cornea cocycle of `S₀` for `g ∘ θ₀` to the one
-for `θ ∘ φ`, with the continuation cocycle along `φ`, to the Barraud–Cornea cocycle of `S₁` for
-`θ`. After reading the pulled-back coefficients through `dgMorseComplexPullbackIso`, the direct map
-is its continuation map (`dgMorseComplexDirectHom_eq_comp_continuationHom`). -/
+/-- *The continuation cocycle of the direct map*: the composite of the continuation cocycle of the
+homotopy {lean}`H` of collapse maps, from the Barraud–Cornea cocycle of {lean}`S₀` for
+$`g \circ \theta_0` to the one for $`\theta \circ \varphi`, with the continuation cocycle along
+{lean}`φ`, to the Barraud–Cornea cocycle of {lean}`S₁` for {lean}`θ`. After reading the pulled-back
+coefficients through {name}`dgMorseComplexPullbackIso`, the direct map is its continuation map
+({forward}`dgMorseComplexDirectHom_eq_comp_continuationHom`). -/
 def morseDirectCocycle :
     ContinuationCocycle
       (hX₀.barraudCorneaCocycle hf₀ hdense₀ (θ := g.comp θ₀)
@@ -357,7 +379,7 @@ def morseDirectCocycle :
       (fun _ ↦ rfl) T)
 
 /-- The continuation cocycle of the direct map is the composite of the continuation cocycle of the
-homotopy of collapse maps with the continuation cocycle along `φ`. -/
+homotopy of collapse maps with the continuation cocycle along {lean}`φ`. -/
 theorem morseDirectCocycle_def :
     hX₀.morseDirectCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm T =
       (hX₀.barraudCorneaCollapseCocycle hf₀ hdense₀ (comp_apply_criticalPoints_eq hθ₀ g hg) hθφ hc₀
@@ -368,7 +390,7 @@ theorem morseDirectCocycle_def :
 
 /-- The entries of the continuation cocycle of the direct map are the matrix products of the
 entries of the continuation cocycle of the homotopy of collapse maps and of the continuation
-cocycle along `φ`. -/
+cocycle along {lean}`φ`. -/
 @[simp]
 theorem morseDirectCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E') f₁) :
     (hX₀.morseDirectCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm
@@ -379,10 +401,10 @@ theorem morseDirectCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀) (z : critic
           (fun _ ↦ rfl) T).ν y z := by
   simp [morseDirectCocycle, Matrix.mul_apply]
 
-/-- **The augmentations of the entries of the continuation cocycle of the direct map** are those
-of the continuation cocycle along `φ`: the continuation cocycle of the homotopy of collapse maps
-has Kronecker augmentation (`loopChainAugmentation_barraudCorneaCollapseCocycle_ν`), so in degree
-zero the direct map counts what the continuation map along `φ` counts. -/
+/-- *The augmentations of the entries of the continuation cocycle of the direct map* are those of
+the continuation cocycle along {lean}`φ`: the continuation cocycle of the homotopy of collapse maps
+has Kronecker augmentation ({name}`loopChainAugmentation_barraudCorneaCollapseCocycle_ν`), so in
+degree zero the direct map counts what the continuation map along {lean}`φ` counts. -/
 theorem loopChainAugmentation_morseDirectCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀)
     (z : criticalPoints 𝓘(ℝ, E') f₁) :
     loopChainAugmentation Y y₀ R
@@ -394,8 +416,8 @@ theorem loopChainAugmentation_morseDirectCocycle_ν (x : criticalPoints 𝓘(ℝ
   hX₀.loopChainAugmentation_barraudCorneaCollapseCocycle_comp_ν hf₀ hdense₀
     (comp_apply_criticalPoints_eq hθ₀ g hg) hθφ hc₀ H h₀ Tm _ x z
 
-/-- **The direct map is a single continuation map**: after the isomorphism
-`dgMorseComplexPullbackIso` reading the pulled-back coefficients through the pushed-forward
+/-- *The direct map is a single continuation map*: after the isomorphism
+{name}`dgMorseComplexPullbackIso` reading the pulled-back coefficients through the pushed-forward
 cocycle, the direct map is the continuation map of the continuation cocycle of the direct map. -/
 theorem dgMorseComplexDirectHom_eq_comp_continuationHom (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm
@@ -414,9 +436,10 @@ theorem dgMorseComplexDirectHom_eq_comp_continuationHom (𝓕 : DGLocalSystem Y 
       (hX₀.morseContinuationCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ (θ.comp φ)
         (fun _ ↦ rfl) T) 𝓕.isDGRightModule).symm
 
-/-- **The direct map is natural in the coefficients**: for a morphism `ψ : 𝓕 ⟶ 𝓖` of DG local
-systems on `(Y, y₀)`, the direct map commutes with the morphism of DG Morse complexes induced by
-`ψ` on the target and by its pullback `g^* ψ` on the source. -/
+/-- *The direct map is natural in the coefficients*: for a morphism
+$`\psi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems on $`(Y, y_0)`, the direct map
+commutes with the morphism of DG Morse complexes induced by {lean}`ψ` on the target and by its
+pullback $`g^* \psi` on the source. -/
 @[reassoc]
 theorem dgMorseComplexDirectHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (ψ : 𝓕 ⟶ 𝓖) :
     (hX₀.dgMorseComplexFunctor hf₀ hdense₀ hθ₀ hc₀ S₀).map
@@ -440,9 +463,9 @@ theorem dgMorseComplexDirectHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} 
   exact (Category.assoc _ _ _).symm.trans ((eq_whisker hP _).trans
     ((Category.assoc _ _ _).trans ((whisker_eq _ hCK).trans (Category.assoc _ _ _).symm)))
 
-/-- **The direct maps as a natural transformation**: the direct maps form a natural transformation
-from the DG Morse complex functor of `S₀` for `θ₀`, precomposed with the pullback along `g`, to the
-DG Morse complex functor of `S₁` for `θ`. -/
+/-- *The direct maps as a natural transformation*: the direct maps form a natural transformation
+from the DG Morse complex functor of {lean}`S₀` for {lean}`θ₀`, precomposed with the pullback along
+{lean}`g`, to the DG Morse complex functor of {lean}`S₁` for {lean}`θ`. -/
 def dgMorseComplexFunctorDirectHom :
     DGLocalSystem.pullback R g hg ⋙ hX₀.dgMorseComplexFunctor hf₀ hdense₀ hθ₀ hc₀ S₀ ⟶
       hX₁.dgMorseComplexFunctor hf₁ hdense₁ hθ hc₁ S₁ where
@@ -453,7 +476,7 @@ def dgMorseComplexFunctorDirectHom :
     hX₀.dgMorseComplexDirectHom_naturality φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ
       g hg H Tm T ψ
 
-/-- The components of `dgMorseComplexFunctorDirectHom` are the direct maps. -/
+/-- The components of {name}`dgMorseComplexFunctorDirectHom` are the direct maps. -/
 @[simp]
 theorem dgMorseComplexFunctorDirectHom_app (𝓕 : DGLocalSystem Y y₀ R) :
     (hX₀.dgMorseComplexFunctorDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg
@@ -462,8 +485,8 @@ theorem dgMorseComplexFunctorDirectHom_app (𝓕 : DGLocalSystem Y y₀ R) :
         Tm T 𝓕 :=
   (rfl)
 
-/-- **The direct map is a quasi-isomorphism exactly when the continuation map along `φ` is**: the
-pulled-back coefficient isomorphism and the change of collapse map, the first two factors of the
+/-- *The direct map is a quasi-isomorphism exactly when the continuation map along {lean}`φ` is*:
+the pulled-back coefficient isomorphism and the change of collapse map, the first two factors of the
 direct map, are quasi-isomorphisms under the Morse–Smale condition. -/
 theorem quasiIso_dgMorseComplexDirectHom_iff (𝓕 : DGLocalSystem Y y₀ R) :
     QuasiIso (hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g
@@ -474,11 +497,12 @@ theorem quasiIso_dgMorseComplexDirectHom_iff (𝓕 : DGLocalSystem Y y₀ R) :
     (comp_apply_criticalPoints_eq hθ₀ g hg) hθφ hc₀ H h₀ Tm 𝓕
   rw [dgMorseComplexDirectHom_def, quasiIso_iff_comp_left, quasiIso_iff_comp_left]
 
-/-- **The direct map of DG Morse complexes along `φ` with coefficient morphism `α`.** For a DG
-local system `𝓖` on `(Y₀, x₀)`, a DG local system `𝓕` on `(Y, y₀)` and a morphism
-`α : 𝓖 → g^* 𝓕`, the map induced by `α` followed by the direct map
-`dgMorseComplexDirectHom`. It goes from the DG Morse complex of `M`, evaluated through `θ₀`, with
-coefficients `𝓖`, to the DG Morse complex of `M'`, evaluated through `θ`, with coefficients `𝓕`. -/
+/-- *The direct map of DG Morse complexes along {lean}`φ` with coefficient morphism {lean}`α`.* For
+a DG local system {lean}`𝓖` on $`(Y_0, x_0)`, a DG local system {lean}`𝓕` on $`(Y, y_0)` and a
+morphism $`\alpha : \mathcal{G} \to g^* \mathcal{F}`, the map induced by {lean}`α` followed by the
+direct map {name}`dgMorseComplexDirectHom`. It goes from the DG Morse complex of {lean}`M`,
+evaluated through {lean}`θ₀`, with coefficients {lean}`𝓖`, to the DG Morse complex of {lean}`M'`,
+evaluated through {lean}`θ`, with coefficients {lean}`𝓕`. -/
 def dgMorseComplexDirectMap {𝓖 : DGLocalSystem Y₀ x₀ R} {𝓕 : DGLocalSystem Y y₀ R}
     (α : 𝓖 ⟶ (DGLocalSystem.pullback R g hg).obj 𝓕) :
     hX₀.dgMorseComplex hf₀ hdense₀ hθ₀ hc₀ S₀ 𝓖 ⟶ hX₁.dgMorseComplex hf₁ hdense₁ hθ hc₁ S₁ 𝓕 :=
@@ -486,8 +510,8 @@ def dgMorseComplexDirectMap {𝓖 : DGLocalSystem Y₀ x₀ R} {𝓕 : DGLocalSy
     hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm
       T 𝓕
 
-/-- The direct map with coefficient morphism `α` is the map induced by `α`, followed by the direct
-map. -/
+/-- The direct map with coefficient morphism {lean}`α` is the map induced by {lean}`α`, followed by
+the direct map. -/
 @[simp]
 theorem dgMorseComplexDirectMap_def {𝓖 : DGLocalSystem Y₀ x₀ R} {𝓕 : DGLocalSystem Y y₀ R}
     (α : 𝓖 ⟶ (DGLocalSystem.pullback R g hg).obj 𝓕) :
@@ -498,8 +522,9 @@ theorem dgMorseComplexDirectMap_def {𝓖 : DGLocalSystem Y₀ x₀ R} {𝓕 : D
           Tm T 𝓕 :=
   (rfl)
 
-/-- **The direct map is natural in the source coefficients**: precomposing the coefficient morphism
-with `γ : 𝓖' → 𝓖` precomposes the direct map with the map induced by `γ`. -/
+/-- *The direct map is natural in the source coefficients*: precomposing the coefficient morphism
+with $`\gamma : \mathcal{G}' \to \mathcal{G}` precomposes the direct map with the map induced by
+{lean}`γ`. -/
 @[reassoc]
 theorem dgMorseComplexFunctor_map_comp_dgMorseComplexDirectMap {𝓖 𝓖' : DGLocalSystem Y₀ x₀ R}
     {𝓕 : DGLocalSystem Y y₀ R} (γ : 𝓖' ⟶ 𝓖) (α : 𝓖 ⟶ (DGLocalSystem.pullback R g hg).obj 𝓕) :
@@ -511,9 +536,9 @@ theorem dgMorseComplexFunctor_map_comp_dgMorseComplexDirectMap {𝓖 𝓖' : DGL
   (Category.assoc _ _ _).symm.trans
     (eq_whisker ((hX₀.dgMorseComplexFunctor hf₀ hdense₀ hθ₀ hc₀ S₀).map_comp γ α).symm _)
 
-/-- **The direct map is natural in the target coefficients**: composing the coefficient morphism
-with the pullback `g^* β` of a morphism `β : 𝓕 → 𝓕'` composes the direct map with the map induced
-by `β`. -/
+/-- *The direct map is natural in the target coefficients*: composing the coefficient morphism with
+the pullback $`g^* \beta` of a morphism $`\beta : \mathcal{F} \to \mathcal{F}'` composes the direct
+map with the map induced by {lean}`β`. -/
 @[reassoc]
 theorem dgMorseComplexDirectMap_comp_dgMorseComplexFunctor_map {𝓖 : DGLocalSystem Y₀ x₀ R}
     {𝓕 𝓕' : DGLocalSystem Y y₀ R} (α : 𝓖 ⟶ (DGLocalSystem.pullback R g hg).obj 𝓕) (β : 𝓕 ⟶ 𝓕') :
@@ -528,10 +553,10 @@ theorem dgMorseComplexDirectMap_comp_dgMorseComplexFunctor_map {𝓖 : DGLocalSy
     ((Category.assoc _ _ _).symm.trans (eq_whisker ((hX₀.dgMorseComplexFunctor hf₀ hdense₀ hθ₀ hc₀
       S₀).map_comp α ((DGLocalSystem.pullback R g hg).map β)).symm _)))
 
-/-- **The direct map with a quasi-isomorphism of coefficients is a quasi-isomorphism exactly when
-the continuation map along `φ` is**: the map induced by `α` is then a quasi-isomorphism
-(`quasiIso_dgMorseComplexFunctor_map`), and so is the comparison with pulled-back coefficients
-under the Morse–Smale condition (`quasiIso_dgMorseComplexDirectHom_iff`). -/
+/-- *The direct map with a quasi-isomorphism of coefficients is a quasi-isomorphism exactly when
+the continuation map along {lean}`φ` is*: the map induced by {lean}`α` is then a quasi-isomorphism
+({name}`quasiIso_dgMorseComplexFunctor_map`), and so is the comparison with pulled-back coefficients
+under the Morse–Smale condition ({name}`quasiIso_dgMorseComplexDirectHom_iff`). -/
 theorem quasiIso_dgMorseComplexDirectMap_iff {𝓖 : DGLocalSystem Y₀ x₀ R}
     {𝓕 : DGLocalSystem Y y₀ R} {α : 𝓖 ⟶ (DGLocalSystem.pullback R g hg).obj 𝓕}
     (hα : DGRightModuleCat.IsQuasiIso α) :
@@ -553,9 +578,9 @@ variable {Y' : Type*} [TopologicalSpace Y'] {y₁ : Y'} (g' : C(Y, Y')) (hg' : g
 
 omit [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E') f₁)]
   [DecidableEq (criticalPoints 𝓘(ℝ, E) f₀)] in
-/-- **The evaluation of the continuation spaces is natural in the target**: evaluating the
-continuation configurations along `φ` through `g' ∘ θ` is evaluating them through `θ` and then
-applying `Ωg'`. -/
+/-- *The evaluation of the continuation spaces is natural in the target*: evaluating the
+continuation configurations along {lean}`φ` through $`g' \circ \theta` is evaluating them through
+{lean}`θ` and then applying $`\Omega g'`. -/
 theorem morseContinuationEvaluation_comp (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
     hX₀.morseContinuationEvaluation φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ (θ := g'.comp θ)
@@ -569,8 +594,8 @@ theorem morseContinuationEvaluation_comp (p : criticalPoints 𝓘(ℝ, E) f₀)
       toMoorePath_morseContinuationEvaluation, MoorePath.map_map]
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E) f₀)] in
-/-- **The continuation cocycle along `φ` is natural in the target**: its entries for `g' ∘ θ` are
-the images of its entries for `θ` under `C_*(Ωg')`. -/
+/-- *The continuation cocycle along {lean}`φ` is natural in the target*: its entries for
+$`g' \circ \theta` are the images of its entries for {lean}`θ` under $`C_*(\Omega g')`. -/
 theorem loopChainMap_morseContinuationCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀)
     (y : criticalPoints 𝓘(ℝ, E') f₁) :
     loopChainMap R g' hg'
@@ -583,9 +608,10 @@ theorem loopChainMap_morseContinuationCocycle_ν (x : criticalPoints 𝓘(ℝ, E
     hX₀.morseContinuationEvaluation_comp φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ g' hg']
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E) f₀)] in
-/-- **The continuation map along `φ` commutes with the pulled-back DG Morse complexes**: the
-continuation maps along `φ` for `θ`, with coefficients in `g'^* 𝓖`, and for `g' ∘ θ`, with
-coefficients in `𝓖`, correspond under `dgMorseComplexPullbackIso` on `M` and on `M'`. -/
+/-- *The continuation map along {lean}`φ` commutes with the pulled-back DG Morse complexes*: the
+continuation maps along {lean}`φ` for {lean}`θ`, with coefficients in $`g'^* \mathcal{G}`, and for
+$`g' \circ \theta`, with coefficients in {lean}`𝓖`, correspond under
+{name}`dgMorseComplexPullbackIso` on {lean}`M` and on {lean}`M'`. -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexContinuationHom
     (𝓖 : DGLocalSystem.{uM} Y' y₁ R) :
@@ -611,9 +637,9 @@ section Target
 variable {Y' : Type v} [TopologicalSpace Y'] {y₁ : Y'} (g' : C(Y, Y')) (hg' : g' y₀ = y₁)
 
 omit [Countable ι] in
-/-- **The continuation cocycle of a homotopy of collapse maps is natural in the target**: if the
-homotopy `K'` is `K` followed by `g'`, the entries of the continuation cocycle of `K'` are the
-images of those of `K` under `C_*(Ωg')`. -/
+/-- *The continuation cocycle of a homotopy of collapse maps is natural in the target*: if the
+homotopy {lean}`K'` is {lean}`K` followed by {lean}`g'`, the entries of the continuation cocycle of
+{lean}`K'` are the images of those of {lean}`K` under $`C_*(\Omega g')`. -/
 theorem loopChainMap_barraudCorneaCollapseCocycle_ν {ψ₀ ψ₁ : C(M, Y)}
     (hψ₀ : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, ψ₀ x = y₀)
     (hψ₁ : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, ψ₁ x = y₀) (K : ψ₀.Homotopy ψ₁) {ψ₀' ψ₁' : C(M, Y')}
@@ -632,10 +658,11 @@ theorem loopChainMap_barraudCorneaCollapseCocycle_ν {ψ₀ ψ₁ : C(M, Y)}
   · rw [map_zero]
 
 omit [Countable ι] in
-/-- **The continuation map of a homotopy of collapse maps commutes with the pulled-back DG Morse
-complexes**: if the homotopy `K'` from `g' ∘ ψ₀` to `g' ∘ ψ₁` is `K` followed by `g'`, the
-continuation maps of `K`, with coefficients in `g'^* 𝓖`, and of `K'`, with coefficients in `𝓖`,
-correspond under `dgMorseComplexPullbackIso`. -/
+/-- *The continuation map of a homotopy of collapse maps commutes with the pulled-back DG Morse
+complexes*: if the homotopy {lean}`K'` from $`g' \circ \psi_0` to $`g' \circ \psi_1` is {lean}`K`
+followed by {lean}`g'`, the continuation maps of {lean}`K`, with coefficients in
+$`g'^* \mathcal{G}`, and of {lean}`K'`, with coefficients in {lean}`𝓖`, correspond under
+{name}`dgMorseComplexPullbackIso`. -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexCollapseHom {ψ₀ ψ₁ : C(M, Y)}
     (hψ₀ : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, ψ₀ x = y₀)
@@ -653,11 +680,13 @@ theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexCollapseHom {ψ₀ ψ�
     hf₀ hdense₀ hψ₁ hc₀ S₀ _ _
     (hX₀.loopChainMap_barraudCorneaCollapseCocycle_ν hf₀ hc₀ hdense₀ Tm g' hg' hψ₀ hψ₁ K _ _ hK) 𝓖
 
-/-- **The direct map is natural in the target**: for a based map `g' : (Y, y₀) → (Y', y₁)`, a DG
-local system `𝓖` on `(Y', y₁)` and a homotopy `H'` from `g' ∘ g ∘ θ₀` to `g' ∘ θ ∘ φ` that is `H`
-followed by `g'`, the direct map along `φ` for `θ` and `g`, with coefficients in `g'^* 𝓖`, followed
-by the pullback isomorphism on `M'`, is the direct map along `φ` for `g' ∘ θ` and `g' ∘ g`, with
-coefficients in `𝓖`, preceded by the composition isomorphism of the pullbacks along `g` and `g'`. -/
+/-- *The direct map is natural in the target*: for a based map $`g' : (Y, y_0) \to (Y', y_1)`, a DG
+local system {lean}`𝓖` on $`(Y', y_1)` and a homotopy {lean}`H'` from $`g' \circ g \circ \theta_0`
+to $`g' \circ \theta \circ \varphi` that is {lean}`H` followed by {lean}`g'`, the direct map along
+{lean}`φ` for {lean}`θ` and {lean}`g`, with coefficients in $`g'^* \mathcal{G}`, followed by the
+pullback isomorphism on {lean}`M'`, is the direct map along {lean}`φ` for $`g' \circ \theta` and
+$`g' \circ g`, with coefficients in {lean}`𝓖`, preceded by the composition isomorphism of the
+pullbacks along {lean}`g` and {lean}`g'`. -/
 theorem dgMorseComplexDirectHom_comp_dgMorseComplexPullbackIso_hom
     {H' : ((g'.comp g).comp θ₀).Homotopy ((g'.comp θ).comp φ)} (hH : ∀ p, H' p = g' (H p))
     (𝓖 : DGLocalSystem.{uM} Y' y₁ R) :

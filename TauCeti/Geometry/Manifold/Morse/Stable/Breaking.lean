@@ -12,88 +12,95 @@ import TauCeti.Dynamics.Flow.Breaking
 import TauCeti.Dynamics.Flow.ConnectingOrbit
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breaking of trajectories and finiteness of index-one trajectories on a compact manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, and `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition. This file proves that for critical points `p`
-and `q` with `ind p = ind q + 1`, and a value `c` strictly between `f q` and `f p`, the level slice
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, and $`X` a pseudo-gradient
+field adapted to $`f` satisfying the Morse–Smale condition. This file proves that for critical
+points $`p` and $`q` with $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and a value $`c`
+strictly between $`f(q)` and $`f(p)`, the level slice
 
-`W^u(p) ∩ W^s(q) ∩ {f = c}`
+$`W^u(p) \cap W^s(q) \cap \{f = c\}`
 
-is finite. Since `f` decreases strictly from `f p` to `f q` along every trajectory from `p` to
-`q`, each such trajectory crosses the level `c` exactly once, so the slice represents the
-unparametrized trajectories from `p` to `q`, which the mod-two Morse boundary counts.
+is finite. Since $`f` decreases strictly from $`f(p)` to $`f(q)` along every trajectory from $`p` to
+$`q`, each such trajectory crosses the level $`c` exactly once, so the slice represents the
+unparametrized trajectories from $`p` to $`q`, which the mod-two Morse boundary counts.
 
 The slice is closed, hence compact, and discrete.
 
-* **Closedness** comes from the way trajectories break. If points of an invariant set disjoint from
-  `W^s(x)` accumulate on `W^s(x)`, their orbits follow the limit into `x`, linger there and leave
-  along `W^u(x)`, so the closure of the set also meets `W^u(x)` away from `x`. This is
-  `Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`, applied in a metric
-  compatible with the topology of `M`, around a ball containing no other critical point. Iterating
-  it, along the strict decrease of `f` through the finitely many critical points, shows that the
-  closure of `W^s(q)` meets the stable manifolds only of points from which a chain of trajectories
-  runs to `q`, and the closure of `W^u(p)` meets the unstable manifolds only of points to which a
-  chain of trajectories runs from `p`. As the Morse index drops along each trajectory under the
-  Morse–Smale condition, besides `W^s(q)` itself, the closure of `W^s(q)` meets the stable
-  manifolds only of critical points of index larger than `ind q`, and besides `W^u(p)` itself, the
-  closure of `W^u(p)` meets the unstable manifolds only of critical points of index smaller than
-  `ind p`. When the indices differ by one, a limit of points of the
-  slice can therefore only lie on a trajectory from `p` to `q`.
-* **Discreteness** comes from transversality: under the Morse–Smale condition the slice is
+* *Closedness* comes from the way trajectories break. If points of an invariant set disjoint from
+  $`W^s(x)` accumulate on $`W^s(x)`, their orbits follow the limit into $`x`, linger there and leave
+  along $`W^u(x)`, so the closure of the set also meets $`W^u(x)` away from $`x`. This is
+  {name}`Flow.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`, applied in a
+  metric compatible with the topology of $`M`, around a ball containing no other critical point.
+  Iterating it, along the strict decrease of $`f` through the finitely many critical points, shows
+  that the closure of $`W^s(q)` meets the stable manifolds only of points from which a chain of
+  trajectories runs to $`q`, and the closure of $`W^u(p)` meets the unstable manifolds only of
+  points to which a chain of trajectories runs from $`p`. As the Morse index drops along each
+  trajectory under the Morse–Smale condition, besides $`W^s(q)` itself, the closure of $`W^s(q)`
+  meets the stable manifolds only of critical points of index larger than $`\operatorname{ind}(q)`,
+  and besides $`W^u(p)` itself, the closure of $`W^u(p)` meets the unstable manifolds only of
+  critical points of index smaller than $`\operatorname{ind}(p)`. When the indices differ by one, a
+  limit of points of the slice can therefore only lie on a trajectory from $`p` to $`q`.
+* *Discreteness* comes from transversality: under the Morse–Smale condition the slice is
   discrete when the indices differ by one, by
-  `TauCeti.IsAdaptedPseudoGradient.isDiscrete_unstableSet_inter_stableSet_level`.
+  {name}`TauCeti.IsAdaptedPseudoGradient.isDiscrete_unstableSet_inter_stableSet_level`.
 
-These are the manifold forms of the results of `TauCeti.Analysis.Calculus.Morse.Breaking` for a
-negative-gradient flow on a vector space. On a compact manifold, compactness is supplied by the
-ambient space.
+These are the manifold forms of the results of
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Breaking` for a negative-gradient flow on a vector
+space. On a compact manifold, compactness is supplied by the ambient space.
 
 ## Main results
 
-* `IsAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet` and its time
-  reversal: a sequence converging into a stable (respectively unstable) manifold from outside it
-  has orbit points, at times tending to `+∞` (respectively `-∞`), converging to the unstable
-  (respectively stable) manifold.
-* `IsAdaptedPseudoGradient.frequently_mem_or_exists_tendsto_mem_unstableSet`: orbit segments of
-  lengths tending to `+∞`, starting near a point of `W^s(x)`, either frequently end near `x`, or
-  leave a neighbourhood of `x` before their ends at points converging to a point of `W^u(x)` other
-  than `x`.
-* `IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`: the times taking points
-  near `W^s(x)` to points near `W^u(x)` below them tend to `+∞`.
-* `IsAdaptedPseudoGradient.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet)}`IsAdaptedPseudoGradient.exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet`
+  and its time reversal: a sequence converging into a stable (respectively unstable) manifold from
+  outside it has orbit points, at times tending to $`+\infty` (respectively $`-\infty`), converging
+  to the unstable (respectively stable) manifold.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.frequently_mem_or_exists_tendsto_mem_unstableSet)}`IsAdaptedPseudoGradient.frequently_mem_or_exists_tendsto_mem_unstableSet`:
+  orbit segments of lengths tending to $`+\infty`, starting near a point of $`W^s(x)`, either
+  frequently end near $`x`, or leave a neighbourhood of $`x` before their ends at points converging
+  to a point of $`W^u(x)` other than $`x`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet)}`IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`:
+  the times taking points near $`W^s(x)` to points near $`W^u(x)` below them tend to $`+\infty`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet)}`IsAdaptedPseudoGradient.exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet`
   and its time reversal: limits of trajectories break at a critical point.
-* `reflTransGen_of_mem_closure_unstableSet` and its time reversal
-  `reflTransGen_of_mem_closure_stableSet`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: if the closure of `W^u(p)` meets `W^u(a)`, then a chain of
-  trajectories runs from `p` to `a` (respectively, if the closure of `W^s(q)` meets `W^s(b)`, then
-  a chain of trajectories runs from `b` to `q`).
-* `IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet` and its time
-  reversal `IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_unstableSet_inter_unstableSet`, in
-  the namespace `TauCeti.IsAdaptedPseudoGradient`:
-  the Morse index strictly increases (respectively decreases) at the critical points other than `q`
-  (respectively `p`) whose stable (respectively unstable) manifolds meet the closure of `W^s(q)`
-  (respectively `W^u(p)`).
-* `IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_unstableSet_inter_unstableSet`
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_unstableSet)}`reflTransGen_of_mem_closure_unstableSet`
   and its time reversal
-  `IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_stableSet_inter_stableSet`, in
-  the namespace `TauCeti.IsAdaptedPseudoGradient`: when the index drops by exactly one, a critical
-  point whose unstable manifold meets the closure of `W^u(p)` is joined to `p` by a trajectory,
-  and dually for the stable manifolds meeting the closure of `W^s(q)`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level`:
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_stableSet)}`reflTransGen_of_mem_closure_stableSet`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: if the closure of $`W^u(p)` meets
+  $`W^u(a)`, then a chain of trajectories runs from $`p` to $`a` (respectively, if the closure of
+  $`W^s(q)` meets $`W^s(b)`, then a chain of trajectories runs from $`b` to $`q`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet)}`IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet`
+  and its time reversal
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_unstableSet_inter_unstableSet)}`IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_unstableSet_inter_unstableSet`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the Morse index strictly increases
+  (respectively decreases) at the critical points other than $`q` (respectively $`p`) whose stable
+  (respectively unstable) manifolds meet the closure of $`W^s(q)` (respectively $`W^u(p)`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_unstableSet_inter_unstableSet)}`IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_unstableSet_inter_unstableSet`
+  and its time reversal
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_stableSet_inter_stableSet)}`IsMorseSmale.nonempty_unstableSet_inter_stableSet_of_mem_closure_stableSet_inter_stableSet`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: when the index drops by exactly one, a
+  critical point whose unstable manifold meets the closure of $`W^u(p)` is joined to $`p` by a
+  trajectory, and dually for the stable manifolds meeting the closure of $`W^s(q)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level`:
   an index-one level slice is closed.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_unstableSet_inter_stableSet_inter_level`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_unstableSet_inter_stableSet_inter_level`:
   an index-one level slice is finite.
-* `IsMorseSmale.mem_of_tendsto_upperLevelPoint_of_mem_unstableSet` and its time reversal
-  `IsMorseSmale.mem_of_tendsto_lowerLevelPoint_of_mem_stableSet`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: when a sequence of `W^u(p)` (respectively `W^s(r)`) breaks at
-  a critical point of adjacent index, the limits of its points on an intermediate level lie on a
-  trajectory from `p` (respectively to `r`) to (respectively from) that critical point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.mem_of_tendsto_upperLevelPoint_of_mem_unstableSet)}`IsMorseSmale.mem_of_tendsto_upperLevelPoint_of_mem_unstableSet`
+  and its time reversal
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.mem_of_tendsto_lowerLevelPoint_of_mem_stableSet)}`IsMorseSmale.mem_of_tendsto_lowerLevelPoint_of_mem_stableSet`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: when a sequence of $`W^u(p)`
+  (respectively $`W^s(r)`) breaks at a critical point of adjacent index, the limits of its points on
+  an intermediate level lie on a trajectory from $`p` (respectively to $`r`) to (respectively from)
+  that critical point.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness of spaces of trajectories).
 -/
 
@@ -114,10 +121,11 @@ namespace IsAdaptedPseudoGradient
 variable (hX : IsAdaptedPseudoGradient f X)
 include hX
 
-/-- **Sequences converging into a stable manifold break at its critical point.** Let `x` be a
-point and `u` a sequence converging to a point `y` of the stable manifold `W^s(x)`, with infinitely
-many terms off `W^s(x)`. Then along a subsequence, the points of the orbits of `u` at times tending
-to `+∞` converge to a point of the unstable manifold `W^u(x)` other than `x`. -/
+/-- *Sequences converging into a stable manifold break at its critical point.* Let {lean}`x` be a
+point and {lean}`u` a sequence converging to a point {lean}`y` of the stable manifold $`W^s(x)`,
+with infinitely many terms off $`W^s(x)`. Then along a subsequence, the points of the orbits of
+{lean}`u` at times tending to $`+\infty` converge to a point of the unstable manifold $`W^u(x)`
+other than {lean}`x`. -/
 theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.stableSet x) {u : ℕ → M} (hu : Tendsto u atTop (𝓝 y))
     (hux : ∃ᶠ n in atTop, u n ∉ hX.flow.stableSet x) :
@@ -139,12 +147,13 @@ theorem exists_tendsto_mem_unstableSet_of_tendsto_mem_stableSet (hf : IsMorse �
   rw [h, dist_self] at hzx
   exact (half_pos hε).ne hzx
 
-/-- **Long orbit segments break at their initial critical point.** Let `u n` converge to a point
-`y` of the stable manifold `W^s(x)`, and let times `T n` tend to `+∞`. For every neighbourhood `U`
-of `x`, either the endpoints `flow (T n) (u n)` frequently lie in `U`, or the segments leave some
-neighbourhood of `x` contained in `U` before their ends: along indices `n k → ∞` and times
-`t k → +∞` with `t k ≤ T (n k)`, the points `flow (t k) (u (n k))` converge to a point of the
-unstable manifold `W^u(x)` other than `x`. -/
+/-- *Long orbit segments break at their initial critical point.* Let $`u(n)` converge to a point
+{lean}`y` of the stable manifold $`W^s(x)`, and let times $`T(n)` tend to $`+\infty`. For every
+neighbourhood {lean}`U` of {lean}`x`, either the endpoints $`\operatorname{flow}(T(n), u(n))`
+frequently lie in {lean}`U`, or the segments leave some neighbourhood of {lean}`x` contained in
+{lean}`U` before their ends: along indices $`n k \to \infty` and times $`t k \to +\infty` with
+$`t(k) \le T(n(k))`, the points $`\operatorname{flow}(t(k), u(n(k)))` converge to a point of the
+unstable manifold $`W^u(x)` other than {lean}`x`. -/
 theorem frequently_mem_or_exists_tendsto_mem_unstableSet (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.stableSet x) {u : ℕ → M} (hu : Tendsto u atTop (𝓝 y)) {T : ℕ → ℝ}
     (hT : Tendsto T atTop atTop) {U : Set M} (hU : U ∈ 𝓝 x) :
@@ -170,10 +179,11 @@ theorem frequently_mem_or_exists_tendsto_mem_unstableSet (hf : IsMorse 𝓘(ℝ,
   rw [h, dist_self] at hzr
   exact (half_pos hε).ne hzr
 
-/-- **Sequences converging into an unstable manifold break at its critical point.** Let `x` be a
-point and `u` a sequence converging to a point `y` of the unstable manifold `W^u(x)`, with
-infinitely many terms off `W^u(x)`. Then along a subsequence, the points of the orbits of `u` at
-times tending to `-∞` converge to a point of the stable manifold `W^s(x)` other than `x`. -/
+/-- *Sequences converging into an unstable manifold break at its critical point.* Let {lean}`x` be a
+point and {lean}`u` a sequence converging to a point {lean}`y` of the unstable manifold $`W^u(x)`,
+with infinitely many terms off $`W^u(x)`. Then along a subsequence, the points of the orbits of
+{lean}`u` at times tending to $`-\infty` converge to a point of the stable manifold $`W^s(x)` other
+than {lean}`x`. -/
 theorem exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.unstableSet x) {u : ℕ → M} (hu : Tendsto u atTop (𝓝 y))
     (hux : ∃ᶠ n in atTop, u n ∉ hX.flow.unstableSet x) :
@@ -195,11 +205,12 @@ theorem exists_tendsto_mem_stableSet_of_tendsto_mem_unstableSet (hf : IsMorse �
   rw [h, dist_self] at hzx
   exact (half_pos hε).ne hzx
 
-/-- **Passage times near a critical point diverge.** Let `yₙ` tend to a point `y₀` of `W^s(x)`,
-and let times `tₙ` carry `yₙ` along the flow to points tending to a point `z₀` of `W^u(x)` below
-`y₀`, `f z₀ < f y₀`, as for the two points of a trajectory broken at `x`. Then `tₙ → +∞`: no time
-takes `y₀` to `z₀`, so the times are unbounded (`Flow.tendsto_abs_atTop_of_forall_apply_ne`), and
-they are eventually positive since `f` decreases along the flow. -/
+/-- *Passage times near a critical point diverge.* Let $`y_n` tend to a point {lean}`y₀` of
+$`W^s(x)`, and let times $`t_n` carry $`y_n` along the flow to points tending to a point {lean}`z₀`
+of $`W^u(x)` below {lean}`y₀`, {lean}`f z₀ < f y₀`, as for the two points of a trajectory broken at
+{lean}`x`. Then $`t_n \to +\infty`: no time takes {lean}`y₀` to {lean}`z₀`, so the times are
+unbounded ({name}`Flow.tendsto_abs_atTop_of_forall_apply_ne`), and they are eventually positive
+since {lean}`f` decreases along the flow. -/
 theorem tendsto_atTop_of_tendsto_flow_of_mem_stableSet {y₀ z₀ : M}
     (hy₀ : y₀ ∈ hX.flow.stableSet x) (hz₀ : z₀ ∈ hX.flow.unstableSet x) (hlt : f z₀ < f y₀)
     {ι : Type*} {l : Filter ι} {y : ι → M} {t : ι → ℝ} (hy : Tendsto y l (𝓝 y₀))
@@ -226,10 +237,10 @@ theorem tendsto_atTop_of_tendsto_flow_of_mem_stableSet {y₀ z₀ : M}
     exact hn₁.trans hn₂
   exact habs.congr' (hpos.mono fun _ hn ↦ abs_of_pos hn)
 
-/-- **Limits of trajectories break at a critical point.** Let `x` be a critical point of the Morse
-function `f`, and `S` a set invariant under the flow and disjoint from the stable manifold `W^s(x)`.
-If the closure of `S` meets `W^s(x)`, then it also meets the unstable manifold `W^u(x)` at a point
-other than `x`. -/
+/-- *Limits of trajectories break at a critical point.* Let {lean}`x` be a critical point of the
+Morse function {lean}`f`, and {lean}`S` a set invariant under the flow and disjoint from the stable
+manifold $`W^s(x)`. If the closure of {lean}`S` meets $`W^s(x)`, then it also meets the unstable
+manifold $`W^u(x)` at a point other than {lean}`x`. -/
 theorem exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet
     (hf : IsMorse 𝓘(ℝ, E) f) {S : Set M} (hS : IsInvariant hX.flow S)
     (hSx : Disjoint S (hX.flow.stableSet x)) {y : M} (hy : y ∈ closure S ∩ hX.flow.stableSet x) :
@@ -241,10 +252,10 @@ theorem exists_mem_closure_inter_unstableSet_of_mem_closure_inter_stableSet
       (Frequently.of_forall fun n ↦ hSx.notMem_of_mem_left (huS n))
   exact ⟨z, ⟨mem_closure_of_tendsto hlim (Eventually.of_forall fun k ↦ hS _ (huS _)), hz⟩, hzx⟩
 
-/-- **Limits of trajectories break at a critical point, in backward time.** Let `x` be a critical
-point of the Morse function `f`, and `S` a set invariant under the flow and disjoint from the
-unstable manifold `W^u(x)`. If the closure of `S` meets `W^u(x)`, then it also meets the stable
-manifold `W^s(x)` at a point other than `x`. -/
+/-- *Limits of trajectories break at a critical point, in backward time.* Let {lean}`x` be a
+critical point of the Morse function {lean}`f`, and {lean}`S` a set invariant under the flow and
+disjoint from the unstable manifold $`W^u(x)`. If the closure of {lean}`S` meets $`W^u(x)`, then it
+also meets the stable manifold $`W^s(x)` at a point other than {lean}`x`. -/
 theorem exists_mem_closure_inter_stableSet_of_mem_closure_inter_unstableSet
     (hf : IsMorse 𝓘(ℝ, E) f) {S : Set M} (hS : IsInvariant hX.flow S)
     (hSx : Disjoint S (hX.flow.unstableSet x)) {y : M}
@@ -258,8 +269,9 @@ theorem exists_mem_closure_inter_stableSet_of_mem_closure_inter_unstableSet
   exact ⟨z, ⟨mem_closure_of_tendsto hlim (Eventually.of_forall fun k ↦ hS _ (huS _)), hz⟩, hzx⟩
 
 omit hX in
-/-- **The closure of `W^u(p)` meets only unstable manifolds below `p`.** If a point of the closure
-of `W^u(p)` lies on `W^u(a)`, then a chain of trajectories runs from `p` to `a`. -/
+/-- *The closure of $`W^u(p)` meets only unstable manifolds below {lean}`p`.* If a point of the
+closure of $`W^u(p)` lies on $`W^u(a)`, then a chain of trajectories runs from {lean}`p` to
+{lean}`a`. -/
 theorem reflTransGen_of_mem_closure_unstableSet {hX : IsAdaptedPseudoGradient f X}
     (hf : IsMorse 𝓘(ℝ, E) f) {p a y : M}
     (hy : y ∈ closure (hX.flow.unstableSet p)) (hya : y ∈ hX.flow.unstableSet a) :
@@ -289,8 +301,9 @@ theorem reflTransGen_of_mem_closure_unstableSet {hX : IsAdaptedPseudoGradient f 
     exact (ih _ (hn ▸ hlt) hz.1 hzb rfl).tail (flowsTo_iff.2 ⟨z, hzb, hz.2⟩)
 
 omit hX in
-/-- **The closure of `W^s(q)` meets only stable manifolds above `q`.** If a point of the closure of
-`W^s(q)` lies on `W^s(b)`, then a chain of trajectories runs from `b` to `q`. -/
+/-- *The closure of $`W^s(q)` meets only stable manifolds above {lean}`q`.* If a point of the
+closure of $`W^s(q)` lies on $`W^s(b)`, then a chain of trajectories runs from {lean}`b` to
+{lean}`q`. -/
 theorem reflTransGen_of_mem_closure_stableSet {hX : IsAdaptedPseudoGradient f X}
     (hf : IsMorse 𝓘(ℝ, E) f) {q b y : M}
     (hy : y ∈ closure (hX.flow.stableSet q)) (hyb : y ∈ hX.flow.stableSet b) :
@@ -315,9 +328,9 @@ theorem reflTransGen_of_mem_closure_stableSet {hX : IsAdaptedPseudoGradient f X}
     exact .head (flowsTo_iff.2 ⟨z, hz.2, hza⟩) (ih _ (hn ▸ hlt) hz.1 hza rfl)
 
 omit hX in
-/-- **The Morse index increases along a broken forward limit.** Under the Morse–Smale condition, if
-the closure of the stable manifold of a critical point `q` meets the stable manifold of a different
-critical point `b`, then `ind q < ind b`. -/
+/-- *The Morse index increases along a broken forward limit.* Under the Morse–Smale condition, if
+the closure of the stable manifold of a critical point {lean}`q` meets the stable manifold of a
+different critical point {lean}`b`, then $`\operatorname{ind}(q) < \operatorname{ind}(b)`. -/
 theorem IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stableSet
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {b q : M}
     (hbq : b ≠ q)
@@ -328,9 +341,9 @@ theorem IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_stableSet_inter_stable
     hbq.symm
 
 omit hX in
-/-- **The Morse index decreases along a broken backward limit.** Under the Morse–Smale condition, if
-the closure of the unstable manifold of a point `p` meets the unstable manifold of a different
-critical point `a`, then `ind a < ind p`. -/
+/-- *The Morse index decreases along a broken backward limit.* Under the Morse–Smale condition, if
+the closure of the unstable manifold of a point {lean}`p` meets the unstable manifold of a different
+critical point {lean}`a`, then $`\operatorname{ind}(a) < \operatorname{ind}(p)`. -/
 theorem IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_unstableSet_inter_unstableSet
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {a p : M}
     (hap : a ≠ p)
@@ -343,9 +356,10 @@ theorem IsMorseSmale.manifoldMorseIndex_lt_of_mem_closure_unstableSet_inter_unst
 namespace IsMorseSmale
 
 omit hX in
-/-- **A broken backward limit at an adjacent index is a trajectory.** Under the Morse–Smale
-condition, if the closure of the unstable manifold of a point `p` meets the unstable manifold of a
-different critical point `a` with `ind a + 1 = ind p`, then some trajectory runs from `p` to `a`. -/
+/-- *A broken backward limit at an adjacent index is a trajectory.* Under the Morse–Smale condition,
+if the closure of the unstable manifold of a point {lean}`p` meets the unstable manifold of a
+different critical point {lean}`a` with $`\operatorname{ind}(a) + 1 = \operatorname{ind}(p)`, then
+some trajectory runs from {lean}`p` to {lean}`a`. -/
 theorem nonempty_unstableSet_inter_stableSet_of_mem_closure_unstableSet_inter_unstableSet
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {a p : M}
     (hap : a ≠ p)
@@ -370,9 +384,10 @@ theorem nonempty_unstableSet_inter_stableSet_of_mem_closure_unstableSet_inter_un
   omega
 
 omit hX in
-/-- **A broken forward limit at an adjacent index is a trajectory.** Under the Morse–Smale
-condition, if the closure of the stable manifold of a point `q` meets the stable manifold of a
-different critical point `b` with `ind b = ind q + 1`, then some trajectory runs from `b` to `q`. -/
+/-- *A broken forward limit at an adjacent index is a trajectory.* Under the Morse–Smale condition,
+if the closure of the stable manifold of a point {lean}`q` meets the stable manifold of a different
+critical point {lean}`b` with $`\operatorname{ind}(b) = \operatorname{ind}(q) + 1`, then some
+trajectory runs from {lean}`b` to {lean}`q`. -/
 theorem nonempty_unstableSet_inter_stableSet_of_mem_closure_stableSet_inter_stableSet
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {b q : M}
     (hbq : b ≠ q)
@@ -399,9 +414,10 @@ theorem nonempty_unstableSet_inter_stableSet_of_mem_closure_stableSet_inter_stab
 end IsMorseSmale
 
 omit hX in
-/-- **An index-one level slice is closed.** Under the Morse–Smale condition, if the critical points
-`p` and `q` have Morse indices differing by one, then the points of the trajectories from `p` to `q`
-lying on a level `c` strictly between `f q` and `f p` form a closed set. -/
+/-- *An index-one level slice is closed.* Under the Morse–Smale condition, if the critical points
+{lean}`p` and {lean}`q` have Morse indices differing by one, then the points of the trajectories
+from {lean}`p` to {lean}`q` lying on a level {lean}`c` strictly between {lean}`f q` and {lean}`f p`
+form a closed set. -/
 theorem IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p q : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) {c : ℝ}
@@ -456,11 +472,11 @@ theorem IsMorseSmale.isClosed_unstableSet_inter_stableSet_inter_level
   exact ⟨⟨hya, hyb⟩, hyc⟩
 
 omit hX in
-/-- **Finiteness of the index-one trajectories.** Under the Morse–Smale condition, if the critical
-points `p` and `q` have Morse indices differing by one, then only finitely many trajectories run
-from `p` to `q`: their points on any level `c` form a finite set, which is empty unless `c` lies
-strictly between `f q` and `f p`. This is the finiteness behind the coefficients of the mod-two
-Morse boundary. -/
+/-- *Finiteness of the index-one trajectories.* Under the Morse–Smale condition, if the critical
+points {lean}`p` and {lean}`q` have Morse indices differing by one, then only finitely many
+trajectories run from {lean}`p` to {lean}`q`: their points on any level {lean}`c` form a finite set,
+which is empty unless {lean}`c` lies strictly between {lean}`f q` and {lean}`f p`. This is the
+finiteness behind the coefficients of the mod-two Morse boundary. -/
 theorem IsMorseSmale.finite_unstableSet_inter_stableSet_inter_level
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p q : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) (c : ℝ) :
@@ -479,11 +495,12 @@ theorem IsMorseSmale.finite_unstableSet_inter_stableSet_inter_level
 namespace IsMorseSmale
 
 omit hX in
-/-- **Level points of a sequence breaking at the source.** Let `u n` be points of `W^u(p)`
-converging to a point `y` of `W^u(a)`, where `ind p = ind a + 1`. If the points of their orbits on
-the levels `max (f (u n)) c`, for `f a < c < f p`, converge to `w`, then `w` lies on a trajectory
-from `p` to `a`, on the level `c`: the orbits of the `u n` break at `a`, and their level points
-follow the first component. -/
+/-- *Level points of a sequence breaking at the source.* Let $`u(n)` be points of $`W^u(p)`
+converging to a point {lean}`y` of $`W^u(a)`, where
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1`. If the points of their orbits on the levels
+$`\max(f(u(n)), c)`, for $`f(a) < c < f(p)`, converge to {lean}`w`, then {lean}`w` lies on a
+trajectory from {lean}`p` to {lean}`a`, on the level {lean}`c`: the orbits of the $`u(n)` break at
+{lean}`a`, and their level points follow the first component. -/
 theorem mem_of_tendsto_upperLevelPoint_of_mem_unstableSet {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p a y w : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f a + 1)
@@ -533,11 +550,12 @@ theorem mem_of_tendsto_upperLevelPoint_of_mem_unstableSet {hX : IsAdaptedPseudoG
   exact tendsto_nhds_unique (hw'.comp hn) (h1.congr' h2) ▸ ⟨hmem, hc⟩
 
 omit hX in
-/-- **Level points of a sequence breaking at the target.** Let `u n` be points of `W^s(r)`
-converging to a point `y` of `W^s(b)`, where `ind b = ind r + 1`. If the points of their orbits on
-the levels `min (f (u n)) c`, for `f r < c < f b`, converge to `w`, then `w` lies on a trajectory
-from `b` to `r`, on the level `c`: the orbits of the `u n` break at `b`, and their level points
-follow the last component. -/
+/-- *Level points of a sequence breaking at the target.* Let $`u(n)` be points of $`W^s(r)`
+converging to a point {lean}`y` of $`W^s(b)`, where
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`. If the points of their orbits on the levels
+$`\min(f(u(n)), c)`, for $`f(r) < c < f(b)`, converge to {lean}`w`, then {lean}`w` lies on a
+trajectory from {lean}`b` to {lean}`r`, on the level {lean}`c`: the orbits of the $`u(n)` break at
+{lean}`b`, and their level points follow the last component. -/
 theorem mem_of_tendsto_lowerLevelPoint_of_mem_stableSet {hX : IsAdaptedPseudoGradient f X}
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {b r y w : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f b = manifoldMorseIndex 𝓘(ℝ, E) f r + 1)

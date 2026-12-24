@@ -7,60 +7,63 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Geometry.Manifold.Morse.Bott.LinearOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits near a broken trajectory cross the Morse chart linearly
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact manifold, linear in a
-Morse chart `φ` at a critical point `x`: in the coordinates of `φ`, where
-`f = f x + (1/2) Σᵢ wᵢ zᵢ²` with weights `wᵢ = ±1`, the flow of `X` is the linear flow
-`Λ_t z = (e^{-wᵢ t} zᵢ)ᵢ` for as long as this linear orbit stays in the chart.
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact manifold, linear in a
+Morse chart $`\varphi` at a critical point $`x`: in the coordinates of $`\varphi`, where
+$`f = f x + (1/2) \Sigma_i w_i z_i^2` with weights $`w_i = \pm1`, the flow of $`X` is the linear
+flow $`\Lambda_t z = (e^{-w_i t} z_i)_i` for as long as this linear orbit stays in the chart.
 
-Consider a broken trajectory through `x`: a point `y₀` of the stable manifold `W^s(x)`, with a time
-`a` of linear forward flow in `φ`, and a point `z₀` of the unstable manifold `W^u(x)`, with a time
-`b` of linear backward flow. Let `yₙ → y₀` be points whose orbits pass near `z₀`:
-`Φ_{Tₙ} yₙ → z₀`. This file shows that for all large `n` the orbit of `yₙ` crosses the chart along
-its linear flow between the times `a` and `Tₙ - b`: the linear orbit of the coordinates of
-`Φ_a yₙ` stays in the chart for the times between `0` and `Tₙ - a - b`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`). This is
-the hypothesis `hcross` of the λ-lemma on unstable frames near a broken trajectory
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`), so the convergence
-of comparison maps near a broken trajectory
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`) holds for every
-sequence of orbits converging to a broken trajectory.
+Consider a broken trajectory through $`x`: a point $`y_0` of the stable manifold $`W^s(x)`, with a
+time $`a` of linear forward flow in $`\varphi`, and a point $`z_0` of the unstable manifold
+$`W^u(x)`, with a time $`b` of linear backward flow. Let $`y_n \to y_0` be points whose orbits pass
+near $`z_0`: $`\Phi_{T_n} y_n \to z_0`. This file shows that for all large $`n` the orbit of $`y_n`
+crosses the chart along its linear flow between the times $`a` and $`T_n - b`: the linear orbit of
+the coordinates of $`\Phi_a y_n` stays in the chart for the times between $`0` and $`T_n - a - b`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`). This
+is the crossing hypothesis of the λ-lemma on unstable frames near a broken trajectory
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Frame")}`TauCeti.IsAdaptedPseudoGradient.tendsto_mvfderiv_comp_unstableFrame_flow`),
+so the convergence of comparison maps near a broken trajectory
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Broken.Comparison")}`TauCeti.IsAdaptedPseudoGradient.tendsto_trajectoryComparison_of_broken`)
+holds for every sequence of orbits converging to a broken trajectory.
 
 ## Proof
 
-The linear orbit of the coordinates `w₀` of `Φ_a y₀` stays in the chart and has no coordinates of
-negative weight. The model statement
-(`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`, in
-`TauCeti.Geometry.Manifold.Morse.Bott.LinearOrbit`) says that for every `w`
-near `w₀`, either the whole forward linear orbit of `w` stays in the chart, or it stays in the chart
-up to a time `e` at which the quadratic form `(1/2) Σᵢ wᵢ zᵢ²` is at most `-c`, for a constant
-`c > 0` independent of `w`. Indeed, up to a fixed time the orbit of `w` follows that of `w₀`;
+The linear orbit of the coordinates $`w_0` of $`\Phi_a y_0` stays in the chart and has no
+coordinates of negative weight. The model statement
+({name}`TauCeti.MorseBottChart.exists_pos_eventually_forall_linearFlow_mem_or_exists_le_neg`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.LinearOrbit`) says that for every $`w` near $`w_0`,
+either the whole forward linear orbit of $`w` stays in the chart, or it stays in the chart up to a
+time $`e` at which the quadratic form $`(1/2) \Sigma_i w_i z_i^2` is at most $`-c`, for a constant
+$`c > 0` independent of $`w`. Indeed, up to a fixed time the orbit of $`w` follows that of $`w_0`;
 then it lies in a small cube about the origin, in which the coordinates of positive weight keep
-shrinking, until the coordinates of negative weight have grown to the size of the cube, which
-makes the quadratic form negative.
+shrinking, until the coordinates of negative weight have grown to the size of the cube, which makes
+the quadratic form negative.
 
 Running the flow backwards, the same holds for the backward linear orbit of the coordinates of
-`Φ_{Tₙ - b} yₙ`, near those of `Φ_{-b} z₀`, with a quadratic form at least `c`. As long as a
-linear orbit stays in the chart it is the actual orbit
-(`TauCeti.IsAdaptedPseudoGradient.coord_toChart_flow_add`), so `f` is below `f x - c` at the time
-`a + e` and above `f x + c` at the time `Tₙ - b - e'`. Since `f` does not increase along the
-flow, the second time is the earlier one: the forward and the backward linear pieces of the orbit
-overlap, and together they cover the whole crossing.
+$`\Phi_{T_n - b} y_n`, near those of $`\Phi_{-b} z_0`, with a quadratic form at least $`c`. As long
+as a linear orbit stays in the chart it is the actual orbit
+({name}`TauCeti.IsAdaptedPseudoGradient.coord_toChart_flow_add`), so $`f` is below $`f(x) - c` at
+the time $`a + e` and above $`f(x) + c` at the time $`T_n - b - e'`. Since $`f` does not increase
+along the flow, the second time is the earlier one: the forward and the backward linear pieces of
+the orbit overlap, and together they cover the whole crossing.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`: orbits near
-  a broken trajectory cross the Morse chart at the break along its linear flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eventually_forall_linearFlow_mem_target_of_broken`:
+  orbits near a broken trajectory cross the Morse chart at the break along its linear flow.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (trajectories near a broken trajectory, for a pseudo-gradient that is linear near the
   critical points).
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the passage near a hyperbolic critical point).
 -/
 
@@ -83,13 +86,14 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
     fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 include hφ
 
-/-- **Joining the two linear pieces of an orbit.** Let the orbit of `y` be in the chart at the
-times `a` and `τ`, with coordinates `w` and `ζ`. Suppose that the forward linear orbit of `w`
-stays in the chart, or does so up to a time `e` at which the quadratic form is at most `-c₁`, and
-that the backward linear orbit of `ζ` stays in the chart, or does so back to a time `-e'` at which
-the quadratic form is at least `c₂`, with `c₁ + c₂ > 0`. Then the linear orbit of `w` stays in the
-chart for the times between `0` and `τ - a`. Indeed `f` does not increase along the orbit, so the
-time `τ - e'` comes before `a + e` and the two linear pieces overlap. -/
+/-- *Joining the two linear pieces of an orbit.* Let the orbit of {lean}`y` be in the chart at the
+times {lean}`a` and {lean}`τ`, with coordinates $`w` and $`\zeta`. Suppose that the forward linear
+orbit of $`w` stays in the chart, or does so up to a time $`e` at which the quadratic form is at
+most $`-c_1`, and that the backward linear orbit of $`\zeta` stays in the chart, or does so back to
+a time $`-e'` at which the quadratic form is at least {lean}`c₂`, with $`c_1 + c_2 > 0`. Then the
+linear orbit of $`w` stays in the chart for the times between $`0` and $`\tau - a`. Indeed {lean}`f`
+does not increase along the orbit, so the time $`\tau - e'` comes before $`a + e` and the two linear
+pieces overlap. -/
 private theorem forall_mem_Icc_linearFlow_mem_target {y : M} {a τ c₁ c₂ : ℝ} (hc : 0 < c₁ + c₂)
     (ha : hX.flow a y ∈ φ.toChart.source) (hτ : hX.flow τ y ∈ φ.toChart.source)
     (h₁ : (∀ t, 0 ≤ t → φ.linearFlow t (φ.coord (φ.toChart (hX.flow a y))) ∈
@@ -155,11 +159,12 @@ private theorem forall_mem_Icc_linearFlow_mem_target {y : M} {a τ c₁ c₂ : �
   rw [hmeet e hB'' t]
   exact he'V _ ⟨by linarith [ht.2], by linarith⟩
 
-/-- **Orbits near a broken trajectory cross the Morse chart linearly.** Let `y₀` be a point of
-`W^s(x)` with a time `a` of linear forward flow in the Morse chart `φ` at `x`, and `z₀` a point of
-`W^u(x)` with a time `b` of linear backward flow. If `yₙ → y₀` and `Φ_{Tₙ} yₙ → z₀`, then eventually
-the linear orbit of the coordinates of `Φ_a yₙ` stays in the chart for the times between `0` and
-`Tₙ - a - b`: the orbit of `yₙ` crosses the chart of `x` along the linear flow. -/
+/-- *Orbits near a broken trajectory cross the Morse chart linearly.* Let {lean}`y₀` be a point of
+$`W^s(x)` with a time {lean}`a` of linear forward flow in the Morse chart {lean}`φ` at {lean}`x`,
+and {lean}`z₀` a point of $`W^u(x)` with a time {lean}`b` of linear backward flow. If $`y_n \to y_0`
+and $`\Phi_{T_n} y_n \to z_0`, then eventually the linear orbit of the coordinates of $`\Phi_a y_n`
+stays in the chart for the times between $`0` and $`T_n - a - b`: the orbit of $`y_n` crosses the
+chart of {lean}`x` along the linear flow. -/
 theorem eventually_forall_linearFlow_mem_target_of_broken (hf : IsMorse 𝓘(ℝ, E) f) {y₀ z₀ : M}
     {a b : ℝ} (hy₀ : y₀ ∈ hX.flow.stableSet x) (ha : a ∈ hX.linearForwardTimes φ y₀)
     (hz₀ : z₀ ∈ hX.flow.unstableSet x) (hb : b ∈ hX.linearBackwardTimes φ z₀)

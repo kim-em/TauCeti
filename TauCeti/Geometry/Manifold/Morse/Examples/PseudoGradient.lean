@@ -12,53 +12,59 @@ public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted pseudo-gradients of the quadratic well and the saddle
 
-A pseudo-gradient field adapted to a Morse function (`TauCeti.IsAdaptedPseudoGradient`) is, near
-each critical point, the linear field `z ↦ (-wᵢ zᵢ)ᵢ` of a Morse chart, in which
-`f = f(p) + (1/2) Σᵢ wᵢ zᵢ²` with weights `wᵢ = ±1`. This normalizes the speed of the field near
-`p`, not only its direction: a positive multiple of an adapted pseudo-gradient need not be one.
-This file tests the definition on the two simplest Morse functions.
+A pseudo-gradient field adapted to a Morse function ({name}`TauCeti.IsAdaptedPseudoGradient`) is,
+near each critical point, the linear field $`z \mapsto (-w_i z_i)_i` of a Morse chart, in which
+$`f = f(p) + (1/2) \Sigma_i w_i z_i^2` with weights $`w_i = \pm1`. This normalizes the speed of the
+field near $`p`, not only its direction: a positive multiple of an adapted pseudo-gradient need not
+be one. This file tests the definition on the two simplest Morse functions.
 
-* **The quadratic well `f(x) = x²` on `ℝ`.** Its Morse charts at `0` are `z = ±√2 x`
-  (`TauCeti.MorseChart.sqReal` is the chart `z = √2 x`): every
-  weight is `1` (`TauCeti.MorseChart.weight_eq_one_sq_real`) and `z² = 2 x²`
-  (`TauCeti.MorseChart.sum_coord_toChart_sq_real`). So every pseudo-gradient adapted to `x²` is
-  the field `x ↦ -x` near `0`
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_eq_neg_sq_real`), and the field `x ↦ -x` is one
-  (`TauCeti.isAdaptedPseudoGradient_sq_real_neg`), with trajectories `t ↦ x₀ e⁻ᵗ`
-  (`TauCeti.isMIntegralCurve_mul_exp_neg_neg`), and along it `df = -2 x²`
-  (`TauCeti.mvfderiv_sq_real_apply`). The Euclidean negative
-  gradient `x ↦ -2 x`, which reads `z ↦ -2 z` in the Morse chart, is not adapted
-  (`TauCeti.not_isAdaptedPseudoGradient_sq_real_neg_mgradient`).
-* **Metrics in which the negative gradient is adapted.** For the metric `a dx²` on `ℝ`
-  (`TauCeti.scaledLineMetric`) the negative gradient of `x²` is `x ↦ -2 x / a`, so it is adapted
-  exactly when `a = 2` (`TauCeti.isAdaptedPseudoGradient_neg_mgradient_sq_scaledLineMetric_iff`).
-  The metric `2 dx²` is the Euclidean metric `dz²` of the Morse chart `z = √2 x`, in which the
-  negative gradient of `x² = z² / 2` is `z ↦ -z`.
-* **The saddle `f(u, v) = -u² + v²` on `ℝ²`.** In the Morse chart `z = √2 (u, v)` with weights
-  `(-1, 1)` the field `(u, v) ↦ (u, -v)` reads `(z₁, -z₂)`, and it is adapted
-  (`TauCeti.isAdaptedPseudoGradient_neg_sq_add_sq_prodMk_neg`), as the product of the adapted
-  fields of `-u²` and `v²`; its trajectories are `t ↦ (u₀ eᵗ, v₀ e⁻ᵗ)`
-  (`TauCeti.isMIntegralCurve_mul_exp_prodMk_mul_exp_neg`). The field `(u, v) ↦ (-u, -v)`,
-  which reads `(-z₁, -z₂)`, is not adapted
-  (`TauCeti.not_isAdaptedPseudoGradient_neg_sq_add_sq_neg`): along it `df = 2 u² - 2 v²`, which
-  increases `f` on the `u`-axis.
-* **A normalized field on a band.** On the band `1 ≤ x² ≤ 4`, the field `x ↦ -1 / (2 x)` lowers
-  `x²` at unit speed (`TauCeti.mvfderiv_sq_real_apply_neg_inv`), as do the fields that deform a
-  sublevel across a critical-free band
-  (`TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`). It is the normalized negative
-  gradient `-grad f / ‖grad f‖²` of the standard metric
-  (`TauCeti.inv_norm_mgradient_sq_real_sq_smul_neg_mgradient_sq_real`), the field along which
-  `TauCeti.exists_sublevelDeformation_neg_mgradient` deforms sublevels.
-  Its trajectory from `x = 2` is `t ↦ √(4 - t)` (`TauCeti.isMIntegralCurveOn_sqrt_four_sub`),
-  which reaches `x = 1` at the time `3 = f(2) - 1`.
+* *The quadratic well $`f(x) = x^2` on $`\mathbb{R}`.* Its Morse charts at $`0` are
+  $`z = \pm\sqrt{2} x` ({forward}`TauCeti.MorseChart.sqReal` is the chart $`z = \sqrt{2} x`): every
+  weight is $`1` ({forward}`TauCeti.MorseChart.weight_eq_one_sq_real`) and $`z^2 = 2 x^2`
+  ({forward}`TauCeti.MorseChart.sum_coord_toChart_sq_real`). So every pseudo-gradient adapted to
+  $`x^2` is the field $`x \mapsto -x` near $`0`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_eq_neg_sq_real`), and the field
+  $`x \mapsto -x` is one ({forward}`TauCeti.isAdaptedPseudoGradient_sq_real_neg`), with trajectories
+  $`t \mapsto x_0 e^{-t}` ({forward}`TauCeti.isMIntegralCurve_mul_exp_neg_neg`), and along it
+  $`df = -2 x^2` ({name}`TauCeti.mvfderiv_sq_real_apply`). The Euclidean negative gradient
+  $`x \mapsto -2 x`, which reads $`z \mapsto -2 z` in the Morse chart, is not adapted
+  ({forward}`TauCeti.not_isAdaptedPseudoGradient_sq_real_neg_mgradient`).
+* *Metrics in which the negative gradient is adapted.* For the metric $`a dx^2` on $`\mathbb{R}`
+  ({name}`TauCeti.scaledLineMetric`) the negative gradient of $`x^2` is $`x \mapsto -2 x / a`, so it
+  is adapted exactly when $`a = 2`
+  ({forward}`TauCeti.isAdaptedPseudoGradient_neg_mgradient_sq_scaledLineMetric_iff`). The metric
+  $`2 dx^2` is the Euclidean metric $`dz^2` of the Morse chart $`z = \sqrt{2} x`, in which the
+  negative gradient of $`x^2 = z^2 / 2` is $`z \mapsto -z`.
+* *The saddle $`f(u, v) = -u^2 + v^2` on $`\mathbb{R}^2`.* In the Morse chart $`z = \sqrt{2} (u, v)`
+  with weights $`(-1, 1)` the field $`(u, v) \mapsto (u, -v)` reads $`(z_1, -z_2)`, and it is
+  adapted ({forward}`TauCeti.isAdaptedPseudoGradient_neg_sq_add_sq_prodMk_neg`), as the product of
+  the adapted fields of $`-u^2` and $`v^2`; its trajectories are $`t \mapsto (u_0 e^t, v_0 e^{-t})`
+  ({forward}`TauCeti.isMIntegralCurve_mul_exp_prodMk_mul_exp_neg`). The field
+  $`(u, v) \mapsto (-u, -v)`, which reads $`(-z_1, -z_2)`, is not adapted
+  ({forward}`TauCeti.not_isAdaptedPseudoGradient_neg_sq_add_sq_neg`): along it
+  $`df = 2 u^2 - 2 v^2`, which increases $`f` on the $`u`-axis.
+* *A normalized field on a band.* On the band $`1 \le x^2 \le 4`, the field $`x \mapsto -1 / (2 x)`
+  lowers $`x^2` at unit speed ({forward}`TauCeti.mvfderiv_sq_real_apply_neg_inv`), as do the fields
+  that deform a sublevel across a critical-free band
+  ({name (scope := "TauCeti.Geometry.Manifold.Morse.Deformation.Normalized")}`TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`).
+  It is the normalized negative gradient $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2` of
+  the standard metric ({forward}`TauCeti.inv_norm_mgradient_sq_real_sq_smul_neg_mgradient_sq_real`),
+  the field along which
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Deformation.Normalized")}`TauCeti.exists_sublevelDeformation_neg_mgradient`
+  deforms sublevels. Its trajectory from $`x = 2` is $`t \mapsto \sqrt{4 - t}`
+  ({forward}`TauCeti.isMIntegralCurveOn_sqrt_four_sub`), which reaches $`x = 1` at the time
+  $`3 = f(2) - 1`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Definition 2.2.1 (pseudo-gradient fields adapted to a Morse function).
 -/
 
@@ -73,8 +79,9 @@ namespace TauCeti
 
 namespace MorseChart
 
-/-- **The Morse chart `z = √2 x` of the quadratic well** at `0`: the identity chart of `ℝ`, with the
-coordinate `z = √2 x` and the weight `1`, in which `x² = z² / 2`. -/
+/-- *The Morse chart $`z = \sqrt{2} x` of the quadratic well* at $`0`: the identity chart of
+$`\mathbb{R}`, with the coordinate $`z = \sqrt{2} x` and the weight $`1`, in which $`x^2 = z^2 / 2`.
+-/
 noncomputable def sqReal : MorseChart ℝ (fun x : ℝ ↦ x ^ 2) 0 where
   toChart := OpenPartialHomeomorph.refl ℝ
   mem_maximalAtlas := by
@@ -95,17 +102,17 @@ noncomputable def sqReal : MorseChart ℝ (fun x : ℝ ↦ x ^ 2) 0 where
   eq_quadratic y _ := by
     simp [Real.sq_sqrt, mul_pow]
 
-/-- The chart of `MorseChart.sqReal` is the identity of `ℝ`. -/
+/-- The chart of {name}`MorseChart.sqReal` is the identity of $`\mathbb{R}`. -/
 @[simp]
 theorem sqReal_toChart : sqReal.toChart = OpenPartialHomeomorph.refl ℝ := by
   rw [sqReal]
 
-/-- The weights of `MorseChart.sqReal` are `1`. -/
+/-- The weights of {name}`MorseChart.sqReal` are $`1`. -/
 @[simp]
 theorem sqReal_weight (i : Fin (Module.finrank ℝ ℝ)) : sqReal.weight i = 1 := by
   rw [sqReal]
 
-/-- The coordinate of `MorseChart.sqReal` is `z = √2 x`. -/
+/-- The coordinate of {name}`MorseChart.sqReal` is $`z = \sqrt{2} x`. -/
 @[simp]
 theorem sqReal_coord_apply (v : ℝ) (i : Fin (Module.finrank ℝ ℝ)) :
     sqReal.coord v i = √2 * v := by
@@ -114,12 +121,13 @@ theorem sqReal_coord_apply (v : ℝ) (i : Fin (Module.finrank ℝ ℝ)) :
 
 variable (φ : MorseChart ℝ (fun x : ℝ ↦ x ^ 2) 0)
 
-/-- Every weight of a Morse chart of `x ↦ x²` at its minimum `0` is `1`. -/
+/-- Every weight of a Morse chart of $`x \mapsto x^2` at its minimum $`0` is $`1`. -/
 theorem weight_eq_one_sq_real (i : Fin (Module.finrank ℝ ℝ)) : φ.weight i = 1 :=
   φ.weight_eq_one_of_manifoldMorseIndex_eq_zero manifoldMorseIndex_sq_real_zero i
 
-/-- **Morse charts of the quadratic well.** In every Morse chart of `x ↦ x²` at `0`, the
-coordinates `z` of a point `y` satisfy `Σᵢ zᵢ² = 2 y²`: the chart is `z = ±√2 y`. -/
+/-- *Morse charts of the quadratic well.* In every Morse chart of $`x \mapsto x^2` at $`0`, the
+coordinates $`z` of a point {lean}`y` satisfy $`\Sigma_i z_i^2 = 2 y^2`: the chart is
+$`z = \pm\sqrt{2} y`. -/
 theorem sum_coord_toChart_sq_real {y : ℝ} (hy : y ∈ φ.toChart.source) :
     ∑ i, φ.coord (φ.toChart y) i ^ 2 = 2 * y ^ 2 := by
   have h := φ.eq_quadratic y hy
@@ -130,8 +138,8 @@ end MorseChart
 
 namespace IsAdaptedPseudoGradient
 
-/-- **Adapted pseudo-gradients of the quadratic well.** Every pseudo-gradient adapted to
-`x ↦ x²` on `ℝ` is the field `x ↦ -x` near the critical point `0`. -/
+/-- *Adapted pseudo-gradients of the quadratic well.* Every pseudo-gradient adapted to
+$`x \mapsto x^2` on $`\mathbb{R}` is the field $`x \mapsto -x` near the critical point $`0`. -/
 theorem eventually_eq_neg_sq_real {X : ℝ → ℝ}
     (hX : IsAdaptedPseudoGradient (fun x : ℝ ↦ x ^ 2) X) : ∀ᶠ y in 𝓝 0, X y = -y := by
   obtain ⟨φ, hφ⟩ := hX.exists_morseChart 0 mfderiv_sq_real_zero
@@ -145,8 +153,9 @@ theorem eventually_eq_neg_sq_real {X : ℝ → ℝ}
 
 end IsAdaptedPseudoGradient
 
-/-- **The field `x ↦ -x` is a pseudo-gradient adapted to `x ↦ x²`.** In the Morse chart
-`z = √2 x` at `0` (`MorseChart.sqReal`), where `x² = z² / 2`, it reads `z ↦ -z`. -/
+/-- *The field $`x \mapsto -x` is a pseudo-gradient adapted to $`x \mapsto x^2`.* In the Morse chart
+$`z = \sqrt{2} x` at $`0` ({name}`MorseChart.sqReal`), where $`x^2 = z^2 / 2`, it reads
+$`z \mapsto -z`. -/
 theorem isAdaptedPseudoGradient_sq_real_neg :
     IsAdaptedPseudoGradient (fun x : ℝ ↦ x ^ 2) fun x ↦ (-x : ℝ) where
   contMDiff := contMDiff_vectorSpace_iff_contDiff.2 contDiff_neg
@@ -170,16 +179,16 @@ theorem isAdaptedPseudoGradient_sq_real_neg :
     simp only [id_eq, MorseChart.sqReal_weight, one_mul, MorseChart.sqReal_coord_apply, hv]
     ring
 
-/-- The flow of the adapted pseudo-gradient `x ↦ -x` of `x ↦ x²`: its trajectory through `x₀` is
-`t ↦ x₀ e⁻ᵗ`. -/
+/-- The flow of the adapted pseudo-gradient $`x \mapsto -x` of $`x \mapsto x^2`: its trajectory
+through {lean}`x₀` is $`t \mapsto x_0 e^{-t}`. -/
 theorem isMIntegralCurve_mul_exp_neg_neg (x₀ : ℝ) :
     IsMIntegralCurve (I := 𝓘(ℝ, ℝ)) (fun t ↦ x₀ * Real.exp (-t)) fun x : ℝ ↦ (-x : ℝ) := by
   refine isMIntegralCurve_iff_isMIntegralCurveOn.2
     (isMIntegralCurveOn_iff_isIntegralCurveOn.2 fun t _ ↦ ?_)
   exact ((hasDerivAt_neg t).exp.const_mul x₀).hasDerivWithinAt.congr_deriv (by ring)
 
-/-- The Euclidean negative gradient `x ↦ -2 x` of `x ↦ x²` is not an adapted pseudo-gradient:
-near `0` an adapted pseudo-gradient is `x ↦ -x`. -/
+/-- The Euclidean negative gradient $`x \mapsto -2 x` of $`x \mapsto x^2` is not an adapted
+pseudo-gradient: near $`0` an adapted pseudo-gradient is $`x \mapsto -x`. -/
 theorem not_isAdaptedPseudoGradient_sq_real_neg_mgradient :
     ¬ IsAdaptedPseudoGradient (fun x : ℝ ↦ x ^ 2) (-mgradient 𝓘(ℝ, ℝ) fun x : ℝ ↦ x ^ 2) := by
   intro hX
@@ -196,8 +205,8 @@ open WithMetric
 
 variable {a : ℝ} (ha : 0 < a)
 
-/-- Read on `ℝ` through the identity `toWithMetric`, the negative gradient of `x ↦ x²` for the
-metric `a dx²` is the field `x ↦ -2 x / a`. -/
+/-- Read on $`\mathbb{R}` through the identity {name}`toWithMetric`, the negative gradient of
+$`x \mapsto x^2` for the metric $`a dx^2` is the field $`x \mapsto -2 x / a`. -/
 private theorem mpullback_toWithMetric_neg_mgradient_sq_scaledLineMetric_apply (y : ℝ) :
     VectorField.mpullback 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (toWithMetric (scaledLineMetric ha))
         (-mgradient 𝓘(ℝ, ℝ) fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2) y =
@@ -207,8 +216,8 @@ private theorem mpullback_toWithMetric_neg_mgradient_sq_scaledLineMetric_apply (
   rwa [coe_diffeomorph_symm, mfderiv_toWithMetric_apply, neg_mgradient_sq_scaledLineMetric_apply,
     ofWithMetric_toWithMetric] at h
 
-/-- Pushed forward along the identity `toWithMetric`, the field `x ↦ -2 x / a` of `ℝ` is the
-negative gradient of `x ↦ x²` for the metric `a dx²`. -/
+/-- Pushed forward along the identity {name}`toWithMetric`, the field $`x \mapsto -2 x / a` of
+$`\mathbb{R}` is the negative gradient of $`x \mapsto x^2` for the metric $`a dx^2`. -/
 private theorem mpullback_ofWithMetric_neg_mul_eq_neg_mgradient_sq_scaledLineMetric :
     VectorField.mpullback 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (ofWithMetric (g := scaledLineMetric ha))
         (fun x : ℝ ↦ (-(2 / a * x) : ℝ)) =
@@ -219,14 +228,15 @@ private theorem mpullback_ofWithMetric_neg_mul_eq_neg_mgradient_sq_scaledLineMet
   rw [coe_diffeomorph, mfderiv_ofWithMetric_apply] at h
   rw [h, neg_mgradient_sq_scaledLineMetric_apply]
 
-/-- **The negative gradient of the quadratic well is adapted exactly for the metric `2 dx²`.** For
-the metric `a dx²` on `ℝ` (`TauCeti.scaledLineMetric`, on the copy
-`WithMetric (scaledLineMetric ha)` of `ℝ`), the negative gradient of `x ↦ x²` is `x ↦ -2 x / a`
-(`TauCeti.mgradient_sq_scaledLineMetric`), and it is a pseudo-gradient adapted to `x ↦ x²` if and
-only if `a = 2`. The metric `2 dx²` is the Euclidean metric `dz²` of the Morse chart `z = √2 x`
-(`MorseChart.sqReal`), in which the negative gradient of `x² = z² / 2` is the linear field
-`z ↦ -z`. For the standard metric `a = 1`, the negative gradient `x ↦ -2 x` reads `z ↦ -2 z` and is
-not adapted. -/
+/-- *The negative gradient of the quadratic well is adapted exactly for the metric $`2 dx^2`.* For
+the metric $`a dx^2` on $`\mathbb{R}` ({name}`TauCeti.scaledLineMetric`, on the copy
+{lean}`WithMetric (scaledLineMetric ha)` of $`\mathbb{R}`), the negative gradient of
+$`x \mapsto x^2` is $`x \mapsto -2 x / a` ({name}`TauCeti.mgradient_sq_scaledLineMetric`), and it is
+a pseudo-gradient adapted to $`x \mapsto x^2` if and only if $`a = 2`. The metric $`2 dx^2` is the
+Euclidean metric $`dz^2` of the Morse chart $`z = \sqrt{2} x` ({name}`MorseChart.sqReal`), in which
+the negative gradient of $`x^2 = z^2 / 2` is the linear field $`z \mapsto -z`. For the standard
+metric $`a = 1`, the negative gradient $`x \mapsto -2 x` reads $`z \mapsto -2 z` and is not adapted.
+-/
 theorem isAdaptedPseudoGradient_neg_mgradient_sq_scaledLineMetric_iff :
     IsAdaptedPseudoGradient (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2)
         (-mgradient 𝓘(ℝ, ℝ) fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2) ↔
@@ -256,8 +266,9 @@ end ScaledMetric
 
 /-! ### The saddle -/
 
-/-- **The field `(u, v) ↦ (u, -v)` is a pseudo-gradient adapted to the saddle `-u² + v²`** on
-`ℝ²`. In the Morse chart `z = √2 (u, v)` with weights `(-1, 1)` it reads `(z₁, -z₂)`. -/
+/-- *The field $`(u, v) \mapsto (u, -v)` is a pseudo-gradient adapted to the saddle $`-u^2 + v^2`*
+on $`\mathbb{R}^2`. In the Morse chart $`z = \sqrt{2} (u, v)` with weights $`(-1, 1)` it reads
+$`(z_1, -z_2)`. -/
 theorem isAdaptedPseudoGradient_neg_sq_add_sq_prodMk_neg :
     IsAdaptedPseudoGradient (fun p : ℝ × ℝ ↦ -p.1 ^ 2 + p.2 ^ 2) fun p ↦ ((p.1, -p.2) : ℝ × ℝ) := by
   have h := (isAdaptedPseudoGradient_sq_real_neg.neg isMorse_sq_real).prod_chartedSpaceSelf
@@ -274,8 +285,8 @@ theorem isAdaptedPseudoGradient_neg_sq_add_sq_prodMk_neg :
     · exact (Manifold.prodVectorField_fst _ _ p).trans (neg_neg p.1)
     · exact Manifold.prodVectorField_snd _ _ p
 
-/-- The flow of the adapted pseudo-gradient `(u, v) ↦ (u, -v)` of the saddle `-u² + v²`: its
-trajectory through `(u₀, v₀)` is `t ↦ (u₀ eᵗ, v₀ e⁻ᵗ)`. -/
+/-- The flow of the adapted pseudo-gradient $`(u, v) \mapsto (u, -v)` of the saddle $`-u^2 + v^2`:
+its trajectory through $`(u_0, v_0)` is $`t \mapsto (u_0 e^t, v_0 e^{-t})`. -/
 theorem isMIntegralCurve_mul_exp_prodMk_mul_exp_neg (u₀ v₀ : ℝ) :
     IsMIntegralCurve (I := 𝓘(ℝ, ℝ × ℝ)) (fun t ↦ ((u₀ * Real.exp t, v₀ * Real.exp (-t)) : ℝ × ℝ))
       fun p : ℝ × ℝ ↦ ((p.1, -p.2) : ℝ × ℝ) := by
@@ -285,7 +296,8 @@ theorem isMIntegralCurve_mul_exp_prodMk_mul_exp_neg (u₀ v₀ : ℝ) :
     ((hasDerivAt_neg t).exp.const_mul v₀)).hasDerivWithinAt.congr_deriv ?_
   ext <;> simp
 
-/-- The derivative of the saddle `-u² + v²` at `p`, applied to a tangent vector `v`. -/
+/-- The derivative of the saddle $`-u^2 + v^2` at {lean}`p`, applied to a tangent vector {lean}`v`.
+-/
 theorem mvfderiv_neg_sq_add_sq_apply (p v : ℝ × ℝ) :
     mvfderiv 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ -p.1 ^ 2 + p.2 ^ 2) p v =
       -(2 * p.1 * v.1) + 2 * p.2 * v.2 := by
@@ -295,8 +307,8 @@ theorem mvfderiv_neg_sq_add_sq_apply (p v : ℝ × ℝ) :
   rw [h.fderiv]
   simp
 
-/-- **The field `(u, v) ↦ (-u, -v)` is not adapted to the saddle `-u² + v²`.** Along it the
-derivative of the saddle is `2 u² - 2 v²`, which is positive on the `u`-axis away from `0`. -/
+/-- *The field $`(u, v) \mapsto (-u, -v)` is not adapted to the saddle $`-u^2 + v^2`.* Along it the
+derivative of the saddle is $`2 u^2 - 2 v^2`, which is positive on the $`u`-axis away from $`0`. -/
 theorem not_isAdaptedPseudoGradient_neg_sq_add_sq_neg :
     ¬ IsAdaptedPseudoGradient (fun p : ℝ × ℝ ↦ -p.1 ^ 2 + p.2 ^ 2)
       fun p ↦ ((-p.1, -p.2) : ℝ × ℝ) := by
@@ -310,15 +322,16 @@ theorem not_isAdaptedPseudoGradient_neg_sq_add_sq_neg :
 
 /-! ### A normalized field on a band -/
 
-/-- Along the field `x ↦ -1 / (2 x)`, the function `x²` decreases at unit speed. -/
+/-- Along the field $`x \mapsto -1 / (2 x)`, the function $`x^2` decreases at unit speed. -/
 theorem mvfderiv_sq_real_apply_neg_inv {x : ℝ} (hx : x ≠ 0) :
     mvfderiv 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) x (-(2 * x)⁻¹) = -1 := by
   rw [mvfderiv_sq_real_apply]
   field_simp
 
-/-- **The normalized negative gradient of the quadratic well.** For the standard metric on `ℝ`,
-the normalized negative gradient `-grad f / ‖grad f‖²` of `f(x) = x²` is `x ↦ -1 / (2 x)`. At the
-critical point `0` both sides vanish, by the convention `0⁻¹ = 0`. -/
+/-- *The normalized negative gradient of the quadratic well.* For the standard metric on
+$`\mathbb{R}`, the normalized negative gradient
+$`-\operatorname{grad} f / \|\operatorname{grad} f\|^2` of $`f(x) = x^2` is $`x \mapsto -1 / (2 x)`.
+At the critical point $`0` both sides vanish, by the convention $`0^{-1} = 0`. -/
 theorem inv_norm_mgradient_sq_real_sq_smul_neg_mgradient_sq_real (x : ℝ) :
     (‖mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) x‖ ^ 2)⁻¹ •
         -mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) x = (-(2 * x)⁻¹ : ℝ) := by
@@ -336,8 +349,9 @@ theorem inv_norm_mgradient_sq_real_sq_smul_neg_mgradient_sq_real (x : ℝ) :
     · field_simp
   exact hx
 
-/-- The trajectory of the normalized field `x ↦ -1 / (2 x)` through `2` is `t ↦ √(4 - t)`: it
-crosses the band `1 ≤ x² ≤ 4` from `x = 2` to `x = 1` in the time `3 = f(2) - 1`. -/
+/-- The trajectory of the normalized field $`x \mapsto -1 / (2 x)` through $`2` is
+$`t \mapsto \sqrt{4 - t}`: it crosses the band $`1 \le x^2 \le 4` from $`x = 2` to $`x = 1` in the
+time $`3 = f(2) - 1`. -/
 theorem isMIntegralCurveOn_sqrt_four_sub :
     IsMIntegralCurveOn (I := 𝓘(ℝ, ℝ)) (fun t ↦ √(4 - t)) (fun x : ℝ ↦ (-(2 * x)⁻¹ : ℝ))
       (Iio 4) := by

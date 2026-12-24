@@ -9,67 +9,73 @@ public import TauCeti.AlgebraicTopology.LocalCoefficient.ExternalTensor
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral
 public import TauCeti.LinearAlgebra.TensorProduct.Pi.TensorPi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse boundary of a product with local coefficients
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted
-pseudo-gradient `X` and orientation data `𝔬`, and likewise `g`, `Y`, `𝔬'` on `N`. For local
-coefficient systems `L` on `M` and `K` on `N` of modules over a commutative ring `S`, this file
-computes the Morse boundary with coefficients in the external tensor product `L ⊠ K`
-(`TauCeti.LocalCoefficientSystem.externalTensor`) of the separated sum `f ∘ Prod.fst + g ∘ Prod.snd`
-on `M × N`, for the product field `(X, Y)` and the product orientation data `𝔬.prod 𝔬'`. When
-`X` and `Y` are Morse–Smale, it is the tensor product of the twisted boundaries of the factors,
-with the Koszul sign: the component from `(p, q)` sends `a ⊗ b`, for `a ∈ L(p)` and `b ∈ K(q)`,
-to
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted pseudo-gradient
+$`X` and orientation data $`\mathfrak{o}`, and likewise $`g`, $`Y`, $`\mathfrak{o}'` on $`N`. For
+local coefficient systems $`L` on $`M` and $`K` on $`N` of modules over a commutative ring $`S`,
+this file computes the Morse boundary with coefficients in the external tensor product
+$`L \boxtimes K` ({name}`TauCeti.LocalCoefficientSystem.externalTensor`) of the separated sum
+$`f \circ \operatorname{fst} + g \circ \operatorname{snd}` on $`M \times N`, for the product field
+$`(X, Y)` and the product orientation data $`\operatorname{prod}(\mathfrak{o}, \mathfrak{o}')`. When
+$`X` and $`Y` are Morse–Smale, it is the tensor product of the twisted boundaries of the factors,
+with the Koszul sign: the component from $`(p, q)` sends $`a \otimes b`, for $`a \in L(p)` and
+$`b \in K(q)`, to
 
-`∂ a ⊗ b + (-1) ^ ind p • a ⊗ ∂ b`.
+$`\partial a \otimes b + (-1)^{\operatorname{ind}(p)} \cdot a \otimes \partial b`.
 
 This is the analogue with local coefficients of
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`, the
-integral Morse complex of a product.
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedMorseBoundary`,
+the integral Morse complex of a product.
 
 A trajectory of index one of the product moves only one component
-(`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`,
-`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left`). The path it traces projects
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`,
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left`). The path it traces projects
 to the path of the moving component in that factor and to a constant path in the other
-(`TauCeti.IsAdaptedPseudoGradient.map_fst_trajectoryPathClass_prod_right` and its three
-companions), so transport along it in `L ⊠ K` is transport along the moving component tensored
-with the identity (`TauCeti.LocalCoefficientSystem.transport_externalTensor_tmul`). Combined with
-the signs of the trajectories of a product
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_right`,
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_left`), this gives the components of the
+({forward}`TauCeti.IsAdaptedPseudoGradient.map_fst_trajectoryPathClass_prod_right` and its three
+companions), so transport along it in $`L \boxtimes K` is transport along the moving component
+tensored with the identity ({name}`TauCeti.LocalCoefficientSystem.transport_externalTensor_tmul`).
+Combined with the signs of the trajectories of a product
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_right`,
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_left`), this gives the components of the
 boundary:
 
-* `TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_prod_right`: from `(p, q)` to
-  `(p', q)`, the component of the boundary of `L` from `p` to `p'`, tensored with the identity of
-  `K(q)`;
-* `TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_prod_left`: from `(p, q)` to
-  `(p, q')`, `(-1) ^ ind p` times the identity of `L(p)` tensored with the component of the
-  boundary of `K` from `q` to `q'`;
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundaryMap_prod_eq_zero_of_ne`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_prod_right`: from $`(p, q)` to
+  $`(p', q)`, the component of the boundary of $`L` from $`p` to $`p'`, tensored with the identity
+  of $`K(q)`;
+* {forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_prod_left`: from $`(p, q)` to
+  $`(p, q')`, $`(-1)^{\operatorname{ind}(p)}` times the identity of $`L(p)` tensored with the
+  component of the boundary of $`K` from $`q` to $`q'`;
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundaryMap_prod_eq_zero_of_ne`:
   between pairs differing in both components, zero.
 
-When `f` and `g` have finitely many critical points, the external product of chains induces a
-linear equivalence `C(L) ⊗ C(K) ≃ C(L ⊠ K)` from the tensor product of the chains with coefficients
-in `L` and in `K` to the chains with coefficients in `L ⊠ K` (`TauCeti.twistedMorseChainProdEquiv`).
+When $`f` and $`g` have finitely many critical points, the external product of chains induces a
+linear equivalence $`C(L) \otimes C(K) \simeq C(L \boxtimes K)` from the tensor product of the
+chains with coefficients in $`L` and in $`K` to the chains with coefficients in $`L \boxtimes K`
+({forward}`TauCeti.twistedMorseChainProdEquiv`).
 
-For `C²` functions `f` and `g`, the external product of chains adds the cohomological degrees of
-the Morse-index grading (`TauCeti.twistedMorseChainProd_mem_twistedMorseGrading`), and the part of
-degree `n` of `c ⊠ d` is the sum over `p` of the external products of the part of `c` of degree `p`
-and the part of `d` of degree `n - p`
-(`TauCeti.homogeneousComponent_twistedMorseGrading_twistedMorseChainProd`).
+For $`C^2` functions $`f` and $`g`, the external product of chains adds the cohomological degrees of
+the Morse-index grading ({forward}`TauCeti.twistedMorseChainProd_mem_twistedMorseGrading`), and the
+part of degree $`n` of $`c \boxtimes d` is the sum over $`p` of the external products of the part of
+$`c` of degree $`p` and the part of $`d` of degree $`n - p`
+({forward}`TauCeti.homogeneousComponent_twistedMorseGrading_twistedMorseChainProd`).
 
-On chains, the external product `c ⊠ d` of a chain `c` with coefficients in `L` and a chain `d`
-with coefficients in `K` (`TauCeti.twistedMorseChainProd`) has boundary `∂ c ⊠ d + ε c ⊠ ∂ d`,
-where `ε` multiplies the value at `p` by `(-1) ^ ind p`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_twistedMorseChainProd`).
+On chains, the external product $`c \boxtimes d` of a chain $`c` with coefficients in $`L` and a
+chain $`d` with coefficients in $`K` ({forward}`TauCeti.twistedMorseChainProd`) has boundary
+$`\partial c \boxtimes d + \varepsilon c \boxtimes \partial d`, where $`\varepsilon` multiplies the
+value at $`p` by $`(-1)^{\operatorname{ind}(p)}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_twistedMorseChainProd`).
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients).
 -/
 
 public section
@@ -98,10 +104,10 @@ variable {S : Type w} [CommRing S] {f : M → ℝ} {g : N → ℝ}
   (K : LocalCoefficientSystem.{w, v₂, w} S (TopCat.of N))
 
 variable (f g) in
-/-- **The external product of chains with local coefficients.** For chains `c` with coefficients
-in `L` on the critical points of `f` and `d` with coefficients in `K` on those of `g`, the chain
-`c ⊠ d` with coefficients in `L ⊠ K` on the critical points of the separated sum, whose value at
-`(p, q)` is `c p ⊗ d q`. -/
+/-- *The external product of chains with local coefficients.* For chains $`c` with coefficients in
+{lean}`L` on the critical points of {lean}`f` and $`d` with coefficients in {lean}`K` on those of
+{lean}`g`, the chain $`c \boxtimes d` with coefficients in $`L \boxtimes K` on the critical points
+of the separated sum, whose value at $`(p, q)` is $`c p \otimes d q`. -/
 noncomputable def twistedMorseChainProd (hf : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ) f)
     (hg : MDifferentiable 𝓘(ℝ, E') 𝓘(ℝ) g) :
     ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) →ₗ[S]
@@ -118,7 +124,7 @@ noncomputable def twistedMorseChainProd (hf : MDifferentiable 𝓘(ℝ, E) 𝓘(
 
 variable {hf : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ) f} {hg : MDifferentiable 𝓘(ℝ, E') 𝓘(ℝ) g}
 
-/-- The value of the external product `c ⊠ d` at `(p, q)` is `c p ⊗ d q`. -/
+/-- The value of the external product $`c \boxtimes d` at $`(p, q)` is $`c p \otimes d q`. -/
 @[simp]
 theorem twistedMorseChainProd_apply
     (c : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M)))
@@ -128,8 +134,8 @@ theorem twistedMorseChainProd_apply
       (p, q)) = c p ⊗ₜ[S] d q :=
   (rfl)
 
-/-- The external product of chains supported at single critical points `p` and `q` is supported
-at `(p, q)`. -/
+/-- The external product of chains supported at single critical points {lean}`p` and {lean}`q` is
+supported at $`(p, q)`. -/
 theorem twistedMorseChainProd_single_single [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
     [DecidableEq (criticalPoints 𝓘(ℝ, E') g)]
     [DecidableEq (criticalPoints 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd))]
@@ -158,8 +164,8 @@ theorem twistedMorseChainProd_single_single [DecidableEq (criticalPoints 𝓘(�
     exact (Pi.single_eq_of_ne (M := F) (i := e.symm (p, q)) (i' := e.symm (p', q'))
       (fun h ↦ hp (congrArg Prod.fst (e.symm.injective h))) _).symm
 
-/-- For `C²` functions `f` and `g`, the external product of chains of cohomological degrees `p` and
-`q` has cohomological degree `p + q`. -/
+/-- For $`C^2` functions {lean}`f` and {lean}`g`, the external product of chains of cohomological
+degrees {lean}`p` and {lean}`q` has cohomological degree $`p + q`. -/
 theorem twistedMorseChainProd_mem_twistedMorseGrading [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] (hf' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 f)
     (hg' : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ) 2 g) {p q n : ℤ} (h : p + q = n)
@@ -181,10 +187,11 @@ theorem twistedMorseChainProd_mem_twistedMorseGrading [FiniteDimensional ℝ E]
   · rw [mem_twistedMorseGrading_iff.1 hc a ha, TensorProduct.zero_tmul]
     rfl
 
-/-- **The external product of chains, decomposed by Morse index.** For `C²` functions `f` and `g`
-and a finite set `s` of integers containing the cohomological degree `-ind x` of every critical
-point `x` of `f`, the part of `c ⊠ d` of degree `n` is the sum over the degrees `p ∈ s` of the
-external products of the part of `c` of degree `p` and the part of `d` of degree `n - p`. -/
+/-- *The external product of chains, decomposed by Morse index.* For $`C^2` functions {lean}`f` and
+{lean}`g` and a finite set {lean}`s` of integers containing the cohomological degree
+$`-\operatorname{ind}(x)` of every critical point $`x` of {lean}`f`, the part of $`c \boxtimes d` of
+degree {lean}`n` is the sum over the degrees $`p \in s` of the external products of the part of
+{lean}`c` of degree $`p` and the part of {lean}`d` of degree $`n - p`. -/
 theorem homogeneousComponent_twistedMorseGrading_twistedMorseChainProd [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] (hf' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 f)
     (hg' : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ) 2 g) {s : Finset ℤ}
@@ -222,18 +229,19 @@ variable [Finite (criticalPoints 𝓘(ℝ, E) f)] [Finite (criticalPoints 𝓘(�
 
 open scoped Classical in
 variable (f g hf hg) in
-/-- **The chains of a product with local coefficients are the tensor product of the chains of the
-factors.** When `f` and `g` have finitely many critical points, the external product of chains
-(`TauCeti.twistedMorseChainProd`) induces a linear equivalence from the tensor product of the
-chains with coefficients in `L` and in `K` to the chains with coefficients in `L ⊠ K` on the
-critical points of the separated sum. It sends `c ⊗ d` to `c ⊠ d`
-(`TauCeti.twistedMorseChainProdEquiv_tmul`), and its inverse sends the chain supported at `(p, q)`
-with value `a ⊗ b` to `Pi.single p a ⊗ Pi.single q b`
-(`TauCeti.twistedMorseChainProdEquiv_symm_single_tmul`).
+/-- *The chains of a product with local coefficients are the tensor product of the chains of the
+factors.* When {lean}`f` and {lean}`g` have finitely many critical points, the external product of
+chains ({name}`TauCeti.twistedMorseChainProd`) induces a linear equivalence from the tensor product
+of the chains with coefficients in {lean}`L` and in {lean}`K` to the chains with coefficients in
+$`L \boxtimes K` on the critical points of the separated sum. It sends $`c \otimes d` to
+$`c \boxtimes d` ({forward}`TauCeti.twistedMorseChainProdEquiv_tmul`), and its inverse sends the
+chain supported at $`(p, q)` with value $`a \otimes b` to
+$`\operatorname{single}_p(a) \otimes \operatorname{single}_q(b)`
+({forward}`TauCeti.twistedMorseChainProdEquiv_symm_single_tmul`).
 
-It is the identification `TauCeti.piTensorPi` of the tensor product of two finite
+It is the identification {name}`TauCeti.piTensorPi` of the tensor product of two finite
 products with the product of the tensor products, along the bijection between the critical points
-of the separated sum and the pairs of critical points of `f` and `g`. -/
+of the separated sum and the pairs of critical points of {lean}`f` and {lean}`g`. -/
 noncomputable def twistedMorseChainProdEquiv :
     (((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) ⊗[S]
       ((q : criticalPoints 𝓘(ℝ, E') g) → K.obj (FundamentalGroupoid.mk (q : N)))) ≃ₗ[S]
@@ -245,8 +253,8 @@ noncomputable def twistedMorseChainProdEquiv :
     (fun q : criticalPoints 𝓘(ℝ, E') g ↦ K.obj (.mk (q : N)))
     (criticalPointsCompFstAddCompSndEquiv f g hf hg).bijective
 
-/-- The equivalence `TauCeti.twistedMorseChainProdEquiv` sends `c ⊗ d` to the external product
-`c ⊠ d`. -/
+/-- The equivalence {name}`TauCeti.twistedMorseChainProdEquiv` sends $`c \otimes d` to the external
+product $`c \boxtimes d`. -/
 @[simp]
 theorem twistedMorseChainProdEquiv_tmul
     (c : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M)))
@@ -257,8 +265,9 @@ theorem twistedMorseChainProdEquiv_tmul
   funext P
   exact piTensorPi_tmul ..
 
-/-- The inverse of `TauCeti.twistedMorseChainProdEquiv` sends the chain supported at `(p, q)` with
-value `a ⊗ b` to the tensor product `Pi.single p a ⊗ Pi.single q b` of single chains. -/
+/-- The inverse of {name}`TauCeti.twistedMorseChainProdEquiv` sends the chain supported at $`(p, q)`
+with value $`a \otimes b` to the tensor product
+$`\operatorname{single}_p(a) \otimes \operatorname{single}_q(b)` of single chains. -/
 @[simp]
 theorem twistedMorseChainProdEquiv_symm_single_tmul [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
     [DecidableEq (criticalPoints 𝓘(ℝ, E') g)]
@@ -360,7 +369,8 @@ variable {S : Type w} [CommRing S] (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse �
 
 omit [CompactSpace M] [T2Space M] [CompactSpace N] [T2Space N] in
 include hf hg in
-/-- The Morse index of the separated sum at `(p, q)` is `ind p + ind q`, for Morse `f` and `g`. -/
+/-- The Morse index of the separated sum at $`(p, q)` is
+$`\operatorname{ind}(p) + \operatorname{ind}(q)`, for Morse {lean}`f` and {lean}`g`. -/
 private theorem manifoldMorseIndex_symm_pair (p : criticalPoints 𝓘(ℝ, E) f)
     (q : criticalPoints 𝓘(ℝ, E') g) :
     manifoldMorseIndex 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd)
@@ -370,8 +380,8 @@ private theorem manifoldMorseIndex_symm_pair (p : criticalPoints 𝓘(ℝ, E) f)
   manifoldMorseIndex_criticalPointsCompFstAddCompSndEquiv_symm
     (hf.contMDiff.of_le (by norm_num)) (hg.contMDiff.of_le (by norm_num)) p q
 
-/-- Transport in `L ⊠ K` along a trajectory of the product constant in the second factor is
-transport in `L` along the trajectory of the first factor, tensored with the identity. -/
+/-- Transport in $`L \boxtimes K` along a trajectory of the product constant in the second factor is
+transport in {lean}`L` along the trajectory of the first factor, tensored with the identity. -/
 private theorem transport_externalTensor_trajectoryPathClass_prod_right {y : N}
     {p p' : M} (x : hX.morseTrajectorySlice p p')
     (hz : ((x : M), y) ∈ (hX.prod hY).morseTrajectorySlice (p, y) (p', y))
@@ -388,8 +398,8 @@ private theorem transport_externalTensor_trajectoryPathClass_prod_right {y : N}
         (hX.map_snd_trajectoryPathClass_prod_right hY ⟨_, hz⟩)).trans
           (LinearEquiv.congr_fun (LocalCoefficientSystem.transport_refl K y) b))
 
-/-- Transport in `L ⊠ K` along a trajectory of the product constant in the first factor is the
-identity tensored with transport in `K` along the trajectory of the second factor. -/
+/-- Transport in $`L \boxtimes K` along a trajectory of the product constant in the first factor is
+the identity tensored with transport in {lean}`K` along the trajectory of the second factor. -/
 private theorem transport_externalTensor_trajectoryPathClass_prod_left {x : M} {q q' : N}
     (w : hY.morseTrajectorySlice q q')
     (hz : (x, (w : N)) ∈ (hX.prod hY).morseTrajectorySlice (x, q) (x, q'))
@@ -407,10 +417,10 @@ private theorem transport_externalTensor_trajectoryPathClass_prod_left {x : M} {
         (hX.map_snd_trajectoryPathClass_prod_left hY w hz))
 
 include hf hg in
-/-- **The components of the twisted boundary of a product along the first factor.** For
-Morse–Smale `X`, with coefficients in `L ⊠ K`, the component of the Morse boundary of the product
-from `(p, q)` to `(p', q)` sends `a ⊗ b` to `∂ a ⊗ b`, where `∂ a` is the component of the
-boundary of `L` from `p` to `p'`. -/
+/-- *The components of the twisted boundary of a product along the first factor.* For Morse–Smale
+{lean}`X`, with coefficients in $`L \boxtimes K`, the component of the Morse boundary of the product
+from $`(p, q)` to $`(p', q)` sends $`a \otimes b` to $`\partial a \otimes b`, where $`\partial a` is
+the component of the boundary of {lean}`L` from {lean}`p` to {lean}`p'`. -/
 theorem twistedMorseBoundaryMap_prod_right (hXs : hX.IsMorseSmale)
     (p p' : criticalPoints 𝓘(ℝ, E) f) (q : criticalPoints 𝓘(ℝ, E') g)
     (a : L.obj (FundamentalGroupoid.mk (p : M))) (b : K.obj (FundamentalGroupoid.mk (q : N))) :
@@ -458,11 +468,13 @@ theorem twistedMorseBoundaryMap_prod_right (hXs : hX.IsMorseSmale)
   exact (TensorProduct.smul_tmul' _ _ _).symm
 
 include hf hg in
-/-- **The components of the twisted boundary of a product along the second factor.** For
-Morse–Smale `Y`, with coefficients in `L ⊠ K`, the component of the Morse boundary of the product
-from `(p, q)` to `(p, q')` sends `a ⊗ b` to `(-1) ^ ind p • a ⊗ ∂ b`, where `∂ b` is the component
-of the boundary of `K` from `q` to `q'`: the direction of the flow passes the `ind p` directions of
-the unstable manifold of `p` in the product orientation. -/
+/-- *The components of the twisted boundary of a product along the second factor.* For Morse–Smale
+{lean}`Y`, with coefficients in $`L \boxtimes K`, the component of the Morse boundary of the product
+from $`(p, q)` to $`(p, q')` sends $`a \otimes b` to
+$`(-1)^{\operatorname{ind}(p)} \cdot a \otimes \partial b`, where $`\partial b` is the component of
+the boundary of {lean}`K` from {lean}`q` to {lean}`q'`: the direction of the flow passes the
+$`\operatorname{ind}(p)` directions of the unstable manifold of {lean}`p` in the product
+orientation. -/
 theorem twistedMorseBoundaryMap_prod_left (hYs : hY.IsMorseSmale)
     (p : criticalPoints 𝓘(ℝ, E) f) (q q' : criticalPoints 𝓘(ℝ, E') g)
     (a : L.obj (FundamentalGroupoid.mk (p : M))) (b : K.obj (FundamentalGroupoid.mk (q : N))) :
@@ -514,9 +526,9 @@ namespace IsMorseSmale
 variable {hX hY}
 
 include hf hg in
-/-- **No component of the twisted boundary of a product moves both factors.** For Morse–Smale
-`X` and `Y`, with coefficients in `L ⊠ K`, the component of the Morse boundary of the product from
-`(p, q)` to `(p', q')` vanishes when `p ≠ p'` and `q ≠ q'`. -/
+/-- *No component of the twisted boundary of a product moves both factors.* For Morse–Smale
+{lean}`X` and {lean}`Y`, with coefficients in $`L \boxtimes K`, the component of the Morse boundary
+of the product from $`(p, q)` to $`(p', q')` vanishes when $`p \ne p'` and $`q \ne q'`. -/
 theorem twistedMorseBoundaryMap_prod_eq_zero_of_ne (hXs : hX.IsMorseSmale)
     (hYs : hY.IsMorseSmale) {p p' : criticalPoints 𝓘(ℝ, E) f}
     {q q' : criticalPoints 𝓘(ℝ, E') g} (hpp : p ≠ p') (hqq : q ≠ q') :
@@ -545,7 +557,7 @@ theorem twistedMorseBoundaryMap_prod_eq_zero_of_ne (hXs : hX.IsMorseSmale)
 end IsMorseSmale
 
 include hf hg in
-/-- The twisted boundary of the product of single chains, at `(p, q)`. -/
+/-- The twisted boundary of the product of single chains, at $`(p, q)`. -/
 private theorem twistedMorseBoundary_twistedMorseChainProd_single_single (hXs : hX.IsMorseSmale)
     (hYs : hY.IsMorseSmale) [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
     [DecidableEq (criticalPoints 𝓘(ℝ, E') g)] (p' : criticalPoints 𝓘(ℝ, E) f)
@@ -601,10 +613,12 @@ namespace IsMorseSmale
 variable {hX hY}
 
 include hf hg in
-/-- **The twisted Morse boundary of a product is the tensor product boundary.** For Morse–Smale
-pseudo-gradients `X` and `Y`, the product orientation data and coefficients in `L ⊠ K`, the
-boundary of the external product `c ⊠ d` of chains is `∂ c ⊠ d + ε c ⊠ ∂ d`, where `ε c` multiplies
-the value of `c` at each critical point `p` by the Koszul sign `(-1) ^ ind p`. -/
+/-- *The twisted Morse boundary of a product is the tensor product boundary.* For Morse–Smale
+pseudo-gradients {lean}`X` and {lean}`Y`, the product orientation data and coefficients in
+$`L \boxtimes K`, the boundary of the external product $`c \boxtimes d` of chains is
+$`\partial c \boxtimes d + \varepsilon c \boxtimes \partial d`, where $`\varepsilon c` multiplies
+the value of {lean}`c` at each critical point $`p` by the Koszul sign
+$`(-1)^{\operatorname{ind}(p)}`. -/
 theorem twistedMorseBoundary_twistedMorseChainProd (hXs : hX.IsMorseSmale)
     (hYs : hY.IsMorseSmale)
     (c : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M)))

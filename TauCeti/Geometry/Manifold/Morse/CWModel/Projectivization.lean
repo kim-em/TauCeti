@@ -8,54 +8,66 @@ module
 public import TauCeti.Geometry.Manifold.Morse.CWModel.Lacunary
 public import TauCeti.Geometry.Manifold.Morse.Projectivization
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse CW model of projective space
 
-The moment function `[v] ↦ (∑ j, j * ‖v j‖ ^ 2) / ∑ j, ‖v j‖ ^ 2` on the projective space
-`ℙ 𝕜 (Fin (n + 1) → 𝕜)`, over `𝕜 = ℝ` or `ℂ`, is a Morse function whose critical points are the
-`n + 1` coordinate points `[eₖ]`, of Morse index `dim_ℝ 𝕜 * k`
-(`TauCeti.criticalPoints_projectiveMomentFunction`,
-`TauCeti.manifoldMorseIndex_projectiveMomentFunction_natCast`,
-`TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv`). Milnor's CW model of a compact
-manifold with a Morse function (`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`) therefore
-makes projective space homotopy equivalent to a finite CW complex with one cell of dimension
-`dim_ℝ 𝕜 * k` for each `k ≤ n` and no other cells
-(`TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`): one cell in each dimension
-`0, …, n` for `ℝℙⁿ`, and one cell in each even dimension `0, 2, …, 2n` for `ℂℙⁿ`. For `ℂℙⁿ`
-this cell count is compared with the standard CW structure in
-`TauCeti.exists_cwComplex_homotopyEquiv_projectivization_complex`.
+The moment function $`[v] \mapsto \left(\sum_j j \cdot \|v(j)\|^2\right) / \sum_j \|v(j)\|^2` on the
+projective space $`\mathbb{P}(\mathbb{k}, \operatorname{Fin}(n + 1) \to \mathbb{k})`, over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, is a Morse function whose critical points are the
+$`n + 1` coordinate points $`[e_k]`, of Morse index $`\dim_{\mathbb{R}} \mathbb{k} \cdot k`
+({name}`TauCeti.criticalPoints_projectiveMomentFunction`,
+{name}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_natCast`,
+{name}`TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv`). Milnor's CW model of a compact
+manifold with a Morse function ({name}`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`)
+therefore makes projective space homotopy equivalent to a finite CW complex with one cell of
+dimension $`\dim_{\mathbb{R}} \mathbb{k} \cdot k` for each $`k \le n` and no other cells
+({forward}`TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`): one cell in each
+dimension $`0, \ldots, n` for $`\mathbb{RP}^n`, and one cell in each even dimension
+$`0, 2, \ldots, 2n` for $`\mathbb{CP}^n`. For $`\mathbb{CP}^n` this cell count is compared with the
+standard CW structure in
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Examples.CWModel")}`TauCeti.exists_cwComplex_homotopyEquiv_projectivization_complex`.
 
-On `ℂℙⁿ` the critical points have the even indices `0, 2, …, 2n`, so no two of them have indices
-differing by one (`TauCeti.manifoldMorseIndex_projectiveMomentFunction_complex_ne_add_one`), and
-the lacunary principle for Morse functions
-(`TauCeti.IsMorse.nonempty_singularHomology_iso_sigma_of_forall_ne_add_one`) makes the singular
-homology free on the critical points: with coefficients `R` in any abelian category with
-coproducts, for instance `R = ℤ`, `Hₘ(ℂℙⁿ; R)` is the coproduct of one copy of `R` for each `k ≤ n`
-with `2 * k = m` (`TauCeti.nonempty_singularHomology_projectivization_complex_iso_sigma`). This is
-the same answer as the cellular computation (`TauCeti.ComplexProjectiveSpace.singularHomologyIso`,
-`TauCeti.ComplexProjectiveSpace.isZero_singularHomology_of_odd`,
-`TauCeti.ComplexProjectiveSpace.isZero_singularHomology_of_lt`) for the standard CW structure
-`TauCeti.ComplexProjectiveSpace.cwComplex` on the quotient model of `ℂℙⁿ`, which is homeomorphic to
-the projectivization (`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`); here it is
-obtained on the projectivization itself from the moment function. The isomorphism is stated as
-`Nonempty` because the lacunary principle it comes from is: it reads the homology through a CW
-model whose existence is only asserted.
+On $`\mathbb{CP}^n` the critical points have the even indices $`0, 2, \ldots, 2n`, so no two of them
+have indices differing by one
+({name}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_complex_ne_add_one`), and the lacunary
+principle for Morse functions
+({name}`TauCeti.IsMorse.nonempty_singularHomology_iso_sigma_of_forall_ne_add_one`) makes the
+singular homology free on the critical points: with coefficients $`R` in any abelian category with
+coproducts, for instance $`R = \mathbb{Z}`, $`H_m(\mathbb{CP}^n; R)` is the coproduct of one copy of
+$`R` for each $`k \le n` with $`2 \cdot k = m`
+({forward}`TauCeti.nonempty_singularHomology_projectivization_complex_iso_sigma`). This is the same
+answer as the cellular computation
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Basic")}`TauCeti.ComplexProjectiveSpace.singularHomologyIso`,
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Basic")}`TauCeti.ComplexProjectiveSpace.isZero_singularHomology_of_odd`,
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Basic")}`TauCeti.ComplexProjectiveSpace.isZero_singularHomology_of_lt`)
+for the standard CW structure
+{name (scope := "TauCeti.Topology.CWComplex.Classical.ComplexProjective")}`TauCeti.ComplexProjectiveSpace.cwComplex`
+on the quotient model of $`\mathbb{CP}^n`, which is homeomorphic to the projectivization
+({name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Projectivization")}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`);
+here it is obtained on the projectivization itself from the moment function. The isomorphism is
+stated as {name}`Nonempty` because the lacunary principle it comes from is: it reads the homology
+through a CW model whose existence is only asserted.
 
 ## Main results
 
-* `TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`: `ℙ 𝕜 (Fin (n + 1) → 𝕜)` is
-  homotopy equivalent to a finite CW complex whose `m`-cells correspond to the `k ≤ n` with
-  `dim_ℝ 𝕜 * k = m`.
-* `TauCeti.nonempty_singularHomology_projectivization_complex_iso_sigma`: `Hₘ(ℂℙⁿ; R)` is the
-  coproduct of one copy of `R` for each `k ≤ n` with `2 * k = m`.
+* {forward}`TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`:
+  $`\mathbb{P}(\mathbb{k}, \operatorname{Fin}(n + 1) \to \mathbb{k})` is homotopy equivalent to a
+  finite CW complex whose $`m`-cells correspond to the $`k \le n` with
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot k = m`.
+* {forward}`TauCeti.nonempty_singularHomology_projectivization_complex_iso_sigma`:
+  $`H_m(\mathbb{CP}^n; R)` is the coproduct of one copy of $`R` for each $`k \le n` with
+  $`2 \cdot k = m`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  Theorem 3.5 and the example of `ℂℙⁿ` in §4.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 2.2, the cellular homology of `ℂℙⁿ` after Theorem 2.35.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  Theorem 3.5 and the example of $`\mathbb{CP}^n` in §4.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Section 2.2, the cellular homology of $`\mathbb{CP}^n` after Theorem 2.35.
 -/
 
 public section
@@ -76,11 +88,12 @@ section CWModel
 variable {𝕜 : Type u} [RCLike 𝕜] {n : ℕ}
 
 variable (𝕜 n) in
-/-- **The Morse CW model of projective space.** The projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)`,
-for `𝕜 = ℝ` or `ℂ`, is homotopy equivalent to a finite CW complex whose `m`-cells correspond to the
-`k ≤ n` with `dim_ℝ 𝕜 * k = m`: one cell in each dimension `0, …, n` for `ℝℙⁿ`, and one cell in
-each even dimension `0, 2, …, 2n` for `ℂℙⁿ`. The complex is the CW model of the moment function
-with the weights `w k = k`, whose critical points are the coordinate points `[eₖ]`. -/
+/-- *The Morse CW model of projective space.* The projective space {lean}`ℙ 𝕜 (Fin (n + 1) → 𝕜)`,
+for $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, is homotopy equivalent to a finite CW complex whose
+$`m`-cells correspond to the $`k \le n` with $`\dim_{\mathbb{R}} \mathbb{k} \cdot k = m`: one cell
+in each dimension $`0, \ldots, n` for $`\mathbb{RP}^n`, and one cell in each even dimension
+$`0, 2, \ldots, 2n` for $`\mathbb{CP}^n`. The complex is the CW model of the moment function with
+the weights $`w(k) = k`, whose critical points are the coordinate points $`[e_k]`. -/
 theorem exists_finite_cwComplex_homotopyEquiv_projectivization :
     ∃ (W : Type u) (_ : TopologicalSpace W) (_ : T2Space W) (_ : CWComplex (univ : Set W)),
       RelCWComplex.Finite (univ : Set W) ∧ Nonempty (W ≃ₕ ℙ 𝕜 (Fin (n + 1) → 𝕜)) ∧
@@ -99,10 +112,10 @@ section Complex
 
 variable (n : ℕ) {A : Type*} [Category A] [HasCoproducts.{0} A] [Abelian A] (R : A)
 
-/-- **The homology of `ℂℙⁿ` from its Morse CW model.** With coefficients `R` in any abelian
-category with coproducts, `Hₘ(ℂℙⁿ; R)` is the coproduct of one copy of `R` for each `k ≤ n` with
-`2 * k = m`: the critical points of the moment function all have even index, so the lacunary
-principle applies in every degree. -/
+/-- *The homology of $`\mathbb{CP}^n` from its Morse CW model.* With coefficients {lean}`R` in any
+abelian category with coproducts, $`H_m(\mathbb{CP}^n; R)` is the coproduct of one copy of {lean}`R`
+for each $`k \le n` with $`2 \cdot k = m`: the critical points of the moment function all have even
+index, so the lacunary principle applies in every degree. -/
 theorem nonempty_singularHomology_projectivization_complex_iso_sigma (m : ℕ) :
     Nonempty (((AlgebraicTopology.singularHomologyFunctor A m).obj R).obj
         (TopCat.of (ℙ ℂ (Fin (n + 1) → ℂ))) ≅

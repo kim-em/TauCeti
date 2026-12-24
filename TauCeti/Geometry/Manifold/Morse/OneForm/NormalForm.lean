@@ -9,23 +9,25 @@ public import TauCeti.Geometry.Manifold.Morse.OneForm.Index
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 
+set_option doc.verso true
+
 /-!
 # Local normal forms of Morse one-forms
 
-Near a zero, a Morse closed one-form admits a primitive and a Morse chart whose source lies
-in the primitive's domain. In these coordinates the form is the differential of the normalized
-quadratic potential `f x + (1/2) ∑ i, w i * (L z i) ^ 2`, where `L` is the chart's linear
-coordinate change. Its evaluation is `∑ i, w i * (L z i) * (L v i)`, with exactly as many
-negative weights as the index of the zero.
-The chart is an actual smooth chart, not merely an equality of Hessians.
+Near a zero, a Morse closed one-form admits a primitive and a Morse chart whose source lies in the
+primitive's domain. In these coordinates the form is the differential of the normalized quadratic
+potential $`f(x) + \frac{1}{2} \sum_i w(i) \cdot L(z)(i)^2`, where $`L` is the chart's linear
+coordinate change. Its evaluation is $`\sum_i w(i) \cdot L(z)(i) \cdot L(v)(i)`, with exactly as
+many negative weights as the index of the zero. The chart is an actual smooth chart, not merely an
+equality of Hessians.
 
 The pullback formulas hold only on the chart target. Outside that target the inverse chart
 need not be a local diffeomorphism, and no coordinate formula is asserted.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer 2014, Theorem 1.3.1.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer 2014, Theorem 1.3.1.
 -/
 
 public section
@@ -69,10 +71,11 @@ theorem mpullback_eq_mextDeriv_quadratic (φ : MorseChart E f x)
       rw [mextDeriv_ofFunction, mextDeriv_ofFunction, heq.mvfderiv_eq]
 
 omit [FiniteDimensional ℝ E] in
-/-- With the Morse chart's linear coordinate change `L = φ.coord`, the coordinate one-form
-at `z` evaluates on `v` as `∑ i, φ.weight i * (L z i) * (L v i)`. The tangent vector is
-identified with `v` by `NormedSpace.fromTangentSpace z`. In particular the quadratic
-potential's factor `1/2` disappears on differentiation. -/
+/-- With the Morse chart's linear coordinate change $`L`, given by {lean}`φ.coord`,, the coordinate
+one-form at {lean}`z` evaluates on {lean}`v` as $`\sum_i w(i) \cdot L(z)(i) \cdot L(v)(i)` with
+weights $`w` given by {lean}`φ.weight`. The tangent vector is identified with {lean}`v` by
+{name}`NormedSpace.fromTangentSpace` at $`z`. In particular the quadratic potential's factor $`1/2`
+disappears on differentiation. -/
 theorem mpullback_apply_eq_sum (φ : MorseChart E f x)
     (hf : IsPrimitiveOn α f φ.toChart.source) {z : E} (hz : z ∈ φ.toChart.target) (v : E) :
     mpullback 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart.symm α z

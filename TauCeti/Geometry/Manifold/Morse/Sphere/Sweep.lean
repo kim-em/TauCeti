@@ -10,72 +10,80 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Interval
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Prod
 public import TauCeti.Geometry.Manifold.Morse.Sphere.TrajectorySpace
 import Mathlib.Topology.LocalAtTarget
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sweep of the trajectories of the height function on the sphere
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`Sⁿ` of a Euclidean space, with its maximum at the north pole `v` and its minimum at the south pole
-`-v`, and let `L = L(v, -v)` be the space of its trajectories from the north to the south pole,
-recorded on levels dense between the heights of the poles
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`). The **sweep**
-(`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep`) is the map
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^n` of a Euclidean space, with its maximum at the north pole $`v` and its minimum
+at the south pole $`-v`, and let $`L = L(v, -v)` be the space of its trajectories from the north to
+the south pole, recorded on levels dense between the heights of the poles
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`). The *sweep*
+({forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep`) is the map
 
-`I × L → Sⁿ`,  `(t, w) ↦ w(t)`,
+$`I \times L \to S^n`,  $`(t, w) \mapsto w(t)`,
 
-sending `(t, w)` to the point of the trajectory `w` of height `1 - 2t`, the point at the fraction
-`t` of the duration of the Moore path of `w` parametrized by the height
-(`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_eq_morseLevelPath_apply`). It sends `t = 0`
-to the north pole and `t = 1` to the south pole. It is meant to be compared with the sweep of the
-paths of the entry of the Barraud–Cornea cocycle of the height function from the north to the south
-pole: the coefficient of that entry on the attaching cycle of the top cell of the sphere is the
-coordinate of minus its sweep on the characteristic cube in the relative homology `Hₙ(Sⁿ, {b})`
-relative to the base point `b`
-(`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`). That
-comparison is made in `TauCeti.Geometry.Manifold.Morse.DG.Sphere.AttachingCoefficient`, from the
-global degree of the sweep below.
+sending $`(t, w)` to the point of the trajectory $`w` of height $`1 - 2t`, the point at the fraction
+$`t` of the duration of the Moore path of $`w` parametrized by the height
+({forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_eq_morseLevelPath_apply`). It sends
+$`t = 0` to the north pole and $`t = 1` to the south pole. It is meant to be compared with the sweep
+of the paths of the entry of the Barraud–Cornea cocycle of the height function from the north to the
+south pole: the coefficient of that entry on the attaching cycle of the top cell of the sphere is
+the coordinate of minus its sweep on the characteristic cube in the relative homology
+$`H_n(S^n, \{b\})` relative to the base point $`b`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Suspension")}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`).
+That comparison is made in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.AttachingCoefficient`, from the global
+degree of the sweep below.
 
-* **Off the poles the sweep is an open embedding.** Two trajectories through a common point off the
-  poles are equal (`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_injOn`), and every point off
-  the poles lies on a trajectory from the north to the south pole
-  (`TauCeti.IsAdaptedPseudoGradient.exists_sphereHeightSweep_eq`), so in positive dimension the
-  trajectory space is not empty
-  (`TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`). It is a
-  sphere, hence compact
-  (`TauCeti.IsAdaptedPseudoGradient.compactSpace_morseBrokenTrajectorySpace_sphereHeight`), so the
-  sweep is a closed map, and on `(0, 1) × L` it is an open embedding into `Sⁿ`
-  (`TauCeti.IsAdaptedPseudoGradient.isOpenEmbedding_sphereHeightSweep_comp_inclusion`), whose image
-  lies off the poles (`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_mem_compl_iff`).
-* **The local degree of the sweep is a unit.** Let `μ` be a class of `L` generating its local
-  homology at a trajectory `w`, as a fundamental class of the sphere `L` does. The cross product of
-  the class of the unit interval relative to its ends (`TauCeti.cubeOneInteriorClass`) with `μ`,
-  carried to `Sⁿ` by the sweep, generates the local homology of `Sⁿ` at the point of `w` at half its
-  duration (`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`): the
+* *Off the poles the sweep is an open embedding.* Two trajectories through a common point off the
+  poles are equal ({forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_injOn`), and every
+  point off the poles lies on a trajectory from the north to the south pole
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_sphereHeightSweep_eq`), so in positive dimension
+  the trajectory space is not empty
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`). It
+  is a sphere, hence compact
+  ({name}`TauCeti.IsAdaptedPseudoGradient.compactSpace_morseBrokenTrajectorySpace_sphereHeight`), so
+  the sweep is a closed map, and on $`(0, 1) \times L` it is an open embedding into $`S^n`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.isOpenEmbedding_sphereHeightSweep_comp_inclusion`),
+  whose image lies off the poles
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep_mem_compl_iff`).
+* *The local degree of the sweep is a unit.* Let $`\mu` be a class of $`L` generating its local
+  homology at a trajectory $`w`, as a fundamental class of the sphere $`L` does. The cross product
+  of the class of the unit interval relative to its ends ({name}`TauCeti.cubeOneInteriorClass`) with
+  $`\mu`, carried to $`S^n` by the sweep, generates the local homology of $`S^n` at the point of
+  $`w` at half its duration
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`): the
   sweep carries a local generator to a local generator. This is the local Künneth theorem
-  `TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`, with the
-  interval generating its local homology at its midpoint
-  (`TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`).
-* **The sweep generates the homology relative to the poles.** For `n ≥ 2` the same class, read in
-  the relative homology `Hₙ(Sⁿ, {v, -v})`, generates it
-  (`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`), since
-  the local homology at one point off the poles detects classes relative to the poles
-  (`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`).
+  {name}`TauCeti.span_homologyMap_cubicalChainComplexMap_cubicalHomologyKunnethPair_eq_top`, with
+  the interval generating its local homology at its midpoint
+  ({name}`TauCeti.span_localHomologyRestriction_cubeOneInteriorClass_eq_top`).
+* *The sweep generates the homology relative to the poles.* For $`n \ge 2` the same class, read in
+  the relative homology $`H_n(S^n, \{v, -v\})`, generates it
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`),
+  since the local homology at one point off the poles detects classes relative to the poles
+  ({name}`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep`: the sweep `I × L(v, -v) → Sⁿ`.
-* `TauCeti.IsAdaptedPseudoGradient.sphereHeightCubeSweep`: the sweep, read on the lifted one-cube.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightSweep`: the sweep
+  $`I \times L(v, -v) \to S^n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCubeSweep`: the sweep, read on the lifted
+  one-cube.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`: in positive
-  dimension some trajectory goes from the north to the south pole.
-* `TauCeti.IsAdaptedPseudoGradient.isOpenEmbedding_sphereHeightSweep_comp_inclusion`: the sweep
-  is an open embedding on `(0, 1) × L(v, -v)`.
-* `TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`: the sweep
-  carries a local generator to a local generator, so its local degree is a unit.
-* `TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`: the sweep
-  of a fundamental class generates the homology of the sphere relative to its poles.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`: in
+  positive dimension some trajectory goes from the north to the south pole.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isOpenEmbedding_sphereHeightSweep_comp_inclusion`: the
+  sweep is an open embedding on $`(0, 1) \times L(v, -v)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`: the
+  sweep carries a local generator to a local generator, so its local degree is a unit.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`:
+  the sweep of a fundamental class generates the homology of the sphere relative to its poles.
 
 ## References
 
@@ -105,8 +113,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   (hX : IsAdaptedPseudoGradient (sphereHeight v) X) {ι : Type*} {c : ι → ℝ}
   (hdense : Ioo (sphereHeight v (-v)) (sphereHeight v v) ⊆ closure (range c))
 
-/-- **The sweep of the trajectories of the height function** on the sphere: at `(t, w)` it is the
-point of height `1 - 2t` of the trajectory `w` from the north pole to the south pole. -/
+/-- *The sweep of the trajectories of the height function* on the sphere: at $`(t, w)` it is the
+point of height $`1 - 2t` of the trajectory $`w` from the north pole to the south pole. -/
 def sphereHeightSweep : C(I × hX.morseBrokenTrajectorySpace c v (-v), sphere (0 : E) 1) where
   toFun q := hX.morseLevelPoint v (-v)
     ((c ⁻¹' Ioo (sphereHeight v (-v)) (sphereHeight v v)).domRestrict c) q.2 (1 - 2 * q.1)
@@ -122,7 +130,7 @@ theorem sphereHeightSweep_apply (t : I) (w : hX.morseBrokenTrajectorySpace c v (
   (rfl)
 
 /-- The sweep is the point of the Moore path of the trajectory, parametrized by the height, at the
-fraction `t` of its duration. -/
+fraction {lean}`t` of its duration. -/
 theorem sphereHeightSweep_eq_morseLevelPath_apply (t : I)
     (w : hX.morseBrokenTrajectorySpace c v (-v)) :
     hX.sphereHeightSweep hdense (t, w) =
@@ -141,7 +149,7 @@ theorem sphereHeightSweep_eq_morseLevelPath_apply (t : I)
   congr 1
   rw [sphereHeight_self, NNReal.coe_mul, unitInterval.coe_toNNReal, NNReal.coe_ofNat, mul_comm]
 
-/-- The point of the sweep at `(t, w)` has height `1 - 2t`. -/
+/-- The point of the sweep at $`(t, w)` has height $`1 - 2t`. -/
 theorem sphereHeight_sphereHeightSweep (t : I) (w : hX.morseBrokenTrajectorySpace c v (-v)) :
     sphereHeight v (hX.sphereHeightSweep hdense (t, w)) = 1 - 2 * t := by
   rw [sphereHeightSweep_apply]
@@ -149,7 +157,7 @@ theorem sphereHeight_sphereHeightSweep (t : I) (w : hX.morseBrokenTrajectorySpac
   rw [sphereHeight_self, sphereHeight_neg_self]
   constructor <;> linarith [unitInterval.nonneg t, unitInterval.le_one t]
 
-/-- The sweep sends `(t, w)` off the poles exactly when `0 < t < 1`. -/
+/-- The sweep sends $`(t, w)` off the poles exactly when $`0 < t < 1`. -/
 theorem sphereHeightSweep_mem_compl_iff (t : I) (w : hX.morseBrokenTrajectorySpace c v (-v)) :
     hX.sphereHeightSweep hdense (t, w) ∈ ({v, -v} : Set (sphere (0 : E) 1))ᶜ ↔
       (t : ℝ) ∈ Ioo 0 1 := by
@@ -157,7 +165,7 @@ theorem sphereHeightSweep_mem_compl_iff (t : I) (w : hX.morseBrokenTrajectorySpa
     sphereHeight_sphereHeightSweep, mem_Ioo, mem_Ioo]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- **The sweep is injective off the poles.** Two trajectories meeting at a point off the poles
+/-- *The sweep is injective off the poles.* Two trajectories meeting at a point off the poles
 are equal. -/
 theorem sphereHeightSweep_injOn :
     InjOn (hX.sphereHeightSweep hdense) {q | (q.1 : ℝ) ∈ Ioo 0 1} := by
@@ -192,7 +200,7 @@ theorem sphereHeightSweep_injOn :
     (morseBrokenTrajectorySpace_subset _ _ w'.property)
     (Ioo_subset_Icc_self ha) h (ne_neg_of_mem_unit_sphere ℝ v) hm hi
 
-/-- **Every point off the poles lies on the sweep**, at a time strictly between `0` and `1`: it
+/-- *Every point off the poles lies on the sweep*, at a time strictly between $`0` and $`1`: it
 lies on a trajectory from the north to the south pole. -/
 theorem exists_sphereHeightSweep_eq {x : sphere (0 : E) 1} (hx : x ≠ v ∧ x ≠ -v) :
     ∃ q : I × hX.morseBrokenTrajectorySpace c v (-v),
@@ -216,8 +224,8 @@ theorem exists_sphereHeightSweep_eq {x : sphere (0 : E) 1} (hx : x ≠ v ∧ x �
     ring
 
 include hdense in
-/-- **Some trajectory goes from the north to the south pole**: in positive dimension the space
-`L(v, -v)` is not empty, since every point of the equator lies on such a trajectory. -/
+/-- *Some trajectory goes from the north to the south pole*: in positive dimension the space
+$`L(v, -v)` is not empty, since every point of the equator lies on such a trajectory. -/
 theorem nonempty_morseBrokenTrajectorySpace_sphereHeight (hn : 0 < n) :
     Nonempty (hX.morseBrokenTrajectorySpace c v (-v)) := by
   obtain ⟨x, hx⟩ : (0 : ℝ) ∈ range (sphereHeight v) := by
@@ -227,9 +235,9 @@ theorem nonempty_morseBrokenTrajectorySpace_sphereHeight (hn : 0 < n) :
     (sphereHeight_mem_Ioo_iff.1 (by rw [hx]; exact ⟨by norm_num, by norm_num⟩))
   exact ⟨w⟩
 
-/-- **The sweep is an open embedding off the poles.** On `(0, 1) × L(v, -v)` it is an open
-embedding into `Sⁿ`, whose image lies off the poles (see `sphereHeightSweep_mem_compl_iff`; every
-point off the poles is reached, by `exists_sphereHeightSweep_eq`). -/
+/-- *The sweep is an open embedding off the poles.* On $`(0, 1) \times L(v, -v)` it is an open
+embedding into $`S^n`, whose image lies off the poles (see {name}`sphereHeightSweep_mem_compl_iff`;
+every point off the poles is reached, by {name}`exists_sphereHeightSweep_eq`). -/
 theorem isOpenEmbedding_sphereHeightSweep_comp_inclusion :
     IsOpenEmbedding fun r : unitIntervalInterior × hX.morseBrokenTrajectorySpace c v (-v) ↦
       hX.sphereHeightSweep hdense
@@ -300,7 +308,7 @@ theorem sphereHeightCubeSweep_apply (y : ULift.{0} (I^(Fin 1)))
   (rfl)
 
 /-- The sweep on the lifted one-cube sends the boundary of the product off the point of the
-trajectory `w` at half its duration. -/
+trajectory {lean}`w` at half its duration. -/
 theorem mapsTo_sphereHeightCubeSweep_prodSubspace
     (w : ↥(hX.morseBrokenTrajectorySpaceBoundary c v (-v))ᶜ) :
     MapsTo (TopCat.ofHom (X := ↑((TopPair.ofSubset (X := TopCat.of (ULift.{0} (I^(Fin 1))))
@@ -334,11 +342,12 @@ theorem mapsTo_sphereHeightCubeSweep_prodSubspace
     rw [hX.morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty c]
     exact notMem_empty _
 
-/-- **The local degree of the sweep of the trajectories of the height function is a unit.** Let `μ`
-be a class of the trajectory space `L(v, -v)` that generates its local homology at the trajectory
-`w`. The cross product of the class of the unit interval relative to its ends with `μ`, carried by
-the sweep `(t, w) ↦ w(t)` to the sphere, generates the local homology of the sphere at the point of
-`w` at half its duration: the sweep carries a local generator to a local generator. -/
+/-- *The local degree of the sweep of the trajectories of the height function is a unit.* Let
+{lean}`μ` be a class of the trajectory space $`L(v, -v)` that generates its local homology at the
+trajectory {lean}`w`. The cross product of the class of the unit interval relative to its ends with
+{lean}`μ`, carried by the sweep $`(t, w) \mapsto w(t)` to the sphere, generates the local homology
+of the sphere at the point of {lean}`w` at half its duration: the sweep carries a local generator to
+a local generator. -/
 theorem span_homologyMap_sphereHeightCubeSweep_eq_top (k : Type)
     [CommRing k] {q : ℕ}
     (μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c v (-v)))
@@ -406,15 +415,15 @@ theorem mapsTo_sphereHeightCubeSweep_prodSubspace_poles :
     rw [hX.morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty c]
     exact notMem_empty _
 
-/-- **The sweep of a fundamental class of the trajectories is a generator relative to the poles.**
-Let `n ≥ 2` and let `μ` be a class of the trajectory space `L(v, -v)` that generates its local
-homology at some trajectory, as a fundamental class of the sphere `L` does. The cross product of
-the class of the unit interval relative to its ends with `μ`, carried by the sweep
-`(t, w) ↦ w(t)` to the sphere, generates the relative homology `Hₙ(Sⁿ, {v, -v})`: its local image
-at the point of the trajectory at half its duration is a generator
-(`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`), and the local
-image detects classes relative to the poles
-(`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`). -/
+/-- *The sweep of a fundamental class of the trajectories is a generator relative to the poles.* Let
+$`n \ge 2` and let {lean}`μ` be a class of the trajectory space $`L(v, -v)` that generates its local
+homology at some trajectory, as a fundamental class of the sphere $`L` does. The cross product of
+the class of the unit interval relative to its ends with {lean}`μ`, carried by the sweep
+$`(t, w) \mapsto w(t)` to the sphere, generates the relative homology $`H_n(S^n, \{v, -v\})`: its
+local image at the point of the trajectory at half its duration is a generator
+({name}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_eq_top`), and the
+local image detects classes relative to the poles
+({name}`TauCeti.injective_homologyMap_ofSubsetMap_compl_singleton`). -/
 theorem span_homologyMap_sphereHeightCubeSweep_poles_eq_top (k : Type) [CommRing k] {q : ℕ}
     (hq : 1 + q = n) (hn : 2 ≤ n)
     (μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c v (-v)))

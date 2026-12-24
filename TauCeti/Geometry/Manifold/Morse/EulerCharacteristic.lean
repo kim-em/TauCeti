@@ -11,64 +11,72 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
 import Mathlib.Algebra.Field.ULift
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Sphere
 import TauCeti.Geometry.Manifold.Morse.Generic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics from Morse functions
 
-Let `M` be a compact boundaryless manifold of dimension `m` and `V` a finite-dimensional module
-over a division ring `k`. Write `χ(M; V) = ∑ᵢ₌₀ⁿ (-1)ⁱ dim Hᵢ(M; V)` for any `n ≥ m`. Euler's
-equality (`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_eq`) computes
-`χ(M; V)` as `dim V` times the signed count `∑ᵢ (-1)ⁱ cᵢ(f)` of the critical points of any Morse
-function `f`. This file draws the classical consequences of that identity.
+Let $`M` be a compact boundaryless manifold of dimension $`m` and $`V` a finite-dimensional module
+over a division ring $`k`. Write $`\chi(M; V) = \sum_{i=0}^{n} (-1)^i \dim H_i(M; V)` for any
+$`n \ge m`. Euler's equality
+({name}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_eq`) computes
+$`\chi(M; V)` as $`\dim V` times the signed count $`\sum_i (-1)^i c_i(f)` of the critical points of
+any Morse function $`f`. This file draws the classical consequences of that identity.
 
-The signed count is the sum of `(-1)^λ` over the critical points, `λ` being the Morse index
-(`TauCeti.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum`). Since the indices of `f` and
-`-f` at a critical point add up to `m`, the signed counts of `f` and `-f` differ by the factor
-`(-1)ᵐ` (`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_neg`). Applying Euler's
-equality to both `f` and `-f`, for a Morse function which exists on every compact manifold
-(`TauCeti.exists_isMorse`), gives `χ(M; V) = -χ(M; V)` when `m` is odd:
+The signed count is the sum of $`(-1)^\lambda` over the critical points, $`\lambda` being the Morse
+index ({name}`TauCeti.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum`). Since the indices of
+$`f` and $`-f` at a critical point add up to $`m`, the signed counts of $`f` and $`-f` differ by the
+factor $`(-1)^m` ({name}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_neg`).
+Applying Euler's equality to both $`f` and $`-f`, for a Morse function which exists on every compact
+manifold ({name}`TauCeti.exists_isMorse`), gives $`\chi(M; V) = -\chi(M; V)` when $`m` is odd:
 
-* a compact boundaryless manifold of odd dimension has Euler characteristic `0`
-  (`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_eq_zero_of_odd`), and every Morse
-  function on it has signed count `0`
-  (`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_zero`) and an even number of
-  critical points (`TauCeti.IsMorse.even_toNat_totalCriticalCount_of_odd_finrank`).
+* a compact boundaryless manifold of odd dimension has Euler characteristic $`0`
+  ({forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_singularHomology_eq_zero_of_odd`), and every
+  Morse function on it has signed count $`0`
+  ({forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_zero`) and an even
+  number of critical points
+  ({forward}`TauCeti.IsMorse.even_toNat_totalCriticalCount_of_odd_finrank`).
 
-More generally, any two Morse functions on `M` have the same signed count
-(`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq`).
+More generally, any two Morse functions on $`M` have the same signed count
+({forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq`).
 
-Since `(-1)^λ ≡ 1` modulo `2`, the signed count has the parity of the number of critical points:
+Since $`(-1)^\lambda \equiv 1` modulo $`2`, the signed count has the parity of the number of
+critical points:
 
-* `χ(M; V) ≡ dim V · #Crit(f)` modulo `2` for every Morse function `f`
-  (`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_modEq`), so any two Morse
-  functions on `M` have numbers of critical points of the same parity
-  (`TauCeti.IsMorse.toNat_totalCriticalCount_modEq`).
+* $`\chi(M; V) \equiv \dim V \cdot \#\operatorname{Crit}(f)` modulo $`2` for every Morse function
+  $`f` ({forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_modEq`), so any
+  two Morse functions on $`M` have numbers of critical points of the same parity
+  ({forward}`TauCeti.IsMorse.toNat_totalCriticalCount_modEq`).
 
-On the sphere `Sⁿ` the height function has a minimum and a maximum and no other critical point.
-Hence every Morse function on `Sⁿ` has an even number of critical points
-(`TauCeti.IsMorse.even_toNat_totalCriticalCount_sphere`).
+On the sphere $`S^n` the height function has a minimum and a maximum and no other critical point.
+Hence every Morse function on $`S^n` has an even number of critical points
+({forward}`TauCeti.IsMorse.even_toNat_totalCriticalCount_sphere`).
 
-The homology of `M` vanishes above its dimension, so the alternating sum `∑ᶠ i, (-1)ⁱ dim Hᵢ(M; V)`
-is a finite sum, equal to `dim V · ∑ᵢ (-1)ⁱ cᵢ(f)`
-(`TauCeti.IsMorse.finsum_neg_one_pow_mul_finrank_singularHomology`). When `M` has finite CW type,
-the signed count is therefore the cellular Euler characteristic `TauCeti.eulerChar M`
-(`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`), so the number of
-critical points has the parity of `eulerChar M`
-(`TauCeti.IsMorse.toNat_totalCriticalCount_modEq_eulerChar`), and `eulerChar M` vanishes in odd
-dimension (`TauCeti.eulerChar_eq_zero_of_odd_finrank`). If all critical points have even index,
-`eulerChar M` is the number of critical points
-(`TauCeti.IsMorse.eulerChar_eq_ncard_criticalPoints_of_even`), and it is positive when `M` is
-nonempty (`TauCeti.IsMorse.eulerChar_pos_of_even`). On `Sⁿ` the
-signed count of every Morse function is `1 + (-1) ^ n`
-(`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_sphere`).
+The homology of $`M` vanishes above its dimension, so the alternating sum
+$`\sum_{i} (-1)^i \dim H_i(M; V)` is a finite sum, equal to $`\dim V \cdot \sum_i (-1)^i c_i(f)`
+({forward}`TauCeti.IsMorse.finsum_neg_one_pow_mul_finrank_singularHomology`). When $`M` has finite
+CW type, the signed count is therefore the cellular Euler characteristic {name}`TauCeti.eulerChar`
+of $`M` ({forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar`), so
+the number of critical points has the parity of $`\operatorname{eulerChar}(M)`
+({forward}`TauCeti.IsMorse.toNat_totalCriticalCount_modEq_eulerChar`), and
+$`\operatorname{eulerChar}(M)` vanishes in odd dimension
+({forward}`TauCeti.eulerChar_eq_zero_of_odd_finrank`). If all critical points have even index,
+$`\operatorname{eulerChar}(M)` is the number of critical points
+({forward}`TauCeti.IsMorse.eulerChar_eq_ncard_criticalPoints_of_even`), and it is positive when $`M`
+is nonempty ({forward}`TauCeti.IsMorse.eulerChar_pos_of_even`). On $`S^n` the signed count of every
+Morse function is $`1 + (-1)^n`
+({forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_sphere`).
 
-The counts are the natural-number values `(criticalCount I f i).toNat`, which are the actual
-numbers of critical points whenever the critical set is finite, in particular for a Morse function
-on a compact manifold.
+The counts are the natural-number values
+$`\operatorname{toNat}(\operatorname{criticalCount}(I, f, i))`, which are the actual numbers of
+critical points whenever the critical set is finite, in particular for a Morse function on a compact
+manifold.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
 -/
 
@@ -96,9 +104,9 @@ variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 
 variable (I) in
 include I in
-/-- **The Euler characteristic of an odd-dimensional manifold vanishes.** For a compact
-boundaryless manifold `M` of odd dimension, `∑ᵢ₌₀ⁿ (-1)ⁱ dim Hᵢ(M; V) = 0` for every `n ≥ dim M`
-and every finite-dimensional module `V` over a division ring. -/
+/-- *The Euler characteristic of an odd-dimensional manifold vanishes.* For a compact boundaryless
+manifold {lean}`M` of odd dimension, $`\sum_{i=0}^{n} (-1)^i \dim H_i(M; V) = 0` for every
+$`n \ge \dim M` and every finite-dimensional module {lean}`V` over a division ring. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_eq_zero_of_odd
     (hodd : Odd (finrank ℝ E)) {n : ℕ} (hn : finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i *
@@ -110,9 +118,10 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_eq_zero_of_odd
   rw [hf.sum_range_neg_one_pow_mul_toNat_criticalCount_neg hn, hodd.neg_one_pow] at h'
   linarith
 
-/-- **Parity of the number of critical points.** For a Morse function `f` on a compact boundaryless
-manifold `M`, the Euler characteristic `∑ᵢ₌₀ⁿ (-1)ⁱ dim Hᵢ(M; V)`, for any `n ≥ dim M`, is congruent
-modulo `2` to `dim V` times the number of critical points of `f`. -/
+/-- *Parity of the number of critical points.* For a Morse function {lean}`f` on a compact
+boundaryless manifold {lean}`M`, the Euler characteristic $`\sum_{i=0}^{n} (-1)^i \dim H_i(M; V)`,
+for any $`n \ge \dim M`, is congruent modulo $`2` to $`\dim V` times the number of critical points
+of {lean}`f`. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_modEq (hf : IsMorse I f)
     {n : ℕ} (hn : finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i *
@@ -134,8 +143,8 @@ theorem IsMorse.toNat_totalCriticalCount_modEq {g : M → ℝ} (hf : IsMorse I f
   rw [ModuleCat.finrank_of_self, Nat.cast_one, one_mul] at h₁ h₂
   exact Int.natCast_modEq_iff.1 (h₁.symm.trans h₂)
 
-/-- Euler's equality with coefficients in `k` itself, with the critical count summed over
-`0, …, dim M`. -/
+/-- Euler's equality with coefficients in {lean}`k` itself, with the critical count summed over
+$`0, \ldots, \dim M`. -/
 private theorem IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_self_eq
     (hf : IsMorse I f) {n : ℕ} (hn : finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i *
@@ -146,8 +155,8 @@ private theorem IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_self_
     sum_range_neg_one_pow_mul_toNat_criticalCount_of_finrank_le hn, ModuleCat.finrank_of_self,
     Nat.cast_one, one_mul]
 
-/-- **The signed critical count is independent of the Morse function.** Any two Morse functions on
-a compact boundaryless manifold have the same signed count `∑ᵢ (-1)ⁱ cᵢ`, namely the Euler
+/-- *The signed critical count is independent of the Morse function.* Any two Morse functions on
+a compact boundaryless manifold have the same signed count $`\sum_i (-1)^i c_i`, namely the Euler
 characteristic of the manifold. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq {g : M → ℝ} (hf : IsMorse I f)
     (hg : IsMorse I g) :
@@ -157,7 +166,7 @@ theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq {g : M → ℝ}
     le_rfl).symm.trans (hg.sum_range_neg_one_pow_mul_finrank_singularHomology_self_eq le_rfl)
 
 /-- On a compact boundaryless manifold of odd dimension, every Morse function has signed critical
-count `∑ᵢ (-1)ⁱ cᵢ = 0`. -/
+count $`\sum_i (-1)^i c_i = 0`. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_zero (hf : IsMorse I f)
     (hE : Odd (finrank ℝ E)) :
     ∑ i ∈ Finset.range (finrank ℝ E + 1), (-1 : ℤ) ^ i * (criticalCount I f i).toNat = 0 := by
@@ -174,10 +183,10 @@ theorem IsMorse.even_toNat_totalCriticalCount_of_odd_finrank (hf : IsMorse I f)
   rw [hf.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_zero hE] at h
   exact even_iff_two_dvd.2 (by exact_mod_cast Int.modEq_zero_iff_dvd.1 h)
 
-/-- **Euler's equality as a finite sum.** For a Morse function `f` on a compact boundaryless
-manifold `M` of dimension `m`, the singular homology `Hᵢ(M; V)` vanishes for `i > m`, and
-`∑ᶠ i, (-1)ⁱ dim Hᵢ(M; V) = dim V · ∑ᵢ₌₀ᵐ (-1)ⁱ cᵢ`, where `cᵢ` is the number of critical points of
-index `i`. -/
+/-- *Euler's equality as a finite sum.* For a Morse function {lean}`f` on a compact boundaryless
+manifold {lean}`M` of dimension $`m`, the singular homology $`H_i(M; V)` vanishes for $`i > m`, and
+$`\sum_{i} (-1)^i \dim H_i(M; V) = \dim V \cdot \sum_{i=0}^{m} (-1)^i c_i`, where $`c_i` is the
+number of critical points of index $`i`. -/
 theorem IsMorse.finsum_neg_one_pow_mul_finrank_singularHomology (hf : IsMorse I f) :
     ∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
         finrank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) i).obj V).obj
@@ -189,9 +198,9 @@ theorem IsMorse.finsum_neg_one_pow_mul_finrank_singularHomology (hf : IsMorse I 
   by_contra hlt
   simp [hf.finrank_singularHomology_eq_zero_of_finrank_lt V (by simpa using hlt)] at hi
 
-/-- **The signed critical count is the Euler characteristic.** For a Morse function on a compact
-boundaryless manifold `M` of finite CW type, `∑ᵢ (-1)ⁱ cᵢ = χ(M)`, where `cᵢ` is the number of
-critical points of index `i`. -/
+/-- *The signed critical count is the Euler characteristic.* For a Morse function on a compact
+boundaryless manifold {lean}`M` of finite CW type, $`\sum_i (-1)^i c_i = \chi(M)`, where $`c_i` is
+the number of critical points of index $`i`. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar [FiniteCWType M]
     (hf : IsMorse I f) :
     ∑ i ∈ Finset.range (finrank ℝ E + 1), (-1 : ℤ) ^ i * (criticalCount I f i).toNat =
@@ -202,18 +211,18 @@ theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar [Fini
     hf.finsum_neg_one_pow_mul_finrank_singularHomology (ModuleCat.of K K), hK, Nat.cast_one,
     one_mul]
 
-/-- **Parity of the number of critical points.** Every Morse function on a compact boundaryless
-manifold `M` of finite CW type has a number of critical points congruent to the Euler
-characteristic of `M` modulo `2`. -/
+/-- *Parity of the number of critical points.* Every Morse function on a compact boundaryless
+manifold {lean}`M` of finite CW type has a number of critical points congruent to the Euler
+characteristic of {lean}`M` modulo $`2`. -/
 theorem IsMorse.toNat_totalCriticalCount_modEq_eulerChar [FiniteCWType M] (hf : IsMorse I f) :
     (totalCriticalCount I f).toNat ≡ eulerChar M [ZMOD 2] := by
   rw [← hf.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_eulerChar]
   exact toNat_totalCriticalCount_modEq_sum_range_neg_one_pow_mul_toNat_criticalCount
     hf.finite_criticalPoints le_rfl
 
-/-- **With only even indices, the Euler characteristic counts critical points.** For a Morse
-function on a compact boundaryless manifold `M` of finite CW type all of whose critical points have
-even index, `χ(M)` is the number of critical points: none of them is counted negatively. -/
+/-- *With only even indices, the Euler characteristic counts critical points.* For a Morse function
+on a compact boundaryless manifold {lean}`M` of finite CW type all of whose critical points have
+even index, $`\chi(M)` is the number of critical points: none of them is counted negatively. -/
 theorem IsMorse.eulerChar_eq_ncard_criticalPoints_of_even [FiniteCWType M] (hf : IsMorse I f)
     (heven : ∀ x ∈ criticalPoints I f, Even (manifoldMorseIndex I f x)) :
     eulerChar M = (criticalPoints I f).ncard := by
@@ -223,10 +232,10 @@ theorem IsMorse.eulerChar_eq_ncard_criticalPoints_of_even [FiniteCWType M] (hf :
       (heven x (hf.finite_criticalPoints.mem_toFinset.1 hx)).neg_one_pow,
     Finset.sum_const, ncard_eq_toFinset_card _ hf.finite_criticalPoints, nsmul_one]
 
-/-- **With only even indices, the Euler characteristic is positive.** A nonempty compact
-boundaryless manifold `M` of finite CW type which carries a Morse function all of whose critical
-points have even index has positive Euler characteristic: it counts the critical points, and the
-function has at least one, where it attains its minimum. -/
+/-- *With only even indices, the Euler characteristic is positive.* A nonempty compact boundaryless
+manifold {lean}`M` of finite CW type which carries a Morse function all of whose critical points
+have even index has positive Euler characteristic: it counts the critical points, and the function
+has at least one, where it attains its minimum. -/
 theorem IsMorse.eulerChar_pos_of_even [FiniteCWType M] [Nonempty M] (hf : IsMorse I f)
     (heven : ∀ x ∈ criticalPoints I f, Even (manifoldMorseIndex I f x)) :
     0 < eulerChar M := by
@@ -235,8 +244,8 @@ theorem IsMorse.eulerChar_pos_of_even [FiniteCWType M] [Nonempty M] (hf : IsMors
 
 variable (I M) in
 include I in
-/-- **A compact boundaryless manifold of odd dimension and finite CW type has Euler
-characteristic `0`.** -/
+/-- *A compact boundaryless manifold of odd dimension and finite CW type has Euler
+characteristic $`0`.* -/
 theorem eulerChar_eq_zero_of_odd_finrank [FiniteCWType M] (hE : Odd (finrank ℝ E)) :
     eulerChar M = 0 := by
   obtain ⟨f, hf⟩ := exists_isMorse (I := I) (M := M)
@@ -252,7 +261,7 @@ section Sphere
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **Morse functions on a sphere have an even number of critical points.** -/
+/-- *Morse functions on a sphere have an even number of critical points.* -/
 theorem IsMorse.even_toNat_totalCriticalCount_sphere {f : sphere (0 : E) 1 → ℝ}
     (hf : IsMorse (𝓡 n) f) : Even (totalCriticalCount (𝓡 n) f).toNat := by
   have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
@@ -262,8 +271,8 @@ theorem IsMorse.even_toNat_totalCriticalCount_sphere {f : sphere (0 : E) 1 → �
   rw [totalCriticalCount_sphereHeight] at h
   exact Nat.even_iff.2 h
 
-/-- Every Morse function on the sphere `Sⁿ` has signed critical count
-`∑ᵢ (-1)ⁱ cᵢ = 1 + (-1) ^ n`, the Euler characteristic of `Sⁿ`. -/
+/-- Every Morse function on the sphere $`S^n` has signed critical count
+$`\sum_i (-1)^i c_i = 1 + (-1)^n`, the Euler characteristic of $`S^n`. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_sphere {f : sphere (0 : E) 1 → ℝ}
     (hf : IsMorse (𝓡 n) f) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (criticalCount (𝓡 n) f i).toNat =

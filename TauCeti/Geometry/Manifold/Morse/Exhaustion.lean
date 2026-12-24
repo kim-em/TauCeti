@@ -8,31 +8,36 @@ module
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import Mathlib.Order.Interval.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exhaustion by regular Morse sublevels
 
 A proper Morse function bounded below admits a strictly increasing sequence of regular values
 tending to infinity, starting below its global lower bound. Its closed sublevels form a native
-`CompactExhaustion`, starting with the empty set and having finitely many critical points at
+{name}`CompactExhaustion`, starting with the empty set and having finitely many critical points at
 each stage. These are the levels at which finite critical-band attachments can be iterated.
 
-No second-countability or compactness of the manifold is assumed. The regular values in each
-bounded interval are obtained by avoiding the finitely many critical points in its compact
-preimage, rather than by Sard's theorem. The exhaustion retains its actual sublevel sets, so
-`CompactExhaustion.subset_interior_succ` gives the nesting and
-`CompactExhaustion.exists_superset_of_isCompact` places every compact subset in a finite stage.
+No second-countability or compactness of the manifold is assumed. The regular values in each bounded
+interval are obtained by avoiding the finitely many critical points in its compact preimage, rather
+than by Sard's theorem. The exhaustion retains its actual sublevel sets, so
+{name}`CompactExhaustion.subset_interior_succ` gives the nesting and
+{name}`CompactExhaustion.exists_superset_of_isCompact` places every compact subset in a finite
+stage.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_isRegularValue_mem_Ioo`: if the band `f ⁻¹' Icc a b` is compact and
-  `a < b`, there is a regular value in `Ioo a b`.
-* `TauCeti.IsMorse.exists_regular_sublevel_exhaustion`: the regular-level compact exhaustion of
-  a proper bounded-below Morse function.
+* {forward}`TauCeti.IsMorse.exists_isRegularValue_mem_Ioo`: if the band
+  {forward_lean (ns := TauCeti)}`f ⁻¹' Set.Icc (a : ℝ) b` is compact and $`a < b`, there is a
+  regular value in {forward_lean (ns := TauCeti)}`Set.Ioo (a : ℝ) b`.
+* {forward}`TauCeti.IsMorse.exists_regular_sublevel_exhaustion`: the regular-level compact
+  exhaustion of a proper bounded-below Morse function.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3, Theorem 3.5.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3, Theorem 3.5.
 -/
 
 public section
@@ -47,7 +52,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {f : M → ℝ}
 
 /-- A compact band of a Morse function contains only finitely many critical values, so there is
-a regular value strictly between `a` and `b` whenever `a < b`. -/
+a regular value strictly between {lean}`a` and {lean}`b` whenever $`a < b`. -/
 theorem IsMorse.exists_isRegularValue_mem_Ioo (hf : IsMorse I f) {a b : ℝ} (hab : a < b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) :
     ∃ c ∈ Ioo a b, IsRegularValue I 𝓘(ℝ) f c := by

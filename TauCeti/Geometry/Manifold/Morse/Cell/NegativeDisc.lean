@@ -8,49 +8,57 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import TauCeti.Analysis.Calculus.Morse.NegativeDisc
 public import TauCeti.Analysis.InnerProductSpace.Polar.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the small negative discs of two Morse charts
 
-Let `ψ₀` and `ψ₁` be two charts of a space `M` with values in `E × F`, centred at the same point
-`p`, in which a function `f` has the split normal form `f = c - ‖u‖² + ‖v‖²`. The negative disc of
-radius `δ` of `ψ₁` is `w ↦ ψ₁⁻¹ (w, 0)` for `‖w‖ ≤ δ`; along it `f = c - ‖w‖²`, so its boundary
-sphere lies on the level `c - δ²`. Comparing the cells attached by two Morse charts requires
-deforming this disc to the negative disc of `ψ₀`, without raising its boundary above the level
-`c - δ²`.
+Let $`\psi_0` and $`\psi_1` be two charts of a space $`M` with values in $`E \times F`, centred at
+the same point $`p`, in which a function $`f` has the split normal form
+$`f = c - \|u\|^2 + \|v\|^2`. The negative disc of radius $`\delta` of $`\psi_1` is
+$`w \mapsto \psi_1^{-1} (w, 0)` for $`\|w\| \le \delta`; along it $`f = c - \|w\|^2`, so its
+boundary sphere lies on the level $`c - \delta^2`. Comparing the cells attached by two Morse charts
+requires deforming this disc to the negative disc of $`\psi_0`, without raising its boundary above
+the level $`c - \delta^2`.
 
-When the transition `T = ψ₀ ∘ ψ₁⁻¹` is differentiable at the origin, with derivative `A`, the
-negative block `N u = (A (u, 0)).1` of `A` is injective and has a polar decomposition `N = h P`
-with `h` a linear isometry (`ContinuousLinearMap.polarFactor`), orthogonal in finite dimension.
-For every sufficiently small `δ > 0` there is a homotopy `G` from `w ↦ ψ₁⁻¹ (w, 0)` to
-`w ↦ ψ₀⁻¹ (h w, 0)` on the disc `‖w‖ ≤ δ` with `f (G (t, w)) ≤ c - ‖w‖²` throughout
-(`OpenPartialHomeomorph.exists_negativeDisc_homotopy`). In particular the boundary sphere stays
-in the sublevel `{f ≤ c - δ²}`. The homotopy is the coordinate deformation
-`HasFDerivAt.exists_negativeDisc_homotopy` read through `ψ₀⁻¹`; only a neighbourhood of the
-common centre is used, so the whole negative discs of the two charts need not overlap.
+When the transition $`T = \psi_0 \circ \psi_1^{-1}` is differentiable at the origin, with derivative
+$`A`, the negative block $`N(u) = (A(u, 0))_1` of $`A` is injective and has a polar decomposition
+$`N = h P` with $`h` a linear isometry ({name}`ContinuousLinearMap.polarFactor`), orthogonal in
+finite dimension. For every sufficiently small $`\delta > 0` there is a homotopy $`G` from
+$`w \mapsto \psi_1^{-1} (w, 0)` to $`w \mapsto \psi_0^{-1} (h(w), 0)` on the disc
+$`\|w\| \le \delta` with $`f(G(t, w)) \le c - \|w\|^2` throughout
+({forward}`OpenPartialHomeomorph.exists_negativeDisc_homotopy`). In particular the boundary sphere
+stays in the sublevel $`\{f \le c - \delta^2\}`. The homotopy is the coordinate deformation
+{name}`HasFDerivAt.exists_negativeDisc_homotopy` read through $`\psi_0^{-1}`; only a neighbourhood
+of the common centre is used, so the whole negative discs of the two charts need not overlap.
 
-The comparison can be made continuously over a compact space `P` of pairs of charts
-(`TauCeti.exists_negativeDisc_homotopy_family_of_charts`). If on one common ball about the
-origin the inverses of `ψ₀ p` are jointly continuous in `p` and the transitions are
-differentiable with jointly continuous derivatives, then the polar factors `h p` depend continuously
-on `p`, and one radius `δ` and one homotopy, continuous in `p`, serve the whole family. This is the
-coordinate deformation `TauCeti.exists_negativeDisc_homotopy_family` read through `(ψ₀ p)⁻¹`.
+The comparison can be made continuously over a compact space $`P` of pairs of charts
+({forward}`TauCeti.exists_negativeDisc_homotopy_family_of_charts`). If on one common ball about the
+origin the inverses of $`\psi_0 p` are jointly continuous in $`p` and the transitions are
+differentiable with jointly continuous derivatives, then the polar factors $`h(p)` depend
+continuously on $`p`, and one radius $`\delta` and one homotopy, continuous in $`p`, serve the whole
+family. This is the coordinate deformation {name}`TauCeti.exists_negativeDisc_homotopy_family` read
+through $`(\psi_0 p)^{-1}`.
 
-The comparison of two charts also holds for charts with values in `ℝⁿ` in the normal form
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, whose negative discs are `w ↦ ψ⁻¹ (w, 0)` with `w ∈ ℝᵏ`
-extended by zero along the first `k` coordinates
-(`OpenPartialHomeomorph.exists_negativeDisc_homotopy_euclidean`). There the polar factor is that of
-the negative block `ι† A ι` of the derivative, where `ι : ℝᵏ → ℝⁿ` is the zero extension. The
-proof splits the coordinates as `ℝⁿ ≃ ℝᵏ × ℝⁿ⁻ᵏ` (`EuclideanSpace.sumComplEquivProd`) and uses the
-naturality of polar factors under conjugation, which identifies the polar factor of `ι† A ι`
-with that of the negative block in the split coordinates
-(`EuclideanSpace.polarFactor_adjoint_comp_comp_piLpExtendByZero`). The comparison of compact
+The comparison of two charts also holds for charts with values in $`\mathbb{R}^n` in the normal form
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, whose negative discs are
+$`w \mapsto \psi^{-1} (w, 0)` with $`w \in \mathbb{R}^k` extended by zero along the first $`k`
+coordinates ({forward}`OpenPartialHomeomorph.exists_negativeDisc_homotopy_euclidean`). There the
+polar factor is that of the negative block $`\iota^\dagger A \iota` of the derivative, where
+$`\iota : \mathbb{R}^k \to \mathbb{R}^n` is the zero extension. The proof splits the coordinates as
+$`\mathbb{R}^n \simeq \mathbb{R}^k \times \mathbb{R}^{n-k}`
+({name}`EuclideanSpace.sumComplEquivProd`) and uses the naturality of polar factors under
+conjugation, which identifies the polar factor of $`\iota^\dagger A \iota` with that of the negative
+block in the split coordinates
+({name}`EuclideanSpace.polarFactor_adjoint_comp_comp_piLpExtendByZero`). The comparison of compact
 families of charts holds in these coordinates as well
-(`TauCeti.exists_negativeDisc_homotopy_family_of_charts_euclidean`).
+({forward}`TauCeti.exists_negativeDisc_homotopy_family_of_charts_euclidean`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -65,12 +73,13 @@ variable {M E F : Type*} [TopologicalSpace M]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The small negative discs of two Morse charts are homotopic below the critical level.** Let
-`ψ₀` and `ψ₁` be charts with a common centre, in which `f = c - ‖u‖² + ‖v‖²`, and whose transition
-`ψ₀ ∘ ψ₁⁻¹` is differentiable at the origin. Let the linear isometry `h` be the polar factor of the
-negative block of the derivative of the transition. Then for every small `δ > 0`, the negative disc
-`w ↦ ψ₁⁻¹ (w, 0)` of radius `δ` is homotopic to `w ↦ ψ₀⁻¹ (h w, 0)` through maps `g` with
-`f (g w) ≤ c - ‖w‖²`. -/
+/-- *The small negative discs of two Morse charts are homotopic below the critical level.* Let
+{lean}`ψ₀` and {lean}`ψ₁` be charts with a common centre, in which $`f = c - \|u\|^2 + \|v\|^2`, and
+whose transition $`\psi_0 \circ \psi_1^{-1}` is differentiable at the origin. Let the linear
+isometry $`h` be the polar factor of the negative block of the derivative of the transition. Then
+for every small $`\delta > 0`, the negative disc $`w \mapsto \psi_1^{-1} (w, 0)` of radius $`\delta`
+is homotopic to $`w \mapsto \psi_0^{-1} (h(w), 0)` through maps $`g` with
+$`f(g(w)) \le c - \|w\|^2`. -/
 theorem exists_negativeDisc_homotopy (ψ₀ ψ₁ : OpenPartialHomeomorph M (E × F)) {f : M → ℝ}
     {c : ℝ} (hf₀ : ∀ y ∈ ψ₀.source, f y = c - ‖(ψ₀ y).1‖ ^ 2 + ‖(ψ₀ y).2‖ ^ 2)
     (hf₁ : ∀ y ∈ ψ₁.source, f y = c - ‖(ψ₁ y).1‖ ^ 2 + ‖(ψ₁ y).2‖ ^ 2)
@@ -114,8 +123,10 @@ section Euclidean
 
 variable {n k : ℕ}
 
-/-- In the coordinates of `ℝⁿ` split into the first `k` and the remaining ones, the normal form
-`c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` of a chart reads `c - ‖u‖² + ‖v‖²`. -/
+/-- In the coordinates of $`\mathbb{R}^n` split into the first {lean}`k` and the remaining ones, the
+normal form $`c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` of a chart reads
+$`c - \|u\|^2 + \|v\|^2`.
+-/
 theorem apply_eq_of_transHomeomorph_sumComplEquivProd
     (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) {f : M → ℝ} {c : ℝ}
     (hψ : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2) :
@@ -130,8 +141,8 @@ theorem apply_eq_of_transHomeomorph_sumComplEquivProd
     simp only [transHomeomorph_apply, Function.comp_apply, ContinuousLinearEquiv.coe_toHomeomorph]
     ring
 
-/-- In the split coordinates, the point `(w, 0)` of a negative disc is the zero extension of
-`w ∈ ℝᵏ` onto the first `k` coordinates of `ℝⁿ`. -/
+/-- In the split coordinates, the point $`(w, 0)` of a negative disc is the zero extension of
+$`w \in \mathbb{R}^k` onto the first {lean}`k` coordinates of $`\mathbb{R}^n`. -/
 private theorem transHomeomorph_sumComplEquivProd_symm_finCastLEEquiv
     (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (w : EuclideanSpace ℝ (Fin k)) :
@@ -142,13 +153,15 @@ private theorem transHomeomorph_sumComplEquivProd_symm_finCastLEEquiv
   simp only [transHomeomorph_symm_apply, Function.comp_apply]
   exact congrArg ψ.symm (EuclideanSpace.sumComplEquivProd_symm_finCastLEEquiv hk w)
 
-/-- **The small negative discs of two Euclidean Morse charts are homotopic below the critical
-level.** Let `ψ₀` and `ψ₁` be charts with values in `ℝⁿ` and a common centre, in which
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, and whose transition `ψ₀ ∘ ψ₁⁻¹` is differentiable at the
-origin with derivative `A`. Let `ι : ℝᵏ → ℝⁿ` be the zero extension onto the first `k` coordinates
-and let the linear isometry `g` be the polar factor of the negative block `ι† A ι`. Then for every
-small `δ > 0`, the negative disc `w ↦ ψ₁⁻¹ (ι w)` of radius `δ` is homotopic to
-`w ↦ ψ₀⁻¹ (ι (g w))` through maps `G` with `f (G w) ≤ c - ‖w‖²`. -/
+/-- *The small negative discs of two Euclidean Morse charts are homotopic below the critical level.*
+Let {lean}`ψ₀` and {lean}`ψ₁` be charts with values in $`\mathbb{R}^n` and a common centre, in which
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, and whose transition
+$`\psi_0 \circ \psi_1^{-1}` is differentiable at the origin with derivative $`A`. Let
+$`\iota : \mathbb{R}^k \to \mathbb{R}^n` be the zero extension onto the first {lean}`k` coordinates
+and let the linear isometry $`g` be the polar factor of the negative block $`\iota^\dagger A \iota`.
+Then for every small $`\delta > 0`, the negative disc $`w \mapsto \psi_1^{-1} (\iota(w))` of radius
+$`\delta` is homotopic to $`w \mapsto \psi_0^{-1} (\iota(g(w)))` through maps $`G` with
+$`f(G(w)) \le c - \|w\|^2`. -/
 theorem exists_negativeDisc_homotopy_euclidean
     (ψ₀ ψ₁ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n) {f : M → ℝ}
     {c : ℝ} (hf₀ : ∀ y ∈ ψ₀.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ₀ y j ^ 2)
@@ -210,15 +223,16 @@ variable {M E F : Type*} [TopologicalSpace M]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The small negative discs of two compact families of Morse charts are homotopic below the
-critical level, continuously in the parameter.** Let `ψ₀ p` and `ψ₁ p` be charts with a common
-centre, in which `f = c - ‖u‖² + ‖v‖²`, for `p` in a compact space `P`. Suppose that on one ball
-of radius `r` about the origin the inverses of `ψ₀ p` are jointly continuous in `p` and the point,
-and the transitions `ψ₀ p ∘ (ψ₁ p)⁻¹` are defined and differentiable with derivatives `D p y`
-jointly continuous in `p` and `y`. Then the polar factor `h p` of the negative block of `D p 0`
-depends continuously on `p`, and for every small `δ > 0` a single homotopy `G`, continuous in
-`p`, deforms the negative discs `w ↦ (ψ₁ p)⁻¹ (w, 0)` of radius `δ` to
-`w ↦ (ψ₀ p)⁻¹ (h p w, 0)` through maps `g` with `f (g w) ≤ c - ‖w‖²`. -/
+/-- *The small negative discs of two compact families of Morse charts are homotopic below the
+critical level, continuously in the parameter.* Let $`\psi_0 p` and $`\psi_1 p` be charts with a
+common centre, in which $`f = c - \|u\|^2 + \|v\|^2`, for $`p` in a compact space {lean}`P`. Suppose
+that on one ball of radius {lean}`r` about the origin the inverses of $`\psi_0 p` are jointly
+continuous in $`p` and the point, and the transitions $`\psi_0 p \circ (\psi_1 p)^{-1}` are defined
+and differentiable with derivatives $`D(p, y)` jointly continuous in $`p` and $`y`. Then the polar
+factor $`h(p)` of the negative block of $`D(p, 0)` depends continuously on $`p`, and for every small
+$`\delta > 0` a single homotopy $`G`, continuous in $`p`, deforms the negative discs
+$`w \mapsto (\psi_1 p)^{-1} (w, 0)` of radius $`\delta` to $`w \mapsto (\psi_0 p)^{-1} (h(p, w), 0)`
+through maps $`g` with $`f(g(w)) \le c - \|w\|^2`. -/
 theorem exists_negativeDisc_homotopy_family_of_charts {P : Type*} [TopologicalSpace P]
     [CompactSpace P] (ψ₀ ψ₁ : P → OpenPartialHomeomorph M (E × F)) {f : M → ℝ} {c : ℝ}
     (hf₀ : ∀ p, ∀ y ∈ (ψ₀ p).source, f y = c - ‖(ψ₀ p y).1‖ ^ 2 + ‖(ψ₀ p y).2‖ ^ 2)
@@ -264,16 +278,18 @@ theorem exists_negativeDisc_homotopy_family_of_charts {P : Type*} [TopologicalSp
     rw [hf₀ p _ ((ψ₀ p).map_target (h₀ p hz)), (ψ₀ p).right_inv (h₀ p hz)]
     linarith
 
-/-- **The small negative discs of two compact families of Euclidean Morse charts are homotopic
-below the critical level, continuously in the parameter.** Let `ψ₀ p` and `ψ₁ p` be charts with
-values in `ℝⁿ` and a common centre, in which `f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, for `p` in a
-compact space `P`. Suppose that on one ball of radius `r` about the origin the inverses of `ψ₀ p`
-are jointly continuous in `p` and the point, and the transitions `ψ₀ p ∘ (ψ₁ p)⁻¹` are defined and
-differentiable with derivatives `D p y` jointly continuous in `p` and `y`. Let `ι : ℝᵏ → ℝⁿ` be the
-zero extension onto the first `k` coordinates. Then the polar factor `h p` of the negative block
-`ι† (D p 0) ι` depends continuously on `p`, and for every small `δ > 0` a single homotopy `G`,
-continuous in `p`, deforms the negative discs `w ↦ (ψ₁ p)⁻¹ (ι w)` of radius `δ` to
-`w ↦ (ψ₀ p)⁻¹ (ι (h p w))` through maps `g` with `f (g w) ≤ c - ‖w‖²`. -/
+/-- *The small negative discs of two compact families of Euclidean Morse charts are homotopic below
+the critical level, continuously in the parameter.* Let $`\psi_0 p` and $`\psi_1 p` be charts with
+values in $`\mathbb{R}^n` and a common centre, in which
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, for $`p` in a compact space {lean}`P`.
+Suppose that on one ball of radius {lean}`r` about the origin the inverses of $`\psi_0 p` are
+jointly continuous in $`p` and the point, and the transitions $`\psi_0 p \circ (\psi_1 p)^{-1}` are
+defined and differentiable with derivatives $`D(p, y)` jointly continuous in $`p` and $`y`. Let
+$`\iota : \mathbb{R}^k \to \mathbb{R}^n` be the zero extension onto the first {lean}`k` coordinates.
+Then the polar factor $`h(p)` of the negative block $`\iota^\dagger D(p, 0) \iota` depends
+continuously on $`p`, and for every small $`\delta > 0` a single homotopy $`G`, continuous in $`p`,
+deforms the negative discs $`w \mapsto (\psi_1 p)^{-1} (\iota(w))` of radius $`\delta` to
+$`w \mapsto (\psi_0 p)^{-1} (\iota(h(p, w)))` through maps $`g` with $`f(g(w)) \le c - \|w\|^2`. -/
 theorem exists_negativeDisc_homotopy_family_of_charts_euclidean {n k : ℕ} {P : Type*}
     [TopologicalSpace P] [CompactSpace P]
     (ψ₀ ψ₁ : P → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n) {f : M → ℝ}

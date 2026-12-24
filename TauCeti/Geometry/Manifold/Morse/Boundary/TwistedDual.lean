@@ -8,60 +8,69 @@ module
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Dual
 public import TauCeti.Geometry.Manifold.Morse.Boundary.DualOrientation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted Morse boundary of the opposite function
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, oriented by `oM`, and `X` a
-Morse–Smale pseudo-gradient adapted to `f`, with orientation data `𝔬` for the unstable manifolds,
-and let `L` be a local coefficient system of modules over a commutative ring `R` on `M`. Then `-X`
-is a Morse–Smale pseudo-gradient adapted to `-f`, with the dual orientation data `𝔬.dual hX hf oM`
-(`TauCeti.MorseOrientation.dual`). This file compares the Morse boundary of `f` with coefficients
-in `L` (`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`) with the Morse boundary of `-f`
-with coefficients in the dual system `L^∨ = Hom_R(L, R)` (`TauCeti.LocalCoefficientSystem.dual`):
-the second is the transpose of the first, up to the sign `(-1) ^ ind_f p` at each critical point.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, oriented by $`oM`, and $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`, with orientation data $`\mathfrak{o}` for the unstable
+manifolds, and let $`L` be a local coefficient system of modules over a commutative ring $`R` on
+$`M`. Then $`-X` is a Morse–Smale pseudo-gradient adapted to $`-f`, with the dual orientation data
+the dual of $`\mathfrak{o}` built from $`hX`, $`hf` and $`oM`
+({name}`TauCeti.MorseOrientation.dual`). This file compares the Morse boundary of $`f` with
+coefficients in $`L` ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`) with the Morse
+boundary of $`-f` with coefficients in the dual system $`L^\vee = \operatorname{Hom}_R(L, R)`
+({name}`TauCeti.LocalCoefficientSystem.dual`): the second is the transpose of the first, up to the
+sign $`(-1)^{\operatorname{ind}_f(p)}` at each critical point.
 
-The component of the boundary of `f` from `p` to `q` is the sum over the trajectories `y` from `p`
-to `q` of their signs times the transports `L(p) → L(q)` along them. The same points `y` are the
-trajectories of `-X` from `q` to `p` (`TauCeti.IsAdaptedPseudoGradient.neg_morseTrajectorySlice`),
-and they trace the reversed paths (`TauCeti.IsAdaptedPseudoGradient.neg_trajectoryPathClass`).
-Transport in `L^∨` along a reversed path is the dual map of transport in `L` along the path
-(`TauCeti.LocalCoefficientSystem.transport_dual_symm`), and with the dual orientation data each
-trajectory counts for `-f` with `(-1) ^ ind_f p` times its sign for `f`
-(`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). Hence the
-component of the boundary of `-f` from `q` to `p` is `(-1) ^ ind_f p` times the dual map of the
-component of the boundary of `f` from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundaryMap_dual`).
+The component of the boundary of $`f` from $`p` to $`q` is the sum over the trajectories $`y` from
+$`p` to $`q` of their signs times the transports $`L(p) \to L(q)` along them. The same points $`y`
+are the trajectories of $`-X` from $`q` to $`p`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg_morseTrajectorySlice`), and they trace the reversed
+paths ({name}`TauCeti.IsAdaptedPseudoGradient.neg_trajectoryPathClass`). Transport in $`L^\vee`
+along a reversed path is the dual map of transport in $`L` along the path
+({name}`TauCeti.LocalCoefficientSystem.transport_dual_symm`), and with the dual orientation data
+each trajectory counts for $`-f` with $`(-1)^{\operatorname{ind}_f(p)}` times its sign for $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). Hence the
+component of the boundary of $`-f` from $`q` to $`p` is $`(-1)^{\operatorname{ind}_f(p)}` times the
+dual map of the component of the boundary of $`f` from $`p` to $`q`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundaryMap_dual`).
 
-Since a critical point of index `k` for `-f` has index `n - k` for `f`, where `n` is the dimension
-of `M`, this identifies the Morse chains of `-f` with coefficients in `L^∨` in degree `k` with the
-Morse cochains of `f` with coefficients in `L` in degree `n - k`, compatibly with the boundaries up
-to sign. This is the local-coefficient form, on an oriented manifold, of the comparison of the
-Morse complex of `-f` with the dual complex that underlies Poincaré duality, of which the integral
-coefficient identity `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual`
-is the constant-coefficient counterpart. On a nonorientable
-manifold the dual system has to be twisted further by the orientation local system `o(TM)` of `M`:
-the boundary of `-f` with coefficients in `L^∨ ⊗ o(TM)` is the signed transpose of the boundary of
-`f` with coefficients in `L` with no orientation of `M`
-(`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`).
+Since a critical point of index $`k` for $`-f` has index $`n - k` for $`f`, where $`n` is the
+dimension of $`M`, this identifies the Morse chains of $`-f` with coefficients in $`L^\vee` in
+degree $`k` with the Morse cochains of $`f` with coefficients in $`L` in degree $`n - k`, compatibly
+with the boundaries up to sign. This is the local-coefficient form, on an oriented manifold, of the
+comparison of the Morse complex of $`-f` with the dual complex that underlies Poincaré duality, of
+which the integral coefficient identity
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual` is the
+constant-coefficient counterpart. On a nonorientable manifold the dual system has to be twisted
+further by the orientation local system $`o(TM)` of $`M`: the boundary of $`-f` with coefficients in
+$`L^\vee \otimes o(TM)` is the signed transpose of the boundary of $`f` with coefficients in $`L`
+with no orientation of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.twistedMorseBoundaryMap_dual`: the component of the twisted boundary of `-f` with
-  coefficients in `L^∨` from `q` to `p` is `(-1) ^ ind_f p` times the dual map of the component of
-  the twisted boundary of `f` with coefficients in `L` from `p` to `q`.
-* `IsMorseSmale.twistedMorseBoundary_dual_apply`: the twisted boundary of `-f` with coefficients
-  in `L^∨` is the signed transpose of the twisted boundary of `f` with coefficients in `L`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundaryMap_dual)}`IsMorseSmale.twistedMorseBoundaryMap_dual`:
+  the component of the twisted boundary of $`-f` with coefficients in $`L^\vee` from $`q` to $`p` is
+  $`(-1)^{\operatorname{ind}_f(p)}` times the dual map of the component of the twisted boundary of
+  $`f` with coefficients in $`L` from $`p` to $`q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_dual_apply)}`IsMorseSmale.twistedMorseBoundary_dual_apply`:
+  the twisted boundary of $`-f` with coefficients in $`L^\vee` is the signed transpose of the
+  twisted boundary of $`f` with coefficients in $`L`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` and Poincaré
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` and Poincaré
   duality).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients and
   Poincaré duality with twisted coefficients).
 -/
 
@@ -86,10 +95,10 @@ variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : 
   (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E)))
   (L : LocalCoefficientSystem.{u, v, w} R (TopCat.of M))
 
-/-- **The twisted boundary components of the opposite function.** For the dual orientation data
-and the dual local system `L^∨`, the component of the twisted Morse boundary of `-f` from `q` to
-`p` is `(-1) ^ ind_f p` times the dual map of the component of the twisted Morse boundary of `f`
-with coefficients in `L` from `p` to `q`. -/
+/-- *The twisted boundary components of the opposite function.* For the dual orientation data and
+the dual local system $`L^\vee`, the component of the twisted Morse boundary of $`-f` from {lean}`q`
+to {lean}`p` is $`(-1)^{\operatorname{ind}_f(p)}` times the dual map of the component of the twisted
+Morse boundary of {lean}`f` with coefficients in {lean}`L` from {lean}`p` to {lean}`q`. -/
 theorem IsMorseSmale.twistedMorseBoundaryMap_dual (hMS : hX.IsMorseSmale)
     (q p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (hX.neg hf).twistedMorseBoundaryMap (𝔬.dual hX hf oM) L.dual q p =
@@ -136,11 +145,11 @@ theorem IsMorseSmale.twistedMorseBoundaryMap_dual (hMS : hX.IsMorseSmale)
     -- Both sides are the zero map; the fibres of `L^∨` are the dual modules by definition.
     rfl
 
-/-- **The twisted boundary of the opposite function is the signed transpose.** For the dual
-orientation data and the dual local system `L^∨`, the `p`-component of the twisted Morse boundary
-of `-f` of a chain `c` of linear forms is `(-1) ^ ind_f p` times the sum over the critical points
-`q` of the forms `c q` composed with the components of the twisted Morse boundary of `f` with
-coefficients in `L` from `p` to `q`. -/
+/-- *The twisted boundary of the opposite function is the signed transpose.* For the dual
+orientation data and the dual local system $`L^\vee`, the {lean}`p`-component of the twisted Morse
+boundary of $`-f` of a chain {lean}`c` of linear forms is $`(-1)^{\operatorname{ind}_f(p)}` times
+the sum over the critical points $`q` of the forms $`c(q)` composed with the components of the
+twisted Morse boundary of {lean}`f` with coefficients in {lean}`L` from {lean}`p` to $`q`. -/
 theorem IsMorseSmale.twistedMorseBoundary_dual_apply (hMS : hX.IsMorseSmale)
     (c : (q : criticalPoints 𝓘(ℝ, E) (-f)) → L.dual.obj (FundamentalGroupoid.mk (q : M)))
     (p : criticalPoints 𝓘(ℝ, E) (-f)) :

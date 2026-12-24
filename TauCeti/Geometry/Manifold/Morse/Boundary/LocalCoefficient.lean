@@ -19,12 +19,12 @@ set_option doc.verso true
 # The Morse boundary with coefficients in a local system
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
-to $`f`, $`\mathfrak{o}` of type {name}`TauCeti.MorseOrientation` for $`f` and $`X` a choice of orientations of the unstable manifolds, and
-$`L` a local coefficient system of $`R`-modules on $`M` ({name}`TauCeti.LocalCoefficientSystem`), a
-functor from the fundamental groupoid of $`M` to $`R`-modules. This file defines the Morse boundary
-with coefficients in $`L`: the chains are the families $`c` with $`c(p)` in the fibre $`L(p)` at each
-critical point $`p`, and a trajectory from $`p` to $`q` acts by parallel transport along it,
-weighted by its sign.
+to $`f`, $`\mathfrak{o}` of type {name}`TauCeti.MorseOrientation` for $`f` and $`X` a choice of
+orientations of the unstable manifolds, and $`L` a local coefficient system of $`R`-modules on $`M`
+({name}`TauCeti.LocalCoefficientSystem`), a functor from the fundamental groupoid of $`M` to
+$`R`-modules. This file defines the Morse boundary with coefficients in $`L`: the chains are the
+families $`c` with $`c(p)` in the fibre $`L(p)` at each critical point $`p`, and a trajectory from
+$`p` to $`q` acts by parallel transport along it, weighted by its sign.
 
 A trajectory through a point $`y` of the middle-level slice from $`p` to $`q`
 ({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`) traces a path from $`p` to $`q`
@@ -35,15 +35,16 @@ $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, the sum over these traject
 {name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign` times the transports along them, and $`0`
 otherwise; the boundary ({forward}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`) assembles
 these components. Nonbijective trajectory comparisons contribute zero, and {name}`finsum` returns
-zero on infinite support. For Morse–Smale data the components are finite sums with signs in $`\{\pm 1\}`.
+zero on infinite support. For Morse–Smale data the components are finite sums with signs in
+$`\{\pm 1\}`.
 
 Only the last of the following results requires the Morse–Smale condition.
 
 * *constant coefficients*
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary_constant)}`twistedMorseBoundary_constant`):
   for the constant system with fibre $`N`, transport is the identity and the boundary acts by
-  {name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff)}`signedMorseBoundaryCoeff`. For $`N = R` it is
-  {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`
+  {name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff)}`signedMorseBoundaryCoeff`.
+  For $`N = R` it is {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary_constant_eq_signedMorseBoundary)}`twistedMorseBoundary_constant_eq_signedMorseBoundary`);
 * *naturality*
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary_naturality)}`twistedMorseBoundary_naturality`):
@@ -54,21 +55,23 @@ Only the last of the following results requires the Morse–Smale condition.
   from $`p` to $`q` once for each of $`p` and $`q` that lies in $`S`;
 * *the parity sign*
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary_neg_one_pow_smul)}`twistedMorseBoundary_neg_one_pow_smul`):
-  the boundary anticommutes with multiplying the value of a chain at $`p` by $`(-1)^{\operatorname{ind}(p)}`;
+  the boundary anticommutes with multiplying the value of a chain at $`p` by
+  $`(-1)^{\operatorname{ind}(p)}`;
 * *the square of the boundary*
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_twistedMorseBoundary_single_apply)}`IsMorseSmale.twistedMorseBoundary_twistedMorseBoundary_single_apply`):
-  the component $`L(p) \to L(r)` of $`\partial \circ \partial` is the sum over the broken index-two trajectories from
-  $`p` to $`r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet`) of their signs
-  {name}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign` times the transports along their
-  concatenated paths ({forward}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectoryPathClass`). Hence
+  the component $`L(p) \to L(r)` of $`\partial \circ \partial` is the sum over the broken index-two
+  trajectories from $`p` to $`r` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet`)
+  of their signs {name}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign` times the transports
+  along their concatenated paths
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectoryPathClass`). Hence
   $`\partial \circ \partial = 0` exactly when these sums vanish
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff)}`IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff`).
 
-The last statement is the algebraic half of $`\partial^2 = 0` with local coefficients. The geometric half is
-that the broken trajectories from $`p` to $`r` are the ends of the compact one-dimensional space of
-index-two trajectories, that the two ends of each of its arcs carry opposite signs, and that the
-arc is a homotopy between their concatenated paths, so that their transports agree. That half,
-and with it $`\partial^2 = 0`, is proved in
+The last statement is the algebraic half of $`\partial^2 = 0` with local coefficients. The geometric
+half is that the broken trajectories from $`p` to $`r` are the ends of the compact one-dimensional
+space of index-two trajectories, that the two ends of each of its arcs carry opposite signs, and
+that the arc is a homotopy between their concatenated paths, so that their transports agree. That
+half, and with it $`\partial^2 = 0`, is proved in
 {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Differential`
 ({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Differential")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
 
@@ -99,7 +102,8 @@ In the namespace TauCeti:
   the chains with coefficients in $`L`, in cohomological degrees.
 * {forward (full := TauCeti.instDecompositionTwistedMorseGrading)}`instDecompositionTwistedMorseGrading`:
   this grading is a direct-sum decomposition, so that the projection onto one degree is
-  {name}`TauCeti.homogeneousComponent` applied to {forward}`TauCeti.twistedMorseGrading` for $`f` and $`L`, at degree $`n`.
+  {name}`TauCeti.homogeneousComponent` applied to {forward}`TauCeti.twistedMorseGrading` for $`f`
+  and $`L`, at degree $`n`.
 
 ## References
 
@@ -251,8 +255,8 @@ theorem twistedMorseBoundaryMap_apply_eq_sum_of_equiv {p q : criticalPoints 𝓘
   rw [twistedMorseBoundaryMap_apply hpq, ← finsum_comp_equiv φ, finsum_eq_sum_of_fintype]
 
 /-- For critical points of consecutive index whose middle-level slice of trajectories is a pair
-{lean}`({y, z} : Set M)`, the component of the twisted boundary applied to {lean}`v` is the sum of the signed
-transports of {lean}`v` along the two trajectories. -/
+{lean}`({y, z} : Set M)`, the component of the twisted boundary applied to {lean}`v` is the sum of
+the signed transports of {lean}`v` along the two trajectories. -/
 theorem twistedMorseBoundaryMap_apply_eq_add_of_eq_pair {p q : criticalPoints 𝓘(ℝ, E) f}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) {y z : M}
     (hslice : hX.morseTrajectorySlice p q = {y, z}) (hne : y ≠ z)
@@ -307,9 +311,9 @@ variable (hX 𝔬 L) in
 /-- *The Morse boundary with coefficients in a local system {lean}`L`.* The {lean}`R`-linear map on
 the families $`c` with $`c p \in L(p)` at each critical point $`p` whose $`q`-component is the sum
 over the critical points $`p` of the components
-{name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap` from $`p` to $`q` applied to $`c(p)`.
-Each component sums the signed transports along the trajectories from $`p` to $`q`, with the zero
-convention for infinite support. -/
+{name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap` from $`p` to $`q` applied to
+$`c(p)`. Each component sums the signed transports along the trajectories from $`p` to $`q`, with
+the zero convention for infinite support. -/
 noncomputable def twistedMorseBoundary (hf : IsMorse 𝓘(ℝ, E) f) :
     ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) →ₗ[R]
       ((q : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (q : M))) where
@@ -361,10 +365,11 @@ theorem finsum_twistedMorseBoundaryMap_comp_eq_zero
   simpa only [finsum_eq_sum_of_fintype, LinearMap.sum_apply, LinearMap.comp_apply,
     twistedMorseBoundary_single_apply, LinearMap.zero_apply, Pi.zero_apply] using h
 
-/-- *The twisted boundary anticommutes with the parity sign.* The boundary lowers the Morse
-index by one, so multiplying the value of a chain at each critical point $`p` by $`(-1)^{\operatorname{ind}(p)}`
-before taking the boundary gives the opposite of doing so after. This is the identity that makes
-the Koszul sign of a product of twisted Morse complexes cancel the mixed terms of its square. -/
+/-- *The twisted boundary anticommutes with the parity sign.* The boundary lowers the Morse index by
+one, so multiplying the value of a chain at each critical point $`p` by
+$`(-1)^{\operatorname{ind}(p)}` before taking the boundary gives the opposite of doing so after.
+This is the identity that makes the Koszul sign of a product of twisted Morse complexes cancel the
+mixed terms of its square. -/
 theorem twistedMorseBoundary_neg_one_pow_smul
     (c : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M)))
     (q : criticalPoints 𝓘(ℝ, E) f) :
@@ -501,10 +506,10 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 
 include h in
-/-- *$`\partial \circ \partial` counts broken trajectories with signs and transports.* For the Morse boundary with
-coefficients in a local system {lean}`L`, the {lean}`r`-component of the boundary of the boundary of
-$`a \in L(p)` is the sum over the broken index-two trajectories from {lean}`p` to {lean}`r` of their
-signs times the transports of {lean}`a` along their concatenated paths. -/
+/-- *$`\partial \circ \partial` counts broken trajectories with signs and transports.* For the Morse
+boundary with coefficients in a local system {lean}`L`, the {lean}`r`-component of the boundary of
+the boundary of $`a \in L(p)` is the sum over the broken index-two trajectories from {lean}`p` to
+{lean}`r` of their signs times the transports of {lean}`a` along their concatenated paths. -/
 theorem twistedMorseBoundary_twistedMorseBoundary_single_apply
     [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] (p r : criticalPoints 𝓘(ℝ, E) f)
     (a : L.obj (FundamentalGroupoid.mk (p : M))) :
@@ -550,8 +555,8 @@ theorem twistedMorseBoundary_twistedMorseBoundary_single_apply
     (x := ((q : criticalPoints 𝓘(ℝ, E) f), (y₁ : M), (y₂ : M))) q.property.1 q.property.2).symm rfl
 
 include h in
-/-- *$`\partial^2 = 0` with local coefficients reduces to broken trajectories.* The Morse boundary with
-coefficients in a local system {lean}`L` squares to zero exactly when, between any two critical
+/-- *$`\partial^2 = 0` with local coefficients reduces to broken trajectories.* The Morse boundary
+with coefficients in a local system {lean}`L` squares to zero exactly when, between any two critical
 points $`p` and $`r`, the signed sum of the transports along the broken index-two trajectories from
 $`p` to $`r` vanishes on $`L(p)`. -/
 theorem twistedMorseBoundary_comp_twistedMorseBoundary_eq_zero_iff :
@@ -580,7 +585,8 @@ omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] 
 variable (f L) in
 /-- *The Morse-index grading of the chains with coefficients in {lean}`L`.* In cohomological degree
 {lean}`n`, the families $`c` with $`c p \in L(p)` supported on the critical points $`p` of Morse
-index $`-n`: the grading of the product by the degree $`p \mapsto -\operatorname{ind}(p)` ({name}`TauCeti.piDegreePiece`).
+index $`-n`: the grading of the product by the degree $`p \mapsto -\operatorname{ind}(p)`
+({name}`TauCeti.piDegreePiece`).
 -/
 noncomputable def _root_.TauCeti.twistedMorseGrading (n : ℤ) :
     Submodule R ((p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))) :=
@@ -599,7 +605,8 @@ theorem _root_.TauCeti.mem_twistedMorseGrading_iff {n : ℤ}
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
 variable (f L) in
-/-- The Morse-index grading is the grading of the product by the degree $`p \mapsto -\operatorname{ind}(p)`. -/
+/-- The Morse-index grading is the grading of the product by the degree
+$`p \mapsto -\operatorname{ind}(p)`. -/
 theorem _root_.TauCeti.twistedMorseGrading_eq_piDegreePiece :
     twistedMorseGrading f L =
       piDegreePiece R _ fun p : criticalPoints 𝓘(ℝ, E) f ↦
@@ -618,7 +625,8 @@ theorem _root_.TauCeti.isInternal_twistedMorseGrading :
       exact Set.mem_Icc.2 ⟨by omega, by omega⟩
 
 /-- The decomposition of the chains with coefficients in {lean}`L` by Morse index. The projection
-onto degree $`n` is {name}`TauCeti.homogeneousComponent` applied to {forward}`TauCeti.twistedMorseGrading` for $`f` and $`L`, at degree $`n`. -/
+onto degree $`n` is {name}`TauCeti.homogeneousComponent` applied to
+{forward}`TauCeti.twistedMorseGrading` for $`f` and $`L`, at degree $`n`. -/
 noncomputable instance _root_.TauCeti.instDecompositionTwistedMorseGrading :
     DirectSum.Decomposition (twistedMorseGrading (E := E) f L) :=
   isInternal_twistedMorseGrading.chooseDecomposition
@@ -640,8 +648,8 @@ theorem _root_.TauCeti.homogeneousComponent_twistedMorseGrading_apply (n : ℤ)
     (by simp only [neg_eq_iff_eq_neg])
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- On a chain of cohomological degree {lean}`n`, the parity sign $`(-1)^{\operatorname{ind}}` is the sign
-$`(-1)^n`. -/
+/-- On a chain of cohomological degree {lean}`n`, the parity sign $`(-1)^{\operatorname{ind}}` is
+the sign $`(-1)^n`. -/
 theorem _root_.TauCeti.neg_one_pow_morseIndex_smul_of_mem_twistedMorseGrading {n : ℤ}
     {c : (p : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (p : M))}
     (hc : c ∈ twistedMorseGrading f L n) :

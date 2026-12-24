@@ -8,51 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Broken
 public import TauCeti.Geometry.Manifold.Morse.Stable.Compactification
 import Mathlib.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Broken trajectories of any length are limits of unbroken ones
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition. A broken trajectory from `p` to `r` is a chain
-of critical points `p = x 0, …, x k = r`, consecutive ones distinct, with a point `z j` of a
-trajectory from `x j` to `x (j + 1)` for each `j`. The compactified space of trajectories from `p`
-to `r`, recorded on levels `c i` (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`), adds
-only broken trajectories (`IsMorseSmale.closure_morseTrajectoryRecords_subset`). This file proves
-the converse, for any index difference and any number of breaks: every broken trajectory is a
-limit of unbroken ones, so the compactified space is exactly the space of broken trajectories.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+field adapted to $`f` satisfying the Morse–Smale condition. A broken trajectory from $`p` to $`r` is
+a chain of critical points $`p = x 0, \ldots, x k = r`, consecutive ones distinct, with a point
+$`z(j)` of a trajectory from $`x(j)` to $`x(j + 1)` for each $`j`. The compactified space of
+trajectories from $`p` to $`r`, recorded on levels $`c(i)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`), adds only broken trajectories
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords_subset)}`IsMorseSmale.closure_morseTrajectoryRecords_subset`).
+This file proves the converse, for any index difference and any number of breaks: every broken
+trajectory is a limit of unbroken ones, so the compactified space is exactly the space of broken
+trajectories.
 
 The proof glues one break at a time. The gluing theorem at a single break,
-`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`, holds with no condition on the
-Morse indices: a trajectory from `p` to `q` and one from `q` to `r` are approximated, near any two
-of their points, by one trajectory from `p` to `r`. By induction on the number of components, a
-broken trajectory with components `z 0, …, z k` is approximated as follows: approximate the tail
-`z 1, …, z k` by an unbroken trajectory `u` from `x 1` to `r`, which passes near each `z j` at some
-time, and then glue `z 0` to `u` at `x 1`. A trajectory that passes near enough to `u` passes near
-the same `z j` at shifted times, since the flow at a fixed time is continuous
-(`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`). Along approximating
-trajectories, the points on each level converge to the point where the component crossing that
-level meets it
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_of_tendsto_flow_of_mem_unstableSet_inter_stableSet`),
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem)}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`,
+holds with no condition on the Morse indices: a trajectory from $`p` to $`q` and one from $`q` to
+$`r` are approximated, near any two of their points, by one trajectory from $`p` to $`r`. By
+induction on the number of components, a broken trajectory with components $`z 0, \ldots, z k` is
+approximated as follows: approximate the tail $`z 1, \ldots, z k` by an unbroken trajectory $`u`
+from $`x(1)` to $`r`, which passes near each $`z(j)` at some time, and then glue $`z(0)` to $`u` at
+$`x(1)`. A trajectory that passes near enough to $`u` passes near the same $`z(j)` at shifted times,
+since the flow at a fixed time is continuous
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem)}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem`).
+Along approximating trajectories, the points on each level converge to the point where the component
+crossing that level meets it
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_of_tendsto_flow_of_mem_unstableSet_inter_stableSet`),
 so the records converge to the record of the broken trajectory.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_mem_unstableSet_inter_stableSet_forall_flow_mem`: a broken trajectory is a limit of
-  unbroken ones in the sense of Morse theory: some trajectory from `p` to `r` passes, at suitable
-  times, through any prescribed neighbourhoods of the points `z j`.
-* `exists_seq_tendsto_broken`: so a broken trajectory is a limit of a sequence of unbroken ones,
-  passing at suitable times through points tending to each `z j`.
-* `morseBrokenTrajectoryRecords_subset_closure`: the records of broken trajectories are limits of
-  records of unbroken ones.
-* `closure_morseTrajectoryRecords`: on countably many regular levels, the compactified space of
-  trajectories from `p` to `r` is the space of broken trajectories.
-* `isClosed_morseBrokenTrajectoryRecords`: so the records of broken trajectories form a closed set.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem)}`exists_mem_unstableSet_inter_stableSet_forall_flow_mem`:
+  a broken trajectory is a limit of unbroken ones in the sense of Morse theory: some trajectory from
+  $`p` to $`r` passes, at suitable times, through any prescribed neighbourhoods of the points
+  $`z(j)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_seq_tendsto_broken)}`exists_seq_tendsto_broken`:
+  so a broken trajectory is a limit of a sequence of unbroken ones, passing at suitable times
+  through points tending to each $`z(j)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectoryRecords_subset_closure)}`morseBrokenTrajectoryRecords_subset_closure`:
+  the records of broken trajectories are limits of records of unbroken ones.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords)}`closure_morseTrajectoryRecords`:
+  on countably many regular levels, the compactified space of trajectories from $`p` to $`r` is the
+  space of broken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectoryRecords)}`isClosed_morseBrokenTrajectoryRecords`:
+  so the records of broken trajectories form a closed set.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories, and gluing).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the compactified moduli spaces of broken trajectories).
@@ -77,11 +87,11 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
 include h hf in
-/-- **Broken trajectories are limits of unbroken ones.** Let `x 0, …, x (k + 1)` be a chain of
-critical points, consecutive ones distinct, and `z j` a point of a trajectory from `x j` to
-`x (j + 1)` for each `j`. For any neighbourhoods `N j` of the points `z j` there is a trajectory
-from `x 0` to `x (k + 1)` that passes through every `N j`: a point `u` of
-`W^u(x 0) ∩ W^s(x (k + 1))` and times `s j` with `flow (s j) u ∈ N j`. -/
+/-- *Broken trajectories are limits of unbroken ones.* Let $`x 0, \ldots, x (k + 1)` be a chain of
+critical points, consecutive ones distinct, and $`z(j)` a point of a trajectory from $`x(j)` to
+$`x(j + 1)` for each $`j`. For any neighbourhoods $`N(j)` of the points $`z(j)` there is a
+trajectory from {lean}`x 0` to $`x(k + 1)` that passes through every $`N(j)`: a point $`u` of
+$`W^u(x 0) \cap W^s(x (k + 1))` and times $`s(j)` with $`\operatorname{flow}(s(j), u) \in N(j)`. -/
 theorem exists_mem_unstableSet_inter_stableSet_forall_flow_mem {k : ℕ} {x : Fin (k + 2) → M}
     {z : Fin (k + 1) → M} (hxne : ∀ j : Fin (k + 1), x j.castSucc ≠ x j.succ)
     (hz : ∀ j : Fin (k + 1),
@@ -116,12 +126,13 @@ theorem exists_mem_unstableSet_inter_stableSet_forall_flow_mem {k : ℕ} {x : Fi
       exact interior_subset (mem_iInter.1 hv₂ j)
 
 include h hf in
-/-- **Broken trajectories are limits of sequences of unbroken ones.** Let `x 0, …, x (k + 1)` be a
-chain of critical points, consecutive ones distinct, and `z j` a point of a trajectory from `x j`
-to `x (j + 1)` for each `j`. Then there are points `u n` of `W^u(x 0) ∩ W^s(x (k + 1))` and times
-`s n j` such that `flow (s n j) (u n)` tends to `z j` for each `j`: apply
-`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem` to countable neighbourhood
-bases of the `z j`. -/
+/-- *Broken trajectories are limits of sequences of unbroken ones.* Let $`x 0, \ldots, x (k + 1)` be
+a chain of critical points, consecutive ones distinct, and $`z(j)` a point of a trajectory from
+$`x(j)` to $`x(j + 1)` for each $`j`. Then there are points $`u(n)` of
+$`W^u(x 0) \cap W^s(x (k + 1))` and times $`s(n, j)` such that $`\operatorname{flow}(s(n, j), u(n))`
+tends to $`z(j)` for each $`j`: apply
+{name}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_forall_flow_mem` to countable
+neighbourhood bases of the $`z(j)`. -/
 theorem exists_seq_tendsto_broken {k : ℕ} {x : Fin (k + 2) → M} {z : Fin (k + 1) → M}
     (hxne : ∀ j : Fin (k + 1), x j.castSucc ≠ x j.succ)
     (hz : ∀ j : Fin (k + 1),
@@ -137,9 +148,10 @@ theorem exists_seq_tendsto_broken {k : ℕ} {x : Fin (k + 2) → M} {z : Fin (k 
   exact ⟨u, s, hu, fun j ↦ (hB j).tendsto fun n ↦ hs n j⟩
 
 include h hf in
-/-- **Broken trajectories are limits of unbroken ones, on levels.** Record the trajectories from
-`p` to `r`, with `p ≠ r`, on levels `c i` strictly between `f r` and `f p`. Then every record of a
-broken trajectory from `p` to `r` is a limit of records of unbroken trajectories. -/
+/-- *Broken trajectories are limits of unbroken ones, on levels.* Record the trajectories from
+{lean}`p` to {lean}`r`, with $`p \ne r`, on levels $`c(i)` strictly between {lean}`f r` and
+{lean}`f p`. Then every record of a broken trajectory from {lean}`p` to {lean}`r` is a limit of
+records of unbroken trajectories. -/
 theorem morseBrokenTrajectoryRecords_subset_closure {p r : M} (hpr : p ≠ r) {c : ι → ℝ}
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) :
     hX.morseBrokenTrajectoryRecords p r c ⊆ closure (hX.morseTrajectoryRecords p r c) := by
@@ -165,11 +177,12 @@ theorem morseBrokenTrajectoryRecords_subset_closure {p r : M} (hpr : p ≠ r) {c
     (by rw [ht, hwc]) (hlim j) fun n ↦ hτ n i
 
 include h hf in
-/-- **The compactified space of trajectories is the space of broken trajectories.** Let `X` satisfy
-the Morse–Smale condition, and record the trajectories from `p` to `r`, with `p ≠ r`, on countably
-many levels `c i` strictly between `f r` and `f p` that contain no critical point. Then the closure
-of the records of trajectories from `p` to `r` is exactly the set of records of broken
-trajectories from `p` to `r`, whatever the difference of the Morse indices of `p` and `r`. -/
+/-- *The compactified space of trajectories is the space of broken trajectories.* Let {lean}`X`
+satisfy the Morse–Smale condition, and record the trajectories from {lean}`p` to {lean}`r`, with
+$`p \ne r`, on countably many levels $`c(i)` strictly between {lean}`f r` and {lean}`f p` that
+contain no critical point. Then the closure of the records of trajectories from {lean}`p` to
+{lean}`r` is exactly the set of records of broken trajectories from {lean}`p` to {lean}`r`, whatever
+the difference of the Morse indices of {lean}`p` and {lean}`r`. -/
 theorem closure_morseTrajectoryRecords [Countable ι] {p r : M} (hpr : p ≠ r) {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0)
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) :
@@ -178,10 +191,10 @@ theorem closure_morseTrajectoryRecords [Countable ι] {p r : M} (hpr : p ≠ r) 
     (h.morseBrokenTrajectoryRecords_subset_closure hf hpr hc)
 
 include h hf in
-/-- **The records of broken trajectories form a closed set**, hence a compact one, on countably
-many levels strictly between `f r` and `f p` that contain no critical point. For `p ≠ r` they are
-the closure of the records of trajectories; for `p = r` there is no such level, and the set of
-records has at most one point. -/
+/-- *The records of broken trajectories form a closed set*, hence a compact one, on countably many
+levels strictly between {lean}`f r` and {lean}`f p` that contain no critical point. For $`p \ne r`
+they are the closure of the records of trajectories; for $`p = r` there is no such level, and the
+set of records has at most one point. -/
 theorem isClosed_morseBrokenTrajectoryRecords [Countable ι] {p r : M} {c : ι → ℝ}
     (hreg : ∀ i y, f y = c i → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y ≠ 0)
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) : IsClosed (hX.morseBrokenTrajectoryRecords p r c) := by

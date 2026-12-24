@@ -8,74 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod
 public import TauCeti.LinearAlgebra.DirectSum.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse complex of a product manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and likewise `g`, `Y` on `N`. The separated sum
-`f ∘ Prod.fst + g ∘ Prod.snd` is a Morse function on `M × N`
-(`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd`, for the model `𝓘(ℝ, E × E')` of the
-charts below), the product field `(X, Y)` is a pseudo-gradient adapted to it
-(`TauCeti.IsAdaptedPseudoGradient.prod`), and it is Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`). This file computes the mod-two Morse
-boundary of these product data: the mod-two Morse complex of `M × N` is the tensor product of the
-mod-two Morse complexes of `M` and of `N`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and likewise $`g`, $`Y` on $`N`. The separated sum
+$`f \circ \operatorname{pr}_1 + g \circ \operatorname{pr}_2` is a Morse function on $`M \times N`
+({name}`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd`, for the model
+$`\mathcal{I}(\mathbb{R}, E \times E')` of the charts below), the product field $`(X, Y)` is a
+pseudo-gradient adapted to it ({name}`TauCeti.IsAdaptedPseudoGradient.prod`), and it is Morse–Smale
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`). This file computes the mod-two Morse
+boundary of these product data: the mod-two Morse complex of $`M \times N` is the tensor product of
+the mod-two Morse complexes of $`M` and of $`N`.
 
-The critical points of the separated sum are the pairs `(p, q)` of critical points
-(`TauCeti.criticalPointsCompFstAddCompSndEquiv`), of index `ind p + ind q`
-(`TauCeti.manifoldMorseIndex_comp_fst_add_comp_snd_chartedSpaceProd`). The flow of `(X, Y)` is
-the product of the two flows, and its stable and unstable manifolds are the products of those of
-the factors. So a trajectory from `(p, q)` to `(p', q')` is a pair of trajectories, from `p` to
-`p'` and from `q` to `q'`. Under the Morse–Smale condition the index drops strictly along every
+The critical points of the separated sum are the pairs $`(p, q)` of critical points
+({forward}`TauCeti.criticalPointsCompFstAddCompSndEquiv`), of index
+$`\operatorname{ind}(p) + \operatorname{ind}(q)`
+({name}`TauCeti.manifoldMorseIndex_comp_fst_add_comp_snd_chartedSpaceProd`). The flow of $`(X, Y)`
+is the product of the two flows, and its stable and unstable manifolds are the products of those of
+the factors. So a trajectory from $`(p, q)` to $`(p', q')` is a pair of trajectories, from $`p` to
+$`p'` and from $`q` to $`q'`. Under the Morse–Smale condition the index drops strictly along every
 nonconstant trajectory, so if the index of the pair drops by one, one of the two components is
-constant: either `p = p'` and the trajectory is a trajectory of `Y` from `q` to `q'`, or `q = q'`
-and it is a trajectory of `X` from `p` to `p'`. Hence the boundary coefficients of the product are
+constant: either $`p = p'` and the trajectory is a trajectory of $`Y` from $`q` to $`q'`, or
+$`q = q'` and it is a trajectory of $`X` from $`p` to $`p'`. Hence the boundary coefficients of the
+product are
 
-`⟨∂ (p, q), (p', q')⟩ = [p = p'] ⟨∂ q, q'⟩ + [q = q'] ⟨∂ p, p'⟩`,
+$`\langle\partial (p, q), (p', q')\rangle = [p = p'] \langle\partial q, q'\rangle + [q = q'] \langle\partial p, p'\rangle`,
 
-and on chains `∂ (p ⊗ q) = ∂ p ⊗ q + p ⊗ ∂ q`. Over `ZMod 2` there is no Koszul sign; with integral
-coefficients the second term carries the sign `(-1)^{ind p}`, which comes from orienting the
-unstable manifold of `(p, q)` by the unstable manifold of `p` followed by that of `q`
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral`).
+and on chains $`\partial (p \otimes q) = \partial p \otimes q + p \otimes \partial q`. Over
+{lean}`ZMod 2` there is no Koszul sign; with integral coefficients the second term carries the sign
+$`(-1)^{\operatorname{ind}(p)}`, which comes from orienting the unstable manifold of $`(p, q)` by
+the unstable manifold of $`p` followed by that of $`q`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral`).
 
-This is the manifold form of `TauCeti.Analysis.Calculus.Morse.Boundary.Prod`, which treats
-separated sums on Euclidean spaces. On compact manifolds no sublevel or Lipschitz hypothesis is
-needed.
+This is the manifold form of {module -checked}`TauCeti.Analysis.Calculus.Morse.Boundary.Prod`, which
+treats separated sums on Euclidean spaces. On compact manifolds no sublevel or Lipschitz hypothesis
+is needed.
 
-As in `TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod`, the charts of `M × N` are read on the
-normed space `E × E'` (`TauCeti.chartedSpaceProd` and `TauCeti.isManifold_chartedSpaceProd`, local
-instances), so that the product carries the model `𝓘(ℝ, E × E')` on which the Morse complex is
-defined.
+As in {module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod`, the charts of $`M \times N` are
+read on the normed space $`E \times E'` ({name}`TauCeti.chartedSpaceProd` and
+{name}`TauCeti.isManifold_chartedSpaceProd`, local instances), so that the product carries the model
+$`\mathcal{I}(\mathbb{R}, E \times E')` on which the Morse complex is defined.
 
 ## Main declarations
 
-* `TauCeti.criticalPointsCompFstAddCompSndEquiv`: the critical points of the separated sum are the
-  pairs of critical points.
-* `TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left` and
-  `TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`: trajectories of the product in
-  which one component is constant are trajectories of the other factor.
-* `TauCeti.IsAdaptedPseudoGradient.morseTrajectorySliceProdLeftEquiv` and
-  `TauCeti.IsAdaptedPseudoGradient.morseTrajectorySliceProdRightEquiv`: the same, as equivalences
-  of trajectory sets.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseTrajectorySlice_prod_eq_empty`: under the
-  Morse–Smale condition, no trajectory along which the index drops by at most one moves both
+* {forward}`TauCeti.criticalPointsCompFstAddCompSndEquiv`: the critical points of the separated sum
+  are the pairs of critical points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`: trajectories of the
+  product in which one component is constant are trajectories of the other factor.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySliceProdLeftEquiv` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySliceProdRightEquiv`: the same, as
+  equivalences of trajectory sets.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseTrajectorySlice_prod_eq_empty`: under
+  the Morse–Smale condition, no trajectory along which the index drops by at most one moves both
   components.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff_prod`: the boundary coefficients
-  of the product.
-* `TauCeti.morseChainProdEquiv` and
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_morseBoundary`: the Morse
-  chains of the product are the tensor product of the Morse chains of the factors, and the mod-two
-  Morse boundary corresponds to `∂ ⊗ 1 + 1 ⊗ ∂`. This is a chain-level statement; the Künneth
-  formula for Morse homology is deduced from it in
-  `TauCeti.Geometry.Manifold.Morse.Boundary.Kunneth`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff_prod`: the boundary
+  coefficients of the product.
+* {forward}`TauCeti.morseChainProdEquiv` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_morseBoundary`:
+  the Morse chains of the product are the tensor product of the Morse chains of the factors, and the
+  mod-two Morse boundary corresponds to $`\partial \otimes 1 + 1 \otimes \partial`. This is a
+  chain-level statement; the Künneth formula for Morse homology is deduced from it in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Kunneth`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product is the tensor
   product of the Morse complexes).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -97,8 +103,8 @@ attribute [local instance] isManifold_chartedSpaceProd
 /-! ### Critical points and chains -/
 
 variable (f g) in
-/-- **The critical points of a separated sum are the pairs of critical points**, as an equivalence
-of critical sets, for differentiable `f` and `g`. -/
+/-- *The critical points of a separated sum are the pairs of critical points*, as an equivalence
+of critical sets, for differentiable {lean}`f` and {lean}`g`. -/
 -- The body is exposed: orientation data on the product (`TauCeti.MorseOrientation.prod`) attach to
 -- the critical point `(p, q)` objects whose types mention the pair of points, which must reduce to
 -- `(p, q)`.
@@ -129,7 +135,7 @@ theorem coe_criticalPointsCompFstAddCompSndEquiv_snd
     ((criticalPointsCompFstAddCompSndEquiv f g hf hg P).2 : N) = (P : M × N).2 :=
   (rfl)
 
-/-- The critical point of the separated sum attached to a pair `(p, q)` is the point `(p, q)`. -/
+/-- The critical point of the separated sum attached to a pair $`(p, q)` is the point $`(p, q)`. -/
 @[simp]
 theorem coe_criticalPointsCompFstAddCompSndEquiv_symm
     (pq : criticalPoints 𝓘(ℝ, E) f × criticalPoints 𝓘(ℝ, E') g) :
@@ -137,8 +143,8 @@ theorem coe_criticalPointsCompFstAddCompSndEquiv_symm
       ((pq.1 : M), (pq.2 : N)) :=
   (rfl)
 
-/-- The Morse index of the separated sum at the critical point attached to `(p, q)` is the sum of
-the indices of `p` and `q`. -/
+/-- The Morse index of the separated sum at the critical point attached to $`(p, q)` is the sum of
+the indices of {lean}`p` and {lean}`q`. -/
 theorem manifoldMorseIndex_criticalPointsCompFstAddCompSndEquiv_symm [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ E'] (hf' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) 2 f)
     (hg' : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ) 2 g) (p : criticalPoints 𝓘(ℝ, E) f)
@@ -151,9 +157,9 @@ theorem manifoldMorseIndex_criticalPointsCompFstAddCompSndEquiv_symm [FiniteDime
 end Equiv
 
 variable (f g) in
-/-- **The Morse chains of a separated sum are the tensor product** of the Morse chains of the
-summands, with coefficients in any commutative semiring `R`: the pair `(p, q)` of critical points
-corresponds to `p ⊗ q`. -/
+/-- *The Morse chains of a separated sum are the tensor product* of the Morse chains of the
+summands, with coefficients in any commutative semiring {lean}`R`: the pair $`(p, q)` of critical
+points corresponds to $`p \otimes q`. -/
 noncomputable def morseChainProdEquiv (R : Type*) [CommSemiring R]
     (hf : MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ) f) (hg : MDifferentiable 𝓘(ℝ, E') 𝓘(ℝ) g) :
     (criticalPoints 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd) →₀ R) ≃ₗ[R]
@@ -174,7 +180,7 @@ theorem morseChainProdEquiv_def (R : Type*) [CommSemiring R] :
         (finsuppTensorFinsupp' R _ _).symm :=
   (rfl)
 
-/-- The chain `a • (p, q)` corresponds to `a • p ⊗ q`. -/
+/-- The chain $`a \cdot (p, q)` corresponds to $`a \cdot p \otimes q`. -/
 @[simp]
 theorem morseChainProdEquiv_single (p : criticalPoints 𝓘(ℝ, E) f)
     (q : criticalPoints 𝓘(ℝ, E') g) (a : R) :
@@ -183,7 +189,7 @@ theorem morseChainProdEquiv_single (p : criticalPoints 𝓘(ℝ, E) f)
       Finsupp.single p a ⊗ₜ Finsupp.single q 1 := by
   simp [morseChainProdEquiv, finsuppTensorFinsupp'_symm_single_eq_tmul_single_one]
 
-/-- The chain `a • p ⊗ q` corresponds to `a • (p, q)`. -/
+/-- The chain $`a \cdot p \otimes q` corresponds to $`a \cdot (p, q)`. -/
 @[simp]
 theorem morseChainProdEquiv_symm_single_tmul_single (p : criticalPoints 𝓘(ℝ, E) f)
     (q : criticalPoints 𝓘(ℝ, E') g) (a : R) :
@@ -202,9 +208,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold 𝓘(�
   {X : (z : M) → TangentSpace 𝓘(ℝ, E) z} {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
   (hX : IsAdaptedPseudoGradient f X) (hY : IsAdaptedPseudoGradient g Y)
 
-/-- **Trajectories of a product that are constant in the first factor.** Between pairs with the
-same critical point `x` of `f` in the first factor, the trajectories of the product field `(X, Y)`
-are the trajectories of `Y`, on the middle level. -/
+/-- *Trajectories of a product that are constant in the first factor.* Between pairs with the same
+critical point {lean}`x` of {lean}`f` in the first factor, the trajectories of the product field
+$`(X, Y)` are the trajectories of {lean}`Y`, on the middle level. -/
 theorem morseTrajectorySlice_prod_left {x : M} (hx : x ∈ criticalPoints 𝓘(ℝ, E) f) (q q' : N) :
     (hX.prod hY).morseTrajectorySlice (x, q) (x, q') =
       (fun y ↦ (x, y)) '' hY.morseTrajectorySlice q q' := by
@@ -222,9 +228,9 @@ theorem morseTrajectorySlice_prod_left {x : M} (hx : x ∈ criticalPoints 𝓘(�
   · rintro ⟨y, ⟨hu, hs, hy⟩, rfl⟩
     exact ⟨⟨hxx.1, hu⟩, ⟨hxx.2, hs⟩, by linarith⟩
 
-/-- **Trajectories of a product that are constant in the second factor.** Between pairs with the
-same critical point `y` of `g` in the second factor, the trajectories of the product field `(X, Y)`
-are the trajectories of `X`, on the middle level. -/
+/-- *Trajectories of a product that are constant in the second factor.* Between pairs with the same
+critical point {lean}`y` of {lean}`g` in the second factor, the trajectories of the product field
+$`(X, Y)` are the trajectories of {lean}`X`, on the middle level. -/
 theorem morseTrajectorySlice_prod_right {y : N} (hy : y ∈ criticalPoints 𝓘(ℝ, E') g) (p p' : M) :
     (hX.prod hY).morseTrajectorySlice (p, y) (p', y) =
       (fun x ↦ (x, y)) '' hX.morseTrajectorySlice p p' := by
@@ -240,62 +246,68 @@ theorem morseTrajectorySlice_prod_right {y : N} (hy : y ∈ criticalPoints 𝓘(
   · rintro ⟨x, ⟨hu, hs, hx⟩, rfl⟩
     exact ⟨⟨hu, hyy.1⟩, ⟨hs, hyy.2⟩, by linarith⟩
 
-/-- The trajectories of `Y` from `q` to `q'` as the trajectories of the product field `(X, Y)` from
-`(x, q)` to `(x, q')`, for a critical point `x` of `f` (`morseTrajectorySlice_prod_left`). -/
+/-- The trajectories of {lean}`Y` from {lean}`q` to {lean}`q'` as the trajectories of the product
+field $`(X, Y)` from $`(x, q)` to $`(x, q')`, for a critical point {lean}`x` of {lean}`f`
+({name}`morseTrajectorySlice_prod_left`). -/
 noncomputable def morseTrajectorySliceProdLeftEquiv {x : M} (hx : x ∈ criticalPoints 𝓘(ℝ, E) f)
     (q q' : N) :
     hY.morseTrajectorySlice q q' ≃ (hX.prod hY).morseTrajectorySlice (x, q) (x, q') :=
   (Equiv.Set.image _ _ (Prod.mk_right_injective _)).trans
     (Set.equivOfEq (hX.morseTrajectorySlice_prod_left hY hx q q').symm)
 
-/-- `morseTrajectorySliceProdLeftEquiv` sends a trajectory `w` of `Y` to `(x, w)`. -/
+/-- {name}`morseTrajectorySliceProdLeftEquiv` sends a trajectory {lean}`w` of {lean}`Y` to
+$`(x, w)`. -/
 @[simp]
 theorem coe_morseTrajectorySliceProdLeftEquiv_apply {x : M}
     (hx : x ∈ criticalPoints 𝓘(ℝ, E) f) {q q' : N} (w : hY.morseTrajectorySlice q q') :
     (hX.morseTrajectorySliceProdLeftEquiv hY hx q q' w : M × N) = (x, (w : N)) :=
   (rfl)
 
-/-- A trajectory `w` of `Y` from `q` to `q'` gives the trajectory `(x, w)` of the product field
-`(X, Y)` from `(x, q)` to `(x, q')`, for a critical point `x` of `f`. -/
+/-- A trajectory {lean}`w` of {lean}`Y` from {lean}`q` to {lean}`q'` gives the trajectory $`(x, w)`
+of the product field $`(X, Y)` from $`(x, q)` to $`(x, q')`, for a critical point {lean}`x` of
+{lean}`f`. -/
 theorem mk_mem_morseTrajectorySlice_prod_left {x : M} (hx : x ∈ criticalPoints 𝓘(ℝ, E) f)
     {q q' w : N} (hw : w ∈ hY.morseTrajectorySlice q q') :
     (x, w) ∈ (hX.prod hY).morseTrajectorySlice (x, q) (x, q') := by
   rw [hX.morseTrajectorySlice_prod_left hY hx q q']
   exact Set.mem_image_of_mem _ hw
 
-/-- `morseTrajectorySliceProdLeftEquiv` sends a trajectory `w` of `Y` to the trajectory `(x, w)`
-of the product (`mk_mem_morseTrajectorySlice_prod_left`). -/
+/-- {name}`morseTrajectorySliceProdLeftEquiv` sends a trajectory {lean}`w` of {lean}`Y` to the
+trajectory $`(x, w)` of the product ({name}`mk_mem_morseTrajectorySlice_prod_left`). -/
 theorem morseTrajectorySliceProdLeftEquiv_apply {x : M} (hx : x ∈ criticalPoints 𝓘(ℝ, E) f)
     {q q' : N} (w : hY.morseTrajectorySlice q q') :
     hX.morseTrajectorySliceProdLeftEquiv hY hx q q' w =
       ⟨(x, (w : N)), hX.mk_mem_morseTrajectorySlice_prod_left hY hx w.property⟩ :=
   Subtype.ext (hX.coe_morseTrajectorySliceProdLeftEquiv_apply hY hx w)
 
-/-- The trajectories of `X` from `p` to `p'` as the trajectories of the product field `(X, Y)` from
-`(p, y)` to `(p', y)`, for a critical point `y` of `g` (`morseTrajectorySlice_prod_right`). -/
+/-- The trajectories of {lean}`X` from {lean}`p` to {lean}`p'` as the trajectories of the product
+field $`(X, Y)` from $`(p, y)` to $`(p', y)`, for a critical point {lean}`y` of {lean}`g`
+({name}`morseTrajectorySlice_prod_right`). -/
 noncomputable def morseTrajectorySliceProdRightEquiv {y : N}
     (hy : y ∈ criticalPoints 𝓘(ℝ, E') g) (p p' : M) :
     hX.morseTrajectorySlice p p' ≃ (hX.prod hY).morseTrajectorySlice (p, y) (p', y) :=
   (Equiv.Set.image _ _ (Prod.mk_left_injective _)).trans
     (Set.equivOfEq (hX.morseTrajectorySlice_prod_right hY hy p p').symm)
 
-/-- `morseTrajectorySliceProdRightEquiv` sends a trajectory `x` of `X` to `(x, y)`. -/
+/-- {name}`morseTrajectorySliceProdRightEquiv` sends a trajectory {lean}`x` of {lean}`X` to
+$`(x, y)`. -/
 @[simp]
 theorem coe_morseTrajectorySliceProdRightEquiv_apply {y : N}
     (hy : y ∈ criticalPoints 𝓘(ℝ, E') g) {p p' : M} (x : hX.morseTrajectorySlice p p') :
     (hX.morseTrajectorySliceProdRightEquiv hY hy p p' x : M × N) = ((x : M), y) :=
   (rfl)
 
-/-- A trajectory `x` of `X` from `p` to `p'` gives the trajectory `(x, y)` of the product field
-`(X, Y)` from `(p, y)` to `(p', y)`, for a critical point `y` of `g`. -/
+/-- A trajectory {lean}`x` of {lean}`X` from {lean}`p` to {lean}`p'` gives the trajectory $`(x, y)`
+of the product field $`(X, Y)` from $`(p, y)` to $`(p', y)`, for a critical point {lean}`y` of
+{lean}`g`. -/
 theorem mk_mem_morseTrajectorySlice_prod_right {y : N} (hy : y ∈ criticalPoints 𝓘(ℝ, E') g)
     {p p' x : M} (hx : x ∈ hX.morseTrajectorySlice p p') :
     (x, y) ∈ (hX.prod hY).morseTrajectorySlice (p, y) (p', y) := by
   rw [hX.morseTrajectorySlice_prod_right hY hy p p']
   exact Set.mem_image_of_mem _ hx
 
-/-- `morseTrajectorySliceProdRightEquiv` sends a trajectory `x` of `X` to the trajectory `(x, y)`
-of the product (`mk_mem_morseTrajectorySlice_prod_right`). -/
+/-- {name}`morseTrajectorySliceProdRightEquiv` sends a trajectory {lean}`x` of {lean}`X` to the
+trajectory $`(x, y)` of the product ({name}`mk_mem_morseTrajectorySlice_prod_right`). -/
 theorem morseTrajectorySliceProdRightEquiv_apply {y : N} (hy : y ∈ criticalPoints 𝓘(ℝ, E') g)
     {p p' : M} (x : hX.morseTrajectorySlice p p') :
     hX.morseTrajectorySliceProdRightEquiv hY hy p p' x =
@@ -303,10 +315,10 @@ theorem morseTrajectorySliceProdRightEquiv_apply {y : N} (hy : y ∈ criticalPoi
   Subtype.ext (hX.coe_morseTrajectorySliceProdRightEquiv_apply hY hy x)
 
 omit hX hY in
-/-- **No trajectory of index one moves both components.** For Morse–Smale `X` and `Y`, if the
-index drops by at most one from `(p, q)` to `(p', q')` with `p ≠ p'` and `q ≠ q'`, there is no
-trajectory of the product between them: each component would lower the index of its factor by at
-least one. -/
+/-- *No trajectory of index one moves both components.* For Morse–Smale {lean}`X` and {lean}`Y`, if
+the index drops by at most one from $`(p, q)` to $`(p', q')` with $`p \ne p'` and $`q \ne q'`, there
+is no trajectory of the product between them: each component would lower the index of its factor by
+at least one. -/
 theorem IsMorseSmale.morseTrajectorySlice_prod_eq_empty {hX : IsAdaptedPseudoGradient f X}
     {hY : IsAdaptedPseudoGradient g Y} (hXs : hX.IsMorseSmale) (hYs : hY.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse 𝓘(ℝ, E') g) {p p' : M} {q q' : N} (hpp' : p ≠ p')
@@ -331,9 +343,10 @@ variable {hX : IsAdaptedPseudoGradient f X} {hY : IsAdaptedPseudoGradient g Y}
   (hg : IsMorse 𝓘(ℝ, E') g)
 
 open scoped Classical in
-/-- **The boundary coefficients of a product.** The coefficient of `(p', q')` in the mod-two Morse
-boundary of `(p, q)` counts the trajectories of `Y` from `q` to `q'` when `p = p'`, and the
-trajectories of `X` from `p` to `p'` when `q = q'`; it vanishes when both components differ. -/
+/-- *The boundary coefficients of a product.* The coefficient of $`(p', q')` in the mod-two Morse
+boundary of $`(p, q)` counts the trajectories of {lean}`Y` from {lean}`q` to {lean}`q'` when
+$`p = p'`, and the trajectories of {lean}`X` from {lean}`p` to {lean}`p'` when $`q = q'`; it
+vanishes when both components differ. -/
 theorem morseBoundaryCoeff_prod (p p' : criticalPoints 𝓘(ℝ, E) f)
     (q q' : criticalPoints 𝓘(ℝ, E') g) :
     (hXs.prod hYs).morseBoundaryCoeff (hf.comp_fst_add_comp_snd_chartedSpaceProd hg)
@@ -392,11 +405,13 @@ theorem morseBoundaryCoeff_prod (p p' : criticalPoints 𝓘(ℝ, E) f)
       (fun h ↦ hqq (Subtype.ext h)) hind.le, ncard_empty, Nat.cast_zero]
   simp [hpp, hqq]
 
-/-- **The mod-two Morse complex of a product is the tensor product complex.** Under the
-identification of the mod-two Morse chains of `M × N` with the tensor product of the chains of `M`
-and of `N`, the Morse boundary of the product field `(X, Y)` is `∂ ⊗ 1 + 1 ⊗ ∂`. This is a
-chain-level statement: the Künneth formula for the homology of these complexes is
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseHomologyKunnethIso`. -/
+/-- *The mod-two Morse complex of a product is the tensor product complex.* Under the identification
+of the mod-two Morse chains of $`M \times N` with the tensor product of the chains of {lean}`M` and
+of {lean}`N`, the Morse boundary of the product field $`(X, Y)` is
+$`\partial \otimes 1 + 1 \otimes \partial`. This is a chain-level statement: the Künneth formula for
+the homology of these complexes is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Kunneth")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseHomologyKunnethIso`.
+-/
 theorem morseChainProdEquiv_comp_morseBoundary :
     (morseChainProdEquiv f g (ZMod 2) hX.mdifferentiable hY.mdifferentiable).toLinearMap ∘ₗ
         (hXs.prod hYs).morseBoundary (hf.comp_fst_add_comp_snd_chartedSpaceProd hg) =

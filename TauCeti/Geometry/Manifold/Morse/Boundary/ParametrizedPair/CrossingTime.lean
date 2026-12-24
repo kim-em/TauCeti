@@ -8,61 +8,71 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.CrossingOrder
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation near the broken ends of a family of pairs, read on the records
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them and orientation data `𝔬₀`, `𝔬₁`, and `Φ` a
-Morse–Smale family of maps with `(λ, y) ↦ Φ λ y` continuously differentiable (only continuous
-for the limits of the crossing times at the target). For critical points `p` of `f₀` and `q` of
-`f₁` of the same index, the parametrized intersection from `p` to `q` is one-dimensional and
-oriented at each of its points, and its compactification, built from records in
-`M × (ℝ × M) × M` (`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord`), has the records of the
-configurations broken at the source and at the target among its endpoints. This file turns the
-orders of `TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.CrossingOrder` into orders
-near these records, through the times at which the orbits cross the levels of the records.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data $`\mathfrak{o}_0`,
+$`\mathfrak{o}_1`, and $`\Phi` a Morse–Smale family of maps with
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` continuously differentiable (only continuous for the limits
+of the crossing times at the target). For critical points $`p` of $`f_0` and $`q` of $`f_1` of the
+same index, the parametrized intersection from $`p` to $`q` is one-dimensional and oriented at each
+of its points, and its compactification, built from records in
+$`M \times (\mathbb{R} \times M) \times M`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord`), has the records of the configurations
+broken at the source and at the target among its endpoints. This file turns the orders of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.CrossingOrder` into orders near
+these records, through the times at which the orbits cross the levels of the records.
 
-* **At the source.** Near the record of a configuration `(a, y, z)` broken at the source, the
-  points `w` of the parametrized intersection lie below the level `c₀` of the record, and their
-  `X₀`-orbits cross it at times `σ(w) → -∞`
-  (`IsParametrizedMorseSmalePair.tendsto_of_mem_morseSourceBrokenDegreeOneSet`). Near such `w` the
-  function `-ε σ`, `ε` being the sign of the configuration, orders the parametrized intersection as
-  any function increasing along its orientation does
-  (`eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`).
-* **At the target.** Near the record of a configuration broken at the target, the `X₁`-orbits of
-  the images `Φ w` cross the level `c₁` at times `τ(w) → ∞`
-  (`IsParametrizedMorseSmalePair.tendsto_of_mem_morseTargetBrokenDegreeOneSet`), and `ε τ` orders
-  the parametrized intersection near `w` as the orientation does
-  (`eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet`, in the same
-  namespace).
+* *At the source.* Near the record of a configuration $`(a, y, z)` broken at the source, the points
+  $`w` of the parametrized intersection lie below the level $`c_0` of the record, and their
+  $`X_0`-orbits cross it at times $`\sigma(w) \to -\infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.tendsto_of_mem_morseSourceBrokenDegreeOneSet)}`IsParametrizedMorseSmalePair.tendsto_of_mem_morseSourceBrokenDegreeOneSet`).
+  Near such $`w` the function $`-\varepsilon \sigma`, $`\varepsilon` being the sign of the
+  configuration, orders the parametrized intersection as any function increasing along its
+  orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet)}`eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`).
+* *At the target.* Near the record of a configuration broken at the target, the $`X_1`-orbits of the
+  images $`\Phi w` cross the level $`c_1` at times $`\tau(w) \to \infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.tendsto_of_mem_morseTargetBrokenDegreeOneSet)}`IsParametrizedMorseSmalePair.tendsto_of_mem_morseTargetBrokenDegreeOneSet`),
+  and $`\varepsilon \tau` orders the parametrized intersection near $`w` as the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet)}`eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet`,
+  in the same namespace).
 
-The signs of the broken configurations are `±1`
-(`IsParametrizedMorseSmalePair.sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one`,
-`IsParametrizedMorseSmalePair.targetBrokenDegreeOneSign_eq_one_or_eq_neg_one`). The oriented count
-of the endpoints, from these orders, is in
-`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`. This is the parametrized
-counterpart of `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`.
+The signs of the broken configurations are $`\pm1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one)}`IsParametrizedMorseSmalePair.sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.targetBrokenDegreeOneSign_eq_one_or_eq_neg_one)}`IsParametrizedMorseSmalePair.targetBrokenDegreeOneSign_eq_one_or_eq_neg_one`).
+The oriented count of the endpoints, from these orders, is in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`. This is the
+parametrized counterpart of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
 
-* `tendsto_of_mem_morseSourceBrokenDegreeOneSet`, `tendsto_of_mem_morseTargetBrokenDegreeOneSet`:
-  the crossing times tend to `∓∞` at the records of broken configurations.
-* `eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet`,
-  `eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet`: near these records, the
-  signed crossing time orders the parametrized intersection as its orientation does.
-* `sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one`,
-  `targetBrokenDegreeOneSign_eq_one_or_eq_neg_one`: the broken configurations have signs `±1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.tendsto_of_mem_morseSourceBrokenDegreeOneSet)}`tendsto_of_mem_morseSourceBrokenDegreeOneSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.tendsto_of_mem_morseTargetBrokenDegreeOneSet)}`tendsto_of_mem_morseTargetBrokenDegreeOneSet`:
+  the crossing times tend to $`\mp\infty` at the records of broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet)}`eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet)}`eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet`:
+  near these records, the signed crossing time orders the parametrized intersection as its
+  orientation does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one)}`sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.targetBrokenDegreeOneSign_eq_one_or_eq_neg_one)}`targetBrokenDegreeOneSign_eq_one_or_eq_neg_one`:
+  the broken configurations have signs $`\pm1`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the moduli spaces at their broken ends)
   and §4.2 (homotopic continuations give chain homotopic maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6.
 -/
 
@@ -95,7 +105,7 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (hc₁ : f₁ q < c₁) (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ q < f₁ x → c₁ < f₁ x)
 
 include h h₀ hf₀ in
-/-- The configurations broken at the source have signs `±1`. -/
+/-- The configurations broken at the source have signs $`\pm1`. -/
 theorem sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one
     {x : criticalPoints 𝓘(ℝ, E) f₀ × M × (ℝ × M)}
     (hx : x ∈ morseSourceBrokenDegreeOneSet f₁ (hX₀.parametrizedPairSlice hX₁ Φ) hX₀ p q) :
@@ -114,7 +124,7 @@ theorem sourceBrokenDegreeOneSign_eq_one_or_eq_neg_one
       (hpq := hqa) hz with h₂ | h₂ <;> simp [h₁, h₂]
 
 include h h₁ hf₀ hf₁ in
-/-- The configurations broken at the target have signs `±1`. -/
+/-- The configurations broken at the target have signs $`\pm1`. -/
 theorem targetBrokenDegreeOneSign_eq_one_or_eq_neg_one
     {x : criticalPoints 𝓘(ℝ, E) f₁ × (ℝ × M) × M}
     (hx : x ∈ morseTargetBrokenDegreeOneSet f₀ (hX₀.parametrizedPairSlice hX₁ Φ) hX₁ p q) :
@@ -133,11 +143,11 @@ theorem targetBrokenDegreeOneSign_eq_one_or_eq_neg_one
       (hpq := hbq) ⟨hy₁, hy₂⟩ with h₁ | h₁ <;> simp [h₁, h₂]
 
 include hc₀ hgap₀ in
-/-- **Crossing times near a configuration broken at the source.** At the records `w` of points of
-the parametrized intersection tending to the record of a configuration `(a, y, z)` broken at the
-source, the point `w.2.1.2` lies below the level `c₀`, its `X₀`-orbit crosses `c₀` at a time
-`σ → -∞`, and the crossing point tends to the point of the trajectory through `y` on the level
-`c₀`. -/
+/-- *Crossing times near a configuration broken at the source.* At the records $`w` of points of the
+parametrized intersection tending to the record of a configuration $`(a, y, z)` broken at the
+source, the point {forward_lean}`(w : M × (ℝ × M) × M).2.1.2` lies below the level {lean}`c₀`, its
+{lean}`X₀`-orbit crosses {lean}`c₀` at a time $`\sigma \to -\infty`, and the crossing point tends to
+the point of the trajectory through $`y` on the level {lean}`c₀`. -/
 theorem tendsto_of_mem_morseSourceBrokenDegreeOneSet
     {x : criticalPoints 𝓘(ℝ, E) f₀ × M × (ℝ × M)}
     (hx : x ∈ morseSourceBrokenDegreeOneSet f₁ (hX₀.parametrizedPairSlice hX₁ Φ) hX₀ p q) :
@@ -185,11 +195,11 @@ theorem tendsto_of_mem_morseSourceBrokenDegreeOneSet
   simpa only [Flow.map_neg_apply_map] using hw
 
 include hΦc hc₁ hgap₁ in
-/-- **Crossing times near a configuration broken at the target.** At the records `w` of points of
-the parametrized intersection tending to the record of a configuration `(b, z, y)` broken at the
-target, the image `Φ w.2.1` lies above the level `c₁`, its `X₁`-orbit crosses `c₁` at a time
-`τ → ∞`, and the crossing point tends to the point of the trajectory through `y` on the level
-`c₁`. -/
+/-- *Crossing times near a configuration broken at the target.* At the records $`w` of points of the
+parametrized intersection tending to the record of a configuration $`(b, z, y)` broken at the
+target, the image $`\Phi(s, x)` of the middle component $`(s, x)` of $`w` lies above the level
+{lean}`c₁`, its {lean}`X₁`-orbit crosses {lean}`c₁` at a time $`\tau \to \infty`, and the crossing
+point tends to the point of the trajectory through $`y` on the level {lean}`c₁`. -/
 theorem tendsto_of_mem_morseTargetBrokenDegreeOneSet
     {x : criticalPoints 𝓘(ℝ, E) f₁ × (ℝ × M) × M}
     (hx : x ∈ morseTargetBrokenDegreeOneSet f₀ (hX₀.parametrizedPairSlice hX₁ Φ) hX₁ p q) :
@@ -239,8 +249,8 @@ theorem tendsto_of_mem_morseTargetBrokenDegreeOneSet
     hw hy₀, hy₀, hev.mono fun _ h ↦ h.1⟩
 
 include hc₀ hgap₀ in
-/-- The crossing time of the level `c₀` along the `X₀`-orbits is continuous along the parametrized
-intersection at its points below `c₀`. -/
+/-- The crossing time of the level {lean}`c₀` along the {lean}`X₀`-orbits is continuous along the
+parametrized intersection at its points below {lean}`c₀`. -/
 private theorem continuousWithinAt_levelCrossingTime_snd {w : ℝ × M}
     (hwS : w ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) (hwc : f₀ w.2 < c₀) :
     ContinuousWithinAt (fun z : ℝ × M ↦ Flow.levelCrossingTime hX₀.flow f₀ c₀ z.2)
@@ -257,8 +267,9 @@ private theorem continuousWithinAt_levelCrossingTime_snd {w : ℝ × M}
   exact ⟨hz, hzc⟩
 
 include hΦc hc₁ hgap₁ in
-/-- The crossing time of the level `c₁` along the `X₁`-orbits of the images under the family is
-continuous along the parametrized intersection at its points with image above `c₁`. -/
+/-- The crossing time of the level {lean}`c₁` along the {lean}`X₁`-orbits of the images under the
+family is continuous along the parametrized intersection at its points with image above {lean}`c₁`.
+-/
 private theorem continuousWithinAt_levelCrossingTime_uncurry {w : ℝ × M}
     (hwS : w ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) (hwc : c₁ < f₁ (Φ w.1 w.2)) :
     ContinuousWithinAt (fun z : ℝ × M ↦ Flow.levelCrossingTime hX₁.flow f₁ c₁ (Φ z.1 z.2))
@@ -275,11 +286,13 @@ private theorem continuousWithinAt_levelCrossingTime_uncurry {w : ℝ × M}
   exact ⟨hz, hzc⟩
 
 include h h₀ hf₀ hΦ hind hc₀ hgap₀ in
-/-- **Near a configuration broken at the source, the crossing time orders the arcs.** Let `G z` be
+/-- *Near a configuration broken at the source, the crossing time orders the arcs.* Let $`G(z)` be
 functions increasing along the orientation of the parametrized intersection at each of its points
-`z`. At the records `w` near the record of a configuration broken at the source, of sign `ε`, the
-crossing time `σ` of the level `c₀` along the `X₀`-orbits is continuous along the parametrized
-intersection at `w.2.1`, and `-ε σ` orders it near `w.2.1` as `G w.2.1` does. -/
+$`z`. At the records $`w` near the record of a configuration broken at the source, of sign
+$`\varepsilon`, the crossing time $`\sigma` of the level {lean}`c₀` along the {lean}`X₀`-orbits is
+continuous along the parametrized intersection at {forward_lean}`(w : M × (ℝ × M) × M).2.1`, and
+$`-\varepsilon \sigma` orders it near {forward_lean}`(w : M × (ℝ × M) × M).2.1` as the function $`G`
+of the middle component of $`w` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet
     {G : ℝ × M → ℝ × M → ℝ}
     (hG : ∀ z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q,
@@ -348,11 +361,14 @@ theorem eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenDegreeOneSet
     · rw [hw'.2, mul_sub, sub_pos, neg_mul, neg_mul, neg_lt_neg_iff]
 
 include h h₁ hf₀ hf₁ hΦ hind hc₁ hgap₁ in
-/-- **Near a configuration broken at the target, the crossing time orders the arcs.** Let `G z` be
+/-- *Near a configuration broken at the target, the crossing time orders the arcs.* Let $`G(z)` be
 functions increasing along the orientation of the parametrized intersection at each of its points
-`z`. At the records `w` near the record of a configuration broken at the target, of sign `ε`, the
-crossing time `τ ∘ Φ` of the level `c₁` along the `X₁`-orbits is continuous along the parametrized
-intersection at `w.2.1`, and `ε τ ∘ Φ` orders it near `w.2.1` as `G w.2.1` does. -/
+$`z`. At the records $`w` near the record of a configuration broken at the target, of sign
+$`\varepsilon`, the crossing time $`\tau \circ \Phi` of the level {lean}`c₁` along the
+{lean}`X₁`-orbits is continuous along the parametrized intersection at
+{forward_lean}`(w : M × (ℝ × M) × M).2.1`, and $`\varepsilon \tau \circ \Phi` orders it near
+{forward_lean}`(w : M × (ℝ × M) × M).2.1` as the function $`G` of the middle component of $`w` does.
+-/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenDegreeOneSet
     {G : ℝ × M → ℝ × M → ℝ}
     (hG : ∀ z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q,

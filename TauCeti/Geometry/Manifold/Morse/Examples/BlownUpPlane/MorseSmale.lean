@@ -10,60 +10,66 @@ public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Stable.Transversality
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant height on the blown-up plane has no invariant Morse–Smale metric
 
-On the plane blown up at `[0 : 1 : 0]`, the incidence surface
-`B = {([z₀ : z₁ : z₂], [w₀ : w₁]) | z₀ w₁ = z₂ w₀} ⊆ ℂP² × ℂP¹`, the circle-invariant height `f`
-(`TauCeti.projectiveBlownUpPlaneHeight ε`) is, for `0 < ε`, a perfect Morse function with critical
-points of indices `0`, `2`, `2`, `4`, the two of index `2` being the poles of the exceptional
-sphere `E = {[0 : 1 : 0]} × ℂP¹`. This file proves that no pseudo-gradient adapted to `f` that is
-invariant under the half turn of the circle action, and in particular no such negative gradient
-of an invariant metric, is Morse–Smale.
+On the plane blown up at $`[0 : 1 : 0]`, the incidence surface
+$`B = \{([z_0 : z_1 : z_2], [w_0 : w_1]) \mid z_0 w_1 = z_2 w_0\} \subseteq \mathbb{CP}^2 \times \mathbb{CP}^1`,
+the circle-invariant height $`f` ({forward_lean}`TauCeti.projectiveBlownUpPlaneHeight ε`) is, for
+$`0 < \varepsilon`, a perfect Morse function with critical points of indices $`0`, $`2`, $`2`, $`4`,
+the two of index $`2` being the poles of the exceptional sphere
+$`E = \{[0 : 1 : 0]\} \times \mathbb{CP}^1`. This file proves that no pseudo-gradient adapted to
+$`f` that is invariant under the half turn of the circle action, and in particular no such negative
+gradient of an invariant metric, is Morse–Smale.
 
-**The symmetry.** Each rotation `t` of `B` is a diffeomorphism of its underlying real manifold
-(`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`) preserving the height
-(`TauCeti.projectiveBlownUpPlaneHeight_projectiveBlownUpPlaneCircleDiffeomorph`).
+*The symmetry.* Each rotation $`t` of $`B` is a diffeomorphism of its underlying real manifold
+({name}`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`) preserving the height
+({name}`TauCeti.projectiveBlownUpPlaneHeight_projectiveBlownUpPlaneCircleDiffeomorph`).
 
-**Invariant flows preserve the exceptional sphere.** Let `X` be a pseudo-gradient adapted to `f`
-that is invariant under the half turn `σ`, the rotation `t = π`: `dσ (X y) = X (σ y)`. Then `σ`
-commutes with the flow of `X`, so the flow preserves the fixed set of `σ`. That fixed set is the
-disjoint union of the two closed sets `E` and the proper transform of the line `z₁ = 0`, so the
-connected orbit of a point of `E` stays in `E`
-(`TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`). The two poles are the only critical points
-on `E`, and `f` decreases along orbits, from `ε` at the upper pole to `-ε` at the lower one. Hence
-every point of `E` other than the poles lies on a trajectory from the upper pole to the lower pole
-(`TauCeti.mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere`): the space
-`W^u ∩ W^s` of trajectories between them contains the real surface `E` minus two points. Under
-the Morse–Smale condition the index would drop strictly along such a trajectory, but both poles
-have index `2`, so `X` is not Morse–Smale (`TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`).
+*Invariant flows preserve the exceptional sphere.* Let $`X` be a pseudo-gradient adapted to $`f`
+that is invariant under the half turn $`\sigma`, the rotation $`t = \pi`:
+$`d\sigma(X(y)) = X(\sigma(y))`. Then $`\sigma` commutes with the flow of $`X`, so the flow
+preserves the fixed set of $`\sigma`. That fixed set is the disjoint union of the two closed sets
+$`E` and the proper transform of the line $`z_1 = 0`, so the connected orbit of a point of $`E`
+stays in $`E` ({forward}`TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`). The two poles are the
+only critical points on $`E`, and $`f` decreases along orbits, from $`\varepsilon` at the upper pole
+to $`-\varepsilon` at the lower one. Hence every point of $`E` other than the poles lies on a
+trajectory from the upper pole to the lower pole
+({forward}`TauCeti.mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere`): the space
+$`W^u \cap W^s` of trajectories between them contains the real surface $`E` minus two points. Under
+the Morse–Smale condition the index would drop strictly along such a trajectory, but both poles have
+index $`2`, so $`X` is not Morse–Smale
+({forward}`TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`).
 
-For a Riemannian metric on `B` for which `σ` is an isometry, for instance a metric invariant
-under the circle action, `σ` carries the negative gradient of the invariant function `f` to
-itself. So `-grad f` is not Morse–Smale whenever it is an adapted pseudo-gradient, as it is when
-the metric is Euclidean in Morse charts at the critical points
-(`TauCeti.not_isMorseSmale_neg_mgradient_projectiveBlownUpPlaneHeight`). The critical points are
-isolated, so there is no critical manifold along which the endpoints of these trajectories could
-be moved to remove them.
+For a Riemannian metric on $`B` for which $`\sigma` is an isometry, for instance a metric invariant
+under the circle action, $`\sigma` carries the negative gradient of the invariant function $`f` to
+itself. So $`-\operatorname{grad}(f)` is not Morse–Smale whenever it is an adapted pseudo-gradient,
+as it is when the metric is Euclidean in Morse charts at the critical points
+({forward}`TauCeti.not_isMorseSmale_neg_mgradient_projectiveBlownUpPlaneHeight`). The critical
+points are isolated, so there is no critical manifold along which the endpoints of these
+trajectories could be moved to remove them.
 
 ## Main results
 
-* `TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`: the flow of a pseudo-gradient invariant
-  under the half turn preserves the exceptional sphere.
-* `TauCeti.mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere`: every point of
-  `E` other than the poles lies on a trajectory from the upper pole to the lower pole.
-* `TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`: such a pseudo-gradient is not
+* {forward}`TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`: the flow of a pseudo-gradient
+  invariant under the half turn preserves the exceptional sphere.
+* {forward}`TauCeti.mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere`: every
+  point of $`E` other than the poles lies on a trajectory from the upper pole to the lower pole.
+* {forward}`TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`: such a pseudo-gradient is not
   Morse–Smale.
-* `TauCeti.not_isMorseSmale_neg_mgradient_projectiveBlownUpPlaneHeight`: the negative gradient of
-  a metric invariant under the half turn, when it is an adapted pseudo-gradient, is not
+* {forward}`TauCeti.not_isMorseSmale_neg_mgradient_projectiveBlownUpPlaneHeight`: the negative
+  gradient of a metric invariant under the half turn, when it is an adapted pseudo-gradient, is not
   Morse–Smale.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2 (the Morse–Smale condition and the decrease of the index along trajectories).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Chapter 5 (circle actions, invariant metrics and their fixed point sets)
   and Chapter 7 (complex blowing up).
 -/
@@ -100,11 +106,11 @@ private theorem eq_lowerPole_or_eq_upperPole (hε : 0 < ε) {x : projectiveBlown
 
 variable {X : (x : projectiveBlownUpPlane) → TangentSpace 𝓘(ℝ, ℂ × ℂ) x}
 
-/-- **The flow of an invariant pseudo-gradient preserves the exceptional sphere.** If a
-pseudo-gradient adapted to the height is invariant under the half turn `σ`, the rotation `t = π`,
-then `σ` commutes with its flow, which therefore preserves the fixed set of `σ`. The orbit of a
-point of `E` is connected and the fixed set is the disjoint union of the closed sets `E` and the
-proper transform of `z₁ = 0`, so the orbit stays in `E`. -/
+/-- *The flow of an invariant pseudo-gradient preserves the exceptional sphere.* If a
+pseudo-gradient adapted to the height is invariant under the half turn $`\sigma`, the rotation
+$`t = \pi`, then $`\sigma` commutes with its flow, which therefore preserves the fixed set of
+$`\sigma`. The orbit of a point of $`E` is connected and the fixed set is the disjoint union of the
+closed sets $`E` and the proper transform of $`z_1 = 0`, so the orbit stays in $`E`. -/
 theorem coe_flow_mem_blownUpPlaneExceptionalSphere
     (hX : IsAdaptedPseudoGradient (projectiveBlownUpPlaneHeight ε) X)
     (hσX : ∀ y, mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) (projectiveBlownUpPlaneCircleDiffeomorph π) y
@@ -130,12 +136,12 @@ theorem coe_flow_mem_blownUpPlaneExceptionalSphere
   rw [connectedComponentIn_eq_blownUpPlaneExceptionalSphere hy] at h
   exact h (mem_range_self t)
 
-/-- **Trajectories inside the exceptional sphere join its two poles.** For `0 < ε`, let `X` be a
-pseudo-gradient adapted to the height and invariant under the half turn. Every point `y` of the
-exceptional sphere other than its poles lies on a trajectory from the upper pole to the lower
-pole: its orbit stays in `E`, whose only critical points are the poles, and the height decreases
-from `ε` at the upper pole to `-ε` at the lower pole. So `W^u ∩ W^s` of the two poles contains the
-real surface `E` minus two points. -/
+/-- *Trajectories inside the exceptional sphere join its two poles.* For $`0 < \varepsilon`, let
+{lean}`X` be a pseudo-gradient adapted to the height and invariant under the half turn. Every point
+{lean}`y` of the exceptional sphere other than its poles lies on a trajectory from the upper pole to
+the lower pole: its orbit stays in $`E`, whose only critical points are the poles, and the height
+decreases from {lean}`ε` at the upper pole to $`-\varepsilon` at the lower pole. So $`W^u \cap W^s`
+of the two poles contains the real surface $`E` minus two points. -/
 theorem mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere (hε : 0 < ε)
     (hX : IsAdaptedPseudoGradient (projectiveBlownUpPlaneHeight ε) X)
     (hσX : ∀ y, mfderiv 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) (projectiveBlownUpPlaneCircleDiffeomorph π) y
@@ -176,10 +182,10 @@ theorem mem_unstableSet_inter_stableSet_of_mem_blownUpPlaneExceptionalSphere (h�
   · exact ⟨hau, hbs⟩
   · exact absurd rfl hab
 
-/-- **An invariant pseudo-gradient for the height on the blown-up plane is not Morse–Smale.** For
-`0 < ε`, a pseudo-gradient adapted to the height and invariant under the half turn has
+/-- *An invariant pseudo-gradient for the height on the blown-up plane is not Morse–Smale.* For
+$`0 < \varepsilon`, a pseudo-gradient adapted to the height and invariant under the half turn has
 trajectories inside the exceptional sphere from its upper pole to its lower pole, two critical
-points of the same Morse index `2`. Under the Morse–Smale condition the index would drop strictly
+points of the same Morse index $`2`. Under the Morse–Smale condition the index would drop strictly
 along such a trajectory. -/
 theorem not_isMorseSmale_projectiveBlownUpPlaneHeight (hε : 0 < ε)
     (hX : IsAdaptedPseudoGradient (projectiveBlownUpPlaneHeight ε) X)
@@ -209,9 +215,9 @@ theorem not_isMorseSmale_projectiveBlownUpPlaneHeight (hε : 0 < ε)
   · rw [manifoldMorseIndex_projectiveBlownUpPlaneHeight_upperPole hε,
       manifoldMorseIndex_projectiveBlownUpPlaneHeight_lowerPole hε.le]
 
-/-- **The height on the blown-up plane has no invariant Morse–Smale metric.** For `0 < ε` and a
-Riemannian metric on `B` for which the half turn is an isometry, if the negative gradient of the
-height is an adapted pseudo-gradient, it is not Morse–Smale: the half turn preserves the height,
+/-- *The height on the blown-up plane has no invariant Morse–Smale metric.* For $`0 < \varepsilon`
+and a Riemannian metric on $`B` for which the half turn is an isometry, if the negative gradient of
+the height is an adapted pseudo-gradient, it is not Morse–Smale: the half turn preserves the height,
 so it carries the negative gradient to itself. -/
 theorem not_isMorseSmale_neg_mgradient_projectiveBlownUpPlaneHeight
     (g : Bundle.RiemannianBundle fun x : projectiveBlownUpPlane ↦ TangentSpace 𝓘(ℝ, ℂ × ℂ) x)

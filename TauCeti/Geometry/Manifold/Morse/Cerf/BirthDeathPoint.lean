@@ -12,58 +12,67 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death points of functions on a manifold
 
-A critical point `x` of a function `f : M → ℝ` on a manifold is a **birth–death point**
-(`TauCeti.IsManifoldBirthDeathPoint I f x`) when, read in the preferred extended chart at `x`, it
-is a birth–death point in the sense of `TauCeti.IsBirthDeathPoint`: `f` is `C³` there, its Hessian
-has a kernel of dimension one, and the third derivative does not vanish on the nonzero vectors of
-that kernel. A one-parameter family `f t` **passes transversally** through `x` at `t`
-(`TauCeti.IsManifoldTransverseBirthDeath I f t x`) when, in the same chart, the parameter
-derivative of the differential does not vanish on a nonzero vector of the kernel of the Hessian.
-On a boundaryless manifold being a birth–death point may be read in any chart of the `C³` maximal
-atlas (`TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas`), so it is intrinsic. On a
-boundaryless finite-dimensional manifold, transverse passage may also be read in any such chart at
-a birth–death point of `f t`, provided the family is jointly `C³` at `(t, x)`
-(`TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`).
+A critical point $`x` of a function $`f : M \to \mathbb{R}` on a manifold is a *birth–death point*
+({forward}`TauCeti.IsManifoldBirthDeathPoint` applied to $`I`, $`f`, $`x`) when, read in the
+preferred extended chart at $`x`, it is a birth–death point in the sense of
+{name}`TauCeti.IsBirthDeathPoint`: $`f` is $`C^3` there, its Hessian has a kernel of dimension one,
+and the third derivative does not vanish on the nonzero vectors of that kernel. A one-parameter
+family $`f(t)` *passes transversally* through $`x` at $`t`
+({forward}`TauCeti.IsManifoldTransverseBirthDeath` applied to $`I`, $`f`, $`t`, $`x`) when, in the
+same chart, the parameter derivative of the differential does not vanish on a nonzero vector of the
+kernel of the Hessian. On a boundaryless manifold being a birth–death point may be read in any chart
+of the $`C^3` maximal atlas ({forward}`TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas`),
+so it is intrinsic. On a boundaryless finite-dimensional manifold, transverse passage may also be
+read in any such chart at a birth–death point of $`f(t)`, provided the family is jointly $`C^3` at
+$`(t, x)`
+({forward}`TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`).
 
 These are the degenerate critical points that survive in a generic one-parameter family: for a
-jointly `C³` family and a critical point `x` of `f t`, the family has only birth–death degeneracies
-at `(t, x)` (`TauCeti.HasManifoldBirthDeathCriticalPointsOn`) exactly when `x` is a nondegenerate
-critical point of `f t` or a birth–death point of `f t` through which the family passes
-transversally (`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoints`).
-With Cerf's genericity theorem `TauCeti.mem_residual_setOf_hasManifoldBirthDeathCriticalPointsOn`,
-this says that for a residual set of `C^n` families, `n ≥ 4`, on a σ-compact boundaryless manifold,
-every critical point of every `f t` is nondegenerate or a transversally crossed birth–death point
-(`TauCeti.mem_residual_setOf_forall_isManifoldNondegenerateCriticalPoint_or`). These are the
-events at which a pair of critical points of adjacent Morse indices is born or dies
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`).
+jointly $`C^3` family and a critical point $`x` of $`f(t)`, the family has only birth–death
+degeneracies at $`(t, x)` ({name}`TauCeti.HasManifoldBirthDeathCriticalPointsOn`) exactly when $`x`
+is a nondegenerate critical point of $`f(t)` or a birth–death point of $`f(t)` through which the
+family passes transversally
+({forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoints`). With
+Cerf's genericity theorem {name}`TauCeti.mem_residual_setOf_hasManifoldBirthDeathCriticalPointsOn`,
+this says that for a residual set of $`C^n` families, $`n \ge 4`, on a σ-compact boundaryless
+manifold, every critical point of every $`f(t)` is nondegenerate or a transversally crossed
+birth–death point
+({forward}`TauCeti.mem_residual_setOf_forall_isManifoldNondegenerateCriticalPoint_or`). These are
+the events at which a pair of critical points of adjacent Morse indices is born or dies
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cerf.Fold")}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`).
 
 ## Main definitions
 
-* `TauCeti.IsManifoldBirthDeathPoint I f x`: `x` is a birth–death point of `f`.
-* `TauCeti.IsManifoldTransverseBirthDeath I f t x`: the family `f` passes transversally through
-  `x` at `t`.
+* {forward}`TauCeti.IsManifoldBirthDeathPoint` applied to $`I`, $`f`, $`x`: $`x` is a birth–death
+  point of $`f`.
+* {forward}`TauCeti.IsManifoldTransverseBirthDeath` applied to $`I`, $`f`, $`t`, $`x`: the family
+  $`f` passes transversally through $`x` at $`t`.
 
 ## Main results
 
-* `TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas` and
-  `TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`: both
-  conditions may be read in any chart, the second at a birth–death point of a jointly `C³` family.
-* `TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoints`: a family
-  has only birth–death degeneracies at a critical point exactly when it is nondegenerate or a
+* {forward}`TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas` and
+  {forward}`TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`:
+  both conditions may be read in any chart, the second at a birth–death point of a jointly $`C^3`
+  family.
+* {forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoints`: a
+  family has only birth–death degeneracies at a critical point exactly when it is nondegenerate or a
   transversally crossed birth–death point.
-* `TauCeti.mem_residual_setOf_forall_isManifoldNondegenerateCriticalPoint_or`: for a generic
-  family every critical point is nondegenerate or a transversally crossed birth–death point.
+* {forward}`TauCeti.mem_residual_setOf_forall_isManifoldNondegenerateCriticalPoint_or`: for a
+  generic family every critical point is nondegenerate or a transversally crossed birth–death point.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
-* F. Laudenbach, *A proof of Reidemeister–Singer's theorem by Cerf's methods*, Ann. Fac. Sci.
-  Toulouse Math. (6) **23** (2014), 197–221, §§1–2.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
+* F. Laudenbach, _A proof of Reidemeister–Singer's theorem by Cerf's methods_, Ann. Fac. Sci.
+  Toulouse Math. (6) *23* (2014), 197–221, §§1–2.
 -/
 
 public section
@@ -83,11 +92,11 @@ section Point
 variable {f g : M → ℝ} {x : M}
 
 variable (I) in
-/-- A **birth–death point** of a function `f : M → ℝ` on a manifold: a birth–death point
-(`TauCeti.IsBirthDeathPoint`) of the coordinate expression of `f` in the preferred extended chart
-at `x`. As with `TauCeti.IsManifoldNondegenerateCriticalPoint`, the definition carries no boundary
-hypothesis; on a boundaryless manifold it does not depend on the chart
-(`TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas`). -/
+/-- A *birth–death point* of a function $`f : M \to \mathbb{R}` on a manifold: a birth–death point
+({name}`TauCeti.IsBirthDeathPoint`) of the coordinate expression of {lean}`f` in the preferred
+extended chart at {lean}`x`. As with {name}`TauCeti.IsManifoldNondegenerateCriticalPoint`, the
+definition carries no boundary hypothesis; on a boundaryless manifold it does not depend on the
+chart ({forward}`TauCeti.isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas`). -/
 def IsManifoldBirthDeathPoint (f : M → ℝ) (x : M) : Prop :=
   IsBirthDeathPoint (f ∘ (extChartAt I x).symm) (extChartAt I x x)
 
@@ -98,7 +107,7 @@ theorem isManifoldBirthDeathPoint_iff :
   Iff.rfl
 
 /-- On a normed space, read with the identity chart, a birth–death point in the manifold sense is a
-birth–death point in the sense of `TauCeti.IsBirthDeathPoint`. -/
+birth–death point in the sense of {name}`TauCeti.IsBirthDeathPoint`. -/
 @[simp]
 theorem isManifoldBirthDeathPoint_modelSpace_iff {f : E → ℝ} {x : E} :
     IsManifoldBirthDeathPoint 𝓘(ℝ, E) f x ↔ IsBirthDeathPoint f x := by
@@ -107,7 +116,7 @@ theorem isManifoldBirthDeathPoint_modelSpace_iff {f : E → ℝ} {x : E} :
 
 namespace IsManifoldBirthDeathPoint
 
-/-- A function is `C³` at each of its birth–death points. -/
+/-- A function is $`C^3` at each of its birth–death points. -/
 theorem contMDiffAt (h : IsManifoldBirthDeathPoint I f x) : ContMDiffAt I 𝓘(ℝ) 3 f x :=
   contMDiffAt_iff_source.2 <| contMDiffWithinAt_iff_contDiffWithinAt.2
     (isManifoldBirthDeathPoint_iff.mp h).contDiffAt.contDiffWithinAt
@@ -124,7 +133,7 @@ theorem not_isManifoldNondegenerateCriticalPoint (h : IsManifoldBirthDeathPoint 
   (isManifoldBirthDeathPoint_iff.mp h).not_isNondegenerateCriticalPoint
     ((isManifoldNondegenerateCriticalPoint_iff I).mp hnd)
 
-/-- **Locality.** Being a birth–death point depends only on the germ of the function. -/
+/-- *Locality.* Being a birth–death point depends only on the germ of the function. -/
 theorem congr_of_eventuallyEq (h : IsManifoldBirthDeathPoint I f x) (hfg : f =ᶠ[𝓝 x] g) :
     IsManifoldBirthDeathPoint I g x := by
   rw [isManifoldBirthDeathPoint_iff] at h ⊢
@@ -134,15 +143,16 @@ theorem congr_of_eventuallyEq (h : IsManifoldBirthDeathPoint I f x) (hfg : f =�
 
 end IsManifoldBirthDeathPoint
 
-/-- Whether `x` is a birth–death point depends only on the germ of the function at `x`. -/
+/-- Whether {lean}`x` is a birth–death point depends only on the germ of the function at {lean}`x`.
+-/
 theorem _root_.Filter.EventuallyEq.isManifoldBirthDeathPoint_iff (hfg : f =ᶠ[𝓝 x] g) :
     IsManifoldBirthDeathPoint I f x ↔ IsManifoldBirthDeathPoint I g x :=
   ⟨fun h ↦ h.congr_of_eventuallyEq hfg, fun h ↦ h.congr_of_eventuallyEq hfg.symm⟩
 
-/-- **A birth–death point may be read in any chart.** On a boundaryless manifold, let `e` be a
-chart of the `C³` maximal atlas whose source contains `x`. Then `x` is a birth–death point of `f`
-exactly when its image is a birth–death point of the coordinate expression `f ∘ e⁻¹` of `f` in the
-extended chart `e`. -/
+/-- *A birth–death point may be read in any chart.* On a boundaryless manifold, let {lean}`e` be a
+chart of the $`C^3` maximal atlas whose source contains {lean}`x`. Then {lean}`x` is a birth–death
+point of {lean}`f` exactly when its image is a birth–death point of the coordinate expression
+$`f \circ e^{-1}` of {lean}`f` in the extended chart {lean}`e`. -/
 theorem isManifoldBirthDeathPoint_iff_of_mem_maximalAtlas [I.Boundaryless]
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 3 M) (hx : x ∈ e.source) :
     IsManifoldBirthDeathPoint I f x ↔
@@ -175,12 +185,14 @@ section Family
 variable {f : ℝ → M → ℝ} {t : ℝ} {x : M}
 
 variable (I) in
-/-- A one-parameter family `f t : M → ℝ` **passes transversally** through `x` at `t` when its
-expression in the preferred extended chart at `x` does (`TauCeti.IsTransverseBirthDeath`): the
-parameter derivative of the differential does not vanish on some nonzero vector of the kernel of
-the Hessian. On a boundaryless finite-dimensional manifold, at a birth–death point of `f t` of a
-family jointly `C³` at `(t, x)`, this does not depend on the chart
-(`TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`). -/
+/-- A one-parameter family {lean}`f t : M → ℝ` *passes transversally* through {lean}`x` at {lean}`t`
+when its expression in the preferred extended chart at {lean}`x` does
+({name}`TauCeti.IsTransverseBirthDeath`): the parameter derivative of the differential does not
+vanish on some nonzero vector of the kernel of the Hessian. On a boundaryless finite-dimensional
+manifold, at a birth–death point of {lean}`f t` of a family jointly $`C^3` at $`(t, x)`, this does
+not depend on the chart
+({forward}`TauCeti.IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas`).
+-/
 def IsManifoldTransverseBirthDeath (f : ℝ → M → ℝ) (t : ℝ) (x : M) : Prop :=
   IsTransverseBirthDeath (fun s y ↦ f s ((extChartAt I x).symm y)) t (extChartAt I x x)
 
@@ -191,7 +203,7 @@ theorem isManifoldTransverseBirthDeath_iff :
   Iff.rfl
 
 /-- On a normed space, read with the identity chart, transverse passage in the manifold sense is
-transverse passage in the sense of `TauCeti.IsTransverseBirthDeath`. -/
+transverse passage in the sense of {name}`TauCeti.IsTransverseBirthDeath`. -/
 @[simp]
 theorem isManifoldTransverseBirthDeath_modelSpace_iff {f : ℝ → E → ℝ} {x : E} :
     IsManifoldTransverseBirthDeath 𝓘(ℝ, E) f t x ↔ IsTransverseBirthDeath f t x := by
@@ -200,11 +212,11 @@ theorem isManifoldTransverseBirthDeath_modelSpace_iff {f : ℝ → E → ℝ} {x
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I 3 M]
 
-/-- **Birth–death degeneracies at a critical point of a family on a manifold.** On a boundaryless
-finite-dimensional manifold, let the family `f` be jointly `C³` at `(t, x)`, and `x` be a critical
-point of `f t`. Then `f` has only birth–death degeneracies at `(t, x)` exactly when `x` is a
-nondegenerate critical point of `f t`, or a birth–death point of `f t` through which the family
-passes transversally. -/
+/-- *Birth–death degeneracies at a critical point of a family on a manifold.* On a boundaryless
+finite-dimensional manifold, let the family {lean}`f` be jointly $`C^3` at $`(t, x)`, and {lean}`x`
+be a critical point of {lean}`f t`. Then {lean}`f` has only birth–death degeneracies at $`(t, x)`
+exactly when {lean}`x` is a nondegenerate critical point of {lean}`f t`, or a birth–death point of
+{lean}`f t` through which the family passes transversally. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoints
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) (t, x))
     (hc : x ∈ criticalPoints I (f t)) :
@@ -221,9 +233,10 @@ theorem hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_criticalPoint
     isManifoldNondegenerateCriticalPoint_iff, isManifoldBirthDeathPoint_iff,
     isManifoldTransverseBirthDeath_iff, Function.comp_def]
 
-/-- **At a birth–death point, having only birth–death degeneracies is transversality.** If `x` is
-a birth–death point of `f t` and the family is jointly `C³` at `(t, x)`, then `f` has only
-birth–death degeneracies at `(t, x)` exactly when it passes transversally through `x` at `t`. -/
+/-- *At a birth–death point, having only birth–death degeneracies is transversality.* If {lean}`x`
+is a birth–death point of {lean}`f t` and the family is jointly $`C^3` at $`(t, x)`, then {lean}`f`
+has only birth–death degeneracies at $`(t, x)` exactly when it passes transversally through
+{lean}`x` at {lean}`t`. -/
 theorem IsManifoldBirthDeathPoint.hasManifoldBirthDeathCriticalPointsOn_singleton_iff
     (h : IsManifoldBirthDeathPoint I (f t) x)
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) (t, x)) :
@@ -234,11 +247,11 @@ theorem IsManifoldBirthDeathPoint.hasManifoldBirthDeathCriticalPointsOn_singleto
   exact ⟨fun H ↦ (H.resolve_left h.not_isManifoldNondegenerateCriticalPoint).2,
     fun H ↦ Or.inr ⟨h, H⟩⟩
 
-/-- **Transverse passage may be read in any chart.** On a boundaryless finite-dimensional
-manifold, let `x` be a birth–death point of `f t`, with `f` jointly `C³` at `(t, x)`, and let `e`
-be a chart of the `C³` maximal atlas whose source contains `x`. Then the family passes
-transversally through `x` at `t` exactly when its coordinate expression in the extended chart `e`
-passes transversally through the image of `x`. -/
+/-- *Transverse passage may be read in any chart.* On a boundaryless finite-dimensional manifold,
+let {lean}`x` be a birth–death point of {lean}`f t`, with {lean}`f` jointly $`C^3` at $`(t, x)`, and
+let {lean}`e` be a chart of the $`C^3` maximal atlas whose source contains {lean}`x`. Then the
+family passes transversally through {lean}`x` at {lean}`t` exactly when its coordinate expression in
+the extended chart {lean}`e` passes transversally through the image of {lean}`x`. -/
 theorem IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maximalAtlas
     (h : IsManifoldBirthDeathPoint I (f t) x)
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) (t, x)) {e : OpenPartialHomeomorph M H}
@@ -252,10 +265,10 @@ theorem IsManifoldBirthDeathPoint.isManifoldTransverseBirthDeath_iff_of_mem_maxi
     hbd.hasBirthDeathCriticalPointsOn_singleton_iff
       (hf.contDiffAt_comp_prodMap_extend_symm he hx)]
 
-/-- **The degeneracies of a family with only birth–death degeneracies.** If `f` has only
-birth–death degeneracies on `s` and is jointly `C³` at the points of `s`, then at each `(t, x) ∈ s`
-with `x` a critical point of `f t`, the critical point is nondegenerate or a birth–death point of
-`f t` through which the family passes transversally. -/
+/-- *The degeneracies of a family with only birth–death degeneracies.* If {lean}`f` has only
+birth–death degeneracies on {lean}`s` and is jointly $`C^3` at the points of {lean}`s`, then at each
+$`(t, x) \in s` with $`x` a critical point of $`f(t)`, the critical point is nondegenerate or a
+birth–death point of $`f(t)` through which the family passes transversally. -/
 theorem HasManifoldBirthDeathCriticalPointsOn.isManifoldNondegenerateCriticalPoint_or
     {s : Set (ℝ × M)} (h : HasManifoldBirthDeathCriticalPointsOn I f s)
     (hf : ∀ z ∈ s, ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) z) {z : ℝ × M} (hz : z ∈ s)
@@ -275,11 +288,11 @@ open scoped TauCeti.ManifoldWeakWhitney
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I ∞ M] {n : ℕ∞}
 
-/-- **Cerf's theorem in pointwise form.** For `n ≥ 4` and a boundaryless finite-dimensional
-Hausdorff manifold `M` that is σ-compact, the `C^n` families of functions on `M`, read as
-`f t x = F (t, x)`, at every critical point of every member of which the critical point is
-nondegenerate or a birth–death point crossed transversally by the family, form a residual set in
-the weak Whitney topology. -/
+/-- *Cerf's theorem in pointwise form.* For $`n \ge 4` and a boundaryless finite-dimensional
+Hausdorff manifold {lean}`M` that is σ-compact, the $`C^n` families of functions on {lean}`M`, read
+as $`f(t)(x) = F(t, x)`, at every critical point of every member of which the critical point is
+nondegenerate or a birth–death point crossed transversally by the family, form a residual set in the
+weak Whitney topology. -/
 theorem mem_residual_setOf_forall_isManifoldNondegenerateCriticalPoint_or [SigmaCompactSpace M]
     (hn : 4 ≤ n) :
     {F : C^n⟮𝓘(ℝ).prod I, ℝ × M; 𝓘(ℝ), ℝ⟯ | ∀ t, ∀ x ∈ criticalPoints I (fun y ↦ F (t, y)),

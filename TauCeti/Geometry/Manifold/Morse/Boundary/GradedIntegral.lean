@@ -17,8 +17,9 @@ set_option doc.verso true
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
 to $`f`, and $`𝔬` a choice of orientations of the unstable manifolds (a
-{name}`TauCeti.MorseOrientation` of $`f` and $`X`). The integral Morse boundary {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` is an endomorphism of the
-free $`R`-module on all critical points. The integral Morse chain group of degree $`n` is the free
+{name}`TauCeti.MorseOrientation` of $`f` and $`X`). The integral Morse boundary
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` is an endomorphism of the free
+$`R`-module on all critical points. The integral Morse chain group of degree $`n` is the free
 $`R`-module $`C_n` on the critical points of index $`n`, and this file defines the *differential of
 degree $`-1`*
 

@@ -8,42 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.Fibration
 public import TauCeti.Geometry.Manifold.Morse.DG.SpectralSequence
 public import TauCeti.Topology.CWComplex.Classical.Sphere.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of the height function of the sphere
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`Sⁿ`, `n = m + 2`, with its maximum at the north pole `p = v` and its minimum at the south pole
-`q = -v`, and let `θ : Sⁿ → Sⁿ`, homotopic to the identity, send both critical points to the pole
-`b = spherePolePoint h` of the two-cell decomposition of the sphere as a space
-(`TauCeti.sphereSpaceCWComplex`). For a twisting chain system representing a fundamental class of
-the trajectory space `L(p, q) ≅ Sⁿ⁻¹`, the fibration theorem for the sphere
-(`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`) rests on
-the path-loop hypothesis of the Morse Brown model, which holds
-(`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`).
-This file adds the comparison of spectral sequences: for every map `p' : Z → Sⁿ`, the index
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^n`, $`n = m + 2`, with its maximum at the north pole $`p = v` and its minimum at
+the south pole $`q = -v`, and let $`\theta : S^n \to S^n`, homotopic to the identity, send both
+critical points to the pole $`b = \operatorname{spherePolePoint}(h)` of the two-cell decomposition
+of the sphere as a space ({name}`TauCeti.sphereSpaceCWComplex`). For a twisting chain system
+representing a fundamental class of the trajectory space $`L(p, q) \cong S^{n-1}`, the fibration
+theorem for the sphere
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`)
+rests on the path-loop hypothesis of the Morse Brown model, which holds
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`).
+This file adds the comparison of spectral sequences: for every map $`p' : Z \to S^n`, the index
 spectral sequence of the DG Morse complex with coefficients in the chains on the fibre of the
-Moore-path replacement of `p'` is the Serre spectral sequence of `Z' → Sⁿ` for the two-cell
+Moore-path replacement of $`p'` is the Serre spectral sequence of $`Z' \to S^n` for the two-cell
 decomposition, from the first page on
-(`isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight`).
+({forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight)}`isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight`).
 
-The height function has a single minimum (`TauCeti.sphereHeight_le_of_coe_eq_neg`), of index `0`,
-and its only other critical point has index `n` (`TauCeti.manifoldMorseIndex_sphereHeight_of_ne`);
-the two-cell decomposition has the pole as its `(n - 1)`-skeleton
-(`TauCeti.skeletonLT_sphereSpaceCWComplex`) and everything as its `n`-skeleton
-(`TauCeti.skeletonLT_sphereSpaceCWComplex_eq_univ`). These are the hypotheses of the comparison
-for Morse functions with a single minimum and all other critical points of one index
-(`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`).
+The height function has a single minimum ({name}`TauCeti.sphereHeight_le_of_coe_eq_neg`), of index
+$`0`, and its only other critical point has index $`n`
+({name}`TauCeti.manifoldMorseIndex_sphereHeight_of_ne`); the two-cell decomposition has the pole as
+its $`(n - 1)`-skeleton ({name}`TauCeti.skeletonLT_sphereSpaceCWComplex`) and everything as its
+$`n`-skeleton ({name}`TauCeti.skeletonLT_sphereSpaceCWComplex_eq_univ`). These are the hypotheses of
+the comparison for Morse functions with a single minimum and all other critical points of one index
+({name}`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`).
 
 The declarations named without namespace above are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`.
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight`: the index spectral sequence of the
-  DG Morse complex of the sphere is the Serre spectral sequence.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight)}`isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight`:
+  the index spectral sequence of the DG Morse complex of the sphere is the Serre spectral sequence.
 
 ## References
 
@@ -82,18 +86,18 @@ variable {ι : Type} [Fintype ι] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace �
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S)
 
 include hp hq in
-/-- **The index spectral sequence of the DG Morse complex of the sphere is the Serre spectral
-sequence** (Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral
-sequences, for `B = Sⁿ`, `n = m + 2`). Let `p` and `q` be the north and south poles, as critical
-points, and `θ` a map homotopic to the identity and sending them to the pole
-`b = spherePolePoint h`. Suppose that the chain of `S` on the trajectory space `L(p, q) ≅ Sⁿ⁻¹`
-represents a class generating its local homology at some trajectory, as a fundamental class does,
-and that the chain of the Latour cell of the south pole has unit augmentation. Give the sphere its
-two-cell decomposition, with Moore paths `τ` from the pole to the centres of its cells. Then for
-every map `p' : Z → Sⁿ` the fibration comparison induces an isomorphism from the index spectral
-sequence of the DG Morse complex with coefficients in the chains on the fibre `F'_b` of the
-Moore-path replacement of `p'` to the Serre spectral sequence on cubical chains of `Z' → Sⁿ`, on
-every page from the first one on. -/
+/-- *The index spectral sequence of the DG Morse complex of the sphere is the Serre spectral
+sequence* (Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral
+sequences, for $`B = S^n`, $`n = m + 2`). Let {lean}`p` and {lean}`q` be the north and south poles,
+as critical points, and {lean}`θ` a map homotopic to the identity and sending them to the pole
+$`b = \operatorname{spherePolePoint}(h)`. Suppose that the chain of {lean}`S` on the trajectory
+space $`L(p, q) \cong S^{n-1}` represents a class generating its local homology at some trajectory,
+as a fundamental class does, and that the chain of the Latour cell of the south pole has unit
+augmentation. Give the sphere its two-cell decomposition, with Moore paths {lean}`τ` from the pole
+to the centres of its cells. Then for every map $`p' : Z \to S^n` the fibration comparison induces
+an isomorphism from the index spectral sequence of the DG Morse complex with coefficients in the
+chains on the fibre $`F'_b` of the Moore-path replacement of {lean}`p'` to the Serre spectral
+sequence on cubical chains of $`Z' \to S^n`, on every page from the first one on. -/
 theorem isIso_serreSpectralSequenceMap_morseBrownModel_sphereHeight
     (hθh : θ.Homotopic (ContinuousMap.id _))
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c p q))

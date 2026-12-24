@@ -8,72 +8,79 @@ module
 public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MorseInequalities
 public import TauCeti.Geometry.Manifold.Morse.CWModel.Cobordism
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW models of sublevel pairs and cobordisms
 
-Let `f` be a Morse function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`, and write
-`M_t = {f ≤ t}`. The relative CW model of the regular band
-(`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_sublevel`) is a space `X` with a closed
-embedding `j : M_a → X`, a CW structure relative to the image of `j` with one `λ`-cell for each
-critical point of index `λ` with value in `(a, b]`, and a homotopy equivalence `h : X ≃ₕ M_b` with
-`h ∘ j` the inclusion `M_a ⊆ M_b`. Since `h` restricts on the base to the homeomorphism `j⁻¹`, it
-identifies the relative singular homology of the CW pair `(X, j M_a)` with that of the sublevel pair
-`(M_b, M_a)` (`TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv`), and the model
-is finite since the compact band has finitely many critical points
-(`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_sublevelPair`).
+Let $`f` be a Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`, and
+write $`M_t = \{f \le t\}`. The relative CW model of the regular band
+({name}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_sublevel`) is a space $`X` with a closed
+embedding $`j : M_a \to X`, a CW structure relative to the image of $`j` with one $`\lambda`-cell
+for each critical point of index $`\lambda` with value in $`(a, b]`, and a homotopy equivalence
+$`h : X \simeq_h M_b` with $`h \circ j` the inclusion $`M_a \subseteq M_b`. Since $`h` restricts on
+the base to the homeomorphism $`j^{-1}`, it identifies the relative singular homology of the CW pair
+$`(X, j M_a)` with that of the sublevel pair $`(M_b, M_a)`
+({name}`TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv`), and the model is
+finite since the compact band has finitely many critical points
+({forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_sublevelPair`).
 
-The same holds for the cobordism `W = f⁻¹[a, b]` relative to either of its boundary levels. Its
-relative CW model over the incoming boundary `f⁻¹(a)`
-(`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`) has one `λ`-cell for each critical point
-of index `λ` in the band and the relative homology of the band pair `(W, f⁻¹(a))`
-(`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_bandPair`). Its model over the outgoing
-boundary `f⁻¹(b)` (`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`) has one
-`(m - λ)`-cell for each such critical point, where `m` is the dimension of the manifold, and the
-relative homology of the upper band pair `(W, f⁻¹(b))`
-(`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_upperBandPair`).
+The same holds for the cobordism $`W = f^{-1}[a, b]` relative to either of its boundary levels. Its
+relative CW model over the incoming boundary $`f^{-1}(a)`
+({name}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`) has one $`\lambda`-cell for each
+critical point of index $`\lambda` in the band and the relative homology of the band pair
+$`(W, f^{-1}(a))` ({forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_bandPair`).
+Its model over the outgoing boundary $`f^{-1}(b)`
+({name}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`) has one $`(m - \lambda)`-cell
+for each such critical point, where $`m` is the dimension of the manifold, and the relative homology
+of the upper band pair $`(W, f^{-1}(b))`
+({forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_upperBandPair`).
 
 Applying the Morse polynomial identity for CW pairs
-(`TauCeti.sum_range_monomial_natCard_cell_mul_finrank_eq`) to these models identifies the
-coefficients of the quotient polynomial in `∑ᵢ cᵢ dim V · tⁱ = ∑ᵢ bᵢ tⁱ + (1 + t) Q(t)`: the
-coefficient of `tⁱ` in `Q` is the rank of the relative cellular differential from degree `i + 1` to
-degree `i` of the model. For the sublevel pair and the band pair, `cᵢ` counts the critical points of
-index `i` with values in `(a, b]`, and `bᵢ` is the dimension of `Hᵢ(M_b, M_a; V)`, respectively of
-`Hᵢ(W, f⁻¹(a); V)`
-(`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul` and
-`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul`). For the upper band
-pair, `cᵢ` counts the critical points of index `m - i` with values in `[a, b)`, and `bᵢ` is the
-dimension of `Hᵢ(W, f⁻¹(b); V)`
-(`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul`). These refine
-the identities of `TauCeti.Geometry.Manifold.Morse.Inequalities`, where the coefficients of `Q` are
-the gaps in the strong Morse inequalities.
+({name}`TauCeti.sum_range_monomial_natCard_cell_mul_finrank_eq`) to these models identifies the
+coefficients of the quotient polynomial in
+$`\sum_i c_i \dim V \cdot t^i = \sum_i b_i t^i + (1 + t) Q(t)`: the coefficient of $`t^i` in $`Q` is
+the rank of the relative cellular differential from degree $`i + 1` to degree $`i` of the model. For
+the sublevel pair and the band pair, $`c_i` counts the critical points of index $`i` with values in
+$`(a, b]`, and $`b_i` is the dimension of $`H_i(M_b, M_a; V)`, respectively of
+$`H_i(W, f^{-1}(a); V)`
+({forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul` and
+{forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul`). For the
+upper band pair, $`c_i` counts the critical points of index $`m - i` with values in $`[a, b)`, and
+$`b_i` is the dimension of $`H_i(W, f^{-1}(b); V)`
+({forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul`). These
+refine the identities of {module -checked}`TauCeti.Geometry.Manifold.Morse.Inequalities`, where the
+coefficients of $`Q` are the gaps in the strong Morse inequalities.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_sublevelPair`: the relative CW model of
-  a regular band is finite and has the relative singular homology of the sublevel pair
-  `(M_b, M_a)`.
-* `TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_bandPair` and
-  `TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_upperBandPair`: the relative CW models
-  of a regular cobordism over its two boundary levels are finite and have the relative singular
-  homology of the cobordism relative to that level.
-* `TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul` and
-  `IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul_of_manifoldMorseIndex_le`:
-  the Morse polynomial identity of a sublevel pair with compact band (at any degree `n` with no
-  critical point of index `n + 1` in `(a, b]`, and in particular for `n ≥ d` when critical indices
-  are bounded by `d`), with the coefficients of the quotient polynomial the ranks of the cellular
-  differentials of a relative CW model.
-* `TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul` and
-  `TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul`: the Morse
-  polynomial identities of a cobordism relative to either boundary level, with the coefficients of
-  the quotient polynomial the ranks of the cellular differentials of a relative CW model.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_sublevelPair`: the relative CW
+  model of a regular band is finite and has the relative singular homology of the sublevel pair
+  $`(M_b, M_a)`.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_bandPair` and
+  {forward}`TauCeti.IsMorse.exists_relCWComplex_singularHomology_iso_upperBandPair`: the relative CW
+  models of a regular cobordism over its two boundary levels are finite and have the relative
+  singular homology of the cobordism relative to that level.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul` and
+  {forward (full := TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul_of_manifoldMorseIndex_le)}`IsMorse.exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul_of_manifoldMorseIndex_le`:
+  the Morse polynomial identity of a sublevel pair with compact band (at any degree $`n` with no
+  critical point of index $`n + 1` in $`(a, b]`, and in particular for $`n \ge d` when critical
+  indices are bounded by $`d`), with the coefficients of the quotient polynomial the ranks of the
+  cellular differentials of a relative CW model.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul` and
+  {forward}`TauCeti.IsMorse.exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul`: the
+  Morse polynomial identities of a cobordism relative to either boundary level, with the
+  coefficients of the quotient polynomial the ranks of the cellular differentials of a relative CW
+  model.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5 and Section 5.
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, Theorem 3.4.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse Theory*, lecture notes,
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, Theorem 3.4.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse Theory_, lecture notes,
   Theorem 5.7 and Corollary 5.11.
 -/
 
@@ -94,12 +101,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-/-- The Morse polynomial identity read off a finite relative CW model: if the relative `m`-cells of
-`(W, B)` correspond to the points of index `m` of a set `S`, and the pair has the relative
-homology of `P` with coefficients in `V`, then
-`∑ᵢ₌₀ⁿ cᵢ dim V · tⁱ = ∑ᵢ₌₀ⁿ dim Hᵢ(P; V) tⁱ + (1 + t) Q(t)` for every `n` such that no point of
-`S` has index `n + 1`, where `cᵢ` counts the points of index `i` of `S` and the coefficient of `tⁱ`
-in `Q` is the rank of the cellular differential of `(W, B)` from degree `i + 1` to degree `i`. -/
+/-- The Morse polynomial identity read off a finite relative CW model: if the relative $`m`-cells of
+$`(W, B)` correspond to the points of index $`m` of a set {lean}`S`, and the pair has the relative
+homology of {lean}`P` with coefficients in {lean}`V`, then
+$`\sum_{i=0}^n c_i \dim V \cdot t^i = \sum_{i=0}^n \dim H_i(P; V) t^i + (1 + t) Q(t)` for every
+{lean}`n` such that no point of {lean}`S` has index $`n + 1`, where $`c_i` counts the points of
+index $`i` of {lean}`S` and the coefficient of $`t^i` in $`Q` is the rank of the cellular
+differential of $`(W, B)` from degree $`i + 1` to degree $`i`. -/
 private theorem sum_range_monomial_eq_add_mul_of_relCWComplex {W : Type u} [TopologicalSpace W]
     [T2Space W] {B : Set W} [RelCWComplex (univ : Set W) B] [RelCWComplex.Finite (univ : Set W)]
     {S : Set M} (c : ∀ m, cell (univ : Set W) m ≃ ↥{x ∈ S | manifoldMorseIndex I f x = m})
@@ -122,12 +130,13 @@ private theorem sum_range_monomial_eq_add_mul_of_relCWComplex {W : Type u} [Topo
   congr 1
   exact Finset.sum_congr rfl fun i _ ↦ by rw [(hH i).some.toLinearEquiv.finrank_eq]
 
-/-- **The relative CW model of a regular band computes its relative homology.** Let `f` be a Morse
-function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then there are a space `X`, a
-closed embedding `j : M_a → X` of the sublevel `M_a = {f ≤ a}`, and a finite CW structure on `X`
-relative to the image of `j`, whose `m`-cells correspond to the critical points of index `m` with
-values in `(a, b]`, such that the relative singular homology of this CW pair is that of the
-sublevel pair `(M_b, M_a)`, for coefficients in any abelian category with coproducts. -/
+/-- *The relative CW model of a regular band computes its relative homology.* Let {lean}`f` be a
+Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then there are a
+space {name}`X`, a closed embedding $`j : M_a \to X` of the sublevel $`M_a = \{f \le a\}`, and a
+finite CW structure on {name}`X` relative to the image of $`j`, whose $`m`-cells correspond to the
+critical points of index $`m` with values in $`(a, b]`, such that the relative singular homology of
+this CW pair is that of the sublevel pair $`(M_b, M_a)`, for coefficients in any abelian category
+with coproducts. -/
 theorem exists_relCWComplex_singularHomology_iso_sublevelPair (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -150,15 +159,16 @@ theorem exists_relCWComplex_singularHomology_iso_sublevelPair (hf : IsMorse I f)
   rw [complexBasePair_eq_ofInclusion]
   exact TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv _ hj.isEmbedding h hh R n
 
-/-- **The Morse polynomial identity of a sublevel pair, with cellular coefficients.** Let `f` be a
-Morse function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then there is a finite
-relative CW complex `(W, B)` whose relative `m`-cells correspond to the critical points of index
-`m` with values in `(a, b]`, such that for every finite-dimensional module `V` over a division ring
-`k` and every `n` for which no critical point in `(a, b]` has index `n + 1` (in particular, every
-`n ≥ dim M`), writing `cᵢ` for the number of these critical points of index `i` and
-`bᵢ = dim Hᵢ(M_b, M_a; V)`, `∑ᵢ₌₀ⁿ cᵢ dim V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)`, where the
-coefficient of `tⁱ` in `Q` is the rank of the cellular differential of `(W, B)` with coefficients in
-`V` from degree `i + 1` to degree `i`. -/
+/-- *The Morse polynomial identity of a sublevel pair, with cellular coefficients.* Let {lean}`f` be
+a Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then there is a
+finite relative CW complex $`(W, B)` whose relative $`m`-cells correspond to the critical points of
+index $`m` with values in $`(a, b]`, such that for every finite-dimensional module $`V` over a
+division ring $`k` and every $`n` for which no critical point in $`(a, b]` has index $`n + 1` (in
+particular, every $`n \ge \dim M`), writing $`c_i` for the number of these critical points of index
+$`i` and $`b_i = \dim H_i(M_b, M_a; V)`,
+$`\sum_{i=0}^n c_i \dim V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)`, where the coefficient of
+$`t^i` in $`Q` is the rank of the cellular differential of $`(W, B)` with coefficients in $`V` from
+degree $`i + 1` to degree $`i`. -/
 theorem exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -182,12 +192,13 @@ theorem exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul (hf : IsM
   exact sum_range_monomial_eq_add_mul_of_relCWComplex (S := criticalPoints I f ∩ f ⁻¹' Ioc a b)
     (P := sublevelPair f hab) (fun m ↦ (c m).some) V (hH V) hno
 
-/-- **The relative CW model of a regular cobordism computes its relative homology.** Let `f` be a
-Morse function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then there are a space
-`X`, a closed embedding `j : f⁻¹(a) → X` of the incoming boundary, and a finite CW structure on
-`X` relative to the image of `j`, whose `m`-cells correspond to the critical points of index `m`
-with values in `(a, b]`, such that the relative singular homology of this CW pair is that of the
-band pair `(f⁻¹[a, b], f⁻¹(a))`, for coefficients in any abelian category with coproducts. -/
+/-- *The relative CW model of a regular cobordism computes its relative homology.* Let {lean}`f` be
+a Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then there are a
+space {name}`X`, a closed embedding $`j : f^{-1}(a) \to X` of the incoming boundary, and a finite CW
+structure on {name}`X` relative to the image of $`j`, whose $`m`-cells correspond to the critical
+points of index $`m` with values in $`(a, b]`, such that the relative singular homology of this CW
+pair is that of the band pair $`(f^{-1}[a, b], f^{-1}(a))`, for coefficients in any abelian category
+with coproducts. -/
 theorem exists_relCWComplex_singularHomology_iso_bandPair (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -205,13 +216,13 @@ theorem exists_relCWComplex_singularHomology_iso_bandPair (hf : IsMorse I f)
   rw [complexBasePair_eq_ofInclusion]
   exact TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv _ hj.isEmbedding h hh R n
 
-/-- **The relative CW model of a regular cobordism over its outgoing boundary computes its
-relative homology.** Let `f` be a Morse function on a manifold of dimension `m`, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Then there are a space `X`, a closed embedding
-`j : f⁻¹(b) → X` of the outgoing boundary, and a finite CW structure on `X` relative to the image of
-`j`, whose `i`-cells correspond to the critical points of index `m - i` with values in `[a, b)`,
-such that the relative singular homology of this CW pair is that of the upper band pair
-`(f⁻¹[a, b], f⁻¹(b))`, for coefficients in any abelian category with coproducts. -/
+/-- *The relative CW model of a regular cobordism over its outgoing boundary computes its relative
+homology.* Let {lean}`f` be a Morse function on a manifold of dimension $`m`, and $`a \le b` regular
+values with compact band $`f^{-1}[a, b]`. Then there are a space {name}`X`, a closed embedding
+$`j : f^{-1}(b) \to X` of the outgoing boundary, and a finite CW structure on {name}`X` relative to
+the image of $`j`, whose $`i`-cells correspond to the critical points of index $`m - i` with values
+in $`[a, b)`, such that the relative singular homology of this CW pair is that of the upper band
+pair $`(f^{-1}[a, b], f^{-1}(b))`, for coefficients in any abelian category with coproducts. -/
 theorem exists_relCWComplex_singularHomology_iso_upperBandPair (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -229,14 +240,15 @@ theorem exists_relCWComplex_singularHomology_iso_upperBandPair (hf : IsMorse I f
   rw [complexBasePair_eq_ofInclusion]
   exact TopPair.nonempty_singularHomology_ofInclusion_iso_of_homotopyEquiv _ hj.isEmbedding h hh R n
 
-/-- **The Morse polynomial identity of a cobordism, with cellular coefficients.** Let `f` be a
-Morse function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then there is a finite
-relative CW complex `(W, B)` whose relative `m`-cells correspond to the critical points of index `m`
-with values in `(a, b]`, such that for every finite-dimensional module `V` over a division ring `k`
-and every `n ≥ dim M`, writing `cᵢ` for the number of these critical points of index `i` and
-`bᵢ = dim Hᵢ(f⁻¹[a, b], f⁻¹(a); V)`, `∑ᵢ₌₀ⁿ cᵢ dim V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)`, where the
-coefficient of `tⁱ` in `Q` is the rank of the cellular differential of `(W, B)` with coefficients
-in `V` from degree `i + 1` to degree `i`. -/
+/-- *The Morse polynomial identity of a cobordism, with cellular coefficients.* Let {lean}`f` be a
+Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then there is a
+finite relative CW complex $`(W, B)` whose relative $`m`-cells correspond to the critical points of
+index $`m` with values in $`(a, b]`, such that for every finite-dimensional module $`V` over a
+division ring $`k` and every $`n \ge \dim M`, writing $`c_i` for the number of these critical points
+of index $`i` and $`b_i = \dim H_i(f^{-1}[a, b], f^{-1}(a); V)`,
+$`\sum_{i=0}^n c_i \dim V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)`, where the coefficient of
+$`t^i` in $`Q` is the rank of the cellular differential of $`(W, B)` with coefficients in $`V` from
+degree $`i + 1` to degree $`i`. -/
 theorem exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -262,15 +274,16 @@ theorem exists_relCWComplex_sum_range_monomial_bandPair_eq_add_mul (hf : IsMorse
       have := manifoldMorseIndex_le_finrank (I := I) (f := f) (x := x)
       lia
 
-/-- **The Morse polynomial identity of a cobordism relative to its outgoing boundary, with
-cellular coefficients.** Let `f` be a Morse function on a manifold of dimension `m`, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Then there is a finite relative CW complex `(W, B)`
-whose relative `i`-cells correspond to the critical points of index `m - i` with values in
-`[a, b)`, such that for every finite-dimensional module `V` over a division ring `k` and every
-`n ≥ m`, writing `cᵢ` for the number of these critical points of index `m - i` and
-`bᵢ = dim Hᵢ(f⁻¹[a, b], f⁻¹(b); V)`, `∑ᵢ₌₀ⁿ cᵢ dim V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)`, where the
-coefficient of `tⁱ` in `Q` is the rank of the cellular differential of `(W, B)` with coefficients
-in `V` from degree `i + 1` to degree `i`. -/
+/-- *The Morse polynomial identity of a cobordism relative to its outgoing boundary, with cellular
+coefficients.* Let {lean}`f` be a Morse function on a manifold of dimension $`m`, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Then there is a finite relative CW complex
+$`(W, B)` whose relative $`i`-cells correspond to the critical points of index $`m - i` with values
+in $`[a, b)`, such that for every finite-dimensional module $`V` over a division ring $`k` and every
+$`n \ge m`, writing $`c_i` for the number of these critical points of index $`m - i` and
+$`b_i = \dim H_i(f^{-1}[a, b], f^{-1}(b); V)`,
+$`\sum_{i=0}^n c_i \dim V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)`, where the coefficient of
+$`t^i` in $`Q` is the rank of the cellular differential of $`(W, B)` with coefficients in $`V` from
+degree $`i + 1` to degree $`i`. -/
 theorem exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -298,16 +311,17 @@ theorem exists_relCWComplex_sum_range_monomial_upperBandPair_eq_add_mul
   rw [← bandPair_neg]
   simpa only [hf.setOf_neg_band_eq] using hQ V hn
 
-/-- **Index-bounded Morse polynomial identity of a sublevel pair, with cellular coefficients.** Let
-`f` be a Morse function and `a ≤ b` regular values with compact band `f⁻¹[a, b]`, such that every
-critical point of `f` with value in `(a, b]` has Morse index at most `d`. Then there is a finite
-relative CW complex `(W, B)` with no relative cells above dimension `d`, whose relative `m`-cells
-correspond to the critical points of index `m` in `(a, b]`, such that for every finite-dimensional
-module `V` over a division ring `k` and every `n ≥ d`, writing `cᵢ` for the number of these critical
-points of index `i` and `bᵢ = dim Hᵢ(M_b, M_a; V)`,
-`∑ᵢ₌₀ⁿ cᵢ dim V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)`, where the coefficient of `tⁱ` in `Q` is the
-rank of the cellular differential of `(W, B)` with coefficients in `V` from degree `i + 1` to
-degree `i`. -/
+/-- *Index-bounded Morse polynomial identity of a sublevel pair, with cellular coefficients.* Let
+{lean}`f` be a Morse function and $`a \le b` regular values with compact band $`f^{-1}[a, b]`, such
+that every critical point of {lean}`f` with value in $`(a, b]` has Morse index at most {lean}`d`.
+Then there is a finite relative CW complex $`(W, B)` with no relative cells above dimension
+{lean}`d`, whose relative $`m`-cells correspond to the critical points of index $`m` in $`(a, b]`,
+such that for every finite-dimensional module $`V` over a division ring $`k` and every $`n \ge d`,
+writing $`c_i` for the number of these critical points of index $`i` and
+$`b_i = \dim H_i(M_b, M_a; V)`,
+$`\sum_{i=0}^n c_i \dim V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)`, where the coefficient of
+$`t^i` in $`Q` is the rank of the cellular differential of $`(W, B)` with coefficients in $`V` from
+degree $`i + 1` to degree $`i`. -/
 theorem exists_relCWComplex_sum_range_monomial_sublevelPair_eq_add_mul_of_manifoldMorseIndex_le
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {d : ℕ}

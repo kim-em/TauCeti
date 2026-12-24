@@ -10,53 +10,61 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Manifold
 import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 import TauCeti.Geometry.Manifold.Instances.Sigma
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Boundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts on the configurations broken exactly once
 
-Let `f₀` and `f₁` be Morse functions with Morse–Smale pseudo-gradients `X₀` and `X₁`, and let
-`φ : M → M'` be continuous. The continuation space `N(x, r)` along `φ` from a critical point `x` of
-`f₀` to a critical point `r` of `f₁` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is
-compact, its unbroken configurations form a manifold of dimension `ind x - ind r` when `φ` is a
-Morse–Smale map of class `C¹`, and its boundary `∂N(x, r)`, the broken configurations, is the union
-of the faces at the source and at the target. The existence theorem for representing continuation
-chain systems of fundamental classes
-(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`), whose
-push-forwards are the continuation maps of DG Morse complexes, asks for the whole boundary to be a
-manifold of dimension `ind x - ind r - 1`. This file supplies the charts away from the corners, as
-`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior` does for the trajectory spaces.
+Let $`f_0` and $`f_1` be Morse functions with Morse–Smale pseudo-gradients $`X_0` and $`X_1`, and
+let $`\varphi : M \to M'` be continuous. The continuation space $`N(x, r)` along $`\varphi` from a
+critical point $`x` of $`f_0` to a critical point $`r` of $`f_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) is compact, its unbroken
+configurations form a manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(r)` when
+$`\varphi` is a Morse–Smale map of class $`C^1`, and its boundary $`\partial N(x, r)`, the broken
+configurations, is the union of the faces at the source and at the target. The existence theorem for
+representing continuation chain systems of fundamental classes
+(`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`), whose push-forwards
+are the continuation maps of DG Morse complexes, asks for the whole boundary to be a manifold of
+dimension $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. This file supplies the charts away
+from the corners, as {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Interior`
+does for the trajectory spaces.
 
-Along a Morse–Smale map `φ`, in every dimension, the interiors of the faces
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceFaceInterior`), the composites at the
+Along a Morse–Smale map $`\varphi`, in every dimension, the interiors of the faces
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceFaceInterior`), the composites at the
 source of an unbroken trajectory and an unbroken configuration and the composites at the target of
 an unbroken configuration and an unbroken trajectory:
 
 * are open in the boundary
-  (`IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior`);
-* form the disjoint union of the products `L₀(x, z)° × N(z, r)°` over the critical points `z` of
-  `f₀` and `N(x, w)° × L₁(w, r)°` over the critical points `w` of `f₁`, where `°` marks the
-  unbroken part (`IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior`),
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior)}`IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior`);
+* form the disjoint union of the products `L₀(x, z)° × N(z, r)°` over the critical points $`z` of
+  $`f_0` and `N(x, w)° × L₁(w, r)°` over the critical points $`w` of $`f_1`, where `°` marks the
+  unbroken part
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior)}`IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior`),
   since the interior of each face misses every other face;
-* hence form a topological manifold of dimension `ind x - ind r - 1`
-  (`IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior`).
+* hence form a topological manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior)}`IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior`).
 
 The corners, the configurations broken more than once, are charted in dimension two along the
-identity in `TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Corner`.
+identity in {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Corner`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `isOpen_morseContinuationSpaceFaceInterior`: the configurations broken exactly once are open in
-  the boundary.
-* `exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior`: they form a disjoint union of
-  products of unbroken spaces.
-* `nonempty_chartedSpace_morseContinuationSpaceFaceInterior`: along a Morse–Smale map of class `C¹`
-  they form a manifold of dimension `ind x - ind r - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpen_morseContinuationSpaceFaceInterior)}`isOpen_morseContinuationSpaceFaceInterior`:
+  the configurations broken exactly once are open in the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior)}`exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior`:
+  they form a disjoint union of products of unbroken spaces.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseContinuationSpaceFaceInterior)}`nonempty_chartedSpace_morseContinuationSpaceFaceInterior`:
+  along a Morse–Smale map of class $`C^1` they form a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the spaces of
@@ -100,7 +108,7 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {φ : C(M, M')}
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
 /-- The two kinds of composition maps together are an open embedding, into the boundary of
-`N(x, r)`, of the disjoint union of the products of unbroken trajectories and unbroken
+$`N(x, r)`, of the disjoint union of the products of unbroken trajectories and unbroken
 configurations, with range the configurations broken exactly once. -/
 private theorem exists_isOpenEmbedding_sum_sigma [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -164,8 +172,8 @@ private theorem exists_isOpenEmbedding_sum_sigma [Countable ι] (x : criticalPoi
       · exact ⟨.inr ⟨w, ⟨e, he⟩, ⟨b, hb⟩⟩, Subtype.ext heb⟩
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The configurations broken exactly once are open in the boundary.** In the boundary of the
-continuation space `N(x, r)`, the composites at the source of an unbroken trajectory and an
+/-- *The configurations broken exactly once are open in the boundary.* In the boundary of the
+continuation space $`N(x, r)`, the composites at the source of an unbroken trajectory and an
 unbroken configuration, and the composites at the target of an unbroken configuration and an
 unbroken trajectory, form an open subset: the union of the open interiors of the faces. -/
 theorem isOpen_morseContinuationSpaceFaceInterior [Countable ι] (x : criticalPoints 𝓘(ℝ, E) f₀)
@@ -176,10 +184,11 @@ theorem isOpen_morseContinuationSpaceFaceInterior [Countable ι] (x : criticalPo
   exact hrange ▸ hF.isOpen_range
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ in
-/-- **The configurations broken exactly once form a disjoint union of products.** The interiors
-of the faces of `∂N(x, r)` are homeomorphic, through the composition maps, to the disjoint union
-of the products `L₀(x, z)° × N(z, r)°` over the critical points `z` of `f₀` and the products
-`N(x, w)° × L₁(w, r)°` over the critical points `w` of `f₁`, where `°` marks the unbroken part. -/
+/-- *The configurations broken exactly once form a disjoint union of products.* The interiors of the
+faces of $`\partial N(x, r)` are homeomorphic, through the composition maps, to the disjoint union
+of the products `L₀(x, z)° × N(z, r)°` over the critical points $`z` of {lean}`f₀` and the products
+`N(x, w)° × L₁(w, r)°` over the critical points $`w` of {lean}`f₁`, where `°` marks the unbroken
+part. -/
 theorem exists_homeomorph_sum_sigma_morseContinuationSpaceFaceInterior [Countable ι]
     (x : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁) :
     ∃ Φ : (Σ z : criticalPoints 𝓘(ℝ, E) f₀, ↥(hX₀.morseBrokenTrajectorySpaceBoundary c₀ x z)ᶜ ×
@@ -205,9 +214,9 @@ section Charts
 variable (hφ : IsMorseSmaleMap hX₀ hX₁ φ) (hφ' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') 1 φ)
 
 include h₀ hf₀ hc₀ hdense₀ hφ hφ' in
-/-- The product of the unbroken trajectories of `X₀` from `x` to `z` and the unbroken
-configurations from `z` to `r` is a manifold of dimension `ind x - ind r - 1`. When it is empty
-every dimension serves. -/
+/-- The product of the unbroken trajectories of {lean}`X₀` from {lean}`x` to {lean}`z` and the
+unbroken configurations from {lean}`z` to {lean}`r` is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. When it is empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_prod_compl_source [Countable ι]
     {x z : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E') f₁} {d : ℕ}
     (hd : manifoldMorseIndex 𝓘(ℝ, E') f₁ r < manifoldMorseIndex 𝓘(ℝ, E) f₀ x →
@@ -236,9 +245,9 @@ private theorem nonempty_chartedSpace_compl_prod_compl_source [Countable ι]
   exact nonempty_chartedSpace_prod (n := d₁) (m := d₂) (by omega)
 
 include h₁ hf₀ hc₁ hdense₁ hφ hφ' in
-/-- The product of the unbroken configurations from `x` to `w` and the unbroken trajectories of
-`X₁` from `w` to `r` is a manifold of dimension `ind x - ind r - 1`. When it is empty every
-dimension serves. -/
+/-- The product of the unbroken configurations from {lean}`x` to {lean}`w` and the unbroken
+trajectories of {lean}`X₁` from {lean}`w` to {lean}`r` is a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`. When it is empty every dimension serves. -/
 private theorem nonempty_chartedSpace_compl_prod_compl_target [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {w r : criticalPoints 𝓘(ℝ, E') f₁} {d : ℕ}
     (hd : manifoldMorseIndex 𝓘(ℝ, E') f₁ r < manifoldMorseIndex 𝓘(ℝ, E) f₀ x →
@@ -267,15 +276,19 @@ private theorem nonempty_chartedSpace_compl_prod_compl_target [Countable ι]
   exact nonempty_chartedSpace_prod (n := d₁) (m := d₂) (by omega)
 
 include h₀ h₁ hf₀ hc₀ hc₁ hdense₀ hdense₁ hφ hφ' in
-/-- **The configurations broken exactly once form a manifold of dimension `ind x - ind r - 1`.**
-Let `φ` be a Morse–Smale map of class `C¹` for Morse–Smale pseudo-gradients `X₀` and `X₁` of Morse
-functions, and record configurations on countably many levels, dense between the critical values
-and none of which is a critical value. Then the interiors of the faces of the boundary of the
-continuation space `N(x, r)` along `φ` form a topological manifold modelled on `ℝᵈ`,
-`d + ind r + 1 = ind x`. It is the disjoint union of the products of the unbroken trajectories and
-the unbroken configurations, of dimensions `ind x - ind z - 1` and `ind z - ind r` at the source
-and `ind x - ind w` and `ind w - ind r - 1` at the target. When `ind x ≤ ind r` it is empty, and
-every `d` serves. -/
+/-- *The configurations broken exactly once form a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(r) - 1`.* Let {lean}`φ` be a Morse–Smale map of class
+$`C^1` for Morse–Smale pseudo-gradients {lean}`X₀` and {lean}`X₁` of Morse functions, and record
+configurations on countably many levels, dense between the critical values and none of which is a
+critical value. Then the interiors of the faces of the boundary of the continuation space $`N(x, r)`
+along {lean}`φ` form a topological manifold modelled on $`\mathbb{R}^d`,
+$`d + \operatorname{ind}(r) + 1 = \operatorname{ind}(x)`. It is the disjoint union of the products
+of the unbroken trajectories and the unbroken configurations, of dimensions
+$`\operatorname{ind}(x) - \operatorname{ind}(z) - 1` and
+$`\operatorname{ind}(z) - \operatorname{ind}(r)` at the source and
+$`\operatorname{ind}(x) - \operatorname{ind}(w)` and
+$`\operatorname{ind}(w) - \operatorname{ind}(r) - 1` at the target. When
+$`\operatorname{ind}(x) \le \operatorname{ind}(r)` it is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_morseContinuationSpaceFaceInterior [Countable ι]
     {x : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E') f₁} {d : ℕ}
     (hd : manifoldMorseIndex 𝓘(ℝ, E') f₁ r < manifoldMorseIndex 𝓘(ℝ, E) f₀ x →

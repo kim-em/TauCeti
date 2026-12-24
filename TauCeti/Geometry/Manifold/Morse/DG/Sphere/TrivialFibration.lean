@@ -7,63 +7,71 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.TrivialFibration.TopColumn
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial fibration over a sphere in DG Morse homology
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`S^{m+2}`, with its maximum at the north pole `p = v`, of index `m + 2`, and its minimum at the
-south pole, of index `0`. Let `S` be a twisting chain system on its trajectory spaces, evaluated
-into the Moore loops of `Y` at `y₀` through a map `θ` sending both critical points to `y₀`.
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^{m+2}`, with its maximum at the north pole $`p = v`, of index $`m + 2`, and its
+minimum at the south pole, of index $`0`. Let $`S` be a twisting chain system on its trajectory
+spaces, evaluated into the Moore loops of $`Y` at $`y_0` through a map $`\theta` sending both
+critical points to $`y_0`.
 
-The critical points have indices `0` and `m + 2`, never consecutive, so the augmented
+The critical points have indices $`0` and $`m + 2`, never consecutive, so the augmented
 Barraud–Cornea cocycle vanishes and every critical point is a cycle of the free complex
-`R ⊗ ⟨Crit f⟩` of the augmented cocycle
-(`d_twistedCochainComplexGenerator_eq_zero_sphereHeight`).
-The north pole with coefficient `1` generates the top-degree homology of this complex, the Morse
-counterpart of the fundamental class `[S^{m+2}]`; its identification with the singular fundamental
+$`R \otimes \langle \operatorname{Crit} f \rangle` of the augmented cocycle
+({forward (full := TauCeti.IsAdaptedPseudoGradient.d_twistedCochainComplexGenerator_eq_zero_sphereHeight)}`d_twistedCochainComplexGenerator_eq_zero_sphereHeight`).
+The north pole with coefficient $`1` generates the top-degree homology of this complex, the Morse
+counterpart of the fundamental class $`[S^{m+2}]`; its identification with the singular fundamental
 class is not made here.
 
-Take as coefficients the DG local system `C_*(F')` of the trivial fibration `Y × F → Y`
-(`TauCeti.fibrationLocalSystem`), the chains on the fibre of its Moore-path replacement, which
-transport by a quasi-isomorphism to the chains `C_*(F)` on the fibre `{y₀} × F`, on which the loops
-act through their augmentation. For every cycle `α` of `C_*(F)` that is not a boundary there is a
-class `u` of the DG Morse homology of `S^{m+2}` with coefficients in `C_*(F')` that transports to
-the class of the cross product `α × [S^{m+2}]` and which is nonzero on the top column
-`E^∞_{m+2,*}` of the index spectral sequence, as stated in
-`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight`.
+Take as coefficients the DG local system $`C_*(F')` of the trivial fibration $`Y \times F \to Y`
+({name}`TauCeti.fibrationLocalSystem`), the chains on the fibre of its Moore-path replacement, which
+transport by a quasi-isomorphism to the chains $`C_*(F)` on the fibre $`\{y_0\} \times F`, on which
+the loops act through their augmentation. For every cycle $`\alpha` of $`C_*(F)` that is not a
+boundary there is a class $`u` of the DG Morse homology of $`S^{m+2}` with coefficients in
+$`C_*(F')` that transports to the class of the cross product $`\alpha \times [S^{m+2}]` and which is
+nonzero on the top column $`E^{\infty}_{m+2,\cdot}` of the index spectral sequence, as stated in
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight)}`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight`.
 This holds for every twisting chain system, with no hypothesis on its chains: it is the general
 statement for a critical point of top index which is a cycle of the augmented complex
-(`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero`), applied to
-the north pole.
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero)}`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero`),
+applied to the north pole.
 
-This file proves the top-column and component-at-the-maximum form, on spheres of dimension at
-least two, of the statement that for the trivial fibration `B × F → B` the class `[B] × α` lives
-over the fundamental class for every `α ≠ 0`, with `i_!([B] × α) = α`, the component at the
-maximum playing the part of the shriek map `i_!` of the inclusion of a point. The identification of
-the two is not made here, and the predicate `TauCeti.LivesOverFundamentalClass` is not proved here.
-That predicate is read off the DG Morse complex of the sphere, for a Hurewicz fibration, by
-`livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight` in
-`TauCeti.Geometry.Manifold.Morse.DG.Sphere.LivesOver`. The Hopf fibration is treated in the same
-top-column form in `TauCeti.Geometry.Manifold.Morse.DG.Sphere.Hopf`. On the circle the two
-critical points have consecutive indices, and the north pole is a cycle of the augmented complex
-exactly when the augmentation of the entry of the cocycle between the poles vanishes, which depends
-on the chain system; there the general statement
-(`exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero`) applies
-under that hypothesis.
+This file proves the top-column and component-at-the-maximum form, on spheres of dimension at least
+two, of the statement that for the trivial fibration $`B \times F \to B` the class
+$`[B] \times \alpha` lives over the fundamental class for every $`\alpha \ne 0`, with
+$`i_!([B] \times \alpha) = \alpha`, the component at the maximum playing the part of the shriek map
+$`i_!` of the inclusion of a point. The identification of the two is not made here, and the
+predicate
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.LivesOver")}`TauCeti.LivesOverFundamentalClass`
+is not proved here. That predicate is read off the DG Morse complex of the sphere, for a Hurewicz
+fibration, by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Sphere.LivesOver")}`TauCeti.IsAdaptedPseudoGradient.livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison_sphereHeight`
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.LivesOver`. The Hopf fibration is
+treated in the same top-column form in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.Hopf`. On the circle the two critical
+points have consecutive indices, and the north pole is a cycle of the augmented complex exactly when
+the augmentation of the entry of the cocycle between the poles vanishes, which depends on the chain
+system; there the general statement
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero)}`exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero`)
+applies under that hypothesis.
 
-Declarations cited without the `TauCeti.` prefix are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`.
+Declarations cited by short name are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `d_twistedCochainComplexGenerator_eq_zero_sphereHeight`: every critical point
-  of the height function is a cycle of the augmented complex.
-* `exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight`
-  states that the class `α × [S^{m+2}]` of the trivial fibration lifts to a class detected on the
-  top column.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.d_twistedCochainComplexGenerator_eq_zero_sphereHeight)}`d_twistedCochainComplexGenerator_eq_zero_sphereHeight`:
+  every critical point of the height function is a cycle of the augmented complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight)}`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight`
+  states that the class $`\alpha \times [S^{m+2}]` of the trivial fibration lifts to a class
+  detected on the top column.
 
 ## References
 
@@ -99,7 +107,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℕ}
     (hX.morseBrokenTrajectorySpaceComp hc) R)
 
 omit [FiniteDimensional ℝ E] [Fintype (criticalPoints (𝓡 (m + 2)) (sphereHeight v))] in
-/-- Every critical point of the height function has index `0` or `m + 2`, so no two critical
+/-- Every critical point of the height function has index $`0` or $`m + 2`, so no two critical
 points have consecutive indices. -/
 private theorem natCast_manifoldMorseIndex_sub_add_one_ne_zero
     (x y : criticalPoints (𝓡 (m + 2)) (sphereHeight v)) :
@@ -113,8 +121,8 @@ private theorem natCast_manifoldMorseIndex_sub_add_one_ne_zero
       fun h ↦ by rw [manifoldMorseIndex_sphereHeight_of_coe_eq_neg h]; rfl
   rcases key x with hx | hx <;> rcases key y with hy | hy <;> omega
 
-/-- **Every critical point of the height function on a sphere of dimension at least two is a
-cycle of the augmented complex.** The indices `0` and `m + 2` of the two critical points are not
+/-- *Every critical point of the height function on a sphere of dimension at least two is a
+cycle of the augmented complex.* The indices $`0` and $`m + 2` of the two critical points are not
 consecutive, so the augmented Barraud–Cornea cocycle vanishes. -/
 theorem d_twistedCochainComplexGenerator_eq_zero_sphereHeight
     (x : criticalPoints (𝓡 (m + 2)) (sphereHeight v)) {n : ℤ}
@@ -138,18 +146,18 @@ through their augmentation. -/
 local notation "𝓛" =>
   liftingLocalSystem (R := R) (MooreLiftingFunction.isTransitive_fst (F := F)) y₀
 
-/-- **The trivial fibration over a sphere: cross products with the north pole are detected on the
-top column.** Let `p` be the north pole and `α` a cycle of the chains `C_*(F)` on the fibre of the
-trivial fibration `Y × F → Y` that is not a boundary. Then there is a class `u` of the DG Morse
-homology of `S^{m+2}` with coefficients in the DG local system `C_*(F')` of the trivial fibration
-such that
+/-- *The trivial fibration over a sphere: cross products with the north pole are detected on the top
+column.* Let {lean}`p` be the north pole and {lean}`α` a cycle of the chains $`C_*(F)` on the fibre
+of the trivial fibration $`Y \times F \to Y` that is not a boundary. Then there is a class $`u` of
+the DG Morse homology of $`S^{m+2}` with coefficients in the DG local system $`C_*(F')` of the
+trivial fibration such that
 
-* transport `C_*(F') → C_*(F)` sends `u` to the class of the cross product `α × [S^{m+2}]` of `α`
-  with the north pole;
-* `u` is nonzero on the top column `E^∞_{m+2,*}` of the index spectral sequence.
+* transport $`C_*(F') \to C_*(F)` sends $`u` to the class of the cross product
+  $`\alpha \times [S^{m+2}]` of {lean}`α` with the north pole;
+* $`u` is nonzero on the top column $`E^{\infty}_{m+2,\cdot}` of the index spectral sequence.
 
-Transport then sends the component at the maximum of `u` to the class of `α`
-(`cohomologyMap_dgMorseMaxComponent_of_homologyMap_eq_homologyπ_crossChain`). -/
+Transport then sends the component at the maximum of $`u` to the class of {lean}`α`
+({name}`cohomologyMap_dgMorseMaxComponent_of_homologyMap_eq_homologyπ_crossChain`). -/
 theorem
     exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero_sphereHeight
     {p : criticalPoints (𝓡 (m + 2)) (sphereHeight v)} (hp : (p : sphere (0 : E) 1) = v)

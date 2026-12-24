@@ -7,79 +7,88 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.OrientationLine.Basic
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse chain complex on orientation lines
 
-Let `f` be a Morse function on a compact boundaryless manifold and `X` a pseudo-gradient adapted
-to `f`. Fix a Morse chart `φ p` at every critical point `p`. The boundary on orientation lines
-`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary` acts on the families `c` with `c p` in
-the orientation line `o(p)` of the unstable manifold of `p`, and involves no choice of
-orientations. This file grades it by the Morse index and packages it as a chain complex, the
-**Morse complex on orientation lines**, which is the integral Morse complex without a choice of
-orientations.
+Let $`f` be a Morse function on a compact boundaryless manifold and $`X` a pseudo-gradient adapted
+to $`f`. Fix a Morse chart $`\varphi p` at every critical point $`p`. The boundary on orientation
+lines {name}`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary` acts on the families $`c` with
+$`c(p)` in the orientation line $`o(p)` of the unstable manifold of $`p`, and involves no choice of
+orientations. This file grades it by the Morse index and packages it as a chain complex, the *Morse
+complex on orientation lines*, which is the integral Morse complex without a choice of orientations.
 
-The chains of degree `n` (`TauCeti.orientationLineChainsAt`) are the families vanishing at every
-critical point whose index is not `n`, a submodule of all families. The boundary maps the chains of
-degree `n + 1` to those of degree `n`
-(`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary_mem_orientationLineChainsAt`), and its
-restriction (`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundaryAt`) is the differential.
-Whenever the boundary squares to zero, these differentials form a chain complex of `R`-modules
-indexed by `ℕ` (`TauCeti.IsAdaptedPseudoGradient.orientationLineComplex`).
+The chains of degree $`n` ({forward}`TauCeti.orientationLineChainsAt`) are the families vanishing at
+every critical point whose index is not $`n`, a submodule of all families. The boundary maps the
+chains of degree $`n + 1` to those of degree $`n`
+({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary_mem_orientationLineChainsAt`),
+and its restriction ({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundaryAt`) is the
+differential. Whenever the boundary squares to zero, these differentials form a chain complex of
+$`R`-modules indexed by $`\mathbb{N}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplex`).
 
 Two comparisons identify it with the other forms of the Morse complex.
 
-* **Choosing orientations.** For orientation data `𝔬 : TauCeti.MorseOrientation f X` in the charts
-  `φ`, evaluating each `c p` at the chosen orientation of `p` identifies the chains of degree `n`
-  with the free module on the critical points of index `n`
-  (`TauCeti.MorseOrientation.orientationLineEquivAt`). These identifications intertwine the
+* *Choosing orientations.* For orientation data $`\mathfrak{o}` of type
+  {name}`TauCeti.MorseOrientation` for $`f` and $`X` in the charts $`\varphi`, evaluating each
+  $`c(p)` at the chosen orientation of $`p` identifies the chains of degree $`n` with the free
+  module on the critical points of index $`n`
+  ({forward}`TauCeti.MorseOrientation.orientationLineEquivAt`). These identifications intertwine the
   differentials, so for a Morse–Smale pseudo-gradient they form an isomorphism with the integral
-  Morse complex `signedMorseComplex` defined by `𝔬`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.orientationLineComplexIso`), the boundary on
-  orientation lines squaring to zero in the charts of `𝔬`
-  (`IsMorseSmale.orientationLineBoundary_comp_orientationLineBoundary`).
-* **Changing the charts.** If `X` is linear in the Morse charts `φ` and in the Morse charts `φ'`,
-  transporting the orientation lines along the changes of negative coordinates
-  (`TauCeti.orientationLineChartEquiv`) preserves the degree
-  (`TauCeti.orientationLineChartEquivAt`) and gives an isomorphism of the complexes on orientation
-  lines in the two families of charts
-  (`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso`). These isomorphisms are
-  coherent: the one from a family of charts to itself is the identity
-  (`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_self`), and they compose
-  (`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_trans`).
+  Morse complex
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex)}`signedMorseComplex`
+  defined by $`\mathfrak{o}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.orientationLineComplexIso`), the boundary
+  on orientation lines squaring to zero in the charts of $`\mathfrak{o}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.orientationLineBoundary_comp_orientationLineBoundary)}`IsMorseSmale.orientationLineBoundary_comp_orientationLineBoundary`).
+* *Changing the charts.* If $`X` is linear in the Morse charts $`\varphi` and in the Morse charts
+  $`\varphi'`, transporting the orientation lines along the changes of negative coordinates
+  ({name}`TauCeti.orientationLineChartEquiv`) preserves the degree
+  ({forward}`TauCeti.orientationLineChartEquivAt`) and gives an isomorphism of the complexes on
+  orientation lines in the two families of charts
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso`). These isomorphisms
+  are coherent: the one from a family of charts to itself is the identity
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_self`), and they compose
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_trans`).
 
-So the integral Morse complex of `(f, X)` is defined up to these canonical isomorphisms by `f` and
-`X` alone, among the Morse charts in which `X` is linear; the integral Morse complex for orientation
-data is one of its presentations.
+So the integral Morse complex of $`(f, X)` is defined up to these canonical isomorphisms by $`f` and
+$`X` alone, among the Morse charts in which $`X` is linear; the integral Morse complex for
+orientation data is one of its presentations.
 
 ## Main definitions
 
-* `TauCeti.orientationLineChainsAt`: the chains of degree `n` on orientation lines.
-* `TauCeti.IsAdaptedPseudoGradient.orientationLineBoundaryAt`: the differential of degree `-1`.
-* `TauCeti.IsAdaptedPseudoGradient.orientationLineComplex`: the Morse complex on orientation lines.
-* `TauCeti.MorseOrientation.orientationLineEquivAt`: evaluation at chosen orientations, in degree
-  `n`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.orientationLineComplexIso`: the isomorphism with
-  the integral Morse complex for orientation data.
-* `TauCeti.orientationLineChartEquivAt`: the transport between two families of Morse charts, in
-  degree `n`.
-* `TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso`: the isomorphism of the
+* {forward}`TauCeti.orientationLineChainsAt`: the chains of degree $`n` on orientation lines.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundaryAt`: the differential of degree
+  $`-1`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplex`: the Morse complex on
+  orientation lines.
+* {forward}`TauCeti.MorseOrientation.orientationLineEquivAt`: evaluation at chosen orientations, in
+  degree $`n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.orientationLineComplexIso`: the isomorphism
+  with the integral Morse complex for orientation data.
+* {forward}`TauCeti.orientationLineChartEquivAt`: the transport between two families of Morse
+  charts, in degree $`n`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso`: the isomorphism of the
   complexes on orientation lines for two families of Morse charts.
 
 ## Main results
 
-* `TauCeti.MorseOrientation.orientationLineEquivAt_orientationLineBoundaryAt`: chosen orientations
-  identify the differential on orientation lines with the graded integral Morse boundary.
-* `TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_self` and
-  `TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_trans`: the coherence of the
-  changes of charts.
+* {forward}`TauCeti.MorseOrientation.orientationLineEquivAt_orientationLineBoundaryAt`: chosen
+  orientations identify the differential on orientation lines with the graded integral Morse
+  boundary.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_self` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.orientationLineComplexChartIso_trans`: the coherence of
+  the changes of charts.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over `ℤ` and its independence of the
-  orientations).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over $`\mathbb{Z}` and its independence
+  of the orientations).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -98,16 +107,16 @@ section Chains
 
 variable (φ : (p : criticalPoints 𝓘(ℝ, E) f) → MorseChart E f p) (R : Type*) [Ring R]
 
-/-- The **chains of degree `n` on orientation lines**: the families `c`, with `c p` in the
-orientation line of the unstable manifold of `p` in the Morse chart `φ p`, that vanish at every
-critical point whose index is not `n`. -/
+/-- The *chains of degree {lean}`n` on orientation lines*: the families $`c`, with $`c(p)` in the
+orientation line of the unstable manifold of $`p` in the Morse chart $`\varphi p`, that vanish at
+every critical point whose index is not {lean}`n`. -/
 noncomputable def orientationLineChainsAt (n : ℕ) :
     Submodule R ((p : criticalPoints 𝓘(ℝ, E) f) → (φ p).unstableOrientationLine R) :=
   Submodule.pi {p | manifoldMorseIndex 𝓘(ℝ, E) f p ≠ n} fun _ ↦ ⊥
 
 variable {φ R} in
-/-- A family lies in the chains of degree `n` exactly when it vanishes at the critical points whose
-index is not `n`. -/
+/-- A family lies in the chains of degree {lean}`n` exactly when it vanishes at the critical points
+whose index is not {lean}`n`. -/
 theorem mem_orientationLineChainsAt {n : ℕ}
     {c : (p : criticalPoints 𝓘(ℝ, E) f) → (φ p).unstableOrientationLine R} :
     c ∈ orientationLineChainsAt φ R n ↔
@@ -125,9 +134,9 @@ variable [FiniteDimensional ℝ E] [T2Space M] (hX : IsAdaptedPseudoGradient f X
   {hf : IsMorse 𝓘(ℝ, E) f} (R : Type*) [Ring R]
 
 variable {hX φ R} in
-/-- **The boundary on orientation lines lowers the degree by one**: it maps the chains of degree
-`n + 1` to the chains of degree `n`, since it only counts trajectories between critical points of
-consecutive index. -/
+/-- *The boundary on orientation lines lowers the degree by one*: it maps the chains of degree
+$`n + 1` to the chains of degree {lean}`n`, since it only counts trajectories between critical
+points of consecutive index. -/
 theorem orientationLineBoundary_mem_orientationLineChainsAt (hf : IsMorse 𝓘(ℝ, E) f) {n : ℕ}
     {c : (p : criticalPoints 𝓘(ℝ, E) f) → (φ p).unstableOrientationLine R}
     (hc : c ∈ orientationLineChainsAt φ R (n + 1)) :
@@ -145,8 +154,8 @@ theorem orientationLineBoundary_mem_orientationLineChainsAt (hf : IsMorse 𝓘(�
   · rfl
 
 variable (hf) in
-/-- **The differential on orientation lines**: the boundary on orientation lines, from the chains
-of degree `n + 1` to the chains of degree `n`. -/
+/-- *The differential on orientation lines*: the boundary on orientation lines, from the chains
+of degree $`n + 1` to the chains of degree {lean}`n`. -/
 noncomputable def orientationLineBoundaryAt (n : ℕ) :
     orientationLineChainsAt φ R (n + 1) →ₗ[R] orientationLineChainsAt φ R n :=
   (hX.orientationLineBoundary φ R).restrict fun _ hc ↦
@@ -160,10 +169,10 @@ theorem coe_orientationLineBoundaryAt_apply (n : ℕ) (c : orientationLineChains
   (rfl)
 
 variable (hf) in
-/-- **The Morse complex on orientation lines.** When the boundary on orientation lines squares to
-zero, the differentials `orientationLineBoundaryAt` form a chain complex of `R`-modules indexed by
-`ℕ`. Its term in degree `n` is the module of the chains on the orientation lines of the unstable
-manifolds of the critical points of index `n`; no orientation is chosen. -/
+/-- *The Morse complex on orientation lines.* When the boundary on orientation lines squares to
+zero, the differentials {name}`orientationLineBoundaryAt` form a chain complex of {lean}`R`-modules
+indexed by $`\mathbb{N}`. Its term in degree $`n` is the module of the chains on the orientation
+lines of the unstable manifolds of the critical points of index $`n`; no orientation is chosen. -/
 -- The body is exposed so that the terms of the complex compute to the chains of each degree, which
 -- the statements of `orientationLineComplex_X` and `orientationLineComplex_d` need.
 @[expose]
@@ -179,23 +188,23 @@ noncomputable def orientationLineComplex
 
 variable (hsq : hX.orientationLineBoundary φ R ∘ₗ hX.orientationLineBoundary φ R = 0)
 
-/-- The term of the Morse complex on orientation lines in degree `n` is the module of the chains of
-degree `n`. -/
+/-- The term of the Morse complex on orientation lines in degree {lean}`n` is the module of the
+chains of degree {lean}`n`. -/
 @[simp]
 theorem orientationLineComplex_X (n : ℕ) :
     (hX.orientationLineComplex φ hf R hsq).X n =
       ModuleCat.of R (orientationLineChainsAt φ R n) :=
   (rfl)
 
-/-- The differential of the Morse complex on orientation lines from degree `n + 1` to degree `n`
-is the differential on orientation lines. -/
+/-- The differential of the Morse complex on orientation lines from degree $`n + 1` to degree
+{lean}`n` is the differential on orientation lines. -/
 theorem orientationLineComplex_d (n : ℕ) :
     (hX.orientationLineComplex φ hf R hsq).d (n + 1) n =
       ModuleCat.ofHom (hX.orientationLineBoundaryAt φ hf R n) := by
   simp [orientationLineComplex]
 
-/-- The differential of the Morse complex on orientation lines from degree `n + 1` to degree `n`,
-applied to a chain, is the differential on orientation lines of that chain. -/
+/-- The differential of the Morse complex on orientation lines from degree $`n + 1` to degree
+{lean}`n`, applied to a chain, is the differential on orientation lines of that chain. -/
 @[simp]
 theorem orientationLineComplex_d_apply (n : ℕ) (c : orientationLineChainsAt φ R (n + 1)) :
     (hX.orientationLineComplex φ hf R hsq).d (n + 1) n c =
@@ -214,8 +223,8 @@ namespace MorseOrientation
 variable (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f) (R : Type*) [Ring R]
 
 variable {𝔬 R} in
-/-- Evaluation at chosen orientations maps the chains of degree `n` on orientation lines onto the
-chains supported on the critical points of index `n`. -/
+/-- Evaluation at chosen orientations maps the chains of degree {lean}`n` on orientation lines onto
+the chains supported on the critical points of index {lean}`n`. -/
 private theorem map_orientationLineEquiv_orientationLineChainsAt (n : ℕ) :
     (orientationLineChainsAt 𝔬.chart R n).map (𝔬.orientationLineEquiv hf R).toLinearMap =
       Finsupp.supported R R
@@ -230,10 +239,10 @@ private theorem map_orientationLineEquiv_orientationLineChainsAt (n : ℕ) :
     (𝔬.chart p).card_fin_manifoldMorseIndex_eq_finrank (𝔬.orientation p)
       (by rw [h, ZeroMemClass.coe_zero, Pi.zero_apply])⟩
 
-/-- **Evaluation at chosen orientations, in degree `n`.** Orientation data identify the chains of
-degree `n` on orientation lines, in the charts of the data, with the free module on the critical
-points of index `n`: a family `c` goes to the function whose value at `p` is `c p` evaluated at the
-chosen orientation of `p`. -/
+/-- *Evaluation at chosen orientations, in degree {lean}`n`.* Orientation data identify the chains
+of degree {lean}`n` on orientation lines, in the charts of the data, with the free module on the
+critical points of index {lean}`n`: a family $`c` goes to the function whose value at $`p` is
+$`c(p)` evaluated at the chosen orientation of $`p`. -/
 noncomputable def orientationLineEquivAt (n : ℕ) :
     orientationLineChainsAt 𝔬.chart R n ≃ₗ[R]
       ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :=
@@ -243,16 +252,16 @@ noncomputable def orientationLineEquivAt (n : ℕ) :
 
 variable {𝔬 hf R}
 
-/-- The value at `p` of the evaluation of `c` at chosen orientations is `c p` evaluated at the
-chosen orientation of `p`. -/
+/-- The value at {lean}`p` of the evaluation of {lean}`c` at chosen orientations is $`c(p)`
+evaluated at the chosen orientation of {lean}`p`. -/
 @[simp]
 theorem orientationLineEquivAt_apply {n : ℕ} (c : orientationLineChainsAt 𝔬.chart R n)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n}) :
     𝔬.orientationLineEquivAt hf R n c p = (c.val p.val).val (𝔬.orientation p.val) :=
   orientationLineEquiv_apply c.val p.val
 
-/-- The family of elements of the orientation lines, of degree `n`, taking the values of `c` at the
-chosen orientations. -/
+/-- The family of elements of the orientation lines, of degree {lean}`n`, taking the values of
+{lean}`c` at the chosen orientations. -/
 @[simp]
 theorem orientationLineEquivAt_symm_apply {n : ℕ}
     (c : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R)
@@ -260,8 +269,8 @@ theorem orientationLineEquivAt_symm_apply {n : ℕ}
     (((𝔬.orientationLineEquivAt hf R n).symm c).val p.val).val (𝔬.orientation p.val) = c p := by
   rw [← orientationLineEquivAt_apply (hf := hf), LinearEquiv.apply_symm_apply]
 
-/-- Including the chains of index `n` into all chains, after evaluation at chosen orientations in
-degree `n`, is evaluation at chosen orientations. -/
+/-- Including the chains of index {lean}`n` into all chains, after evaluation at chosen orientations
+in degree {lean}`n`, is evaluation at chosen orientations. -/
 theorem mapDomain_orientationLineEquivAt {n : ℕ} (c : orientationLineChainsAt 𝔬.chart R n) :
     (𝔬.orientationLineEquivAt hf R n c).mapDomain Subtype.val =
       𝔬.orientationLineEquiv hf R c.val := by
@@ -275,10 +284,10 @@ theorem mapDomain_orientationLineEquivAt {n : ℕ} (c : orientationLineChainsAt 
 
 variable [FiniteDimensional ℝ E] [T2Space M] {hX : IsAdaptedPseudoGradient f X}
 
-/-- **Chosen orientations identify the differential on orientation lines with the graded integral
-Morse boundary.** Evaluation at the orientations of `𝔬`, in degrees `n + 1` and `n`, carries the
-differential on orientation lines, in the Morse charts of `𝔬`, to the graded integral Morse
-boundary defined by `𝔬`. -/
+/-- *Chosen orientations identify the differential on orientation lines with the graded integral
+Morse boundary.* Evaluation at the orientations of {lean}`𝔬`, in degrees $`n + 1` and {lean}`n`,
+carries the differential on orientation lines, in the Morse charts of {lean}`𝔬`, to the graded
+integral Morse boundary defined by {lean}`𝔬`. -/
 theorem orientationLineEquivAt_orientationLineBoundaryAt {n : ℕ}
     (c : orientationLineChainsAt 𝔬.chart R (n + 1)) :
     𝔬.orientationLineEquivAt hf R n (hX.orientationLineBoundaryAt 𝔬.chart hf R n c) =
@@ -297,19 +306,19 @@ variable [FiniteDimensional ℝ E] [T2Space M] {hX : IsAdaptedPseudoGradient f X
   (R : Type*) [Ring R]
 
 include h hf in
-/-- **The boundary on orientation lines squares to zero** in the Morse charts of any orientation
-data, for a Morse–Smale pseudo-gradient: it is conjugate to the integral Morse boundary
-(`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary_comp_self_eq_zero_iff`), which squares to
-zero. -/
+/-- *The boundary on orientation lines squares to zero* in the Morse charts of any orientation data,
+for a Morse–Smale pseudo-gradient: it is conjugate to the integral Morse boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.orientationLineBoundary_comp_self_eq_zero_iff`), which
+squares to zero. -/
 theorem orientationLineBoundary_comp_orientationLineBoundary :
     hX.orientationLineBoundary 𝔬.chart R ∘ₗ hX.orientationLineBoundary 𝔬.chart R = 0 :=
   (orientationLineBoundary_comp_self_eq_zero_iff hf).2
     (h.signedMorseBoundary_comp_signedMorseBoundary hf 𝔬)
 
-/-- **The Morse complex on orientation lines is the integral Morse complex for any orientations.**
-For a Morse–Smale pseudo-gradient and orientation data `𝔬`, evaluation at the orientations of `𝔬`
-is an isomorphism from the Morse complex on orientation lines, in the Morse charts of `𝔬`, to the
-integral Morse complex defined by `𝔬`. -/
+/-- *The Morse complex on orientation lines is the integral Morse complex for any orientations.* For
+a Morse–Smale pseudo-gradient and orientation data {lean}`𝔬`, evaluation at the orientations of
+{lean}`𝔬` is an isomorphism from the Morse complex on orientation lines, in the Morse charts of
+{lean}`𝔬`, to the integral Morse complex defined by {lean}`𝔬`. -/
 noncomputable def orientationLineComplexIso :
     hX.orientationLineComplex 𝔬.chart hf R
         (h.orientationLineBoundary_comp_orientationLineBoundary 𝔬 hf R) ≅
@@ -354,8 +363,8 @@ variable [FiniteDimensional ℝ E] (φ φ' : (p : criticalPoints 𝓘(ℝ, E) f)
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] in
 variable {φ φ' R} in
 /-- The transport of the chains on orientation lines between two families of Morse charts maps the
-chains of degree `n` onto the chains of degree `n`, since it acts at each critical point by an
-isomorphism. -/
+chains of degree {lean}`n` onto the chains of degree {lean}`n`, since it acts at each critical point
+by an isomorphism. -/
 private theorem map_orientationLineChartEquiv_orientationLineChainsAt (n : ℕ) :
     (orientationLineChainsAt φ R n).map (orientationLineChartEquiv φ φ' R).toLinearMap =
       orientationLineChainsAt φ' R n := by
@@ -366,8 +375,8 @@ private theorem map_orientationLineChartEquiv_orientationLineChainsAt (n : ℕ) 
   conv_rhs => rw [← (orientationLineChartEquiv φ φ' R).apply_symm_apply c]
   rw [orientationLineChartEquiv_apply, LinearEquiv.map_eq_zero_iff, LinearEquiv.coe_toLinearMap]
 
-/-- **The transport of the chains of degree `n` on orientation lines** from the Morse charts `φ`
-to the Morse charts `φ'`, along the changes of negative coordinates. -/
+/-- *The transport of the chains of degree {lean}`n` on orientation lines* from the Morse charts
+{lean}`φ` to the Morse charts {lean}`φ'`, along the changes of negative coordinates. -/
 noncomputable def orientationLineChartEquivAt (n : ℕ) :
     orientationLineChainsAt φ R n ≃ₗ[R] orientationLineChainsAt φ' R n :=
   (orientationLineChartEquiv φ φ' R).ofSubmodules _ _
@@ -376,7 +385,7 @@ noncomputable def orientationLineChartEquivAt (n : ℕ) :
 variable {φ φ' R}
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] in
-/-- The transport of the chains of degree `n` is the transport of all chains. -/
+/-- The transport of the chains of degree {lean}`n` is the transport of all chains. -/
 @[simp]
 theorem coe_orientationLineChartEquivAt_apply {n : ℕ} (c : orientationLineChainsAt φ R n) :
     (orientationLineChartEquivAt φ φ' R n c : (p : criticalPoints 𝓘(ℝ, E) f) →
@@ -384,7 +393,7 @@ theorem coe_orientationLineChartEquivAt_apply {n : ℕ} (c : orientationLineChai
   (rfl)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] in
-/-- The transport of the chains of degree `n` from a family of Morse charts to itself is the
+/-- The transport of the chains of degree {lean}`n` from a family of Morse charts to itself is the
 identity. -/
 @[simp]
 theorem orientationLineChartEquivAt_self {n : ℕ} :
@@ -397,9 +406,9 @@ variable [T2Space M] {hX : IsAdaptedPseudoGradient f X} {hf : IsMorse 𝓘(ℝ, 
 
 variable (hX) in
 include hX in
-/-- **The transports of the chains of degree `n` compose**: if `X` is linear in the Morse charts
-`φ`, `φ'` and `φ''`, transporting from `φ` to `φ'` and then from `φ'` to `φ''` is transporting from
-`φ` to `φ''`. -/
+/-- *The transports of the chains of degree {lean}`n` compose*: if {lean}`X` is linear in the Morse
+charts {lean}`φ`, {lean}`φ'` and {lean}`φ''`, transporting from {lean}`φ` to {lean}`φ'` and then
+from {lean}`φ'` to {lean}`φ''` is transporting from {lean}`φ` to {lean}`φ''`. -/
 theorem orientationLineChartEquivAt_trans_orientationLineChartEquivAt (hf : IsMorse 𝓘(ℝ, E) f)
     {φ'' : (p : criticalPoints 𝓘(ℝ, E) f) → MorseChart E f p}
     (hφ : ∀ p : criticalPoints 𝓘(ℝ, E) f, ∀ y ∈ (φ p).toChart.source,
@@ -419,9 +428,10 @@ theorem orientationLineChartEquivAt_trans_orientationLineChartEquivAt (hf : IsMo
       ← LinearEquiv.trans_apply,
       orientationLineChartEquiv_trans_orientationLineChartEquiv hX hf hφ hφ' hφ'']
 
-/-- **The differentials on orientation lines do not depend on the Morse charts.** If `X` is linear
-in the Morse charts `φ` and in the Morse charts `φ'`, the transport of the chains along the changes
-of negative coordinates intertwines the differentials defined in the two families of charts. -/
+/-- *The differentials on orientation lines do not depend on the Morse charts.* If {lean}`X` is
+linear in the Morse charts {lean}`φ` and in the Morse charts {lean}`φ'`, the transport of the chains
+along the changes of negative coordinates intertwines the differentials defined in the two families
+of charts. -/
 theorem orientationLineChartEquivAt_orientationLineBoundaryAt
     (hφ : ∀ p : criticalPoints 𝓘(ℝ, E) f, ∀ y ∈ (φ p).toChart.source,
       (φ p).coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (φ p).toChart y (X y)) =
@@ -450,10 +460,10 @@ variable [FiniteDimensional ℝ E] [T2Space M] {hX : IsAdaptedPseudoGradient f X
   (hsq : hX.orientationLineBoundary φ R ∘ₗ hX.orientationLineBoundary φ R = 0)
   (hsq' : hX.orientationLineBoundary φ' R ∘ₗ hX.orientationLineBoundary φ' R = 0)
 
-/-- **The Morse complex on orientation lines does not depend on the Morse charts.** If `X` is
-linear in the Morse charts `φ` and in the Morse charts `φ'`, the transport of the chains along the
-changes of negative coordinates is an isomorphism between the Morse complexes on orientation lines
-in the two families of charts. -/
+/-- *The Morse complex on orientation lines does not depend on the Morse charts.* If {lean}`X` is
+linear in the Morse charts {lean}`φ` and in the Morse charts {lean}`φ'`, the transport of the chains
+along the changes of negative coordinates is an isomorphism between the Morse complexes on
+orientation lines in the two families of charts. -/
 noncomputable def orientationLineComplexChartIso :
     hX.orientationLineComplex φ hf R hsq ≅ hX.orientationLineComplex φ' hf R hsq' :=
   HomologicalComplex.Hom.isoOfComponents
@@ -495,8 +505,9 @@ theorem orientationLineComplexChartIso_self :
   -- on the term `(orientationLineComplex _).X n`, which is the module of chains only by definition.
   exact (LinearMap.id_apply c).symm
 
-/-- **The isomorphisms of the Morse complexes on orientation lines compose**: changing the Morse
-charts from `φ` to `φ'` and then from `φ'` to `φ''` is the change from `φ` to `φ''`. -/
+/-- *The isomorphisms of the Morse complexes on orientation lines compose*: changing the Morse
+charts from {lean}`φ` to {lean}`φ'` and then from {lean}`φ'` to {lean}`φ''` is the change from
+{lean}`φ` to {lean}`φ''`. -/
 theorem orientationLineComplexChartIso_trans
     {φ'' : (p : criticalPoints 𝓘(ℝ, E) f) → MorseChart E f p}
     (hφ'' : ∀ p : criticalPoints 𝓘(ℝ, E) f, ∀ y ∈ (φ'' p).toChart.source,

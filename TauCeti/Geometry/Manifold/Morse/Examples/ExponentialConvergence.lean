@@ -15,49 +15,55 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
 import TauCeti.Examples.Analysis.Calculus.Morse.PowFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential convergence of gradient trajectories: two test cases
 
 A negative gradient trajectory converging to a nondegenerate critical point converges to it
 exponentially fast in the Riemannian distance
-(`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`). This file
-computes two explicit trajectories, for the standard flat metric, which test the hypothesis and
-the rate of that theorem.
+({name (scope := "TauCeti.Geometry.Manifold.Morse.ExponentialConvergence")}`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`).
+This file computes two explicit trajectories, for the standard flat metric, which test the
+hypothesis and the rate of that theorem.
 
-* **The nondegeneracy hypothesis cannot be dropped.** For `f(x) = x⁴` on `ℝ`, the trajectory of
-  `-grad f` through `x₀` is `x₀ (1 + 8 x₀² t)^(-1/2)`
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_pow_four`). It converges to the critical point `0`
-  (`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_pow_four`), which is degenerate
-  (`TauCeti.isNondegenerateCriticalPoint_pow_iff`, which applies on the manifold `ℝ` by
-  `TauCeti.isManifoldNondegenerateCriticalPoint_modelSpace_iff`), but only at a polynomial rate:
-  its distance to `0` is `|x₀| (1 + 8 x₀² t)^(-1/2)`
-  (`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_pow_four`), and for `x₀ ≠ 0` it
-  admits no bound `C exp (-μ t)` with `μ > 0`
-  (`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_pow_four`).
-* **The rate at a saddle is the Hessian eigenvalue.** For `f(x, y) = x² - y²` on the Euclidean
+* *The nondegeneracy hypothesis cannot be dropped.* For $`f(x) = x^4` on $`\mathbb{R}`, the
+  trajectory of $`-\operatorname{grad}(f)` through $`x_0` is $`x_0 (1 + 8 x_0^2 t)^{-1/2}`
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_pow_four`). It converges to the critical
+  point $`0` ({forward}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_pow_four`), which is
+  degenerate
+  ({name (scope := "TauCeti.Analysis.Calculus.Morse.OneDimensional")}`TauCeti.isNondegenerateCriticalPoint_pow_iff`,
+  which applies on the manifold $`\mathbb{R}` by
+  {name}`TauCeti.isManifoldNondegenerateCriticalPoint_modelSpace_iff`), but only at a polynomial
+  rate: its distance to $`0` is $`|x_0| (1 + 8 x_0^2 t)^{-1/2}`
+  ({forward}`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_pow_four`), and for
+  $`x_0 \ne 0` it admits no bound $`C \exp(-\mu t)` with $`\mu > 0`
+  ({forward}`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_pow_four`).
+* *The rate at a saddle is the Hessian eigenvalue.* For $`f(x, y) = x^2 - y^2` on the Euclidean
   plane, the origin is a nondegenerate critical point
-  (`TauCeti.isManifoldNondegenerateCriticalPoint_sq_sub_sq`) and a saddle: `f` takes values of
-  both signs arbitrarily close to it (`TauCeti.not_isLocalMin_sq_sub_sq`,
-  `TauCeti.not_isLocalMax_sq_sub_sq`), so `f - f 0` is not of one sign near the limit. The
-  trajectory through `(a, 0)` is `(a exp (-2 t), 0)`
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_sq_sub_sq`), and it converges to the saddle point
-  (`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq_sub_sq`). Its energy
-  `f(γ t) - f(0) = a² exp (-4 t)` is nonnegative
-  (`TauCeti.sq_sub_sq_maximalIntegralCurve_neg_mgradient_sq_sub_sq`), although `f` takes negative
-  values arbitrarily close to the saddle point. In the coordinates `(u, v) = (y, x)` this is the
-  function `-u² + v²` on its stable axis `u = 0`, where the energy is `v²`. The trajectory is at
-  distance exactly `|a| exp (-2 t)` from the origin
-  (`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_sub_sq`). So the exponential
-  bound holds with the rate `2`, the positive eigenvalue of the Hessian, and for `a ≠ 0` with no
-  larger rate
-  (`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_sub_sq`).
+  ({forward}`TauCeti.isManifoldNondegenerateCriticalPoint_sq_sub_sq`) and a saddle: $`f` takes
+  values of both signs arbitrarily close to it ({forward}`TauCeti.not_isLocalMin_sq_sub_sq`,
+  {forward}`TauCeti.not_isLocalMax_sq_sub_sq`), so $`f - f(0)` is not of one sign near the limit.
+  The trajectory through $`(a, 0)` is $`(a \exp(-2 t), 0)`
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_sq_sub_sq`), and it converges to the saddle
+  point ({forward}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq_sub_sq`). Its energy
+  $`f(\gamma t) - f(0) = a^2 \exp (-4 t)` is nonnegative
+  ({forward}`TauCeti.sq_sub_sq_maximalIntegralCurve_neg_mgradient_sq_sub_sq`), although $`f` takes
+  negative values arbitrarily close to the saddle point. In the coordinates $`(u, v) = (y, x)` this
+  is the function $`-u^2 + v^2` on its stable axis $`u = 0`, where the energy is $`v^2`. The
+  trajectory is at distance exactly $`|a| \exp(-2 t)` from the origin
+  ({forward}`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_sub_sq`). So the
+  exponential bound holds with the rate $`2`, the positive eigenvalue of the Hessian, and for
+  $`a \ne 0` with no larger rate
+  ({forward}`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_sub_sq`).
 
-The trajectories are identified with the maximal integral curves of `-grad f` by uniqueness of
-integral curves (`TauCeti.Manifold.eqOn_maximalIntegralCurve_neg_mgradient_of_hasDerivAt`), and on
-a flat space the Riemannian distance is the norm distance (`IsRiemannianManifold`). The sharpness
-of the rate `2` reduces to a comparison of exponentials
-(`TauCeti.not_exists_ofReal_mul_exp_le_mul_exp`).
+The trajectories are identified with the maximal integral curves of $`-\operatorname{grad}(f)` by
+uniqueness of integral curves
+({name}`TauCeti.Manifold.eqOn_maximalIntegralCurve_neg_mgradient_of_hasDerivAt`), and on a flat
+space the Riemannian distance is the norm distance ({name}`IsRiemannianManifold`). The sharpness of
+the rate $`2` reduces to a comparison of exponentials
+({name}`TauCeti.not_exists_ofReal_mul_exp_le_mul_exp`).
 
 ## References
 
@@ -72,12 +78,12 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-! ### A degenerate minimum: `x⁴` on `ℝ` -/
+/-! ### A degenerate minimum: $`x^4` on $`\mathbb{R}` -/
 
 section QuarticWell
 
-/-- **The trajectory of `-grad x⁴` through `x₀`** is `t ↦ x₀ (1 + 8 x₀² t)^(-1/2)`, wherever
-`1 + 8 x₀² t > 0`. -/
+/-- *The trajectory of $`-\operatorname{grad}(x^4)` through {lean}`x₀`* is
+$`t \mapsto x_0 (1 + 8 x_0^2 t)^{-1/2}`, wherever $`1 + 8 x_0^2 t > 0`. -/
 theorem maximalIntegralCurve_neg_mgradient_pow_four {x₀ t : ℝ} (ht : 0 < 1 + 8 * x₀ ^ 2 * t) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 4)) x₀ t =
       x₀ * (1 + 8 * x₀ ^ 2 * t) ^ (-(1 / 2 : ℝ)) := by
@@ -103,7 +109,8 @@ theorem maximalIntegralCurve_neg_mgradient_pow_four {x₀ t : ℝ} (ht : 0 < 1 +
   simpa using eqOn_maximalIntegralCurve_neg_mgradient_of_hasDerivAt (f := fun y : ℝ ↦ y ^ 4)
     (contDiff_id.pow 4) h0 (fun s hs ↦ hasDerivAt_mul_rpow_neg_gradient_pow_four (hpos s hs.1)) hIoo
 
-/-- The trajectory of `-grad x⁴` through any `x₀` converges to the critical point `0`. -/
+/-- The trajectory of $`-\operatorname{grad}(x^4)` through any {lean}`x₀` converges to the critical
+point $`0`. -/
 theorem tendsto_maximalIntegralCurve_neg_mgradient_pow_four (x₀ : ℝ) :
     Tendsto (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 4)) x₀) atTop (𝓝 0) := by
   have heq : (fun t ↦ x₀ * (1 + 8 * x₀ ^ 2 * t) ^ (-(1 / 2 : ℝ))) =ᶠ[atTop]
@@ -118,9 +125,9 @@ theorem tendsto_maximalIntegralCurve_neg_mgradient_pow_four (x₀ : ℝ) :
       tendsto_atTop_add_const_left _ 1 (tendsto_id.const_mul_atTop (by positivity))
     simpa using ((tendsto_rpow_neg_atTop (by norm_num : (0 : ℝ) < 1 / 2)).comp hlin).const_mul x₀
 
-/-- The trajectory of `-grad x⁴` through `x₀` is at Riemannian distance
-`|x₀| (1 + 8 x₀² t)^(-1/2)` from the critical point `0` at time `t`, wherever
-`1 + 8 x₀² t > 0`. -/
+/-- The trajectory of $`-\operatorname{grad}(x^4)` through {lean}`x₀` is at Riemannian distance
+$`|x_0| (1 + 8 x_0^2 t)^{-1/2}` from the critical point $`0` at time {lean}`t`, wherever
+$`1 + 8 x_0^2 t > 0`. -/
 theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_pow_four {x₀ t : ℝ}
     (ht : 0 < 1 + 8 * x₀ ^ 2 * t) :
     Manifold.riemannianEDist 𝓘(ℝ, ℝ)
@@ -129,11 +136,12 @@ theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_pow_four {x₀ t : �
   rw [maximalIntegralCurve_neg_mgradient_pow_four ht, ← IsRiemannianManifold.out, edist_dist,
     dist_zero_right, Real.norm_eq_abs, abs_mul, abs_of_pos (Real.rpow_pos_of_pos ht _)]
 
-/-- **Polynomial, not exponential, convergence to a degenerate minimum.** For `x₀ ≠ 0`, the
-trajectory of `-grad x⁴` through `x₀` converges to `0`, but its distance to `0` is bounded by
-`C exp (-μ t)` for large `t` for no `μ > 0` and `C > 0`. So the nondegeneracy hypothesis of
-`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient` cannot be
-dropped. -/
+/-- *Polynomial, not exponential, convergence to a degenerate minimum.* For $`x_0 \ne 0`, the
+trajectory of $`-\operatorname{grad}(x^4)` through {lean}`x₀` converges to $`0`, but its distance to
+$`0` is bounded by $`C \exp(-\mu t)` for large $`t` for no $`\mu > 0` and $`C > 0`. So the
+nondegeneracy hypothesis of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.ExponentialConvergence")}`TauCeti.exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient`
+cannot be dropped. -/
 theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_pow_four
     {x₀ : ℝ} (hx₀ : x₀ ≠ 0) :
     ¬ ∃ μ > 0, ∃ C > 0, ∀ᶠ t in atTop,
@@ -173,11 +181,11 @@ theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient
 
 end QuarticWell
 
-/-! ### A saddle: `x² - y²` on the Euclidean plane -/
+/-! ### A saddle: $`x^2 - y^2` on the Euclidean plane -/
 
 section Saddle
 
-/-- The gradient of `x² - y²` at `p` is `(2 p₀, -2 p₁)`. -/
+/-- The gradient of $`x^2 - y^2` at {lean}`p` is $`(2 p_0, -2 p_1)`. -/
 private theorem hasGradientAt_sq_sub_sq (p : EuclideanSpace ℝ (Fin 2)) :
     HasGradientAt (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2)
       (EuclideanSpace.single 0 (2 * p 0) - EuclideanSpace.single 1 (2 * p 1)) p := by
@@ -190,13 +198,13 @@ private theorem hasGradientAt_sq_sub_sq (p : EuclideanSpace ℝ (Fin 2)) :
   ext v
   simp [EuclideanSpace.inner_single_left]
 
-/-- `x² - y²` is smooth. -/
+/-- $`x^2 - y^2` is smooth. -/
 private theorem contDiff_sq_sub_sq :
     ContDiff ℝ 2 (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2) :=
   ((EuclideanSpace.proj (0 : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).contDiff.pow 2).sub
     ((EuclideanSpace.proj (1 : Fin 2) : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ).contDiff.pow 2)
 
-/-- The curve `t ↦ (a exp (-2 t), 0)` solves `γ' = -∇ (x² - y²) (γ)`. -/
+/-- The curve $`t \mapsto (a \exp (-2 t), 0)` solves $`\gamma' = -\nabla (x^2 - y^2) (\gamma)`. -/
 private theorem hasDerivAt_sqSubSqTrajectory (a t : ℝ) :
     HasDerivAt (fun s ↦ EuclideanSpace.single (0 : Fin 2) (a * Real.exp (-(2 * s))))
       (-gradient (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2)
@@ -211,8 +219,9 @@ private theorem hasDerivAt_sqSubSqTrajectory (a t : ℝ) :
     · simp [mul_comm, mul_left_comm]
     · simp
 
-/-- **The stable trajectory of the saddle `x² - y²`.** The trajectory of `-grad (x² - y²)` through
-`(a, 0)` is `t ↦ (a exp (-2 t), 0)`, defined for all time. -/
+/-- *The stable trajectory of the saddle $`x^2 - y^2`.* The trajectory of
+$`-\operatorname{grad}(x^2 - y^2)` through $`(a, 0)` is $`t \mapsto (a \exp (-2 t), 0)`, defined for
+all time. -/
 theorem maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2)) (EuclideanSpace.single 0 a) t =
@@ -223,8 +232,8 @@ theorem maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ) :
     (fun s _ ↦ hasDerivAt_sqSubSqTrajectory a s)
     ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
 
-/-- The stable trajectory of the saddle `x² - y²` through `(a, 0)` converges to the saddle
-point `0`. -/
+/-- The stable trajectory of the saddle $`x^2 - y^2` through $`(a, 0)` converges to the saddle
+point $`0`. -/
 theorem tendsto_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a : ℝ) :
     Tendsto (maximalIntegralCurve (-mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2)) (EuclideanSpace.single 0 a))
@@ -234,10 +243,10 @@ theorem tendsto_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a : ℝ) :
     Real.norm_eq_abs, Real.abs_exp]
   exact Real.tendsto_const_mul_exp_neg_mul_atTop |a| two_pos
 
-/-- **The energy along the stable trajectory of the saddle.** Along the trajectory of
-`-grad (x² - y²)` through `(a, 0)`, the energy `f(γ t) - f(0) = f(γ t)` is `a² exp (-4 t)`. It is
-nonnegative, although `f - f(0)` takes negative values arbitrarily close to the saddle point
-(`TauCeti.not_isLocalMin_sq_sub_sq`). -/
+/-- *The energy along the stable trajectory of the saddle.* Along the trajectory of
+$`-\operatorname{grad}(x^2 - y^2)` through $`(a, 0)`, the energy $`f(\gamma t) - f(0) = f(\gamma t)`
+is $`a^2 \exp (-4 t)`. It is nonnegative, although $`f - f(0)` takes negative values arbitrarily
+close to the saddle point ({forward}`TauCeti.not_isLocalMin_sq_sub_sq`). -/
 theorem sq_sub_sq_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ) :
     (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2)
         (maximalIntegralCurve (-mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
@@ -249,8 +258,8 @@ theorem sq_sub_sq_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ) :
   rw [mul_pow, ← Real.exp_natCast_mul]
   ring_nf
 
-/-- The trajectory of `-grad (x² - y²)` through `(a, 0)` is at Riemannian distance exactly
-`|a| exp (-2 t)` from the saddle point `0` at time `t`. -/
+/-- The trajectory of $`-\operatorname{grad}(x^2 - y^2)` through $`(a, 0)` is at Riemannian distance
+exactly $`|a| \exp(-2 t)` from the saddle point $`0` at time {lean}`t`. -/
 theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ) :
     Manifold.riemannianEDist 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         (maximalIntegralCurve (-mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
@@ -260,9 +269,9 @@ theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_sub_sq (a t : ℝ)
   rw [maximalIntegralCurve_neg_mgradient_sq_sub_sq, ← IsRiemannianManifold.out, edist_dist,
     dist_zero_right, PiLp.norm_single, Real.norm_eq_abs, abs_mul, Real.abs_exp]
 
-/-- **The rate `2` at the saddle is sharp.** For `a ≠ 0` and `μ > 2`, the distance from the
-trajectory of `-grad (x² - y²)` through `(a, 0)` to the saddle point is not bounded by
-`C exp (-μ t)` for large `t`, for any `C > 0`. -/
+/-- *The rate $`2` at the saddle is sharp.* For $`a \ne 0` and $`\mu > 2`, the distance from the
+trajectory of $`-\operatorname{grad}(x^2 - y^2)` through $`(a, 0)` to the saddle point is not
+bounded by $`C \exp(-\mu t)` for large $`t`, for any $`C > 0`. -/
 theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_sub_sq
     {a μ : ℝ} (ha : a ≠ 0) (hμ : 2 < μ) :
     ¬ ∃ C > 0, ∀ᶠ t in atTop,
@@ -287,22 +296,23 @@ private theorem exists_smul_single_of_eventually (i : Fin 2)
   obtain ⟨s, hs, hne⟩ := ((hc.eventually h).and self_mem_nhdsWithin).exists
   exact ⟨s, hne, hs⟩
 
-/-- The saddle point `0` of `x² - y²` is not a local minimum: `f` is negative along the second
+/-- The saddle point $`0` of $`x^2 - y^2` is not a local minimum: $`f` is negative along the second
 axis. -/
 theorem not_isLocalMin_sq_sub_sq :
     ¬ IsLocalMin (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2) 0 := fun h ↦ by
   obtain ⟨s, hs, hle⟩ := exists_smul_single_of_eventually 1 h
   exact hs (by simpa using hle)
 
-/-- The saddle point `0` of `x² - y²` is not a local maximum: `f` is positive along the first
+/-- The saddle point $`0` of $`x^2 - y^2` is not a local maximum: $`f` is positive along the first
 axis. -/
 theorem not_isLocalMax_sq_sub_sq :
     ¬ IsLocalMax (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2) 0 := fun h ↦ by
   obtain ⟨s, hs, hle⟩ := exists_smul_single_of_eventually 0 h
   exact hs (by simpa using hle)
 
-/-- **The saddle point is nondegenerate.** The origin is a nondegenerate critical point of
-`x² - y²`, so the exponential convergence theorem applies to the trajectories converging to it. -/
+/-- *The saddle point is nondegenerate.* The origin is a nondegenerate critical point of
+$`x^2 - y^2`, so the exponential convergence theorem applies to the trajectories converging to it.
+-/
 theorem isManifoldNondegenerateCriticalPoint_sq_sub_sq :
     IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
       (fun z : EuclideanSpace ℝ (Fin 2) ↦ z 0 ^ 2 - z 1 ^ 2) 0 := by

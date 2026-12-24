@@ -15,65 +15,75 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.Morse.Deformation
 import TauCeti.Geometry.Manifold.VectorField.Normalized
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation of sublevels along a normalized descending field
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M`, and let `Y` be
-a smooth vector field along which `f` strictly decreases on a compact set `K`, that is
-`df(Y) < 0` on `K`. Cut off away from `K`, its rescaling `Y / (-df(Y))` is a smooth vector field
-`X` with compact support, a nonnegative multiple of `Y` at every point, along which `f` decreases at
-unit speed near `K` (`TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`).
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M`, and let $`Y`
+be a smooth vector field along which $`f` strictly decreases on a compact set $`K`, that is
+$`\operatorname{df}(Y) < 0` on $`K`. Cut off away from $`K`, its rescaling
+$`Y / (-\operatorname{df}(Y))` is a smooth vector field $`X` with compact support, a nonnegative
+multiple of $`Y` at every point, along which $`f` decreases at unit speed near $`K`
+({name}`TauCeti.exists_vectorField_eq_inv_smul_of_mvfderiv_lt_zero`).
 
-When `K` is a compact band `f⁻¹[a, b]`, the flow of `X` lowers `f` at unit speed through the band
-(`TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`). Following it from a point `x` of
-`{f ≤ b}` for the time `max (f x - a) 0` is a retraction of `{f ≤ b}` onto `{f ≤ a}`: a point with
-`a ≤ f x` reaches the level `a` after the time `f x - a`, and a point with `f x ≤ a` stays fixed.
-Following the flow part of the way is a homotopy fixing `{f ≤ a}` pointwise
-(`TauCeti.exists_sublevelDeformation_of_mvfderiv_lt_zero`). Near the band the field `X` is a
-positive multiple of `Y`, so the points move along the flow lines of `Y`.
+When $`K` is a compact band $`f^{-1}[a, b]`, the flow of $`X` lowers $`f` at unit speed through the
+band ({forward}`TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`). Following it from a point
+$`x` of $`\{f \le b\}` for the time $`\max(f(x) - a, 0)` is a retraction of $`\{f \le b\}` onto
+$`\{f \le a\}`: a point with $`a \le f x` reaches the level $`a` after the time $`f(x) - a`, and a
+point with $`f x \le a` stays fixed. Following the flow part of the way is a homotopy fixing
+$`\{f \le a\}` pointwise ({forward}`TauCeti.exists_sublevelDeformation_of_mvfderiv_lt_zero`). Near
+the band the field $`X` is a positive multiple of $`Y`, so the points move along the flow lines of
+$`Y`.
 
-Two choices of `Y` give the classical constructions of Milnor's deformation.
+Two choices of $`Y` give the classical constructions of Milnor's deformation.
 
-* For a smooth Riemannian metric, `Y = -grad f` has `df(Y) = -‖grad f‖²`, so `X` is the normalized
-  gradient field `-grad f / ‖grad f‖²` near the band
-  (`TauCeti.exists_sublevelDeformation_neg_mgradient`).
-* For a pseudo-gradient `Y` adapted to a Morse function, `X` is its rescaling with `df(X) = -1`
-  near the band (`TauCeti.IsAdaptedPseudoGradient.exists_sublevelDeformation`).
+* For a smooth Riemannian metric, $`Y = -\operatorname{grad}(f)` has
+  $`\operatorname{df}(Y) = -\|\operatorname{grad} f\|^2`, so $`X` is the normalized gradient field
+  $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2` near the band
+  ({forward}`TauCeti.exists_sublevelDeformation_neg_mgradient`).
+* For a pseudo-gradient $`Y` adapted to a Morse function, $`X` is its rescaling with
+  $`\operatorname{df}(X) = -1` near the band
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_sublevelDeformation`).
 
-In both cases the deformation retraction moves each point of `{f ≤ b}` with `a ≤ f x` to the level
-`a` in the time `f x - a` and fixes `{f ≤ a}`; only the flow lines along which the points move
-depend on `Y`. Since any two retractions of `{f ≤ b}` onto `{f ≤ a}` are homotopic relative to
-`{f ≤ a}` (`TauCeti.homotopicRel_sublevel_retraction`), the retraction along `Y / (-df(Y))` is
-homotopic relative to `{f ≤ a}` to the one along the normalized gradient
-(`TauCeti.exists_sublevelRetraction_homotopicRel_neg_mgradient_of_mvfderiv_lt_zero`). In
+In both cases the deformation retraction moves each point of $`\{f \le b\}` with $`a \le f x` to the
+level $`a` in the time $`f(x) - a` and fixes $`\{f \le a\}`; only the flow lines along which the
+points move depend on $`Y`. Since any two retractions of $`\{f \le b\}` onto $`\{f \le a\}` are
+homotopic relative to $`\{f \le a\}` ({name}`TauCeti.homotopicRel_sublevel_retraction`), the
+retraction along $`Y / (-\operatorname{df}(Y))` is homotopic relative to $`\{f \le a\}` to the one
+along the normalized gradient
+({forward}`TauCeti.exists_sublevelRetraction_homotopicRel_neg_mgradient_of_mvfderiv_lt_zero`). In
 particular the pseudo-gradient and normalized-gradient constructions give retractions that are
-homotopic relative to `{f ≤ a}`. The construction of `TauCeti.exists_sublevelDeformation` uses
-instead a field built from charts, with no metric or pseudo-gradient.
+homotopic relative to $`\{f \le a\}`. The construction of {name}`TauCeti.exists_sublevelDeformation`
+uses instead a field built from charts, with no metric or pseudo-gradient.
 
 ## Main results
 
-* `TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`: the flow of the cut-off normalized field
-  `Y / (-df(Y))` lowers `f` at unit speed through a compact band.
-* `TauCeti.exists_sublevelDeformation_of_mvfderiv_lt_zero`: the deformation retraction of
-  `{f ≤ b}` onto `{f ≤ a}` along this flow, with hitting time `max (f x - a) 0`.
-* `TauCeti.exists_sublevelDeformation_neg_mgradient`: the same along the normalized
-  negative gradient `-grad f / ‖grad f‖²` of a smooth Riemannian metric.
-* `TauCeti.IsAdaptedPseudoGradient.exists_sublevelDeformation`: the same along a rescaled adapted
-  pseudo-gradient.
-* `TauCeti.exists_sublevelRetraction_homotopicRel_neg_mgradient_of_mvfderiv_lt_zero`: the
-  retractions along `Y / (-df(Y))` and along the normalized gradient are homotopic relative to
-  `{f ≤ a}`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_sublevelRetraction_homotopicRel_neg_mgradient` and
-  `BoundarylessModel.IsAdaptedPseudoGradient.exists_sublevelRetraction_homotopicRel_neg_mgradient`:
-  the same for an adapted pseudo-gradient `Y`, on a self-modelled manifold and on an arbitrary
+* {forward}`TauCeti.exists_flow_apply_eq_sub_of_mvfderiv_lt_zero`: the flow of the cut-off
+  normalized field $`Y / (-\operatorname{df}(Y))` lowers $`f` at unit speed through a compact band.
+* {forward}`TauCeti.exists_sublevelDeformation_of_mvfderiv_lt_zero`: the deformation retraction of
+  $`\{f \le b\}` onto $`\{f \le a\}` along this flow, with hitting time $`\max(f(x) - a, 0)`.
+* {forward}`TauCeti.exists_sublevelDeformation_neg_mgradient`: the same along the normalized
+  negative gradient $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2` of a smooth Riemannian
+  metric.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_sublevelDeformation`: the same along a rescaled
+  adapted pseudo-gradient.
+* {forward}`TauCeti.exists_sublevelRetraction_homotopicRel_neg_mgradient_of_mvfderiv_lt_zero`: the
+  retractions along $`Y / (-\operatorname{df}(Y))` and along the normalized gradient are homotopic
+  relative to $`\{f \le a\}`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_sublevelRetraction_homotopicRel_neg_mgradient`
+  and
+  {forward (full := TauCeti.BoundarylessModel.IsAdaptedPseudoGradient.exists_sublevelRetraction_homotopicRel_neg_mgradient)}`BoundarylessModel.IsAdaptedPseudoGradient.exists_sublevelRetraction_homotopicRel_neg_mgradient`:
+  the same for an adapted pseudo-gradient $`Y`, on a self-modelled manifold and on an arbitrary
   boundaryless model.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  Theorem 3.1, whose proof uses the field `grad f / ‖grad f‖²`.
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  Theorem 3.1, whose proof uses the field $`\operatorname{grad} f / \|\operatorname{grad} f\|^2`.
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965,
   Definition 3.1 and Theorem 3.4, for gradient-like vector fields.
 -/
 
@@ -91,12 +101,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [I.Boundaryless]
 
-/-- **The flow of a normalized descending field.** Let `f` be smooth, let the band `f⁻¹[a, b]` be
-compact, and let `Y` be a smooth vector field with `df(Y) < 0` on the band. Then there is a smooth
-vector field `X`, a nonnegative multiple of `Y` at every point and equal to the normalized field
-`Y / (-df(Y))` on an open neighbourhood of the band, whose flow `φ` is jointly smooth in time and
-space, never increases `f`, and lowers `f` at unit speed through the band: if `f x ≤ b`, `t ≥ 0`
-and `f x - t ≥ a`, then `f (φ t x) = f x - t`. -/
+/-- *The flow of a normalized descending field.* Let {lean}`f` be smooth, let the band
+$`f^{-1}[a, b]` be compact, and let {lean}`Y` be a smooth vector field with
+$`\operatorname{df}(Y) < 0` on the band. Then there is a smooth vector field $`X`, a nonnegative
+multiple of {lean}`Y` at every point and equal to the normalized field
+$`Y / (-\operatorname{df}(Y))` on an open neighbourhood of the band, whose flow $`\varphi` is
+jointly smooth in time and space, never increases {lean}`f`, and lowers {lean}`f` at unit speed
+through the band: if $`f x \le b`, $`t \ge 0` and $`f x - t \ge a`, then
+$`f(\varphi(t, x)) = f(x) - t`. -/
 theorem exists_flow_apply_eq_sub_of_mvfderiv_lt_zero (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hY : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, Y x⟩ : TangentBundle I M))) {a b : ℝ}
     (hcompact : IsCompact (f ⁻¹' Icc a b))
@@ -126,13 +138,14 @@ theorem exists_flow_apply_eq_sub_of_mvfderiv_lt_zero (hf : ContMDiff I 𝓘(ℝ)
   exact apply_globalFlow_eq_sub hX1 hcomplete hf.continuous hU hdfX
     (fun y hya hyb ↦ hKU ⟨hya, hyb⟩) ht hxt hxb
 
-/-- **Deformation of sublevels along a normalized descending field** (Milnor, Theorem 3.1). Let
-`f` be smooth, `a ≤ b`, let the band `f⁻¹[a, b]` be compact, and let `Y` be a smooth vector field
-with `df(Y) < 0` on the band. Let `X` be a smooth vector field equal to the normalized field
-`Y / (-df(Y))` on an open neighbourhood of the band, with flow `φ`. Following `φ` from each point
-`x` of `{f ≤ b}` for the time `max (f x - a) 0`, which brings `x` to the level `a` if `a ≤ f x` and
-leaves it fixed if `f x ≤ a`, is a retraction `r` of `{f ≤ b}` onto `{f ≤ a}`, and there is a
-homotopy from the inclusion of `r` to the identity fixing `{f ≤ a}` pointwise. -/
+/-- *Deformation of sublevels along a normalized descending field* (Milnor, Theorem 3.1). Let
+{lean}`f` be smooth, $`a \le b`, let the band $`f^{-1}[a, b]` be compact, and let {lean}`Y` be a
+smooth vector field with $`\operatorname{df}(Y) < 0` on the band. Let $`X` be a smooth vector field
+equal to the normalized field $`Y / (-\operatorname{df}(Y))` on an open neighbourhood of the band,
+with flow $`\varphi`. Following $`\varphi` from each point $`x` of $`\{f \le b\}` for the time
+$`\max(f(x) - a, 0)`, which brings $`x` to the level {lean}`a` if $`a \le f x` and leaves it fixed
+if $`f x \le a`, is a retraction $`r` of $`\{f \le b\}` onto $`\{f \le a\}`, and there is a homotopy
+from the inclusion of $`r` to the identity fixing $`\{f \le a\}` pointwise. -/
 theorem exists_sublevelDeformation_of_mvfderiv_lt_zero (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hY : ContMDiff I I.tangent ∞ (fun x ↦ (⟨x, Y x⟩ : TangentBundle I M))) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
@@ -151,14 +164,15 @@ theorem exists_sublevelDeformation_of_mvfderiv_lt_zero (hf : ContMDiff I 𝓘(�
   exact ⟨X, hX, hXU, φ, hφX,
     exists_sublevelDeformation_of_apply_eq_sub hf.continuous hab φ φ.cont' φ.map_zero_apply hφ⟩
 
-/-- **Deformation of sublevels along the normalized gradient** (Milnor, Theorem 3.1). Let `f` be
-smooth on a manifold with a smooth Riemannian metric, `a ≤ b`, and let the band `f⁻¹[a, b]` be
-compact and contain no critical point of `f`. Let `X` be a smooth vector field equal to the
-normalized negative gradient `-grad f / ‖grad f‖²` on an open neighbourhood of the band, with flow
-`φ`. Following `φ` from each point `x` of `{f ≤ b}` for the time `max (f x - a) 0`, which brings
-`x` to the level `a` if `a ≤ f x` and leaves it fixed if `f x ≤ a`, is a retraction `r` of
-`{f ≤ b}` onto `{f ≤ a}`, and there is a homotopy from the inclusion of `r` to the identity fixing
-`{f ≤ a}` pointwise. -/
+/-- *Deformation of sublevels along the normalized gradient* (Milnor, Theorem 3.1). Let {lean}`f` be
+smooth on a manifold with a smooth Riemannian metric, $`a \le b`, and let the band $`f^{-1}[a, b]`
+be compact and contain no critical point of {lean}`f`. Let $`X` be a smooth vector field equal to
+the normalized negative gradient $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2` on an open
+neighbourhood of the band, with flow $`\varphi`. Following $`\varphi` from each point $`x` of
+$`\{f \le b\}` for the time $`\max(f(x) - a, 0)`, which brings $`x` to the level {lean}`a` if
+$`a \le f x` and leaves it fixed if $`f x \le a`, is a retraction $`r` of $`\{f \le b\}` onto
+$`\{f \le a\}`, and there is a homotopy from the inclusion of $`r` to the identity fixing
+$`\{f \le a\}` pointwise. -/
 theorem exists_sublevelDeformation_neg_mgradient
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -188,15 +202,17 @@ theorem exists_sublevelDeformation_neg_mgradient
   exact ⟨X, hX, ⟨U, hU, hKU, fun x hx ↦ by
     rw [hXU x hx, mvfderiv_apply_neg_mgradient, neg_neg]⟩, rest⟩
 
-/-- **Normalized descending fields and the normalized gradient give homotopic retractions.** Let
-`f` be smooth on a manifold with a smooth Riemannian metric, `a ≤ b`, let the band `f⁻¹[a, b]` be
-compact and contain no critical point of `f`, and let `Y` be a smooth vector field with
-`df(Y) < 0` on the band. Let `X` and `Z` be smooth vector fields which, on an open neighbourhood of
-the band, are the normalized field `Y / (-df(Y))` and the normalized negative gradient
-`-grad f / ‖grad f‖²`, with flows `φ` and `ψ`. Following `φ`, respectively `ψ`, from each point
-`x` of `{f ≤ b}` for the time `max (f x - a) 0` gives retractions `r` and `s` of `{f ≤ b}` onto
-`{f ≤ a}`: both bring a point `x` of the band to the level `a` at the time `f x - a`, and both fix
-`{f ≤ a}`. These two retractions are homotopic relative to `{f ≤ a}`. -/
+/-- *Normalized descending fields and the normalized gradient give homotopic retractions.* Let
+{lean}`f` be smooth on a manifold with a smooth Riemannian metric, $`a \le b`, let the band
+$`f^{-1}[a, b]` be compact and contain no critical point of {lean}`f`, and let {lean}`Y` be a smooth
+vector field with $`\operatorname{df}(Y) < 0` on the band. Let $`X` and $`Z` be smooth vector fields
+which, on an open neighbourhood of the band, are the normalized field $`Y / (-\operatorname{df}(Y))`
+and the normalized negative gradient $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2`, with
+flows $`\varphi` and $`\psi`. Following $`\varphi`, respectively $`\psi`, from each point $`x` of
+$`\{f \le b\}` for the time $`\max(f(x) - a, 0)` gives retractions $`r` and $`s` of $`\{f \le b\}`
+onto $`\{f \le a\}`: both bring a point $`x` of the band to the level {lean}`a` at the time
+$`f(x) - a`, and both fix $`\{f \le a\}`. These two retractions are homotopic relative to
+$`\{f \le a\}`. -/
 theorem exists_sublevelRetraction_homotopicRel_neg_mgradient_of_mvfderiv_lt_zero
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
@@ -238,14 +254,15 @@ namespace IsAdaptedPseudoGradient
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   [IsManifold 𝓘(ℝ, E) ∞ M] {f : M → ℝ} {Y : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
-/-- **Deformation of sublevels along a rescaled pseudo-gradient.** Let `Y` be a pseudo-gradient
-adapted to a smooth function `f`, let `a ≤ b`, and let the band `f⁻¹[a, b]` be compact and contain
-no critical point of `f`. Let `X` be a smooth vector field equal to the rescaled pseudo-gradient
-`Y / (-df(Y))`, with `df(X) = -1`, on an open neighbourhood of the band, with flow `φ`. Following
-`φ` from each point `x` of `{f ≤ b}` for the time `max (f x - a) 0`, which brings `x` to the level
-`a` if `a ≤ f x` and leaves it fixed if `f x ≤ a`, is a retraction `r` of `{f ≤ b}` onto
-`{f ≤ a}`, and there is a homotopy from the inclusion of `r` to the identity fixing `{f ≤ a}`
-pointwise. -/
+/-- *Deformation of sublevels along a rescaled pseudo-gradient.* Let {lean}`Y` be a pseudo-gradient
+adapted to a smooth function {lean}`f`, let $`a \le b`, and let the band $`f^{-1}[a, b]` be compact
+and contain no critical point of {lean}`f`. Let $`X` be a smooth vector field equal to the rescaled
+pseudo-gradient $`Y / (-\operatorname{df}(Y))`, with $`\operatorname{df}(X) = -1`, on an open
+neighbourhood of the band, with flow $`\varphi`. Following $`\varphi` from each point $`x` of
+$`\{f \le b\}` for the time $`\max(f(x) - a, 0)`, which brings $`x` to the level {lean}`a` if
+$`a \le f x` and leaves it fixed if $`f x \le a`, is a retraction $`r` of $`\{f \le b\}` onto
+$`\{f \le a\}`, and there is a homotopy from the inclusion of $`r` to the identity fixing
+$`\{f \le a\}` pointwise. -/
 theorem exists_sublevelDeformation (hY : IsAdaptedPseudoGradient f Y)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
@@ -263,15 +280,16 @@ theorem exists_sublevelDeformation (hY : IsAdaptedPseudoGradient f Y)
   exists_sublevelDeformation_of_mvfderiv_lt_zero hf hY.contMDiff hab hcompact
     fun x hxa hxb ↦ hY.mvfderiv_apply_lt_zero x (hreg x hxa hxb)
 
-/-- **The pseudo-gradient and normalized-gradient deformations agree up to homotopy.** Let `f` be
-smooth on a manifold with a smooth Riemannian metric, let `Y` be a pseudo-gradient adapted to `f`,
-let `a ≤ b`, and let the band `f⁻¹[a, b]` be compact and contain no critical point of `f`. Let `X`
-and `Z` be smooth vector fields which, on an open neighbourhood of the band, are the rescaled
-pseudo-gradient `Y / (-df(Y))` and the normalized negative gradient `-grad f / ‖grad f‖²`, with
-flows `φ` and `ψ`. Following `φ`, respectively `ψ`, from each point `x` of `{f ≤ b}` for the time
-`max (f x - a) 0` gives retractions `r` and `s` of `{f ≤ b}` onto `{f ≤ a}`: both bring a point `x`
-of the band to the level `a` at the time `f x - a`, and both fix `{f ≤ a}`. These two retractions
-are homotopic relative to `{f ≤ a}`. -/
+/-- *The pseudo-gradient and normalized-gradient deformations agree up to homotopy.* Let {lean}`f`
+be smooth on a manifold with a smooth Riemannian metric, let {lean}`Y` be a pseudo-gradient adapted
+to {lean}`f`, let $`a \le b`, and let the band $`f^{-1}[a, b]` be compact and contain no critical
+point of {lean}`f`. Let $`X` and $`Z` be smooth vector fields which, on an open neighbourhood of the
+band, are the rescaled pseudo-gradient $`Y / (-\operatorname{df}(Y))` and the normalized negative
+gradient $`-\operatorname{grad} f / \|\operatorname{grad} f\|^2`, with flows $`\varphi` and $`\psi`.
+Following $`\varphi`, respectively $`\psi`, from each point $`x` of $`\{f \le b\}` for the time
+$`\max(f(x) - a, 0)` gives retractions $`r` and $`s` of $`\{f \le b\}` onto $`\{f \le a\}`: both
+bring a point $`x` of the band to the level {lean}`a` at the time $`f(x) - a`, and both fix
+$`\{f \le a\}`. These two retractions are homotopic relative to $`\{f \le a\}`. -/
 theorem exists_sublevelRetraction_homotopicRel_neg_mgradient
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
@@ -299,15 +317,17 @@ end IsAdaptedPseudoGradient
 
 namespace BoundarylessModel.IsAdaptedPseudoGradient
 
-/-- **The pseudo-gradient and normalized-gradient deformations agree up to homotopy.** Let `f` be
-smooth on a manifold with a smooth Riemannian metric and an arbitrary boundaryless model, let `Y`
-be a pseudo-gradient adapted to `f`, let `a ≤ b`, and let the band `f⁻¹[a, b]` be compact and
-contain no critical point of `f`. Let `X` and `Z` be smooth vector fields which, on an open
-neighbourhood of the band, are the rescaled pseudo-gradient `Y / (-df(Y))` and the normalized
-negative gradient `-grad f / ‖grad f‖²`, with flows `φ` and `ψ`. Following `φ`, respectively `ψ`,
-from each point `x` of `{f ≤ b}` for the time `max (f x - a) 0` gives retractions `r` and `s` of
-`{f ≤ b}` onto `{f ≤ a}`: both bring a point `x` of the band to the level `a` at the time
-`f x - a`, and both fix `{f ≤ a}`. These two retractions are homotopic relative to `{f ≤ a}`. -/
+/-- *The pseudo-gradient and normalized-gradient deformations agree up to homotopy.* Let {lean}`f`
+be smooth on a manifold with a smooth Riemannian metric and an arbitrary boundaryless model, let
+{lean}`Y` be a pseudo-gradient adapted to {lean}`f`, let $`a \le b`, and let the band
+$`f^{-1}[a, b]` be compact and contain no critical point of {lean}`f`. Let $`X` and $`Z` be smooth
+vector fields which, on an open neighbourhood of the band, are the rescaled pseudo-gradient
+$`Y / (-\operatorname{df}(Y))` and the normalized negative gradient
+$`-\operatorname{grad} f / \|\operatorname{grad} f\|^2`, with flows $`\varphi` and $`\psi`.
+Following $`\varphi`, respectively $`\psi`, from each point $`x` of $`\{f \le b\}` for the time
+$`\max(f(x) - a, 0)` gives retractions $`r` and $`s` of $`\{f \le b\}` onto $`\{f \le a\}`: both
+bring a point $`x` of the band to the level {lean}`a` at the time $`f(x) - a`, and both fix
+$`\{f \le a\}`. These two retractions are homotopic relative to $`\{f \le a\}`. -/
 theorem exists_sublevelRetraction_homotopicRel_neg_mgradient
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]

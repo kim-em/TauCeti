@@ -15,71 +15,84 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.OpenPartialHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cell and handle attachment across a critical level
 
-Let `f` be a smooth function on a boundaryless finite-dimensional manifold, and let `c` be a
-critical value at which `f` has finitely many critical points, all nondegenerate, such that the
-band `f⁻¹[c - δ, c + δ]` is compact for some `δ > 0`. Milnor's Theorem 3.2 says that passing the
-level `c` attaches one cell at each of these critical points: for small `ε > 0`, the sublevel
-`M_{c+ε} = {f ≤ c + ε}` deformation retracts onto the lower sublevel `M_{c-ε} = {f ≤ c - ε}` with
-one `λ`-cell attached at each critical point of index `λ`.
+Let $`f` be a smooth function on a boundaryless finite-dimensional manifold, and let $`c` be a
+critical value at which $`f` has finitely many critical points, all nondegenerate, such that the
+band $`f^{-1}[c - \delta, c + \delta]` is compact for some $`\delta > 0`. Milnor's Theorem 3.2 says
+that passing the level $`c` attaches one cell at each of these critical points: for small
+$`\varepsilon > 0`, the sublevel $`M_{c+\varepsilon} = \{f \le c + \varepsilon\}` deformation
+retracts onto the lower sublevel $`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` with one
+$`\lambda`-cell attached at each critical point of index $`\lambda`.
 
-The cells are explicit. In a normalized Morse chart `ψ` at a critical point of index `λ`,
+The cells are explicit. In a normalized Morse chart $`\psi` at a critical point of index $`\lambda`,
 
-`f = c - Σ_{j < λ} yⱼ² + Σ_{j ≥ λ} yⱼ²`,
+$`f = c - \Sigma_{j < \lambda} y_j^2 + \Sigma_{j \ge \lambda} y_j^2`,
 
-and the cell is the disc `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ λ}` of the negative coordinates, read in `M`.
-Its boundary sphere lies on the level `f⁻¹(c - ε)`.
+and the cell is the disc $`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge \lambda\}` of the
+negative coordinates, read in $`M`. Its boundary sphere lies on the level
+$`f^{-1}(c - \varepsilon)`.
 
-Following Milnor, write `u` for the negative and `v` for the positive coordinates of a chart. The
-function `F = f - μ(‖u‖² + 2‖v‖²)` agrees with `f` outside the ellipsoids `‖u‖² + 2‖v‖² ≤ 2ε`,
-where `μ` is a smooth nonincreasing cutoff with `μ = 2ε` on `[0, ε]` and `μ = 0` on `[2ε, ∞)`
-(`TauCeti.exists_contDiff_antitone_cutoff`). It has the same sublevel `{F ≤ c + ε} = M_{c+ε}`.
-When the band `f⁻¹[c - ε, c + ε]` is compact and its critical points lie in the charts, `F` has no
-critical points in the band `F⁻¹[c - ε, c + ε]`: outside the ellipsoids it agrees with `f`, whose
-critical points in the band are the chart centres
-(`TauCeti.apply_eq_zero_of_mem_criticalPoints_of_mem_source`); along the positive directions `F`
-strictly increases away from `v = 0`, and on `v = 0` it lies below `c - ε`. So `M_{c+ε}`
-deformation retracts onto `{F ≤ c - ε}` (`TauCeti.exists_sublevelDeformation`), which in turn
-retracts onto `M_{c-ε}` with the cells attached
-(`TauCeti.exists_inter_sublevel_union_cells_deformation`), since lowering the positive coordinates
-lowers `F`. The two retractions compose.
+Following Milnor, write $`u` for the negative and $`v` for the positive coordinates of a chart. The
+function $`F = f - \mu(\|u\|^2 + 2\|v\|^2)` agrees with $`f` outside the ellipsoids
+$`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon`, where $`\mu` is a smooth nonincreasing cutoff with
+$`\mu = 2\varepsilon` on $`[0, \varepsilon]` and $`\mu = 0` on $`[2\varepsilon, \infty)`
+({name}`TauCeti.exists_contDiff_antitone_cutoff`). It has the same sublevel
+$`\{F \le c + \varepsilon\} = M_{c+\varepsilon}`. When the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the charts,
+$`F` has no critical points in the band $`F^{-1}[c - \varepsilon, c + \varepsilon]`: outside the
+ellipsoids it agrees with $`f`, whose critical points in the band are the chart centres
+({forward}`TauCeti.apply_eq_zero_of_mem_criticalPoints_of_mem_source`); along the positive
+directions $`F` strictly increases away from $`v = 0`, and on $`v = 0` it lies below
+$`c - \varepsilon`. So $`M_{c+\varepsilon}` deformation retracts onto $`\{F \le c - \varepsilon\}`
+({name}`TauCeti.exists_sublevelDeformation`), which in turn retracts onto $`M_{c-\varepsilon}` with
+the cells attached ({name}`TauCeti.exists_inter_sublevel_union_cells_deformation`), since lowering
+the positive coordinates lowers $`F`. The two retractions compose.
 
 Milnor's Remark 3.3 refines this to a handle attachment, up to a diffeomorphism rather than a
-homotopy. Since `F` has no critical points in the compact band, the descending flow of
-`TauCeti.exists_diffeomorph_sublevel` is a diffeomorphism of `M` carrying `M_{c+ε} = {F ≤ c + ε}`
-onto `{F ≤ c - ε}`, and the level `f⁻¹(c + ε)` onto `F⁻¹(c - ε)`. For a cutoff positive on
-`(-∞, 2ε)`, the sublevel `{F ≤ c - ε}` is `M_{c-ε}` together with one handle in each chart, the
-points of `{F ≤ c - ε}` on or above the level `f = c - ε` in Milnor's ellipsoid
-`‖u‖² + 2‖v‖² ≤ 2ε`. In the coordinates `(u, v)` it is
-Milnor's handle `TauCeti.quadraticHandle ε μ`, which is homeomorphic to `D^λ × D^(m-λ)` with its
-attaching region `{f = c - ε}` carried onto `∂D^λ × D^(m-λ)` (`TauCeti.quadraticHandleHomeomorph`).
-On the core `v = 0` this homeomorphism divides the coordinates by `√ε`
-(`TauCeti.quadraticHandleMap_sqrt_smul_mk_zero`), so it carries the cell onto `D^λ × {0}`, the
-point with coordinates `√ε • (w, 0)` going to `(w, 0)`.
+homotopy. Since $`F` has no critical points in the compact band, the descending flow of
+{name}`TauCeti.exists_diffeomorph_sublevel` is a diffeomorphism of $`M` carrying
+$`M_{c+\varepsilon} = \{F \le c + \varepsilon\}` onto $`\{F \le c - \varepsilon\}`, and the level
+$`f^{-1}(c + \varepsilon)` onto $`F^{-1}(c - \varepsilon)`. For a cutoff positive on
+$`(-\infty, 2\varepsilon)`, the sublevel $`\{F \le c - \varepsilon\}` is $`M_{c-\varepsilon}`
+together with one handle in each chart, the points of $`\{F \le c - \varepsilon\}` on or above the
+level $`f = c - \varepsilon` in Milnor's ellipsoid $`\|u\|^2 + 2\|v\|^2 \le 2\varepsilon`. In the
+coordinates $`(u, v)` it is Milnor's handle {name}`TauCeti.quadraticHandle` for $`\varepsilon` and
+$`\mu`, which is homeomorphic to $`D^\lambda \times D^{m-\lambda}` with its attaching region
+$`\{f = c - \varepsilon\}` carried onto $`\partial D^\lambda \times D^{m-\lambda}`
+({name}`TauCeti.quadraticHandleHomeomorph`). On the core
+({name}`TauCeti.quadraticHandleMap_sqrt_smul_mk_zero`), so it carries the cell onto
+$`D^\lambda \times \{0\}`, the point with coordinates $`\sqrt{\varepsilon} \cdot (w, 0)` going to
+$`(w, 0)`.
 
 ## Main results
 
-* `TauCeti.exists_sublevel_union_cells_deformation`: for normal-form charts with disjoint sources
-  around the critical points of a compact band `f⁻¹[c - ε, c + ε]`, the sublevel `M_{c+ε}`
-  strong deformation retracts onto its intersection with `M_{c-ε}` with the cells of the charts
-  attached; for `0 ≤ ε` this is `M_{c-ε}` with the cells attached, and for `ε ≤ 0` the retraction
-  is the identity.
-* `TauCeti.IsMorse.exists_sublevel_union_cells_deformation`: **Milnor's cell attachment
-  theorem** for a Morse function with a compact band around a critical value, with the charts and
-  the width `ε₀` supplied by `TauCeti.IsMorse.exists_admissible_morseCharts`, valid for all
-  smaller widths too.
-* `TauCeti.exists_diffeomorph_sublevel_eq_union_handles`: for such charts, a diffeomorphism of `M`
-  carries `M_{c+ε}` onto `M_{c-ε}` with one handle `D^λ × D^(m-λ)` attached in each chart, along
-  `∂D^λ × D^(m-λ)`, whose core `D^λ × {0}` is the cell of the chart.
-* `TauCeti.IsMorse.exists_diffeomorph_sublevel_eq_union_handles`: **Milnor's handle attachment
-  theorem** for a Morse function with a compact band around a critical value.
+* {forward}`TauCeti.exists_sublevel_union_cells_deformation`: for normal-form charts with disjoint
+  sources around the critical points of a compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]`,
+  the sublevel $`M_{c+\varepsilon}` strong deformation retracts onto its intersection with
+  $`M_{c-\varepsilon}` with the cells of the charts attached; for $`0 \le \varepsilon` this is
+  $`M_{c-\varepsilon}` with the cells attached, and for $`\varepsilon \le 0` the retraction is the
+  identity.
+* {forward}`TauCeti.IsMorse.exists_sublevel_union_cells_deformation`: *Milnor's cell attachment
+  theorem* for a Morse function with a compact band around a critical value, with the charts and the
+  width $`\varepsilon_0` supplied by {name}`TauCeti.IsMorse.exists_admissible_morseCharts`, valid
+  for all smaller widths too.
+* {forward}`TauCeti.exists_diffeomorph_sublevel_eq_union_handles`: for such charts, a diffeomorphism
+  of $`M` carries $`M_{c+\varepsilon}` onto $`M_{c-\varepsilon}` with one handle
+  $`D^\lambda \times D^{m-\lambda}` attached in each chart, along
+  $`\partial D^\lambda \times D^{m-\lambda}`, whose core $`D^\lambda \times \{0\}` is the cell of
+  the chart.
+* {forward}`TauCeti.IsMorse.exists_diffeomorph_sublevel_eq_union_handles`: *Milnor's handle
+  attachment theorem* for a Morse function with a compact band around a critical value.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -96,9 +109,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {ι : Type*} {n : ℕ} {f : M → ℝ} {c ε : ℝ}
 
-/-- **A critical point in a normal-form chart is its centre.** If `f` has the normal form
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` in a smooth chart `φ`, then a critical point `x` of `f` in
-the source of `φ` is the centre of the chart: `φ x = 0`. -/
+/-- *A critical point in a normal-form chart is its centre.* If {lean}`f` has the normal form
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` in a smooth chart {lean}`φ`, then a
+critical point {lean}`x` of {lean}`f` in the source of {lean}`φ` is the centre of the chart:
+{lean}`φ x = 0`. -/
 theorem apply_eq_zero_of_mem_criticalPoints_of_mem_source
     {φ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞}
     {k : ℕ} (hf : ∀ y ∈ φ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * φ y j ^ 2)
@@ -136,16 +150,17 @@ theorem apply_eq_zero_of_mem_criticalPoints_of_mem_source
     simpa using (mul_eq_zero.1 this).resolve_left hs
   exact PiLp.ext h0
 
-/-- If `f` has the normal form `f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²` in a smooth chart `φ`, then
-`f` takes the value `c` at each of its critical points in the source of `φ`. -/
+/-- If {lean}`f` has the normal form $`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2` in a
+smooth chart {lean}`φ`, then {lean}`f` takes the value {lean}`c` at each of its critical points in
+the source of {lean}`φ`. -/
 theorem eq_of_mem_criticalPoints_of_mem_source
     {φ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞}
     {k : ℕ} (hf : ∀ y ∈ φ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * φ y j ^ 2)
     {x : M} (hx : x ∈ φ.source) (hcrit : x ∈ criticalPoints I f) : f x = c := by
   simp [hf x hx, apply_eq_zero_of_mem_criticalPoints_of_mem_source hf hx hcrit]
 
-/-- In a band `f⁻¹[a, b]` whose critical points lie in the sources of normal-form charts at the
-level `c`, a point off the level `c` is not a critical point. -/
+/-- In a band $`f^{-1}[a, b]` whose critical points lie in the sources of normal-form charts at the
+level {lean}`c`, a point off the level {lean}`c` is not a critical point. -/
 theorem mfderiv_ne_zero_of_apply_ne
     {ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞}
     {k : ι → ℕ}
@@ -162,17 +177,18 @@ variable
   {ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞}
   {k : ι → ℕ} {μ : ℝ → ℝ} {i : ι} {x : M}
 
-/-- Milnor's function `f - μ(‖u‖² + 2‖v‖²)`, lowered in each chart `ψ i` and equal to `f` outside
-the chart sources (`TauCeti.lowerOn`). Where `f` has the normal form `c - ‖u‖² + ‖v‖²` in the
-chart, the argument `(3‖ψ i x‖² + (f x - c)) / 2` of `μ` is `‖u‖² + 2‖v‖²`. -/
+/-- Milnor's function $`f - \mu(\|u\|^2 + 2\|v\|^2)`, lowered in each chart $`\psi i` and equal to
+{lean}`f` outside the chart sources ({name}`TauCeti.lowerOn`). Where {lean}`f` has the normal form
+$`c - \|u\|^2 + \|v\|^2` in the chart, the argument $`(3\|\psi(i)(x)\|^2 + (f(x) - c)) / 2` of
+{lean}`μ` is $`\|u\|^2 + 2\|v\|^2`. -/
 private def milnorFunction [Fintype ι]
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (f : M → ℝ) (c : ℝ) (μ : ℝ → ℝ) : M → ℝ :=
   lowerOn (fun i ↦ (ψ i).source) (fun i y ↦ μ ((3 * ‖ψ i y‖ ^ 2 + (f y - c)) / 2)) f
 
-/-- The handle of the chart `ψ i`: the points of its source whose coordinates `(u, v)`, split into
-the first `k i` and the remaining coordinates, lie in Milnor's handle
-`TauCeti.quadraticHandle ε μ`. -/
+/-- The handle of the chart {lean}`ψ i`: the points of its source whose coordinates $`(u, v)`, split
+into the first {lean}`k i` and the remaining coordinates, lie in Milnor's handle
+{name}`TauCeti.quadraticHandle` for {lean}`ε` and {lean}`μ`. -/
 private def milnorHandle
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (k : ι → ℕ) (ε : ℝ) (μ : ℝ → ℝ) (i : ι) : Set M :=
@@ -194,8 +210,9 @@ private theorem milnorFunction_le (hμ : ∀ r, 0 ≤ μ r) (x : M) : milnorFunc
   lowerOn_le (fun _ _ _ ↦ hμ _) x
 
 variable (k) in
-/-- In the coordinates `(u, v)` of a chart in which `f` has the normal form, `f` is
-`c - ‖u‖² + ‖v‖²` and Milnor's function is `c - ‖u‖² + ‖v‖² - μ(‖u‖² + 2‖v‖²)`. -/
+/-- In the coordinates $`(u, v)` of a chart in which {lean}`f` has the normal form, {lean}`f` is
+$`c - \|u\|^2 + \|v\|^2` and Milnor's function is
+$`c - \|u\|^2 + \|v\|^2 - \mu(\|u\|^2 + 2\|v\|^2)`. -/
 private theorem milnorFunction_symm_apply (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source))
     (hf : ∀ y ∈ (ψ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * ψ i y j ^ 2)
     {z : EuclideanSpace ℝ (Fin n)} (hz : z ∈ (ψ i).target) :
@@ -222,8 +239,8 @@ variable (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source))
   (hf : ∀ i, ∀ y ∈ (ψ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * ψ i y j ^ 2)
 include hψ hf
 
-/-- `f` and Milnor's function at a chart point `x`, in the coordinates `(u, v)` given by
-`EuclideanSpace.sumComplEquivProd` applied to `ψ i x`. -/
+/-- {lean}`f` and Milnor's function at a chart point {lean}`x`, in the coordinates $`(u, v)` given
+by {name}`EuclideanSpace.sumComplEquivProd` applied to {lean}`ψ i x`. -/
 private theorem milnorFunction_of_mem_source (hx : x ∈ (ψ i).source) :
     f x = c + (-‖(EuclideanSpace.sumComplEquivProd ℝ (fun j : Fin n ↦ j.val < k i) (ψ i x)).1‖ ^ 2 +
           ‖(EuclideanSpace.sumComplEquivProd ℝ (fun j : Fin n ↦ j.val < k i) (ψ i x)).2‖ ^ 2) ∧
@@ -237,10 +254,10 @@ private theorem milnorFunction_of_mem_source (hx : x ∈ (ψ i).source) :
     ((ψ i).toOpenPartialHomeomorph.map_source hx)
   rwa [OpenPartialHomeomorph.left_inv _ hx] at h
 
-/-- At a critical point `x` of Milnor's function in a chart, the positive coordinates `v` of `x`
-vanish. Along the curve scaling `v` by `t`, Milnor's function is
-`c - ‖u‖² + t²‖v‖² - μ(‖u‖² + 2t²‖v‖²)`, whose derivative `2‖v‖²(1 - 2μ')` at `t = 1` is
-`0`, while `μ' ≤ 0`. -/
+/-- At a critical point {lean}`x` of Milnor's function in a chart, the positive coordinates $`v` of
+{lean}`x` vanish. Along the curve scaling $`v` by $`t`, Milnor's function is
+$`c - \|u\|^2 + t^2\|v\|^2 - \mu(\|u\|^2 + 2t^2\|v\|^2)`, whose derivative $`2\|v\|^2(1 - 2\mu')` at
+$`t = 1` is $`0`, while $`\mu' \le 0`. -/
 private theorem snd_eq_zero_of_mfderiv_milnorFunction_eq_zero (hμ : ContDiff ℝ ∞ μ)
     (hμa : Antitone μ) (hF : MDifferentiableAt I 𝓘(ℝ) (milnorFunction ψ f c μ) x)
     (hx : x ∈ (ψ i).source) (h0 : mfderiv I 𝓘(ℝ) (milnorFunction ψ f c μ) x = 0) :
@@ -273,9 +290,9 @@ private theorem snd_eq_zero_of_mfderiv_milnorFunction_eq_zero (hμ : ContDiff �
   simpa [b] using eq_zero_of_hasDerivAt_add_sq_mul_sub_comp (a := a) (b := b) (C := c - a)
     (hμ.differentiable (by simp)) hμa (heq.trans (.of_eq (funext fun t ↦ by ring))) hd
 
-/-- **Milnor's function has no critical points at chart points of the band.** At a critical
+/-- *Milnor's function has no critical points at chart points of the band.* At a critical
 point in a chart, the positive coordinates vanish, and there Milnor's function is
-`c - ‖u‖² - μ(‖u‖²) < c - ε`. -/
+$`c - \|u\|^2 - \mu(\|u\|^2) < c - \varepsilon`. -/
 private theorem mfderiv_milnorFunction_ne_zero (hε : 0 < ε) (hμ : ContDiff ℝ ∞ μ)
     (hμa : Antitone μ) (hμ_nonneg : ∀ r, 0 ≤ μ r) (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
     (hF : MDifferentiableAt I 𝓘(ℝ) (milnorFunction ψ f c μ) x) (hx : x ∈ (ψ i).source)
@@ -292,8 +309,8 @@ private theorem mfderiv_milnorFunction_ne_zero (hε : 0 < ε) (hμ : ContDiff �
     linarith
   · linarith [hμ_nonneg a]
 
-/-- Scaling the positive coordinates of a chart point inside the ball of radius `√(2ε)` by a
-factor in `[0, 1]` does not increase Milnor's function. -/
+/-- Scaling the positive coordinates of a chart point inside the ball of radius
+$`\sqrt{2\varepsilon}` by a factor in $`[0, 1]` does not increase Milnor's function. -/
 private theorem milnorFunction_symm_scale_le (hμa : Antitone μ)
     (hball : closedBall 0 √(2 * ε) ⊆ (ψ i).target) (hx : x ∈ (ψ i).source)
     (hxε : ‖ψ i x‖ ≤ √(2 * ε)) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -314,8 +331,8 @@ private theorem milnorFunction_symm_scale_le (hμa : Antitone μ)
     ‖(e (ψ i x)).1‖ ^ 2 + 2 * ‖(e (ψ i x)).2‖ ^ 2 by nlinarith)
   nlinarith
 
-/-- Milnor's function lies below `c - ε` on the cell `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k i}` of a
-chart. -/
+/-- Milnor's function lies below $`c - \varepsilon` on the cell
+$`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k(i)\}` of a chart. -/
 private theorem milnorFunction_le_of_mem_cell (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
     (hx : x ∈ (ψ i).source) (hxε : ‖ψ i x‖ ^ 2 ≤ ε)
     (hxv : ∀ j : Fin n, k i ≤ j.val → ψ i x j = 0) :
@@ -331,7 +348,8 @@ private theorem milnorFunction_le_of_mem_cell (hμ_eq : ∀ r ≤ ε, μ r = 2 *
 variable (hμ₀ : ∀ r, 2 * ε ≤ r → μ r = 0)
 include hμ₀
 
-/-- Outside the ball of radius `√(2ε)` of a chart, Milnor's function agrees with `f`. -/
+/-- Outside the ball of radius $`\sqrt{2\varepsilon}` of a chart, Milnor's function agrees with
+{lean}`f`. -/
 private theorem milnorFunction_eq_of_sqrt_lt (hx : x ∈ (ψ i).source) (hxε : √(2 * ε) < ‖ψ i x‖) :
     milnorFunction ψ f c μ x = f x := by
   obtain ⟨hfx, hFx⟩ := milnorFunction_of_mem_source hψ hf (μ := μ) hx
@@ -344,7 +362,7 @@ private theorem milnorFunction_eq_of_sqrt_lt (hx : x ∈ (ψ i).source) (hxε : 
 
 omit [Fintype ι] in
 /-- Each lowering term of Milnor's function vanishes in its chart outside the image of the closed
-ball of radius `√(2ε)`. -/
+ball of radius $`\sqrt{2\varepsilon}`. -/
 private theorem eqOn_zero_of_notMem_image [Finite ι] (i : ι) :
     EqOn (fun y ↦ μ ((3 * ‖ψ i y‖ ^ 2 + (f y - c)) / 2)) 0
       ((ψ i).source \ (ψ i).toOpenPartialHomeomorph.symm '' closedBall 0 √(2 * ε)) := by
@@ -357,9 +375,9 @@ private theorem eqOn_zero_of_notMem_image [Finite ι] (i : ι) :
   have h := milnorFunction_of_mem (f := f) (c := c) (μ := μ) hψ hys
   rwa [milnorFunction_eq_of_sqrt_lt hψ hf hμ₀ hys hlt, eq_comm, sub_eq_self] at h
 
-/-- **The sublevel `{F ≤ c - ε}` is the lower sublevel with the handles attached.** A point with
-`F ≤ c - ε` and `f > c - ε` lies in a chart, where its coordinates satisfy the inequalities of
-Milnor's handle. -/
+/-- *The sublevel $`\{F \le c - \varepsilon\}` is the lower sublevel with the handles attached.* A
+point with $`F \le c - \varepsilon` and $`f > c - \varepsilon` lies in a chart, where its
+coordinates satisfy the inequalities of Milnor's handle. -/
 private theorem setOf_milnorFunction_le_sub (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     {x | milnorFunction ψ f c μ x ≤ c - ε} =
       {x | f x ≤ c - ε} ∪ ⋃ i, milnorHandle ψ k ε μ i := by
@@ -383,8 +401,9 @@ private theorem setOf_milnorFunction_le_sub (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     · rw [(milnorFunction_of_mem_source hψ hf (μ := μ) hi).2]
       linarith [(mem_quadraticHandle.1 hz).2.1]
 
-/-- **The boundary of `{F ≤ c - ε}`.** A point lies on the level `F = c - ε` exactly when it lies
-on the top of every handle containing it, and on the level `f = c - ε` if it lies in no handle. -/
+/-- *The boundary of $`\{F \le c - \varepsilon\}`.* A point lies on the level $`F = c - \varepsilon`
+exactly when it lies on the top of every handle containing it, and on the level
+$`f = c - \varepsilon` if it lies in no handle. -/
 private theorem milnorFunction_eq_sub_iff (hμ_nonneg : ∀ r, 0 ≤ μ r) {y : M} :
     milnorFunction ψ f c μ y = c - ε ↔
       (∀ i, y ∈ milnorHandle ψ k ε μ i →
@@ -420,9 +439,9 @@ private theorem milnorFunction_eq_sub_iff (hμ_nonneg : ∀ r, 0 ≤ μ r) {y : 
             (‖(e (ψ i y)).1‖ ^ 2 + 2 * ‖(e (ψ i y)).2‖ ^ 2)]
       · rwa [milnorFunction_of_forall_notMem (not_exists.1 hys)]
 
-/-- Milnor's function and `f` have the same level `c + ε`: inside Milnor's ellipsoid
-`‖u‖² + 2‖v‖² < 2ε` of a chart, `F ≤ f = c - ‖u‖² + ‖v‖² < c + ε`, and outside the ellipsoids
-`F = f`. -/
+/-- Milnor's function and {lean}`f` have the same level $`c + \varepsilon`: inside Milnor's
+ellipsoid $`\|u\|^2 + 2\|v\|^2 < 2\varepsilon` of a chart,
+$`F \le f = c - \|u\|^2 + \|v\|^2 < c + \varepsilon`, and outside the ellipsoids $`F = f`. -/
 private theorem milnorFunction_eq_add_iff (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     milnorFunction ψ f c μ x = c + ε ↔ f x = c + ε := by
   by_cases hxs : ∃ i, x ∈ (ψ i).source
@@ -442,13 +461,14 @@ include hball
 variable [T2Space M]
 
 omit [Fintype ι] hψ hf hμ₀ in
-/-- The image of the closed ball of radius `√(2ε)` of a chart is closed, as the ball is compact. -/
+/-- The image of the closed ball of radius $`\sqrt{2\varepsilon}` of a chart is closed, as the ball
+is compact. -/
 private theorem isClosed_image_closedBall (i : ι) :
     IsClosed ((ψ i).toOpenPartialHomeomorph.symm '' closedBall 0 √(2 * ε)) :=
   (ψ i).toOpenPartialHomeomorph.isClosed_image_symm_of_isCompact (isCompact_closedBall _ _)
     (hball i)
 
-/-- **Milnor's function is smooth.** -/
+/-- *Milnor's function is smooth.* -/
 private theorem contMDiff_milnorFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hμ : ContDiff ℝ ∞ μ) :
     ContMDiff I 𝓘(ℝ) ∞ (milnorFunction ψ f c μ) :=
   contMDiff_lowerOn (eqOn_zero_of_notMem_image hψ hf hμ₀)
@@ -462,8 +482,9 @@ private theorem contMDiff_milnorFunction (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (h�
       (ψ i).contMDiffOn).prodMk_space hfs.contMDiffOn)
 
 omit hball [T2Space M] in
-/-- Milnor's function has the same sublevel `{F ≤ c + ε}` as `f`: inside Milnor's ellipsoid
-`‖u‖² + 2‖v‖² < 2ε` of a chart, `f = c - ‖u‖² + ‖v‖² < c + ε`. -/
+/-- Milnor's function has the same sublevel $`\{F \le c + \varepsilon\}` as {lean}`f`: inside
+Milnor's ellipsoid $`\|u\|^2 + 2\|v\|^2 < 2\varepsilon` of a chart,
+$`f = c - \|u\|^2 + \|v\|^2 < c + \varepsilon`. -/
 private theorem setOf_milnorFunction_le (hμ_nonneg : ∀ r, 0 ≤ μ r) :
     {x | milnorFunction ψ f c μ x ≤ c + ε} = {x | f x ≤ c + ε} := by
   ext x
@@ -482,8 +503,8 @@ private theorem setOf_milnorFunction_le (hμ_nonneg : ∀ r, 0 ≤ μ r) :
   · rwa [mem_ofPred_eq, milnorFunction_of_forall_notMem (not_exists.1 hxs)] at hx
 
 omit hball [T2Space M] in
-/-- A point with `F ≤ c - ε` outside the balls of radius `√(2ε)` of the charts lies in the lower
-sublevel `{f ≤ c - ε}`. -/
+/-- A point with $`F \le c - \varepsilon` outside the balls of radius $`\sqrt{2\varepsilon}` of the
+charts lies in the lower sublevel $`\{f \le c - \varepsilon\}`. -/
 private theorem le_of_milnorFunction_le (hx : milnorFunction ψ f c μ x ≤ c - ε)
     (hxε : ∀ i, x ∈ (ψ i).source → √(2 * ε) < ‖ψ i x‖) : f x ≤ c - ε := by
   by_cases hxs : ∃ i, x ∈ (ψ i).source
@@ -491,8 +512,9 @@ private theorem le_of_milnorFunction_le (hx : milnorFunction ψ f c μ x ≤ c -
     rwa [← milnorFunction_eq_of_sqrt_lt hψ hf hμ₀ hi (hxε i hi)]
   · rwa [← milnorFunction_of_forall_notMem (f := f) (c := c) (μ := μ) (not_exists.1 hxs)]
 
-/-- Milnor's function has no critical points in the band `F⁻¹[c - ε, c + ε]`, provided the
-critical points of `f` in the band `f⁻¹[c - ε, c + ε]` lie in the chart sources. -/
+/-- Milnor's function has no critical points in the band
+$`F^{-1}[c - \varepsilon, c + \varepsilon]`, provided the critical points of {lean}`f` in the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` lie in the chart sources. -/
 private theorem mfderiv_milnorFunction_ne_zero_of_mem_Icc
     (hε : 0 < ε) (hfs : ContMDiff I 𝓘(ℝ) ∞ f) (hμ : ContDiff ℝ ∞ μ) (hμa : Antitone μ)
     (hμ_nonneg : ∀ r, 0 ≤ μ r) (hμ_eq : ∀ r ≤ ε, μ r = 2 * ε)
@@ -510,9 +532,9 @@ private theorem mfderiv_milnorFunction_ne_zero_of_mem_Icc
 
 end MilnorFunction
 
-/-- In a normal-form chart `φ` of `f`, every critical point lies on the level `c`: along the
-curve `t ↦ φ⁻¹(t • φ x)` the function is `c + t² (f x - c)`, with derivative `2 (f x - c)` at
-`t = 1`. -/
+/-- In a normal-form chart {lean}`φ` of {lean}`f`, every critical point lies on the level {lean}`c`:
+along the curve $`t \mapsto \varphi^{-1}(t \cdot \varphi x)` the function is $`c + t^2 (f(x) - c)`,
+with derivative {lean}`2 * (f x - c)` at $`t = 1`. -/
 theorem _root_.PartialDiffeomorph.mfderiv_ne_zero_of_mem_source_of_ne_level {m : WithTop ℕ∞}
     (φ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) m)
     (hm : m ≠ 0) {k : ℕ}
@@ -544,11 +566,12 @@ theorem _root_.PartialDiffeomorph.mfderiv_ne_zero_of_mem_source_of_ne_level {m :
   have hval := (hq.congr_of_eventuallyEq heq).unique hd
   exact hxc (by linear_combination hval / 2)
 
-/-- **The handle of a chart is a product of discs.** In the coordinates of the chart `ψ i`, split
-into the first `k i` and the remaining coordinates, the handle `milnorHandle ψ k ε μ i` is Milnor's
-handle `TauCeti.quadraticHandle ε μ`, which the rescaling `TauCeti.quadraticHandleMap` identifies
-with the product of the closed unit balls. On the core it divides the coordinates by `√ε`: the
-point with coordinates `√ε • (w, 0)` corresponds to `(w, 0)`. -/
+/-- *The handle of a chart is a product of discs.* In the coordinates of the chart {lean}`ψ i`,
+split into the first {lean}`k i` and the remaining coordinates, the handle
+{lean}`milnorHandle ψ k ε μ i` is Milnor's handle {name}`TauCeti.quadraticHandle` for {lean}`ε` and
+{lean}`μ`, which the rescaling {name}`TauCeti.quadraticHandleMap` identifies with the product of
+the closed unit balls. On the core it divides the coordinates by $`\sqrt{\varepsilon}`: the point
+with coordinates $`\sqrt{\varepsilon} \cdot (w, 0)` corresponds to $`(w, 0)`. -/
 private theorem exists_milnorHandle_homeomorph
     {ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞}
     {k : ι → ℕ} {μ : ℝ → ℝ} (hε : 0 < ε) (hμ : Continuous μ) (hμa : Antitone μ) (hμε : ε < μ ε)
@@ -618,19 +641,23 @@ section CellAttachment
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Cell attachment in disjoint Morse charts.** Let `f` be smooth, and let `ψ i` be charts of
-`M` with pairwise disjoint sources, each containing the closed ball of radius `√(2ε)` about `0`
-in its target, in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. Suppose the band
-`f⁻¹[c - ε, c + ε]` is compact and its critical points lie in the chart sources. The cell of the
-chart `ψ i` is the disc `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k i}` of the first `min (k i) n` coordinates,
-read in `M`.
+/-- *Cell attachment in disjoint Morse charts.* Let {lean}`f` be smooth, and let $`\psi i` be charts
+of {lean}`M` with pairwise disjoint sources, each containing the closed ball of radius
+$`\sqrt{2\varepsilon}` about $`0` in its target, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Suppose the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the chart
+sources. The cell of the chart $`\psi i` is the disc
+$`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k(i)\}` of the first $`\min(k(i), n)`
+coordinates, read in {lean}`M`.
 
-Then the intersection with `{f ≤ c + ε}` of the lower sublevel `{f ≤ c - ε}` with these cells
-attached is a strong deformation retract of `{f ≤ c + ε}`: there is a retraction of
-`{f ≤ c + ε}` onto it, and a homotopy in `{f ≤ c + ε}` from this retraction to the identity which
-fixes it pointwise. For `0 ≤ ε` the cells lie in `{f ≤ c}`, so the intersection does not change
-the retract: it is the lower sublevel with the cells attached. For `ε ≤ 0` the sublevel
-`{f ≤ c + ε}` lies in `{f ≤ c - ε}`, and the retraction is the identity. -/
+Then the intersection with $`\{f \le c + \varepsilon\}` of the lower sublevel
+$`\{f \le c - \varepsilon\}` with these cells attached is a strong deformation retract of
+$`\{f \le c + \varepsilon\}`: there is a retraction of $`\{f \le c + \varepsilon\}` onto it, and a
+homotopy in $`\{f \le c + \varepsilon\}` from this retraction to the identity which fixes it
+pointwise. For $`0 \le \varepsilon` the cells lie in $`\{f \le c\}`, so the intersection does not
+change the retract: it is the lower sublevel with the cells attached. For $`\varepsilon \le 0` the
+sublevel $`\{f \le c + \varepsilon\}` lies in $`\{f \le c - \varepsilon\}`, and the retraction is
+the identity. -/
 theorem exists_sublevel_union_cells_deformation [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ)
@@ -683,24 +710,27 @@ theorem exists_sublevel_union_cells_deformation [Finite ι] (hfs : ContMDiff I �
       (fun i x hx hxε s hs ↦
         (milnorFunction_symm_scale_le hψ hf hμa (hball i) hx.2 hxε hs).trans hx.1))
 
-/-- **Handle attachment in disjoint Morse charts** (Milnor, Remark 3.3). Let `f` be smooth, and let
-`ψ i` be charts of `M` with pairwise disjoint sources, each containing the closed ball of radius
-`√(2ε)` about `0` in its target, in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. Suppose the
-band `f⁻¹[c - ε, c + ε]` is compact and its critical points lie in the chart sources.
+/-- *Handle attachment in disjoint Morse charts* (Milnor, Remark 3.3). Let {lean}`f` be smooth, and
+let $`\psi i` be charts of {lean}`M` with pairwise disjoint sources, each containing the closed ball
+of radius $`\sqrt{2\varepsilon}` about $`0` in its target, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Suppose the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the chart
+sources.
 
-Then there are handles `H i` in the chart sources, on or above the level `f⁻¹(c - ε)`, and a
-diffeomorphism `Φ` of `M` carrying the upper sublevel `{f ≤ c + ε}` onto the lower sublevel
-`{f ≤ c - ε}` with the handles attached. Each handle is homeomorphic to the product
-`D^{k i} × D^{n - k i}` of closed unit balls in the first `k i` and in the remaining coordinates, by
-a homeomorphism `e i` carrying:
-* its intersection with `{f ≤ c - ε}` onto `∂D^{k i} × D^{n - k i}`;
-* its core, the points whose coordinates beyond the first `k i` vanish, onto `D^{k i} × 0`;
-* on that core, the point with coordinates `√ε • (w, 0)` to `(w, 0)`, so that `e i` restricts to
-  the cell `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k i}` of the chart as the rescaling by `1 / √ε`.
+Then there are handles $`H(i)` in the chart sources, on or above the level
+$`f^{-1}(c - \varepsilon)`, and a diffeomorphism $`\Phi` of {lean}`M` carrying the upper sublevel
+$`\{f \le c + \varepsilon\}` onto the lower sublevel $`\{f \le c - \varepsilon\}` with the handles
+attached. Each handle is homeomorphic to the product $`D^{k i} \times D^{n - k i}` of closed unit
+balls in the first $`k(i)` and in the remaining coordinates, by a homeomorphism $`e(i)` carrying:
+* its intersection with $`\{f \le c - \varepsilon\}` onto $`\partial D^{k i} \times D^{n - k i}`;
+* its core, the points whose coordinates beyond the first $`k(i)` vanish, onto $`D^{k i} \times 0`;
+* on that core, the point with coordinates $`\sqrt{\varepsilon} \cdot (w, 0)` to $`(w, 0)`, so that
+  $`e(i)` restricts to the cell $`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k(i)\}` of
+  the chart as the rescaling by $`1 / \sqrt{\varepsilon}`.
 
-`Φ` carries the level `f⁻¹(c + ε)` onto the boundary of the attached space: the points on the top
-`D^{k i} × ∂D^{n - k i}` of every handle containing them, and on the level `f⁻¹(c - ε)` outside the
-handles. -/
+$`\Phi` carries the level $`f^{-1}(c + \varepsilon)` onto the boundary of the attached space: the
+points on the top $`D^{k i} \times \partial D^{n - k i}` of every handle containing them, and on the
+level $`f^{-1}(c - \varepsilon)` outside the handles. -/
 theorem exists_diffeomorph_sublevel_eq_union_handles [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ) (hε : 0 < ε)
@@ -766,17 +796,20 @@ theorem exists_diffeomorph_sublevel_eq_union_handles [Finite ι] (hfs : ContMDif
     · have h' := h hi
       rwa [(he i ⟨Φ x, hi⟩).2, norm_snd_quadraticHandleMap_eq_one_iff hμa hμε hi.2] at h'
 
-/-- **Milnor's cell attachment theorem.** Let `f` be a Morse function on a Hausdorff manifold whose
-band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`. Then there are a width `0 < ε₀ ≤ δ` and
-normalized Morse charts `ψ p` with pairwise disjoint sources, indexed by the critical points `p`
-on the level `f⁻¹(c)`, with `ψ p p = 0`, with the closed ball of radius `√(2ε₀)` in the target of
-`ψ p`, and in which `f = c - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`, where `λ` is the Morse index of `f`
-at `p`. For every width `0 < ε ≤ ε₀`, the cell at `p` is the disc
-`{‖y‖² ≤ ε, yᵢ = 0 for i ≥ λ}` of its negative coordinates, read in `M` through `ψ p`.
+/-- *Milnor's cell attachment theorem.* Let {lean}`f` be a Morse function on a Hausdorff manifold
+whose band $`f^{-1}[c - \delta, c + \delta]` is compact, for some $`0 < \delta`. Then there are a
+width $`0 < \varepsilon_0 \le \delta` and normalized Morse charts $`\psi p` with pairwise disjoint
+sources, indexed by the critical points $`p` on the level $`f^{-1}(c)`, with $`\psi p p = 0`, with
+the closed ball of radius $`\sqrt{2\varepsilon_0}` in the target of $`\psi p`, and in which
+$`f = c - \Sigma_{i < \lambda} y_i^2 + \Sigma_{i \ge \lambda} y_i^2`, where $`\lambda` is the Morse
+index of {lean}`f` at $`p`. For every width $`0 < \varepsilon \le \varepsilon_0`, the cell at $`p`
+is the disc $`\{\|y\|^2 \le \varepsilon,\ y_i = 0 \text{ for } i \ge \lambda\}` of its negative
+coordinates, read in {lean}`M` through $`\psi p`.
 
-The lower sublevel `{f ≤ c - ε}` with these cells attached is a strong deformation retract of
-`{f ≤ c + ε}`, for every such `ε`: there is a retraction of `{f ≤ c + ε}` onto it, and a
-homotopy in `{f ≤ c + ε}` from this retraction to the identity which fixes it pointwise. -/
+The lower sublevel $`\{f \le c - \varepsilon\}` with these cells attached is a strong deformation
+retract of $`\{f \le c + \varepsilon\}`, for every such $`\varepsilon`: there is a retraction of
+$`\{f \le c + \varepsilon\}` onto it, and a homotopy in $`\{f \le c + \varepsilon\}` from this
+retraction to the identity which fixes it pointwise. -/
 theorem IsMorse.exists_sublevel_union_cells_deformation (hf : IsMorse I f) {δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε₀, 0 < ε₀ ∧ ε₀ ≤ δ ∧
@@ -806,16 +839,19 @@ theorem IsMorse.exists_sublevel_union_cells_deformation (hf : IsMorse I f) {δ :
         (preimage_mono (Icc_subset_Icc (by linarith) (by linarith))))
       fun x hx ↦ hcrit ⟨hx.1, Icc_subset_Icc (by linarith) (by linarith) hx.2⟩⟩
 
-/-- **Milnor's handle attachment theorem** (Milnor, Remark 3.3). Let `f` be a Morse function on a
-Hausdorff manifold of dimension `m` whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`.
-Then there are a width `0 < ε ≤ δ` and normalized Morse charts `ψ p` with pairwise disjoint sources,
-indexed by the critical points `p` on the level `f⁻¹(c)`, with `ψ p p = 0`, with the closed ball of
-radius `√(2ε)` in the target of `ψ p`, and in which `f = c - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`, where
-`λ` is the Morse index of `f` at `p`.
+/-- *Milnor's handle attachment theorem* (Milnor, Remark 3.3). Let {lean}`f` be a Morse function on
+a Hausdorff manifold of dimension $`m` whose band $`f^{-1}[c - \delta, c + \delta]` is compact, for
+some $`0 < \delta`. Then there are a width $`0 < \varepsilon \le \delta` and normalized Morse charts
+$`\psi p` with pairwise disjoint sources, indexed by the critical points $`p` on the level
+$`f^{-1}(c)`, with $`\psi p p = 0`, with the closed ball of radius $`\sqrt{2\varepsilon}` in the
+target of $`\psi p`, and in which
+$`f = c - \Sigma_{i < \lambda} y_i^2 + \Sigma_{i \ge \lambda} y_i^2`, where $`\lambda` is the Morse
+index of {lean}`f` at $`p`.
 
-Attaching one handle `D^λ × D^(m-λ)` at each critical point turns the lower sublevel
-`{f ≤ c - ε}` into the upper one `{f ≤ c + ε}`, up to a diffeomorphism `Φ` of `M`: the conclusion
-of `TauCeti.exists_diffeomorph_sublevel_eq_union_handles` holds for these charts. -/
+Attaching one handle $`D^\lambda \times D^{m-\lambda}` at each critical point turns the lower
+sublevel $`\{f \le c - \varepsilon\}` into the upper one $`\{f \le c + \varepsilon\}`, up to a
+diffeomorphism $`\Phi` of {lean}`M`: the conclusion of
+{name}`TauCeti.exists_diffeomorph_sublevel_eq_union_handles` holds for these charts. -/
 theorem IsMorse.exists_diffeomorph_sublevel_eq_union_handles (hf : IsMorse I f) {δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε ≤ δ ∧

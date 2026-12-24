@@ -11,88 +11,100 @@ import TauCeti.Analysis.Normed.Module.Orientation.KernelLine
 import TauCeti.Geometry.Manifold.IsManifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.TangentCone.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orienting coordinates on the one-dimensional parametrized intersections
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and `Φ : ℝ → M → M` a family of maps with `(λ, y) ↦ Φ λ y` of class
-`C¹`, forming a Morse–Smale family
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`). Let `p` and `q` be critical
-points of `f₀` and `f₁` with `ind p = ind q`. The parametrized intersection `P` from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`), the pairs `(λ, y)` with `λ ∈ [0, 1]`,
-`y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`, is then one-dimensional, and orientations `op` and `oq`
-of the unstable manifolds of `p` and `q` orient its tangent line at each point
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`): the tangent line is
-the image of the kernel of the comparison map `C : ℝ × Vp → Vq` under `(μ, v) ↦ (μ, F_p v)`, `F_p`
-the unstable frame, which the orientations induce with the subspace first. For the transition maps
-of a family of continuations these are the arcs of digon trajectories, whose oriented ends the
-integral digon homotopy counts. This file turns the pointwise orientations into an orientation of
-`P` by local coordinates (`TauCeti.IsOrientingCoordinates`), the form in which the oriented count
-of the endpoints of a compact one-manifold
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
-consumes an orientation. Write `A ⊇ P` for the set of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and
-`Φ λ y ∈ W^s_{X₁}(q)`, `λ` unrestricted, which slice charts of `ℝ × M` flatten near the points of
-`P` (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_isSliceChart_univ_prod_unstableSet_inter_preimage_stableSet`).
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and $`\Phi : \mathbb{R} \to M \to M` a family of
+maps with $`(\lambda, y) \mapsto \Phi(\lambda, y)` of class $`C^1`, forming a Morse–Smale family
+({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`). Let $`p` and $`q` be
+critical points of $`f_0` and $`f_1` with $`\operatorname{ind}(p) = \operatorname{ind}(q)`. The
+parametrized intersection $`P` from $`p` to $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`), the pairs $`(\lambda, y)` with
+$`\lambda \in [0, 1]`, $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, is then
+one-dimensional, and orientations $`\operatorname{op}` and $`\operatorname{oq}` of the unstable
+manifolds of $`p` and $`q` orient its tangent line at each point
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`): the tangent line
+is the image of the kernel of the comparison map $`C : \mathbb{R} \times V_p \to V_q` under
+$`(\mu, v) \mapsto (\mu, F_p v)`, $`F_p` the unstable frame, which the orientations induce with the
+subspace first. For the transition maps of a family of continuations these are the arcs of digon
+trajectories, whose oriented ends the integral digon homotopy counts. This file turns the pointwise
+orientations into an orientation of $`P` by local coordinates
+({name}`TauCeti.IsOrientingCoordinates`), the form in which the oriented count of the endpoints of a
+compact one-manifold
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
+consumes an orientation. Write $`A \supseteq P` for the set of pairs $`(\lambda, y)` with
+$`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, $`\lambda` unrestricted, which slice
+charts of $`\mathbb{R} \times M` flatten near the points of $`P` (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_univ_prod_unstableSet_inter_preimage_stableSet)}`exists_isSliceChart_univ_prod_unstableSet_inter_preimage_stableSet`).
 
-* **The derivative of a function along the orientation.** For a function `g` on `ℝ × M` which is
-  `C¹` at a point `x` of `A`, the derivative `dg ∘ (id × F_p)` is a linear form on `ℝ × Vp`. If it
-  is positive on a positive vector of the kernel at `x`, then at every point `y` of `A` near `x` a
-  vector of the kernel at `y` is positive exactly when `dg ∘ (id × F_p)` is positive on it
-  (`eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`). This is the reading of the orientations of a continuous
-  family of lines of kernels by a continuous family of linear forms
-  (`Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`), applied to the
-  comparison maps (`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_parametrizedPairComparison`)
-  and to
-  `dg ∘ (id × F_p)` along `A`
-  (`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`).
-* **Functions increasing along the same tangent vector order `A` alike** near a point of `P`
-  (`IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`).
-  In particular, at a point of `P` transverse to the levels of `λ`, as at the points over the
-  edges `λ = 0` and `λ = 1` of a family with transverse edges, such a function orders `A` as `ε λ`
-  does, `ε = ± 1` the sign of the comparison map at fixed parameter
-  (`IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`): this is
-  how the orientation meets the edges.
-* **Orienting coordinates.** At each point `x` of `P`, a linear form read in a chart flattening `A`
-  near `x`, with its sign chosen to increase along the orientation at `x`, is a local coordinate of
-  `A` (`TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`). On a neighbourhood of `x` it
-  increases along the orientation, so any two of these coordinates order `P` alike where both are
-  defined: they orient `P`, edges included
-  (`TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`,
-  `IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`).
+* *The derivative of a function along the orientation.* For a function $`g` on
+  $`\mathbb{R} \times M` which is $`C^1` at a point $`x` of $`A`, the derivative
+  $`dg \circ (id \times F_p)` is a linear form on $`\mathbb{R} \times V_p`. If it is positive on a
+  positive vector of the kernel at $`x`, then at every point $`y` of $`A` near $`x` a vector of the
+  kernel at $`y` is positive exactly when $`dg \circ (id \times F_p)` is positive on it
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos)}`eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). This is the reading of the orientations
+  of a continuous family of lines of kernels by a continuous family of linear forms
+  ({name}`Orientation.eventually_basis_orientation_eq_shortExactLeft_iff_pos`), applied to the
+  comparison maps
+  ({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_parametrizedPairComparison`) and to
+  $`dg \circ (id \times F_p)` along $`A`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`).
+* *Functions increasing along the same tangent vector order $`A` alike* near a point of $`P`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos)}`IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`).
+  In particular, at a point of $`P` transverse to the levels of $`\lambda`, as at the points over
+  the edges $`\lambda = 0` and $`\lambda = 1` of a family with transverse edges, such a function
+  orders $`A` as $`\varepsilon \lambda` does, $`\varepsilon = \pm 1` the sign of the comparison map
+  at fixed parameter
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt)}`IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`):
+  this is how the orientation meets the edges.
+* *Orienting coordinates.* At each point $`x` of $`P`, a linear form read in a chart flattening $`A`
+  near $`x`, with its sign chosen to increase along the orientation at $`x`, is a local coordinate
+  of $`A` ({name}`TauCeti.IsSliceChart.exists_injOn_comp_mvfderiv_pos`). On a neighbourhood of $`x`
+  it increases along the orientation, so any two of these coordinates order $`P` alike where both
+  are defined: they orient $`P`, edges included
+  ({name}`TauCeti.isOrientingCoordinates_of_mvfderiv_pos_of_subset`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_isOrientingCoordinates)}`IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`).
 
 This is the parametrized counterpart of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates`, for the one-dimensional
-intersections of a single pair. On `ℝ × M` the slice-chart lemmas of curves are applied to the
-charts of `ℝ × M` read on the model vector space `ℝ × E`, across
-`𝓘(ℝ, ℝ × E) = 𝓘(ℝ).prod 𝓘(ℝ, E)` (`modelWithCornersSelf_prod`).
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates`, for the
+one-dimensional intersections of a single pair. On $`\mathbb{R} \times M` the slice-chart lemmas of
+curves are applied to the charts of $`\mathbb{R} \times M` read on the model vector space
+$`\mathbb{R} \times E`, across
+$`\mathcal{I}(\mathbb{R}, \mathbb{R} \times E) = \mathcal{I}(\mathbb{R}) \times \mathcal{I}(\mathbb{R}, E)`
+({name}`modelWithCornersSelf_prod`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos`: near a point where the
-  derivative of `g` is positive along the orientation, the positive vectors of the parametrized
-  intersection are those on which the derivative of `g` is positive.
-* `IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`: functions with positive
-  derivatives along the same tangent vector order the parametrized intersection alike near the
-  point.
-* `IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`: at a point transverse to the levels
-  of the parameter, a function increasing along the orientation orders it as `ε λ` does.
-* `IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`: the orientations of the
-  one-dimensional parametrized intersection orient it by local coordinates, increasing along the
-  orientation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos)}`eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos`:
+  near a point where the derivative of $`g` is positive along the orientation, the positive vectors
+  of the parametrized intersection are those on which the derivative of $`g` is positive.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos)}`IsParametrizedMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`:
+  functions with positive derivatives along the same tangent vector order the parametrized
+  intersection alike near the point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt)}`IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`:
+  at a point transverse to the levels of the parameter, a function increasing along the orientation
+  orders it as $`\varepsilon \lambda` does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_isOrientingCoordinates)}`IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`:
+  the orientations of the one-dimensional parametrized intersection orient it by local coordinates,
+  increasing along the orientation.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the moduli spaces) and §4.2 (the chain
   homotopy between the continuation maps of homotopic paths).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (oriented one-manifolds and the signed count of their boundary points).
 -/
 
@@ -122,13 +134,15 @@ include hφp hφq
 
 /-! ### The derivative of a function along the orientation -/
 
-/-- **The derivative of a function along the orientation of a one-dimensional parametrized
-intersection.** Let `x` be a point of the set `A` of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and
-`Φ λ y ∈ W^s_{X₁}(q)`, `ind p = ind q`, at which the comparison map is onto, and `g` a function on
-`ℝ × M` which is `C¹` at `x`. If the derivative of `g` on the parameter direction and the unstable
-frame is positive on a positive vector `b₀ 0` of the kernel of the comparison map at `x`, then at
-the points `y` of `A` near `x`, a vector of the kernel at `y` is positive for the orientation of the
-parametrized intersection exactly when this derivative of `g` is positive on it. -/
+/-- *The derivative of a function along the orientation of a one-dimensional parametrized
+intersection.* Let {lean}`x` be a point of the set $`A` of pairs $`(\lambda, y)` with
+$`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`,
+$`\operatorname{ind}(p) = \operatorname{ind}(q)`, at which the comparison map is onto, and {lean}`g`
+a function on $`\mathbb{R} \times M` which is $`C^1` at {lean}`x`. If the derivative of {lean}`g` on
+the parameter direction and the unstable frame is positive on a positive vector {lean}`b₀ 0` of the
+kernel of the comparison map at {lean}`x`, then at the points $`y` of $`A` near {lean}`x`, a vector
+of the kernel at $`y` is positive for the orientation of the parametrized intersection exactly when
+this derivative of {lean}`g` is positive on it. -/
 theorem eventually_parametrizedPairIntersectionOrientation_eq_iff_mvfderiv_pos
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
@@ -176,7 +190,7 @@ namespace IsParametrizedMorseSmalePair
 
 omit hφp hφq in
 /-- The tangent spaces of a parametrized intersection of a Morse–Smale family are lines when
-`ind p = ind q`. -/
+$`\operatorname{ind}(p) = \operatorname{ind}(q)`. -/
 private theorem finrank_parametrizedPairTangent_eq_one
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hk : 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 1 + manifoldMorseIndex 𝓘(ℝ, E) f₁ q)
@@ -201,7 +215,7 @@ private theorem exists_basis_orientation_eq
     (by rw [Fintype.card_fin, finrank_ker_parametrizedPairComparison hC hk])⟩
 
 /-- The unstable frame carries the kernel of the comparison map into the tangent space of the set
-of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`. -/
+of pairs $`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`. -/
 private theorem mem_span_mtangentConeAt_of_mem_ker (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     {z : ℝ × M} (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q)
@@ -214,13 +228,14 @@ private theorem mem_span_mtangentConeAt_of_mem_ker (h : IsParametrizedMorseSmale
     (h.map_sup_span_mtangentConeAt_eq_top hz)]
   exact (mem_ker_parametrizedPairComparison_iff hφp hφq hf₀ hz v).1 hv
 
-/-- **Functions increasing along the same tangent vector order the parametrized intersection
-alike.** Let `z` be a point of the parametrized intersection from `p` to `q` of a Morse–Smale
-family, with `ind p = ind q`, and `v` a vector of the kernel of the comparison map at `z`, so that
-`(v.1, F v.2)` is tangent to the intersection. If two functions `g` and `g'` on `ℝ × M`,
-differentiable at `z`, have positive derivatives along it, then near `z` a point `w` of the set of
-pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)` lies above `z` for `g` exactly when
-it lies above `z` for `g'`. -/
+/-- *Functions increasing along the same tangent vector order the parametrized intersection alike.*
+Let {lean}`z` be a point of the parametrized intersection from {lean}`p` to {lean}`q` of a
+Morse–Smale family, with $`\operatorname{ind}(p) = \operatorname{ind}(q)`, and {lean}`v` a vector of
+the kernel of the comparison map at {lean}`z`, so that $`(v_1, F(v_2))` is tangent to the
+intersection. If two functions {lean}`g` and {lean}`g'` on $`\mathbb{R} \times M`, differentiable at
+{lean}`z`, have positive derivatives along it, then near {lean}`z` a point $`w` of the set of pairs
+$`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)` lies above
+{lean}`z` for {lean}`g` exactly when it lies above {lean}`z` for {lean}`g'`. -/
 theorem eventually_lt_iff_lt_of_mvfderiv_pos (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (hk : 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 1 + manifoldMorseIndex 𝓘(ℝ, E) f₁ q)
@@ -254,13 +269,15 @@ theorem eventually_lt_iff_lt_of_mvfderiv_pos (h : IsParametrizedMorseSmalePair h
     (finrank_parametrizedPairTangent_eq_one h hf₀ hk hz) hzr ⟨⟨mem_univ _, hzu⟩, hzs⟩ hg hg' hτ
     hgv' hg'v'
 
-/-- **The orientation at a point transverse to the levels of the parameter, read by the
-parameter.** Let `z` be a point of the one-dimensional parametrized intersection from `p` to `q`
-of a Morse–Smale family at which the restriction `v ↦ C (0, v)` of the comparison map to `Vp` is an
-isomorphism, as at the points over the edges of a family with transverse edges, and let `ε` be its
-sign `Orientation.linearMapSign` from `op` to `oq`. A function `g` on `ℝ × M` with positive
-derivative along the positive vectors of the kernel of `C` at `z` then orders the points near `z`
-of the set of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)` as `ε λ` does. -/
+/-- *The orientation at a point transverse to the levels of the parameter, read by the parameter.*
+Let {lean}`z` be a point of the one-dimensional parametrized intersection from {lean}`p` to
+{lean}`q` of a Morse–Smale family at which the restriction $`v \mapsto C (0, v)` of the comparison
+map to $`V_p` is an isomorphism, as at the points over the edges of a family with transverse edges,
+and let $`\varepsilon` be its sign {name}`Orientation.linearMapSign` from {lean}`op` to {lean}`oq`.
+A function {lean}`g` on $`\mathbb{R} \times M` with positive derivative along the positive vectors
+of the kernel of $`C` at {lean}`z` then orders the points near {lean}`z` of the set of pairs
+$`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)` as
+$`\varepsilon \lambda` does. -/
 theorem eventually_lt_iff_mul_fst_lt (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
@@ -304,12 +321,13 @@ theorem eventually_lt_iff_mul_fst_lt (h : IsParametrizedMorseSmalePair hX₀ hX�
   exact eventually_lt_iff_lt_of_mvfderiv_pos hφp hφq h hf₀ hΦ (congrArg (1 + ·) hpq) hz hg hd
     (b 0).property (hgpos b hb) ((hfst _).trans_gt hε)
 
-/-- At each point `x` of a one-dimensional parametrized intersection there are a chart `r` of the
-maximal atlas of `ℝ × M`, a linear form `ℓ` and an open neighbourhood `V` of `x` in the source of
-`r`, such that `ℓ ∘ r` is injective along the set `A` of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and
-`Φ λ y ∈ W^s_{X₁}(q)` on the source of `r`, and, at the points of `A` in `V`, its derivative on the
-parameter direction and the unstable frame is positive exactly on the positive vectors of the kernel
-of the comparison map. -/
+/-- At each point {lean}`x` of a one-dimensional parametrized intersection there are a chart $`r` of
+the maximal atlas of $`\mathbb{R} \times M`, a linear form $`\mathcal{l}` and an open neighbourhood
+$`V` of {lean}`x` in the source of $`r`, such that $`\mathcal{l} \circ r` is injective along the set
+$`A` of pairs $`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)` on
+the source of $`r`, and, at the points of $`A` in $`V`, its derivative on the parameter direction
+and the unstable frame is positive exactly on the positive vectors of the kernel of the comparison
+map. -/
 private theorem exists_orientingCoordinate (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
@@ -362,16 +380,16 @@ private theorem exists_orientingCoordinate (h : IsParametrizedMorseSmalePair hX�
   exact ⟨r, ℓ, V ∩ r.source, hr, hV.inter r.open_source, ⟨hxV, hxr⟩, inter_subset_right, hinj,
     fun z hz hC b ↦ hVS ⟨hz.1.1, hz.2⟩ hC b⟩
 
-/-- **Orienting coordinates on a one-dimensional parametrized intersection of a Morse–Smale
-family.** Let `ind p = ind q`, `(λ, y) ↦ Φ λ y` be of class `C¹`, and orient the parametrized
-intersection from `p` to `q` at each of its points by orientations `op` and `oq` of the unstable
-manifolds of `p` and `q`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`). Then the parametrized
-intersection, edges `λ = 0` and `λ = 1` included, is oriented by local coordinates
-(`TauCeti.IsOrientingCoordinates`): the coordinate `g x` at a point `x` is defined on an open
-neighbourhood `U x` of `x`, `C¹` there, and increasing along the orientation, its derivative on the
-parameter direction and the unstable frame being positive on the positive vectors of the kernel of
-the comparison map. -/
+/-- *Orienting coordinates on a one-dimensional parametrized intersection of a Morse–Smale family.*
+Let $`\operatorname{ind}(p) = \operatorname{ind}(q)`, $`(\lambda, y) \mapsto \Phi(\lambda, y)` be of
+class $`C^1`, and orient the parametrized intersection from {lean}`p` to {lean}`q` at each of its
+points by orientations {lean}`op` and {lean}`oq` of the unstable manifolds of {lean}`p` and
+{lean}`q` ({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`). Then
+the parametrized intersection, edges $`\lambda = 0` and $`\lambda = 1` included, is oriented by
+local coordinates ({name}`TauCeti.IsOrientingCoordinates`): the coordinate $`g(x)` at a point $`x`
+is defined on an open neighbourhood $`U(x)` of $`x`, $`C^1` there, and increasing along the
+orientation, its derivative on the parameter direction and the unstable frame being positive on the
+positive vectors of the kernel of the comparison map. -/
 theorem exists_isOrientingCoordinates (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))

@@ -18,75 +18,84 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The height function on the unit sphere is a Morse function
 
-The height function `x ↦ ⟪x, v⟫` on the unit sphere of an `(n + 1)`-dimensional real inner product
-space, for a unit vector `v`, is the standard first example of a Morse function: it is smooth, its
-only critical points are the north pole `v` and the south pole `-v`, and these are nondegenerate,
-of Morse index `n` and `0` respectively. Morse homology reads the homology of the sphere off this
-function, one generator in degree `0` and one in degree `n`, so it is the first test case for a
-Morse complex.
+The height function $`x \mapsto \langle x, v\rangle` on the unit sphere of an $`(n + 1)`-dimensional
+real inner product space, for a unit vector $`v`, is the standard first example of a Morse function:
+it is smooth, its only critical points are the north pole $`v` and the south pole $`-v`, and these
+are nondegenerate, of Morse index $`n` and $`0` respectively. Morse homology reads the homology of
+the sphere off this function, one generator in degree $`0` and one in degree $`n`, so it is the
+first test case for a Morse complex.
 
-The manifold structure on the sphere is Mathlib's, charted by stereographic projection. In the
-chart centred at the north pole `v`, which projects from `-v`, the height function is the explicit
-rational function `stereographicHeight w = (4 - ‖w‖ ^ 2) / (‖w‖ ^ 2 + 4)` of the chart coordinate
-`w`. Its Hessian at the origin is minus the inner product, which is what makes `v` a nondegenerate
-critical point of index `n`. The chart centred at `-v` sees the negative of the same function, so
-the south pole is a nondegenerate critical point of index `0`. The critical points are located
-through the manifold derivative: the differential of the height function at `x` is the inner
-product with `v` restricted to the tangent space `(ℝ ∙ x)ᗮ`, which vanishes exactly when `v` is a
-multiple of `x`.
+The manifold structure on the sphere is Mathlib's, charted by stereographic projection. In the chart
+centred at the north pole $`v`, which projects from $`-v`, the height function is the explicit
+rational function $`\operatorname{stereographicHeight}(w) = \frac{4 - \|w\|^2}{\|w\|^2 + 4}` of the
+chart coordinate $`w`. Its Hessian at the origin is minus the inner product, which is what makes
+$`v` a nondegenerate critical point of index $`n`. The chart centred at $`-v` sees the negative of
+the same function, so the south pole is a nondegenerate critical point of index $`0`. The critical
+points are located through the manifold derivative: the differential of the height function at $`x`
+is the inner product with $`v` restricted to the tangent space $`(\mathbb{R} \cdot x)^{\perp}`,
+which vanishes exactly when $`v` is a multiple of $`x`.
 
 ## Main declarations
 
-* `TauCeti.stereographicHeight`: the height function in the stereographic chart at the north pole,
-  with `TauCeti.isNondegenerateCriticalPoint_stereographicHeight_zero` and
-  `TauCeti.morseIndex_stereographicHeight_zero` computing its Morse data at the origin, and
-  `TauCeti.neg_stereographicHeight_le_iff` and `TauCeti.neg_stereographicHeight_eq_iff`
-  describing the sublevels `{w | -stereographicHeight w ≤ a}` and levels for `-1 ≤ a < 1` of its
+* {forward}`TauCeti.stereographicHeight`: the height function in the stereographic chart at the
+  north pole, with {forward}`TauCeti.isNondegenerateCriticalPoint_stereographicHeight_zero` and
+  {forward}`TauCeti.morseIndex_stereographicHeight_zero` computing its Morse data at the origin, and
+  {forward}`TauCeti.neg_stereographicHeight_le_iff` and
+  {forward}`TauCeti.neg_stereographicHeight_eq_iff` describing the sublevels
+  $`\{w \mid -\operatorname{stereographicHeight}(w) \le a\}` and levels for $`-1 \le a < 1` of its
   negation, the height read in the chart centred at the south pole, as closed balls and spheres.
-* `TauCeti.sphereHeight`: the height function on the unit sphere in the direction of a unit vector.
-* `TauCeti.sphereHeight_unitSphereEquiv`: a linear isometry fixing `v` preserves the height.
-* `TauCeti.sphereHeight_comp_extChartAt_symm`: in the preferred chart at the north pole it is
-  `stereographicHeight`.
-* `TauCeti.stereographic_symm_image_closedBall` and `TauCeti.stereographic_symm_image_sphere`: for
-  `-1 ≤ a < 1`, in the stereographic coordinates from the north pole the polar cap `{h ≤ a}` and
-  the parallel `{h = a}` are a closed round ball and its boundary sphere about the origin.
-* `TauCeti.interior_setOf_sphereHeight_le`: for `-1 < a < 1`, the interior of the closed polar
-  cap `{h ≤ a}` is the open polar cap `{h < a}`.
-* `TauCeti.closure_setOf_lt_sphereHeight` and `TauCeti.frontier_setOf_lt_sphereHeight`: for
-  `-1 < a < 1`, the closure of the open polar cap `{a < h}` is the closed polar cap `{a ≤ h}`, and
-  its frontier is the parallel `{h = a}`.
-* `TauCeti.mvfderiv_sphereHeight_eq_zero_iff` and `TauCeti.mfderiv_sphereHeight_eq_zero_iff`: its
-  critical points are the two poles.
-* `TauCeti.sphereHeight_lt_self` and `TauCeti.sphereHeight_neg_lt`: the north pole is its strict
-  global maximum and the south pole its strict global minimum.
-* `TauCeti.isMorse_sphereHeight`: the height function is a Morse function.
-* `TauCeti.manifoldMorseIndex_sphereHeight_self` and
-  `TauCeti.manifoldMorseIndex_sphereHeight_neg`: the north pole has index `n` and the south pole
-  has index `0`.
-* `TauCeti.eq_of_manifoldMorseIndex_sphereHeight_eq`: in positive dimension the north pole is the
-  only critical point of index `n`.
-* `TauCeti.criticalPoints_sphereHeight`: the critical points of the height function are the poles.
-* `TauCeti.boolEquivCriticalPointsSphereHeight`: the two poles, indexed by `Bool`.
-* `TauCeti.totalCriticalCount_sphereHeight`: so it has exactly two critical points.
-* `TauCeti.criticalCount_sphereHeight`: it has one critical point of index `n` and one of index
-  `0`.
-* `TauCeti.sphereHeight_mem_Ioo_iff`: the height lies in `(-1, 1)` exactly off the poles.
-* `TauCeti.range_sphereHeight`: in positive dimension the height function takes exactly the values
-  in `[-1, 1]`.
-* `TauCeti.isRegularValue_sphereHeight`: every value other than `±1` is a regular value.
-* `TauCeti.ncard_setOf_sphereHeight_eq_zero`: the equator of the circle has two points.
-* `TauCeti.infinite_setOf_sphereHeight_eq_zero`: the equator of a sphere of dimension at least `2`
-  is infinite.
-* `TauCeti.isConnected_setOf_sphereHeight_eq`: on a sphere of dimension at least `2` every level of
-  the height function is connected.
+* {forward}`TauCeti.sphereHeight`: the height function on the unit sphere in the direction of a unit
+  vector.
+* {forward}`TauCeti.sphereHeight_unitSphereEquiv`: a linear isometry fixing $`v` preserves the
+  height.
+* {forward}`TauCeti.sphereHeight_comp_extChartAt_symm`: in the preferred chart at the north pole it
+  is {forward (full := TauCeti.stereographicHeight)}`stereographicHeight`.
+* {forward}`TauCeti.stereographic_symm_image_closedBall` and
+  {forward}`TauCeti.stereographic_symm_image_sphere`: for $`-1 \le a < 1`, in the stereographic
+  coordinates from the north pole the polar cap $`\{h \le a\}` and the parallel $`\{h = a\}` are a
+  closed round ball and its boundary sphere about the origin.
+* {forward}`TauCeti.interior_setOf_sphereHeight_le`: for $`-1 < a < 1`, the interior of the closed
+  polar cap $`\{h \le a\}` is the open polar cap $`\{h < a\}`.
+* {forward}`TauCeti.closure_setOf_lt_sphereHeight` and
+  {forward}`TauCeti.frontier_setOf_lt_sphereHeight`: for $`-1 < a < 1`, the closure of the open
+  polar cap $`\{a < h\}` is the closed polar cap $`\{a \le h\}`, and its frontier is the parallel
+  $`\{h = a\}`.
+* {forward}`TauCeti.mvfderiv_sphereHeight_eq_zero_iff` and
+  {forward}`TauCeti.mfderiv_sphereHeight_eq_zero_iff`: its critical points are the two poles.
+* {forward}`TauCeti.sphereHeight_lt_self` and {forward}`TauCeti.sphereHeight_neg_lt`: the north pole
+  is its strict global maximum and the south pole its strict global minimum.
+* {forward}`TauCeti.isMorse_sphereHeight`: the height function is a Morse function.
+* {forward}`TauCeti.manifoldMorseIndex_sphereHeight_self` and
+  {forward}`TauCeti.manifoldMorseIndex_sphereHeight_neg`: the north pole has index $`n` and the
+  south pole has index $`0`.
+* {forward}`TauCeti.eq_of_manifoldMorseIndex_sphereHeight_eq`: in positive dimension the north pole
+  is the only critical point of index $`n`.
+* {forward}`TauCeti.criticalPoints_sphereHeight`: the critical points of the height function are the
+  poles.
+* {forward}`TauCeti.boolEquivCriticalPointsSphereHeight`: the two poles, indexed by {name}`Bool`.
+* {forward}`TauCeti.totalCriticalCount_sphereHeight`: so it has exactly two critical points.
+* {forward}`TauCeti.criticalCount_sphereHeight`: it has one critical point of index $`n` and one of
+  index $`0`.
+* {forward}`TauCeti.sphereHeight_mem_Ioo_iff`: the height lies in $`(-1, 1)` exactly off the poles.
+* {forward}`TauCeti.range_sphereHeight`: in positive dimension the height function takes exactly the
+  values in $`[-1, 1]`.
+* {forward}`TauCeti.isRegularValue_sphereHeight`: every value other than $`\pm1` is a regular value.
+* {forward}`TauCeti.ncard_setOf_sphereHeight_eq_zero`: the equator of the circle has two points.
+* {forward}`TauCeti.infinite_setOf_sphereHeight_eq_zero`: the equator of a sphere of dimension at
+  least $`2` is infinite.
+* {forward}`TauCeti.isConnected_setOf_sphereHeight_eq`: on a sphere of dimension at least $`2` every
+  level of the height function is connected.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -106,7 +115,7 @@ section Model
 variable {F : Type*} [NormedAddCommGroup F]
 
 /-- The height function of the unit sphere, read in the stereographic chart centred at the north
-pole: the point with chart coordinate `w` has height `(4 - ‖w‖ ^ 2) / (‖w‖ ^ 2 + 4)`. -/
+pole: the point with chart coordinate {lean}`w` has height $`(4 - \|w\|^2) / (\|w\|^2 + 4)`. -/
 def stereographicHeight (w : F) : ℝ :=
   (4 - ‖w‖ ^ 2) / (‖w‖ ^ 2 + 4)
 
@@ -122,9 +131,9 @@ theorem stereographicHeight_le_stereographicHeight {u w : F} (h : ‖u‖ ≤ �
     div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [pow_le_pow_left₀ (norm_nonneg u) h 2]
 
-/-- For `-1 ≤ a < 1`, the negated chart height `-stereographicHeight w`, which is the height read in
-the chart centred at the south pole (projecting from the north pole), is at most `a` exactly on the
-closed ball of radius `√(4 (1 + a) / (1 - a))`. -/
+/-- For $`-1 \le a < 1`, the negated chart height {lean}`-stereographicHeight w`, which is the
+height read in the chart centred at the south pole (projecting from the north pole), is at most
+{lean}`a` exactly on the closed ball of radius $`\sqrt{4 (1 + a) / (1 - a)}`. -/
 theorem neg_stereographicHeight_le_iff {a : ℝ} (ha : -1 ≤ a) (ha' : a < 1) (w : F) :
     -stereographicHeight w ≤ a ↔ ‖w‖ ≤ √(4 * (1 + a) / (1 - a)) := by
   have h1 : 0 < 1 - a := by linarith
@@ -133,9 +142,9 @@ theorem neg_stereographicHeight_le_iff {a : ℝ} (ha : -1 ≤ a) (ha' : a < 1) (
     (div_nonneg (by linarith) h1.le), le_div_iff₀ h1]
   constructor <;> intro h <;> nlinarith
 
-/-- For `-1 ≤ a < 1`, the negated chart height `-stereographicHeight w`, which is the height read in
-the chart centred at the south pole (projecting from the north pole), equals `a` exactly on the
-sphere of radius `√(4 (1 + a) / (1 - a))`. -/
+/-- For $`-1 \le a < 1`, the negated chart height {lean}`-stereographicHeight w`, which is the
+height read in the chart centred at the south pole (projecting from the north pole), equals
+{lean}`a` exactly on the sphere of radius $`\sqrt{4 (1 + a) / (1 - a)}`. -/
 theorem neg_stereographicHeight_eq_iff {a : ℝ} (ha : -1 ≤ a) (ha' : a < 1) (w : F) :
     -stereographicHeight w = a ↔ ‖w‖ = √(4 * (1 + a) / (1 - a)) := by
   have h1 : 0 < 1 - a := by linarith
@@ -168,8 +177,8 @@ theorem hasFDerivAt_stereographicHeight (w : F) :
   simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, two_smul, add_apply]
   ring
 
-/-- The Fréchet derivative of the chart height function at `w` is `-16 / (‖w‖ ^ 2 + 4) ^ 2` times
-the inner product with `w`. -/
+/-- The Fréchet derivative of the chart height function at {lean}`w` is $`-16 / (\|w\|^2 + 4)^2`
+times the inner product with {lean}`w`. -/
 theorem fderiv_stereographicHeight (w : F) :
     fderiv ℝ stereographicHeight w = (-16 / (‖w‖ ^ 2 + 4) ^ 2) • innerSL ℝ w :=
   (hasFDerivAt_stereographicHeight w).fderiv
@@ -184,7 +193,8 @@ theorem hasGradientAt_stereographicHeight (w : F) :
   ext y
   simp
 
-/-- The gradient of the chart height function at `w` is `-16 / (‖w‖ ^ 2 + 4) ^ 2` times `w`. -/
+/-- The gradient of the chart height function at {lean}`w` is $`-16 / (\|w\|^2 + 4)^2` times
+{lean}`w`. -/
 theorem gradient_stereographicHeight (w : F) :
     ∇ stereographicHeight w = (-16 / (‖w‖ ^ 2 + 4) ^ 2) • w :=
   (hasGradientAt_stereographicHeight w).gradient
@@ -271,9 +281,9 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The **height function** on the unit sphere in the direction of the unit vector `v`: the inner
-product with `v`. It is the standard Morse function on the sphere, with the poles `v` and `-v` as
-its only critical points. -/
+/-- The *height function* on the unit sphere in the direction of the unit vector {lean}`v`: the
+inner product with {lean}`v`. It is the standard Morse function on the sphere, with the poles
+{lean}`v` and $`-v` as its only critical points. -/
 def sphereHeight (v x : sphere (0 : E) 1) : ℝ :=
   ⟪(x : E), (v : E)⟫
 
@@ -281,18 +291,21 @@ def sphereHeight (v x : sphere (0 : E) 1) : ℝ :=
 theorem sphereHeight_apply (v x : sphere (0 : E) 1) : sphereHeight v x = ⟪(x : E), (v : E)⟫ :=
   (rfl)
 
-/-- The point at height `c ∈ [-1, 1]` of the meridian in the direction `u` has height `c`. -/
+/-- The point at height $`c \in [-1, 1]` of the meridian in the direction {lean}`u` has height
+{lean}`c`. -/
 theorem sphereHeight_latitude_of_mem (v : sphere (0 : E) 1) (u : sphere (0 : (ℝ ∙ (v : E))ᗮ) 1)
     {c : ℝ} (hc : c ∈ Icc (-1 : ℝ) 1) : sphereHeight v (latitude v u c) = c := by
   rw [sphereHeight_apply, inner_latitude, projIcc_of_mem _ hc]
 
-/-- The height function is the inner product with `v` composed with the inclusion of the sphere. -/
+/-- The height function is the inner product with {lean}`v` composed with the inclusion of the
+sphere. -/
 theorem sphereHeight_eq_innerSL_comp (v : sphere (0 : E) 1) :
     sphereHeight v = innerSL ℝ (v : E) ∘ ((↑) : sphere (0 : E) 1 → E) := by
   funext x
   simp [real_inner_comm]
 
-/-- On the unit circle of `ℂ`, the height function in the direction of `1` is the real part. -/
+/-- On the unit circle of $`\mathbb{C}`, the height function in the direction of $`1` is the real
+part. -/
 theorem sphereHeight_one_apply (z : sphere (0 : ℂ) 1) : sphereHeight 1 z = (z : ℂ).re := by
   simp [sphereHeight_apply, Metric.unitSphere.coe_one, Complex.inner]
 
@@ -302,7 +315,7 @@ theorem sphereHeight_neg (v : sphere (0 : E) 1) : sphereHeight (-v) = -sphereHei
   funext x
   simp
 
-/-- A linear isometry fixing `v` preserves the height in the direction `v`. -/
+/-- A linear isometry fixing {lean}`v` preserves the height in the direction {lean}`v`. -/
 theorem sphereHeight_unitSphereEquiv {e : E ≃ₗᵢ[ℝ] E} {v : sphere (0 : E) 1}
     (he : e (v : E) = v) (x : sphere (0 : E) 1) :
     sphereHeight v (e.unitSphereEquiv x) = sphereHeight v x := by
@@ -347,7 +360,7 @@ theorem mvfderiv_sphereHeight_eq_zero_iff (v x : sphere (0 : E) 1) :
     ext u
     simpa using h u
 
-/-- The critical points of the height function, stated with `mfderiv`, are the two poles. -/
+/-- The critical points of the height function, stated with {name}`mfderiv`, are the two poles. -/
 @[simp]
 theorem mfderiv_sphereHeight_eq_zero_iff (v x : sphere (0 : E) 1) :
     mfderiv (𝓡 n) 𝓘(ℝ) (sphereHeight v) x = 0 ↔ x = v ∨ x = -v := by
@@ -367,43 +380,43 @@ theorem sphereHeight_neg_lt {v x : sphere (0 : E) 1} (hx : x ≠ -v) :
   simpa only [sphereHeight_neg, Pi.neg_apply, neg_lt_neg_iff] using
     sphereHeight_lt_self (v := -v) hx
 
-/-- The height of the north pole is `1`. -/
+/-- The height of the north pole is $`1`. -/
 theorem sphereHeight_self (v : sphere (0 : E) 1) : sphereHeight v v = 1 := by
   simp [norm_eq_of_mem_sphere]
 
-/-- The height of the south pole is `-1`. -/
+/-- The height of the south pole is $`-1`. -/
 theorem sphereHeight_neg_self (v : sphere (0 : E) 1) : sphereHeight v (-v) = -1 := by
   simp [inner_neg_left, norm_eq_of_mem_sphere]
 
-/-- The height function is at most `1`, its value at the north pole. -/
+/-- The height function is at most $`1`, its value at the north pole. -/
 theorem sphereHeight_le_one (v x : sphere (0 : E) 1) : sphereHeight v x ≤ 1 :=
   real_inner_le_one_of_norm_eq_one (norm_eq_of_mem_sphere x) (norm_eq_of_mem_sphere v)
 
-/-- The height function is at least `-1`, its value at the south pole. -/
+/-- The height function is at least $`-1`, its value at the south pole. -/
 theorem neg_one_le_sphereHeight (v x : sphere (0 : E) 1) : -1 ≤ sphereHeight v x :=
   neg_one_le_real_inner_of_norm_eq_one (norm_eq_of_mem_sphere x) (norm_eq_of_mem_sphere v)
 
-/-- The north pole is the only point of height `1`. -/
+/-- The north pole is the only point of height $`1`. -/
 theorem sphereHeight_eq_one_iff {v x : sphere (0 : E) 1} : sphereHeight v x = 1 ↔ x = v := by
   refine ⟨fun h ↦ by_contra fun hx ↦ ?_, fun h ↦ h ▸ sphereHeight_self v⟩
   have hlt := sphereHeight_lt_self hx
   rw [h, sphereHeight_self] at hlt
   exact lt_irrefl _ hlt
 
-/-- The south pole is the only point of height `-1`. -/
+/-- The south pole is the only point of height $`-1`. -/
 theorem sphereHeight_eq_neg_one_iff {v x : sphere (0 : E) 1} :
     sphereHeight v x = -1 ↔ x = -v := by
   rw [← neg_eq_iff_eq_neg, ← Pi.neg_apply, ← sphereHeight_neg, sphereHeight_eq_one_iff]
 
-/-- The height of a point lies strictly between `-1` and `1` exactly when the point is neither
+/-- The height of a point lies strictly between $`-1` and $`1` exactly when the point is neither
 pole. -/
 theorem sphereHeight_mem_Ioo_iff {v x : sphere (0 : E) 1} :
     sphereHeight v x ∈ Ioo (-1) 1 ↔ x ≠ v ∧ x ≠ -v := by
   rw [mem_Ioo, (neg_one_le_sphereHeight v x).lt_iff_ne', (sphereHeight_le_one v x).lt_iff_ne,
     Ne, Ne, sphereHeight_eq_neg_one_iff, sphereHeight_eq_one_iff, and_comm]
 
-/-- In positive dimension the height function takes exactly the values in `[-1, 1]`. In dimension
-`0` the sphere consists of the two poles, and the range is `{-1, 1}`. -/
+/-- In positive dimension the height function takes exactly the values in $`[-1, 1]`. In dimension
+$`0` the sphere consists of the two poles, and the range is $`\{-1, 1\}`. -/
 theorem range_sphereHeight (hn : 0 < n) (v : sphere (0 : E) 1) :
     range (sphereHeight v) = Icc (-1) 1 := by
   refine (range_subset_iff.2 fun x ↦
@@ -415,15 +428,15 @@ theorem range_sphereHeight (hn : 0 < n) (v : sphere (0 : E) 1) :
   exact ⟨⟨y, hy⟩, hyr⟩
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- If the unit vectors `u` and `v` are orthogonal, the height function in the direction `u`
-vanishes at `v`. -/
+/-- If the unit vectors {lean}`u` and {lean}`v` are orthogonal, the height function in the direction
+{lean}`u` vanishes at {lean}`v`. -/
 theorem sphereHeight_eq_zero_of_inner_eq_zero {u v : sphere (0 : E) 1}
     (huv : ⟪(u : E), (v : E)⟫ = 0) : sphereHeight u v = 0 := by
   rw [sphereHeight_apply, real_inner_comm, huv]
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- A point of the sphere whose components along the orthonormal vectors `u` and `v` have squares
-summing to `1` lies in the plane spanned by `u` and `v`. -/
+/-- A point of the sphere whose components along the orthonormal vectors {lean}`u` and {lean}`v`
+have squares summing to $`1` lies in the plane spanned by {lean}`u` and {lean}`v`. -/
 theorem coe_eq_sphereHeight_smul_add_sphereHeight_smul {u v : sphere (0 : E) 1}
     (huv : ⟪(u : E), (v : E)⟫ = 0) {x : sphere (0 : E) 1}
     (hx : sphereHeight u x ^ 2 + sphereHeight v x ^ 2 = 1) :
@@ -435,8 +448,8 @@ theorem coe_eq_sphereHeight_smul_add_sphereHeight_smul {u v : sphere (0 : E) 1}
     Real.norm_eq_abs, mul_pow, sq_abs, norm_eq_of_mem_sphere, huv, RCLike.conj_to_real]
   linear_combination -hx
 
-/-- In the chart centred at the north pole `v`, the height function in the direction `v` is
-`stereographicHeight`. -/
+/-- In the chart centred at the north pole {lean}`v`, the height function in the direction {lean}`v`
+is {name}`stereographicHeight`. -/
 theorem sphereHeight_comp_chartAt_symm (v : sphere (0 : E) 1) :
     sphereHeight v ∘ (chartAt (EuclideanSpace ℝ (Fin n)) v).symm = stereographicHeight := by
   funext w
@@ -460,22 +473,22 @@ theorem sphereHeight_comp_chartAt_symm (v : sphere (0 : E) 1) :
   field_simp
   ring
 
-/-- In the preferred extended chart at the north pole `v`, the height function in the direction
-`v` is `stereographicHeight`. -/
+/-- In the preferred extended chart at the north pole {lean}`v`, the height function in the
+direction {lean}`v` is {name}`stereographicHeight`. -/
 theorem sphereHeight_comp_extChartAt_symm (v : sphere (0 : E) 1) :
     sphereHeight v ∘ (extChartAt (𝓡 n) v).symm = stereographicHeight := by
   rw [extChartAt_coe_symm, modelWithCornersSelf_coe_symm, comp_id, sphereHeight_comp_chartAt_symm]
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- Under the stereographic projection from the north pole `v`, the height function in the
-direction `v` is `-stereographicHeight`. -/
+/-- Under the stereographic projection from the north pole {lean}`v`, the height function in the
+direction {lean}`v` is {lean}`(-stereographicHeight : (ℝ ∙ (v : E))ᗮ → ℝ)`. -/
 theorem sphereHeight_stereographic_symm_apply (v : sphere (0 : E) 1) (w : (ℝ ∙ (v : E))ᗮ) :
     sphereHeight v ((stereographic (norm_eq_of_mem_sphere v)).symm w) = -stereographicHeight w := by
   rw [sphereHeight_apply, inner_coe_stereographic_symm_apply, stereographicHeight_apply, ← neg_div,
     neg_sub]
 
-/-- The sublevel `{h ≤ a}`, for `a < 1`, misses the north pole `v`, so it lies in the source of
-the stereographic projection from `v`. -/
+/-- The sublevel $`\{h \le a\}`, for $`a < 1`, misses the north pole {lean}`v`, so it lies in the
+source of the stereographic projection from {lean}`v`. -/
 theorem sublevel_sphereHeight_subset_source (v : sphere (0 : E) 1) {a : ℝ} (ha' : a < 1) :
     {x | sphereHeight v x ≤ a} ⊆ (stereographic (norm_eq_of_mem_sphere v)).source := by
   intro x hx hxv
@@ -483,8 +496,9 @@ theorem sublevel_sphereHeight_subset_source (v : sphere (0 : E) 1) {a : ℝ} (ha
   simp only [mem_ofPred_eq, hxv, Subtype.coe_eta, sphereHeight_self] at hx
   linarith
 
-/-- The stereographic projection from the north pole `v` carries the sublevel `{h ≤ a}`, for
-`a < 1`, onto the sublevel `{w | -stereographicHeight w ≤ a}` of the height read in the chart. -/
+/-- The stereographic projection from the north pole {lean}`v` carries the sublevel $`\{h \le a\}`,
+for $`a < 1`, onto the sublevel $`\{w \mid -\operatorname{stereographicHeight}(w) \le a\}` of the
+height read in the chart. -/
 theorem image_stereographic_sublevel_sphereHeight (v : sphere (0 : E) 1) {a : ℝ}
     (ha' : a < 1) : stereographic (norm_eq_of_mem_sphere v) '' {x | sphereHeight v x ≤ a} =
       {w | -stereographicHeight w ≤ a} := by
@@ -494,8 +508,9 @@ theorem image_stereographic_sublevel_sphereHeight (v : sphere (0 : E) 1) {a : �
   simp only [stereographic_target, univ_inter, mem_preimage, mem_ofPred_eq,
     sphereHeight_stereographic_symm_apply]
 
-/-- For `-1 ≤ a < 1`, the stereographic projection from the north pole `v` carries the polar cap
-`{h ≤ a}` onto the closed ball of radius `√(4 (1 + a) / (1 - a))` about the origin. -/
+/-- For $`-1 \le a < 1`, the stereographic projection from the north pole {lean}`v` carries the
+polar cap $`\{h \le a\}` onto the closed ball of radius $`\sqrt{4 (1 + a) / (1 - a)}` about the
+origin. -/
 theorem image_stereographic_sublevel_sphereHeight_eq_closedBall (v : sphere (0 : E) 1) {a : ℝ}
     (ha : -1 ≤ a) (ha' : a < 1) :
     stereographic (norm_eq_of_mem_sphere v) '' {x | sphereHeight v x ≤ a} =
@@ -504,9 +519,9 @@ theorem image_stereographic_sublevel_sphereHeight_eq_closedBall (v : sphere (0 :
   ext w
   rw [mem_ofPred_eq, neg_stereographicHeight_le_iff ha ha' w, mem_closedBall_zero_iff]
 
-/-- For `-1 ≤ a < 1`, the inverse of the stereographic projection from the north pole `v` carries
-the closed ball of radius `√(4 (1 + a) / (1 - a))` about the origin onto the polar cap
-`{h ≤ a}`. -/
+/-- For $`-1 \le a < 1`, the inverse of the stereographic projection from the north pole {lean}`v`
+carries the closed ball of radius $`\sqrt{4 (1 + a) / (1 - a)}` about the origin onto the polar cap
+$`\{h \le a\}`. -/
 theorem stereographic_symm_image_closedBall (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 ≤ a)
     (ha' : a < 1) :
     (stereographic (norm_eq_of_mem_sphere v)).symm '' closedBall 0 √(4 * (1 + a) / (1 - a)) =
@@ -515,8 +530,10 @@ theorem stereographic_symm_image_closedBall (v : sphere (0 : E) 1) {a : ℝ} (ha
   exact (stereographic _).toPartialEquiv.symm_image_image_of_subset_source
     (sublevel_sphereHeight_subset_source v ha')
 
-/-- For `-1 ≤ a < 1`, the inverse of the stereographic projection from the north pole `v` carries
-the sphere of radius `√(4 (1 + a) / (1 - a))` about the origin onto the parallel `{h = a}`. -/
+/-- For $`-1 \le a < 1`, the inverse of the stereographic projection from the north pole {lean}`v`
+carries the sphere of radius $`\sqrt{4 (1 + a) / (1 - a)}` about the origin onto the parallel
+$`\{h = a\}`.
+-/
 theorem stereographic_symm_image_sphere (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 ≤ a)
     (ha' : a < 1) :
     (stereographic (norm_eq_of_mem_sphere v)).symm '' sphere 0 √(4 * (1 + a) / (1 - a)) =
@@ -533,9 +550,9 @@ theorem stereographic_symm_image_sphere (v : sphere (0 : E) 1) {a : ℝ} (ha : -
   rw [← himage]
   exact (stereographic _).toPartialEquiv.symm_image_image_of_subset_source hs
 
-/-- For `-1 < a < 1`, the interior of the closed polar cap `{h ≤ a}` is the open polar cap
-`{h < a}`: in the stereographic coordinates from the north pole `v`, it is the interior of a closed
-round ball. -/
+/-- For $`-1 < a < 1`, the interior of the closed polar cap $`\{h \le a\}` is the open polar cap
+$`\{h < a\}`: in the stereographic coordinates from the north pole {lean}`v`, it is the interior of
+a closed round ball. -/
 theorem interior_setOf_sphereHeight_le (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 < a)
     (ha' : a < 1) : interior {x | sphereHeight v x ≤ a} = {x | sphereHeight v x < a} := by
   have he := isOpenEmbedding_stereographic_symm (norm_eq_of_mem_sphere v)
@@ -556,8 +573,8 @@ theorem interior_setOf_sphereHeight_le (v : sphere (0 : E) 1) {a : ℝ} (ha : -1
     lt_iff_le_and_ne, ne_eq, neg_stereographicHeight_le_iff ha.le ha',
     neg_stereographicHeight_eq_iff ha.le ha']
 
-/-- For `-1 < a < 1`, the complement of the interior of the closed polar cap `{h ≤ a}` is the
-opposite closed polar cap `{h' ≤ -a}`, where `h'` is the height in the direction of `-v`. -/
+/-- For $`-1 < a < 1`, the complement of the interior of the closed polar cap $`\{h \le a\}` is the
+opposite closed polar cap $`\{h' \le -a\}`, where $`h'` is the height in the direction of $`-v`. -/
 theorem compl_interior_setOf_sphereHeight_le (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 < a)
     (ha' : a < 1) :
     (interior {x | sphereHeight v x ≤ a})ᶜ = {x | sphereHeight (-v) x ≤ -a} := by
@@ -565,8 +582,8 @@ theorem compl_interior_setOf_sphereHeight_le (v : sphere (0 : E) 1) {a : ℝ} (h
   ext x
   simp
 
-/-- For `-1 < a < 1`, the closure of the open polar cap `{a < h}` is the closed polar cap
-`{a ≤ h}`: its complement is the closed cap `{h ≤ a}`, whose interior is `{h < a}`. -/
+/-- For $`-1 < a < 1`, the closure of the open polar cap $`\{a < h\}` is the closed polar cap
+$`\{a \le h\}`: its complement is the closed cap $`\{h \le a\}`, whose interior is $`\{h < a\}`. -/
 theorem closure_setOf_lt_sphereHeight (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 < a)
     (ha' : a < 1) : closure {x | a < sphereHeight v x} = {x | a ≤ sphereHeight v x} := by
   rw [show {x | a < sphereHeight v x} = {x | sphereHeight v x ≤ a}ᶜ by ext; simp,
@@ -574,7 +591,8 @@ theorem closure_setOf_lt_sphereHeight (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 
   ext x
   simp
 
-/-- For `-1 < a < 1`, the frontier of the open polar cap `{a < h}` is the parallel `{h = a}`. -/
+/-- For $`-1 < a < 1`, the frontier of the open polar cap $`\{a < h\}` is the parallel $`\{h = a\}`.
+-/
 theorem frontier_setOf_lt_sphereHeight (v : sphere (0 : E) 1) {a : ℝ} (ha : -1 < a)
     (ha' : a < 1) : frontier {x | a < sphereHeight v x} = {x | sphereHeight v x = a} := by
   rw [(isOpen_lt continuous_const (continuous_sphereHeight v)).frontier_eq,
@@ -596,7 +614,7 @@ theorem isManifoldNondegenerateCriticalPoint_sphereHeight_neg (v : sphere (0 : E
   have h := (isManifoldNondegenerateCriticalPoint_sphereHeight_self (n := n) (-v)).neg
   rwa [sphereHeight_neg, neg_neg] at h
 
-/-- **The height function on the sphere is a Morse function.** -/
+/-- *The height function on the sphere is a Morse function.* -/
 theorem isMorse_sphereHeight (v : sphere (0 : E) 1) : IsMorse (𝓡 n) (sphereHeight v) := by
   refine isMorse_iff.2 ⟨contMDiff_sphereHeight v, fun x hx ↦ ?_⟩
   have hx' : mvfderiv (𝓡 n) (sphereHeight v) x = 0 := by
@@ -611,14 +629,14 @@ theorem isMorse_sphereHeight (v : sphere (0 : E) 1) : IsMorse (𝓡 n) (sphereHe
   · exact isManifoldNondegenerateCriticalPoint_sphereHeight_self x
   · exact isManifoldNondegenerateCriticalPoint_sphereHeight_neg _
 
-/-- The Morse index of the height function at the north pole is `n`. -/
+/-- The Morse index of the height function at the north pole is {lean}`n`. -/
 @[simp]
 theorem manifoldMorseIndex_sphereHeight_self (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) (sphereHeight v) v = n := by
   rw [manifoldMorseIndex_def, sphereHeight_comp_extChartAt_symm, extChartAt_sphere_apply_self,
     morseIndex_stereographicHeight_zero, finrank_euclideanSpace_fin]
 
-/-- The Morse index of the height function at the south pole is `0`. -/
+/-- The Morse index of the height function at the south pole is $`0`. -/
 @[simp]
 theorem manifoldMorseIndex_sphereHeight_neg (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) (sphereHeight v) (-v) = 0 := by
@@ -628,8 +646,8 @@ theorem manifoldMorseIndex_sphereHeight_neg (v : sphere (0 : E) 1) :
     finrank_euclideanSpace_fin] at h
   omega
 
-/-- The critical points of the height function on the sphere are the north pole `v` and the south
-pole `-v`. -/
+/-- The critical points of the height function on the sphere are the north pole {lean}`v` and the
+south pole $`-v`. -/
 @[simp]
 theorem criticalPoints_sphereHeight (v : sphere (0 : E) 1) :
     criticalPoints (𝓡 n) (sphereHeight v) = {v, -v} := by
@@ -637,7 +655,7 @@ theorem criticalPoints_sphereHeight (v : sphere (0 : E) 1) :
   simp
 
 /-- A point of the sphere is a critical point of the height function exactly when it is one of
-the poles `v` and `-v`. -/
+the poles {lean}`v` and $`-v`. -/
 theorem mem_criticalPoints_sphereHeight_iff {v x : sphere (0 : E) 1} :
     x ∈ criticalPoints (𝓡 n) (sphereHeight v) ↔ x = v ∨ x = -v := by
   rw [criticalPoints_sphereHeight, mem_insert_iff, mem_singleton_iff]
@@ -650,20 +668,20 @@ theorem eq_or_eq_of_mem_criticalPoints_sphereHeight {v : sphere (0 : E) 1}
   (mem_criticalPoints_sphereHeight_iff.1 z.property).imp
     (fun hz ↦ Subtype.ext (hz.trans hp.symm)) fun hz ↦ Subtype.ext (hz.trans hq.symm)
 
-/-- The critical point of the height function at the north pole has Morse index `n`. -/
+/-- The critical point of the height function at the north pole has Morse index {lean}`n`. -/
 theorem manifoldMorseIndex_sphereHeight_of_coe_eq_self {v : sphere (0 : E) 1}
     {p : criticalPoints (𝓡 n) (sphereHeight v)} (hp : (p : sphere (0 : E) 1) = v) :
     manifoldMorseIndex (𝓡 n) (sphereHeight v) p = n := by
   rw [hp, manifoldMorseIndex_sphereHeight_self]
 
-/-- The critical point of the height function at the south pole has Morse index `0`. -/
+/-- The critical point of the height function at the south pole has Morse index $`0`. -/
 theorem manifoldMorseIndex_sphereHeight_of_coe_eq_neg {v : sphere (0 : E) 1}
     {q : criticalPoints (𝓡 n) (sphereHeight v)} (hq : (q : sphere (0 : E) 1) = -v) :
     manifoldMorseIndex (𝓡 n) (sphereHeight v) q = 0 := by
   rw [hq, manifoldMorseIndex_sphereHeight_neg]
 
 /-- In positive dimension, the north pole is the only critical point of the height function of
-index `n`, the dimension of the sphere. -/
+index {lean}`n`, the dimension of the sphere. -/
 theorem eq_of_manifoldMorseIndex_sphereHeight_eq {v : sphere (0 : E) 1}
     {p : criticalPoints (𝓡 n) (sphereHeight v)} (hp : (p : sphere (0 : E) 1) = v) (hn : n ≠ 0)
     {z : criticalPoints (𝓡 n) (sphereHeight v)}
@@ -674,7 +692,7 @@ theorem eq_of_manifoldMorseIndex_sphereHeight_eq {v : sphere (0 : E) 1}
     exact absurd hz.symm hn
 
 /-- Every critical point of the height function other than the one at the south pole has Morse
-index `n`. -/
+index {lean}`n`. -/
 theorem manifoldMorseIndex_sphereHeight_of_ne {v : sphere (0 : E) 1}
     {q : criticalPoints (𝓡 n) (sphereHeight v)} (hq : (q : sphere (0 : E) 1) = -v)
     {x : criticalPoints (𝓡 n) (sphereHeight v)} (hx : x ≠ q) :
@@ -682,7 +700,7 @@ theorem manifoldMorseIndex_sphereHeight_of_ne {v : sphere (0 : E) 1}
   rw [(mem_criticalPoints_sphereHeight_iff.1 x.property).resolve_right
     fun h ↦ hx (Subtype.ext (h.trans hq.symm)), manifoldMorseIndex_sphereHeight_self]
 
-/-- The critical point of the height function at the south pole has Morse index `0`, read in any
+/-- The critical point of the height function at the south pole has Morse index $`0`, read in any
 additive monoid with one, such as the integers grading the Morse complex. -/
 theorem natCast_manifoldMorseIndex_sphereHeight_of_coe_eq_neg {R : Type*} [AddMonoidWithOne R]
     {v : sphere (0 : E) 1} {q : criticalPoints (𝓡 n) (sphereHeight v)}
@@ -690,8 +708,8 @@ theorem natCast_manifoldMorseIndex_sphereHeight_of_coe_eq_neg {R : Type*} [AddMo
     (manifoldMorseIndex (𝓡 n) (sphereHeight v) q : R) = 0 := by
   rw [manifoldMorseIndex_sphereHeight_of_coe_eq_neg hq, Nat.cast_zero]
 
-/-- Every critical point of the height function other than the one at the south pole has Morse
-index `n`, read in any additive monoid with one, such as the integers grading the Morse complex. -/
+/-- Every critical point of the height function other than the one at the south pole has Morse index
+{lean}`n`, read in any additive monoid with one, such as the integers grading the Morse complex. -/
 theorem natCast_manifoldMorseIndex_sphereHeight_of_ne {R : Type*} [AddMonoidWithOne R]
     {v : sphere (0 : E) 1} {q : criticalPoints (𝓡 n) (sphereHeight v)}
     (hq : (q : sphere (0 : E) 1) = -v) {x : criticalPoints (𝓡 n) (sphereHeight v)} (hx : x ≠ q) :
@@ -705,8 +723,8 @@ theorem sphereHeight_le_of_coe_eq_neg {v : sphere (0 : E) 1}
   rw [hq, sphereHeight_neg_self]
   exact neg_one_le_sphereHeight v y
 
-/-- The critical points of the height function, indexed by `Bool`: `true` is the north pole `v`
-and `false` the south pole `-v`. -/
+/-- The critical points of the height function, indexed by {name}`Bool`: {name}`true` is the north
+pole {lean}`v` and {name}`false` the south pole $`-v`. -/
 def boolEquivCriticalPointsSphereHeight (v : sphere (0 : E) 1) :
     Bool ≃ criticalPoints (𝓡 n) (sphereHeight v) :=
   Equiv.ofBijective (fun b ↦ if b then ⟨v, by simp⟩ else ⟨-v, by simp⟩) <| by
@@ -734,8 +752,8 @@ theorem totalCriticalCount_sphereHeight (v : sphere (0 : E) 1) :
   rw [totalCriticalCount_def, criticalPoints_sphereHeight,
     encard_pair (ne_neg_of_mem_unit_sphere ℝ v)]
 
-/-- The critical points of index `m` of the height function on the sphere `Sⁿ` are the north pole
-`v` if `m = n` and the south pole `-v` if `m = 0`. -/
+/-- The critical points of index {lean}`m` of the height function on the sphere $`S^n` are the north
+pole {lean}`v` if $`m = n` and the south pole $`-v` if $`m = 0`. -/
 theorem sep_criticalPoints_sphereHeight_manifoldMorseIndex_eq (v : sphere (0 : E) 1) (m : ℕ) :
     {x ∈ criticalPoints (𝓡 n) (sphereHeight v) | manifoldMorseIndex (𝓡 n) (sphereHeight v) x = m} =
       (if m = n then {v} else ∅) ∪ (if m = 0 then {-v} else ∅) := by
@@ -745,8 +763,9 @@ theorem sep_criticalPoints_sphereHeight_manifoldMorseIndex_eq (v : sphere (0 : E
   · rintro ⟨rfl | rfl, rfl⟩ <;> simp
   · rintro (h | h) <;> split_ifs at h with hm <;> simp_all
 
-/-- The height function on `Sⁿ` has one critical point of index `n`, the north pole, and one of
-index `0`, the south pole. For `n = 0` these are the two points of `S⁰`, both of index `0`. -/
+/-- The height function on $`S^n` has one critical point of index {lean}`n`, the north pole, and one
+of index $`0`, the south pole. For $`n = 0` these are the two points of $`S^0`, both of index $`0`.
+-/
 theorem criticalCount_sphereHeight (v : sphere (0 : E) 1) (j : ℕ) :
     criticalCount (𝓡 n) (sphereHeight v) j = (if j = n then 1 else 0) + if j = 0 then 1 else 0 := by
   have hv : v ≠ -v := ne_neg_of_mem_unit_sphere ℝ v
@@ -754,8 +773,8 @@ theorem criticalCount_sphereHeight (v : sphere (0 : E) 1) (j : ℕ) :
     encard_union_eq (by split_ifs <;> simp [hv])]
   split_ifs <;> simp
 
-/-- **Every level of the height except the poles is regular.** The only critical points of the
-height function are the poles, where its values are `1` and `-1`. -/
+/-- *Every level of the height except the poles is regular.* The only critical points of the
+height function are the poles, where its values are $`1` and $`-1`. -/
 theorem isRegularValue_sphereHeight (v : sphere (0 : E) 1) {c : ℝ} (hc₁ : c ≠ 1) (hc₂ : c ≠ -1) :
     IsRegularValue (𝓡 n) 𝓘(ℝ) (sphereHeight v) c := by
   refine isRegularValue_iff.2 fun x hx ↦ ?_
@@ -765,8 +784,9 @@ theorem isRegularValue_sphereHeight (v : sphere (0 : E) 1) {c : ℝ} (hc₁ : c 
   · exact hc₂ (hx.symm.trans (sphereHeight_neg_self v))
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- **The equator of the circle has two points.** In a two-dimensional real inner product space,
-exactly two points of the unit circle have height zero in the direction of a unit vector `v`. -/
+/-- *The equator of the circle has two points.* In a two-dimensional real inner product space,
+exactly two points of the unit circle have height zero in the direction of a unit vector {lean}`v`.
+-/
 theorem ncard_setOf_sphereHeight_eq_zero (hE : finrank ℝ E = 2) (v : sphere (0 : E) 1) :
     {x | sphereHeight v x = 0}.ncard = 2 := by
   have : Fact (finrank ℝ E = 1 + 1) := ⟨hE⟩
@@ -794,9 +814,9 @@ theorem ncard_setOf_sphereHeight_eq_zero (hE : finrank ℝ E = 2) (v : sphere (0
     · simp [u, hwK]
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- **The equator is infinite in dimension at least two.** If `E` has dimension at least `3`, the
-points of the unit sphere of height zero in the direction of a unit vector `v` form an infinite
-set. -/
+/-- *The equator is infinite in dimension at least two.* If {lean}`E` has dimension at least $`3`,
+the points of the unit sphere of height zero in the direction of a unit vector {lean}`v` form an
+infinite set. -/
 theorem infinite_setOf_sphereHeight_eq_zero (hE : 3 ≤ finrank ℝ E) (v : sphere (0 : E) 1) :
     {x | sphereHeight v x = 0}.Infinite := by
   have : FiniteDimensional ℝ E := .of_finrank_pos (by lia)
@@ -826,10 +846,11 @@ theorem infinite_setOf_sphereHeight_eq_zero (hE : 3 ≤ finrank ℝ E) (v : sphe
   rw [mem_ofPred_eq, sphereHeight_apply]
   exact Submodule.mem_orthogonal_singleton_iff_inner_left.1 (y : (ℝ ∙ (v : E))ᗮ).property
 
-/-- **The levels of the height are connected in dimension at least two.** On the unit sphere
-`Sⁿ` with `n ≥ 2`, every level `h = c` with `-1 ≤ c ≤ 1` is connected: it is a pole when
-`c = ±1`, and otherwise the round sphere of radius `√(1 - c²)` centred at `c v` in the hyperplane
-`h = c`. On the circle the levels strictly between the poles have two points. -/
+/-- *The levels of the height are connected in dimension at least two.* On the unit sphere $`S^n`
+with $`n \ge 2`, every level $`h = c` with $`-1 \le c \le 1` is connected: it is a pole when
+$`c = \pm1`, and otherwise the round sphere of radius $`\sqrt{1 - c^2}` centred at
+{lean}`c • (v : E)` in the hyperplane $`h = c`. On the circle the levels strictly between the poles
+have two points. -/
 theorem isConnected_setOf_sphereHeight_eq (hn : 2 ≤ n) (v : sphere (0 : E) 1) {c : ℝ}
     (hc : c ∈ Icc (-1) 1) : IsConnected {x | sphereHeight v x = c} := by
   -- The unit sphere of `(ℝ ∙ v)ᗮ` is connected, since its dimension is `n ≥ 2`, and the level

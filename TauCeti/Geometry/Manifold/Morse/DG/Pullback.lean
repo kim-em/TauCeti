@@ -8,73 +8,82 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.RestrictedCoefficients
 public import TauCeti.AlgebraicTopology.DGLocalSystem.BaseChange
 public import TauCeti.Geometry.Manifold.Morse.DG.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse complex with pulled-back coefficients
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted
-pseudo-gradient, and `S` a twisting chain system on its trajectory spaces. The Barraud–Cornea
-cocycle of `S` (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates the broken
-trajectories into the Moore loops of a space `Y` at `y₀`, through a map `θ : M → Y` sending every
-critical point to `y₀`, and the DG Morse complex `𝓕 ⊗ ⟨Crit f⟩`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is defined for DG local systems `𝓕` on
-`(Y, y₀)`. This file shows that both are natural in the target `Y`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted
+pseudo-gradient, and $`S` a twisting chain system on its trajectory spaces. The Barraud–Cornea
+cocycle of $`S` ({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates the broken
+trajectories into the Moore loops of a space $`Y` at $`y_0`, through a map $`\theta : M \to Y`
+sending every critical point to $`y_0`, and the DG Morse complex
+$`\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is defined for DG local systems
+$`\mathcal{F}` on $`(Y, y_0)`. This file shows that both are natural in the target $`Y`.
 
-For a based map `g : (Y, y₀) → (Y', y₁)`, the composite `g ∘ θ` sends every critical point to
-`y₁`, and:
+For a based map $`g : (Y, y_0) \to (Y', y_1)`, the composite $`g \circ \theta` sends every critical
+point to $`y_1`, and:
 
-* the Barraud–Cornea cocycle for `g ∘ θ` is the image of the one for `θ` under the morphism
-  `C_*(Ωg) : C_*(Ω_{y₀} Y) → C_*(Ω_{y₁} Y')` of chain algebras
-  (`TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCocycle`), and likewise for the
-  continuation cocycles of homotopies of chain systems;
-* hence, for a DG local system `𝓖` on `(Y', y₁)`, the DG Morse complex for `θ` with coefficients
-  in the pullback `g^* 𝓖` (restriction of scalars along `C_*(Ωg)`) is isomorphic to the DG Morse
-  complex for `g ∘ θ` with coefficients in `𝓖`, through the identity of the underlying functions
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`). These isomorphisms are natural in
-  `𝓖` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorPullbackIso`) and commute with the
+* the Barraud–Cornea cocycle for $`g \circ \theta` is the image of the one for $`\theta` under the
+  morphism $`C_*(\Omega g) : C_*(\Omega_{y_0} Y) \to C_*(\Omega_{y_1} Y')` of chain algebras
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCocycle`), and likewise
+  for the continuation cocycles of homotopies of chain systems;
+* hence, for a DG local system $`\mathcal{G}` on $`(Y', y_1)`, the DG Morse complex for $`\theta`
+  with coefficients in the pullback $`g^* \mathcal{G}` (restriction of scalars along
+  $`C_*(\Omega g)`) is isomorphic to the DG Morse complex for $`g \circ \theta` with coefficients in
+  $`\mathcal{G}`, through the identity of the underlying functions
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`). These isomorphisms are
+  natural in $`\mathcal{G}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorPullbackIso`) and commute with the
   continuation isomorphisms of homotopies of chain systems
-  (`dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom)}`dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom`).
 
-So the DG Morse complex with pulled-back coefficients `g^* 𝓖` is the twisted complex of `𝓖`
-itself with the pushed-forward cocycle. This is how Barraud, Damian, Humilière and Oancea read
-the source of a direct map `g_* : H_*(M; g^* 𝓖) → H_*(Y'; 𝓖)` for a map `g : M → Y'` of
-manifolds: once both sides are twisted complexes of the same DG local system `𝓖`, the direct map
-is a continuation map between their cocycles. That continuation map, which counts trajectories of
-a pair of Morse functions, is not constructed here.
+So the DG Morse complex with pulled-back coefficients $`g^* \mathcal{G}` is the twisted complex of
+$`\mathcal{G}` itself with the pushed-forward cocycle. This is how Barraud, Damian, Humilière and
+Oancea read the source of a direct map $`g_* : H_*(M; g^* \mathcal{G}) \to H_*(Y'; \mathcal{G})` for
+a map $`g : M \to Y'` of manifolds: once both sides are twisted complexes of the same DG local
+system $`\mathcal{G}`, the direct map is a continuation map between their cocycles. That
+continuation map, which counts trajectories of a pair of Morse functions, is not constructed here.
 
 For fibrations, pulling back the fibration and pulling back its DG local system agree up to
-quasi-isomorphism (`TauCeti.isQuasiIso_fibrationLocalSystemSquareMap`). Combined with the above,
-for a Hurewicz fibration `p' : E' → Y'`, the DG Morse complex for `θ` with coefficients in the
-chains on the fibre of the Moore-path replacement of the base change `Y ×_{Y'} E' → Y` is
-quasi-isomorphic to the DG Morse complex for `g ∘ θ` with coefficients in the chains on the fibre
-of the Moore-path replacement of `p'`
-(`quasiIso_map_fibrationLocalSystemPullbackSndMap_comp_dgMorseComplexPullbackIso_hom`).
+quasi-isomorphism ({name}`TauCeti.isQuasiIso_fibrationLocalSystemSquareMap`). Combined with the
+above, for a Hurewicz fibration $`p' : E' \to Y'`, the DG Morse complex for $`\theta` with
+coefficients in the chains on the fibre of the Moore-path replacement of the base change
+$`Y \times_{Y'} E' \to Y` is quasi-isomorphic to the DG Morse complex for $`g \circ \theta` with
+coefficients in the chains on the fibre of the Moore-path replacement of $`p'`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.quasiIso_map_fibrationLocalSystemPullbackSndMap_comp_dgMorseComplexPullbackIso_hom)}`quasiIso_map_fibrationLocalSystemPullbackSndMap_comp_dgMorseComplexPullbackIso_hom`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`: the isomorphism between the DG
-  Morse complex for `θ` with pulled-back coefficients and the DG Morse complex for `g ∘ θ`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorPullbackIso`: its naturality in the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso`: the isomorphism between the
+  DG Morse complex for $`\theta` with pulled-back coefficients and the DG Morse complex for
+  $`g \circ \theta`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexFunctorPullbackIso`: its naturality in the
   coefficients, as an isomorphism of functors.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `map_loopChainMap_barraudCorneaCocycle`: the Barraud–Cornea cocycle is natural in the target of
-  the evaluation.
-* `twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f`: `dgMorseComplexPullbackIso` is
-  the identity of the underlying functions on the critical points.
-* `dgMorseComplexPullbackIso_hom_naturality`: the isomorphisms are natural in the coefficients.
-* `dgMorseComplexPullbackIso_hom_comp_dgMorseComplexPullbackIso_hom`: the isomorphisms compose
-  along composites of based maps.
-* `dgMorseComplexPullbackIso_hom_comp_continuationHom`: the isomorphisms commute with the
-  continuation maps of continuation cocycles whose entries correspond under `C_*(Ωg)`, also between
-  the DG Morse complexes of two manifolds.
-* `dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom`: the isomorphisms commute
-  with the continuation isomorphisms of homotopies of chain systems.
-* `quasiIso_map_fibrationLocalSystemSquareMap_comp_dgMorseComplexPullbackIso_hom`: a map of
-  Hurewicz fibrations over `g` that is a homotopy equivalence on the fibres induces a
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCocycle)}`map_loopChainMap_barraudCorneaCocycle`:
+  the Barraud–Cornea cocycle is natural in the target of the evaluation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f)}`twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f`:
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso)}`dgMorseComplexPullbackIso`
+  is the identity of the underlying functions on the critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_naturality)}`dgMorseComplexPullbackIso_hom_naturality`:
+  the isomorphisms are natural in the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexPullbackIso_hom)}`dgMorseComplexPullbackIso_hom_comp_dgMorseComplexPullbackIso_hom`:
+  the isomorphisms compose along composites of based maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_continuationHom)}`dgMorseComplexPullbackIso_hom_comp_continuationHom`:
+  the isomorphisms commute with the continuation maps of continuation cocycles whose entries
+  correspond under $`C_*(\Omega g)`, also between the DG Morse complexes of two manifolds.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom)}`dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom`:
+  the isomorphisms commute with the continuation isomorphisms of homotopies of chain systems.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.quasiIso_map_fibrationLocalSystemSquareMap_comp_dgMorseComplexPullbackIso_hom)}`quasiIso_map_fibrationLocalSystemSquareMap_comp_dgMorseComplexPullbackIso_hom`:
+  a map of Hurewicz fibrations over $`g` that is a homotopy equivalence on the fibres induces a
   quasi-isomorphism of DG Morse complexes.
 
 ## References
@@ -113,15 +122,15 @@ variable {Y Y' : Type*} [TopologicalSpace Y] [TopologicalSpace Y'] {θ : C(M, Y)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
 include hθ hg in
-/-- If `θ` sends every critical point to `y₀` and `g` sends `y₀` to `y₁`, then `g ∘ θ` sends every
-critical point to `y₁`. -/
+/-- If {lean}`θ` sends every critical point to {lean}`y₀` and {lean}`g` sends {lean}`y₀` to
+{lean}`y₁`, then $`g \circ \theta` sends every critical point to {lean}`y₁`. -/
 theorem _root_.TauCeti.comp_apply_criticalPoints_eq (x : criticalPoints 𝓘(ℝ, E) f) :
     g.comp θ x = y₁ := by
   rw [ContinuousMap.comp_apply, hθ, hg]
 
-/-- **The evaluation into Moore loops is natural in the target**: evaluating the broken
-trajectories through `g ∘ θ` is evaluating them through `θ` and then applying `Ωg`. This is
-`TauCeti.mooreLoopEvaluation_comp` for the evaluation of broken trajectories. -/
+/-- *The evaluation into Moore loops is natural in the target*: evaluating the broken trajectories
+through $`g \circ \theta` is evaluating them through {lean}`θ` and then applying $`\Omega g`. This
+is {name}`TauCeti.mooreLoopEvaluation_comp` for the evaluation of broken trajectories. -/
 theorem morseLoopEvaluation_comp (x y : criticalPoints 𝓘(ℝ, E) f) :
     hX.morseLoopEvaluation hf hdense (θ := g.comp θ)
         (comp_apply_criticalPoints_eq hθ g hg) x y =
@@ -131,10 +140,10 @@ theorem morseLoopEvaluation_comp (x y : criticalPoints 𝓘(ℝ, E) f) :
 variable (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) {R : Type*} [CommRing R]
   [Fintype (criticalPoints 𝓘(ℝ, E) f)]
 
-/-- **The Barraud–Cornea cocycle is natural in the target**: the cocycle of `S` for `g ∘ θ` is the
-image of the cocycle for `θ` under the morphism `C_*(Ωg)` of chain algebras. This is
-`TauCeti.TwistingChainSystem.map_loopChainMap_mooreTwistingCocycle` for the evaluation of the
-trajectory spaces. -/
+/-- *The Barraud–Cornea cocycle is natural in the target*: the cocycle of {lean}`S` for
+$`g \circ \theta` is the image of the cocycle for {lean}`θ` under the morphism $`C_*(\Omega g)` of
+chain algebras. This is {name}`TauCeti.TwistingChainSystem.map_loopChainMap_mooreTwistingCocycle`
+for the evaluation of the trajectory spaces. -/
 @[simp]
 theorem map_loopChainMap_barraudCorneaCocycle {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
@@ -146,10 +155,10 @@ theorem map_loopChainMap_barraudCorneaCocycle {ind : criticalPoints 𝓘(ℝ, E)
       loopChainMap_cubicalChainSumMap, hX.morseLoopEvaluation_comp hf hdense hθ g hg,
       ContinuousMap.comp_assoc]
 
-/-- **The continuation cocycle of a homotopy of chain systems is natural in the target**: its
-entries for `g ∘ θ` are the images of its entries for `θ` under `C_*(Ωg)`. This is
-`TauCeti.TwistingChainSystem.Homotopy.loopChainMap_continuationCocycle_mooreLoopEvaluation_ν` for
-the evaluation of the trajectory spaces. -/
+/-- *The continuation cocycle of a homotopy of chain systems is natural in the target*: its entries
+for $`g \circ \theta` are the images of its entries for {lean}`θ` under $`C_*(\Omega g)`. This is
+{name}`TauCeti.TwistingChainSystem.Homotopy.loopChainMap_continuationCocycle_mooreLoopEvaluation_ν`
+for the evaluation of the trajectory spaces. -/
 theorem loopChainMap_barraudCorneaContinuationCocycle_ν
     [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
     {S S' : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R} (T : S.Homotopy S')
@@ -167,14 +176,14 @@ theorem loopChainMap_barraudCorneaContinuationCocycle_ν
 variable (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
   (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The DG Morse complex with pulled-back coefficients**: for a based map
-`g : (Y, y₀) → (Y', y₁)` and a DG local system `𝓖` on `(Y', y₁)`, the DG Morse complex of `S`
-for `θ` with coefficients in the pullback `g^* 𝓖` is isomorphic to the DG Morse complex of `S`
-for `g ∘ θ` with coefficients in `𝓖`: the isomorphism
-`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the restricted
+/-- *The DG Morse complex with pulled-back coefficients*: for a based map
+$`g : (Y, y_0) \to (Y', y_1)` and a DG local system {lean}`𝓖` on $`(Y', y_1)`, the DG Morse complex
+of {lean}`S` for {lean}`θ` with coefficients in the pullback $`g^* \mathcal{G}` is isomorphic to the
+DG Morse complex of {lean}`S` for $`g \circ \theta` with coefficients in {lean}`𝓖`: the isomorphism
+{name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the restricted
 coefficients, read through the naturality of the cocycle in the target
-(`map_loopChainMap_barraudCorneaCocycle`). It is the identity of the underlying functions on the
-critical points (`twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f`). -/
+({name}`map_loopChainMap_barraudCorneaCocycle`). It is the identity of the underlying functions on
+the critical points ({forward}`twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f`). -/
 def dgMorseComplexPullbackIso (𝓖 : DGLocalSystem.{uM} Y' y₁ R) :
     hX.dgMorseComplex hf hdense hθ hc S ((DGLocalSystem.pullback R g hg).obj 𝓖) ≅
       hX.dgMorseComplex hf hdense (θ := g.comp θ)
@@ -184,8 +193,8 @@ def dgMorseComplexPullbackIso (𝓖 : DGLocalSystem.{uM} Y' y₁ R) :
     eqToIso (congrArg (TwistingCocycle.twistedCochainComplex · 𝓖.differential 𝓖.isDGRightModule)
       (hX.map_loopChainMap_barraudCorneaCocycle hf hdense hθ g hg hc S))
 
-/-- The isomorphism `dgMorseComplexPullbackIso` is the identity of the underlying functions on the
-critical points. -/
+/-- The isomorphism {name}`dgMorseComplexPullbackIso` is the identity of the underlying functions on
+the critical points. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f
     (𝓖 : DGLocalSystem.{uM} Y' y₁ R) (n : ℤ)
@@ -213,8 +222,8 @@ theorem twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_hom_f
     S).twistedCochainComplexXEquiv_twistedCochainComplexRestrictScalarsObjIso_hom_f
       (loopChainMap R g hg) 𝓖 n a)
 
-/-- The inverse of `dgMorseComplexPullbackIso` is the identity of the underlying functions on the
-critical points. -/
+/-- The inverse of {name}`dgMorseComplexPullbackIso` is the identity of the underlying functions on
+the critical points. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_inv_f
     (𝓖 : DGLocalSystem.{uM} Y' y₁ R) (n : ℤ)
@@ -244,9 +253,10 @@ theorem twistedCochainComplexXEquiv_dgMorseComplexPullbackIso_inv_f
       (hX.map_loopChainMap_barraudCorneaCocycle hf hdense hθ g hg hc S).symm 𝓖.isDGRightModule n
       a))
 
-/-- **The pulled-back DG Morse complexes are natural in the coefficients**: the isomorphisms
-`dgMorseComplexPullbackIso` form an isomorphism between the DG Morse complex functor for `θ`
-precomposed with the pullback along `g` and the DG Morse complex functor for `g ∘ θ`. -/
+/-- *The pulled-back DG Morse complexes are natural in the coefficients*: the isomorphisms
+{name}`dgMorseComplexPullbackIso` form an isomorphism between the DG Morse complex functor for
+{lean}`θ` precomposed with the pullback along {lean}`g` and the DG Morse complex functor for
+$`g \circ \theta`. -/
 def dgMorseComplexFunctorPullbackIso :
     DGLocalSystem.pullback.{uM} R g hg ⋙ hX.dgMorseComplexFunctor hf hdense hθ hc S ≅
       hX.dgMorseComplexFunctor hf hdense (θ := g.comp θ)
@@ -269,8 +279,8 @@ def dgMorseComplexFunctorPullbackIso :
     exact ((Category.assoc _ _ _).symm.trans (eq_whisker hA _)).trans
       ((Category.assoc _ _ _).trans ((whisker_eq _ hE).trans (Category.assoc _ _ _).symm))
 
-/-- The components of `dgMorseComplexFunctorPullbackIso` are the isomorphisms
-`dgMorseComplexPullbackIso`. -/
+/-- The components of {name}`dgMorseComplexFunctorPullbackIso` are the isomorphisms
+{name}`dgMorseComplexPullbackIso`. -/
 @[simp]
 theorem dgMorseComplexFunctorPullbackIso_app (𝓖 : DGLocalSystem.{uM} Y' y₁ R) :
     (hX.dgMorseComplexFunctorPullbackIso hf hdense hθ g hg hc S).app 𝓖 =
@@ -281,10 +291,10 @@ theorem dgMorseComplexFunctorPullbackIso_app (𝓖 : DGLocalSystem.{uM} Y' y₁ 
   rw [dgMorseComplexFunctorPullbackIso]
   rfl
 
-/-- **The pulled-back DG Morse complexes are natural in the coefficients**, componentwise: for a
-morphism `ψ : 𝓖 ⟶ 𝓗` of DG local systems on `(Y', y₁)`, the isomorphisms
-`dgMorseComplexPullbackIso` commute with the morphisms of DG Morse complexes induced by the
-pullback `g^* ψ` for `θ` and by `ψ` for `g ∘ θ`. -/
+/-- *The pulled-back DG Morse complexes are natural in the coefficients*, componentwise: for a
+morphism $`\psi : \mathcal{G} \longrightarrow \mathcal{H}` of DG local systems on $`(Y', y_1)`, the
+isomorphisms {name}`dgMorseComplexPullbackIso` commute with the morphisms of DG Morse complexes
+induced by the pullback $`g^* \psi` for {lean}`θ` and by {lean}`ψ` for $`g \circ \theta`. -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_naturality {𝓖 𝓗 : DGLocalSystem.{uM} Y' y₁ R}
     (ψ : 𝓖 ⟶ 𝓗) :
@@ -297,10 +307,10 @@ theorem dgMorseComplexPullbackIso_hom_naturality {𝓖 𝓗 : DGLocalSystem.{uM}
   rwa [Functor.comp_map, ← Iso.app_hom, ← Iso.app_hom, dgMorseComplexFunctorPullbackIso_app,
     dgMorseComplexFunctorPullbackIso_app] at h
 
-/-- **The pulled-back DG Morse complexes compose**: for based maps `g : (Y, y₀) → (Y', y₁)` and
-`g' : (Y', y₁) → (Y'', y₂)`, pulling back along `g` and then along `g'` is pulling back along
-`g' ∘ g`, through the composition isomorphism of pullbacks
-(`TauCeti.DGLocalSystem.pullbackComp`). -/
+/-- *The pulled-back DG Morse complexes compose*: for based maps $`g : (Y, y_0) \to (Y', y_1)` and
+$`g' : (Y', y_1) \to (Y'', y_2)`, pulling back along {lean}`g` and then along {lean}`g'` is pulling
+back along $`g' \circ g`, through the composition isomorphism of pullbacks
+({name}`TauCeti.DGLocalSystem.pullbackComp`). -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexPullbackIso_hom {Y'' : Type*}
     [TopologicalSpace Y''] {y₂ : Y''} (g' : C(Y', Y'')) (hg' : g' y₁ = y₂)
@@ -340,12 +350,13 @@ theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexPullbackIso_hom {Y'' : 
   rw [Function.comp_apply,
     DGLocalSystem.restrictScalarsEquiv_pullbackComp_inv_app_apply]
 
-/-- **Continuation maps commute with the pulled-back DG Morse complexes**: let `ν` be a
-continuation cocycle from the Barraud–Cornea cocycle of `S` for `θ` to that of a chain system `S'`
-on the trajectory spaces of a Morse function on a second manifold `M'`, for `θ' : M' → Y`, and `ν'`
-one between the cocycles for `g ∘ θ` and `g ∘ θ'` whose entries are the images of those of `ν` under
-`C_*(Ωg)`. Then the continuation maps of `ν`, with coefficients in `g^* 𝓖`, and of `ν'`, with
-coefficients in `𝓖`, correspond under `dgMorseComplexPullbackIso`. -/
+/-- *Continuation maps commute with the pulled-back DG Morse complexes*: let {lean}`ν` be a
+continuation cocycle from the Barraud–Cornea cocycle of {lean}`S` for {lean}`θ` to that of a chain
+system {lean}`S'` on the trajectory spaces of a Morse function on a second manifold {lean}`M'`, for
+$`\theta' : M' \to Y`, and {lean}`ν'` one between the cocycles for $`g \circ \theta` and
+$`g \circ \theta'` whose entries are the images of those of {lean}`ν` under $`C_*(\Omega g)`. Then
+the continuation maps of {lean}`ν`, with coefficients in $`g^* \mathcal{G}`, and of {lean}`ν'`, with
+coefficients in {lean}`𝓖`, correspond under {name}`dgMorseComplexPullbackIso`. -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_comp_continuationHom {E' : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {M' : Type uX}
@@ -388,10 +399,10 @@ theorem dgMorseComplexPullbackIso_hom_comp_continuationHom {E' : Type*}
   simp only [continuationMap_apply, map_sum, DGRightModuleCat.restrictScalarsEquiv_smul,
     MulOpposite.unop_op, hν]
 
-/-- **The pulled-back DG Morse complexes commute with the independence of the chain system**:
-under the Morse–Smale condition, the continuation isomorphisms of a homotopy `T` of chain systems
-for `θ`, with pulled-back coefficients, and for `g ∘ θ` correspond under
-`dgMorseComplexPullbackIso`. -/
+/-- *The pulled-back DG Morse complexes commute with the independence of the chain system*: under
+the Morse–Smale condition, the continuation isomorphisms of a homotopy {lean}`T` of chain systems
+for {lean}`θ`, with pulled-back coefficients, and for $`g \circ \theta` correspond under
+{name}`dgMorseComplexPullbackIso`. -/
 @[reassoc]
 theorem dgMorseComplexPullbackIso_hom_comp_dgMorseComplexIsoOfHomotopy_hom
     [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] (hMS : hX.IsMorseSmale)
@@ -423,12 +434,12 @@ variable {Y Y' : Type u} [TopologicalSpace Y] [TopologicalSpace Y'] {θ : C(M, Y
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **A map of Hurewicz fibrations induces a quasi-isomorphism of DG Morse complexes** when it is
-a homotopy equivalence on the fibres: for a commutative square `p' ∘ h = g ∘ p` of Hurewicz
-fibrations `p : E → Y` and `p' : E' → Y'`, the DG Morse complex for `θ` with coefficients in the
-chains `C_*(F'_p)` on the fibre of the Moore-path replacement of `p` is quasi-isomorphic to the DG
-Morse complex for `g ∘ θ` with coefficients in `C_*(F'_{p'})`, through the morphism induced by the
-square followed by `dgMorseComplexPullbackIso`. -/
+/-- *A map of Hurewicz fibrations induces a quasi-isomorphism of DG Morse complexes* when it is a
+homotopy equivalence on the fibres: for a commutative square $`p' \circ h = g \circ p` of Hurewicz
+fibrations $`p : E \to Y` and $`p' : E' \to Y'`, the DG Morse complex for {lean}`θ` with
+coefficients in the chains $`C_*(F'_p)` on the fibre of the Moore-path replacement of {lean}`p` is
+quasi-isomorphic to the DG Morse complex for $`g \circ \theta` with coefficients in $`C_*(F'_{p'})`,
+through the morphism induced by the square followed by {name}`dgMorseComplexPullbackIso`. -/
 theorem quasiIso_map_fibrationLocalSystemSquareMap_comp_dgMorseComplexPullbackIso_hom
     {E E' : Type u} [TopologicalSpace E] [TopologicalSpace E'] {p : C(E, Y)} {p' : C(E', Y')}
     (hp : IsHurewiczFibration.{u} p) (hp' : IsHurewiczFibration.{u} p') (h : C(E, E'))
@@ -446,10 +457,11 @@ theorem quasiIso_map_fibrationLocalSystemSquareMap_comp_dgMorseComplexPullbackIs
     (hφ' := (quasiIso_of_isIso
       (hX.dgMorseComplexPullbackIso hf hdense hθ g hg hc S (fibrationLocalSystem R p' y₁)).hom :))
 
-/-- **DG Morse homology of a pulled-back fibration**: for a Hurewicz fibration `p' : E' → Y'` and
-a based map `g : (Y, y₀) → (Y', y₁)`, the DG Morse complex for `θ` with coefficients in the chains
-on the fibre of the Moore-path replacement of the base change `Y ×_{Y'} E' → Y` is
-quasi-isomorphic to the DG Morse complex for `g ∘ θ` with coefficients in `C_*(F'_{p'})`. -/
+/-- *DG Morse homology of a pulled-back fibration*: for a Hurewicz fibration $`p' : E' \to Y'` and a
+based map $`g : (Y, y_0) \to (Y', y_1)`, the DG Morse complex for {lean}`θ` with coefficients in the
+chains on the fibre of the Moore-path replacement of the base change $`Y \times_{Y'} E' \to Y` is
+quasi-isomorphic to the DG Morse complex for $`g \circ \theta` with coefficients in $`C_*(F'_{p'})`.
+-/
 theorem quasiIso_map_fibrationLocalSystemPullbackSndMap_comp_dgMorseComplexPullbackIso_hom
     {E' : Type u} [TopologicalSpace E'] {p' : C(E', Y')} (hp' : IsHurewiczFibration.{u} p') :
     QuasiIso ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map

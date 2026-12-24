@@ -7,53 +7,62 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Broken
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of an unstable manifold entering a Morse box along a graph
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale adapted
-pseudo-gradient, `q` a critical point with a Morse chart `φ` in which `X` is linear, and `p` a
-critical point of index `ind q + m + 1`. In the split coordinates `(u, v)` of `φ`, `u` contracting
-and `v` expanding, a trajectory from `p` to `q` crosses the entrance face `‖u‖ = ε` of the box of
-radius `ε` at a point `y₁` with `v = 0`. This file describes the orbits of `W^u(p)` near that
-trajectory as they enter the box.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale adapted
+pseudo-gradient, $`q` a critical point with a Morse chart $`\varphi` in which $`X` is linear, and
+$`p` a critical point of index $`\operatorname{ind}(q) + m + 1`. In the split coordinates $`(u, v)`
+of $`\varphi`, $`u` contracting and $`v` expanding, a trajectory from $`p` to $`q` crosses the
+entrance face $`\|u\| = \varepsilon` of the box of radius $`\varepsilon` at a point $`y_1` with
+$`v = 0`. This file describes the orbits of $`W^u(p)` near that trajectory as they enter the box.
 
-* By the transversality of `W^u(p)` and `W^s(q)`, near `y₁` the orbits of `W^u(p)` enter the box
-  along the graphs `v ↦ (g (s, v), v)` of the entrance face of one map `g`, Lipschitz jointly in a
-  parameter `s ∈ ℝ^m` and in `v` (`IsMorseSmale.exists_entranceFace_graph_prod`). The parameter
-  plays the role of the trajectories from `p` to `q` near the one through `y₁`, which form a
-  family of dimension `m`, and the point `(g (s, v), v)` determines `(s, v)`. For `m = 0` there
-  is a single Lipschitz graph `v ↦ (g v, v)` (`IsMorseSmale.exists_entranceFace_graph`).
-* A point of `W^u(p)` near `q` whose orbit passes near `y₁` lies off `W^u(q)`, and its orbit enters
-  the box at the entry point of its point on the level of `y₁`, since an orbit crosses the entrance
-  face once (`fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`).
-* Conversely, flowing the point of the graph of `s` over `σ v` for the time `-log σ` gives points
-  of `W^u(p)` with split coordinates `(σ g (s, σ v), v)`, which tend to `q` as `(σ, s, v)` tends to
-  `0`, while their orbits pass through points tending to `y₁`
-  (`exists_tendsto_toChart_symm_graph_prod`).
+* By the transversality of $`W^u(p)` and $`W^s(q)`, near $`y_1` the orbits of $`W^u(p)` enter the
+  box along the graphs $`v \mapsto (g (s, v), v)` of the entrance face of one map $`g`, Lipschitz
+  jointly in a parameter $`s \in \mathbb{R}^m` and in $`v`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph_prod)}`IsMorseSmale.exists_entranceFace_graph_prod`).
+  The parameter plays the role of the trajectories from $`p` to $`q` near the one through $`y_1`,
+  which form a family of dimension $`m`, and the point $`(g(s, v), v)` determines $`(s, v)`. For
+  $`m = 0` there is a single Lipschitz graph $`v \mapsto (g v, v)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph)}`IsMorseSmale.exists_entranceFace_graph`).
+* A point of $`W^u(p)` near $`q` whose orbit passes near $`y_1` lies off $`W^u(q)`, and its orbit
+  enters the box at the entry point of its point on the level of $`y_1`, since an orbit crosses the
+  entrance face once
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint)}`fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`).
+* Conversely, flowing the point of the graph of $`s` over $`\sigma v` for the time $`-\log \sigma`
+  gives points of $`W^u(p)` with split coordinates $`(\sigma g(s, \sigma v), v)`, which tend to $`q`
+  as $`(\sigma, s, v)` tends to $`0`, while their orbits pass through points tending to $`y_1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_toChart_symm_graph_prod)}`exists_tendsto_toChart_symm_graph_prod`).
 
-These are the inputs of the local collars of the compactified unstable manifolds of `p` at the
-half-trajectories that run along a trajectory from `p` to `q` and stop at `q`: the
+These are the inputs of the local collars of the compactified unstable manifolds of $`p` at the
+half-trajectories that run along a trajectory from $`p` to $`q` and stop at $`q`: the
 half-trajectories near such a half-trajectory are read by their end point together with the
-parameter `s` of the graph `v ↦ (g (s, v), v)` through which their orbit enters the box, and the
-graphs describe which pairs occur.
+parameter $`s` of the graph $`v \mapsto (g (s, v), v)` through which their orbit enters the box, and
+the graphs describe which pairs occur.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.exists_entranceFace_graph_prod`: the trace of `W^u(p)` on the entrance face near
-  `y₁` is a family of Lipschitz graphs over the expanding factor, parametrized by `ℝ^m`.
-* `IsMorseSmale.exists_entranceFace_graph`: for `ind p = ind q + 1`, it is a single Lipschitz
-  graph.
-* `fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`: the orbits of nearby points of `W^u(p)`
-  enter the box at the entry point of their points on the level of `y₁`.
-* `exists_tendsto_toChart_symm_graph_prod`: points of `W^u(p)` with prescribed split coordinates,
-  approaching `q` along the trajectories near the one through `y₁`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph_prod)}`IsMorseSmale.exists_entranceFace_graph_prod`:
+  the trace of $`W^u(p)` on the entrance face near $`y_1` is a family of Lipschitz graphs over the
+  expanding factor, parametrized by $`\mathbb{R}^m`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_entranceFace_graph)}`IsMorseSmale.exists_entranceFace_graph`:
+  for $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, it is a single Lipschitz graph.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint)}`fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint`:
+  the orbits of nearby points of $`W^u(p)` enter the box at the entry point of their points on the
+  level of $`y_1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_tendsto_toChart_symm_graph_prod)}`exists_tendsto_toChart_symm_graph_prod`:
+  points of $`W^u(p)` with prescribed split coordinates, approaching $`q` along the trajectories
+  near the one through $`y_1`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -77,16 +86,17 @@ namespace IsAdaptedPseudoGradient
 
 variable {hX : IsAdaptedPseudoGradient f X}
 
-/-- **The trace of an unstable manifold on the entrance face of a Morse box, in every index
-difference.** Let `q` be a critical point with a Morse chart `φ` in which `X` is linear, `p` a
-critical point of index `ind q + m + 1`, and `y₁` a point of a trajectory from `p` to `q` on the
-entrance face `‖u‖ = ε, v = 0` of the box of radius `ε`, in the split coordinates `(u, v)` of `φ`.
-Near `y₁` the orbits of `W^u(p)` enter the box along the graphs `v ↦ (g (s, v), v)` of the
-entrance face, for one map `g` Lipschitz on a closed ball of `ℝ^m` times the expanding factor: the
-parameter `s` plays the role of the trajectories from `p` to `q` near the one through `y₁`. The
-points of these graphs lie on `W^u(p)`, the point `(g (s, v), v)` determines `(s, v)`, and the entry
-point of the orbit of every point of `W^u(p)` near `y₁` on the level of `y₁` lies on one of the
-graphs. -/
+/-- *The trace of an unstable manifold on the entrance face of a Morse box, in every index
+difference.* Let {lean}`q` be a critical point with a Morse chart {lean}`φ` in which {lean}`X` is
+linear, {lean}`p` a critical point of index $`\operatorname{ind}(q) + m + 1`, and {lean}`y₁` a point
+of a trajectory from {lean}`p` to {lean}`q` on the entrance face $`\|u\| = \varepsilon, v = 0` of
+the box of radius {lean}`ε`, in the split coordinates $`(u, v)` of {lean}`φ`. Near {lean}`y₁` the
+orbits of $`W^u(p)` enter the box along the graphs $`v \mapsto (g (s, v), v)` of the entrance face,
+for one map $`g` Lipschitz on a closed ball of $`\mathbb{R}^m` times the expanding factor: the
+parameter $`s` plays the role of the trajectories from {lean}`p` to {lean}`q` near the one through
+{lean}`y₁`. The points of these graphs lie on $`W^u(p)`, the point $`(g(s, v), v)` determines
+$`(s, v)`, and the entry point of the orbit of every point of $`W^u(p)` near {lean}`y₁` on the level
+of {lean}`y₁` lies on one of the graphs. -/
 theorem IsMorseSmale.exists_entranceFace_graph_prod (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q y₁ : M} {m : ℕ}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + m + 1)
@@ -188,13 +198,14 @@ theorem IsMorseSmale.exists_entranceFace_graph_prod (h : hX.IsMorseSmale)
     obtain ⟨z, ⟨hzg, hzb⟩, rfl⟩ := hw hwu hwf
     exact ⟨_, hzb, WithLp.ofLp_injective 2 (Prod.ext hzg rfl)⟩
 
-/-- **The trace of an unstable manifold on the entrance face of a Morse box.** Let `q` be a
-critical point with a Morse chart `φ` in which `X` is linear, `p` a critical point of index
-`ind q + 1`, and `y₁` a point of a trajectory from `p` to `q` on the entrance face `‖u‖ = ε, v = 0`
-of the box of radius `ε`, in the split coordinates `(u, v)` of `φ`. Near `y₁` the orbits of
-`W^u(p)` enter the box along a graph `v ↦ (g v, v)` of the entrance face over a ball of the
-expanding factor: the points of the graph lie on `W^u(p)`, and the entry point of the orbit of every
-point of `W^u(p)` near `y₁` on the level of `y₁` lies on the graph. -/
+/-- *The trace of an unstable manifold on the entrance face of a Morse box.* Let {lean}`q` be a
+critical point with a Morse chart {lean}`φ` in which {lean}`X` is linear, {lean}`p` a critical point
+of index $`\operatorname{ind}(q) + 1`, and {lean}`y₁` a point of a trajectory from {lean}`p` to
+{lean}`q` on the entrance face $`\|u\| = \varepsilon, v = 0` of the box of radius {lean}`ε`, in the
+split coordinates $`(u, v)` of {lean}`φ`. Near {lean}`y₁` the orbits of $`W^u(p)` enter the box
+along a graph $`v \mapsto (g v, v)` of the entrance face over a ball of the expanding factor: the
+points of the graph lie on $`W^u(p)`, and the entry point of the orbit of every point of $`W^u(p)`
+near {lean}`y₁` on the level of {lean}`y₁` lies on the graph. -/
 theorem IsMorseSmale.exists_entranceFace_graph (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q y₁ : M}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
@@ -237,12 +248,13 @@ theorem IsMorseSmale.exists_entranceFace_graph (h : hX.IsMorseSmale)
     exact congrArg g (Prod.ext (Subsingleton.elim _ _) rfl)
 
 variable (hX) in
-/-- **The orbit of a point near the centre enters a Morse box where its point on a higher level
-does.** Let `φ` be a Morse chart at `q` in which `X` is linear, and `e` a point of `W^u(p)`,
-`p ≠ q`, in a small cube around `q` and below the level of a point `y₁` of the entrance face. If
-the point `w₁` of the orbit of `e` on the level of `y₁` lies near the entrance face, then `e` lies
-off the unstable set of `q`, and the model entry points of `e` and of `w₁` agree: both are the
-point where their common orbit crosses the entrance face. -/
+/-- *The orbit of a point near the centre enters a Morse box where its point on a higher level
+does.* Let {lean}`φ` be a Morse chart at {lean}`q` in which {lean}`X` is linear, and {lean}`e` a
+point of $`W^u(p)`, $`p \ne q`, in a small cube around {lean}`q` and below the level of a point
+{lean}`y₁` of the entrance face. If the point $`w_1` of the orbit of {lean}`e` on the level of
+{lean}`y₁` lies near the entrance face, then {lean}`e` lies off the unstable set of {lean}`q`, and
+the model entry points of {lean}`e` and of $`w_1` agree: both are the point where their common orbit
+crosses the entrance face. -/
 theorem fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint {p q y₁ e : M} (hpq : p ≠ q)
     (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -322,13 +334,14 @@ theorem fst_ne_zero_and_splitEntryTime_eq_upperLevelPoint {p q y₁ e : M} (hpq 
 
 
 variable (hX) in
-/-- **Points of an unstable manifold approaching the centre of a Morse box, for a family of
-graphs.** Let the orbits of `W^u(p)` enter the box of radius `ε` of a Morse chart at `q` along the
-graphs `v ↦ (g (s, v), v)` of a map `g`, continuous at `0`, through the point `y₁` of the graph of
-`s = 0` over `0`. For `σ > 0`, `s` and `v` small, flowing the point of the graph of `s` over `σ v`
-for the time `-log σ` gives the point `e (σ, s, v)` of `W^u(p)` with split coordinates
-`(σ g (s, σ v), v)`. As `(σ, s, v)` tends to `0` with `σ > 0`, these points tend to `q`, while their
-orbits, at the time `log σ`, pass through points tending to `y₁`. -/
+/-- *Points of an unstable manifold approaching the centre of a Morse box, for a family of graphs.*
+Let the orbits of $`W^u(p)` enter the box of radius {lean}`ε` of a Morse chart at {lean}`q` along
+the graphs $`v \mapsto (g (s, v), v)` of a map {lean}`g`, continuous at $`0`, through the point
+{lean}`y₁` of the graph of $`s = 0` over $`0`. For $`\sigma > 0`, $`s` and $`v` small, flowing the
+point of the graph of $`s` over $`\sigma v` for the time $`-\log \sigma` gives the point
+$`e (\sigma, s, v)` of $`W^u(p)` with split coordinates $`(\sigma g(s, \sigma v), v)`. As
+$`(\sigma, s, v)` tends to $`0` with $`\sigma > 0`, these points tend to {lean}`q`, while their
+orbits, at the time $`\log \sigma`, pass through points tending to {lean}`y₁`. -/
 theorem exists_tendsto_toChart_symm_graph_prod {P : Type*} [NormedAddCommGroup P] {p q y₁ : M}
     (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =

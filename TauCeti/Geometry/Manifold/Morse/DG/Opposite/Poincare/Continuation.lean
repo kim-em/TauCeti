@@ -7,53 +7,58 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite.Continuation
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite.Poincare.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for DG Morse homology is natural under continuation
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M` of dimension `n`, with
-Morse–Smale pseudo-gradients `X₀` and `X₁` adapted to them, twisting chain systems `S₀` and `S₁`
-on their trajectory spaces graded by the Morse index, and `T` a continuation chain system from
-`S₀` to `S₁` on the continuation spaces along the identity of `M`. Chain-level Poincaré duality
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies, for every DG local
-system `𝓕`, the DG Morse complex of `-fᵢ` with the DG Morse cochain complex of `fᵢ` shifted by `n`:
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M` of dimension $`n`,
+with Morse–Smale pseudo-gradients $`X_0` and $`X_1` adapted to them, twisting chain systems $`S_0`
+and $`S_1` on their trajectory spaces graded by the Morse index, and $`T` a continuation chain
+system from $`S_0` to $`S_1` on the continuation spaces along the identity of $`M`. Chain-level
+Poincaré duality ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies, for
+every DG local system $`\mathcal{F}`, the DG Morse complex of $`-f_i` with the DG Morse cochain
+complex of $`f_i` shifted by $`n`:
 
-`D_{fᵢ} : C_*(-fᵢ; 𝓕) ≅ C^{n - *}(fᵢ; 𝓕)`.
+$`D_{f_i} : C_*(-f_i; \mathcal{F}) \cong C^{n - *}(f_i; \mathcal{F})`.
 
-Reading `T` backwards gives a continuation chain system from `-f₁` to `-f₀`
-(`TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`), hence a continuation map of DG
-Morse complexes `C_*(-f₁; 𝓕) → C_*(-f₀; 𝓕)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`). On the cochain side, the
-transposed continuation cocycle of `T` gives the cochain continuation map
-`C^*(f₁; 𝓕) → C^*(f₀; 𝓕)` (`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom`).
-This file proves that Poincaré duality intertwines the two:
+Reading $`T` backwards gives a continuation chain system from $`-f_1` to $`-f_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`), hence a continuation map
+of DG Morse complexes $`C_*(-f_1; \mathcal{F}) \to C_*(-f_0; \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`). On the cochain side, the
+transposed continuation cocycle of $`T` gives the cochain continuation map
+$`C^*(f_1; \mathcal{F}) \to C^*(f_0; \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom`). This file proves that
+Poincaré duality intertwines the two:
 
-`D_{f₀} ∘ Ψ_{-f₁, -f₀} = Ψᵀ_{f₁, f₀}[n] ∘ D_{f₁}`,
+$`D_{f_0} \circ \Psi_{-f_1, -f_0} = \Psi^T_{f_1, f_0}[n] \circ D_{f_1}`,
 
 on chains and on DG Morse homology and cohomology (the main results below, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+{name}`TauCeti.IsAdaptedPseudoGradient`).
 
 The entries of the continuation cocycle of the backward reading are the transposed entries of the
-continuation cocycle of `T`, read through the reversal of loops, which are the entries of the
+continuation cocycle of $`T`, read through the reversal of loops, which are the entries of the
 cochain continuation cocycle. Both duality isomorphisms are the identity of the coefficients up to
-the same sign `(-1)^(n k)` in degree `k`, so the square commutes on the nose.
+the same sign $`(-1)^{n k}` in degree $`k`, so the square commutes on the nose.
 
 This is the naturality of Poincaré duality under continuation maps of Barraud, Damian, Humilière
 and Oancea. It compares the duality isomorphisms on DG Morse homology for two choices of Morse
-data on `M`.
+data on $`M`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseContinuationCocycle_negMorseContinuationChainSystem_ν`: the continuation cocycle of the
-  backward reading of `T` is the transposed continuation cocycle of `T`, read through the reversal
-  of loops.
-* `dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityIso_hom`: chain-level Poincaré duality
-  intertwines the continuation map from `-f₁` to `-f₀` with the cochain continuation map from `f₁`
-  to `f₀`.
-* `homologyMap_dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityHomologyIso_hom`: the same
-  square on DG Morse homology and cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_negMorseContinuationChainSystem_ν)}`morseContinuationCocycle_negMorseContinuationChainSystem_ν`:
+  the continuation cocycle of the backward reading of $`T` is the transposed continuation cocycle of
+  $`T`, read through the reversal of loops.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityIso_hom)}`dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityIso_hom`:
+  chain-level Poincaré duality intertwines the continuation map from $`-f_1` to $`-f_0` with the
+  cochain continuation map from $`f_1` to $`f_0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityHomologyIso_hom)}`homologyMap_dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityHomologyIso_hom`:
+  the same square on DG Morse homology and cohomology.
 
 ## References
 
@@ -100,11 +105,11 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E) f₁) ↦
       hX₀.morseContinuationSpaceTargetComp (.id M) hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The continuation cocycle of `-f` graded by the Morse index.** The entry from `x` to `y` of
-the continuation cocycle of `negMorseContinuationChainSystem T`, the continuation chain system from
-`-f₁` to `-f₀` read backwards off `T`, is the entry from `x` to `y` of the transposed continuation
-cocycle of `T`, carried from the graded opposite of `C_*(Ω_{y₀} Y)` to `C_*(Ω_{y₀} Y)` by the
-reversal of loops. -/
+/-- *The continuation cocycle of $`-f` graded by the Morse index.* The entry from {lean}`x` to
+{lean}`y` of the continuation cocycle of $`\operatorname{negMorseContinuationChainSystem}(T)`, the
+continuation chain system from $`-f_1` to $`-f_0` read backwards off {lean}`T`, is the entry from
+{lean}`x` to {lean}`y` of the transposed continuation cocycle of {lean}`T`, carried from the graded
+opposite of $`C_*(\Omega_{y_0} Y)` to $`C_*(\Omega_{y_0} Y)` by the reversal of loops. -/
 theorem morseContinuationCocycle_negMorseContinuationChainSystem_ν
     (x : criticalPoints 𝓘(ℝ, E) (-f₁)) (y : criticalPoints 𝓘(ℝ, E) (-f₀)) :
     ((hX₁.neg hf₁).morseContinuationCocycle (.id M) (hX₀.neg hf₀) (h₁.neg hf₁) (h₀.neg hf₀)
@@ -143,11 +148,12 @@ theorem morseContinuationCocycle_negMorseContinuationChainSystem_ν
     hX₀.morseContinuationCocycle_ν (.id M) hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθ₁
       (θ.comp (.id M)) (fun _ ↦ rfl) T]
 
-/-- **Poincaré duality is natural under continuation.** For a continuation chain system `T` from
-`S₀` to `S₁` along the identity of `M` and a DG local system `𝓕`, chain-level Poincaré duality
-intertwines the continuation map of DG Morse complexes from `-f₁` to `-f₀` of the backward reading
-`negMorseContinuationChainSystem T` with the shift by the dimension `n` of `M` of the cochain
-continuation map of `T` from `f₁` to `f₀`. -/
+/-- *Poincaré duality is natural under continuation.* For a continuation chain system {lean}`T` from
+{lean}`S₀` to {lean}`S₁` along the identity of {lean}`M` and a DG local system {lean}`𝓕`,
+chain-level Poincaré duality intertwines the continuation map of DG Morse complexes from $`-f_1` to
+$`-f_0` of the backward reading $`\operatorname{negMorseContinuationChainSystem}(T)` with the shift
+by the dimension $`n` of {lean}`M` of the cochain continuation map of {lean}`T` from {lean}`f₁` to
+{lean}`f₀`. -/
 @[reassoc]
 theorem dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityIso_hom
     (𝓕 : DGLocalSystem Y y₀ R) :
@@ -209,11 +215,12 @@ theorem dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityIso_hom
     Equiv.apply_symm_apply, Equiv.symm_apply_apply]
   exact smul_comm _ _ _
 
-/-- **Poincaré duality on homology is natural under continuation.** For a continuation chain system
-`T` from `S₀` to `S₁` along the identity of `M`, `dgMorsePoincareDualityHomologyIso` intertwines the
-map that the continuation map from `-f₁` to `-f₀` of the backward reading of `T` induces on DG Morse
-homology in degree `k` with the map that the cochain continuation map of `T` induces on DG Morse
-cohomology in degree `n + k`. -/
+/-- *Poincaré duality on homology is natural under continuation.* For a continuation chain system
+{lean}`T` from {lean}`S₀` to {lean}`S₁` along the identity of {lean}`M`,
+{name}`dgMorsePoincareDualityHomologyIso` intertwines the map that the continuation map from $`-f_1`
+to $`-f_0` of the backward reading of {lean}`T` induces on DG Morse homology in degree {lean}`k`
+with the map that the cochain continuation map of {lean}`T` induces on DG Morse cohomology in degree
+$`n + k`. -/
 @[reassoc]
 theorem homologyMap_dgMorseComplexContinuationHom_comp_dgMorsePoincareDualityHomologyIso_hom
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :

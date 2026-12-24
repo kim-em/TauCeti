@@ -29,8 +29,9 @@ these data:
   {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology)}`IsMorseSmale.twistedMorseCochainCohomologyEquivNegTensorSignHomology`;
 * the integral Morse cochain complex
   ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCochainComplex`), a cochain
-  complex indexed by $`\mathbb{N}` whose term in degree $`n` is $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)`, with
-  coboundary $`\delta a = a \circ \partial`.
+  complex indexed by $`\mathbb{N}` whose term in degree $`n` is
+  $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)`, with coboundary
+  $`\delta a = a \circ \partial`.
 
 This file identifies the first, for the constant local system with fibre $`R`, with the second
 extended along $`\mathbb{N} \to \mathbb{Z}` ({name}`ComplexShape.embeddingUpNat`). It is the cochain
@@ -193,7 +194,8 @@ private theorem twistedMorseCoboundary_cochainValues (n : ℕ)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
 /-- The integral cochain of index {lean}`n` with given values: the additive map on the integral
-chains of index {lean}`n` taking the value $`v(p)` on each critical point $`p` of index {lean}`n`. -/
+chains of index {lean}`n` taking the value $`v(p)` on each critical point $`p` of index {lean}`n`.
+-/
 private noncomputable def ofCochainValues (n : ℕ) :
     (criticalPoints 𝓘(ℝ, E) f → R) →ₗ[R]
       (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) :=
@@ -209,9 +211,10 @@ include h in
 variable (𝔬 hf) in
 /-- *The cochains of degree {lean}`n` with constant coefficients.* The term of degree {lean}`n` of
 the Morse cochain complex with values in the constant local system with fibre {lean}`R` is the
-module $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)` of additive maps on the integral Morse chains of index {lean}`n`, the
-term of degree {lean}`n` of the integral Morse cochain complex: an additive map $`a` is sent to the
-family of its values $`a(p)` on the critical points $`p` of index {lean}`n`. -/
+module $`\operatorname{Hom}_{\mathbb{Z}}(CM_n(f; \mathbb{Z}), R)` of additive maps on the integral
+Morse chains of index {lean}`n`, the term of degree {lean}`n` of the integral Morse cochain complex:
+an additive map $`a` is sent to the family of its values $`a(p)` on the critical points $`p` of
+index {lean}`n`. -/
 noncomputable def twistedMorseCochainComplexConstantXEquiv (n : ℕ) :
     (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ ℤ) →ₗ[ℤ] R) ≃ₗ[R]
       (hX.twistedMorseCochainComplex 𝔬
@@ -333,9 +336,9 @@ variable (𝔬 hf R) in
 /-- *The Morse cochain complex with constant coefficients is the integral Morse cochain complex.*
 Under the Morse–Smale condition, the Morse cochain complex with values in the constant local system
 with fibre {lean}`R`, indexed by $`\mathbb{Z}`, is isomorphic to the integral Morse cochain complex
-$`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`, indexed by $`\mathbb{N}`, extended along $`\mathbb{N} \to \mathbb{Z}`. In
-degree $`n` it sends the cochain of an integral cochain $`a` of index $`n` to $`a`
-({forward}`twistedMorseCochainComplexConstantIso_hom_f`). -/
+$`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`, indexed by $`\mathbb{N}`, extended along
+$`\mathbb{N} \to \mathbb{Z}`. In degree $`n` it sends the cochain of an integral cochain $`a` of
+index $`n` to $`a` ({forward}`twistedMorseCochainComplexConstantIso_hom_f`). -/
 noncomputable def twistedMorseCochainComplexConstantIso :
     hX.twistedMorseCochainComplex 𝔬
         ((LocalCoefficientSystem.constantFunctor (TopCat.of M)).obj (ModuleCat.of R R)) hf

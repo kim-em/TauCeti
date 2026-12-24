@@ -8,46 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Cell.Examples.RealProjectivePlane
 public import TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic
 public import TauCeti.Topology.VectorBundle.SphereBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower sublevels of the height on `ℝP²` are Möbius bands
+# The lower sublevels of the height on $`\mathbb{R}P^2` are Möbius bands
 
-On the real projective plane consider the height `f [x : y : z] = (y² + 2z²) / (x² + y² + z²)`, the
-projective moment function with weights `(0, 1, 2)`, with minimum `[1 : 0 : 0]`, saddle
-`[0 : 1 : 0]` and maximum `[0 : 0 : 1]` at the values `0`, `1` and `2`. For `1 < c < 2` the lower
-sublevel `{f ≤ c}`, below which the top cell of `ℝP²` is attached, is a Möbius band: it is
-homeomorphic to the closed unit disc bundle of the Möbius line bundle over the circle
-(`TauCeti.moebiusCore`), by `TauCeti.projectivePlaneSublevelMoebiusHomeomorph`. The core of the
-band is the projective line `z = 0`, which goes to the zero section, and its boundary is the level
-`f = c`, which goes to the unit sphere bundle.
+On the real projective plane consider the height
+$`f [x : y : z] = (y^2 + 2z^2) / (x^2 + y^2 + z^2)`, the projective moment function with weights
+$`(0, 1, 2)`, with minimum $`[1 : 0 : 0]`, saddle $`[0 : 1 : 0]` and maximum $`[0 : 0 : 1]` at the
+values $`0`, $`1` and $`2`. For $`1 < c < 2` the lower sublevel $`\{f \le c\}`, below which the top
+cell of $`\mathbb{R}P^2` is attached, is a Möbius band: it is homeomorphic to the closed unit disc
+bundle of the Möbius line bundle over the circle ({name}`TauCeti.moebiusCore`), by
+{forward}`TauCeti.projectivePlaneSublevelMoebiusHomeomorph`. The core of the band is the projective
+line $`z = 0`, which goes to the zero section, and its boundary is the level $`f = c`, which goes to
+the unit sphere bundle.
 
-Explicitly, `[x : y : z]` lies in `{f ≤ c}` exactly when `(x, y) ≠ 0` and
-`(2 - c) z² ≤ c x² + (c - 1) y²`. A vector `u` of the Möbius line bundle over `z₀` goes to
-`[cos θ : sin θ : u h(θ)]`, where `cos θ + i sin θ` is the square root of `z₀` that trivializes the
-bundle over the chart of `z₀`, and `h(θ) = √((c cos² θ + (c - 1) sin² θ) / (2 - c))` is the
-half-height of the sublevel over `[cos θ : sin θ : 0]`. The two square roots chosen over the two
-charts of the Möbius line bundle agree on the upper half-circle and are opposite on the lower one,
-exactly as the transition function of the bundle, so this point does not depend on the chart. The
-map is a continuous bijection from the compact disc bundle onto the Hausdorff sublevel, hence a
-homeomorphism. For `c = 1` the inequality degenerates to `z² ≤ x²`, which pinches the sublevel at
-the saddle `[0 : 1 : 0]`, and for `c ≥ 2` the sublevel is the whole of `ℝP²`.
+Explicitly, $`[x : y : z]` lies in $`\{f \le c\}` exactly when $`(x, y) \ne 0` and
+$`(2 - c) z^2 \le c x^2 + (c - 1) y^2`. A vector $`u` of the Möbius line bundle over $`z_0` goes to
+$`[\cos \theta : \sin \theta : u h(\theta)]`, where $`\cos \theta + i \sin \theta` is the square
+root of $`z_0` that trivializes the bundle over the chart of $`z_0`, and
+$`h(\theta) = \sqrt{(c \cos^2 \theta + (c - 1) \sin^2 \theta) / (2 - c)}` is the half-height of the
+sublevel over $`[\cos \theta : \sin \theta : 0]`. The two square roots chosen over the two charts of
+the Möbius line bundle agree on the upper half-circle and are opposite on the lower one, exactly as
+the transition function of the bundle, so this point does not depend on the chart. The map is a
+continuous bijection from the compact disc bundle onto the Hausdorff sublevel, hence a
+homeomorphism. For $`c = 1` the inequality degenerates to $`z^2 \le x^2`, which pinches the sublevel
+at the saddle $`[0 : 1 : 0]`, and for $`c \ge 2` the sublevel is the whole of $`\mathbb{R}P^2`.
 
 ## Main results
 
-* `TauCeti.projectivePlaneSublevelMoebiusHomeomorph`: for `1 < c < 2` the sublevel `{f ≤ c}` is
-  homeomorphic to the unit disc bundle of the Möbius line bundle.
-* `TauCeti.proj_projectivePlaneSublevelMoebiusHomeomorph`: the bundle projection is the circle map
-  `[x : y : z] ↦ (x + i y)² / (x² + y²)` of `TauCeti.projectivePlaneSublevelCircleEquiv`.
-* `TauCeti.norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq`: the fibre coordinate of the
-  image of `[x : y : z]` has square `(2 - c) z² / (c x² + (c - 1) y²)`.
-* `TauCeti.projectivePlaneSublevelMoebiusHomeomorph_mem_sphereBundle_iff`: the level `f = c` is the
-  boundary of the band.
+* {forward}`TauCeti.projectivePlaneSublevelMoebiusHomeomorph`: for $`1 < c < 2` the sublevel
+  $`\{f \le c\}` is homeomorphic to the unit disc bundle of the Möbius line bundle.
+* {forward}`TauCeti.proj_projectivePlaneSublevelMoebiusHomeomorph`: the bundle projection is the
+  circle map $`[x : y : z] \mapsto (x + i y)^2 / (x^2 + y^2)` of
+  {name}`TauCeti.projectivePlaneSublevelCircleEquiv`.
+* {forward}`TauCeti.norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq`: the fibre
+  coordinate of the image of $`[x : y : z]` has square $`(2 - c) z^2 / (c x^2 + (c - 1) y^2)`.
+* {forward}`TauCeti.projectivePlaneSublevelMoebiusHomeomorph_mem_sphereBundle_iff`: the level
+  $`f = c` is the boundary of the band.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §2 (the Möbius line bundle).
 -/
 
@@ -76,9 +82,9 @@ private theorem moebiusAngle_div_two_sq (i : Bool) (z : Circle) :
   rw [hangle]
   exact congrArg (fun w : Circle ↦ (w : ℂ)) (circleExp_moebiusAngle i z)
 
-/-- The half-height `√((c cos² θ + (c - 1) sin² θ) / (2 - c))` of the sublevel `{f ≤ c}` over
-the point `[cos θ : sin θ : 0]`: the point `[cos θ : sin θ : t]` lies in the sublevel exactly when
-`|t|` is at most it. -/
+/-- The half-height $`\sqrt{(c \cos^2 \theta + (c - 1) \sin^2 \theta) / (2 - c)}` of the sublevel
+$`\{f \le c\}` over the point $`[\cos \theta : \sin \theta : 0]`: the point
+$`[\cos \theta : \sin \theta : t]` lies in the sublevel exactly when $`|t|` is at most it. -/
 private def moebiusHeight (c θ : ℝ) : ℝ :=
   √((c * Real.cos θ ^ 2 + (c - 1) * Real.sin θ ^ 2) / (2 - c))
 
@@ -100,8 +106,8 @@ private theorem moebiusHeight_pos (hc₁ : 1 < c) (hc₂ : c < 2) (θ : ℝ) : 0
   rw [moebiusHeight_aux]
   nlinarith [sq_nonneg (Real.cos θ)]
 
-/-- The homogeneous coordinates `(cos θ, sin θ, u h(θ))` of the point of the Möbius band at angle
-`θ` and fibre coordinate `u`. -/
+/-- The homogeneous coordinates $`(\cos \theta, \sin \theta, u h(\theta))` of the point of the
+Möbius band at angle {lean}`θ` and fibre coordinate {lean}`u`. -/
 private def moebiusVec (c θ u : ℝ) : Fin 3 → ℝ :=
   ![Real.cos θ, Real.sin θ, u * moebiusHeight c θ]
 
@@ -118,7 +124,8 @@ private theorem continuous_moebiusVec (c : ℝ) :
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] <;>
     fun_prop
 
-/-- The height `f` at the point of the Möbius band at angle `θ` and fibre coordinate `u`. -/
+/-- The height $`f` at the point of the Möbius band at angle {lean}`θ` and fibre coordinate
+{lean}`u`. -/
 private theorem sub_projectiveMomentFunction_mk_moebiusVec (hc₁ : 1 < c) (hc₂ : c < 2)
     (θ u : ℝ) :
     c - projectiveMomentFunction ℝ ![0, 1, 2] (mk ℝ (moebiusVec c θ u) (moebiusVec_ne_zero c θ u)) =
@@ -154,13 +161,15 @@ private theorem projectiveMomentFunction_mk_moebiusVec_eq_iff (hc₁ : 1 < c) (h
     or_iff_right (mul_pos (by linarith) (by positivity)).ne', sub_eq_zero, eq_comm,
     sq_eq_one_iff, abs_eq zero_le_one]
 
-/-- The point `[cos θ : sin θ : u h(θ)]` of `ℝP²` determined by a vector `u` of the Möbius line
-bundle over `z`, with `θ` the angle of the square root of `z` in the chart of `z`. -/
+/-- The point $`[\cos \theta : \sin \theta : u h(\theta)]` of $`\mathbb{R}P^2` determined by a
+vector $`u` of the Möbius line bundle over $`z`, with $`\theta` the angle of the square root of $`z`
+in the chart of $`z`. -/
 private def moebiusBandMap (c : ℝ) (p : TotalSpace ℝ moebiusCore.Fiber) : ℙ ℝ (Fin 3 → ℝ) :=
   mk ℝ (moebiusVec c (moebiusAngle (moebiusCore.indexAt p.proj) p.proj / 2) p.snd)
     (moebiusVec_ne_zero _ _ _)
 
-/-- Reading a vector of the Möbius line bundle in another chart gives the same point of `ℝP²`. -/
+/-- Reading a vector of the Möbius line bundle in another chart gives the same point of
+$`\mathbb{R}P^2`. -/
 private theorem mk_moebiusVec_coordChange {i j : Bool} {z : Circle} (hi : z ∈ moebiusBaseSet i)
     (hj : z ∈ moebiusBaseSet j) (u : ℝ) :
     mk ℝ (moebiusVec c (moebiusAngle j z / 2) (moebiusCore.coordChange i j z u))
@@ -210,8 +219,8 @@ private theorem continuous_moebiusBandMap (c : ℝ) : Continuous (moebiusBandMap
     (by rw [← moebiusCore_baseSet]; exact moebiusCore.mem_baseSet_at _)
     (by rw [← moebiusCore_baseSet]; exact (moebiusCore.mem_localTriv_source _ _).1 hq) _
 
-/-- Homogeneous coordinates `v` of the image of a vector `u` over `z` are a multiple of
-`(cos θ, sin θ, u h(θ))`. -/
+/-- Homogeneous coordinates {lean}`v` of the image of a vector {lean}`u` over {lean}`z` are a
+multiple of $`(\cos \theta, \sin \theta, u h(\theta))`. -/
 private theorem exists_of_moebiusBandMap_eq_mk {z : Circle} {u : ℝ} {v : Fin 3 → ℝ}
     {hv : v ≠ 0} (h : moebiusBandMap c ⟨z, u⟩ = mk ℝ v hv) :
     ∃ a : ℝ, Real.cos (moebiusAngle (moebiusCore.indexAt z) z / 2) = a * v 0 ∧
@@ -282,8 +291,8 @@ private theorem moebiusBandMap_injective (hc₁ : 1 < c) (hc₂ : c < 2) :
   subst this
   rfl
 
-/-- The square root of `exp (2 i α)` chosen in either chart is a real multiple (in fact `±1`) of
-`exp (i α)`. -/
+/-- The square root of $`\exp(2 i \alpha)` chosen in either chart is a real multiple (in fact
+$`\pm1`) of $`\exp(i(\alpha))`. -/
 private theorem exists_cos_moebiusAngle_div_two_eq (i : Bool) (α : ℝ) :
     ∃ σ : ℝ, Real.cos (moebiusAngle i (Circle.exp (2 * α)) / 2) = σ * Real.cos α ∧
       Real.sin (moebiusAngle i (Circle.exp (2 * α)) / 2) = σ * Real.sin α := by
@@ -302,7 +311,8 @@ private theorem exists_cos_moebiusAngle_div_two_eq (i : Bool) (α : ℝ) :
     · simpa [Complex.cos_ofReal_re, Complex.sin_ofReal_re] using congrArg Complex.re h
     · simpa [Complex.cos_ofReal_re, Complex.sin_ofReal_re] using congrArg Complex.im h
 
-/-- Every point of `ℝP²` below the maximum is the image of a vector of the Möbius line bundle. -/
+/-- Every point of $`\mathbb{R}P^2` below the maximum is the image of a vector of the Möbius line
+bundle. -/
 private theorem exists_moebiusBandMap_eq (hc₁ : 1 < c) (hc₂ : c < 2)
     {y : ℙ ℝ (Fin 3 → ℝ)} (hy : projectiveMomentFunction ℝ ![0, 1, 2] y < 2) :
     ∃ p, moebiusBandMap c p = y := by
@@ -344,7 +354,7 @@ private theorem exists_moebiusBandMap_eq (hc₁ : 1 < c) (hc₂ : c < 2)
       Matrix.cons_val]
     field_simp
 
-/-- The map from the unit disc bundle of the Möbius line bundle to the sublevel `{f ≤ c}`. -/
+/-- The map from the unit disc bundle of the Möbius line bundle to the sublevel $`\{f \le c\}`. -/
 private def moebiusDiscBundleMap (hc₁ : 1 < c) (hc₂ : c < 2) (p : discBundle ℝ moebiusCore.Fiber) :
     {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c} :=
   ⟨moebiusBandMap c p, (projectiveMomentFunction_mk_moebiusVec_le_iff hc₁ hc₂ _ _).2
@@ -361,15 +371,16 @@ private theorem bijective_moebiusDiscBundleMap (hc₁ : 1 < c) (hc₂ : c < 2) :
       ((projectiveMomentFunction_mk_moebiusVec_le_iff hc₁ hc₂ _ _).1 (hp ▸ y.property)))
   exact ⟨⟨p, hpD⟩, Subtype.ext hp⟩
 
-/-- **The lower sublevels of the height on `ℝP²` are Möbius bands.** Let
-`f [x : y : z] = (y² + 2z²) / (x² + y² + z²)` on `ℝP²`, with minimum `[1 : 0 : 0]`, saddle
-`[0 : 1 : 0]` and maximum `[0 : 0 : 1]` at the values `0`, `1` and `2`. For `1 < c < 2`, the
-sublevel `{f ≤ c}` is homeomorphic to the closed unit disc bundle of the Möbius line bundle over
-the circle. The base point of the image of `[x : y : z]` is `(x + i y)² / (x² + y²)`
-(`TauCeti.proj_projectivePlaneSublevelMoebiusHomeomorph`), its fibre coordinate has square
-`(2 - c) z² / (c x² + (c - 1) y²)`
-(`TauCeti.norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq`), and the level `f = c` is
-the unit sphere bundle (`TauCeti.projectivePlaneSublevelMoebiusHomeomorph_mem_sphereBundle_iff`).
+/-- *The lower sublevels of the height on $`\mathbb{R}P^2` are Möbius bands.* Let
+$`f [x : y : z] = (y^2 + 2z^2) / (x^2 + y^2 + z^2)` on $`\mathbb{R}P^2`, with minimum
+$`[1 : 0 : 0]`, saddle $`[0 : 1 : 0]` and maximum $`[0 : 0 : 1]` at the values $`0`, $`1` and $`2`.
+For $`1 < c < 2`, the sublevel $`\{f \le c\}` is homeomorphic to the closed unit disc bundle of the
+Möbius line bundle over the circle. The base point of the image of $`[x : y : z]` is
+$`(x + i y)^2 / (x^2 + y^2)` ({forward}`TauCeti.proj_projectivePlaneSublevelMoebiusHomeomorph`), its
+fibre coordinate has square $`(2 - c) z^2 / (c x^2 + (c - 1) y^2)`
+({forward}`TauCeti.norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq`), and the level
+$`f = c` is the unit sphere bundle
+({forward}`TauCeti.projectivePlaneSublevelMoebiusHomeomorph_mem_sphereBundle_iff`).
 -/
 def projectivePlaneSublevelMoebiusHomeomorph (hc₁ : 1 < c) (hc₂ : c < 2) :
     {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c} ≃ₜ discBundle ℝ moebiusCore.Fiber :=
@@ -387,7 +398,7 @@ private theorem moebiusBandMap_projectivePlaneSublevelMoebiusHomeomorph (hc₁ :
     moebiusBandMap c (projectivePlaneSublevelMoebiusHomeomorph hc₁ hc₂ y).val = y :=
   congrArg Subtype.val ((projectivePlaneSublevelMoebiusHomeomorph hc₁ hc₂).symm_apply_apply y)
 
-/-- The base point of the Möbius band vector of `[x : y : z]` is `(x + i y)² / (x² + y²)`. -/
+/-- The base point of the Möbius band vector of $`[x : y : z]` is $`(x + i y)^2 / (x^2 + y^2)`. -/
 theorem coe_proj_projectivePlaneSublevelMoebiusHomeomorph_of_eq (hc₁ : 1 < c) (hc₂ : c < 2)
     {y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}} {v : Fin 3 → ℝ} {hv : v ≠ 0}
     (hy : (y : ℙ ℝ (Fin 3 → ℝ)) = mk ℝ v hv) :
@@ -396,9 +407,9 @@ theorem coe_proj_projectivePlaneSublevelMoebiusHomeomorph_of_eq (hc₁ : 1 < c) 
   coe_of_moebiusBandMap_eq_mk
     ((moebiusBandMap_projectivePlaneSublevelMoebiusHomeomorph hc₁ hc₂ y).trans hy)
 
-/-- **The Möbius band is fibred over the core circle.** The bundle projection of the Möbius band
-`{f ≤ c}` is the homotopy equivalence `[x : y : z] ↦ (x + i y)² / (x² + y²)` of the sublevel with
-the circle (`TauCeti.projectivePlaneSublevelCircleEquiv`). -/
+/-- *The Möbius band is fibred over the core circle.* The bundle projection of the Möbius band
+$`\{f \le c\}` is the homotopy equivalence $`[x : y : z] \mapsto (x + i y)^2 / (x^2 + y^2)` of the
+sublevel with the circle ({name}`TauCeti.projectivePlaneSublevelCircleEquiv`). -/
 @[simp]
 theorem proj_projectivePlaneSublevelMoebiusHomeomorph (hc₁ : 1 < c) (hc₂ : c < 2)
     (y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}) :
@@ -409,8 +420,8 @@ theorem proj_projectivePlaneSublevelMoebiusHomeomorph (hc₁ : 1 < c) (hc₂ : c
   exact Circle.ext ((coe_proj_projectivePlaneSublevelMoebiusHomeomorph_of_eq hc₁ hc₂ rfl).trans
     (coe_projectivePlaneSublevelCircleEquiv_apply_of_eq hc₁.le hc₂ rfl).symm)
 
-/-- The fibre coordinate of the Möbius band vector of `[x : y : z]` has square
-`(2 - c) z² / (c x² + (c - 1) y²)`. In particular the projective line `z = 0` is the zero
+/-- The fibre coordinate of the Möbius band vector of $`[x : y : z]` has square
+$`(2 - c) z^2 / (c x^2 + (c - 1) y^2)`. In particular the projective line $`z = 0` is the zero
 section. -/
 theorem norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq (hc₁ : 1 < c) (hc₂ : c < 2)
     {y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}} {v : Fin 3 → ℝ} {hv : v ≠ 0}
@@ -422,8 +433,9 @@ theorem norm_sq_snd_projectivePlaneSublevelMoebiusHomeomorph_of_eq (hc₁ : 1 < 
   rw [norm_moebiusCore_fiber]
   exact (sq_abs _).trans h
 
-/-- **The boundary of the Möbius band is the level `f = c`.** A point of the sublevel `{f ≤ c}` goes
-to the unit sphere bundle of the Möbius line bundle exactly when it lies on the level `f = c`. -/
+/-- *The boundary of the Möbius band is the level $`f = c`.* A point of the sublevel $`\{f \le c\}`
+goes to the unit sphere bundle of the Möbius line bundle exactly when it lies on the level $`f = c`.
+-/
 theorem projectivePlaneSublevelMoebiusHomeomorph_mem_sphereBundle_iff (hc₁ : 1 < c) (hc₂ : c < 2)
     (y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}) :
     (projectivePlaneSublevelMoebiusHomeomorph hc₁ hc₂ y).val ∈

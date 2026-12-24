@@ -7,38 +7,40 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.BettiNumber
 public import TauCeti.Geometry.Manifold.Morse.Inequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficientwise Morse polynomial identity
 
-For a Morse function on a compact boundaryless manifold, a single polynomial `Q : ℕ[X]`
+For a Morse function on a compact boundaryless manifold, a single polynomial $`Q : \mathbb{N}[X]`
 expresses the strong Morse inequalities in every degree, including degrees above the dimension:
 
-`cⱼ = bⱼ + coeff ((1 + X) * Q) j`.
+$`c_j = b_j + \operatorname{coeff}((1 + X) \cdot Q, j)`.
 
-Since the critical counts and the Betti numbers both vanish above the dimension `m` of the
-manifold, `Q` has degree below `m`; for `m = 0` this says `Q = 0`.
+Since the critical counts and the Betti numbers both vanish above the dimension $`m` of the
+manifold, $`Q` has degree below $`m`; for $`m = 0` this says $`Q = 0`.
 
-Here `cⱼ` is the extended-natural count of critical points of index `j` and `bⱼ` is the
-rank of native singular homology. In particular the identity itself asserts that each
-critical count is finite. Finiteness of the homology is supplied by
-`TauCeti.IsMorse.finite_singularHomology`; no infinite-dimensional homology is assigned a finite
-Betti number in applying the identity.
+Here $`c_j` is the extended-natural count of critical points of index $`j` and $`b_j` is the rank of
+native singular homology. In particular the identity itself asserts that each critical count is
+finite. Finiteness of the homology is supplied by {name}`TauCeti.IsMorse.finite_singularHomology`;
+no infinite-dimensional homology is assigned a finite Betti number in applying the identity.
 
-`TauCeti.IsMorse.exists_criticalCount_mul_eq_finrank_add_coeff` allows coefficients in any
-finite module over a noetherian ring with rank–nullity, such as `ℤ` or a division ring.
-`TauCeti.morse_inequalities` uses the ring itself as coefficients, so that the left side is the
-critical count without a factor.
+{forward}`TauCeti.IsMorse.exists_criticalCount_mul_eq_finrank_add_coeff` allows coefficients in any
+finite module over a noetherian ring with rank–nullity, such as $`\mathbb{Z}` or a division ring.
+{forward}`TauCeti.morse_inequalities` uses the ring itself as coefficients, so that the left side is
+the critical count without a factor.
 
-The polynomial `Q` is determined by the identity, since `1 + X` is not a zero divisor
-(`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`). So in examples where the critical
-counts and the Betti numbers are known, `Q` can be computed: it is `0` for the height function on a
-sphere, and `X` for the moment function on `ℝP²` over `ℚ` (see
-`TauCeti.Geometry.Manifold.Morse.Perfect`).
+The polynomial $`Q` is determined by the identity, since $`1 + X` is not a zero divisor
+({forward}`TauCeti.forall_criticalCount_eq_bettiNumber_add_coeff_iff`). So in examples where the
+critical counts and the Betti numbers are known, $`Q` can be computed: it is $`0` for the height
+function on a sphere, and $`X` for the moment function on $`\mathbb{R}P^2` over $`\mathbb{Q}` (see
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Perfect`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 5.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 5.
 -/
 
 public section
@@ -50,10 +52,10 @@ universe u
 
 namespace TauCeti
 
-/-- **The Morse polynomial is unique.** If the Morse polynomial identity
-`cⱼ = bⱼ + coeff ((1 + X) * Q₀) j` holds in every degree, then it holds for `Q` exactly when
-`Q = Q₀`, since `1 + X` is not a zero divisor. So computing the critical counts and the Betti
-numbers of one example determines its polynomial `Q`. -/
+/-- *The Morse polynomial is unique.* If the Morse polynomial identity
+$`c_j = b_j + \operatorname{coeff}((1 + X) \cdot Q_0, j)` holds in every degree, then it holds for
+{lean}`Q` exactly when $`Q = Q_0`, since $`1 + X` is not a zero divisor. So computing the critical
+counts and the Betti numbers of one example determines its polynomial {lean}`Q`. -/
 theorem forall_criticalCount_eq_bettiNumber_add_coeff_iff {E H : Type*} {M : Type u}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ} {k : Type u} [Ring k] {Q Q₀ : ℕ[X]}
@@ -72,11 +74,11 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M] {f : M → ℝ}
   {k : Type u} [Ring k] [IsNoetherianRing k] [HasRankNullity.{u} k]
 
-/-- **The coefficientwise Morse polynomial identity with module coefficients.** There is one
-polynomial `Q` with natural coefficients such that, in every degree, the critical count times
-`rank V` is the rank of singular homology plus the coefficient of `(1 + X) * Q`, and `Q` has
-degree below `dim M`. The equality is in `ℕ∞`, retaining the original critical counts rather than
-their `toNat` values.
+/-- *The coefficientwise Morse polynomial identity with module coefficients.* There is one
+polynomial $`Q` with natural coefficients such that, in every degree, the critical count times
+$`\operatorname{rank} V` is the rank of singular homology plus the coefficient of
+$`(1 + X) \cdot Q`, and $`Q` has degree below $`\dim M`. The equality is in {lean}`ℕ∞`, retaining
+the original critical counts rather than their {name}`ENat.toNat` values.
 -/
 theorem IsMorse.exists_criticalCount_mul_eq_finrank_add_coeff (hf : IsMorse I f)
     (V : ModuleCat.{u} k) [Module.Finite k V] :
@@ -113,12 +115,12 @@ theorem IsMorse.exists_criticalCount_mul_eq_finrank_add_coeff (hf : IsMorse I f)
   have hcast := congrArg (fun n : ℕ ↦ (n : ℕ∞)) hj
   simpa only [Nat.cast_mul, ENat.natCast_toNat (hf.criticalCount_ne_top j)] using hcast
 
-/-- **The strong Morse inequalities in polynomial form.** For a Morse function on a compact
-boundaryless manifold and coefficients in a noetherian ring with rank–nullity, such as `ℤ` or a
-division ring, the extended-natural number of index-`j` critical points equals the `j`-th
-singular Betti number (the rank of singular homology) plus the `j`-th coefficient of
-`(1 + X) * Q`, for one polynomial `Q : ℕ[X]` and every `j`. In particular every critical count
-is finite, and `Q` has degree below `dim M`. -/
+/-- *The strong Morse inequalities in polynomial form.* For a Morse function on a compact
+boundaryless manifold and coefficients in a noetherian ring with rank–nullity, such as $`\mathbb{Z}`
+or a division ring, the extended-natural number of index-$`j` critical points equals the $`j`-th
+singular Betti number (the rank of singular homology) plus the $`j`-th coefficient of
+$`(1 + X) \cdot Q`, for one polynomial $`Q : \mathbb{N}[X]` and every $`j`. In particular every
+critical count is finite, and $`Q` has degree below $`\dim M`. -/
 theorem morse_inequalities (hf : IsMorse I f) (k : Type u) [Ring k] [IsNoetherianRing k]
     [HasRankNullity.{u} k] :
     ∃ Q : ℕ[X], (∀ j : ℕ,

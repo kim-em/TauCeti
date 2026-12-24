@@ -11,61 +11,67 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Degenerate
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse–Bott functions of the height on the sphere
 
-Let `h` be the height function on the unit sphere `Sⁿ` in the direction of a unit vector `v`
-(`TauCeti.sphereHeight`) and `φ : ℝ → ℝ` a change of values. The critical points of `φ ∘ h` are
-the two poles and the latitudes `h = c` at the critical points `c` of `φ`
-(`TauCeti.criticalPoints_comp_sphereHeight`). This file describes their nondegeneracy and their
-Morse indices.
+Let $`h` be the height function on the unit sphere $`S^n` in the direction of a unit vector $`v`
+({name}`TauCeti.sphereHeight`) and $`\varphi : \mathbb{R} \to \mathbb{R}` a change of values. The
+critical points of $`\varphi \circ h` are the two poles and the latitudes $`h = c` at the critical
+points $`c` of $`\varphi` ({name}`TauCeti.criticalPoints_comp_sphereHeight`). This file describes
+their nondegeneracy and their Morse indices.
 
-* **The poles.** The poles are nondegenerate critical points of `h`, so they remain nondegenerate
-  for `φ ∘ h` when `φ'(±1) ≠ 0`. The north pole has Morse index `n` when `φ'(1) > 0` and `0` when
-  `φ'(1) < 0`; the south pole has index `0` when `φ'(-1) > 0` and `n` when `φ'(-1) < 0`.
-* **The latitudes.** Every level `h = c` with `c ≠ ±1` is a regular level of `h`
-  (`TauCeti.isRegularValue_sphereHeight`), hence, when `n ≥ 1`, an embedded hypersurface
-  (`TauCeti.isSmoothEmbedding_coe_regularLevel`). If `φ'(c) = 0` and `φ''(c) ≠ 0`, it is a
-  Morse–Bott critical submanifold of `φ ∘ h`
-  (`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_sphereHeight`). At each of its
-  points the Morse index is `0` when `φ''(c) > 0`
-  (`TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`) and `1` when
-  `φ''(c) < 0` (`TauCeti.manifoldMorseIndex_comp_sphereHeight_eq_one_of_iteratedDeriv_two_neg`).
-* **The Morse–Bott family.** When `n ≥ 2` every level of `h` is connected
-  (`TauCeti.isConnected_setOf_sphereHeight_eq`). So if `φ'(±1) ≠ 0` and `φ'' ≠ 0` at the critical
-  points of `φ` in `(-1, 1)`, the inclusions of the two poles, as `0`-dimensional manifolds, and
-  of the critical latitudes, as `(n - 1)`-dimensional manifolds, form a Morse–Bott family for
-  `φ ∘ h` (`TauCeti.exists_isMorseBottFamily_comp_sphereHeight`), and the connected component of
-  a critical point in the critical set is the level of `h` through it
-  (`TauCeti.connectedComponentIn_criticalPoints_comp_sphereHeight`).
+* *The poles.* The poles are nondegenerate critical points of $`h`, so they remain nondegenerate for
+  $`\varphi \circ h` when $`\varphi'(\pm1) \ne 0`. The north pole has Morse index $`n` when
+  $`\varphi'(1) > 0` and $`0` when $`\varphi'(1) < 0`; the south pole has index $`0` when
+  $`\varphi'(-1) > 0` and $`n` when $`\varphi'(-1) < 0`.
+* *The latitudes.* Every level $`h = c` with $`c \ne \pm1` is a regular level of $`h`
+  ({name}`TauCeti.isRegularValue_sphereHeight`), hence, when $`n \ge 1`, an embedded hypersurface
+  ({name}`TauCeti.isSmoothEmbedding_coe_regularLevel`). If $`\varphi'(c) = 0` and
+  $`\varphi''(c) \ne 0`, it is a Morse–Bott critical submanifold of $`\varphi \circ h`
+  ({forward}`TauCeti.SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_sphereHeight`). At each
+  of its points the Morse index is $`0` when $`\varphi''(c) > 0`
+  ({name}`TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`) and $`1` when
+  $`\varphi''(c) < 0`
+  ({forward}`TauCeti.manifoldMorseIndex_comp_sphereHeight_eq_one_of_iteratedDeriv_two_neg`).
+* *The Morse–Bott family.* When $`n \ge 2` every level of $`h` is connected
+  ({name}`TauCeti.isConnected_setOf_sphereHeight_eq`). So if $`\varphi'(\pm1) \ne 0` and
+  $`\varphi'' \ne 0` at the critical points of $`\varphi` in $`(-1, 1)`, the inclusions of the two
+  poles, as $`0`-dimensional manifolds, and of the critical latitudes, as $`(n - 1)`-dimensional
+  manifolds, form a Morse–Bott family for $`\varphi \circ h`
+  ({forward}`TauCeti.exists_isMorseBottFamily_comp_sphereHeight`), and the connected component of a
+  critical point in the critical set is the level of $`h` through it
+  ({forward}`TauCeti.connectedComponentIn_criticalPoints_comp_sphereHeight`).
 
 Two examples are worked out, the standard test cases for Morse–Bott complexes on the sphere.
 
-* **Two caps.** For `f = h²` the critical set is the equator `h = 0` and the two poles
-  (`TauCeti.criticalPoints_sq_comp_sphereHeight`). The equator is a Morse–Bott critical
-  submanifold of index `0`, and both poles are nondegenerate critical points of index `n`. When
-  `n ≥ 2` these are the three critical components, and they form a Morse–Bott family
-  (`TauCeti.exists_isMorseBottFamily_sq_comp_sphereHeight`).
-* **Four critical levels.** For `f = b h - h³` with `0 < b < 3` put `a = √(b / 3)`, which lies
-  in `(0, 1)`. The critical set consists of the latitudes `h = -a` and `h = a` and the two poles
-  (`TauCeti.criticalPoints_mul_sub_pow_three_comp_sphereHeight`). The latitude `h = -a` is a
-  Morse–Bott critical submanifold of index `0` with value `-2ab/3`; the south pole is a
-  nondegenerate local maximum of index `n` with value `1 - b`; the north pole is a nondegenerate
-  local minimum of index `0` with value `b - 1`; and the latitude `h = a` is a Morse–Bott critical
-  submanifold of index `1` with value `2ab/3`. For `b = 5/4` these values are
-  `-5a/6 < -1/4 < 1/4 < 5a/6`. When `n ≥ 2` the latitudes are connected, so the critical set has
+* *Two caps.* For $`f = h^2` the critical set is the equator $`h = 0` and the two poles
+  ({name}`TauCeti.criticalPoints_sq_comp_sphereHeight`). The equator is a Morse–Bott critical
+  submanifold of index $`0`, and both poles are nondegenerate critical points of index $`n`. When
+  $`n \ge 2` these are the three critical components, and they form a Morse–Bott family
+  ({forward}`TauCeti.exists_isMorseBottFamily_sq_comp_sphereHeight`).
+* *Four critical levels.* For $`f = b h - h^3` with $`0 < b < 3` put $`a = \sqrt{b / 3}`, which lies
+  in $`(0, 1)`. The critical set consists of the latitudes $`h = -a` and $`h = a` and the two poles
+  ({forward}`TauCeti.criticalPoints_mul_sub_pow_three_comp_sphereHeight`). The latitude $`h = -a` is
+  a Morse–Bott critical submanifold of index $`0` with value $`-2ab/3`; the south pole is a
+  nondegenerate local maximum of index $`n` with value $`1 - b`; the north pole is a nondegenerate
+  local minimum of index $`0` with value $`b - 1`; and the latitude $`h = a` is a Morse–Bott
+  critical submanifold of index $`1` with value $`2ab/3`. For $`b = 5/4` these values are
+  $`-5a/6 < -1/4 < 1/4 < 5a/6`. When $`n \ge 2` the latitudes are connected, so the critical set has
   four components, which form a Morse–Bott family
-  (`TauCeti.exists_isMorseBottFamily_mul_sub_pow_three_comp_sphereHeight`); on `S²` their negative
-  normal ranks in this order are `0, 2, 0, 1`.
+  ({forward}`TauCeti.exists_isMorseBottFamily_mul_sub_pow_three_comp_sphereHeight`); on $`S^2` their
+  negative normal ranks in this order are $`0, 2, 0, 1`.
 
 The pointwise Morse–Bott statements are made for any smooth embedding of a hypersurface into the
-level, such as, when `n ≥ 1`, the inclusion of the level with the atlas
-`TauCeti.regularLevelChartedSpace`. The Morse index statements are made pointwise.
+level, such as, when $`n \ge 1`, the inclusion of the level with the atlas
+{name}`TauCeti.regularLevelChartedSpace`. The Morse index statements are made pointwise.
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -80,21 +86,23 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-! ### The poles -/
 
-/-- The north pole is a nondegenerate critical point of `φ ∘ h` when `φ'(1) ≠ 0`. -/
+/-- The north pole is a nondegenerate critical point of $`\varphi \circ h` when
+$`\varphi'(1) \ne 0`. -/
 theorem isManifoldNondegenerateCriticalPoint_comp_sphereHeight_self (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ 1) (hφ' : deriv φ 1 ≠ 0) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) (φ ∘ sphereHeight v) v :=
   (isManifoldNondegenerateCriticalPoint_sphereHeight_self v).scalar_comp
     (by rwa [sphereHeight_self]) (by rwa [sphereHeight_self])
 
-/-- The south pole is a nondegenerate critical point of `φ ∘ h` when `φ'(-1) ≠ 0`. -/
+/-- The south pole is a nondegenerate critical point of $`\varphi \circ h` when
+$`\varphi'(-1) \ne 0`. -/
 theorem isManifoldNondegenerateCriticalPoint_comp_sphereHeight_neg (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ (-1)) (hφ' : deriv φ (-1) ≠ 0) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) (φ ∘ sphereHeight v) (-v) :=
   (isManifoldNondegenerateCriticalPoint_sphereHeight_neg v).scalar_comp
     (by rwa [sphereHeight_neg_self]) (by rwa [sphereHeight_neg_self])
 
-/-- The Morse index of `φ ∘ h` at the north pole is `n` when `φ'(1) > 0`. -/
+/-- The Morse index of $`\varphi \circ h` at the north pole is {lean}`n` when $`\varphi'(1) > 0`. -/
 theorem manifoldMorseIndex_comp_sphereHeight_self_of_pos (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ 1) (hφ' : 0 < deriv φ 1) :
     manifoldMorseIndex (𝓡 n) (φ ∘ sphereHeight v) v = n := by
@@ -102,7 +110,7 @@ theorem manifoldMorseIndex_comp_sphereHeight_self_of_pos (v : sphere (0 : E) 1)
     (by rwa [sphereHeight_self]) (by simp) (by rwa [sphereHeight_self]),
     manifoldMorseIndex_sphereHeight_self]
 
-/-- The Morse index of `φ ∘ h` at the north pole is `0` when `φ'(1) < 0`. -/
+/-- The Morse index of $`\varphi \circ h` at the north pole is $`0` when $`\varphi'(1) < 0`. -/
 theorem manifoldMorseIndex_comp_sphereHeight_self_of_neg (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ 1) (hφ' : deriv φ 1 < 0) :
     manifoldMorseIndex (𝓡 n) (φ ∘ sphereHeight v) v = 0 := by
@@ -112,7 +120,7 @@ theorem manifoldMorseIndex_comp_sphereHeight_self_of_neg (v : sphere (0 : E) 1)
   rw [manifoldMorseIndex_sphereHeight_self, finrank_euclideanSpace_fin] at h
   omega
 
-/-- The Morse index of `φ ∘ h` at the south pole is `0` when `φ'(-1) > 0`. -/
+/-- The Morse index of $`\varphi \circ h` at the south pole is $`0` when $`\varphi'(-1) > 0`. -/
 theorem manifoldMorseIndex_comp_sphereHeight_neg_of_pos (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ (-1)) (hφ' : 0 < deriv φ (-1)) :
     manifoldMorseIndex (𝓡 n) (φ ∘ sphereHeight v) (-v) = 0 := by
@@ -120,7 +128,8 @@ theorem manifoldMorseIndex_comp_sphereHeight_neg_of_pos (v : sphere (0 : E) 1)
     (by rwa [sphereHeight_neg_self]) (by simp) (by rwa [sphereHeight_neg_self]),
     manifoldMorseIndex_sphereHeight_neg]
 
-/-- The Morse index of `φ ∘ h` at the south pole is `n` when `φ'(-1) < 0`. -/
+/-- The Morse index of $`\varphi \circ h` at the south pole is {lean}`n` when $`\varphi'(-1) < 0`.
+-/
 theorem manifoldMorseIndex_comp_sphereHeight_neg_of_neg (v : sphere (0 : E) 1)
     (hφ : ContDiffAt ℝ 2 φ (-1)) (hφ' : deriv φ (-1) < 0) :
     manifoldMorseIndex (𝓡 n) (φ ∘ sphereHeight v) (-v) = n := by
@@ -138,9 +147,9 @@ variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolog
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S] {k : ℕ∞ω}
   {i : SmoothEmbedding J (𝓡 n) k S (sphere (0 : E) 1)} {v : sphere (0 : E) 1} {c : ℝ}
 
-/-- **The critical latitudes of `φ ∘ h` are Morse–Bott.** A hypersurface embedded in the latitude
-`h = c`, `c ≠ ±1`, is a nondegenerate critical submanifold of `φ ∘ h` when `φ'(c) = 0` and
-`φ''(c) ≠ 0`. -/
+/-- *The critical latitudes of $`\varphi \circ h` are Morse–Bott.* A hypersurface embedded in the
+latitude $`h = c`, $`c \ne \pm1`, is a nondegenerate critical submanifold of $`\varphi \circ h` when
+$`\varphi'(c) = 0` and $`\varphi''(c) \ne 0`. -/
 theorem SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_sphereHeight (hk : k ≠ 0)
     (hi : ∀ s, sphereHeight v (i s) = c) (hc₁ : c ≠ 1) (hc₂ : c ≠ -1)
     (hdim : finrank ℝ E' + 1 = n) (hφ : ContDiffAt ℝ 2 φ c) (hφ' : deriv φ c = 0)
@@ -150,8 +159,8 @@ theorem SmoothEmbedding.isNondegenerateCriticalSubmanifold_comp_sphereHeight (hk
     (fun s ↦ (isRegularValue_sphereHeight v hc₁ hc₂).isRegularPoint (hi s)) (by simpa using hdim)
     hφ hφ' hφ''
 
-/-- The Morse index of `φ ∘ h` at a point of a latitude `h = c`, `c ≠ ±1`, with `φ'(c) = 0` and
-`φ''(c) < 0` is `1`. -/
+/-- The Morse index of $`\varphi \circ h` at a point of a latitude $`h = c`, $`c \ne \pm1`, with
+$`\varphi'(c) = 0` and $`\varphi''(c) < 0` is $`1`. -/
 theorem manifoldMorseIndex_comp_sphereHeight_eq_one_of_iteratedDeriv_two_neg
     {x : sphere (0 : E) 1} (hx : sphereHeight v x = c) (hc₁ : c ≠ 1) (hc₂ : c ≠ -1)
     (hφ : ContDiffAt ℝ 2 φ c) (hφ' : deriv φ c = 0) (hφ'' : iteratedDeriv 2 φ c < 0) :
@@ -161,111 +170,113 @@ theorem manifoldMorseIndex_comp_sphereHeight_eq_one_of_iteratedDeriv_two_neg
     (contMDiff_sphereHeight v x) ((isRegularValue_sphereHeight v hc₁ hc₂).isRegularPoint rfl)
     hφ hφ' hφ''
 
-/-! ### Two caps: the function `h²` -/
+/-! ### Two caps: the function $`h^2` -/
 
-/-- **The equator is a Morse–Bott critical submanifold of `h²`.** -/
+/-- *The equator is a Morse–Bott critical submanifold of $`h^2`.* -/
 theorem SmoothEmbedding.isNondegenerateCriticalSubmanifold_sq_comp_sphereHeight (hk : k ≠ 0)
     (hi : ∀ s, sphereHeight v (i s) = 0) (hdim : finrank ℝ E' + 1 = n) :
     i.IsNondegenerateCriticalSubmanifold ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) :=
   i.isNondegenerateCriticalSubmanifold_comp_sphereHeight hk hi zero_ne_one (by norm_num) hdim
     (by fun_prop) (by simp) (by simp)
 
-/-- The Morse index of `h²` along the equator is `0`. -/
+/-- The Morse index of $`h^2` along the equator is $`0`. -/
 theorem manifoldMorseIndex_sq_comp_sphereHeight_of_eq_zero {x : sphere (0 : E) 1}
     (hx : sphereHeight v x = 0) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) x = 0 :=
   manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg (contMDiff_sphereHeight v x)
     (by fun_prop) (by rw [hx]; simp) (by simp)
 
-/-- The north pole is a nondegenerate critical point of `h²`. -/
+/-- The north pole is a nondegenerate critical point of $`h^2`. -/
 theorem isManifoldNondegenerateCriticalPoint_sq_comp_sphereHeight_self (v : sphere (0 : E) 1) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) v :=
   isManifoldNondegenerateCriticalPoint_comp_sphereHeight_self v (by fun_prop) (by simp)
 
-/-- The south pole is a nondegenerate critical point of `h²`. -/
+/-- The south pole is a nondegenerate critical point of $`h^2`. -/
 theorem isManifoldNondegenerateCriticalPoint_sq_comp_sphereHeight_neg (v : sphere (0 : E) 1) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) (-v) :=
   isManifoldNondegenerateCriticalPoint_comp_sphereHeight_neg v (by fun_prop) (by simp)
 
-/-- The Morse index of `h²` at the north pole is `n`. -/
+/-- The Morse index of $`h^2` at the north pole is {lean}`n`. -/
 theorem manifoldMorseIndex_sq_comp_sphereHeight_self (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) v = n :=
   manifoldMorseIndex_comp_sphereHeight_self_of_pos v (by fun_prop) (by simp)
 
-/-- The Morse index of `h²` at the south pole is `n`. -/
+/-- The Morse index of $`h^2` at the south pole is {lean}`n`. -/
 theorem manifoldMorseIndex_sq_comp_sphereHeight_neg (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v) (-v) = n :=
   manifoldMorseIndex_comp_sphereHeight_neg_of_neg v (by fun_prop) (by simp)
 
-/-! ### Four critical levels: the function `b h - h³` -/
+/-! ### Four critical levels: the function $`b h - h^3` -/
 
 variable {b : ℝ}
 
-/-- The derivative of `b t - t³` is `b - 3 t²`. -/
+/-- The derivative of $`b t - t^3` is $`b - 3 t^2`. -/
 theorem deriv_mul_sub_pow_three :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) = fun t ↦ b - 3 * t ^ 2 :=
   funext fun t ↦ (((hasDerivAt_id t).const_mul b).fun_sub (hasDerivAt_pow 3 t)).deriv.trans
     (by simp)
 
-/-- The second derivative of `b t - t³` is `-6 t`. -/
+/-- The second derivative of $`b t - t^3` is {lean}`-6 * t`. -/
 private theorem iteratedDeriv_two_mul_sub_pow_three (t : ℝ) :
     iteratedDeriv 2 (fun t : ℝ ↦ b * t - t ^ 3) t = -6 * t := by
   rw [iteratedDeriv_succ, iteratedDeriv_one, deriv_mul_sub_pow_three]
   exact (((hasDerivAt_pow 2 t).const_mul 3).const_sub b).deriv.trans (by ring)
 
-/-- For `0 ≤ b`, the square of the critical latitude `√(b / 3)` is `b / 3`. -/
+/-- For $`0 \le b`, the square of the critical latitude $`\sqrt{b / 3}` is $`b / 3`. -/
 theorem sq_sqrt_div_three (hb : 0 ≤ b) : √(b / 3) ^ 2 = b / 3 :=
   Real.sq_sqrt (by positivity)
 
-/-- The derivative of `b t - t³` vanishes where `t² = b / 3`, in particular at `t = ±√(b / 3)`. -/
+/-- The derivative of $`b t - t^3` vanishes where $`t^2 = b / 3`, in particular at
+$`t = \pm\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_eq_zero_of_sq_eq {t : ℝ} (ht : t ^ 2 = b / 3) :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) t = 0 := by
   simp only [deriv_mul_sub_pow_three, ht]
   ring
 
-/-- For `0 ≤ b`, the derivative of `b t - t³` vanishes at `√(b / 3)`. -/
+/-- For $`0 \le b`, the derivative of $`b t - t^3` vanishes at $`\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_sqrt_eq_zero (hb : 0 ≤ b) :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) √(b / 3) = 0 :=
   deriv_mul_sub_pow_three_eq_zero_of_sq_eq (sq_sqrt_div_three hb)
 
-/-- For `0 ≤ b`, the derivative of `b t - t³` vanishes at `-√(b / 3)`. -/
+/-- For $`0 \le b`, the derivative of $`b t - t^3` vanishes at $`-\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_neg_sqrt_eq_zero (hb : 0 ≤ b) :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) (-√(b / 3)) = 0 :=
   deriv_mul_sub_pow_three_eq_zero_of_sq_eq ((neg_sq _).trans (sq_sqrt_div_three hb))
 
-/-- The derivative of `b t - t³` is negative below `-√(b / 3)`. -/
+/-- The derivative of $`b t - t^3` is negative below $`-\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_neg_of_lt_neg_sqrt {t : ℝ} (ht : t < -√(b / 3)) :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) t < 0 := by
   have h := (Real.sqrt_lt' ((Real.sqrt_nonneg _).trans_lt (lt_neg.1 ht))).1 (lt_neg.1 ht)
   simp only [deriv_mul_sub_pow_three]
   linarith [neg_sq t]
 
-/-- The derivative of `b t - t³` is positive strictly between `-√(b / 3)` and `√(b / 3)`. -/
+/-- The derivative of $`b t - t^3` is positive strictly between $`-\sqrt{b / 3}` and
+$`\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_pos_of_mem_Ioo {t : ℝ} (ht : t ∈ Ioo (-√(b / 3)) √(b / 3)) :
     0 < deriv (fun t : ℝ ↦ b * t - t ^ 3) t := by
   have h := (Real.lt_sqrt (abs_nonneg t)).1 (abs_lt.2 ht)
   simp only [deriv_mul_sub_pow_three]
   linarith [sq_abs t]
 
-/-- The derivative of `b t - t³` is negative above `√(b / 3)`. -/
+/-- The derivative of $`b t - t^3` is negative above $`\sqrt{b / 3}`. -/
 theorem deriv_mul_sub_pow_three_neg_of_sqrt_lt {t : ℝ} (ht : √(b / 3) < t) :
     deriv (fun t : ℝ ↦ b * t - t ^ 3) t < 0 := by
   have h := (Real.sqrt_lt' ((Real.sqrt_nonneg _).trans_lt ht)).1 ht
   simp only [deriv_mul_sub_pow_three]
   linarith
 
-/-- For `0 < b < 3`, the critical latitude `√(b / 3)` lies strictly between `0` and `1`. -/
+/-- For $`0 < b < 3`, the critical latitude $`\sqrt{b / 3}` lies strictly between $`0` and $`1`. -/
 theorem sqrt_div_three_mem_Ioo (hb₀ : 0 < b) (hb₃ : b < 3) : √(b / 3) ∈ Ioo 0 1 :=
   ⟨Real.sqrt_pos.2 (by positivity), (Real.sqrt_lt' one_pos).2 (by linarith)⟩
 
-/-- For `0 < b`, the second derivative of `b t - t³` at `√(b / 3)` is negative. -/
+/-- For $`0 < b`, the second derivative of $`b t - t^3` at $`\sqrt{b / 3}` is negative. -/
 private theorem iteratedDeriv_two_mul_sub_pow_three_sqrt_neg (hb₀ : 0 < b) :
     iteratedDeriv 2 (fun t : ℝ ↦ b * t - t ^ 3) √(b / 3) < 0 := by
   rw [iteratedDeriv_two_mul_sub_pow_three]
   linarith [Real.sqrt_pos.2 (by positivity : 0 < b / 3)]
 
-/-- **The critical points of `b h - h³`** for `0 ≤ b` are the latitudes `h = ±√(b / 3)` and the
-two poles. -/
+/-- *The critical points of $`b h - h^3`* for $`0 \le b` are the latitudes $`h = \pm\sqrt{b / 3}`
+and the two poles. -/
 theorem criticalPoints_mul_sub_pow_three_comp_sphereHeight (hb : 0 ≤ b) (v : sphere (0 : E) 1) :
     criticalPoints (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) =
       sphereHeight v ⁻¹' {-√(b / 3), √(b / 3)} ∪ {v, -v} := by
@@ -276,27 +287,27 @@ theorem criticalPoints_mul_sub_pow_three_comp_sphereHeight (hb : 0 ≤ b) (v : s
   rw [← sq_eq_sq_iff_eq_or_eq_neg.trans or_comm, sq_sqrt_div_three hb]
   constructor <;> intro h <;> linarith
 
-/-- The value of `b h - h³` at the north pole is `b - 1`. -/
+/-- The value of $`b h - h^3` at the north pole is $`b - 1`. -/
 theorem mul_sub_pow_three_comp_sphereHeight_self (v : sphere (0 : E) 1) :
     ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) v = b - 1 := by
   simp
 
-/-- The value of `b h - h³` at the south pole is `1 - b`. -/
+/-- The value of $`b h - h^3` at the south pole is $`1 - b`. -/
 theorem mul_sub_pow_three_comp_sphereHeight_neg (v : sphere (0 : E) 1) :
     ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) (-v) = 1 - b := by
   simp only [comp_apply, sphereHeight_neg_self]
   ring
 
-/-- For `0 ≤ b`, the value of `b h - h³` on the latitude `h = √(b / 3)` is
-`(2 b / 3) √(b / 3)`. -/
+/-- For $`0 \le b`, the value of $`b h - h^3` on the latitude $`h = \sqrt{b / 3}` is
+$`(2 b / 3) \sqrt{b / 3}`. -/
 theorem mul_sub_pow_three_comp_sphereHeight_of_eq_sqrt (hb : 0 ≤ b) {x : sphere (0 : E) 1}
     (hx : sphereHeight v x = √(b / 3)) :
     ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) x = 2 * b / 3 * √(b / 3) := by
   simp only [comp_apply, hx]
   linear_combination -√(b / 3) * sq_sqrt_div_three hb
 
-/-- For `0 ≤ b`, the value of `b h - h³` on the latitude `h = -√(b / 3)` is
-`-(2 b / 3) √(b / 3)`. -/
+/-- For $`0 \le b`, the value of $`b h - h^3` on the latitude $`h = -\sqrt{b / 3}` is
+$`-(2 b / 3) \sqrt{b / 3}`. -/
 theorem mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt (hb : 0 ≤ b) {x : sphere (0 : E) 1}
     (hx : sphereHeight v x = -√(b / 3)) :
     ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) x = -(2 * b / 3 * √(b / 3)) := by
@@ -305,8 +316,8 @@ theorem mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt (hb : 0 ≤ b) {x : s
 
 namespace SmoothEmbedding
 
-/-- For `0 < b < 3`, the latitude `h = √(b / 3)` is a Morse–Bott critical submanifold of
-`b h - h³`. -/
+/-- For $`0 < b < 3`, the latitude $`h = \sqrt{b / 3}` is a Morse–Bott critical submanifold of
+$`b h - h^3`. -/
 theorem isNondegenerateCriticalSubmanifold_mul_sub_pow_three_comp_sphereHeight_of_eq_sqrt
     (hk : k ≠ 0) (hb₀ : 0 < b) (hb₃ : b < 3) (hi : ∀ s, sphereHeight v (i s) = √(b / 3))
     (hdim : finrank ℝ E' + 1 = n) :
@@ -319,8 +330,8 @@ theorem isNondegenerateCriticalSubmanifold_mul_sub_pow_three_comp_sphereHeight_o
 
 end SmoothEmbedding
 
-/-- For `0 < b < 3`, the Morse index of `b h - h³` at a point of the latitude `h = √(b / 3)` is
-`1`. -/
+/-- For $`0 < b < 3`, the Morse index of $`b h - h^3` at a point of the latitude $`h = \sqrt{b / 3}`
+is $`1`. -/
 theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_sqrt (hb₀ : 0 < b)
     (hb₃ : b < 3) {x : sphere (0 : E) 1} (hx : sphereHeight v x = √(b / 3)) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) x = 1 := by
@@ -332,8 +343,8 @@ theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_sqrt (hb₀
 
 namespace SmoothEmbedding
 
-/-- For `0 < b < 3`, the latitude `h = -√(b / 3)` is a Morse–Bott critical submanifold of
-`b h - h³`. -/
+/-- For $`0 < b < 3`, the latitude $`h = -\sqrt{b / 3}` is a Morse–Bott critical submanifold of
+$`b h - h^3`. -/
 theorem isNondegenerateCriticalSubmanifold_mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt
     (hk : k ≠ 0) (hb₀ : 0 < b) (hb₃ : b < 3) (hi : ∀ s, sphereHeight v (i s) = -√(b / 3))
     (hdim : finrank ℝ E' + 1 = n) :
@@ -347,8 +358,8 @@ theorem isNondegenerateCriticalSubmanifold_mul_sub_pow_three_comp_sphereHeight_o
 
 end SmoothEmbedding
 
-/-- For `0 ≤ b`, the Morse index of `b h - h³` at a point of the latitude `h = -√(b / 3)` is
-`0`. -/
+/-- For $`0 \le b`, the Morse index of $`b h - h^3` at a point of the latitude $`h = -\sqrt{b / 3}`
+is $`0`. -/
 theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt (hb : 0 ≤ b)
     {x : sphere (0 : E) 1} (hx : sphereHeight v x = -√(b / 3)) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) x = 0 := by
@@ -358,14 +369,14 @@ theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt (h
   rw [iteratedDeriv_two_mul_sub_pow_three, hx]
   nlinarith [Real.sqrt_nonneg (b / 3)]
 
-/-- For `b ≠ 3`, the north pole is a nondegenerate critical point of `b h - h³`. -/
+/-- For $`b \ne 3`, the north pole is a nondegenerate critical point of $`b h - h^3`. -/
 theorem isManifoldNondegenerateCriticalPoint_mul_sub_pow_three_comp_sphereHeight_self
     (hb : b ≠ 3) (v : sphere (0 : E) 1) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) v :=
   isManifoldNondegenerateCriticalPoint_comp_sphereHeight_self v (by fun_prop)
     (by simpa [deriv_mul_sub_pow_three, sub_eq_zero] using hb)
 
-/-- For `b ≠ 3`, the south pole is a nondegenerate critical point of `b h - h³`. -/
+/-- For $`b \ne 3`, the south pole is a nondegenerate critical point of $`b h - h^3`. -/
 theorem isManifoldNondegenerateCriticalPoint_mul_sub_pow_three_comp_sphereHeight_neg
     (hb : b ≠ 3) (v : sphere (0 : E) 1) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v)
@@ -373,14 +384,15 @@ theorem isManifoldNondegenerateCriticalPoint_mul_sub_pow_three_comp_sphereHeight
   isManifoldNondegenerateCriticalPoint_comp_sphereHeight_neg v (by fun_prop)
     (by simpa [deriv_mul_sub_pow_three, sub_eq_zero] using hb)
 
-/-- For `b < 3`, the Morse index of `b h - h³` at the north pole, a local minimum, is `0`. -/
+/-- For $`b < 3`, the Morse index of $`b h - h^3` at the north pole, a local minimum, is $`0`. -/
 theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_self (hb : b < 3)
     (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) v = 0 :=
   manifoldMorseIndex_comp_sphereHeight_self_of_neg v (by fun_prop)
     (by simp only [deriv_mul_sub_pow_three]; linarith)
 
-/-- For `b < 3`, the Morse index of `b h - h³` at the south pole, a local maximum, is `n`. -/
+/-- For $`b < 3`, the Morse index of $`b h - h^3` at the south pole, a local maximum, is {lean}`n`.
+-/
 theorem manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_neg (hb : b < 3)
     (v : sphere (0 : E) 1) :
     manifoldMorseIndex (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v) (-v) = n :=
@@ -393,8 +405,8 @@ end Latitude
 
 section Family
 
-/-- The critical points of `φ` strictly between `-1` and `1`, the heights of the critical latitudes
-of `φ ∘ h`. -/
+/-- The critical points of {lean}`φ` strictly between $`-1` and $`1`, the heights of the critical
+latitudes of $`\varphi \circ h`. -/
 private abbrev CriticalHeight (φ : ℝ → ℝ) : Type := {t : ℝ // t ∈ Ioo (-1) 1 ∧ deriv φ t = 0}
 
 private theorem CriticalHeight.val_ne_one (t : CriticalHeight φ) : (t : ℝ) ≠ 1 :=
@@ -403,14 +415,14 @@ private theorem CriticalHeight.val_ne_one (t : CriticalHeight φ) : (t : ℝ) �
 private theorem CriticalHeight.val_ne_neg_one (t : CriticalHeight φ) : (t : ℝ) ≠ -1 :=
   t.property.1.1.ne'
 
-/-- The height of a critical level of `φ ∘ h`: the poles `1` and `-1`, indexed by `Bool`, and the
-critical points of `φ` in `(-1, 1)`. -/
+/-- The height of a critical level of $`\varphi \circ h`: the poles $`1` and $`-1`, indexed by
+{name}`Bool`, and the critical points of {lean}`φ` in $`(-1, 1)`. -/
 private def levelHeight : Bool ⊕ CriticalHeight φ → ℝ
   | .inl b => cond b 1 (-1)
   | .inr t => t
 
-/-- The dimension of a critical level of `φ ∘ h` on `Sⁿ`: `0` at the poles, `n - 1` along the
-latitudes. -/
+/-- The dimension of a critical level of $`\varphi \circ h` on $`S^n`: $`0` at the poles, $`n - 1`
+along the latitudes. -/
 private def levelDim (n : ℕ) : Bool ⊕ CriticalHeight φ → ℕ
   | .inl _ => 0
   | .inr _ => n - 1
@@ -438,8 +450,9 @@ private theorem finrank_sub_finrank_eq_levelDim_inr (t : CriticalHeight φ) :
     finrank ℝ (EuclideanSpace ℝ (Fin n)) - finrank ℝ ℝ = levelDim (φ := φ) n (.inr t) := by
   simp [levelDim]
 
-/-- The atlases of the critical levels of `φ ∘ h`: a pole is a point, modelled on `ℝ⁰`, and a
-critical latitude is a regular level of `h`, with the atlas `TauCeti.regularLevelChartedSpace`. -/
+/-- The atlases of the critical levels of $`\varphi \circ h`: a pole is a point, modelled on
+$`\mathbb{R}^0`, and a critical latitude is a regular level of $`h`, with the atlas
+{name}`TauCeti.regularLevelChartedSpace`. -/
 @[instance_reducible]
 private noncomputable def levelChartedSpace (v : sphere (0 : E) 1) :
     ∀ a, ChartedSpace (Fin (levelDim (φ := φ) n a) → ℝ)
@@ -453,7 +466,7 @@ private noncomputable def levelChartedSpace (v : sphere (0 : E) 1) :
 
 attribute [local instance] levelChartedSpace
 
-/-- The inclusions of the critical levels of `φ ∘ h`, as smooth embeddings. -/
+/-- The inclusions of the critical levels of $`\varphi \circ h`, as smooth embeddings. -/
 private noncomputable def levelEmbedding (v : sphere (0 : E) 1) :
     ∀ a, SmoothEmbedding 𝓘(ℝ, Fin (levelDim (φ := φ) n a) → ℝ) (𝓡 n) ∞
       {x : sphere (0 : E) 1 // sphereHeight v x = levelHeight a} (sphere (0 : E) 1)
@@ -504,8 +517,8 @@ private theorem levelDim_eq_ite (a : Bool ⊕ CriticalHeight φ) :
   · cases b <;> simp [levelDim, levelHeight]
   · simp [levelDim, levelHeight, CriticalHeight.val_ne_one, CriticalHeight.val_ne_neg_one]
 
-/-- The height of a critical point of `φ ∘ h` is that of a pole or a critical point of `φ` in
-`(-1, 1)`. -/
+/-- The height of a critical point of $`\varphi \circ h` is that of a pole or a critical point of
+{lean}`φ` in $`(-1, 1)`. -/
 private theorem sphereHeight_mem_range_levelHeight {v x : sphere (0 : E) 1} (hφ : ContDiff ℝ ∞ φ)
     (hx : x ∈ criticalPoints (𝓡 n) (φ ∘ sphereHeight v)) :
     sphereHeight v x ∈ range (levelHeight (φ := φ)) := by
@@ -521,13 +534,14 @@ private theorem sphereHeight_mem_range_levelHeight {v x : sphere (0 : E) 1} (hφ
   · simp only [mem_insert_iff, mem_singleton_iff] at hx
     rcases hx with rfl | rfl <;> simp
 
-/-- **Functions of the height are Morse–Bott.** On the unit sphere `Sⁿ` with `n ≥ 2`, let `φ` be
-smooth with `φ'(±1) ≠ 0` and with `φ''(c) ≠ 0` at every critical point `c ∈ (-1, 1)` of `φ`. Then
-`φ ∘ h` is a Morse–Bott function whose critical components are the two poles and the latitudes
-`h = c` at the critical points `c ∈ (-1, 1)` of `φ`, each latitude being connected. Precisely,
-the inclusions of the levels `h = c a`, for an injective family of heights `c` running through
-`1`, `-1` and these critical points, are smooth embeddings, with model dimension `d a` equal to
-`0` at the poles and `n - 1` along the latitudes, and they form a Morse–Bott family for `φ ∘ h`. -/
+/-- *Functions of the height are Morse–Bott.* On the unit sphere $`S^n` with $`n \ge 2`, let
+{lean}`φ` be smooth with $`\varphi'(\pm1) \ne 0` and with $`\varphi''(c) \ne 0` at every critical
+point $`c \in (-1, 1)` of {lean}`φ`. Then $`\varphi \circ h` is a Morse–Bott function whose critical
+components are the two poles and the latitudes $`h = c` at the critical points $`c \in (-1, 1)` of
+{lean}`φ`, each latitude being connected. Precisely, the inclusions of the levels $`h = c(a)`, for
+an injective family of heights $`c` running through $`1`, $`-1` and these critical points, are
+smooth embeddings, with model dimension $`d(a)` equal to $`0` at the poles and $`n - 1` along the
+latitudes, and they form a Morse–Bott family for $`\varphi \circ h`. -/
 theorem exists_isMorseBottFamily_comp_sphereHeight (hn : 2 ≤ n) (v : sphere (0 : E) 1)
     (hφ : ContDiff ℝ ∞ φ) (hφ₁ : deriv φ 1 ≠ 0) (hφ₂ : deriv φ (-1) ≠ 0)
     (hφ'' : ∀ c ∈ Ioo (-1) 1, deriv φ c = 0 → iteratedDeriv 2 φ c ≠ 0) :
@@ -575,10 +589,10 @@ theorem exists_isMorseBottFamily_comp_sphereHeight (hn : 2 ≤ n) (v : sphere (0
   · obtain ⟨a, ha⟩ := sphereHeight_mem_range_levelHeight hφ hx
     exact mem_iUnion.2 ⟨a, by rw [hrange]; exact ha.symm⟩
 
-/-- **The critical components of a function of the height are its critical levels.** Under the
-hypotheses of `TauCeti.exists_isMorseBottFamily_comp_sphereHeight`, the connected component of a
-critical point `x` of `φ ∘ h` in the critical set is the level of `h` through `x`: a pole, or a
-whole critical latitude. -/
+/-- *The critical components of a function of the height are its critical levels.* Under the
+hypotheses of {name}`TauCeti.exists_isMorseBottFamily_comp_sphereHeight`, the connected component of
+a critical point {lean}`x` of $`\varphi \circ h` in the critical set is the level of $`h` through
+{lean}`x`: a pole, or a whole critical latitude. -/
 theorem connectedComponentIn_criticalPoints_comp_sphereHeight (hn : 2 ≤ n)
     (v : sphere (0 : E) 1) (hφ : ContDiff ℝ ∞ φ) (hφ₁ : deriv φ 1 ≠ 0)
     (hφ₂ : deriv φ (-1) ≠ 0) (hφ'' : ∀ c ∈ Ioo (-1) 1, deriv φ c = 0 → iteratedDeriv 2 φ c ≠ 0)
@@ -590,9 +604,9 @@ theorem connectedComponentIn_criticalPoints_comp_sphereHeight (hn : 2 ≤ n)
   obtain ⟨a, s, rfl⟩ := mem_iUnion.1 (hfam.criticalPoints_subset_iUnion_range hx)
   rw [← hfam.range_eq_connectedComponentIn a s, hi, Subtype.range_coe_subtype, s.property]
 
-/-- **The two-cap function is Morse–Bott.** On `Sⁿ` with `n ≥ 2`, the critical components of
-`h²` are the two poles and the equator `h = 0`: the inclusions of the levels `h = 1`, `h = -1` and
-`h = 0` form a Morse–Bott family for `h²`. -/
+/-- *The two-cap function is Morse–Bott.* On $`S^n` with $`n \ge 2`, the critical components of
+$`h^2` are the two poles and the equator $`h = 0`: the inclusions of the levels $`h = 1`, $`h = -1`
+and $`h = 0` form a Morse–Bott family for $`h^2`. -/
 theorem exists_isMorseBottFamily_sq_comp_sphereHeight (hn : 2 ≤ n) (v : sphere (0 : E) 1) :
     ∃ (ι : Type) (c : ι → ℝ) (d : ι → ℕ)
       (_ : ∀ a, ChartedSpace (Fin (d a) → ℝ) {x : sphere (0 : E) 1 // sphereHeight v x = c a})
@@ -611,12 +625,12 @@ theorem exists_isMorseBottFamily_sq_comp_sphereHeight (hn : 2 ≤ n) (v : sphere
     mem_Ioo]
   grind
 
-/-- **The four-level function is Morse–Bott.** On `Sⁿ` with `n ≥ 2` and `0 < b < 3`, put
-`a = √(b / 3)`. The critical components of `b h - h³` are the two poles and the two latitudes
-`h = ±a`: the inclusions of the levels `h = 1`, `h = -1`, `h = a` and `h = -a` form a Morse–Bott
-family for `b h - h³`. The latitude `h = -a`, the south pole, the north pole and the latitude
-`h = a` have Morse indices `0`, `n`, `0` and `1`
-(`TauCeti.manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt` and its
+/-- *The four-level function is Morse–Bott.* On $`S^n` with $`n \ge 2` and $`0 < b < 3`, put
+$`a = \sqrt{b / 3}`. The critical components of $`b h - h^3` are the two poles and the two latitudes
+$`h = \pm a`: the inclusions of the levels $`h = 1`, $`h = -1`, $`h = a` and $`h = -a` form a
+Morse–Bott family for $`b h - h^3`. The latitude $`h = -a`, the south pole, the north pole and the
+latitude $`h = a` have Morse indices $`0`, {lean}`n`, $`0` and $`1`
+({name}`TauCeti.manifoldMorseIndex_mul_sub_pow_three_comp_sphereHeight_of_eq_neg_sqrt` and its
 companions). -/
 theorem exists_isMorseBottFamily_mul_sub_pow_three_comp_sphereHeight (hn : 2 ≤ n)
     (v : sphere (0 : E) 1) {b : ℝ} (hb₀ : 0 < b) (hb₃ : b < 3) :

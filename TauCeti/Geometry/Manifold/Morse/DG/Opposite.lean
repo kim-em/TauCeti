@@ -13,95 +13,114 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea
 public import TauCeti.Geometry.Manifold.Morse.DG.TwistedComplex
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Barraud–Cornea cocycle of `-f`
+# The Barraud–Cornea cocycle of $`-f`
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f`, and record broken trajectories on levels `c` avoiding the critical values. Then `-X` is
-adapted to `-f`, which has the same critical points (`TauCeti.criticalPoints_neg`), and a broken
-trajectory of `X` from `x` to `y`, read backwards, is a broken trajectory of `-X` from `y` to `x`
-on the levels `-c` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`).
-Reading backwards reverses the composition maps
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`) and the Moore
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f`, and record broken trajectories on levels $`c` avoiding the critical values. Then $`-X` is
+adapted to $`-f`, which has the same critical points ({name}`TauCeti.criticalPoints_neg`), and a
+broken trajectory of $`X` from $`x` to $`y`, read backwards, is a broken trajectory of $`-X` from
+$`y` to $`x` on the levels $`-c`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`). Reading backwards
+reverses the composition maps
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`) and the Moore
 paths of the trajectories
-(`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
+({name}`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
 
-So a twisting chain system `S` on the trajectory spaces of `X`, graded by `ind`, gives a twisting
-chain system on the trajectory spaces of `-X`, graded by `-ind`
-(`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`): the reversed chain system
-(`TauCeti.TwistingChainSystem.reverse`), whose chain from `y` to `x` is
-`-(-1) ^ ((ind x - ind y) choose 2)` times the signed reversal of the coordinates of the chain of
-`S` from `x` to `y`, carried to the trajectory space of `-X` from `y` to `x`.
+So a twisting chain system $`S` on the trajectory spaces of $`X`, graded by $`\operatorname{ind}`,
+gives a twisting chain system on the trajectory spaces of $`-X`, graded by $`-\operatorname{ind}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`): the reversed chain system
+({name}`TauCeti.TwistingChainSystem.reverse`), whose chain from $`y` to $`x` is
+$`-(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(y)}{2}}` times the signed reversal of the
+coordinates of the chain of $`S` from $`x` to $`y`, carried to the trajectory space of $`-X` from
+$`y` to $`x`.
 
-Its Barraud–Cornea cocycle, for the same map `θ : M → Y` sending the critical points to `y₀`, is the
-transpose (`TauCeti.TwistingCocycle.transpose`) of the Barraud–Cornea cocycle of `S`, read through
-the reversal of Moore loops `C_*(Ω_{y₀} Y)ᵒᵖ → C_*(Ω_{y₀} Y)` (`TauCeti.loopChainOpReversal`)
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). The twisted
-complex of the transpose with coefficients in a left module is the DG Morse cochain complex of `f`
-(`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`), so the twisted complex of
-the cocycle of `negTwistingChainSystem` is the DG Morse cochain complex of `f`, read through loop
-reversal. This is an ingredient of the comparison between the DG Morse complex of `-f` and the DG
-Morse cochain complex of `f`, on which Poincaré duality for DG Morse homology and the Umkehr maps
-built from it rest (Barraud, Damian, Humilière and Oancea, Chapter 9); it is not that comparison
-itself.
+Its Barraud–Cornea cocycle, for the same map $`\theta : M \to Y` sending the critical points to
+$`y_0`, is the transpose ({name}`TauCeti.TwistingCocycle.transpose`) of the Barraud–Cornea cocycle
+of $`S`, read through the reversal of Moore loops
+$`C_*(\Omega_{y_0} Y)^{\mathrm{op}} \to C_*(\Omega_{y_0} Y)` ({name}`TauCeti.loopChainOpReversal`)
+({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). The
+twisted complex of the transpose with coefficients in a left module is the DG Morse cochain complex
+of $`f` ({name}`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`), so the twisted
+complex of the cocycle of
+{forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`
+is the DG Morse cochain complex of $`f`, read through loop reversal. This is an ingredient of the
+comparison between the DG Morse complex of $`-f` and the DG Morse cochain complex of $`f`, on which
+Poincaré duality for DG Morse homology and the Umkehr maps built from it rest (Barraud, Damian,
+Humilière and Oancea, Chapter 9); it is not that comparison itself.
 
-The chain of `negTwistingChainSystem` from `x` to `y` is the reversed chain of `S` from `y` to
-`x`, which represents the class of the chain of `S` up to the sign of the reversed system
-(`TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`), carried along the homeomorphism
-of trajectory spaces, which keeps the boundaries
-(`morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`). So it
-represents that signed class carried to the trajectory space of `-X`
-(`TauCeti.IsAdaptedPseudoGradient.isRepresentingChain_negTwistingChainSystem_chain`). A unit
-multiple of a fundamental class is one (`TauCeti.isFundamentalClassRel_smul_iff`), and a
+The chain of
+{forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`
+from $`x` to $`y` is the reversed chain of $`S` from $`y` to $`x`, which represents the class of the
+chain of $`S` up to the sign of the reversed system
+({name}`TauCeti.TwistingChainSystem.isRepresentingChain_reverse_chain`), carried along the
+homeomorphism of trajectory spaces, which keeps the boundaries
+({name (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff)}`morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`).
+So it represents that signed class carried to the trajectory space of $`-X`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isRepresentingChain_negTwistingChainSystem_chain`). A
+unit multiple of a fundamental class is one ({name}`TauCeti.isFundamentalClassRel_smul_iff`), and a
 homeomorphism of pairs carries fundamental classes relative to a subspace to fundamental classes
-relative to its image (`TauCeti.IsFundamentalClassRel.map_homeomorph`). Hence,
-if `S` represents fundamental classes of the trajectory spaces of `X` relative to their boundaries,
-classes generating the local homology at every unbroken trajectory, then `negTwistingChainSystem`
-represents fundamental classes of the trajectory spaces of `-X` relative to theirs
-(`exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+relative to its image ({name}`TauCeti.IsFundamentalClassRel.map_homeomorph`). Hence, if $`S`
+represents fundamental classes of the trajectory spaces of $`X` relative to their boundaries,
+classes generating the local homology at every unbroken trajectory, then
+{forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`
+represents fundamental classes of the trajectory spaces of $`-X` relative to theirs
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem)}`exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
-With the Morse index of `f` as the grading, `-ind` differs from the Morse index `n - ind` of `-f`
-by the constant `n = dim M` (`TauCeti.IsMorse.natCast_manifoldMorseIndex_neg_eq_neg_add_finrank`),
-which does not change the twisting equations. Regrading by `n`
-(`TauCeti.TwistingChainSystem.regrade`) gives a twisting chain system on the trajectory spaces of
-`-X` graded by the Morse index of `-f`
-(`TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`), the input of the DG Morse complex
-of `-f`. That complex is the twisted complex of the cocycle of `negTwistingChainSystem`, shifted by
-`n` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexNegIso`): the generator `x` sits in degree
-`ind x` there and in degree `ind x - n` in the DG Morse complex of `-f`.
+With the Morse index of $`f` as the grading, $`-\operatorname{ind}` differs from the Morse index
+$`n - \operatorname{ind}` of $`-f` by the constant $`n = \dim M`
+({name}`TauCeti.IsMorse.natCast_manifoldMorseIndex_neg_eq_neg_add_finrank`), which does not change
+the twisting equations. Regrading by $`n` ({name}`TauCeti.TwistingChainSystem.regrade`) gives a
+twisting chain system on the trajectory spaces of $`-X` graded by the Morse index of $`-f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`), the input of the DG Morse
+complex of $`-f`. That complex is the twisted complex of the cocycle of
+{forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`,
+shifted by $`n` ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexNegIso`): the generator
+$`x` sits in degree $`\operatorname{ind}(x)` there and in degree $`\operatorname{ind}(x) - n` in the
+DG Morse complex of $`-f`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`: the twisting chain system on the
-  trajectory spaces of `-X` obtained by reading a twisting chain system of `X` backwards.
-* `TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`: the same chains, graded by the
-  Morse index of `-f`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexNegIso`: the DG Morse complex of `-f` of
-  `negMorseTwistingChainSystem` is the twisted complex of the cocycle of `negTwistingChainSystem`,
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`: the twisting chain system on
+  the trajectory spaces of $`-X` obtained by reading a twisting chain system of $`X` backwards.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`: the same chains, graded by
+  the Morse index of $`-f`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexNegIso`: the DG Morse complex of $`-f` of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem)}`negMorseTwistingChainSystem`
+  is the twisted complex of the cocycle of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`,
   shifted by the dimension.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem_chain`: its chains.
-* `morseLoopEvaluation_neg_comp_morseBrokenTrajectorySpaceNegHomeomorph`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient` (the full name exceeds the line length): the loop of a broken
-  trajectory read backwards is the reversed loop.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`: the
-  Barraud–Cornea cocycle of `-f` is the transposed cocycle of `f`, read through loop reversal.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negMorseTwistingChainSystem`: the
-  Barraud–Cornea cocycle of `negMorseTwistingChainSystem` is the regraded cocycle of
-  `negTwistingChainSystem`.
-* `TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply`:
-  in degree `k`, `dgMorseComplexNegIso` is the identity of the coefficients times `(-1)^(n k)`.
-* `TauCeti.IsAdaptedPseudoGradient.isRepresentingChain_negTwistingChainSystem_chain`: its chains
-  represent the classes of the chains of `S`, up to a sign, carried to the trajectory spaces of
-  `-X`.
-* `exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient` (the full name exceeds the line length): if `S` represents
-  fundamental classes relative to the boundaries, so does `negTwistingChainSystem` of `S`, on the
-  trajectory spaces of `-X`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem_chain`: its chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_neg_comp_morseBrokenTrajectorySpaceNegHomeomorph)}`morseLoopEvaluation_neg_comp_morseBrokenTrajectorySpaceNegHomeomorph`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient` (the full name exceeds the line length):
+  the loop of a broken trajectory read backwards is the reversed loop.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`: the
+  Barraud–Cornea cocycle of $`-f` is the transposed cocycle of $`f`, read through loop reversal.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negMorseTwistingChainSystem`: the
+  Barraud–Cornea cocycle of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem)}`negMorseTwistingChainSystem`
+  is the regraded cocycle of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply`:
+  in degree $`k`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexNegIso)}`dgMorseComplexNegIso` is
+  the identity of the coefficients times $`(-1)^{n k}`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isRepresentingChain_negTwistingChainSystem_chain`: its
+  chains represent the classes of the chains of $`S`, up to a sign, carried to the trajectory spaces
+  of $`-X`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem)}`exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient` (the full name exceeds the line length):
+  if $`S` represents fundamental classes relative to the boundaries, so does
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem)}`negTwistingChainSystem`
+  of $`S`, on the trajectory spaces of $`-X`.
 
 ## References
 
@@ -131,12 +150,12 @@ variable (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ 
   {Y : Type*} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
   (hθ : ∀ x : criticalPoints 𝓘(ℝ, E) f, θ x = y₀)
 
-/-- **The loop of a broken trajectory read backwards is the reversed loop.** For critical points
-`x` and `y` of `-f`, the loop at `y₀` of the backward reading of a broken trajectory `w` of `X` from
-`y` to `x`, a broken trajectory of `-X` from `x` to `y`, is the reversal of the loop of `w`. The
-levels `-c` are dense between the critical values of `-f`
-(`TauCeti.Ioo_neg_apply_subset_closure_range_neg`), and `θ` sends the critical points of `-f`, which
-are those of `f`, to `y₀`. -/
+/-- *The loop of a broken trajectory read backwards is the reversed loop.* For critical points
+{lean}`x` and {lean}`y` of $`-f`, the loop at {lean}`y₀` of the backward reading of a broken
+trajectory $`w` of {lean}`X` from {lean}`y` to {lean}`x`, a broken trajectory of $`-X` from
+{lean}`x` to {lean}`y`, is the reversal of the loop of $`w`. The levels $`-c` are dense between the
+critical values of $`-f` ({name}`TauCeti.Ioo_neg_apply_subset_closure_range_neg`), and {lean}`θ`
+sends the critical points of $`-f`, which are those of {lean}`f`, to {lean}`y₀`. -/
 theorem morseLoopEvaluation_neg_comp_morseBrokenTrajectorySpaceNegHomeomorph
     (x y : criticalPoints 𝓘(ℝ, E) (-f)) :
     (((hX.neg hf).morseLoopEvaluation hf.neg
@@ -168,11 +187,11 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f)]
   [Fintype (criticalPoints 𝓘(ℝ, E) (-f))] {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **The twisting chain system of `-X` read off from one of `X`.** A twisting chain system `S` on
-the trajectory spaces of `X`, graded by `ind`, read backwards: its reversal
-(`TauCeti.TwistingChainSystem.reverse`), carried along the homeomorphisms from the trajectory
-spaces of `X` from `x` to `y` to those of `-X` from `y` to `x`, is a twisting chain system on the
-trajectory spaces of `-X` on the levels `-c`, graded by `-ind`. -/
+/-- *The twisting chain system of $`-X` read off from one of {lean}`X`.* A twisting chain system
+{lean}`S` on the trajectory spaces of {lean}`X`, graded by {lean}`ind`, read backwards: its reversal
+({name}`TauCeti.TwistingChainSystem.reverse`), carried along the homeomorphisms from the trajectory
+spaces of {lean}`X` from $`x` to $`y` to those of $`-X` from $`y` to $`x`, is a twisting chain
+system on the trajectory spaces of $`-X` on the levels $`-c`, graded by {lean}`-ind`. -/
 noncomputable def negTwistingChainSystem
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
     TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) (-f) ↦
@@ -188,8 +207,9 @@ noncomputable def negTwistingChainSystem
       fun y z x v u ↦ hX.morseBrokenTrajectorySpaceNegHomeomorph_comp hf hc x z y (u, v)).reindex
     (Set.equivOfEq criticalPoints_neg) fun _ ↦ rfl
 
-/-- The chain of `negTwistingChainSystem` from `x` to `y` is the reversed chain of `S` from `y` to
-`x`, carried to the trajectory space of `-X` from `x` to `y`. -/
+/-- The chain of {name}`negTwistingChainSystem` from {lean}`x` to {lean}`y` is the reversed chain of
+{lean}`S` from {lean}`y` to {lean}`x`, carried to the trajectory space of $`-X` from {lean}`x` to
+{lean}`y`. -/
 @[simp]
 theorem negTwistingChainSystem_chain
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -204,11 +224,12 @@ theorem negTwistingChainSystem_chain
   -- of `-f`, which `Set.equivOfEq` identifies without moving them.
   exact TwistingChainSystem.map_chain _ _ _ _
 
-/-- **The Barraud–Cornea cocycle of `-f` is the transposed cocycle of `f`.** For a twisting chain
-system `S` on the trajectory spaces of `X`, the entry from `x` to `y` of the Barraud–Cornea cocycle
-of the twisting chain system `negTwistingChainSystem` of `-X` is the entry from `x` to `y` of the
-transpose of the Barraud–Cornea cocycle of `S`, carried from the graded opposite of
-`C_*(Ω_{y₀} Y)` to `C_*(Ω_{y₀} Y)` by the reversal of loops. -/
+/-- *The Barraud–Cornea cocycle of $`-f` is the transposed cocycle of {lean}`f`.* For a twisting
+chain system {lean}`S` on the trajectory spaces of {lean}`X`, the entry from {lean}`x` to {lean}`y`
+of the Barraud–Cornea cocycle of the twisting chain system {name}`negTwistingChainSystem` of $`-X`
+is the entry from {lean}`x` to {lean}`y` of the transpose of the Barraud–Cornea cocycle of
+{lean}`S`, carried from the graded opposite of $`C_*(\Omega_{y_0} Y)` to $`C_*(\Omega_{y_0} Y)` by
+the reversal of loops. -/
 theorem barraudCorneaCocycle_negTwistingChainSystem_m
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     (x y : criticalPoints 𝓘(ℝ, E) (-f)) :
@@ -231,17 +252,17 @@ theorem barraudCorneaCocycle_negTwistingChainSystem_m
   -- Push-forwards compose; the trajectory spaces of `-X` at the points of `f` and of `-f` agree.
   exact (LinearMap.congr_fun (cubicalChainSumMap_comp _ _) _).symm
 
-/-! ### Grading by the Morse index of `-f` -/
+/-! ### Grading by the Morse index of $`-f` -/
 
 section MorseIndex
 
-/-- **The twisting chain system of `-X` graded by the Morse index of `-f`.** For a twisting chain
-system `S` on the trajectory spaces of `X` graded by the Morse index of `f`, the backward reading
-`negTwistingChainSystem` is graded by minus the Morse index of `f`. At every critical point the
-Morse indices of `f` and `-f` add up to the dimension `n` of `M`, so moving this grading by `n`
-gives the Morse index of `-f`: the regraded system
-(`TauCeti.TwistingChainSystem.regrade`) is a twisting chain system of the kind the DG Morse
-complex of `-f` is built from. -/
+/-- *The twisting chain system of $`-X` graded by the Morse index of $`-f`.* For a twisting chain
+system {lean}`S` on the trajectory spaces of {lean}`X` graded by the Morse index of {lean}`f`, the
+backward reading {name}`negTwistingChainSystem` is graded by minus the Morse index of {lean}`f`. At
+every critical point the Morse indices of {lean}`f` and $`-f` add up to the dimension $`n` of
+{lean}`M`, so moving this grading by $`n` gives the Morse index of $`-f`: the regraded system
+({name}`TauCeti.TwistingChainSystem.regrade`) is a twisting chain system of the kind the DG Morse
+complex of $`-f` is built from. -/
 noncomputable def negMorseTwistingChainSystem
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R) :
@@ -252,7 +273,8 @@ noncomputable def negMorseTwistingChainSystem
   (hX.negTwistingChainSystem hf hc S).regrade (Module.finrank ℝ E)
     hf.natCast_manifoldMorseIndex_neg_eq_neg_add_finrank
 
-/-- The chains of `negMorseTwistingChainSystem` are those of `negTwistingChainSystem`. -/
+/-- The chains of {name}`negMorseTwistingChainSystem` are those of {name}`negTwistingChainSystem`.
+-/
 @[simp]
 theorem negMorseTwistingChainSystem_chain
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
@@ -260,9 +282,9 @@ theorem negMorseTwistingChainSystem_chain
     (hX.negMorseTwistingChainSystem hf hc S).chain = (hX.negTwistingChainSystem hf hc S).chain :=
   TwistingChainSystem.regrade_chain _ _ _
 
-/-- **The Barraud–Cornea cocycle of `negMorseTwistingChainSystem`** is the Barraud–Cornea cocycle of
-`negTwistingChainSystem`, regraded by the dimension of `M`: the two chain systems have the same
-chains. -/
+/-- *The Barraud–Cornea cocycle of {name}`negMorseTwistingChainSystem`* is the Barraud–Cornea
+cocycle of {name}`negTwistingChainSystem`, regraded by the dimension of {lean}`M`: the two chain
+systems have the same chains. -/
 theorem barraudCorneaCocycle_negMorseTwistingChainSystem
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R) :
@@ -286,16 +308,17 @@ theorem barraudCorneaCocycle_negMorseTwistingChainSystem
     exact ((hX.neg hf).barraudCorneaCocycle_m hf.neg _ _ _ _ x y).symm
 
 open CategoryTheory in
-/-- **The DG Morse complex of `-f` is the shifted twisted complex of the transposed cocycle.** For a
-twisting chain system `S` on the trajectory spaces of `X`, graded by the Morse index of `f`, the DG
-Morse complex of `-f` of `negMorseTwistingChainSystem`, with coefficients in a DG local system `𝓕`,
-is the twisted complex of the Barraud–Cornea cocycle of `negTwistingChainSystem`, graded by minus
-the Morse index of `f`, shifted by the dimension `n` of `M`. In degree `k` the isomorphism is the
-identity of the coefficients times `(-1)^(n k)`
-(`TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply`).
-The entries of that cocycle are the transposed entries of the Barraud–Cornea cocycle of `S`, read
-through the reversal of loops
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). -/
+/-- *The DG Morse complex of $`-f` is the shifted twisted complex of the transposed cocycle.* For a
+twisting chain system {lean}`S` on the trajectory spaces of {lean}`X`, graded by the Morse index of
+{lean}`f`, the DG Morse complex of $`-f` of {name}`negMorseTwistingChainSystem`, with coefficients
+in a DG local system {lean}`𝓕`, is the twisted complex of the Barraud–Cornea cocycle of
+{name}`negTwistingChainSystem`, graded by minus the Morse index of {lean}`f`, shifted by the
+dimension $`n` of {lean}`M`. In degree $`k` the isomorphism is the identity of the coefficients
+times $`(-1)^{n k}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply`).
+The entries of that cocycle are the transposed entries of the Barraud–Cornea cocycle of {lean}`S`,
+read through the reversal of loops
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). -/
 noncomputable def dgMorseComplexNegIso
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -320,8 +343,8 @@ noncomputable def dgMorseComplexNegIso
       hf.natCast_manifoldMorseIndex_neg_eq_neg_add_finrank
 
 open CategoryTheory in
-/-- **The components of `dgMorseComplexNegIso`**: in degree `k` it is the identity of the
-coefficients times `(-1)^(n k)`, for `n` the dimension of `M`. -/
+/-- *The components of {name}`dgMorseComplexNegIso`*: in degree {lean}`k` it is the identity of the
+coefficients times $`(-1)^{n k}`, for $`n` the dimension of {lean}`M`. -/
 theorem twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -347,8 +370,8 @@ theorem twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply
     (hX.barraudCorneaCocycle_negMorseTwistingChainSystem hf hdense hθ hc S) 𝓕.isDGRightModule k g)
 
 open CategoryTheory in
-/-- The inverse of `dgMorseComplexNegIso` is again the identity of the coefficients times
-`(-1)^(n k)` in degree `k`, for `n` the dimension of `M`. -/
+/-- The inverse of {name}`dgMorseComplexNegIso` is again the identity of the coefficients times
+$`(-1)^{n k}` in degree {lean}`k`, for $`n` the dimension of {lean}`M`. -/
 theorem twistedCochainComplexXEquiv_dgMorseComplexNegIso_inv_f_apply
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -382,7 +405,7 @@ end IsAdaptedPseudoGradient
 
 end Cocycle
 
-/-! ### The fundamental classes of `-f` -/
+/-! ### The fundamental classes of $`-f` -/
 
 section Representing
 
@@ -400,13 +423,14 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   [Fintype (criticalPoints 𝓘(ℝ, E) (-f))] {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **The classes represented by the chains of the system of `-X`.** If the chain of `S` from `y`
-to `x`, critical points of `f`, represents a class `μ` of the relative homology of
-`(L(y, x), ∂L(y, x))`, then the chain of `negTwistingChainSystem` from `x` to `y`, critical points
-of `-f`, represents the class `-(-1) ^ (k choose 2) • μ` with `k = ind y - ind x`, carried to
-`(L'(x, y), ∂L'(x, y))` along the homeomorphism
-`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph` of trajectory spaces,
-which keeps the boundaries. -/
+/-- *The classes represented by the chains of the system of $`-X`.* If the chain of {lean}`S` from
+{lean}`y` to {lean}`x`, critical points of {lean}`f`, represents a class {lean}`μ` of the relative
+homology of $`(L(y, x), \partial L(y, x))`, then the chain of {name}`negTwistingChainSystem` from
+{lean}`x` to {lean}`y`, critical points of $`-f`, represents the class
+$`-(-1)^{\binom{k}{2}} \cdot \mu` with $`k = \operatorname{ind}(y) - \operatorname{ind}(x)`, carried
+to $`(L'(x, y), \partial L'(x, y))` along the homeomorphism
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph` of trajectory
+spaces, which keeps the boundaries. -/
 theorem isRepresentingChain_negTwistingChainSystem_chain
     {S : TwistingChainSystem
       (M := fun x y : criticalPoints 𝓘(ℝ, E) f ↦ TopCat.of (hX.morseBrokenTrajectorySpace c x y))
@@ -433,13 +457,13 @@ theorem isRepresentingChain_negTwistingChainSystem_chain
     (M := fun x y : criticalPoints 𝓘(ℝ, E) f ↦ TopCat.of (hX.morseBrokenTrajectorySpace c x y))
     S h).map _ _
 
-/-- **The chain system of `-X` read off from a representing one represents the fundamental
-classes.** If a twisting chain system `S` on the trajectory spaces of `X` represents classes
-`μ x y` of `H_{ind x - ind y - 1}(L(x, y), ∂L(x, y); R)` generating the local homology at every
-unbroken trajectory, the fundamental classes relative to the boundaries, then the twisting chain
-system `negTwistingChainSystem` of `-X` represents classes of the trajectory spaces of `-X`
-relative to their boundaries with the same property: the classes of
-`isRepresentingChain_negTwistingChainSystem_chain`. -/
+/-- *The chain system of $`-X` read off from a representing one represents the fundamental classes.*
+If a twisting chain system {lean}`S` on the trajectory spaces of {lean}`X` represents classes
+$`\mu x y` of $`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); R)`
+generating the local homology at every unbroken trajectory, the fundamental classes relative to the
+boundaries, then the twisting chain system {name}`negTwistingChainSystem` of $`-X` represents
+classes of the trajectory spaces of $`-X` relative to their boundaries with the same property: the
+classes of {name}`isRepresentingChain_negTwistingChainSystem_chain`. -/
 theorem exists_isFundamentalClassRel_and_isRepresenting_negTwistingChainSystem
     {μ : ∀ x y : criticalPoints 𝓘(ℝ, E) f,
       ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c x y))

@@ -7,79 +7,88 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.DirectMap
 public import TauCeti.Geometry.Manifold.Morse.DG.DirectMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct map of DG Morse complexes as a direct map of row-finite cocycles
 
-Let `φ : M → M'` be a continuous map between compact boundaryless manifolds with Morse functions
-`f₀`, `f₁` and Morse–Smale adapted pseudo-gradients, whose trajectories are evaluated into the
-Moore loops of `(Y₀, x₀)` through `θ₀ : M → Y₀` and of `(Y, y₀)` through `θ : M' → Y`. For a
-based map `g : (Y₀, x₀) → (Y, y₀)` and a homotopy `H` from `g ∘ θ₀` to `θ ∘ φ`, the direct map of
-DG Morse complexes (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`) goes from the DG
-Morse complex of `M` with coefficients in the pullback `g^* 𝓕` of a DG local system `𝓕` on
-`(Y, y₀)` to the DG Morse complex of `M'` with coefficients in `𝓕`. It is the continuation map of
-a single continuation cocycle (`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`), from the
-image `C_*(Ωg) ∘ m₀` of the Barraud–Cornea cocycle `m₀` of `M` to the Barraud–Cornea cocycle `m₁`
-of `M'`, after reading the pulled-back coefficients through the pushed-forward cocycle
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`).
+Let $`\varphi : M \to M'` be a continuous map between compact boundaryless manifolds with Morse
+functions $`f_0`, $`f_1` and Morse–Smale adapted pseudo-gradients, whose trajectories are evaluated
+into the Moore loops of $`(Y_0, x_0)` through $`\theta_0 : M \to Y_0` and of $`(Y, y_0)` through
+$`\theta : M' \to Y`. For a based map $`g : (Y_0, x_0) \to (Y, y_0)` and a homotopy $`H` from
+$`g \circ \theta_0` to $`\theta \circ \varphi`, the direct map of DG Morse complexes
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`) goes from the DG Morse complex of
+$`M` with coefficients in the pullback $`g^* \mathcal{F}` of a DG local system $`\mathcal{F}` on
+$`(Y, y_0)` to the DG Morse complex of $`M'` with coefficients in $`\mathcal{F}`. It is the
+continuation map of a single continuation cocycle
+({name}`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`), from the image
+$`C_*(\Omega g) \circ m_0` of the Barraud–Cornea cocycle $`m_0` of $`M` to the Barraud–Cornea
+cocycle $`m_1` of $`M'`, after reading the pulled-back coefficients through the pushed-forward
+cocycle ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_eq_comp_continuationHom`).
 
-Brown models (`TauCeti.BrownModel`), among them the Barraud–Cornea cocycle of a Morse function
-with its evaluated Latour cells (`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`), are
-row-finite twisting cocycles, and their direct maps
-(`TauCeti.RowFiniteContinuationCocycle.directMap`,
-`TauCeti.RowFiniteContinuationCocycle.fibrationDirectMap`) are built from row-finite continuation
-cocycles out of an image cocycle `C_*(Ωg) ∘ m`. This file puts the DG Morse direct map in that
-form. The row-finite form of the continuation cocycle of the direct map is a row-finite
-continuation cocycle from `C_*(Ωg) ∘ m₀` to `m₁`
-(`TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle`), and under the identifications of
-the DG Morse complexes with the row-finite twisted complexes
-(`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`), the DG Morse direct map is its
-direct map
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`).
+Brown models ({name}`TauCeti.BrownModel`), among them the Barraud–Cornea cocycle of a Morse function
+with its evaluated Latour cells
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Fibration")}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`),
+are row-finite twisting cocycles, and their direct maps
+({name}`TauCeti.RowFiniteContinuationCocycle.directMap`,
+{name}`TauCeti.RowFiniteContinuationCocycle.fibrationDirectMap`) are built from row-finite
+continuation cocycles out of an image cocycle $`C_*(\Omega g) \circ m`. This file puts the DG Morse
+direct map in that form. The row-finite form of the continuation cocycle of the direct map is a
+row-finite continuation cocycle from $`C_*(\Omega g) \circ m_0` to $`m_1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle`), and under the
+identifications of the DG Morse complexes with the row-finite twisted complexes
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoToRowFinite`), the DG Morse direct map is
+its direct map
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`).
 The same holds for the direct map with a coefficient morphism
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`),
-and for the square of fibre-chain local systems induced by a commutative square `p' ∘ k = g ∘ p`,
-it is the direct map of the square
-(in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`),
+and for the square of fibre-chain local systems induced by a commutative square
+$`p' \circ k = g \circ p`, it is the direct map of the square (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom)}`dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom`).
 
 Direct maps of Brown models correspond to maps of total spaces
-(`TauCeti.BrownModel.homologyMap_fibrationDirectMap_fibrationHomologyIso_hom`) when the
+({name}`TauCeti.BrownModel.homologyMap_fibrationDirectMap_fibrationHomologyIso_hom`) when the
 continuation cocycle is compatible with the evaluated Latour cells of the two models up to a
 homotopy and the fibration comparisons of the two models are quasi-isomorphisms, for instance over
-CW bases (`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap`). That theorem is stated
-for spaces and ground rings in `Type`. With the identifications of this file,
-`rowFiniteMorseDirectCocycle` is the continuation cocycle it takes for the DG Morse direct map,
-between the Morse Brown models (`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`) of `S₀` and
-`S₁`. So that theorem applies to the DG Morse direct map in `Type` once such a homotopy is given
-and the two fibration comparisons are quasi-isomorphisms.
+CW bases ({name}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap`). That theorem is
+stated for spaces and ground rings in {lean}`Type`. With the identifications of this file,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle)}`rowFiniteMorseDirectCocycle`
+is the continuation cocycle it takes for the DG Morse direct map, between the Morse Brown models
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Fibration")}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`)
+of $`S_0` and $`S_1`. So that theorem applies to the DG Morse direct map in {lean}`Type` once such a
+homotopy is given and the two fibration comparisons are quasi-isomorphisms.
 
 The statements take the manifolds, the target spaces and the ground ring in one universe, as the
 direct maps of Brown models do.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle`: the continuation cocycle of the
-  direct map, as a row-finite continuation cocycle from `C_*(Ωg) ∘ m₀` to `m₁`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle`: the continuation cocycle
+  of the direct map, as a row-finite continuation cocycle from $`C_*(\Omega g) \circ m_0` to $`m_1`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`:
-  the DG Morse direct map is the direct map of `rowFiniteMorseDirectCocycle`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`:
+  the DG Morse direct map is the direct map of
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.rowFiniteMorseDirectCocycle)}`rowFiniteMorseDirectCocycle`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`:
   the same with a coefficient morphism.
-* `homologyMap_dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom` and
-  `homologyMap_dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom` (in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`): the same in homology.
-* `dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom`
-  (in the namespace `TauCeti.IsAdaptedPseudoGradient`): with the fibre-chain coefficients of a
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom)}`homologyMap_dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom)}`homologyMap_dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`
+  (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): the same in homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom)}`dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom`
+  (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): with the fibre-chain coefficients of a
   commutative square, it is the direct map of the square.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 6 and 7 (Theorem 7.2.1).
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -133,12 +142,13 @@ variable {R : Type u} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The continuation cocycle of the direct map, in row-finite form**: the row-finite form of
-`morseDirectCocycle` (`ContinuationCocycle.toRowFiniteOfMap`), as a row-finite continuation cocycle
-out of the image `C_*(Ωg) ∘ m₀` of the Barraud–Cornea cocycle `m₀` of `S₀` for `θ₀`, which is the
-Barraud–Cornea cocycle for `g ∘ θ₀` (`map_loopChainMap_barraudCorneaCocycle`), to the
-Barraud–Cornea cocycle of `S₁` for `θ`. Its source is the form that direct maps of row-finite
-cocycles, such as those of Brown models, take. -/
+/-- *The continuation cocycle of the direct map, in row-finite form*: the row-finite form of
+{name}`morseDirectCocycle` ({name}`ContinuationCocycle.toRowFiniteOfMap`), as a row-finite
+continuation cocycle out of the image $`C_*(\Omega g) \circ m_0` of the Barraud–Cornea cocycle
+$`m_0` of {lean}`S₀` for {lean}`θ₀`, which is the Barraud–Cornea cocycle for $`g \circ \theta_0`
+({name}`map_loopChainMap_barraudCorneaCocycle`), to the Barraud–Cornea cocycle of {lean}`S₁` for
+{lean}`θ`. Its source is the form that direct maps of row-finite cocycles, such as those of Brown
+models, take. -/
 def rowFiniteMorseDirectCocycle :
     RowFiniteContinuationCocycle
       ((hX₀.barraudCorneaCocycle hf₀ hdense₀ hθ₀ hc₀ S₀).toRowFinite.map (loopChainMap R g hg))
@@ -160,9 +170,9 @@ theorem rowFiniteMorseDirectCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀)
 
 open TwistingCocycle in
 /-- The isomorphism with pulled-back coefficients, the identification with the row-finite twisted
-complex and the continuation map of the row-finite form of `morseDirectCocycle` compose to the
+complex and the continuation map of the row-finite form of {name}`morseDirectCocycle` compose to the
 identification with the row-finite twisted complex followed by the direct map of
-`rowFiniteMorseDirectCocycle`. -/
+{name}`rowFiniteMorseDirectCocycle`. -/
 private theorem dgMorseComplexPullbackIso_hom_comp_continuationHom_toRowFinite
     (𝓕 : DGLocalSystem.{uM} Y y₀ R) :
     (hX₀.dgMorseComplexPullbackIso hf₀ hdense₀ hθ₀ g hg hc₀ S₀ 𝓕).hom ≫
@@ -207,10 +217,10 @@ private theorem dgMorseComplexPullbackIso_hom_comp_continuationHom_toRowFinite
   ext x
   simp
 
-/-- **The DG Morse direct map is a direct map of row-finite cocycles**: under the identifications
-of the DG Morse complexes of `M` and `M'` with the row-finite twisted complexes of their
-Barraud–Cornea cocycles, the direct map with coefficients in `g^* 𝓕` and `𝓕` is the direct map
-`RowFiniteContinuationCocycle.directMap` of `rowFiniteMorseDirectCocycle`. -/
+/-- *The DG Morse direct map is a direct map of row-finite cocycles*: under the identifications of
+the DG Morse complexes of {lean}`M` and {lean}`M'` with the row-finite twisted complexes of their
+Barraud–Cornea cocycles, the direct map with coefficients in $`g^* \mathcal{F}` and {lean}`𝓕` is the
+direct map {name}`RowFiniteContinuationCocycle.directMap` of {name}`rowFiniteMorseDirectCocycle`. -/
 @[reassoc]
 theorem dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom
     (𝓕 : DGLocalSystem.{uM} Y y₀ R) :
@@ -241,8 +251,8 @@ theorem dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom
       𝓕.isDGRightModule).hom).trans
       ((whisker_eq (hX₀.dgMorseComplexPullbackIso hf₀ hdense₀ hθ₀ g hg hc₀ S₀ 𝓕).hom hA).trans hP)
 
-/-- **The DG Morse direct map in homology is a direct map of row-finite cocycles**: the homology
-form of `dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`. -/
+/-- *The DG Morse direct map in homology is a direct map of row-finite cocycles*: the homology
+form of {name}`dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`. -/
 @[reassoc]
 theorem homologyMap_dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom
     (𝓕 : DGLocalSystem.{uM} Y y₀ R) (n : ℤ) :
@@ -262,11 +272,11 @@ theorem homologyMap_dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_
         hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm T 𝓕)).trans
       (HomologicalComplex.homologyMap_comp _ _ n))
 
-/-- **The DG Morse direct map with a coefficient morphism is a direct map of row-finite cocycles**:
-for a morphism `α : 𝓖 ⟶ g^* 𝓕` of DG local systems on `(Y₀, x₀)`, under the identifications of
-the DG Morse complexes with the row-finite twisted complexes, the direct map with coefficient
-morphism `α` is the map induced by `α` followed by the direct map of
-`rowFiniteMorseDirectCocycle`. -/
+/-- *The DG Morse direct map with a coefficient morphism is a direct map of row-finite cocycles*:
+for a morphism $`\alpha : \mathcal{G} \longrightarrow g^* \mathcal{F}` of DG local systems on
+$`(Y_0, x_0)`, under the identifications of the DG Morse complexes with the row-finite twisted
+complexes, the direct map with coefficient morphism {lean}`α` is the map induced by {lean}`α`
+followed by the direct map of {name}`rowFiniteMorseDirectCocycle`. -/
 @[reassoc]
 theorem dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom
     {𝓖 : DGLocalSystem.{uM} Y₀ x₀ R} {𝓕 : DGLocalSystem.{uM} Y y₀ R}
@@ -292,9 +302,9 @@ theorem dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom
   exact (Category.assoc _ _ _).trans ((whisker_eq _ hD).trans ((Category.assoc _ _ _).symm.trans
     ((eq_whisker hN.symm _).trans (Category.assoc _ _ _))))
 
-/-- **The DG Morse direct map with a coefficient morphism, in homology, is a direct map of
-row-finite cocycles**: the homology form of
-`dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`. -/
+/-- *The DG Morse direct map with a coefficient morphism, in homology, is a direct map of
+row-finite cocycles*: the homology form of
+{name}`dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom`. -/
 @[reassoc]
 theorem homologyMap_dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_hom
     {𝓖 : DGLocalSystem.{uM} Y₀ x₀ R} {𝓕 : DGLocalSystem.{uM} Y y₀ R}
@@ -317,12 +327,12 @@ theorem homologyMap_dgMorseComplexDirectMap_twistedCochainComplexIsoToRowFinite_
       ((HomologicalComplex.homologyMap_comp _ _ n).trans
         (whisker_eq _ (HomologicalComplex.homologyMap_comp _ _ n))))
 
-/-- **The DG Morse direct map of a square of fibrations is the direct map of the square**: for a
-commutative square `p' ∘ k = g ∘ p` of maps `p : Z → Y₀` and `p' : Z' → Y`, under the
-identifications of the DG Morse complexes with the row-finite twisted complexes, the direct map
-with the coefficient morphism `C_*(F'_p) → g^* C_*(F'_{p'})` induced by the square
-(`fibrationLocalSystemSquareMap`) is the direct map of the square
-`RowFiniteContinuationCocycle.fibrationDirectMap` of `rowFiniteMorseDirectCocycle`. -/
+/-- *The DG Morse direct map of a square of fibrations is the direct map of the square*: for a
+commutative square $`p' \circ k = g \circ p` of maps $`p : Z \to Y_0` and $`p' : Z' \to Y`, under
+the identifications of the DG Morse complexes with the row-finite twisted complexes, the direct map
+with the coefficient morphism $`C_*(F'_p) \to g^* C_*(F'_{p'})` induced by the square
+({name}`fibrationLocalSystemSquareMap`) is the direct map of the square
+{name}`RowFiniteContinuationCocycle.fibrationDirectMap` of {name}`rowFiniteMorseDirectCocycle`. -/
 @[reassoc]
 theorem
     dgMorseComplexDirectMap_fibrationLocalSystemSquareMap_twistedCochainComplexIsoToRowFinite_hom

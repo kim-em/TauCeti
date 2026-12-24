@@ -11,106 +11,125 @@ import TauCeti.Geometry.Manifold.Boundary.LocalModels
 import Mathlib.Geometry.Manifold.Metrizable
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ends of the one-dimensional parametrized intersections come in pairs
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them, and let `Φ : ℝ → M → M` be a family of maps,
-with `(λ, y) ↦ Φ λ y` smooth, forming a Morse–Smale family
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`). Suppose that each `Φ λ` has an
-inverse `Ψ λ`, with `(λ, w) ↦ Ψ λ w` smooth, and that the pairs at the edges `λ = 0` and `λ = 1`
-are transverse (`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`): at every point `(λ, y)` of
-a parametrized intersection with `λ = 0` or `λ = 1`, the derivative of `y ↦ Φ λ y` carries
-`T_y W^u_{X₀}(a)` onto a subspace which, with the tangent space of `W^s_{X₁}(b)`, spans the tangent
-space of `M`. For the transition maps of a family of continuations, the parametrized intersections
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) are the spaces of digon trajectories
-(`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`).
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`\Phi : \mathbb{R} \to M \to M` be a
+family of maps, with $`(\lambda, y) \mapsto \Phi(\lambda, y)` smooth, forming a Morse–Smale family
+({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`). Suppose that each
+$`\Phi(\lambda)` has an inverse $`\Psi(\lambda)`, with $`(\lambda, w) \mapsto \Psi(\lambda, w)`
+smooth, and that the pairs at the edges $`\lambda = 0` and $`\lambda = 1` are transverse
+({name}`TauCeti.IsAdaptedPseudoGradient.HasTransverseEdges`): at every point $`(\lambda, y)` of a
+parametrized intersection with $`\lambda = 0` or $`\lambda = 1`, the derivative of
+$`y \mapsto \Phi(\lambda, y)` carries $`T_y W^u_{X_0}(a)` onto a subspace which, with the tangent
+space of $`W^s_{X_1}(b)`, spans the tangent space of $`M`. For the transition maps of a family of
+continuations, the parametrized intersections
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) are the spaces of digon trajectories
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Digon.Basic")}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`).
 
-Between critical points `p` of `f₀` and `q` of `f₁` of the same index, the parametrized
-intersection `S` from `p` to `q`, of the pairs `(λ, y)` with `λ ∈ [0, 1]`, `y ∈ W^u_{X₀}(p)` and
-`Φ λ y ∈ W^s_{X₁}(q)`, is one-dimensional. This file proves that its four kinds of ends
+Between critical points $`p` of $`f_0` and $`q` of $`f_1` of the same index, the parametrized
+intersection $`S` from $`p` to $`q`, of the pairs $`(\lambda, y)` with $`\lambda \in [0, 1]`,
+$`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, is one-dimensional. This file proves
+that its four kinds of ends
 
-* the configurations broken at the source: a trajectory of `X₀` from `p` to a critical point `a`
-  with `ind p = ind a + 1`, followed by a point of the rigid parametrized intersection from `a` to
-  `q`,
-* the configurations broken at the target: a point of the rigid parametrized intersection from `p`
-  to a critical point `b` with `ind b = ind q + 1`, followed by a trajectory of `X₁` from `b` to
-  `q`,
-* the points of `W^u_{X₀}(p) ∩ (Φ 0)⁻¹ (W^s_{X₁}(q))`, on the edge `λ = 0`, and
-* the points of `W^u_{X₀}(p) ∩ (Φ 1)⁻¹ (W^s_{X₁}(q))`, on the edge `λ = 1`,
+* the configurations broken at the source: a trajectory of $`X_0` from $`p` to a critical point $`a`
+  with $`\operatorname{ind}(p) = \operatorname{ind}(a) + 1`, followed by a point of the rigid
+  parametrized intersection from $`a` to $`q`,
+* the configurations broken at the target: a point of the rigid parametrized intersection from $`p`
+  to a critical point $`b` with $`\operatorname{ind}(b) = \operatorname{ind}(q) + 1`, followed by a
+  trajectory of $`X_1` from $`b` to $`q`,
+* the points of $`W^u_{X_0}(p) \cap (\Phi 0)^{-1} (W^s_{X_1}(q))`, on the edge $`\lambda = 0`, and
+* the points of $`W^u_{X_0}(p) \cap (\Phi 1)^{-1} (W^s_{X_1}(q))`, on the edge $`\lambda = 1`,
 
-are evenly many in total (`IsParametrizedMorseSmalePair.even_ncard_ends_parametrizedPairSlice`).
+are evenly many in total
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.even_ncard_ends_parametrizedPairSlice)}`IsParametrizedMorseSmalePair.even_ncard_ends_parametrizedPairSlice`).
 For the transition maps of a family of continuations this is the evenness of the four kinds of ends
-of the spaces of digon trajectories, which is exactly the digon identity `∂₁ ∘ K + K ∘ ∂₀ = F⁰ + F¹`
-by the criterion
-`IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`.
+of the spaces of digon trajectories, which is exactly the digon identity
+$`\partial_1 \circ K + K \circ \partial_0 = F^0 + F^1` by the criterion
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Digon.Basic")}`TauCeti.IsContinuationFamily.eventually_morseBoundary_comp_morseDegreeOneMap_morseDigonSlice_add_eq_iff`.
 
-The proof compactifies `S` as `Boundary/Pair/ChainMap.lean` compactifies the one-dimensional
-intersections of a single pair. Choose a level `c₀` below `f₀ p` and above every critical value of
-`f₀` below `f₀ p`, and a level `c₁` above `f₁ q` and below every critical value of `f₁` above
-`f₁ q`. A point `z = (λ, y)` of `S` is recorded in `M × (ℝ × M) × M` by the triple of
+The proof compactifies $`S` as
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap` compactifies the
+one-dimensional intersections of a single pair. Choose a level $`c_0` below $`f_0 p` and above every
+critical value of $`f_0` below $`f_0 p`, and a level $`c_1` above $`f_1 q` and below every critical
+value of $`f_1` above $`f_1 q`. A point $`z = (\lambda, y)` of $`S` is recorded in
+$`M \times (\mathbb{R} \times M) \times M` by the triple of
 
-* the point of the `X₀`-orbit of `y` on the level `max (f₀ y) c₀`,
-* the pair `z` itself, and
-* the point of the `X₁`-orbit of `Φ λ y` on the level `min (f₁ (Φ λ y)) c₁`.
+* the point of the $`X_0`-orbit of $`y` on the level $`\max(f_0(y), c_0)`,
+* the pair $`z` itself, and
+* the point of the $`X_1`-orbit of $`\Phi(\lambda, y)` on the level
+  $`\min(f_1(\Phi(\lambda, y)), c_1)`.
 
 The limits of records break at most once
-(`IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`), at the source or at the
-target, and finitely many broken records are added. The rigid points of the broken configurations
-lie off the edges, since the edge pairs are transverse
-(`IsAdaptedPseudoGradient.fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one`), so the half-open gluing
-charts of `TauCeti.Geometry.Manifold.Morse.Gluing.ParametrizedPair` apply there, while the edge
-points of `S` have the half-open charts of `IsAdaptedPseudoGradient.exists_homeomorph_Ico_of_edge`.
-Both transfer to the triple records (`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`).
-The records of the points of `S` with `0 < λ < 1` form an open subset of the compactification and a
-copy of a one-manifold
-(`IsParametrizedMorseSmalePair.exists_parametrizedPairSlice_fst_mem_Ioo_isManifold`). So the
-compactification is a compact space locally modelled on the half-line whose endpoints are the four
-kinds of ends, and they are evenly many (`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`).
-They are also finitely many and collared in the compactification
-(`IsParametrizedMorseSmalePair.finite_parametrizedEndRecords`,
-`IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords`), which is how the
-one-dimensional parametrized spaces of broken continuation trajectories get their collars
-(`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Collar`).
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset)}`IsParametrizedMorseSmalePair.closure_parametrizedPairSlice_subset`),
+at the source or at the target, and finitely many broken records are added. The rigid points of the
+broken configurations lie off the edges, since the edge pairs are transverse
+({name (full := TauCeti.IsAdaptedPseudoGradient.fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one)}`IsAdaptedPseudoGradient.fst_mem_Ioo_of_manifoldMorseIndex_eq_add_one`),
+so the half-open gluing charts of {module}`TauCeti.Geometry.Manifold.Morse.Gluing.ParametrizedPair`
+apply there, while the edge points of $`S` have the half-open charts of
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_Ico_of_edge)}`IsAdaptedPseudoGradient.exists_homeomorph_Ico_of_edge`.
+Both transfer to the triple records
+({name}`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`). The records of the points of $`S`
+with $`0 < \lambda < 1` form an open subset of the compactification and a copy of a one-manifold
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_parametrizedPairSlice_fst_mem_Ioo_isManifold)}`IsParametrizedMorseSmalePair.exists_parametrizedPairSlice_fst_mem_Ioo_isManifold`).
+So the compactification is a compact space locally modelled on the half-line whose endpoints are the
+four kinds of ends, and they are evenly many
+({name}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`). They are also finitely many and
+collared in the compactification
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_parametrizedEndRecords)}`IsParametrizedMorseSmalePair.finite_parametrizedEndRecords`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords)}`IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords`),
+which is how the one-dimensional parametrized spaces of broken continuation trajectories get their
+collars ({module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Collar`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `parametrizedRecord`: the record of a point of a parametrized intersection.
-* `parametrizedSourceBrokenRecords`, `parametrizedTargetBrokenRecords`, `parametrizedEndRecords`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedRecord)}`parametrizedRecord`: the
+  record of a point of a parametrized intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedSourceBrokenRecords)}`parametrizedSourceBrokenRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedTargetBrokenRecords)}`parametrizedTargetBrokenRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedEndRecords)}`parametrizedEndRecords`:
   the records of the configurations broken at the source and at the target, and of all the ends.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
 
-* `closure_parametrizedRecords_subset`: the limits of records are records of points or of broken
-  configurations.
-* `exists_nhds_homeomorph_of_fst_mem_Ioo`, `exists_homeomorph_Ico_of_mem_ends`: the local models
-  of the compactified parametrized intersection, off the ends and at the ends.
-* `exists_parametrizedRecord_eq_of_notMem_parametrizedEndRecords`,
-  `parametrizedEndRecords_subset_closure`: the points of the compactification are the records of
-  the points with `0 < λ < 1` and the records of the ends.
-* `exists_nhds_homeomorph_of_notMem_parametrizedEndRecords`,
-  `exists_homeomorph_Ico_of_mem_preimage_parametrizedEndRecords`: the same local models, as points
-  of the compactification.
-* `finite_parametrizedEndRecords`, `isCollared_parametrizedEndRecords`: the records of the ends
-  are finitely many and collared in the compactified parametrized intersection.
-* `even_ncard_ends_parametrizedPairSlice`:
-  between critical points of equal index, the configurations broken at the source and at the
-  target and the edge points are evenly many in total.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.closure_parametrizedRecords_subset)}`closure_parametrizedRecords_subset`:
+  the limits of records are records of points or of broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_nhds_homeomorph_of_fst_mem_Ioo)}`exists_nhds_homeomorph_of_fst_mem_Ioo`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_homeomorph_Ico_of_mem_ends)}`exists_homeomorph_Ico_of_mem_ends`:
+  the local models of the compactified parametrized intersection, off the ends and at the ends.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_parametrizedRecord_eq_of_notMem_parametrizedEndRecords)}`exists_parametrizedRecord_eq_of_notMem_parametrizedEndRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.parametrizedEndRecords_subset_closure)}`parametrizedEndRecords_subset_closure`:
+  the points of the compactification are the records of the points with $`0 < \lambda < 1` and the
+  records of the ends.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_nhds_homeomorph_of_notMem_parametrizedEndRecords)}`exists_nhds_homeomorph_of_notMem_parametrizedEndRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_homeomorph_Ico_of_mem_preimage_parametrizedEndRecords)}`exists_homeomorph_Ico_of_mem_preimage_parametrizedEndRecords`:
+  the same local models, as points of the compactification.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finite_parametrizedEndRecords)}`finite_parametrizedEndRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.isCollared_parametrizedEndRecords)}`isCollared_parametrizedEndRecords`:
+  the records of the ends are finitely many and collared in the compactified parametrized
+  intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.even_ncard_ends_parametrizedPairSlice)}`even_ncard_ends_parametrizedPairSlice`:
+  between critical points of equal index, the configurations broken at the source and at the target
+  and the edge points are evenly many in total.
 
 The oriented count of the ends, refining this parity, is
-`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (homotopic continuations give chain homotopic maps, by
   counting the ends of the one-dimensional moduli spaces of the family).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness and gluing of trajectories) and Chapter 6 (invariance of Morse homology
   by continuation).
 -/
@@ -137,9 +156,9 @@ section Records
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (Φ : ℝ → M → M)
 
-/-- The record of a point `z = (λ, y)` of a parametrized intersection: the point of the
-`X₀`-orbit of `y` on the level `max (f₀ y) c₀`, the pair `z`, and the point of the `X₁`-orbit of
-`Φ λ y` on the level `min (f₁ (Φ λ y)) c₁`. -/
+/-- The record of a point $`z = (\lambda, y)` of a parametrized intersection: the point of the
+{lean}`X₀`-orbit of $`y` on the level $`\max(f_0(y), c_0)`, the pair {lean}`z`, and the point of the
+{lean}`X₁`-orbit of $`\Phi(\lambda, y)` on the level $`\min(f_1(\Phi(\lambda, y)), c_1)`. -/
 noncomputable def parametrizedRecord (c₀ c₁ : ℝ) (z : ℝ × M) : M × (ℝ × M) × M :=
   (hX₀.upperLevelPoint c₀ z.2, z, hX₁.lowerLevelPoint c₁ (Φ z.1 z.2))
 
@@ -155,10 +174,10 @@ theorem injective_parametrizedRecord (c₀ c₁ : ℝ) :
     Injective (hX₀.parametrizedRecord hX₁ Φ c₀ c₁) := fun z z' hzz' ↦ by
   simpa [parametrizedRecord_apply] using congrArg (fun w : M × (ℝ × M) × M ↦ w.2.1) hzz'
 
-/-- The records of the configurations broken at the source: a point of a trajectory of `X₀` from
-`p` to a critical point `a` on the level `c₀`, a point `z = (λ, y)` of the parametrized
-intersection from `a` to `q`, and the point of the `X₁`-orbit of `Φ λ y` on the level
-`min (f₁ (Φ λ y)) c₁`. -/
+/-- The records of the configurations broken at the source: a point of a trajectory of {lean}`X₀`
+from {lean}`p` to a critical point $`a` on the level {lean}`c₀`, a point $`z = (\lambda, y)` of the
+parametrized intersection from $`a` to {lean}`q`, and the point of the {lean}`X₁`-orbit of
+$`\Phi(\lambda, y)` on the level $`\min(f_1(\Phi(\lambda, y)), c_1)`. -/
 def parametrizedSourceBrokenRecords (p q : M) (c₀ c₁ : ℝ) : Set (M × (ℝ × M) × M) :=
   {w | ∃ a, manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ∧
@@ -166,9 +185,10 @@ def parametrizedSourceBrokenRecords (p q : M) (c₀ c₁ : ℝ) : Set (M × (ℝ
     w.2.1 ∈ hX₀.parametrizedPairSlice hX₁ Φ a q ∧
     w.2.2 = hX₁.lowerLevelPoint c₁ (Φ w.2.1.1 w.2.1.2)}
 
-/-- The records of the configurations broken at the target: the point of the `X₀`-orbit of `y` on
-the level `max (f₀ y) c₀`, a point `z = (λ, y)` of the parametrized intersection from `p` to a
-critical point `b`, and a point of a trajectory of `X₁` from `b` to `q` on the level `c₁`. -/
+/-- The records of the configurations broken at the target: the point of the {lean}`X₀`-orbit of
+$`y` on the level $`\max(f_0(y), c_0)`, a point $`z = (\lambda, y)` of the parametrized intersection
+from {lean}`p` to a critical point $`b`, and a point of a trajectory of {lean}`X₁` from $`b` to
+{lean}`q` on the level {lean}`c₁`. -/
 def parametrizedTargetBrokenRecords (p q : M) (c₀ c₁ : ℝ) : Set (M × (ℝ × M) × M) :=
   {w | ∃ b, manifoldMorseIndex 𝓘(ℝ, E) f₁ b = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₁ b = manifoldMorseIndex 𝓘(ℝ, E) f₁ q + 1 ∧
@@ -176,7 +196,7 @@ def parametrizedTargetBrokenRecords (p q : M) (c₀ c₁ : ℝ) : Set (M × (ℝ
     w.2.2 ∈ hX₁.flow.unstableSet b ∩ hX₁.flow.stableSet q ∧ f₁ w.2.2 = c₁}
 
 /-- The records of the ends: of the configurations broken at the source or at the target, and of
-the points of the parametrized intersection on the edges `λ = 0` and `λ = 1`. -/
+the points of the parametrized intersection on the edges $`\lambda = 0` and $`\lambda = 1`. -/
 noncomputable def parametrizedEndRecords (p q : M) (c₀ c₁ : ℝ) : Set (M × (ℝ × M) × M) :=
   (hX₀.parametrizedSourceBrokenRecords hX₁ Φ p q c₀ c₁ ∪
     hX₀.parametrizedTargetBrokenRecords hX₁ Φ p q c₀ c₁) ∪
@@ -239,9 +259,9 @@ theorem disjoint_parametrizedRecords_brokenRecords :
   · exact (Flow.disjoint_stableSet (x := q) (y := b) (by rintro rfl; omega)).notMem_of_mem_left
       (mem_parametrizedPairSlice.1 hz).2.2 (mem_parametrizedPairSlice.1 hz').2.2
 
-/-- The records of the configurations broken at the source are the images of the configurations
-of `morseSourceBrokenDegreeOneSet`, moving the point of the trajectory from `p` to the level
-`c₀`. -/
+/-- The records of the configurations broken at the source are the images of the configurations of
+{name}`morseSourceBrokenDegreeOneSet`, moving the point of the trajectory from {lean}`p` to the
+level {lean}`c₀`. -/
 theorem parametrizedSourceBrokenRecords_eq_image (hc₀ : c₀ < f₀ p)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀) :
     hX₀.parametrizedSourceBrokenRecords hX₁ Φ p q c₀ c₁ =
@@ -275,8 +295,9 @@ theorem injOn_parametrizedSourceBrokenRecords (hc₀ : c₀ < f₀ p)
       ((mem_morseSourceBrokenDegreeOneSet hX₀).1 hx) ((mem_morseSourceBrokenDegreeOneSet hX₀).1 hx')
       (congrArg (fun w : M × (ℝ × M) × M ↦ (w.1, w.2.1)) heq)
 
-/-- The records of the configurations broken at the target are the images of the configurations
-of `morseTargetBrokenDegreeOneSet`, moving the point of the trajectory to `q` to the level `c₁`. -/
+/-- The records of the configurations broken at the target are the images of the configurations of
+{name}`morseTargetBrokenDegreeOneSet`, moving the point of the trajectory to {lean}`q` to the level
+{lean}`c₁`. -/
 theorem parametrizedTargetBrokenRecords_eq_image (hc₁ : f₁ q < c₁)
     (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ q < f₁ x → c₁ < f₁ x) :
     hX₀.parametrizedTargetBrokenRecords hX₁ Φ p q c₀ c₁ =
@@ -310,8 +331,8 @@ theorem injOn_parametrizedTargetBrokenRecords (hc₁ : f₁ q < c₁)
       ((mem_morseTargetBrokenDegreeOneSet hX₁).1 hx) ((mem_morseTargetBrokenDegreeOneSet hX₁).1 hx')
       (congrArg (fun w : M × (ℝ × M) × M ↦ (w.2.1, w.2.2)) heq)
 
-/-- The records of the points of an edge `λ = l`, `l ∈ [0, 1]`, are as many as the points of
-`W^u_{X₀}(p) ∩ (Φ l)⁻¹ (W^s_{X₁}(q))`. -/
+/-- The records of the points of an edge $`\lambda = l`, $`l \in [0, 1]`, are as many as the points
+of $`W^u_{X_0}(p) \cap (\Phi l)^{-1} (W^s_{X_1}(q))`. -/
 private theorem ncard_image_parametrizedRecord_edge {l : ℝ} (hl : l ∈ Icc (0 : ℝ) 1) :
     (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ ''
         {z | z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q ∧ z.1 = l}).ncard =
@@ -330,7 +351,7 @@ private theorem ncard_image_parametrizedRecord_edge {l : ℝ} (hl : l ∈ Icc (0
     ncard_image_of_injective _ (Prod.mk_right_injective l)]
 
 /-- The closure of the records of a parametrized intersection is compact: the records lie in the
-compact set of triples whose parameter is in `[0, 1]`. -/
+compact set of triples whose parameter is in $`[0, 1]`. -/
 theorem isCompact_closure_image_parametrizedRecord :
     IsCompact (closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ ''
       hX₀.parametrizedPairSlice hX₁ Φ p q)) := by
@@ -347,10 +368,11 @@ theorem compactSpace_closure_image_parametrizedRecord :
       hX₀.parametrizedPairSlice hX₁ Φ p q)) :=
   isCompact_iff_compactSpace.1 (hX₀.isCompact_closure_image_parametrizedRecord hX₁ Φ)
 
-/-- **Counting the ends through their records.** When finitely many, the records of the
-configurations broken at the source and at the target and of the points on the two edges are as
-many as the configurations broken at the source, those broken at the target, and the points of
-`W^u_{X₀}(p) ∩ (Φ 0)⁻¹ (W^s_{X₁}(q))` and of `W^u_{X₀}(p) ∩ (Φ 1)⁻¹ (W^s_{X₁}(q))`. -/
+/-- *Counting the ends through their records.* When finitely many, the records of the configurations
+broken at the source and at the target and of the points on the two edges are as many as the
+configurations broken at the source, those broken at the target, and the points of
+$`W^u_{X_0}(p) \cap (\Phi 0)^{-1} (W^s_{X_1}(q))` and of
+$`W^u_{X_0}(p) \cap (\Phi 1)^{-1} (W^s_{X_1}(q))`. -/
 private theorem ncard_ends_eq (hc₀ : c₀ < f₀ p)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀) (hc₁ : f₁ q < c₁)
     (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ q < f₁ x → c₁ < f₁ x)
@@ -408,7 +430,7 @@ variable (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (h₀ : hX₀.IsMorse
 
 include h h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁
 
-/-- **The limits of records of a one-dimensional parametrized intersection** are records of its
+/-- *The limits of records of a one-dimensional parametrized intersection* are records of its
 points or of configurations broken at the source or at the target. -/
 theorem closure_parametrizedRecords_subset :
     closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ '' hX₀.parametrizedPairSlice hX₁ Φ p q) ⊆
@@ -484,9 +506,9 @@ private theorem finite_closure_diff_parametrizedRecords
     fun _ hw ↦ (h.closure_parametrizedRecords_subset h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁
       hw.1).resolve_left hw.2
 
-/-- **The compactified parametrized intersection is one-dimensional off the edges.** The record
-of a point `(λ, y)` of the parametrized intersection with `0 < λ < 1` has a neighbourhood in the
-closure of the records homeomorphic to an open subset of `ℝ`. -/
+/-- *The compactified parametrized intersection is one-dimensional off the edges.* The record of a
+point $`(\lambda, y)` of the parametrized intersection with $`0 < \lambda < 1` has a neighbourhood
+in the closure of the records homeomorphic to an open subset of $`\mathbb{R}`. -/
 theorem exists_nhds_homeomorph_of_fst_mem_Ioo
     (hΦ₁ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (hp : p ∈ criticalPoints 𝓘(ℝ, E) f₀) (hq : q ∈ criticalPoints 𝓘(ℝ, E) f₁) {z : ℝ × M}
@@ -532,9 +554,11 @@ theorem exists_nhds_homeomorph_of_fst_mem_Ioo
     (continuous_fst.comp continuous_snd).continuousOn (fun _ _ ↦ rfl)
     ((image_mono (sep_subset _ _)).trans subset_closure) hopen hw ⟨z, ⟨hz, hz₁⟩, rfl⟩
 
-/-- **The edge points are endpoints.** The record of a point of the parametrized intersection on
-an edge `λ = 0` or `λ = 1`, at which the pair is transverse, has a neighbourhood in the closure of
-the records homeomorphic to a half-open interval `[0, δ)`, by a homeomorphism sending `0` to it. -/
+/-- *The edge points are endpoints.* The record of a point of the parametrized intersection on an
+edge $`\lambda = 0` or $`\lambda = 1`, at which the pair is transverse, has a neighbourhood in the
+closure of the records homeomorphic to a half-open interval $`[0, \delta)`, by a homeomorphism
+sending $`0` to it.
+-/
 private theorem exists_homeomorph_Ico_of_edge_parametrizedRecord
     (hΦ₁ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (hp : p ∈ criticalPoints 𝓘(ℝ, E) f₀) (hq : q ∈ criticalPoints 𝓘(ℝ, E) f₁) {z : ℝ × M}
@@ -564,10 +588,10 @@ private theorem exists_homeomorph_Ico_of_edge_parametrizedRecord
   rcases hw with rfl | ⟨v, hv, rfl⟩
   exacts [⟨hz, rfl⟩, ⟨hv, rfl⟩]
 
-/-- **A configuration broken at the source is an endpoint.** When the edge pairs are transverse,
-the record of a configuration broken at the source lies in the closure of the records, and has a
-neighbourhood there homeomorphic to a half-open interval `[0, δ)`, by a homeomorphism sending `0`
-to it. -/
+/-- *A configuration broken at the source is an endpoint.* When the edge pairs are transverse, the
+record of a configuration broken at the source lies in the closure of the records, and has a
+neighbourhood there homeomorphic to a half-open interval $`[0, \delta)`, by a homeomorphism sending
+$`0` to it. -/
 private theorem exists_homeomorph_Ico_of_mem_parametrizedSourceBrokenRecords
     (hΦs : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Φ))
     (hp : p ∈ criticalPoints 𝓘(ℝ, E) f₀) (hq : q ∈ criticalPoints 𝓘(ℝ, E) f₁)
@@ -629,10 +653,10 @@ private theorem exists_homeomorph_Ico_of_mem_parametrizedSourceBrokenRecords
         (mem_parametrizedPairSlice.1 hxS).2.1 hc₀ hQc).trans ha₁c.symm,
           hX₀.exists_flow_upperLevelPoint_eq c₀ x.2⟩, rfl⟩
 
-/-- **A configuration broken at the target is an endpoint.** When the edge pairs are transverse
+/-- *A configuration broken at the target is an endpoint.* When the edge pairs are transverse
 and the family has a smooth inverse family, the record of a configuration broken at the target lies
 in the closure of the records, and has a neighbourhood there homeomorphic to a half-open interval
-`[0, δ)`, by a homeomorphism sending `0` to it. -/
+$`[0, \delta)`, by a homeomorphism sending $`0` to it. -/
 private theorem exists_homeomorph_Ico_of_mem_parametrizedTargetBrokenRecords
     (hΦs : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Φ))
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Ψ)) (hΨΦ : ∀ s y, Ψ s (Φ s y) = y)
@@ -698,10 +722,11 @@ private theorem exists_homeomorph_Ico_of_mem_parametrizedTargetBrokenRecords
         (mem_parametrizedPairSlice.1 hxS).2.2 hc₁ hQc).trans ha₂c.symm,
           hX₁.exists_flow_lowerLevelPoint_eq c₁ (Φ x.1 x.2)⟩, rfl⟩
 
-/-- **The ends are endpoints.** When the edge pairs are transverse and the family has a smooth
-inverse family, the records of the configurations broken at the source or at the target and of the
-points on the edges `λ = 0` and `λ = 1` lie in the closure of the records, and have neighbourhoods
-there homeomorphic to half-open intervals `[0, δ)`, by homeomorphisms sending `0` to them. -/
+/-- *The ends are endpoints.* When the edge pairs are transverse and the family has a smooth inverse
+family, the records of the configurations broken at the source or at the target and of the points on
+the edges $`\lambda = 0` and $`\lambda = 1` lie in the closure of the records, and have
+neighbourhoods there homeomorphic to half-open intervals $`[0, \delta)`, by homeomorphisms sending
+$`0` to them. -/
 theorem exists_homeomorph_Ico_of_mem_ends
     (hΦs : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Φ))
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Ψ)) (hΨΦ : ∀ s y, Ψ s (Φ s y) = y)
@@ -726,9 +751,9 @@ theorem exists_homeomorph_Ico_of_mem_ends
   · exact h.exists_homeomorph_Ico_of_edge_parametrizedRecord h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀
       hc₁ hgap₁ hΦ₁ hp hq hz (Or.inr hz₁) (hedge.map_sup_span_mtangentConeAt_eq_top hz (Or.inr hz₁))
 
-/-- **The interior of the compactified parametrized intersection.** A point of the closure of the
-records which is not the record of an end is the record of a point `(λ, y)` of the parametrized
-intersection with `0 < λ < 1`. -/
+/-- *The interior of the compactified parametrized intersection.* A point of the closure of the
+records which is not the record of an end is the record of a point $`(\lambda, y)` of the
+parametrized intersection with $`0 < \lambda < 1`. -/
 theorem exists_parametrizedRecord_eq_of_notMem_parametrizedEndRecords {w : M × (ℝ × M) × M}
     (hw : w ∈ closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ '' hX₀.parametrizedPairSlice hX₁ Φ p q))
     (hx : w ∉ hX₀.parametrizedEndRecords hX₁ Φ p q c₀ c₁) :
@@ -742,9 +767,9 @@ theorem exists_parametrizedRecord_eq_of_notMem_parametrizedEndRecords {w : M × 
   exact ⟨z, hz, ⟨lt_of_le_of_ne h0 fun h0' ↦ hx.2.1 ⟨z, ⟨hz, h0'.symm⟩, rfl⟩,
     lt_of_le_of_ne h1 fun h1' ↦ hx.2.2 ⟨z, ⟨hz, h1'⟩, rfl⟩⟩, rfl⟩
 
-/-- **The local models off the ends.** The points of the closure of the records that are not
-records of ends are records of points `(λ, y)` with `0 < λ < 1`, so they have neighbourhoods
-homeomorphic to open subsets of `ℝ`. -/
+/-- *The local models off the ends.* The points of the closure of the records that are not records
+of ends are records of points $`(\lambda, y)` with $`0 < \lambda < 1`, so they have neighbourhoods
+homeomorphic to open subsets of $`\mathbb{R}`. -/
 theorem exists_nhds_homeomorph_of_notMem_parametrizedEndRecords
     (hΦ₁ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     (hp : p ∈ criticalPoints 𝓘(ℝ, E) f₀) (hq : q ∈ criticalPoints 𝓘(ℝ, E) f₁)
@@ -774,9 +799,9 @@ theorem parametrizedEndRecords_subset_closure :
   fun _ hw ↦ (h.exists_homeomorph_Ico_of_mem_ends h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁ hΦs
     hΨ hΨΦ hΦΨ hp hq hedge hw).1
 
-/-- **The local models at the ends.** When the edge pairs are transverse and the family has a
+/-- *The local models at the ends.* When the edge pairs are transverse and the family has a
 smooth inverse family, the records of the ends, as points of the closure of the records, have
-half-open charts sending `0` to them. -/
+half-open charts sending $`0` to them. -/
 theorem exists_homeomorph_Ico_of_mem_preimage_parametrizedEndRecords
     (x : closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ '' hX₀.parametrizedPairSlice hX₁ Φ p q))
     (hx : (x : M × (ℝ × M) × M) ∈ hX₀.parametrizedEndRecords hX₁ Φ p q c₀ c₁) :
@@ -787,11 +812,11 @@ theorem exists_homeomorph_Ico_of_mem_preimage_parametrizedEndRecords
     hgap₀ hc₁ hgap₁ hΦs hΨ hΨΦ hΦΨ hp hq hedge hx
   exact ⟨N, hN, δ, hδ, e, he⟩
 
-/-- **The ends of a one-dimensional parametrized intersection are finitely many.** When the edge
-pairs are transverse and the family has a smooth inverse family, the records of the configurations
-broken at the source or at the target and of the points on the edges `λ = 0` and `λ = 1` form a
-finite set: they are the endpoints of the compact closure of the records, which is locally modelled
-on the half-line (`TauCeti.finite_of_forall_exists_homeomorph_Ico`). -/
+/-- *The ends of a one-dimensional parametrized intersection are finitely many.* When the edge pairs
+are transverse and the family has a smooth inverse family, the records of the configurations broken
+at the source or at the target and of the points on the edges $`\lambda = 0` and $`\lambda = 1` form
+a finite set: they are the endpoints of the compact closure of the records, which is locally
+modelled on the half-line ({name}`TauCeti.finite_of_forall_exists_homeomorph_Ico`). -/
 theorem finite_parametrizedEndRecords :
     (hX₀.parametrizedEndRecords hX₁ Φ p q c₀ c₁).Finite := by
   have := compactSpace_closure_image_parametrizedRecord hX₀ hX₁ Φ p q c₀ c₁
@@ -806,12 +831,13 @@ theorem finite_parametrizedEndRecords :
   rwa [Subtype.image_preimage_coe, inter_eq_right.2 (h.parametrizedEndRecords_subset_closure h₀
     h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁ hΦs hΨ hΨΦ hΦΨ hp hq hedge)] at this
 
-/-- **The ends of a one-dimensional parametrized intersection are collared.** When the edge pairs
-are transverse and the family has a smooth inverse family, the records of the ends, those of the
-configurations broken at the source or at the target and of the points on the edges `λ = 0` and
-`λ = 1`, have a collar in the closure of the records: an open embedding of their set times `[0, 1)`
-into the closure which is the inclusion at depth `0`. The closure is a compact space modelled on
-the half-line whose boundary is that set (`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
+/-- *The ends of a one-dimensional parametrized intersection are collared.* When the edge pairs are
+transverse and the family has a smooth inverse family, the records of the ends, those of the
+configurations broken at the source or at the target and of the points on the edges $`\lambda = 0`
+and $`\lambda = 1`, have a collar in the closure of the records: an open embedding of their set
+times $`[0, 1)` into the closure which is the inclusion at depth $`0`. The closure is a compact
+space modelled on the half-line whose boundary is that set
+({name}`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
 theorem isCollared_parametrizedEndRecords :
     IsCollared (Subtype.val : {x : closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ ''
         hX₀.parametrizedPairSlice hX₁ Φ p q) |
@@ -831,17 +857,20 @@ namespace IsParametrizedMorseSmalePair
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {Φ Ψ : ℝ → M → M}
 
-/-- **The ends of a one-dimensional parametrized intersection come in pairs.** Let `(X₀, X₁)` be
-Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact boundaryless
-manifold, and `Φ` a Morse–Smale family with `(λ, y) ↦ Φ λ y` smooth, whose maps `Φ λ` have inverses
-`Ψ λ` with `(λ, w) ↦ Ψ λ w` smooth. Suppose that the pairs on the edges `λ = 0` and `λ = 1` are
-transverse: at every point `(λ, y)` of a parametrized intersection from `a` to `b` with `λ = 0` or
-`λ = 1`, the derivative of `y ↦ Φ λ y` carries `T_y W^u_{X₀}(a)` onto a subspace which, with the
-tangent space of `W^s_{X₁}(b)`, spans the tangent space of `M`. Then between critical points `p`
-of `f₀` and `q` of `f₁` of the same index, the configurations broken at the source, those broken at
-the target, and the points of `W^u_{X₀}(p) ∩ (Φ 0)⁻¹ (W^s_{X₁}(q))` and of
-`W^u_{X₀}(p) ∩ (Φ 1)⁻¹ (W^s_{X₁}(q))` are evenly many in total: they are the endpoints of the
-compactified one-dimensional parametrized intersection from `p` to `q`. -/
+/-- *The ends of a one-dimensional parametrized intersection come in pairs.* Let $`(X_0, X_1)` be
+Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁` on a compact
+boundaryless manifold, and {lean}`Φ` a Morse–Smale family with
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` smooth, whose maps $`\Phi(\lambda)` have inverses
+$`\Psi(\lambda)` with $`(\lambda, w) \mapsto \Psi(\lambda, w)` smooth. Suppose that the pairs on the
+edges $`\lambda = 0` and $`\lambda = 1` are transverse: at every point $`(\lambda, y)` of a
+parametrized intersection from $`a` to $`b` with $`\lambda = 0` or $`\lambda = 1`, the derivative of
+$`y \mapsto \Phi(\lambda, y)` carries $`T_y W^u_{X_0}(a)` onto a subspace which, with the tangent
+space of $`W^s_{X_1}(b)`, spans the tangent space of {lean}`M`. Then between critical points
+{lean}`p` of {lean}`f₀` and {lean}`q` of {lean}`f₁` of the same index, the configurations broken at
+the source, those broken at the target, and the points of
+$`W^u_{X_0}(p) \cap (\Phi 0)^{-1} (W^s_{X_1}(q))` and of
+$`W^u_{X_0}(p) \cap (\Phi 1)^{-1} (W^s_{X_1}(q))` are evenly many in total: they are the endpoints
+of the compactified one-dimensional parametrized intersection from {lean}`p` to {lean}`q`. -/
 theorem even_ncard_ends_parametrizedPairSlice (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (uncurry Φ))

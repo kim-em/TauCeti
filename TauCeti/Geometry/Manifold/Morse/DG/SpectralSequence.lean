@@ -8,56 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ZeroCell
 public import TauCeti.Geometry.Manifold.Morse.DG.Fibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of the DG Morse complex and the Serre spectral sequence
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient, `θ : M → Y` a map sending every critical point to `y₀`, and suppose that the
-path-loop fibration has the homology of a point, so that the Barraud–Cornea cocycle with the
-evaluated Latour cells is a Brown model (`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`). For a
-map `p : Z → Y` and a CW structure `W` on `Y`, the fibration comparison
-`C_*(F'_{y₀}) ⊗ ⟨Crit f⟩ → C_*(Z')` carries the index filtration of the DG Morse complex into the
-filtration of the chains of the Moore-path replacement `Z'` by the preimages of the skeleta of `W`,
-as soon as the Latour cell of each critical point of index `k` evaluates into the `k`-skeleton. It
-then induces a morphism from the index spectral sequence of the DG Morse complex to the Serre
-spectral sequence of `Z' → Y` (`TauCeti.BrownModel.serreSpectralSequenceMap`). This file proves
-that this morphism is an isomorphism, from the first page on, for the Morse functions with a single
-minimum and all other critical points of one index `n`, such as the height function of a sphere,
-and for a CW structure whose `(n - 1)`-skeleton is the point `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient, $`\theta : M \to Y` a map sending every critical point to $`y_0`, and suppose that
+the path-loop fibration has the homology of a point, so that the Barraud–Cornea cocycle with the
+evaluated Latour cells is a Brown model ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`).
+For a map $`p : Z \to Y` and a CW structure $`W` on $`Y`, the fibration comparison
+$`C_*(F'_{y_0}) \otimes \langle \operatorname{Crit} f \rangle \to C_*(Z')` carries the index
+filtration of the DG Morse complex into the filtration of the chains of the Moore-path replacement
+$`Z'` by the preimages of the skeleta of $`W`, as soon as the Latour cell of each critical point of
+index $`k` evaluates into the $`k`-skeleton. It then induces a morphism from the index spectral
+sequence of the DG Morse complex to the Serre spectral sequence of $`Z' \to Y`
+({name}`TauCeti.BrownModel.serreSpectralSequenceMap`). This file proves that this morphism is an
+isomorphism, from the first page on, for the Morse functions with a single minimum and all other
+critical points of one index $`n`, such as the height function of a sphere, and for a CW structure
+whose $`(n - 1)`-skeleton is the point $`y_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`).
 
-By `TauCeti.BrownModel.isIso_serreSpectralSequenceMap` it is enough that the comparison be a
-quasi-isomorphism on every stage of the filtrations (`TauCeti.BrownModel.IsStageBoundary`).
+By {name}`TauCeti.BrownModel.isIso_serreSpectralSequenceMap` it is enough that the comparison be a
+quasi-isomorphism on every stage of the filtrations ({name}`TauCeti.BrownModel.IsStageBoundary`).
 
-* **Below `0`** both stages vanish.
-* **Between `0` and `n - 1`** the stage of the index filtration consists of the coefficients at the
-  minimum `q`, and the stage of the chains of `Z'` consists of the chains over the preimage of
-  `y₀`. Every point `(y, w)` of the Latour cell of the minimum has a Moore path of length
-  `f q - f y = 0`, so the cell evaluates to the constant Moore path of length zero
-  (`TauCeti.IsAdaptedPseudoGradient.morseCellEvaluation_eq_refl_of_forall_le`), and its evaluated
-  chain is the augmentation of its chain times the point chain of that path
-  (`TauCeti.IsAdaptedPseudoGradient.evaluatedChain_morseCellEvaluation_of_forall_le`). Appending
-  the constant path is a homotopy equivalence of the fibre onto the preimage of `y₀`, so the stage
-  comparison is a quasi-isomorphism when the augmentation is a unit, as Brown's theorem shows over
-  the zero-skeleton (in the namespace `TauCeti`,
-  `exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`).
-* **From `n` on** both stages are everything, and the comparison is a quasi-isomorphism by Brown's
-  theorem for the Morse fibration comparison (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-  `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
+* *Below $`0`* both stages vanish.
+* *Between $`0` and $`n - 1`* the stage of the index filtration consists of the coefficients at the
+  minimum $`q`, and the stage of the chains of $`Z'` consists of the chains over the preimage of
+  $`y_0`. Every point $`(y, w)` of the Latour cell of the minimum has a Moore path of length
+  $`f(q) - f(y) = 0`, so the cell evaluates to the constant Moore path of length zero
+  ({name}`TauCeti.IsAdaptedPseudoGradient.morseCellEvaluation_eq_refl_of_forall_le`), and its
+  evaluated chain is the augmentation of its chain times the point chain of that path
+  ({name}`TauCeti.IsAdaptedPseudoGradient.evaluatedChain_morseCellEvaluation_of_forall_le`).
+  Appending the constant path is a homotopy equivalence of the fibre onto the preimage of $`y_0`, so
+  the stage comparison is a quasi-isomorphism when the augmentation is a unit, as Brown's theorem
+  shows over the zero-skeleton (in the namespace TauCeti,
+  {name (full := TauCeti.exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero)}`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`).
+* *From $`n` on* both stages are everything, and the comparison is a quasi-isomorphism by Brown's
+  theorem for the Morse fibration comparison (in the namespace
+  {name}`TauCeti.IsAdaptedPseudoGradient`,
+  {name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseBrownModel_comparison_mem_pathFromChainSkeleton`: the Latour cells evaluate into the
-  skeleta of `W`.
-* `isIso_serreSpectralSequenceMap_morseBrownModel`: the index spectral sequence of the DG Morse
-  complex with coefficients in the chains on the fibre is the Serre spectral sequence.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrownModel_comparison_mem_pathFromChainSkeleton)}`morseBrownModel_comparison_mem_pathFromChainSkeleton`:
+  the Latour cells evaluate into the skeleta of $`W`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel)}`isIso_serreSpectralSequenceMap_morseBrownModel`:
+  the index spectral sequence of the DG Morse complex with coefficients in the chains on the fibre
+  is the Serre spectral sequence.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1).
 -/
@@ -106,10 +112,11 @@ variable {R : Type} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f)]
 
 /-! ### The skeletal filtrations -/
 
-/-- **The Latour cells evaluate into the skeleta.** Let `q` be a minimum of `f` of index `0`, all
-other critical points of index `n`, and `W` a CW structure on `Y` whose zero-skeleton contains `y₀`
-and whose `n`-skeleton is all of `Y`. Then the evaluated Latour cell of every critical point `x`
-lies in the stage `ind x` of the skeletal filtration of the chains on the Moore paths from `y₀`. -/
+/-- *The Latour cells evaluate into the skeleta.* Let {lean}`q` be a minimum of {lean}`f` of index
+$`0`, all other critical points of index {lean}`n`, and {lean}`W` a CW structure on {lean}`Y` whose
+zero-skeleton contains {lean}`y₀` and whose {lean}`n`-skeleton is all of {lean}`Y`. Then the
+evaluated Latour cell of every critical point {lean}`x` lies in the stage {lean}`ind x` of the
+skeletal filtration of the chains on the Moore paths from {lean}`y₀`. -/
 theorem morseBrownModel_comparison_mem_pathFromChainSkeleton (hq : ∀ y, f q ≤ f y)
     (hq₀ : ind q = 0) (hind : ∀ x, x ≠ q → ind x = n)
     (hy₀ : y₀ ∈ (skeletonLT W ((1 : ℕ) : ℕ∞) : Set Y))
@@ -134,7 +141,7 @@ theorem morseBrownModel_comparison_mem_pathFromChainSkeleton (hq : ∀ y, f q �
 
 variable {Z : Type} [TopologicalSpace Z] (p : C(Z, Y))
 
-/-- **The stages below `0`**: the stage of the index filtration and the chains over the preimage of
+/-- *The stages below $`0`*: the stage of the index filtration and the chains over the preimage of
 the stage of the skeletal filtration both vanish. -/
 private theorem isStageBoundary_of_neg (hind₀ : ∀ x, 0 ≤ ind x) {s : ℤ} (hs : s < 0) :
     (hX.morseBrownModel h hf hc hdense hθ K Γ hε).IsStageBoundary W p s := by
@@ -148,7 +155,7 @@ private theorem isStageBoundary_of_neg (hind₀ : ∀ x, 0 ≤ ind x) {s : ℤ} 
     by rw [map_zero, map_zero, add_zero, hw]⟩
 
 omit [T2Space Y] in
-/-- A cycle in a stage `s < n` of the index filtration is a cycle of `C_*(F'_{y₀})` placed at the
+/-- A cycle in a stage $`s < n` of the index filtration is a cycle of $`C_*(F'_{y_0})` placed at the
 minimum, where the twisted differential is the differential. -/
 private theorem eq_single_and_coefficientDifferential_single (hq₀ : ind q = 0)
     (hind : ∀ x, x ≠ q → ind x = n) {s : ℤ} (hsn : s < n)
@@ -183,7 +190,7 @@ private theorem eq_single_and_coefficientDifferential_single (hq₀ : ind q = 0)
   exact Finsupp.single_eq_zero.1 hdu
 
 /-- At the minimum, the fibration comparison is the augmentation of the chain of its Latour cell
-times the pairing with the point chain of a path of length zero from `y₀` to a zero-cell. -/
+times the pairing with the point chain of a path of length zero from {lean}`y₀` to a zero-cell. -/
 private theorem fibrationComparison_single_of_forall_le (hq : ∀ y, f q ≤ f y) (hq₀ : ind q = 0)
     (τ₀ : ∀ j : cell W 0, MoorePathBetween Y y₀ (zeroCellCenter W j))
     (hτ₀ : ∀ j, (τ₀ j).toMoorePath = MoorePath.refl y₀) (j₀ : cell W 0)
@@ -203,11 +210,11 @@ private theorem fibrationComparison_single_of_forall_le (hq : ∀ y, f q ≤ f y
   simp [coefficientPairing_single, pathChainPoint_def, cubicalChainModuleLinearMap_lof,
     NormalizedCubicalChain.map_ofCube, SingularCube.comp_point, hτ]
 
-/-- **The stages between `0` and `n - 1`**: the stage of the index filtration consists of the
-coefficients at the minimum `q`, the chains over the preimage of the stage of the skeletal
-filtration are the chains over the preimage of `y₀`, and the comparison is the augmentation of the
-chain of the Latour cell of `q` times appending the constant path, a quasi-isomorphism when the
-augmentation is a unit. -/
+/-- *The stages between $`0` and $`n - 1`*: the stage of the index filtration consists of the
+coefficients at the minimum {lean}`q`, the chains over the preimage of the stage of the skeletal
+filtration are the chains over the preimage of {lean}`y₀`, and the comparison is the augmentation of
+the chain of the Latour cell of {lean}`q` times appending the constant path, a quasi-isomorphism
+when the augmentation is a unit. -/
 private theorem isStageBoundary_of_lt (hq : ∀ y, f q ≤ f y) (hq₀ : ind q = 0)
     (hind : ∀ x, x ≠ q → ind x = n)
     (hskel : ∀ k : ℕ, 1 ≤ k → k ≤ n → (skeletonLT W (k : ℕ∞) : Set Y) = {y₀})
@@ -258,7 +265,7 @@ private theorem isStageBoundary_of_lt (hq : ∀ y, f q ≤ f y) (hq₀ : ind q =
   · rw [morseBrownModel_cocycle, hD, map_smul, hdc, smul_smul, IsUnit.val_inv_mul, one_smul, ← hus]
   · rw [hΨ, smul_smul, IsUnit.mul_val_inv, one_smul, ← hc's, hcw']
 
-/-- **The stages from `n` on**: both stages are everything, and the comparison is a
+/-- *The stages from {lean}`n` on*: both stages are everything, and the comparison is a
 quasi-isomorphism by Brown's theorem for the Morse fibration comparison. -/
 private theorem isStageBoundary_of_le
     (τ : ∀ (k : ℕ) (j : cell W k), MoorePathBetween Y y₀ (map k j 0)) (hindn : ∀ x, ind x ≤ n)
@@ -284,17 +291,17 @@ private theorem isStageBoundary_of_le
 
 /-! ### The spectral sequences -/
 
-/-- **The index spectral sequence of the DG Morse complex is the Serre spectral sequence**
-(Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral sequences, for
-the Morse functions with a single minimum and all other critical points of one index). Let `q` be
-a critical point of index `0` at which `f` takes its least value, whose Latour cell carries a chain
-of unit augmentation, and suppose that every other critical point has index `n`. Let `W` be a CW
-structure on `Y` whose `(n - 1)`-skeleton is the point `y₀` and whose `n`-skeleton is all of `Y`.
-If the path-loop fibration has the homology of a point, then for every map `p : Z → Y` the
-morphism induced by the fibration comparison, from the index spectral sequence of the DG Morse
-complex with coefficients in the chains on the fibre `F'_{y₀}` of the Moore-path replacement of `p`
-to the Serre spectral sequence on cubical chains of `Z' → Y`, is an isomorphism, on every page from
-the first one on. -/
+/-- *The index spectral sequence of the DG Morse complex is the Serre spectral sequence* (Barraud,
+Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral sequences, for the Morse
+functions with a single minimum and all other critical points of one index). Let {lean}`q` be a
+critical point of index $`0` at which {lean}`f` takes its least value, whose Latour cell carries a
+chain of unit augmentation, and suppose that every other critical point has index {lean}`n`. Let
+{lean}`W` be a CW structure on {lean}`Y` whose $`(n - 1)`-skeleton is the point {lean}`y₀` and whose
+{lean}`n`-skeleton is all of {lean}`Y`. If the path-loop fibration has the homology of a point, then
+for every map $`p : Z \to Y` the morphism induced by the fibration comparison, from the index
+spectral sequence of the DG Morse complex with coefficients in the chains on the fibre $`F'_{y_0}`
+of the Moore-path replacement of {lean}`p` to the Serre spectral sequence on cubical chains of
+$`Z' \to Y`, is an isomorphism, on every page from the first one on. -/
 theorem isIso_serreSpectralSequenceMap_morseBrownModel (hq : ∀ y, f q ≤ f y) (hq₀ : ind q = 0)
     (hind : ∀ x, x ≠ q → ind x = n)
     (hΓ : IsUnit (NormalizedCubicalChain.augment _ R (Γ.chain q 0)))

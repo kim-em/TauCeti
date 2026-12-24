@@ -9,83 +9,93 @@ public import TauCeti.Geometry.Manifold.Morse.DG.Continuation
 public import TauCeti.Geometry.Manifold.Morse.DG.TopColumn
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
 import TauCeti.Algebra.MonoidAlgebra.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component at the maximum under continuation maps along a map
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale adapted pseudo-gradients, let `φ : M → M'` be continuous, and let
-`T` be a continuation chain system on the spaces `N(p, r)` of broken continuation trajectories
-along `φ`. Its continuation map of DG Morse complexes
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` compares the DG Morse complex of
-`f₀`, whose trajectories are evaluated into `Y` through `θ ∘ φ`, with that of `f₁`, evaluated
-through `θ`. For `M' = M` and `φ` the identity it is the comparison of two choices of Morse data on
-`M`. When `T` is given by fundamental chains of the continuation spaces (not constructed here),
-with `φ` smooth and transverse to the stable manifolds of `X₁` for a general `φ`, it models the
-direct map `φ_*` of Barraud, Damian, Humilière and Oancea. This file computes how it acts on the
-component at the maximum (`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`), the Morse-side
-counterpart of the shriek map `i_!` of the inclusion of a point. The two are related in
-`TauCeti.Geometry.Manifold.Morse.DG.TopColumn.Umkehr`: when every other critical point of top index
-has zero entry of the continuation cocycle into the point and the class of the entry from the
-maximum is a unit, `i_! α` vanishes exactly when the component of `α` at the maximum does
-(`TauCeti.IsAdaptedPseudoGradient.shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`).
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale adapted pseudo-gradients, let $`\varphi : M \to M'` be continuous, and let $`T` be a
+continuation chain system on the spaces $`N(p, r)` of broken continuation trajectories along
+$`\varphi`. Its continuation map of DG Morse complexes
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` compares the DG Morse complex
+of $`f_0`, whose trajectories are evaluated into $`Y` through $`\theta \circ \varphi`, with that of
+$`f_1`, evaluated through $`\theta`. For $`M' = M` and $`\varphi` the identity it is the comparison
+of two choices of Morse data on $`M`. When $`T` is given by fundamental chains of the continuation
+spaces (not constructed here), with $`\varphi` smooth and transverse to the stable manifolds of
+$`X_1` for a general $`\varphi`, it models the direct map $`\varphi_*` of Barraud, Damian, Humilière
+and Oancea. This file computes how it acts on the component at the maximum
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`), the Morse-side counterpart of the
+shriek map $`i_!` of the inclusion of a point. The two are related in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.TopColumn.Umkehr`: when every other critical
+point of top index has zero entry of the continuation cocycle into the point and the class of the
+entry from the maximum is a unit, $`i_! \alpha` vanishes exactly when the component of $`\alpha` at
+the maximum does
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.TopColumn.Umkehr")}`TauCeti.IsAdaptedPseudoGradient.shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`).
 
-Suppose that `M` and `M'` have the same dimension `n`, let `x₀` and `x₁` be critical points of
-index `n` of `f₀` and of `f₁`, and suppose that no other
-critical point of `f₀` of index `n` has a chain of `T` into `x₁`, as when `x₀` is the only one. The
-continuation map multiplies the component at the maximum by an element of the group ring
-`R[π₁(Y, y₀)]`, acting on the cohomology of the coefficients through `H₀(Ω_{y₀} Y; R)`
-(`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). Writing `Φ` for the continuation map and `m₀`, `m₁` for the
-components at the maximum of `f₀` and of `f₁`,
+Suppose that $`M` and $`M'` have the same dimension $`n`, let $`x_0` and $`x_1` be critical points
+of index $`n` of $`f_0` and of $`f_1`, and suppose that no other critical point of $`f_0` of index
+$`n` has a chain of $`T` into $`x_1`, as when $`x_0` is the only one. The continuation map
+multiplies the component at the maximum by an element of the group ring $`R[\pi_1(Y, y_0)]`, acting
+on the cohomology of the coefficients through $`H_0(\Omega_{y_0} Y; R)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom)}`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). Writing $`\Phi` for the continuation map
+and $`m_0`, $`m_1` for the components at the maximum of $`f_0` and of $`f_1`,
 
-`m₁(Φ α) = (∑_u r_u [θ ∘ γ_u]) · m₀(α)`,
+$`m_1(\Phi \alpha) = (\sum_u r_u [\theta \circ \gamma_u]) \cdot m_0(\alpha)`,
 
-where `∑_u r_u [u]` is the `0`-chain of `T` on `N(x₀, x₁)` and `γ_u` is the Moore path of the
-configuration `u`, from `φ x₀` to `x₁`. Only this entry contributes: there are no entries raising
-the index, and the entries from the other critical points of index `n` vanish by hypothesis
-(`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_continuationHom`, for any
-continuation cocycle between Barraud–Cornea cocycles).
+where $`\sum_u r_u [u]` is the $`0`-chain of $`T` on $`N(x_0, x_1)` and $`\gamma_u` is the Moore
+path of the configuration $`u`, from $`\varphi x_0` to $`x_1`. Only this entry contributes: there
+are no entries raising the index, and the entries from the other critical points of index $`n`
+vanish by hypothesis
+({name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_continuationHom`, for
+any continuation cocycle between Barraud–Cornea cocycles).
 
 So whenever that element is a unit, the continuation map preserves the classes with nonzero
 component at the maximum, and only those
-(`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff`). This is the case
-the `0`-chain of `T` on `N(x₀, x₁)` is supported at a single configuration `u`, with a unit
-coefficient, as for a fundamental chain of a point: the element is then a unit times the class of
-a loop (`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single`).
-If `φ` is Morse–Smale, `x₀` is the only critical point of `f₀` of index `n`, and `x₁` has exactly
-one preimage under `φ`, as for the identity, then `N(x₀, x₁)` is a single point
-(`IsMorseSmaleMap.exists_homeomorph_morseContinuationSpace_preimage_singleton`),
-so a `0`-chain on it with unit coefficients is a unit multiple of that point
-(`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique`).
-For a general `φ` the element need not be a unit: for fundamental chains its augmentation counts,
-with signs, the configurations from `x₀` to `x₁`, which for a transverse `φ` is the degree of `φ`.
-Modulo two this is `TauCeti.Geometry.Manifold.Morse.DG.TopColumn.Degree`.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff`).
+This is the case the $`0`-chain of $`T` on $`N(x_0, x_1)` is supported at a single configuration
+$`u`, with a unit coefficient, as for a fundamental chain of a point: the element is then a unit
+times the class of a loop
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single`).
+If $`\varphi` is Morse–Smale, $`x_0` is the only critical point of $`f_0` of index $`n`, and $`x_1`
+has exactly one preimage under $`\varphi`, as for the identity, then $`N(x_0, x_1)` is a single
+point
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_homeomorph_morseContinuationSpace_preimage_singleton)}`IsMorseSmaleMap.exists_homeomorph_morseContinuationSpace_preimage_singleton`),
+so a $`0`-chain on it with unit coefficients is a unit multiple of that point
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique`).
+For a general $`\varphi` the element need not be a unit: for fundamental chains its augmentation
+counts, with signs, the configurations from $`x_0` to $`x_1`, which for a transverse $`\varphi` is
+the degree of $`\varphi`. Modulo two this is
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.TopColumn.Degree`.
 
-If `M` has smaller dimension than `M'`, every critical point of `f₀` has index less than the index
-`n'` of the maximum of `f₁`, and the continuation map kills the component at the maximum
-(`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt`). This is
-the Morse-side counterpart of the fact that a class pushed forward from a manifold of smaller
-dimension does not live over the fundamental class.
+If $`M` has smaller dimension than $`M'`, every critical point of $`f_0` has index less than the
+index $`n'` of the maximum of $`f_1`, and the continuation map kills the component at the maximum
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt`).
+This is the Morse-side counterpart of the fact that a class pushed forward from a manifold of
+smaller dimension does not live over the fundamental class.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`: the continuation map along
-  `φ` multiplies the component at the maximum by the element of the group ring counting the
-  configurations from `x₀` to `x₁` with the classes of their loops.
-* `dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff`: when that element is
-  a unit, the component at the maximum of the image vanishes exactly when that of the class does.
-* `dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single`: in
-  particular when the `0`-chain from `x₀` to `x₁` is supported at a single configuration, with a
-  unit coefficient.
-* `dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique`: in
-  particular along a Morse–Smale map, such as the identity, under which the maximum `x₁` has a
-  single preimage, from a Morse function whose only critical point of top index is `x₀`, when the
-  `0`-chain on `N(x₀, x₁)` has unit coefficients.
-* `dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt`: from a
-  manifold of smaller dimension the continuation map kills the component at the maximum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom)}`coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`:
+  the continuation map along $`\varphi` multiplies the component at the maximum by the element of
+  the group ring counting the configurations from $`x_0` to $`x_1` with the classes of their loops.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff`:
+  when that element is a unit, the component at the maximum of the image vanishes exactly when that
+  of the class does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single`:
+  in particular when the $`0`-chain from $`x_0` to $`x_1` is supported at a single configuration,
+  with a unit coefficient.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique`:
+  in particular along a Morse–Smale map, such as the identity, under which the maximum $`x_1` has a
+  single preimage, from a Morse function whose only critical point of top index is $`x_0`, when the
+  $`0`-chain on $`N(x_0, x_1)` has unit coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt)}`dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt`:
+  from a manifold of smaller dimension the continuation map kills the component at the maximum.
 
 ## References
 
@@ -145,12 +155,13 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
   {x₁ : criticalPoints 𝓘(ℝ, E') f₁} (hmax₀ : manifoldMorseIndex 𝓘(ℝ, E) f₀ x₀ = finrank ℝ E)
   (hmax₁ : manifoldMorseIndex 𝓘(ℝ, E') f₁ x₁ = finrank ℝ E')
 
-/-- **The component at the maximum under the continuation map along `φ`.** If `M` and `M'` have
-the same dimension `n` and no critical point of `f₀` of index `n` other than `x₀` has a chain of
-`T` into the critical point `x₁` of `f₁` of index `n`, the continuation map along `φ` multiplies the
-component at the maximum by `∑_u r_u [θ ∘ γ_u]`, read in `H₀(Ω_{y₀} Y; R) = R[π₁(Y, y₀)]`: the sum
-over the points `u` of the `0`-chain `∑_u r_u [u]` of `T` on the continuation space `N(x₀, x₁)` of
-the classes of their loops, weighted by the coefficients. -/
+/-- *The component at the maximum under the continuation map along {lean}`φ`.* If {lean}`M` and
+{lean}`M'` have the same dimension $`n` and no critical point of {lean}`f₀` of index $`n` other than
+{lean}`x₀` has a chain of {lean}`T` into the critical point {lean}`x₁` of {lean}`f₁` of index $`n`,
+the continuation map along {lean}`φ` multiplies the component at the maximum by
+$`\sum_u r_u [\theta \circ \gamma_u]`, read in $`H_0(\Omega_{y_0} Y; R) = R[\pi_1(Y, y_0)]`: the sum
+over the points $`u` of the $`0`-chain $`\sum_u r_u [u]` of {lean}`T` on the continuation space
+$`N(x_0, x_1)` of the classes of their loops, weighted by the coefficients. -/
 theorem coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom
     (hdim : finrank ℝ E = finrank ℝ E')
     (hT : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, manifoldMorseIndex 𝓘(ℝ, E) f₀ x = finrank ℝ E →
@@ -179,12 +190,12 @@ theorem coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom
           (by rw [hmax₀, hmax₁, hdim])),
     morseContinuationCocycle_ν, loopChainToGroupAlgebra_cubicalChainSumMap]
 
-/-- **Classes with nonzero component at the maximum under the continuation map along `φ`.** Under
-the hypotheses of
-`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
-if the element `∑_u r_u [θ ∘ γ_u]` of the group ring counting the configurations from `x₀` to `x₁`
-is a unit, the continuation map along `φ` sends a class to one with zero component at the maximum
-exactly when the class has zero component at the maximum. -/
+/-- *Classes with nonzero component at the maximum under the continuation map along {lean}`φ`.*
+Under the hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
+if the element $`\sum_u r_u [\theta \circ \gamma_u]` of the group ring counting the configurations
+from {lean}`x₀` to {lean}`x₁` is a unit, the continuation map along {lean}`φ` sends a class to one
+with zero component at the maximum exactly when the class has zero component at the maximum. -/
 theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff
     (hdim : finrank ℝ E = finrank ℝ E')
     (hT : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, manifoldMorseIndex 𝓘(ℝ, E) f₀ x = finrank ℝ E →
@@ -205,14 +216,14 @@ theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_if
     map_eq_zero_iff _ (𝓕.isDGRightModule.injective_cohomologyAction_of_isUnit (hu.map _)),
     Submodule.coe_eq_zero]
 
-/-- **A single configuration between the maxima.** Under the hypotheses of
-`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
-suppose that the `0`-chain of `T` on the continuation space `N(x₀, x₁)` is `r [u]`, supported at a
-single point `u` with a unit coefficient `r`, as for a fundamental chain of a point (for instance
-when `N(x₀, x₁)` is the single point `u`). Then the continuation map along
-`φ` sends a class to one with zero component at the maximum exactly when the class has zero
-component at the maximum: it multiplies the component by that coefficient times the class of the
-loop of `u`. -/
+/-- *A single configuration between the maxima.* Under the hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
+suppose that the $`0`-chain of {lean}`T` on the continuation space $`N(x_0, x_1)` is $`r [u]`,
+supported at a single point {lean}`u` with a unit coefficient {lean}`r`, as for a fundamental chain
+of a point (for instance when $`N(x_0, x_1)` is the single point {lean}`u`). Then the continuation
+map along {lean}`φ` sends a class to one with zero component at the maximum exactly when the class
+has zero component at the maximum: it multiplies the component by that coefficient times the class
+of the loop of {lean}`u`. -/
 theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_eq_single
     (hdim : finrank ℝ E = finrank ℝ E')
     (hT : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, manifoldMorseIndex 𝓘(ℝ, E) f₀ x = finrank ℝ E →
@@ -234,15 +245,15 @@ theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_if
       u)))).isUnit
   rwa [MonoidAlgebra.coe_unitsSingle, val_toUnits_apply, IsUnit.unit_spec] at h
 
-/-- **A single preimage of the maximum.** Under the hypotheses of
-`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
-suppose that `φ` is Morse–Smale for `(X₀, X₁)`, that `x₀` is the only critical point of `f₀` of
-index `n`, and that exactly one point of `M` is sent to `x₁` by `φ`, as for the identity of `M`.
-Then the continuation space `N(x₀, x₁)` is a single point
-(`IsMorseSmaleMap.exists_homeomorph_morseContinuationSpace_preimage_singleton`).
-If the `0`-chain of `T` on `N(x₀, x₁)` has a unit coefficient at each point, as a fundamental chain
-of a finite set of points does, the continuation map along `φ` sends a class to one with zero
-component at the maximum exactly when the class has zero component at the maximum. -/
+/-- *A single preimage of the maximum.* Under the hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom`,
+suppose that {lean}`φ` is Morse–Smale for $`(X_0, X_1)`, that {lean}`x₀` is the only critical point
+of {lean}`f₀` of index $`n`, and that exactly one point of {lean}`M` is sent to {lean}`x₁` by
+{lean}`φ`, as for the identity of {lean}`M`. Then the continuation space $`N(x_0, x_1)` is a single
+point ({name}`IsMorseSmaleMap.exists_homeomorph_morseContinuationSpace_preimage_singleton`). If the
+$`0`-chain of {lean}`T` on $`N(x_0, x_1)` has a unit coefficient at each point, as a fundamental
+chain of a finite set of points does, the continuation map along {lean}`φ` sends a class to one with
+zero component at the maximum exactly when the class has zero component at the maximum. -/
 theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_iff_of_existsUnique
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (hdim : finrank ℝ E = finrank ℝ E')
     (hx₀ : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, manifoldMorseIndex 𝓘(ℝ, E) f₀ x = finrank ℝ E →
@@ -269,10 +280,10 @@ theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_if
   ext v
   rw [Subsingleton.elim v u, Finsupp.single_eq_same]
 
-/-- **From a manifold of smaller dimension the component at the maximum vanishes.** If `M` has
-smaller dimension than `M'`, every critical point of `f₀` has index less than that of the critical
-point `x₁` of `f₁` of maximal index, and the continuation map along `φ` sends every class to one
-with zero component at `x₁`. -/
+/-- *From a manifold of smaller dimension the component at the maximum vanishes.* If {lean}`M` has
+smaller dimension than {lean}`M'`, every critical point of {lean}`f₀` has index less than that of
+the critical point {lean}`x₁` of {lean}`f₁` of maximal index, and the continuation map along
+{lean}`φ` sends every class to one with zero component at {lean}`x₁`. -/
 theorem dgMorseMaxComponent_homologyMap_dgMorseComplexContinuationHom_eq_zero_of_finrank_lt
     (hdim : finrank ℝ E < finrank ℝ E') {k : ℤ}
     (α : (hX₀.dgMorseComplex (θ := θ.comp φ) hf₀ hdense₀ hθ₀ hc₀ S₀ 𝓕).homology k) :

@@ -7,89 +7,97 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Hom
 public import TauCeti.Geometry.Manifold.Morse.Boundary.TriangleHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral triangle homotopy of a composition of continuations
 
-Let `f₀`, `f₁` and `f₂` be Morse functions on a compact boundaryless manifold `M`, with
-pseudo-gradients `X₀`, `X₁` and `X₂` adapted to them and orientation data `𝔬₀`, `𝔬₁` and `𝔬₂`.
-Integral continuation maps `F₀₁`, `F₁₂` and `F₀₂`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) along diffeomorphisms `Φ`, `Ψ` and `Θ`
-of `M`, from `f₀` to `f₁`, from `f₁` to `f₂` and from `f₀` to `f₂`, give the composite `F₁₂ ∘ F₀₁`
-and the direct map `F₀₂`. Over `ℤ` these differ in general, even on chains whose continuations are
-all transverse: on the circle the composite and the direct map can differ by the exchange of two
-critical points (`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_ne_comp`).
-The composition theorem says that they are chain homotopic, through a homotopy `H` counting with
-signs the rigid trajectories over the ordered triangle `0 ≤ v ≤ u ≤ 1`
-(`TauCeti.morseTriangleSlice`), with the boundary identity
+Let $`f_0`, $`f_1` and $`f_2` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0`, $`X_1` and $`X_2` adapted to them and orientation data $`\mathfrak{o}_0`,
+$`\mathfrak{o}_1` and $`\mathfrak{o}_2`. Integral continuation maps $`F_{01}`, $`F_{12}` and
+$`F_{02}` ({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) along diffeomorphisms
+$`\Phi`, $`\Psi` and $`\Theta` of $`M`, from $`f_0` to $`f_1`, from $`f_1` to $`f_2` and from $`f_0`
+to $`f_2`, give the composite $`F_{12} \circ F_{01}` and the direct map $`F_{02}`. Over
+$`\mathbb{Z}` these differ in general, even on chains whose continuations are all transverse: on the
+circle the composite and the direct map can differ by the exchange of two critical points
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Circle.Homology")}`TauCeti.IsAdaptedPseudoGradient.signedContinuationHom_circleCosTwo_ne_comp`).
+The composition theorem says that they are chain homotopic, through a homotopy $`H` counting with
+signs the rigid trajectories over the ordered triangle $`0 \le v \le u \le 1`
+({name}`TauCeti.morseTriangleSlice`), with the boundary identity
 
-`∂₂ ∘ H + H ∘ ∂₀ = F₁₂ ∘ F₀₁ - F₀₂`.
+$`\partial_2 \circ H + H \circ \partial_0 = F_{12} \circ F_{01} - F_{02}`.
 
-This file develops the integral half of that statement which does not depend on the geometry of
-the triangle trajectory spaces; it is the integral counterpart of
-`TauCeti.Geometry.Manifold.Morse.Boundary.TriangleHomotopy`, which treats the mod-two case.
-The homotopy is the signed degree-one map `H = TauCeti.signedDegreeOneMap S σ hf₂ R` of a slice
-family `S` with signs `σ`, from the critical points of `f₀` to those of `f₂`; the slices meant are
-the triangle slices `morseTriangleSlice W`, with the signs of their rigid points, but nothing below
-uses what `S` and `σ` are.
+This file develops the integral half of that statement which does not depend on the geometry of the
+triangle trajectory spaces; it is the integral counterpart of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.TriangleHomotopy`, which treats the mod-two case.
+The homotopy is the signed degree-one map
+$`H = \operatorname{signedDegreeOneMap}(S, \sigma, hf_2, R)` of a slice family $`S` with signs
+$`\sigma`, from the critical points of $`f_0` to those of $`f_2`; the slices meant are the triangle
+slices $`\operatorname{morseTriangleSlice}(W)`, with the signs of their rigid points, but nothing
+below uses what $`S` and $`\sigma` are.
 
-* **The composite.** The coefficient of a critical point `r` of `f₂` in `F₁₂ (F₀₁ p)` is the sum,
-  over the critical points `q` of `f₁`, of the products `c₀₁(p, q) c₁₂(q, r)` of the coefficients of
-  the two continuation maps
-  (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_signedContinuationMap_single_apply`);
+* *The composite.* The coefficient of a critical point $`r` of $`f_2` in $`F_{12}(F_{01}(p))` is the
+  sum, over the critical points $`q` of $`f_1`, of the products $`c_{01}(p, q) c_{12}(q, r)` of the
+  coefficients of the two continuation maps
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_signedContinuationMap_single_apply`);
   when the continuations are transverse, these products count with signs the continuation
-  trajectories broken at the corner `(1, 0)` of the triangle, through `q`. The sum vanishes unless
-  `p` and `r` have the same index
-  (`TauCeti.IsAdaptedPseudoGradient.finsum_signedContinuationCoeff_mul_eq_zero_of_morseIndex_ne`).
-* **The triangle identity.** When `X₀` and `X₂` are Morse–Smale and the slices between critical
-  points whose indices differ by one are finite, `∂₂ ∘ H + H ∘ ∂₀ = F₁₂ ∘ F₀₁ - F₀₂` holds exactly
-  when, between any critical points `p` of `f₀` and `r` of `f₂` of the same index, the signed
-  counts of the trajectories broken at the target and at the source add up to
-  `Σ_q c₀₁(p, q) c₁₂(q, r) - c₀₂(p, r)`
-  (`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
-  Geometrically, these are the four kinds of ends of the one-dimensional triangle trajectory
-  spaces, broken at the target, at the source, at the corner and along the diagonal, counted with
-  the boundary orientation; that they are the oriented ends of compact one-dimensional manifolds is
-  the geometric half of the composition theorem, and is not proved here.
-* **The chain homotopy.** When `F₀₁` and `F₁₂` commute with the integral Morse boundaries and the
-  triangle identity holds, `F₀₂` commutes with them too
-  (`LinearMap.comp_eq_comp_of_comp_add_comp_eq_sub`), and the graded homotopy is a chain homotopy
-  from the composite of the continuation morphisms to the direct one
-  (`TauCeti.IsAdaptedPseudoGradient.signedTriangleHomotopy`). So the direct continuation induces
-  the composite of the two continuations on Morse homology with coefficients in `R`
-  (`TauCeti.IsAdaptedPseudoGradient.homologyMap_signedContinuationHom_eq_comp`).
-* **The sign convention.** For a Morse–Smale pseudo-gradient `X` with the same orientation data at
-  all three vertices and flow maps `Φ`, `Ψ` and `Θ`, every continuation map is the identity
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`), and
-  for a product field `(X x, Y b)` on `M × ℝ²` the triangle slices raising the index are empty, so
-  the homotopy vanishes. The triangle identity then reads `0 = id ∘ id - id`, which holds over every
-  ring
-  (`IsMorseSmale.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_of_prodVectorField`,
-  in the namespace `TauCeti.IsAdaptedPseudoGradient`); with the sum `F₁₂ ∘ F₀₁ + F₀₂` of the
-  mod-two identity it would read `0 = 2 id`, false over `ℤ`.
+  trajectories broken at the corner $`(1, 0)` of the triangle, through $`q`. The sum vanishes unless
+  $`p` and $`r` have the same index
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.finsum_signedContinuationCoeff_mul_eq_zero_of_morseIndex_ne`).
+* *The triangle identity.* When $`X_0` and $`X_2` are Morse–Smale and the slices between critical
+  points whose indices differ by one are finite,
+  $`\partial_2 \circ H + H \circ \partial_0 = F_{12} \circ F_{01} - F_{02}` holds exactly when,
+  between any critical points $`p` of $`f_0` and $`r` of $`f_2` of the same index, the signed counts
+  of the trajectories broken at the target and at the source add up to
+  $`\Sigma_q c_{01}(p, q) c_{12}(q, r) - c_{02}(p, r)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff)}`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). Geometrically, these are the four kinds
+  of ends of the one-dimensional triangle trajectory spaces, broken at the target, at the source, at
+  the corner and along the diagonal, counted with the boundary orientation; that they are the
+  oriented ends of compact one-dimensional manifolds is the geometric half of the composition
+  theorem, and is not proved here.
+* *The chain homotopy.* When $`F_{01}` and $`F_{12}` commute with the integral Morse boundaries and
+  the triangle identity holds, $`F_{02}` commutes with them too
+  ({name}`LinearMap.comp_eq_comp_of_comp_add_comp_eq_sub`), and the graded homotopy is a chain
+  homotopy from the composite of the continuation morphisms to the direct one
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedTriangleHomotopy`). So the direct continuation
+  induces the composite of the two continuations on Morse homology with coefficients in $`R`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.homologyMap_signedContinuationHom_eq_comp`).
+* *The sign convention.* For a Morse–Smale pseudo-gradient $`X` with the same orientation data at
+  all three vertices and flow maps $`\Phi`, $`\Psi` and $`\Theta`, every continuation map is the
+  identity
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedContinuationMap_eq_id_of_coe_eq_flow`),
+  and for a product field $`(X(x), Y(b))` on $`M \times \mathbb{R}^2` the triangle slices raising
+  the index are empty, so the homotopy vanishes. The triangle identity then reads
+  $`0 = id \circ id - id`, which holds over every ring
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_of_prodVectorField)}`IsMorseSmale.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_of_prodVectorField`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`); with the sum
+  $`F_{12} \circ F_{01} + F_{02}` of the mod-two identity it would read $`0 = 2 \operatorname{id}`,
+  false over $`\mathbb{Z}`.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `signedContinuationMap_signedContinuationMap_single_apply`: the coefficients of the composite of
-  two integral continuation maps.
-* `signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff`: the integral triangle identity
-  in terms of the signed broken trajectories.
-* `signedTriangleHomotopy`: the chain homotopy from the composite continuation morphism to the
-  direct one.
-* `homologyMap_signedContinuationHom_eq_comp`: the direct continuation induces the composite of the
-  two continuations on Morse homology.
-* `IsMorseSmale.signedDegreeOneMap_morseTriangleSlice_prodVectorField`: the integral triangle
-  homotopy of a product field vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_signedContinuationMap_single_apply)}`signedContinuationMap_signedContinuationMap_single_apply`:
+  the coefficients of the composite of two integral continuation maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff)}`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff`:
+  the integral triangle identity in terms of the signed broken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedTriangleHomotopy)}`signedTriangleHomotopy`:
+  the chain homotopy from the composite continuation morphism to the direct one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_signedContinuationHom_eq_comp)}`homologyMap_signedContinuationHom_eq_comp`:
+  the direct continuation induces the composite of the two continuations on Morse homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedDegreeOneMap_morseTriangleSlice_prodVectorField)}`IsMorseSmale.signedDegreeOneMap_morseTriangleSlice_prodVectorField`:
+  the integral triangle homotopy of a product field vanishes.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2, Lemma 4.3 (the composition of continuation maps is
   chain homotopic to the continuation map of the concatenated path).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -116,10 +124,11 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) (𝔬₂ : MorseOrientation f₂ X₂)
   {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
 
-/-- **The composite of two continuations vanishes between different indices.** The sum over the
-critical points `q` of `f₁` of the products of the coefficients `c₀₁(p, q)` of the integral
-continuation along `Φ` and `c₁₂(q, r)` of that along `Ψ` is zero when `p` and `r` have different
-Morse indices, since each product joins critical points of equal index. -/
+/-- *The composite of two continuations vanishes between different indices.* The sum over the
+critical points $`q` of {lean}`f₁` of the products of the coefficients $`c_{01}(p, q)` of the
+integral continuation along {lean}`Φ` and $`c_{12}(q, r)` of that along {lean}`Ψ` is zero when
+{lean}`p` and {lean}`r` have different Morse indices, since each product joins critical points of
+equal index. -/
 theorem finsum_signedContinuationCoeff_mul_eq_zero_of_morseIndex_ne
     {p : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E) f₂}
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≠ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) :
@@ -132,10 +141,10 @@ theorem finsum_signedContinuationCoeff_mul_eq_zero_of_morseIndex_ne
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂) {R : Type*} [Ring R]
 
-/-- **The coefficients of a composite of integral continuation maps.** The coefficient of the
-critical point `r` of `f₂` in the image of `a • p` under the integral continuation along `Φ`
-followed by that along `Ψ` is `a` times the sum, over the critical points `q` of `f₁`, of the
-products `c₀₁(p, q) c₁₂(q, r)` of their coefficients. -/
+/-- *The coefficients of a composite of integral continuation maps.* The coefficient of the critical
+point {lean}`r` of {lean}`f₂` in the image of $`a \cdot p` under the integral continuation along
+{lean}`Φ` followed by that along {lean}`Ψ` is {lean}`a` times the sum, over the critical points $`q`
+of {lean}`f₁`, of the products $`c_{01}(p, q) c_{12}(q, r)` of their coefficients. -/
 theorem signedContinuationMap_signedContinuationMap_single_apply (p : criticalPoints 𝓘(ℝ, E) f₀)
     (a : R) (r : criticalPoints 𝓘(ℝ, E) f₂) :
     hX₁.signedContinuationMap hX₂ 𝔬₁ 𝔬₂ Ψ hf₂ R
@@ -165,13 +174,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {σ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₂ → α → ℤ}
 
 include h₀ hf₀ h₂ in
-/-- **The integral triangle identity holds exactly when the broken trajectories account for it.**
-When the slices `S p r` between critical points whose indices differ by one are finite, the signed
-degree-one map `H` of `S` with signs `σ`, with coefficients in a ring `R`, satisfies
-`∂₂ ∘ H + H ∘ ∂₀ = F₁₂ ∘ F₀₁ - F₀₂`, for the integral continuation maps along `Φ`, `Ψ` and `Θ`,
-exactly when, between any critical point `p` of `f₀` and any critical point `r` of `f₂` of the
-same index, the signed counts of the trajectories from `p` to `r` broken at the target and at the
-source add up in `R` to `Σ_q c₀₁(p, q) c₁₂(q, r) - c₀₂(p, r)`. -/
+/-- *The integral triangle identity holds exactly when the broken trajectories account for it.* When
+the slices $`S(p, r)` between critical points whose indices differ by one are finite, the signed
+degree-one map $`H` of {lean}`S` with signs {lean}`σ`, with coefficients in a ring {lean}`R`,
+satisfies $`\partial_2 \circ H + H \circ \partial_0 = F_{12} \circ F_{01} - F_{02}`, for the
+integral continuation maps along {lean}`Φ`, {lean}`Ψ` and {lean}`Θ`, exactly when, between any
+critical point $`p` of {lean}`f₀` and any critical point $`r` of {lean}`f₂` of the same index, the
+signed counts of the trajectories from $`p` to $`r` broken at the target and at the source add up in
+{lean}`R` to $`\Sigma_q c_{01}(p, q) c_{12}(q, r) - c_{02}(p, r)`. -/
 theorem signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_iff
     (hS : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₂),
       manifoldMorseIndex 𝓘(ℝ, E) f₂ r = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 → (S p r).Finite) :
@@ -219,13 +229,14 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
   {α : Type*} {S : M → M → Set α}
   {σ : criticalPoints 𝓘(ℝ, E) f₀ → criticalPoints 𝓘(ℝ, E) f₂ → α → ℤ}
 
-/-- **The integral triangle homotopy.** When the integral continuation maps `F₀₁` along `Φ` and
-`F₁₂` along `Ψ` commute with the integral Morse boundaries and the signed degree-one map `H` of a
-slice family `S` with signs `σ` satisfies `∂₂ ∘ H + H ∘ ∂₀ = F₁₂ ∘ F₀₁ - F₀₂`, for the integral
-continuation map `F₀₂` along `Θ`, the graded degree-one maps form a chain homotopy from the
-composite of the continuation morphisms of `F₀₁` and `F₁₂` to the continuation morphism of `F₀₂`.
-The latter is a morphism because `F₀₂` commutes with the boundaries as well
-(`LinearMap.comp_eq_comp_of_comp_add_comp_eq_sub`). -/
+/-- *The integral triangle homotopy.* When the integral continuation maps $`F_{01}` along {lean}`Φ`
+and $`F_{12}` along {lean}`Ψ` commute with the integral Morse boundaries and the signed degree-one
+map $`H` of a slice family {lean}`S` with signs {lean}`σ` satisfies
+$`\partial_2 \circ H + H \circ \partial_0 = F_{12} \circ F_{01} - F_{02}`, for the integral
+continuation map $`F_{02}` along {lean}`Θ`, the graded degree-one maps form a chain homotopy from
+the composite of the continuation morphisms of $`F_{01}` and $`F_{12}` to the continuation morphism
+of $`F_{02}`. The latter is a morphism because $`F_{02}` commutes with the boundaries as well
+({name}`LinearMap.comp_eq_comp_of_comp_add_comp_eq_sub`). -/
 noncomputable def signedTriangleHomotopy
     (hcommΦ : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R)
@@ -270,11 +281,12 @@ theorem signedTriangleHomotopy_hom
       ModuleCat.ofHom (signedDegreeOneMapAt S σ hf₂ R i j) :=
   signedDegreeOneHomotopy_hom _ _ _ _ _ _ hH i j
 
-/-- **Continuations compose on homology.** When the integral continuation maps along `Φ` and `Ψ`
-commute with the integral Morse boundaries and a signed degree-one map `H` satisfies the triangle
-identity `∂₂ ∘ H + H ∘ ∂₀ = F₁₂ ∘ F₀₁ - F₀₂`, the continuation morphism along `Θ`, for any proof
-`hcommΘ` that it is a chain map, induces in every degree the composite of the maps induced by the
-continuation morphisms along `Φ` and `Ψ` on Morse homology with coefficients in `R`. -/
+/-- *Continuations compose on homology.* When the integral continuation maps along {lean}`Φ` and
+{lean}`Ψ` commute with the integral Morse boundaries and a signed degree-one map $`H` satisfies the
+triangle identity $`\partial_2 \circ H + H \circ \partial_0 = F_{12} \circ F_{01} - F_{02}`, the
+continuation morphism along {lean}`Θ`, for any proof {lean}`hcommΘ` that it is a chain map, induces
+in every degree the composite of the maps induced by the continuation morphisms along {lean}`Φ` and
+{lean}`Ψ` on Morse homology with coefficients in {lean}`R`. -/
 theorem homologyMap_signedContinuationHom_eq_comp
     (hcommΦ : hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R =
       hX₀.signedContinuationMap hX₁ 𝔬₀ 𝔬₁ Φ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R)
@@ -305,10 +317,10 @@ variable {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {σ : criticalPoints 𝓘(ℝ, E) f → criticalPoints 𝓘(ℝ, E) f → M × WithLp 2 (ℝ × ℝ) → ℤ}
 
 include h in
-/-- **The integral triangle homotopy of a product field vanishes.** Under the Morse–Smale
-condition, for every field `Y` on `ℝ²` and all signs `σ`, the signed degree-one map of the triangle
-slices of the product field `(X x, Y b)` on `M × ℝ²` is zero: these slices are empty between
-critical points whose indices increase. -/
+/-- *The integral triangle homotopy of a product field vanishes.* Under the Morse–Smale condition,
+for every field {lean}`Y` on $`\mathbb{R}^2` and all signs {lean}`σ`, the signed degree-one map of
+the triangle slices of the product field $`(X(x), Y(b))` on $`M \times \mathbb{R}^2` is zero: these
+slices are empty between critical points whose indices increase. -/
 @[simp]
 theorem signedDegreeOneMap_morseTriangleSlice_prodVectorField
     (Y : (b : WithLp 2 (ℝ × ℝ)) → TangentSpace 𝓘(ℝ, WithLp 2 (ℝ × ℝ)) b) :
@@ -317,11 +329,12 @@ theorem signedDegreeOneMap_morseTriangleSlice_prodVectorField
     h.morseTriangleSlice_prodVectorField_eq_empty hf Y (by omega)
 
 include h in
-/-- **The sign convention of the integral triangle identity.** For a Morse–Smale pseudo-gradient
-`X` with the same orientation data `𝔬` at all three vertices, flow maps `Φ`, `Ψ` and `Θ` of `X`,
-and any field `Y` on `ℝ²`, the integral triangle homotopy `H` of the product field `(X x, Y b)`
-satisfies `∂ ∘ H + H ∘ ∂ = F_Ψ ∘ F_Φ - F_Θ`, over every ring: both sides vanish, since `H = 0` and
-the three continuation maps are the identity. -/
+/-- *The sign convention of the integral triangle identity.* For a Morse–Smale pseudo-gradient
+{lean}`X` with the same orientation data {lean}`𝔬` at all three vertices, flow maps {lean}`Φ`,
+{lean}`Ψ` and {lean}`Θ` of {lean}`X`, and any field {lean}`Y` on $`\mathbb{R}^2`, the integral
+triangle homotopy $`H` of the product field $`(X(x), Y(b))` satisfies
+$`\partial \circ H + H \circ \partial = F_{\Psi} \circ F_{\Phi} - F_{\Theta}`, over every ring: both
+sides vanish, since $`H = 0` and the three continuation maps are the identity. -/
 theorem signedMorseBoundary_comp_signedDegreeOneMap_add_eq_comp_sub_of_prodVectorField
     (𝔬 : MorseOrientation f X) {Φ Ψ Θ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M} {s t u : ℝ}
     (hΦ : ⇑Φ = hX.flow s) (hΨ : ⇑Ψ = hX.flow t) (hΘ : ⇑Θ = hX.flow u)

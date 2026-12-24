@@ -8,85 +8,92 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Sign
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed pair counts at critical points of extreme index
 
-Let `X₀` and `X₁` be pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold `M` of dimension `n`, with orientation data `𝔬₀` and `𝔬₁`
-(`TauCeti.MorseOrientation`). For critical points `p` of `f₀` and `q` of `f₁` of the same index,
-the coefficient of `q` in the image of `p` under the signed pair map
-(`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff`) counts the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with signs. At the two extreme indices this intersection has at most one
-point, and its sign depends only on the orientation data, through the augmentation and fundamental
-signs of the integral Morse complex.
+Let $`X_0` and $`X_1` be pseudo-gradients adapted to Morse functions $`f_0` and $`f_1` on a compact
+boundaryless manifold $`M` of dimension $`n`, with orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1` ({name}`TauCeti.MorseOrientation`). For critical points $`p` of $`f_0` and $`q` of
+$`f_1` of the same index, the coefficient of $`q` in the image of $`p` under the signed pair map
+({name}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff`) counts the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with signs. At the two extreme indices this intersection has at
+most one point, and its sign depends only on the orientation data, through the augmentation and
+fundamental signs of the integral Morse complex.
 
-* **Index `0`.** The unstable manifold of `p` is the point `p`
-  (`TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero`), and
-  the comparison map at `p` is the map between zero spaces. So the coefficient is the product
-  `𝔬₀.augmentationSign p * 𝔬₁.augmentationSign q` of the augmentation signs when `p` lies in
-  `W^s_{X₁}(q)`, and `0` otherwise
-  (`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_zero`).
-* **Index `n`.** The stable manifold of `q` is the point `q`
-  (`TauCeti.IsAdaptedPseudoGradient.stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank`). At
-  `q` the normal coordinates of `W^s_{X₁}(q)` invert the unstable frame of `X₁`, so the comparison
-  map is the unstable frame of `X₀` followed by the inverse of that of `X₁`. For an orientation
-  `oM` of `M`, the unstable frame of `X₀` compares the orientation of `W^u_{X₀}(p)` with `oM` at
-  `q` as it does at `p`
-  (`TauCeti.IsAdaptedPseudoGradient.map_unstableFrame_eq_orientationAt_iff`). So the coefficient is
-  the product of the fundamental signs of `p` and `q` for `oM` when `q` lies in `W^u_{X₀}(p)`, and
-  `0` otherwise (`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_finrank`).
+* *Index $`0`.* The unstable manifold of $`p` is the point $`p`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.unstableSet_eq_singleton_of_manifoldMorseIndex_eq_zero`),
+  and the comparison map at $`p` is the map between zero spaces. So the coefficient is the product
+  $`\operatorname{augmentationSign}_{\mathfrak{o}_0}(p) \cdot \operatorname{augmentationSign}_{\mathfrak{o}_1}(q)`
+  of the augmentation signs when $`p` lies in $`W^s_{X_1}(q)`, and $`0` otherwise
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_zero`).
+* *Index $`n`.* The stable manifold of $`q` is the point $`q`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.stableSet_eq_singleton_of_manifoldMorseIndex_eq_finrank`).
+  At $`q` the normal coordinates of $`W^s_{X_1}(q)` invert the unstable frame of $`X_1`, so the
+  comparison map is the unstable frame of $`X_0` followed by the inverse of that of $`X_1`. For an
+  orientation $`\mathit{oM}` of $`M`, the unstable frame of $`X_0` compares the orientation of
+  $`W^u_{X_0}(p)` with $`\mathit{oM}` at $`q` as it does at $`p`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.map_unstableFrame_eq_orientationAt_iff`). So the
+  coefficient is the product of the fundamental signs of $`p` and $`q` for $`\mathit{oM}` when $`q`
+  lies in $`W^u_{X_0}(p)`, and $`0` otherwise
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_finrank`).
 
-Neither formula needs the pair to be Morse–Smale. On a manifold of dimension `1` every critical
-point has index `0` or `1`, so the two formulas determine the whole signed pair map; in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ExtremeIndex` they are applied to the
-integral continuation maps.
+Neither formula needs the pair to be Morse–Smale. On a manifold of dimension $`1` every critical
+point has index $`0` or $`1`, so the two formulas determine the whole signed pair map; in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.ExtremeIndex` they are
+applied to the integral continuation maps.
 
-For a Morse–Smale pair `(X₀, X₁)`, every point lies on exactly one stable manifold of `X₁` and on
-exactly one unstable manifold of `X₀`, and the index cannot rise from a critical point of `f₀` to
-one of `f₁` along `W^u_{X₀}(p) ∩ W^s_{X₁}(q)`. So a critical point `p` of index `0` lies on the
-stable manifold of exactly one critical point of `f₁`, which has index `0`, and dually a critical
-point `q` of index `n` lies on the unstable manifold of exactly one critical point of `f₀`, which
-has index `n`. Consequently, over every ring of coefficients:
+For a Morse–Smale pair $`(X_0, X_1)`, every point lies on exactly one stable manifold of $`X_1` and
+on exactly one unstable manifold of $`X_0`, and the index cannot rise from a critical point of
+$`f_0` to one of $`f_1` along $`W^u_{X_0}(p) \cap W^s_{X_1}(q)`. So a critical point $`p` of index
+$`0` lies on the stable manifold of exactly one critical point of $`f_1`, which has index $`0`, and
+dually a critical point $`q` of index $`n` lies on the unstable manifold of exactly one critical
+point of $`f_0`, which has index $`n`. Consequently, over every ring of coefficients:
 
 * the signed pair map commutes with the augmentations
-  `TauCeti.MorseOrientation.signedMorseAugmentation` of `f₀` and `f₁`
-  (`IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap`);
-* for every orientation of `M`, the signed pair map sends the fundamental chain
-  `TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain` of `f₀` to that of `f₁`
-  (`IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain`).
+  {name}`TauCeti.MorseOrientation.signedMorseAugmentation` of $`f_0` and $`f_1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap)}`IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap`);
+* for every orientation of $`M`, the signed pair map sends the fundamental chain
+  {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain` of $`f_0` to that of $`f_1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain)}`IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain`).
 
-The integral continuation map along a diffeomorphism `Φ` is the signed pair map of `(X₀, Φ^* X₁)`
-followed by a relabelling of the critical points
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`), so the first
-consequence makes the integral continuation maps commute with the augmentations
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic`).
+The integral continuation map along a diffeomorphism $`\Phi` is the signed pair map of
+$`(X_0, \Phi^* X_1)` followed by a relabelling of the critical points
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic")}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`),
+so the first consequence makes the integral continuation maps commute with the augmentations
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `pairSign_of_morseIndex_eq_zero`: between critical points of index `0`, the sign of a point is the
-  product of the signs of the two orientations relative to the empty bases.
-* `signedPairCoeff_of_morseIndex_eq_zero`: the coefficients between critical points of index `0`.
-* `pairSign_of_morseIndex_eq_finrank`: between critical points of top index, the sign of the point
-  `q` is the product of the fundamental signs.
-* `signedPairCoeff_of_morseIndex_eq_finrank`: the coefficients between critical points of top
-  index.
-* `IsMorseSmalePair.finsum_signedPairCoeff_mul_augmentationSign`,
-  `IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap`,
-  `IsMorseSmalePair.signedMorseAugmentation_signedPairMap`: the signed pair map commutes with the
-  augmentations.
-* `IsMorseSmalePair.finsum_fundamentalSign_mul_signedPairCoeff`,
-  `IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain`: the signed pair map preserves the
-  fundamental chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.pairSign_of_morseIndex_eq_zero)}`pairSign_of_morseIndex_eq_zero`:
+  between critical points of index $`0`, the sign of a point is the product of the signs of the two
+  orientations relative to the empty bases.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_zero)}`signedPairCoeff_of_morseIndex_eq_zero`:
+  the coefficients between critical points of index $`0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.pairSign_of_morseIndex_eq_finrank)}`pairSign_of_morseIndex_eq_finrank`:
+  between critical points of top index, the sign of the point $`q` is the product of the fundamental
+  signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_of_morseIndex_eq_finrank)}`signedPairCoeff_of_morseIndex_eq_finrank`:
+  the coefficients between critical points of top index.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finsum_signedPairCoeff_mul_augmentationSign)}`IsMorseSmalePair.finsum_signedPairCoeff_mul_augmentationSign`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap)}`IsMorseSmalePair.signedMorseAugmentation_comp_signedPairMap`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseAugmentation_signedPairMap)}`IsMorseSmalePair.signedMorseAugmentation_signedPairMap`:
+  the signed pair map commutes with the augmentations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finsum_fundamentalSign_mul_signedPairCoeff)}`IsMorseSmalePair.finsum_fundamentalSign_mul_signedPairCoeff`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain)}`IsMorseSmalePair.signedPairMap_signedMorseFundamentalChain`:
+  the signed pair map preserves the fundamental chains.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and signed counts) and §4.1 (continuation
-  maps over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  maps over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6.
 -/
 
@@ -110,9 +117,10 @@ section IndexZero
 
 variable {p q : M} {φp : MorseChart E f₀ p} {φq : MorseChart E f₁ q}
 
-/-- **The sign of a point between critical points of index `0`.** When `p` and `q` have index `0`,
-the comparison map at any point `y` is the map between zero spaces, and the sign of `y` is the
-product of the signs of `op` and `oq` relative to the empty bases. -/
+/-- *The sign of a point between critical points of index $`0`.* When {lean}`p` and {lean}`q` have
+index $`0`, the comparison map at any point {lean}`y` is the map between zero spaces, and the sign
+of {lean}`y` is the product of the signs of {lean}`op` and {lean}`oq` relative to the empty bases.
+-/
 theorem pairSign_of_morseIndex_eq_zero (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 0)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -144,9 +152,9 @@ theorem pairSign_of_morseIndex_eq_zero (hp : manifoldMorseIndex 𝓘(ℝ, E) f�
 
 end IndexZero
 
-/-- At a critical point `q` where the unstable frame of `X₁` is bijective, the normal coordinates
-of `W^s_{X₁}(q)` invert it, so the comparison map at `q` is the unstable frame of `X₀` followed by
-the inverse of the unstable frame of `X₁`. -/
+/-- At a critical point {lean}`q` where the unstable frame of {lean}`X₁` is bijective, the normal
+coordinates of $`W^s_{X_1}(q)` invert it, so the comparison map at {lean}`q` is the unstable frame
+of {lean}`X₀` followed by the inverse of the unstable frame of {lean}`X₁`. -/
 private theorem pairComparison_self_eq {p q : M} {φp : MorseChart E f₀ p}
     {φq : MorseChart E f₁ q}
     (hφq : ∀ y ∈ φq.toChart.source, φq.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φq.toChart y (X₁ y)) =
@@ -169,11 +177,11 @@ private theorem pairComparison_self_eq {p q : M} {φp : MorseChart E f₀ p}
 variable (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
 open scoped Classical in
-/-- **The signed pair coefficients at a critical point of index `0`.** The unstable manifold of a
-critical point `p` of index `0` is the point `p` itself, so it meets the stable manifold of a
-critical point `q` exactly when `p` flows to `q`, and then the coefficient of `q` in the image of
-`p` is the product of the augmentation signs of `p` and `q`. Both sides vanish unless `q` has
-index `0`. -/
+/-- *The signed pair coefficients at a critical point of index $`0`.* The unstable manifold of a
+critical point {lean}`p` of index $`0` is the point {lean}`p` itself, so it meets the stable
+manifold of a critical point {lean}`q` exactly when {lean}`p` flows to {lean}`q`, and then the
+coefficient of {lean}`q` in the image of {lean}`p` is the product of the augmentation signs of
+{lean}`p` and {lean}`q`. Both sides vanish unless {lean}`q` has index $`0`. -/
 theorem signedPairCoeff_of_morseIndex_eq_zero (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 0) :
@@ -193,12 +201,12 @@ theorem signedPairCoeff_of_morseIndex_eq_zero (hf₀ : IsMorse 𝓘(ℝ, E) f₀
     exact pairSign_of_morseIndex_eq_zero hp _ _ _ _
   · rw [singleton_inter_eq_empty.2 h, finsum_mem_empty]
 
-/-- **The sign of a critical point of top index in the unstable manifold of another.** If `p` and
-`q` have index `n = dim M` and `q` lies in `W^u_{X₀}(p)`, the sign of the point `q` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q)` is the product of the fundamental signs of `p` and `q` for any
-orientation `oM` of `M`. At `q` the normal coordinates of `W^s_{X₁}(q)` invert the unstable frame
-of `X₁`, and the unstable frame of `X₀` compares the orientation of `W^u_{X₀}(p)` with `oM` at
-`q` as it does at `p`. -/
+/-- *The sign of a critical point of top index in the unstable manifold of another.* If {lean}`p`
+and {lean}`q` have index $`n = \dim M` and {lean}`q` lies in $`W^u_{X_0}(p)`, the sign of the point
+{lean}`q` of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` is the product of the fundamental signs of {lean}`p`
+and {lean}`q` for any orientation {lean}`oM` of {lean}`M`. At {lean}`q` the normal coordinates of
+$`W^s_{X_1}(q)` invert the unstable frame of {lean}`X₁`, and the unstable frame of {lean}`X₀`
+compares the orientation of $`W^u_{X_0}(p)` with {lean}`oM` at {lean}`q` as it does at {lean}`p`. -/
 theorem pairSign_of_morseIndex_eq_finrank (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E))) {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = finrank ℝ E)
@@ -258,11 +266,12 @@ theorem pairSign_of_morseIndex_eq_finrank (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
       simp [Module.Ray.ne_neg_self, (Module.Ray.ne_neg_self _).symm]
 
 open scoped Classical in
-/-- **The signed pair coefficients at a critical point of top index.** The stable manifold of a
-critical point `q` of index `n = dim M` is the point `q` itself, so it meets the unstable manifold
-of a critical point `p` exactly when `q` lies in `W^u_{X₀}(p)`, and then the coefficient of `q` in
-the image of `p` is the product of the fundamental signs of `p` and `q` for any orientation `oM`
-of `M`. Both sides vanish unless `p` has index `n`. -/
+/-- *The signed pair coefficients at a critical point of top index.* The stable manifold of a
+critical point {lean}`q` of index $`n = \dim M` is the point {lean}`q` itself, so it meets the
+unstable manifold of a critical point {lean}`p` exactly when {lean}`q` lies in $`W^u_{X_0}(p)`, and
+then the coefficient of {lean}`q` in the image of {lean}`p` is the product of the fundamental signs
+of {lean}`p` and {lean}`q` for any orientation {lean}`oM` of {lean}`M`. Both sides vanish unless
+{lean}`p` has index $`n`. -/
 theorem signedPairCoeff_of_morseIndex_eq_finrank (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E))) {p : criticalPoints 𝓘(ℝ, E) f₀}
     {q : criticalPoints 𝓘(ℝ, E) f₁} (hq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = finrank ℝ E) :
@@ -289,9 +298,9 @@ namespace IsMorseSmalePair
 variable (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 include h hf₀
 
-/-- **The signed pair map commutes with the augmentations**, at the level of coefficients: for a
-Morse–Smale pair, the coefficients of the image of a critical point `p` of `f₀`, weighted by the
-augmentation signs of `f₁`, add up to the augmentation sign of `p`. -/
+/-- *The signed pair map commutes with the augmentations*, at the level of coefficients: for a
+Morse–Smale pair, the coefficients of the image of a critical point {lean}`p` of {lean}`f₀`,
+weighted by the augmentation signs of {lean}`f₁`, add up to the augmentation sign of {lean}`p`. -/
 theorem finsum_signedPairCoeff_mul_augmentationSign (p : criticalPoints 𝓘(ℝ, E) f₀) :
     ∑ᶠ q, hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p q * 𝔬₁.augmentationSign q = 𝔬₀.augmentationSign p := by
   classical
@@ -318,9 +327,10 @@ theorem finsum_signedPairCoeff_mul_augmentationSign (p : criticalPoints 𝓘(ℝ
     · rw [signedPairCoeff_eq_zero_of_morseIndex_ne hpq, zero_mul]
 
 include hf₁ in
-/-- **The signed pair map commutes with the augmentations.** For a Morse–Smale pair of
-pseudo-gradients adapted to Morse functions, `ε₁ ∘ P = ε₀` for the augmentations `ε₀` and `ε₁` of
-the Morse chains of `f₀` and `f₁`, with coefficients in any ring. -/
+/-- *The signed pair map commutes with the augmentations.* For a Morse–Smale pair of
+pseudo-gradients adapted to Morse functions, $`\varepsilon_1 \circ P = \varepsilon_0` for the
+augmentations $`\varepsilon_0` and $`\varepsilon_1` of the Morse chains of {lean}`f₀` and
+{lean}`f₁`, with coefficients in any ring. -/
 theorem signedMorseAugmentation_comp_signedPairMap (R : Type*) [Ring R] :
     𝔬₁.signedMorseAugmentation R ∘ₗ hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R =
       𝔬₀.signedMorseAugmentation R := by
@@ -333,8 +343,8 @@ theorem signedMorseAugmentation_comp_signedPairMap (R : Type*) [Ring R] :
     ← h.finsum_signedPairCoeff_mul_augmentationSign 𝔬₀ 𝔬₁ hf₀ p, finsum_eq_sum_of_fintype]
   simp only [signedPairMap_single_apply, Int.cast_sum, Int.cast_mul, Finset.mul_sum, mul_assoc]
 
-/-- **The augmentation of the image of a chain under the signed pair map** is the augmentation of
-the chain. The applied form of `ε₁ ∘ P = ε₀`. -/
+/-- *The augmentation of the image of a chain under the signed pair map* is the augmentation of
+the chain. The applied form of $`\varepsilon_1 \circ P = \varepsilon_0`. -/
 @[simp]
 theorem signedMorseAugmentation_signedPairMap {R : Type*} [Ring R]
     (c : criticalPoints 𝓘(ℝ, E) f₀ →₀ R) :
@@ -344,10 +354,10 @@ theorem signedMorseAugmentation_signedPairMap {R : Type*} [Ring R]
 
 variable (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
 
-/-- **The signed pair map preserves the fundamental chains**, at the level of coefficients: for a
-Morse–Smale pair and an orientation `oM` of `M`, the coefficients of a critical point `q` of `f₁`
-in the images of the critical points of `f₀`, weighted by the fundamental signs of `f₀`, add up to
-the fundamental sign of `q`. -/
+/-- *The signed pair map preserves the fundamental chains*, at the level of coefficients: for a
+Morse–Smale pair and an orientation {lean}`oM` of {lean}`M`, the coefficients of a critical point
+{lean}`q` of {lean}`f₁` in the images of the critical points of {lean}`f₀`, weighted by the
+fundamental signs of {lean}`f₀`, add up to the fundamental sign of {lean}`q`. -/
 theorem finsum_fundamentalSign_mul_signedPairCoeff (q : criticalPoints 𝓘(ℝ, E) f₁) :
     ∑ᶠ p, hX₀.fundamentalSign 𝔬₀ oM p * hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p q =
       hX₁.fundamentalSign 𝔬₁ oM q := by
@@ -376,10 +386,10 @@ theorem finsum_fundamentalSign_mul_signedPairCoeff (q : criticalPoints 𝓘(ℝ,
     · rw [fundamentalSign_of_morseIndex_ne (hpq ▸ hq), zero_mul]
     · rw [signedPairCoeff_eq_zero_of_morseIndex_ne hpq, mul_zero]
 
-/-- **The signed pair map preserves the fundamental chains.** For a Morse–Smale pair of
-pseudo-gradients adapted to Morse functions and an orientation `oM` of `M`, the signed pair map
-sends the fundamental chain `[M]` of `f₀` to the fundamental chain of `f₁`, with coefficients in any
-ring. -/
+/-- *The signed pair map preserves the fundamental chains.* For a Morse–Smale pair of
+pseudo-gradients adapted to Morse functions and an orientation {lean}`oM` of {lean}`M`, the signed
+pair map sends the fundamental chain $`[M]` of {lean}`f₀` to the fundamental chain of {lean}`f₁`,
+with coefficients in any ring. -/
 @[simp]
 theorem signedPairMap_signedMorseFundamentalChain (R : Type*) [Ring R] :
     hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R (hX₀.signedMorseFundamentalChain 𝔬₀ oM hf₀ R) =

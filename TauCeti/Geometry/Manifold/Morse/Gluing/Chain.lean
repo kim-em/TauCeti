@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Topology.Continuous
 import TauCeti.Topology.Neighborhoods
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a chain of breaks one break at a time
 
-The gluing theorems for broken Morse trajectories glue one break at a time: a point `y` of a
-moduli space `S d`, preceded by a trajectory from `c` to `d` through a point `z`, is approximated
-by points of `S c` near `y` whose orbits pass near `z`. Iterating this along a chain
-`x 0, …, x k` glues a configuration broken `k` times. The tail, from `x 1`, is glued first,
+The gluing theorems for broken Morse trajectories glue one break at a time: a point $`y` of a moduli
+space $`S(d)`, preceded by a trajectory from $`c` to $`d` through a point $`z`, is approximated by
+points of $`S(c)` near $`y` whose orbits pass near $`z`. Iterating this along a chain
+$`x 0, \ldots, x k` glues a configuration broken $`k` times. The tail, from $`x(1)`, is glued first,
 through the interiors of the neighbourhoods; a point close enough to the result passes through the
 same neighbourhoods at the same times, since the flows at fixed times are continuous
-(`TauCeti.inter_iInter_preimage_mem_nhds`), so the first break is glued to it inside that set
-(`TauCeti.exists_mem_forall_mem_of_chain`).
+({name}`TauCeti.inter_iInter_preimage_mem_nhds`), so the first break is glued to it inside that set
+({forward}`TauCeti.exists_mem_forall_mem_of_chain`).
 
 This induction only involves the topology, and serves alike the Morse–Smale pairs of
-`TauCeti.Geometry.Manifold.Morse.Gluing.Pair` and the Morse–Smale maps of
-`TauCeti.Geometry.Manifold.Morse.Gluing.Map`, at the source and at the target.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Gluing.Pair` and the Morse–Smale maps of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Gluing.Map`, at the source and at the target.
 
 ## Main results
 
-* `TauCeti.exists_mem_forall_mem_of_chain`: gluing one break at a time glues a chain of breaks.
+* {forward}`TauCeti.exists_mem_forall_mem_of_chain`: gluing one break at a time glues a chain of
+  breaks.
 -/
 
 public section
@@ -35,13 +39,15 @@ open Set Topology
 
 namespace TauCeti
 
-/-- **Gluing a chain of breaks one break at a time.** Let `S c` be sets of points indexed by
-`c : γ`, `R c d z` a relation saying that `z` lies on a trajectory from `c` to `d`, and `g s` maps
-continuous for every time `s`. Suppose a single break glues: whenever `R c d z` and `y ∈ S d`, for
-all neighbourhoods `N` of `z` and `U` of `y` some point `w` of `S c` lies in `U` and `g s w ∈ N`
-for some time `s`. Then a chain glues: for a chain `x 0, …, x k` with `R (x j) (x (j + 1)) (z j)`
-for each `j` and `y ∈ S (x k)`, and all neighbourhoods `N j` of the `z j` and `U` of `y`, some
-point `w` of `S (x 0)` lies in `U` and `g (s j) w ∈ N j` for some times `s j`. -/
+/-- *Gluing a chain of breaks one break at a time.* Let $`S(c)` be sets of points indexed by
+$`c : \gamma`, $`R(c, d, z)` a relation saying that {lean}`z` lies on a trajectory from $`c` to
+$`d`, and $`g(s)` maps continuous for every time $`s`. Suppose a single break glues: whenever
+$`R(c, d, z)` and $`y \in S d`, for all neighbourhoods {lean}`N` of {lean}`z` and {lean}`U` of
+{lean}`y` some point $`w` of $`S(c)` lies in {lean}`U` and $`g s w \in N` for some time $`s`. Then a
+chain glues: for a chain $`x 0, \ldots, x k` with $`R(x(j), x(j + 1), z(j))` for each $`j` and
+$`y \in S(x(k))`, and all neighbourhoods $`N(j)` of the $`z(j)` and {lean}`U` of {lean}`y`, some
+point $`w` of {lean}`S (x 0)` lies in {lean}`U` and $`g(s(j), w) \in N(j)` for some times $`s(j)`.
+-/
 theorem exists_mem_forall_mem_of_chain {γ τ α β : Type*} [TopologicalSpace α]
     [TopologicalSpace β] {S : γ → Set α} {R : γ → γ → β → Prop} {g : τ → α → β}
     (hg : ∀ s, Continuous (g s))

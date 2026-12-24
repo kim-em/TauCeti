@@ -13,54 +13,61 @@ public import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points and Morse charts under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between boundaryless manifolds and `f'` a function on `M'`,
-and put `f = f' ∘ σ`. Then `σ` matches the critical points of `f` with those of `f'`, preserving
-the Morse indices, so `f` and `f'` have the same critical values. Hence the hypotheses on the levels
-and on the evaluation map `θ` used to build Morse complexes transfer from `f'` to `f`: values
-avoiding the critical values of `f'`, or dense between any two of them, do the same for `f`, and a
-map constant on the critical points of `f'`, composed with `σ`, is constant on those of `f`.
+Let $`\sigma : M \to M'` be a diffeomorphism between boundaryless manifolds and $`f'` a function on
+$`M'`, and put $`f = f' \circ \sigma`. Then $`\sigma` matches the critical points of $`f` with those
+of $`f'`, preserving the Morse indices, so $`f` and $`f'` have the same critical values. Hence the
+hypotheses on the levels and on the evaluation map $`\theta` used to build Morse complexes transfer
+from $`f'` to $`f`: values avoiding the critical values of $`f'`, or dense between any two of them,
+do the same for $`f`, and a map constant on the critical points of $`f'`, composed with $`\sigma`,
+is constant on those of $`f`.
 
-A Morse chart `φ` for `f'` at `σ x` pulls back to the Morse chart `φ ∘ σ` for `f` at `x`, with the
-same coordinates and weights. If a vector field `X'` on `M'` is the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in `φ` and `σ` carries `X` to `X'`, then `X` is the same linear field in `φ ∘ σ`.
-Pulling back commutes with products of Morse charts: along a product of diffeomorphisms, the
-pullback of the product chart `φ × ψ` is the product of the pullbacks of `φ` and of `ψ`.
+A Morse chart $`\varphi` for $`f'` at $`\sigma x` pulls back to the Morse chart
+$`\varphi \circ \sigma` for $`f` at $`x`, with the same coordinates and weights. If a vector field
+$`X'` on $`M'` is the linear field $`z \mapsto (-w_i z_i)_i` in $`\varphi` and $`\sigma` carries
+$`X` to $`X'`, then $`X` is the same linear field in $`\varphi \circ \sigma`. Pulling back commutes
+with products of Morse charts: along a product of diffeomorphisms, the pullback of the product chart
+$`\varphi \times \psi` is the product of the pullbacks of $`\varphi` and of $`\psi`.
 
-These facts are used to transport the Morse complex along `σ`
-(`TauCeti/Geometry/Manifold/Morse/Boundary/Diffeomorph.lean`), the broken trajectory spaces
-(`TauCeti/Geometry/Manifold/Morse/Stable/Broken/Diffeomorph.lean`) and the DG Morse complex
-(`TauCeti/Geometry/Manifold/Morse/DG/Diffeomorph.lean`).
+These facts are used to transport the Morse complex along $`\sigma`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diffeomorph`), the broken trajectory
+spaces ({module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Broken.Diffeomorph`) and the DG
+Morse complex ({module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Diffeomorph`).
 
 ## Main definitions
 
-* `TauCeti.criticalPointsEquivOfComp`: the critical points of `f' ∘ σ` are those of `f'`, moved
-  by `σ⁻¹`.
-* `TauCeti.MorseChart.pullback`: the pullback `φ ∘ σ` of a Morse chart along a diffeomorphism.
+* {forward}`TauCeti.criticalPointsEquivOfComp`: the critical points of $`f' \circ \sigma` are those
+  of $`f'`, moved by $`\sigma^{-1}`.
+* {forward}`TauCeti.MorseChart.pullback`: the pullback $`\varphi \circ \sigma` of a Morse chart
+  along a diffeomorphism.
 
 ## Main results
 
-* `TauCeti.mfderiv_comp_diffeomorph_eq_zero_iff`: a point is critical for `f' ∘ σ` exactly when its
-  image is critical for `f'`.
-* `TauCeti.manifoldMorseIndex_symm_apply_eq_of_comp`: the Morse index of `f` at `σ⁻¹ q` is that of
-  `f'` at a critical point `q`.
-* `TauCeti.manifoldMorseIndex_criticalPointsEquivOfComp`: the Morse index of `f'` at the critical
-  point matched with a critical point `x` of `f` is that of `f` at `x`, when `f'` is `C²` there.
-* `TauCeti.MorseChart.manifoldMorseIndex_eq_of_comp`: the Morse index of `f` at `x` is that of
-  `f'` at `σ x`.
-* `TauCeti.MorseChart.manifoldMorseIndex_criticalPointsEquivOfComp_symm`: the same, read along the
-  bijection of critical points.
-* `TauCeti.MorseChart.coord_mfderiv_pullback`: linear fields pull back to linear fields.
-* `TauCeti.MorseChart.pullback_prod`: the pullback of a product of Morse charts along a product of
-  diffeomorphisms is the product of the pullbacks.
-* `TauCeti.ne_apply_of_comp`, `TauCeti.Ioo_subset_closure_range_of_comp`: values avoiding the
-  critical values of `f'`, or dense between any two of them, do the same for `f`, whose critical
-  values are the same.
-* `TauCeti.comp_apply_eq_of_comp`: a map constant on the critical points of `f'`, composed with
-  `σ`, is constant on the critical points of `f`.
+* {forward}`TauCeti.mfderiv_comp_diffeomorph_eq_zero_iff`: a point is critical for
+  $`f' \circ \sigma` exactly when its image is critical for $`f'`.
+* {forward}`TauCeti.manifoldMorseIndex_symm_apply_eq_of_comp`: the Morse index of $`f` at
+  $`\sigma^{-1} q` is that of $`f'` at a critical point $`q`.
+* {forward}`TauCeti.manifoldMorseIndex_criticalPointsEquivOfComp`: the Morse index of $`f'` at the
+  critical point matched with a critical point $`x` of $`f` is that of $`f` at $`x`, when $`f'` is
+  $`C^2` there.
+* {forward}`TauCeti.MorseChart.manifoldMorseIndex_eq_of_comp`: the Morse index of $`f` at $`x` is
+  that of $`f'` at $`\sigma x`.
+* {forward}`TauCeti.MorseChart.manifoldMorseIndex_criticalPointsEquivOfComp_symm`: the same, read
+  along the bijection of critical points.
+* {forward}`TauCeti.MorseChart.coord_mfderiv_pullback`: linear fields pull back to linear fields.
+* {forward}`TauCeti.MorseChart.pullback_prod`: the pullback of a product of Morse charts along a
+  product of diffeomorphisms is the product of the pullbacks.
+* {forward}`TauCeti.ne_apply_of_comp`, {forward}`TauCeti.Ioo_subset_closure_range_of_comp`: values
+  avoiding the critical values of $`f'`, or dense between any two of them, do the same for $`f`,
+  whose critical values are the same.
+* {forward}`TauCeti.comp_apply_eq_of_comp`: a map constant on the critical points of $`f'`, composed
+  with $`\sigma`, is constant on the critical points of $`f`.
 -/
 
 public section
@@ -76,8 +83,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : M → ℝ} {f' : M' → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {X' : (x : M') → TangentSpace 𝓘(ℝ, E) x} {σ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M'}
 
-/-- **Critical points under a diffeomorphism.** A point is critical for `f' ∘ σ` exactly when its
-image under `σ` is critical for `f'`. -/
+/-- *Critical points under a diffeomorphism.* A point is critical for $`f' \circ \sigma` exactly
+when its image under {lean}`σ` is critical for {lean}`f'`. -/
 theorem mfderiv_comp_diffeomorph_eq_zero_iff (y : M) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ) (f' ∘ σ) y = 0 ↔ mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f' (σ y) = 0 := by
   rw [← mem_criticalPoints_iff_mfderiv_eq_zero, ← mem_criticalPoints_iff_mfderiv_eq_zero]
@@ -85,30 +92,30 @@ theorem mfderiv_comp_diffeomorph_eq_zero_iff (y : M) :
 
 variable (hf : f' ∘ σ = f)
 
-/-- The bijection between the critical points of `f` and those of `f'` given by `σ`, when
-`f' ∘ σ = f`: `σ` is a local diffeomorphism, so `x` is a critical point of `f' ∘ σ` exactly when
-`σ x` is a critical point of `f'`. -/
+/-- The bijection between the critical points of {lean}`f` and those of {lean}`f'` given by
+{lean}`σ`, when $`f' \circ \sigma = f`: {lean}`σ` is a local diffeomorphism, so $`x` is a critical
+point of $`f' \circ \sigma` exactly when $`\sigma x` is a critical point of {lean}`f'`. -/
 @[expose]
 def criticalPointsEquivOfComp : criticalPoints 𝓘(ℝ, E) f ≃ criticalPoints 𝓘(ℝ, E) f' :=
   σ.toEquiv.subtypeEquiv fun x ↦ by
     rw [← hf, mem_criticalPoints_iff_mfderiv_eq_zero, mem_criticalPoints_iff_mfderiv_eq_zero]
     exact mfderiv_comp_diffeomorph_eq_zero_iff x
 
-/-- The bijection of critical points is `σ`. -/
+/-- The bijection of critical points is {lean}`σ`. -/
 @[simp]
 theorem coe_criticalPointsEquivOfComp_apply (p : criticalPoints 𝓘(ℝ, E) f) :
     (criticalPointsEquivOfComp hf p : M') = σ p :=
   rfl
 
-/-- The inverse of the bijection of critical points is `σ⁻¹`. -/
+/-- The inverse of the bijection of critical points is $`\sigma^{-1}`. -/
 @[simp]
 theorem coe_criticalPointsEquivOfComp_symm_apply (p' : criticalPoints 𝓘(ℝ, E) f') :
     ((criticalPointsEquivOfComp hf).symm p' : M) = σ.symm p' :=
   rfl
 
 include hf in
-/-- **Critical values under a diffeomorphism.** If `f' ∘ σ = f`, values `c i` avoiding the critical
-values of `f'` avoid those of `f`, which are the same. -/
+/-- *Critical values under a diffeomorphism.* If $`f' \circ \sigma = f`, values {lean}`c i` avoiding
+the critical values of {lean}`f'` avoid those of {lean}`f`, which are the same. -/
 theorem ne_apply_of_comp {ι : Type*} {c : ι → ℝ}
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f'), c i ≠ f' x) (i : ι)
     (x : criticalPoints 𝓘(ℝ, E) f) : c i ≠ f x := by
@@ -116,8 +123,9 @@ theorem ne_apply_of_comp {ι : Type*} {c : ι → ℝ}
   exact hc i (criticalPointsEquivOfComp rfl x)
 
 include hf in
-/-- **Maps constant on the critical points under a diffeomorphism.** If `f' ∘ σ = f` and `θ` sends
-every critical point of `f'` to `y₀`, then `θ ∘ σ` sends every critical point of `f` to `y₀`. -/
+/-- *Maps constant on the critical points under a diffeomorphism.* If $`f' \circ \sigma = f` and
+{lean}`θ` sends every critical point of {lean}`f'` to {lean}`y₀`, then $`\theta \circ \sigma` sends
+every critical point of {lean}`f` to {lean}`y₀`. -/
 theorem comp_apply_eq_of_comp {Y : Type*} [TopologicalSpace Y] {θ : C(M', Y)} {y₀ : Y}
     (hθ : ∀ x : criticalPoints 𝓘(ℝ, E) f', θ x = y₀) (x : criticalPoints 𝓘(ℝ, E) f) :
     θ.comp σ.toHomeomorph.toContinuousMap x = y₀ := by
@@ -125,9 +133,9 @@ theorem comp_apply_eq_of_comp {Y : Type*} [TopologicalSpace Y] {θ : C(M', Y)} {
   exact hθ (criticalPointsEquivOfComp rfl x)
 
 include hf in
-/-- **Dense values under a diffeomorphism.** If `f' ∘ σ = f` and the values `c i` are dense between
-any two critical values of `f'`, they are dense between any two critical values of `f`, which are
-the same. -/
+/-- *Dense values under a diffeomorphism.* If $`f' \circ \sigma = f` and the values
+{lean}`fun i => c i` are dense between any two critical values of {lean}`f'`, they are dense between
+any two critical values of {lean}`f`, which are the same. -/
 theorem Ioo_subset_closure_range_of_comp {ι : Type*} {c : ι → ℝ}
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f', Ioo (f' y) (f' x) ⊆ closure (range c))
     (x y : criticalPoints 𝓘(ℝ, E) f) : Ioo (f y) (f x) ⊆ closure (range c) := by
@@ -135,9 +143,9 @@ theorem Ioo_subset_closure_range_of_comp {ι : Type*} {c : ι → ℝ}
   exact hdense (criticalPointsEquivOfComp rfl x) (criticalPointsEquivOfComp rfl y)
 
 include hf in
-/-- **The bijection of critical points preserves Morse indices.** If `f' ∘ σ = f` and `f'` is `C²`
-at a critical point `q` of `f'`, then the Morse index of `f` at `σ⁻¹ q` is the Morse index of `f'`
-at `q`. -/
+/-- *The bijection of critical points preserves Morse indices.* If $`f' \circ \sigma = f` and
+{lean}`f'` is $`C^2` at a critical point {lean}`q` of {lean}`f'`, then the Morse index of {lean}`f`
+at $`\sigma^{-1} q` is the Morse index of {lean}`f'` at {lean}`q`. -/
 theorem manifoldMorseIndex_symm_apply_eq_of_comp {q : M'} (hf' : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f' q)
     (hq : q ∈ criticalPoints 𝓘(ℝ, E) f') :
     manifoldMorseIndex 𝓘(ℝ, E) f (σ.symm q) = manifoldMorseIndex 𝓘(ℝ, E) f' q := by
@@ -147,9 +155,10 @@ theorem manifoldMorseIndex_symm_apply_eq_of_comp {q : M'} (hf' : ContMDiffAt �
   rwa [σ.apply_symm_apply] at h
 
 include hf in
-/-- **The bijection of critical points preserves Morse indices.** If `f' ∘ σ = f` and `f'` is `C²`
-at the image `σ x` of a critical point `x` of `f`, then the Morse index of `f'` at the critical
-point matched with `x` is the Morse index of `f` at `x`. -/
+/-- *The bijection of critical points preserves Morse indices.* If $`f' \circ \sigma = f` and
+{lean}`f'` is $`C^2` at the image {lean}`σ x` of a critical point {lean}`x` of {lean}`f`, then the
+Morse index of {lean}`f'` at the critical point matched with {lean}`x` is the Morse index of
+{lean}`f` at {lean}`x`. -/
 theorem manifoldMorseIndex_criticalPointsEquivOfComp (x : criticalPoints 𝓘(ℝ, E) f)
     (hf' : ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) 2 f' (σ x)) :
     manifoldMorseIndex 𝓘(ℝ, E) f' (criticalPointsEquivOfComp hf x) =
@@ -164,8 +173,9 @@ namespace MorseChart
 variable {x : M}
 
 include hf in
-/-- **Morse indices under a diffeomorphism.** If `f' ∘ σ = f` and `φ` is a Morse chart for `f'` at
-`σ x`, then the Morse index of `f` at `x` is the Morse index of `f'` at `σ x`. -/
+/-- *Morse indices under a diffeomorphism.* If $`f' \circ \sigma = f` and {lean}`φ` is a Morse chart
+for {lean}`f'` at {lean}`σ x`, then the Morse index of {lean}`f` at {lean}`x` is the Morse index of
+{lean}`f'` at {lean}`σ x`. -/
 theorem manifoldMorseIndex_eq_of_comp (φ : MorseChart E f' (σ x)) :
     manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f' (σ x) := by
   rw [← hf]
@@ -174,9 +184,9 @@ theorem manifoldMorseIndex_eq_of_comp (φ : MorseChart E f' (σ x)) :
     (mem_criticalPoints_iff_mfderiv_eq_zero.2 ((φ.mfderiv_eq_zero_iff φ.mem_source).2 rfl))
 
 include hf in
-/-- **Morse indices along the bijection of critical points.** If `f' ∘ σ = f` and `φ` is a Morse
-chart for `f'` at a critical point `q`, then the Morse index of `f` at the critical point `σ⁻¹ q`
-is the Morse index of `f'` at `q`. -/
+/-- *Morse indices along the bijection of critical points.* If $`f' \circ \sigma = f` and {lean}`φ`
+is a Morse chart for {lean}`f'` at a critical point {lean}`q`, then the Morse index of {lean}`f` at
+the critical point $`\sigma^{-1} q` is the Morse index of {lean}`f'` at {lean}`q`. -/
 theorem manifoldMorseIndex_criticalPointsEquivOfComp_symm {q : criticalPoints 𝓘(ℝ, E) f'}
     (φ : MorseChart E f' q) :
     manifoldMorseIndex 𝓘(ℝ, E) f ((criticalPointsEquivOfComp hf).symm q) =
@@ -186,8 +196,8 @@ theorem manifoldMorseIndex_criticalPointsEquivOfComp_symm {q : criticalPoints �
   exact φ.manifoldMorseIndex_eq_of_comp hf
 
 include hf in
-/-- The Morse indices of `f'` at `σ p` and `σ q`, centres of Morse charts, differ by one when
-those of `f` at `p` and `q` do. -/
+/-- The Morse indices of {lean}`f'` at {lean}`σ p` and {lean}`σ q`, centres of Morse charts, differ
+by one when those of {lean}`f` at {lean}`p` and {lean}`q` do. -/
 theorem manifoldMorseIndex_eq_add_one_of_comp {p q : M} (φp : MorseChart E f' (σ p))
     (φq : MorseChart E f' (σ q))
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) :
@@ -197,9 +207,9 @@ theorem manifoldMorseIndex_eq_add_one_of_comp {p q : M} (φp : MorseChart E f' (
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **The pullback of a Morse chart along a diffeomorphism.** If `f' ∘ σ = f`, a Morse chart `φ`
-for `f'` at `σ x` gives the Morse chart `φ ∘ σ` for `f` at `x`, with the same coordinates and
-weights. -/
+/-- *The pullback of a Morse chart along a diffeomorphism.* If $`f' \circ \sigma = f`, a Morse chart
+{lean}`φ` for {lean}`f'` at {lean}`σ x` gives the Morse chart $`\varphi \circ \sigma` for {lean}`f`
+at {lean}`x`, with the same coordinates and weights. -/
 -- The body is exposed and reducible: the types of the orientations and frames of the pulled-back
 -- chart depend on its weights, which must reduce to those of `φ`, also during rewriting, for the
 -- transport lemmas to be stated and used.
@@ -219,7 +229,7 @@ noncomputable def pullback (φ : MorseChart E f' (σ x)) : MorseChart E f x wher
 
 variable (φ : MorseChart E f' (σ x))
 
-/-- The chart of the pullback is the chart `φ ∘ σ`. -/
+/-- The chart of the pullback is the chart $`\varphi \circ \sigma`. -/
 @[simp]
 theorem coe_pullback_toChart : ⇑(φ.pullback hf).toChart = φ.toChart ∘ σ :=
   rfl
@@ -246,9 +256,9 @@ theorem pullback_weight : (φ.pullback hf).weight = φ.weight :=
 
 variable {φ}
 
-/-- **Linear fields pull back.** If `σ` carries `X` to `X'` and `X'` is the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, then `X` is the same linear field in the pullback of
-`φ`. -/
+/-- *Linear fields pull back.* If {lean}`σ` carries {lean}`X` to {lean}`X'` and {lean}`X'` is the
+linear field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, then {lean}`X` is the same
+linear field in the pullback of {lean}`φ`. -/
 theorem coord_mfderiv_pullback (hσX : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) σ y (X y) = X' (σ y))
     (hφ : ∀ y ∈ φ.toChart.source,
       φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X' y)) =
@@ -285,9 +295,10 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E) ∞ M'] [IsMan
     f ∘ Prod.fst + g ∘ Prod.snd)
   {z : M × N} (φ : MorseChart E f' (σ z.1)) (ψ : MorseChart E' g' (Ψ z.2))
 
-/-- **The pullback of a product of Morse charts is the product of the pullbacks.** If `f' ∘ σ = f`
-and `g' ∘ Ψ = g`, pulling the product chart `φ × ψ` for the separated sum of `f'` and `g'` back
-along `σ × Ψ` gives the product of the pulled-back charts `φ ∘ σ` and `ψ ∘ Ψ`. -/
+/-- *The pullback of a product of Morse charts is the product of the pullbacks.* If
+$`f' \circ \sigma = f` and $`g' \circ \Psi = g`, pulling the product chart $`\varphi \times \psi`
+for the separated sum of {lean}`f'` and {lean}`g'` back along $`\sigma \times \Psi` gives the
+product of the pulled-back charts $`\varphi \circ \sigma` and $`\psi \circ \Psi`. -/
 theorem pullback_prod : (φ.prod ψ).pullback hfg = (φ.pullback hf).prod (ψ.pullback hg) := by
   ext1
   · refine OpenPartialHomeomorph.ext _ _ (fun w ↦ ?_) (fun w ↦ ?_) ?_

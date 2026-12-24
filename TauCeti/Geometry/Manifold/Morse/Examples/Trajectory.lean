@@ -8,55 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Trajectory
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.NormedSpace
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of gradient trajectories: three negative controls
 
-A forward trajectory of `-grad f`, for a Morse function `f` and a `C¹` Riemannian metric, which
-stays in a compact set converges to a critical point in that set
-(`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient`), and the limit of any
+A forward trajectory of $`-\operatorname{grad}(f)`, for a Morse function $`f` and a $`C^1`
+Riemannian metric, which stays in a compact set converges to a critical point in that set
+({name}`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient`), and the limit of any
 convergent forward trajectory is a critical point
-(`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient`). For a proper Morse function
-bounded below every forward trajectory is trapped in a compact set
-(`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient_of_isProperMap`). This file
-shows on the functions `f(x) = x` and `f(x) = exp (-x)` on `ℝ`, which have no critical points,
-that neither the compact trap, nor the regularity of the metric, nor the properness of `f` can be
-dropped from these statements.
+({name}`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient`). For a proper Morse
+function bounded below every forward trajectory is trapped in a compact set
+({name}`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient_of_isProperMap`). This
+file shows on the functions $`f(x) = x` and $`f(x) = \exp (-x)` on $`\mathbb{R}`, which have no
+critical points, that neither the compact trap, nor the regularity of the metric, nor the properness
+of $`f` can be dropped from these statements.
 
-* **The compact trap cannot be dropped.** The function `f(x) = x` is a Morse function
-  (`TauCeti.isMorse_id_real`), vacuously, since it has no critical points
-  (`TauCeti.criticalPoints_id_real`). For the standard metric, `grad f = 1`
-  (`TauCeti.mgradient_id_real`), so `t ↦ x₀ - t` is a trajectory of `-grad f`
-  (`TauCeti.isMIntegralCurve_sub_neg_mgradient_id`), and every forward trajectory has this form.
-  No forward trajectory stays in a compact set
-  (`TauCeti.not_mapsTo_of_isMIntegralCurveOn_neg_mgradient_id`), and none converges
-  (`TauCeti.not_tendsto_of_isMIntegralCurveOn_neg_mgradient_id`).
-* **The regularity of the metric cannot be dropped.** Give the tangent spaces of `ℝ` the inner
-  products `λ(x) v w`, where `λ(x) = x⁻²` for `x ≠ 0` and `λ(0) = 1`
-  (`TauCeti.singularLineMetric`). Each tangent space carries an inner product, but `λ` is
-  discontinuous at `0`, so this metric is not even continuous
-  (`TauCeti.not_isContMDiffRiemannianBundle_singularLineMetric`). For this metric
-  `grad f = λ⁻¹`, which is `x²` off `0` and `1` at `0`
-  (`TauCeti.mgradient_id_singularLineMetric`). The trajectory of `-grad f` from `x₀ > 0` is
-  `t ↦ x₀ / (1 + x₀ t)` (`TauCeti.isMIntegralCurveOn_neg_mgradient_id_singularLineMetric`). It
-  stays in the compact interval `[0, x₀]` and converges to `0`, which is not a critical point of
-  `f` (`TauCeti.exists_isMIntegralCurveOn_neg_mgradient_id_singularLineMetric`).
-* **A lower bound without properness does not trap.** The function `f(x) = exp (-x)` is bounded
-  below by `0` and is a Morse function (`TauCeti.isMorse_exp_neg_real`), vacuously, since it has
-  no critical points (`TauCeti.criticalPoints_exp_neg_real`), but it is not proper
-  (`TauCeti.not_isProperMap_exp_neg_real`). For the standard metric, the trajectory of `-grad f`
-  through `x₀` is `t ↦ log (exp x₀ + t)` for `t > -exp x₀`
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_exp_neg`). It runs off to `+∞`
-  (`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_exp_neg`), so from no starting point does
-  its forward part stay in a compact set
-  (`TauCeti.not_mapsTo_maximalIntegralCurve_neg_mgradient_exp_neg`).
+* *The compact trap cannot be dropped.* The function $`f(x) = x` is a Morse function
+  ({forward}`TauCeti.isMorse_id_real`), vacuously, since it has no critical points
+  ({forward}`TauCeti.criticalPoints_id_real`). For the standard metric,
+  $`\operatorname{grad}(f) = 1` ({forward}`TauCeti.mgradient_id_real`), so $`t \mapsto x_0 - t` is a
+  trajectory of $`-\operatorname{grad}(f)`
+  ({forward}`TauCeti.isMIntegralCurve_sub_neg_mgradient_id`), and every forward trajectory has this
+  form. No forward trajectory stays in a compact set
+  ({forward}`TauCeti.not_mapsTo_of_isMIntegralCurveOn_neg_mgradient_id`), and none converges
+  ({forward}`TauCeti.not_tendsto_of_isMIntegralCurveOn_neg_mgradient_id`).
+* *The regularity of the metric cannot be dropped.* Give the tangent spaces of $`\mathbb{R}` the
+  inner products $`\lambda(x) v w`, where $`\lambda(x) = x^{-2}` for $`x \ne 0` and
+  $`\lambda(0) = 1` ({forward}`TauCeti.singularLineMetric`). Each tangent space carries an inner
+  product, but $`\lambda` is discontinuous at $`0`, so this metric is not even continuous
+  ({forward}`TauCeti.not_isContMDiffRiemannianBundle_singularLineMetric`). For this metric
+  $`\operatorname{grad}(f) = \lambda^{-1}`, which is $`x^2` off $`0` and $`1` at $`0`
+  ({forward}`TauCeti.mgradient_id_singularLineMetric`). The trajectory of $`-\operatorname{grad}(f)`
+  from $`x_0 > 0` is $`t \mapsto x_0 / (1 + x_0 t)`
+  ({forward}`TauCeti.isMIntegralCurveOn_neg_mgradient_id_singularLineMetric`). It stays in the
+  compact interval $`[0, x_0]` and converges to $`0`, which is not a critical point of $`f`
+  ({forward}`TauCeti.exists_isMIntegralCurveOn_neg_mgradient_id_singularLineMetric`).
+* *A lower bound without properness does not trap.* The function $`f(x) = \exp (-x)` is bounded
+  below by $`0` and is a Morse function ({forward}`TauCeti.isMorse_exp_neg_real`), vacuously, since
+  it has no critical points ({forward}`TauCeti.criticalPoints_exp_neg_real`), but it is not proper
+  ({forward}`TauCeti.not_isProperMap_exp_neg_real`). For the standard metric, the trajectory of
+  $`-\operatorname{grad}(f)` through $`x_0` is $`t \mapsto \log(\exp(x_0) + t)` for $`t > -\exp x_0`
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_exp_neg`). It runs off to $`+\infty`
+  ({forward}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_exp_neg`), so from no starting point
+  does its forward part stay in a compact set
+  ({forward}`TauCeti.not_mapsTo_maximalIntegralCurve_neg_mgradient_exp_neg`).
 
-None of the examples uses compactness of the manifold `ℝ`: the theorems recalled above replace it by
-the compact set containing the trajectory.
+None of the examples uses compactness of the manifold $`\mathbb{R}`: the theorems recalled above
+replace it by the compact set containing the trajectory.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Proposition 2.1.6 and Chapter 2.
 -/
 
@@ -67,37 +72,37 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-! ### The function `f(x) = x` and the standard metric -/
+/-! ### The function $`f(x) = x` and the standard metric -/
 
 section Untrapped
 
-/-- **The function `f(x) = x` on `ℝ` has no critical points.** -/
+/-- *The function $`f(x) = x` on $`\mathbb{R}` has no critical points.* -/
 theorem criticalPoints_id_real : criticalPoints 𝓘(ℝ, ℝ) (id : ℝ → ℝ) = ∅ := by
   ext x
   simp only [mem_criticalPoints_iff_fderiv_eq_zero, fderiv_id, mem_empty_iff_false, iff_false]
   intro h
   simpa using congrArg (fun L : ℝ →L[ℝ] ℝ ↦ L 1) h
 
-/-- **The function `f(x) = x` on `ℝ` is a Morse function**, vacuously: it has no critical
+/-- *The function $`f(x) = x` on $`\mathbb{R}` is a Morse function*, vacuously: it has no critical
 points. -/
 theorem isMorse_id_real : IsMorse 𝓘(ℝ, ℝ) (id : ℝ → ℝ) :=
   isMorseOn_univ.1 (isMorseOn_iff_criticalPoints.2
     ⟨contMDiff_id.contMDiffOn, fun x _ hx ↦ by simp [criticalPoints_id_real] at hx⟩)
 
-/-- For the standard metric on `ℝ`, the gradient of `f(x) = x` is `1`. -/
+/-- For the standard metric on $`\mathbb{R}`, the gradient of $`f(x) = x` is $`1`. -/
 @[simp]
 theorem mgradient_id_real (x : ℝ) : mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ) x = (1 : ℝ) := by
   rw [mgradient_eq_gradient_of_eq rfl, gradient_eq_deriv', deriv_id]
 
-/-- For the standard metric on `ℝ`, the negative gradient of `f(x) = x` is `-1`. -/
+/-- For the standard metric on $`\mathbb{R}`, the negative gradient of $`f(x) = x` is $`-1`. -/
 private theorem neg_mgradient_id_real_apply (x : ℝ) :
     (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) x = (-1 : ℝ) := by
   rw [Pi.neg_apply, mgradient_id_real]
   -- Both sides are the real number `-1`, read in `ℝ` and in its tangent space.
   rfl
 
-/-- For the standard metric on `ℝ`, the curve `t ↦ x₀ - t` is a trajectory of `-grad f`, for
-`f(x) = x`. -/
+/-- For the standard metric on $`\mathbb{R}`, the curve $`t \mapsto x_0 - t` is a trajectory of
+$`-\operatorname{grad}(f)`, for $`f(x) = x`. -/
 theorem isMIntegralCurve_sub_neg_mgradient_id (x₀ : ℝ) :
     IsMIntegralCurve (fun t : ℝ ↦ x₀ - t) (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) := by
   rw [isMIntegralCurve_iff_isMIntegralCurveOn, isMIntegralCurveOn_iff_isIntegralCurveOn]
@@ -107,8 +112,8 @@ theorem isMIntegralCurve_sub_neg_mgradient_id (x₀ : ℝ) :
 
 variable {γ : ℝ → ℝ}
 
-/-- A forward trajectory of `-grad f`, for `f(x) = x` and the standard metric, moves at unit
-speed to the left. -/
+/-- A forward trajectory of $`-\operatorname{grad}(f)`, for $`f(x) = x` and the standard metric,
+moves at unit speed to the left. -/
 private theorem eqOn_sub_of_isMIntegralCurveOn_neg_mgradient_id
     (hγ : IsMIntegralCurveOn γ (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) (Ici 0)) :
     EqOn γ (fun t ↦ γ 0 - t) (Ici 0) := by
@@ -121,8 +126,8 @@ private theorem eqOn_sub_of_isMIntegralCurveOn_neg_mgradient_id
     (fun s hs ↦ (hγ s hs.1).continuousWithinAt.mono (Icc_subset_Ici_self))
     (by fun_prop) (by simp) t ⟨ht, le_rfl⟩
 
-/-- **No forward trajectory of `-grad f` stays in a compact set**, for `f(x) = x` on `ℝ` with the
-standard metric. -/
+/-- *No forward trajectory of $`-\operatorname{grad}(f)` stays in a compact set*, for $`f(x) = x` on
+$`\mathbb{R}` with the standard metric. -/
 theorem not_mapsTo_of_isMIntegralCurveOn_neg_mgradient_id
     (hγ : IsMIntegralCurveOn γ (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) (Ici 0)) {K : Set ℝ}
     (hK : IsCompact K) : ¬ MapsTo γ (Ici 0) K := by
@@ -133,8 +138,8 @@ theorem not_mapsTo_of_isMIntegralCurveOn_neg_mgradient_id
   rw [eqOn_sub_of_isMIntegralCurveOn_neg_mgradient_id hγ ht] at hle
   linarith [le_max_right 0 (γ 0 - m + 1)]
 
-/-- **No forward trajectory of `-grad f` converges**, for `f(x) = x` on `ℝ` with the standard
-metric. -/
+/-- *No forward trajectory of $`-\operatorname{grad}(f)` converges*, for $`f(x) = x` on
+$`\mathbb{R}` with the standard metric. -/
 theorem not_tendsto_of_isMIntegralCurveOn_neg_mgradient_id
     (hγ : IsMIntegralCurveOn γ (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) (Ici 0)) (p : ℝ) :
     ¬ Tendsto γ atTop (𝓝 p) := by
@@ -146,16 +151,16 @@ theorem not_tendsto_of_isMIntegralCurveOn_neg_mgradient_id
 
 end Untrapped
 
-/-! ### The function `f(x) = exp (-x)` and the standard metric -/
+/-! ### The function $`f(x) = \exp (-x)` and the standard metric -/
 
 section BoundedBelow
 
-/-- The derivative of `x ↦ exp (-x)` is `x ↦ -exp (-x)`. -/
+/-- The derivative of $`x \mapsto \exp (-x)` is $`x \mapsto -\exp (-x)`. -/
 private theorem hasDerivAt_exp_neg_real (x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ Real.exp (-y)) (-Real.exp (-x)) x := by
   simpa using (hasDerivAt_neg x).exp
 
-/-- **The function `f(x) = exp (-x)` on `ℝ` has no critical points.** -/
+/-- *The function $`f(x) = \exp (-x)` on $`\mathbb{R}` has no critical points.* -/
 theorem criticalPoints_exp_neg_real :
     criticalPoints 𝓘(ℝ, ℝ) (fun x : ℝ ↦ Real.exp (-x)) = ∅ := by
   ext x
@@ -167,15 +172,15 @@ theorem criticalPoints_exp_neg_real :
     neg_eq_zero] at h1
   exact (Real.exp_pos _).ne' h1
 
-/-- **The function `f(x) = exp (-x)` on `ℝ` is a Morse function**, vacuously: it has no critical
-points. -/
+/-- *The function $`f(x) = \exp (-x)` on $`\mathbb{R}` is a Morse function*, vacuously: it has no
+critical points. -/
 theorem isMorse_exp_neg_real : IsMorse 𝓘(ℝ, ℝ) (fun x : ℝ ↦ Real.exp (-x)) :=
   isMorseOn_univ.1 (isMorseOn_iff_criticalPoints.2
     ⟨(Real.contDiff_exp.comp contDiff_neg).contMDiff.contMDiffOn,
       fun x _ hx ↦ by simp [criticalPoints_exp_neg_real] at hx⟩)
 
-/-- **The function `f(x) = exp (-x)` on `ℝ` is not proper**: the preimage of `[0, 1]` is the
-unbounded interval `[0, ∞)`. -/
+/-- *The function $`f(x) = \exp (-x)` on $`\mathbb{R}` is not proper*: the preimage of $`[0, 1]` is
+the unbounded interval $`[0, \infty)`. -/
 theorem not_isProperMap_exp_neg_real : ¬ IsProperMap (fun x : ℝ ↦ Real.exp (-x)) := by
   intro h
   obtain ⟨m, hm⟩ := (h.isCompact_preimage (isCompact_Icc (a := (0 : ℝ)) (b := 1))).bddAbove
@@ -183,7 +188,8 @@ theorem not_isProperMap_exp_neg_real : ¬ IsProperMap (fun x : ℝ ↦ Real.exp 
     ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.2 (by linarith [le_max_right m 0])⟩
   linarith [hm hmem, le_max_left m 0]
 
-/-- The curve `t ↦ log (exp x₀ + t)` solves `x' = exp (-x)` where `exp x₀ + t > 0`. -/
+/-- The curve $`t \mapsto \log(\exp(x_0) + t)` solves $`x' = \exp (-x)` where $`\exp x_0 + t > 0`.
+-/
 private theorem hasDerivAt_expNegTrajectory {x₀ t : ℝ} (ht : 0 < Real.exp x₀ + t) :
     HasDerivAt (fun s ↦ Real.log (Real.exp x₀ + s))
       (-gradient (fun y : ℝ ↦ Real.exp (-y)) (Real.log (Real.exp x₀ + t))) t := by
@@ -191,8 +197,8 @@ private theorem hasDerivAt_expNegTrajectory {x₀ t : ℝ} (ht : 0 < Real.exp x�
     Real.exp_log ht]
   simpa using ((hasDerivAt_id t).const_add (Real.exp x₀)).log ht.ne'
 
-/-- **The trajectory of `-grad exp (-x)` through `x₀`** is `t ↦ log (exp x₀ + t)`, wherever
-`exp x₀ + t > 0`. -/
+/-- *The trajectory of $`-\operatorname{grad}(\exp(-x))` through {lean}`x₀`* is
+$`t \mapsto \log(\exp(x_0) + t)`, wherever $`\exp x_0 + t > 0`. -/
 theorem maximalIntegralCurve_neg_mgradient_exp_neg {x₀ t : ℝ} (ht : -Real.exp x₀ < t) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ Real.exp (-y))) x₀ t =
       Real.log (Real.exp x₀ + t) := by
@@ -203,7 +209,8 @@ theorem maximalIntegralCurve_neg_mgradient_exp_neg {x₀ t : ℝ} (ht : -Real.ex
     (fun s hs ↦ hasDerivAt_expNegTrajectory (by linarith [hs.1]))
     (mem_Ioo.mpr ⟨ht, by linarith [le_max_left t 0]⟩)
 
-/-- The trajectory of `-grad exp (-x)` through any `x₀` runs off to `+∞`. -/
+/-- The trajectory of $`-\operatorname{grad}(\exp(-x))` through any {lean}`x₀` runs off to
+$`+\infty`. -/
 theorem tendsto_maximalIntegralCurve_neg_mgradient_exp_neg (x₀ : ℝ) :
     Tendsto (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ Real.exp (-y))) x₀) atTop
       atTop := by
@@ -213,10 +220,11 @@ theorem tendsto_maximalIntegralCurve_neg_mgradient_exp_neg (x₀ : ℝ) :
   exact (maximalIntegralCurve_neg_mgradient_exp_neg (t := t)
     (by linarith [Real.exp_pos x₀])).symm
 
-/-- **A lower bound without properness does not trap.** For `f(x) = exp (-x)`, which is a Morse
-function bounded below but not proper, the forward part of the trajectory of `-grad f` through
-any point, for the standard metric, stays in no compact set. So the properness hypothesis of
-`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient_of_isProperMap` cannot be
+/-- *A lower bound without properness does not trap.* For $`f(x) = \exp (-x)`, which is a Morse
+function bounded below but not proper, the forward part of the trajectory of
+$`-\operatorname{grad}(f)` through any point, for the standard metric, stays in no compact set. So
+the properness hypothesis of
+{name}`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient_of_isProperMap` cannot be
 weakened to boundedness below. -/
 theorem not_mapsTo_maximalIntegralCurve_neg_mgradient_exp_neg (x₀ : ℝ) {K : Set ℝ}
     (hK : IsCompact K) :
@@ -231,22 +239,24 @@ theorem not_mapsTo_maximalIntegralCurve_neg_mgradient_exp_neg (x₀ : ℝ) {K : 
 
 end BoundedBelow
 
-/-! ### The function `f(x) = x` and a discontinuous metric -/
+/-! ### The function $`f(x) = x` and a discontinuous metric -/
 
 section Singular
 
-/-- The weight `λ` of `singularLineMetric`: `λ(x) = x⁻²` for `x ≠ 0` and `λ(0) = 1`. -/
+/-- The weight $`\lambda` of {forward}`singularLineMetric`: $`\lambda(x) = x^{-2}` for $`x \ne 0`
+and $`\lambda(0) = 1`. -/
 noncomputable def singularLineWeight (x : ℝ) : ℝ :=
   if x = 0 then 1 else (x ^ 2)⁻¹
 
-/-- The weight `λ` of `singularLineMetric` is positive. -/
+/-- The weight $`\lambda` of {forward}`singularLineMetric` is positive. -/
 theorem singularLineWeight_pos (x : ℝ) : 0 < singularLineWeight x := by
   rw [singularLineWeight]
   split_ifs <;> positivity
 
-/-- **A discontinuous Riemannian metric on the line.** The inner product on the tangent space of
-`ℝ` at `x` is `λ(x) v w`, where `λ(x) = x⁻²` for `x ≠ 0` and `λ(0) = 1`. Each tangent space
-carries an inner product, but `λ` is discontinuous at `0`. -/
+/-- *A discontinuous Riemannian metric on the line.* The inner product on the tangent space of
+$`\mathbb{R}` at $`x` is $`\lambda(x) v w`, where $`\lambda(x) = x^{-2}` for $`x \ne 0` and
+$`\lambda(0) = 1`. Each tangent space carries an inner product, but $`\lambda` is discontinuous at
+$`0`. -/
 noncomputable def singularLineMetric :
     RiemannianMetric (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) where
   inner x := singularLineWeight x • ContinuousLinearMap.mul ℝ ℝ
@@ -267,7 +277,7 @@ noncomputable def singularLineMetric :
     (singularLineWeight x • ContinuousLinearMap.mul ℝ ℝ).isVonNBounded_setOf_lt_one_of_pos
       fun v hv ↦ mul_pos (singularLineWeight_pos x) (mul_self_pos.2 hv)
 
-/-- The inner products of `singularLineMetric`: `⟪v, w⟫ₓ = λ(x) v w`. -/
+/-- The inner products of {name}`singularLineMetric`: $`\langle v, w \rangle_x = \lambda(x) v w`. -/
 @[simp]
 theorem singularLineMetric_inner (x v w : ℝ) :
     singularLineMetric.inner x v w = singularLineWeight x * (v * w) := by
@@ -276,9 +286,9 @@ theorem singularLineMetric_inner (x v w : ℝ) :
   -- the tangent-space typing of `v` and `w` blocks the `ContinuousLinearMap` simp lemmas.
   rfl
 
-/-- **The metric `singularLineMetric` is not continuous**, so in particular it is not `C¹`: the
-inner product of the constant unit vector field with itself is `λ`, which is discontinuous at
-`0`. -/
+/-- *The metric {name}`singularLineMetric` is not continuous*, so in particular it is not $`C^1`:
+the inner product of the constant unit vector field with itself is $`\lambda`, which is
+discontinuous at $`0`. -/
 theorem not_isContMDiffRiemannianBundle_singularLineMetric (n : WithTop ℕ∞) :
     let _ : RiemannianBundle (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := ⟨singularLineMetric⟩
     ¬ IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) n ℝ (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := by
@@ -312,8 +322,8 @@ theorem not_isContMDiffRiemannianBundle_singularLineMetric (n : WithTop ℕ∞) 
   simp only [hx.ne', ↓reduceIte, Real.dist_eq, abs_lt] at this
   linarith [this.2]
 
-/-- For the metric `singularLineMetric`, the gradient of `f(x) = x` is `λ⁻¹`: it is `x²` for
-`x ≠ 0` and `1` at `0`. -/
+/-- For the metric {name}`singularLineMetric`, the gradient of $`f(x) = x` is $`\lambda^{-1}`: it is
+$`x^2` for $`x \ne 0` and $`1` at $`0`. -/
 theorem mgradient_id_singularLineMetric (x : ℝ) :
     let _ : RiemannianBundle (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := ⟨singularLineMetric⟩
     mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ) x = (if x = 0 then 1 else x ^ 2 : ℝ) := by
@@ -332,7 +342,8 @@ theorem mgradient_id_singularLineMetric (x : ℝ) :
     field_simp at h'
     exact h'
 
-/-- For the metric `singularLineMetric`, the negative gradient of `f(x) = x` is `-x²` off `0`. -/
+/-- For the metric {name}`singularLineMetric`, the negative gradient of $`f(x) = x` is $`-x^2` off
+$`0`. -/
 private theorem neg_mgradient_id_singularLineMetric_apply {x : ℝ} (hx : x ≠ 0) :
     let _ : RiemannianBundle (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := ⟨singularLineMetric⟩
     (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) x = (-x ^ 2 : ℝ) := by
@@ -342,8 +353,8 @@ private theorem neg_mgradient_id_singularLineMetric_apply {x : ℝ} (hx : x ≠ 
   -- Both sides are the real number `-x²`, read in `ℝ` and in its tangent space.
   rfl
 
-/-- For the metric `singularLineMetric`, the curve `t ↦ x₀ / (1 + x₀ t)` is a forward trajectory
-of `-grad f`, for `f(x) = x` and `x₀ > 0`: it solves `x' = -x²`. -/
+/-- For the metric {name}`singularLineMetric`, the curve $`t \mapsto x_0 / (1 + x_0 t)` is a forward
+trajectory of $`-\operatorname{grad}(f)`, for $`f(x) = x` and $`x_0 > 0`: it solves $`x' = -x^2`. -/
 theorem isMIntegralCurveOn_neg_mgradient_id_singularLineMetric {x₀ : ℝ} (hx₀ : 0 < x₀) :
     let _ : RiemannianBundle (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := ⟨singularLineMetric⟩
     IsMIntegralCurveOn (fun t ↦ x₀ / (1 + x₀ * t)) (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ))
@@ -361,14 +372,14 @@ theorem isMIntegralCurveOn_neg_mgradient_id_singularLineMetric {x₀ : ℝ} (hx�
     ring
   exact hderiv.hasDerivWithinAt.congr_deriv (neg_mgradient_id_singularLineMetric_apply hne).symm
 
-/-- **The regularity of the metric cannot be dropped.** For the discontinuous metric
-`singularLineMetric` and every `x₀ > 0`, a forward trajectory of `-grad f` from `x₀`, for
-`f(x) = x`, stays in the compact interval `[0, x₀]` and converges to a point which is not a critical
-point of `f`. The witness is `t ↦ x₀ / (1 + x₀ t)`, with limit `0`. So, when the metric is not
-`C¹`, the limit of a convergent forward trajectory need not be critical (compare
-`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient`), and a trapped trajectory need
-not converge to a critical point (compare
-`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient`). -/
+/-- *The regularity of the metric cannot be dropped.* For the discontinuous metric
+{name}`singularLineMetric` and every $`x_0 > 0`, a forward trajectory of $`-\operatorname{grad}(f)`
+from {lean}`x₀`, for $`f(x) = x`, stays in the compact interval $`[0, x_0]` and converges to a point
+which is not a critical point of $`f`. The witness is $`t \mapsto x_0 / (1 + x_0 t)`, with limit
+$`0`. So, when the metric is not $`C^1`, the limit of a convergent forward trajectory need not be
+critical (compare {name}`IsMIntegralCurveOn.mem_criticalPoints_of_tendsto_neg_mgradient`), and a
+trapped trajectory need not converge to a critical point (compare
+{name}`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient`). -/
 theorem exists_isMIntegralCurveOn_neg_mgradient_id_singularLineMetric {x₀ : ℝ} (hx₀ : 0 < x₀) :
     let _ : RiemannianBundle (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) := ⟨singularLineMetric⟩
     ∃ γ : ℝ → ℝ, γ 0 = x₀ ∧ IsMIntegralCurveOn γ (-mgradient 𝓘(ℝ, ℝ) (id : ℝ → ℝ)) (Ici 0) ∧

@@ -12,78 +12,92 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Prod.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Orientation.Prod
 import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse complexes of the sum of two height functions on a product of spheres
 
-On the product `Sⁿ × Sᵐ` of two unit spheres, with `n` and `m` positive, the sum
-`f = sphereHeight v ∘ Prod.fst + sphereHeight w ∘ Prod.snd` of two height functions is a Morse
-function (`TauCeti.isMorse_sphereHeight_comp_fst_add_comp_snd`). Its critical points are the four
-pairs of poles: the maximum `(v, w)` of index `n + m` and value `2`, the points `(v, -w)` and
-`(-v, w)` of indices `n` and `m` and value `0`, and the minimum `(-v, -w)` of index `0` and value
-`-2`. For `n = m = 1` this is the standard Morse function on the torus `T² = S¹ × S¹`, with one
-maximum, two saddles and one minimum.
+On the product $`S^n \times S^m` of two unit spheres, with $`n` and $`m` positive, the sum
+$`f = \operatorname{sphereHeight}(v) \circ \operatorname{fst} + \operatorname{sphereHeight}(w) \circ \operatorname{snd}`
+of two height functions is a Morse function
+({name}`TauCeti.isMorse_sphereHeight_comp_fst_add_comp_snd`). Its critical points are the four pairs
+of poles: the maximum $`(v, w)` of index $`n + m` and value $`2`, the points $`(v, -w)` and
+$`(-v, w)` of indices $`n` and $`m` and value $`0`, and the minimum $`(-v, -w)` of index $`0` and
+value $`-2`. For $`n = m = 1` this is the standard Morse function on the torus
+$`T^2 = S^1 \times S^1`, with one maximum, two saddles and one minimum.
 
-Every pseudo-gradient adapted to `f` is Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_sphereHeight_comp_fst_add_comp_snd`): the only
-distinct critical points whose indices are neither `0` nor `n + m` are `(v, -w)` and `(-v, w)`,
-and since they have the same value no trajectory joins them.
+Every pseudo-gradient adapted to $`f` is Morse–Smale
+({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_sphereHeight_comp_fst_add_comp_snd`): the
+only distinct critical points whose indices are neither $`0` nor $`n + m` are $`(v, -w)` and
+$`(-v, w)`, and since they have the same value no trajectory joins them.
 
-This file computes the mod-two and the integral Morse complexes of `f`: for every adapted
-pseudo-gradient and every choice `𝔬` of orientations of the unstable manifolds, both Morse
-boundaries vanish. A coefficient of the integral boundary from `p` to `q` can only be nonzero when
-the index drops by one and the value strictly decreases, and each such pair is excluded:
+This file computes the mod-two and the integral Morse complexes of $`f`: for every adapted
+pseudo-gradient and every choice $`\mathfrak{o}` of orientations of the unstable manifolds, both
+Morse boundaries vanish. A coefficient of the integral boundary from $`p` to $`q` can only be
+nonzero when the index drops by one and the value strictly decreases, and each such pair is
+excluded:
 
-* if `p` is the maximum, it is the only critical point of index `n + m`, the dimension of the
-  orientable manifold `Sⁿ × Sᵐ`, so its integral boundary vanishes
-  (`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`);
-* if `q` is the minimum, it is the only critical point of index `0`, so the integral boundary never
-  reaches it (`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero`);
-* otherwise `p` and `q` are the two middle critical points, which have the same value `0`
-  (`IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_zero_of_value_le`).
+* if $`p` is the maximum, it is the only critical point of index $`n + m`, the dimension of the
+  orientable manifold $`S^n \times S^m`, so its integral boundary vanishes
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank)}`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`);
+* if $`q` is the minimum, it is the only critical point of index $`0`, so the integral boundary
+  never reaches it
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero`);
+* otherwise $`p` and $`q` are the two middle critical points, which have the same value $`0`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_zero_of_value_le)}`IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_eq_zero_of_value_le`).
 
 The mod-two boundary is the reduction of the integral one
-(`IsMorseSmale.signedMorseBoundary_eq_morseBoundary`). So both complexes are free on the four
-critical points with zero differential, and the integral Morse homology, with coefficients in any
-ring with the strong rank condition, has rank equal to the number of pairs of poles of each index:
-over `ℤ` it is the integral homology of `Sⁿ × Sᵐ`, free of rank one in degrees `0`, `n`, `m` and
-`n + m` (counted twice in degree `n` when `n = m`). For the torus these are the ranks `1`, `2` and
-`1` in degrees `0`, `1` and `2`.
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_morseBoundary)}`IsMorseSmale.signedMorseBoundary_eq_morseBoundary`).
+So both complexes are free on the four critical points with zero differential, and the integral
+Morse homology, with coefficients in any ring with the strong rank condition, has rank equal to the
+number of pairs of poles of each index: over $`\mathbb{Z}` it is the integral homology of
+$`S^n \times S^m`, free of rank one in degrees $`0`, $`n`, $`m` and $`n + m` (counted twice in
+degree $`n` when $`n = m`). For the torus these are the ranks $`1`, $`2` and $`1` in degrees $`0`,
+$`1` and $`2`.
 
-The arguments use that `n` and `m` are positive: on `S⁰ × Sᵐ`, the disjoint union of two copies of
-`Sᵐ`, there are two critical points of each of the indices `0` and `m`, so neither extremum is
-unique.
+The arguments use that $`n` and $`m` are positive: on $`S^0 \times S^m`, the disjoint union of two
+copies of $`S^m`, there are two critical points of each of the indices $`0` and $`m`, so neither
+extremum is unique.
 
-The Morse complex is defined for manifolds modelled on a normed space `F` with the model
-`𝓘(ℝ, F)`. Mathlib's product charts on `Sⁿ × Sᵐ` take values in the type synonym `ModelProd`, with
-the product model `(𝓡 n).prod (𝓡 m)`. This file reads the same charts on the normed space
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)` (`TauCeti.chartedSpaceProd` and
-`TauCeti.isManifold_chartedSpaceProd`, local instances), and transports the Morse data along
-Mathlib's `modelWithCornersSelf_prod`. For the torus these differ from the charts
-`TauCeti.torusChartedSpace` on `Circle × Circle`, which take values in `EuclideanSpace ℝ (Fin 2)`.
+The Morse complex is defined for manifolds modelled on a normed space $`F` with the model
+$`\mathcal{I}(\mathbb{R}, F)`. Mathlib's product charts on $`S^n \times S^m` take values in the type
+synonym {name}`ModelProd`, with the product model
+{forward_lean}`(modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))).prod
+(modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin m)))`. This file reads the same
+charts on the normed space {forward_lean}`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)`
+({name}`TauCeti.chartedSpaceProd` and {name}`TauCeti.isManifold_chartedSpaceProd`, local instances),
+and transports the Morse data along Mathlib's {name}`modelWithCornersSelf_prod`. For the torus these
+differ from the charts
+{name (scope := "TauCeti.Geometry.Manifold.Instances.Torus")}`TauCeti.torusChartedSpace` on
+{lean}`Circle × Circle`, which take values in {lean}`EuclideanSpace ℝ (Fin 2)`.
 
-The Morse hypothesis `hf` of the Morse complexes, for the model of these charts, is
-`(isMorse_sphereHeight v).comp_fst_add_comp_snd_chartedSpaceProd (isMorse_sphereHeight w)`
-(`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd`).
+The Morse hypothesis hf of the Morse complexes, for the model of these charts, is
+{name}`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd` applied to
+{name}`TauCeti.isMorse_sphereHeight` at $`v` and at $`w`
+({name}`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isMorseSmale_sphereHeight_comp_fst_add_comp_snd`: every pseudo-gradient adapted to the sum of
-  two height functions is Morse–Smale.
-* `signedMorseBoundaryCoeff_sphereHeight_comp_fst_add_comp_snd` and
-  `signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd`: its integral Morse boundary vanishes,
-  with coefficients in any ring.
-* `IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd`: so does its mod-two Morse
-  boundary.
-* `free_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd` and
-  `finrank_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd`: its integral Morse
-  homology is free, with one generator for each pair of poles of the given index.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmale_sphereHeight_comp_fst_add_comp_snd)}`isMorseSmale_sphereHeight_comp_fst_add_comp_snd`:
+  every pseudo-gradient adapted to the sum of two height functions is Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_sphereHeight_comp_fst_add_comp_snd)}`signedMorseBoundaryCoeff_sphereHeight_comp_fst_add_comp_snd`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd)}`signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd`:
+  its integral Morse boundary vanishes, with coefficients in any ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd)}`IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd`:
+  so does its mod-two Morse boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.free_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd)}`free_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd)}`finrank_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd`:
+  its integral Morse homology is free, with one generator for each pair of poles of the given index.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex, and its computation for the torus).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations, and the integral Morse complex of the
@@ -112,9 +126,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] {v : sphere (0 : E
     TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) z}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- For positive `n` and `m`, the only critical point of index `n + m` of the sum of two height
-functions on `Sⁿ × Sᵐ` is `(v, w)`, the only one of index `0` is `(-v, -w)`, and every other
-critical point has value `0`. -/
+/-- For positive {lean}`n` and {lean}`m`, the only critical point of index $`n + m` of the sum of
+two height functions on $`S^n \times S^m` is $`(v, w)`, the only one of index $`0` is $`(-v, -w)`,
+and every other critical point has value $`0`. -/
 private theorem eq_and_value_eq_zero_of_mfderiv_eq_zero (hn : n ≠ 0) (hm : m ≠ 0)
     {z : sphere (0 : E) 1 × sphere (0 : E') 1} {k : ℕ}
     (hz : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) 𝓘(ℝ)
@@ -133,11 +147,11 @@ private theorem eq_and_value_eq_zero_of_mfderiv_eq_zero (hn : n ≠ 0) (hm : m �
     simp only [manifoldMorseIndex_sphereHeight_self, manifoldMorseIndex_sphereHeight_neg] at hk <;>
     subst hk <;> simp [hn, hm, h0]
 
-/-- **The sum of two height functions is Morse–Smale for every pseudo-gradient.** On a product
-`Sⁿ × Sᵐ` of spheres of positive dimensions, every pseudo-gradient adapted to the sum of two height
-functions satisfies the Morse–Smale condition. The only distinct critical points whose indices are
-neither `0` nor `n + m` are `(v, -w)` and `(-v, w)`, which have the same value `0`, so no trajectory
-joins them. -/
+/-- *The sum of two height functions is Morse–Smale for every pseudo-gradient.* On a product
+$`S^n \times S^m` of spheres of positive dimensions, every pseudo-gradient adapted to the sum of two
+height functions satisfies the Morse–Smale condition. The only distinct critical points whose
+indices are neither $`0` nor $`n + m` are $`(v, -w)` and $`(-v, w)`, which have the same value $`0`,
+so no trajectory joins them. -/
 theorem isMorseSmale_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0) (hm : m ≠ 0)
     (hX : IsAdaptedPseudoGradient (sphereHeight v ∘ Prod.fst + sphereHeight w ∘ Prod.snd) X) :
     hX.IsMorseSmale := by
@@ -157,8 +171,8 @@ theorem isMorseSmale_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0) (hm : m �
 variable {hX : IsAdaptedPseudoGradient (sphereHeight v ∘ Prod.fst + sphereHeight w ∘ Prod.snd) X}
   (𝔬 : MorseOrientation (sphereHeight v ∘ Prod.fst + sphereHeight w ∘ Prod.snd) X)
 
-/-- Every coefficient of the integral Morse boundary of the sum of two height functions on a
-product `Sⁿ × Sᵐ` of spheres of positive dimensions vanishes, for every adapted pseudo-gradient and
+/-- Every coefficient of the integral Morse boundary of the sum of two height functions on a product
+$`S^n \times S^m` of spheres of positive dimensions vanishes, for every adapted pseudo-gradient and
 whatever the orientations of the unstable manifolds. -/
 @[simp]
 theorem signedMorseBoundaryCoeff_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0) (hm : m ≠ 0)
@@ -198,11 +212,11 @@ theorem signedMorseBoundaryCoeff_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 
   simp only [Pi.add_apply, Function.comp_apply]
   rw [hp.2.2 hpmax (by omega), hq.2.2 (by omega) hqmin]
 
-/-- **The integral Morse boundary of the sum of two height functions on a product of spheres is
-zero.** For every pseudo-gradient adapted to the sum of two height functions on a product `Sⁿ × Sᵐ`
-of spheres of positive dimensions, such as the torus `S¹ × S¹`, and every choice of orientations of
-the unstable manifolds, the integral Morse complex, with coefficients in any ring, is the free
-module on the four pairs of poles with zero differential. -/
+/-- *The integral Morse boundary of the sum of two height functions on a product of spheres is
+zero.* For every pseudo-gradient adapted to the sum of two height functions on a product
+$`S^n \times S^m` of spheres of positive dimensions, such as the torus $`S^1 \times S^1`, and every
+choice of orientations of the unstable manifolds, the integral Morse complex, with coefficients in
+any ring, is the free module on the four pairs of poles with zero differential. -/
 @[simp]
 theorem signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0) (hm : m ≠ 0)
     (hf : IsMorse 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m))
@@ -211,8 +225,8 @@ theorem signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0) (h
   ext p q
   simp [hn, hm]
 
-/-- **The integral Morse homology of a product of spheres is free.** For every pseudo-gradient
-adapted to the sum of two height functions on a product `Sⁿ × Sᵐ` of spheres of positive dimensions
+/-- *The integral Morse homology of a product of spheres is free.* For every pseudo-gradient adapted
+to the sum of two height functions on a product $`S^n \times S^m` of spheres of positive dimensions
 and every choice of orientations, the integral Morse homology, with coefficients in any ring, is a
 free module in each degree, since the integral Morse boundary vanishes. -/
 theorem free_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0)
@@ -225,12 +239,13 @@ theorem free_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd (hn 
   IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero _
     (signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd 𝔬 hn hm hf R) k
 
-/-- **The integral Morse homology of a product of spheres.** For every pseudo-gradient adapted to
-the sum of two height functions on a product `Sⁿ × Sᵐ` of spheres of positive dimensions and every
-choice of orientations of the unstable manifolds, the integral Morse homology in degree `k`, with
-coefficients in any ring with the strong rank condition such as `ℤ`, has rank the number of the
-indices `n + m`, `n`, `m` and `0` equal to `k`. Over `ℤ` it is the integral homology of `Sⁿ × Sᵐ`;
-for the torus `S¹ × S¹` it is `ℤ`, `ℤ²`, `ℤ` in degrees `0`, `1` and `2`. -/
+/-- *The integral Morse homology of a product of spheres.* For every pseudo-gradient adapted to the
+sum of two height functions on a product $`S^n \times S^m` of spheres of positive dimensions and
+every choice of orientations of the unstable manifolds, the integral Morse homology in degree
+{lean}`k`, with coefficients in any ring with the strong rank condition such as $`\mathbb{Z}`, has
+rank the number of the indices $`n + m`, {lean}`n`, {lean}`m` and $`0` equal to {lean}`k`. Over
+$`\mathbb{Z}` it is the integral homology of $`S^n \times S^m`; for the torus $`S^1 \times S^1` it
+is $`\mathbb{Z}`, $`\mathbb{Z}^2`, $`\mathbb{Z}` in degrees $`0`, $`1` and $`2`. -/
 theorem finrank_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd (hn : n ≠ 0)
     (hm : m ≠ 0)
     (hf : IsMorse 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m))
@@ -246,13 +261,13 @@ theorem finrank_homology_signedMorseComplex_sphereHeight_comp_fst_add_comp_snd (
     modelWithCornersSelf_prod, criticalCount_sphereHeight_comp_fst_add_comp_snd]
   split_ifs <;> norm_num
 
-/-- **The mod-two Morse boundary of the sum of two height functions on a product of spheres is
-zero.** For every pseudo-gradient adapted to the sum of two height functions on a product
-`Sⁿ × Sᵐ` of spheres of positive dimensions, such as the torus `S¹ × S¹`, the mod-two Morse complex
-is the free `ZMod 2`-module on the four pairs of poles with zero differential. The Morse–Smale
-hypothesis `h` holds by `isMorseSmale_sphereHeight_comp_fst_add_comp_snd`, and the Morse
-hypothesis `hf` by `TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd` applied to
-`isMorse_sphereHeight`. -/
+/-- *The mod-two Morse boundary of the sum of two height functions on a product of spheres is zero.*
+For every pseudo-gradient adapted to the sum of two height functions on a product $`S^n \times S^m`
+of spheres of positive dimensions, such as the torus $`S^1 \times S^1`, the mod-two Morse complex is
+the free {lean}`ZMod 2`-module on the four pairs of poles with zero differential. The Morse–Smale
+hypothesis {lean}`h` holds by {name}`isMorseSmale_sphereHeight_comp_fst_add_comp_snd`, and the Morse
+hypothesis {lean}`hf` by {name}`TauCeti.IsMorse.comp_fst_add_comp_snd_chartedSpaceProd` applied to
+{name}`isMorse_sphereHeight`. -/
 @[simp]
 theorem IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m))

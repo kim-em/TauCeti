@@ -8,52 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Square
 public import Mathlib.LinearAlgebra.Dual.Basis
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse boundary of the opposite function
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n` and `X` a
-Morse–Smale pseudo-gradient adapted to `f`. Then `-X` is a Morse–Smale pseudo-gradient adapted to
-`-f` (`TauCeti.IsAdaptedPseudoGradient.neg`, `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.neg`).
-The two functions have the same critical points, and at a critical point their Morse indices add
-up to `n`. The flow of `-X` is the flow of `X` run backwards, so the trajectories of `-X` from `q`
-to `p` are the trajectories of `X` from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.neg_morseTrajectorySlice`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n` and $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`. Then $`-X` is a Morse–Smale pseudo-gradient adapted to
+$`-f` ({name}`TauCeti.IsAdaptedPseudoGradient.neg`,
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.neg`). The two functions have the same critical
+points, and at a critical point their Morse indices add up to $`n`. The flow of $`-X` is the flow of
+$`X` run backwards, so the trajectories of $`-X` from $`q` to $`p` are the trajectories of $`X` from
+$`p` to $`q` ({name}`TauCeti.IsAdaptedPseudoGradient.neg_morseTrajectorySlice`).
 
-Consequently the mod-two Morse boundary of `-f` is the transpose of that of `f`: the coefficient
-of `p` in the boundary of `q` for `-f` is the coefficient of `q` in the boundary of `p` for `f`.
-Identifying the chains of `-f` with the cochains of `f` through the basis of critical points, the
-boundary of `-f` is the dual map of the boundary of `f`, the Morse coboundary. Since a critical
-point of index `k` for `-f` has index `n - k` for `f`, this matches the chains of `-f` in index `k`
-with the cochains of `f` in index `n - k`. This is the
-mod-two form of the comparison between the Morse complex of `-f` and the dual of the Morse complex
-of `f`, which underlies the Morse-theoretic proof of Poincaré duality. With integral coefficients
-the comparison also involves orientations of the unstable manifolds, which are not treated here.
+Consequently the mod-two Morse boundary of $`-f` is the transpose of that of $`f`: the coefficient
+of $`p` in the boundary of $`q` for $`-f` is the coefficient of $`q` in the boundary of $`p` for
+$`f`. Identifying the chains of $`-f` with the cochains of $`f` through the basis of critical
+points, the boundary of $`-f` is the dual map of the boundary of $`f`, the Morse coboundary. Since a
+critical point of index $`k` for $`-f` has index $`n - k` for $`f`, this matches the chains of $`-f`
+in index $`k` with the cochains of $`f` in index $`n - k`. This is the mod-two form of the
+comparison between the Morse complex of $`-f` and the dual of the Morse complex of $`f`, which
+underlies the Morse-theoretic proof of Poincaré duality. With integral coefficients the comparison
+also involves orientations of the unstable manifolds, which are not treated here.
 
-Reversing broken trajectories in the same way, `∂ ∘ ∂ = 0` holds for `-f` exactly when it holds
-for `f`.
+Reversing broken trajectories in the same way, $`\partial \circ \partial = 0` holds for $`-f`
+exactly when it holds for $`f`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `mem_morseBrokenTrajectorySet_neg`, `ncard_morseBrokenTrajectorySet_neg`: the broken
-  trajectories of `-X` from `r` to `p` are those of `X` from `p` to `r`, with their two components
-  exchanged.
-* `IsMorseSmale.morseBoundaryCoeff_neg`, `IsMorseSmale.morseBoundary_neg_single_apply`: the
-  coefficient of `p` in the boundary of `q` for `-f` is the coefficient of `q` in the boundary of
-  `p` for `f`.
-* `IsMorseSmale.toDual_comp_morseBoundary_neg`: the boundary of `-f` is the dual map of the
-  boundary of `f`.
-* `IsMorseSmale.morseBoundary_neg_comp_morseBoundary_neg_eq_zero_iff`: the boundary of `-f`
-  squares to zero exactly when the boundary of `f` does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectorySet_neg)}`mem_morseBrokenTrajectorySet_neg`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.ncard_morseBrokenTrajectorySet_neg)}`ncard_morseBrokenTrajectorySet_neg`:
+  the broken trajectories of $`-X` from $`r` to $`p` are those of $`X` from $`p` to $`r`, with their
+  two components exchanged.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundaryCoeff_neg)}`IsMorseSmale.morseBoundaryCoeff_neg`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_neg_single_apply)}`IsMorseSmale.morseBoundary_neg_single_apply`:
+  the coefficient of $`p` in the boundary of $`q` for $`-f` is the coefficient of $`q` in the
+  boundary of $`p` for $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.toDual_comp_morseBoundary_neg)}`IsMorseSmale.toDual_comp_morseBoundary_neg`:
+  the boundary of $`-f` is the dual map of the boundary of $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_neg_comp_morseBoundary_neg_eq_zero_iff)}`IsMorseSmale.morseBoundary_neg_comp_morseBoundary_neg_eq_zero_iff`:
+  the boundary of $`-f` squares to zero exactly when the boundary of $`f` does.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` is the dual complex
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` is the dual complex
   and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -73,9 +78,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X) (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **Reversed broken trajectories.** A triple `(q, z₁, z₂)` is a broken trajectory of `-X` from
-`r` to `p` exactly when `(q, z₂, z₁)` is a broken trajectory of `X` from `p` to `r`: reversing the
-flow reverses each component and the order in which they are traversed. -/
+/-- *Reversed broken trajectories.* A triple $`(q, z_1, z_2)` is a broken trajectory of $`-X` from
+{lean}`r` to {lean}`p` exactly when $`(q, z_2, z_1)` is a broken trajectory of {lean}`X` from
+{lean}`p` to {lean}`r`: reversing the flow reverses each component and the order in which they are
+traversed. -/
 theorem mem_morseBrokenTrajectorySet_neg {p r : criticalPoints 𝓘(ℝ, E) f}
     {x : criticalPoints 𝓘(ℝ, E) (-f) × M × M} :
     x ∈ (hX.neg hf).morseBrokenTrajectorySet r p ↔
@@ -95,8 +101,8 @@ theorem mem_morseBrokenTrajectorySet_neg {p r : criticalPoints 𝓘(ℝ, E) f}
   · rintro ⟨h₁, h₂, h₃, h₄⟩
     exact ⟨by omega, by omega, h₄, h₃⟩
 
-/-- There are as many broken trajectories of `-X` from `r` to `p` as broken trajectories of `X`
-from `p` to `r`. -/
+/-- There are as many broken trajectories of $`-X` from {lean}`r` to {lean}`p` as broken
+trajectories of {lean}`X` from {lean}`p` to {lean}`r`. -/
 theorem ncard_morseBrokenTrajectorySet_neg (p r : criticalPoints 𝓘(ℝ, E) f) :
     ((hX.neg hf).morseBrokenTrajectorySet r p).ncard = (hX.morseBrokenTrajectorySet p r).ncard := by
   let e := (Set.equivOfEq (criticalPoints_neg (I := 𝓘(ℝ, E)) (f := f))).prodCongr
@@ -110,10 +116,12 @@ namespace IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale)
 
-/-- **The boundary coefficients of the opposite function.** The coefficient of `p` in the mod-two
-Morse boundary of `q` for `-f` and `-X` is the coefficient of `q` in the boundary of `p` for `f`
-and `X`. Both count, modulo two, the trajectories of `X` from `p` to `q`, and the index condition
-`ind_{-f} q = ind_{-f} p + 1` is the condition `ind_f p = ind_f q + 1`. -/
+/-- *The boundary coefficients of the opposite function.* The coefficient of {lean}`p` in the
+mod-two Morse boundary of {lean}`q` for $`-f` and $`-X` is the coefficient of {lean}`q` in the
+boundary of {lean}`p` for {lean}`f` and {lean}`X`. Both count, modulo two, the trajectories of
+{lean}`X` from {lean}`p` to {lean}`q`, and the index condition
+$`\operatorname{ind}_{-f}(q) = \operatorname{ind}_{-f}(p) + 1` is the condition
+$`\operatorname{ind}_f(p) = \operatorname{ind}_f(q) + 1`. -/
 theorem morseBoundaryCoeff_neg (q p : criticalPoints 𝓘(ℝ, E) (-f)) :
     (h.neg hf).morseBoundaryCoeff hf.neg q p =
       h.morseBoundaryCoeff hf (Set.equivOfEq criticalPoints_neg p)
@@ -130,21 +138,21 @@ theorem morseBoundaryCoeff_neg (q p : criticalPoints 𝓘(ℝ, E) (-f)) :
   · rw [(h.neg hf).morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf.neg (by omega),
       h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf hind]
 
-/-- The coefficient of `p` in the mod-two Morse boundary of `a • q` for `-f` and `-X` is the
-coefficient of `q` in the boundary of `a • p` for `f` and `X`. -/
+/-- The coefficient of {lean}`p` in the mod-two Morse boundary of $`a \cdot q` for $`-f` and $`-X`
+is the coefficient of {lean}`q` in the boundary of $`a \cdot p` for {lean}`f` and {lean}`X`. -/
 theorem morseBoundary_neg_single_apply (q p : criticalPoints 𝓘(ℝ, E) (-f)) (a : ZMod 2) :
     (h.neg hf).morseBoundary hf.neg (Finsupp.single q a) p =
       h.morseBoundary hf (Finsupp.single (Set.equivOfEq criticalPoints_neg p) a)
         (Set.equivOfEq criticalPoints_neg q) := by
   rw [morseBoundary_single_apply, morseBoundary_single_apply, h.morseBoundaryCoeff_neg hf]
 
-/-- **The boundary of the opposite function is the Morse coboundary.** Identify a mod-two chain of
-`-f` with a cochain of `f`, sending each critical point to the dual basis vector of the same
-critical point (`Module.Basis.toDual` for the standard basis of finitely supported functions).
-Under this identification the mod-two Morse boundary of `-f` for `-X` is the dual map of the
-boundary of `f` for `X`. A critical point of index `k` for `-f` has index `n - k` for `f`, where
-`n` is the dimension, so this matches the chains of `-f` in index `k` with the cochains of `f` in
-index `n - k`. -/
+/-- *The boundary of the opposite function is the Morse coboundary.* Identify a mod-two chain of
+$`-f` with a cochain of {lean}`f`, sending each critical point to the dual basis vector of the same
+critical point ({name}`Module.Basis.toDual` for the standard basis of finitely supported functions).
+Under this identification the mod-two Morse boundary of $`-f` for $`-X` is the dual map of the
+boundary of {lean}`f` for {lean}`X`. A critical point of index $`k` for $`-f` has index $`n - k` for
+{lean}`f`, where $`n` is the dimension, so this matches the chains of $`-f` in index $`k` with the
+cochains of {lean}`f` in index $`n - k`. -/
 theorem toDual_comp_morseBoundary_neg [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] :
     Finsupp.basisSingleOne.toDual ∘ₗ
         (Finsupp.domLCongr (Set.equivOfEq criticalPoints_neg)).toLinearMap ∘ₗ
@@ -160,9 +168,10 @@ theorem toDual_comp_morseBoundary_neg [DecidableEq (criticalPoints 𝓘(ℝ, E) 
     Basis.toDual_apply_left, Basis.toDual_apply_right, Finsupp.basisSingleOne_repr]
   simp [h.morseBoundary_neg_single_apply hf]
 
-/-- **`∂² = 0` for the opposite function.** The mod-two Morse boundary of `-f` for `-X` squares to
-zero exactly when the boundary of `f` for `X` does: both conditions say that the broken
-index-two trajectories of `X` between any two critical points are even in number. -/
+/-- *$`\partial^2 = 0` for the opposite function.* The mod-two Morse boundary of $`-f` for $`-X`
+squares to zero exactly when the boundary of {lean}`f` for {lean}`X` does: both conditions say that
+the broken index-two trajectories of {lean}`X` between any two critical points are even in number.
+-/
 theorem morseBoundary_neg_comp_morseBoundary_neg_eq_zero_iff :
     (h.neg hf).morseBoundary hf.neg ∘ₗ (h.neg hf).morseBoundary hf.neg = 0 ↔
       h.morseBoundary hf ∘ₗ h.morseBoundary hf = 0 := by

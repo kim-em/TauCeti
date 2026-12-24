@@ -9,30 +9,36 @@ public import TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient.Smul
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Perturbation
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
 public import TauCeti.Geometry.Manifold.Morse.Stable.Transversality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-gradients of a positive multiple of a Morse function
 
-Let `f` be a Morse function and `c > 0` a constant. A Morse chart `φ` for `f` at `x`, in which
-`f = f x + (1/2) Σᵢ wᵢ zᵢ²` with weights `wᵢ = ±1`, is a Morse chart for `c • f` once its
-coordinates are multiplied by `√c` (`TauCeti.MorseChart.smul`): the chart and the weights do not
-change. A vector field which is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in `φ` is the linear field of the
-rescaled chart, since both sides of that equation are multiplied by `√c`. So a pseudo-gradient `X`
-adapted to `f` is adapted to `c • f` (`TauCeti.IsAdaptedPseudoGradient.smul`), and it has the same
-flow (`TauCeti.IsAdaptedPseudoGradient.smul_flow`), hence the same stable and unstable manifolds,
-and it is Morse–Smale for `c • f` exactly when it is for `f`
-(`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_smul_iff`).
+Let $`f` be a Morse function and $`c > 0` a constant. A Morse chart $`\varphi` for $`f` at $`x`, in
+which $`f = f x + (1/2) \Sigma_i w_i z_i^2` with weights $`w_i = \pm1`, is a Morse chart for
+$`c \cdot f` once its coordinates are multiplied by $`\sqrt{c}`
+({forward}`TauCeti.MorseChart.smul`): the chart and the weights do not change. A vector field which
+is the linear field $`z \mapsto (-w_i z_i)_i` in $`\varphi` is the linear field of the rescaled
+chart, since both sides of that equation are multiplied by $`\sqrt{c}`. So a pseudo-gradient $`X`
+adapted to $`f` is adapted to $`c \cdot f` ({forward}`TauCeti.IsAdaptedPseudoGradient.smul`), and it
+has the same flow ({forward}`TauCeti.IsAdaptedPseudoGradient.smul_flow`), hence the same stable and
+unstable manifolds, and it is Morse–Smale for $`c \cdot f` exactly when it is for $`f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_smul_iff`).
 
-This is the Morse–Bott statement `TauCeti.IsBottAdaptedPseudoGradient.smul` for Morse charts, whose
-weights are never `0`. The Morse complex of `(c • f, X)` is compared with that of `(f, X)` in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Smul`.
+This is the Morse–Bott statement {name}`TauCeti.IsBottAdaptedPseudoGradient.smul` for Morse charts,
+whose weights are never $`0`. The Morse complex of $`(c \cdot f, X)` is compared with that of
+$`(f, X)` in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Smul`.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.smul`: a Morse chart for `f` as a Morse chart for `c • f`.
-* `TauCeti.IsAdaptedPseudoGradient.smul`: a pseudo-gradient adapted to `f` is adapted to `c • f`.
-* `TauCeti.IsAdaptedPseudoGradient.smul_flow`: with the same flow.
-* `TauCeti.IsAdaptedPseudoGradient.isMorseSmale_smul_iff`: and the same Morse–Smale condition.
+* {forward}`TauCeti.MorseChart.smul`: a Morse chart for $`f` as a Morse chart for $`c \cdot f`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.smul`: a pseudo-gradient adapted to $`f` is adapted to
+  $`c \cdot f`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.smul_flow`: with the same flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isMorseSmale_smul_iff`: and the same Morse–Smale
+  condition.
 -/
 
 public section
@@ -52,9 +58,9 @@ namespace MorseChart
 
 variable (φ : MorseChart E f x) (hc : 0 < c)
 
-/-- A Morse chart for `f` is a Morse chart for `c • f`, for a constant `c > 0`: the chart and the
-weights are those of `φ`, and the coordinates are `√c` times those of `φ`
-(`TauCeti.MorseBottChart.smul`). -/
+/-- A Morse chart for {lean}`f` is a Morse chart for $`c \cdot f`, for a constant $`c > 0`: the
+chart and the weights are those of {lean}`φ`, and the coordinates are $`\sqrt{c}` times those of
+{lean}`φ` ({name}`TauCeti.MorseBottChart.smul`). -/
 -- The body is exposed and reducible: the types of the orientations and frames of the rescaled
 -- chart depend on its weights, which must reduce to those of `φ`, also during rewriting, for the
 -- rescaling lemmas to be stated and used.
@@ -71,7 +77,7 @@ def smul : MorseChart E (c • f) x where
 theorem smul_toChart : (φ.smul hc).toChart = φ.toChart :=
   rfl
 
-/-- The rescaled Morse chart has the coordinates of `φ` multiplied by `√c`. -/
+/-- The rescaled Morse chart has the coordinates of {lean}`φ` multiplied by $`\sqrt{c}`. -/
 -- Not `@[simp]`: `simp` unfolds the reducible rescaled chart and reaches the right-hand side.
 theorem smul_coord_apply (z : E) : (φ.smul hc).coord z = √c • φ.coord z :=
   φ.toMorseBottChart.smul_coord_apply hc z
@@ -81,8 +87,9 @@ theorem smul_coord_apply (z : E) : (φ.smul hc).coord z = √c • φ.coord z :=
 theorem smul_weight : (φ.smul hc).weight = φ.weight :=
   rfl
 
-/-- **Linear fields stay linear after rescaling.** If `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in
-the Morse chart `φ` of `f`, then it is the linear field of the rescaled chart of `c • f`. -/
+/-- *Linear fields stay linear after rescaling.* If {lean}`X` is the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ` of {lean}`f`, then it is the linear field of
+the rescaled chart of $`c \cdot f`. -/
 theorem coord_mfderiv_smul
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i)) :
@@ -97,9 +104,9 @@ namespace IsAdaptedPseudoGradient
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **Rescaling the function.** If `X` is a pseudo-gradient adapted to `f`, then it is adapted to
-`c • f` for every constant `c > 0`: near each critical point `X` is linear in the rescaled Morse
-chart `TauCeti.MorseChart.smul` of `c • f`. -/
+/-- *Rescaling the function.* If {lean}`X` is a pseudo-gradient adapted to {lean}`f`, then it is
+adapted to $`c \cdot f` for every constant $`c > 0`: near each critical point {lean}`X` is linear in
+the rescaled Morse chart {name}`TauCeti.MorseChart.smul` of $`c \cdot f`. -/
 theorem smul (hX : IsAdaptedPseudoGradient f X) (hc : 0 < c) :
     IsAdaptedPseudoGradient (c • f) X where
   contMDiff := hX.contMDiff
@@ -115,15 +122,15 @@ theorem smul (hX : IsAdaptedPseudoGradient f X) (hc : 0 < c) :
 variable [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] (hX : IsAdaptedPseudoGradient f X)
   (hc : 0 < c)
 
-/-- **The flow does not change**: the pseudo-gradient `X`, adapted to `f` and to `c • f`, has a
-single flow. -/
+/-- *The flow does not change*: the pseudo-gradient {lean}`X`, adapted to {lean}`f` and to
+$`c \cdot f`, has a single flow. -/
 @[simp]
 theorem smul_flow : (hX.smul hc).flow = hX.flow :=
   Flow.ext fun t y ↦ by rw [(hX.smul hc).flow_apply, hX.flow_apply]
 
-/-- **The Morse–Smale condition does not change.** The pseudo-gradient `X` is Morse–Smale for
-`c • f` exactly when it is Morse–Smale for `f`: the two functions have the same critical points,
-and `X` has the same stable and unstable manifolds. -/
+/-- *The Morse–Smale condition does not change.* The pseudo-gradient {lean}`X` is Morse–Smale for
+$`c \cdot f` exactly when it is Morse–Smale for {lean}`f`: the two functions have the same critical
+points, and {lean}`X` has the same stable and unstable manifolds. -/
 theorem isMorseSmale_smul_iff : (hX.smul hc).IsMorseSmale ↔ hX.IsMorseSmale := by
   refine ⟨fun h ↦ IsMorseSmale.of_forall fun _ _ _ _ _ hy ↦ ?_,
     fun h ↦ IsMorseSmale.of_forall fun _ _ _ _ _ hy ↦ ?_⟩

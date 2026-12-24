@@ -12,27 +12,31 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular zeros of differentials
 
-The differential `df` of a function `f` on a manifold without boundary is a section of the
+The differential $`df` of a function $`f` on a manifold without boundary is a section of the
 cotangent bundle. This file computes its intrinsic linearization.
 
-* In the canonical trivialization at `x`, the coordinate derivative of `df` at `x` is the critical
-  Hessian (`TauCeti.mvfderiv_trivializationAt_mvfderiv_apply_apply`).
-* Hence the linearization of `df` is the critical Hessian at every point where `f` is `C²`
-  (`TauCeti.sectionLinearization_mvfderiv`). At a critical point it is onto exactly when the
-  critical point is nondegenerate (`TauCeti.surjective_sectionLinearization_mvfderiv_iff`). The
-  tangent and cotangent spaces have the same finite dimension, so this linearization is Fredholm
-  of index zero (`TauCeti.index_sectionLinearization_of_finiteDimensional`).
+* In the canonical trivialization at $`x`, the coordinate derivative of $`df` at $`x` is the
+  critical Hessian ({forward}`TauCeti.mvfderiv_trivializationAt_mvfderiv_apply_apply`).
+* Hence the linearization of $`df` is the critical Hessian at every point where $`f` is $`C^2`
+  ({forward}`TauCeti.sectionLinearization_mvfderiv`). At a critical point it is onto exactly when
+  the critical point is nondegenerate
+  ({forward}`TauCeti.surjective_sectionLinearization_mvfderiv_iff`). The tangent and cotangent
+  spaces have the same finite dimension, so this linearization is Fredholm of index zero
+  ({name}`TauCeti.index_sectionLinearization_of_finiteDimensional`).
 
 The same comparison for zeros of locally exact one-forms, valued in alternating maps, is in
-`TauCeti.Geometry.Manifold.Morse.OneForm.Linearization`.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.OneForm.Linearization`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
   §1.
 -/
 
@@ -47,8 +51,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [I.Boundaryless] [IsManifold I 2 M] {f : M → ℝ} {x : M}
 
-/-- In the canonical trivialization at `x`, the coordinate derivative of `df` at `x`, evaluated
-on `v` and then on `w`, is the critical Hessian `Hess_x f (v, w)`. -/
+/-- In the canonical trivialization at {lean}`x`, the coordinate derivative of $`df` at {lean}`x`,
+evaluated on {lean}`v` and then on {lean}`w`, is the critical Hessian
+$`\operatorname{Hess}_x f(v, w)`. -/
 theorem mvfderiv_trivializationAt_mvfderiv_apply_apply (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (v w : TangentSpace I x) :
     mvfderiv I (fun y ↦ (trivializationAt (E →L[ℝ] ℝ) (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) x
@@ -74,10 +79,10 @@ theorem mvfderiv_trivializationAt_mvfderiv_apply_apply (hf : ContMDiffAt I 𝓘(
     with y hy
   exact congrArg (mvfderiv I f y) (t.symmL_apply (R := ℝ) hy w)
 
-/-- **The linearization of a differential is the Hessian.** As a section of the cotangent bundle,
-the differential `df` of a function which is `C²` at `x` has intrinsic linearization the critical
-Hessian of `f` at `x`. This holds at every point, critical or not, since both sides are computed
-in the preferred chart at `x`. -/
+/-- *The linearization of a differential is the Hessian.* As a section of the cotangent bundle, the
+differential $`df` of a function which is $`C^2` at {lean}`x` has intrinsic linearization the
+critical Hessian of {lean}`f` at {lean}`x`. This holds at every point, critical or not, since both
+sides are computed in the preferred chart at {lean}`x`. -/
 theorem sectionLinearization_mvfderiv (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     sectionLinearization (F := E →L[ℝ] ℝ) (E := fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) I
       (fun y ↦ y) (mvfderiv I f) x = criticalHessian I f x := by
@@ -86,9 +91,10 @@ theorem sectionLinearization_mvfderiv (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     CotangentBundle.symmL_trivializationAt_self]
   exact mvfderiv_trivializationAt_mvfderiv_apply_apply hf v w
 
-/-- **Regular zeros of a differential are nondegenerate critical points.** At a critical point
-`x` of a function `f` which is `C²` at `x`, the differential `df`, as a section of the cotangent
-bundle, has surjective linearization exactly when `x` is a nondegenerate critical point. -/
+/-- *Regular zeros of a differential are nondegenerate critical points.* At a critical point
+{lean}`x` of a function {lean}`f` which is $`C^2` at {lean}`x`, the differential $`df`, as a section
+of the cotangent bundle, has surjective linearization exactly when {lean}`x` is a nondegenerate
+critical point. -/
 theorem surjective_sectionLinearization_mvfderiv_iff [FiniteDimensional ℝ E]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hx : x ∈ criticalPoints I f) :
     Surjective (sectionLinearization (F := E →L[ℝ] ℝ)

@@ -12,70 +12,78 @@ import TauCeti.Analysis.Calculus.Deriv.Const
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Reparam
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The large-constant continuation potential on a manifold
 
-Let `f : M × ℝ → ℝ` be a path `f_t = f (·, t)` of functions on a manifold `M`, independent of `t`
-near `t = 0` and near `t = 1`. The continuation from `f₀` to `f₁` is realized by the single
-function
+Let $`f : M \times \mathbb{R} \to \mathbb{R}` be a path $`f_t = f (\cdot, t)` of functions on a
+manifold $`M`, independent of $`t` near $`t = 0` and near $`t = 1`. The continuation from $`f_0` to
+$`f_1` is realized by the single function
 
-`F(x, t) = C h(t) + f(x, t)`, with `h(t) = (t² - 1)² / 4`,
+$`F(x, t) = C h(t) + f(x, t)`, with $`h(t) = (t^2 - 1)^2 / 4`,
 
-on the product manifold `M × ℝ` (`TauCeti.continuationPotential`, defined for any type `M`). This
-file transfers the endpoint analysis of `TauCeti.Analysis.Calculus.Morse.ContinuationPotential`
-from normed spaces to manifolds. The preferred chart of `M × ℝ` at `(x, t)` is the product of the
-preferred chart of `M` at `x` and the identity of `ℝ`, so the coordinate expression of `F` is the
-continuation potential of the coordinate expression of `f`, and the time derivative of `F` is
-`-C t (1 - t²) + ∂ₜ f`, read without any chart.
+on the product manifold $`M \times \mathbb{R}` ({name}`TauCeti.continuationPotential`, defined for
+any type $`M`). This file transfers the endpoint analysis of
+{module}`TauCeti.Analysis.Calculus.Morse.ContinuationPotential` from normed spaces to manifolds. The
+preferred chart of $`M \times \mathbb{R}` at $`(x, t)` is the product of the preferred chart of $`M`
+at $`x` and the identity of $`\mathbb{R}`, so the coordinate expression of $`F` is the continuation
+potential of the coordinate expression of $`f`, and the time derivative of $`F` is
+$`-C t (1 - t^2) + \partial_t f`, read without any chart.
 
-* **Critical points.** `(x, t)` is a critical point of `F` exactly when `x` is a critical point of
-  `f_t` and `∂ₜ f (x, t) = C t (1 - t²)`. If `∂ₜ f < C t (1 - t²)` in the open slab `0 < t < 1`,
-  the critical points of `F` in the slab `M × [0, 1]` are the points `(p, 0)` and `(q, 1)` for
-  critical points `p` of `f₀` and `q` of `f₁`.
-* **The two ends.** For `C ≠ 0`, `(p, 0)` is nondegenerate exactly when `p` is a nondegenerate
-  critical point of `f₀`, and then its Morse index is `ind p + 1` for `C > 0`. At the other end,
-  `(q, 1)` has the index of `q`. These are the index shifts of a continuation: a trajectory from
-  `(p, 0)` to `(q, 1)` that is rigid up to translation joins critical points of equal index.
-* **Morse on the slab.** If `f₀` and `f₁` are Morse, `F` is a Morse function on `M × [0, 1]`.
-  On a compact manifold every sufficiently large constant `C` works
-  (`TauCeti.exists_forall_lt_isMorseOn_continuationPotential`), because the time derivative
-  `∂ₜ f` is bounded on the compact inner slab `M × [δ, 1 - δ]` and vanishes outside it. The
-  continuity of `∂ₜ f` is `ContMDiff.continuous_deriv_prodMk`.
-* **The rescaled field.** Let `V` be a vector field on `M × ℝ` whose time component is
-  `C t (1 - t²) - ∂ₜ f`, as for the negative gradient of `F` for any metric `dt² + g_t`. The
-  rescaled field `λ • V`, for the factor `λ = C t (1 - t²) / (C t (1 - t²) - ∂ₜ f)` of
-  `TauCeti.continuationRescaling`, projects to the base field: the time component of each of its
-  integral curves solves `τ' = C τ (1 - τ²)`. On a compact manifold, for every large `C`, the
-  factor `λ` is smooth, positive, bounded above and below, and `1` near the two ends, so the
-  integral curves of `V` and of `λ • V` are the same oriented curves up to increasing changes of
-  time, with the same limits at `±∞`. This identifies the trajectory spaces of the two fields
-  between critical points, and the fields agree near the critical points themselves.
+* *Critical points.* $`(x, t)` is a critical point of $`F` exactly when $`x` is a critical point of
+  $`f_t` and $`\partial_t f(x, t) = C t (1 - t^2)`. If $`\partial_t f < C t (1 - t^2)` in the open
+  slab $`0 < t < 1`, the critical points of $`F` in the slab $`M \times [0, 1]` are the points
+  $`(p, 0)` and $`(q, 1)` for critical points $`p` of $`f_0` and $`q` of $`f_1`.
+* *The two ends.* For $`C \ne 0`, $`(p, 0)` is nondegenerate exactly when $`p` is a nondegenerate
+  critical point of $`f_0`, and then its Morse index is $`\operatorname{ind}(p) + 1` for $`C > 0`.
+  At the other end, $`(q, 1)` has the index of $`q`. These are the index shifts of a continuation: a
+  trajectory from $`(p, 0)` to $`(q, 1)` that is rigid up to translation joins critical points of
+  equal index.
+* *Morse on the slab.* If $`f_0` and $`f_1` are Morse, $`F` is a Morse function on
+  $`M \times [0, 1]`. On a compact manifold every sufficiently large constant $`C` works
+  ({forward}`TauCeti.exists_forall_lt_isMorseOn_continuationPotential`), because the time derivative
+  $`\partial_t f` is bounded on the compact inner slab $`M \times [\delta, 1 - \delta]` and vanishes
+  outside it. The continuity of $`\partial_t f` is {name}`ContMDiff.continuous_deriv_prodMk`.
+* *The rescaled field.* Let $`V` be a vector field on $`M \times \mathbb{R}` whose time component is
+  $`C t (1 - t^2) - \partial_t f`, as for the negative gradient of $`F` for any metric
+  $`dt^2 + g_t`. The rescaled field $`\lambda \cdot V`, for the factor
+  $`\lambda = C t (1 - t^2) / (C t (1 - t^2) - \partial_t f)` of
+  {name}`TauCeti.continuationRescaling`, projects to the base field: the time component of each of
+  its integral curves solves $`\tau' = C \tau (1 - \tau^2)`. On a compact manifold, for every large
+  $`C`, the factor $`\lambda` is smooth, positive, bounded above and below, and $`1` near the two
+  ends, so the integral curves of $`V` and of $`\lambda \cdot V` are the same oriented curves up to
+  increasing changes of time, with the same limits at $`\pm\infty`. This identifies the trajectory
+  spaces of the two fields between critical points, and the fields agree near the critical points
+  themselves.
 
 ## Main results
 
-* `TauCeti.mem_criticalPoints_continuationPotential_iff`: the critical points of `F`.
-* `TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc`: the critical points in the
-  slab lie over critical points of `f₀` at `t = 0` and of `f₁` at `t = 1`;
-  `TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase` is the same
-  statement for a path independent of the time for `t < δ` and for `t > 1 - δ`;
-  `TauCeti.finite_setOf_snd_eq_zero_or_one_and_fst_mem_criticalPoints`: these points are finitely
-  many when the critical points of `f₀` and `f₁` are.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_continuationPotential_zero_iff` and
-  `TauCeti.isManifoldNondegenerateCriticalPoint_continuationPotential_one_iff`: nondegeneracy at
-  the two ends.
-* `TauCeti.manifoldMorseIndex_continuationPotential_zero` and
-  `TauCeti.manifoldMorseIndex_continuationPotential_one`: the index shifts `+1` and `0`.
-* `TauCeti.isMorseOn_continuationPotential`: `F` is Morse on the slab.
-* `TauCeti.exists_forall_lt_isMorseOn_continuationPotential`: on a compact manifold, `F` is Morse
-  on the slab for every large constant.
-* `TauCeti.exists_abs_deriv_le_mul_one_sub_sq`: on a compact manifold, `|∂ₜ f| ≤ K t (1 - t²)`.
-* `ContMDiff.continuationRescaling`: the rescaling factor is smooth.
-* `IsMIntegralCurve.hasDerivAt_snd_of_continuationRescaling_smul`: the rescaled field projects to
-  the base field.
-* `IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuationRescaling_smul` and
-  `IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_of_continuationRescaling_smul`: the
-  integral curves of the two fields correspond under increasing changes of time.
+* {forward}`TauCeti.mem_criticalPoints_continuationPotential_iff`: the critical points of $`F`.
+* {forward}`TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc`: the critical points in
+  the slab lie over critical points of $`f_0` at $`t = 0` and of $`f_1` at $`t = 1`;
+  {forward}`TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase` is the
+  same statement for a path independent of the time for $`t < \delta` and for $`t > 1 - \delta`;
+  {forward}`TauCeti.finite_setOf_snd_eq_zero_or_one_and_fst_mem_criticalPoints`: these points are
+  finitely many when the critical points of $`f_0` and $`f_1` are.
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_continuationPotential_zero_iff` and
+  {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_continuationPotential_one_iff`:
+  nondegeneracy at the two ends.
+* {forward}`TauCeti.manifoldMorseIndex_continuationPotential_zero` and
+  {forward}`TauCeti.manifoldMorseIndex_continuationPotential_one`: the index shifts $`+1` and $`0`.
+* {forward}`TauCeti.isMorseOn_continuationPotential`: $`F` is Morse on the slab.
+* {forward}`TauCeti.exists_forall_lt_isMorseOn_continuationPotential`: on a compact manifold, $`F`
+  is Morse on the slab for every large constant.
+* {forward}`TauCeti.exists_abs_deriv_le_mul_one_sub_sq`: on a compact manifold,
+  $`|\partial_t f| \le K t (1 - t^2)`.
+* {forward}`ContMDiff.continuationRescaling`: the rescaling factor is smooth.
+* {forward}`IsMIntegralCurve.hasDerivAt_snd_of_continuationRescaling_smul`: the rescaled field
+  projects to the base field.
+* {forward}`IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuationRescaling_smul` and
+  {forward}`IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_of_continuationRescaling_smul`:
+  the integral curves of the two fields correspond under increasing changes of time.
 
 ## References
 
@@ -95,9 +103,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 /-! ### Coordinate expressions -/
 
-/-- **The coordinate expression of the continuation potential** in the preferred chart of `M × ℝ`
-is the continuation potential of the coordinate expression of `f`, since the chart is the identity
-on the time factor. -/
+/-- *The coordinate expression of the continuation potential* in the preferred chart of
+$`M \times \mathbb{R}` is the continuation potential of the coordinate expression of {lean}`f`,
+since the chart is the identity on the time factor. -/
 theorem continuationPotential_comp_extChartAt_symm (z : M × ℝ) :
     continuationPotential C f ∘ (extChartAt (I.prod 𝓘(ℝ)) z).symm =
       continuationPotential C (f ∘ (extChartAt (I.prod 𝓘(ℝ)) z).symm) := by
@@ -106,14 +114,15 @@ theorem continuationPotential_comp_extChartAt_symm (z : M × ℝ) :
 
 /-! ### Smoothness -/
 
-/-- The continuation potential of a `C^n` function on `M × ℝ` is `C^n`. -/
+/-- The continuation potential of a $`C^n` function on $`M \times \mathbb{R}` is $`C^n`. -/
 theorem _root_.ContMDiff.continuationPotential {n : WithTop ℕ∞}
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) n f) :
     ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) n (continuationPotential C f) := by
   rw [continuationPotential_eq_add]
   exact ((contDiff_intervalBasePotential C).contMDiff.comp contMDiff_snd).add hf
 
-/-- The continuation potential of a differentiable function on `M × ℝ` is differentiable. -/
+/-- The continuation potential of a differentiable function on $`M \times \mathbb{R}` is
+differentiable. -/
 theorem _root_.MDifferentiable.continuationPotential (hf : MDifferentiable (I.prod 𝓘(ℝ)) 𝓘(ℝ) f) :
     MDifferentiable (I.prod 𝓘(ℝ)) 𝓘(ℝ) (continuationPotential C f) := by
   rw [continuationPotential_eq_add]
@@ -122,9 +131,9 @@ theorem _root_.MDifferentiable.continuationPotential (hf : MDifferentiable (I.pr
 
 /-! ### The two ends -/
 
-/-- Where `f` is independent of the time near `(p, t₀)`, the point `(p, t₀)` is a nondegenerate
-critical point of the continuation potential exactly when `p` is one of the slice `f (·, t₀)` and
-`t₀` is one of the base potential. -/
+/-- Where {lean}`f` is independent of the time near $`(p, t_0)`, the point $`(p, t_0)` is a
+nondegenerate critical point of the continuation potential exactly when {lean}`p` is one of the
+slice $`f (\cdot, t_0)` and {lean}`t₀` is one of the base potential. -/
 theorem isManifoldNondegenerateCriticalPoint_continuationPotential_iff {p : M} {t₀ : ℝ}
     (hf : ∀ᶠ z in 𝓝 (p, t₀), f z = f (z.1, t₀)) :
     IsManifoldNondegenerateCriticalPoint (I.prod 𝓘(ℝ)) (continuationPotential C f) (p, t₀) ↔
@@ -135,9 +144,9 @@ theorem isManifoldNondegenerateCriticalPoint_continuationPotential_iff {p : M} {
     isNondegenerateCriticalPoint_continuationPotential_iff (eventually_comp_extChartAt_symm_eq hf),
     comp_extChartAt_symm_prodMk_right]
 
-/-- **The source end.** For `C ≠ 0`, if `f` is independent of the time near `(p, 0)`, then
-`(p, 0)` is a nondegenerate critical point of the continuation potential exactly when `p` is one
-of `f₀`. -/
+/-- *The source end.* For $`C \ne 0`, if {lean}`f` is independent of the time near $`(p, 0)`, then
+$`(p, 0)` is a nondegenerate critical point of the continuation potential exactly when {lean}`p` is
+one of $`f_0`. -/
 theorem isManifoldNondegenerateCriticalPoint_continuationPotential_zero_iff {p : M} (hC : C ≠ 0)
     (hf : ∀ᶠ z in 𝓝 (p, 0), f z = f (z.1, 0)) :
     IsManifoldNondegenerateCriticalPoint (I.prod 𝓘(ℝ)) (continuationPotential C f) (p, 0) ↔
@@ -145,9 +154,9 @@ theorem isManifoldNondegenerateCriticalPoint_continuationPotential_zero_iff {p :
   simp [isManifoldNondegenerateCriticalPoint_continuationPotential_iff hf,
     isNondegenerateCriticalPoint_intervalBasePotential_zero hC]
 
-/-- **The target end.** For `C ≠ 0`, if `f` is independent of the time near `(q, 1)`, then
-`(q, 1)` is a nondegenerate critical point of the continuation potential exactly when `q` is one
-of `f₁`. -/
+/-- *The target end.* For $`C \ne 0`, if {lean}`f` is independent of the time near $`(q, 1)`, then
+$`(q, 1)` is a nondegenerate critical point of the continuation potential exactly when {lean}`q` is
+one of $`f_1`. -/
 theorem isManifoldNondegenerateCriticalPoint_continuationPotential_one_iff {q : M} (hC : C ≠ 0)
     (hf : ∀ᶠ z in 𝓝 (q, 1), f z = f (z.1, 1)) :
     IsManifoldNondegenerateCriticalPoint (I.prod 𝓘(ℝ)) (continuationPotential C f) (q, 1) ↔
@@ -155,9 +164,9 @@ theorem isManifoldNondegenerateCriticalPoint_continuationPotential_one_iff {q : 
   simp [isManifoldNondegenerateCriticalPoint_continuationPotential_iff hf,
     isNondegenerateCriticalPoint_intervalBasePotential_one hC]
 
-/-- Where `f` is independent of the time near `(p, t₀)`, the Morse index of the continuation
-potential at `(p, t₀)` is the sum of the indices of the slice `f (·, t₀)` at `p` and of the base
-potential at `t₀`. -/
+/-- Where {lean}`f` is independent of the time near $`(p, t_0)`, the Morse index of the continuation
+potential at $`(p, t_0)` is the sum of the indices of the slice $`f (\cdot, t_0)` at {lean}`p` and
+of the base potential at {lean}`t₀`. -/
 theorem manifoldMorseIndex_continuationPotential [FiniteDimensional ℝ E] {p : M} {t₀ : ℝ}
     (hf : ∀ᶠ z in 𝓝 (p, t₀), f z = f (z.1, t₀))
     (hp : ContDiffAt ℝ 2 ((fun x ↦ f (x, t₀)) ∘ (extChartAt I p).symm) (extChartAt I p p)) :
@@ -169,7 +178,7 @@ theorem manifoldMorseIndex_continuationPotential [FiniteDimensional ℝ E] {p : 
     morseIndex_continuationPotential (eventually_comp_extChartAt_symm_eq hf) hp,
     comp_extChartAt_symm_prodMk_right]
 
-/-- **The index shift at the source end is `1`.** -/
+/-- *The index shift at the source end is $`1`.* -/
 theorem manifoldMorseIndex_continuationPotential_zero [FiniteDimensional ℝ E] {p : M} (hC : 0 < C)
     (hf : ∀ᶠ z in 𝓝 (p, 0), f z = f (z.1, 0))
     (hp : ContDiffAt ℝ 2 ((fun x ↦ f (x, 0)) ∘ (extChartAt I p).symm) (extChartAt I p p)) :
@@ -177,7 +186,7 @@ theorem manifoldMorseIndex_continuationPotential_zero [FiniteDimensional ℝ E] 
       manifoldMorseIndex I (fun x ↦ f (x, 0)) p + 1 := by
   rw [manifoldMorseIndex_continuationPotential hf hp, morseIndex_intervalBasePotential_zero hC]
 
-/-- For nonnegative rate the index shift at the target end is `0`. -/
+/-- For nonnegative rate the index shift at the target end is $`0`. -/
 theorem manifoldMorseIndex_continuationPotential_one [FiniteDimensional ℝ E] {q : M} (hC : 0 ≤ C)
     (hf : ∀ᶠ z in 𝓝 (q, 1), f z = f (z.1, 1))
     (hq : ContDiffAt ℝ 2 ((fun x ↦ f (x, 1)) ∘ (extChartAt I q).symm) (extChartAt I q q)) :
@@ -190,9 +199,10 @@ variable [I.Boundaryless]
 
 /-! ### Critical points -/
 
-/-- **The critical points of the continuation potential.** At a point `(x, t)` where `f` is
-differentiable, `(x, t)` is a critical point of `F(x, t) = C h(t) + f(x, t)` exactly when `x` is a
-critical point of the slice `f (·, t)` and the time derivative of `f` there is `C t (1 - t²)`. -/
+/-- *The critical points of the continuation potential.* At a point $`(x, t)` where {lean}`f` is
+differentiable, $`(x, t)` is a critical point of $`F(x, t) = C h(t) + f(x, t)` exactly when $`x` is
+a critical point of the slice $`f (\cdot, t)` and the time derivative of {lean}`f` there is
+$`C t (1 - t^2)`. -/
 theorem mem_criticalPoints_continuationPotential_iff {z : M × ℝ}
     (hf : MDifferentiableAt (I.prod 𝓘(ℝ)) 𝓘(ℝ) f z) :
     z ∈ criticalPoints (I.prod 𝓘(ℝ)) (continuationPotential C f) ↔
@@ -206,9 +216,9 @@ theorem mem_criticalPoints_continuationPotential_iff {z : M × ℝ}
     ← mem_criticalPoints_iff_fderiv_comp_extChartAt_symm_eq_zero,
     fderiv_comp_extChartAt_symm_apply_zero_one (mem_extChartAt_source z.1) hd]
 
-/-- **The critical points of the continuation potential in the slab** `M × [0, 1]` lie over
-critical points of `f₀` at `t = 0` and of `f₁` at `t = 1`, provided `∂ₜ f < C t (1 - t²)` in the
-open slab and `∂ₜ f = 0` at its two ends. -/
+/-- *The critical points of the continuation potential in the slab* $`M \times [0, 1]` lie over
+critical points of $`f_0` at $`t = 0` and of $`f_1` at $`t = 1`, provided
+$`\partial_t f < C t (1 - t^2)` in the open slab and $`\partial_t f = 0` at its two ends. -/
 theorem mem_criticalPoints_continuationPotential_iff_of_mem_Icc {z : M × ℝ}
     (hf : MDifferentiableAt (I.prod 𝓘(ℝ)) 𝓘(ℝ) f z) (hz : z.2 ∈ Icc 0 1)
     (hlt : z.2 ∈ Ioo 0 1 → deriv (fun s ↦ f (z.1, s)) z.2 < C * z.2 * (1 - z.2 ^ 2))
@@ -224,11 +234,11 @@ theorem mem_criticalPoints_continuationPotential_iff_of_mem_Icc {z : M × ℝ}
       (by rwa [fderiv_comp_extChartAt_symm_apply_zero_one (mem_extChartAt_source z.1) hd]),
     comp_extChartAt_symm_prodMk_right, ← mem_criticalPoints_iff_fderiv_comp_extChartAt_symm_eq_zero]
 
-/-- **The critical points of the continuation potential in the slab, for a path constant near its
-ends.** Let `f` be independent of the time for `t < δ` and for `t > 1 - δ`, with
-`∂ₜ f < C t (1 - t²)` in the open slab. At a point of the slab `M × [0, 1]` where `f` is
-differentiable, a critical point of the continuation potential lies over a critical point of `f₀`
-on `M × {0}` or of `f₁` on `M × {1}`, and conversely. -/
+/-- *The critical points of the continuation potential in the slab, for a path constant near its
+ends.* Let {lean}`f` be independent of the time for $`t < \delta` and for $`t > 1 - \delta`, with
+$`\partial_t f < C t (1 - t^2)` in the open slab. At a point of the slab $`M \times [0, 1]` where
+{lean}`f` is differentiable, a critical point of the continuation potential lies over a critical
+point of $`f_0` on $`M \times \{0\}` or of $`f_1` on $`M \times \{1\}`, and conversely. -/
 theorem mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase {δ : ℝ}
     {z : M × ℝ} (hf : MDifferentiableAt (I.prod 𝓘(ℝ)) 𝓘(ℝ) f z) (hδ : 0 < δ)
     (hf₀ : ∀ x t, t < δ → f (x, t) = f (x, 0)) (hf₁ : ∀ x t, 1 - δ < t → f (x, t) = f (x, 1))
@@ -243,11 +253,11 @@ theorem mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase 
   · exact absurd h hz'
 
 omit [I.Boundaryless] in
-/-- **The critical points on the two ends are finitely many.** The points `(p, 0)` and `(q, 1)` for
-critical points `p` of `f₀` and `q` of `f₁`, which by
-`TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase` are the critical
-points of the continuation potential in the slab, form a finite set when these critical points are
-finitely many. -/
+/-- *The critical points on the two ends are finitely many.* The points $`(p, 0)` and $`(q, 1)` for
+critical points $`p` of $`f_0` and $`q` of $`f_1`, which by
+{name}`TauCeti.mem_criticalPoints_continuationPotential_iff_of_mem_Icc_of_intervalBase` are the
+critical points of the continuation potential in the slab, form a finite set when these critical
+points are finitely many. -/
 theorem finite_setOf_snd_eq_zero_or_one_and_fst_mem_criticalPoints
     (h₀ : (criticalPoints I fun x ↦ f (x, 0)).Finite)
     (h₁ : (criticalPoints I fun x ↦ f (x, 1)).Finite) :
@@ -260,10 +270,11 @@ theorem finite_setOf_snd_eq_zero_or_one_and_fst_mem_criticalPoints
 
 /-! ### Morse on the slab -/
 
-/-- **The continuation potential is a Morse function on the slab** `M × [0, 1]`. Let `f` be a smooth
-function on `M × ℝ`, independent of the time near `M × {0}` and near `M × {1}`, whose ends `f₀`
-and `f₁` are Morse, and let `C ≠ 0` satisfy `∂ₜ f < C t (1 - t²)` in the open slab. Then the
-critical points of `F(x, t) = C h(t) + f(x, t)` in the slab are nondegenerate. -/
+/-- *The continuation potential is a Morse function on the slab* $`M \times [0, 1]`. Let {lean}`f`
+be a smooth function on $`M \times \mathbb{R}`, independent of the time near $`M \times \{0\}` and
+near $`M \times \{1\}`, whose ends $`f_0` and $`f_1` are Morse, and let $`C \ne 0` satisfy
+$`\partial_t f < C t (1 - t^2)` in the open slab. Then the critical points of
+$`F(x, t) = C h(t) + f(x, t)` in the slab are nondegenerate. -/
 theorem isMorseOn_continuationPotential (hC : C ≠ 0) (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ f)
     (h₀ : IsMorse I (fun x ↦ f (x, 0))) (h₁ : IsMorse I (fun x ↦ f (x, 1)))
     (hf₀ : ∀ x, ∀ᶠ z in 𝓝 (x, 0), f z = f (z.1, 0))
@@ -287,10 +298,11 @@ theorem isMorseOn_continuationPotential (hC : C ≠ 0) (hf : ContMDiff (I.prod �
 
 /-! ### The choice of the constant on a compact manifold -/
 
-/-- **The time derivative is bounded by `K t (1 - t²)` on a compact manifold.** Let `f` be a `C¹`
-function on `M × ℝ`, for a compact manifold `M`, independent of the time for `t < δ` and for
-`t > 1 - δ`. Then `|∂ₜ f| ≤ K t (1 - t²)` in the open slab `0 < t < 1` for some `K ≥ 0`; every
-`C > K` then satisfies the hypotheses of `TauCeti.continuationRescaling_mem_Icc`. -/
+/-- *The time derivative is bounded by $`K t (1 - t^2)` on a compact manifold.* Let {lean}`f` be a
+$`C^1` function on $`M \times \mathbb{R}`, for a compact manifold {lean}`M`, independent of the time
+for $`t < \delta` and for $`t > 1 - \delta`. Then $`|\partial_t f| \le K t (1 - t^2)` in the open
+slab $`0 < t < 1` for some $`K \ge 0`; every $`C > K` then satisfies the hypotheses of
+{name}`TauCeti.continuationRescaling_mem_Icc`. -/
 theorem exists_abs_deriv_le_mul_one_sub_sq [CompactSpace M]
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) 1 f) {δ : ℝ} (hδ : 0 < δ)
     (hf₀ : ∀ x t, t < δ → f (x, t) = f (x, 0)) (hf₁ : ∀ x t, 1 - δ < t → f (x, t) = f (x, 1)) :
@@ -304,10 +316,11 @@ theorem exists_abs_deriv_le_mul_one_sub_sq [CompactSpace M]
       · simp [deriv_prodMk_eq_zero_of_gt (z := (x, t)) hf₁ (lt_of_not_ge fun h ↦ ht ⟨htδ, h⟩)]
   exact ⟨K, hK, fun x t ht ↦ hKle x (mem_univ x) t ht⟩
 
-/-- **The choice of the constant on a compact manifold.** Let `f` be a smooth function on `M × ℝ`,
-for a compact manifold `M`, with `f (x, t) = f (x, 0)` for `t < δ` and `f (x, t) = f (x, 1)` for
-`t > 1 - δ`, whose ends `f₀` and `f₁` are Morse. Then for every sufficiently large `C` the
-continuation potential `F(x, t) = C h(t) + f(x, t)` is a Morse function on the slab `M × [0, 1]`.
+/-- *The choice of the constant on a compact manifold.* Let {lean}`f` be a smooth function on
+$`M \times \mathbb{R}`, for a compact manifold {lean}`M`, with $`f(x, t) = f(x, 0)` for
+$`t < \delta` and $`f(x, t) = f(x, 1)` for $`t > 1 - \delta`, whose ends $`f_0` and $`f_1` are
+Morse. Then for every sufficiently large $`C` the continuation potential
+$`F(x, t) = C h(t) + f(x, t)` is a Morse function on the slab $`M \times [0, 1]`.
 -/
 theorem exists_forall_lt_isMorseOn_continuationPotential [CompactSpace M]
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ f) {δ : ℝ} (hδ : 0 < δ)
@@ -336,10 +349,12 @@ section Rescaling
 
 variable {δ K : ℝ}
 
-/-- **The rescaling factor is smooth.** Let `f` be a `C^(n + 1)` function on `M × ℝ`, independent
-of the time for `t < δ` and for `t > 1 - δ`, with `∂ₜ f ≠ C t (1 - t²)` in the open slab. Then the
-rescaling factor `λ = C t (1 - t²) / (C t (1 - t²) - ∂ₜ f)` is `C^n` on all of `M × ℝ`: it is a
-quotient with nonvanishing denominator in the open slab, and `1` near the end levels. -/
+/-- *The rescaling factor is smooth.* Let {lean}`f` be a $`C^{n + 1}` function on
+$`M \times \mathbb{R}`, independent of the time for $`t < \delta` and for $`t > 1 - \delta`, with
+$`\partial_t f \ne C t (1 - t^2)` in the open slab. Then the rescaling factor
+$`\lambda = C t (1 - t^2) / (C t (1 - t^2) - \partial_t f)` is $`C^n` on all of
+$`M \times \mathbb{R}`: it is a quotient with nonvanishing denominator in the open slab, and $`1`
+near the end levels. -/
 theorem _root_.ContMDiff.continuationRescaling {n : WithTop ℕ∞}
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) (n + 1) f) (hδ : 0 < δ)
     (hf₀ : ∀ x t, t < δ → f (x, t) = f (x, 0)) (hf₁ : ∀ x t, 1 - δ < t → f (x, t) = f (x, 1))
@@ -369,7 +384,7 @@ theorem _root_.ContMDiff.continuationRescaling {n : WithTop ℕ∞}
     exact continuationRescaling_eq_one hf₀ hf₁ hw
 
 /-- Under the hypotheses of the trajectory comparison, the rescaling factor is continuous and lies
-between `C / (C + K)` and `C / (C - K)`. -/
+between $`C / (C + K)` and $`C / (C - K)`. -/
 private theorem continuous_continuationRescaling_and_mem_Icc
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) 1 f) (hδ : 0 < δ)
     (hf₀ : ∀ x t, t < δ → f (x, t) = f (x, 0)) (hf₁ : ∀ x t, 1 - δ < t → f (x, t) = f (x, 1))
@@ -389,11 +404,12 @@ private theorem continuous_continuationRescaling_and_mem_Icc
 variable {V : (z : M × ℝ) → TangentSpace (I.prod 𝓘(ℝ)) z} {γ : ℝ → M × ℝ}
 
 omit [I.Boundaryless] in
-/-- **The rescaled continuation field projects to the base field.** Let `V` be a vector field on
-`M × ℝ` whose time component is `C t (1 - t²) - ∂ₜ f`, as for the negative gradient of the
-continuation potential for any metric `dt² + g_t`, with `∂ₜ f ≠ C t (1 - t²)` in the open slab and
-`∂ₜ f = 0` outside it. Along an integral curve of `λ • V`, the time component `τ` solves the base
-equation `τ' = C τ (1 - τ²)` of `TauCeti.intervalBasePotential`. -/
+/-- *The rescaled continuation field projects to the base field.* Let {lean}`V` be a vector field on
+$`M \times \mathbb{R}` whose time component is $`C t (1 - t^2) - \partial_t f`, as for the negative
+gradient of the continuation potential for any metric $`dt^2 + g_t`, with
+$`\partial_t f \ne C t (1 - t^2)` in the open slab and $`\partial_t f = 0` outside it. Along an
+integral curve of $`\lambda \cdot V`, the time component $`\tau` solves the base equation
+$`\tau' = C \tau (1 - \tau^2)` of {name}`TauCeti.intervalBasePotential`. -/
 theorem _root_.IsMIntegralCurve.hasDerivAt_snd_of_continuationRescaling_smul
     (hγ : IsMIntegralCurve γ fun z ↦ continuationRescaling C f z • V z)
     (hV : ∀ z, (V z : E × ℝ).2 = C * z.2 * (1 - z.2 ^ 2) - deriv (fun s ↦ f (z.1, s)) z.2)
@@ -417,11 +433,13 @@ theorem _root_.IsMIntegralCurve.hasDerivAt_snd_of_continuationRescaling_smul
       _ = C * z.2 * (1 - z.2 ^ 2) := by rw [hV]; exact continuationRescaling_mul_sub hz
   exact (isMIntegralCurveOn_iff_isIntegralCurveOn.1 hmap s (mem_univ s)).hasDerivAt univ_mem
 
-/-- **Trajectories of the continuation field are trajectories of the rescaled field.** Let `f` be
-a `C¹` function on `M × ℝ`, independent of the time for `t < δ` and for `t > 1 - δ`, with
-`|∂ₜ f| ≤ K t (1 - t²)` in the open slab for some `0 ≤ K < C`. If `γ` is an integral curve of a
-vector field `V`, then `γ ∘ ψ` is an integral curve of `λ • V` for an order automorphism `ψ` of `ℝ`
-fixing `0`. So `γ ∘ ψ` traces the same oriented trajectory, with the same limits at `±∞`. -/
+/-- *Trajectories of the continuation field are trajectories of the rescaled field.* Let {lean}`f`
+be a $`C^1` function on $`M \times \mathbb{R}`, independent of the time for $`t < \delta` and for
+$`t > 1 - \delta`, with $`|\partial_t f| \le K t (1 - t^2)` in the open slab for some
+$`0 \le K < C`. If {lean}`γ` is an integral curve of a vector field {lean}`V`, then
+$`\gamma \circ \psi` is an integral curve of $`\lambda \cdot V` for an order automorphism $`\psi` of
+$`\mathbb{R}` fixing $`0`. So $`\gamma \circ \psi` traces the same oriented trajectory, with the
+same limits at $`\pm\infty`. -/
 theorem _root_.IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuationRescaling_smul
     (hγ : IsMIntegralCurve γ V) (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) 1 f) (hδ : 0 < δ)
     (hf₀ : ∀ x t, t < δ → f (x, t) = f (x, 0)) (hf₁ : ∀ x t, 1 - δ < t → f (x, t) = f (x, 1))
@@ -434,10 +452,11 @@ theorem _root_.IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuati
     (fun t ↦ (div_pos (hK.trans_lt hKC) (by linarith)).trans_le (hmem (γ t)).1)
     (fun t ↦ (hmem (γ t)).2) fun t ↦ rfl
 
-/-- **Trajectories of the rescaled field are trajectories of the continuation field.** Under the
-hypotheses of `IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuationRescaling_smul`,
-if `η` is an integral curve of `λ • V`, then `η ∘ ψ` is an integral curve of `V` for an order
-automorphism `ψ` of `ℝ` fixing `0`. -/
+/-- *Trajectories of the rescaled field are trajectories of the continuation field.* Under the
+hypotheses of
+{name}`IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_continuationRescaling_smul`, if
+$`\eta` is an integral curve of $`\lambda \cdot V`, then $`\eta \circ \psi` is an integral curve of
+{lean}`V` for an order automorphism $`\psi` of $`\mathbb{R}` fixing $`0`. -/
 theorem _root_.IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp_of_continuationRescaling_smul
     (hγ : IsMIntegralCurve γ fun z ↦ continuationRescaling C f z • V z)
     (hf : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) 1 f) (hδ : 0 < δ)

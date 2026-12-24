@@ -10,73 +10,83 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 public import TauCeti.Geometry.Manifold.Morse.DG.MorseComplex
 public import TauCeti.Geometry.Manifold.Morse.DG.SignedMorseComplex
 public import TauCeti.Geometry.Manifold.Morse.DG.TrivialFibration.TopColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental chain in the DG Morse complex of a trivial fibration
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, with an
-adapted pseudo-gradient satisfying the Morse–Smale condition, `S` a twisting chain system on its
-trajectory spaces and `θ : M → Y` a map sending every critical point to `y₀`. With coefficients on
-which the chains on the loops act through their augmentation `ε`, such as the chains `C_*(F)` on
-the fibre of the trivial fibration `Y × F → Y`, the DG Morse complex is the tensor product of the
-coefficients with the free complex `𝒦 = R ⊗ ⟨Crit f⟩` of the augmented Barraud–Cornea cocycle
-`ε ∘ m` (`TauCeti.TwistingCocycle.twistedCochainComplexTensorIso`). The general theorem on the top
-column in `TauCeti.Geometry.Manifold.Morse.DG.TrivialFibration.TopColumn`,
-`exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`, takes a cycle `g` of `𝒦` whose coefficient at a critical point
-of index `n` is a unit. This file supplies that cycle on every base: the Morse fundamental chain.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, with an
+adapted pseudo-gradient satisfying the Morse–Smale condition, $`S` a twisting chain system on its
+trajectory spaces and $`\theta : M \to Y` a map sending every critical point to $`y_0`. With
+coefficients on which the chains on the loops act through their augmentation $`\varepsilon`, such as
+the chains $`C_*(F)` on the fibre of the trivial fibration $`Y \times F \to Y`, the DG Morse complex
+is the tensor product of the coefficients with the free complex
+$`\mathcal{K} = R \otimes \langle \operatorname{Crit} f \rangle` of the augmented Barraud–Cornea
+cocycle $`\varepsilon \circ m` ({name}`TauCeti.TwistingCocycle.twistedCochainComplexTensorIso`). The
+general theorem on the top column in
+{module}`TauCeti.Geometry.Manifold.Morse.DG.TrivialFibration.TopColumn`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero)}`exists_homologyMap_eq_homologyπ_crossChain_and_dgMorseMaxComponent_ne_zero`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, takes a cycle $`g` of $`\mathcal{K}` whose
+coefficient at a critical point of index $`n` is a unit. This file supplies that cycle on every
+base: the Morse fundamental chain.
 
-* **Modulo two.** If `S` gives every trajectory between critical points of consecutive index the
-  coefficient `1`, the sum of the critical points of index `n` (`TauCeti.morseFundamentalChain`)
-  is a cycle of `𝒦` in degree `-n`
-  (`d_twistedCochainComplexChain_morseFundamentalChain_eq_zero`). The entries of `ε ∘ m` are then
-  the mod-two Morse boundary coefficients, and the mod-two fundamental chain is a Morse cycle
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseFundamentalChain`). No
-  orientation of `M` is involved, so this holds on nonorientable bases such as `ℝP²`.
-* **Over any ring, on an oriented base.** If `S` gives every such trajectory its sign for
-  orientations `𝔬` of the unstable manifolds, the sum of the critical points of index `n` weighted
-  by their fundamental signs for an orientation `oM` of `M`
-  (`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`) is a cycle of `𝒦`
-  (`d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero`), since its integral Morse
-  boundary vanishes (`signedMorseBoundary_signedMorseFundamentalChain`).
-  Its coefficient at a critical point of index `n` is `±1`, a unit.
+* *Modulo two.* If $`S` gives every trajectory between critical points of consecutive index the
+  coefficient $`1`, the sum of the critical points of index $`n`
+  ({name}`TauCeti.morseFundamentalChain`) is a cycle of $`\mathcal{K}` in degree $`-n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.d_twistedCochainComplexChain_morseFundamentalChain_eq_zero)}`d_twistedCochainComplexChain_morseFundamentalChain_eq_zero`).
+  The entries of $`\varepsilon \circ m` are then the mod-two Morse boundary coefficients, and the
+  mod-two fundamental chain is a Morse cycle
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseFundamentalChain`). No
+  orientation of $`M` is involved, so this holds on nonorientable bases such as $`\mathbb{R}P^2`.
+* *Over any ring, on an oriented base.* If $`S` gives every such trajectory its sign for
+  orientations $`\mathfrak{o}` of the unstable manifolds, the sum of the critical points of index
+  $`n` weighted by their fundamental signs for an orientation $`oM` of $`M`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`) is a cycle of $`\mathcal{K}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero)}`d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero`),
+  since its integral Morse boundary vanishes
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_signedMorseFundamentalChain)}`signedMorseBoundary_signedMorseFundamentalChain`).
+  Its coefficient at a critical point of index $`n` is $`\pm1`, a unit.
 
-**The trivial fibration.** Take as coefficients the DG local system `C_*(F')` of the trivial
-fibration `Y × F → Y`, the chains on the fibre of its Moore-path replacement, which transport by a
-quasi-isomorphism to the chains `C_*(F)` on the fibre `{y₀} × F`. For every cycle `α` of `C_*(F)`
-that is not a boundary there is a class `u` of the DG Morse homology of `M` with coefficients in
-`C_*(F')` that transports to the class of the cross product `α × [M]` with the fundamental chain
-and that is nonzero on the top column `E^∞_{n,*}` of the index spectral sequence. This is the
-statement for an arbitrary cycle of `𝒦` with a unit coefficient at the maximum,
-`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero` in the
-namespace `TauCeti.IsAdaptedPseudoGradient`, applied to the fundamental chain: modulo two on every
-closed base
-(`exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`),
+*The trivial fibration.* Take as coefficients the DG local system $`C_*(F')` of the trivial
+fibration $`Y \times F \to Y`, the chains on the fibre of its Moore-path replacement, which
+transport by a quasi-isomorphism to the chains $`C_*(F)` on the fibre $`\{y_0\} \times F`. For every
+cycle $`\alpha` of $`C_*(F)` that is not a boundary there is a class $`u` of the DG Morse homology
+of $`M` with coefficients in $`C_*(F')` that transports to the class of the cross product
+$`\alpha \times [M]` with the fundamental chain and that is nonzero on the top column
+$`E^{\infty}_{n,\cdot}` of the index spectral sequence. This is the statement for an arbitrary cycle
+of $`\mathcal{K}` with a unit coefficient at the maximum,
+{name (full := TauCeti.IsAdaptedPseudoGradient.exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero)}`exists_transportLocalSystemHom_fst_eq_crossChain_and_indexToTopColumnEInfty_ne_zero`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, applied to the fundamental chain: modulo
+two on every closed base
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero)}`exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`),
 and over any ring on every closed oriented base
-(`exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`).
-Transport sends the component of `u` at a critical point of index `n` to the class of `α` modulo
-two, and to the class of `±α`, with the fundamental sign of that point, over a ring
-(`cohomologyMap_dgMorseMaxComponent_of_homologyMap_eq_homologyπ_crossChain` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
-This is the top-column form of the statement that for the trivial fibration `B × F → B` the class
-`[B] × α` lives over the fundamental class for every `α ≠ 0`, which
-`TauCeti.Geometry.Manifold.Morse.DG.Sphere.TrivialFibration` proves on the spheres of dimension at
-least two, where every critical point of the height function is a cycle of `𝒦` for every chain
-system. The identification of the component at the maximum with the shriek map `i_!` of the
-inclusion of a point is not made here.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero)}`exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`).
+Transport sends the component of $`u` at a critical point of index $`n` to the class of $`\alpha`
+modulo two, and to the class of $`\pm\alpha`, with the fundamental sign of that point, over a ring
+({name (full := TauCeti.IsAdaptedPseudoGradient.cohomologyMap_dgMorseMaxComponent_of_homologyMap_eq_homologyπ_crossChain)}`cohomologyMap_dgMorseMaxComponent_of_homologyMap_eq_homologyπ_crossChain`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). This is the top-column form of the
+statement that for the trivial fibration $`B \times F \to B` the class $`[B] \times \alpha` lives
+over the fundamental class for every $`\alpha \ne 0`, which
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.TrivialFibration` proves on the spheres
+of dimension at least two, where every critical point of the height function is a cycle of
+$`\mathcal{K}` for every chain system. The identification of the component at the maximum with the
+shriek map $`i_!` of the inclusion of a point is not made here.
 
 Declarations cited without a prefix are in the namespace
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`.
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `d_twistedCochainComplexChain_morseFundamentalChain_eq_zero`,
-  `d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero`: the mod-two and the signed
-  fundamental chains are cycles of the free complex of the augmented Barraud–Cornea cocycle.
-* `exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`,
-  `exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.d_twistedCochainComplexChain_morseFundamentalChain_eq_zero)}`d_twistedCochainComplexChain_morseFundamentalChain_eq_zero`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero)}`d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero`:
+  the mod-two and the signed fundamental chains are cycles of the free complex of the augmented
+  Barraud–Cornea cocycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero)}`exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero)}`exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero`:
   for the trivial fibration, the cross products of the nonzero classes of the fibre with the
   fundamental chain lift to classes detected on the top column.
 
@@ -122,10 +132,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       ∀ w, NormalizedCubicalChain.zeroEquiv _ (ZMod 2) (S.chain x y 0) w = 1)
 
 include h hS in
-/-- **The mod-two fundamental chain is a cycle of the augmented complex.** If the chain system `S`
-gives every trajectory between critical points of consecutive index the coefficient `1`, the sum of
-the critical points of top index `n` is a cycle of degree `-n` of the free complex
-`ZMod 2 ⊗ ⟨Crit f⟩` of the augmented Barraud–Cornea cocycle. -/
+/-- *The mod-two fundamental chain is a cycle of the augmented complex.* If the chain system
+{lean}`S` gives every trajectory between critical points of consecutive index the coefficient $`1`,
+the sum of the critical points of top index {lean}`n` is a cycle of degree $`-n` of the free complex
+$`\operatorname{ZMod}(2) \otimes \langle \operatorname{Crit} f \rangle` of the augmented
+Barraud–Cornea cocycle. -/
 theorem d_twistedCochainComplexChain_morseFundamentalChain_eq_zero {n : ℤ}
     (hn : -(finrank ℝ E : ℤ) + 1 = n) :
     (((TwistingCocycle.map (loopChainAugmentation Y y₀ (ZMod 2))
@@ -155,18 +166,19 @@ local notation "𝓛" =>
   liftingLocalSystem (R := ZMod 2) (MooreLiftingFunction.isTransitive_fst (F := F)) y₀
 
 include h hS in
-/-- **The trivial fibration over a closed manifold, modulo two: cross products with the fundamental
-chain are detected on the top column.** Let `p` be a critical point of top index `n` and `α` a
-cycle of the chains `C_*(F)` with coefficients in `ZMod 2` on the fibre of the trivial fibration
-`Y × F → Y` that is not a boundary. If the chain system `S` gives every trajectory between critical
-points of consecutive index the coefficient `1`, there is a class `u` of the DG Morse homology of
-`M` with coefficients in the DG local system `C_*(F')` of the trivial fibration such that
+/-- *The trivial fibration over a closed manifold, modulo two: cross products with the fundamental
+chain are detected on the top column.* Let {lean}`p` be a critical point of top index $`n` and
+{lean}`α` a cycle of the chains $`C_*(F)` with coefficients in {lean}`ZMod 2` on the fibre of the
+trivial fibration $`Y \times F \to Y` that is not a boundary. If the chain system {lean}`S` gives
+every trajectory between critical points of consecutive index the coefficient $`1`, there is a class
+$`u` of the DG Morse homology of {lean}`M` with coefficients in the DG local system $`C_*(F')` of
+the trivial fibration such that
 
-* transport `C_*(F') → C_*(F)` sends `u` to the class of the cross product `α × [M]` of `α` with
-  the mod-two fundamental chain, the sum of the critical points of index `n`;
-* `u` is nonzero on the top column `E^∞_{n,*}` of the index spectral sequence.
+* transport $`C_*(F') \to C_*(F)` sends $`u` to the class of the cross product $`\alpha \times [M]`
+  of {lean}`α` with the mod-two fundamental chain, the sum of the critical points of index $`n`;
+* $`u` is nonzero on the top column $`E^{\infty}_{n,\cdot}` of the index spectral sequence.
 
-No orientation of `M` is needed. -/
+No orientation of {lean}`M` is needed. -/
 theorem
     exists_homologyMap_eq_crossChain_morseFundamentalChain_and_indexToTopColumnEInfty_ne_zero
     {p : criticalPoints 𝓘(ℝ, E) f} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E)
@@ -233,11 +245,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
 
 include h hS in
-/-- **The signed fundamental chain is a cycle of the augmented complex.** If the chain system `S`
-gives every trajectory between critical points of consecutive index its sign for the orientations
-`𝔬`, then for every orientation `oM` of `M` the sum of the critical points of top index `n`,
-weighted by their fundamental signs, is a cycle of degree `-n` of the free complex `R ⊗ ⟨Crit f⟩`
-of the augmented Barraud–Cornea cocycle. -/
+/-- *The signed fundamental chain is a cycle of the augmented complex.* If the chain system
+{lean}`S` gives every trajectory between critical points of consecutive index its sign for the
+orientations {lean}`𝔬`, then for every orientation {lean}`oM` of {lean}`M` the sum of the critical
+points of top index {lean}`n`, weighted by their fundamental signs, is a cycle of degree $`-n` of
+the free complex $`R \otimes \langle \operatorname{Crit} f \rangle` of the augmented Barraud–Cornea
+cocycle. -/
 theorem d_twistedCochainComplexChain_signedMorseFundamentalChain_eq_zero {n : ℤ}
     (hn : -(finrank ℝ E : ℤ) + 1 = n) :
     (((TwistingCocycle.map (loopChainAugmentation Y y₀ R)
@@ -270,17 +283,17 @@ local notation "𝓛" =>
   liftingLocalSystem (R := R) (MooreLiftingFunction.isTransitive_fst (F := F)) y₀
 
 include h hS in
-/-- **The trivial fibration over a closed oriented manifold: cross products with the fundamental
-chain are detected on the top column.** Let `p` be a critical point of top index `n`, `oM` an
-orientation of `M`, and `α` a cycle of the chains `C_*(F)` on the fibre of the trivial fibration
-`Y × F → Y` that is not a boundary. If the chain system `S` gives every trajectory between critical
-points of consecutive index its sign for the orientations `𝔬`, there is a class `u` of the DG
-Morse homology of `M` with coefficients in the DG local system `C_*(F')` of the trivial fibration
-such that
+/-- *The trivial fibration over a closed oriented manifold: cross products with the fundamental
+chain are detected on the top column.* Let {lean}`p` be a critical point of top index $`n`,
+{lean}`oM` an orientation of {lean}`M`, and {lean}`α` a cycle of the chains $`C_*(F)` on the fibre
+of the trivial fibration $`Y \times F \to Y` that is not a boundary. If the chain system {lean}`S`
+gives every trajectory between critical points of consecutive index its sign for the orientations
+{lean}`𝔬`, there is a class $`u` of the DG Morse homology of {lean}`M` with coefficients in the DG
+local system $`C_*(F')` of the trivial fibration such that
 
-* transport `C_*(F') → C_*(F)` sends `u` to the class of the cross product `α × [M]` of `α` with
-  the fundamental chain for `oM`;
-* `u` is nonzero on the top column `E^∞_{n,*}` of the index spectral sequence. -/
+* transport $`C_*(F') \to C_*(F)` sends $`u` to the class of the cross product $`\alpha \times [M]`
+  of {lean}`α` with the fundamental chain for {lean}`oM`;
+* $`u` is nonzero on the top column $`E^{\infty}_{n,\cdot}` of the index spectral sequence. -/
 theorem
     exists_homologyMap_eq_crossChain_signedMorseFundamentalChain_and_indexToTopColumnEInfty_ne_zero
     {p : criticalPoints 𝓘(ℝ, E) f} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E)

@@ -6,45 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local stable sets of an adapted pseudo-gradient
 
-Near a critical point `x` of `f`, an adapted pseudo-gradient `X` reads in a Morse chart as the
-linear field `z ↦ (-wᵢ zᵢ)ᵢ`. Its flow is therefore the linear flow `z ↦ (e^{-wᵢ t} zᵢ)ᵢ` for as
-long as the orbit stays in the chart. On a small coordinate cube around `x`, this identifies the
-stable set `W^s(x)` with the coordinate subspace `{zᵢ = 0 whenever wᵢ < 0}`.
+Near a critical point $`x` of $`f`, an adapted pseudo-gradient $`X` reads in a Morse chart as the
+linear field $`z \mapsto (-w_i z_i)_i`. Its flow is therefore the linear flow
+$`z \mapsto (e^{-w_i t} z_i)_i` for as long as the orbit stays in the chart. On a small coordinate
+cube around $`x`, this identifies the stable set $`W^s(x)` with the coordinate subspace
+$`\{ z : z_i = 0 \text{ whenever } w_i < 0 \}`.
 
-A Morse chart is a Morse–Bott chart with no weight `0`, and an adapted pseudo-gradient is adapted in
-the Morse–Bott sense (`TauCeti.IsAdaptedPseudoGradient.isBottAdaptedPseudoGradient`), with the same
-flow (`TauCeti.IsAdaptedPseudoGradient.isBottAdaptedPseudoGradient_flow`). The statements of this
-file are therefore the special case of those of `TauCeti.Geometry.Manifold.Morse.Bott.Flow` in
-which the only critical point near `x` is `x` itself. One inclusion is read off the linear flow. The
-other is the energy barrier: an orbit starting in the cube off the coordinate subspace reaches a
-level below `f x`, and `f` decreases along orbits, so the orbit cannot
-converge to `x`.
+A Morse chart is a Morse–Bott chart with no weight $`0`, and an adapted pseudo-gradient is adapted
+in the Morse–Bott sense ({name}`TauCeti.IsAdaptedPseudoGradient.isBottAdaptedPseudoGradient`), with
+the same flow ({name}`TauCeti.IsAdaptedPseudoGradient.isBottAdaptedPseudoGradient_flow`). The
+statements of this file are therefore the special case of those of
+{module}`TauCeti.Geometry.Manifold.Morse.Bott.Flow` in which the only critical point near $`x` is
+$`x` itself. One inclusion is read off the linear flow. The other is the energy barrier: an orbit
+starting in the cube off the coordinate subspace reaches a level below $`f(x)`, and $`f` decreases
+along orbits, so the orbit cannot converge to $`x`.
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`: the flow of an adapted
-  pseudo-gradient is the linear flow at time `t`, when the linear orbit stays in the chart on the
-  closed interval between `0` and `t`.
-* `TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_coord_eq_zero`: on the coordinate
-  subspace of the positive weights, the flow is the contraction `z ↦ e^{-t} z`.
-* `TauCeti.IsAdaptedPseudoGradient.mem_stableSet_of_forall_coord_eq_zero`: near `x`, the points
-  of the coordinate subspace of the positive weights lie in `W^s(x)`.
-* `TauCeti.IsAdaptedPseudoGradient.norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt`: the flow is
-  the linear flow until a coordinate of negative weight has grown.
-* `TauCeti.IsAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`: the energy barrier for the other
-  points near `x`, with a bound on the time at which it is crossed.
-* `TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`: on a small coordinate cube,
-  `W^s(x)` is the coordinate subspace of the positive weights.
-* `TauCeti.IsAdaptedPseudoGradient.exists_forall_coord_flow_eq_exp_smul`: on a small coordinate
-  cube, points of `W^s(x)` move by the linear contraction `z ↦ e^{-t} z` for all `t ≥ 0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`: the flow of an
+  adapted pseudo-gradient is the linear flow at time $`t`, when the linear orbit stays in the chart
+  on the closed interval between $`0` and $`t`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_coord_eq_zero`: on the
+  coordinate subspace of the positive weights, the flow is the contraction $`z \mapsto e^{-t} z`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mem_stableSet_of_forall_coord_eq_zero`: near $`x`, the
+  points of the coordinate subspace of the positive weights lie in $`W^s(x)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt`: the flow
+  is the linear flow until a coordinate of negative weight has grown.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`: the energy barrier for the
+  other points near $`x`, with a bound on the time at which it is crossed.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_mem_stableSet_iff`: on a small coordinate
+  cube, $`W^s(x)` is the coordinate subspace of the positive weights.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_coord_flow_eq_exp_smul`: on a small
+  coordinate cube, points of $`W^s(x)` move by the linear contraction $`z \mapsto e^{-t} z` for all
+  $`t \ge 0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -69,8 +74,8 @@ theorem neg_linearFlow (h : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f 
   rw [toMorseBottChart_neg]
   exact φ.toMorseBottChart.neg_linearFlow t z
 
-/-- In a Morse chart, the projection onto the coordinates of weight `0` is zero: every weight is
-`±1`. -/
+/-- In a Morse chart, the projection onto the coordinates of weight $`0` is zero: every weight is
+$`\pm1`. -/
 theorem ite_weight_eq_zero (z : Fin (Module.finrank ℝ E) → ℝ) :
     (fun i ↦ if φ.weight i = 0 then z i else 0) = 0 := by
   funext i
@@ -82,10 +87,11 @@ namespace IsAdaptedPseudoGradient
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **In a Morse chart, the flow of an adapted pseudo-gradient is linear up to time `t`.** If `X`
-is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, and the linear orbit of `z` stays in
-the chart for all times between `0` and `t`, then at time `t` the flow of `X` from the point with
-coordinates `z` is the point with coordinates `(e^{-wᵢ t} zᵢ)ᵢ`. -/
+/-- *In a Morse chart, the flow of an adapted pseudo-gradient is linear up to time {lean}`t`.* If
+{lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and the linear
+orbit of {lean}`z` stays in the chart for all times between $`0` and {lean}`t`, then at time
+{lean}`t` the flow of {lean}`X` from the point with coordinates {lean}`z` is the point with
+coordinates $`(e^{-w_i t} z_i)_i`. -/
 theorem flow_toChart_symm_of_forall_mem_uIcc (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -97,10 +103,10 @@ theorem flow_toChart_symm_of_forall_mem_uIcc (hX : IsAdaptedPseudoGradient f X)
   rw [← hX.isBottAdaptedPseudoGradient_flow]
   exact hX.isBottAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc φ.toMorseBottChart hφ hz
 
-/-- **On the stable subspace the flow contracts.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in
-the Morse chart `φ`, and let `z` be small coordinates vanishing in every direction of negative
-weight. Then for `t ≥ 0` the flow moves the point with coordinates `z` to the point with
-coordinates `e^{-t} z`. -/
+/-- *On the stable subspace the flow contracts.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let {lean}`z` be small coordinates
+vanishing in every direction of negative weight. Then for $`t \ge 0` the flow moves the point with
+coordinates {lean}`z` to the point with coordinates $`e^{-t} z`. -/
 theorem flow_toChart_symm_of_forall_coord_eq_zero (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -120,9 +126,10 @@ theorem flow_toChart_symm_of_forall_coord_eq_zero (hX : IsAdaptedPseudoGradient 
   exact hX.isBottAdaptedPseudoGradient.flow_toChart_symm_of_forall_coord_eq_zero
     φ.toMorseBottChart hφ hrT hz hu ht
 
-/-- **Points of the stable subspace converge to the critical point.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, and let the coordinates of `y` be small and vanish in every
-direction of negative weight. Then the orbit of `y` converges to `x`. -/
+/-- *Points of the stable subspace converge to the critical point.* Let {lean}`X` be the linear
+field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let the coordinates of {lean}`y`
+be small and vanish in every direction of negative weight. Then the orbit of {lean}`y` converges to
+{lean}`x`. -/
 theorem mem_stableSet_of_forall_coord_eq_zero (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -136,11 +143,11 @@ theorem mem_stableSet_of_forall_coord_eq_zero (hX : IsAdaptedPseudoGradient f X)
     at h
   exact Flow.mem_stableSet.2 h
 
-/-- **The flow is linear until a coordinate of negative weight grows.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, and let the coordinates of `y` have norm less than `r / 2`.
-At a time `t ≥ 0` by which no coordinate of negative weight of the linear orbit has grown to size
-`r`, the linear orbit has norm less than `r`, and the orbit of `y` is the linear orbit read on the
-manifold. -/
+/-- *The flow is linear until a coordinate of negative weight grows.* Let {lean}`X` be the linear
+field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let the coordinates of {lean}`y`
+have norm less than $`r / 2`. At a time $`t \ge 0` by which no coordinate of negative weight of the
+linear orbit has grown to size {lean}`r`, the linear orbit has norm less than {lean}`r`, and the
+orbit of {lean}`y` is the linear orbit read on the manifold. -/
 theorem norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -154,10 +161,11 @@ theorem norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt (hX : IsAdaptedPseudoGradie
   exact hX.isBottAdaptedPseudoGradient.norm_linearFlow_lt_and_flow_eq_of_exp_mul_lt
     φ.toMorseBottChart hφ hrT hy hyr ht hsmall
 
-/-- **The energy barrier, with a time bound.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the
-Morse chart `φ`, and let the coordinates of `y` be small compared with `r`. At every time `t` by
-which a coordinate of negative weight of the linear orbit has grown to size `r`, the orbit of `y`
-is below the level `f x`. -/
+/-- *The energy barrier, with a time bound.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let the coordinates of {lean}`y` be
+small compared with {lean}`r`. At every time {lean}`t` by which a coordinate of negative weight of
+the linear orbit has grown to size {lean}`r`, the orbit of {lean}`y` is below the level {lean}`f x`.
+-/
 theorem apply_flow_lt_of_le_exp_mul (hX : IsAdaptedPseudoGradient f X) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -171,9 +179,9 @@ theorem apply_flow_lt_of_le_exp_mul (hX : IsAdaptedPseudoGradient f X) (φ : Mor
   exact hX.isBottAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul φ.toMorseBottChart hφ hrT hy hyr
     hj hjr
 
-/-- **The local stable set in a Morse chart.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in
-the Morse chart `φ`. On a small coordinate cube around `x`, a point lies in the stable set
-`W^s(x)` exactly when its coordinates of negative weight vanish. -/
+/-- *The local stable set in a Morse chart.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`. On a small coordinate cube around {lean}`x`,
+a point lies in the stable set $`W^s(x)` exactly when its coordinates of negative weight vanish. -/
 theorem exists_forall_mem_stableSet_iff (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -188,10 +196,10 @@ theorem exists_forall_mem_stableSet_iff (hX : IsAdaptedPseudoGradient f X)
     hs y hy hyε x φ.mem_source φ.toMorseBottChart.mfderiv_self]
   exact and_iff_left fun i hi ↦ absurd hi (φ.weight_ne_zero i)
 
-/-- **The linear contraction on the local stable set.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`. On a small coordinate cube, a point `y` of `W^s(x)` stays
-in the chart for all positive times, and its coordinates at time `t ≥ 0` are `e^{-t}` times those
-of `y`. -/
+/-- *The linear contraction on the local stable set.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`. On a small coordinate cube, a point $`y` of
+$`W^s(x)` stays in the chart for all positive times, and its coordinates at time $`t \ge 0` are
+$`e^{-t}` times those of $`y`. -/
 theorem exists_forall_coord_flow_eq_exp_smul (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =

@@ -10,42 +10,48 @@ public import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth product structure of a band without critical points
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M`, and let
-`a ≤ b` be such that the band `f⁻¹[a, b]` is compact and consists of regular points of `f`.
-Following the lines of a flow along which `f` decreases at unit speed through the band down to the
-level `f⁻¹(a)` is a homeomorphism `f⁻¹[a, b] ≃ₜ f⁻¹(a) × [a, b]` preserving the value of `f`
-(`TauCeti.exists_bandHomeomorph`). This file shows that it is smooth wherever both sides carry
-smooth structures, for the atlas `TauCeti.regularLevelChartedSpace` of the regular levels.
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M`, and let
+$`a \le b` be such that the band $`f^{-1}[a, b]` is compact and consists of regular points of $`f`.
+Following the lines of a flow along which $`f` decreases at unit speed through the band down to the
+level $`f^{-1}(a)` is a homeomorphism $`f^{-1}[a, b] \simeq_{t} f^{-1}(a) \times [a, b]` preserving
+the value of $`f` ({name}`TauCeti.exists_bandHomeomorph`). This file shows that it is smooth
+wherever both sides carry smooth structures, for the atlas {name}`TauCeti.regularLevelChartedSpace`
+of the regular levels.
 
-* On the open band `{a < f < b}`, an open subset of `M`, it is a diffeomorphism onto the product
-  manifold `f⁻¹(a) × (a, b)` (`Flow.bandInteriorDiffeomorph`).
-* On each level `f⁻¹(s)`, `a ≤ s ≤ b`, its first component is a diffeomorphism of regular levels
-  `f⁻¹(s) ≃ f⁻¹(a)` (`Flow.bandLevelDiffeomorph`). For `s = a` it is the identity, and for
-  `s = b` it identifies the two boundary levels of the band.
+* On the open band $`\{a < f < b\}`, an open subset of $`M`, it is a diffeomorphism onto the product
+  manifold $`f^{-1}(a) \times (a, b)` ({forward}`Flow.bandInteriorDiffeomorph`).
+* On each level $`f^{-1}(s)`, $`a \le s \le b`, its first component is a diffeomorphism of regular
+  levels $`f^{-1}(s) \simeq f^{-1}(a)` ({forward}`Flow.bandLevelDiffeomorph`). For $`s = a` it is
+  the identity, and for $`s = b` it identifies the two boundary levels of the band.
 
-Both are built from a flow `φ` which is jointly smooth in time and space and lowers `f` at unit
-speed through the band, as provided by `TauCeti.exists_flow_apply_eq_sub`; their inverses run the
-flow backwards. The inverse of the interior diffeomorphism is `(y, t) ↦ φ (a - t) y`. The smooth
-structures on the corners `f⁻¹(a) × {a, b}` of the product are not compared here: no cornered model
-is identified with the half-space model of the band.
+Both are built from a flow $`\varphi` which is jointly smooth in time and space and lowers $`f` at
+unit speed through the band, as provided by {name}`TauCeti.exists_flow_apply_eq_sub`; their inverses
+run the flow backwards. The inverse of the interior diffeomorphism is
+$`(y, t) \mapsto \varphi (a - t) y`. The smooth structures on the corners
+$`f^{-1}(a) \times \{a, b\}` of the product are not compared here: no cornered model is identified
+with the half-space model of the band.
 
 ## Main declarations
 
-* `Flow.bandLevelDiffeomorph`: the diffeomorphism `f⁻¹(s) ≃ f⁻¹(a)`, `x ↦ φ (s - a) x`.
-* `Flow.bandInteriorDiffeomorph`: the diffeomorphism `{a < f < b} ≃ f⁻¹(a) × (a, b)`,
-  `x ↦ (φ (f x - a) x, f x)`.
-* `TauCeti.exists_bandHomeomorph_diffeomorph`: the product homeomorphism of a compact band without
-  critical points, with its smooth restrictions to the open band and to each level.
+* {forward}`Flow.bandLevelDiffeomorph`: the diffeomorphism $`f^{-1}(s) \simeq f^{-1}(a)`,
+  $`x \mapsto \varphi (s - a) x`.
+* {forward}`Flow.bandInteriorDiffeomorph`: the diffeomorphism
+  $`\{a < f < b\} \simeq f^{-1}(a) \times (a, b)`, $`x \mapsto (\varphi(f(x) - a)(x), f(x))`.
+* {forward}`TauCeti.exists_bandHomeomorph_diffeomorph`: the product homeomorphism of a compact band
+  without critical points, with its smooth restrictions to the open band and to each level.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965,
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965,
   Theorem 3.4.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1.
 -/
 
@@ -68,12 +74,12 @@ variable (φ : Flow ℝ M) (hφ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p
   (hφa : ∀ x t, f x = a → 0 < t → f (φ t x) < a)
   (hn : finrank ℝ E - finrank ℝ ℝ = n)
 
-/-- **The levels of a band traversed at unit speed are diffeomorphic.** Let `φ` be a flow, jointly
-smooth in time and space, along whose lines `f` never increases in positive time, and which lowers
-`f` at unit speed through the band `a ≤ f ≤ b`. For a regular value `s` of `f` in `[a, b]`, its
-time-`(s - a)` map carries the regular level `f⁻¹(s)` diffeomorphically onto the regular level
-`f⁻¹(a)`, for the atlases `TauCeti.regularLevelChartedSpace`. The inverse is the time-`(a - s)` map
-of `φ`. -/
+/-- *The levels of a band traversed at unit speed are diffeomorphic.* Let {lean}`φ` be a flow,
+jointly smooth in time and space, along whose lines {lean}`f` never increases in positive time, and
+which lowers {lean}`f` at unit speed through the band $`a \le f \le b`. For a regular value
+{lean}`s` of {lean}`f` in $`[a, b]`, its time-$`(s - a)` map carries the regular level $`f^{-1}(s)`
+diffeomorphically onto the regular level $`f^{-1}(a)`, for the atlases
+{name}`TauCeti.regularLevelChartedSpace`. The inverse is the time-$`(a - s)` map of {lean}`φ`. -/
 noncomputable def bandLevelDiffeomorph (has : a ≤ s) (hsb : s ≤ b)
     (hrega : IsRegularValue I 𝓘(ℝ) f a) (hregs : IsRegularValue I 𝓘(ℝ) f s) :
     letI := regularLevelChartedSpace (fun _ _ ↦ hf.contMDiffAt.of_le (by simp)) hregs hn
@@ -124,13 +130,13 @@ theorem coe_bandLevelDiffeomorph_symm_apply (has : a ≤ s) (hsb : s ≤ b)
       φ (a - s) y :=
   (rfl)
 
-/-- **The open band traversed at unit speed is a product.** Let `φ` be a flow, jointly smooth in
-time and space, along whose lines `f` never increases in positive time, and which lowers `f` at
-unit speed through the band `a ≤ f ≤ b`. If `a` is a regular value of `f`, following each point
-`x` of the open band `{a < f < b}` down its flow line to the level `f⁻¹(a)` is a diffeomorphism
-`x ↦ (φ (f x - a) x, f x)` onto the product of the regular level `f⁻¹(a)`, with its atlas
-`TauCeti.regularLevelChartedSpace`, and the interval `(a, b)`. The inverse is
-`(y, t) ↦ φ (a - t) y`. -/
+/-- *The open band traversed at unit speed is a product.* Let {lean}`φ` be a flow, jointly smooth in
+time and space, along whose lines {lean}`f` never increases in positive time, and which lowers
+{lean}`f` at unit speed through the band $`a \le f \le b`. If {lean}`a` is a regular value of
+{lean}`f`, following each point $`x` of the open band $`\{a < f < b\}` down its flow line to the
+level $`f^{-1}(a)` is a diffeomorphism $`x \mapsto (\varphi(f(x) - a)(x), f(x))` onto the product of
+the regular level $`f^{-1}(a)`, with its atlas {name}`TauCeti.regularLevelChartedSpace`, and the
+interval $`(a, b)`. The inverse is $`(y, t) \mapsto \varphi (a - t) y`. -/
 noncomputable def bandInteriorDiffeomorph (hrega : IsRegularValue I 𝓘(ℝ) f a) :
     letI := regularLevelChartedSpace (fun _ _ ↦ hf.contMDiffAt.of_le (by simp)) hrega hn
     (⟨f ⁻¹' Ioo a b, isOpen_Ioo.preimage hf.continuous⟩ : Opens M) ≃ₘ⟮I,
@@ -196,16 +202,16 @@ end Flow
 
 namespace TauCeti
 
-/-- **A band without critical points is a smooth product** (Milnor, *Lectures on the h-cobordism
-theorem*, Theorem 3.4). Let `f` be smooth, `a ≤ b`, and let the band `f⁻¹[a, b]` be compact with
-every value in `[a, b]` a regular value of `f`. Then there is a homeomorphism
-`e : f⁻¹[a, b] ≃ₜ f⁻¹(a) × [a, b]` whose second component is the value of `f` and which is the
-identity on the level `f⁻¹(a)`, such that, for the atlases `TauCeti.regularLevelChartedSpace` of
-the regular levels,
+/-- *A band without critical points is a smooth product* (Milnor, *Lectures on the h-cobordism
+theorem*, Theorem 3.4). Let {lean}`f` be smooth, $`a \le b`, and let the band $`f^{-1}[a, b]` be
+compact with every value in $`[a, b]` a regular value of {lean}`f`. Then there is a homeomorphism
+$`e : f^{-1}[a, b] \simeq_{t} f^{-1}(a) \times [a, b]` whose second component is the value of
+{lean}`f` and which is the identity on the level $`f^{-1}(a)`, such that, for the atlases
+{name}`TauCeti.regularLevelChartedSpace` of the regular levels,
 
-* on the open band `{a < f < b}`, `e` is a diffeomorphism onto `f⁻¹(a) × (a, b)`;
-* on each level `f⁻¹(s)`, `a ≤ s ≤ b`, the first component of `e` is a diffeomorphism
-  `f⁻¹(s) ≃ f⁻¹(a)`. -/
+* on the open band $`\{a < f < b\}`, $`e` is a diffeomorphism onto $`f^{-1}(a) \times (a, b)`;
+* on each level $`f^{-1}(s)`, $`a \le s \le b`, the first component of $`e` is a diffeomorphism
+  $`f^{-1}(s) \simeq f^{-1}(a)`. -/
 theorem exists_bandHomeomorph_diffeomorph [T2Space M] (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (hreg : ∀ s ∈ Icc a b, IsRegularValue I 𝓘(ℝ) f s)
     (hn : finrank ℝ E - finrank ℝ ℝ = n) :

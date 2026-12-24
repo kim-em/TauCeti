@@ -9,89 +9,97 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.FiberHomology
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Hopf
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.PathLoop
 public import TauCeti.Geometry.Manifold.Morse.DG.TopColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf fibration in DG Morse homology
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on `S²`, with its
-maximum at the north pole `p = v`, of index `2`, and its minimum at the south pole `q = -v`, of
-index `0`, and let `S` be a twisting chain system on its trajectory spaces, evaluated into the
-Moore loops of `S²` at the pole `b` through a map `θ` sending both critical points to `b`. Take as
-coefficients the DG local system `𝓕 = C_*(F')` of the Hopf map `S³ → S²`
-(`TauCeti.fibrationLocalSystem`), where `F'` is the fibre over `b` of its Moore-path replacement.
-The DG Morse complex `𝓕 ⊗ ⟨p, q⟩` is the twisted complex of the Barraud–Cornea cocycle, whose only
-entry is a `1`-cycle `x'` of the loops, homologous to `a x` for a scalar `a`, where `x` is the
-attaching cycle of the top cell of `S²` (`TauCeti.sphereAttachingChain`,
-`TauCeti.IsAdaptedPseudoGradient.exists_smul_sphereAttachingChain_add_eq_barraudCorneaCocycle_m`).
-When `a` is a unit, the DG Morse homology of `S²` with coefficients in `𝓕` is the homology of the
-total space `S³`: `k` in degrees `0` and `-3`, and zero in every other degree. This is the
-fibration theorem of Barraud, Damian, Humilière and Oancea on the Hopf fibration.
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+$`S^2`, with its maximum at the north pole $`p = v`, of index $`2`, and its minimum at the south
+pole $`q = -v`, of index $`0`, and let $`S` be a twisting chain system on its trajectory spaces,
+evaluated into the Moore loops of $`S^2` at the pole $`b` through a map $`\theta` sending both
+critical points to $`b`. Take as coefficients the DG local system $`\mathcal{F} = C_*(F')` of the
+Hopf map $`S^3 \to S^2` ({name}`TauCeti.fibrationLocalSystem`), where $`F'` is the fibre over $`b`
+of its Moore-path replacement. The DG Morse complex $`\mathcal{F} \otimes \langle p, q\rangle` is
+the twisted complex of the Barraud–Cornea cocycle, whose only entry is a $`1`-cycle $`x'` of the
+loops, homologous to $`a x` for a scalar $`a`, where $`x` is the attaching cycle of the top cell of
+$`S^2` ({name}`TauCeti.sphereAttachingChain`,
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_smul_sphereAttachingChain_add_eq_barraudCorneaCocycle_m`).
+When $`a` is a unit, the DG Morse homology of $`S^2` with coefficients in $`\mathcal{F}` is the
+homology of the total space $`S^3`: $`k` in degrees $`0` and $`-3`, and zero in every other degree.
+This is the fibration theorem of Barraud, Damian, Humilière and Oancea on the Hopf fibration.
 
-The proof is the Wang sequence of the two-cell complex. The cohomology of `𝓕` in degree `-j` is
-`H_j(F')`, where `F'` is homotopy equivalent to the circle fibre of the Hopf map: `H₀(F') = k` on
-the class of a point `x₀`, `H₁(F') = k` on the class of `x₀ · x`
-(`TauCeti.exists_smul_point_add_eq_hopfSphere2`,
-`TauCeti.exists_smul_op_sphereAttachingChain_smul_point_add_eq_hopfSphere2`), and `H_j(F') = 0`
-for `j ≥ 2` (`TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`). Right
-multiplication by the class of `x` is therefore an isomorphism `H₀(F') ≅ H₁(F')`. So:
+The proof is the Wang sequence of the two-cell complex. The cohomology of $`\mathcal{F}` in degree
+$`-j` is $`H_j(F')`, where $`F'` is homotopy equivalent to the circle fibre of the Hopf map:
+$`H_0(F') = k` on the class of a point $`x_0`, $`H_1(F') = k` on the class of $`x_0 \cdot x`
+({name}`TauCeti.exists_smul_point_add_eq_hopfSphere2`,
+{name}`TauCeti.exists_smul_op_sphereAttachingChain_smul_point_add_eq_hopfSphere2`), and
+$`H_j(F') = 0` for $`j \ge 2`
+({name}`TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`). Right multiplication by
+the class of $`x` is therefore an isomorphism $`H_0(F') \cong H_1(F')`. So:
 
-* in every degree other than `0` and `-3`, right multiplication by `x'` is injective in cohomology
-  in the degree of the coefficient of `p` and onto in the degree of the coefficient of `q`, and
-  every cycle of the DG Morse complex is a boundary
-  (`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_hopfSphere2`, through
-  `TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`);
-* in degree `0` the cycles are the vectors `α ⊗ q` with `α` of degree `0`, and their classes are
-  the multiples of the class of `x₀ ⊗ q`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2`),
-  the homology `H₀(S³)` of the total space;
-* in degree `-3` there is a cycle `g` whose coefficient of `p` is `x₀ · x`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`),
-  since `(x₀ · x) x'` is a cycle of degree `-2`, hence a boundary. The class of a cycle of degree
-  `-3` is determined by the class of its coefficient of `p` in `H₁(F')`, so the classes of these
-  cycles are the multiples of the class of `g`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_hopfSphere2`), the
-  homology `H₃(S³)` of the total space.
+* in every degree other than $`0` and $`-3`, right multiplication by $`x'` is injective in
+  cohomology in the degree of the coefficient of $`p` and onto in the degree of the coefficient of
+  $`q`, and every cycle of the DG Morse complex is a boundary
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_hopfSphere2`, through
+  {name}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_forall_eq_or_eq`);
+* in degree $`0` the cycles are the vectors $`\alpha \otimes q` with $`\alpha` of degree $`0`, and
+  their classes are the multiples of the class of $`x_0 \otimes q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2`),
+  the homology $`H_0(S^3)` of the total space;
+* in degree $`-3` there is a cycle $`g` whose coefficient of $`p` is $`x_0 \cdot x`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`),
+  since $`(x_0 \cdot x) x'` is a cycle of degree $`-2`, hence a boundary. The class of a cycle of
+  degree $`-3` is determined by the class of its coefficient of $`p` in $`H_1(F')`, so the classes
+  of these cycles are the multiples of the class of $`g`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_hopfSphere2`),
+  the homology $`H_3(S^3)` of the total space.
 
-The component at the maximum (`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`) reads off
-the class of the coefficient of `p`. In degree `-3` it is an isomorphism onto `H₁(F')`
-(`TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`), sending the class of
-`g` to the class of `x₀ · x`
-(`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`). Since `p` is the
-only critical point of index `2`, every nonzero class of degree `-3` is therefore detected on the
-top column `E^∞_{2,*}` of the index spectral sequence
-(`TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_ne_zero_hopfSphere2`). This is the DG Morse
-form of the statement that `[S³]` lives over `[S²]` with `j_![S³] = [S¹]`, whose topological form
-is `TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfHom`; the identification of the
-component at the maximum with the shriek map of the inclusion of a point is not made here.
+The component at the maximum ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`) reads off
+the class of the coefficient of $`p`. In degree $`-3` it is an isomorphism onto $`H_1(F')`
+({forward}`TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`), sending the
+class of $`g` to the class of $`x_0 \cdot x`
+({forward}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`). Since
+$`p` is the only critical point of index $`2`, every nonzero class of degree $`-3` is therefore
+detected on the top column $`E^{\infty}_{2,\cdot}` of the index spectral sequence
+({forward}`TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_ne_zero_hopfSphere2`). This is the
+DG Morse form of the statement that $`[S^3]` lives over $`[S^2]` with $`j_![S^3] = [S^1]`, whose
+topological form is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.Hopf")}`TauCeti.IsFundamentalClass.livesOverFundamentalClass_hopfHom`;
+the identification of the component at the maximum with the shriek map of the inclusion of a point
+is not made here.
 
 A twisted complex in which the loops act trivially would instead have the homology
-`H_*(S²) ⊗ H_*(S¹)` of the trivial fibration, with `k` in degrees `-1` and `-2` as well; here these
-classes cancel through the action of the attaching cycle on the fibre.
+$`H_*(S^2) \otimes H_*(S^1)` of the trivial fibration, with $`k` in degrees $`-1` and $`-2` as well;
+here these classes cancel through the action of the attaching cycle on the fibre.
 
-Only the vanishing in the degrees `-1` and `-2` uses that `a` is a unit, as does the corresponding
-statement for the path-loop fibration in `TauCeti.Geometry.Manifold.Morse.DG.Sphere.PathLoop`; the
-descriptions in the degrees `0` and `-3`, and the component at the maximum, hold for every twisting
-chain system.
+Only the vanishing in the degrees $`-1` and $`-2` uses that $`a` is a unit, as does the
+corresponding statement for the path-loop fibration in
+{module}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.PathLoop`; the descriptions in the degrees $`0`
+and $`-3`, and the component at the maximum, hold for every twisting chain system.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_hopfSphere2`: when `a` is a unit,
-  the DG Morse complex has no homology outside the degrees `0` and `-3`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2`: its
-  homology in degree `0` is free of rank one on the class of `x₀ ⊗ q`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_hopfSphere2`: its homology
-  in degree `-3` is free of rank one on the class of a cycle whose coefficient of `p` is `x₀ · x`.
-* `TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`,
-  `TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`: in degree `-3`
-  the component at the maximum is an isomorphism onto `H₁(F')`, sending that class to the class of
-  `x₀ · x`.
-* `TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_ne_zero_hopfSphere2`: every nonzero class
-  of degree `-3` is detected on the top column of the index spectral sequence.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_hopfSphere2`: when $`a` is
+  a unit, the DG Morse complex has no homology outside the degrees $`0` and $`-3`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2`:
+  its homology in degree $`0` is free of rank one on the class of $`x_0 \otimes q`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.eq_zero_of_twistedDifferential_eq_smul_hopfSphere2`: its
+  homology in degree $`-3` is free of rank one on the class of a cycle whose coefficient of $`p` is
+  $`x_0 \cdot x`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`: in
+  degree $`-3` the component at the maximum is an isomorphism onto $`H_1(F')`, sending that class to
+  the class of $`x_0 \cdot x`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_ne_zero_hopfSphere2`: every
+  nonzero class of degree $`-3` is detected on the top column of the index spectral sequence.
 
 ## References
 
@@ -100,7 +108,7 @@ chain system.
   theorem).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4 and §2.4 (Proposition 2.6).
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
 -/
 
@@ -113,7 +121,7 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- The unit sphere of `ℝ³` is a manifold modelled on `ℝ²`. -/
+/-- The unit sphere of $`\mathbb{R}^3` is a manifold modelled on $`\mathbb{R}^2`. -/
 local instance morseDGSphereHopfFinrank : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
@@ -165,7 +173,7 @@ local notation "α₀" => cubicalChainModuleLof
 /-- The attaching cycle acting on the point `x₀`, an element of degree `-1` of `C_*(F')`. -/
 local notation "α₁" => op (sphereAttachingChain h k) • α₀
 
-/-- The fibre `F'` of the Hopf map over the pole is nonempty, as the Hopf map is onto. -/
+/-- The fibre $`F'` of the Hopf map over the pole is nonempty, as the Hopf map is onto. -/
 private theorem nonempty_fiber_hopfSphere2 (h : Fintype.card (Fin 3) = 0 + 3) :
     Nonempty (MooreReplacement.Fiber hopfSphere2 (spherePolePoint h)) :=
   let ⟨e, he⟩ := hopfSphere2_surjective (spherePolePoint h)
@@ -190,13 +198,13 @@ private theorem ne_of_coe_eq_of_coe_eq_neg : p ≠ q :=
   ne_of_apply_ne (fun z : criticalPoints (𝓡 2) (sphereHeight v) ↦
     (manifoldMorseIndex (𝓡 2) (sphereHeight v) z : ℤ)) (manifoldMorseIndex_lt hp hq).ne'
 
-/-- The coefficient of `p` of the twisted differential. -/
+/-- The coefficient of {lean}`p` of the twisted differential. -/
 private theorem twistedDifferential_apply_left (f : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕) :
     D f p = DGRightModuleCat.differential 𝓕 (f p) :=
   TwistingCocycle.twistedDifferential_apply_left_of_forall_eq_or_eq 𝔪
     (eq_or_eq_of_mem_criticalPoints_sphereHeight hp hq) _ (manifoldMorseIndex_lt hp hq) f
 
-/-- The coefficient of `q` of the twisted differential. -/
+/-- The coefficient of {lean}`q` of the twisted differential. -/
 private theorem twistedDifferential_apply_right (f : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕) :
     D f q = DGRightModuleCat.differential 𝓕 (f q) +
       op (TwistingCocycle.m 𝔪 p q) •
@@ -209,8 +217,8 @@ omit hp hq
 /-! ### Right multiplication by the entry of the cocycle -/
 
 include hS in
-/-- On a cycle `α` of `C_*(F')`, the entry `x' = a x + d y` of the Barraud–Cornea cocycle acts as
-`a x` up to the boundary of `y` acting on the Koszul twist of `α`. -/
+/-- On a cycle {lean}`α` of $`C_*(F')`, the entry $`x' = a x + d y` of the Barraud–Cornea cocycle
+acts as $`a x` up to the boundary of {lean}`y` acting on the Koszul twist of {lean}`α`. -/
 private theorem op_m_smul_eq {α : 𝓕} (hdα : DGRightModuleCat.differential 𝓕 α = 0) :
     op (TwistingCocycle.m 𝔪 p q) • α =
       a • op (sphereAttachingChain h k) • α +
@@ -219,7 +227,7 @@ private theorem op_m_smul_eq {α : 𝓕} (hdα : DGRightModuleCat.differential �
   rw [hS, op_add, add_smul, (DGRightModuleCat.isDGRightModule 𝓕).op_map_smul_eq_add y α]
   simp [hdα, smul_assoc]
 
-/-- The attaching cycle acting on the point `x₀` is a cycle of degree `-1`. -/
+/-- The attaching cycle acting on the point {lean}`x₀` is a cycle of degree $`-1`. -/
 private theorem α₁_mem : α₁ ∈ DGRightModuleCat.grading 𝓕 (-1) := by
   have := op_smul_mem_of_mem_graded (sphereAttachingChain_mem h k)
     (cubicalChainModuleLof_mem (G := MooreLoopSpace Sphere2 (spherePolePoint h))
@@ -230,7 +238,7 @@ private theorem differential_α₁ : DGRightModuleCat.differential 𝓕 α₁ = 
   (DGRightModuleCat.isDGRightModule 𝓕).map_op_smul_eq_zero_of_map_eq_zero
     (cubicalChainDifferential_sphereAttachingChain h k) (cubicalChainModuleDifferential_lof_zero _)
 
-/-- A cycle of `C_*(F')` of degree `-j`, `j ≥ 2`, is a boundary. -/
+/-- A cycle of $`C_*(F')` of degree $`-j`, $`j \ge 2`, is a boundary. -/
 private theorem mem_range_of_two_le {j : ℤ} (hj : j ≤ -2) {α : 𝓕}
     (hα : α ∈ DGRightModuleCat.grading 𝓕 j) (hdα : DGRightModuleCat.differential 𝓕 α = 0) :
     α ∈ LinearMap.range (DGRightModuleCat.differential 𝓕) := by
@@ -238,15 +246,16 @@ private theorem mem_range_of_two_le {j : ℤ} (hj : j ≤ -2) {α : 𝓕}
   exact (DGRightModuleCat.isDGRightModule 𝓕).mem_range_of_cohomologyGrading_eq_bot
     (fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot k _ (by omega)) hα hdα
 
-/-- `C_*(F')` vanishes in positive degrees. -/
+/-- $`C_*(F')` vanishes in positive degrees. -/
 private theorem eq_zero_of_pos {j : ℤ} (hj : 0 < j) {α : 𝓕}
     (hα : α ∈ DGRightModuleCat.grading 𝓕 j) : α = 0 :=
   eq_zero_of_mem_cubicalChainModuleGrading hα hj
 
 include ha hS x₀ in
-/-- **Right multiplication by the entry of the cocycle is injective in cohomology** in every
-degree other than `-1`: a cycle `α` of `C_*(F')` whose product with `x'` is a boundary is a
-boundary. In degree `0` this is the injectivity of `H₀(F') → H₁(F')`, `[x₀] ↦ [x₀ · x]`. -/
+/-- *Right multiplication by the entry of the cocycle is injective in cohomology* in every degree
+other than $`-1`: a cycle {lean}`α` of $`C_*(F')` whose product with $`x'` is a boundary is a
+boundary. In degree $`0` this is the injectivity of $`H_0(F') \to H_1(F')`,
+$`[x_0] \mapsto [x_0 \cdot x]`. -/
 private theorem exists_differential_eq_of_op_m_smul {j : ℤ} (hj : j ≠ -1) {α : 𝓕}
     (hα : α ∈ DGRightModuleCat.grading 𝓕 j) (hdα : DGRightModuleCat.differential 𝓕 α = 0) {w : 𝓕}
     (hw : DGRightModuleCat.differential 𝓕 w = op (TwistingCocycle.m 𝔪 p q) • α) :
@@ -269,7 +278,8 @@ private theorem exists_differential_eq_of_op_m_smul {j : ℤ} (hj : j ≠ -1) {�
     exact ⟨e, by rw [hr, zero_smul, zero_add]⟩
   · exact ⟨0, by rw [map_zero, eq_zero_of_pos hpos hα]⟩
 
-/-- A cycle `β` of `C_*(F')` of degree `-j`, `j ≥ 2`, is a boundary, hence `0 x' + d w`. -/
+/-- A cycle {lean}`β` of $`C_*(F')` of degree $`-j`, $`j \ge 2`, is a boundary, hence $`0 x' + d w`.
+-/
 private theorem exists_op_m_smul_add_eq_of_le {j : ℤ} (hj : j ≤ -2) {β : 𝓕}
     (hβ : β ∈ DGRightModuleCat.grading 𝓕 j) (hdβ : DGRightModuleCat.differential 𝓕 β = 0) :
     ∃ α w, DGRightModuleCat.differential 𝓕 α = 0 ∧
@@ -278,9 +288,9 @@ private theorem exists_op_m_smul_add_eq_of_le {j : ℤ} (hj : j ≤ -2) {β : �
   exact ⟨0, w, map_zero _, by rw [smul_zero, zero_add]⟩
 
 include ha hS x₀ in
-/-- **Right multiplication by the entry of the cocycle is onto in cohomology** in every degree
-other than `0`: every cycle `β` of `C_*(F')` is `α x' + d w` for a cycle `α`. In degree `-1` this
-is the surjectivity of `H₀(F') → H₁(F')`, `[x₀] ↦ [x₀ · x]`. -/
+/-- *Right multiplication by the entry of the cocycle is onto in cohomology* in every degree other
+than $`0`: every cycle {lean}`β` of $`C_*(F')` is $`\alpha x' + d w` for a cycle $`\alpha`. In
+degree $`-1` this is the surjectivity of $`H_0(F') \to H_1(F')`, $`[x_0] \mapsto [x_0 \cdot x]`. -/
 private theorem exists_op_m_smul_add_eq {j : ℤ} (hj : j ≠ 0) {β : 𝓕}
     (hβ : β ∈ DGRightModuleCat.grading 𝓕 j) (hdβ : DGRightModuleCat.differential 𝓕 β = 0) :
     ∃ α w, DGRightModuleCat.differential 𝓕 α = 0 ∧
@@ -300,15 +310,15 @@ private theorem exists_op_m_smul_add_eq {j : ℤ} (hj : j ≠ 0) {β : 𝓕}
   · exact ⟨0, 0, map_zero _, by
       rw [smul_zero, map_zero, add_zero, eq_zero_of_pos (by omega) hβ]⟩
 
-/-! ### Degrees other than `0` and `-3` -/
+/-! ### Degrees other than $`0` and $`-3` -/
 
 include hp hq ha hS in
-/-- **The DG Morse complex of `S²` with coefficients in the DG local system of the Hopf fibration
-has no homology outside the degrees `0` and `-3`.** If the entry of the Barraud–Cornea cocycle of
-the height function on `S²` is homologous to `a x` for a unit `a` and the attaching cycle `x` of the
-top cell, then every cycle of the DG Morse complex with coefficients in `C_*(F')`, of total degree
-`n ∉ {0, -3}`, is a boundary. Like the homology of the total space `S³`, the DG Morse homology
-vanishes in these degrees. -/
+/-- *The DG Morse complex of $`S^2` with coefficients in the DG local system of the Hopf fibration
+has no homology outside the degrees $`0` and $`-3`.* If the entry of the Barraud–Cornea cocycle of
+the height function on $`S^2` is homologous to $`a x` for a unit {lean}`a` and the attaching cycle
+$`x` of the top cell, then every cycle of the DG Morse complex with coefficients in $`C_*(F')`, of
+total degree $`n \notin \{0, -3\}`, is a boundary. Like the homology of the total space $`S^3`, the
+DG Morse homology vanishes in these degrees. -/
 theorem exists_twistedDifferential_eq_hopfSphere2 {n : ℤ} (hn₀ : n ≠ 0) (hn₃ : n ≠ -3)
     {u : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hu : u ∈ T n) (hDu : D u = 0) :
     ∃ w, D w = u := by
@@ -322,15 +332,15 @@ theorem exists_twistedDifferential_eq_hopfSphere2 {n : ℤ} (hn₀ : n ≠ 0) (h
   · rw [manifoldMorseIndex_sphereHeight_of_coe_eq_neg hq, Nat.cast_zero, add_zero] at hβ
     exact exists_op_m_smul_add_eq ha hS x₀ hn₀ hβ hdβ
 
-/-! ### Degree `0` -/
+/-! ### Degree $`0` -/
 
 section DegreeZero
 
 variable [DecidableEq (criticalPoints (𝓡 2) (sphereHeight v))]
 
 include hp hq in
-/-- **The point at the south pole is a cycle of the DG Morse complex**: `x₀ ⊗ q` is a cycle of
-degree `0`. -/
+/-- *The point at the south pole is a cycle of the DG Morse complex*: $`x_0 \otimes q` is a cycle of
+degree $`0`. -/
 theorem twistedDifferential_single_hopfSphere2 : D (Pi.single q α₀) = 0 := by
   have hpq : p ≠ q := ne_of_coe_eq_of_coe_eq_neg hp hq
   funext z
@@ -339,10 +349,10 @@ theorem twistedDifferential_single_hopfSphere2 : D (Pi.single q α₀) = 0 := by
   · simp [twistedDifferential_apply_right hp hq, hpq]
 
 include hp hq in
-/-- **The homology of the DG Morse complex in degree `0` is generated by the point at the south
-pole**: every vector `u` of total degree `0` is a cycle, equal to `r (x₀ ⊗ q) + D w`. Its
-coefficient of `p` has the positive degree `2`, so it vanishes, and its coefficient of `q` is
-`r x₀ + d e`, since `H₀(F')` is generated by the class of a point. -/
+/-- *The homology of the DG Morse complex in degree $`0` is generated by the point at the south
+pole*: every vector {lean}`u` of total degree $`0` is a cycle, equal to $`r (x_0 \otimes q) + D w`.
+Its coefficient of {lean}`p` has the positive degree $`2`, so it vanishes, and its coefficient of
+{lean}`q` is $`r x_0 + d e`, since $`H_0(F')` is generated by the class of a point. -/
 theorem exists_smul_single_add_twistedDifferential_eq_hopfSphere2
     {u : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hu : u ∈ T 0) :
     ∃ (r : k) (w : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕),
@@ -360,10 +370,12 @@ theorem exists_smul_single_add_twistedDifferential_eq_hopfSphere2
   · simp [twistedDifferential_apply_right hp hq, hpq, he]
 
 include hp hq in
-/-- **No nonzero multiple of the point at the south pole is a boundary** of the DG Morse complex: if
-`r (x₀ ⊗ q)` is the twisted differential of a vector of total degree `-1`, then `r = 0`. With
-`TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`, the DG
-Morse homology in degree `0` is free of rank one, like the homology `H₀(S³)` of the total space. -/
+/-- *No nonzero multiple of the point at the south pole is a boundary* of the DG Morse complex: if
+$`r (x_0 \otimes q)` is the twisted differential of a vector of total degree $`-1`, then $`r = 0`.
+With
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_smul_single_add_twistedDifferential_eq_hopfSphere2`,
+the DG Morse homology in degree $`0` is free of rank one, like the homology $`H_0(S^3)` of the total
+space. -/
 theorem eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2 {r : k}
     {w : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hw : w ∈ T (-1))
     (hDw : D w = r • Pi.single q α₀) : r = 0 := by
@@ -377,13 +389,13 @@ theorem eq_zero_of_twistedDifferential_eq_smul_single_hopfSphere2 {r : k}
 
 end DegreeZero
 
-/-! ### Degree `-3` -/
+/-! ### Degree $`-3` -/
 
 include hp hq in
-/-- **A cycle of degree `-3` with the attaching cycle acting on a point at the north pole.** There
-is a cycle `g` of the DG Morse complex of total degree `-3` whose coefficient of `p` is `x₀ · x`:
-the product `(x₀ · x) x'` is a cycle of `C_*(F')` of degree `-2`, hence a boundary `d c`, and
-`g = (x₀ · x) ⊗ p + c ⊗ q`. -/
+/-- *A cycle of degree $`-3` with the attaching cycle acting on a point at the north pole.* There is
+a cycle $`g` of the DG Morse complex of total degree $`-3` whose coefficient of {lean}`p` is
+$`x_0 \cdot x`: the product $`(x_0 \cdot x) x'` is a cycle of $`C_*(F')` of degree $`-2`, hence a
+boundary $`d c`, and $`g = (x_0 \cdot x) \otimes p + c \otimes q`. -/
 theorem exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2 :
     ∃ g ∈ T (-3), D g = 0 ∧ g p = α₁ := by
   classical
@@ -416,12 +428,12 @@ theorem exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2 :
     · simp [twistedDifferential_apply_right hp hq, hpq, hpq.symm, hdc', κ]
 
 include hp hq in
-/-- **The homology of the DG Morse complex in degree `-3` is generated by one cycle.** Let `g` be a
-cycle of total degree `-3` whose coefficient of `p` is `x₀ · x`, which exists by
-`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`.
-Every cycle `u` of total degree `-3` is `r g + D w`: its coefficient of `p` is a `1`-cycle of `F'`,
-so `r (x₀ · x) + d e`, and `u - r g` has a boundary as coefficient of `p`, while every `3`-cycle of
-`F'` is a boundary. -/
+/-- *The homology of the DG Morse complex in degree $`-3` is generated by one cycle.* Let {lean}`g`
+be a cycle of total degree $`-3` whose coefficient of {lean}`p` is $`x_0 \cdot x`, which exists by
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`.
+Every cycle {lean}`u` of total degree $`-3` is $`r g + D w`: its coefficient of {lean}`p` is a
+$`1`-cycle of $`F'`, so $`r (x_0 \cdot x) + d e`, and $`u - r g` has a boundary as coefficient of
+{lean}`p`, while every $`3`-cycle of $`F'` is a boundary. -/
 theorem exists_smul_add_twistedDifferential_eq_hopfSphere2
     {g : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hg : g ∈ T (-3)) (hDg : D g = 0)
     (hgp : g p = α₁) {u : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hu : u ∈ T (-3))
@@ -447,12 +459,13 @@ theorem exists_smul_add_twistedDifferential_eq_hopfSphere2
   exact ⟨r, w, by rw [hw, add_sub_cancel]⟩
 
 include hp hq in
-/-- **No nonzero multiple of the generator of degree `-3` is a boundary** of the DG Morse complex:
-for a vector `g` whose coefficient of `p` is `x₀ · x`, if `r g` is a twisted differential, then
-`r = 0`, since the coefficient of `p` of a twisted differential is a boundary of `C_*(F')` and
-`r (x₀ · x)` is not one unless `r = 0`. With
-`TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`, the DG Morse
-homology in degree `-3` is free of rank one, like the homology `H₃(S³)` of the total space. -/
+/-- *No nonzero multiple of the generator of degree $`-3` is a boundary* of the DG Morse complex:
+for a vector {lean}`g` whose coefficient of {lean}`p` is $`x_0 \cdot x`, if $`r g` is a twisted
+differential, then $`r = 0`, since the coefficient of {lean}`p` of a twisted differential is a
+boundary of $`C_*(F')` and $`r (x_0 \cdot x)` is not one unless $`r = 0`. With
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_smul_add_twistedDifferential_eq_hopfSphere2`, the DG
+Morse homology in degree $`-3` is free of rank one, like the homology $`H_3(S^3)` of the total
+space. -/
 theorem eq_zero_of_twistedDifferential_eq_smul_hopfSphere2
     {g : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hgp : g p = α₁) {r : k}
     {w : criticalPoints (𝓡 2) (sphereHeight v) → 𝓕} (hDw : D w = r • g) : r = 0 := by
@@ -476,14 +489,15 @@ local notation "μ" => hX.dgMorseMaxComponent (isMorse_sphereHeight v) hdense h�
     (Eq.symm finrank_euclideanSpace_fin)) (-3)
 
 include hp in
-/-- **The component at the maximum of the generator of degree `-3` is the class of the fibre.** Let
-`g` be a cycle of the DG Morse complex of total degree `-3` whose coefficient of `p` is `x₀ · x`,
-as `TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`
-provides. The component at the maximum sends its class to the class of `x₀ · x` in
-`H^{-1}(C_*(F')) = H₁(F')`, a generator of the homology of the circle fibre of the Hopf map
-(`TauCeti.exists_smul_op_sphereAttachingChain_smul_point_add_eq_hopfSphere2`). This is the DG Morse
-form of `j_![S³] = [S¹]`, with the component at the maximum in the place of the shriek map of the
-inclusion of a point. -/
+/-- *The component at the maximum of the generator of degree $`-3` is the class of the fibre.* Let
+{lean}`g` be a cycle of the DG Morse complex of total degree $`-3` whose coefficient of {lean}`p` is
+$`x_0 \cdot x`, as
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2`
+provides. The component at the maximum sends its class to the class of $`x_0 \cdot x` in
+$`H^{-1}(C_*(F')) = H_1(F')`, a generator of the homology of the circle fibre of the Hopf map
+({name}`TauCeti.exists_smul_op_sphereAttachingChain_smul_point_add_eq_hopfSphere2`). This is the DG
+Morse form of $`j_![S^3] = [S^1]`, with the component at the maximum in the place of the shriek map
+of the inclusion of a point. -/
 theorem coe_dgMorseMaxComponent_homologyπ_hopfSphere2 (g : (𝒦).X (-3))
     (hg : ((𝒦).d (-3) (-3 + 1)).hom g = 0) (hgp : (𝒦e (-3) g : _ → 𝓕) p = α₁) :
     (μ (((𝒦).homologyπ (-3)).hom ((𝒦).moduleCatCyclesMk g (-3 + 1) (by simp) hg)) :
@@ -496,9 +510,9 @@ theorem coe_dgMorseMaxComponent_homologyπ_hopfSphere2 (g : (𝒦).X (-3))
   exact congrArg _ (Subtype.ext hgp)
 
 include hp hq in
-/-- The component at the maximum is injective in degree `-3`: a class `[u]` whose coefficient
-`u p` is a boundary is `r [g] + D w` with `r (x₀ · x)` a boundary, so `r = 0` and `u` is a
-boundary. -/
+/-- The component at the maximum is injective in degree $`-3`: a class $`[u]` whose coefficient
+$`u(p)` is a boundary is $`r [g] + D w` with $`r (x_0 \cdot x)` a boundary, so $`r = 0` and $`u` is
+a boundary. -/
 private theorem injective_dgMorseMaxComponent_hopfSphere2 : Function.Injective μ := by
   obtain ⟨x₀⟩ := nonempty_fiber_hopfSphere2 h
   obtain ⟨g, hgT, hDg, hgp⟩ := exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2
@@ -526,8 +540,8 @@ private theorem injective_dgMorseMaxComponent_hopfSphere2 : Function.Injective �
   exact hy
 
 include hp hq in
-/-- The component at the maximum is onto in degree `-3`: a class of `H₁(F')` is `r [x₀ · x]`, the
-component at the maximum of the class of `r g`. -/
+/-- The component at the maximum is onto in degree $`-3`: a class of $`H_1(F')` is
+$`r [x_0 \cdot x]`, the component at the maximum of the class of $`r g`. -/
 private theorem surjective_dgMorseMaxComponent_hopfSphere2 : Function.Surjective μ := by
   obtain ⟨x₀⟩ := nonempty_fiber_hopfSphere2 h
   obtain ⟨g, hgT, hDg, hgp⟩ := exists_twistedDifferential_eq_zero_and_apply_eq_hopfSphere2
@@ -552,31 +566,31 @@ private theorem surjective_dgMorseMaxComponent_hopfSphere2 : Function.Surjective
   abel
 
 include hp hq in
-/-- **The component at the maximum is an isomorphism in degree `-3`**: it maps the DG Morse
-homology of `S²` with coefficients in the DG local system `C_*(F')` of the Hopf fibration,
-in total degree `-3`, bijectively onto `H^{-1}(C_*(F')) = H₁(F')`. Both are free of rank one, on
-the class of a cycle `g` whose coefficient of `p` is `x₀ · x` and on the class of `x₀ · x`
-(`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`). In the
-homological grading it is a map `H₃ → H₁(F')` from the DG Morse homology in the degree of the
-fundamental class of the total space `S³`, which stands in the place of the shriek map of the
-inclusion of a point of `S²`; that identification is not made here. It holds for every twisting
-chain system: unlike the vanishing in the degrees `-1` and `-2`, it does not need the
+/-- *The component at the maximum is an isomorphism in degree $`-3`*: it maps the DG Morse homology
+of $`S^2` with coefficients in the DG local system $`C_*(F')` of the Hopf fibration, in total degree
+$`-3`, bijectively onto $`H^{-1}(C_*(F')) = H_1(F')`. Both are free of rank one, on the class of a
+cycle $`g` whose coefficient of {lean}`p` is $`x_0 \cdot x` and on the class of $`x_0 \cdot x`
+({name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_homologyπ_hopfSphere2`). In the
+homological grading it is a map $`H_3 \to H_1(F')` from the DG Morse homology in the degree of the
+fundamental class of the total space $`S^3`, which stands in the place of the shriek map of the
+inclusion of a point of $`S^2`; that identification is not made here. It holds for every twisting
+chain system: unlike the vanishing in the degrees $`-1` and $`-2`, it does not need the
 Barraud–Cornea entry to be a unit multiple of the attaching cycle. -/
 theorem bijective_dgMorseMaxComponent_hopfSphere2 : Function.Bijective μ :=
   ⟨injective_dgMorseMaxComponent_hopfSphere2 hp hq,
     surjective_dgMorseMaxComponent_hopfSphere2 hp hq⟩
 
 include hp hq in
-/-- **Every nonzero class of degree `-3` is detected on the top column** `E^∞_{2,*}` of the index
-spectral sequence of the DG Morse complex of `S²` with coefficients in the DG local system of the
-Hopf fibration. Barraud, Damian, Humilière and Oancea characterize the classes living over the
-fundamental class of the base as those detected on this top column (their Proposition 2.6), so this
-is the DG Morse form of the statement that the class of `S³` lives over that of `S²`. The north
-pole is the only critical point of maximal index, so the
-top column detects exactly the classes with nonzero component at the maximum
-(`TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_eq_zero_iff_dgMorseMaxComponent_eq_zero`),
-and in degree `-3` this component is injective
-(`TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`). -/
+/-- *Every nonzero class of degree $`-3` is detected on the top column* $`E^{\infty}_{2,\cdot}` of
+the index spectral sequence of the DG Morse complex of $`S^2` with coefficients in the DG local
+system of the Hopf fibration. Barraud, Damian, Humilière and Oancea characterize the classes living
+over the fundamental class of the base as those detected on this top column (their Proposition 2.6),
+so this is the DG Morse form of the statement that the class of $`S^3` lives over that of $`S^2`.
+The north pole is the only critical point of maximal index, so the top column detects exactly the
+classes with nonzero component at the maximum
+({name}`TauCeti.IsAdaptedPseudoGradient.indexToTopColumnEInfty_eq_zero_iff_dgMorseMaxComponent_eq_zero`),
+and in degree $`-3` this component is injective
+({name}`TauCeti.IsAdaptedPseudoGradient.bijective_dgMorseMaxComponent_hopfSphere2`). -/
 theorem indexToTopColumnEInfty_ne_zero_hopfSphere2 {α : (𝒦).homology (-3)} (hα : α ≠ 0) :
     ((𝔪).indexToTopColumnEInfty (DGRightModuleCat.differential 𝓕)
         (DGRightModuleCat.isDGRightModule 𝓕)

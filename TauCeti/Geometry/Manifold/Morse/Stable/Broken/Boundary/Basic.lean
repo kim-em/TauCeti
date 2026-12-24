@@ -9,97 +9,109 @@ public import TauCeti.Geometry.Manifold.Morse.Gluing.Compactification
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 import TauCeti.Geometry.Manifold.Morse.Stable.TrajectorySpace
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary and the interior of the spaces of broken trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X`, and record broken trajectories by their points on the levels of a family
-`c : ι → ℝ` none of which is a critical value. For critical points `x ≠ y` the space
-`L(x, y)` of broken trajectories from `x` to `y`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) has as boundary
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) the broken trajectories that
-are not unbroken, and the composition maps
-`L(x, z) × L(z, y) → L(x, y)` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComp`)
-concatenate at a critical point `z`. This file proves the point-set facts about these spaces that
-the existence of representing chain systems of fundamental chains asks of a family of compactified
-moduli spaces (`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X`, and record broken trajectories by their points on the levels of a family
+$`c : \iota \to \mathbb{R}` none of which is a critical value. For critical points $`x \ne y` the
+space $`L(x, y)` of broken trajectories from $`x` to $`y`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) has as boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) the broken trajectories
+that are not unbroken, and the composition maps $`L(x, z) \times L(z, y) \to L(x, y)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComp`) concatenate at a critical
+point $`z`. This file proves the point-set facts about these spaces that the existence of
+representing chain systems of fundamental chains asks of a family of compactified moduli spaces
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_subsingleton_units`).
 
-* **The boundary is the union of the faces.** Every broken trajectory from `x` to `y` that is not
+* *The boundary is the union of the faces.* Every broken trajectory from $`x` to $`y` that is not
   unbroken is a concatenation at its first breaking point
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_subset_iUnion_range`), and
-  conversely every concatenation lies in the boundary when the levels are dense between the
-  critical values. So
-  `∂L(x, y) = ⋃_z L(x, z) × L(z, y)`
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_eq_iUnion_range`).
-* **The faces meet only along their boundaries.** A concatenation at `z` is its first factor above
-  the level of `z` and its second factor below it, so concatenation and the composition maps are
-  injective (`TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceConcat`,
-  `TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceComp`) and carry the
-  boundary of `L(x, z) × L(z, y)` off the image of its interior. For `z' ≠ z` the face of `z'`
-  misses the image of the interior of `L(x, z) × L(z, y)`
-  (`TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseBrokenTrajectorySpaceComp_image`): on a
-  suitable level its points lie on a broken trajectory ending at `z'` and on an unbroken trajectory
-  ending at `z` or at `y`, which never meet.
-* **The spaces are compact.** Under the Morse–Smale condition and for countably many levels,
-  `L(x, y)` is the closure of the records of unbroken trajectories
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpace_eq_closure`, from
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`), hence closed in
-  the compact space of all records
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectorySpace`) and compact
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseBrokenTrajectorySpace`).
-* **The boundary is closed.** A Morse function on a compact manifold has finitely many critical
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_subset_iUnion_range`),
+  and conversely every concatenation lies in the boundary when the levels are dense between the
+  critical values. So $`\partial L(x, y) = \bigcup_z L(x, z) \times L(z, y)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_eq_iUnion_range`).
+* *The faces meet only along their boundaries.* A concatenation at $`z` is its first factor above
+  the level of $`z` and its second factor below it, so concatenation and the composition maps are
+  injective ({forward}`TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceConcat`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceComp`) and carry the
+  boundary of $`L(x, z) \times L(z, y)` off the image of its interior. For $`z' \ne z` the face of
+  $`z'` misses the image of the interior of $`L(x, z) \times L(z, y)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseBrokenTrajectorySpaceComp_image`):
+  on a suitable level its points lie on a broken trajectory ending at $`z'` and on an unbroken
+  trajectory ending at $`z` or at $`y`, which never meet.
+* *The spaces are compact.* Under the Morse–Smale condition and for countably many levels,
+  $`L(x, y)` is the closure of the records of unbroken trajectories
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpace_eq_closure`,
+  from {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`), hence
+  closed in the compact space of all records
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectorySpace`) and
+  compact
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseBrokenTrajectorySpace`).
+* *The boundary is closed.* A Morse function on a compact manifold has finitely many critical
   points, so the boundary is a finite union of images of compact spaces
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectorySpaceBoundary`).
-* **The interior is the space of unparametrized trajectories.** The space of unparametrized
-  trajectories from `x` to `y`, the quotient of `W^u(x) ∩ W^s(y)` by the flow, embeds onto the
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectorySpaceBoundary`).
+* *The interior is the space of unparametrized trajectories.* The space of unparametrized
+  trajectories from $`x` to $`y`, the quotient of $`W^u(x) \cap W^s(y)` by the flow, embeds onto the
   complement of the boundary, which is open
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpenEmbedding_orbitQuotient`). Under
-  the Morse–Smale condition this quotient is a manifold of dimension `ind x - ind y - 1`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_orbitQuotient`), so the
-  unbroken trajectories form a topological manifold modelled on `ℝ^(ind x - ind y - 1)`
-  (`IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary`). When
-  `ind x ≤ ind y + 1` nothing is broken and this manifold has dimension zero, so `L(x, y)` is
-  discrete (`IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace`).
-* **The interior is a level slice.** For a level `c i` of the family strictly between `f y` and
-  `f x`, reading an unbroken trajectory on that level is a homeomorphism from the complement of the
-  boundary onto the level slice `W^u(x) ∩ W^s(y) ∩ {f = c i}`
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryLevelHomeomorph`), the space on which the
-  trajectories are oriented.
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpenEmbedding_orbitQuotient`).
+  Under the Morse–Smale condition this quotient is a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isManifold_orbitQuotient`), so the
+  unbroken trajectories form a topological manifold modelled on
+  $`\mathbb{R}^{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary`).
+  When $`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1` nothing is broken and this manifold
+  has dimension zero, so $`L(x, y)` is discrete
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace)}`IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace`).
+* *The interior is a level slice.* For a level $`c(i)` of the family strictly between $`f(y)` and
+  $`f(x)`, reading an unbroken trajectory on that level is a homeomorphism from the complement of
+  the boundary onto the level slice $`W^u(x) \cap W^s(y) \cap \{f = c(i)\}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryLevelHomeomorph`), the space on
+  which the trajectories are oriented.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseBrokenTrajectorySpaceBoundary_eq_iUnion_range`: the boundary is the union of the images
-  of the composition maps.
-* `injective_morseBrokenTrajectorySpaceConcat`, `injective_morseBrokenTrajectorySpaceComp`:
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_eq_iUnion_range)}`morseBrokenTrajectorySpaceBoundary_eq_iUnion_range`:
+  the boundary is the union of the images of the composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceConcat)}`injective_morseBrokenTrajectorySpaceConcat`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.injective_morseBrokenTrajectorySpaceComp)}`injective_morseBrokenTrajectorySpaceComp`:
   concatenation and the composition maps are injective.
-* `disjoint_range_morseBrokenTrajectorySpaceComp_image`: distinct faces meet only along their
-  boundaries.
-* `disjoint_range_morseBrokenTrajectorySpaceComp_image_compl_prod_univ`: a face misses the
-  concatenations at a critical point of no larger value whose first factor is unbroken.
-* `IsMorseSmale.morseBrokenTrajectorySpace_eq_closure`: a space of broken trajectories is the
-  closure of the unbroken ones.
-* `IsMorseSmale.compactSpace_morseBrokenTrajectorySpace`: the spaces of broken trajectories are
-  compact.
-* `IsMorseSmale.isClosed_morseBrokenTrajectorySpaceBoundary`: their boundaries are closed.
-* `IsMorseSmale.exists_isOpenEmbedding_orbitQuotient`: the unparametrized trajectories form an open
-  subspace, the complement of the boundary.
-* `IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary`: the unbroken
-  trajectories form a manifold of dimension `ind x - ind y - 1`.
-* `IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace`: between consecutive indices the
-  space of broken trajectories is discrete.
-* `morseBrokenTrajectoryLevelHomeomorph` and `coe_morseBrokenTrajectoryLevelHomeomorph_apply`: the
-  unbroken trajectories, read on a level, are the level slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseBrokenTrajectorySpaceComp_image)}`disjoint_range_morseBrokenTrajectorySpaceComp_image`:
+  distinct faces meet only along their boundaries.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.disjoint_range_morseBrokenTrajectorySpaceComp_image_compl_prod_univ)}`disjoint_range_morseBrokenTrajectorySpaceComp_image_compl_prod_univ`:
+  a face misses the concatenations at a critical point of no larger value whose first factor is
+  unbroken.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpace_eq_closure)}`IsMorseSmale.morseBrokenTrajectorySpace_eq_closure`:
+  a space of broken trajectories is the closure of the unbroken ones.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.compactSpace_morseBrokenTrajectorySpace)}`IsMorseSmale.compactSpace_morseBrokenTrajectorySpace`:
+  the spaces of broken trajectories are compact.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isClosed_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.isClosed_morseBrokenTrajectorySpaceBoundary`:
+  their boundaries are closed.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpenEmbedding_orbitQuotient)}`IsMorseSmale.exists_isOpenEmbedding_orbitQuotient`:
+  the unparametrized trajectories form an open subspace, the complement of the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary`:
+  the unbroken trajectories form a manifold of dimension
+  $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace)}`IsMorseSmale.discreteTopology_morseBrokenTrajectorySpace`:
+  between consecutive indices the space of broken trajectories is discrete.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryLevelHomeomorph)}`morseBrokenTrajectoryLevelHomeomorph`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_morseBrokenTrajectoryLevelHomeomorph_apply)}`coe_morseBrokenTrajectoryLevelHomeomorph_apply`:
+  the unbroken trajectories, read on a level, are the level slice.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2 and Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
 -/
 
@@ -124,10 +136,11 @@ section Faces
 variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ}
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **Splitting a broken trajectory at its first breaking point.** A record of a broken trajectory
-through a chain `x 0, x 1, …, x (k + 2)` of critical points, with at least two components, is the
-concatenation at `x 1` of the record of its first component, an unbroken trajectory from `x 0` to
-`x 1`, and the record of the broken trajectory formed by the other components. -/
+/-- *Splitting a broken trajectory at its first breaking point.* A record of a broken trajectory
+through a chain $`x 0, x 1, \ldots, x (k + 2)` of critical points, with at least two components, is
+the concatenation at {lean}`x 1` of the record of its first component, an unbroken trajectory from
+{lean}`x 0` to {lean}`x 1`, and the record of the broken trajectory formed by the other components.
+-/
 private theorem exists_concatLevelRecords_eq_of_chain {k : ℕ} {x : Fin (k + 2 + 1) → M}
     {z : Fin (k + 2) → M} {p r : M} {w : c ⁻¹' Ioo (f r) (f p) → M} (hx0 : x 0 = p)
     (hxk : x (Fin.last (k + 2)) = r) (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0)
@@ -153,9 +166,9 @@ private theorem exists_concatLevelRecords_eq_of_chain {k : ℕ} {x : Fin (k + 2 
     · exact concatLevelRecords_of_gt _ _ _ h
     · exact concatLevelRecords_of_lt _ _ _ h
 
-/-- **The boundary consists of concatenations.** A broken trajectory from `x` to `y` that is not
-unbroken is the concatenation, at its first breaking point `z`, of a trajectory from `x` to `z` and
-a broken trajectory from `z` to `y`. -/
+/-- *The boundary consists of concatenations.* A broken trajectory from {lean}`x` to {lean}`y` that
+is not unbroken is the concatenation, at its first breaking point $`z`, of a trajectory from
+{lean}`x` to $`z` and a broken trajectory from $`z` to {lean}`y`. -/
 theorem morseBrokenTrajectorySpaceBoundary_subset_iUnion_range (x y : criticalPoints 𝓘(ℝ, E) f) :
     hX.morseBrokenTrajectorySpaceBoundary c x y ⊆
       ⋃ z, range (hX.morseBrokenTrajectorySpaceComp hc x z y) := by
@@ -183,9 +196,9 @@ theorem morseBrokenTrajectorySpaceBoundary_subset_iUnion_range (x y : criticalPo
   rw [coe_morseBrokenTrajectorySpaceComp_apply]
   exact hw'
 
-/-- **The boundary of a space of broken trajectories is the union of its faces**, the images of
-the composition maps `L(x, z) × L(z, y) → L(x, y)`, when the levels are dense between the critical
-values. -/
+/-- *The boundary of a space of broken trajectories is the union of its faces*, the images of the
+composition maps $`L(x, z) \times L(z, y) \to L(x, y)`, when the levels are dense between the
+critical values. -/
 theorem morseBrokenTrajectorySpaceBoundary_eq_iUnion_range
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
     (x y : criticalPoints 𝓘(ℝ, E) f) :
@@ -195,8 +208,8 @@ theorem morseBrokenTrajectorySpaceBoundary_eq_iUnion_range
     iUnion_subset fun z ↦ range_subset_iff.2 fun w ↦
       hX.morseBrokenTrajectorySpaceComp_mem_morseBrokenTrajectorySpaceBoundary hc hdense x z y w
 
-/-- **Concatenation is injective.** A concatenation at `z` is its first factor on the levels above
-`f z` and its second factor on the levels below. -/
+/-- *Concatenation is injective.* A concatenation at {lean}`z` is its first factor on the levels
+above {lean}`f z` and its second factor on the levels below. -/
 theorem injective_morseBrokenTrajectorySpaceConcat {x z y : M} (hz : ∀ i, c i ≠ f z) :
     Function.Injective (hX.morseBrokenTrajectorySpaceConcat (x := x) (y := y) hz) := by
   rintro ⟨a, b⟩ ⟨a', b'⟩ hab
@@ -217,9 +230,10 @@ theorem injective_morseBrokenTrajectorySpaceConcat {x z y : M} (hz : ∀ i, c i 
       concatLevelRecords_of_gt (i := ⟨i, hi₁, hi₂.trans hxz⟩) _ _ _ hi₂] at h
     exact h
 
-/-- **The composition maps are injective.** A concatenation at `z` is its first factor on the
-levels above `f z` and its second factor on the levels below. So the composition map carries the
-boundary `∂L(x, z) × L(z, y) ∪ L(x, z) × ∂L(z, y)` of the product off the image of its interior. -/
+/-- *The composition maps are injective.* A concatenation at {lean}`z` is its first factor on the
+levels above {lean}`f z` and its second factor on the levels below. So the composition map carries
+the boundary $`\partial L(x, z) \times L(z, y) \cup L(x, z) \times \partial L(z, y)` of the product
+off the image of its interior. -/
 theorem injective_morseBrokenTrajectorySpaceComp (x z y : criticalPoints 𝓘(ℝ, E) f) :
     Function.Injective (hX.morseBrokenTrajectorySpaceComp hc x z y) := by
   -- The composition map at `z` has the records of concatenation at `z`.
@@ -229,11 +243,11 @@ theorem injective_morseBrokenTrajectorySpaceComp (x z y : criticalPoints 𝓘(�
   rw [h]
   exact hX.injective_morseBrokenTrajectorySpaceConcat _
 
-/-- **A face misses the concatenations at a lower critical point that start unbroken.** For
-critical points `z' ≠ z` with `f z ≤ f z'`, and levels dense between the critical values, no
-concatenation at `z'` is a concatenation at `z` whose first factor is an unbroken trajectory: on a
-level between `f z'` and `f x` the first would lie on a broken trajectory ending at `z'` and the
-second on an unbroken one ending at `z`. -/
+/-- *A face misses the concatenations at a lower critical point that start unbroken.* For critical
+points $`z' \ne z` with {lean}`f z ≤ f z'`, and levels dense between the critical values, no
+concatenation at {lean}`z'` is a concatenation at {lean}`z` whose first factor is an unbroken
+trajectory: on a level between {lean}`f z'` and $`f(x)` the first would lie on a broken trajectory
+ending at {lean}`z'` and the second on an unbroken one ending at {lean}`z`. -/
 theorem disjoint_range_morseBrokenTrajectorySpaceComp_image_compl_prod_univ
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
     {x z' z y : criticalPoints 𝓘(ℝ, E) f} (hz : z' ≠ z) (hle : f z ≤ f z') :
@@ -256,9 +270,9 @@ theorem disjoint_range_morseBrokenTrajectorySpaceComp_image_compl_prod_univ
   exact hX.apply_ne_of_mem_morseBrokenTrajectoryRecords_of_mem_morseTrajectoryRecords_of_le ha
     ha₀ hle (Subtype.coe_injective.ne hz) _ _ h₀.symm
 
-/-- **Distinct open faces are disjoint.** For critical points `z' ≠ z`, and levels dense between
-the critical values, no concatenation at `z'` is a concatenation at `z` of two unbroken
-trajectories: the face of `z'` misses the interior of the face of `z`. -/
+/-- *Distinct open faces are disjoint.* For critical points $`z' \ne z`, and levels dense between
+the critical values, no concatenation at {lean}`z'` is a concatenation at {lean}`z` of two unbroken
+trajectories: the face of {lean}`z'` misses the interior of the face of {lean}`z`. -/
 theorem disjoint_range_morseBrokenTrajectorySpaceComp_image
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
     {x z' z y : criticalPoints 𝓘(ℝ, E) f} (hz : z' ≠ z) :
@@ -295,10 +309,10 @@ section LevelSlice
 
 variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ}
 
-/-- **The unbroken trajectories are a level slice.** For critical points `x` and `y` and a level
-`c i` of the family strictly between `f y` and `f x`, reading an unbroken trajectory of
-`L(x, y)` on that level is a homeomorphism from the complement of the boundary onto the level slice
-`W^u(x) ∩ W^s(y) ∩ {f = c i}`. -/
+/-- *The unbroken trajectories are a level slice.* For critical points {lean}`x` and {lean}`y` and a
+level {lean}`c i` of the family strictly between {lean}`f y` and {lean}`f x`, reading an unbroken
+trajectory of $`L(x, y)` on that level is a homeomorphism from the complement of the boundary onto
+the level slice $`W^u(x) \cap W^s(y) \cap \{f = c(i)\}`. -/
 private theorem exists_homeomorph_compl_morseBrokenTrajectorySpaceBoundary
     {x y : criticalPoints 𝓘(ℝ, E) f} (i : c ⁻¹' Ioo (f y) (f x)) :
     ∃ Φ : ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ ≃ₜ
@@ -325,18 +339,18 @@ private theorem exists_homeomorph_compl_morseBrokenTrajectorySpaceBoundary
         notMem_morseBrokenTrajectorySpaceBoundary.2 hw⟩, rfl⟩
   exact ⟨(hg.toHomeomorph.trans (Homeomorph.setCongr hrange)).trans Φ, fun w ↦ hΦ _⟩
 
-/-- **The level-slice reading of the unbroken trajectories**: for critical points `x` and `y`
-and a level `c i` of the family strictly between `f y` and `f x`, the homeomorphism from the
-unbroken trajectories of `L(x, y)` onto the level slice `W^u(x) ∩ W^s(y) ∩ {f = c i}` sending a
-trajectory to its point on that level
-(`TauCeti.IsAdaptedPseudoGradient.coe_morseBrokenTrajectoryLevelHomeomorph_apply`). -/
+/-- *The level-slice reading of the unbroken trajectories*: for critical points {lean}`x` and
+{lean}`y` and a level {lean}`c i` of the family strictly between {lean}`f y` and {lean}`f x`, the
+homeomorphism from the unbroken trajectories of $`L(x, y)` onto the level slice
+$`W^u(x) \cap W^s(y) \cap \{f = c(i)\}` sending a trajectory to its point on that level
+({forward}`TauCeti.IsAdaptedPseudoGradient.coe_morseBrokenTrajectoryLevelHomeomorph_apply`). -/
 noncomputable def morseBrokenTrajectoryLevelHomeomorph {x y : criticalPoints 𝓘(ℝ, E) f}
     (i : c ⁻¹' Ioo (f y) (f x)) :
     ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ ≃ₜ
       ↥(hX.flow.unstableSet x ∩ hX.flow.stableSet y ∩ {z | f z = c i}) :=
   (exists_homeomorph_compl_morseBrokenTrajectorySpaceBoundary hX i).choose
 
-/-- The level-slice reading sends an unbroken trajectory to its point on the level `c i`. -/
+/-- The level-slice reading sends an unbroken trajectory to its point on the level {lean}`c i`. -/
 @[simp]
 theorem coe_morseBrokenTrajectoryLevelHomeomorph_apply {x y : criticalPoints 𝓘(ℝ, E) f}
     (i : c ⁻¹' Ioo (f y) (f x)) (w : ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ) :
@@ -354,9 +368,9 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
   {c : ι → ℝ} (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 include h hf hc
 
-/-- **A space of broken trajectories is the closure of the unbroken ones.** For distinct points
-`x` and `y`, and countably many levels none of which is a critical value, `L(x, y)` is the closure
-of the records of the trajectories from `x` to `y`. -/
+/-- *A space of broken trajectories is the closure of the unbroken ones.* For distinct points
+{lean}`x` and {lean}`y`, and countably many levels none of which is a critical value, $`L(x, y)` is
+the closure of the records of the trajectories from {lean}`x` to {lean}`y`. -/
 theorem morseBrokenTrajectorySpace_eq_closure [Countable ι] {x y : M} (hxy : x ≠ y) :
     hX.morseBrokenTrajectorySpace c x y =
       closure (hX.morseTrajectoryRecords x y ((c ⁻¹' Ioo (f y) (f x)).domRestrict c)) := by
@@ -366,7 +380,7 @@ theorem morseBrokenTrajectorySpace_eq_closure [Countable ι] {x y : M} (hxy : x 
     (mfderiv_ne_zero_of_apply_eq fun i ↦ hc i.val) fun i ↦ i.property,
     and_iff_right hxy]
 
-/-- **The spaces of broken trajectories are closed** in the space of all records on their levels,
+/-- *The spaces of broken trajectories are closed* in the space of all records on their levels,
 for countably many levels none of which is a critical value. -/
 theorem isClosed_morseBrokenTrajectorySpace [Countable ι] (x y : M) :
     IsClosed (hX.morseBrokenTrajectorySpace c x y) := by
@@ -377,13 +391,13 @@ theorem isClosed_morseBrokenTrajectorySpace [Countable ι] (x y : M) :
   exact isClosed_const.inter <| h.isClosed_morseBrokenTrajectoryRecords hf
     (mfderiv_ne_zero_of_apply_eq fun i ↦ hc i.val) fun i ↦ i.property
 
-/-- **The spaces of broken trajectories are compact**, for countably many levels none of which is a
+/-- *The spaces of broken trajectories are compact*, for countably many levels none of which is a
 critical value. -/
 theorem isCompact_morseBrokenTrajectorySpace [Countable ι] (x y : M) :
     IsCompact (hX.morseBrokenTrajectorySpace c x y) :=
   (h.isClosed_morseBrokenTrajectorySpace hf hc x y).isCompact
 
-/-- **The spaces of broken trajectories are compact spaces**, for countably many levels none of
+/-- *The spaces of broken trajectories are compact spaces*, for countably many levels none of
 which is a critical value. -/
 theorem compactSpace_morseBrokenTrajectorySpace [Countable ι] (x y : M) :
     CompactSpace (hX.morseBrokenTrajectorySpace c x y) :=
@@ -392,7 +406,7 @@ theorem compactSpace_morseBrokenTrajectorySpace [Countable ι] (x y : M) :
 variable (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
 include hdense
 
-/-- **The boundary of a space of broken trajectories is closed**, for countably many levels, dense
+/-- *The boundary of a space of broken trajectories is closed*, for countably many levels, dense
 between the critical values, none of which is a critical value. It is the union of the images of
 the composition maps, finitely many since a Morse function on a compact manifold has finitely many
 critical points, each the image of a compact space. -/
@@ -406,11 +420,11 @@ theorem isClosed_morseBrokenTrajectorySpaceBoundary [Countable ι]
   have := h.compactSpace_morseBrokenTrajectorySpace hf hc z y
   exact (isCompact_range (hX.morseBrokenTrajectorySpaceComp hc x z y).continuous).isClosed
 
-/-- **The unparametrized trajectories form the interior of the space of broken trajectories.** For
-distinct critical points `x` and `y`, and countably many levels, dense between the critical values,
-none of which is a critical value, the space of unparametrized trajectories from `x` to `y`, the
-quotient of `W^u(x) ∩ W^s(y)` by the orbits of the flow, embeds as an open subspace of `L(x, y)`
-onto the complement of the boundary. -/
+/-- *The unparametrized trajectories form the interior of the space of broken trajectories.* For
+distinct critical points {lean}`x` and {lean}`y`, and countably many levels, dense between the
+critical values, none of which is a critical value, the space of unparametrized trajectories from
+{lean}`x` to {lean}`y`, the quotient of $`W^u(x) \cap W^s(y)` by the orbits of the flow, embeds as
+an open subspace of $`L(x, y)` onto the complement of the boundary. -/
 theorem exists_isOpenEmbedding_orbitQuotient [Countable ι] {x y : criticalPoints 𝓘(ℝ, E) f}
     (hxy : x ≠ y) :
     ∃ j : Quotient (Flow.connectingOrbitSetoid hX.flow x y) →
@@ -460,12 +474,13 @@ theorem exists_isOpenEmbedding_orbitQuotient [Countable ι] {x y : criticalPoint
   rw [hrange, isOpen_compl_iff]
   exact h.isClosed_morseBrokenTrajectorySpaceBoundary hf hc hdense x y
 
-/-- **The unbroken trajectories form a manifold of dimension `ind x - ind y - 1`.** For countably
-many levels, dense between the critical values and none of which is a critical value, the
-interior of the trajectory space `L(x, y)`, the records of its unbroken trajectories, is a
-topological manifold modelled on `ℝᵈ`, `d + ind y + 1 = ind x`: it is a copy of the space of
-unparametrized trajectories from `x` to `y`. When `ind x ≤ ind y` it is empty, and every `d`
-serves. -/
+/-- *The unbroken trajectories form a manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`.* For countably many levels, dense between the
+critical values and none of which is a critical value, the interior of the trajectory space
+$`L(x, y)`, the records of its unbroken trajectories, is a topological manifold modelled on
+$`\mathbb{R}^d`, $`d + \operatorname{ind}(y) + 1 = \operatorname{ind}(x)`: it is a copy of the space
+of unparametrized trajectories from {lean}`x` to {lean}`y`. When
+$`\operatorname{ind}(x) \le \operatorname{ind}(y)` it is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary [Countable ι]
     {x y : criticalPoints 𝓘(ℝ, E) f} {d : ℕ}
     (hd : manifoldMorseIndex 𝓘(ℝ, E) f y < manifoldMorseIndex 𝓘(ℝ, E) f x →
@@ -498,10 +513,11 @@ theorem nonempty_chartedSpace_compl_morseBrokenTrajectorySpaceBoundary [Countabl
         exact ⟨v, hv⟩
     exact ⟨ChartedSpace.empty _ _⟩
 
-/-- **Between consecutive indices the trajectory space is discrete.** For critical points `x` and
-`y` with `ind x ≤ ind y + 1`, no trajectory of `L(x, y)` is broken
-(`IsMorseSmale.morseBrokenTrajectorySpaceBoundary_eq_empty_of_le_add_one`), and the unbroken
-trajectories form a manifold of dimension zero. So `L(x, y)` is discrete: in index difference one
+/-- *Between consecutive indices the trajectory space is discrete.* For critical points {lean}`x`
+and {lean}`y` with $`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1`, no trajectory of
+$`L(x, y)` is broken
+({name}`IsMorseSmale.morseBrokenTrajectorySpaceBoundary_eq_empty_of_le_add_one`), and the unbroken
+trajectories form a manifold of dimension zero. So $`L(x, y)` is discrete: in index difference one
 it is the finite set of rigid trajectories. -/
 theorem discreteTopology_morseBrokenTrajectorySpace [Countable ι]
     {x y : criticalPoints 𝓘(ℝ, E) f}

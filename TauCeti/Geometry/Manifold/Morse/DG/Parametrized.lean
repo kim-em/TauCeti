@@ -7,94 +7,111 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.DirectMap
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parametrized cocycle along a homotopy over the coefficient space, and its chain homotopy
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale adapted pseudo-gradients `X₀` and `X₁`, let `Φ : [0, 1] × M → M'` be a homotopy, and
-let `θ : M' → Y` send every critical point of `f₁` to `y₀`. The continuation maps of DG Morse
-complexes along each map `Φ λ` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`)
-come from continuation chain systems on the spaces of broken continuation trajectories along
-`Φ λ`. The spaces of broken continuation trajectories along all the maps `Φ λ` at once
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) carry the parametrized chain systems
-(`TauCeti.ParametrizedChainSystem`) joining two such continuation chain systems at the ends
-`λ = 0` and `λ = 1`. This file evaluates these spaces into the Moore loops at `y₀`, and so carries
-a parametrized chain system to a parametrized cocycle, a chain homotopy between the two
-continuation maps.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale adapted pseudo-gradients $`X_0` and $`X_1`, let $`\Phi : [0, 1] \times M \to M'` be a
+homotopy, and let $`\theta : M' \to Y` send every critical point of $`f_1` to $`y_0`. The
+continuation maps of DG Morse complexes along each map $`\Phi(\lambda)`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`) come from continuation chain
+systems on the spaces of broken continuation trajectories along $`\Phi(\lambda)`. The spaces of
+broken continuation trajectories along all the maps $`\Phi(\lambda)` at once
+({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedSpace`) carry the parametrized chain
+systems ({name}`TauCeti.ParametrizedChainSystem`) joining two such continuation chain systems at the
+ends $`\lambda = 0` and $`\lambda = 1`. This file evaluates these spaces into the Moore loops at
+$`y_0`, and so carries a parametrized chain system to a parametrized cocycle, a chain homotopy
+between the two continuation maps.
 
-The two continuation cocycles must start from the same Barraud–Cornea cocycle on `M`, so the
-broken trajectories of `X₀` must be evaluated the same way along `Φ 0` and along `Φ 1`. This holds
-when the homotopy lies over `Y`: `θ (Φ (λ, x)) = ψ x` for a map `ψ : M → Y`, independent of `λ`,
-which sends every critical point of `f₀` to `y₀`. A constant homotopy is one, and so is every
-homotopy when `Y` is a point.
+The two continuation cocycles must start from the same Barraud–Cornea cocycle on $`M`, so the broken
+trajectories of $`X_0` must be evaluated the same way along $`\Phi 0` and along $`\Phi 1`. This
+holds when the homotopy lies over $`Y`: $`\theta(\Phi(\lambda, x)) = \psi(x)` for a map
+$`\psi : M \to Y`, independent of $`\lambda`, which sends every critical point of $`f_0` to $`y_0`.
+A constant homotopy is one, and so is every homotopy when $`Y` is a point.
 
-A configuration `(λ, a, b)` of the parametrized space from `p` to `r` is a broken half-trajectory
-`a` of `X₀` leaving `p` and a broken half-trajectory `b` of `-X₁` leaving `r` such that `Φ λ` sends
-the end of `a` to the end of `b`. Its Moore loop
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation`) is the Moore path of `a` mapped by
-`ψ`, followed by the reversed Moore path of `b` mapped by `θ`. At the parameter `λ` this is the
-Moore loop of the configuration `(a, b)` of the continuation space along `Φ λ`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceIncl`), and
-the evaluation is multiplicative along the composition maps
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceSourceComp`,
-`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceTargetComp`).
+A configuration $`(\lambda, a, b)` of the parametrized space from $`p` to $`r` is a broken
+half-trajectory $`a` of $`X_0` leaving $`p` and a broken half-trajectory $`b` of $`-X_1` leaving
+$`r` such that $`\Phi(\lambda)` sends the end of $`a` to the end of $`b`. Its Moore loop
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation`) is the Moore path of $`a`
+mapped by $`\psi`, followed by the reversed Moore path of $`b` mapped by $`\theta`. At the parameter
+$`\lambda` this is the Moore loop of the configuration $`(a, b)` of the continuation space along
+$`\Phi(\lambda)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceIncl`),
+and the evaluation is multiplicative along the composition maps
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceSourceComp`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceTargetComp`).
 
-Hence the push-forwards of the chains of a parametrized chain system `η` between continuation chain
-systems `T₀` along `Φ 0` and `T₁` along `Φ 1` form a parametrized cocycle
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`) between the continuation cocycles of
-`T₀` along `Φ 0` and of `T₁` along `Φ 1`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), both with the trajectories of `X₀`
-evaluated through `ψ`. Its homotopy (`TauCeti.ParametrizedCocycle.homotopy`) is a chain homotopy
-between the continuation maps of these two cocycles, for every DG local system on `(Y, y₀)`. These
-maps start from the DG Morse complex of `M` evaluated through `ψ`, while the maps
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` along `Φ 0` and `Φ 1` start from the
-complexes evaluated through `θ ∘ Φ 0` and `θ ∘ Φ 1`, which are equal to `ψ` but not definitionally.
-Read on the complex for `ψ` through these equalities, the continuation maps of DG Morse complexes
-along `Φ 0` and along `Φ 1` are chain homotopic
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`), and so agree on DG Morse
-homology.
+Hence the push-forwards of the chains of a parametrized chain system $`\eta` between continuation
+chain systems $`T_0` along $`\Phi 0` and $`T_1` along $`\Phi 1` form a parametrized cocycle
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`) between the continuation
+cocycles of $`T_0` along $`\Phi 0` and of $`T_1` along $`\Phi 1`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), both with the trajectories of
+$`X_0` evaluated through $`\psi`. Its homotopy ({name}`TauCeti.ParametrizedCocycle.homotopy`) is a
+chain homotopy between the continuation maps of these two cocycles, for every DG local system on
+$`(Y, y_0)`. These maps start from the DG Morse complex of $`M` evaluated through $`\psi`, while the
+maps {name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` along $`\Phi 0` and
+$`\Phi 1` start from the complexes evaluated through $`\theta \circ \Phi 0` and
+$`\theta \circ \Phi 1`, which are equal to $`\psi` but not definitionally. Read on the complex for
+$`\psi` through these equalities, the continuation maps of DG Morse complexes along $`\Phi 0` and
+along $`\Phi 1` are chain homotopic
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`), and so agree on DG
+Morse homology.
 
-For the constant homotopy `(λ, x) ↦ φ x`, which lies over `Y` with `ψ = θ ∘ φ`, this says that the
-continuation map along `φ` does not depend on the continuation chain system: two continuation chain
-systems `T` and `T'` along `φ`, joined by a parametrized chain system, have chain homotopic
-continuation maps (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHomHomotopy`). The
-direct map `φ_*` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), the comparison of
-collapse maps followed by the continuation map along `φ`, therefore does not depend on it either
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHomHomotopy`): on DG Morse homology, `T` and
-`T'` give the same map (`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`).
+For the constant homotopy $`(\lambda, x) \mapsto \varphi(x)`, which lies over $`Y` with
+$`\psi = \theta \circ \varphi`, this says that the continuation map along $`\varphi` does not depend
+on the continuation chain system: two continuation chain systems $`T` and $`T'` along $`\varphi`,
+joined by a parametrized chain system, have chain homotopic continuation maps
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHomHomotopy`). The direct map
+$`\varphi_*` ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), the comparison of
+collapse maps followed by the continuation map along $`\varphi`, therefore does not depend on it
+either ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHomHomotopy`): on DG Morse
+homology, $`T` and $`T'` give the same map
+({forward}`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`).
 
 The parametrized chain system is an input here, as the continuation chain systems are for the
 continuation maps: this file does not construct fundamental chains of the parametrized spaces.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseParametrizedEvaluation`: the evaluation of the parametrized space along `Φ` from `p` to `r`
-  into the Moore loops at `y₀`.
-* `morseParametrizedCocycle`: the parametrized cocycle of push-forwards of a parametrized chain
-  system, between the continuation cocycles at the two ends.
-* `dgMorseComplexParametrizedHomotopy`: the chain homotopy between the continuation maps of DG Morse
-  complexes along `Φ 1` and along `Φ 0`, read on the complex for `ψ`.
-* `dgMorseComplexContinuationHomHomotopy`, `dgMorseComplexDirectHomHomotopy`: the chain homotopies
-  between the continuation maps, and between the direct maps, along `φ` of two continuation chain
-  systems joined by a parametrized chain system on the constant homotopy at `φ`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation)}`morseParametrizedEvaluation`:
+  the evaluation of the parametrized space along $`\Phi` from $`p` to $`r` into the Moore loops at
+  $`y_0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle)}`morseParametrizedCocycle`:
+  the parametrized cocycle of push-forwards of a parametrized chain system, between the continuation
+  cocycles at the two ends.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy)}`dgMorseComplexParametrizedHomotopy`:
+  the chain homotopy between the continuation maps of DG Morse complexes along $`\Phi 1` and along
+  $`\Phi 0`, read on the complex for $`\psi`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHomHomotopy)}`dgMorseComplexContinuationHomHomotopy`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHomHomotopy)}`dgMorseComplexDirectHomHomotopy`:
+  the chain homotopies between the continuation maps, and between the direct maps, along $`\varphi`
+  of two continuation chain systems joined by a parametrized chain system on the constant homotopy
+  at $`\varphi`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseParametrizedEvaluation_morseParametrizedSpaceIncl`: at the parameter `λ`, the evaluation
-  is that of the continuation space along `Φ λ`.
-* `morseParametrizedEvaluation_morseParametrizedSpaceSourceComp` and
-  `morseParametrizedEvaluation_morseParametrizedSpaceTargetComp`: the evaluation into Moore loops
-  is multiplicative along the composition maps.
-* `homologyMap_eqToHom_comp_dgMorseComplexContinuationHom_curry_eq`: the continuation maps along
-  `Φ 1` and along `Φ 0` agree on DG Morse homology.
-* `homologyMap_dgMorseComplexContinuationHom_eq`, `homologyMap_dgMorseComplexDirectHom_eq`: on DG
-  Morse homology, the continuation map and the direct map along `φ` agree for any two continuation
-  chain systems joined by a parametrized chain system on the constant homotopy at `φ`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceIncl)}`morseParametrizedEvaluation_morseParametrizedSpaceIncl`:
+  at the parameter $`\lambda`, the evaluation is that of the continuation space along
+  $`\Phi(\lambda)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceSourceComp)}`morseParametrizedEvaluation_morseParametrizedSpaceSourceComp`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseParametrizedEvaluation_morseParametrizedSpaceTargetComp)}`morseParametrizedEvaluation_morseParametrizedSpaceTargetComp`:
+  the evaluation into Moore loops is multiplicative along the composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_eqToHom_comp_dgMorseComplexContinuationHom_curry_eq)}`homologyMap_eqToHom_comp_dgMorseComplexContinuationHom_curry_eq`:
+  the continuation maps along $`\Phi 1` and along $`\Phi 0` agree on DG Morse homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexContinuationHom_eq)}`homologyMap_dgMorseComplexContinuationHom_eq`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq)}`homologyMap_dgMorseComplexDirectHom_eq`:
+  on DG Morse homology, the continuation map and the direct map along $`\varphi` agree for any two
+  continuation chain systems joined by a parametrized chain system on the constant homotopy at
+  $`\varphi`.
 
 ## References
 
@@ -141,12 +158,13 @@ variable {Y : Type*} [TopologicalSpace Y] {θ : C(M', Y)} {ψ : C(M, Y)} {y₀ :
 
 /-! ### The evaluation into Moore loops -/
 
-/-- **The evaluation of a parametrized space into Moore loops.** A configuration `(λ, a, b)` of the
-parametrized space along `Φ` from `p` to `r` is a broken half-trajectory `a` of `X₀` leaving `p`
-and a broken half-trajectory `b` of `-X₁` leaving `r`, such that `Φ λ` sends the end of `a` to the
-end of `b`. Its Moore loop is the Moore path of `a`, parametrized by the values of `f₀` and mapped
-by `ψ`, followed by the reversed Moore path of `b`, parametrized by the values of `-f₁` and mapped
-by `θ`; these meet since `θ ∘ Φ λ = ψ`. -/
+/-- *The evaluation of a parametrized space into Moore loops.* A configuration $`(\lambda, a, b)` of
+the parametrized space along {lean}`Φ` from {lean}`p` to {lean}`r` is a broken half-trajectory $`a`
+of {lean}`X₀` leaving {lean}`p` and a broken half-trajectory $`b` of $`-X_1` leaving {lean}`r`, such
+that $`\Phi(\lambda)` sends the end of $`a` to the end of $`b`. Its Moore loop is the Moore path of
+$`a`, parametrized by the values of {lean}`f₀` and mapped by {lean}`ψ`, followed by the reversed
+Moore path of $`b`, parametrized by the values of $`-f_1` and mapped by {lean}`θ`; these meet since
+$`\theta \circ \Phi(\lambda) = \psi`. -/
 def morseParametrizedEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
     C(hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r, MooreLoopSpace Y y₀) where
@@ -174,8 +192,8 @@ def morseParametrizedEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
             (continuous_snd.comp (continuous_snd.comp continuous_subtypeVal))).moorePath_symm
 
 /-- The Moore loop of a configuration of a parametrized space is the Moore path of its
-half-trajectory of `X₀` mapped by `ψ`, followed by the reversed Moore path of its half-trajectory
-of `-X₁` mapped by `θ`. -/
+half-trajectory of {lean}`X₀` mapped by {lean}`ψ`, followed by the reversed Moore path of its
+half-trajectory of $`-X_1` mapped by {lean}`θ`. -/
 @[simp]
 theorem toMoorePath_morseParametrizedEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p r) :
@@ -191,9 +209,9 @@ theorem toMoorePath_morseParametrizedEvaluation (p : criticalPoints 𝓘(ℝ, E)
           exact congrArg θ (mem_morseParametrizedSpace.1 w.property)) :=
   (rfl)
 
-/-- **At the parameter `λ`, the evaluation of the parametrized space is that of the continuation
-space along `Φ λ`**: the Moore loop of a continuation configuration along `Φ λ`, placed at `λ`, is
-its Moore loop as a continuation configuration. -/
+/-- *At the parameter $`\lambda`, the evaluation of the parametrized space is that of the
+continuation space along $`\Phi(\lambda)`*: the Moore loop of a continuation configuration along
+$`\Phi(\lambda)`, placed at $`\lambda`, is its Moore loop as a continuation configuration. -/
 theorem morseParametrizedEvaluation_morseParametrizedSpaceIncl (t : I)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁)
     (u : hX₀.morseContinuationSpace (Φ.curry t) hX₁ hf₁ c₀ c₁ p r) :
@@ -207,10 +225,10 @@ theorem morseParametrizedEvaluation_morseParametrizedSpaceIncl (t : I)
   simp only [toMoorePath_morseParametrizedEvaluation, morseContinuationPath_apply,
     coe_morseParametrizedSpaceIncl_apply, MoorePath.map_trans, MoorePath.map_map, hθΦ]
 
-/-- **The evaluation into Moore loops is multiplicative when breaking at the source**: the loop of
-a broken trajectory of `X₀` from `x` to `y`, evaluated through `ψ`, followed by a configuration
-from `y` to `r` is the product of their loops. This is the hypothesis `hκH` of
-`TauCeti.ParametrizedChainSystem.parametrizedCocycle`. -/
+/-- *The evaluation into Moore loops is multiplicative when breaking at the source*: the loop of a
+broken trajectory of {lean}`X₀` from {lean}`x` to {lean}`y`, evaluated through {lean}`ψ`, followed
+by a configuration from {lean}`y` to {lean}`r` is the product of their loops. This is the hypothesis
+hκH of {name}`TauCeti.ParametrizedChainSystem.parametrizedCocycle`. -/
 theorem morseParametrizedEvaluation_morseParametrizedSpaceSourceComp
     (x y : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁)
     (a : hX₀.morseBrokenTrajectorySpace c₀ x y)
@@ -228,10 +246,10 @@ theorem morseParametrizedEvaluation_morseParametrizedSpaceSourceComp
       hX₀.morseLatourPath_morseLatourCellComp hf₀ hc₀ hdense₀ a w.val.2.1 h₀, MoorePath.map_trans]
     exact MoorePath.trans_assoc _ _ _ _ _
 
-/-- **The evaluation into Moore loops is multiplicative when breaking at the target**: the loop of
-a configuration from `p` to `y` followed by a broken trajectory of `X₁` from `y` to `z` is the
-product of their loops. This is the hypothesis `hκH'` of
-`TauCeti.ParametrizedChainSystem.parametrizedCocycle`. -/
+/-- *The evaluation into Moore loops is multiplicative when breaking at the target*: the loop of a
+configuration from {lean}`p` to {lean}`y` followed by a broken trajectory of {lean}`X₁` from
+{lean}`y` to {lean}`z` is the product of their loops. This is the hypothesis hκH' of
+{name}`TauCeti.ParametrizedChainSystem.parametrizedCocycle`. -/
 theorem morseParametrizedEvaluation_morseParametrizedSpaceTargetComp
     (p : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁)
     (w : hX₀.morseParametrizedSpace Φ hX₁ hf₁ c₀ c₁ p y)
@@ -288,18 +306,20 @@ variable
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ 1 x y) T₀ T₁)
 
-/-- **The parametrized cocycle along the homotopy `Φ`.** For a parametrized chain system `η` on
-the parametrized spaces along `Φ`, between continuation chain systems `T₀` along `Φ 0` and `T₁`
-along `Φ 1`, the push-forwards of its chains along the evaluation into Moore loops form a
-parametrized cocycle between the continuation cocycles of `T₀` along `Φ 0` and of `T₁` along `Φ 1`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), both with the trajectories of `X₀`
-evaluated through `ψ`. Its homotopy (`TauCeti.ParametrizedCocycle.homotopy`) is a chain homotopy
-between the continuation maps of these two cocycles, for every DG local system on `(Y, y₀)`. These
-continuation maps start from the DG Morse complex of `M` evaluated through `ψ`; the maps
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom` along `Φ 0` and `Φ 1` instead
-start from the complexes evaluated through `θ ∘ Φ 0` and `θ ∘ Φ 1`, which are equal to `ψ` but
-not definitionally. `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy` reads
-these maps on the complex for `ψ`. -/
+/-- *The parametrized cocycle along the homotopy {lean}`Φ`.* For a parametrized chain system
+{lean}`η` on the parametrized spaces along {lean}`Φ`, between continuation chain systems {lean}`T₀`
+along $`\Phi 0` and {lean}`T₁` along $`\Phi 1`, the push-forwards of its chains along the evaluation
+into Moore loops form a parametrized cocycle between the continuation cocycles of {lean}`T₀` along
+$`\Phi 0` and of {lean}`T₁` along $`\Phi 1`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), both with the trajectories of
+{lean}`X₀` evaluated through {lean}`ψ`. Its homotopy ({name}`TauCeti.ParametrizedCocycle.homotopy`)
+is a chain homotopy between the continuation maps of these two cocycles, for every DG local system
+on $`(Y, y_0)`. These continuation maps start from the DG Morse complex of {lean}`M` evaluated
+through {lean}`ψ`; the maps {name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`
+along $`\Phi 0` and $`\Phi 1` instead start from the complexes evaluated through
+$`\theta \circ \Phi 0` and $`\theta \circ \Phi 1`, which are equal to {lean}`ψ` but not
+definitionally. {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy` reads
+these maps on the complex for {lean}`ψ`. -/
 def morseParametrizedCocycle :
     ParametrizedCocycle
       (hX₀.morseContinuationCocycle (Φ.curry 0) hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁
@@ -334,8 +354,8 @@ def morseParametrizedCocycle :
       simpa only [barraudCorneaCocycle_eq_twistingCocycle, morseContinuationCocycle_ν,
         ContinuationChainSystem.continuationCocycle_ν] using η'.parametrized x y }
 
-/-- The entries of the parametrized cocycle along `Φ` are the push-forwards of the chains of the
-parametrized chain system along the evaluation of the parametrized spaces into Moore loops. -/
+/-- The entries of the parametrized cocycle along {lean}`Φ` are the push-forwards of the chains of
+the parametrized chain system along the evaluation of the parametrized spaces into Moore loops. -/
 @[simp]
 theorem morseParametrizedCocycle_h
     (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -404,14 +424,15 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
       hX₀.morseParametrizedSpaceIncl Φ hX₁ hf₁ c₀ c₁ 1 x y) T₀ T₁)
   (𝓕 : DGLocalSystem Y y₀ R)
 
-/-- **The continuation maps of DG Morse complexes at the two ends of a homotopy over `Y` are chain
-homotopic.** Let `Φ` be a homotopy with `θ ∘ Φ λ = ψ` for every `λ`, and `η` a parametrized chain
-system on the parametrized spaces along `Φ`, between continuation chain systems `T₀` along `Φ 0`
-and `T₁` along `Φ 1`. Read on the DG Morse complex of `S₀` for `ψ`, through the equalities of DG
-Morse complexes `ψ = θ ∘ Φ λ`, the continuation maps of DG Morse complexes along `Φ 1` and along
-`Φ 0` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`) are chain homotopic, by
-the homotopy of the parametrized cocycle of `η`
-(`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`). -/
+/-- *The continuation maps of DG Morse complexes at the two ends of a homotopy over {lean}`Y` are
+chain homotopic.* Let {lean}`Φ` be a homotopy with $`\theta \circ \Phi(\lambda) = \psi` for every
+$`\lambda`, and {lean}`η` a parametrized chain system on the parametrized spaces along {lean}`Φ`,
+between continuation chain systems {lean}`T₀` along $`\Phi 0` and {lean}`T₁` along $`\Phi 1`. Read
+on the DG Morse complex of {lean}`S₀` for {lean}`ψ`, through the equalities of DG Morse complexes
+$`\psi = \theta \circ \Phi(\lambda)`, the continuation maps of DG Morse complexes along $`\Phi 1`
+and along $`\Phi 0` ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`) are
+chain homotopic, by the homotopy of the parametrized cocycle of {lean}`η`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseParametrizedCocycle`). -/
 def dgMorseComplexParametrizedHomotopy :
     Homotopy
       (eqToHom (hX₀.dgMorseComplex_congr hf₀ hdense₀ hψ hc₀ (θ' := θ.comp (Φ.curry 1))
@@ -431,8 +452,8 @@ def dgMorseComplexParametrizedHomotopy :
     (Homotopy.ofEq (hX₀.eqToHom_comp_dgMorseComplexContinuationHom (Φ.curry 0) hX₁ h₀ h₁ hf₀ hf₁
       hc₀ hc₁ hdense₀ hdense₁ _ hθ₁ (fun x ↦ by rw [Φ.curry_apply, hΦ]) T₀ 𝓕).symm)
 
-/-- The components of the chain homotopy between the continuation maps along `Φ 1` and `Φ 0` are
-those of the homotopy of the parametrized cocycle of `η`. -/
+/-- The components of the chain homotopy between the continuation maps along $`\Phi 1` and $`\Phi 0`
+are those of the homotopy of the parametrized cocycle of {lean}`η`. -/
 @[simp]
 theorem dgMorseComplexParametrizedHomotopy_hom (i j : ℤ) :
     (hX₀.dgMorseComplexParametrizedHomotopy Φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hΦ hψ hθ₁
@@ -445,10 +466,10 @@ theorem dgMorseComplexParametrizedHomotopy_hom (i j : ℤ) :
   (zero_add _).trans (add_zero _)
 
 include η in
-/-- **The continuation maps of DG Morse complexes at the two ends of a homotopy over `Y` agree on
-DG Morse homology**, read on the DG Morse complex of `S₀` for `ψ` through the equalities of DG
-Morse complexes `ψ = θ ∘ Φ λ`, as they are chain homotopic
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`). -/
+/-- *The continuation maps of DG Morse complexes at the two ends of a homotopy over {lean}`Y` agree
+on DG Morse homology*, read on the DG Morse complex of {lean}`S₀` for {lean}`ψ` through the
+equalities of DG Morse complexes $`\psi = \theta \circ \Phi(\lambda)`, as they are chain homotopic
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexParametrizedHomotopy`). -/
 theorem homologyMap_eqToHom_comp_dgMorseComplexContinuationHom_curry_eq (n : ℤ) :
     HomologicalComplex.homologyMap
       (eqToHom (hX₀.dgMorseComplex_congr hf₀ hdense₀ hψ hc₀ (θ' := θ.comp (Φ.curry 1))
@@ -516,11 +537,11 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
       hX₀.morseParametrizedSpaceIncl (φ.comp ContinuousMap.snd) hX₁ hf₁ c₀ c₁ 1 x y) T T')
   (𝓕 : DGLocalSystem Y y₀ R)
 
-/-- **The continuation map of DG Morse complexes along `φ` does not depend on the continuation
-chain system, up to chain homotopy.** Two continuation chain systems `T` and `T'` along `φ`, joined
-by a parametrized chain system `η` on the parametrized spaces of the constant homotopy
-`(λ, x) ↦ φ x`, have chain homotopic continuation maps of DG Morse complexes
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`). -/
+/-- *The continuation map of DG Morse complexes along {lean}`φ` does not depend on the continuation
+chain system, up to chain homotopy.* Two continuation chain systems {lean}`T` and {lean}`T'` along
+{lean}`φ`, joined by a parametrized chain system {lean}`η` on the parametrized spaces of the
+constant homotopy $`(\lambda, x) \mapsto \varphi(x)`, have chain homotopic continuation maps of DG
+Morse complexes ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`). -/
 def dgMorseComplexContinuationHomHomotopy :
     Homotopy
       (hX₀.dgMorseComplexContinuationHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ T' 𝓕)
@@ -533,8 +554,9 @@ def dgMorseComplexContinuationHomHomotopy :
       hdense₀ hdense₁ (ψ := θ.comp φ) (fun _ _ ↦ rfl) hθφ hθ η 𝓕).trans
     (Homotopy.ofEq (Category.id_comp _))
 
-/-- The components of the chain homotopy between the continuation maps of `T'` and of `T` along
-`φ` are those of the homotopy of the parametrized cocycle of `η` on the constant homotopy at `φ`. -/
+/-- The components of the chain homotopy between the continuation maps of {lean}`T'` and of
+{lean}`T` along {lean}`φ` are those of the homotopy of the parametrized cocycle of {lean}`η` on the
+constant homotopy at {lean}`φ`. -/
 @[simp]
 theorem dgMorseComplexContinuationHomHomotopy_hom (i j : ℤ) :
     (hX₀.dgMorseComplexContinuationHomHomotopy φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ η
@@ -550,9 +572,10 @@ theorem dgMorseComplexContinuationHomHomotopy_hom (i j : ℤ) :
       hc₁ hdense₀ hdense₁ (ψ := θ.comp φ) (fun _ _ ↦ rfl) hθφ hθ η 𝓕 i j)
 
 include η in
-/-- **The continuation map of DG Morse complexes along `φ` on DG Morse homology does not depend on
-the continuation chain system**: two continuation chain systems along `φ`, joined by a
-parametrized chain system on the constant homotopy at `φ`, induce the same map in every degree. -/
+/-- *The continuation map of DG Morse complexes along {lean}`φ` on DG Morse homology does not depend
+on the continuation chain system*: two continuation chain systems along {lean}`φ`, joined by a
+parametrized chain system on the constant homotopy at {lean}`φ`, induce the same map in every
+degree. -/
 theorem homologyMap_dgMorseComplexContinuationHom_eq (n : ℤ) :
     HomologicalComplex.homologyMap
         (hX₀.dgMorseComplexContinuationHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθφ hθ T'
@@ -621,11 +644,11 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
 
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f₀)]
 
-/-- **The direct map of DG Morse complexes along `φ` does not depend on the continuation chain
-system, up to chain homotopy.** Two continuation chain systems `T` and `T'` along `φ`, joined by a
-parametrized chain system `η` on the constant homotopy at `φ`, give chain homotopic direct maps
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), with the same comparison of collapse
-maps. -/
+/-- *The direct map of DG Morse complexes along {lean}`φ` does not depend on the continuation chain
+system, up to chain homotopy.* Two continuation chain systems {lean}`T` and {lean}`T'` along
+{lean}`φ`, joined by a parametrized chain system {lean}`η` on the constant homotopy at {lean}`φ`,
+give chain homotopic direct maps ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`),
+with the same comparison of collapse maps. -/
 def dgMorseComplexDirectHomHomotopy :
     Homotopy
       (hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H
@@ -640,9 +663,9 @@ def dgMorseComplexDirectHomHomotopy :
     (Homotopy.ofEq (hX₀.dgMorseComplexDirectHom_eq_comp φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀
       hdense₁ hθ₀ hθφ hθ g hg H Tm T 𝓕).symm)
 
-/-- The components of the chain homotopy between the direct maps of `T'` and of `T` along `φ` are
-those of the chain homotopy between their continuation maps, preceded by the comparison of collapse
-maps. -/
+/-- The components of the chain homotopy between the direct maps of {lean}`T'` and of {lean}`T`
+along {lean}`φ` are those of the chain homotopy between their continuation maps, preceded by the
+comparison of collapse maps. -/
 @[simp]
 theorem dgMorseComplexDirectHomHomotopy_hom (i j : ℤ) :
     (hX₀.dgMorseComplexDirectHomHomotopy φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg
@@ -656,9 +679,10 @@ theorem dgMorseComplexDirectHomHomotopy_hom (i j : ℤ) :
   (zero_add _).trans (add_zero _)
 
 include η in
-/-- **The direct map of DG Morse complexes along `φ` on DG Morse homology does not depend on the
-continuation chain system**: two continuation chain systems along `φ`, joined by a parametrized
-chain system on the constant homotopy at `φ`, induce the same map in every degree. -/
+/-- *The direct map of DG Morse complexes along {lean}`φ` on DG Morse homology does not depend on
+the continuation chain system*: two continuation chain systems along {lean}`φ`, joined by a
+parametrized chain system on the constant homotopy at {lean}`φ`, induce the same map in every
+degree. -/
 theorem homologyMap_dgMorseComplexDirectHom_eq (n : ℤ) :
     HomologicalComplex.homologyMap
         (hX₀.dgMorseComplexDirectHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H

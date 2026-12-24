@@ -13,77 +13,87 @@ import TauCeti.Geometry.Manifold.Morse.Gluing.Broken
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Breaks
 import TauCeti.Geometry.Manifold.Morse.Stable.Gluing
 import TauCeti.Geometry.Manifold.Morse.Stable.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory space near a once-broken trajectory
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
-levels `c i` that avoid the critical values and are dense between them. For critical points `p`
-and `r`, let `L(p, r)` be the compactified space of trajectories from `p` to `r`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) and `∂L(p, r)` its boundary, the
-trajectories that break (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
+levels $`c(i)` that avoid the critical values and are dense between them. For critical points $`p`
+and $`r`, let $`L(p, r)` be the compactified space of trajectories from $`p` to $`r`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) and $`\partial L(p, r)` its
+boundary, the trajectories that break
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`).
 
-This file shows that, in every index difference, `L(p, r)` is a topological manifold with boundary
-near each trajectory `a ⋆ b` broken exactly once, at a critical point `x`, into unbroken
-trajectories `a` from `p` to `x` and `b` from `x` to `r`. If `ind p = ind x + m₁ + 1` and
-`ind x = ind r + m₂ + 1`, an open neighbourhood of `a ⋆ b` is homeomorphic to a half-ball
-`[0, δ) × B(0, δ)` of `ℝ × ℝ^m₁ × ℝ^m₂`, the broken trajectories going to the face `{0} × B(0, δ)`
-(`IsMorseSmale.exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace`). Consequently every
-once-broken trajectory of `∂L(p, r)` has a local collar in `L(p, r)` whose points of positive depth
-are unbroken (`IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`): this
-is the local collar of M. Brown's collaring theorem (`TauCeti.IsLocallyCollared`) at the points of
-the open faces. The corners, the trajectories broken several times, are not treated here. Once
-they also have local collars, Brown's theorem (`TauCeti.IsLocallyCollared.isCollared`) collars the
-whole compact boundary
-(`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior`).
+This file shows that, in every index difference, $`L(p, r)` is a topological manifold with boundary
+near each trajectory $`a \star b` broken exactly once, at a critical point $`x`, into unbroken
+trajectories $`a` from $`p` to $`x` and $`b` from $`x` to $`r`. If
+$`\operatorname{ind}(p) = \operatorname{ind}(x) + m_1 + 1` and
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + m_2 + 1`, an open neighbourhood of $`a \star b` is
+homeomorphic to a half-ball $`[0, \delta) \times B(0, \delta)` of
+$`\mathbb{R} \times \mathbb{R}^m_1 \times \mathbb{R}^m_2`, the broken trajectories going to the face
+$`\{0\} \times B(0, \delta)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace)}`IsMorseSmale.exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace`).
+Consequently every once-broken trajectory of $`\partial L(p, r)` has a local collar in $`L(p, r)`
+whose points of positive depth are unbroken
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior)}`IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`):
+this is the local collar of M. Brown's collaring theorem ({name}`TauCeti.IsLocallyCollared`) at the
+points of the open faces. The corners, the trajectories broken several times, are not treated here.
+Once they also have local collars, Brown's theorem ({name}`TauCeti.IsLocallyCollared.isCollared`)
+collars the whole compact boundary
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior)}`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior`).
 
-The chart reads a trajectory near `a ⋆ b` in a Morse box at `x`, in which `X` is linear. Take the
-points `y₁` and `y₂` of `a ⋆ b` on the entrance and exit faces of the box, and read each trajectory
-`w` by its points `ℓ₁ w` and `ℓ₂ w` on the levels of `y₁` and `y₂`
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), followed by the entrance and exit points of
-the orbits of the split hyperbolic flow through them.
+The chart reads a trajectory near $`a \star b` in a Morse box at $`x`, in which $`X` is linear. Take
+the points $`y_1` and $`y_2` of $`a \star b` on the entrance and exit faces of the box, and read
+each trajectory $`w` by its points $`\mathcal{l}_1 w` and $`\mathcal{l}_2 w` on the levels of $`y_1`
+and $`y_2` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), followed by the entrance and
+exit points of the orbits of the split hyperbolic flow through them.
 
-* Near `a ⋆ b`, a trajectory is unbroken, or broken exactly at `x`: the interior of the face of
-  `x` is open in the boundary. Its points on the two levels lie on trajectories from `p` to `r`, or
-  from `p` to `x` and from `x` to `r`, and they determine it, because a broken trajectory contains
-  the whole orbit of each of its regular points
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint`, near a
+* Near $`a \star b`, a trajectory is unbroken, or broken exactly at $`x`: the interior of the face
+  of $`x` is open in the boundary. Its points on the two levels lie on trajectories from $`p` to
+  $`r`, or from $`p` to $`x` and from $`x` to $`r`, and they determine it, because a broken
+  trajectory contains the whole orbit of each of its regular points
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint`, near a
   trajectory broken any number of times).
-* An unbroken trajectory near `a ⋆ b` crosses the box once, so its reading is a gluing pair of the
-  model gluing theorem for families of transverse discs
-  (`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`), whose model chart
-  identifies the closure of these pairs with `[0, r₀]` times a closed ball. The broken
-  trajectories near `a ⋆ b` are limits of unbroken ones, so their readings lie in the closure.
+* An unbroken trajectory near $`a \star b` crosses the box once, so its reading is a gluing pair of
+  the model gluing theorem for families of transverse discs
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs)}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs`),
+  whose model chart identifies the closure of these pairs with $`[0, r_0]` times a closed ball. The
+  broken trajectories near $`a \star b` are limits of unbroken ones, so their readings lie in the
+  closure.
 * Conversely, every gluing pair is the reading of an unbroken trajectory, and these trajectories
-  tend to `a ⋆ b` as the gluing parameter and the parameters of the discs tend to `0`, since
-  `L(p, r)` is compact and `a ⋆ b` is the only trajectory with the reading of `a ⋆ b`.
+  tend to $`a \star b` as the gluing parameter and the parameters of the discs tend to $`0`, since
+  $`L(p, r)` is compact and $`a \star b` is the only trajectory with the reading of $`a \star b`.
 
-So the reading is a homeomorphism near `a ⋆ b` onto a half-ball, by the general criterion
-`TauCeti.exists_homeomorph_Ico_prod_ball_of_injOn`, and the collar is
-`IsOpen.exists_isCollar_of_homeomorph_Ico_prod_ball`.
+So the reading is a homeomorphism near $`a \star b` onto a half-ball, by the general criterion
+{name}`TauCeti.exists_homeomorph_Ico_prod_ball_of_injOn`, and the collar is
+{name}`IsOpen.exists_isCollar_of_homeomorph_Ico_prod_ball`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_isOpen_forall_morseLevelPoint_mem`: near a trajectory broken exactly once, at `x`, every
-  trajectory is unbroken or broken exactly at `x`, and its points on two levels around `f x` lie on
-  the corresponding trajectories.
-* `exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace`: near a trajectory broken exactly
-  once, the trajectory space is a half-ball, with the broken trajectories on its face.
-* `exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`: the once-broken trajectories
-  have local collars.
-* `isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior`: the boundary is
-  collared once the trajectories broken more than once have local collars.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_forall_morseLevelPoint_mem)}`exists_isOpen_forall_morseLevelPoint_mem`:
+  near a trajectory broken exactly once, at $`x`, every trajectory is unbroken or broken exactly at
+  $`x`, and its points on two levels around $`f(x)` lie on the corresponding trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace)}`exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace`:
+  near a trajectory broken exactly once, the trajectory space is a half-ball, with the broken
+  trajectories on its face.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior)}`exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`:
+  the once-broken trajectories have local collars.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior)}`isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior`:
+  the boundary is collared once the trajectories broken more than once have local collars.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 (Theorem 5.2.1).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories).
 -/
 
@@ -109,13 +119,14 @@ section Box
 
 variable {x : M} (φ : MorseChart E f x) {ε : ℝ}
 
-/-- **An unbroken trajectory near a once-broken one crosses the Morse box once.** Let `φ` be a
-Morse chart at `x` in which `X` is linear and which contains the cube of radius `2 ε`. Let the
-point `m₁` on a level `a₁` of a recorded broken trajectory from `p` to `r` lie on a trajectory from
-`p` to `r`, near the entrance face of the box of radius `ε`, and let its point `m₂` on a level `a₂`
-lie near the exit face, both with model orbits passing close to `x`. Then `m₂` lies in the stable
-set of `r`, the entrance point of the model orbit through `m₁` lies off the stable plane, and the
-passage map sends it to the exit point of the model orbit through `m₂`. -/
+/-- *An unbroken trajectory near a once-broken one crosses the Morse box once.* Let {lean}`φ` be a
+Morse chart at {lean}`x` in which {lean}`X` is linear and which contains the cube of radius
+$`2 \varepsilon`. Let the point {lean}`m₁` on a level {lean}`a₁` of a recorded broken trajectory
+from {lean}`p` to {lean}`r` lie on a trajectory from {lean}`p` to {lean}`r`, near the entrance face
+of the box of radius {lean}`ε`, and let its point {lean}`m₂` on a level {lean}`a₂` lie near the exit
+face, both with model orbits passing close to {lean}`x`. Then {lean}`m₂` lies in the stable set of
+{lean}`r`, the entrance point of the model orbit through {lean}`m₁` lies off the stable plane, and
+the passage map sends it to the exit point of the model orbit through {lean}`m₂`. -/
 private theorem splitPassage_eq_of_morseLevelPoint_eq (hf : IsMorse 𝓘(ℝ, E) f) {p r : M}
     {c : ι → ℝ} {w : ι → M} (hdense : Ioo (f r) (f p) ⊆ closure (range c))
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) (hpx : p ≠ x) (hxr : x ≠ r) {a₁ a₂ : ℝ}
@@ -181,11 +192,12 @@ variable (hf : IsMorse 𝓘(ℝ, E) f) {c : ι → ℝ}
   {p x r : criticalPoints 𝓘(ℝ, E) f}
 
 include hf hdense in
-/-- **A Morse box at a once-broken trajectory.** At a trajectory of `L(p, r)` broken at `x` into
-unbroken pieces there are a Morse chart `φ` at `x` in which `X` is linear, a radius `ε` such that
-the cube of radius `2 ε` lies in the chart and the stable and unstable sets of `x` are the
-coordinate planes on a cube of radius larger than `2 ε`, and the points `y₁` and `y₂` of the
-broken trajectory on the entrance and exit faces of the box of radius `ε`. -/
+/-- *A Morse box at a once-broken trajectory.* At a trajectory of $`L(p, r)` broken at {lean}`x`
+into unbroken pieces there are a Morse chart $`\varphi` at {lean}`x` in which {lean}`X` is linear, a
+radius $`\varepsilon` such that the cube of radius $`2 \varepsilon` lies in the chart and the stable
+and unstable sets of {lean}`x` are the coordinate planes on a cube of radius larger than
+$`2 \varepsilon`, and the points $`y_1` and $`y_2` of the broken trajectory on the entrance and exit
+faces of the box of radius $`\varepsilon`. -/
 private theorem exists_morseBox_morseBrokenTrajectorySpaceComp (h : hX.IsMorseSmale)
     {a : hX.morseBrokenTrajectorySpace c p x} {b : hX.morseBrokenTrajectorySpace c x r}
     (ha : a ∉ hX.morseBrokenTrajectorySpaceBoundary c p x)
@@ -242,12 +254,13 @@ private theorem exists_morseBox_morseBrokenTrajectorySpaceComp (h : hX.IsMorseSm
       (mem_criticalPoints_iff_mfderiv_eq_zero.1 r.property) hxr hzb hzbw (Or.inr (Or.inr ⟨T₂, rfl⟩))
 
 include hf hc hdense in
-/-- **Near a trajectory broken once at `x`, every trajectory is unbroken or broken exactly at
-`x`.** Some open neighbourhood of the trajectory `a ⋆ b` of `L(p, r)` broken at `x` consists of
-unbroken trajectories, whose points on a level `a₁` between `f x` and `f p` lie on trajectories
-from `p` to `r`, and of trajectories broken exactly at `x`, whose points on `a₁` lie on
-trajectories from `p` to `x` and whose points on a level `a₂` between `f r` and `f x` lie on
-trajectories from `x` to `r`. -/
+/-- *Near a trajectory broken once at {lean}`x`, every trajectory is unbroken or broken exactly at
+{lean}`x`.* Some open neighbourhood of the trajectory $`a \star b` of $`L(p, r)` broken at {lean}`x`
+consists of unbroken trajectories, whose points on a level {lean}`a₁` between {lean}`f x` and
+{lean}`f p` lie on trajectories from {lean}`p` to {lean}`r`, and of trajectories broken exactly at
+{lean}`x`, whose points on {lean}`a₁` lie on trajectories from {lean}`p` to {lean}`x` and whose
+points on a level {lean}`a₂` between {lean}`f r` and {lean}`f x` lie on trajectories from {lean}`x`
+to {lean}`r`. -/
 theorem exists_isOpen_forall_morseLevelPoint_mem (h : hX.IsMorseSmale) [Countable ι]
     {a : hX.morseBrokenTrajectorySpace c p x} {b : hX.morseBrokenTrajectorySpace c x r}
     (ha : a ∉ hX.morseBrokenTrajectorySpaceBoundary c p x)
@@ -296,7 +309,7 @@ theorem exists_isOpen_forall_morseLevelPoint_mem (h : hX.IsMorseSmale) [Countabl
       (hdense p r) hw' ⟨ha₂.1.trans (ha₂.2.trans ha₁.1), ha₁.2⟩⟩
 
 include hf hdense in
-/-- The point of a trajectory of `L(p, r)` on a fixed level depends continuously on the
+/-- The point of a trajectory of $`L(p, r)` on a fixed level depends continuously on the
 trajectory. -/
 private theorem continuous_morseLevelPoint_morseBrokenTrajectorySpace (a : ℝ) :
     Continuous fun w : hX.morseBrokenTrajectorySpace c p r ↦
@@ -307,7 +320,7 @@ private theorem continuous_morseLevelPoint_morseBrokenTrajectorySpace (a : ℝ) 
       ⟨(mem_morseBrokenTrajectorySpace.1 w.property).2, mem_univ _⟩
 
 include hf hc in
-/-- The unbroken trajectories are dense in `L(p, r)` for distinct `p` and `r`. -/
+/-- The unbroken trajectories are dense in $`L(p, r)` for distinct {lean}`p` and {lean}`r`. -/
 private theorem dense_notMem_morseBrokenTrajectorySpaceBoundary (h : hX.IsMorseSmale)
     [Countable ι] (hpr : (p : M) ≠ r) :
     Dense {w : hX.morseBrokenTrajectorySpace c p r |
@@ -318,8 +331,8 @@ private theorem dense_notMem_morseBrokenTrajectorySpaceBoundary (h : hX.IsMorseS
   have hvL : v ∈ hX.morseBrokenTrajectorySpace c p r := (hL v).2 (subset_closure hv)
   exact ⟨⟨v, hvL⟩, notMem_morseBrokenTrajectorySpaceBoundary.2 hv, rfl⟩
 
-/-- Near `0`, the points of `ℝ × F` with positive first coordinate lie in
-`Icc 0 r₀ ×ˢ closedBall 0 ρ`. -/
+/-- Near $`0`, the points of $`\mathbb{R} \times F` with positive first coordinate lie in
+{lean}`Icc 0 r₀ ×ˢ closedBall 0 ρ`. -/
 private theorem eventually_mem_Icc_prod_closedBall {F : Type*} [SeminormedAddCommGroup F]
     {r₀ ρ : ℝ} (hr₀ : 0 < r₀) (hρ : 0 < ρ) :
     ∀ᶠ q in 𝓝[{q : ℝ × F | 0 < q.1}] 0, q ∈ Icc 0 r₀ ×ˢ closedBall 0 ρ ∧ 0 < q.1 := by
@@ -329,9 +342,9 @@ private theorem eventually_mem_Icc_prod_closedBall {F : Type*} [SeminormedAddCom
   filter_upwards [nhdsWithin_le_nhds h1, self_mem_nhdsWithin] with q hq hq0
   exact ⟨⟨⟨le_of_lt hq0, hq.1.le⟩, mem_closedBall_zero_iff.2 hq.2.le⟩, hq0⟩
 
-/-- **Pulling a reading back through a homeomorphism.** A map `Ψ`, continuous and injective on `O`
-with values in `K`, followed by the inverse of a homeomorphism `e : S ≃ₜ K`, extends to a map
-continuous and injective on `O`. -/
+/-- *Pulling a reading back through a homeomorphism.* A map {lean}`Ψ`, continuous and injective on
+{lean}`O` with values in {lean}`K`, followed by the inverse of a homeomorphism {lean}`e : S ≃ₜ K`,
+extends to a map continuous and injective on {lean}`O`. -/
 private theorem exists_continuousOn_injOn_homeomorph_symm {α β γ : Type*} [TopologicalSpace α]
     [TopologicalSpace β] [TopologicalSpace γ] [Zero β] {S : Set β} {K : Set γ} (e : S ≃ₜ K)
     {Ψ : α → γ} {O : Set α} (hΨ : ContinuousOn Ψ O) (hK : MapsTo Ψ O K) (hinj : InjOn Ψ O) :
@@ -352,8 +365,8 @@ private theorem exists_continuousOn_injOn_homeomorph_symm {α β γ : Type*} [To
   · rw [hΞ _ (hK hw), hΞ _ (hK hw')] at hww'
     exact hinj hw hw' (congrArg Subtype.val (e.symm.injective (Subtype.ext hww')))
 
-/-- A map which eventually agrees, along `𝓝[T] q₀`, with a homeomorphism `e : S ≃ₜ K` tends to
-`e q₀`. -/
+/-- A map which eventually agrees, along $`\mathcal{N}[T] q_0`, with a homeomorphism
+{lean}`e : S ≃ₜ K` tends to $`e q_0`. -/
 private theorem tendsto_of_eventually_eq_homeomorph {β γ : Type*} [TopologicalSpace β]
     [TopologicalSpace γ] {S : Set β} {K : Set γ} (e : S ≃ₜ K) {T : Set β} {q₀ : β}
     (hq₀ : q₀ ∈ S) {F : β → γ} (hF : ∀ᶠ q in 𝓝[T] q₀, ∃ hq : q ∈ S, F q = (e ⟨q, hq⟩).val) :
@@ -374,10 +387,11 @@ private theorem tendsto_of_eventually_eq_homeomorph {β γ : Type*} [Topological
   exact dite_eq_left hq
 
 include hc hdense in
-/-- **Two levels around `x` meet the gaps of a once-broken trajectory.** The trajectory `a ⋆ b` of
-`L(p, r)` broken at `x` into unbroken pieces breaks only at `x`, so a level `s₁` between `f x` and
-`f p` and a level `s₂` between `f r` and `f x` meet each of its two gaps: for an end or break `q`
-and an end or break `q'` with `f q' < f q`, one of them lies strictly between `f q'` and `f q`. -/
+/-- *Two levels around {lean}`x` meet the gaps of a once-broken trajectory.* The trajectory
+$`a \star b` of $`L(p, r)` broken at {lean}`x` into unbroken pieces breaks only at {lean}`x`, so a
+level {lean}`s₁` between {lean}`f x` and {lean}`f p` and a level {lean}`s₂` between {lean}`f r` and
+{lean}`f x` meet each of its two gaps: for an end or break {lean}`q` and an end or break {lean}`q'`
+with {lean}`f q' < f q`, one of them lies strictly between {lean}`f q'` and {lean}`f q`. -/
 private theorem nonempty_inter_Ioo_of_morseBrokenTrajectorySpaceComp
     {a : hX.morseBrokenTrajectorySpace c p x} {b : hX.morseBrokenTrajectorySpace c x r}
     (ha : a ∉ hX.morseBrokenTrajectorySpaceBoundary c p x)
@@ -411,11 +425,12 @@ private theorem nonempty_inter_Ioo_of_morseBrokenTrajectorySpaceComp
     · exact absurd (hqx ▸ hbreak q' hq' ▸ hlt) (lt_irrefl _)
 
 include hf hc hdense in
-/-- **Reading the trajectory space in a Morse box at a once-broken trajectory.** Near the trajectory
-`a ⋆ b` of `L(p, r)` broken at `x` into unbroken pieces, there is a map `Ξ` to `ℝ × ℝ^m₁ × ℝ^m₂`,
-continuous and injective on an open neighbourhood `O₁`, with nonnegative first coordinate there
-and vanishing exactly on the broken trajectories of `O₁`; the points of positive first coordinate
-near `0` are its values at points converging to `a ⋆ b`. -/
+/-- *Reading the trajectory space in a Morse box at a once-broken trajectory.* Near the trajectory
+$`a \star b` of $`L(p, r)` broken at {lean}`x` into unbroken pieces, there is a map $`\Xi` to
+$`\mathbb{R} \times \mathbb{R}^m_1 \times \mathbb{R}^m_2`, continuous and injective on an open
+neighbourhood $`O_1`, with nonnegative first coordinate there and vanishing exactly on the broken
+trajectories of $`O_1`; the points of positive first coordinate near $`0` are its values at points
+converging to $`a \star b`. -/
 private theorem exists_reading (h : hX.IsMorseSmale) [Countable ι] {m₁ m₂ : ℕ}
     (hpx : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + m₁ + 1)
     (hxr : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f r + m₂ + 1)
@@ -638,16 +653,19 @@ private theorem exists_reading (h : hX.IsMorseSmale) [Countable ι] {m₁ m₂ :
 /-! ### The chart and the collar at a once-broken trajectory -/
 
 include hf hc hdense in
-/-- **The trajectory space is a manifold with boundary along its once-broken trajectories.** Let
-`X` satisfy the Morse–Smale condition, and record the broken trajectories on countably many levels
-that avoid the critical values and are dense between them. Let `a ⋆ b` be a trajectory of
-`L(p, r)` broken exactly at `x`, into unbroken trajectories `a` from `p` to `x` and `b` from `x` to
-`r`, where `ind p = ind x + m₁ + 1` and `ind x = ind r + m₂ + 1`. Then an open neighbourhood of
-`a ⋆ b` in `L(p, r)` is homeomorphic to a half-ball `[0, δ) × B(0, δ)` of `ℝ × ℝ^m₁ × ℝ^m₂`, by a
-homeomorphism carrying the broken trajectories of the neighbourhood onto the face
-`{0} × B(0, δ)`. In the construction, the first coordinate is the gluing parameter at `x`, and the
-ball parametrizes the nearby trajectories from `p` to `x` and from `x` to `r`; the statement only
-records that the first coordinate vanishes exactly on the broken trajectories. -/
+/-- *The trajectory space is a manifold with boundary along its once-broken trajectories.* Let
+{lean}`X` satisfy the Morse–Smale condition, and record the broken trajectories on countably many
+levels that avoid the critical values and are dense between them. Let $`a \star b` be a trajectory
+of $`L(p, r)` broken exactly at {lean}`x`, into unbroken trajectories {lean}`a` from {lean}`p` to
+{lean}`x` and {lean}`b` from {lean}`x` to {lean}`r`, where
+$`\operatorname{ind}(p) = \operatorname{ind}(x) + m_1 + 1` and
+$`\operatorname{ind}(x) = \operatorname{ind}(r) + m_2 + 1`. Then an open neighbourhood of
+$`a \star b` in $`L(p, r)` is homeomorphic to a half-ball $`[0, \delta) \times B(0, \delta)` of
+$`\mathbb{R} \times \mathbb{R}^m_1 \times \mathbb{R}^m_2`, by a homeomorphism carrying the broken
+trajectories of the neighbourhood onto the face $`\{0\} \times B(0, \delta)`. In the construction,
+the first coordinate is the gluing parameter at {lean}`x`, and the ball parametrizes the nearby
+trajectories from {lean}`p` to {lean}`x` and from {lean}`x` to {lean}`r`; the statement only records
+that the first coordinate vanishes exactly on the broken trajectories. -/
 theorem exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace (h : hX.IsMorseSmale)
     [Countable ι] {m₁ m₂ : ℕ}
     (hpx : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + m₁ + 1)
@@ -673,13 +691,13 @@ theorem exists_homeomorph_Ico_prod_ball_morseBrokenTrajectorySpace (h : hX.IsMor
   exact ⟨O, δ, χ, hO, hwO, hδ, fun w ↦ (hχ w).symm ▸ hbdry w (hNO₁ (hON w.property))⟩
 
 include hf hc hdense in
-/-- **Local collars of the trajectory space at its once-broken trajectories.** Let `X` satisfy
+/-- *Local collars of the trajectory space at its once-broken trajectories.* Let {lean}`X` satisfy
 the Morse–Smale condition, and record the broken trajectories on countably many levels that avoid
-the critical values and are dense between them. Every trajectory of `∂L(p, r)` broken exactly once
-has an open neighbourhood `U` in `∂L(p, r)` with a collar `U × [0, 1) → L(p, r)`, in the sense of
-`TauCeti.IsCollar`, whose points of positive depth are unbroken trajectories. This is the
-condition of M. Brown's local collars (`TauCeti.IsLocallyCollared`) at the once-broken
-trajectories. -/
+the critical values and are dense between them. Every trajectory of $`\partial L(p, r)` broken
+exactly once has an open neighbourhood $`U` in $`\partial L(p, r)` with a collar
+$`U \times [0, 1) \to L(p, r)`, in the sense of {name}`TauCeti.IsCollar`, whose points of positive
+depth are unbroken trajectories. This is the condition of M. Brown's local collars
+({name}`TauCeti.IsLocallyCollared`) at the once-broken trajectories. -/
 theorem exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior (h : hX.IsMorseSmale)
     [Countable ι] {p r : criticalPoints 𝓘(ℝ, E) f}
     {w : hX.morseBrokenTrajectorySpaceBoundary c p r}
@@ -701,15 +719,15 @@ theorem exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior (h : hX.Is
     show (w : hX.morseBrokenTrajectorySpace c p r) ∈ O from hab ▸ hwO, col, hcol, hpos⟩
 
 include hf hc hdense in
-/-- **The boundary of a trajectory space is collared once it is locally collared at its
-corners.** Let `X` satisfy the Morse–Smale condition, and record the broken trajectories on
-countably many levels that avoid the critical values and are dense between them. Suppose that every
-trajectory of `∂L(p, r)` broken more than once has an open neighbourhood `U` in `∂L(p, r)` with a
-collar `U × [0, 1) → L(p, r)` whose points of positive depth are unbroken. Then `∂L(p, r)` is
-collared in `L(p, r)`: the once-broken trajectories have such local collars
-(`IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`), and M. Brown's
+/-- *The boundary of a trajectory space is collared once it is locally collared at its corners.* Let
+{lean}`X` satisfy the Morse–Smale condition, and record the broken trajectories on countably many
+levels that avoid the critical values and are dense between them. Suppose that every trajectory of
+$`\partial L(p, r)` broken more than once has an open neighbourhood $`U` in $`\partial L(p, r)` with
+a collar $`U \times [0, 1) \to L(p, r)` whose points of positive depth are unbroken. Then
+$`\partial L(p, r)` is collared in $`L(p, r)`: the once-broken trajectories have such local collars
+({name}`IsMorseSmale.exists_isCollar_of_mem_morseBrokenTrajectorySpaceFaceInterior`), and M. Brown's
 theorem assembles local collars of the compact boundary into a collar
-(`TauCeti.IsLocallyCollared.isCollared`). -/
+({name}`TauCeti.IsLocallyCollared.isCollared`). -/
 theorem isCollared_morseBrokenTrajectorySpaceBoundary_of_forall_notMem_faceInterior
     (h : hX.IsMorseSmale) [Countable ι] {p r : criticalPoints 𝓘(ℝ, E) f}
     (hcorner : ∀ w ∉ hX.morseBrokenTrajectorySpaceFaceInterior hc p r,

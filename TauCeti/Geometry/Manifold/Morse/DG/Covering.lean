@@ -8,41 +8,45 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Covering
 public import TauCeti.Geometry.Manifold.Morse.DG.Coefficients
 public import TauCeti.Geometry.Manifold.Morse.DG.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG Morse homology with coefficients in the fibre chains of a covering
 
-Let `f` be a Morse function on a compact boundaryless connected manifold `M`, with a Morse–Smale
-adapted pseudo-gradient, and let `S` be a twisting chain system on its trajectory spaces that gives
+Let $`f` be a Morse function on a compact boundaryless connected manifold $`M`, with a Morse–Smale
+adapted pseudo-gradient, and let $`S` be a twisting chain system on its trajectory spaces that gives
 each trajectory between critical points of consecutive index its sign. Evaluate its Barraud–Cornea
-cocycle into the Moore loops of `M` itself through a map `θ : M → M` homotopic to the identity and
-sending every critical point to `y₀`, such as the collapse of a tree through the critical points
-followed by a homotopy inverse. For a covering map `p : Z → M`, the coefficients of the fibration
-theorem of Barraud, Damian, Humilière and Oancea are the chains `C_*(F')` on the fibre over `y₀` of
-the Moore-path replacement of `p` (`TauCeti.fibrationLocalSystem`). This file shows that the DG
-Morse homology `H_*(M; C_*(F'))` is the Morse homology of `f` with coefficients in the permutation
-local system of `p` (`IsCoveringMap.permutationLocalSystem`), whose fibre over a point is the free
-module on the sheets over it
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCoveringHomologyIso`).
+cocycle into the Moore loops of $`M` itself through a map $`\theta : M \to M` homotopic to the
+identity and sending every critical point to $`y_0`, such as the collapse of a tree through the
+critical points followed by a homotopy inverse. For a covering map $`p : Z \to M`, the coefficients
+of the fibration theorem of Barraud, Damian, Humilière and Oancea are the chains $`C_*(F')` on the
+fibre over $`y_0` of the Moore-path replacement of $`p` ({name}`TauCeti.fibrationLocalSystem`). This
+file shows that the DG Morse homology $`H_*(M; C_*(F'))` is the Morse homology of $`f` with
+coefficients in the permutation local system of $`p` ({name}`IsCoveringMap.permutationLocalSystem`),
+whose fibre over a point is the free module on the sheets over it
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCoveringHomologyIso`).
 
 Three identifications are composed.
 
-* Transport along the lifting function of `p` is a quasi-isomorphism from `C_*(F')` onto the chains
-  `C_*(F)` on the fibre `F = p⁻¹(y₀)` itself, and so induces a quasi-isomorphism of DG Morse
-  complexes
-  (`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`).
+* Transport along the lifting function of $`p` is a quasi-isomorphism from $`C_*(F')` onto the
+  chains $`C_*(F)` on the fibre $`F = p^{-1}(y_0)` itself, and so induces a quasi-isomorphism of DG
+  Morse complexes
+  ({name}`TauCeti.IsAdaptedPseudoGradient.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`).
 * The chains on the discrete fibre are the DG local system of the permutation local system,
-  concentrated in degree zero (`IsCoveringMap.liftingLocalSystemPermutationIso`).
+  concentrated in degree zero ({name}`IsCoveringMap.liftingLocalSystemPermutationIso`).
 * With coefficients concentrated in degree zero, the DG Morse complex is the Morse complex with
   local coefficients
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalHomotopyIso`).
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalHomotopyIso`).
 
 Classically, the Morse homology with coefficients in the permutation local system of a covering is
-the homology of its total space, which is what the fibration theorem predicts for `H_*(M; C_*(F'))`.
+the homology of its total space, which is what the fibration theorem predicts for
+$`H_*(M; C_*(F'))`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCoveringHomologyIso`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCoveringHomologyIso`:
   the DG Morse homology with coefficients in the fibre chains of a covering is the Morse homology
   with coefficients in its permutation local system.
 
@@ -51,7 +55,7 @@ the homology of its total space, which is what the fibration theorem predicts fo
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1, the
   fibration theorem).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients).
 -/
 
 public section
@@ -91,13 +95,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hp : IsCoveringMap p)
 
 include hS H in
-/-- **DG Morse homology with coefficients in the fibre chains of a covering is Morse homology with
-coefficients in its permutation local system.** Under the Morse–Smale condition, let `S` give each
-trajectory between critical points of consecutive index its sign, with its Barraud–Cornea cocycle
-evaluated through a map `θ : M → M` homotopic to the identity. For a covering map `p : Z → M` of
-the connected manifold `M`, the DG Morse homology with coefficients in the chains `C_*(F')` on the
-fibre of the Moore-path replacement of `p` is, in every degree, the homology of the Morse complex
-with coefficients in the permutation local system of `p`. -/
+/-- *DG Morse homology with coefficients in the fibre chains of a covering is Morse homology with
+coefficients in its permutation local system.* Under the Morse–Smale condition, let {lean}`S` give
+each trajectory between critical points of consecutive index its sign, with its Barraud–Cornea
+cocycle evaluated through a map $`\theta : M \to M` homotopic to the identity. For a covering map
+$`p : Z \to M` of the connected manifold {lean}`M`, the DG Morse homology with coefficients in the
+chains $`C_*(F')` on the fibre of the Moore-path replacement of {lean}`p` is, in every degree, the
+homology of the Morse complex with coefficients in the permutation local system of {lean}`p`. -/
 noncomputable def dgMorseComplexCoveringHomologyIso (n : ℤ) :
     (hX.dgMorseComplex hf hdense hθ hc S (fibrationLocalSystem R p.hom y₀)).homology n ≅
       (h.twistedMorseComplex hf 𝔬 (hp.permutationLocalSystem R)).homology n :=

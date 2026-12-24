@@ -9,61 +9,69 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ChainSyst
 public import TauCeti.Geometry.Manifold.Morse.DG.Continuation
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The continuation cocycle of `-f`
+# The continuation cocycle of $`-f`
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them, and twisting chain systems `S₀` and `S₁` on their
-trajectory spaces. A continuation chain system `T` from `S₀` to `S₁` on the continuation spaces
-along the identity of `M` gives the continuation cocycle `ν` from the Barraud–Cornea cocycle of
-`S₀` to that of `S₁` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), whose
-continuation map compares the DG Morse complexes of `f₀` and of `f₁`.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and twisting chain systems $`S_0` and $`S_1` on
+their trajectory spaces. A continuation chain system $`T` from $`S_0` to $`S_1` on the continuation
+spaces along the identity of $`M` gives the continuation cocycle $`\nu` from the Barraud–Cornea
+cocycle of $`S_0` to that of $`S_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), whose continuation map compares
+the DG Morse complexes of $`f_0` and of $`f_1`.
 
-Read backwards, the continuation configurations of `(X₀, X₁)` from `x` to `y` are those of
-`(-X₁, -X₀)` from `y` to `x`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceNegHomeomorph`), compatibly with the
-composition maps, whose two kinds are exchanged. So the reversed continuation chain system of `T`
-(`TauCeti.ContinuationChainSystem.reverse`), carried along these homeomorphisms
-(`TauCeti.ContinuationChainSystem.map`), is a continuation chain system from the backward reading
-of `S₁` to that of `S₀` (`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`), on the
-continuation spaces of `(-X₁, -X₀)`
-(`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem`).
+Read backwards, the continuation configurations of $`(X_0, X_1)` from $`x` to $`y` are those of
+$`(-X_1, -X_0)` from $`y` to $`x`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpaceNegHomeomorph`), compatibly with the
+composition maps, whose two kinds are exchanged. So the reversed continuation chain system of $`T`
+({name}`TauCeti.ContinuationChainSystem.reverse`), carried along these homeomorphisms
+({name}`TauCeti.ContinuationChainSystem.map`), is a continuation chain system from the backward
+reading of $`S_1` to that of $`S_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`), on the continuation spaces of
+$`(-X_1, -X_0)` ({forward}`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem`).
 
 The Moore loop of a configuration read backwards is the reversed loop
-(`morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). Hence the continuation cocycle of `negContinuationChainSystem T`
-is the transpose `νᵀ` of the continuation cocycle of `T` (`TauCeti.ContinuationCocycle.transpose`),
-carried from the graded opposite of `C_*(Ω_{y₀} Y)` to `C_*(Ω_{y₀} Y)` by the reversal of loops
-(`TauCeti.loopChainOpReversal`)
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_negContinuationChainSystem_ν`). Its
-source and target are the Barraud–Cornea cocycles of `-f₁` and `-f₀`, which are the transposed
-cocycles of `f₁` and `f₀` read through the same reversal
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`).
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph)}`morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). Hence the continuation cocycle of
+the continuation chain system built from $`T` by
+{forward}`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem` is the transpose $`\nu^T`
+of the continuation cocycle of $`T`
+({name}`TauCeti.ContinuationCocycle.transpose`), carried from the graded opposite of
+$`C_*(\Omega_{y_0} Y)` to $`C_*(\Omega_{y_0} Y)` by the reversal of loops
+({name}`TauCeti.loopChainOpReversal`)
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_negContinuationChainSystem_ν`).
+Its source and target are the Barraud–Cornea cocycles of $`-f_1` and $`-f_0`, which are the
+transposed cocycles of $`f_1` and $`f_0` read through the same reversal
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`).
 
-When `S₀` and `S₁` are graded by the Morse index, moving both gradings of the backward reading by
-the dimension of `M` (`TauCeti.ContinuationChainSystem.regrade`) gives a continuation chain system
-between the twisting chain systems of `-f₁` and `-f₀` graded by their Morse indices
-(`TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`), from which the continuation map
-of DG Morse complexes from `-f₁` to `-f₀` is built. Its comparison with the cochain continuation
-map from `f₁` to `f₀` under Poincaré duality is in
-`TauCeti.Geometry.Manifold.Morse.DG.Opposite.Poincare.Continuation`.
+When $`S_0` and $`S_1` are graded by the Morse index, moving both gradings of the backward reading
+by the dimension of $`M` ({name}`TauCeti.ContinuationChainSystem.regrade`) gives a continuation
+chain system between the twisting chain systems of $`-f_1` and $`-f_0` graded by their Morse indices
+({forward}`TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`), from which the
+continuation map of DG Morse complexes from $`-f_1` to $`-f_0` is built. Its comparison with the
+cochain continuation map from $`f_1` to $`f_0` under Poincaré duality is in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Opposite.Poincare.Continuation`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem`: the continuation chain system of
-  `(-X₁, -X₀)` obtained by reading a continuation chain system of `(X₀, X₁)` backwards.
-* `TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`: the same, graded by the Morse
-  indices of `-f₁` and `-f₀`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem`: the continuation chain
+  system of $`(-X_1, -X_0)` obtained by reading a continuation chain system of $`(X_0, X_1)`
+  backwards.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negMorseContinuationChainSystem`: the same, graded by
+  the Morse indices of $`-f_1` and $`-f_0`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem_chain`: its chains.
-* `morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the loop of a configuration read backwards is the reversed
-  loop.
-* `TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_negContinuationChainSystem_ν`: the
-  continuation cocycle of `-f` is the transposed continuation cocycle of `f`, read through the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem_chain`: its chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph)}`morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the loop of a configuration read
+  backwards is the reversed loop.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_negContinuationChainSystem_ν`:
+  the continuation cocycle of $`-f` is the transposed continuation cocycle of $`f`, read through the
   reversal of loops.
 
 ## References
@@ -88,7 +96,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-! ### The continuation chain system of `-f` -/
+/-! ### The continuation chain system of $`-f` -/
 
 section ChainSystem
 
@@ -103,12 +111,13 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   {S₀ : TwistingChainSystem ind₀ (hX₀.morseBrokenTrajectorySpaceComp hc₀) R}
   {S₁ : TwistingChainSystem ind₁ (hX₁.morseBrokenTrajectorySpaceComp hc₁) R}
 
-/-- **The continuation chain system of `(-X₁, -X₀)` read off from one of `(X₀, X₁)`.** A
-continuation chain system `T` from `S₀` to `S₁` on the continuation spaces of `(X₀, X₁)` along the
-identity of `M`, read backwards: its reversal (`TauCeti.ContinuationChainSystem.reverse`), carried
-along the homeomorphisms from the continuation spaces of `(X₀, X₁)` from `x` to `y` to those of
-`(-X₁, -X₀)` from `y` to `x`, is a continuation chain system from the backward reading of `S₁` to
-that of `S₀` on the continuation spaces of `(-X₁, -X₀)` on the levels `(-c₁, -c₀)`. -/
+/-- *The continuation chain system of $`(-X_1, -X_0)` read off from one of $`(X_0, X_1)`.* A
+continuation chain system {lean}`T` from {lean}`S₀` to {lean}`S₁` on the continuation spaces of
+$`(X_0, X_1)` along the identity of {lean}`M`, read backwards: its reversal
+({name}`TauCeti.ContinuationChainSystem.reverse`), carried along the homeomorphisms from the
+continuation spaces of $`(X_0, X_1)` from $`x` to $`y` to those of $`(-X_1, -X_0)` from $`y` to
+$`x`, is a continuation chain system from the backward reading of {lean}`S₁` to that of {lean}`S₀`
+on the continuation spaces of $`(-X_1, -X_0)` on the levels $`(-c_1, -c_0)`. -/
 def negContinuationChainSystem
     (T : ContinuationChainSystem
       (fun (x y : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E) f₁) ↦
@@ -171,8 +180,9 @@ variable (T : ContinuationChainSystem
   (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E) f₁) ↦
     hX₀.morseContinuationSpaceTargetComp (.id M) hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- The chain of `negContinuationChainSystem` from `x` to `y` is the reversed chain of `T` from
-`y` to `x`, carried to the continuation space of `(-X₁, -X₀)` from `x` to `y`. -/
+/-- The chain of {name}`negContinuationChainSystem` from {lean}`x` to {lean}`y` is the reversed
+chain of {lean}`T` from {lean}`y` to {lean}`x`, carried to the continuation space of $`(-X_1, -X_0)`
+from {lean}`x` to {lean}`y`. -/
 @[simp]
 theorem negContinuationChainSystem_chain (x : criticalPoints 𝓘(ℝ, E) (-f₁))
     (y : criticalPoints 𝓘(ℝ, E) (-f₀)) :
@@ -185,7 +195,7 @@ theorem negContinuationChainSystem_chain (x : criticalPoints 𝓘(ℝ, E) (-f₁
 
 end ChainSystem
 
-/-! ### The continuation chain system of `-f` graded by the Morse index -/
+/-! ### The continuation chain system of $`-f` graded by the Morse index -/
 
 section MorseIndex
 
@@ -201,14 +211,16 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   {S₁ : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f₁ ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f₁ x : ℤ)) (hX₁.morseBrokenTrajectorySpaceComp hc₁) R}
 
-/-- **The continuation chain system of `(-X₁, -X₀)` graded by the Morse indices of `-f₁` and
-`-f₀`.** For a continuation chain system `T` from `S₀` to `S₁`, graded by the Morse indices of `f₀`
-and `f₁`, the backward reading `negContinuationChainSystem T` runs between twisting chain systems
-graded by minus these indices. At every critical point the Morse indices of `f` and `-f` add up to
-the dimension `n` of `M`, so moving both gradings by `n` (`TauCeti.ContinuationChainSystem.regrade`)
-gives a continuation chain system from `negMorseTwistingChainSystem S₁` to
-`negMorseTwistingChainSystem S₀`, of the kind the continuation map of DG Morse complexes from `-f₁`
-to `-f₀` is built from. -/
+/-- *The continuation chain system of $`(-X_1, -X_0)` graded by the Morse indices of $`-f_1` and
+$`-f_0`.* For a continuation chain system {lean}`T` from {lean}`S₀` to {lean}`S₁`, graded by the
+Morse indices of {lean}`f₀` and {lean}`f₁`, the backward reading
+{name}`TauCeti.IsAdaptedPseudoGradient.negContinuationChainSystem` of $`T` runs between twisting
+chain systems graded by minus these indices. At every critical point the Morse indices of $`f` and
+$`-f` add up to the dimension $`n` of {lean}`M`, so moving both gradings by $`n`
+({name}`TauCeti.ContinuationChainSystem.regrade`) gives a continuation chain system from
+$`\operatorname{negMorseTwistingChainSystem}(S_1)` to
+$`\operatorname{negMorseTwistingChainSystem}(S_0)`, of the kind the continuation map of DG Morse
+complexes from $`-f_1` to $`-f_0` is built from. -/
 def negMorseContinuationChainSystem
     (T : ContinuationChainSystem
       (fun (x y : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E) f₁) ↦
@@ -235,7 +247,8 @@ def negMorseContinuationChainSystem
     (hX₀.negContinuationChainSystem hX₁ hf₀ hf₁ hc₀ hc₁ T).chain
     (ContinuationChainSystem.regrade_chain ..).symm
 
-/-- The chains of `negMorseContinuationChainSystem` are those of `negContinuationChainSystem`. -/
+/-- The chains of {name}`negMorseContinuationChainSystem` are those of
+{name}`negContinuationChainSystem`. -/
 @[simp]
 theorem negMorseContinuationChainSystem_chain
     (T : ContinuationChainSystem
@@ -249,7 +262,7 @@ theorem negMorseContinuationChainSystem_chain
 
 end MorseIndex
 
-/-! ### The continuation cocycle of `-f` -/
+/-! ### The continuation cocycle of $`-f` -/
 
 section Cocycle
 
@@ -270,12 +283,13 @@ variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGra
   (hθ₁' : ∀ x : criticalPoints 𝓘(ℝ, E) (-f₁), θ (ContinuousMap.id M x) = y₀)
   (hθ₀' : ∀ x : criticalPoints 𝓘(ℝ, E) (-f₀), θ x = y₀)
 
-/-- **The loop of a continuation configuration read backwards is the reversed loop.** For critical
-points `x` of `-f₁` and `y` of `-f₀`, the loop at `y₀` of the backward reading of a continuation
-configuration `u` of `(X₀, X₁)` from `y` to `x`, a continuation configuration of `(-X₁, -X₀)` from
-`x` to `y`, is the reversal of the loop of `u`. The critical points of `-f₀` and `-f₁` are those of
-`f₀` and `f₁` (`TauCeti.criticalPoints_neg`), so the hypotheses on them are those on the critical
-points of `f₀` and `f₁` (`TauCeti.Ioo_neg_apply_subset_closure_range_neg`). -/
+/-- *The loop of a continuation configuration read backwards is the reversed loop.* For critical
+points {lean}`x` of $`-f_1` and {lean}`y` of $`-f_0`, the loop at {lean}`y₀` of the backward reading
+of a continuation configuration $`u` of $`(X_0, X_1)` from {lean}`y` to {lean}`x`, a continuation
+configuration of $`(-X_1, -X_0)` from {lean}`x` to {lean}`y`, is the reversal of the loop of $`u`.
+The critical points of $`-f_0` and $`-f_1` are those of {lean}`f₀` and {lean}`f₁`
+({name}`TauCeti.criticalPoints_neg`), so the hypotheses on them are those on the critical points of
+{lean}`f₀` and {lean}`f₁` ({name}`TauCeti.Ioo_neg_apply_subset_closure_range_neg`). -/
 theorem morseContinuationEvaluation_neg_comp_morseContinuationSpaceNegHomeomorph
     (x : criticalPoints 𝓘(ℝ, E) (-f₁)) (y : criticalPoints 𝓘(ℝ, E) (-f₀)) :
     ((hX₁.neg hf₁).morseContinuationEvaluation (.id M) (hX₀.neg hf₀) (h₁.neg hf₁) (h₀.neg hf₀)
@@ -308,13 +322,13 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
   {S₀ : TwistingChainSystem ind₀ (hX₀.morseBrokenTrajectorySpaceComp hc₀) R}
   {S₁ : TwistingChainSystem ind₁ (hX₁.morseBrokenTrajectorySpaceComp hc₁) R}
 
-/-- **The continuation cocycle of `-f` is the transposed continuation cocycle of `f`.** For a
-continuation chain system `T` on the continuation spaces of `(X₀, X₁)` along the identity, the
-entry from `x` to `y` of the continuation cocycle of the continuation chain system
-`negContinuationChainSystem T` of `(-X₁, -X₀)` is the entry from `x` to `y` of the transpose of the
-continuation cocycle of `T`, carried from the graded opposite of `C_*(Ω_{y₀} Y)` to
-`C_*(Ω_{y₀} Y)` by the reversal of loops. Both cocycles evaluate the trajectories of the first
-function through `θ`. -/
+/-- *The continuation cocycle of $`-f` is the transposed continuation cocycle of $`f`.* For a
+continuation chain system {lean}`T` on the continuation spaces of $`(X_0, X_1)` along the identity,
+the entry from {lean}`x` to {lean}`y` of the continuation cocycle of the continuation chain system
+of $`(-X_1, -X_0)` built from {lean}`T` by {name}`negContinuationChainSystem` is the entry from
+{lean}`x` to {lean}`y` of the transpose of the continuation cocycle of {lean}`T`, carried from the
+graded opposite of $`C_*(\Omega_{y_0} Y)` to $`C_*(\Omega_{y_0} Y)` by the reversal of loops. Both
+cocycles evaluate the trajectories of the first function through {lean}`θ`. -/
 theorem morseContinuationCocycle_negContinuationChainSystem_ν
     (hφ : ∀ x, θ (ContinuousMap.id M x) = θ x)
     (T : ContinuationChainSystem

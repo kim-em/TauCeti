@@ -9,59 +9,69 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.Embedding
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two Morse boundary at a unique maximum and a unique minimum
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n` and `X` a
-pseudo-gradient field adapted to `f` satisfying the Morse–Smale condition. Let `q` be a critical
-point of index `n - 1`. Its stable manifold `W^s(q)` is a line, so `W^s(q) - {q}` consists of
-exactly two trajectories, one on each side of `q`. Each of them comes from a critical point of
-index `n`, since the Morse index strictly drops along every trajectory. If `f` has a single
-critical point `p` of index `n`, both trajectories come from `p`, so there are exactly two
-trajectories from `p` to `q`, and the coefficient of `q` in the mod-two Morse boundary of `p` is
-zero. Reversing the flow, if `f` has a single critical point `m` of index `0`, every critical point
-of index `1` has exactly two trajectories to `m`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n` and $`X` a
+pseudo-gradient field adapted to $`f` satisfying the Morse–Smale condition. Let $`q` be a critical
+point of index $`n - 1`. Its stable manifold $`W^s(q)` is a line, so $`W^s(q) - \{q\}` consists of
+exactly two trajectories, one on each side of $`q`. Each of them comes from a critical point of
+index $`n`, since the Morse index strictly drops along every trajectory. If $`f` has a single
+critical point $`p` of index $`n`, both trajectories come from $`p`, so there are exactly two
+trajectories from $`p` to $`q`, and the coefficient of $`q` in the mod-two Morse boundary of $`p` is
+zero. Reversing the flow, if $`f` has a single critical point $`m` of index $`0`, every critical
+point of index $`1` has exactly two trajectories to $`m`.
 
-On a surface every coefficient of the Morse boundary joins a critical point of index `2` to one of
-index `1`, or a critical point of index `1` to one of index `0`. So the mod-two Morse boundary of a
-Morse–Smale pair on a compact surface vanishes as soon as `f` has at most one critical point of
-index `2` and at most one of index `0`. The standard Morse function on the torus is such a function
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd`),
-with two trajectories from the maximum to each saddle and from each saddle to the minimum.
-So is the moment function on the real projective plane
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_projectiveMomentFunction_real`), and
-classically so are the standard Morse functions on the closed orientable surfaces of higher genus;
-in each case the homology of the complex with zero differential is the mod-two homology of the
-surface.
+On a surface every coefficient of the Morse boundary joins a critical point of index $`2` to one of
+index $`1`, or a critical point of index $`1` to one of index $`0`. So the mod-two Morse boundary of
+a Morse–Smale pair on a compact surface vanishes as soon as $`f` has at most one critical point of
+index $`2` and at most one of index $`0`. The standard Morse function on the torus is such a
+function
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Sphere.Prod.Boundary")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_sphereHeight_comp_fst_add_comp_snd`),
+with two trajectories from the maximum to each saddle and from each saddle to the minimum. So is the
+moment function on the real projective plane
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.RealProjectivePlane")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_projectiveMomentFunction_real`),
+and classically so are the standard Morse functions on the closed orientable surfaces of higher
+genus; in each case the homology of the complex with zero differential is the mod-two homology of
+the surface.
 
-The two trajectories in `W^s(q) - {q}` are read off the parametrization `ι` of `W^s(q)` by its
-one-dimensional tangent space `L` at `q` (`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`),
-which intertwines the scaling `v ↦ e^{-s} v` of `L` with the flow. The two half-lines of `L - {0}`
-are the two trajectories, and each crosses an intermediate level exactly once
-(`TauCeti.IsAdaptedPseudoGradient.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet`).
+The two trajectories in $`W^s(q) - \{q\}` are read off the parametrization $`\iota` of $`W^s(q)` by
+its one-dimensional tangent space $`L` at $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_stableParam`), which intertwines the scaling
+$`v \mapsto e^{-s} v` of $`L` with the flow. The two half-lines of $`L - \{0\}` are the two
+trajectories, and each crosses an intermediate level exactly once
+({name}`TauCeti.IsAdaptedPseudoGradient.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `ncard_unstableSet_inter_stableSet_inter_level_eq_two`: if the stable manifold of a critical
-  point `q` of index `n - 1` lies, away from `q`, in the unstable manifold of `p`, then each
-  intermediate level meets `W^u(p) ∩ W^s(q)` in exactly two points.
-* `IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank` and
-  `IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_zero`: there are exactly two
-  trajectories from the only critical point of index `n` to a critical point of index `n - 1`, and
-  from a critical point of index `1` to the only critical point of index `0`.
-* `IsMorseSmale.morseBoundary_single_eq_zero_of_unique_index_finrank` and
-  `IsMorseSmale.morseBoundary_apply_eq_zero_of_unique_index_zero`: the mod-two Morse boundary
-  vanishes on the only critical point of index `n`, and the only critical point of index `0` has
-  coefficient zero in every boundary.
-* `IsMorseSmale.morseBoundary_eq_zero_of_finrank_eq_two`: on a surface, the mod-two Morse boundary
-  vanishes when `f` has at most one critical point of index `2` and at most one of index `0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.ncard_unstableSet_inter_stableSet_inter_level_eq_two)}`ncard_unstableSet_inter_stableSet_inter_level_eq_two`:
+  if the stable manifold of a critical point $`q` of index $`n - 1` lies, away from $`q`, in the
+  unstable manifold of $`p`, then each intermediate level meets $`W^u(p) \cap W^s(q)` in exactly two
+  points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank)}`IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_zero)}`IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_zero`:
+  there are exactly two trajectories from the only critical point of index $`n` to a critical point
+  of index $`n - 1`, and from a critical point of index $`1` to the only critical point of index
+  $`0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_single_eq_zero_of_unique_index_finrank)}`IsMorseSmale.morseBoundary_single_eq_zero_of_unique_index_finrank`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_apply_eq_zero_of_unique_index_zero)}`IsMorseSmale.morseBoundary_apply_eq_zero_of_unique_index_zero`:
+  the mod-two Morse boundary vanishes on the only critical point of index $`n`, and the only
+  critical point of index $`0` has coefficient zero in every boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_eq_zero_of_finrank_eq_two)}`IsMorseSmale.morseBoundary_eq_zero_of_finrank_eq_two`:
+  on a surface, the mod-two Morse boundary vanishes when $`f` has at most one critical point of
+  index $`2` and at most one of index $`0`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex, and its computation for the torus and the real projective plane).
 -/
 
@@ -81,11 +91,11 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **Two trajectories into a critical point of index `n - 1`.** Let `q` be a critical point of
-index `n - 1`, so that `W^s(q)` is a line, and suppose that every point of `W^s(q)` other than `q`
-lies in the unstable manifold of `p`. Then each level `c` with `f q < c < f p` meets
-`W^u(p) ∩ W^s(q)` in exactly two points, one on each of the two trajectories making up
-`W^s(q) - {q}`. -/
+/-- *Two trajectories into a critical point of index $`n - 1`.* Let {lean}`q` be a critical point of
+index $`n - 1`, so that $`W^s(q)` is a line, and suppose that every point of $`W^s(q)` other than
+{lean}`q` lies in the unstable manifold of {lean}`p`. Then each level {lean}`c` with
+{lean}`f q < c ∧ c < f p` meets $`W^u(p) \cap W^s(q)` in exactly two points, one on each of the two
+trajectories making up $`W^s(q) - \{q\}`. -/
 theorem ncard_unstableSet_inter_stableSet_inter_level_eq_two
     {p q : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = Module.finrank ℝ E)
@@ -145,10 +155,10 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 include h hf
 
-/-- **Two trajectories from the only critical point of top index.** Under the Morse–Smale
-condition, if `p` is the only critical point of index `n`, then there are exactly two
-trajectories from `p` to each critical point `q` of index `n - 1`: the two halves of `W^s(q) - {q}`
-both come from a critical point of index `n`. -/
+/-- *Two trajectories from the only critical point of top index.* Under the Morse–Smale condition,
+if {lean}`p` is the only critical point of index $`n`, then there are exactly two trajectories from
+{lean}`p` to each critical point {lean}`q` of index $`n - 1`: the two halves of $`W^s(q) - \{q\}`
+both come from a critical point of index $`n`. -/
 theorem ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank {p q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = Module.finrank ℝ E)
@@ -179,10 +189,10 @@ theorem ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank {p q : M}
   exact hX.ncard_unstableSet_inter_stableSet_inter_level_eq_two hq hind hW
     (by linarith [hy.1, hy.2]) (by linarith [hy.1, hy.2])
 
-/-- **Trajectories out of index one go to the only critical point of index zero.** Under the
-Morse–Smale condition, if `m` is the only critical point of index `0`, then every point of the
-unstable manifold of a critical point `q` of index `1`, other than `q`, flows to `m`: its
-trajectory ends at a critical point of smaller index. -/
+/-- *Trajectories out of index one go to the only critical point of index zero.* Under the
+Morse–Smale condition, if {lean}`m` is the only critical point of index $`0`, then every point of
+the unstable manifold of a critical point {lean}`q` of index $`1`, other than {lean}`q`, flows to
+{lean}`m`: its trajectory ends at a critical point of smaller index. -/
 theorem mem_stableSet_of_unique_index_zero {q m : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q = 1)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → manifoldMorseIndex 𝓘(ℝ, E) f y = 0 → y = m)
@@ -194,10 +204,10 @@ theorem mem_stableSet_of_unique_index_zero {q m : M}
   have hlt := h.manifoldMorseIndex_lt hf hqm' ⟨y, hyu, hym'⟩
   rwa [← huniq m' hm' (by omega)]
 
-/-- **Two trajectories to the only critical point of index zero.** Under the Morse–Smale
-condition, if `m` is the only critical point of index `0`, then there are exactly two
-trajectories to `m` from each critical point `q` of index `1`: the two halves of `W^u(q) - {q}`
-both go to a critical point of index `0`. -/
+/-- *Two trajectories to the only critical point of index zero.* Under the Morse–Smale condition, if
+{lean}`m` is the only critical point of index $`0`, then there are exactly two trajectories to
+{lean}`m` from each critical point {lean}`q` of index $`1`: the two halves of $`W^u(q) - \{q\}` both
+go to a critical point of index $`0`. -/
 theorem ncard_morseTrajectorySlice_eq_two_of_unique_index_zero {q m : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0) (hind : manifoldMorseIndex 𝓘(ℝ, E) f q = 1)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → manifoldMorseIndex 𝓘(ℝ, E) f y = 0 → y = m) :
@@ -239,8 +249,8 @@ theorem ncard_morseTrajectorySlice_eq_two_of_unique_index_zero {q m : M}
     (by simp only [Pi.neg_apply]; linarith [hy.1, hy.2])
     (by simp only [Pi.neg_apply]; linarith [hy.1, hy.2])
 
-/-- At the only critical point `p` of index `n`, every coefficient of the mod-two Morse boundary
-vanishes. -/
+/-- At the only critical point {lean}`p` of index $`n`, every coefficient of the mod-two Morse
+boundary vanishes. -/
 theorem morseBoundaryCoeff_eq_zero_of_unique_index_finrank {p : criticalPoints 𝓘(ℝ, E) f}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = Module.finrank ℝ E)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 →
@@ -253,8 +263,8 @@ theorem morseBoundaryCoeff_eq_zero_of_unique_index_finrank {p : criticalPoints �
     exact ZMod.natCast_self 2
   · exact h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf hind
 
-/-- **The mod-two Morse boundary vanishes at a unique critical point of top index.** If `p` is the
-only critical point of index `n`, then `∂ p = 0`. -/
+/-- *The mod-two Morse boundary vanishes at a unique critical point of top index.* If {lean}`p` is
+the only critical point of index $`n`, then $`\partial p = 0`. -/
 theorem morseBoundary_single_eq_zero_of_unique_index_finrank {p : criticalPoints 𝓘(ℝ, E) f}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = Module.finrank ℝ E)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 →
@@ -263,8 +273,8 @@ theorem morseBoundary_single_eq_zero_of_unique_index_finrank {p : criticalPoints
   ext q
   simp [h.morseBoundaryCoeff_eq_zero_of_unique_index_finrank hf hp huniq q]
 
-/-- **No boundary reaches a unique critical point of index zero.** If `m` is the only critical
-point of index `0`, then its coefficient in the mod-two Morse boundary of every critical point
+/-- *No boundary reaches a unique critical point of index zero.* If {lean}`m` is the only critical
+point of index $`0`, then its coefficient in the mod-two Morse boundary of every critical point
 vanishes. -/
 theorem morseBoundaryCoeff_eq_zero_of_unique_index_zero {m : criticalPoints 𝓘(ℝ, E) f}
     (hm : manifoldMorseIndex 𝓘(ℝ, E) f m = 0)
@@ -277,19 +287,19 @@ theorem morseBoundaryCoeff_eq_zero_of_unique_index_zero {m : criticalPoints 𝓘
     exact ZMod.natCast_self 2
   · exact h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf hind
 
-/-- **A unique critical point of index zero is not hit by the boundary.** If `m` is the only
-critical point of index `0`, then the coefficient of `m` in `∂ c` vanishes for every mod-two
-chain `c`. -/
+/-- *A unique critical point of index zero is not hit by the boundary.* If {lean}`m` is the only
+critical point of index $`0`, then the coefficient of {lean}`m` in $`\partial c` vanishes for every
+mod-two chain {lean}`c`. -/
 theorem morseBoundary_apply_eq_zero_of_unique_index_zero {m : criticalPoints 𝓘(ℝ, E) f}
     (hm : manifoldMorseIndex 𝓘(ℝ, E) f m = 0)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → manifoldMorseIndex 𝓘(ℝ, E) f y = 0 → y = m)
     (c : criticalPoints 𝓘(ℝ, E) f →₀ ZMod 2) : h.morseBoundary hf c m = 0 := by
   simp [h.morseBoundary_apply hf, h.morseBoundaryCoeff_eq_zero_of_unique_index_zero hf hm huniq]
 
-/-- **The mod-two Morse boundary of a surface with one maximum and one minimum vanishes.** On a
-compact surface, if `f` has at most one critical point of index `2` and at most one of index `0`,
-then the mod-two Morse boundary of every Morse–Smale adapted pseudo-gradient is zero. This applies,
-for instance, to the standard Morse function on the torus. -/
+/-- *The mod-two Morse boundary of a surface with one maximum and one minimum vanishes.* On a
+compact surface, if {lean}`f` has at most one critical point of index $`2` and at most one of index
+$`0`, then the mod-two Morse boundary of every Morse–Smale adapted pseudo-gradient is zero. This
+applies, for instance, to the standard Morse function on the torus. -/
 theorem morseBoundary_eq_zero_of_finrank_eq_two (hE : Module.finrank ℝ E = 2)
     (hmax : {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 ∧
       manifoldMorseIndex 𝓘(ℝ, E) f x = 2}.Subsingleton)

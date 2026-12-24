@@ -11,136 +11,161 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.ChartChange
 public import TauCeti.LinearAlgebra.Orientation.LinearMapSign
 public import TauCeti.LinearAlgebra.Orientation.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral digon homotopy: signs of rigid parametrized intersections
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and let `Φ : ℝ → M → M` be a one-parameter family of maps. The
-parametrized intersection from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs `(λ, y)` with
-`λ ∈ [0, 1]`, `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`. For the transition maps of a family of
-continuation fields `V λ`, these are the digon trajectories
-(`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`), and the mod-two digon homotopy
-(`TauCeti.morseDigonHomotopy`) counts them modulo two when they are rigid, that is when
-`ind q = ind p + 1`. This file counts them with signs, which is what the digon homotopy over `ℤ`
-needs.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`\Phi : \mathbb{R} \to M \to M` be a
+one-parameter family of maps. The parametrized intersection from $`p` to $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs $`(\lambda, y)`
+with $`\lambda \in [0, 1]`, $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`. For the
+transition maps of a family of continuation fields $`V(\lambda)`, these are the digon trajectories
+({name}`TauCeti.IsContinuationFamily.eventually_bijOn_morseDigonSlice`), and the mod-two digon
+homotopy ({name}`TauCeti.morseDigonHomotopy`) counts them modulo two when they are rigid, that is
+when $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`. This file counts them with signs, which
+is what the digon homotopy over $`\mathbb{Z}` needs.
 
-Fix Morse charts `φp` at `p`, in which `X₀` is linear, and `φq` at `q`, in which `X₁` is linear,
-and orientations `op` and `oq` of their spaces `Vp` and `Vq` of coordinates of negative weight. At a
-point `z = (λ, y)` of the parametrized intersection, let `Fp = hX₀.unstableFrame φp y` be the
-unstable frame of `W^u_{X₀}(p)` and `Nq = hX₁.stableNormal φq (Φ λ y)` the normal coordinates of
-`W^s_{X₁}(q)`. The **comparison map**
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`)
+Fix Morse charts $`\varphi_p` at $`p`, in which $`X_0` is linear, and $`\varphi_q` at $`q`, in which
+$`X_1` is linear, and orientations $`\operatorname{op}` and $`\operatorname{oq}` of their spaces
+$`V_p` and $`V_q` of coordinates of negative weight. At a point $`z = (\lambda, y)` of the
+parametrized intersection, let $`F_p` = {name}`TauCeti.IsAdaptedPseudoGradient.unstableFrame` of
+$`hX_0` for $`\varphi_p` at $`y` be the unstable frame of $`W^u_{X_0}(p)` and $`N_q` =
+{name}`TauCeti.IsAdaptedPseudoGradient.stableNormal` of $`hX_1` for $`\varphi_q` at
+$`\Phi(\lambda, y)` the normal coordinates of $`W^s_{X_1}(q)`. The *comparison map*
+({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`)
 
-`ℝ × Vp → Vq`, `(μ, v) ↦ Nq (dΦ_z (μ, Fp v))`,
+$`\mathbb{R} \times V_p \to V_q`, $`(\mu, v) \mapsto N_q(d\Phi_z(\mu, F_p(v)))`,
 
-reads the derivative of `(λ, y) ↦ Φ λ y` on the parameter direction and the tangent space of
-`W^u_{X₀}(p)` in the normal coordinates of `W^s_{X₁}(q)`. When the family is Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`) it is onto at every point of the
-parametrized intersection
-(`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`), and so an isomorphism
-when `ind q = ind p + 1` (`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`).
-The **sign** of `z` (`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`) is the sign
-`Orientation.linearMapSign` of the comparison map, from the orientation of `ℝ × Vp` given by the
-standard orientation of the parameter line followed by `op`, to `oq`: the parameter direction comes
-first. With this convention:
+reads the derivative of $`(\lambda, y) \mapsto \Phi(\lambda, y)` on the parameter direction and the
+tangent space of $`W^u_{X_0}(p)` in the normal coordinates of $`W^s_{X_1}(q)`. When the family is
+Morse–Smale ({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`) it is onto at
+every point of the parametrized intersection
+({forward}`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`), and so an
+isomorphism when $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`). The *sign* of
+$`z` ({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign`) is the sign
+{name}`Orientation.linearMapSign` of the comparison map, from the orientation of
+$`\mathbb{R} \times V_p` given by the standard orientation of the parameter line followed by
+$`\operatorname{op}`, to $`\operatorname{oq}`: the parameter direction comes first. With this
+convention:
 
-* every point of a rigid parametrized intersection of a Morse–Smale family has sign `±1`
-  (`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_eq_one_or_eq_neg_one`);
+* every point of a rigid parametrized intersection of a Morse–Smale family has sign $`\pm1`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_eq_one_or_eq_neg_one`);
 * reversing either orientation reverses every sign
-  (`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_left`,
-  `TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_right`);
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_left`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_right`);
 * the signs do not depend on the Morse charts, only on the orientations of the unstable manifolds
-  which they induce (`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_map_negativeChange`).
+  which they induce
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_map_negativeChange`).
 
-**The integral digon homotopy.** Given orientation data `𝔬₀ : TauCeti.MorseOrientation f₀ X₀` and
-`𝔬₁ : TauCeti.MorseOrientation f₁ X₁`, the signs of the rigid parametrized intersections
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairDegreeOneSign`) form a signed slice family, and
-its signed degree-one map `K = TauCeti.signedDegreeOneMap (hX₀.parametrizedPairSlice hX₁ Φ) σ hf₁ R`
-is the candidate for the digon homotopy over a ring `R`. It has the expected properties:
+*The integral digon homotopy.* Given orientation data ({name}`TauCeti.MorseOrientation`)
+$`\mathfrak{o}_0` for $`f_0` and $`X_0` and $`\mathfrak{o}_1` for $`f_1` and $`X_1`, the signs of
+the rigid parametrized intersections
+({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairDegreeOneSign`) form a signed slice
+family, and its signed degree-one map
+$`K = \operatorname{signedDegreeOneMap}(\operatorname{parametrizedPairSlice}(hX_0, hX_1, \Phi), \sigma, hf_1, R)`
+is the candidate for the digon homotopy over a ring $`R`. It has the expected properties:
 
-* with coefficients in `ZMod 2` it is the mod-two degree-one map of the parametrized intersections
-  (`IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`). For a transverse family of continuation fields `V`, with `Φ`
-  the transition maps from a very negative time `a` to a very positive time `b`, it is therefore
-  the mod-two digon homotopy `morseDegreeOneMap f₀ hf₁ (morseDigonSlice V)` of
-  `TauCeti.morseDigonHomotopy`
-  (`TauCeti.IsContinuationFamily.eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap`);
-* reversing the orientations at the critical points of sets `S₀` and `S₁` conjugates it by the
-  involutions `Finsupp.signReversal`
-  (`TauCeti.IsAdaptedPseudoGradient.signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse`);
-* when the family is Morse–Smale, `(λ, y) ↦ Φ λ y` is continuous, and differentiable at the points
-  of the rigid parametrized intersections, `∂₁ ∘ K + K ∘ ∂₀ = G` holds exactly when, between any
-  critical points `p` of `f₀` and `q` of `f₁`, the signed counts of the configurations broken at
-  the target and at the source add up to the `q`-coefficient of `G p`
-  (`IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`, in the
-  namespace `TauCeti.IsAdaptedPseudoGradient`), and likewise for the transition maps of a
-  transverse family of continuation fields
-  (`eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`, in the namespace
-  `TauCeti.IsContinuationFamily`).
+* with coefficients in {lean}`ZMod 2` it is the mod-two degree-one map of the parametrized
+  intersections
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two)}`IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). For a transverse family of continuation
+  fields $`V`, with $`\Phi` the transition maps from a very negative time $`a` to a very positive
+  time $`b`, it is therefore the mod-two digon homotopy
+  $`\operatorname{morseDegreeOneMap}(f_0, hf_1, \operatorname{morseDigonSlice}(V))` of
+  {name}`TauCeti.morseDigonHomotopy`
+  ({forward}`TauCeti.IsContinuationFamily.eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap`);
+* reversing the orientations at the critical points of sets $`S_0` and $`S_1` conjugates it by the
+  involutions {name}`Finsupp.signReversal`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse`);
+* when the family is Morse–Smale, $`(\lambda, y) \mapsto \Phi(\lambda, y)` is continuous, and
+  differentiable at the points of the rigid parametrized intersections,
+  $`\partial_1 \circ K + K \circ \partial_0 = G` holds exactly when, between any critical points
+  $`p` of $`f_0` and $`q` of $`f_1`, the signed counts of the configurations broken at the target
+  and at the source add up to the $`q`-coefficient of $`G(p)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff)}`IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), and likewise for the transition maps of
+  a transverse family of continuation fields
+  ({forward (full := TauCeti.IsContinuationFamily.eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff)}`eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`,
+  in the namespace {name}`TauCeti.IsContinuationFamily`).
 
-For the digon homotopy, `G` is `E₀ - E₁`, the signed edge map of the edge `λ = 0` minus that of
-the edge `λ = 1`. The oriented count of the ends of the one-dimensional parametrized
-intersections, in `TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`, shows
-that the broken counts add up to the difference of the signed counts of the points over the edges
-(`finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`), so that
-`∂₁ ∘ K + K ∘ ∂₀ = E₀ - E₁`
-(`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`), both in the
-namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`. When `Φ 0` and `Φ 1` are
-diffeomorphisms and `(λ, y) ↦ Φ λ y` is differentiable along the edges, `E₀` and `E₁` are the
-integral continuation maps along them; for a smooth family with transverse edges and a smooth
-inverse family, between Morse–Smale pseudo-gradients adapted to Morse functions, `K` is then a
-chain homotopy between the two continuation morphisms over `R`
-(`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Digon`).
+For the digon homotopy, $`G` is $`E_0 - E_1`, the signed edge map of the edge $`\lambda = 0` minus
+that of the edge $`\lambda = 1`. The oriented count of the ends of the one-dimensional parametrized
+intersections, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds`, shows that
+the broken counts add up to the difference of the signed counts of the points over the edges
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds")}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`),
+so that $`\partial_1 \circ K + K \circ \partial_0 = E_0 - E_1`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.SignedEnds")}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`),
+both in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`. When
+$`\Phi 0` and $`\Phi 1` are diffeomorphisms and $`(\lambda, y) \mapsto \Phi(\lambda, y)` is
+differentiable along the edges, $`E_0` and $`E_1` are the integral continuation maps along them; for
+a smooth family with transverse edges and a smooth inverse family, between Morse–Smale
+pseudo-gradients adapted to Morse functions, $`K` is then a chain homotopy between the two
+continuation morphisms over $`R`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Digon`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `parametrizedPairComparison`: the comparison map `ℝ × Vp → Vq` at a point of a parametrized
-  intersection.
-* `parametrizedPairSign`: the sign of such a point.
-* `parametrizedPairDegreeOneSign`: the signs of the rigid parametrized intersections between
-  critical points, for orientation data at both ends.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison)}`parametrizedPairComparison`:
+  the comparison map $`\mathbb{R} \times V_p \to V_q` at a point of a parametrized intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign)}`parametrizedPairSign`:
+  the sign of such a point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairDegreeOneSign)}`parametrizedPairDegreeOneSign`:
+  the signs of the rigid parametrized intersections between critical points, for orientation data at
+  both ends.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `parametrizedPairComparison_apply_zero_mk`: on the unstable directions, the comparison map of a
-  point `(l, y)` reads only the derivative of `Φ l`.
-* `surjective_parametrizedPairComparison`, `bijective_parametrizedPairComparison`: for a
-  Morse–Smale family, the comparison map is onto, and an isomorphism on rigid parametrized
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison_apply_zero_mk)}`parametrizedPairComparison_apply_zero_mk`:
+  on the unstable directions, the comparison map of a point $`(l, y)` reads only the derivative of
+  $`\Phi l`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison)}`surjective_parametrizedPairComparison`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison)}`bijective_parametrizedPairComparison`:
+  for a Morse–Smale family, the comparison map is onto, and an isomorphism on rigid parametrized
   intersections.
-* `parametrizedPairSign_eq_one_or_eq_neg_one`: the signs are `±1` there.
-* `parametrizedPairSign_of_bijective`, `exists_parametrizedPairSign_eq_and_map_eq`,
-  `parametrizedPairSign_eq_of_map_eq`: the sign is `1` or `-1` according as the comparison map
-  preserves or reverses the orientations.
-* `parametrizedPairSign_neg_left`, `parametrizedPairSign_neg_right`: reversing an orientation
-  reverses the signs.
-* `parametrizedPairSign_map_negativeChange`: the signs do not depend on the Morse charts.
-* `IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two`: the mod-two reduction.
-* `signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse`: change of orientations.
-* `IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`: the degree
-  one identity in terms of the signed broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_eq_one_or_eq_neg_one)}`parametrizedPairSign_eq_one_or_eq_neg_one`:
+  the signs are $`\pm1` there.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_of_bijective)}`parametrizedPairSign_of_bijective`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_parametrizedPairSign_eq_and_map_eq)}`exists_parametrizedPairSign_eq_and_map_eq`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_eq_of_map_eq)}`parametrizedPairSign_eq_of_map_eq`:
+  the sign is $`1` or $`-1` according as the comparison map preserves or reverses the orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_left)}`parametrizedPairSign_neg_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_neg_right)}`parametrizedPairSign_neg_right`:
+  reversing an orientation reverses the signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign_map_negativeChange)}`parametrizedPairSign_map_negativeChange`:
+  the signs do not depend on the Morse charts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two)}`IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two`:
+  the mod-two reduction.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse)}`signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse`:
+  change of orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff)}`IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`:
+  the degree one identity in terms of the signed broken configurations.
 
-In the namespace `TauCeti.IsContinuationFamily`:
+In the namespace {name}`TauCeti.IsContinuationFamily`:
 
-* `eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap`: for a transverse family of
-  continuation fields, the integral digon homotopy reduces modulo two to the mod-two digon
-  homotopy.
-* `eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`: the integral degree-one
-  identity for the digon homotopy of a smooth transverse family, in terms of the signed broken
-  configurations.
+* {forward (full := TauCeti.IsContinuationFamily.eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap)}`eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap`:
+  for a transverse family of continuation fields, the integral digon homotopy reduces modulo two to
+  the mod-two digon homotopy.
+* {forward (full := TauCeti.IsContinuationFamily.eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff)}`eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`:
+  the integral degree-one identity for the digon homotopy of a smooth transverse family, in terms of
+  the signed broken configurations.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and signs) and §4.2 (homotopic
-  continuations give chain homotopic continuation maps, by counting index `-1` trajectories in a
+  continuations give chain homotopic continuation maps, by counting index $`-1` trajectories in a
   one-parameter family).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -165,11 +190,11 @@ section Sign
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁) {p q : M}
   (φp : MorseChart E f₀ p) (φq : MorseChart E f₁ q) (Φ : ℝ → M → M)
 
-/-- The **comparison map** of a family of pairs at a point `z = (λ, y)`: it sends a parameter
-velocity `μ` and a vector `v` of coordinates of negative weight of the Morse chart `φp` of `f₀` to
-the normal coordinates of `W^s_{X₁}(q)` at `Φ λ y`, read in the Morse chart `φq` of `f₁`, of the
-derivative of `(λ, y) ↦ Φ λ y` at `z` on `μ` and on the vector of the unstable frame of
-`W^u_{X₀}(p)` on `v`. -/
+/-- The *comparison map* of a family of pairs at a point $`z = (\lambda, y)`: it sends a parameter
+velocity $`\mu` and a vector $`v` of coordinates of negative weight of the Morse chart {lean}`φp` of
+{lean}`f₀` to the normal coordinates of $`W^s_{X_1}(q)` at $`\Phi(\lambda, y)`, read in the Morse
+chart {lean}`φq` of {lean}`f₁`, of the derivative of $`(\lambda, y) \mapsto \Phi(\lambda, y)` at
+{lean}`z` on $`\mu` and on the vector of the unstable frame of $`W^u_{X_0}(p)` on $`v`. -/
 noncomputable def parametrizedPairComparison (z : ℝ × M) :
     ℝ × ({i // φp.weight i < 0} → ℝ) →L[ℝ] ({i // φq.weight i < 0} → ℝ) :=
   (hX₁.stableNormal φq (Φ z.1 z.2)).comp
@@ -186,10 +211,10 @@ theorem parametrizedPairComparison_apply (z : ℝ × M) (w : ℝ × ({i // φp.w
           (w.1, hX₀.unstableFrame φp z.2 w.2)) :=
   (rfl)
 
-/-- **On the unstable directions, the comparison map reads the derivative of `Φ l` alone.** At a
-point `(l, y)` where `(λ, y) ↦ Φ λ y` is differentiable, the comparison map sends `(0, v)` to the
-normal coordinates of `W^s_{X₁}(q)` at `Φ l y` of the image under the derivative of `Φ l` of the
-unstable frame of `p` on `v`. -/
+/-- *On the unstable directions, the comparison map reads the derivative of {lean}`Φ l` alone.* At a
+point $`(l, y)` where $`(\lambda, y) \mapsto \Phi(\lambda, y)` is differentiable, the comparison map
+sends $`(0, v)` to the normal coordinates of $`W^s_{X_1}(q)` at {lean}`Φ l y` of the image under the
+derivative of {lean}`Φ l` of the unstable frame of {lean}`p` on {lean}`v`. -/
 theorem parametrizedPairComparison_apply_zero_mk {l : ℝ} {y : M}
     (hd : MDifferentiableAt (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) (uncurry Φ) (l, y))
     (v : {i // φp.weight i < 0} → ℝ) :
@@ -199,15 +224,16 @@ theorem parametrizedPairComparison_apply_zero_mk {l : ℝ} {y : M}
   rw [parametrizedPairComparison_apply]
   exact congrArg (hX₁.stableNormal φq (Φ l y)) (hd.mfderiv_uncurry_apply_zero_mk _)
 
-/-- The **sign of a point** `z` of a parametrized intersection from `p` to `q`, where
-`ind q = ind p + 1`, for orientations `op` and `oq` of the unstable manifolds of `X₀` at `p` and of
-`X₁` at `q`: the sign `Orientation.linearMapSign` of the comparison map, from the orientation of
-`ℝ × Vp` given by the standard orientation of `ℝ` followed by `op`, to `oq`, reindexed. It is `1`
-when the comparison map is an isomorphism carrying the first orientation to the second, `-1` when
-it is an isomorphism reversing them, and `0` when it is not an isomorphism. The last case does not
-happen on the parametrized intersections of a Morse–Smale family, when `f₀` is Morse and the
-pseudo-gradients are linear in the charts
-(`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`). -/
+/-- The *sign of a point* {lean}`z` of a parametrized intersection from {lean}`p` to {lean}`q`,
+where $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`, for orientations {lean}`op` and
+{lean}`oq` of the unstable manifolds of {lean}`X₀` at {lean}`p` and of {lean}`X₁` at {lean}`q`: the
+sign {name}`Orientation.linearMapSign` of the comparison map, from the orientation of
+$`\mathbb{R} \times V_p` given by the standard orientation of $`\mathbb{R}` followed by {lean}`op`,
+to {lean}`oq`, reindexed. It is $`1` when the comparison map is an isomorphism carrying the first
+orientation to the second, $`-1` when it is an isomorphism reversing them, and $`0` when it is not
+an isomorphism. The last case does not happen on the parametrized intersections of a Morse–Smale
+family, when {lean}`f₀` is Morse and the pseudo-gradients are linear in the charts
+({forward}`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`). -/
 noncomputable def parametrizedPairSign
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -237,7 +263,9 @@ variable {hX₀ hX₁ φp φq Φ}
   {hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1} {z : ℝ × M}
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The index `1 + ind p` of the orientations of `ℝ × Vp` is the dimension of `Vq`. -/
+/-- The index $`1 + \operatorname{ind}(p)` of the orientations of $`\mathbb{R} \times V_p` is the
+dimension of $`V_q`.
+-/
 private theorem card_fin_eq_finrank (φq : MorseChart E f₁ q)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1) :
     Fintype.card (Fin (1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p)) =
@@ -245,14 +273,14 @@ private theorem card_fin_eq_finrank (φq : MorseChart E f₁ q)
   rw [Fintype.card_fin, φq.finrank_negativeWeight_fun]
   omega
 
-/-- **The sign of a point is `±1`** wherever the comparison map is an isomorphism. -/
+/-- *The sign of a point is $`\pm1`* wherever the comparison map is an isomorphism. -/
 theorem parametrizedPairSign_eq_one_or_eq_neg_one_of_bijective
     (h : Bijective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = 1 ∨
       hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = -1 :=
   Orientation.linearMapSign_eq_one_or_eq_neg_one_of_bijective h
 
-/-- Where the comparison map is not an isomorphism, the sign is `0`. -/
+/-- Where the comparison map is not an isomorphism, the sign is $`0`. -/
 theorem parametrizedPairSign_of_not_bijective
     (h : ¬Bijective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = 0 :=
@@ -260,7 +288,7 @@ theorem parametrizedPairSign_of_not_bijective
 
 open scoped Classical in
 /-- Where the comparison map is an isomorphism, the sign compares the orientation it carries the
-standard orientation of the parameter line followed by `op` to with `oq`, reindexed. -/
+standard orientation of the parameter line followed by {lean}`op` to with {lean}`oq`, reindexed. -/
 theorem parametrizedPairSign_of_bijective
     (h : Bijective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z =
@@ -271,9 +299,9 @@ theorem parametrizedPairSign_of_bijective
           Orientation.reindex ℝ _ (finCongr (hpq.trans (add_comm _ _))) oq then 1 else -1 :=
   Orientation.linearMapSign_of_bijective h
 
-/-- **The sign as a unit.** Where the comparison map is an isomorphism, it carries the standard
-orientation of the parameter line followed by `op` to `oq`, reindexed, scaled by a unit sign `u`,
-and the sign of the point is `u`. -/
+/-- *The sign as a unit.* Where the comparison map is an isomorphism, it carries the standard
+orientation of the parameter line followed by {lean}`op` to {lean}`oq`, reindexed, scaled by a unit
+sign $`u`, and the sign of the point is $`u`. -/
 theorem exists_parametrizedPairSign_eq_and_map_eq
     (h : Bijective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
     ∃ u : ℤˣ, hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = u ∧
@@ -285,9 +313,9 @@ theorem exists_parametrizedPairSign_eq_and_map_eq
           Orientation.reindex ℝ _ (finCongr (hpq.trans (add_comm _ _))) oq :=
   Orientation.exists_linearMapSign_eq_and_map_eq (card_fin_eq_finrank φq hpq) h
 
-/-- **Reading off the sign.** If a linear equivalence `L` agrees with the comparison map and
-carries the standard orientation of the parameter line followed by `op` to `oq`, reindexed, scaled
-by a unit sign `u`, the sign of the point is `u`. -/
+/-- *Reading off the sign.* If a linear equivalence {lean}`L` agrees with the comparison map and
+carries the standard orientation of the parameter line followed by {lean}`op` to {lean}`oq`,
+reindexed, scaled by a unit sign {lean}`u`, the sign of the point is {lean}`u`. -/
 theorem parametrizedPairSign_eq_of_map_eq
     (L : (ℝ × ({i // φp.weight i < 0} → ℝ)) ≃ₗ[ℝ] ({i // φq.weight i < 0} → ℝ))
     (hL : ∀ w, L w = hX₀.parametrizedPairComparison hX₁ φp φq Φ z w) {u : ℤˣ}
@@ -299,7 +327,7 @@ theorem parametrizedPairSign_eq_of_map_eq
     hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = u :=
   Orientation.linearMapSign_eq_of_map_eq L hL hu
 
-/-- **Reversing the orientation at the source reverses the sign.** -/
+/-- *Reversing the orientation at the source reverses the sign.* -/
 @[simp]
 theorem parametrizedPairSign_neg_left (z : ℝ × M) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ (-op) oq hpq z =
@@ -307,7 +335,7 @@ theorem parametrizedPairSign_neg_left (z : ℝ × M) :
   rw [parametrizedPairSign_def, parametrizedPairSign_def, Orientation.prod_neg_right]
   exact Orientation.linearMapSign_neg_left (card_fin_eq_finrank φq hpq)
 
-/-- **Reversing the orientation at the target reverses the sign.** -/
+/-- *Reversing the orientation at the target reverses the sign.* -/
 @[simp]
 theorem parametrizedPairSign_neg_right (z : ℝ × M) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ op (-oq) hpq z =
@@ -323,11 +351,12 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φq.weight i * φq.coord (φq.toChart y) i))
 include hφp hφq
 
-/-- **The comparison map of a Morse–Smale family is onto.** At every point `z = (λ, y)` of a
-parametrized intersection from `p` to `q`, the comparison map `ℝ × Vp → Vq` is surjective: every
-vector of `Vq` is the normal coordinates of a tangent vector at `Φ λ y`, which splits as the image
-under the derivative of the family of a parameter velocity and a tangent vector of `W^u_{X₀}(p)`,
-plus a tangent vector of `W^s_{X₁}(q)`, on which the normal coordinates vanish. -/
+/-- *The comparison map of a Morse–Smale family is onto.* At every point $`z = (\lambda, y)` of a
+parametrized intersection from {lean}`p` to {lean}`q`, the comparison map
+$`\mathbb{R} \times V_p \to V_q` is surjective: every vector of $`V_q` is the normal coordinates of
+a tangent vector at $`\Phi(\lambda, y)`, which splits as the image under the derivative of the
+family of a parameter velocity and a tangent vector of $`W^u_{X_0}(p)`, plus a tangent vector of
+$`W^s_{X_1}(q)`, on which the normal coordinates vanish. -/
 theorem surjective_parametrizedPairComparison (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) :
     Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z) := by
@@ -353,12 +382,13 @@ theorem surjective_parametrizedPairComparison (h : IsParametrizedMorseSmalePair 
   rw [hu', hN, ← hd]
   exact parametrizedPairComparison_apply hX₀ hX₁ φp φq Φ z (μ, v)
 
-/-- **The comparison map is an isomorphism on a rigid parametrized intersection.** Let the family be
-Morse–Smale, `f₀` Morse, and `p`, `q` critical points of `f₀` and `f₁` with `ind q = ind p + 1`,
-with Morse charts in which `X₀` and `X₁` are linear. At every point of the parametrized
-intersection from `p` to `q`, the comparison map `ℝ × Vp → Vq` is bijective: it is onto
-(`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`) between spaces of the same
-dimension `1 + ind p`. -/
+/-- *The comparison map is an isomorphism on a rigid parametrized intersection.* Let the family be
+Morse–Smale, {lean}`f₀` Morse, and {lean}`p`, {lean}`q` critical points of {lean}`f₀` and {lean}`f₁`
+with $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`, with Morse charts in which {lean}`X₀` and
+{lean}`X₁` are linear. At every point of the parametrized intersection from {lean}`p` to {lean}`q`,
+the comparison map $`\mathbb{R} \times V_p \to V_q` is bijective: it is onto
+({name}`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`) between spaces of
+the same dimension $`1 + \operatorname{ind}(p)`. -/
 theorem bijective_parametrizedPairComparison (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1)
@@ -368,8 +398,8 @@ theorem bijective_parametrizedPairComparison (h : IsParametrizedMorseSmalePair h
   refine ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).2 hs, hs⟩
   rw [φp.finrank_prod_negativeWeight_fun, φq.finrank_negativeWeight_fun, hpq, add_comm]
 
-/-- **The sign of a point of a rigid parametrized intersection is `±1`**, for a Morse–Smale family
-and a Morse function `f₀`. -/
+/-- *The sign of a point of a rigid parametrized intersection is $`\pm1`*, for a Morse–Smale family
+and a Morse function {lean}`f₀`. -/
 theorem parametrizedPairSign_eq_one_or_eq_neg_one (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) :
     hX₀.parametrizedPairSign hX₁ φp φq Φ op oq hpq z = 1 ∨
@@ -399,10 +429,11 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
       fun i ↦ -(φq'.weight i * φq'.coord (φq'.toChart y) i))
 include hφp hφp' hφq hφq'
 
-/-- **The comparison map in other Morse charts.** At a point of a parametrized intersection from `p`
-to `q`, replacing the Morse charts `φp` and `φq` by `φp'` and `φq'` composes the comparison map
-with `id × (change of negative coordinates)` at the source and the change of negative coordinates at
-the target. -/
+/-- *The comparison map in other Morse charts.* At a point of a parametrized intersection from
+{lean}`p` to {lean}`q`, replacing the Morse charts {lean}`φp` and {lean}`φq` by {lean}`φp'` and
+{lean}`φq'` composes the comparison map with
+$`\operatorname{id} \times (\text{change of negative coordinates})` at the source and the change of
+negative coordinates at the target. -/
 theorem parametrizedPairComparison_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) (w : ℝ × ({i // φp.weight i < 0} → ℝ)) :
     hX₀.parametrizedPairComparison hX₁ φp' φq' Φ z ((LinearEquiv.refl ℝ ℝ).prodCongr
@@ -414,10 +445,10 @@ theorem parametrizedPairComparison_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) 
     unstableFrame_negativeChange hφp hφp' hf₀ hzu]
   exact (negativeChange_stableNormal hφq hφq' hzs _).symm
 
-/-- **The sign of a point does not depend on the Morse charts.** At a point of a parametrized
-intersection from `p` to `q`, the sign for the orientations `op` and `oq` in the charts `φp` and
-`φq` is the sign in the charts `φp'` and `φq'` for the orientations transported along the changes
-of negative coordinates. -/
+/-- *The sign of a point does not depend on the Morse charts.* At a point of a parametrized
+intersection from {lean}`p` to {lean}`q`, the sign for the orientations {lean}`op` and {lean}`oq` in
+the charts {lean}`φp` and {lean}`φq` is the sign in the charts {lean}`φp'` and {lean}`φq'` for the
+orientations transported along the changes of negative coordinates. -/
 theorem parametrizedPairSign_map_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -446,12 +477,13 @@ section Map
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) (Φ : ℝ → M → M)
 
-/-- The **sign of a point `z` of a rigid parametrized intersection** from the critical point `p` of
-`f₀` to the critical point `q` of `f₁`, for the orientation data `𝔬₀` and `𝔬₁`:
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` in their Morse charts and orientations when
-`ind q = ind p + 1`, and `0` otherwise. These are the signs `σ` of the signed slice family
-`hX₀.parametrizedPairSlice hX₁ Φ` whose signed degree-one map `TauCeti.signedDegreeOneMap` is the
-integral digon homotopy. -/
+/-- The *sign of a point {lean}`z` of a rigid parametrized intersection* from the critical point
+{lean}`p` of {lean}`f₀` to the critical point {lean}`q` of {lean}`f₁`, for the orientation data
+{lean}`𝔬₀` and {lean}`𝔬₁`: {name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` in their
+Morse charts and orientations when $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`, and $`0`
+otherwise. These are the signs $`\sigma` of the signed slice family
+{lean}`hX₀.parametrizedPairSlice hX₁ Φ` whose signed degree-one map
+{name}`TauCeti.signedDegreeOneMap` is the integral digon homotopy. -/
 noncomputable def parametrizedPairDegreeOneSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (q : criticalPoints 𝓘(ℝ, E) f₁) (z : ℝ × M) : ℤ :=
   if hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 then
@@ -462,8 +494,8 @@ noncomputable def parametrizedPairDegreeOneSign (p : criticalPoints 𝓘(ℝ, E)
 variable {hX₀ hX₁ 𝔬₀ 𝔬₁ Φ} {p : criticalPoints 𝓘(ℝ, E) f₀} {q : criticalPoints 𝓘(ℝ, E) f₁}
   {z : ℝ × M}
 
-/-- When `ind q = ind p + 1`, the sign is that of the comparison map in the charts and
-orientations of the orientation data. -/
+/-- When $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`, the sign is that of the comparison
+map in the charts and orientations of the orientation data. -/
 theorem parametrizedPairDegreeOneSign_of_morseIndex_eq_add_one
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1) :
     hX₀.parametrizedPairDegreeOneSign hX₁ 𝔬₀ 𝔬₁ Φ p q z =
@@ -471,25 +503,25 @@ theorem parametrizedPairDegreeOneSign_of_morseIndex_eq_add_one
         (𝔬₁.orientation q) hpq z :=
   dite_eq_left hpq
 
-/-- The sign vanishes unless `ind q = ind p + 1`. -/
+/-- The sign vanishes unless $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`. -/
 @[simp]
 theorem parametrizedPairDegreeOneSign_eq_zero_of_morseIndex_ne_add_one
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q ≠ manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1) :
     hX₀.parametrizedPairDegreeOneSign hX₁ 𝔬₀ 𝔬₁ Φ p q z = 0 :=
   dite_eq_right hpq
 
-/-- **The signs are supported on the rigid parametrized intersections**: a nonzero sign joins
-critical points with `ind q = ind p + 1`. -/
+/-- *The signs are supported on the rigid parametrized intersections*: a nonzero sign joins
+critical points with $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`. -/
 theorem morseIndex_eq_add_one_of_parametrizedPairDegreeOneSign_ne_zero
     (h : hX₀.parametrizedPairDegreeOneSign hX₁ 𝔬₀ 𝔬₁ Φ p q z ≠ 0) :
     manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1 := by
   by_contra hpq
   exact h (parametrizedPairDegreeOneSign_eq_zero_of_morseIndex_ne_add_one hpq)
 
-/-- **Reversing orientations changes the signs.** Reversing the orientations of `𝔬₀` at the
-critical points of `S₀` and those of `𝔬₁` at the critical points of `S₁` multiplies the sign of a
-point of the parametrized intersection from `p` to `q` by `-1` for `p ∈ S₀` and by `-1` for
-`q ∈ S₁`. -/
+/-- *Reversing orientations changes the signs.* Reversing the orientations of {lean}`𝔬₀` at the
+critical points of {lean}`S₀` and those of {lean}`𝔬₁` at the critical points of {lean}`S₁`
+multiplies the sign of a point of the parametrized intersection from {lean}`p` to {lean}`q` by $`-1`
+for $`p \in S_0` and by $`-1` for $`q \in S_1`. -/
 theorem parametrizedPairDegreeOneSign_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁) (z : ℝ × M) :
@@ -504,8 +536,8 @@ theorem parametrizedPairDegreeOneSign_reverse (S₀ : Set (criticalPoints 𝓘(�
       simp [hp, hq, MorseOrientation.reverse_chart]
   · simp [hpq]
 
-/-- **The signs of a Morse–Smale family are `±1`** at the points of the rigid parametrized
-intersections, when `f₀` is Morse. -/
+/-- *The signs of a Morse–Smale family are $`\pm1`* at the points of the rigid parametrized
+intersections, when {lean}`f₀` is Morse. -/
 theorem IsParametrizedMorseSmalePair.parametrizedPairDegreeOneSign_eq_one_or_eq_neg_one
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₁ q = manifoldMorseIndex 𝓘(ℝ, E) f₀ p + 1)
@@ -518,9 +550,9 @@ theorem IsParametrizedMorseSmalePair.parametrizedPairDegreeOneSign_eq_one_or_eq_
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {R : Type*} [Ring R]
 
-/-- **The mod-two reduction of the integral digon homotopy.** For a Morse–Smale family and a Morse
-function `f₀`, the signed degree-one map of the parametrized intersections with coefficients in
-`ZMod 2` is their mod-two degree-one map, whatever the orientations. -/
+/-- *The mod-two reduction of the integral digon homotopy.* For a Morse–Smale family and a Morse
+function {lean}`f₀`, the signed degree-one map of the parametrized intersections with coefficients
+in {lean}`ZMod 2` is their mod-two degree-one map, whatever the orientations. -/
 theorem IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) :
     signedDegreeOneMap (hX₀.parametrizedPairSlice hX₁ Φ)
@@ -530,10 +562,10 @@ theorem IsParametrizedMorseSmalePair.signedDegreeOneMap_zmod_two
     h.parametrizedPairDegreeOneSign_eq_one_or_eq_neg_one hf₀ hpq hz
 
 variable (𝔬₀ 𝔬₁) in
-/-- **Reversing orientations conjugates the integral digon homotopy.** The signed degree-one map of
-the parametrized intersections for the orientations reversed at the critical points of `S₀` and
-`S₁` is the original map composed on both sides with the involutions `Finsupp.signReversal`
-negating the coefficients on `S₀` and on `S₁`. -/
+/-- *Reversing orientations conjugates the integral digon homotopy.* The signed degree-one map of
+the parametrized intersections for the orientations reversed at the critical points of {lean}`S₀`
+and {lean}`S₁` is the original map composed on both sides with the involutions
+{name}`Finsupp.signReversal` negating the coefficients on {lean}`S₀` and on {lean}`S₁`. -/
 theorem signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse
     (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀)) [DecidablePred (· ∈ S₀)]
     (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)] :
@@ -549,13 +581,14 @@ theorem signedDegreeOneMap_parametrizedPairDegreeOneSign_reverse
 variable (h₀ : hX₀.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (h₁ : hX₁.IsMorseSmale)
 
 include h₀ hf₀ h₁ in
-/-- **The degree-one identity for a Morse–Smale family.** Let the family be Morse–Smale, with
-`(λ, y) ↦ Φ λ y` continuous, and differentiable at the points of the rigid parametrized
-intersections, between Morse–Smale pseudo-gradients adapted to Morse functions. The signed
-degree-one map `K` of the parametrized intersections with coefficients in a ring `R` satisfies
-`∂₁ ∘ K + K ∘ ∂₀ = G` exactly when, between any critical point `p` of `f₀` and any critical point
-`q` of `f₁`, the signs of the configurations from `p` to `q` broken at the target and at the source
-add up in `R` to the `q`-coefficient of `G p`. -/
+/-- *The degree-one identity for a Morse–Smale family.* Let the family be Morse–Smale, with
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` continuous, and differentiable at the points of the rigid
+parametrized intersections, between Morse–Smale pseudo-gradients adapted to Morse functions. The
+signed degree-one map $`K` of the parametrized intersections with coefficients in a ring {lean}`R`
+satisfies $`\partial_1 \circ K + K \circ \partial_0 = G` exactly when, between any critical point
+$`p` of {lean}`f₀` and any critical point $`q` of {lean}`f₁`, the signs of the configurations from
+$`p` to $`q` broken at the target and at the source add up in {lean}`R` to the $`q`-coefficient of
+$`G(p)`. -/
 theorem IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (hΦc : Continuous (uncurry Φ))
     (hΦ : ∀ (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁),
@@ -597,11 +630,12 @@ variable {C : ℝ} {V : ℝ → (z : M × ℝ) → TangentSpace (𝓘(ℝ, E).pr
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 
 include hV hC hVs hf₀ in
-/-- **The integral digon homotopy reduces to the mod-two digon homotopy.** Let `V` be a transverse
-family of `C¹` continuation fields from `X₀` to `X₁` at rate `C > 0`, and `f₀` Morse. For every
-sufficiently negative time `a` and every sufficiently positive time `b`, the signed degree-one map
-of the parametrized intersections of the transition maps `λ ↦ φ^λ_{a, b}`, with coefficients in
-`ZMod 2`, is the mod-two digon homotopy of `V`, whatever the orientations. -/
+/-- *The integral digon homotopy reduces to the mod-two digon homotopy.* Let {lean}`V` be a
+transverse family of $`C^1` continuation fields from {lean}`X₀` to {lean}`X₁` at rate $`C > 0`, and
+{lean}`f₀` Morse. For every sufficiently negative time $`a` and every sufficiently positive time
+$`b`, the signed degree-one map of the parametrized intersections of the transition maps
+$`\lambda \mapsto \varphi^\lambda_{a, b}`, with coefficients in {lean}`ZMod 2`, is the mod-two digon
+homotopy of {lean}`V`, whatever the orientations. -/
 theorem eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap
     (htr : IsTransverseContinuationFamily C V hX₀ hX₁) :
     ∀ᶠ a in atBot, ∀ᶠ b in atTop,
@@ -618,15 +652,16 @@ theorem eventually_signedDegreeOneMap_zmod_two_eq_morseDegreeOneMap
   exact congrArg _ (funext₂ fun _ _ ↦ morseDigonTransitionSlice_eq_parametrizedPairSlice.symm)
 
 include hf₀ hf₁ in
-/-- **The integral degree-one identity for the digon homotopy of a smooth transverse family.** Let
-`V` be a family of fields on `M × ℝ`, jointly `C¹` in the parameter and the point, whose family
-of transition maps is Morse–Smale from `X₀` to `X₁`, between Morse–Smale pseudo-gradients adapted
-to Morse functions. For every sufficiently negative time `a` and every sufficiently positive time
-`b`, the signed degree-one map `K` of the parametrized intersections of the transition maps
-`λ ↦ φ^λ_{a, b}`, with coefficients in a ring `R`, satisfies `∂₁ ∘ K + K ∘ ∂₀ = G` exactly when,
-between any critical point `p` of `f₀` and any critical point `q` of `f₁`, the signs of the
-configurations from `p` to `q` broken at the target and at the source add up in `R` to the
-`q`-coefficient of `G p`. -/
+/-- *The integral degree-one identity for the digon homotopy of a smooth transverse family.* Let
+{lean}`V` be a family of fields on $`M \times \mathbb{R}`, jointly $`C^1` in the parameter and the
+point, whose family of transition maps is Morse–Smale from {lean}`X₀` to {lean}`X₁`, between
+Morse–Smale pseudo-gradients adapted to Morse functions. For every sufficiently negative time $`a`
+and every sufficiently positive time $`b`, the signed degree-one map $`K` of the parametrized
+intersections of the transition maps $`\lambda \mapsto \varphi^\lambda_{a, b}`, with coefficients in
+a ring {lean}`R`, satisfies $`\partial_1 \circ K + K \circ \partial_0 = G` exactly when, between any
+critical point $`p` of {lean}`f₀` and any critical point $`q` of {lean}`f₁`, the signs of the
+configurations from $`p` to $`q` broken at the target and at the source add up in {lean}`R` to the
+$`q`-coefficient of $`G(p)`. -/
 theorem eventually_signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hVj : ContMDiff (𝓘(ℝ, ℝ).prod (𝓘(ℝ, E).prod 𝓘(ℝ))) (𝓘(ℝ, E).prod 𝓘(ℝ)).tangent 1

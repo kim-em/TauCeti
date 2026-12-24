@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.OneDimensional
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
 public import TauCeti.Geometry.Manifold.Morse.Boundary.WittenIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten integration map in degree zero on a one-dimensional manifold
 
-Helffer and Sjöstrand compare Witten's deformation `d_t = e^{-t f} d e^{t f}` of the de Rham complex
-with the Morse cochain complex through the integration map `I_t(ω)(p) = ∫_{W^u(p)} e^{t f} ω`. In
-degree zero it sends a function `g` to the integral Morse cochain `q ↦ η_q e^{t f(q)} g(q)` on the
-critical points of index `0`, where `η_q = ±1` is the augmentation sign
-(`TauCeti.MorseOrientation.wittenIntegralZero`). On every manifold, under the Morse–Smale condition,
-it sends the kernel of `d_t` to Morse cocycles
-(`TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`), and on a
-connected manifold it is injective on that kernel
-(`TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`).
+Helffer and Sjöstrand compare Witten's deformation $`d_t = e^{-t f} d e^{t f}` of the de Rham
+complex with the Morse cochain complex through the integration map
+$`I_t(\omega)(p) = \int_{W^u(p)} e^{t f} \omega`. In degree zero it sends a function $`g` to the
+integral Morse cochain $`q \mapsto \eta_q e^{t f(q)} g(q)` on the critical points of index $`0`,
+where $`\eta_q = \pm1` is the augmentation sign
+({name}`TauCeti.MorseOrientation.wittenIntegralZero`). On every manifold, under the Morse–Smale
+condition, it sends the kernel of $`d_t` to Morse cocycles
+({name}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`), and
+on a connected manifold it is injective on that kernel
+({name}`TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`).
 
-This file proves that on a compact connected manifold of dimension `1` it is also onto the Morse
-cocycles of degree zero, for every Morse function `f`, every adapted pseudo-gradient, all
-orientation data and every `t`
-(`exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one`).
-So in degree zero `I_t` is a bijection from the kernel of `d_t`, the constant multiples of
-`e^{-t f}`, onto the Morse cohomology of degree zero. The input is that a Morse cocycle of degree
+This file proves that on a compact connected manifold of dimension $`1` it is also onto the Morse
+cocycles of degree zero, for every Morse function $`f`, every adapted pseudo-gradient, all
+orientation data and every $`t`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one)}`exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one`).
+So in degree zero $`I_t` is a bijection from the kernel of $`d_t`, the constant multiples of
+$`e^{-t f}`, onto the Morse cohomology of degree zero. The input is that a Morse cocycle of degree
 zero is a multiple of the augmentation
-(`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`), which is
-the integral of `e^{-t f}`
-(`TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`).
+({name}`TauCeti.IsAdaptedPseudoGradient.eq_smul_signedMorseAugmentation_of_finrank_eq_one`), which
+is the integral of $`e^{-t f}`
+({name}`TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`).
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the
   comparison of the Witten complex with the Morse complex by integration over the unstable
   manifolds).
 -/
@@ -59,9 +63,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   {hX : IsAdaptedPseudoGradient (⇑f) X} {𝔬 : MorseOrientation (⇑f) X}
 
-/-- **Comparison in degree zero on a one-dimensional manifold: surjectivity.** On a compact
-connected manifold of dimension `1`, every Morse cocycle `a` of degree zero is the Witten integral
-of a function `g` with `d_t g = 0`, a constant multiple of `e^{-t f}`. -/
+/-- *Comparison in degree zero on a one-dimensional manifold: surjectivity.* On a compact connected
+manifold of dimension $`1`, every Morse cocycle {lean}`a` of degree zero is the Witten integral of a
+function $`g` with $`d_t g = 0`, a constant multiple of $`e^{-t f}`. -/
 theorem exists_wittenExtDerivₗ_eq_zero_and_wittenIntegralZero_eq_of_finrank_eq_one
     (hE : finrank ℝ E = 1) (hf : IsMorse 𝓘(ℝ, E) f) (t : ℝ)
     {a : ({q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = 0} →₀ ℤ) →ₗ[ℤ] ℝ}

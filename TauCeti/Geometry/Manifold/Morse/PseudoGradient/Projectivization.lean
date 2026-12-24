@@ -16,68 +16,77 @@ import TauCeti.Data.Set.Card
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
 import TauCeti.InformationTheory.Coding.Equivalence
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-gradients on real projective space invariant under the sign changes
 
-The group `Fin (n + 1) → ℤˣ` of sign changes of the homogeneous coordinates acts on the real
-projective space `ℝℙⁿ = ℙ ℝ (Fin (n + 1) → ℝ)` by diffeomorphisms, and preserves the moment function
-`[v] ↦ (∑ i, w i * v i ^ 2) / ∑ i, v i ^ 2` (`TauCeti.projectiveMomentFunction_smul`). For pairwise
-distinct weights this file constructs an adapted pseudo-gradient of the moment function which is
-invariant under all sign changes
-(`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`). A sign change
-fixing two critical points and exchanging two trajectories between them then compares the signs of
-these trajectories in the integral Morse complex; on `ℝℙ²` with weights `w 0 < w 1 < w 2`, the
-reflection `[x : y : z] ↦ [x : y : -z]` fixes the three critical points and exchanges the two
-trajectories from the maximum `[e₂]` to the saddle `[e₁]`.
+The group {forward_lean}`Fin (n + 1) → ℤˣ` of sign changes of the homogeneous coordinates acts on
+the real projective space $`\mathbb{RP}^n` $`=` {forward_lean}`ℙ ℝ (Fin (n + 1) → ℝ)` by
+diffeomorphisms, and preserves the moment function
+$`[v] \mapsto \left(\sum_i w(i) v(i)^2\right) / \sum_i v(i)^2`
+({name}`TauCeti.projectiveMomentFunction_smul`). For pairwise distinct weights this file constructs
+an adapted pseudo-gradient of the moment function which is invariant under all sign changes
+({forward}`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`). A sign
+change fixing two critical points and exchanging two trajectories between them then compares the
+signs of these trajectories in the integral Morse complex; on $`\mathbb{RP}^2` with weights
+$`w(0) < w(1) < w(2)`, the reflection $`[x : y : z] \mapsto [x : y : -z]` fixes the three critical
+points and exchanges the two trajectories from the maximum $`[e_2]` to the saddle $`[e_1]`.
 
 An adapted pseudo-gradient must be the linear field of a Morse chart near each critical point, so
 averaging an arbitrary one over the group does not work: the averaged field is linear in no chart
 unless the sign changes act linearly in the Morse charts. This file therefore writes down explicit
 Morse charts of the moment function in which they do.
 
-* **Morse charts.** At the coordinate point `[eₖ]`, with affine coordinates
-  `z j = v (k.succAbove j) / v k`, the moment function is
-  `w k + ∑ j, (w (k.succAbove j) - w k) z j ^ 2 / (1 + |z|²)`. So the affine chart followed by the
-  radial chart `z ↦ z / √(1 + |z|²)` (`TauCeti.radialChart`, the Euclidean
-  `OpenPartialHomeomorph.univUnitBall`), with the linear coordinates scaled by
-  `√(2 |w (k.succAbove j) - w k|)`, is a Morse chart (`TauCeti.projectiveMomentMorseChart`). A sign
-  change `ε` acts on the affine coordinates at `k` by the signs `ε (k.succAbove j) * ε k`
-  (`TauCeti.affineChart_signs_smul`), and the radial chart commutes with such sign changes, so `ε`
-  acts linearly in this Morse chart (`TauCeti.projectiveMomentMorseChart_toChart_smul`), by an
-  isometry of its Euclidean metric (`TauCeti.projectiveMomentMorseChart_euclideanForm_smul`).
-* **An invariant metric.** The points whose affine coordinates at `k` are at most `1 / 2` in
+* *Morse charts.* At the coordinate point $`[e_k]`, with affine coordinates
+  $`z(j) = v(\operatorname{succAbove}(k, j)) / v(k)`, the moment function is
+  $`w(k) + \sum_j (w(\operatorname{succAbove}(k, j)) - w(k)) z(j)^2 / (1 + |z|^2)`. So the affine
+  chart followed by the radial chart $`z \mapsto z / \sqrt{1 + |z|^2}` ({name}`TauCeti.radialChart`,
+  the Euclidean {name}`OpenPartialHomeomorph.univUnitBall`), with the linear coordinates scaled by
+  $`\sqrt{2 |w(\operatorname{succAbove}(k, j)) - w(k)|}`, is a Morse chart
+  ({forward}`TauCeti.projectiveMomentMorseChart`). A sign change $`\varepsilon` acts on the affine
+  coordinates at $`k` by the signs
+  $`\varepsilon(\operatorname{succAbove}(k, j)) \cdot \varepsilon(k)`
+  ({name}`TauCeti.affineChart_signs_smul`), and the radial chart commutes with such sign changes, so
+  $`\varepsilon` acts linearly in this Morse chart
+  ({forward}`TauCeti.projectiveMomentMorseChart_toChart_smul`), by an isometry of its Euclidean
+  metric ({forward}`TauCeti.projectiveMomentMorseChart_euclideanForm_smul`).
+* *An invariant metric.* The points whose affine coordinates at $`k` are at most $`1 / 2` in
   absolute value form pairwise disjoint closed neighbourhoods of the critical points, invariant
   under the sign changes. A metric equal to the Euclidean metrics of the Morse charts there,
-  averaged over the finite group of sign changes (`TauCeti.averageRiemannianMetric`), is invariant
-  and still Euclidean in the Morse charts
-  (`TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`).
-* **An invariant pseudo-gradient.** The negative gradient of this metric is an adapted
-  pseudo-gradient (`TauCeti.isAdaptedPseudoGradient_neg_mgradient`), and, as the gradient of an
-  invariant function for an invariant metric, it commutes with the sign changes.
-* **Invariant hyperplanes.** For a pseudo-gradient commuting with the reflection negating the
-  `i`-th coordinate and resting at `[eᵢ]`, the flow preserves the hyperplane `v i = 0` of fixed
-  points of the reflection other than `[eᵢ]`, so trajectories through this closed hyperplane
+  averaged over the finite group of sign changes ({name}`TauCeti.averageRiemannianMetric`), is
+  invariant and still Euclidean in the Morse charts
+  ({forward}`TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`).
+* *An invariant pseudo-gradient.* The negative gradient of this metric is an adapted pseudo-gradient
+  ({name}`TauCeti.isAdaptedPseudoGradient_neg_mgradient`), and, as the gradient of an invariant
+  function for an invariant metric, it commutes with the sign changes.
+* *Invariant hyperplanes.* For a pseudo-gradient commuting with the reflection negating the
+  $`i`-th coordinate and resting at $`[e_i]`, the flow preserves the hyperplane $`v(i) = 0` of fixed
+  points of the reflection other than $`[e_i]`, so trajectories through this closed hyperplane
   converge on it.
 
 ## Main declarations
 
-* `TauCeti.projectiveMomentMorseChart`: an explicit Morse chart of the moment function at `[eₖ]`.
-* `TauCeti.projectiveMomentMorseChart_toChart_smul`: the sign changes act linearly in it.
-* `TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`: a metric
-  invariant under the sign changes and Euclidean in Morse charts at the critical points.
-* `TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`: an adapted
-  pseudo-gradient invariant under the sign changes.
-* `TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_notMem_affineOpen_of_mem_stableSet`: for a
-  pseudo-gradient commuting with the reflection negating the `i`-th coordinate and resting at
-  `[eᵢ]`, the trajectories through the hyperplane `v i = 0` converge to points of it.
+* {forward}`TauCeti.projectiveMomentMorseChart`: an explicit Morse chart of the moment function at
+  $`[e_k]`.
+* {forward}`TauCeti.projectiveMomentMorseChart_toChart_smul`: the sign changes act linearly in it.
+* {forward}`TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`: a
+  metric invariant under the sign changes and Euclidean in Morse charts at the critical points.
+* {forward}`TauCeti.exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul`: an
+  adapted pseudo-gradient invariant under the sign changes.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.notMem_affineOpen_of_notMem_affineOpen_of_mem_stableSet`:
+  for a pseudo-gradient commuting with the reflection negating the $`i`-th coordinate and resting at
+  $`[e_i]`, the trajectories through the hyperplane $`v(i) = 0` converge to points of it.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Section 2.2 (adapted pseudo-gradients) and Chapter 4 (the Morse complex of `ℝℙ²`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
+  Section 2.2 (adapted pseudo-gradients) and Chapter 4 (the Morse complex of $`\mathbb{RP}^2`).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2 (the integral Morse complex of `ℝℙ²`, by symmetry).
+  pseudoholomorphic curves)*, 2002, §2 (the integral Morse complex of $`\mathbb{RP}^2`, by
+  symmetry).
 -/
 
 public section
@@ -93,33 +102,34 @@ variable {n : ℕ}
 
 variable {w : Fin (n + 1) → ℝ} {k : Fin (n + 1)}
 
-/-- The scaling factor `√(2 |w (k.succAbove j) - w k|)` of the `j`-th Morse coordinate of the moment
-function at `[eₖ]`. -/
+/-- The scaling factor $`\sqrt{2 |w(\operatorname{succAbove}(k, j)) - w(k)|}` of the {lean}`j`-th
+Morse coordinate of the moment function at $`[e_k]`. -/
 noncomputable def projectiveMomentScale (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) (j : Fin n) : ℝ :=
   √(2 * |w (k.succAbove j) - w k|)
 
-/-- The square of the scaling factor of the `j`-th Morse coordinate is
-`2 |w (k.succAbove j) - w k|`. -/
+/-- The square of the scaling factor of the {lean}`j`-th Morse coordinate is
+{lean}`2 * |w (k.succAbove j) - w k|`. -/
 theorem sq_projectiveMomentScale (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) (j : Fin n) :
     projectiveMomentScale w k j ^ 2 = 2 * |w (k.succAbove j) - w k| :=
   Real.sq_sqrt (by positivity)
 
-/-- The Morse coordinates are scaled by positive factors when `w k` differs from the other
+/-- The Morse coordinates are scaled by positive factors when {lean}`w k` differs from the other
 weights. -/
 theorem projectiveMomentScale_pos (hk : ∀ i, i ≠ k → w i ≠ w k) (j : Fin n) :
     0 < projectiveMomentScale w k j :=
   Real.sqrt_pos.2 (mul_pos two_pos
     (abs_pos.2 (sub_ne_zero.2 (hk _ (Fin.succAbove_ne k j)))))
 
-/-- The linear coordinates of the Morse chart of the moment function at `[eₖ]`: the `j`-th
-coordinate is scaled by `projectiveMomentScale w k j`. -/
+/-- The linear coordinates of the Morse chart of the moment function at $`[e_k]`: the $`j`-th
+coordinate is scaled by {forward_lean}`projectiveMomentScale w k j`. -/
 noncomputable def projectiveMomentCoord (hk : ∀ i, i ≠ k → w i ≠ w k) :
     (Fin n → ℝ) ≃ₗ[ℝ] (Fin (Module.finrank ℝ (Fin n → ℝ)) → ℝ) :=
   (LinearEquiv.piCongrRight fun j ↦ LinearEquiv.smulOfNeZero ℝ ℝ _
     (projectiveMomentScale_pos hk j).ne').trans
       (LinearEquiv.funCongrLeft ℝ ℝ (finCongr (Module.finrank_fin_fun ℝ)))
 
-/-- The `i`-th Morse coordinate at `[eₖ]` is the scaled affine coordinate of the same index. -/
+/-- The {lean}`i`-th Morse coordinate at $`[e_k]` is the scaled affine coordinate of the same index.
+-/
 theorem projectiveMomentCoord_apply (hk : ∀ i, i ≠ k → w i ≠ w k) (z : Fin n → ℝ)
     (i : Fin (Module.finrank ℝ (Fin n → ℝ))) :
     projectiveMomentCoord hk z i =
@@ -127,11 +137,14 @@ theorem projectiveMomentCoord_apply (hk : ∀ i, i ≠ k → w i ≠ w k) (z : F
         z (finCongr (Module.finrank_fin_fun ℝ) i) :=
   (rfl)
 
-/-- **An explicit Morse chart of the moment function on real projective space.** At the coordinate
-point `[eₖ]`, where the weight `w k` differs from all others, the affine chart at `k` followed by
-the radial chart `z ↦ z / √(1 + |z|²)` is a Morse chart: with the coordinates
-`ζ j = √(2 |w (k.succAbove j) - w k|) z j / √(1 + |z|²)` the moment function is
-`w k + (1/2) ∑ j, sign (w (k.succAbove j) - w k) ζ j ^ 2`. -/
+/-- *An explicit Morse chart of the moment function on real projective space.* At the coordinate
+point $`[e_k]`, where the weight {lean}`w k` differs from all others, the affine chart at {lean}`k`
+followed by the radial chart $`z \mapsto z / \sqrt{1 + |z|^2}` is a Morse chart: with the
+coordinates
+$`\zeta(j) = \sqrt{2 |w(\operatorname{succAbove}(k, j)) - w(k)|} \, z(j) / \sqrt{1 + |z|^2}` the
+moment function is
+$`w(k) + \frac{1}{2} \sum_j \operatorname{sign}(w(\operatorname{succAbove}(k, j)) - w(k)) \, \zeta(j)^2`.
+-/
 noncomputable def projectiveMomentMorseChart (hk : ∀ i, i ≠ k → w i ≠ w k) :
     MorseChart (Fin n → ℝ) (projectiveMomentFunction ℝ w) (mk ℝ (Pi.single k 1) (by simp)) where
   toChart := (affineOpenPartialHomeomorph k).trans radialChart
@@ -196,25 +209,26 @@ noncomputable def projectiveMomentMorseChart (hk : ∀ i, i ≠ k → w i ≠ w 
     field_simp
     ring
 
-/-- The chart map of `projectiveMomentMorseChart` is the affine chart at `k` followed by the
-radial chart. -/
+/-- The chart map of {name}`projectiveMomentMorseChart` is the affine chart at {lean}`k` followed by
+the radial chart. -/
 theorem projectiveMomentMorseChart_toChart (hk : ∀ i, i ≠ k → w i ≠ w k) :
     (projectiveMomentMorseChart hk).toChart = (affineOpenPartialHomeomorph k).trans radialChart :=
   (rfl)
 
-/-- The Morse chart at `[eₖ]` is defined on the affine open set of the chart at `k`. -/
+/-- The Morse chart at $`[e_k]` is defined on the affine open set of the chart at {lean}`k`. -/
 @[simp]
 theorem projectiveMomentMorseChart_source (hk : ∀ i, i ≠ k → w i ≠ w k) :
     (projectiveMomentMorseChart hk).toChart.source = affineOpen k := by
   simp [projectiveMomentMorseChart_toChart]
 
-/-- The linear coordinates of `projectiveMomentMorseChart` are `projectiveMomentCoord`. -/
+/-- The linear coordinates of {name}`projectiveMomentMorseChart` are {name}`projectiveMomentCoord`.
+-/
 theorem projectiveMomentMorseChart_coord (hk : ∀ i, i ≠ k → w i ≠ w k) :
     (projectiveMomentMorseChart hk).coord = projectiveMomentCoord hk :=
   (rfl)
 
-/-- The `i`-th Morse coordinate at `[eₖ]` has weight `1` when `w (k.succAbove i)` exceeds `w k`,
-and `-1` otherwise. -/
+/-- The {lean}`i`-th Morse coordinate at $`[e_k]` has weight $`1` when
+$`w(\operatorname{succAbove}(k, i))` exceeds {lean}`w k`, and $`-1` otherwise. -/
 theorem projectiveMomentMorseChart_weight (hk : ∀ i, i ≠ k → w i ≠ w k)
     (i : Fin (Module.finrank ℝ (Fin n → ℝ))) :
     (projectiveMomentMorseChart hk).weight i =
@@ -223,8 +237,8 @@ theorem projectiveMomentMorseChart_weight (hk : ∀ i, i ≠ k → w i ≠ w k)
 
 /-! ### The sign changes in the Morse charts -/
 
-/-- The Morse chart of the moment function at `[eₖ]` turns the sign change `ε` into the change of
-signs `chartSigns ε k` of its coordinates. -/
+/-- The Morse chart of the moment function at $`[e_k]` turns the sign change {lean}`ε` into the
+change of signs {lean}`chartSigns ε k` of its coordinates. -/
 theorem projectiveMomentMorseChart_toChart_smul (hk : ∀ i, i ≠ k → w i ≠ w k)
     (ε : Fin (n + 1) → ℤˣ) (y : ℙ ℝ (Fin (n + 1) → ℝ)) :
     (projectiveMomentMorseChart hk).toChart (ε • y) =
@@ -242,8 +256,8 @@ theorem projectiveMomentCoord_smul (hk : ∀ i, i ≠ k → w i ≠ w k) (δ : F
     zsmul_eq_mul]
   ring
 
-/-- **The sign changes are isometries of the Euclidean metric of the Morse chart** of the moment
-function at `[eₖ]`. -/
+/-- *The sign changes are isometries of the Euclidean metric of the Morse chart* of the moment
+function at $`[e_k]`. -/
 theorem projectiveMomentMorseChart_euclideanForm_smul (hk : ∀ i, i ≠ k → w i ≠ w k)
     (ε : Fin (n + 1) → ℤˣ) {y : ℙ ℝ (Fin (n + 1) → ℝ)}
     (hy : y ∈ (projectiveMomentMorseChart hk).toChart.source)
@@ -288,7 +302,7 @@ theorem projectiveMomentMorseChart_euclideanForm_smul (hk : ∀ i, i ≠ k → w
 
 /-! ### An invariant metric and an invariant pseudo-gradient -/
 
-/-- The closed set of points whose affine coordinates at `k` are at most `1 / 2` in absolute
+/-- The closed set of points whose affine coordinates at {lean}`k` are at most $`1 / 2` in absolute
 value. -/
 private noncomputable def nearCoordinatePoint (k : Fin (n + 1)) : Set (ℙ ℝ (Fin (n + 1) → ℝ)) :=
   (affineChart k).symm '' Metric.closedBall 0 (1 / 2)
@@ -339,10 +353,10 @@ private theorem smul_mem_nearCoordinatePoint {k : Fin (n + 1)} (ε : Fin (n + 1)
   rw [norm_units_zsmul, Real.norm_eq_abs]
   exact abs_affineChart_le_of_mem_nearCoordinatePoint hx j
 
-/-- **A metric on real projective space invariant under the sign changes, Euclidean in Morse
-charts.** For pairwise distinct weights `w`, there is a smooth Riemannian metric on `ℝℙⁿ` for which
-every sign change of the homogeneous coordinates is an isometry, and which near each critical point
-`[eₖ]` of the moment function is the Euclidean metric of a Morse chart. -/
+/-- *A metric on real projective space invariant under the sign changes, Euclidean in Morse charts.*
+For pairwise distinct weights {lean}`w`, there is a smooth Riemannian metric on $`\mathbb{RP}^n` for
+which every sign change of the homogeneous coordinates is an isometry, and which near each critical
+point $`[e_k]` of the moment function is the Euclidean metric of a Morse chart. -/
 theorem exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction
     {w : Fin (n + 1) → ℝ} (hw : Injective w) :
     ∃ g : ContMDiffRiemannianMetric 𝓘(ℝ, Fin n → ℝ) ∞ (Fin n → ℝ)
@@ -388,11 +402,12 @@ theorem exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunctio
   rw [MorseChart.restr_source] at hy
   exact hgA k y (image_mono Metric.ball_subset_closedBall hy.2)
 
-/-- **An adapted pseudo-gradient on real projective space invariant under the sign changes.** For
-pairwise distinct weights `w`, the moment function on `ℝℙⁿ` has an adapted pseudo-gradient `X`
-which commutes with every sign change `ε` of the homogeneous coordinates: `dε (X x) = X (ε • x)`.
-It is the negative gradient of the metric of
-`TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`. -/
+/-- *An adapted pseudo-gradient on real projective space invariant under the sign changes.* For
+pairwise distinct weights {lean}`w`, the moment function on $`\mathbb{RP}^n` has an adapted
+pseudo-gradient $`X` which commutes with every sign change $`\varepsilon` of the homogeneous
+coordinates: $`d\varepsilon(X(x)) = X(\varepsilon \cdot x)`. It is the negative gradient of the
+metric of {name}`TauCeti.exists_signs_invariant_contMDiffRiemannianMetric_projectiveMomentFunction`.
+-/
 theorem exists_isAdaptedPseudoGradient_projectiveMomentFunction_mfderiv_smul
     {w : Fin (n + 1) → ℝ} (hw : Injective w) :
     ∃ X : (x : ℙ ℝ (Fin (n + 1) → ℝ)) → TangentSpace 𝓘(ℝ, Fin n → ℝ) x,
@@ -436,11 +451,12 @@ namespace IsAdaptedPseudoGradient
 variable {g : ℙ ℝ (Fin (n + 1) → ℝ) → ℝ}
   {Y : (x : ℙ ℝ (Fin (n + 1) → ℝ)) → TangentSpace 𝓘(ℝ, Fin n → ℝ) x}
 
-/-- **Trajectories through an invariant coordinate hyperplane converge on it.** Let `Y` be a
-pseudo-gradient on `ℝℙⁿ` which commutes with the reflection negating the `i`-th homogeneous
-coordinate and which rests at `[eᵢ]`. If a point `z` of the hyperplane `v i = 0` lies on the stable
-manifold of `m`, then `m` lies on that hyperplane too: the flow preserves the fixed points of the
-reflection other than its rest point `[eᵢ]`, which form this closed hyperplane. -/
+/-- *Trajectories through an invariant coordinate hyperplane converge on it.* Let {lean}`Y` be a
+pseudo-gradient on $`\mathbb{RP}^n` which commutes with the reflection negating the {lean}`i`-th
+homogeneous coordinate and which rests at $`[e_i]`. If a point {lean}`z` of the hyperplane
+$`v(i) = 0` lies on the stable manifold of {lean}`m`, then {lean}`m` lies on that hyperplane too:
+the flow preserves the fixed points of the reflection other than its rest point $`[e_i]`, which form
+this closed hyperplane. -/
 theorem notMem_affineOpen_of_notMem_affineOpen_of_mem_stableSet (hY : IsAdaptedPseudoGradient g Y)
     {i : Fin (n + 1)}
     (hi : mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) g

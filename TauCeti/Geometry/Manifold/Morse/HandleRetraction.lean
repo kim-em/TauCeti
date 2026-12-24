@@ -9,42 +9,49 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import TauCeti.Analysis.Calculus.Morse.HandleRetraction.Basic
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's handle retraction in Morse charts
 
-Passing a critical level `c` of a Morse function `f` attaches one cell at each critical point on
-the level. In a normalized Morse chart `ψ` of index `λ` around such a point,
+Passing a critical level $`c` of a Morse function $`f` attaches one cell at each critical point on
+the level. In a normalized Morse chart $`\psi` of index $`\lambda` around such a point,
 
-`f = c - Σ_{j < λ} yⱼ² + Σ_{j ≥ λ} yⱼ²`,
+$`f = c - \Sigma_{j < \lambda} y_j^2 + \Sigma_{j \ge \lambda} y_j^2`,
 
-and the cell is the disc `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ λ}` of the negative coordinates. Milnor
-(*Morse Theory*, Theorem 3.2) retracts the sublevel `{F ≤ c - ε}` of a function `F` lowered near
-the critical points onto `{f ≤ c - ε}` with these cells attached, by a deformation which in each
-chart only shrinks the positive coordinates. The quadratic model of this deformation is
-`TauCeti.quadraticHandleDeformation`; this file reads it in finitely many charts with disjoint
-sources and glues it to the identity outside them (`TauCeti.exists_inter_deformation_of_charts`).
+and the cell is the disc $`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge \lambda\}` of the
+negative coordinates. Milnor (_Morse Theory_, Theorem 3.2) retracts the sublevel
+$`\{F \le c - \varepsilon\}` of a function $`F` lowered near the critical points onto
+$`\{f \le c - \varepsilon\}` with these cells attached, by a deformation which in each chart only
+shrinks the positive coordinates. The quadratic model of this deformation is
+{name}`TauCeti.quadraticHandleDeformation`; this file reads it in finitely many charts with disjoint
+sources and glues it to the identity outside them
+({name}`TauCeti.exists_inter_deformation_of_charts`).
 
-The result, `TauCeti.exists_inter_sublevel_union_cells_deformation`, applies to any set `X ⊆ M`
-whose points outside the balls `‖ψ x‖ ≤ ρ` of the charts lie in `{f ≤ c - ε}`, and which is
-preserved inside these balls by scaling the positive coordinates by factors in `[0, 1]`. For such
-`X`, the intersection of `X` with `{f ≤ c - ε}` and the cells is a strong deformation retract of
-`X`. The charts and width supplied by `TauCeti.IsMorse.exists_admissible_morseCharts` satisfy the
-hypotheses on the charts with `ρ = √(2ε)`.
+The result, {forward}`TauCeti.exists_inter_sublevel_union_cells_deformation`, applies to any set
+$`X \subseteq M` whose points outside the balls $`\|\psi x\| \le \rho` of the charts lie in
+$`\{f \le c - \varepsilon\}`, and which is preserved inside these balls by scaling the positive
+coordinates by factors in $`[0, 1]`. For such $`X`, the intersection of $`X` with
+$`\{f \le c - \varepsilon\}` and the cells is a strong deformation retract of $`X`. The charts and
+width supplied by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.AdmissibleCharts")}`TauCeti.IsMorse.exists_admissible_morseCharts`
+satisfy the hypotheses on the charts with $`\rho = \sqrt{2\varepsilon}`.
 
 The positive and negative coordinates of a chart are separated by
-`EuclideanSpace.sumComplEquivProd`, which turns the chart into one with values in the product
-`Eᵤ × Eₛ` on which `TauCeti.quadraticHandleDeformation` is defined. The deformation moves no point
-outside the compact preimages of the balls, which makes the gluing continuous.
+{name}`EuclideanSpace.sumComplEquivProd`, which turns the chart into one with values in the product
+$`E_u \times E_s` on which {name}`TauCeti.quadraticHandleDeformation` is defined. The deformation
+moves no point outside the compact preimages of the balls, which makes the gluing continuous.
 
 ## Main results
 
-* `TauCeti.exists_inter_sublevel_union_cells_deformation`: Milnor's retraction of `X` onto its
-  intersection with the lower sublevel and the cells of disjoint Morse charts.
+* {forward}`TauCeti.exists_inter_sublevel_union_cells_deformation`: Milnor's retraction of $`X` onto
+  its intersection with the lower sublevel and the cells of disjoint Morse charts.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   proof of Theorem 3.2.
 -/
 
@@ -60,9 +67,10 @@ section MorseCharts
 
 variable {M ι : Type*} [TopologicalSpace M] {n : ℕ}
 
-/-- In a Morse chart `ψ` of index `k`, read in the coordinates `(u, v)` of
-`EuclideanSpace.sumComplEquivProd`, a point lies in the model set `quadraticSublevelUnionCell ε`
-iff it lies in the sublevel `{f ≤ c - ε}` or in the cell of the chart. -/
+/-- In a Morse chart {lean}`ψ` of index {lean}`k`, read in the coordinates $`(u, v)` of
+{name}`EuclideanSpace.sumComplEquivProd`, a point lies in the model set
+$`\operatorname{quadraticSublevelUnionCell}(\varepsilon)` iff it lies in the sublevel
+$`\{f \le c - \varepsilon\}` or in the cell of the chart. -/
 private theorem sumComplEquivProd_mem_quadraticSublevelUnionCell_iff
     {ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {k : ℕ} {f : M → ℝ} {c ε : ℝ}
     (hf : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2)
@@ -78,9 +86,9 @@ private theorem sumComplEquivProd_mem_quadraticSublevelUnionCell_iff
     EuclideanSpace.norm_fst_sumComplEquivProd_sq_le_and_snd_eq_zero_iff]
   exact or_congr ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩ (by simp [hx])
 
-/-- In a Morse chart `ψ` of index `k`, scaling the coordinates `v` of a point of `X` in the ball of
-radius `ρ` by `s ∈ [0, 1]` stays in the image of the ball under the coordinate change and in `X`,
-when `X` is preserved by this scaling. -/
+/-- In a Morse chart {lean}`ψ` of index {lean}`k`, scaling the coordinates $`v` of a point of
+{lean}`X` in the ball of radius {lean}`ρ` by $`s \in [0, 1]` stays in the image of the ball under
+the coordinate change and in {lean}`X`, when {lean}`X` is preserved by this scaling. -/
 private theorem sumComplEquivProd_scale_mem_image_closedBall_and_mem
     {ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} {k : ℕ} {ρ : ℝ} {X : Set M}
     (hXscale : ∀ x ∈ X ∩ ψ.source, ‖ψ x‖ ≤ ρ → ∀ s ∈ Icc (0 : ℝ) 1,
@@ -98,21 +106,23 @@ private theorem sumComplEquivProd_scale_mem_image_closedBall_and_mem
       ((Real.norm_of_nonneg hs.1).trans_le hs.2)).trans hρx
   · simpa only [EuclideanSpace.sumComplEquivProd_symm_smul_snd] using hXscale x hx hρx s hs
 
-/-- **Milnor's handle retraction in Morse charts.** Let `ψ i` be charts of `M` with pairwise
-disjoint sources, each containing the closed ball of radius `ρ` about `0` in its target, in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. The cell of the chart `ψ i` is the disc
-`{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k i}` of the first `k i` coordinates, read in `M`. Let `X ⊆ M` be a
-set such that
+/-- *Milnor's handle retraction in Morse charts.* Let $`\psi i` be charts of {lean}`M` with pairwise
+disjoint sources, each containing the closed ball of radius {lean}`ρ` about $`0` in its target, in
+which $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. The cell of the chart $`\psi i`
+is the disc $`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k(i)\}` of the first $`k(i)`
+coordinates, read in {lean}`M`. Let $`X \subseteq M` be a set such that
 
-* every point of `X` outside the balls `‖ψ i x‖ ≤ ρ` lies in the sublevel `{f ≤ c - ε}`;
-* inside these balls, `X` is preserved by scaling the coordinates `yⱼ`, `j ≥ k i`, by factors in
-  `[0, 1]`.
+* every point of {lean}`X` outside the balls $`\|\psi i x\| \le \rho` lies in the sublevel
+  $`\{f \le c - \varepsilon\}`;
+* inside these balls, {lean}`X` is preserved by scaling the coordinates $`y_j`, $`j \ge k i`, by
+  factors in $`[0, 1]`.
 
-Then `X ∩ ({f ≤ c - ε} ∪ ⋃ cells)` is a strong deformation retract of `X`: there is a retraction
-of `X` onto it, and a homotopy in `X` from this retraction to the identity which fixes it
-pointwise. In Milnor's proof of cell attachment, `X` is the sublevel `{F ≤ c - ε}` of the function
-`F` obtained by lowering `f` near the critical points, and the conclusion retracts it onto
-`{f ≤ c - ε}` with one cell attached at each critical point. -/
+Then $`X \cap (\{f \le c - \varepsilon\} \cup \bigcup \text{cells})` is a strong deformation retract
+of {lean}`X`: there is a retraction of {lean}`X` onto it, and a homotopy in {lean}`X` from this
+retraction to the identity which fixes it pointwise. In Milnor's proof of cell attachment, {lean}`X`
+is the sublevel $`\{F \le c - \varepsilon\}` of the function $`F` obtained by lowering {lean}`f`
+near the critical points, and the conclusion retracts it onto $`\{f \le c - \varepsilon\}` with one
+cell attached at each critical point. -/
 theorem exists_inter_sublevel_union_cells_deformation [T2Space M] [Finite ι]
     (ψ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ) {f : M → ℝ} {c ε ρ : ℝ}

@@ -8,68 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Smul
 public import TauCeti.Geometry.Manifold.Morse.ScalarComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse complex of a positive multiple of a Morse function
 
-Let `f` be a Morse function on a compact boundaryless manifold, `X` a pseudo-gradient adapted to
-`f` and `c > 0` a constant. Then `X` is adapted to `c • f`
-(`TauCeti.IsAdaptedPseudoGradient.smul`), with the same flow and the same Morse–Smale condition,
-and `c • f` has the critical points of `f`, with the same Morse indices. This file proves that the
-integral Morse complex of `(c • f, X)` is that of `(f, X)`, signs included
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso`). This is the
-positive-rescaling normalization of the Morse complex of a small autonomous Hamiltonian `ε f`.
+Let $`f` be a Morse function on a compact boundaryless manifold, $`X` a pseudo-gradient adapted to
+$`f` and $`c > 0` a constant. Then $`X` is adapted to $`c \cdot f`
+({name}`TauCeti.IsAdaptedPseudoGradient.smul`), with the same flow and the same Morse–Smale
+condition, and $`c \cdot f` has the critical points of $`f`, with the same Morse indices. This file
+proves that the integral Morse complex of $`(c \cdot f, X)` is that of $`(f, X)`, signs included
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso`). This is the
+positive-rescaling normalization of the Morse complex of a small autonomous Hamiltonian
+$`\varepsilon f`.
 
-The Morse chart `φ` of `f` at a critical point becomes the Morse chart of `c • f` with the same
-chart and weights and coordinates multiplied by `√c` (`TauCeti.MorseChart.smul`). In it:
+The Morse chart $`\varphi` of $`f` at a critical point becomes the Morse chart of $`c \cdot f` with
+the same chart and weights and coordinates multiplied by $`\sqrt{c}`
+({name}`TauCeti.MorseChart.smul`). In it:
 
-* the coordinates of negative weight are multiplied by `√c`, and their extension by zero is divided
-  by `√c` (`TauCeti.MorseChart.smul_negativeCoord`, `TauCeti.MorseChart.smul_negativeExtend`);
+* the coordinates of negative weight are multiplied by $`\sqrt{c}`, and their extension by zero is
+  divided by $`\sqrt{c}` ({forward}`TauCeti.MorseChart.smul_negativeCoord`,
+  {forward}`TauCeti.MorseChart.smul_negativeExtend`);
 * the linear flow is unchanged, so are the times of linear forward and backward flow;
-* hence the normal coordinates of the stable manifolds are multiplied by `√c`, and the unstable
-  frames are precomposed with division by `√c`
-  (`TauCeti.IsAdaptedPseudoGradient.stableNormal_smul_apply`,
-  `TauCeti.IsAdaptedPseudoGradient.unstableFrame_smul_apply`).
+* hence the normal coordinates of the stable manifolds are multiplied by $`\sqrt{c}`, and the
+  unstable frames are precomposed with division by $`\sqrt{c}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.stableNormal_smul_apply`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_smul_apply`).
 
-The differential of `c • f` is `c` times that of `f`. So the comparison map of a trajectory, whose
-sign orients it, is that of `(f, X)` with its first component, the derivative of the function
-along the unstable frame, multiplied by `c / √c = √c`, and its second component unchanged
-(`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_smul_apply`). A positive multiple of a
-coordinate preserves orientations, so the signs of the trajectories, for the orientations of the
-unstable manifolds carried over unchanged, are those of `(f, X)`
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul`). The trajectories themselves are the same,
-since the middle level of `c • f` between two critical points is the middle level of `f`.
+The differential of $`c \cdot f` is $`c` times that of $`f`. So the comparison map of a trajectory,
+whose sign orients it, is that of $`(f, X)` with its first component, the derivative of the function
+along the unstable frame, multiplied by $`c / \sqrt{c} = \sqrt{c}`, and its second component
+unchanged ({forward}`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_smul_apply`). A positive
+multiple of a coordinate preserves orientations, so the signs of the trajectories, for the
+orientations of the unstable manifolds carried over unchanged, are those of $`(f, X)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul`). The trajectories themselves are
+the same, since the middle level of $`c \cdot f` between two critical points is the middle level of
+$`f`.
 
-Orientation data `𝔬` for `(f, X)` give orientation data `𝔬.smul hc` for `(c • f, X)`
-(`TauCeti.MorseOrientation.smul`), and the identification of the critical points of `c • f` with
-those of `f` intertwines the two integral Morse boundaries
-(`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_smul`), over every ring.
+Orientation data $`\mathfrak{o}` for $`(f, X)` give orientation data $`\mathfrak{o}` transported
+along $`hc` by {forward}`TauCeti.MorseOrientation.smul` for $`(c \cdot f, X)`
+({forward}`TauCeti.MorseOrientation.smul`), and the identification of the critical points of
+$`c \cdot f` with those of $`f` intertwines the two integral Morse boundaries
+({forward}`TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_smul`), over every
+ring.
 
 ## Main definitions
 
-* `TauCeti.criticalPointsIndexSmulEquiv`: the critical points of `c • f` of index `n` are those of
-  `f` of index `n`.
-* `TauCeti.MorseOrientation.smul`: orientation data for `(f, X)` as orientation data for
-  `(c • f, X)`.
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso`: the integral Morse
-  complex of `(c • f, X)` is that of `(f, X)`.
+* {forward}`TauCeti.criticalPointsIndexSmulEquiv`: the critical points of $`c \cdot f` of index $`n`
+  are those of $`f` of index $`n`.
+* {forward}`TauCeti.MorseOrientation.smul`: orientation data for $`(f, X)` as orientation data for
+  $`(c \cdot f, X)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso`: the integral
+  Morse complex of $`(c \cdot f, X)` is that of $`(f, X)`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `trajectoryComparison_smul_apply`: the comparison maps of `(c • f, X)` and `(f, X)`.
-* `trajectorySign_smul`, `signedTrajectoryCount_smul`: the signs of the trajectories and the signed
-  counts do not change.
-* `signedMorseBoundaryCoeff_smul`, `domLCongr_comp_signedMorseBoundary_smul`: neither do the
-  coefficients of the integral Morse boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectoryComparison_smul_apply)}`trajectoryComparison_smul_apply`:
+  the comparison maps of $`(c \cdot f, X)` and $`(f, X)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul)}`trajectorySign_smul`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedTrajectoryCount_smul)}`signedTrajectoryCount_smul`:
+  the signs of the trajectories and the signed counts do not change.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_smul)}`signedMorseBoundaryCoeff_smul`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.domLCongr_comp_signedMorseBoundary_smul)}`domLCongr_comp_signedMorseBoundary_smul`:
+  neither do the coefficients of the integral Morse boundary.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds and the signs
   of flow lines).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -87,9 +99,10 @@ section CriticalPoints
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ} {c : ℝ}
 
-/-- The critical points of `c • f` of index `n`, for `c > 0`, are those of `f` of index `n`: the
-two functions have the same critical points (`TauCeti.criticalPoints_const_smul`), with the same
-Morse indices (`TauCeti.manifoldMorseIndex_smul_of_pos`). -/
+/-- The critical points of $`c \cdot f` of index {lean}`n`, for $`c > 0`, are those of {lean}`f` of
+index {lean}`n`: the two functions have the same critical points
+({name}`TauCeti.criticalPoints_const_smul`), with the same Morse indices
+({name}`TauCeti.manifoldMorseIndex_smul_of_pos`). -/
 @[expose]
 def criticalPointsIndexSmulEquiv (hc : 0 < c) (n : ℕ) :
     {p : criticalPoints I (c • f) // manifoldMorseIndex I (c • f) p = n} ≃
@@ -98,14 +111,14 @@ def criticalPointsIndexSmulEquiv (hc : 0 < c) (n : ℕ) :
     rw [manifoldMorseIndex_smul_of_pos hc]
     rfl
 
-/-- The identification of the critical points of index `n` keeps the points. -/
+/-- The identification of the critical points of index {lean}`n` keeps the points. -/
 @[simp]
 theorem coe_coe_criticalPointsIndexSmulEquiv_apply (hc : 0 < c) (n : ℕ)
     (p : {p : criticalPoints I (c • f) // manifoldMorseIndex I (c • f) p = n}) :
     ((criticalPointsIndexSmulEquiv I hc n p : criticalPoints I f) : M) = p :=
   rfl
 
-/-- The inverse identification of the critical points of index `n` keeps the points. -/
+/-- The inverse identification of the critical points of index {lean}`n` keeps the points. -/
 @[simp]
 theorem coe_coe_criticalPointsIndexSmulEquiv_symm_apply (hc : 0 < c) (n : ℕ)
     (p : {p : criticalPoints I f // manifoldMorseIndex I f p = n}) :
@@ -123,14 +136,14 @@ namespace MorseChart
 variable {x : M} (φ : MorseChart E f x)
 
 include hc in
-/-- The rescaled Morse chart multiplies the coordinates of negative weight by `√c`. -/
+/-- The rescaled Morse chart multiplies the coordinates of negative weight by $`\sqrt{c}`. -/
 @[simp]
 theorem smul_negativeCoord : (φ.smul hc).negativeCoord = √c • φ.negativeCoord := by
   ext v i
   simp
 
 /-- The rescaled Morse chart divides the extension by zero of the coordinates of negative weight
-by `√c`. -/
+by $`\sqrt{c}`. -/
 @[simp]
 theorem smul_negativeExtend : (φ.smul hc).negativeExtend = (√c)⁻¹ • φ.negativeExtend := by
   have hc' : √c ≠ 0 := Real.sqrt_ne_zero'.2 hc
@@ -145,8 +158,8 @@ theorem smul_negativeExtend : (φ.smul hc).negativeExtend = (√c)⁻¹ • φ.n
   · exact (coord_negativeExtend_of_not_weight_neg (φ.smul hc) v hi).trans
       (coord_negativeExtend_of_not_weight_neg φ v hi).symm
 
-/-- **The linear flow does not change.** Read in the coordinates of the rescaled chart, the linear
-flow of the weights moves a vector of the model as it does in the coordinates of `φ`. -/
+/-- *The linear flow does not change.* Read in the coordinates of the rescaled chart, the linear
+flow of the weights moves a vector of the model as it does in the coordinates of {lean}`φ`. -/
 theorem smul_coord_symm_linearFlow (t : ℝ) (z : E) :
     (φ.smul hc).coord.symm ((φ.smul hc).linearFlow t ((φ.smul hc).coord z)) =
       φ.coord.symm (φ.linearFlow t (φ.coord z)) := by
@@ -157,8 +170,8 @@ theorem smul_coord_symm_linearFlow (t : ℝ) (z : E) :
   simp only [MorseBottChart.linearFlow_apply, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- **The target orientation of the rescaled chart.** Carrying the orientation `oq` of the
-coordinates of negative weight of `φ` over to the rescaled chart, by recasting its index type,
+/-- *The target orientation of the rescaled chart.* Carrying the orientation {lean}`oq` of the
+coordinates of negative weight of {lean}`φ` over to the rescaled chart, by recasting its index type,
 recasts the target orientation of the trajectories ending at the centre. -/
 theorem trajectoryTargetOrientation_smul {p : M}
     (oq : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -173,7 +186,7 @@ theorem trajectoryTargetOrientation_smul {p : M}
     Orientation.reindex_finCongr_reindex_finCongr]
 
 include hc in
-/-- **A positive multiple of the first coordinate preserves the target orientation.** -/
+/-- *A positive multiple of the first coordinate preserves the target orientation.* -/
 private theorem map_prodCongr_smulOfNeZero_trajectoryTargetOrientation {p : M}
     (oq : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x + 1) :
@@ -188,10 +201,10 @@ end MorseChart
 
 namespace MorseOrientation
 
-/-- **Orientation data for a positive multiple.** Orientation data `𝔬` for `(f, X)` give orientation
-data for `(c • f, X)`: at a critical point `p`, the rescaled Morse chart of `𝔬` at `p`
-(`TauCeti.MorseChart.smul`), with the orientation of `𝔬` at `p`, its index type recast along the
-equality of the Morse indices. -/
+/-- *Orientation data for a positive multiple.* Orientation data {lean}`𝔬` for $`(f, X)` give
+orientation data for $`(c \cdot f, X)`: at a critical point $`p`, the rescaled Morse chart of
+{lean}`𝔬` at $`p` ({name}`TauCeti.MorseChart.smul`), with the orientation of {lean}`𝔬` at $`p`, its
+index type recast along the equality of the Morse indices. -/
 -- The body is exposed: the type of `orientation` depends on `chart`, and stating
 -- `smul_orientation` needs `(𝔬.smul hc).chart` to reduce to the rescaled charts.
 @[expose]
@@ -211,7 +224,7 @@ theorem smul_chart (p : criticalPoints 𝓘(ℝ, E) (c • f)) :
     (𝔬.smul hc).chart p = (𝔬.chart (Set.equivOfEq (criticalPoints_const_smul hc.ne') p)).smul hc :=
   rfl
 
-/-- The orientations of the rescaled orientation data are those of `𝔬`, with their index types
+/-- The orientations of the rescaled orientation data are those of {lean}`𝔬`, with their index types
 recast. -/
 @[simp]
 theorem smul_orientation (p : criticalPoints 𝓘(ℝ, E) (c • f)) :
@@ -229,8 +242,8 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
 
 /-! ### Trajectories, frames and comparison maps -/
 
-/-- **The trajectories do not change**: the middle level of `c • f` between two points is the middle
-level of `f`. -/
+/-- *The trajectories do not change*: the middle level of $`c \cdot f` between two points is the
+middle level of {lean}`f`. -/
 @[simp]
 theorem morseTrajectorySlice_smul (p q : M) :
     (hX.smul hc).morseTrajectorySlice p q = hX.morseTrajectorySlice p q := by
@@ -240,7 +253,7 @@ theorem morseTrajectorySlice_smul (p q : M) :
 
 variable {x : M} (φ : MorseChart E f x)
 
-/-- The times of linear forward flow in the rescaled chart are those in `φ`. -/
+/-- The times of linear forward flow in the rescaled chart are those in {lean}`φ`. -/
 @[simp]
 theorem linearForwardTimes_smul (y : M) :
     (hX.smul hc).linearForwardTimes (φ.smul hc) y = hX.linearForwardTimes φ y := by
@@ -249,7 +262,7 @@ theorem linearForwardTimes_smul (y : M) :
   refine and_congr Iff.rfl (forall₂_congr fun t _ ↦ ?_)
   rw [MorseChart.smul_coord_symm_linearFlow]
 
-/-- The times of linear backward flow in the rescaled chart are those in `φ`. -/
+/-- The times of linear backward flow in the rescaled chart are those in {lean}`φ`. -/
 @[simp]
 theorem linearBackwardTimes_smul (y : M) :
     (hX.smul hc).linearBackwardTimes (φ.smul hc) y = hX.linearBackwardTimes φ y := by
@@ -264,8 +277,9 @@ variable {φ}
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 include hφ
 
-/-- **The normal coordinates are multiplied by `√c`.** At a point `y` of `W^s(x)`, the normal
-coordinates of the stable manifold in the rescaled chart are `√c` times those in `φ`. -/
+/-- *The normal coordinates are multiplied by $`\sqrt{c}`.* At a point {lean}`y` of $`W^s(x)`, the
+normal coordinates of the stable manifold in the rescaled chart are $`\sqrt{c}` times those in
+{lean}`φ`. -/
 theorem stableNormal_smul_apply {y : M} (hy : y ∈ hX.flow.stableSet x)
     (w : TangentSpace 𝓘(ℝ, E) y) :
     (hX.smul hc).stableNormal (φ.smul hc) y w = √c • hX.stableNormal φ y w := by
@@ -276,8 +290,9 @@ theorem stableNormal_smul_apply {y : M} (hy : y ∈ hX.flow.stableSet x)
     hX.smul_flow hc, MorseChart.smul_toChart, MorseChart.smul_negativeCoord]
   exact smul_comm (Real.exp (-T)) √c _
 
-/-- **The unstable frame is divided by `√c`.** At a point `y` of `W^u(x)`, the unstable frame in
-the rescaled chart sends `v` to the unstable frame in `φ` of `v / √c`. -/
+/-- *The unstable frame is divided by $`\sqrt{c}`.* At a point {lean}`y` of $`W^u(x)`, the unstable
+frame in the rescaled chart sends {lean}`v` to the unstable frame in {lean}`φ` of $`v / \sqrt{c}`.
+-/
 theorem unstableFrame_smul_apply (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.unstableSet x) (v : {i // φ.weight i < 0} → ℝ) :
     (hX.smul hc).unstableFrame (φ.smul hc) y v = hX.unstableFrame φ y ((√c)⁻¹ • v) := by
@@ -294,10 +309,11 @@ theorem unstableFrame_smul_apply (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
 
 omit hφ
 
-/-- **The comparison maps.** At a point `y` of a trajectory from `p` to `q`, the comparison map of
-`(c • f, X)` in the rescaled charts is that of `(f, X)` in `φp` and `φq` with its first component
-multiplied by `√c`: the differential of `c • f` is `c` times that of `f`, the unstable frame is
-divided by `√c` and the normal coordinates are multiplied by `√c`. -/
+/-- *The comparison maps.* At a point {lean}`y` of a trajectory from {lean}`p` to {lean}`q`, the
+comparison map of $`(c \cdot f, X)` in the rescaled charts is that of $`(f, X)` in {lean}`φp` and
+{lean}`φq` with its first component multiplied by $`\sqrt{c}`: the differential of $`c \cdot f` is
+{lean}`c` times that of {lean}`f`, the unstable frame is divided by $`\sqrt{c}` and the normal
+coordinates are multiplied by $`\sqrt{c}`. -/
 theorem trajectoryComparison_smul_apply (hf : IsMorse 𝓘(ℝ, E) f) {p q : M}
     {φp : MorseChart E f p} {φq : MorseChart E f q}
     (hφp : ∀ y ∈ φp.toChart.source,
@@ -337,9 +353,9 @@ variable {p q : M} {φp : MorseChart E f p} {φq : MorseChart E f q}
 
 include hφp hφq
 
-/-- **The signs of the trajectories do not change.** The sign of the trajectory of `X` through `y`
-for `c • f`, in the rescaled charts and for the orientations `op` and `oq` carried over to them, is
-its sign for `f` in `φp` and `φq`. -/
+/-- *The signs of the trajectories do not change.* The sign of the trajectory of {lean}`X` through
+{lean}`y` for $`c \cdot f`, in the rescaled charts and for the orientations {lean}`op` and
+{lean}`oq` carried over to them, is its sign for {lean}`f` in {lean}`φp` and {lean}`φq`. -/
 theorem trajectorySign_smul (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) :
     (hX.smul hc).trajectorySign (φp.smul hc) (φq.smul hc)
@@ -362,9 +378,9 @@ theorem trajectorySign_smul (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
   rwa [Orientation.map_refl, Equiv.refl_apply,
     MorseChart.map_prodCongr_smulOfNeZero_trajectoryTargetOrientation] at h
 
-/-- **The signed counts do not change.** The signed count of the trajectories of `X` from `p` to `q`
-for `c • f`, in the rescaled charts and for the orientations `op` and `oq` carried over to them, is
-their signed count for `f`. -/
+/-- *The signed counts do not change.* The signed count of the trajectories of {lean}`X` from
+{lean}`p` to {lean}`q` for $`c \cdot f`, in the rescaled charts and for the orientations {lean}`op`
+and {lean}`oq` carried over to them, is their signed count for {lean}`f`. -/
 theorem signedTrajectoryCount_smul (hf : IsMorse 𝓘(ℝ, E) f) :
     (hX.smul hc).signedTrajectoryCount (φp.smul hc) (φq.smul hc)
         (Orientation.reindex ℝ _ (finCongr (manifoldMorseIndex_smul_of_pos hc f p).symm) op)
@@ -383,9 +399,9 @@ omit hφp hφq op oq hpq hpq'
 variable (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f)
 include hf
 
-/-- **The boundary coefficients do not change.** The coefficient of `q` in the integral Morse
-boundary of `p` for `(c • f, X)`, with the rescaled orientation data, is their coefficient for
-`(f, X)` and `𝔬`. -/
+/-- *The boundary coefficients do not change.* The coefficient of {lean}`q` in the integral Morse
+boundary of {lean}`p` for $`(c \cdot f, X)`, with the rescaled orientation data, is their
+coefficient for $`(f, X)` and {lean}`𝔬`. -/
 theorem signedMorseBoundaryCoeff_smul (p q : criticalPoints 𝓘(ℝ, E) (c • f)) :
     (hX.smul hc).signedMorseBoundaryCoeff (𝔬.smul hc) p q =
       hX.signedMorseBoundaryCoeff 𝔬 (Set.equivOfEq (criticalPoints_const_smul hc.ne') p)
@@ -404,9 +420,10 @@ theorem signedMorseBoundaryCoeff_smul (p q : criticalPoints 𝓘(ℝ, E) (c • 
       signedMorseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one]
     rwa [hp, hq]
 
-/-- **The integral Morse boundary does not change.** The identification of the critical points of
-`c • f` with those of `f` intertwines the integral Morse boundary of `(c • f, X)`, for the rescaled
-orientation data, with that of `(f, X)` for `𝔬`, over every ring of coefficients. -/
+/-- *The integral Morse boundary does not change.* The identification of the critical points of
+$`c \cdot f` with those of {lean}`f` intertwines the integral Morse boundary of $`(c \cdot f, X)`,
+for the rescaled orientation data, with that of $`(f, X)` for {lean}`𝔬`, over every ring of
+coefficients. -/
 theorem domLCongr_comp_signedMorseBoundary_smul (R : Type*) [Ring R] :
     (Finsupp.domLCongr (Set.equivOfEq (criticalPoints_const_smul hc.ne'))).toLinearMap ∘ₗ
         (hX.smul hc).signedMorseBoundary (𝔬.smul hc) (hf.const_smul hc.ne') R =
@@ -424,12 +441,13 @@ namespace IsMorseSmale
 
 variable {hX} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (R : Type*) [Ring R]
 
-/-- **The integral Morse complex of a positive multiple.** For `c > 0`, the integral Morse chain
-complex of `(c • f, X)`, with the orientation data `𝔬` carried over to `c • f`, is isomorphic to
-that of `(f, X)` for `𝔬`. In each degree the isomorphism identifies the critical points of `c • f`
-with those of `f`, which are the same points with the same Morse indices
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso_hom_f_apply`); the signs
-of the trajectories do not change. -/
+/-- *The integral Morse complex of a positive multiple.* For $`c > 0`, the integral Morse chain
+complex of $`(c \cdot f, X)`, with the orientation data {lean}`𝔬` carried over to $`c \cdot f`, is
+isomorphic to that of $`(f, X)` for {lean}`𝔬`. In each degree the isomorphism identifies the
+critical points of $`c \cdot f` with those of {lean}`f`, which are the same points with the same
+Morse indices
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexSmulIso_hom_f_apply`); the
+signs of the trajectories do not change. -/
 def signedMorseComplexSmulIso :
     ((hX.isMorseSmale_smul_iff hc).2 h).signedMorseComplex (𝔬.smul hc) (hf.const_smul hc.ne') R ≅
       h.signedMorseComplex 𝔬 hf R :=
@@ -453,8 +471,8 @@ def signedMorseComplexSmulIso :
     -- The critical points of `f` read off the two identifications are the same points.
     rfl
 
-/-- The isomorphism identifies each critical point of `c • f` with the same point as a critical
-point of `f`. -/
+/-- The isomorphism identifies each critical point of $`c \cdot f` with the same point as a critical
+point of {lean}`f`. -/
 @[simp]
 theorem signedMorseComplexSmulIso_hom_f_apply (n : ℕ)
     (x : {p : criticalPoints 𝓘(ℝ, E) (c • f) // manifoldMorseIndex 𝓘(ℝ, E) (c • f) p = n} →₀ R) :
@@ -462,8 +480,8 @@ theorem signedMorseComplexSmulIso_hom_f_apply (n : ℕ)
       Finsupp.domLCongr (R := R) (criticalPointsIndexSmulEquiv 𝓘(ℝ, E) hc n) x :=
   (rfl)
 
-/-- The inverse isomorphism identifies each critical point of `f` with the same point as a critical
-point of `c • f`. -/
+/-- The inverse isomorphism identifies each critical point of {lean}`f` with the same point as a
+critical point of $`c \cdot f`. -/
 @[simp]
 theorem signedMorseComplexSmulIso_inv_f_apply (n : ℕ)
     (x : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :

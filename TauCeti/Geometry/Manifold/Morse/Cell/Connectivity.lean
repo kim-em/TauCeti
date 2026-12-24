@@ -12,63 +12,75 @@ public import TauCeti.Geometry.Manifold.Morse.OpenEmbedding
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.Homotopy.HomotopyGroup.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree connectivity across Morse bands and compactified pairs
 
-Let `X` be a Hausdorff space, `F : X → ℝ` a continuous function, and `j : M → X` an open embedding
-of a boundaryless manifold on which `F ∘ j` is Morse. Across a compact band `F⁻¹[a, b]` with
-`F < a` outside `range j`, where `a ≤ b` are regular values of `F ∘ j` and every critical point of
-`F ∘ j` in the band has Morse index at least `n`, only cells of dimension at least `n` are attached:
+Let $`X` be a Hausdorff space, $`F : X \to \mathbb{R}` a continuous function, and $`j : M \to X` an
+open embedding of a boundaryless manifold on which $`F \circ j` is Morse. Across a compact band
+$`F^{-1}[a, b]` with $`F < a` outside $`\operatorname{range} j`, where $`a \le b` are regular values
+of $`F \circ j` and every critical point of $`F \circ j` in the band has Morse index at least $`n`,
+only cells of dimension at least $`n` are attached:
 
-* in homotopy, the sublevel pair `({F ≤ b}, {F ≤ a})` has trivial relative homotopy sets in degrees
-  `1 ≤ k < n` (`TauCeti.IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding`), and
-  the inclusion `{F ≤ a} ↪ {F ≤ b}` induces surjections `π_k({F ≤ a}, x₀) → π_k({F ≤ b}, x₀)` for
-  `k < n` and bijections for `k + 1 < n`;
-* in homology, the relative singular homology `H_k({F ≤ b}, {F ≤ a}; R)` vanishes for `k < n` in
-  every abelian category with coproducts (see
-  `TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding`
-  below), so `{F ≤ a} ↪ {F ≤ b}` induces epimorphisms on `H_k` for `k < n` and isomorphisms for
-  `k + 1 < n`.
+* in homotopy, the sublevel pair $`(\{F \le b\}, \{F \le a\})` has trivial relative homotopy sets in
+  degrees $`1 \le k < n`
+  ({forward}`TauCeti.IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding`), and
+  the inclusion $`\{F \le a\} \hookrightarrow \{F \le b\}` induces surjections
+  $`\pi_k(\{F \le a\}, x_0) \to \pi_k(\{F \le b\}, x_0)` for $`k < n` and bijections for
+  $`k + 1 < n`;
+* in homology, the relative singular homology $`H_k(\{F \le b\}, \{F \le a\}; R)` vanishes for
+  $`k < n` in every abelian category with coproducts (see
+  {forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding`
+  below), so $`\{F \le a\} \hookrightarrow \{F \le b\}` induces epimorphisms on $`H_k` for $`k < n`
+  and isomorphisms for $`k + 1 < n`.
 
-Taking `j = id` specializes these statements to a Morse function on `M` itself (with relative
-homology vanishing already given by
-`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex` in
-`TauCeti.Geometry.Manifold.Morse.Cell.Band`).
+Taking $`j = \operatorname{id}` specializes these statements to a Morse function on $`M` itself
+(with relative homology vanishing already given by
+{name}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex` in
+{module}`TauCeti.Geometry.Manifold.Morse.Cell.Band`).
 
-Now suppose `A ⊆ X` lies in `{F ≤ 0}`, `F ≤ 0` outside `range j`, `F` is bounded above, every
-positive band `F⁻¹[a, b]` is compact, and `A` sits inside a subset `W ⊆ X` containing some positive
-sublevel `{F ≤ δ}` (`δ > 0`) such that the inclusion `A ↪ W` is a weak homotopy equivalence (or
-induces homology isomorphisms in the relevant degrees, for instance when `W` deformation retracts
-onto `A`). Choosing a regular value `0 < a < δ` sandwiches `{F ≤ a}` into `A ↪ {F ≤ a} ↪ W ↪ X`:
-the composite `A ↪ W` is an equivalence while `{F ≤ a} ↪ X` has the low-degree connectivity above,
-forcing the inclusion `A ↪ X` to inherit the same low-degree homotopy and homology connectivity
-without any smoothness assumption on `X` along `A`.
+Now suppose $`A \subseteq X` lies in $`\{F \le 0\}`, $`F \le 0` outside $`\operatorname{range} j`,
+$`F` is bounded above, every positive band $`F^{-1}[a, b]` is compact, and $`A` sits inside a subset
+$`W \subseteq X` containing some positive sublevel $`\{F \le \delta\}` ($`\delta > 0`) such that the
+inclusion $`A \hookrightarrow W` is a weak homotopy equivalence (or induces homology isomorphisms in
+the relevant degrees, for instance when $`W` deformation retracts onto $`A`). Choosing a regular
+value $`0 < a < \delta` sandwiches $`\{F \le a\}` into
+$`A \hookrightarrow \{F \le a\} \hookrightarrow W \hookrightarrow X`: the composite
+$`A \hookrightarrow W` is an equivalence while $`\{F \le a\} \hookrightarrow X` has the low-degree
+connectivity above, forcing the inclusion $`A \hookrightarrow X` to inherit the same low-degree
+homotopy and homology connectivity without any smoothness assumption on $`X` along $`A`.
 
 ## Main results
 
-* `TauCeti.IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.bijective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding`: homotopy
-  connectivity across a compact band on a space with an open manifold part (and their manifold
-  specializations without `_of_isOpenEmbedding`).
-* `TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding`
-  and `TauCeti.IsMorse.epi_homologyMap_sublevelInclusion_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.isIso_homologyMap_sublevelInclusion_of_isOpenEmbedding`: low-degree homology
-  vanishing and inclusion-induced epimorphisms/isomorphisms across a compact band (and the
-  inclusion-map manifold specializations without `_of_isOpenEmbedding`).
-* `TauCeti.IsMorse.subsingleton_relHomotopyGroup_ofSubset_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.bijective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding`,
-  `TauCeti.IsMorse.isZero_singularHomology_ofSubset_of_isOpenEmbedding`: homotopy and homology
-  connectivity of `(X, A)` when `A` has a weak-equivalence / degreewise homology-isomorphic
-  neighbourhood containing a positive sublevel of `F`.
+* {forward}`TauCeti.IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.bijective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding`:
+  homotopy connectivity across a compact band on a space with an open manifold part (and their
+  manifold specializations {forward}`TauCeti.IsMorse.subsingleton_relHomotopyGroup_sublevelPair`,
+  {forward}`TauCeti.IsMorse.surjective_homotopyGroupMap_sublevelInclusion` and
+  {forward}`TauCeti.IsMorse.bijective_homotopyGroupMap_sublevelInclusion`).
+* {forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding`
+  and {forward}`TauCeti.IsMorse.epi_homologyMap_sublevelInclusion_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.isIso_homologyMap_sublevelInclusion_of_isOpenEmbedding`: low-degree
+  homology vanishing and inclusion-induced epimorphisms/isomorphisms across a compact band (and the
+  inclusion-map manifold specializations
+  {forward}`TauCeti.IsMorse.epi_homologyMap_sublevelInclusion` and
+  {forward}`TauCeti.IsMorse.isIso_homologyMap_sublevelInclusion`).
+* {forward}`TauCeti.IsMorse.subsingleton_relHomotopyGroup_ofSubset_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.bijective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsMorse.isZero_singularHomology_ofSubset_of_isOpenEmbedding`: homotopy and
+  homology connectivity of $`(X, A)` when $`A` has a weak-equivalence / degreewise
+  homology-isomorphic neighbourhood containing a positive sublevel of $`F`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorems 3.1 and 3.2, and Section 7 (Theorem 7.4).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12.
 -/
 
@@ -90,10 +102,10 @@ variable {E H : Type*} {M X : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [TopologicalSpace X]
   {j : M → X} {F : X → ℝ} {n : ℕ}
 
-/-- Induction across the finitely many critical levels in a compact band `F⁻¹[a, b]` between regular
-values of `F ∘ j` whose critical points all have Morse index at least `n`, supplying the strong
-deformation retraction on regular bands and the finite high-index relative CW complex across each
-critical level via `IsMorse.band_induction`. -/
+/-- Induction across the finitely many critical levels in a compact band $`F^{-1}[a, b]` between
+regular values of $`F \circ j` whose critical points all have Morse index at least {lean}`n`,
+supplying the strong deformation retraction on regular bands and the finite high-index relative CW
+complex across each critical level via {name}`IsMorse.band_induction`. -/
 private theorem IsMorse.sublevelBand_induction (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (F ⁻¹' Icc a b))
     (hA : ∀ x ∉ range j, F x < a) (ha : IsRegularValue I 𝓘(ℝ) (F ∘ j) a)
@@ -160,8 +172,8 @@ variable {E H : Type*} {M X : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [TopologicalSpace X] [T2Space X]
   {j : M → X} {F : X → ℝ} {n : ℕ}
 
-/-- Low-degree homotopy connectivity of `{F ≤ a} ↪ {F ≤ b}`, indexed by `Fin k` so that it
-contains no universe parameter. -/
+/-- Low-degree homotopy connectivity of $`\{F \le a\} \hookrightarrow \{F \le b\}`, indexed by
+{forward_lean}`Fin k` so that it contains no universe parameter. -/
 private structure SublevelBandConnected (F : X → ℝ) (n : ℕ) (a b : ℝ) (hab : a ≤ b) : Prop where
   exists_joined (hn : 0 < n) (y : {x | F x ≤ b}) :
     ∃ x, Joined (ContinuousMap.inclusion (sublevel_mono F hab) x) y
@@ -220,10 +232,10 @@ private theorem sublevelBandConnected_of_isOpenEmbedding (hj : IsOpenEmbedding j
       fun hk ↦ injective_homotopyGroupMap_of_isEmpty_cell_of_comp_eq hempty
         (by simpa using hk) .id hg hgf⟩
 
-/-- **Path connectivity across a Morse band with indices at least `1`.** Across a compact band
-`F⁻¹[a, b]` between regular values of `F ∘ j` with `F < a` outside `range j`, if `0 < n` and every
-critical point in the band has index at least `n`, every point of `{F ≤ b}` is joined by a path in
-`{F ≤ b}` to `{F ≤ a}`. -/
+/-- *Path connectivity across a Morse band with indices at least $`1`.* Across a compact band
+$`F^{-1}[a, b]` between regular values of $`F \circ j` with $`F < a` outside {lean}`range j`, if
+$`0 < n` and every critical point in the band has index at least {lean}`n`, every point of
+$`\{F \le b\}` is joined by a path in $`\{F \le b\}` to $`\{F \le a\}`. -/
 theorem IsMorse.exists_joined_sublevelInclusion_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -236,9 +248,10 @@ theorem IsMorse.exists_joined_sublevelInclusion_of_isOpenEmbedding (hj : IsOpenE
   exact (sublevelBandConnected_of_isOpenEmbedding hj hF hf hab hcompact hA ha hb
     hindex).exists_joined hn y
 
-/-- **Surjectivity on `π_k` for `k < n` across a Morse band.** Across a compact band `F⁻¹[a, b]`
-between regular values of `F ∘ j` with `F < a` outside `range j`, if every critical point in the
-band has index at least `n`, then `{F ≤ a} ↪ {F ≤ b}` induces surjections on `π_k` for `k < n`. -/
+/-- *Surjectivity on $`\pi_k` for $`k < n` across a Morse band.* Across a compact band
+$`F^{-1}[a, b]` between regular values of $`F \circ j` with $`F < a` outside {lean}`range j`, if
+every critical point in the band has index at least {lean}`n`, then
+$`\{F \le a\} \hookrightarrow \{F \le b\}` induces surjections on $`\pi_k` for $`k < n`. -/
 theorem IsMorse.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F) (hf : IsMorse I (F ∘ j))
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -254,10 +267,10 @@ theorem IsMorse.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     (((sublevelBandConnected_of_isOpenEmbedding hj hF hf hab hcompact hA ha hb
       hindex).surjective hN x).comp (Equiv.surjective _))
 
-/-- **Injectivity on `π_k` for `k + 1 < n` across a Morse band.** Across a compact band `F⁻¹[a, b]`
-between regular values of `F ∘ j` with `F < a` outside `range j`, if every critical point in the
-band has index at least `n`, then `{F ≤ a} ↪ {F ≤ b}` induces injections on `π_k` for
-`k + 1 < n`. -/
+/-- *Injectivity on $`\pi_k` for $`k + 1 < n` across a Morse band.* Across a compact band
+$`F^{-1}[a, b]` between regular values of $`F \circ j` with $`F < a` outside {lean}`range j`, if
+every critical point in the band has index at least {lean}`n`, then
+$`\{F \le a\} \hookrightarrow \{F \le b\}` induces injections on $`\pi_k` for $`k + 1 < n`. -/
 theorem IsMorse.injective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F) (hf : IsMorse I (F ∘ j))
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -273,7 +286,7 @@ theorem IsMorse.injective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     (((sublevelBandConnected_of_isOpenEmbedding hj hF hf hab hcompact hA ha hb
       hindex).injective hN x).comp (Equiv.injective _))
 
-/-- **Bijectivity on `π_k` for `k + 1 < n` across a Morse band.** -/
+/-- *Bijectivity on $`\pi_k` for $`k + 1 < n` across a Morse band.* -/
 theorem IsMorse.bijective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F) (hf : IsMorse I (F ∘ j))
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -288,10 +301,11 @@ theorem IsMorse.bijective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding
     hf.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding hj hF hab hcompact hA ha hb
       hindex (by omega) x⟩
 
-/-- **Relative homotopy vanishing below the Morse index bound across a compact band.** Across a
-compact band `F⁻¹[a, b]` between regular values of `F ∘ j` with `F < a` outside `range j`, if every
-critical point in the band has index at least `n`, then `π_{k+1}({F ≤ b}, {F ≤ a}, x₀)` is trivial
-for `k + 1 < n` and every `x₀ ∈ {F ≤ a}`. -/
+/-- *Relative homotopy vanishing below the Morse index bound across a compact band.* Across a
+compact band $`F^{-1}[a, b]` between regular values of $`F \circ j` with $`F < a` outside
+{lean}`range j`, if every critical point in the band has index at least {lean}`n`, then
+$`\pi_{k+1}(\{F \le b\}, \{F \le a\}, x_0)` is trivial for $`k + 1 < n` and every
+$`x_0 \in \{F \le a\}`. -/
 theorem IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F) (hf : IsMorse I (F ∘ j))
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -308,7 +322,7 @@ theorem IsMorse.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding
       (hf.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding hj hF hab hcompact hA ha
         hb hindex (by rw [_root_.Finite.card_option]; exact hN) x))
 
-/-- **Path connectivity across a Morse band with indices at least `1` on a manifold.** -/
+/-- *Path connectivity across a Morse band with indices at least $`1` on a manifold.* -/
 theorem IsMorse.exists_joined_sublevelInclusion {f : M → ℝ} (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -318,7 +332,7 @@ theorem IsMorse.exists_joined_sublevelInclusion {f : M → ℝ} (hf : IsMorse I 
   hf.exists_joined_sublevelInclusion_of_isOpenEmbedding .id hf.contMDiff.continuous hab hcompact
     (fun _ h ↦ (h (mem_range_self _)).elim) ha hb hindex hn y
 
-/-- **Relative homotopy vanishing below the Morse index bound on a manifold.** -/
+/-- *Relative homotopy vanishing below the Morse index bound on a manifold.* -/
 theorem IsMorse.subsingleton_relHomotopyGroup_sublevelPair {f : M → ℝ} {N : Type v} [Finite N]
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -328,7 +342,7 @@ theorem IsMorse.subsingleton_relHomotopyGroup_sublevelPair {f : M → ℝ} {N : 
   hf.subsingleton_relHomotopyGroup_sublevelPair_of_isOpenEmbedding .id hf.contMDiff.continuous hab
     hcompact (fun _ h ↦ (h (mem_range_self _)).elim) ha hb hindex hN x
 
-/-- **Surjectivity on `π_k` for `k < n` across a Morse band on a manifold.** -/
+/-- *Surjectivity on $`\pi_k` for $`k < n` across a Morse band on a manifold.* -/
 theorem IsMorse.surjective_homotopyGroupMap_sublevelInclusion {f : M → ℝ} {N : Type v} [Finite N]
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -339,7 +353,7 @@ theorem IsMorse.surjective_homotopyGroupMap_sublevelInclusion {f : M → ℝ} {N
   hf.surjective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding .id hf.contMDiff.continuous
     hab hcompact (fun _ h ↦ (h (mem_range_self _)).elim) ha hb hindex hN x
 
-/-- **Injectivity on `π_k` for `k + 1 < n` across a Morse band on a manifold.** -/
+/-- *Injectivity on $`\pi_k` for $`k + 1 < n` across a Morse band on a manifold.* -/
 theorem IsMorse.injective_homotopyGroupMap_sublevelInclusion {f : M → ℝ} {N : Type v} [Finite N]
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -350,7 +364,7 @@ theorem IsMorse.injective_homotopyGroupMap_sublevelInclusion {f : M → ℝ} {N 
   hf.injective_homotopyGroupMap_sublevelInclusion_of_isOpenEmbedding .id hf.contMDiff.continuous
     hab hcompact (fun _ h ↦ (h (mem_range_self _)).elim) ha hb hindex hN x
 
-/-- **Bijectivity on `π_k` for `k + 1 < n` across a Morse band on a manifold.** -/
+/-- *Bijectivity on $`\pi_k` for $`k + 1 < n` across a Morse band on a manifold.* -/
 theorem IsMorse.bijective_homotopyGroupMap_sublevelInclusion {f : M → ℝ} {N : Type v} [Finite N]
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -371,10 +385,10 @@ variable {E H : Type*} {M X : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {j : M → X} {F : X → ℝ} {n : ℕ}
   {A_cat : Type v} [Category.{w} A_cat] [Abelian A_cat] [HasCoproducts.{u} A_cat]
 
-/-- **Relative singular homology vanishes below the Morse index bound across a compact band.** Let
-`F⁻¹[a, b]` be a compact band between regular values of `F ∘ j` with `F < a` outside `range j`. If
-every critical point of `F ∘ j` in the band has Morse index at least `n`, then
-`H_k({F ≤ b}, {F ≤ a}; R)` vanishes for every `k < n`. -/
+/-- *Relative singular homology vanishes below the Morse index bound across a compact band.* Let
+$`F^{-1}[a, b]` be a compact band between regular values of $`F \circ j` with $`F < a` outside
+{lean}`range j`. If every critical point of $`F \circ j` in the band has Morse index at least
+{lean}`n`, then $`H_k(\{F \le b\}, \{F \le a\}; R)` vanishes for every $`k < n`. -/
 theorem IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding
     (hj : IsOpenEmbedding j) (hF : Continuous F) (hf : IsMorse I (F ∘ j)) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -400,7 +414,7 @@ theorem IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of
     (X := TopCat.of X) base_subset_complex hC' r G R k
   exact hzero.of_iso (@asIso _ _ _ _ _ hiso).symm
 
-/-- **Epimorphism on `H_k` for `k < n` across a Morse band.** -/
+/-- *Epimorphism on $`H_k` for $`k < n` across a Morse band.* -/
 theorem IsMorse.epi_homologyMap_sublevelInclusion_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -415,7 +429,7 @@ theorem IsMorse.epi_homologyMap_sublevelInclusion_of_isOpenEmbedding (hj : IsOpe
     (hf.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding hj hF hab
       hcompact hA ha hb hindex R hk)
 
-/-- **Isomorphism on `H_k` for `k + 1 < n` across a Morse band.** -/
+/-- *Isomorphism on $`H_k` for $`k + 1 < n` across a Morse band.* -/
 theorem IsMorse.isIso_homologyMap_sublevelInclusion_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (F ⁻¹' Icc a b)) (hA : ∀ x ∉ range j, F x < a)
@@ -432,7 +446,7 @@ theorem IsMorse.isIso_homologyMap_sublevelInclusion_of_isOpenEmbedding (hj : IsO
     (hf.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex_of_isOpenEmbedding hj hF hab
       hcompact hA ha hb hindex R (by omega))
 
-/-- **Epimorphism on `H_k` for `k < n` across a Morse band on a manifold.** -/
+/-- *Epimorphism on $`H_k` for $`k < n` across a Morse band on a manifold.* -/
 theorem IsMorse.epi_homologyMap_sublevelInclusion {f : M → ℝ}
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -443,7 +457,7 @@ theorem IsMorse.epi_homologyMap_sublevelInclusion {f : M → ℝ}
   hf.epi_homologyMap_sublevelInclusion_of_isOpenEmbedding .id hf.contMDiff.continuous hab hcompact
     (fun _ h ↦ (h (mem_range_self _)).elim) ha hb hindex R hk
 
-/-- **Isomorphism on `H_k` for `k + 1 < n` across a Morse band on a manifold.** -/
+/-- *Isomorphism on $`H_k` for $`k + 1 < n` across a Morse band on a manifold.* -/
 theorem IsMorse.isIso_homologyMap_sublevelInclusion {f : M → ℝ}
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -462,8 +476,8 @@ variable {E H : Type*} {M X : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
 variable [IsManifold I ∞ M] [TopologicalSpace X] {j : M → X} {F : X → ℝ} {A W : Set X} in
-/-- Choose a regular value `0 < a < δ` of `F ∘ j` and an upper bound `b > F` so `{F ≤ a} ⊆ W` and
-`{F ≤ b} = univ`. -/
+/-- Choose a regular value $`0 < a < \delta` of $`F \circ j` and an upper bound $`b > F` so
+$`\{F \le a\} \subseteq W` and $`\{F \le b\} = \operatorname{univ}`. -/
 private theorem IsMorse.exists_sandwich_levels (hj : IsOpenEmbedding j)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
     (hAF : ∀ x ∈ A, F x ≤ 0) (hcompact : ∀ a b, 0 < a → a ≤ b → IsCompact (F ⁻¹' Icc a b))
@@ -492,10 +506,11 @@ private theorem IsMorse.exists_sandwich_levels (hj : IsOpenEmbedding j)
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace X] [T2Space X] {j : M → X} {F : X → ℝ} {A W : Set X} {n : ℕ}
 
-/-- **Path connectivity of `(X, A)` from a high-index Morse function on the open manifold part.**
-If `0 < n`, every critical point of `F ∘ j` has index at least `n`, and `A ↪ W` is a weak homotopy
-equivalence on a set `W` containing a positive sublevel `{F ≤ δ}`, then every point of `X` is
-joined by a path in `X` to a point of `A`. -/
+/-- *Path connectivity of $`(X, A)` from a high-index Morse function on the open manifold part.* If
+$`0 < n`, every critical point of $`F \circ j` has index at least {lean}`n`, and
+$`A \hookrightarrow W` is a weak homotopy equivalence on a set {lean}`W` containing a positive
+sublevel $`\{F \le \delta\}`, then every point of {lean}`X` is joined by a path in {lean}`X` to a
+point of {lean}`A`. -/
 theorem IsMorse.exists_joined_of_isOpenEmbedding (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
     (hAF : ∀ x ∈ A, F x ≤ 0) (hcompact : ∀ a b, 0 < a → a ≤ b → IsCompact (F ⁻¹' Icc a b))
@@ -511,7 +526,7 @@ theorem IsMorse.exists_joined_of_isOpenEmbedding (hj : IsOpenEmbedding j) (hF : 
   obtain ⟨a₀, ha₀⟩ := hW.exists_joined (ContinuousMap.inclusion haW y)
   exact ⟨a₀, (ha₀.map continuous_subtypeVal).trans (hy.map continuous_subtypeVal)⟩
 
-/-- **Surjectivity of `π_k(A, a₀) → π_k(X, a₀)` for `k < n` on a compactified pair.** -/
+/-- *Surjectivity of $`\pi_k(A, a_0) \to \pi_k(X, a_0)` for $`k < n` on a compactified pair.* -/
 theorem IsMorse.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
@@ -536,7 +551,7 @@ theorem IsMorse.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
   exact (HomotopyGroup.map_comp_map_of_comp_eq (ContinuousMap.subtypeVal_comp_inclusion hAW)
     rfl rfl rfl) ▸ hsurj_W.comp (hW.map_bijective N a₀).surjective
 
-/-- **Injectivity of `π_k(A, a₀) → π_k(X, a₀)` for `k + 1 < n` on a compactified pair.** -/
+/-- *Injectivity of $`\pi_k(A, a_0) \to \pi_k(X, a_0)` for $`k + 1 < n` on a compactified pair.* -/
 theorem IsMorse.injective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
@@ -561,7 +576,7 @@ theorem IsMorse.injective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
   exact (HomotopyGroup.map_comp_map_of_comp_eq (ContinuousMap.subtypeVal_comp_inclusion hAa)
     rfl rfl rfl) ▸ hinj_sub.comp hinj_α
 
-/-- **Bijectivity of `π_k(A, a₀) → π_k(X, a₀)` for `k + 1 < n` on a compactified pair.** -/
+/-- *Bijectivity of $`\pi_k(A, a_0) \to \pi_k(X, a_0)` for $`k + 1 < n` on a compactified pair.* -/
 theorem IsMorse.bijective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
@@ -576,7 +591,7 @@ theorem IsMorse.bijective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding
     hf.surjective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding hj hF hbdd hA hAF hcompact hindex
       hW hδ (by omega) a₀⟩
 
-/-- **Injectivity on path components of `A ↪ X` when `1 < n`.** -/
+/-- *Injectivity on path components of $`A \hookrightarrow X` when $`1 < n`.* -/
 theorem IsMorse.joined_subtypeVal_iff_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F))
     (hA : ∀ x ∉ range j, F x ≤ 0) (hAF : ∀ x ∈ A, F x ≤ 0)
@@ -589,8 +604,8 @@ theorem IsMorse.joined_subtypeVal_iff_of_isOpenEmbedding (hj : IsOpenEmbedding j
     (hf.injective_homotopyGroupMap_subtypeVal_of_isOpenEmbedding (N := Fin 0) hj hF hbdd hA hAF
       hcompact hindex hW hδ (by simpa using hn) a₀)
 
-/-- **Relative homotopy vanishing `π_{k+1}(X, A, a₀) = 0` for `k + 1 < n` on a compactified
-pair.** -/
+/-- *Relative homotopy vanishing $`\pi_{k+1}(X, A, a_0) = 0` for $`k + 1 < n` on a compactified
+pair.* -/
 theorem IsMorse.subsingleton_relHomotopyGroup_ofSubset_of_isOpenEmbedding
     {N : Type v} [Finite N] (hj : IsOpenEmbedding j) (hF : Continuous F)
     (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F)) (hA : ∀ x ∉ range j, F x ≤ 0)
@@ -609,9 +624,10 @@ section Homology
 
 variable {A_cat : Type v} [Category.{w} A_cat] [Abelian A_cat] [HasCoproducts.{u} A_cat]
 
-/-- **Epimorphism `H_k(A; R) ⟶ H_k(X; R)` for `k < n` on a compactified pair.** If `A ↪ W` induces
-a singular homology isomorphism in degree `k` on a set `W` containing a positive sublevel `{F ≤ δ}`,
-then `A ↪ X` induces an epimorphism `H_k(A; R) ⟶ H_k(X; R)` for `k < n`. -/
+/-- *Epimorphism $`H_k(A; R) \to H_k(X; R)` for $`k < n` on a compactified pair.* If
+$`A \hookrightarrow W` induces a singular homology isomorphism in degree {lean}`k` on a set
+{lean}`W` containing a positive sublevel $`\{F \le \delta\}`, then $`A \hookrightarrow X` induces an
+epimorphism $`H_k(A; R) \to H_k(X; R)` for $`k < n`. -/
 theorem IsMorse.epi_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F))
     (hA : ∀ x ∉ range j, F x ≤ 0) (hAF : ∀ x ∈ A, F x ≤ 0)
@@ -646,9 +662,10 @@ theorem IsMorse.epi_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbedd
   dsimp only [H] at hepi
   rwa [singularHomologyFunctor_obj_map] at hepi
 
-/-- **Monomorphism `H_k(A; R) ⟶ H_k(X; R)` for `k + 1 < n` on a compactified pair.** If `A ↪ W`
-induces a singular homology isomorphism in degree `k` on a set `W` containing a positive sublevel
-`{F ≤ δ}`, then `A ↪ X` induces a monomorphism `H_k(A; R) ⟶ H_k(X; R)` for `k + 1 < n`. -/
+/-- *Monomorphism $`H_k(A; R) \to H_k(X; R)` for $`k + 1 < n` on a compactified pair.* If
+$`A \hookrightarrow W` induces a singular homology isomorphism in degree {lean}`k` on a set
+{lean}`W` containing a positive sublevel $`\{F \le \delta\}`, then $`A \hookrightarrow X` induces a
+monomorphism $`H_k(A; R) \to H_k(X; R)` for $`k + 1 < n`. -/
 theorem IsMorse.mono_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F))
     (hA : ∀ x ∉ range j, F x ≤ 0) (hAF : ∀ x ∈ A, F x ≤ 0)
@@ -684,9 +701,10 @@ theorem IsMorse.mono_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbed
   dsimp only [H] at hmono
   rwa [singularHomologyFunctor_obj_map] at hmono
 
-/-- **Isomorphism `H_k(A; R) ≅ H_k(X; R)` for `k + 1 < n` on a compactified pair.** If `A ↪ W`
-induces a singular homology isomorphism in degree `k` on a set `W` containing a positive sublevel
-`{F ≤ δ}`, then `A ↪ X` induces an isomorphism `H_k(A; R) ≅ H_k(X; R)` for `k + 1 < n`. -/
+/-- *Isomorphism $`H_k(A; R) \cong H_k(X; R)` for $`k + 1 < n` on a compactified pair.* If
+$`A \hookrightarrow W` induces a singular homology isomorphism in degree {lean}`k` on a set
+{lean}`W` containing a positive sublevel $`\{F \le \delta\}`, then $`A \hookrightarrow X` induces an
+isomorphism $`H_k(A; R) \cong H_k(X; R)` for $`k + 1 < n`. -/
 theorem IsMorse.isIso_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F))
     (hA : ∀ x ∉ range j, F x ≤ 0) (hAF : ∀ x ∈ A, F x ≤ 0)
@@ -706,10 +724,10 @@ theorem IsMorse.isIso_homologyMap_subtypeVal_of_isOpenEmbedding (hj : IsOpenEmbe
       (by omega)
   exact isIso_of_mono_of_epi (SSet.homologyMap (TopCat.toSSet.map f) R k)
 
-/-- **Relative singular homology vanishing `H_k(X, A; R) = 0` for `k < n` on a compactified
-pair.** If `A ↪ W` induces singular homology isomorphisms in degree `k` and (when `k > 0`) degree
-`k - 1` on a set `W` containing a positive sublevel `{F ≤ δ}`, then `H_k(X, A; R) = 0` for
-`k < n`. -/
+/-- *Relative singular homology vanishing $`H_k(X, A; R) = 0` for $`k < n` on a compactified pair.*
+If $`A \hookrightarrow W` induces singular homology isomorphisms in degree {lean}`k` and (when
+$`k > 0`) degree $`k - 1` on a set {lean}`W` containing a positive sublevel $`\{F \le \delta\}`,
+then $`H_k(X, A; R) = 0` for $`k < n`. -/
 theorem IsMorse.isZero_singularHomology_ofSubset_of_isOpenEmbedding (hj : IsOpenEmbedding j)
     (hF : Continuous F) (hf : IsMorse I (F ∘ j)) (hbdd : BddAbove (range F))
     (hA : ∀ x ∉ range j, F x ≤ 0) (hAF : ∀ x ∈ A, F x ≤ 0)

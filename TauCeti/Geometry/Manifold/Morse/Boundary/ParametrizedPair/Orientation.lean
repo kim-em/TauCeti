@@ -9,103 +9,118 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedDigonHomotopy
 public import TauCeti.Geometry.Manifold.Morse.Stable.ParametricFrame
 public import TauCeti.Geometry.Manifold.Morse.Stable.ParametrizedPair.Manifold
 public import TauCeti.LinearAlgebra.Orientation.ParameterKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the parametrized intersections of a family of pairs
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with pseudo-gradients
-`X₀` and `X₁` adapted to them, and let `Φ : ℝ → M → M` be a one-parameter family of maps. The
-parametrized intersection from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs `(λ, y)` with
-`λ ∈ [0, 1]`, `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`. Where the family is Morse–Smale it has
-dimension `ind p - ind q + 1`
-(`TauCeti.IsAdaptedPseudoGradient.finrank_parametrizedPairTangent_add_manifoldMorseIndex`). For the
-transition maps of a family of continuation fields these are the spaces of digon trajectories:
-rigid ones when `ind q = ind p + 1`, counted with the signs
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` by the integral digon homotopy, and arcs
-when `ind q = ind p`, whose ends are the broken configurations and the points over the edges
-`λ = 0` and `λ = 1`. Comparing the signed counts of these ends needs the arcs oriented. This file
-orients the tangent space of the parametrized intersection at each of its points, following the
-convention
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with
+pseudo-gradients $`X_0` and $`X_1` adapted to them, and let $`\Phi : \mathbb{R} \to M \to M` be a
+one-parameter family of maps. The parametrized intersection from $`p` to $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is the set of pairs $`(\lambda, y)`
+with $`\lambda \in [0, 1]`, $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`. Where
+the family is Morse–Smale it has dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`
+({name}`TauCeti.IsAdaptedPseudoGradient.finrank_parametrizedPairTangent_add_manifoldMorseIndex`).
+For the transition maps of a family of continuation fields these are the spaces of digon
+trajectories: rigid ones when $`\operatorname{ind}(q) = \operatorname{ind}(p) + 1`, counted with the
+signs {name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` by the integral digon homotopy,
+and arcs when $`\operatorname{ind}(q) = \operatorname{ind}(p)`, whose ends are the broken
+configurations and the points over the edges $`\lambda = 0` and $`\lambda = 1`. Comparing the signed
+counts of these ends needs the arcs oriented. This file orients the tangent space of the
+parametrized intersection at each of its points, following the convention
 
-`ℝ ⊕ T W^u_{X₀}(p) = T (parametrized intersection) ⊕ T W^u_{X₁}(q)`,
+$`\mathbb{R} \oplus T W^u_{X_0}(p) = T(\text{parametrized intersection}) \oplus T W^u_{X_1}(q)`,
 
-with the parameter line first, the intersection before the unstable manifold of `q`, and the
-unstable manifold of `q` standing for the normal space of `W^s_{X₁}(q)`.
+with the parameter line first, the intersection before the unstable manifold of $`q`, and the
+unstable manifold of $`q` standing for the normal space of $`W^s_{X_1}(q)`.
 
-Fix Morse charts `φp` of `f₀` at `p` and `φq` of `f₁` at `q` in which `X₀` and `X₁` are linear,
-and orientations `op` and `oq` of their spaces `Vp` and `Vq` of coordinates of negative weight. At
-a point `z = (λ, y)` of the parametrized intersection, the comparison map `C : ℝ × Vp → Vq`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`) reads the derivative of
-`(λ, y) ↦ Φ λ y` on a parameter velocity and a vector of the unstable frame of `W^u_{X₀}(p)` through
-the normal coordinates of `W^s_{X₁}(q)`. Its kernel is the tangent space of the parametrized
-intersection, read through the unstable frame
-(`TauCeti.IsAdaptedPseudoGradient.mem_ker_parametrizedPairComparison_iff`). For a Morse–Smale
-family `C` is onto (`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`) and its
-kernel has dimension `ind p - ind q + 1`
-(`TauCeti.IsAdaptedPseudoGradient.finrank_ker_parametrizedPairComparison_add`). So
-`0 → ker C → ℝ × Vp → Vq → 0` is a short exact sequence, and the standard orientation of `ℝ`
-followed by `op`, together with `oq`, induces an orientation of `ker C`, subspace first
-(`Orientation.shortExactLeft`). This is the orientation of the parametrized intersection at `z`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`). It reverses when either
-of `op` and `oq` does, and it does not depend on the Morse charts. When `(λ, y) ↦ Φ λ y` is of class
-`C¹`, the comparison maps vary continuously with the point
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_parametrizedPairComparison`), which makes the
-orientation locally constant along the parametrized intersection.
+Fix Morse charts $`\varphi_p` of $`f_0` at $`p` and $`\varphi_q` of $`f_1` at $`q` in which $`X_0`
+and $`X_1` are linear, and orientations $`\operatorname{op}` and $`\operatorname{oq}` of their
+spaces $`V_p` and $`V_q` of coordinates of negative weight. At a point $`z = (\lambda, y)` of the
+parametrized intersection, the comparison map $`C : \mathbb{R} \times V_p \to V_q`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`) reads the derivative of
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` on a parameter velocity and a vector of the unstable frame
+of $`W^u_{X_0}(p)` through the normal coordinates of $`W^s_{X_1}(q)`. Its kernel is the tangent
+space of the parametrized intersection, read through the unstable frame
+({forward}`TauCeti.IsAdaptedPseudoGradient.mem_ker_parametrizedPairComparison_iff`). For a
+Morse–Smale family $`C` is onto
+({name}`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`) and its kernel has
+dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.finrank_ker_parametrizedPairComparison_add`). So
+$`0 \to \ker C \to \mathbb{R} \times V_p \to V_q \to 0` is a short exact sequence, and the standard
+orientation of $`\mathbb{R}` followed by $`\operatorname{op}`, together with $`\operatorname{oq}`,
+induces an orientation of $`\ker C`, subspace first ({name}`Orientation.shortExactLeft`). This is
+the orientation of the parametrized intersection at $`z`
+({forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`). It reverses
+when either of $`\operatorname{op}` and $`\operatorname{oq}` does, and it does not depend on the
+Morse charts. When $`(\lambda, y) \mapsto \Phi(\lambda, y)` is of class $`C^1`, the comparison maps
+vary continuously with the point
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_parametrizedPairComparison`), which
+makes the orientation locally constant along the parametrized intersection.
 
-When `ind p = ind q`, the parametrized intersection is one-dimensional. At a point `z = (λ, y)`
-where the restriction `v ↦ C (0, v)` of the comparison map to `Vp` is already an isomorphism, as at
-the points over the edges `λ = 0` and `λ = 1` of a family with transverse edges, the intersection is
-transverse to the levels of `λ`. The orientation of the parametrized intersection at `z` then points
-towards increasing `λ` exactly when this restriction, which only involves the derivative of `Φ` in
-the directions of `M`, carries `op` to `oq`
-(`basis_orientation_eq_parametrizedPairIntersectionOrientation_iff`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). So a point over the edge `λ = 1` is an outgoing end of its arc
-exactly when this sign is `1`, and a point over the edge `λ = 0` is an incoming end exactly when it
-is `1`.
+When $`\operatorname{ind}(p) = \operatorname{ind}(q)`, the parametrized intersection is
+one-dimensional. At a point $`z = (\lambda, y)` where the restriction $`v \mapsto C (0, v)` of the
+comparison map to $`V_p` is already an isomorphism, as at the points over the edges $`\lambda = 0`
+and $`\lambda = 1` of a family with transverse edges, the intersection is transverse to the levels
+of $`\lambda`. The orientation of the parametrized intersection at $`z` then points towards
+increasing $`\lambda` exactly when this restriction, which only involves the derivative of $`\Phi`
+in the directions of $`M`, carries $`\operatorname{op}` to $`\operatorname{oq}`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_parametrizedPairIntersectionOrientation_iff)}`basis_orientation_eq_parametrizedPairIntersectionOrientation_iff`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). So a point over the edge $`\lambda = 1`
+is an outgoing end of its arc exactly when this sign is $`1`, and a point over the edge
+$`\lambda = 0` is an incoming end exactly when it is $`1`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`: the orientation of the
-  tangent space of a parametrized intersection at one of its points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`: the
+  orientation of the tangent space of a parametrized intersection at one of its points.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `mem_ker_parametrizedPairComparison_iff`: the kernel of the comparison map is the tangent space
-  of the parametrized intersection.
-* `finrank_ker_parametrizedPairComparison_add`, `finrank_ker_parametrizedPairComparison`: where it
-  is onto, the kernel of the comparison map has dimension `ind p - ind q + 1`; likewise for any
-  surjective map `ℝ × Vp → Vq` (`finrank_ker_prod_add_of_surjective`,
-  `finrank_ker_prod_of_surjective`).
-* `parametrizedPairComparison_eq_comp_mvfderiv`: the comparison map is read through the flow of
-  `X₁` and a Morse chart at `q`, as the derivative of a function on `ℝ × M`.
-* `continuousWithinAt_parametrizedPairComparison`, `continuousOn_parametrizedPairComparison`: for
-  `(λ, y) ↦ Φ λ y` of class `C¹`, the comparison maps vary continuously along the set of pairs
-  `(λ, y)` with `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`, so the orientations are locally
-  constant along it.
-* `shortExact_parametrizedPairIntersectionOrientation`,
-  `parametrizedPairIntersectionOrientation_eq_iff`: the orientation is the unique one inducing the
-  orientation `[ℝ][op]` with the subspace first.
-* `parametrizedPairIntersectionOrientation_eq_orientation_iff`: its positive bases.
-* `parametrizedPairIntersectionOrientation_neg_left`,
-  `parametrizedPairIntersectionOrientation_neg_right`: reversing an orientation of an unstable
-  manifold reverses it.
-* `map_ker_parametrizedPairComparison_negativeChange`,
-  `parametrizedPairIntersectionOrientation_map_negativeChange`: it does not depend on the Morse
-  charts.
-* `basis_orientation_eq_parametrizedPairIntersectionOrientation_iff`: on a one-dimensional
-  parametrized intersection, at a point transverse to the levels of the parameter, the orientation
-  points towards increasing parameter exactly when the comparison map at fixed parameter preserves
-  orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_ker_parametrizedPairComparison_iff)}`mem_ker_parametrizedPairComparison_iff`:
+  the kernel of the comparison map is the tangent space of the parametrized intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_parametrizedPairComparison_add)}`finrank_ker_parametrizedPairComparison_add`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_parametrizedPairComparison)}`finrank_ker_parametrizedPairComparison`:
+  where it is onto, the kernel of the comparison map has dimension
+  $`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`; likewise for any surjective map
+  $`\mathbb{R} \times V_p \to V_q`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_prod_add_of_surjective)}`finrank_ker_prod_add_of_surjective`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_prod_of_surjective)}`finrank_ker_prod_of_surjective`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison_eq_comp_mvfderiv)}`parametrizedPairComparison_eq_comp_mvfderiv`:
+  the comparison map is read through the flow of $`X_1` and a Morse chart at $`q`, as the derivative
+  of a function on $`\mathbb{R} \times M`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_parametrizedPairComparison)}`continuousWithinAt_parametrizedPairComparison`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousOn_parametrizedPairComparison)}`continuousOn_parametrizedPairComparison`:
+  for $`(\lambda, y) \mapsto \Phi(\lambda, y)` of class $`C^1`, the comparison maps vary
+  continuously along the set of pairs $`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and
+  $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, so the orientations are locally constant along it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.shortExact_parametrizedPairIntersectionOrientation)}`shortExact_parametrizedPairIntersectionOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation_eq_iff)}`parametrizedPairIntersectionOrientation_eq_iff`:
+  the orientation is the unique one inducing the orientation $`[\mathbb{R}][op]` with the subspace
+  first.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation_eq_orientation_iff)}`parametrizedPairIntersectionOrientation_eq_orientation_iff`:
+  its positive bases.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation_neg_left)}`parametrizedPairIntersectionOrientation_neg_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation_neg_right)}`parametrizedPairIntersectionOrientation_neg_right`:
+  reversing an orientation of an unstable manifold reverses it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_ker_parametrizedPairComparison_negativeChange)}`map_ker_parametrizedPairComparison_negativeChange`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation_map_negativeChange)}`parametrizedPairIntersectionOrientation_map_negativeChange`:
+  it does not depend on the Morse charts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_parametrizedPairIntersectionOrientation_iff)}`basis_orientation_eq_parametrizedPairIntersectionOrientation_iff`:
+  on a one-dimensional parametrized intersection, at a point transverse to the levels of the
+  parameter, the orientation points towards increasing parameter exactly when the comparison map at
+  fixed parameter preserves orientations.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the moduli spaces) and §4.2 (the chain
   homotopy between the continuation maps of homotopic paths).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6 (orientations, and invariance of Morse homology by continuation).
 -/
 
@@ -128,11 +143,11 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
 
 /-! ### The kernel of the comparison map -/
 
-/-- **The kernel of the comparison map is the tangent space of the parametrized intersection.** At
-a point `z = (λ, y)` of the parametrized intersection from `p` to `q`, a parameter velocity `μ` and
-a vector `v` of coordinates of negative weight lie in the kernel of the comparison map exactly when
-`μ` followed by the vector of the unstable frame of `W^u_{X₀}(p)` on `v` is tangent to the
-parametrized intersection. No transversality is needed. -/
+/-- *The kernel of the comparison map is the tangent space of the parametrized intersection.* At a
+point $`z = (\lambda, y)` of the parametrized intersection from {lean}`p` to {lean}`q`, a parameter
+velocity $`\mu` and a vector $`v` of coordinates of negative weight lie in the kernel of the
+comparison map exactly when $`\mu` followed by the vector of the unstable frame of $`W^u_{X_0}(p)`
+on $`v` is tangent to the parametrized intersection. No transversality is needed. -/
 theorem mem_ker_parametrizedPairComparison_iff
     (hφp : ∀ y ∈ φp.toChart.source,
       φp.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φp.toChart y (X₀ y)) =
@@ -155,10 +170,11 @@ theorem mem_ker_parametrizedPairComparison_iff
     fun h ↦ (stableNormal_eq_zero_iff hφq hzs _).2 h.2⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **The dimension of the kernel of a map out of `ℝ × Vp`.** A linear map from `ℝ × Vp`, for the
-unstable directions `Vp` of a Morse chart at `p`, onto the unstable directions `Vq` of a Morse
-chart at `q`, as are the comparison maps of a Morse–Smale family and their limits at broken
-configurations, has a kernel of dimension `ind p - ind q + 1`. -/
+/-- *The dimension of the kernel of a map out of $`\mathbb{R} \times V_p`.* A linear map from
+$`\mathbb{R} \times V_p`, for the unstable directions $`V_p` of a Morse chart at {lean}`p`, onto the
+unstable directions $`V_q` of a Morse chart at {lean}`q`, as are the comparison maps of a
+Morse–Smale family and their limits at broken configurations, has a kernel of dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`. -/
 theorem finrank_ker_prod_add_of_surjective
     {G : ℝ × ({i // φp.weight i < 0} → ℝ) →L[ℝ] ({i // φq.weight i < 0} → ℝ)}
     (hG : Surjective G) :
@@ -170,7 +186,8 @@ theorem finrank_ker_prod_add_of_surjective
   omega
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **The dimension of the kernel of a map out of `ℝ × Vp`**, when `1 + ind p = k + ind q`. -/
+/-- *The dimension of the kernel of a map out of $`\mathbb{R} \times V_p`*, when
+$`1 + \operatorname{ind}(p) = k + \operatorname{ind}(q)`. -/
 theorem finrank_ker_prod_of_surjective {k : ℕ}
     {G : ℝ × ({i // φp.weight i < 0} → ℝ) →L[ℝ] ({i // φq.weight i < 0} → ℝ)}
     (hG : Surjective G)
@@ -179,19 +196,21 @@ theorem finrank_ker_prod_of_surjective {k : ℕ}
   have := finrank_ker_prod_add_of_surjective hG
   omega
 
-/-- **The dimension of the kernel of the comparison map.** Where the comparison map `ℝ × Vp → Vq`
-is onto, as at every point of a parametrized intersection of a Morse–Smale family
-(`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`), its kernel, the tangent
-space of the parametrized intersection, has dimension `ind p - ind q + 1`. -/
+/-- *The dimension of the kernel of the comparison map.* Where the comparison map
+$`\mathbb{R} \times V_p \to V_q` is onto, as at every point of a parametrized intersection of a
+Morse–Smale family ({name}`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`),
+its kernel, the tangent space of the parametrized intersection, has dimension
+$`\operatorname{ind}(p) - \operatorname{ind}(q) + 1`. -/
 theorem finrank_ker_parametrizedPairComparison_add
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
     Module.finrank ℝ (LinearMap.ker (hX₀.parametrizedPairComparison hX₁ φp φq Φ z).toLinearMap) +
       manifoldMorseIndex 𝓘(ℝ, E) f₁ q = 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p :=
   finrank_ker_prod_add_of_surjective hC
 
-/-- **The dimension of the kernel of the comparison map**, when `1 + ind p = k + ind q`. This is
-the dimension at which `TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`
-orients the kernel. -/
+/-- *The dimension of the kernel of the comparison map*, when
+$`1 + \operatorname{ind}(p) = k + \operatorname{ind}(q)`. This is the dimension at which
+{forward}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation` orients the
+kernel. -/
 theorem finrank_ker_parametrizedPairComparison {k : ℕ}
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z))
     (hk : 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p = k + manifoldMorseIndex 𝓘(ℝ, E) f₁ q) :
@@ -201,10 +220,11 @@ theorem finrank_ker_parametrizedPairComparison {k : ℕ}
 
 /-! ### Continuity of the comparison maps -/
 
-/-- **The comparison map read through the flow.** At a point `z` where `(λ, y) ↦ Φ λ y` is `C¹`
-and whose image `Φ z` has a time `T` of linear forward flow in the Morse chart `φq`, the comparison
-map is `e^{-T}` times the coordinates of negative weight of the derivative of `(φq ∘ Ψ_T) ∘ Φ`,
-for the flow `Ψ` of `X₁`, on the parameter direction and the unstable frame. -/
+/-- *The comparison map read through the flow.* At a point {lean}`z` where
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` is $`C^1` and whose image $`\Phi z` has a time {lean}`T` of
+linear forward flow in the Morse chart {lean}`φq`, the comparison map is $`e^{-T}` times the
+coordinates of negative weight of the derivative of $`(\varphi_q \circ \Psi_T) \circ \Phi`, for the
+flow $`\Psi` of {lean}`X₁`, on the parameter direction and the unstable frame. -/
 theorem parametrizedPairComparison_eq_comp_mvfderiv
     (hφq : ∀ y ∈ φq.toChart.source,
       φq.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φq.toChart y (X₁ y)) =
@@ -223,11 +243,12 @@ theorem parametrizedPairComparison_eq_comp_mvfderiv
       ((hX₁.contMDiffAt_one_toChart_comp_flow_of_mem_linearForwardTimes hT).mdifferentiableAt
         one_ne_zero) (hΦ.mdifferentiableAt one_ne_zero) _).symm
 
-/-- **The comparison maps vary continuously.** For `(λ, y) ↦ Φ λ y` of class `C¹`, the comparison
-map at `z` is continuous at every point `z₀` of the set of pairs `(λ, y)` with `y ∈ W^u_{X₀}(p)` and
-`Φ λ y ∈ W^s_{X₁}(q)`, within that set, as a function of `z` with values in the fixed space of
-linear maps from `ℝ × Vp` to `Vq`. No index or transversality condition is needed, and the
-parameter `λ` is unrestricted. -/
+/-- *The comparison maps vary continuously.* For $`(\lambda, y) \mapsto \Phi(\lambda, y)` of class
+$`C^1`, the comparison map at $`z` is continuous at every point {lean}`z₀` of the set of pairs
+$`(\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, within that
+set, as a function of $`z` with values in the fixed space of linear maps from
+$`\mathbb{R} \times V_p` to $`V_q`. No index or transversality condition is needed, and the
+parameter $`\lambda` is unrestricted. -/
 theorem continuousWithinAt_parametrizedPairComparison
     (hφp : ∀ y ∈ φp.toChart.source,
       φp.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φp.toChart y (X₀ y)) =
@@ -259,8 +280,9 @@ theorem continuousWithinAt_parametrizedPairComparison
     self_mem_nhdsWithin] with z hzT hz
   exact parametrizedPairComparison_eq_comp_mvfderiv hφq (hΦ z) (hzT hz.2)
 
-/-- **The comparison maps vary continuously** on the whole set of pairs `(λ, y)` with
-`y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(q)`, for `(λ, y) ↦ Φ λ y` of class `C¹`. -/
+/-- *The comparison maps vary continuously* on the whole set of pairs $`(\lambda, y)` with
+$`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(q)`, for
+$`(\lambda, y) \mapsto \Phi(\lambda, y)` of class $`C^1`. -/
 theorem continuousOn_parametrizedPairComparison
     (hφp : ∀ y ∈ φp.toChart.source,
       φp.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φp.toChart y (X₀ y)) =
@@ -280,14 +302,17 @@ section Orientation
 variable {k : ℕ}
 
 variable (hX₀ hX₁ φp φq Φ) in
-/-- The **orientation of the parametrized intersection** from `p` to `q` at one of its points `z`:
-the orientation of the kernel of the comparison map `C : ℝ × Vp → Vq` induced, subspace first, by
-the standard orientation of the parameter line followed by the orientation `op` of `Vp`, and by the
-orientation `oq` of `Vq`. This is the convention
-`ℝ ⊕ T W^u_{X₀}(p) = T (parametrized intersection) ⊕ T W^u_{X₁}(q)`. It is defined when `C` is onto,
-which holds at every point of the parametrized intersection for a Morse–Smale family
-(`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`), and `k` is the dimension
-`ind p - ind q + 1` of the parametrized intersection. -/
+/-- The *orientation of the parametrized intersection* from {lean}`p` to {lean}`q` at one of its
+points {lean}`z`: the orientation of the kernel of the comparison map
+$`C : \mathbb{R} \times V_p \to V_q` induced, subspace first, by the standard orientation of the
+parameter line followed by the orientation {lean}`op` of $`V_p`, and by the orientation {lean}`oq`
+of $`V_q`. This is the convention
+$`\mathbb{R} \oplus T W^u_{X_0}(p) = T(\text{parametrized intersection}) \oplus T W^u_{X_1}(q)`. It
+is defined when $`C` is onto, which holds at every point of the parametrized intersection for a
+Morse–Smale family ({name}`TauCeti.IsAdaptedPseudoGradient.surjective_parametrizedPairComparison`),
+and {lean}`k` is the dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) + 1` of the
+parametrized intersection.
+-/
 noncomputable def parametrizedPairIntersectionOrientation
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -305,7 +330,7 @@ noncomputable def parametrizedPairIntersectionOrientation
 
 variable (hX₀ hX₁ φp φq Φ) in
 /-- The defining formula of the orientation of a parametrized intersection,
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`. -/
+{name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`. -/
 theorem parametrizedPairIntersectionOrientation_def
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q)))
@@ -326,8 +351,8 @@ variable
   {oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q))}
   {hk : 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p = k + manifoldMorseIndex 𝓘(ℝ, E) f₁ q}
 
-/-- The orientation of the parametrized intersection, followed by `oq`, induces the standard
-orientation of the parameter line followed by `op` on `ℝ × Vp`. -/
+/-- The orientation of the parametrized intersection, followed by {lean}`oq`, induces the standard
+orientation of the parameter line followed by {lean}`op` on $`\mathbb{R} \times V_p`. -/
 @[simp]
 theorem shortExact_parametrizedPairIntersectionOrientation
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z))
@@ -343,9 +368,9 @@ theorem shortExact_parametrizedPairIntersectionOrientation
           φp.finrank_negativeWeight_fun) :=
   Orientation.shortExact_shortExactLeft _ _ _ _ _ _ _
 
-/-- **The characterization of the orientation of the parametrized intersection**: it is the unique
-orientation of the kernel of the comparison map which, followed by `oq`, induces the standard
-orientation of the parameter line followed by `op`. -/
+/-- *The characterization of the orientation of the parametrized intersection*: it is the unique
+orientation of the kernel of the comparison map which, followed by {lean}`oq`, induces the standard
+orientation of the parameter line followed by {lean}`op`. -/
 theorem parametrizedPairIntersectionOrientation_eq_iff
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z))
     (ha : Module.finrank ℝ
@@ -362,11 +387,12 @@ theorem parametrizedPairIntersectionOrientation_eq_iff
             φp.finrank_negativeWeight_fun) :=
   Orientation.shortExactLeft_eq_iff _ _ _ _ _ _ _ _
 
-/-- **The positive bases of the parametrized intersection.** Let `b` be a basis of the kernel of
-the comparison map `C`, `e` a basis of `Vq`, and `B` a basis of `ℝ × Vp` made of `b` followed by
-lifts along `C` of the vectors of `e`. Then `b` is positive for the orientation of the parametrized
-intersection defined by `op` and the orientation of `e` exactly when `B` is positive for the
-standard orientation of the parameter line followed by `op`. -/
+/-- *The positive bases of the parametrized intersection.* Let {lean}`b` be a basis of the kernel of
+the comparison map $`C`, {lean}`e` a basis of $`V_q`, and {lean}`B` a basis of
+$`\mathbb{R} \times V_p` made of {lean}`b` followed by lifts along $`C` of the vectors of {lean}`e`.
+Then {lean}`b` is positive for the orientation of the parametrized intersection defined by
+{lean}`op` and the orientation of {lean}`e` exactly when {lean}`B` is positive for the standard
+orientation of the parameter line followed by {lean}`op`. -/
 theorem parametrizedPairIntersectionOrientation_eq_orientation_iff
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z))
     (b : Module.Basis (Fin k) ℝ
@@ -385,8 +411,8 @@ theorem parametrizedPairIntersectionOrientation_eq_orientation_iff
       (finrank_ker_parametrizedPairComparison hC hk) φq.finrank_negativeWeight_fun,
     Orientation.shortExact_basis_orientation _ _ _ _ _ b e B hB₁ hB₂]
 
-/-- **Reversing the orientation at the source reverses the orientation of the parametrized
-intersection.** -/
+/-- *Reversing the orientation at the source reverses the orientation of the parametrized
+intersection.* -/
 @[simp]
 theorem parametrizedPairIntersectionOrientation_neg_left
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
@@ -395,8 +421,8 @@ theorem parametrizedPairIntersectionOrientation_neg_left
   rw [parametrizedPairIntersectionOrientation_def, parametrizedPairIntersectionOrientation_def,
     Orientation.prod_neg_right, Orientation.reindex_neg, Orientation.shortExactLeft_neg_left]
 
-/-- **Reversing the orientation at the target reverses the orientation of the parametrized
-intersection.** -/
+/-- *Reversing the orientation at the target reverses the orientation of the parametrized
+intersection.* -/
 @[simp]
 theorem parametrizedPairIntersectionOrientation_neg_right
     (hC : Surjective (hX₀.parametrizedPairComparison hX₁ φp φq Φ z)) :
@@ -405,14 +431,15 @@ theorem parametrizedPairIntersectionOrientation_neg_right
   rw [parametrizedPairIntersectionOrientation_def, parametrizedPairIntersectionOrientation_def,
     Orientation.shortExactLeft_neg_right]
 
-/-- **The orientation at a point transverse to the levels of the parameter.** Let `ind p = ind q`,
-so that the parametrized intersection is one-dimensional, and let `z` be a point at which the
-restriction `v ↦ C (0, v)` of the comparison map `C` to `Vp` is an isomorphism, as at the points
-over the edges of a family with transverse edges; then `C` is onto. A basis vector of the kernel of
-`C` is positive for the orientation of the parametrized intersection exactly when its parameter
-component, multiplied by the sign `Orientation.linearMapSign` of the restriction of `C` to `Vp` from
-`op` to `oq`, is positive. So the parametrized intersection is oriented towards increasing
-parameter exactly when this restriction carries `op` to `oq`. -/
+/-- *The orientation at a point transverse to the levels of the parameter.* Let
+$`\operatorname{ind}(p) = \operatorname{ind}(q)`, so that the parametrized intersection is
+one-dimensional, and let {lean}`z` be a point at which the restriction $`v \mapsto C (0, v)` of the
+comparison map $`C` to $`V_p` is an isomorphism, as at the points over the edges of a family with
+transverse edges; then $`C` is onto. A basis vector of the kernel of $`C` is positive for the
+orientation of the parametrized intersection exactly when its parameter component, multiplied by the
+sign {name}`Orientation.linearMapSign` of the restriction of $`C` to $`V_p` from {lean}`op` to
+{lean}`oq`, is positive. So the parametrized intersection is oriented towards increasing parameter
+exactly when this restriction carries {lean}`op` to {lean}`oq`. -/
 theorem basis_orientation_eq_parametrizedPairIntersectionOrientation_iff
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ q)
     (hL : Bijective ((hX₀.parametrizedPairComparison hX₁ φp φq Φ z).toLinearMap ∘ₗ
@@ -451,10 +478,10 @@ variable {φp' : MorseChart E f₀ p} {φq' : MorseChart E f₁ q} {k : ℕ}
       fun i ↦ -(φq'.weight i * φq'.coord (φq'.toChart y) i))
 include hφp hφp' hφq hφq'
 
-/-- **The kernel of the comparison map in other Morse charts.** At a point of the parametrized
-intersection from `p` to `q`, the identity of the parameter line times the change of negative
-coordinates at `p` carries the kernel of the comparison map in the charts `φp`, `φq` onto the kernel
-of the comparison map in the charts `φp'`, `φq'`. -/
+/-- *The kernel of the comparison map in other Morse charts.* At a point of the parametrized
+intersection from {lean}`p` to {lean}`q`, the identity of the parameter line times the change of
+negative coordinates at {lean}`p` carries the kernel of the comparison map in the charts {lean}`φp`,
+{lean}`φq` onto the kernel of the comparison map in the charts {lean}`φp'`, {lean}`φq'`. -/
 theorem map_ker_parametrizedPairComparison_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q) :
     (LinearMap.ker (hX₀.parametrizedPairComparison hX₁ φp φq Φ z).toLinearMap).map
@@ -469,12 +496,12 @@ theorem map_ker_parametrizedPairComparison_negativeChange (hf₀ : IsMorse 𝓘(
     parametrizedPairComparison_negativeChange hφp hφp' hφq hφq' hf₀ hz,
     LinearEquiv.map_eq_zero_iff]
 
-/-- **The orientation of the parametrized intersection does not depend on the Morse charts.** At a
-point of the parametrized intersection from `p` to `q`, replacing the Morse charts `φp` and `φq` by
-`φp'` and `φq'` and transporting `op` and `oq` along the changes of negative coordinates transports
-the orientation of the parametrized intersection along the isomorphism of the kernels of the
-comparison maps induced by the identity of the parameter line times the change of negative
-coordinates at `p`. -/
+/-- *The orientation of the parametrized intersection does not depend on the Morse charts.* At a
+point of the parametrized intersection from {lean}`p` to {lean}`q`, replacing the Morse charts
+{lean}`φp` and {lean}`φq` by {lean}`φp'` and {lean}`φq'` and transporting {lean}`op` and {lean}`oq`
+along the changes of negative coordinates transports the orientation of the parametrized
+intersection along the isomorphism of the kernels of the comparison maps induced by the identity of
+the parameter line times the change of negative coordinates at {lean}`p`. -/
 theorem parametrizedPairIntersectionOrientation_map_negativeChange (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hz : z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))

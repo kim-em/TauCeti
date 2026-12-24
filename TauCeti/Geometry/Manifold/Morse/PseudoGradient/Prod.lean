@@ -11,52 +11,58 @@ public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Morse.Bott.PseudoGradient.Prod
 import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-gradients on a product manifold
 
-Let `X` be a pseudo-gradient field adapted to a Morse function `f` on `M`, and `Y` one adapted to
-a Morse function `g` on `N`. Then the product field `(X, Y)` is a pseudo-gradient field adapted to
-the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` on `M × N`. When `M` and `N` are compact Hausdorff,
-so that these fields have global flows, the flow of `(X, Y)` is the product of the two flows, and
-its stable and unstable manifolds are the products of those of `X` and `Y`. These are the product
-Morse data with which the Morse complex of `M × N` is compared to the tensor product of the Morse
-complexes of `M` and `N` (Hutchings, §3, Exercise 2). That the product field is Morse–Smale when
-`X` and `Y` are is `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`, in
-`TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod`.
+Let $`X` be a pseudo-gradient field adapted to a Morse function $`f` on $`M`, and $`Y` one adapted
+to a Morse function $`g` on $`N`. Then the product field $`(X, Y)` is a pseudo-gradient field
+adapted to the separated sum {forward_lean}`(f ∘ Prod.fst + g ∘ Prod.snd : M × N → ℝ)` on
+$`M \times N`. When $`M` and $`N` are compact Hausdorff, so that these fields have global flows,
+the flow of $`(X, Y)` is the product of the two flows, and its stable and unstable manifolds are
+the products of those of $`X` and $`Y`. These are the product Morse data with which the Morse
+complex of $`M \times N` is compared to the tensor product of the Morse complexes of $`M` and $`N`
+(Hutchings, §3, Exercise 2). That the product field is Morse–Smale when $`X` and $`Y` are is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod`.
 
-Near a critical point `(x, y)` the product field is linear in the product of Morse charts at `x`
-and at `y`, whose coordinates and weights are those of the two factors placed side by side
-(`TauCeti.MorseChart.prod`, `TauCeti.MorseChart.forall_coord_mfderiv_prod`). Away from the critical
-points `f ∘ Prod.fst + g ∘ Prod.snd` strictly decreases along `(X, Y)`, because neither summand
-increases and one of them strictly decreases.
+Near a critical point $`(x, y)` the product field is linear in the product of Morse charts at $`x`
+and at $`y`, whose coordinates and weights are those of the two factors placed side by side
+({name}`TauCeti.MorseChart.prod`, {forward}`TauCeti.MorseChart.forall_coord_mfderiv_prod`). Away
+from the critical points {forward_lean}`(f ∘ Prod.fst + g ∘ Prod.snd : M × N → ℝ)` strictly
+decreases along $`(X, Y)`, because neither summand increases and one of them strictly decreases.
 
-The adapted pseudo-gradients of `TauCeti.IsAdaptedPseudoGradient` live on manifolds modelled on a
-normed space `F` with the model `𝓘(ℝ, F)`. Mathlib's product charts on `M × N` take values in the
-type synonym `ModelProd E E'`, with the product model `𝓘(ℝ, E).prod 𝓘(ℝ, E')`. This file reads the
-same charts on the normed space `E × E'` (`TauCeti.chartedSpaceProd` and
-`TauCeti.isManifold_chartedSpaceProd`, local instances), and transports Mathlib's product results
-along `modelWithCornersSelf_prod`.
+The adapted pseudo-gradients of {name}`TauCeti.IsAdaptedPseudoGradient` live on manifolds modelled
+on a normed space $`F` with the model $`\mathcal{I}(\mathbb{R}, F)`. Mathlib's product charts on
+$`M \times N` take values in the type synonym {forward_lean}`ModelProd E E'`, with the product model
+$`\mathcal{I}(\mathbb{R}, E) \times \mathcal{I}(\mathbb{R}, E')` ({name}`ModelWithCorners.prod`).
+This file reads the same charts on the normed space $`E \times E'` ({name}`TauCeti.chartedSpaceProd`
+and {name}`TauCeti.isManifold_chartedSpaceProd`, local instances), and transports Mathlib's product
+results along {name}`modelWithCornersSelf_prod`.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.forall_coord_mfderiv_prod`: the product of fields linear in Morse charts is
-  linear in the product Morse chart.
-* `TauCeti.IsAdaptedPseudoGradient.prod`: the product field is a pseudo-gradient adapted to the
-  separated sum.
-* `TauCeti.IsAdaptedPseudoGradient.prod_chartedSpaceSelf`: the same on a product `E × E'` of normed
-  spaces, with the charts of the normed space `E × E'`.
-* `TauCeti.IsAdaptedPseudoGradient.flow_prod` and `TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`:
-  on compact Hausdorff manifolds, its flow is the product of the flows (`Flow.prod`).
-* `TauCeti.IsAdaptedPseudoGradient.stableSet_prod` and
-  `TauCeti.IsAdaptedPseudoGradient.unstableSet_prod`: its stable and unstable manifolds are the
-  products of the stable and unstable manifolds of the factors.
+* {forward}`TauCeti.MorseChart.forall_coord_mfderiv_prod`: the product of fields linear in Morse
+  charts is linear in the product Morse chart.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.prod`: the product field is a pseudo-gradient adapted to
+  the separated sum.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.prod_chartedSpaceSelf`: the same on a product
+  $`E \times E'` of normed spaces, with the charts of the normed space $`E \times E'`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_prod` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`: on compact Hausdorff manifolds, its
+  flow is the product of the flows ({name}`Flow.prod`).
+* {forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_prod` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_prod`: its stable and unstable manifolds are
+  the products of the stable and unstable manifolds of the factors.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Definition 2.2.1 (pseudo-gradient fields) and Chapter 4.
-* M. Hutchings, *Lecture notes on Morse homology*, 2002, §3, Exercise 2 (the Morse complex of a
+* M. Hutchings, _Lecture notes on Morse homology_, 2002, §3, Exercise 2 (the Morse complex of a
   product).
 -/
 
@@ -77,10 +83,11 @@ attribute [local instance] isManifold_chartedSpaceProd
 
 /-! ### Product fields in product Morse charts -/
 
-/-- **The product of linear fields is linear in the product of Morse charts**, at every point of
-its source, when `X` is the linear field in `φ` and `Y` the linear field in `ψ` at every point of
-their sources: the Morse–Bott statement `TauCeti.MorseBottChart.forall_coord_mfderiv_prod`, read
-for the underlying Morse–Bott charts. -/
+/-- *The product of linear fields is linear in the product of Morse charts*, at every point of its
+source, when {lean}`X` is the linear field in {lean}`φ` and {lean}`Y` the linear field in {lean}`ψ`
+at every point of their sources: the Morse–Bott statement
+{name}`TauCeti.MorseBottChart.forall_coord_mfderiv_prod`, read for the underlying Morse–Bott charts.
+-/
 theorem MorseChart.forall_coord_mfderiv_prod [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N]
     {f : M → ℝ} {g : N → ℝ} {x : M} {y : N} (φ : MorseChart E f x) (ψ : MorseChart E' g y)
     {X : (z : M) → TangentSpace 𝓘(ℝ, E) z} {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
@@ -101,9 +108,10 @@ namespace IsAdaptedPseudoGradient
 variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] {f : M → ℝ} {g : N → ℝ}
   {X : (z : M) → TangentSpace 𝓘(ℝ, E) z} {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z}
 
-/-- **The product of adapted pseudo-gradients.** If `X` is a pseudo-gradient adapted to `f` on `M`
-and `Y` one adapted to `g` on `N`, then the product field `(X, Y)` is a pseudo-gradient adapted to
-the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` on `M × N`. -/
+/-- *The product of adapted pseudo-gradients.* If {lean}`X` is a pseudo-gradient adapted to
+{lean}`f` on {lean}`M` and {lean}`Y` one adapted to {lean}`g` on {lean}`N`, then the product field
+$`(X, Y)` is a pseudo-gradient adapted to the separated sum {lean}`f ∘ Prod.fst + g ∘ Prod.snd` on
+$`M \times N`. -/
 theorem prod (hX : IsAdaptedPseudoGradient f X) (hY : IsAdaptedPseudoGradient g Y) :
     IsAdaptedPseudoGradient (f ∘ Prod.fst + g ∘ Prod.snd) (Manifold.prodVectorField X Y) where
   contMDiff := (hX.isBottAdaptedPseudoGradient.prod hY.isBottAdaptedPseudoGradient).contMDiff
@@ -117,10 +125,11 @@ theorem prod (hX : IsAdaptedPseudoGradient f X) (hY : IsAdaptedPseudoGradient g 
     obtain ⟨ψ, hψ⟩ := hY.exists_morseChart p₂ h₂
     exact ⟨φ.prod ψ, φ.forall_coord_mfderiv_prod ψ hφ hψ⟩
 
-/-- **The product of adapted pseudo-gradients on a product of normed spaces**, for the charts of
-the normed space `E × E'` itself. These are its product charts (`chartedSpaceSelf_prod`), so if `X`
-is a pseudo-gradient adapted to `f` on `E` and `Y` one adapted to `g` on `E'`, then `(X, Y)` is a
-pseudo-gradient adapted to `f ∘ Prod.fst + g ∘ Prod.snd` on the normed space `E × E'`. -/
+/-- *The product of adapted pseudo-gradients on a product of normed spaces*, for the charts of the
+normed space $`E \times E'` itself. These are its product charts ({name}`chartedSpaceSelf_prod`), so
+if {lean}`X` is a pseudo-gradient adapted to {lean}`f` on {lean}`E` and {lean}`Y` one adapted to
+{lean}`g` on {lean}`E'`, then $`(X, Y)` is a pseudo-gradient adapted to
+{lean}`f ∘ Prod.fst + g ∘ Prod.snd` on the normed space $`E \times E'`. -/
 theorem prod_chartedSpaceSelf {f : E → ℝ} {g : E' → ℝ} {X : (z : E) → TangentSpace 𝓘(ℝ, E) z}
     {Y : (z : E') → TangentSpace 𝓘(ℝ, E') z} (hX : IsAdaptedPseudoGradient f X)
     (hY : IsAdaptedPseudoGradient g Y) :
@@ -146,9 +155,10 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [CompactSpace M] [
   [CompactSpace N] [T2Space N] (hX : IsAdaptedPseudoGradient f X)
   (hY : IsAdaptedPseudoGradient g Y)
 
-/-- **The flow of a product of pseudo-gradients is the product of the flows.** This is not a `simp`
-lemma: `TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`, `stableSet_prod` and `unstableSet_prod`
-are the `simp` forms of its consequences. -/
+/-- *The flow of a product of pseudo-gradients is the product of the flows.* This is not a
+{tactic}`simp` lemma: {forward}`TauCeti.IsAdaptedPseudoGradient.flow_prod_apply`,
+{forward}`stableSet_prod` and {forward}`unstableSet_prod` are the {tactic}`simp` forms of its
+consequences. -/
 theorem flow_prod : (hX.prod hY).flow = hX.flow.prod hY.flow := by
   rw [← (hX.prod hY).isBottAdaptedPseudoGradient_flow, ← hX.isBottAdaptedPseudoGradient_flow,
     ← hY.isBottAdaptedPseudoGradient_flow]
@@ -161,15 +171,15 @@ theorem flow_prod_apply (t : ℝ) (p : M × N) :
     (hX.prod hY).flow t p = (hX.flow t p.1, hY.flow t p.2) := by
   rw [hX.flow_prod hY, Flow.prod_apply]
 
-/-- **The stable manifolds of a product of pseudo-gradients are the products of the stable
-manifolds.** -/
+/-- *The stable manifolds of a product of pseudo-gradients are the products of the stable
+manifolds.* -/
 @[simp]
 theorem stableSet_prod (a : M × N) :
     (hX.prod hY).flow.stableSet a = hX.flow.stableSet a.1 ×ˢ hY.flow.stableSet a.2 := by
   rw [hX.flow_prod hY, Flow.stableSet_prod]
 
-/-- **The unstable manifolds of a product of pseudo-gradients are the products of the unstable
-manifolds.** -/
+/-- *The unstable manifolds of a product of pseudo-gradients are the products of the unstable
+manifolds.* -/
 @[simp]
 theorem unstableSet_prod (a : M × N) :
     (hX.prod hY).flow.unstableSet a = hX.flow.unstableSet a.1 ×ˢ hY.flow.unstableSet a.2 := by

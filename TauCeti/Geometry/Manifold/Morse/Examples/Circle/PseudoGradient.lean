@@ -8,37 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Examples.Circle.Basic
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
 public import TauCeti.Geometry.Manifold.TangentCone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable sets of the height function of the circle
 
-Let `Y` be **any** pseudo-gradient field adapted to the height function `circleCos` of the circle
-`S¹ = ℝ ⧸ 2πℤ`. The height function has two critical points, the maximum `0` and the minimum `π`.
-For the flow of `Y`:
+Let $`Y` be *any* pseudo-gradient field adapted to the height function
+{forward_lean (ns := TauCeti.IsAdaptedPseudoGradient)}`circleCos` of the circle
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`. The height function has two critical points, the maximum $`0`
+and the minimum $`\pi`. For the flow of $`Y`:
 
-* nothing flows into the maximum: `W^s(0) = {0}`;
-* nothing flows out of the minimum: `W^u(π) = {π}`;
-* everything except the minimum flows out of the maximum: `W^u(0) = S¹ ∖ {π}`;
-* everything except the maximum flows into the minimum: `W^s(π) = S¹ ∖ {0}`.
+* nothing flows into the maximum: $`W^s(0) = \{0\}`;
+* nothing flows out of the minimum: $`W^u(\pi) = \{\pi\}`;
+* everything except the minimum flows out of the maximum: $`W^u(0) = S^1 \setminus \{\pi\}`;
+* everything except the maximum flows into the minimum: $`W^s(\pi) = S^1 \setminus \{0\}`.
 
 These are the circle's counterparts of the stable and unstable sets of the height function of the
-sphere (`TauCeti.Geometry.Manifold.Morse.Sphere.PseudoGradient`). They do not depend on the choice
-of `Y`.
+sphere ({module -checked}`TauCeti.Geometry.Manifold.Morse.Sphere.PseudoGradient`). They do not
+depend on the choice of $`Y`.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `stableSet_circleCos_zero`, `unstableSet_circleCos_pi`, `unstableSet_circleCos_zero` and
-  `stableSet_circleCos_pi`: the four sets.
-* `mem_unstableSet_inter_stableSet_circleCos`: every point at which the height function lies
-  strictly between `-1` and `1` lies on a trajectory from the maximum to the minimum.
-* `span_mtangentConeAt_unstableSet_circleCos_eq_top`: at every point other than the minimum, the
-  tangent space of an unstable manifold is the whole tangent line.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.stableSet_circleCos_zero)}`stableSet_circleCos_zero`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_circleCos_pi)}`unstableSet_circleCos_pi`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_circleCos_zero)}`unstableSet_circleCos_zero`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.stableSet_circleCos_pi)}`stableSet_circleCos_pi`:
+  the four sets.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_inter_stableSet_circleCos)}`mem_unstableSet_inter_stableSet_circleCos`:
+  every point at which the height function lies strictly between $`-1` and $`1` lies on a trajectory
+  from the maximum to the minimum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.span_mtangentConeAt_unstableSet_circleCos_eq_top)}`span_mtangentConeAt_unstableSet_circleCos_eq_top`:
+  at every point other than the minimum, the tangent space of an unstable manifold is the whole
+  tangent line.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -57,8 +67,8 @@ variable {Y : (θ : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) θ}
   (hY : IsAdaptedPseudoGradient circleCos Y)
 include hY
 
-/-- **Nothing flows out of the minimum.** The unstable manifold of the minimum `π` of the height
-function of the circle is `{π}`. -/
+/-- *Nothing flows out of the minimum.* The unstable manifold of the minimum $`\pi` of the height
+function of the circle is $`\{\pi\}`. -/
 @[simp]
 theorem unstableSet_circleCos_pi :
     hY.flow.unstableSet ((π : ℝ) : AddCircle (2 * π)) =
@@ -67,8 +77,8 @@ theorem unstableSet_circleCos_pi :
     rw [circleCos_pi]
     exact (neg_one_le_circleCos y).lt_of_ne fun h ↦ hy (circleCos_eq_neg_one_iff.1 h.symm)
 
-/-- **Nothing flows into the maximum.** The stable manifold of the maximum `0` of the height
-function of the circle is `{0}`. -/
+/-- *Nothing flows into the maximum.* The stable manifold of the maximum $`0` of the height
+function of the circle is $`\{0\}`. -/
 @[simp]
 theorem stableSet_circleCos_zero :
     hY.flow.stableSet (0 : AddCircle (2 * π)) =
@@ -77,7 +87,8 @@ theorem stableSet_circleCos_zero :
     rw [circleCos_zero]
     exact (circleCos_le_one y).lt_of_ne fun h ↦ hy (circleCos_eq_one_iff.1 h)
 
-/-- Every point of the circle but the minimum `π` lies on the unstable manifold of the maximum. -/
+/-- Every point of the circle but the minimum $`\pi` lies on the unstable manifold of the maximum.
+-/
 @[simp]
 theorem unstableSet_circleCos_zero :
     hY.flow.unstableSet (0 : AddCircle (2 * π)) =
@@ -86,7 +97,7 @@ theorem unstableSet_circleCos_zero :
     (fun _ ↦ mfderiv_circleCos_eq_zero_iff.1) Real.Angle.pi_ne_zero.symm
     hY.unstableSet_circleCos_pi
 
-/-- Every point of the circle but the maximum `0` lies on the stable manifold of the minimum. -/
+/-- Every point of the circle but the maximum $`0` lies on the stable manifold of the minimum. -/
 @[simp]
 theorem stableSet_circleCos_pi :
     hY.flow.stableSet ((π : ℝ) : AddCircle (2 * π)) =
@@ -95,8 +106,8 @@ theorem stableSet_circleCos_pi :
     (fun _ ↦ mfderiv_circleCos_eq_zero_iff.1) Real.Angle.pi_ne_zero.symm
     hY.stableSet_circleCos_zero
 
-/-- A point of the circle at which the height function lies strictly between its minimum `-1` and
-its maximum `1` lies on a trajectory from the maximum `0` to the minimum `π`. -/
+/-- A point of the circle at which the height function lies strictly between its minimum $`-1` and
+its maximum $`1` lies on a trajectory from the maximum $`0` to the minimum $`\pi`. -/
 theorem mem_unstableSet_inter_stableSet_circleCos {θ : AddCircle (2 * π)}
     (hθ : circleCos θ ∈ Ioo (-1) 1) :
     θ ∈ hY.flow.unstableSet 0 ∩ hY.flow.stableSet ((π : ℝ) : AddCircle (2 * π)) := by
@@ -107,8 +118,9 @@ theorem mem_unstableSet_inter_stableSet_circleCos {θ : AddCircle (2 * π)}
   · rw [mem_singleton_iff.1 h0, circleCos_zero] at hθ
     exact lt_irrefl _ hθ.2
 
-/-- At every point of the circle other than the minimum `π`, the tangent space of its unstable
-manifold is the whole tangent line: that unstable manifold is the open set `S¹ ∖ {π}`. -/
+/-- At every point of the circle other than the minimum $`\pi`, the tangent space of its unstable
+manifold is the whole tangent line: that unstable manifold is the open set $`S^1 \setminus \{\pi\}`.
+-/
 theorem span_mtangentConeAt_unstableSet_circleCos_eq_top {c θ : AddCircle (2 * π)}
     (hθ : θ ∈ hY.flow.unstableSet c) (hθπ : θ ≠ ((π : ℝ) : AddCircle (2 * π))) :
     Submodule.span ℝ (mtangentConeAt 𝓘(ℝ) (hY.flow.unstableSet c) θ) = ⊤ := by

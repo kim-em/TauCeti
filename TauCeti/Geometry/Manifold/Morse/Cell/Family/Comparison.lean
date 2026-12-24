@@ -9,79 +9,89 @@ public import TauCeti.Geometry.Manifold.Morse.Cell.CharacteristicHomotopy
 public import TauCeti.Geometry.Manifold.Morse.Cell.Comparison
 public import TauCeti.Geometry.Manifold.Morse.Cell.Width
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing families of Morse cell attachments over a compact parameter space
 
-Let `ψ p i`, for `p` in a parameter space `P` and `i` in an index type `ι`, be charts of `M` with
-values in `ℝⁿ` in which
+Let $`\psi p i`, for $`p` in a parameter space $`P` and $`i` in an index type $`\iota`, be charts of
+$`M` with values in $`\mathbb{R}^n` in which
 
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`,
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`,
 
-whose targets contain the closed negative-coordinate disc of radius `√ε` and whose inverses are
-jointly continuous in `p` and the point of that disc. Their characteristic maps
-`χ i : P × (D^{k i}, ∂D^{k i}) → (M_{c+ε}, M_{c-ε})`, `(p, w) ↦ (ψ p i)⁻¹(√ε • (w, 0))`, where
-`M_a = {f ≤ a}`, and their attaching maps `α i : P × ∂D^{k i} → M_{c-ε}` are continuous families
-over `P` (`TauCeti.morseFamilyCharacteristicMap`, `TauCeti.morseFamilyAttachingMap`). Attaching
-their cells over each `p` gives the fiberwise adjunction space
-`(P × M_{c-ε}) ∪_α ⨆ᵢ (P × D^{k i})` (`TauCeti.fiberwiseCellAttachment`), with its comparison
-map to `P × M_{c+ε}`.
+whose targets contain the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}` and whose
+inverses are jointly continuous in $`p` and the point of that disc. Their characteristic maps
+$`\chi i : P \times (D^{k i}, \partial D^{k i}) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`,
+$`(p, w) \mapsto (\psi p i)^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`, where $`M_a = \{f \le a\}`, and
+their attaching maps $`\alpha i : P \times \partial D^{k i} \to M_{c-\varepsilon}` are continuous
+families over $`P` ({name}`TauCeti.morseFamilyCharacteristicMap`,
+{name}`TauCeti.morseFamilyAttachingMap`). Attaching their cells over each $`p` gives the fiberwise
+adjunction space $`(P \times M_{c-\varepsilon}) \cup_\alpha \bigsqcup_i (P \times D^{k i})`
+({name}`TauCeti.fiberwiseCellAttachment`), with its comparison map to $`P \times M_{c+\varepsilon}`.
 
-For two such families `ψ₀` and `ψ₁` with common centres, whose transitions `ψ₀ p i ∘ (ψ₁ p i)⁻¹`
-have derivatives jointly continuous in `p` near the origin, and a compact band `f⁻¹[c - ε, c]`
-with no critical point below `c`, Milnor's comparison of the two attachments holds continuously
-over a compact `P`
-(`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_morseFamilyAttachingMap`). There is a
-fibre homotopy equivalence over `P` between the two fiberwise adjunction spaces which is the
-identity on `P × M_{c-ε}`, which followed by the comparison map of `ψ₀` is homotopic to that of
-`ψ₁`, and whose two composites are homotopic to the identities; all of these homotopies are
-relative to `P × M_{c-ε}` and stay over `P`.
+For two such families $`\psi_0` and $`\psi_1` with common centres, whose transitions
+$`\psi_0 p i \circ (\psi_1 p i)^{-1}` have derivatives jointly continuous in $`p` near the origin,
+and a compact band $`f^{-1}[c - \varepsilon, c]` with no critical point below $`c`, Milnor's
+comparison of the two attachments holds continuously over a compact $`P`
+({forward}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_morseFamilyAttachingMap`).
+There is a fibre homotopy equivalence over $`P` between the two fiberwise adjunction spaces which is
+the identity on $`P \times M_{c-\varepsilon}`, which followed by the comparison map of $`\psi_0` is
+homotopic to that of $`\psi_1`, and whose two composites are homotopic to the identities; all of
+these homotopies are relative to $`P \times M_{c-\varepsilon}` and stay over $`P`.
 
-The characteristic maps of the two families are homotopic as maps of pairs, continuously in `p`, up
-to the polar factors `g i p` of the negative blocks of the derivatives of the transitions at the
-origin (`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`). Since these are
+The characteristic maps of the two families are homotopic as maps of pairs, continuously in $`p`, up
+to the polar factors $`g i p` of the negative blocks of the derivatives of the transitions at the
+origin ({name}`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`). Since these are
 linear isometries, the reattachment map along such a homotopy is a fibre homotopy equivalence
-(`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_of_homotopy`). As at a single
-parameter (`TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_linearIsometryEquiv`), and
-unlike the comparison for arbitrary self-maps of the discs
-(`TauCeti.exists_homotopicRel_morseCellReattachment_comp`), this needs no deformation of `M_{c+ε}`
-onto the attached cells.
+({name}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_of_homotopy`). As at a single
+parameter
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_linearIsometryEquiv`),
+and unlike the comparison for arbitrary self-maps of the discs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.exists_homotopicRel_morseCellReattachment_comp`),
+this needs no deformation of $`M_{c+\varepsilon}` onto the attached cells.
 
-The comparison map `Φ : (P × M_{c-ε}) ∪_α ⨆ᵢ (P × D^{k i}) → P × M_{c+ε}` of a family `ψ` is itself
-a fibre homotopy equivalence over `P`, relative to `P × M_{c-ε}`, when `P` is moreover locally
-compact and the transitions `φ i ∘ (ψ p i)⁻¹` to a fixed family `φ` of normal-form charts around
-the critical points of the compact band `f⁻¹[c - ε, c + ε]` have derivatives jointly continuous in
-`p` near the origin
-(`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`). The charts
-`φ i` only need to contain the closed negative-coordinate disc of radius `√ε`, the admissible width
-of the single-parameter comparison. No deformation of `M_{c+ε}` depending on `p` is constructed:
-the homotopy inverse of the comparison map of `φ` relative to `M_{c-ε}`
-(`TauCeti.exists_morseCellAttachment_homotopyEquiv`) is applied over every `p`
-(`TauCeti.exists_homotopyEquiv_fiberwiseCellComparison_const`), and both of its homotopies transfer
-along the comparison over `P` above of the cells of `ψ` with those of the constant family `φ`
-(`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`,
-`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`).
+The comparison map
+$`\Phi : (P \times M_{c-\varepsilon}) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times M_{c+\varepsilon}`
+of a family $`\psi` is itself a fibre homotopy equivalence over $`P`, relative to
+$`P \times M_{c-\varepsilon}`, when $`P` is moreover locally compact and the transitions
+$`\varphi i \circ (\psi p i)^{-1}` to a fixed family $`\varphi` of normal-form charts around the
+critical points of the compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]` have derivatives
+jointly continuous in $`p` near the origin
+({forward}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`). The
+charts $`\varphi i` only need to contain the closed negative-coordinate disc of radius
+$`\sqrt{\varepsilon}`, the admissible width of the single-parameter comparison. No deformation of
+$`M_{c+\varepsilon}` depending on $`p` is constructed: the homotopy inverse of the comparison map of
+$`\varphi` relative to $`M_{c-\varepsilon}`
+({name}`TauCeti.exists_morseCellAttachment_homotopyEquiv`) is applied over every $`p`
+({forward}`TauCeti.exists_homotopyEquiv_fiberwiseCellComparison_const`), and both of its homotopies
+transfer along the comparison over $`P` above of the cells of $`\psi` with those of the constant
+family $`\varphi` ({name}`TauCeti.exists_homotopyRel_comp_fiberwiseCellComparison_id`,
+{name}`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_id`).
 
-Consequently, for three families `ψ₀`, `ψ₁`, `ψ₂`, any fiberwise reattachment maps `E₀₁`, `E₁₂`,
-`E₀₂` between their cell attachments satisfy `E₀₁ ∘ E₁₂ ≃ E₀₂` relative to `P × M_{c-ε}` over `P`
-(`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_morseFamilyAttachingMap`), as for a
-single parameter (`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment`). This is
-the composition law of Milnor's comparison maps for compact families of charts.
+Consequently, for three families $`\psi_0`, $`\psi_1`, $`\psi_2`, any fiberwise reattachment maps
+$`E_{01}`, $`E_{12}`, $`E_{02}` between their cell attachments satisfy
+$`E_{01} \circ E_{12} \simeq E_{02}` relative to $`P \times M_{c-\varepsilon}` over $`P`
+({forward}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_morseFamilyAttachingMap`), as
+for a single parameter
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment`).
+This is the composition law of Milnor's comparison maps for compact families of charts.
 
 ## Main results
 
-* `TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_morseFamilyAttachingMap`: **Milnor's
-  Lemma 3.6 over a compact parameter space.**
-* `TauCeti.exists_homotopyEquiv_fiberwiseCellComparison_const`: the comparison map of a fixed
-  admissible chart family, attached over a parameter space, is a homotopy equivalence over it.
-* `TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`: **Milnor's
-  cell attachment theorem over a compact parameter space**, in homotopy form.
-* `TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_morseFamilyAttachingMap`: Milnor's
-  reattachment maps compose up to homotopy over a compact parameter space.
+* {forward}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellAttachment_morseFamilyAttachingMap`:
+  *Milnor's Lemma 3.6 over a compact parameter space.*
+* {forward}`TauCeti.exists_homotopyEquiv_fiberwiseCellComparison_const`: the comparison map of a
+  fixed admissible chart family, attached over a parameter space, is a homotopy equivalence over it.
+* {forward}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`:
+  *Milnor's cell attachment theorem over a compact parameter space*, in homotopy form.
+* {forward}`TauCeti.exists_homotopyRel_fiberwiseCellReattachment_comp_morseFamilyAttachingMap`:
+  Milnor's reattachment maps compose up to homotopy over a compact parameter space.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3 (Theorem 3.2, Remark 3.3, Theorem 3.5 and Lemma 3.6).
 -/
 
@@ -101,22 +111,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold Iₘ ∞ M] [T2Space M]
   {f : M → ℝ} {c ε : ℝ} {n : ℕ} {P : Type u} [TopologicalSpace P] {ι : Type u}
 
-/-- **Milnor's Lemma 3.6 over a compact parameter space.** Let `f` be smooth, let `P` be compact,
-and let `ψ₀ p i` and `ψ₁ p i`, for `p : P` and `i : ι`, be charts with common centres in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, whose targets contain the closed negative-coordinate
-disc of radius `√ε`, and whose inverses are jointly continuous in `p` and the point of that disc.
-Suppose that on a ball of radius `r i` about the origin, contained in the targets of `ψ₀ p i` and
-`ψ₁ p i` and on which the inverses of `ψ₀ p i` are jointly continuous in `p`, the transitions
-`ψ₀ p i ∘ (ψ₁ p i)⁻¹` are defined and differentiable, with derivatives `D i p y` jointly continuous
-in `p` and `y`, and that the band `f⁻¹[c - ε, c]` is compact and contains no critical point below
-the level `c`.
+/-- *Milnor's Lemma 3.6 over a compact parameter space.* Let {lean}`f` be smooth, let {lean}`P` be
+compact, and let $`\psi_0 p i` and $`\psi_1 p i`, for $`p : P` and $`i : \iota`, be charts with
+common centres in which $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`, whose targets
+contain the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`, and whose inverses are
+jointly continuous in $`p` and the point of that disc. Suppose that on a ball of radius $`r i` about
+the origin, contained in the targets of $`\psi_0 p i` and $`\psi_1 p i` and on which the inverses of
+$`\psi_0 p i` are jointly continuous in $`p`, the transitions $`\psi_0 p i \circ (\psi_1 p i)^{-1}`
+are defined and differentiable, with derivatives $`D i p y` jointly continuous in $`p` and $`y`, and
+that the band $`f^{-1}[c - \varepsilon, c]` is compact and contains no critical point below the
+level {lean}`c`.
 
-Let `Xⱼ = (P × M_{c-ε}) ∪_{αⱼ} ⨆ᵢ (P × D^{k i})` be the fiberwise adjunction spaces of the
-attaching families `αⱼ i` of the cells of `ψⱼ`, and `Φⱼ : Xⱼ → P × M_{c+ε}` their comparison
-maps. Then there is a fibre homotopy equivalence `X₁ → X₀` over `P` which is the identity on
-`P × M_{c-ε}` in both directions, whose composite with `Φ₀` is homotopic to `Φ₁`, and whose two
-composites are homotopic to the identities, all by homotopies relative to `P × M_{c-ε}` which stay
-over `P`. -/
+Let $`X_j = (P \times M_{c-\varepsilon}) \cup_{\alpha_j} \bigsqcup_i (P \times D^{k i})` be the
+fiberwise adjunction spaces of the attaching families $`\alpha_j i` of the cells of $`\psi_j`, and
+$`\Phi_j : X_j \to P \times M_{c+\varepsilon}` their comparison maps. Then there is a fibre homotopy
+equivalence $`X_1 \to X_0` over {lean}`P` which is the identity on $`P \times M_{c-\varepsilon}` in
+both directions, whose composite with $`\Phi_0` is homotopic to $`\Phi_1`, and whose two composites
+are homotopic to the identities, all by homotopies relative to $`P \times M_{c-\varepsilon}` which
+stay over {lean}`P`. -/
 theorem exists_fiberHomotopyEquiv_fiberwiseCellAttachment_morseFamilyAttachingMap [CompactSpace P]
     (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (ψ₀ ψ₁ : P → ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -179,23 +191,23 @@ section Reference
 
 omit [T2Space M]
 
-/-! ### Cells of a fixed chart family, attached over `P`
+/-! ### Cells of a fixed chart family, attached over $`P`
 
-The cells of a single chart family `φ` attached over every `p` give the fiberwise adjunction space
-of the constant family `fun _ ↦ φ`. Its attaching maps factor through those of the cell attachment
-of `φ`, and its characteristic maps through the comparison map of `φ`, so homotopy inverses
-relative to `M_{c-ε}` of the comparison map of `φ` give homotopy inverses over `P` of the
-comparison map of the constant family
-(`TauCeti.exists_homotopyRel_fiberwiseCellAttachmentOfProd_comp_fiberwiseCellComparison`,
-`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentOfProd`). -/
+The cells of a single chart family $`\varphi` attached over every $`p` give the fiberwise adjunction
+space of the constant family {forward_lean}`fun _ ↦ φ`. Its attaching maps factor through those of
+the cell attachment of $`\varphi`, and its characteristic maps through the comparison map of
+$`\varphi`, so homotopy inverses relative to $`M_{c-\varepsilon}` of the comparison map of
+$`\varphi` give homotopy inverses over $`P` of the comparison map of the constant family
+({name}`TauCeti.exists_homotopyRel_fiberwiseCellAttachmentOfProd_comp_fiberwiseCellComparison`,
+{name}`TauCeti.exists_homotopyRel_fiberwiseCellComparison_comp_fiberwiseCellAttachmentOfProd`). -/
 
 variable (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (k : ι → ℕ)
   (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
   (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
   (hf : ∀ i, ∀ y ∈ (φ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ i y j ^ 2)
 
-/-- The attaching maps of the constant family `fun _ ↦ φ` are those of the cells of `φ`, followed by
-the inclusion of `M_{c-ε}` into `M_{c+ε}`. -/
+/-- The attaching maps of the constant family {lean}`fun _ ↦ φ` are those of the cells of {lean}`φ`,
+followed by the inclusion of $`M_{c-\varepsilon}` into $`M_{c+\varepsilon}`. -/
 private theorem morseFamilyAttachingMap_const_eq_sigmaDesc (i : ι) (p : P)
     (s : TopCat.diskBoundary.{u} (k i)) :
     morseFamilyAttachingMap (fun _ : P ↦ φ) k hk hε (fun _ ↦ hdisc) (fun _ ↦ hf)
@@ -206,8 +218,8 @@ private theorem morseFamilyAttachingMap_const_eq_sigmaDesc (i : ι) (p : P)
   rw [← ConcreteCategory.comp_apply, Sigma.ι_comp_desc]
   exact morseFamilyAttachingMap_const_apply φ k hk hε hdisc hf i p s
 
-/-- The characteristic maps of the constant family `fun _ ↦ φ` are, over every `p`, the comparison
-map of `φ` on its cells. -/
+/-- The characteristic maps of the constant family {lean}`fun _ ↦ φ` are, over every {lean}`p`, the
+comparison map of {lean}`φ` on its cells. -/
 private theorem morseCellComparison_sigmaDesc_morseCellAttachmentCell (i : ι) (p : P)
     (w : TopCat.disk.{u} (k i)) :
     morseCellComparison φ k hk hε hdisc hf (Sigma.desc (morseCellAttachmentCell φ k hk hε hdisc hf)
@@ -227,18 +239,20 @@ section FiberHomotopyEquiv
 
 open unitInterval
 
-/-- **Milnor's cell attachment theorem for a fixed chart family, over a parameter space.** Let `f`
-be smooth, and let `φ i` be finitely many normal-form charts with disjoint sources around the
-critical points of a compact band `f⁻¹[c - ε, c + ε]`, in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²` and whose targets contain the closed negative-coordinate
-disc of radius `√ε`. Attach their cells over every point of a locally compact space `P`, and let
-`Φ : (P × M_{c-ε}) ∪_α ⨆ᵢ (P × D^{k i}) → P × M_{c+ε}` be the comparison map of this constant
-family.
+/-- *Milnor's cell attachment theorem for a fixed chart family, over a parameter space.* Let
+{lean}`f` be smooth, and let $`\varphi i` be finitely many normal-form charts with disjoint sources
+around the critical points of a compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2` and whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`. Attach their cells over every point of a
+locally compact space {lean}`P`, and let
+$`\Phi : (P \times M_{c-\varepsilon}) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times M_{c+\varepsilon}`
+be the comparison map of this constant family.
 
-Then `Φ` has a homotopy inverse `g` over `P` which is the identity on `P × M_{c-ε}`: `g ∘ Φ` is
-homotopic to the identity relative to `P × M_{c-ε}`, and `Φ ∘ g` relative to the points over
-`M_{c-ε}`, by homotopies over `P`. It is `(p, y) ↦ (p, g₀ y)` for the homotopy inverse `g₀` at a
-single parameter (`TauCeti.exists_morseCellAttachment_homotopyEquiv`). -/
+Then $`\Phi` has a homotopy inverse $`g` over {lean}`P` which is the identity on
+$`P \times M_{c-\varepsilon}`: $`g \circ \Phi` is homotopic to the identity relative to
+$`P \times M_{c-\varepsilon}`, and $`\Phi \circ g` relative to the points over $`M_{c-\varepsilon}`,
+by homotopies over {lean}`P`. It is $`(p, y) \mapsto (p, g_0 y)` for the homotopy inverse $`g_0` at
+a single parameter ({name}`TauCeti.exists_morseCellAttachment_homotopyEquiv`). -/
 theorem exists_homotopyEquiv_fiberwiseCellComparison_const [LocallyCompactSpace P] [Finite ι]
     (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (φ : ι → PartialDiffeomorph Iₘ 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
@@ -293,20 +307,24 @@ theorem exists_homotopyEquiv_fiberwiseCellComparison_const [LocallyCompactSpace 
     ((congrArg (fun x ↦ fiberwiseCellAttachmentOfProd _ hX _ he (p, x)) (hg z)).trans
       (fiberwiseCellAttachmentOfProd_apply_inl _ hX _ he p z))
 
-/-- **Milnor's cell attachment theorem over a compact parameter space.** Let `f` be smooth, and let
-`φ i` be normal-form charts with disjoint sources around the critical points of a compact band
-`f⁻¹[c - ε, c + ε]`, in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²` and whose targets contain
-the closed negative-coordinate disc of radius `√ε`. Let `ψ p i`, for `p` in a compact, locally
-compact space `P`, be normal-form charts with the same centres, whose targets contain the closed
-negative-coordinate disc of radius `√ε` and whose inverses are jointly continuous in `p` and the
-point of that disc. Suppose that on a ball of radius `r i` about the origin, contained in the
-targets of the `ψ p i`, the transitions `φ i ∘ (ψ p i)⁻¹` are defined and differentiable, with
-derivatives `D i p y` jointly continuous in `p` and `y`.
+/-- *Milnor's cell attachment theorem over a compact parameter space.* Let {lean}`f` be smooth, and
+let $`\varphi i` be normal-form charts with disjoint sources around the critical points of a compact
+band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2` and whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`. Let $`\psi p i`, for $`p` in a compact,
+locally compact space {lean}`P`, be normal-form charts with the same centres, whose targets contain
+the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}` and whose inverses are jointly
+continuous in $`p` and the point of that disc. Suppose that on a ball of radius $`r i` about the
+origin, contained in the targets of the $`\psi p i`, the transitions
+$`\varphi i \circ (\psi p i)^{-1}` are defined and differentiable, with derivatives $`D i p y`
+jointly continuous in $`p` and $`y`.
 
-Then the comparison map `Φ : (P × M_{c-ε}) ∪_α ⨆ᵢ (P × D^{k i}) → P × M_{c+ε}` of the cells of the
-family `ψ` is a fibre homotopy equivalence over `P`. Its homotopy inverse `θ` composed with `Φ` is
-homotopic to the identity relative to `P × M_{c-ε}`, and `Φ ∘ θ` is homotopic to the identity
-relative to the points of `P × M_{c+ε}` over `M_{c-ε}`, by homotopies over `P`. -/
+Then the comparison map
+$`\Phi : (P \times M_{c-\varepsilon}) \cup_\alpha \bigsqcup_i (P \times D^{k i}) \to P \times M_{c+\varepsilon}`
+of the cells of the family {lean}`ψ` is a fibre homotopy equivalence over {lean}`P`. Its homotopy
+inverse $`\theta` composed with $`\Phi` is homotopic to the identity relative to
+$`P \times M_{c-\varepsilon}`, and $`\Phi \circ \theta` is homotopic to the identity relative to the
+points of $`P \times M_{c+\varepsilon}` over $`M_{c-\varepsilon}`, by homotopies over {lean}`P`. -/
 theorem exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap [CompactSpace P]
     [LocallyCompactSpace P] [Finite ι] (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (φ : ι → PartialDiffeomorph Iₘ 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
@@ -385,23 +403,27 @@ theorem exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMa
       right_inv := ⟨{ toHomotopy := B.toHomotopy, prop' := fun t ↦ ContinuousMap.ext (hB t) }⟩ },
     rfl, ⟨A, hA⟩, ⟨B, hB⟩⟩
 
-/-- **Milnor's reattachment maps compose over a compact parameter space.** Let `ψ₀`, `ψ₁`, `ψ₂` be
-three families over a compact, locally compact `P` of normal-form charts with the same indices
-`k i`, whose targets contain the closed negative-coordinate disc of radius `√ε` and whose inverses
-are jointly continuous in `p` and the point of that disc, with `ψ₀` compared with a fixed family
-`φ` of normal-form charts around the critical points of the compact band `f⁻¹[c - ε, c + ε]` as in
-`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`. Let
-`E₀₁ : X₁ → X₀`, `E₁₂ : X₂ → X₁` and `E₀₂ : X₂ → X₀` be fiberwise reattachment maps between the
-cell attachments `Xⱼ = (P × M_{c-ε}) ∪_{αⱼ} ⨆ᵢ (P × D^{k i})` of the three families, built from any
-families `hᵢⱼ` of self-maps of the discs over `P` and any homotopies `Kᵢⱼ : χⱼ ≃ χᵢ ∘ hᵢⱼ` over `P`
-of the characteristic maps keeping the boundary spheres in `M_{c-ε}`. Then `E₀₁ ∘ E₁₂` is homotopic
-to `E₀₂` relative to `P × M_{c-ε}` through maps over `P`. Since `0 < ε`, the homotopies `Kᵢⱼ` force
-the maps `hᵢⱼ` to preserve the boundary spheres
-(`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseFamilyCharacteristicMap`).
+/-- *Milnor's reattachment maps compose over a compact parameter space.* Let {lean}`ψ₀`, {lean}`ψ₁`,
+{lean}`ψ₂` be three families over a compact, locally compact {lean}`P` of normal-form charts with
+the same indices $`k i`, whose targets contain the closed negative-coordinate disc of radius
+$`\sqrt{\varepsilon}` and whose inverses are jointly continuous in $`p` and the point of that disc,
+with {lean}`ψ₀` compared with a fixed family {lean}`φ` of normal-form charts around the critical
+points of the compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]` as in
+{name}`TauCeti.exists_fiberHomotopyEquiv_fiberwiseCellComparison_morseFamilyAttachingMap`. Let
+$`E_{01} : X_1 \to X_0`, $`E_{12} : X_2 \to X_1` and $`E_{02} : X_2 \to X_0` be fiberwise
+reattachment maps between the cell attachments
+$`X_j = (P \times M_{c-\varepsilon}) \cup_{\alpha_j} \bigsqcup_i (P \times D^{k i})` of the three
+families, built from any families $`h_{ij}` of self-maps of the discs over {lean}`P` and any
+homotopies $`K_{ij} : \chi_j \simeq \chi_i \circ h_{ij}` over {lean}`P` of the characteristic maps
+keeping the boundary spheres in $`M_{c-\varepsilon}`. Then $`E_{01} \circ E_{12}` is homotopic to
+$`E_{02}` relative to $`P \times M_{c-\varepsilon}` through maps over {lean}`P`. Since
+$`0 < \varepsilon`, the homotopies $`K_{ij}` force the maps $`h_{ij}` to preserve the boundary
+spheres
+({name}`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseFamilyCharacteristicMap`).
 
-No relation between the self-maps `h₀₁ ∘ h₁₂` and `h₀₂` of the discs is assumed: the comparison
-map of `ψ₀` has a homotopy inverse over `P`, so a reattachment map into the attachment of `ψ₀` is
-determined up to homotopy by the cells it starts from. -/
+No relation between the self-maps $`h_{01} \circ h_{12}` and {lean}`h₀₂` of the discs is assumed:
+the comparison map of {lean}`ψ₀` has a homotopy inverse over {lean}`P`, so a reattachment map into
+the attachment of {lean}`ψ₀` is determined up to homotopy by the cells it starts from. -/
 theorem exists_homotopyRel_fiberwiseCellReattachment_comp_morseFamilyAttachingMap [CompactSpace P]
     [LocallyCompactSpace P] [Finite ι] (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (φ : ι → PartialDiffeomorph Iₘ 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)

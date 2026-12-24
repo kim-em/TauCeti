@@ -7,41 +7,47 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ChainSystem.Gauge
 public import TauCeti.Geometry.Manifold.Morse.DG.Representing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse complex under a gauge transformation of the chain system
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted pseudo-gradient,
-and `S` a twisting chain system on its spaces of broken trajectories, graded by the Morse index,
-with coefficients in a commutative ring `R`. Multiplying the chain of every pair `(x, y)` of
-critical points by `(u x)⁻¹ * u y`, for units `u x` of `R`, gives the gauge transformation
-`S.gauge u` (`TauCeti.TwistingChainSystem.gauge`). Its Barraud–Cornea cocycle is the conjugate of
-that of `S` by the diagonal matrix of the images of `u` in the chains on the Moore loops
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_gauge_m`), so the two DG Morse complexes
-are isomorphic, by `α ⊗ x ↦ u x • α ⊗ x`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted
+pseudo-gradient, and $`S` a twisting chain system on its spaces of broken trajectories, graded by
+the Morse index, with coefficients in a commutative ring $`R`. Multiplying the chain of every pair
+$`(x, y)` of critical points by $`u(x)^{-1} \cdot u(y)`, for units $`u(x)` of $`R`, gives the gauge
+transformation {name}`TauCeti.TwistingChainSystem.gauge` of $`S` by $`u`
+({name}`TauCeti.TwistingChainSystem.gauge`). Its Barraud–Cornea cocycle is the conjugate of that of
+$`S` by the diagonal matrix of the images of $`u` in the chains on the Moore loops
+({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_gauge_m`), so the two DG Morse
+complexes are isomorphic, by $`\alpha \otimes x \mapsto u x \cdot \alpha \otimes x`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`).
 
-Chain systems representing classes `μ x y` and `((u x)⁻¹ * u y) • μ x y` give isomorphic DG
-Morse complexes in index differences at most three
-(`IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge`).
+Chain systems representing classes $`\mu x y` and $`(u(x)^{-1} \cdot u(y)) \cdot \mu(x, y)` give
+isomorphic DG Morse complexes in index differences at most three
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge)}`IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge`).
 The intended application is the independence of the DG Morse complex from the orientations of the
-unstable manifolds. With integral coefficients, reversing the orientations of the unstable
-manifolds of some critical points multiplies the sign of a rigid trajectory from `x` to `y` by
-`ε x * ε y`, for signs `ε`, so the gauge transformation by `ε` turns an integral representing chain
-system for one choice of orientations into one for the other, with an isomorphic DG Morse complex
-(`IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso`,
-in `TauCeti.Geometry.Manifold.Morse.DG.Orientation`).
+unstable manifolds. With integral coefficients, reversing the orientations of the unstable manifolds
+of some critical points multiplies the sign of a rigid trajectory from $`x` to $`y` by
+$`\varepsilon(x) \cdot \varepsilon(y)`, for signs $`\varepsilon`, so the gauge transformation by
+$`\varepsilon` turns an integral representing chain system for one choice of orientations into one
+for the other, with an isomorphic DG Morse complex
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Orientation")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Orientation`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`: the isomorphism of DG Morse complexes
-  of a gauge transformation of the chain system.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`: the isomorphism of DG Morse
+  complexes of a gauge transformation of the chain system.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_gauge_m`: the Barraud–Cornea cocycle of a
-  gauge transformation is the conjugate of the cocycle by the diagonal matrix of the units.
-* `IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_gauge_m`: the Barraud–Cornea
+  cocycle of a gauge transformation is the conjugate of the cocycle by the diagonal matrix of the
+  units.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge)}`IsAdaptedPseudoGradient.IsMorseSmale.nonempty_dgMorseComplex_iso_of_isRepresenting_gauge`:
   chain systems representing classes that differ by a gauge give isomorphic DG Morse complexes.
 
 ## References
@@ -74,9 +80,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f)]
   {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
 
-/-- **The Barraud–Cornea cocycle of a gauge transformation** of the chain system by units `u x` of
-the ground ring is the conjugate of the Barraud–Cornea cocycle of the chain system by the diagonal
-matrix of the images of `u` in the chains on the Moore loops. -/
+/-- *The Barraud–Cornea cocycle of a gauge transformation* of the chain system by units {lean}`u x`
+of the ground ring is the conjugate of the Barraud–Cornea cocycle of the chain system by the
+diagonal matrix of the images of {lean}`u` in the chains on the Moore loops. -/
 theorem barraudCorneaCocycle_gauge_m
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     (u : criticalPoints 𝓘(ℝ, E) f → Rˣ) (x y : criticalPoints 𝓘(ℝ, E) f) :
@@ -91,9 +97,9 @@ theorem barraudCorneaCocycle_gauge_m
 
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
 
-/-- **The isomorphism of DG Morse complexes of a gauge transformation** of the chain system by
-units `u x` of the ground ring: `α ⊗ x ↦ u x • α ⊗ x`, the continuation map of the diagonal matrix
-of the images of `u` in the chains on the Moore loops. -/
+/-- *The isomorphism of DG Morse complexes of a gauge transformation* of the chain system by units
+$`u(x)` of the ground ring: $`\alpha \otimes x \mapsto u x \cdot \alpha \otimes x`, the continuation
+map of the diagonal matrix of the images of {lean}`u` in the chains on the Moore loops. -/
 noncomputable def dgMorseComplexIsoOfGauge
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -105,8 +111,8 @@ noncomputable def dgMorseComplexIsoOfGauge
     (fun x ↦ (loopChain_isDGAlgebra Y y₀ R).map_val_unitsMap_algebraMap (u x))
     (hX.barraudCorneaCocycle_gauge_m hf hdense hθ hc S u) 𝓕.isDGRightModule
 
-/-- The isomorphism of DG Morse complexes of a gauge transformation by `u` is the continuation map
-of the diagonal matrix of the images of `u`. -/
+/-- The isomorphism of DG Morse complexes of a gauge transformation by {lean}`u` is the continuation
+map of the diagonal matrix of the images of {lean}`u`. -/
 @[simp]
 theorem dgMorseComplexIsoOfGauge_hom
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
@@ -121,8 +127,8 @@ theorem dgMorseComplexIsoOfGauge_hom
         𝓕.isDGRightModule :=
   TwistingCocycle.twistedCochainComplexIsoOfUnits_hom ..
 
-/-- The inverse of the isomorphism of DG Morse complexes of a gauge transformation by `u` is the
-continuation map of the diagonal matrix of the images of the inverses `(u x)⁻¹`. -/
+/-- The inverse of the isomorphism of DG Morse complexes of a gauge transformation by {lean}`u` is
+the continuation map of the diagonal matrix of the images of the inverses $`(u x)^{-1}`. -/
 @[simp]
 theorem dgMorseComplexIsoOfGauge_inv
     (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
@@ -159,11 +165,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
 include h hf hc hdense
 
-/-- **Chain systems representing classes that differ by a gauge give isomorphic DG Morse
-complexes**, in index differences at most three. Suppose that no two critical points have Morse
-indices differing by more than three. Let `S` represent the classes `μ x y` of
-`H_{ind x - ind y - 1}(L(x, y), ∂L(x, y); k)` and `S'` the classes `((u x)⁻¹ * u y) • μ x y`, for
-units `u x` of `k`. Then for every DG local system `𝓕` the DG Morse complexes of `S` and `S'` are
+/-- *Chain systems representing classes that differ by a gauge give isomorphic DG Morse complexes*,
+in index differences at most three. Suppose that no two critical points have Morse indices differing
+by more than three. Let {lean}`S` represent the classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)` and
+{lean}`S'` the classes $`(u(x)^{-1} \cdot u(y)) \cdot \mu(x, y)`, for units $`u(x)` of {lean}`k`.
+Then for every DG local system {lean}`𝓕` the DG Morse complexes of {lean}`S` and {lean}`S'` are
 isomorphic. -/
 theorem nonempty_dgMorseComplex_iso_of_isRepresenting_gauge
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] {k : Type (max u v)} [CommRing k]

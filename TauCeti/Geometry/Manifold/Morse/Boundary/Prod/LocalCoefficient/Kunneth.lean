@@ -13,92 +13,113 @@ public import TauCeti.Algebra.Homology.Semisimple
 public import TauCeti.Algebra.Homology.Monoidal.Homology.Kunneth.Sequence.Cochain
 public import TauCeti.Algebra.Homology.PrincipalIdealRing
 import TauCeti.Algebra.Homology.ModuleCat.Tensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Künneth theorem for Morse homology with local coefficients
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient `X` and orientation data `𝔬`, and likewise `g`, `Y`, `𝔬'` on `N`. Let `L` on `M`
-and `K` on `N` be local coefficient systems of modules over a commutative ring `S`. The product
-field `(X, Y)` is a Morse–Smale pseudo-gradient for the separated sum `f ∘ Prod.fst + g ∘ Prod.snd`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`), so there are three Morse complexes with local
-coefficients (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`): `𝒦` of
-`(f, X; L)`, `ℒ` of `(g, Y; K)` and `𝒫` of the product with coefficients in the external tensor
-product `L ⊠ K`. They are cochain complexes in the cohomological grading `C^{-n} = C_n`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient $`X` and orientation data $`\mathfrak{o}`, and likewise $`g`, $`Y`, $`\mathfrak{o}'`
+on $`N`. Let $`L` on $`M` and $`K` on $`N` be local coefficient systems of modules over a
+commutative ring $`S`. The product field $`(X, Y)` is a Morse–Smale pseudo-gradient for the
+separated sum $`f \circ` {name}`Prod.fst` $`+ g \circ` {name}`Prod.snd`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`), so there are three Morse complexes with
+local coefficients ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`):
+$`\mathcal{K}` of $`(f, X; L)`, $`\mathcal{L}` of $`(g, Y; K)` and $`\mathcal{P}` of the product
+with coefficients in the external tensor product $`L \boxtimes K`. They are cochain complexes in the
+cohomological grading $`C^{-n} = C_n`.
 
-This file identifies `𝒫` with the tensor product complex `𝒦 ⊗ ℒ`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso`): on the summand
-`𝒦^p ⊗ ℒ^q` it is the external product of chains `c ⊗ d ↦ c ⊠ d`
-(`TauCeti.twistedMorseChainProd`), whose value at `(x, y)` is `c x ⊗ d y`. That it commutes with
-the differentials is the product formula `∂ (c ⊠ d) = ∂ c ⊠ d + ε c ⊠ ∂ d` of the twisted boundary
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_twistedMorseChainProd`): on a
-chain `c` of cohomological degree `p` the parity sign `ε` is the Koszul sign `(-1) ^ p` of the
-differential of the tensor product of cochain complexes. That it is an isomorphism in each degree
-comes from the equivalence of all chains `C(L) ⊗ C(K) ≃ C(L ⊠ K)`
-(`TauCeti.twistedMorseChainProdEquiv`) and the decomposition of chains by Morse index: the part of
-cohomological degree `n` of `c ⊠ d` is the sum over `p` of the external products of the part of
-`c` of degree `p` and the part of `d` of degree `n - p`
-(`TauCeti.homogeneousComponent_twistedMorseGrading_twistedMorseChainProd`).
+This file identifies $`\mathcal{P}` with the tensor product complex
+$`\mathcal{K} \otimes \mathcal{L}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso`): on the
+summand $`\mathcal{K}^p \otimes \mathcal{L}^q` it is the external product of chains
+$`c \otimes d \mapsto c \boxtimes d` ({name}`TauCeti.twistedMorseChainProd`), whose value at
+$`(x, y)` is $`c x \otimes d y`. That it commutes with the differentials is the product formula
+$`\partial (c \boxtimes d) = \partial c \boxtimes d + \varepsilon c \boxtimes \partial d` of the
+twisted boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_twistedMorseChainProd`):
+on a chain $`c` of cohomological degree $`p` the parity sign $`\varepsilon` is the Koszul sign
+$`(-1)^p` of the differential of the tensor product of cochain complexes. That it is an isomorphism
+in each degree comes from the equivalence of all chains $`C(L) \otimes C(K) \simeq C(L \boxtimes K)`
+({name}`TauCeti.twistedMorseChainProdEquiv`) and the decomposition of chains by Morse index: the
+part of cohomological degree $`n` of $`c \boxtimes d` is the sum over $`p` of the external products
+of the part of $`c` of degree $`p` and the part of $`d` of degree $`n - p`
+({name}`TauCeti.homogeneousComponent_twistedMorseGrading_twistedMorseChainProd`).
 
 This is the analogue with local coefficients of the Künneth comparison for integral Morse homology
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexTensorIso`).
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedKunneth")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplexTensorIso`).
 
-Over a semisimple commutative ring `S`, for instance a field, the algebraic Künneth map is an
-isomorphism (`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`), and
-transporting it along `twistedMorseComplexTensorIso` gives the **Künneth isomorphism for Morse
-cohomology with local coefficients**
+Over a semisimple commutative ring $`S`, for instance a field, the algebraic Künneth map is an
+isomorphism ({name}`HomologicalComplex.isIso_homologyKunneth_of_isSplitMono_of_isSplitEpi`), and
+transporting it along
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso)}`twistedMorseComplexTensorIso`
+gives the *Künneth isomorphism for Morse cohomology with local coefficients*
 
-`⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K) ≅ H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)`
+$`\bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)`
+$`\cong H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`
 
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethIso`), whose restriction
-to each summand is the homology cross product. Its construction follows the Künneth isomorphism for
-mod-two Morse homology (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseHomologyKunnethIso`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethIso`), whose
+restriction to each summand is the homology cross product. Its construction follows the Künneth
+isomorphism for mod-two Morse homology
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Kunneth")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseHomologyKunnethIso`).
 
-Over a principal ideal ring `S` without zero divisors, for instance `ℤ`, when every fibre of `K` is
-a projective `S`-module, the terms of `ℒ` are projective
-(`TauCeti.IsAdaptedPseudoGradient.projective_twistedMorseComplex_X`), so the Künneth sequence of
-cochain complexes (`CochainComplex.homologyKunnethShortComplex_shortExact`) applies to `𝒦 ⊗ ℒ`.
-Transported along `twistedMorseComplexTensorIso`, as for integral Morse homology
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseHomologyKunnethShortComplex_shortExact`),
-it gives the **Künneth short exact sequence of Morse cohomology with local coefficients**
+Over a principal ideal ring $`S` without zero divisors, for instance $`\mathbb{Z}`, when every fibre
+of $`K` is a projective $`S`-module, the terms of $`\mathcal{L}` are projective
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Complex")}`TauCeti.IsAdaptedPseudoGradient.projective_twistedMorseComplex_X`),
+so the Künneth sequence of cochain complexes
+({name}`CochainComplex.homologyKunnethShortComplex_shortExact`) applies to
+$`\mathcal{K} \otimes \mathcal{L}`. Transported along
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso)}`twistedMorseComplexTensorIso`,
+as for integral Morse homology
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.SignedKunneth")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseHomologyKunnethShortComplex_shortExact`),
+it gives the *Künneth short exact sequence of Morse cohomology with local coefficients*
 
-`0 ⟶ ⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K) ⟶ H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)`
-`  ⟶ ⨁_{p + q = n + 1} Tor₁(H^p(f, X; L), H^q(g, Y; K)) ⟶ 0`
+$`0 \to \bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)`
+$`\to H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`
+$`\to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f, X; L), H^q(g, Y; K)) \to 0`
 
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplex_shortExact`),
-which splits when the fibres of `L` are projective as well
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplexSplitting`).
-In the homological degrees `H_k = H^{-k}` its last term is
-`⨁_{a + b = k - 1} Tor₁(H_a(f, X; L), H_b(g, Y; K))`: the `Tor₁` terms record the homology of the
-product created by torsion in the Morse homology of the factors.
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplex_shortExact`),
+which splits when the fibres of $`L` are projective as well
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplexSplitting`).
+In the homological degrees $`H_k = H^{-k}` its last term is
+$`\bigoplus_{a + b = k - 1} \operatorname{Tor}_1(H_a(f, X; L), H_b(g, Y; K))`: the
+$`\operatorname{Tor}_1` terms record the homology of the product created by torsion in the Morse
+homology of the factors.
 
-The manifolds are taken in `Type` and the fibres of the local systems in the universe of `S`, so
-that the chain modules lie in the universe of `S`, where Mathlib's category of `S`-modules is
+The manifolds are taken in {lean}`Type` and the fibres of the local systems in the universe of $`S`,
+so that the chain modules lie in the universe of $`S`, where Mathlib's category of $`S`-modules is
 monoidal.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `twistedMorseComplexTensorIso`: the tensor product of the Morse complexes with coefficients in
-  `L` and in `K` is isomorphic to the Morse complex of the product with coefficients in `L ⊠ K`,
-  with `twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul` computing it on `c ⊗ d`.
-* `twistedMorseHomologyKunnethIso`: the Künneth isomorphism over a semisimple ring.
-* `twistedMorseHomologyToTor`: the map
-  `H^n(f ∘ Prod.fst + g ∘ Prod.snd) ⟶ ⨁_{p + q = n + 1} Tor₁(H^p(f; L), H^q(g; K))`.
-* `twistedMorseHomologyKunnethShortComplex`,
-  `twistedMorseHomologyKunnethShortComplex_shortExact`: the Künneth short exact sequence over a
-  principal ideal ring, when the fibres of `K` are projective.
-* `twistedMorseHomologyKunnethShortComplexSplitting`: its splitting when the fibres of `L` are
-  projective as well.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso)}`twistedMorseComplexTensorIso`:
+  the tensor product of the Morse complexes with coefficients in $`L` and in $`K` is isomorphic to
+  the Morse complex of the product with coefficients in $`L \boxtimes K`, with
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul)}`twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul`
+  computing it on $`c \otimes d`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethIso)}`twistedMorseHomologyKunnethIso`:
+  the Künneth isomorphism over a semisimple ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyToTor)}`twistedMorseHomologyToTor`:
+  the map $`H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd})`
+  $`\to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f; L), H^q(g; K))`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplex)}`twistedMorseHomologyKunnethShortComplex`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplex_shortExact)}`twistedMorseHomologyKunnethShortComplex_shortExact`:
+  the Künneth short exact sequence over a principal ideal ring, when the fibres of $`K` are
+  projective.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseHomologyKunnethShortComplexSplitting)}`twistedMorseHomologyKunnethShortComplexSplitting`:
+  its splitting when the fibres of $`L` are projective as well.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product is the tensor
   product of the Morse complexes).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients).
-* C. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.3 (the Künneth formula).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients).
+* C. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.3 (the Künneth formula).
 -/
 
 public section
@@ -162,7 +183,8 @@ variable {hXs hYs hf hg 𝔬 𝔬' L K}
 /-! ### The comparison in each degree -/
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- The comparison map on the summand `𝒦^p ⊗ ℒ^q`, sending `c ⊗ d` to `c ⊠ d`. -/
+/-- The comparison map on the summand $`\mathcal{K}^p \otimes \mathcal{L}^q`, sending $`c \otimes d`
+to $`c \boxtimes d`. -/
 private def toProdBilin (p q n : ℤ) (h : p + q = n) :
     (𝒦).X p →ₗ[S] (ℒ).X q →ₗ[S] (𝒫).X n :=
   LinearMap.codRestrict₂
@@ -181,8 +203,9 @@ private def toProdBilin (p q n : ℤ) (h : p + q = n) :
               (hYs.twistedMorseComplexToChains_mem q d)))⟩
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- The comparison map from the tensor product of the Morse complexes with coefficients in `L` and
-in `K` to the Morse complex of the product with coefficients in `L ⊠ K`, in degree `n`. -/
+/-- The comparison map from the tensor product of the Morse complexes with coefficients in {lean}`L`
+and in {lean}`K` to the Morse complex of the product with coefficients in $`L \boxtimes K`, in
+degree {lean}`n`. -/
 private def toProd (n : ℤ) : (𝒦 ⊗ ℒ).X n ⟶ (𝒫).X n :=
   mapBifunctorDesc fun p q h ↦
     ModuleCat.ofHom (TensorProduct.lift (toProdBilin hXs hYs hf hg 𝔬 𝔬' L K p q n h))
@@ -195,7 +218,8 @@ private theorem toProd_ιTensorObj_apply (p q n : ℤ) (h : p + q = n)
     (c := ComplexShape.up ℤ) (fun p q h ↦ ModuleCat.ofHom (TensorProduct.lift
       (toProdBilin hXs hYs hf hg 𝔬 𝔬' L K p q n h))) p q h).hom z)
 
-/-- Read among all chains, the comparison map sends `c ⊗ d` to the external product `c ⊠ d`. -/
+/-- Read among all chains, the comparison map sends $`c \otimes d` to the external product
+$`c \boxtimes d`. -/
 private theorem toChains_toProd_ιTensorObj_tmul (p q n : ℤ) (h : p + q = n) (c : (𝒦).X p)
     (d : (ℒ).X q) :
     (hPs).twistedMorseComplexToChains hPf 𝔬P (L.externalTensor K) n
@@ -206,7 +230,8 @@ private theorem toChains_toProd_ιTensorObj_tmul (p q n : ℤ) (h : p + q = n) (
   exact LinearMap.codRestrict₂_apply _ _ _ _ c d
 
 variable (hf) in
-/-- The cohomological degrees `-ind x` of the critical points `x` of `f`, a finite set. -/
+/-- The cohomological degrees $`-\operatorname{ind}(x)` of the critical points $`x` of {lean}`f`, a
+finite set. -/
 private def degreeSet : Finset ℤ :=
   (hf.finite_criticalPoints.image fun x : M ↦ -(manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)).toFinset
 
@@ -217,9 +242,9 @@ private theorem neg_mem_degreeSet (x : criticalPoints 𝓘(ℝ, E) f) :
   exact ⟨x, x.property, rfl⟩
 
 variable (hf hg 𝔬 𝔬' L K) in
-/-- The decomposition of a tensor product of chains by Morse index: `c ⊗ d` goes to the sum over
-the degrees `p` of the tensor products of the parts of `c` of degree `p` and of `d` of degree
-`n - p`. -/
+/-- The decomposition of a tensor product of chains by Morse index: $`c \otimes d` goes to the sum
+over the degrees $`p` of the tensor products of the parts of $`c` of degree $`p` and of {name}`d` of
+degree $`n - p`. -/
 private def fromTensorChains (n : ℤ) :
     (((x : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (x : M))) ⊗[S]
       ((y : criticalPoints 𝓘(ℝ, E') g) → K.obj (FundamentalGroupoid.mk (y : N)))) →ₗ[S]
@@ -229,9 +254,9 @@ private def fromTensorChains (n : ℤ) :
       (hYs.twistedMorseComplexOfChains hg 𝔬' K (n - p))
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- The comparison map from the Morse complex of the product with coefficients in `L ⊠ K` to the
-tensor product of the Morse complexes, in degree `n`: a chain of the product is written in
-`C(L) ⊗ C(K)` and decomposed by Morse index. -/
+/-- The comparison map from the Morse complex of the product with coefficients in $`L \boxtimes K`
+to the tensor product of the Morse complexes, in degree {lean}`n`: a chain of the product is written
+in $`C(L) \otimes C(K)` and decomposed by Morse index. -/
 private def fromProd (n : ℤ) : (𝒫).X n ⟶ (𝒦 ⊗ ℒ).X n :=
   haveI := hf.finite_criticalPoints.to_subtype
   haveI := hg.finite_criticalPoints.to_subtype
@@ -241,8 +266,9 @@ private def fromProd (n : ℤ) : (𝒫).X n ⟶ (𝒦 ⊗ ℒ).X n :=
 
 /-! ### The comparison is an isomorphism in each degree -/
 
-/-- Decomposing by Morse index the tensor product of the chains of an element of degree `p` and of
-an element of degree `q`, the only part is the summand of degrees `p` and `q`. -/
+/-- Decomposing by Morse index the tensor product of the chains of an element of degree {lean}`p`
+and of an element of degree {lean}`q`, the only part is the summand of degrees {lean}`p` and
+{lean}`q`. -/
 private theorem ιTensorObj_tmul_fromChains_toChains {p q q' n : ℤ} (h : p + q = n)
     (h' : p + q' = n) (c : (𝒦).X p) (d : (ℒ).X q) :
     (ιTensorObj 𝒦 ℒ p q' n h').hom
@@ -252,8 +278,9 @@ private theorem ιTensorObj_tmul_fromChains_toChains {p q q' n : ℤ} (h : p + q
   obtain rfl : q' = q := by omega
   rw [twistedMorseComplexOfChains_toChains]
 
-/-- Read among all chains, the comparison map sends the decomposition of `w` by Morse index to the
-part of index `-n` of the image of `w` among the chains with coefficients in `L ⊠ K`. -/
+/-- Read among all chains, the comparison map sends the decomposition of {lean}`w` by Morse index to
+the part of index $`-n` of the image of {lean}`w` among the chains with coefficients in
+$`L \boxtimes K`. -/
 private theorem toChains_toProd_fromTensorChains (n : ℤ)
     (w : ((x : criticalPoints 𝓘(ℝ, E) f) → L.obj (FundamentalGroupoid.mk (x : M))) ⊗[S]
       ((y : criticalPoints 𝓘(ℝ, E') g) → K.obj (FundamentalGroupoid.mk (y : N)))) :
@@ -290,7 +317,7 @@ private theorem toChains_toProd_fromTensorChains (n : ℤ)
     rw [map_add, map_add]
     exact (map_add _ _ _).trans ((congrArg₂ (· + ·) hx hy).trans (by rw [← map_add, ← map_add]))
 
-/-- The comparison map followed by its inverse is the identity on `c ⊗ d`. -/
+/-- The comparison map followed by its inverse is the identity on $`c \otimes d`. -/
 private theorem fromProd_toProd_ιTensorObj_tmul (p q n : ℤ) (h : p + q = n) (c : (𝒦).X p)
     (d : (ℒ).X q) :
     (fromProd hXs hYs hf hg 𝔬 𝔬' L K n).hom
@@ -338,7 +365,7 @@ private theorem fromProd_toProd_ιTensorObj_tmul (p q n : ℤ) (h : p + q = n) (
           (by rw [map_zero, TensorProduct.zero_tmul, map_zero])
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- The comparison in degree `n` is an isomorphism. -/
+/-- The comparison in degree {lean}`n` is an isomorphism. -/
 private def degreeIso (n : ℤ) : (𝒦 ⊗ ℒ).X n ≅ (𝒫).X n where
   hom := toProd hXs hYs hf hg 𝔬 𝔬' L K n
   inv := fromProd hXs hYs hf hg 𝔬 𝔬' L K n
@@ -396,22 +423,22 @@ private theorem toProd_comm (n : ℤ) :
 /-! ### The tensor product of the Morse complexes with local coefficients -/
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- **The Morse complex of a product with local coefficients is the tensor product of the Morse
-complexes.** For Morse–Smale pseudo-gradients `X` on `M` and `Y` on `N`, adapted to Morse functions
-`f` and `g`, with orientation data `𝔬` and `𝔬'`, and local coefficient systems `L` on `M` and `K`
-on `N`, the tensor product of the Morse complexes of
-`(f, X)` with coefficients in `L` and of `(g, Y)` with coefficients in `K` is isomorphic to the
-Morse complex of the separated sum `f ∘ Prod.fst + g ∘ Prod.snd` with the product field `(X, Y)`,
-the product orientation data `𝔬.prod 𝔬'` and coefficients in `L ⊠ K`. On `c ⊗ d` it is the
-external product `c ⊠ d` of chains
-(`twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul`). -/
+/-- *The Morse complex of a product with local coefficients is the tensor product of the Morse
+complexes.* For Morse–Smale pseudo-gradients {name}`X` on {lean}`M` and {lean}`Y` on {lean}`N`,
+adapted to Morse functions {lean}`f` and {lean}`g`, with orientation data {lean}`𝔬` and {lean}`𝔬'`,
+and local coefficient systems {lean}`L` on {lean}`M` and {lean}`K` on {lean}`N`, the tensor product
+of the Morse complexes of $`(f, X)` with coefficients in {lean}`L` and of $`(g, Y)` with
+coefficients in {lean}`K` is isomorphic to the Morse complex of the separated sum
+{lean}`f ∘ Prod.fst + g ∘ Prod.snd` with the product field $`(X, Y)`, the product orientation data
+{lean}`𝔬.prod 𝔬'` and coefficients in $`L \boxtimes K`. On $`c \otimes d` it is the external product
+$`c \boxtimes d` of chains ({forward}`twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul`). -/
 def twistedMorseComplexTensorIso : 𝒦 ⊗ ℒ ≅ 𝒫 :=
   Hom.isoOfComponents (degreeIso hXs hYs hf hg 𝔬 𝔬' L K) <| by
     rintro n _ rfl
     exact toProd_comm n
 
-/-- `twistedMorseComplexTensorIso` sends `c ⊗ d` to the external product `c ⊠ d` of chains, read
-among all chains with coefficients in `L ⊠ K`. -/
+/-- {name}`twistedMorseComplexTensorIso` sends $`c \otimes d` to the external product
+$`c \boxtimes d` of chains, read among all chains with coefficients in $`L \boxtimes K`. -/
 theorem twistedMorseComplexTensorIso_hom_f_ιTensorObj_tmul (p q n : ℤ) (h : p + q = n)
     (c : (𝒦).X p) (d : (ℒ).X q) :
     ((hPs).twistedMorseComplexXEquiv hPf 𝔬P (L.externalTensor K) n
@@ -431,20 +458,21 @@ section Kunneth
 variable [IsSemisimpleRing S]
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- **The Künneth isomorphism for Morse cohomology with local coefficients**
-`⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K) ≅ H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)`,
-over a semisimple commutative ring `S`, for instance a field. It is the algebraic Künneth map of
-the Morse complexes with coefficients in `L` and in `K`, induced by the homology cross product,
-which is an isomorphism over `S`, followed by the map induced on cohomology by the isomorphism
-`twistedMorseComplexTensorIso` of cochain complexes. -/
+/-- *The Künneth isomorphism for Morse cohomology with local coefficients*
+$`\bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)`
+$`\cong H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`,
+over a semisimple commutative ring {lean}`S`, for instance a field. It is the algebraic Künneth
+map of the Morse complexes with coefficients in {lean}`L` and in {lean}`K`, induced by the homology
+cross product, which is an isomorphism over {lean}`S`, followed by the map induced on cohomology by
+the isomorphism {name}`twistedMorseComplexTensorIso` of cochain complexes. -/
 def twistedMorseHomologyKunnethIso (n : ℤ) :
     GradedObject.Monoidal.tensorObj (fun p ↦ (𝒦).homology p) (fun q ↦ (ℒ).homology q) n ≅
       (𝒫).homology n :=
   asIso (homologyKunneth 𝒦 ℒ n) ≪≫
     (homologyFunctor _ _ n).mapIso (twistedMorseComplexTensorIso hXs hYs hf hg 𝔬 𝔬' L K)
 
-/-- On the summand `H^p(f, X; L) ⊗ H^q(g, Y; K)`, the Künneth isomorphism is the homology cross
-product followed by the map induced by `twistedMorseComplexTensorIso`. -/
+/-- On the summand $`H^p(f, X; L) \otimes H^q(g, Y; K)`, the Künneth isomorphism is the homology
+cross product followed by the map induced by {name}`twistedMorseComplexTensorIso`. -/
 @[reassoc (attr := simp)]
 theorem ι_twistedMorseHomologyKunnethIso_hom (p q n : ℤ) (h : p + q = n) :
     GradedObject.Monoidal.ιTensorObj (fun p ↦ (𝒦).homology p) (fun q ↦ (ℒ).homology q) p q n h ≫
@@ -464,18 +492,21 @@ section TorKunneth
 variable [NoZeroDivisors S] [IsPrincipalIdealRing S] [∀ y, Module.Projective S (K.obj y)]
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- The map `H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K) ⟶
-⨁_{p + q = n + 1} Tor₁(H^p(f, X; L), H^q(g, Y; K))` of the Künneth sequence of Morse cohomology
-with local coefficients: the map induced on cohomology by the inverse of
-`twistedMorseComplexTensorIso`, followed by the map to `Tor₁` of the algebraic Künneth sequence of
-cochain complexes (`CochainComplex.homologyToTor`). -/
+/-- The map
+$`H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`
+$`\to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f, X; L), H^q(g, Y; K))`
+of the Künneth sequence of Morse cohomology with local coefficients: the map induced on cohomology
+by the inverse of {name}`twistedMorseComplexTensorIso`, followed by the map to
+$`\operatorname{Tor}_1` of the algebraic Künneth sequence of cochain complexes
+({name}`CochainComplex.homologyToTor`). -/
 def twistedMorseHomologyToTor (n : ℤ) :
     (𝒫).homology n ⟶ CochainComplex.homologyTor 𝒦 ℒ (n + 1) :=
   homologyMap (twistedMorseComplexTensorIso hXs hYs hf hg 𝔬 𝔬' L K).inv n ≫
     CochainComplex.homologyToTor 𝒦 ℒ n
 
-/-- The map induced by `twistedMorseComplexTensorIso` followed by the map to `Tor₁` of Morse
-cohomology with local coefficients is the map to `Tor₁` of the algebraic Künneth sequence. -/
+/-- The map induced by {name}`twistedMorseComplexTensorIso` followed by the map to
+$`\operatorname{Tor}_1` of Morse cohomology with local coefficients is the map to
+$`\operatorname{Tor}_1` of the algebraic Künneth sequence. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_twistedMorseComplexTensorIso_hom_comp_twistedMorseHomologyToTor (n : ℤ) :
     homologyMap (twistedMorseComplexTensorIso hXs hYs hf hg 𝔬 𝔬' L K).hom n ≫
@@ -486,10 +517,12 @@ theorem homologyMap_twistedMorseComplexTensorIso_hom_comp_twistedMorseHomologyTo
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
 /-- The Künneth short complex of Morse cohomology with local coefficients,
-`⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K) ⟶ H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)`
-`  ⟶ ⨁_{p + q = n + 1} Tor₁(H^p(f, X; L), H^q(g, Y; K))`. Its first map is the homology cross
-product (the algebraic Künneth map `HomologicalComplex.homologyKunneth`) followed by the map induced
-by `twistedMorseComplexTensorIso`, and its second map is `twistedMorseHomologyToTor`. -/
+$`\bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)`
+$`\to H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`
+$`\to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f, X; L), H^q(g, Y; K))`. Its first map is
+the homology cross product (the algebraic Künneth map {name}`HomologicalComplex.homologyKunneth`)
+followed by the map induced by {name}`twistedMorseComplexTensorIso`, and its second map is
+{name}`twistedMorseHomologyToTor`. -/
 abbrev twistedMorseHomologyKunnethShortComplex (n : ℤ) : ShortComplex (ModuleCat.{w} S) :=
   ShortComplex.mk
     (homologyKunneth 𝒦 ℒ n ≫
@@ -502,7 +535,7 @@ abbrev twistedMorseHomologyKunnethShortComplex (n : ℤ) : ShortComplex (ModuleC
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
 /-- The algebraic Künneth short complex of the Morse complexes with local coefficients is that of
 Morse cohomology with local coefficients, through the isomorphism induced on cohomology by
-`twistedMorseComplexTensorIso`. -/
+{name}`twistedMorseComplexTensorIso`. -/
 private def kunnethShortComplexIso (n : ℤ) :
     CochainComplex.homologyKunnethShortComplex 𝒦 ℒ n ≅
       twistedMorseHomologyKunnethShortComplex hXs hYs hf hg 𝔬 𝔬' L K n :=
@@ -512,18 +545,20 @@ private def kunnethShortComplexIso (n : ℤ) :
     ((homologyMap_twistedMorseComplexTensorIso_hom_comp_twistedMorseHomologyToTor n).trans
       (Category.comp_id _).symm)
 
-/-- **The Künneth theorem for Morse cohomology with local coefficients.** For Morse–Smale
-pseudo-gradients `X` on `M` and `Y` on `N` with orientation data, over a principal ideal ring `S`
-without zero divisors, such as `ℤ`, and local coefficient systems `L` on `M` and `K` on `N`,
-where every fibre of `K` is a projective `S`-module, the
-sequence
+/-- *The Künneth theorem for Morse cohomology with local coefficients.* For Morse–Smale
+pseudo-gradients {name}`X` on {lean}`M` and {lean}`Y` on {lean}`N` with orientation data, over a
+principal ideal ring {lean}`S` without zero divisors, such as $`\mathbb{Z}`, and local coefficient
+systems {lean}`L` on {lean}`M` and {lean}`K` on {lean}`N`, where every fibre of {lean}`K` is a
+projective {lean}`S`-module, the sequence
 
-`0 ⟶ ⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K) ⟶ H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)`
-`  ⟶ ⨁_{p + q = n + 1} Tor₁(H^p(f, X; L), H^q(g, Y; K)) ⟶ 0`
+$`0 \to \bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)`
+$`\to H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)`
+$`\to \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f, X; L), H^q(g, Y; K)) \to 0`
 
-of Morse cohomology with local coefficients, with the product field and the product orientation
-data on `M × N`, is exact. In the homological degrees `H_k = H^{-k}` of Morse homology with local
-coefficients, its last term is `⨁_{a + b = k - 1} Tor₁(H_a(f, X; L), H_b(g, Y; K))`. -/
+of Morse cohomology with local coefficients, with the product field and the product orientation data
+on $`M \times N`, is exact. In the homological degrees $`H_k = H^{-k}` of Morse homology with local
+coefficients, its last term is
+$`\bigoplus_{a + b = k - 1} \operatorname{Tor}_1(H_a(f, X; L), H_b(g, Y; K))`. -/
 theorem twistedMorseHomologyKunnethShortComplex_shortExact (n : ℤ) :
     (twistedMorseHomologyKunnethShortComplex hXs hYs hf hg 𝔬 𝔬' L K n).ShortExact :=
   ShortComplex.shortExact_of_iso (kunnethShortComplexIso hXs hYs hf hg 𝔬 𝔬' L K n)
@@ -532,13 +567,14 @@ theorem twistedMorseHomologyKunnethShortComplex_shortExact (n : ℤ) :
 variable [∀ x, Module.Projective S (L.obj x)]
 
 variable (hXs hYs hf hg 𝔬 𝔬' L K) in
-/-- **The Künneth sequence of Morse cohomology with local coefficients splits** when the fibres of
-`L` are projective as well, so that `H^n(f ∘ Prod.fst + g ∘ Prod.snd, (X, Y); L ⊠ K)` is the direct
-sum of `⨁_{p + q = n} H^p(f, X; L) ⊗ H^q(g, Y; K)` and
-`⨁_{p + q = n + 1} Tor₁(H^p(f, X; L), H^q(g, Y; K))`.
-The splitting is transported from that of the algebraic Künneth sequence
-(`CochainComplex.homologyKunnethShortComplexSplitting`), which is built from chosen splittings of
-the cycles and is not natural. -/
+/-- *The Künneth sequence of Morse cohomology with local coefficients splits* when the fibres of
+{lean}`L` are projective as well, so that
+$`H^n(f \circ \operatorname{Prod.fst} + g \circ \operatorname{Prod.snd}, (X, Y); L \boxtimes K)` is
+the direct sum of $`\bigoplus_{p + q = n} H^p(f, X; L) \otimes H^q(g, Y; K)` and
+$`\bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(f, X; L), H^q(g, Y; K))`. The splitting is
+transported from that of the algebraic Künneth sequence
+({name}`CochainComplex.homologyKunnethShortComplexSplitting`), which is built from chosen splittings
+of the cycles and is not natural. -/
 def twistedMorseHomologyKunnethShortComplexSplitting (n : ℤ) :
     (twistedMorseHomologyKunnethShortComplex hXs hYs hf hg 𝔬 𝔬' L K n).Splitting :=
   (CochainComplex.homologyKunnethShortComplexSplitting 𝒦 ℒ n).ofIso

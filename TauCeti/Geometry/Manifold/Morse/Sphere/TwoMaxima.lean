@@ -11,82 +11,97 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Saddle
 import TauCeti.Algebra.Homology.ModuleCat.HomologyOfDEqZero
 import TauCeti.Analysis.Calculus.Deriv.SignChange
 import TauCeti.Geometry.Manifold.Morse.Stable.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse complex of the sphere with two maxima
 
-Let `u` and `v` be orthogonal unit vectors of a real inner product space of dimension `n + 1`, and
-`0 < t < 2`. Write `hᵤ = sphereHeight u` for the height function `x ↦ ⟪x, u⟫` on the sphere `Sⁿ`.
-On `Sⁿ` the function `f = hᵤ² + t hᵥ` (`TauCeti.isMorse_sphereHeight_sq_add_smul_sphereHeight`)
-has a minimum `-v` of index `0`, a saddle `v` of index `n - 1` and two maxima
-`m₁, m₂ = ±√(1 - t² / 4) u + (t / 2) v` of index `n`. For `n ≥ 2`, this file computes its Morse
-complex, over `ℤ` and modulo two, for every adapted pseudo-gradient `X` and every choice of
-orientations of the unstable manifolds. (For `n = 1` the saddle and the minimum both have index
-`0`.) On `S²` it is the complex `ℤ² → ℤ → ℤ` of a sphere with two maxima, one saddle and one
+Let $`u` and $`v` be orthogonal unit vectors of a real inner product space of dimension $`n + 1`,
+and $`0 < t < 2`. Write $`h_u = \operatorname{sphereHeight}(u)` for the height function
+$`x \mapsto \langle x, u\rangle` on the sphere $`S^n`. On $`S^n` the function $`f = h_u^2 + t h_v`
+({name}`TauCeti.isMorse_sphereHeight_sq_add_smul_sphereHeight`) has a minimum $`-v` of index $`0`, a
+saddle $`v` of index $`n - 1` and two maxima $`m_1, m_2 = \pm\sqrt{1 - t^2 / 4} u + (t / 2) v` of
+index $`n`. For $`n \ge 2`, this file computes its Morse complex, over $`\mathbb{Z}` and modulo two,
+for every adapted pseudo-gradient $`X` and every choice of orientations of the unstable manifolds.
+(For $`n = 1` the saddle and the minimum both have index $`0`.) On $`S^2` it is the complex
+$`\mathbb{Z}^2 \to \mathbb{Z} \to \mathbb{Z}` of a sphere with two maxima, one saddle and one
 minimum.
 
-* `X` is Morse–Smale whatever its choice, since the saddle is the only critical point of index
-  neither `0` nor `n`.
-* **Exactly one trajectory runs from each maximum to the saddle.** The stable manifold of the
-  saddle is a line through `v` whose two halves are trajectories. Along a trajectory into the
-  saddle `f > t`, whereas `f = t hᵥ ≤ t` on the great sphere `hᵤ = 0`; so a trajectory into the
-  saddle stays on one side of `hᵤ = 0` and comes from the maximum on that side. The two halves lie
-  on opposite sides: in a Morse chart at `v` the stable line is the coordinate line of positive
-  weight, along which `f = t + r² / 2 ≤ hᵤ² + t`, so `hᵤ` has a nonzero derivative along it.
-* So the boundary of `mᵢ` is `εᵢ v` with a sign `εᵢ = ±1`. The boundary of the saddle vanishes:
-  for `n = 2` its two trajectories to the minimum carry opposite signs (see
-  `IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`), and for `n > 2` no
-  critical point has index `n - 2`.
+* $`X` is Morse–Smale whatever its choice, since the saddle is the only critical point of index
+  neither $`0` nor $`n`.
+* *Exactly one trajectory runs from each maximum to the saddle.* The stable manifold of the saddle
+  is a line through $`v` whose two halves are trajectories. Along a trajectory into the saddle
+  $`f > t`, whereas $`f = t h_v \le t` on the great sphere $`h_u = 0`; so a trajectory into the
+  saddle stays on one side of $`h_u = 0` and comes from the maximum on that side. The two halves lie
+  on opposite sides: in a Morse chart at $`v` the stable line is the coordinate line of positive
+  weight, along which $`f = t + r^2 / 2 \le h_u^2 + t`, so $`h_u` has a nonzero derivative along it.
+* So the boundary of $`m_i` is $`\varepsilon_i v` with a sign $`\varepsilon_i = \pm1`. The boundary
+  of the saddle vanishes: for $`n = 2` its two trajectories to the minimum carry opposite signs (see
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_zero`),
+  and for $`n > 2` no critical point has index $`n - 2`.
 
-Hence the integral Morse boundary sends a chain `c` to `(ε₁ c(m₁) + ε₂ c(m₂)) v`. Its boundaries
-are the multiples of `v`, and a chain is a cycle exactly when `ε₁ c(m₁) + ε₂ c(m₂) = 0`.
-Reversing the orientations of the maxima where needed makes `ε₁ = ε₂ = 1`, and then the signed sum
-`m₁ - m₂` of the maxima is a cycle. Modulo two the boundary sends `c` to `(c(m₁) + c(m₂)) v`,
-unlike that of the torus or of `ℝℙ²`, which vanishes.
+Hence the integral Morse boundary sends a chain $`c` to
+$`(\varepsilon_1 c(m_1) + \varepsilon_2 c(m_2)) v`. Its boundaries are the multiples of $`v`, and a
+chain is a cycle exactly when $`\varepsilon_1 c(m_1) + \varepsilon_2 c(m_2) = 0`. Reversing the
+orientations of the maxima where needed makes $`\varepsilon_1 = \varepsilon_2 = 1`, and then the
+signed sum $`m_1 - m_2` of the maxima is a cycle. Modulo two the boundary sends $`c` to
+$`(c(m_1) + c(m_2)) v`, unlike that of the torus or of $`\mathbb{R}P^2`, which vanishes.
 
-Since every boundary is a multiple of `v` and the boundary of `v` vanishes, the integral Morse
-boundary squares to zero for every `n ≥ 2`, with coefficients in any ring `R`, directly. Every
+Since every boundary is a multiple of $`v` and the boundary of $`v` vanishes, the integral Morse
+boundary squares to zero for every $`n \ge 2`, with coefficients in any ring $`R`, directly. Every
 adapted pseudo-gradient is Morse–Smale, and the integral Morse chain complex
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex` has the homology of `Sⁿ`: `R` in
-degrees `0` and `n` and zero in every other degree. In degree `n` the cycles are the multiples of
-`ε₁ m₁ - ε₂ m₂`, nothing has index `n + 1`, and the homology is the module of these cycles. In
-degree `n - 1` the saddle is both a cycle and the boundary `∂ (ε₁ m₁)`. On `S²` over `ℤ` this is
-`H₂ = ℤ`, generated by `m₁ - m₂` once `ε₁ = ε₂ = 1`, `H₁ = 0` and `H₀ = ℤ`. Forgetting the signs
-would give `∂ m₁ = ∂ m₂ = v` but `∂ v = 2 (-v)`, and `H₀ = ℤ / 2`.
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex` has the homology of $`S^n`:
+$`R` in degrees $`0` and $`n` and zero in every other degree. In degree $`n` the cycles are the
+multiples of $`\varepsilon_1 m_1 - \varepsilon_2 m_2`, nothing has index $`n + 1`, and the homology
+is the module of these cycles. In degree $`n - 1` the saddle is both a cycle and the boundary
+$`\partial (\varepsilon_1 m_1)`. On $`S^2` over $`\mathbb{Z}` this is $`H_2 = \mathbb{Z}`, generated
+by $`m_1 - m_2` once $`\varepsilon_1 = \varepsilon_2 = 1`, $`H_1 = 0` and $`H_0 = \mathbb{Z}`.
+Forgetting the signs would give $`\partial m_1 = \partial m_2 = v` but $`\partial v = 2 (-v)`, and
+$`H_0 = \mathbb{Z} / 2`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `mem_unstableSet_iff_sphereHeight_mul_sphereHeight_pos`: a point of the stable manifold of
-  the saddle lies on a trajectory from the maximum `m` exactly when it is on the side of `m`.
-* `exists_unstableSet_inter_stableSet_eq_orbit_sphereHeight_sq_add_smul_sphereHeight` and
-  `ncard_morseTrajectorySlice_sphereHeight_sq_add_smul_sphereHeight`: the trajectories from a
-  maximum to the saddle form one orbit, so exactly one trajectory.
-* `isMorseSmale_sphereHeight_sq_add_smul_sphereHeight`: every adapted pseudo-gradient is
-  Morse–Smale.
-* `signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or_eq_neg_one` and
-  `signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero`: the integral boundary
-  coefficients.
-* `signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`: the integral Morse boundary, with
-  its cycles (`signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff`) and its
-  boundaries (`range_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`).
-* `exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq`: for suitable
-  orientations of the maxima, `∂ c = (c(m₁) + c(m₂)) v`, so `m₁ - m₂` is a cycle.
-* `IsMorseSmale.morseBoundary_sphereHeight_sq_add_smul_sphereHeight`: the mod-two Morse boundary.
-* `signedMorseBoundary_comp_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`: the integral
-  Morse boundary squares to zero.
-* `nonempty_linearEquiv_homology_zero_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight`,
-  `nonempty_linearEquiv_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight` and
-  `isZero_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight`: the integral Morse
-  homology is `R` in degrees `0` and `n` and vanishes in every other degree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_unstableSet_iff_sphereHeight_mul_sphereHeight_pos)}`mem_unstableSet_iff_sphereHeight_mul_sphereHeight_pos`:
+  a point of the stable manifold of the saddle lies on a trajectory from the maximum $`m` exactly
+  when it is on the side of $`m`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_unstableSet_inter_stableSet_eq_orbit_sphereHeight_sq_add_smul_sphereHeight)}`exists_unstableSet_inter_stableSet_eq_orbit_sphereHeight_sq_add_smul_sphereHeight`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.ncard_morseTrajectorySlice_sphereHeight_sq_add_smul_sphereHeight)}`ncard_morseTrajectorySlice_sphereHeight_sq_add_smul_sphereHeight`:
+  the trajectories from a maximum to the saddle form one orbit, so exactly one trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isMorseSmale_sphereHeight_sq_add_smul_sphereHeight)}`isMorseSmale_sphereHeight_sq_add_smul_sphereHeight`:
+  every adapted pseudo-gradient is Morse–Smale.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or_eq_neg_one)}`signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or_eq_neg_one`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero)}`signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero`:
+  the integral boundary coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight)}`signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`:
+  the integral Morse boundary, with its cycles
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff)}`signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff`)
+  and its boundaries
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.range_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight)}`range_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq)}`exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq`:
+  for suitable orientations of the maxima, $`\partial c = (c(m_1) + c(m_2)) v`, so $`m_1 - m_2` is a
+  cycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_sphereHeight_sq_add_smul_sphereHeight)}`IsMorseSmale.morseBoundary_sphereHeight_sq_add_smul_sphereHeight`:
+  the mod-two Morse boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight)}`signedMorseBoundary_comp_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight`:
+  the integral Morse boundary squares to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_zero_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight)}`nonempty_linearEquiv_homology_zero_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight)}`nonempty_linearEquiv_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight)}`isZero_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight`:
+  the integral Morse homology is $`R` in degrees $`0` and $`n` and vanishes in every other degree.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the sphere with two maxima, and why the integral Morse
   complex needs signs).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex and its computation for simple examples).
 -/
 
@@ -100,10 +115,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {u v : sphere (0 : E) 1} {t : ℝ}
 
-/-! ### Values of `hᵤ² + t hᵥ` -/
+/-! ### Values of $`h_u^2 + t h_v` -/
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- Where `hᵤ` vanishes, `hᵤ² + t hᵥ = t hᵥ` is at most `t`, for `t ≥ 0`. -/
+/-- Where $`h_u` vanishes, $`h_u^2 + t h_v = t h_v` is at most {lean}`t`, for $`t \ge 0`. -/
 private theorem apply_le_of_sphereHeight_eq_zero (ht : 0 ≤ t) {x : sphere (0 : E) 1}
     (hx : sphereHeight u x = 0) : (sphereHeight u ^ 2 + t • sphereHeight v) x ≤ t := by
   simp only [Pi.add_apply, Pi.pow_apply, Pi.smul_apply, smul_eq_mul, hx]
@@ -120,8 +135,8 @@ private theorem apply_neg_self (huv : ⟪(u : E), (v : E)⟫ = 0) :
   simp [sphereHeight_apply, real_inner_comm, huv, inner_neg_left]
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- Two points of the sphere with `hᵥ = t / 2` and the same value of `hᵤ`, with
-`hᵤ² = 1 - t² / 4`, are equal: both lie in the plane spanned by `u` and `v`. -/
+/-- Two points of the sphere with $`h_v = t / 2` and the same value of $`h_u`, with
+$`h_u^2 = 1 - t^2 / 4`, are equal: both lie in the plane spanned by {lean}`u` and {lean}`v`. -/
 private theorem eq_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0) {x y : sphere (0 : E) 1}
     (hx : sphereHeight v x = t / 2 ∧ sphereHeight u x ^ 2 = 1 - t ^ 2 / 4)
     (hy : sphereHeight v y = t / 2) (hxy : sphereHeight u x = sphereHeight u y) : x = y := by
@@ -131,10 +146,11 @@ private theorem eq_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0) {x y : 
     (by rw [hy, ← hxy, hx.2]; ring)
   exact Subtype.ext (by rw [h₁, h₂, hxy, hx.1, hy])
 
-/-! ### The critical points of `hᵤ² + t hᵥ` -/
+/-! ### The critical points of $`h_u^2 + t h_v` -/
 
-/-- The critical points of `hᵤ² + t hᵥ`, for `0 < t < 2`, with their Morse indices: the saddle `v`
-of index `n - 1`, the minimum `-v` of index `0` and the two maxima of index `n`. -/
+/-- The critical points of $`h_u^2 + t h_v`, for $`0 < t < 2`, with their Morse indices: the saddle
+{lean}`v` of index $`n - 1`, the minimum $`-v` of index $`0` and the two maxima of index {lean}`n`.
+-/
 private theorem mem_criticalPoints_cases (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t)
     (ht₂ : t < 2) {x : sphere (0 : E) 1}
     (hx : x ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)) :
@@ -150,19 +166,19 @@ private theorem mem_criticalPoints_cases (huv : ⟪(u : E), (v : E)⟫ = 0) (ht�
   · exact Or.inr (Or.inr ⟨h1, h2, manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_of_eq
       huv h1 h2 (by nlinarith)⟩)
 
-/-- `hᵤ² + t hᵥ` is a Morse function for `0 < t < 2`. -/
+/-- $`h_u^2 + t h_v` is a Morse function for $`0 < t < 2`. -/
 private theorem isMorse_sphereHeight_sq_add_smul_sphereHeight_of_lt (huv : ⟪(u : E), (v : E)⟫ = 0)
     (ht₀ : 0 < t) (ht₂ : t < 2) : IsMorse (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) :=
   isMorse_sphereHeight_sq_add_smul_sphereHeight huv ht₀.ne' (by nlinarith)
 
-/-- The saddle `v` is a critical point of `hᵤ² + t hᵥ`. -/
+/-- The saddle {lean}`v` is a critical point of $`h_u^2 + t h_v`. -/
 private theorem mfderiv_sphereHeight_sq_add_smul_sphereHeight_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : t ≠ 0) :
     mfderiv (𝓡 n) 𝓘(ℝ) (sphereHeight u ^ 2 + t • sphereHeight v) v = 0 :=
   mem_criticalPoints_iff_mfderiv_eq_zero.1
     ((mem_criticalPoints_sphereHeight_sq_add_smul_sphereHeight_iff huv ht₀).2 (Or.inl rfl))
 
-/-- For `n ≥ 1`, the saddle `v` has index one less than the dimension of the sphere. -/
+/-- For $`n \ge 1`, the saddle {lean}`v` has index one less than the dimension of the sphere. -/
 private theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_self_add_one
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2) (hn : 1 ≤ n) :
     manifoldMorseIndex (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) v + 1 =
@@ -171,7 +187,7 @@ private theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_self_ad
     finrank_euclideanSpace_fin]
   omega
 
-/-- A critical point of `hᵤ² + t hᵥ` with `hᵥ = t / 2` is one of the two maxima. -/
+/-- A critical point of $`h_u^2 + t h_v` with $`h_v = t / 2` is one of the two maxima. -/
 private theorem sq_sphereHeight_of_mem_criticalPoints (huv : ⟪(u : E), (v : E)⟫ = 0)
     (ht₀ : 0 < t) (ht₂ : t < 2) {x : sphere (0 : E) 1}
     (hx : x ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v))
@@ -185,7 +201,8 @@ private theorem sq_sphereHeight_of_mem_criticalPoints (huv : ⟪(u : E), (v : E)
     linarith
   · exact ⟨h2, hi⟩
 
-/-- Any critical point of `hᵤ² + t hᵥ` with `hᵥ = t / 2` is one of two distinct such points. -/
+/-- Any critical point of $`h_u^2 + t h_v` with $`h_v = t / 2` is one of two distinct such points.
+-/
 private theorem eq_or_eq_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t)
     (ht₂ : t < 2) {x m₁ m₂ : sphere (0 : E) 1}
     (hx : x ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v))
@@ -221,10 +238,11 @@ namespace IsAdaptedPseudoGradient
 
 variable [FiniteDimensional ℝ E] {X : (x : sphere (0 : E) 1) → TangentSpace (𝓡 n) x}
 
-/-- **Trajectories into the saddle come from the maximum on their side.** Let `y` be a point of
-`W^s(v)` other than `v`, on a trajectory leaving the critical point `m`. Then `m` is one of the two
-maxima, and `hᵤ y` has the sign of `hᵤ m`. Along the trajectory `f > t` before `y`, whereas
-`f ≤ t` on the great sphere `hᵤ = 0`, so the trajectory never crosses it. -/
+/-- *Trajectories into the saddle come from the maximum on their side.* Let {lean}`y` be a point of
+$`W^s(v)` other than {lean}`v`, on a trajectory leaving the critical point {lean}`m`. Then {lean}`m`
+is one of the two maxima, and $`h_u y` has the sign of $`h_u m`. Along the trajectory $`f > t`
+before {lean}`y`, whereas $`f \le t` on the great sphere $`h_u = 0`, so the trajectory never crosses
+it. -/
 private theorem isMax_and_pos_of_mem_unstableSet_inter_stableSet
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X)
@@ -273,10 +291,10 @@ private theorem isMax_and_pos_of_mem_unstableSet_inter_stableSet
     simpa using hX.antitone_flow y (Set.mem_Iic.1 hs)
   linarith [hval.1]
 
-/-- **The stable manifold of the saddle reaches both sides of `hᵤ = 0`.** Near the saddle `v`, the
-stable manifold is the coordinate line of positive weight of a Morse chart, along which
-`f = t + r² / 2`. Since `f ≤ hᵤ² + t`, the function `hᵤ` grows at least linearly along this line,
-so it is not a local extremum of `hᵤ` there and the line has points on both sides. -/
+/-- *The stable manifold of the saddle reaches both sides of $`h_u = 0`.* Near the saddle {lean}`v`,
+the stable manifold is the coordinate line of positive weight of a Morse chart, along which
+$`f = t + r^2 / 2`. Since $`f \le h_u^2 + t`, the function $`h_u` grows at least linearly along this
+line, so it is not a local extremum of $`h_u` there and the line has points on both sides. -/
 private theorem exists_mem_stableSet_sphereHeight_neg_and_pos
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2) (hn : 1 ≤ n)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X) :
@@ -331,10 +349,10 @@ private theorem exists_mem_stableSet_sphereHeight_neg_and_pos
   obtain ⟨r', hr', hrs'⟩ := (hp.and_eventually hmem).exists
   exact ⟨⟨γ r, hrs, hr.trans_eq h0⟩, ⟨γ r', hrs', h0.symm.trans_lt hr'⟩⟩
 
-/-- **The trajectories from a maximum into the saddle are those on its side.** Let `m` be one of
-the two maxima of `hᵤ² + t hᵥ`, the points with `hᵥ = t / 2` and `hᵤ² = 1 - t² / 4`. A point `y`
-of the stable manifold of the saddle `v` lies on a trajectory from `m` exactly when `hᵤ y` has the
-sign of `hᵤ m`. The saddle itself satisfies neither condition. -/
+/-- *The trajectories from a maximum into the saddle are those on its side.* Let {lean}`m` be one of
+the two maxima of $`h_u^2 + t h_v`, the points with $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4`. A
+point {lean}`y` of the stable manifold of the saddle {lean}`v` lies on a trajectory from {lean}`m`
+exactly when $`h_u y` has the sign of $`h_u m`. The saddle itself satisfies neither condition. -/
 theorem mem_unstableSet_iff_sphereHeight_mul_sphereHeight_pos
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X)
@@ -367,10 +385,10 @@ theorem mem_unstableSet_iff_sphereHeight_mul_sphereHeight_pos
       nlinarith
   rwa [eq_of_sphereHeight_eq huv ⟨h1', h2'⟩ h1 hsame] at hym'
 
-/-- **A single trajectory from each maximum into the saddle.** For `n ≥ 1`, `0 < t < 2` and a
-maximum `m` of `hᵤ² + t hᵥ`, the trajectories of any adapted pseudo-gradient from `m` to the saddle
-`v` form a single orbit. The stable manifold of `v` is a line, whose two halves lie on the two
-sides of `hᵤ = 0` and so come from the two different maxima. -/
+/-- *A single trajectory from each maximum into the saddle.* For $`n \ge 1`, $`0 < t < 2` and a
+maximum {lean}`m` of $`h_u^2 + t h_v`, the trajectories of any adapted pseudo-gradient from
+{lean}`m` to the saddle {lean}`v` form a single orbit. The stable manifold of {lean}`v` is a line,
+whose two halves lie on the two sides of $`h_u = 0` and so come from the two different maxima. -/
 theorem exists_unstableSet_inter_stableSet_eq_orbit_sphereHeight_sq_add_smul_sphereHeight
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2) (hn : 1 ≤ n)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X)
@@ -400,9 +418,10 @@ theorem exists_unstableSet_inter_stableSet_eq_orbit_sphereHeight_sq_add_smul_sph
     (manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_self_add_one huv ht₀ ht₂ hn)
     ⟨(hiff hy).2 hpos, hy⟩ hz hzv fun h ↦ ((hiff hz).1 h).not_gt hneg⟩
 
-/-- **One trajectory from each maximum to the saddle.** For `n ≥ 1`, `0 < t < 2`, a maximum `m`
-of `hᵤ² + t hᵥ` and any adapted pseudo-gradient, exactly one trajectory runs from `m` to the saddle
-`v`: the middle-level slice of these trajectories is a single point. -/
+/-- *One trajectory from each maximum to the saddle.* For $`n \ge 1`, $`0 < t < 2`, a maximum
+{lean}`m` of $`h_u^2 + t h_v` and any adapted pseudo-gradient, exactly one trajectory runs from
+{lean}`m` to the saddle {lean}`v`: the middle-level slice of these trajectories is a single point.
+-/
 theorem ncard_morseTrajectorySlice_sphereHeight_sq_add_smul_sphereHeight
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2) (hn : 1 ≤ n)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X)
@@ -419,8 +438,8 @@ theorem ncard_morseTrajectorySlice_sphereHeight_sq_add_smul_sphereHeight
 
 /-! ### The Morse complex -/
 
-/-- **Every pseudo-gradient adapted to `hᵤ² + t hᵥ` is Morse–Smale**, for `0 < t < 2`: the saddle
-`v` is its only critical point whose index is neither `0` nor `n`. -/
+/-- *Every pseudo-gradient adapted to $`h_u^2 + t h_v` is Morse–Smale*, for $`0 < t < 2`: the saddle
+{lean}`v` is its only critical point whose index is neither $`0` nor {lean}`n`. -/
 theorem isMorseSmale_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)⟫ = 0)
     (ht₀ : 0 < t) (ht₂ : t < 2)
     (hX : IsAdaptedPseudoGradient (sphereHeight u ^ 2 + t • sphereHeight v) X) :
@@ -439,9 +458,9 @@ variable (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2)
   (𝔬 : MorseOrientation (sphereHeight u ^ 2 + t • sphereHeight v) X)
 include huv ht₀ ht₂
 
-/-- **The boundary coefficient from a maximum to the saddle is `±1`.** For `n ≥ 1`, any adapted
+/-- *The boundary coefficient from a maximum to the saddle is $`\pm1`.* For $`n \ge 1`, any adapted
 pseudo-gradient and any orientations of the unstable manifolds, the single trajectory from a
-maximum `p` to the saddle `v` counts with a sign. -/
+maximum {lean}`p` to the saddle {lean}`v` counts with a sign. -/
 theorem signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or_eq_neg_one
     (hn : 1 ≤ n)
     {p q : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)}
@@ -462,10 +481,10 @@ theorem signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or
     (isMorseSmale_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX)
     (isMorse_sphereHeight_sq_add_smul_sphereHeight_of_lt huv ht₀ ht₂) hpq h1
 
-/-- **The other boundary coefficients vanish.** For `n ≥ 2`, any adapted pseudo-gradient and any
-orientations, the coefficient of `q` in the integral boundary of `p` is zero unless `p` is a
-maximum and `q` the saddle `v`. For `n = 2` this includes the cancellation of the two trajectories
-from the saddle to the minimum. -/
+/-- *The other boundary coefficients vanish.* For $`n \ge 2`, any adapted pseudo-gradient and any
+orientations, the coefficient of {lean}`q` in the integral boundary of {lean}`p` is zero unless
+{lean}`p` is a maximum and {lean}`q` the saddle {lean}`v`. For $`n = 2` this includes the
+cancellation of the two trajectories from the saddle to the minimum. -/
 theorem signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero (hn : 2 ≤ n)
     {p q : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)}
     (h : sphereHeight v p = t / 2 → (q : sphere (0 : E) 1) ≠ v) :
@@ -501,11 +520,12 @@ theorem signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero (
 variable (hf : IsMorse (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)) {R : Type*} [Ring R]
   {m₁ m₂ s : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)}
 
-/-- **The integral Morse complex of the sphere with two maxima.** For `n ≥ 2`, `0 < t < 2`, any
-adapted pseudo-gradient and any orientations of the unstable manifolds, let `m₁` and `m₂` be the two
-maxima of `hᵤ² + t hᵥ` and `s` the saddle `v`. The Morse boundary, with coefficients in any ring,
-sends a chain `c` to `(ε₁ c(m₁) + ε₂ c(m₂)) s`, where `εᵢ = ±1` is the sign of the trajectory from
-`mᵢ` to `s`; the saddle and the minimum are cycles. -/
+/-- *The integral Morse complex of the sphere with two maxima.* For $`n \ge 2`, $`0 < t < 2`, any
+adapted pseudo-gradient and any orientations of the unstable manifolds, let {lean}`m₁` and
+{lean}`m₂` be the two maxima of $`h_u^2 + t h_v` and {lean}`s` the saddle {lean}`v`. The Morse
+boundary, with coefficients in any ring, sends a chain {lean}`c` to
+$`(\varepsilon_1 c(m_1) + \varepsilon_2 c(m_2)) s`, where $`\varepsilon_i = \pm1` is the sign of the
+trajectory from $`m_i` to {lean}`s`; the saddle and the minimum are cycles. -/
 theorem signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight (hn : 2 ≤ n)
     (hm₁ : sphereHeight v m₁ = t / 2) (hm₂ : sphereHeight v m₂ = t / 2) (hm : m₁ ≠ m₂)
     (hs : (s : sphere (0 : E) 1) = v)
@@ -533,8 +553,9 @@ theorem signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight (hn : 2 ≤ n)
     rw [signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero huv ht₀ ht₂ hX 𝔬 hn
       fun _ hq ↦ hsq (Subtype.ext (hq.trans hs.symm)), Int.cast_zero, mul_zero]
 
-/-- **The integral cycles of the sphere with two maxima.** A chain is a cycle exactly when the
-signed combination `ε₁ c(m₁) + ε₂ c(m₂)` of its coefficients at the two maxima vanishes. -/
+/-- *The integral cycles of the sphere with two maxima.* A chain is a cycle exactly when the signed
+combination $`\varepsilon_1 c(m_1) + \varepsilon_2 c(m_2)` of its coefficients at the two maxima
+vanishes. -/
 theorem signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff (hn : 2 ≤ n)
     (hm₁ : sphereHeight v m₁ = t / 2) (hm₂ : sphereHeight v m₂ = t / 2) (hm : m₁ ≠ m₂)
     (hs : (s : sphere (0 : E) 1) = v)
@@ -545,8 +566,9 @@ theorem signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff (h
   rw [signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX 𝔬 hf hn hm₁ hm₂ hm
     hs, Finsupp.single_eq_zero]
 
-/-- **The integral boundaries of the sphere with two maxima.** The boundaries are the multiples of
-the saddle `s`: the trajectory from either maximum to `s` counts with a sign `±1`, a unit. -/
+/-- *The integral boundaries of the sphere with two maxima.* The boundaries are the multiples of the
+saddle {lean}`s`: the trajectory from either maximum to {lean}`s` counts with a sign $`\pm1`, a
+unit. -/
 theorem range_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight (hn : 2 ≤ n)
     (hm₁ : sphereHeight v m₁ = t / 2) (hm₂ : sphereHeight v m₂ = t / 2) (hm : m₁ ≠ m₂)
     (hs : (s : sphere (0 : E) 1) = v) :
@@ -567,10 +589,10 @@ theorem range_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight (hn : 2 
       simp [ε, h]
 
 open scoped Classical in
-/-- **The signed sum of the maxima.** The orientations of the unstable manifolds of the maxima can
-be reversed so that both trajectories into the saddle count positively. For these orientations the
-Morse boundary sends `c` to `(c(m₁) + c(m₂)) s`, so the difference `m₁ - m₂` of the maxima is a
-cycle. -/
+/-- *The signed sum of the maxima.* The orientations of the unstable manifolds of the maxima can be
+reversed so that both trajectories into the saddle count positively. For these orientations the
+Morse boundary sends $`c` to $`(c(m_1) + c(m_2)) s`, so the difference $`m_1 - m_2` of the maxima is
+a cycle. -/
 theorem exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq (hn : 2 ≤ n)
     (hm₁ : sphereHeight v m₁ = t / 2) (hm₂ : sphereHeight v m₂ = t / 2) (hm : m₁ ≠ m₂)
     (hs : (s : sphere (0 : E) 1) = v) :
@@ -596,9 +618,10 @@ theorem exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight
   rw [signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX _ hf hn hm₁ hm₂ hm
     hs, hone (Or.inl rfl) hm₁, hone (Or.inr rfl) hm₂, Int.cast_one, mul_one, mul_one]
 
-/-- **The mod-two Morse complex of the sphere with two maxima.** For `n ≥ 2` and every adapted
-pseudo-gradient, the mod-two Morse boundary sends a chain `c` to `(c(m₁) + c(m₂)) s`: one
-trajectory runs from each maximum to the saddle `s`, and the saddle and the minimum are cycles. -/
+/-- *The mod-two Morse complex of the sphere with two maxima.* For $`n \ge 2` and every adapted
+pseudo-gradient, the mod-two Morse boundary sends a chain {lean}`c` to $`(c(m_1) + c(m_2)) s`: one
+trajectory runs from each maximum to the saddle {lean}`s`, and the saddle and the minimum are
+cycles. -/
 theorem IsMorseSmale.morseBoundary_sphereHeight_sq_add_smul_sphereHeight (h : hX.IsMorseSmale)
     (hn : 2 ≤ n) (hm₁ : sphereHeight v m₁ = t / 2) (hm₂ : sphereHeight v m₂ = t / 2)
     (hm : m₁ ≠ m₂) (hs : (s : sphere (0 : E) 1) = v)
@@ -617,8 +640,8 @@ theorem IsMorseSmale.morseBoundary_sphereHeight_sq_add_smul_sphereHeight (h : hX
 /-! ### The integral Morse homology -/
 
 omit [FiniteDimensional ℝ E] in
-/-- The number of critical points of `hᵤ² + t hᵥ` of each index `j`, for `n ≥ 2`: two maxima of
-index `n`, one minimum of index `0` and one saddle of index `n - 1`. -/
+/-- The number of critical points of $`h_u^2 + t h_v` of each index {lean}`j`, for $`n \ge 2`: two
+maxima of index {lean}`n`, one minimum of index $`0` and one saddle of index $`n - 1`. -/
 private theorem natCard_criticalPoints_manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight
     (hn : 2 ≤ n) (j : ℕ) :
     Nat.card {p : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) //
@@ -630,7 +653,7 @@ private theorem natCard_criticalPoints_manifoldMorseIndex_sphereHeight_sq_add_sm
   split_ifs <;> rfl
 
 /-- Only trajectories leaving a maximum count: the boundary coefficient of a critical point whose
-index is not `n` vanishes. -/
+index is not {lean}`n` vanishes. -/
 private theorem signedMorseBoundaryCoeff_eq_zero_of_manifoldMorseIndex_ne (hn : 2 ≤ n)
     {p q : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)}
     (hp : manifoldMorseIndex (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)
@@ -639,7 +662,7 @@ private theorem signedMorseBoundaryCoeff_eq_zero_of_manifoldMorseIndex_ne (hn : 
   signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_zero huv ht₀ ht₂ hX 𝔬 hn
     fun h ↦ (hp (sq_sphereHeight_of_mem_criticalPoints huv ht₀ ht₂ p.property h).2).elim
 
-/-- The trajectory from a maximum to the saddle counts with a sign `±1`, whose square is `1`. -/
+/-- The trajectory from a maximum to the saddle counts with a sign $`\pm1`, whose square is $`1`. -/
 private theorem intCast_signedMorseBoundaryCoeff_mul_self_eq_one (hn : 2 ≤ n)
     {p q : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)}
     (hp : manifoldMorseIndex (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v)
@@ -654,7 +677,7 @@ private theorem intCast_signedMorseBoundaryCoeff_mul_self_eq_one (hn : 2 ≤ n)
   rcases signedMorseBoundaryCoeff_sphereHeight_sq_add_smul_sphereHeight_eq_one_or_eq_neg_one huv
     ht₀ ht₂ hX 𝔬 (by omega) hp1 hqv with h | h <;> simp [h]
 
-/-- The graded boundary vanishes on chains of every index other than `n`. -/
+/-- The graded boundary vanishes on chains of every index other than {lean}`n`. -/
 private theorem signedMorseBoundaryAt_eq_zero_of_add_one_ne (hn : 2 ≤ n) {k : ℕ} (hk : k + 1 ≠ n) :
     hX.signedMorseBoundaryAt 𝔬 hf R k = 0 :=
   Finsupp.lhom_ext fun p a ↦ Finsupp.ext fun q ↦ by
@@ -663,8 +686,8 @@ private theorem signedMorseBoundaryAt_eq_zero_of_add_one_ne (hn : 2 ≤ n) {k : 
         (p.property.trans_ne hk), Int.cast_zero, mul_zero, LinearMap.zero_apply, FunLike.coe_zero,
       Pi.zero_apply]
 
-/-- **`∂² = 0` on the sphere with two maxima.** For `n ≥ 2`, `0 < t < 2`, every adapted
-pseudo-gradient of `hᵤ² + t hᵥ` and every choice of orientations of the unstable manifolds, the
+/-- *$`\partial^2 = 0` on the sphere with two maxima.* For $`n \ge 2`, $`0 < t < 2`, every adapted
+pseudo-gradient of $`h_u^2 + t h_v` and every choice of orientations of the unstable manifolds, the
 integral Morse boundary squares to zero, with coefficients in any ring: every boundary is a
 multiple of the saddle, and the boundary of the saddle vanishes. -/
 theorem signedMorseBoundary_comp_signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight
@@ -677,10 +700,10 @@ theorem signedMorseBoundary_comp_signedMorseBoundary_sphereHeight_sq_add_smul_sp
     · rw [signedMorseBoundaryAt_eq_zero_of_add_one_ne huv ht₀ ht₂ hX 𝔬 hf hn hk,
         LinearMap.zero_comp]
 
-/-- **`H₀ = R` for the sphere with two maxima.** For `n ≥ 2`, the integral Morse homology of
-`hᵤ² + t hᵥ` in degree `0`, with coefficients in any ring `R`, is `R`, for every adapted
-pseudo-gradient and every choice of orientations: the minimum is the only critical point of
-index `0`, and no boundary reaches it. -/
+/-- *$`H_0 = R` for the sphere with two maxima.* For $`n \ge 2`, the integral Morse homology of
+$`h_u^2 + t h_v` in degree $`0`, with coefficients in any ring {lean}`R`, is {lean}`R`, for every
+adapted pseudo-gradient and every choice of orientations: the minimum is the only critical point of
+index $`0`, and no boundary reaches it. -/
 theorem nonempty_linearEquiv_homology_zero_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight
     (hn : 2 ≤ n) :
     Nonempty ((isMorseSmale_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX
@@ -692,9 +715,10 @@ theorem nonempty_linearEquiv_homology_zero_signedMorseComplex_sphereHeight_sq_ad
   exact IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex _
     (signedMorseBoundaryAt_eq_zero_of_add_one_ne huv ht₀ ht₂ hX 𝔬 hf hn (by omega)) p hp
 
-/-- The cycles of index `n` are determined by their coefficient at a maximum `a`, which can be any
-element of `R`: they are the multiples of `a - εₐ ε_b b`, where `b` is the other maximum and
-`εₐ`, `ε_b` are the signs of the trajectories from `a` and `b` to the saddle. -/
+/-- The cycles of index {lean}`n` are determined by their coefficient at a maximum {lean}`a`, which
+can be any element of {lean}`R`: they are the multiples of $`a - \varepsilon_a \varepsilon_b b`,
+where $`b` is the other maximum and $`\varepsilon_a`, $`\varepsilon_b` are the signs of the
+trajectories from {lean}`a` and $`b` to the saddle. -/
 private theorem bijective_lapply_comp_subtype_ker_signedMorseBoundaryAt (hn : 2 ≤ n) {k : ℕ}
     (hk : k + 1 + 1 = n)
     (a : {p : criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) //
@@ -747,15 +771,16 @@ private theorem bijective_lapply_comp_subtype_ker_signedMorseBoundaryAt (hn : 2 
       FunLike.coe_zero, Pi.zero_apply]
     rw [neg_mul, mul_assoc (r * _), hsign b, mul_one, add_neg_cancel]
 
-/-- **`Hₙ = R` for the sphere with two maxima.** For `n ≥ 2`, the integral Morse homology of
-`hᵤ² + t hᵥ` in the top degree `n`, with coefficients in any ring `R`, is `R`, for every adapted
-pseudo-gradient and every choice of orientations. Nothing has index `n + 1`, so this homology is
-the module of cycles of index `n`. These are the chains `a m₁ + b m₂` on the two maxima with
-`a ε₁ + b ε₂ = 0`, where `εᵢ = ±1` is the sign of the trajectory from `mᵢ` to the saddle
-(`signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff`), that is, the multiples
-of `ε₁ m₁ - ε₂ m₂`. For the orientations of
-`exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq` they are the
-multiples of `m₁ - m₂`. -/
+/-- *$`H_n = R` for the sphere with two maxima.* For $`n \ge 2`, the integral Morse homology of
+$`h_u^2 + t h_v` in the top degree {lean}`n`, with coefficients in any ring {lean}`R`, is {lean}`R`,
+for every adapted pseudo-gradient and every choice of orientations. Nothing has index $`n + 1`, so
+this homology is the module of cycles of index {lean}`n`. These are the chains $`a m_1 + b m_2` on
+the two maxima with $`a \varepsilon_1 + b \varepsilon_2 = 0`, where $`\varepsilon_i = \pm1` is the
+sign of the trajectory from $`m_i` to the saddle
+({name}`signedMorseBoundary_sphereHeight_sq_add_smul_sphereHeight_eq_zero_iff`), that is, the
+multiples of $`\varepsilon_1 m_1 - \varepsilon_2 m_2`. For the orientations of
+{name}`exists_signedMorseBoundary_reverse_sphereHeight_sq_add_smul_sphereHeight_eq` they are the
+multiples of $`m_1 - m_2`. -/
 theorem nonempty_linearEquiv_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight
     (hn : 2 ≤ n) :
     Nonempty ((isMorseSmale_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX
@@ -782,11 +807,11 @@ theorem nonempty_linearEquiv_homology_signedMorseComplex_sphereHeight_sq_add_smu
       ((hMS.isZero_signedMorseComplex_X_of_finrank_lt (by simp)).eq_of_src _ _)).trans
     (LinearEquiv.ofBijective _ hP)⟩
 
-/-- **The other integral homology groups of the sphere with two maxima vanish.** For `n ≥ 2`,
-the integral Morse homology of `hᵤ² + t hᵥ`, with coefficients in any ring, vanishes in every
-degree other than `0` and `n`, for every adapted pseudo-gradient and every choice of orientations.
-In degree `n - 1` the saddle is a cycle and a boundary, since the trajectory from a maximum to the
-saddle counts with a sign `±1`; no other degree carries a critical point. -/
+/-- *The other integral homology groups of the sphere with two maxima vanish.* For $`n \ge 2`, the
+integral Morse homology of $`h_u^2 + t h_v`, with coefficients in any ring, vanishes in every degree
+other than $`0` and {lean}`n`, for every adapted pseudo-gradient and every choice of orientations.
+In degree $`n - 1` the saddle is a cycle and a boundary, since the trajectory from a maximum to the
+saddle counts with a sign $`\pm1`; no other degree carries a critical point. -/
 theorem isZero_homology_signedMorseComplex_sphereHeight_sq_add_smul_sphereHeight (hn : 2 ≤ n)
     {k : ℕ} (hk₀ : k ≠ 0) (hkn : k ≠ n) :
     CategoryTheory.Limits.IsZero ((isMorseSmale_sphereHeight_sq_add_smul_sphereHeight huv ht₀ ht₂ hX

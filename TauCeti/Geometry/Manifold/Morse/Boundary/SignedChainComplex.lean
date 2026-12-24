@@ -10,63 +10,72 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 public import TauCeti.Algebra.Homology.HomologicalComplex.ZeroDifferential
 public import TauCeti.Algebra.Homology.ModuleCat.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse chain complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable
-manifolds. The integral Morse boundary `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` with
-coefficients in a ring `R` squares to zero
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`), so
-its graded pieces `TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt` are the differentials of
-a chain complex of `R`-modules indexed by `ℕ`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`). Its term in degree `n` is the
-free `R`-module on the critical points of index `n`, and its differential from degree `n + 1` to
-degree `n` counts the trajectories between critical points with their signs. Its homology is the
-Morse homology of `(f, X)` with coefficients in `R`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`\mathfrak{o} : \operatorname{MorseOrientation}(f, X)`
+orientations of the unstable manifolds. The integral Morse boundary
+{name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` with coefficients in a ring $`R` squares
+to zero
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`),
+so its graded pieces {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundaryAt` are the
+differentials of a chain complex of $`R`-modules indexed by $`\mathbb{N}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex`). Its term in degree
+$`n` is the free $`R`-module on the critical points of index $`n`, and its differential from degree
+$`n + 1` to degree $`n` counts the trajectories between critical points with their signs. Its
+homology is the Morse homology of $`(f, X)` with coefficients in $`R`.
 
-The vanishing of `∂ ∘ ∂` also holds without the Morse–Smale condition in some cases. In dimension
-at most one it holds for every pseudo-gradient and every choice of orientations, since there are no
-critical points of index `2`
-(`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`).
+The vanishing of $`\partial \circ \partial` also holds without the Morse–Smale condition in some
+cases. In dimension at most one it holds for every pseudo-gradient and every choice of orientations,
+since there are no critical points of index $`2`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one)}`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`).
 
-With coefficients in `ZMod 2`, the complex is the mod-two Morse complex
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`, whatever the orientations
-(`IsMorseSmale.signedMorseComplex_zmod_two`). The complex and its homology vanish above the
-dimension of `M`. When the boundary vanishes, the homology in degree `n` is free of rank the number
-of critical points of index `n`
-(`IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero` and
-`IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). If `f` has a unique critical point of index `0` and the
-differential from degree `1` to degree `0` vanishes, the homology in degree `0` is `R`
-(`IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex`).
+With coefficients in {lean}`ZMod 2`, the complex is the mod-two Morse complex
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`, whatever the orientations
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex_zmod_two)}`IsMorseSmale.signedMorseComplex_zmod_two`).
+The complex and its homology vanish above the dimension of $`M`. When the boundary vanishes, the
+homology in degree $`n` is free of rank the number of critical points of index $`n`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero)}`IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero)}`IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). If $`f` has a unique critical point of
+index $`0` and the differential from degree $`1` to degree $`0` vanishes, the homology in degree
+$`0` is $`R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex)}`IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.signedMorseComplex`: the integral Morse chain complex, with coefficients in a ring
-  `R`.
-* `IsMorseSmale.signedMorseComplex_X`, `IsMorseSmale.signedMorseComplex_d_apply`: its terms and
-  differentials.
-* `IsMorseSmale.signedMorseComplex_zmod_two`: modulo two it is the mod-two Morse complex.
-* `signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`: `∂² = 0` in dimension
-  at most one.
-* `IsMorseSmale.free_signedMorseComplex_X`: its terms are free modules.
-* `IsMorseSmale.isZero_homology_signedMorseComplex_of_finrank_lt`: the homology vanishes above the
-  dimension.
-* `IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`,
-  `IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`: with zero
-  boundary, the homology is free of rank the number of critical points of each index.
-* `IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex`: with a unique minimum and
-  zero differential into degree `0`, the homology in degree `0` is `R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex)}`IsMorseSmale.signedMorseComplex`:
+  the integral Morse chain complex, with coefficients in a ring $`R`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex_X)}`IsMorseSmale.signedMorseComplex_X`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex_d_apply)}`IsMorseSmale.signedMorseComplex_d_apply`:
+  its terms and differentials.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex_zmod_two)}`IsMorseSmale.signedMorseComplex_zmod_two`:
+  modulo two it is the mod-two Morse complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one)}`signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one`:
+  $`\partial^2 = 0` in dimension at most one.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.free_signedMorseComplex_X)}`IsMorseSmale.free_signedMorseComplex_X`:
+  its terms are free modules.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isZero_homology_signedMorseComplex_of_finrank_lt)}`IsMorseSmale.isZero_homology_signedMorseComplex_of_finrank_lt`:
+  the homology vanishes above the dimension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero)}`IsMorseSmale.free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero)}`IsMorseSmale.finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero`:
+  with zero boundary, the homology is free of rank the number of critical points of each index.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex)}`IsMorseSmale.nonempty_linearEquiv_homology_zero_signedMorseComplex`:
+  with a unique minimum and zero differential into degree $`0`, the homology in degree $`0` is $`R`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §2.3 (the Morse complex over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients and its homology).
 -/
 
@@ -94,10 +103,10 @@ theorem signedMorseBoundaryAt_eq_zero_of_signedMorseBoundary_eq_zero
   LinearMap.ext fun c ↦ Finsupp.mapDomain_injective Subtype.val_injective <| by
     simp [mapDomain_signedMorseBoundaryAt, h0]
 
-/-- **`∂² = 0` in dimension at most one.** On a manifold of dimension at most one the integral
-Morse boundary squares to zero, with coefficients in any ring and whatever the orientations and the
-pseudo-gradient: a composite of two graded boundaries starts at critical points of index at least
-`2`, and there are none. -/
+/-- *$`\partial^2 = 0` in dimension at most one.* On a manifold of dimension at most one the
+integral Morse boundary squares to zero, with coefficients in any ring and whatever the orientations
+and the pseudo-gradient: a composite of two graded boundaries starts at critical points of index at
+least $`2`, and there are none. -/
 theorem signedMorseBoundary_comp_signedMorseBoundary_eq_zero_of_finrank_le_one
     (hdim : finrank ℝ E ≤ 1) :
     hX.signedMorseBoundary 𝔬 hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R = 0 := by
@@ -113,13 +122,13 @@ namespace IsMorseSmale
 variable (h : hX.IsMorseSmale)
 
 variable (𝔬 hf R) in
-/-- **The integral Morse chain complex.** For a Morse–Smale adapted pseudo-gradient, the graded
-boundaries `signedMorseBoundaryAt` are the differentials of a chain complex of `R`-modules indexed
-by `ℕ`, since the integral Morse boundary squares to zero
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`). Its
-term in degree `n` is the free `R`-module on the critical points of index `n`, and its differential
-from degree `n + 1` to degree `n` sends a critical point `p` to the critical points `q` of index
-`n`, each weighted by the signed count of the trajectories from `p` to `q`. -/
+/-- *The integral Morse chain complex.* For a Morse–Smale adapted pseudo-gradient, the graded
+boundaries {name}`signedMorseBoundaryAt` are the differentials of a chain complex of
+{lean}`R`-modules indexed by $`\mathbb{N}`, since the integral Morse boundary squares to zero
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`).
+Its term in degree $`n` is the free {lean}`R`-module on the critical points of index $`n`, and its
+differential from degree $`n + 1` to degree $`n` sends a critical point $`p` to the critical points
+$`q` of index $`n`, each weighted by the signed count of the trajectories from $`p` to $`q`. -/
 -- The body is exposed so that the terms of the complex compute to the free modules on the
 -- critical points of each index, which the statements of `signedMorseComplex_X` and
 -- `signedMorseComplex_d` need.
@@ -135,22 +144,22 @@ noncomputable def signedMorseComplex : ChainComplex (ModuleCat R) ℕ :=
           (h.signedMorseBoundary_comp_signedMorseBoundary hf 𝔬) n,
         ModuleCat.ofHom_zero]
 
-/-- The term of the integral Morse chain complex in degree `n` is the free `R`-module on the
-critical points of index `n`. -/
+/-- The term of the integral Morse chain complex in degree {lean}`n` is the free {lean}`R`-module on
+the critical points of index {lean}`n`. -/
 @[simp]
 theorem signedMorseComplex_X (n : ℕ) :
     (h.signedMorseComplex 𝔬 hf R).X n = ModuleCat.of R
       ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n} →₀ R) :=
   (rfl)
 
-/-- The differential of the integral Morse chain complex from degree `n + 1` to degree `n` is the
-graded integral Morse boundary. -/
+/-- The differential of the integral Morse chain complex from degree $`n + 1` to degree {lean}`n` is
+the graded integral Morse boundary. -/
 theorem signedMorseComplex_d (n : ℕ) :
     (h.signedMorseComplex 𝔬 hf R).d (n + 1) n =
       ModuleCat.ofHom (hX.signedMorseBoundaryAt 𝔬 hf R n) := by
   simp [signedMorseComplex]
 
-/-- The differential of the integral Morse chain complex from degree `n + 1` to degree `n`,
+/-- The differential of the integral Morse chain complex from degree $`n + 1` to degree {lean}`n`,
 applied to a chain, is the graded integral Morse boundary of that chain. -/
 @[simp]
 theorem signedMorseComplex_d_apply (n : ℕ)
@@ -161,7 +170,7 @@ theorem signedMorseComplex_d_apply (n : ℕ)
   -- the terms `(signedMorseComplex _).X _`, which are the chain modules only by definition.
   exact ModuleCat.ofHom_apply _ c
 
-/-- The integral Morse chain complex vanishes above the dimension of `M`. -/
+/-- The integral Morse chain complex vanishes above the dimension of {lean}`M`. -/
 theorem isZero_signedMorseComplex_X_of_finrank_lt {n : ℕ} (hn : finrank ℝ E < n) :
     IsZero ((h.signedMorseComplex 𝔬 hf R).X n) := by
   rw [signedMorseComplex_X, ModuleCat.isZero_iff_subsingleton]
@@ -169,14 +178,14 @@ theorem isZero_signedMorseComplex_X_of_finrank_lt {n : ℕ} (hn : finrank ℝ E 
     ⟨fun p ↦ (manifoldMorseIndex_le_finrank.trans_lt hn).ne p.property⟩
   infer_instance
 
-/-- The integral Morse homology vanishes above the dimension of `M`. -/
+/-- The integral Morse homology vanishes above the dimension of {lean}`M`. -/
 theorem isZero_homology_signedMorseComplex_of_finrank_lt {n : ℕ} (hn : finrank ℝ E < n) :
     IsZero ((h.signedMorseComplex 𝔬 hf R).homology n) :=
   (HomologicalComplex.ExactAt.of_isZero
     (h.isZero_signedMorseComplex_X_of_finrank_lt hn)).isZero_homology
 
-/-- The differential of the integral Morse chain complex from degree `n + 1` to degree `n`
-vanishes when the graded boundary from degree `n + 1` to degree `n` does. -/
+/-- The differential of the integral Morse chain complex from degree $`n + 1` to degree {lean}`n`
+vanishes when the graded boundary from degree $`n + 1` to degree {lean}`n` does. -/
 theorem signedMorseComplex_d_eq_zero_of_signedMorseBoundaryAt_eq_zero (n : ℕ)
     (h0 : hX.signedMorseBoundaryAt 𝔬 hf R n = 0) :
     (h.signedMorseComplex 𝔬 hf R).d (n + 1) n = 0 := by
@@ -196,15 +205,15 @@ theorem signedMorseComplex_d_eq_zero_of_signedMorseBoundary_eq_zero
   · exact (h.signedMorseComplex 𝔬 hf R).shape i j hij
 
 variable {h} in
-/-- The terms of the integral Morse chain complex are free `R`-modules, on the critical points of
-each index. -/
+/-- The terms of the integral Morse chain complex are free {lean}`R`-modules, on the critical points
+of each index. -/
 instance free_signedMorseComplex_X (n : ℕ) :
     Module.Free R ((h.signedMorseComplex 𝔬 hf R).X n) := by
   rw [signedMorseComplex_X]
   exact Module.Free.finsupp R R _
 
-/-- **Integral Morse homology with zero boundary is free.** If the integral Morse boundary
-vanishes, the Morse homology in each degree is a free `R`-module. -/
+/-- *Integral Morse homology with zero boundary is free.* If the integral Morse boundary
+vanishes, the Morse homology in each degree is a free {lean}`R`-module. -/
 theorem free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero
     (h0 : hX.signedMorseBoundary 𝔬 hf R = 0) (n : ℕ) :
     Module.Free R ((h.signedMorseComplex 𝔬 hf R).homology n) :=
@@ -212,9 +221,9 @@ theorem free_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero
     (h.signedMorseComplex_d_eq_zero_of_signedMorseBoundary_eq_zero h0 _ _)
     (h.signedMorseComplex_d_eq_zero_of_signedMorseBoundary_eq_zero h0 _ _)).toLinearEquiv
 
-/-- **The rank of integral Morse homology with zero boundary.** If the integral Morse boundary
-vanishes, the Morse homology in degree `n` has rank the number of critical points of index
-`n`. -/
+/-- *The rank of integral Morse homology with zero boundary.* If the integral Morse boundary
+vanishes, the Morse homology in degree {lean}`n` has rank the number of critical points of index
+{lean}`n`. -/
 theorem finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero
     [StrongRankCondition R] (h0 : hX.signedMorseBoundary 𝔬 hf R = 0) (n : ℕ) :
     finrank R ((h.signedMorseComplex 𝔬 hf R).homology n) =
@@ -231,10 +240,10 @@ theorem finrank_homology_signedMorseComplex_of_signedMorseBoundary_eq_zero
   refine (finrank_finsupp_self (R := R)).trans ?_
   rw [← Nat.card_eq_fintype_card, natCard_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount]
 
-/-- **Integral Morse homology in degree `0` with a unique minimum.** If `f` has exactly one
-critical point of index `0` and the graded integral boundary into degree `0` vanishes, the integral
-Morse homology in degree `0` is `R`: every chain of index `0` is a cycle and none but zero is a
-boundary. -/
+/-- *Integral Morse homology in degree $`0` with a unique minimum.* If {lean}`f` has exactly one
+critical point of index $`0` and the graded integral boundary into degree $`0` vanishes, the
+integral Morse homology in degree $`0` is {lean}`R`: every chain of index $`0` is a cycle and none
+but zero is a boundary. -/
 theorem nonempty_linearEquiv_homology_zero_signedMorseComplex
     (h0 : hX.signedMorseBoundaryAt 𝔬 hf R 0 = 0)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = 0})
@@ -249,8 +258,8 @@ theorem nonempty_linearEquiv_homology_zero_signedMorseComplex
     ((h.signedMorseComplex 𝔬 hf R).shape _ _ (by simp))).toLinearEquiv.symm.trans
     (Finsupp.uniqueLinearEquiv R R p)⟩
 
-/-- **The integral Morse complex modulo two is the mod-two Morse complex.** The integral Morse
-chain complex with coefficients in `ZMod 2` is the mod-two Morse chain complex, whatever the
+/-- *The integral Morse complex modulo two is the mod-two Morse complex.* The integral Morse
+chain complex with coefficients in {lean}`ZMod 2` is the mod-two Morse chain complex, whatever the
 orientations of the unstable manifolds. -/
 theorem signedMorseComplex_zmod_two :
     h.signedMorseComplex 𝔬 hf (ZMod 2) = h.morseComplex hf := by

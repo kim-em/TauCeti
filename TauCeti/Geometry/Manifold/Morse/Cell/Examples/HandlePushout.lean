@@ -11,53 +11,66 @@ import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 import TauCeti.AlgebraicTopology.Disk
 import TauCeti.Geometry.Manifold.Morse.Examples.QuadraticWell
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle attachments in examples
 
 Milnor's handle attachment theorem in pushout form
-(`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) presents the sublevel `M_{c+ε} = {f ≤ c + ε}`
-of a Morse function as the lower sublevel `M_{c-ε}` with one handle `𝔻 λ × 𝔻 (m - λ)` attached for
-each critical point of index `λ` on the level `c`, along closed embeddings
-`α : ∂𝔻 λ × 𝔻 (m - λ) → M_{c-ε}` into the level `f⁻¹(c - ε)`. This file reads off what the theorem
-says for the simplest Morse functions, one for each extreme case of the index.
+({name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) presents the sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}` of a Morse function as the lower sublevel
+$`M_{c-\varepsilon}` with one handle $`\mathbb{D} \lambda \times \mathbb{D} (m - \lambda)` attached
+for each critical point of index $`\lambda` on the level $`c`, along closed embeddings
+$`\alpha : \partial\mathbb{D} \lambda \times \mathbb{D} (m - \lambda) \to M_{c-\varepsilon}` into
+the level $`f^{-1}(c - \varepsilon)`. This file reads off what the theorem says for the simplest
+Morse functions, one for each extreme case of the index.
 
-At a level with a single critical point the coproducts of the theorem have a single summand, so
-the theorem presents `M_{c+ε}` as the pushout of `M_{c-ε}` and one handle along its attaching map
-(`TauCeti.IsMorse.exists_isPushout_sublevel_handle`).
+At a level with a single critical point the coproducts of the theorem have a single summand, so the
+theorem presents $`M_{c+\varepsilon}` as the pushout of $`M_{c-\varepsilon}` and one handle along
+its attaching map ({name}`TauCeti.IsMorse.exists_isPushout_sublevel_handle`).
 
-* **Index `0`: the quadratic well.** For `f(x) = x²` on `ℝ` at the level `0`, the lower sublevel
-  `{x² ≤ -ε}` is empty and the attaching region `∂𝔻 0 × 𝔻 1` of the handle at the minimum `0` is
-  empty, so the handle map `𝔻 0 × 𝔻 1 → {x² ≤ ε}` is itself a homeomorphism, carrying the top
-  `𝔻 0 × ∂𝔻 1` of the handle onto the two ends `±√ε`
-  (`TauCeti.exists_isIso_handle_sq_real`). The sublevel is the interval `[-√ε, √ε]`
-  (`Real.setOf_sq_le_eq_Icc`): a handle of index `0` adds a new component, here the only one.
-  The handle is a product of closed balls: the compact sublevel is not homeomorphic to the open
-  unit ball of `EuclideanSpace ℝ (Fin 1)`, an open interval
-  (`TauCeti.not_nonempty_homeomorph_setOf_sq_le_ball`).
-* **Index `1` in dimension `1`: the inverted well.** For `f(x) = -x²` on `ℝ` at the level `0`, the
-  critical point `0` has index `1` (`TauCeti.manifoldMorseIndex_neg_sq_real`). The lower sublevel
-  `{-x² ≤ -ε} = {ε ≤ x²}` is the union of the two rays `(-∞, -√ε]` and `[√ε, ∞)`
-  (`Real.setOf_le_sq_eq_union`), and the line `{-x² ≤ ε} = ℝ` is the pushout of these rays
-  and the arc `𝔻 1 × 𝔻 0` along an attaching map `∂𝔻 1 × 𝔻 0 → {-x² ≤ -ε}` sending the two points
-  of the attaching sphere to the two ends `-√ε` and `√ε` of the rays
-  (`TauCeti.exists_isPushout_neg_sq_real`): the arc joins the two rays into the line.
-* **Index `n` in dimension `n`: the height on the sphere.** For the height `h = ⟪·, v⟫` on `Sⁿ` at
-  its maximum value `1`, the critical point `v` has index `n`. The sphere `{h ≤ 1 + ε} = Sⁿ` is the
-  pushout of `{h ≤ 1 - ε}` and the disc `𝔻 n × 𝔻 0` along an attaching map
-  `∂𝔻 n × 𝔻 0 → {h ≤ 1 - ε}` that is a closed embedding whose image is the whole level sphere
-  `{h = 1 - ε}` (`TauCeti.exists_isPushout_sphereHeight`): it lies in that level by the theorem,
-  and it covers it because the level `{h = 1 + ε}` above is empty, while the theorem places every
-  point of the lower level off the attaching regions on the upper level. Attaching the disc closes
-  up the sphere.
+* *Index $`0`: the quadratic well.* For $`f(x) = x^2` on $`\mathbb{R}` at the level $`0`, the lower
+  sublevel $`\{x^2 \le -\varepsilon\}` is empty and the attaching region
+  $`\partial\mathbb{D} 0 \times \mathbb{D} 1` of the handle at the minimum $`0` is empty, so the
+  handle map $`\mathbb{D} 0 \times \mathbb{D} 1 \to \{x^2 \le \varepsilon\}` is itself a
+  homeomorphism, carrying the top $`\mathbb{D} 0 \times \partial\mathbb{D} 1` of the handle onto the
+  two ends $`\pm\sqrt{\varepsilon}` ({forward}`TauCeti.exists_isIso_handle_sq_real`). The sublevel
+  is the interval $`[-\sqrt{\varepsilon}, \sqrt{\varepsilon}]` ({name}`Real.setOf_sq_le_eq_Icc`): a
+  handle of index $`0` adds a new component, here the only one. The handle is a product of closed
+  balls: the compact sublevel is not homeomorphic to the open unit ball of
+  {lean}`EuclideanSpace ℝ (Fin 1)`, an open interval
+  ({forward}`TauCeti.not_nonempty_homeomorph_setOf_sq_le_ball`).
+* *Index $`1` in dimension $`1`: the inverted well.* For $`f(x) = -x^2` on $`\mathbb{R}` at the
+  level $`0`, the critical point $`0` has index $`1`
+  ({name}`TauCeti.manifoldMorseIndex_neg_sq_real`). The lower sublevel
+  $`\{-x^2 \le -\varepsilon\} = \{\varepsilon \le x^2\}` is the union of the two rays
+  $`(-\infty, -\sqrt{\varepsilon}]` and $`[\sqrt{\varepsilon}, \infty)`
+  ({name}`Real.setOf_le_sq_eq_union`), and the line $`\{-x^2 \le \varepsilon\} = \mathbb{R}` is the
+  pushout of these rays and the arc $`\mathbb{D} 1 \times \mathbb{D} 0` along an attaching map
+  $`\partial\mathbb{D} 1 \times \mathbb{D} 0 \to \{-x^2 \le -\varepsilon\}` sending the two points
+  of the attaching sphere to the two ends $`-\sqrt{\varepsilon}` and $`\sqrt{\varepsilon}` of the
+  rays ({forward}`TauCeti.exists_isPushout_neg_sq_real`): the arc joins the two rays into the line.
+* *Index $`n` in dimension $`n`: the height on the sphere.* For the height
+  $`h = \langle \cdot, v \rangle` on $`S^n` at its maximum value $`1`, the critical point $`v` has
+  index $`n`. The sphere $`\{h \le 1 + \varepsilon\} = S^n` is the pushout of
+  $`\{h \le 1 - \varepsilon\}` and the disc $`\mathbb{D} n \times \mathbb{D} 0` along an attaching
+  map $`\partial\mathbb{D} n \times \mathbb{D} 0 \to \{h \le 1 - \varepsilon\}` that is a closed
+  embedding whose image is the whole level sphere $`\{h = 1 - \varepsilon\}`
+  ({forward}`TauCeti.exists_isPushout_sphereHeight`): it lies in that level by the theorem, and it
+  covers it because the level $`\{h = 1 + \varepsilon\}` above is empty, while the theorem places
+  every point of the lower level off the attaching regions on the upper level. Attaching the disc
+  closes up the sphere.
 
-When the level `c` carries no critical point, the index type of the handles is empty, and the
-theorem says that `M_{c+ε}` is homeomorphic to `M_{c-ε}`; this is the deformation across a band
-without critical points (`TauCeti.exists_sublevelHomeomorph`), and is recorded below as an example.
+When the level $`c` carries no critical point, the index type of the handles is empty, and the
+theorem says that $`M_{c+\varepsilon}` is homeomorphic to $`M_{c-\varepsilon}`; this is the
+deformation across a band without critical points ({name}`TauCeti.exists_sublevelHomeomorph`), and
+is recorded below as an example.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -74,12 +87,16 @@ namespace TauCeti
 
 /-! ### The quadratic well -/
 
-/-- **The handle of the quadratic well.** At the level `0` of `f(x) = x²` on `ℝ`, the handle
-attachment theorem (`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one handle
-`𝔻 0 × 𝔻 1`, at the minimum `0`, which has index `0`, to the empty lower sublevel `{x² ≤ -ε}`, along
-its empty attaching region. So for some `0 < ε ≤ 1` the handle map `χ : 𝔻 0 × 𝔻 1 → {x² ≤ ε}` is an
-isomorphism, and it carries the top `𝔻 0 × ∂𝔻 1` of the handle onto the boundary level `x² = ε`,
-the two ends `±√ε` of the interval `{x² ≤ ε} = [-√ε, √ε]`. -/
+/-- *The handle of the quadratic well.* At the level $`0` of $`f(x) = x^2` on $`\mathbb{R}`, the
+handle attachment theorem ({name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one
+handle $`\mathbb{D} 0 \times \mathbb{D} 1`, at the minimum $`0`, which has index $`0`, to the empty
+lower sublevel $`\{x^2 \le -\varepsilon\}`, along its empty attaching region. So for some
+$`0 < \varepsilon \le 1` the handle map
+$`\chi : \mathbb{D} 0 \times \mathbb{D} 1 \to \{x^2 \le \varepsilon\}` is an isomorphism, and it
+carries the top $`\mathbb{D} 0 \times \partial\mathbb{D} 1` of the handle onto the boundary level
+$`x^2 = \varepsilon`, the two ends $`\pm\sqrt{\varepsilon}` of the interval
+$`\{x^2 \le \varepsilon\} = [-\sqrt{\varepsilon}, \sqrt{\varepsilon}]`.
+-/
 theorem exists_isIso_handle_sq_real :
     ∃ ε, 0 < ε ∧ ε ≤ 1 ∧
       ∃ χ : TopCat.of (TopCat.disk.{0} 0 × TopCat.disk.{0} 1) ⟶ TopCat.of {x : ℝ | x ^ 2 ≤ ε},
@@ -101,10 +118,11 @@ theorem exists_isIso_handle_sq_real :
     infer_instance
   exact ⟨ε, hε, hε1, χ, hpush.isIso_inr_of_isIso, htop⟩
 
-/-- **The handles are closed.** The sublevel `{x² ≤ ε}` of the quadratic well is compact, so it is
-not homeomorphic to the open unit ball of `EuclideanSpace ℝ (Fin 1)`, an open interval, which is not
-compact. So the handle `𝔻 0 × 𝔻 1` of `TauCeti.exists_isIso_handle_sq_real` cannot be replaced by
-the product of open unit balls, which is homeomorphic to that open interval. -/
+/-- *The handles are closed.* The sublevel $`\{x^2 \le \varepsilon\}` of the quadratic well is
+compact, so it is not homeomorphic to the open unit ball of {lean}`EuclideanSpace ℝ (Fin 1)`, an
+open interval, which is not compact. So the handle $`\mathbb{D} 0 \times \mathbb{D} 1` of
+{name}`TauCeti.exists_isIso_handle_sq_real` cannot be replaced by the product of open unit balls,
+which is homeomorphic to that open interval. -/
 theorem not_nonempty_homeomorph_setOf_sq_le_ball (ε : ℝ) :
     ¬ Nonempty ({x : ℝ | x ^ 2 ≤ ε} ≃ₜ ball (0 : EuclideanSpace ℝ (Fin 1)) 1) := by
   rintro ⟨e⟩
@@ -122,8 +140,8 @@ theorem not_nonempty_homeomorph_setOf_sq_le_ball (ε : ℝ) :
 
 /-! ### The inverted well -/
 
-/-- A map from the two points of `∂𝔻 1 × 𝔻 0` to `ℝ` which is injective and takes values of square
-`a` has image `{-√a, √a}`. -/
+/-- A map from the two points of $`\partial\mathbb{D} 1 \times \mathbb{D} 0` to $`\mathbb{R}` which
+is injective and takes values of square {lean}`a` has image {lean}`({-√a, √a} : Set ℝ)`. -/
 private theorem range_eq_of_injective_of_sq_eq {a : ℝ}
     (g : TopCat.diskBoundary.{0} 1 × TopCat.disk.{0} 0 → ℝ) (hg : Function.Injective g)
     (hsq : ∀ s, g s ^ 2 = a) : range g = {-√a, √a} := by
@@ -147,15 +165,19 @@ private theorem range_eq_of_injective_of_sq_eq {a : ℝ}
     all_goals first
       | exact ⟨sp, hp⟩ | exact ⟨sm, hm⟩ | exact absurd (hp.trans hm.symm) hne
 
-/-- **The handle of the inverted well.** At the level `0` of `f(x) = -x²` on `ℝ`, the handle
-attachment theorem (`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one handle
-`𝔻 1 × 𝔻 0`, at the maximum `0`, which has index `1`. So for some `0 < ε ≤ 1` the line
-`{-x² ≤ ε} = ℝ` is the pushout of the lower sublevel `{-x² ≤ -ε}` and the arc `𝔻 1 × 𝔻 0` along
-the attaching map `α : ∂𝔻 1 × 𝔻 0 → {-x² ≤ -ε}`, and `α` is a closed embedding sending the two
-points of the attaching sphere `∂𝔻 1` onto the two points `-√ε` and `√ε` of the level `-x² = -ε`.
-These are the ends of the two rays `(-∞, -√ε]` and `[√ε, ∞)` that make up the lower sublevel
-`{-x² ≤ -ε} = {ε ≤ x²}` (`Real.setOf_le_sq_eq_union`), so the arc joins the two rays into the
-line. -/
+/-- *The handle of the inverted well.* At the level $`0` of $`f(x) = -x^2` on $`\mathbb{R}`, the
+handle attachment theorem ({name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one
+handle $`\mathbb{D} 1 \times \mathbb{D} 0`, at the maximum $`0`, which has index $`1`. So for some
+$`0 < \varepsilon \le 1` the line $`\{-x^2 \le \varepsilon\} = \mathbb{R}` is the pushout of the
+lower sublevel $`\{-x^2 \le -\varepsilon\}` and the arc $`\mathbb{D} 1 \times \mathbb{D} 0` along
+the attaching map
+$`\alpha : \partial\mathbb{D} 1 \times \mathbb{D} 0 \to \{-x^2 \le -\varepsilon\}`, and $`\alpha` is
+a closed embedding sending the two points of the attaching sphere $`\partial\mathbb{D} 1` onto the
+two points $`-\sqrt{\varepsilon}` and $`\sqrt{\varepsilon}` of the level $`-x^2 = -\varepsilon`.
+These are the ends of the two rays $`(-\infty, -\sqrt{\varepsilon}]` and
+$`[\sqrt{\varepsilon}, \infty)` that make up the lower sublevel
+$`\{-x^2 \le -\varepsilon\} = \{\varepsilon \le x^2\}` ({name}`Real.setOf_le_sq_eq_union`), so the
+arc joins the two rays into the line. -/
 theorem exists_isPushout_neg_sq_real :
     ∃ ε, 0 < ε ∧ ε ≤ 1 ∧
       ∃ (α : TopCat.of (TopCat.diskBoundary.{0} 1 × TopCat.disk.{0} 0) ⟶
@@ -183,16 +205,19 @@ section Sphere
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (Module.finrank ℝ E = n + 1)]
 
-/-- **The handle at the top of the sphere.** At the level `1` of the height `h = ⟪·, v⟫` on the
-unit sphere `Sⁿ`, the handle attachment theorem
-(`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one handle `𝔻 n × 𝔻 0`, at the north
-pole `v`, which has index `n`. So for some `0 < ε ≤ 1` the sphere `{h ≤ 1 + ε} = Sⁿ` is the pushout
-of the lower sublevel `{h ≤ 1 - ε}` and the disc `𝔻 n × 𝔻 0` along the attaching map
-`α : ∂𝔻 n × 𝔻 0 → {h ≤ 1 - ε}`, and `α` is a closed embedding whose image is the whole level sphere
-`{h = 1 - ε}`. The theorem puts the image in that level; it fills the level because the level
-`{h = 1 + ε}` above the maximum is empty, while the theorem sends every point of `{h = 1 - ε}` off
-the attaching region to that upper level. So the disc is attached along the whole level sphere and
-closes up `Sⁿ`. -/
+/-- *The handle at the top of the sphere.* At the level $`1` of the height
+$`h = \langle \cdot, v \rangle` on the unit sphere $`S^n`, the handle attachment theorem
+({name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`) attaches one handle
+$`\mathbb{D} n \times \mathbb{D} 0`, at the north pole {lean}`v`, which has index {lean}`n`. So for
+some $`0 < \varepsilon \le 1` the sphere $`\{h \le 1 + \varepsilon\} = S^n` is the pushout of the
+lower sublevel $`\{h \le 1 - \varepsilon\}` and the disc $`\mathbb{D} n \times \mathbb{D} 0` along
+the attaching map
+$`\alpha : \partial\mathbb{D} n \times \mathbb{D} 0 \to \{h \le 1 - \varepsilon\}`, and $`\alpha` is
+a closed embedding whose image is the whole level sphere $`\{h = 1 - \varepsilon\}`. The theorem
+puts the image in that level; it fills the level because the level $`\{h = 1 + \varepsilon\}` above
+the maximum is empty, while the theorem sends every point of $`\{h = 1 - \varepsilon\}` off the
+attaching region to that upper level. So the disc is attached along the whole level sphere and
+closes up $`S^n`. -/
 theorem exists_isPushout_sphereHeight (v : sphere (0 : E) 1) :
     ∃ ε, 0 < ε ∧ ε ≤ 1 ∧
       ∃ (α : TopCat.of (TopCat.diskBoundary.{u} n × TopCat.disk.{u} 0) ⟶

@@ -8,119 +8,145 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Kunneth.Tor
 public import TauCeti.Geometry.Manifold.Morse.DG.Coefficients
 public import TauCeti.Geometry.Manifold.Morse.DG.DegreeZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse complex of a trivial fibration
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient, `S` a twisting chain system on its trajectory spaces, and `θ : M → Y` a map
-sending every critical point to `y₀`. For the trivial fibration `Y × F → Y`, the DG Morse complex
-with coefficients in its DG local system only sees the classical counts of trajectories.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient, $`S` a twisting chain system on its trajectory spaces, and $`\theta : M \to Y` a
+map sending every critical point to $`y_0`. For the trivial fibration $`Y \times F \to Y`, the DG
+Morse complex with coefficients in its DG local system only sees the classical counts of
+trajectories.
 
-* **The local system.** The lifting function of the projection pairs a path with a constant path,
-  so the Moore loops act trivially on the fibre and their chains act on `C_*(F)` through the
-  augmentation `ε` (`TauCeti.op_smul_liftingLocalSystem_fst`). Transport from the fibre `F'` of
-  the Moore-path replacement is a quasi-isomorphism of DG local systems
-  (`TauCeti.isQuasiIso_transportLocalSystemHom`).
-* **The twisted complex.** With coefficients `𝓕` on which the chains on the loops act through `ε`,
-  the DG Morse complex is the twisted complex of the augmented Barraud–Cornea cocycle `ε ∘ m`
-  (`dgMorseComplexTrivialActionIso`). So the DG Morse complex with coefficients in `C_*(F')` is
-  quasi-isomorphic to the twisted complex of `ε ∘ m` with coefficients in `C_*(F)`
-  (`quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom`).
-* **The augmented cocycle.** Its entries vanish outside index difference one
-  (`TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`). Between critical points of consecutive
-  index, for a chain system giving every trajectory the coefficient `1`, the augmented entry is the
-  number of trajectories (`IsMorseSmale.map_barraudCorneaCocycle_m`), and with coefficients in
-  `ZMod 2` it is the coefficient of the Morse boundary
-  (`IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`). The free complex
-  `R ⊗ ⟨Crit f⟩` of the augmented cocycle is its twisted complex with coefficients in `R`, whose
-  differential has these entries. So for a Morse–Smale pseudo-gradient and such a chain system, the
-  matrix entries of its differential between critical points of consecutive index are the counts
-  of trajectories, and over `ZMod 2` the coefficients of the mod-two Morse boundary of `f`. The
-  comparison of this complex with `IsMorseSmale.morseComplex` is in
-  `TauCeti.Geometry.Manifold.Morse.DG.MorseComplex`.
-* **The Künneth formula.** With coefficients acted on trivially the twisted complex is the tensor
+* *The local system.* The lifting function of the projection pairs a path with a constant path, so
+  the Moore loops act trivially on the fibre and their chains act on $`C_*(F)` through the
+  augmentation $`\varepsilon` ({name}`TauCeti.op_smul_liftingLocalSystem_fst`). Transport from the
+  fibre $`F'` of the Moore-path replacement is a quasi-isomorphism of DG local systems
+  ({name}`TauCeti.isQuasiIso_transportLocalSystemHom`).
+* *The twisted complex.* With coefficients $`\mathcal{F}` on which the chains on the loops act
+  through $`\varepsilon`, the DG Morse complex is the twisted complex of the augmented
+  Barraud–Cornea cocycle $`\varepsilon \circ m`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexTrivialActionIso)}`dgMorseComplexTrivialActionIso`).
+  So the DG Morse complex with coefficients in $`C_*(F')` is quasi-isomorphic to the twisted complex
+  of $`\varepsilon \circ m` with coefficients in $`C_*(F)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom)}`quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom`).
+* *The augmented cocycle.* Its entries vanish outside index difference one
+  ({name}`TauCeti.TwistingCocycle.map_trivialAction_m_eq_zero`). Between critical points of
+  consecutive index, for a chain system giving every trajectory the coefficient $`1`, the augmented
+  entry is the number of trajectories
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_barraudCorneaCocycle_m)}`IsMorseSmale.map_barraudCorneaCocycle_m`),
+  and with coefficients in {lean}`ZMod 2` it is the coefficient of the Morse boundary
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff)}`IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`).
+  The free complex $`R \otimes \langle \operatorname{Crit} f \rangle` of the augmented cocycle is
+  its twisted complex with coefficients in $`R`, whose differential has these entries. So for a
+  Morse–Smale pseudo-gradient and such a chain system, the matrix entries of its differential
+  between critical points of consecutive index are the counts of trajectories, and over
+  {lean}`ZMod 2` the coefficients of the mod-two Morse boundary of $`f`. The comparison of this
+  complex with
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.ChainComplex")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`
+  is in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.MorseComplex`.
+* *The Künneth formula.* With coefficients acted on trivially the twisted complex is the tensor
   product of the coefficients with that free complex
-  (`TauCeti.TwistingCocycle.twistedCochainComplexTensorIso`). So over a field `k` the cohomology of
-  the DG Morse complex is `⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(k ⊗ ⟨Crit f⟩)`
-  (`dgMorseComplexHomologyTrivialActionIso`), and for the trivial fibration, with coefficients in
-  its DG local system, `⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(k ⊗ ⟨Crit f⟩)`
-  (`dgMorseComplexHomologyFstIso`).
-* **The Künneth theorem over a semisimple ring.** The twisted complex of `ε ∘ m` is also the tensor
-  product `C_*(F) ⊗ 𝒦` of the coefficients with the complex `𝒦` of free modules on `Crit f` whose
-  differential has the augmented matrix `ε(m x y)`
-  (`TauCeti.TwistingCocycle.mapTrivialActionTensorIso`). Over a semisimple ring, for instance a
-  field, the homology of the DG Morse complex with coefficients acted on trivially is
-  `⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(𝒦)` (`dgMorseHomologyTrivialActionKunnethIso`), and so is that of the
-  DG Morse complex of the trivial fibration, with `C_*(F)` for `𝓕`
-  (`dgMorseHomologyFstKunnethIso`).
-* **The Künneth theorem over a principal ideal domain.** Over a principal ideal domain `R`, such as
-  `ℤ`, torsion in `Hᵖ(𝓕)` and `H^q(𝒦)` contributes to the homology of the DG Morse complex beyond
-  the cross products. The Künneth sequence of the twisted complex of `ε ∘ m`
-  (`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplex_shortExact`) gives the exact
+  ({name}`TauCeti.TwistingCocycle.twistedCochainComplexTensorIso`). So over a field $`k` the
+  cohomology of the DG Morse complex is
+  $`\bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexHomologyTrivialActionIso)}`dgMorseComplexHomologyTrivialActionIso`),
+  and for the trivial fibration, with coefficients in its DG local system,
+  $`\bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexHomologyFstIso)}`dgMorseComplexHomologyFstIso`).
+* *The Künneth theorem over a semisimple ring.* The twisted complex of $`\varepsilon \circ m` is
+  also the tensor product $`C_*(F) \otimes \mathcal{K}` of the coefficients with the complex
+  $`\mathcal{K}` of free modules on $`\operatorname{Crit} f` whose differential has the augmented
+  matrix $`\varepsilon(m x y)` ({name}`TauCeti.TwistingCocycle.mapTrivialActionTensorIso`). Over a
+  semisimple ring, for instance a field, the homology of the DG Morse complex with coefficients
+  acted on trivially is $`\bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(\mathcal{K})`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethIso)}`dgMorseHomologyTrivialActionKunnethIso`),
+  and so is that of the DG Morse complex of the trivial fibration, with $`C_*(F)` for $`\mathcal{F}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethIso)}`dgMorseHomologyFstKunnethIso`).
+* *The Künneth theorem over a principal ideal domain.* Over a principal ideal domain $`R`, such as
+  $`\mathbb{Z}`, torsion in $`H^p(\mathcal{F})` and $`H^q(\mathcal{K})` contributes to the homology
+  of the DG Morse complex beyond the cross products. The Künneth sequence of the twisted complex of
+  $`\varepsilon \circ m`
+  ({name}`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplex_shortExact`) gives the exact
   sequence
-  `0 ⟶ ⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(𝒦) ⟶ Hⁿ(𝓕 ⊗ ⟨Crit f⟩)`
-  `  ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(𝓕), H^q(𝒦)) ⟶ 0`
+  $`0 \longrightarrow \bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(\mathcal{K}) \longrightarrow H^n(\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle)`
+  $`\longrightarrow \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(\mathcal{F}), H^q(\mathcal{K})) \longrightarrow 0`
   for coefficients acted on trivially
-  (`dgMorseHomologyTrivialActionKunnethShortComplex_shortExact`), split when the cycles of `𝓕`
-  split off its terms (`dgMorseHomologyTrivialActionKunnethShortComplexSplitting`), and the same
-  sequence with `C_*(F)` for `𝓕` for the DG Morse complex of the trivial fibration, with
-  coefficients in its DG local system (`dgMorseHomologyFstKunnethShortComplex_shortExact`), split
-  when the cycles of `C_*(F)` split off its terms
-  (`dgMorseHomologyFstKunnethShortComplexSplitting`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethShortComplex_shortExact)}`dgMorseHomologyTrivialActionKunnethShortComplex_shortExact`),
+  split when the cycles of $`\mathcal{F}` split off its terms
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethShortComplexSplitting)}`dgMorseHomologyTrivialActionKunnethShortComplexSplitting`),
+  and the same sequence with $`C_*(F)` for $`\mathcal{F}` for the DG Morse complex of the trivial
+  fibration, with coefficients in its DG local system
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethShortComplex_shortExact)}`dgMorseHomologyFstKunnethShortComplex_shortExact`),
+  split when the cycles of $`C_*(F)` split off its terms
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethShortComplexSplitting)}`dgMorseHomologyFstKunnethShortComplexSplitting`).
 
-The declarations cited without the `TauCeti.` prefix are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`. The twisting of the Barraud–Cornea cocycle is invisible for the
-DG local system of a trivial fibration, unlike for the path-loop fibration, where the loops act on
-their own chains: DG Morse homology then only sees the homology of the fibre and that of the free
-complex `k ⊗ ⟨Crit f⟩` of the augmented cocycle. For a Morse–Smale pseudo-gradient over `ZMod 2`
-and a chain system giving every trajectory the coefficient `1`, the matrix entries of its
-differential between critical points of consecutive index are the coefficients of the mod-two
-Morse boundary of `f` (`IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`), and the
-augmented complex is then the mod-two Morse complex
-(`IsMorseSmale.augmentedCochainComplexIsoMorseComplex`, in
-`TauCeti.Geometry.Manifold.Morse.DG.MorseComplex`). The identification of its homology with the
-singular homology of `M`, which would give `H_*(M) ⊗ H_*(F)`, is not made here.
+The declarations cited by their short names are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`. The twisting of the Barraud–Cornea cocycle is invisible for
+the DG local system of a trivial fibration, unlike for the path-loop fibration, where the loops act
+on their own chains: DG Morse homology then only sees the homology of the fibre and that of the free
+complex $`k \otimes \langle \operatorname{Crit} f \rangle` of the augmented cocycle. For a
+Morse–Smale pseudo-gradient over {lean}`ZMod 2` and a chain system giving every trajectory the
+coefficient $`1`, the matrix entries of its differential between critical points of consecutive
+index are the coefficients of the mod-two Morse boundary of $`f`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff)}`IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`),
+and the augmented complex is then the mod-two Morse complex
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.MorseComplex")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedCochainComplexIsoMorseComplex`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.MorseComplex`). The identification of its
+homology with the singular homology of $`M`, which would give $`H_*(M) \otimes H_*(F)`, is not made
+here.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `dgMorseComplexTrivialActionIso`: with coefficients acted on trivially, the DG Morse complex is
-  the twisted complex of the augmented Barraud–Cornea cocycle. Its `hom` and `inv` are the identity
-  of the functions on the critical points.
-* `dgMorseComplexHomologyTrivialActionIso`: over a field, with coefficients acted on trivially, the
-  Künneth isomorphism `Hⁿ(𝓕 ⊗ ⟨Crit f⟩) ≅ ⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(k ⊗ ⟨Crit f⟩)`.
-* `dgMorseComplexHomologyFstIso`: the same for the DG local system of the trivial fibration
-  `Y × F → Y`, with `Hᵖ(C_*(F))` as first factor.
-* `dgMorseHomologyTrivialActionKunnethIso`, `dgMorseHomologyFstKunnethIso`: the Künneth
-  isomorphisms over a semisimple ring, with the augmented complex `𝒦` as second factor, for
-  coefficients acted on trivially and for the trivial fibration.
-* `dgMorseHomologyTrivialActionKunnethShortComplex`, `dgMorseHomologyFstKunnethShortComplex`: the
-  Künneth short complexes over a principal ideal domain, with the `Tor₁` terms, for coefficients
-  acted on trivially and for the trivial fibration, and
-  `dgMorseHomologyTrivialActionKunnethShortComplexSplitting`,
-  `dgMorseHomologyFstKunnethShortComplexSplitting` their splittings.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexTrivialActionIso)}`dgMorseComplexTrivialActionIso`:
+  with coefficients acted on trivially, the DG Morse complex is the twisted complex of the augmented
+  Barraud–Cornea cocycle. Its $`\hom` and {name}`CategoryTheory.Iso.inv` are the identity of the
+  functions on the critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexHomologyTrivialActionIso)}`dgMorseComplexHomologyTrivialActionIso`:
+  over a field, with coefficients acted on trivially, the Künneth isomorphism
+  $`H^n(\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle) \cong \bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexHomologyFstIso)}`dgMorseComplexHomologyFstIso`:
+  the same for the DG local system of the trivial fibration $`Y \times F \to Y`, with $`H^p(C_*(F))`
+  as first factor.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethIso)}`dgMorseHomologyTrivialActionKunnethIso`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethIso)}`dgMorseHomologyFstKunnethIso`:
+  the Künneth isomorphisms over a semisimple ring, with the augmented complex $`\mathcal{K}` as
+  second factor, for coefficients acted on trivially and for the trivial fibration.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethShortComplex)}`dgMorseHomologyTrivialActionKunnethShortComplex`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethShortComplex)}`dgMorseHomologyFstKunnethShortComplex`:
+  the Künneth short complexes over a principal ideal domain, with the $`\operatorname{Tor}_1` terms,
+  for coefficients acted on trivially and for the trivial fibration, and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethShortComplexSplitting)}`dgMorseHomologyTrivialActionKunnethShortComplexSplitting`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethShortComplexSplitting)}`dgMorseHomologyFstKunnethShortComplexSplitting`
+  their splittings.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom`: the DG Morse
-  complex of the trivial fibration is quasi-isomorphic to the twisted complex of the augmented
-  Barraud–Cornea cocycle with coefficients in the chains on the fibre.
-* `IsMorseSmale.map_barraudCorneaCocycle_m`: between consecutive indices the augmented entry counts
-  trajectories, and `IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m` reads it in the loop
-  chains.
-* `IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff` and
-  `IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`: modulo two it is
-  the coefficient of the Morse boundary.
-* `ι_dgMorseComplexHomologyTrivialActionIso_inv`: on each summand the inverse Künneth isomorphism
-  is the homology cross product, and `dgMorseComplexHomologyFstIso_hom`: for the trivial fibration
-  it is preceded by transport to the fibre of the projection.
-* `dgMorseHomologyTrivialActionKunnethShortComplex_shortExact`,
-  `dgMorseHomologyFstKunnethShortComplex_shortExact`: the Künneth sequences over a principal ideal
-  domain are exact.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom)}`quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom`:
+  the DG Morse complex of the trivial fibration is quasi-isomorphic to the twisted complex of the
+  augmented Barraud–Cornea cocycle with coefficients in the chains on the fibre.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_barraudCorneaCocycle_m)}`IsMorseSmale.map_barraudCorneaCocycle_m`:
+  between consecutive indices the augmented entry counts trajectories, and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m)}`IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m`
+  reads it in the loop chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff)}`IsMorseSmale.map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m_eq_morseBoundaryCoeff)}`IsMorseSmale.map_trivialAction_barraudCorneaCocycle_m_eq_morseBoundaryCoeff`:
+  modulo two it is the coefficient of the Morse boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.ι_dgMorseComplexHomologyTrivialActionIso_inv)}`ι_dgMorseComplexHomologyTrivialActionIso_inv`:
+  on each summand the inverse Künneth isomorphism is the homology cross product, and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexHomologyFstIso_hom)}`dgMorseComplexHomologyFstIso_hom`:
+  for the trivial fibration it is preceded by transport to the fibre of the projection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethShortComplex_shortExact)}`dgMorseHomologyTrivialActionKunnethShortComplex_shortExact`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyFstKunnethShortComplex_shortExact)}`dgMorseHomologyFstKunnethShortComplex_shortExact`:
+  the Künneth sequences over a principal ideal domain are exact.
 
 ## References
 
@@ -128,7 +154,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.1.
-* C. Weibel, *An Introduction to Homological Algebra*, Theorem 3.6.3, the Künneth formula.
+* C. Weibel, _An Introduction to Homological Algebra_, Theorem 3.6.3, the Künneth formula.
 -/
 
 public section
@@ -163,10 +189,10 @@ variable {Y : Type*} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The DG Morse complex with coefficients acted on trivially**: if the chains on the loops act
-on a DG local system `𝓕` through their augmentation, the identity of the coefficients is an
-isomorphism from the DG Morse complex `𝓕 ⊗ ⟨Crit f⟩` to the twisted complex of the augmented
-Barraud–Cornea cocycle `ε ∘ m`. -/
+/-- *The DG Morse complex with coefficients acted on trivially*: if the chains on the loops act on a
+DG local system {lean}`𝓕` through their augmentation, the identity of the coefficients is an
+isomorphism from the DG Morse complex $`\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle`
+to the twisted complex of the augmented Barraud–Cornea cocycle $`\varepsilon \circ m`. -/
 def dgMorseComplexTrivialActionIso (𝓕 : DGLocalSystem.{uM} Y y₀ R)
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ R) (α : 𝓕), op a • α = loopChainAugmentation Y y₀ R a • α) :
     hX.dgMorseComplex hf hdense hθ hc S 𝓕 ≅
@@ -176,8 +202,8 @@ def dgMorseComplexTrivialActionIso (𝓕 : DGLocalSystem.{uM} Y y₀ R)
   (hX.barraudCorneaCocycle hf hdense hθ hc S).twistedCochainComplexTrivialActionIso
     𝓕.isDGRightModule _ h𝓕
 
-/-- The isomorphism `dgMorseComplexTrivialActionIso` is the identity of the underlying functions on
-the critical points. -/
+/-- The isomorphism {name}`dgMorseComplexTrivialActionIso` is the identity of the underlying
+functions on the critical points. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_dgMorseComplexTrivialActionIso_hom_f
     (𝓕 : DGLocalSystem.{uM} Y y₀ R)
@@ -195,8 +221,8 @@ theorem twistedCochainComplexXEquiv_dgMorseComplexTrivialActionIso_hom_f
   TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexTrivialActionIso_hom_f_apply
     _ _ _ h𝓕 n a
 
-/-- The inverse of `dgMorseComplexTrivialActionIso` is the identity of the underlying functions on
-the critical points. -/
+/-- The inverse of {name}`dgMorseComplexTrivialActionIso` is the identity of the underlying
+functions on the critical points. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_dgMorseComplexTrivialActionIso_inv_f
     (𝓕 : DGLocalSystem.{uM} Y y₀ R)
@@ -225,12 +251,12 @@ variable {Y : Type u} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The DG Morse complex of a trivial fibration only sees the augmented cocycle**: for the
-projection `Y × F → Y`, transport from the fibre of the Moore-path replacement, followed by
-`dgMorseComplexTrivialActionIso` for the chains on the fibre, on which the loops act trivially, is
-a quasi-isomorphism from the DG Morse complex with coefficients in the DG local system of the
-projection to the twisted complex of the augmented Barraud–Cornea cocycle with coefficients in the
-chains on the fibre. -/
+/-- *The DG Morse complex of a trivial fibration only sees the augmented cocycle*: for the
+projection $`Y \times F \to Y`, transport from the fibre of the Moore-path replacement, followed by
+{name}`dgMorseComplexTrivialActionIso` for the chains on the fibre, on which the loops act
+trivially, is a quasi-isomorphism from the DG Morse complex with coefficients in the DG local system
+of the projection to the twisted complex of the augmented Barraud–Cornea cocycle with coefficients
+in the chains on the fibre. -/
 theorem quasiIso_map_transportLocalSystemHom_fst_comp_dgMorseComplexTrivialActionIso_hom
     (F : Type u) [TopologicalSpace F] :
     QuasiIso ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map
@@ -257,10 +283,11 @@ variable {Y : Type u} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) {R : Type u} [CommRing R]
   {ind : criticalPoints 𝓘(ℝ, E) f → ℤ} {hX}
 
-/-- **Between consecutive indices the augmented Barraud–Cornea cocycle counts trajectories**: for a
-chain system giving every trajectory from `x` to `y` the coefficient `1`, the augmentation of the
-entry at `(x, y)` is the number of unparametrized trajectories from `x` to `y`. This is the matrix
-of the differential of the free complex `R ⊗ ⟨Crit f⟩` of the augmented cocycle. -/
+/-- *Between consecutive indices the augmented Barraud–Cornea cocycle counts trajectories*: for a
+chain system giving every trajectory from {lean}`x` to {lean}`y` the coefficient $`1`, the
+augmentation of the entry at $`(x, y)` is the number of unparametrized trajectories from {lean}`x`
+to {lean}`y`. This is the matrix of the differential of the free complex
+$`R \otimes \langle \operatorname{Crit} f \rangle` of the augmented cocycle. -/
 theorem map_barraudCorneaCocycle_m (h : hX.IsMorseSmale)
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     {x y : criticalPoints 𝓘(ℝ, E) f}
@@ -271,9 +298,9 @@ theorem map_barraudCorneaCocycle_m (h : hX.IsMorseSmale)
   rw [TwistingCocycle.map_m, ← augmentation_loopChainToGroupAlgebra,
     h.augmentation_loopChainToGroupAlgebra_barraudCorneaCocycle_m hf hdense hθ hc S hind hS]
 
-/-- **Between consecutive indices the augmented Barraud–Cornea cocycle counts trajectories**, read
-in the loop chains through the trivial action: the image of the entry at `(x, y)` is the number of
-unparametrized trajectories from `x` to `y`. -/
+/-- *Between consecutive indices the augmented Barraud–Cornea cocycle counts trajectories*, read
+in the loop chains through the trivial action: the image of the entry at $`(x, y)` is the number of
+unparametrized trajectories from {lean}`x` to {lean}`y`. -/
 theorem map_trivialAction_barraudCorneaCocycle_m (h : hX.IsMorseSmale)
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     {x y : criticalPoints 𝓘(ℝ, E) f}
@@ -286,11 +313,12 @@ theorem map_trivialAction_barraudCorneaCocycle_m (h : hX.IsMorseSmale)
   rw [TwistingCocycle.map_m, DGAlgAugmentation.trivialAction_apply, ← TwistingCocycle.map_m,
     h.map_barraudCorneaCocycle_m hf hdense hθ hc S hind hS]
 
-/-- **Modulo two the augmented Barraud–Cornea cocycle is the Morse boundary**: between consecutive
-indices, for a chain system giving every trajectory the coefficient `1`, the augmentation of the
-entry at `(x, y)` is the coefficient of `y` in the mod-two Morse boundary of `x`. So between
-consecutive indices the matrix entries of the differential of the free complex `𝔽₂ ⊗ ⟨Crit f⟩` of
-the augmented cocycle are the coefficients of the mod-two Morse boundary. -/
+/-- *Modulo two the augmented Barraud–Cornea cocycle is the Morse boundary*: between consecutive
+indices, for a chain system giving every trajectory the coefficient $`1`, the augmentation of the
+entry at $`(x, y)` is the coefficient of {lean}`y` in the mod-two Morse boundary of {lean}`x`. So
+between consecutive indices the matrix entries of the differential of the free complex
+$`\mathbb{F}_2 \otimes \langle \operatorname{Crit} f \rangle` of the augmented cocycle are the
+coefficients of the mod-two Morse boundary. -/
 theorem map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff
     {Y : Type} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
     (hθ : ∀ x : criticalPoints 𝓘(ℝ, E) f, θ x = y₀) (h : hX.IsMorseSmale)
@@ -304,10 +332,10 @@ theorem map_barraudCorneaCocycle_m_eq_morseBoundaryCoeff
     h.augmentation_loopChainToGroupAlgebra_barraudCorneaCocycle_m_eq_morseBoundaryCoeff hf hdense
       hc hθ S hind hS]
 
-/-- **Modulo two the augmented Barraud–Cornea cocycle is the Morse boundary**, read in the loop
-chains through the trivial action: between consecutive indices, for a chain system giving every
-trajectory the coefficient `1`, the image of the entry at `(x, y)` is the coefficient of `y` in the
-mod-two Morse boundary of `x`. -/
+/-- *Modulo two the augmented Barraud–Cornea cocycle is the Morse boundary*, read in the loop chains
+through the trivial action: between consecutive indices, for a chain system giving every trajectory
+the coefficient $`1`, the image of the entry at $`(x, y)` is the coefficient of {lean}`y` in the
+mod-two Morse boundary of {lean}`x`. -/
 theorem map_trivialAction_barraudCorneaCocycle_m_eq_morseBoundaryCoeff
     {Y : Type} [TopologicalSpace Y] {θ : C(M, Y)} {y₀ : Y}
     (hθ : ∀ x : criticalPoints 𝓘(ℝ, E) f, θ x = y₀) (h : hX.IsMorseSmale)
@@ -346,14 +374,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) k)
 
-/-- **The Künneth formula for DG Morse homology with coefficients acted on trivially.** Over a
-field `k`, if the chains on the loops act on a DG local system `𝓕` through their augmentation, the
-cohomology of the DG Morse complex `𝓕 ⊗ ⟨Crit f⟩` is
-`⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(k ⊗ ⟨Crit f⟩)`, where `k ⊗ ⟨Crit f⟩` is the free complex of the augmented
-Barraud–Cornea cocycle, its twisted complex with coefficients in `k`. For a Morse–Smale
-pseudo-gradient and a chain system giving every trajectory the coefficient `1`, the differential of
-`k ⊗ ⟨Crit f⟩` counts the trajectories between critical points of consecutive index
-(`IsMorseSmale.map_barraudCorneaCocycle_m`). -/
+/-- *The Künneth formula for DG Morse homology with coefficients acted on trivially.* Over a field
+{lean}`k`, if the chains on the loops act on a DG local system {lean}`𝓕` through their augmentation,
+the cohomology of the DG Morse complex $`\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle`
+is
+$`\bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`,
+where $`k \otimes \langle \operatorname{Crit} f \rangle` is the free complex of the augmented
+Barraud–Cornea cocycle, its twisted complex with coefficients in {lean}`k`. For a Morse–Smale
+pseudo-gradient and a chain system giving every trajectory the coefficient $`1`, the differential of
+$`k \otimes \langle \operatorname{Crit} f \rangle` counts the trajectories between critical points
+of consecutive index ({name}`IsMorseSmale.map_barraudCorneaCocycle_m`). -/
 def dgMorseComplexHomologyTrivialActionIso (𝓕 : DGLocalSystem.{u} Y y₀ k)
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ k) (α : 𝓕), op a • α = loopChainAugmentation Y y₀ k a • α)
     (n : ℤ) :
@@ -365,9 +395,9 @@ def dgMorseComplexHomologyTrivialActionIso (𝓕 : DGLocalSystem.{u} Y y₀ k)
   ((hX.barraudCorneaCocycle hf hdense hθ hc S).twistedCochainComplexHomologyKunnethIso
     𝓕.isDGRightModule (loopChainAugmentation Y y₀ k) h𝓕 n).symm
 
-/-- On the summand `Hᵖ(𝓕) ⊗ H^q(k ⊗ ⟨Crit f⟩)`, the inverse of
-`dgMorseComplexHomologyTrivialActionIso` is the homology cross product followed by the
-identification of the tensor product complex with the DG Morse complex. -/
+/-- On the summand $`H^p(\mathcal{F}) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`,
+the inverse of {name}`dgMorseComplexHomologyTrivialActionIso` is the homology cross product followed
+by the identification of the tensor product complex with the DG Morse complex. -/
 @[reassoc (attr := simp)]
 theorem ι_dgMorseComplexHomologyTrivialActionIso_inv (𝓕 : DGLocalSystem.{u} Y y₀ k)
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ k) (α : 𝓕), op a • α = loopChainAugmentation Y y₀ k a • α)
@@ -386,14 +416,15 @@ theorem ι_dgMorseComplexHomologyTrivialActionIso_inv (𝓕 : DGLocalSystem.{u} 
           𝓕.isDGRightModule (loopChainAugmentation Y y₀ k) h𝓕).hom n :=
   TwistingCocycle.ι_twistedCochainComplexHomologyKunnethIso_hom _ _ _ h𝓕 p q n hpq
 
-/-- **The Künneth formula for the DG Morse homology of a trivial fibration.** Over a field `k`,
+/-- *The Künneth formula for the DG Morse homology of a trivial fibration.* Over a field {lean}`k`,
 the cohomology of the DG Morse complex with coefficients in the DG local system of the projection
-`Y × F → Y`, the chains on the fibre of its Moore-path replacement, is
-`⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(k ⊗ ⟨Crit f⟩)`. Here `C_*(F)` is the complex of chains on the
-fibre `{y₀} × F` of the projection, and `k ⊗ ⟨Crit f⟩` is the free complex of the augmented
-Barraud–Cornea cocycle, its twisted complex with coefficients in `k`. The isomorphism is transport
-from the fibre of the Moore-path replacement to the fibre of the projection, followed by
-`dgMorseComplexHomologyTrivialActionIso`. -/
+$`Y \times F \to Y`, the chains on the fibre of its Moore-path replacement, is
+$`\bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(k \otimes \langle \operatorname{Crit} f \rangle)`.
+Here $`C_*(F)` is the complex of chains on the fibre $`\{y_0\} \times F` of the projection, and
+$`k \otimes \langle \operatorname{Crit} f \rangle` is the free complex of the augmented
+Barraud–Cornea cocycle, its twisted complex with coefficients in {lean}`k`. The isomorphism is
+transport from the fibre of the Moore-path replacement to the fibre of the projection, followed by
+{name}`dgMorseComplexHomologyTrivialActionIso`. -/
 def dgMorseComplexHomologyFstIso (F : Type u) [TopologicalSpace F] (n : ℤ) :
     (hX.dgMorseComplex hf hdense hθ hc S
         (fibrationLocalSystem k (ContinuousMap.fst : C(Y × F, Y)) y₀)).homology n ≅
@@ -414,10 +445,10 @@ def dgMorseComplexHomologyFstIso (F : Type u) [TopologicalSpace F] (n : ℤ) :
       (liftingLocalSystem (R := k) (MooreLiftingFunction.isTransitive_fst (F := F)) y₀)
       (fun a α ↦ op_smul_liftingLocalSystem_fst y₀ a α) n
 
-/-- `dgMorseComplexHomologyFstIso` is the map on cohomology of transport from the fibre of the
+/-- {name}`dgMorseComplexHomologyFstIso` is the map on cohomology of transport from the fibre of the
 Moore-path replacement to the fibre of the projection, followed by
-`dgMorseComplexHomologyTrivialActionIso`, whose inverse is the homology cross product on each
-summand (`ι_dgMorseComplexHomologyTrivialActionIso_inv`). -/
+{name}`dgMorseComplexHomologyTrivialActionIso`, whose inverse is the homology cross product on each
+summand ({name}`ι_dgMorseComplexHomologyTrivialActionIso_inv`). -/
 theorem dgMorseComplexHomologyFstIso_hom (F : Type u) [TopologicalSpace F] (n : ℤ) :
     (hX.dgMorseComplexHomologyFstIso hf hdense hθ hc S F n).hom =
       HomologicalComplex.homologyMap ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map
@@ -455,18 +486,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
   (F : Type u) [TopologicalSpace F]
 
-/-- **The Künneth theorem for the DG Morse complex with coefficients acted on trivially.** If the
-chains on the loops act on a DG local system `𝓕` through their augmentation, then over a semisimple
-ring `R`, for instance a field, the homology of the DG Morse complex of `f` with coefficients in `𝓕`
-is
+/-- *The Künneth theorem for the DG Morse complex with coefficients acted on trivially.* If the
+chains on the loops act on a DG local system {lean}`𝓕` through their augmentation, then over a
+semisimple ring {lean}`R`, for instance a field, the homology of the DG Morse complex of {lean}`f`
+with coefficients in {lean}`𝓕` is
 
-`Hⁿ ≅ ⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(𝒦)`,
+$`H^n \cong \bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(\mathcal{K})`,
 
-where `Hᵖ(𝓕)` is the homology of the underlying complex of `𝓕` and `𝒦` is the augmented complex
-of the Barraud–Cornea cocycle (`TauCeti.TwistingCocycle.augmentedCochainComplex`), the complex of
-augmented counts of trajectories between critical points. It is the map in homology of
-`dgMorseComplexTrivialActionIso`, followed by the inverse of the Künneth isomorphism
-`TauCeti.TwistingCocycle.mapTrivialActionHomologyKunnethIso`. -/
+where $`H^p(\mathcal{F})` is the homology of the underlying complex of {lean}`𝓕` and $`\mathcal{K}`
+is the augmented complex of the Barraud–Cornea cocycle
+({name}`TauCeti.TwistingCocycle.augmentedCochainComplex`), the complex of augmented counts of
+trajectories between critical points. It is the map in homology of
+{name}`dgMorseComplexTrivialActionIso`, followed by the inverse of the Künneth isomorphism
+{name}`TauCeti.TwistingCocycle.mapTrivialActionHomologyKunnethIso`. -/
 noncomputable def dgMorseHomologyTrivialActionKunnethIso [IsSemisimpleRing R]
     (𝓕 : DGLocalSystem.{u} Y y₀ R)
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ R) (α : 𝓕), op a • α = loopChainAugmentation Y y₀ R a • α)
@@ -480,10 +512,10 @@ noncomputable def dgMorseHomologyTrivialActionKunnethIso [IsSemisimpleRing R]
     ((hX.barraudCorneaCocycle hf hdense hθ hc S).mapTrivialActionHomologyKunnethIso
       (loopChainAugmentation Y y₀ R) 𝓕.isDGRightModule n).symm
 
-/-- On the summand `Hᵖ(𝓕) ⊗ H^q(𝒦)`, the inverse of `dgMorseHomologyTrivialActionKunnethIso` is the
-cross product followed by the map in homology of
-`TauCeti.TwistingCocycle.mapTrivialActionTensorIso` and of the inverse of
-`dgMorseComplexTrivialActionIso`. -/
+/-- On the summand $`H^p(\mathcal{F}) \otimes H^q(\mathcal{K})`, the inverse of
+{name}`dgMorseHomologyTrivialActionKunnethIso` is the cross product followed by the map in homology
+of {name}`TauCeti.TwistingCocycle.mapTrivialActionTensorIso` and of the inverse of
+{name}`dgMorseComplexTrivialActionIso`. -/
 @[reassoc (attr := simp)]
 theorem ι_dgMorseHomologyTrivialActionKunnethIso_inv [IsSemisimpleRing R]
     (𝓕 : DGLocalSystem.{u} Y y₀ R)
@@ -501,17 +533,17 @@ theorem ι_dgMorseHomologyTrivialActionKunnethIso_inv [IsSemisimpleRing R]
             (hX.dgMorseComplexTrivialActionIso hf hdense hθ hc S 𝓕 h𝓕).inv n := by
   simp [dgMorseHomologyTrivialActionKunnethIso]
 
-/-- **The Künneth theorem for the DG Morse complex of a trivial fibration.** Over a semisimple ring
-`R`, for instance a field, the homology of the DG Morse complex of `f` with coefficients in the DG
-local system `C_*(F')` of the projection `Y × F → Y` is
+/-- *The Künneth theorem for the DG Morse complex of a trivial fibration.* Over a semisimple ring
+{lean}`R`, for instance a field, the homology of the DG Morse complex of {lean}`f` with coefficients
+in the DG local system $`C_*(F')` of the projection $`Y \times F \to Y` is
 
-`Hⁿ ≅ ⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(𝒦)`,
+$`H^n \cong \bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(\mathcal{K})`,
 
-where `C_*(F)` is the underlying complex of the chains on the fibre of the projection over `y₀`,
-on which the loops act trivially, and `𝒦` is the augmented complex of the Barraud–Cornea cocycle. It
-is the map in homology of the quasi-isomorphism given by transport
-(`quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`), followed by
-`dgMorseHomologyTrivialActionKunnethIso`. -/
+where $`C_*(F)` is the underlying complex of the chains on the fibre of the projection over
+{lean}`y₀`, on which the loops act trivially, and $`\mathcal{K}` is the augmented complex of the
+Barraud–Cornea cocycle. It is the map in homology of the quasi-isomorphism given by transport
+({name}`quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`), followed by
+{name}`dgMorseHomologyTrivialActionKunnethIso`. -/
 noncomputable def dgMorseHomologyFstKunnethIso [IsSemisimpleRing R] (n : ℤ) :
     (hX.dgMorseComplex hf hdense hθ hc S
         (fibrationLocalSystem R (ContinuousMap.fst : C(Y × F, Y)) y₀)).homology n ≅
@@ -527,11 +559,12 @@ noncomputable def dgMorseHomologyFstKunnethIso [IsSemisimpleRing R] (n : ℤ) :
     hX.dgMorseHomologyTrivialActionKunnethIso hf hdense hθ hc S _
       (fun a α ↦ op_smul_liftingLocalSystem_fst y₀ a α) n
 
-/-- The inverse of `dgMorseHomologyFstKunnethIso`, followed by the map in homology of transport, is
-the inverse of `dgMorseHomologyTrivialActionKunnethIso` for the chains on the fibre. On the summand
-`Hᵖ(C_*(F)) ⊗ H^q(𝒦)` this is, by `ι_dgMorseHomologyTrivialActionKunnethIso_inv`, the cross product
-followed by the map in homology of `TauCeti.TwistingCocycle.mapTrivialActionTensorIso` and of the
-inverse of `dgMorseComplexTrivialActionIso`. -/
+/-- The inverse of {name}`dgMorseHomologyFstKunnethIso`, followed by the map in homology of
+transport, is the inverse of {name}`dgMorseHomologyTrivialActionKunnethIso` for the chains on the
+fibre. On the summand $`H^p(C_*(F)) \otimes H^q(\mathcal{K})` this is, by
+{name}`ι_dgMorseHomologyTrivialActionKunnethIso_inv`, the cross product followed by the map in
+homology of {name}`TauCeti.TwistingCocycle.mapTrivialActionTensorIso` and of the inverse of
+{name}`dgMorseComplexTrivialActionIso`. -/
 @[reassoc]
 theorem dgMorseHomologyFstKunnethIso_inv_comp_homologyMap [IsSemisimpleRing R] (n : ℤ) :
     (hX.dgMorseHomologyFstKunnethIso hf hdense hθ hc S F n).inv ≫
@@ -575,37 +608,38 @@ local notation "𝒥" => hX.dgMorseComplexTrivialActionIso hf hdense hθ hc S �
 
 /-- The Künneth short complex of the DG Morse complex with coefficients acted on trivially,
 
-`⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(𝒦) ⟶ Hⁿ(𝓕 ⊗ ⟨Crit f⟩) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(𝓕), H^q(𝒦))`,
+$`\bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(\mathcal{K}) \longrightarrow H^n(\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle) \longrightarrow \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(\mathcal{F}), H^q(\mathcal{K}))`,
 
-where `𝒦` is the augmented complex of the Barraud–Cornea cocycle. It is the Künneth short complex
-of the twisted complex of the augmented cocycle
-(`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplex`), read on the DG Morse complex
-through `dgMorseComplexTrivialActionIso`: its middle term is replaced along the isomorphism this
-induces in homology (`CategoryTheory.ShortComplex.transportX₂`). -/
+where $`\mathcal{K}` is the augmented complex of the Barraud–Cornea cocycle. It is the Künneth short
+complex of the twisted complex of the augmented cocycle
+({name}`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplex`), read on the DG Morse complex
+through {name}`dgMorseComplexTrivialActionIso`: its middle term is replaced along the isomorphism
+this induces in homology ({name}`CategoryTheory.ShortComplex.transportX₂`). -/
 noncomputable abbrev dgMorseHomologyTrivialActionKunnethShortComplex (n : ℤ) :
     ShortComplex (ModuleCat.{u} R) :=
   (𝒮 n).transportX₂ (HomologicalComplex.homologyMapIso (𝒥) n).symm
 
-/-- **The Künneth theorem for the DG Morse complex with coefficients acted on trivially, over a
-principal ideal domain.** If the chains on the loops act on a DG local system `𝓕` through their
-augmentation, then over a principal ideal domain `R`, such as `ℤ`, the sequence
+/-- *The Künneth theorem for the DG Morse complex with coefficients acted on trivially, over a
+principal ideal domain.* If the chains on the loops act on a DG local system {lean}`𝓕` through their
+augmentation, then over a principal ideal domain {lean}`R`, such as $`\mathbb{Z}`, the sequence
 
-`0 ⟶ ⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(𝒦) ⟶ Hⁿ(𝓕 ⊗ ⟨Crit f⟩) ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(𝓕), H^q(𝒦)) ⟶ 0`
+$`0 \longrightarrow \bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(\mathcal{K}) \longrightarrow H^n(\mathcal{F} \otimes \langle \operatorname{Crit} f \rangle) \longrightarrow \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(\mathcal{F}), H^q(\mathcal{K})) \longrightarrow 0`
 
-is exact, where `Hᵖ(𝓕)` is the homology of the underlying complex of `𝓕` and `𝒦` is the augmented
-complex of the Barraud–Cornea cocycle, the complex of augmented counts of trajectories between
-critical points. No hypothesis is imposed on `𝓕`. In the homological degrees `H_k = H^{-k}` the
-last term is `⨁_{a + b = k - 1} Tor₁(H_a(𝓕), H_b(𝒦))`. -/
+is exact, where $`H^p(\mathcal{F})` is the homology of the underlying complex of {lean}`𝓕` and
+$`\mathcal{K}` is the augmented complex of the Barraud–Cornea cocycle, the complex of augmented
+counts of trajectories between critical points. No hypothesis is imposed on {lean}`𝓕`. In the
+homological degrees $`H_k = H^{-k}` the last term is
+$`\bigoplus_{a + b = k - 1} \operatorname{Tor}_1(H_a(\mathcal{F}), H_b(\mathcal{K}))`. -/
 theorem dgMorseHomologyTrivialActionKunnethShortComplex_shortExact (n : ℤ) :
     (hX.dgMorseHomologyTrivialActionKunnethShortComplex hf hdense hθ hc S 𝓕 h𝓕 n).ShortExact :=
   ShortComplex.shortExact_of_iso (ShortComplex.transportX₂Iso _ _)
     (TwistingCocycle.twistedHomologyKunnethShortComplex_shortExact _ _ _ _ _ _ n)
 
-/-- **The Künneth sequence of the DG Morse complex with coefficients acted on trivially splits**
-when the cycles of the underlying complex of `𝓕` split off its terms, for instance when its terms
-are free over the principal ideal domain `R`. The splitting is transported from that of the
+/-- *The Künneth sequence of the DG Morse complex with coefficients acted on trivially splits* when
+the cycles of the underlying complex of {lean}`𝓕` split off its terms, for instance when its terms
+are free over the principal ideal domain {lean}`R`. The splitting is transported from that of the
 Künneth sequence of the twisted complex
-(`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplexSplitting`), which is built from
+({name}`TauCeti.TwistingCocycle.twistedHomologyKunnethShortComplexSplitting`), which is built from
 chosen splittings of the cycles and is not natural. -/
 noncomputable def dgMorseHomologyTrivialActionKunnethShortComplexSplitting
     [∀ p, IsSplitMono (𝓕.toCochainComplex.iCycles p)] (n : ℤ) :
@@ -613,17 +647,18 @@ noncomputable def dgMorseHomologyTrivialActionKunnethShortComplexSplitting
   (TwistingCocycle.twistedHomologyKunnethShortComplexSplitting _ _ _ _ _ _ n).ofIso
     (ShortComplex.transportX₂Iso _ _)
 
-/-- The Künneth short complex of the DG Morse complex of the trivial fibration `Y × F → Y`, with
-coefficients in its DG local system `C_*(F')`,
+/-- The Künneth short complex of the DG Morse complex of the trivial fibration $`Y \times F \to Y`,
+with coefficients in its DG local system $`C_*(F')`,
 
-`⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(𝒦) ⟶ Hⁿ(C_*(F') ⊗ ⟨Crit f⟩)`
-`  ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(C_*(F)), H^q(𝒦))`,
+$`\bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(\mathcal{K}) \longrightarrow H^n(C_*(F') \otimes \langle \operatorname{Crit} f \rangle)`
+$`\longrightarrow \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(C_*(F)), H^q(\mathcal{K}))`,
 
-where `C_*(F)` is the complex of chains on the fibre of the projection over `y₀` and `𝒦` is the
-augmented complex of the Barraud–Cornea cocycle. It is the Künneth short complex of the DG Morse
-complex with coefficients in `C_*(F)`, on which the loops act trivially, with its middle term
-replaced along the isomorphism induced in homology by transport from the fibre `F'` of the
-Moore-path replacement (`quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`). -/
+where $`C_*(F)` is the complex of chains on the fibre of the projection over {lean}`y₀` and
+$`\mathcal{K}` is the augmented complex of the Barraud–Cornea cocycle. It is the Künneth short
+complex of the DG Morse complex with coefficients in $`C_*(F)`, on which the loops act trivially,
+with its middle term replaced along the isomorphism induced in homology by transport from the fibre
+$`F'` of the Moore-path replacement
+({name}`quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom`). -/
 noncomputable abbrev dgMorseHomologyFstKunnethShortComplex (n : ℤ) :
     ShortComplex (ModuleCat.{u} R) :=
   haveI := hX.quasiIso_dgMorseComplexFunctor_map_transportLocalSystemHom hf hdense hθ hc S
@@ -635,27 +670,27 @@ noncomputable abbrev dgMorseHomologyFstKunnethShortComplex (n : ℤ) :
     (isoOfQuasiIsoAt ((hX.dgMorseComplexFunctor hf hdense hθ hc S).map
       (transportLocalSystemHom (MooreLiftingFunction.isTransitive_fst (F := F)) y₀)) n).symm
 
-/-- **The Künneth theorem for the DG Morse complex of a trivial fibration, over a principal ideal
-domain.** Over a principal ideal domain `R`, such as `ℤ`, the homology of the DG Morse complex of
-`f` with coefficients in the DG local system `C_*(F')` of the projection `Y × F → Y` sits in the
-exact sequence
+/-- *The Künneth theorem for the DG Morse complex of a trivial fibration, over a principal ideal
+domain.* Over a principal ideal domain {lean}`R`, such as $`\mathbb{Z}`, the homology of the DG
+Morse complex of {lean}`f` with coefficients in the DG local system $`C_*(F')` of the projection
+$`Y \times F \to Y` sits in the exact sequence
 
-`0 ⟶ ⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(𝒦) ⟶ Hⁿ(C_*(F') ⊗ ⟨Crit f⟩)`
-`  ⟶ ⨁_{p + q = n + 1} Tor₁(Hᵖ(C_*(F)), H^q(𝒦)) ⟶ 0`,
+$`0 \longrightarrow \bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(\mathcal{K}) \longrightarrow H^n(C_*(F') \otimes \langle \operatorname{Crit} f \rangle)`
+$`\longrightarrow \bigoplus_{p + q = n + 1} \operatorname{Tor}_1(H^p(C_*(F)), H^q(\mathcal{K})) \longrightarrow 0`,
 
-where `C_*(F)` is the complex of chains on the fibre of the projection over `y₀` and `𝒦` is the
-augmented complex of the Barraud–Cornea cocycle. -/
+where $`C_*(F)` is the complex of chains on the fibre of the projection over {lean}`y₀` and
+$`\mathcal{K}` is the augmented complex of the Barraud–Cornea cocycle. -/
 theorem dgMorseHomologyFstKunnethShortComplex_shortExact (n : ℤ) :
     (hX.dgMorseHomologyFstKunnethShortComplex hf hdense hθ hc S F n).ShortExact :=
   ShortComplex.shortExact_of_iso (ShortComplex.transportX₂Iso _ _)
     (hX.dgMorseHomologyTrivialActionKunnethShortComplex_shortExact hf hdense hθ hc S _
       (fun a α ↦ op_smul_liftingLocalSystem_fst y₀ a α) n)
 
-/-- **The Künneth sequence of the DG Morse complex of a trivial fibration splits** when the cycles
-of the chains `C_*(F)` on the fibre split off their terms, for instance over a principal ideal
-domain such as `ℤ`, where the chains are free. The splitting is transported from that of the
-Künneth sequence with coefficients in `C_*(F)`
-(`dgMorseHomologyTrivialActionKunnethShortComplexSplitting`), which is built from chosen
+/-- *The Künneth sequence of the DG Morse complex of a trivial fibration splits* when the cycles of
+the chains $`C_*(F)` on the fibre split off their terms, for instance over a principal ideal domain
+such as $`\mathbb{Z}`, where the chains are free. The splitting is transported from that of the
+Künneth sequence with coefficients in $`C_*(F)`
+({name}`dgMorseHomologyTrivialActionKunnethShortComplexSplitting`), which is built from chosen
 splittings of the cycles and is not natural. -/
 noncomputable def dgMorseHomologyFstKunnethShortComplexSplitting
     [∀ p, IsSplitMono ((liftingLocalSystem (R := R) (MooreLiftingFunction.isTransitive_fst (F := F))

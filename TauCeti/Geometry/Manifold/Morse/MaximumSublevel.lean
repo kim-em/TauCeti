@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 public import TauCeti.Geometry.Manifold.Morse.NormalizedChart
 public import TauCeti.Topology.Homotopy.Punctured.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sublevel set below a nondegenerate strict maximum
 
-Let `f` be a function on a compact Hausdorff manifold `M` with a boundaryless finite-dimensional
-model, continuous, smooth near a point `b`, with a nondegenerate critical point at `b` which is a
-strict global maximum: `f x < f b` for every `x ≠ b`. Then for every level `a` slightly below
-`f b`, the complement of `b` deforms into the sublevel set `{f ≤ a}` relative to that sublevel set
-(`TauCeti.exists_lt_forall_homotopyRel_sublevel`). In a normalized Morse chart `ψ` at `b`, of index
-`dim M` (`IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax`),
-`f = f b - ‖ψ‖²`, so near `b` the sublevel set is the outside of the chart ball of radius
-`√(f b - a)`; the complement of the chart lies in it once `a` is above the maximum of `f` there,
-which is less than `f b` by compactness. The deformation is the radial push through the chart
-(`OpenPartialHomeomorph.exists_homotopyRel_compl_singleton`).
+Let $`f` be a function on a compact Hausdorff manifold $`M` with a boundaryless finite-dimensional
+model, continuous, smooth near a point $`b`, with a nondegenerate critical point at $`b` which is a
+strict global maximum: $`f(x) < f(b)` for every $`x \ne b`. Then for every level $`a` slightly below
+$`f(b)`, the complement of $`b` deforms into the sublevel set $`\{f \le a\}` relative to that
+sublevel set ({forward}`TauCeti.exists_lt_forall_homotopyRel_sublevel`). In a normalized Morse chart
+$`\psi` at $`b`, of index $`\dim M`
+({name (full := TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax)}`IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax`),
+$`f = f(b) - \|\psi\|^2`, so near $`b` the sublevel set is the outside of the chart ball of radius
+$`\sqrt{f b - a}`; the complement of the chart lies in it once $`a` is above the maximum of $`f`
+there, which is less than $`f(b)` by compactness. The deformation is the radial push through the
+chart ({name}`OpenPartialHomeomorph.exists_homotopyRel_compl_singleton`).
 
-A Morse function on a compact manifold has such a maximum as soon as only one critical point `b`
-has index `dim M` (`TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`).
+A Morse function on a compact manifold has such a maximum as soon as only one critical point $`b`
+has index $`\dim M` ({name}`TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`).
 
-The sublevel set `{f ≤ a}` is then the Morse model of the lower skeleton of a base with a single top
-cell centred at `b`; the consequences for Serre fibrations over `M` are in
-`TauCeti.Geometry.Manifold.Morse.MaximumSublevel.Fibration`.
+The sublevel set $`\{f \le a\}` is then the Morse model of the lower skeleton of a base with a
+single top cell centred at $`b`; the consequences for Serre fibrations over $`M` are in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.MaximumSublevel.Fibration`.
 
 ## Main results
 
-* `TauCeti.exists_lt_forall_homotopyRel_sublevel`: below a nondegenerate strict maximum, the
-  complement of the maximum deforms into the sublevel sets just below it, relative to them.
+* {forward}`TauCeti.exists_lt_forall_homotopyRel_sublevel`: below a nondegenerate strict maximum,
+  the complement of the maximum deforms into the sublevel sets just below it, relative to them.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3.
 -/
 
@@ -55,7 +59,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [IsManifold I ∞ M] {f : M → ℝ} {b : M}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-/-- In a normalized Morse chart at a critical point of index `dim M`, the function is its value at
+/-- In a normalized Morse chart at a critical point of index $`\dim M`, the function is its value at
 the critical point minus the squared norm of the coordinates. -/
 private lemma apply_eq_sub_norm_sq {ψ : PartialDiffeomorph I
       𝓘(ℝ, EuclideanSpace ℝ (Fin (finrank ℝ E))) M (EuclideanSpace ℝ (Fin (finrank ℝ E))) ∞}
@@ -68,12 +72,12 @@ private lemma apply_eq_sub_norm_sq {ψ : PartialDiffeomorph I
 
 variable [CompactSpace M] [T2Space M]
 
-/-- **The complement of a nondegenerate strict maximum deforms into the sublevel sets just below
-it.** Let `f` be a continuous function on a compact Hausdorff manifold with a boundaryless
-finite-dimensional model, smooth near `b`, with a nondegenerate critical point at `b` such that
-`f x < f b` for every `x ≠ b`. Then there is `a < f b` such that for every level `a'` with
-`a ≤ a' < f b`, the identity of `M ∖ {b}` is homotopic, relative to the sublevel set
-`{f ≤ a'}`, to a map with values in `{f ≤ a'}`. -/
+/-- *The complement of a nondegenerate strict maximum deforms into the sublevel sets just below it.*
+Let {lean}`f` be a continuous function on a compact Hausdorff manifold with a boundaryless
+finite-dimensional model, smooth near {lean}`b`, with a nondegenerate critical point at {lean}`b`
+such that $`f(x) < f(b)` for every $`x \ne b`. Then there is $`a < f(b)` such that for every level
+$`a'` with $`a \le a' < f b`, the identity of $`M \setminus \{b\}` is homotopic, relative to the
+sublevel set $`\{f \le a'\}`, to a map with values in $`\{f \le a'\}`. -/
 theorem exists_lt_forall_homotopyRel_sublevel (hf : Continuous f)
     (hfb : ∀ᶠ y in 𝓝 b, ContMDiffAt I 𝓘(ℝ) ∞ f y) (h : IsManifoldNondegenerateCriticalPoint I f b)
     (hmax : ∀ x ≠ b, f x < f b) :

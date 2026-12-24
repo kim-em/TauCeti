@@ -9,62 +9,69 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.DualOrientation
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedCochainComplex
 import TauCeti.Algebra.Homology.CochainComplex.Antidiagonal
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for the integral Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, oriented by
-`oM`, `X` a Morse–Smale pseudo-gradient adapted to `f` and `𝔬` orientations of its unstable
-manifolds. The opposite function `-f`, with the pseudo-gradient `-X` and the dual orientation data
-`𝔬.dual hX hf oM` (`TauCeti.MorseOrientation.dual`), has the same critical points, with indices
-`n - ind_f`, and its integral Morse boundary is the transpose of that of `f` up to the sign
-`(-1) ^ ind_f p` at each critical point `p`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual`). This file turns that
-identity of boundary maps into an identification of complexes and of their (co)homology.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, oriented by
+$`oM`, $`X` a Morse–Smale pseudo-gradient adapted to $`f` and $`\mathfrak{o}` orientations of its
+unstable manifolds. The opposite function $`-f`, with the pseudo-gradient $`-X` and the dual
+orientation data $`\operatorname{dual}(\mathfrak{o}, hX, hf, oM)`
+({name}`TauCeti.MorseOrientation.dual`), has the same critical points, with indices
+$`n - \operatorname{ind}_f`, and its integral Morse boundary is the transpose of that of $`f` up to
+the sign $`(-1)^{\operatorname{ind}_f(p)}` at each critical point $`p`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_dual`). This file
+turns that identity of boundary maps into an identification of complexes and of their (co)homology.
 
-The pseudo-gradient `-X` of `-f` is Morse–Smale as well (`IsMorseSmale.neg`), so the integral
-Morse complexes of `f` and of `-f` are both defined.
+The pseudo-gradient $`-X` of $`-f` is Morse–Smale as well
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.neg)}`IsMorseSmale.neg`), so the
+integral Morse complexes of $`f` and of $`-f` are both defined.
 
-* **Cochains of `f` are chains of `-f`.** Reading an additive map `a` from the integral chains of
-  `f` of index `i` to a ring `R` as the chain of `-f` of index `k` whose coefficient at `q` is
-  `a q * (-1) ^ ((i + 1).choose 2)` (`TauCeti.IsMorse.signedCochainToNegChain`) is an isomorphism
-  when `i + k = n` (`TauCeti.IsMorse.bijective_signedCochainToNegChain`). The sign
-  `(-1) ^ ((i + 1).choose 2)` changes by `(-1) ^ (i + 1)` from `i` to `i + 1`, which absorbs the
-  sign `(-1) ^ ind_f p` of the transposition, so that the identification carries the Morse
-  coboundary `a ↦ a ∘ ∂` of `f` to the Morse boundary of `-f`
-  (`IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`).
-* **Poincaré duality.** Hence the Morse cohomology of `f` with coefficients in `R`, the cohomology
-  of `Hom_ℤ(CM_*(f; ℤ), R)`, is isomorphic in degree `i` to the Morse homology of `-f` with
-  coefficients in `R` in degree `k`, for `i + k = n`
-  (`IsMorseSmale.signedMorseCohomologyEquivNegHomology`), by the homological algebra of
-  `CochainComplex.homologyIsoOfAntidiagonal`. This is the Morse-theoretic form of
-  Poincaré duality on an oriented manifold; identifying it with Poincaré duality in singular
-  (co)homology needs the comparison of Morse and singular (co)homology, which is not made here.
-  Its mod-two form, which needs no orientations, is
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquivNegHomology`.
+* *Cochains of $`f` are chains of $`-f`.* Reading an additive map $`a` from the integral chains of
+  $`f` of index $`i` to a ring $`R` as the chain of $`-f` of index $`k` whose coefficient at $`q` is
+  $`a(q) \cdot (-1)^{\binom{i + 1}{2}}` ({forward}`TauCeti.IsMorse.signedCochainToNegChain`) is an
+  isomorphism when $`i + k = n` ({forward}`TauCeti.IsMorse.bijective_signedCochainToNegChain`). The
+  sign {forward_lean}`(-1) ^ ((i + 1).choose 2)` changes by $`(-1)^{i + 1}` from $`i` to $`i + 1`,
+  which absorbs the sign $`(-1)^{\operatorname{ind}_f(p)}` of the transposition, so that the
+  identification carries the Morse coboundary $`a \mapsto a \circ \partial` of $`f` to the Morse
+  boundary of $`-f`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt)}`IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`).
+* *Poincaré duality.* Hence the Morse cohomology of $`f` with coefficients in $`R`, the cohomology
+  of $`\operatorname{Hom}_{\mathbb{Z}}(CM_*(f; \mathbb{Z}), R)`, is isomorphic in degree $`i` to the
+  Morse homology of $`-f` with coefficients in $`R` in degree $`k`, for $`i + k = n`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyEquivNegHomology)}`IsMorseSmale.signedMorseCohomologyEquivNegHomology`),
+  by the homological algebra of {name}`CochainComplex.homologyIsoOfAntidiagonal`. This is the
+  Morse-theoretic form of Poincaré duality on an oriented manifold; identifying it with Poincaré
+  duality in singular (co)homology needs the comparison of Morse and singular (co)homology, which is
+  not made here. Its mod-two form, which needs no orientations, is
+  {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseCohomologyEquivNegHomology`.
 
 ## Main declarations
 
-* `TauCeti.IsMorse.signedCochainToNegChain`: an integral cochain of `f` read, with a sign, as a
-  chain of `-f`.
-* `TauCeti.IsMorse.bijective_signedCochainToNegChain`: in complementary degrees it is an
+* {forward}`TauCeti.IsMorse.signedCochainToNegChain`: an integral cochain of $`f` read, with a sign,
+  as a chain of $`-f`.
+* {forward}`TauCeti.IsMorse.bijective_signedCochainToNegChain`: in complementary degrees it is an
   isomorphism.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`: the identification carries
-  the coboundary of `f` to the boundary of `-f`.
-* `IsMorseSmale.signedMorseCohomologyEquivNegHomology`: the Morse cohomology of `f` in degree `i`
-  is the Morse homology of `-f` in degree `k`, for `i + k = n`;
-  `IsMorseSmale.signedMorseCohomologyEquivNegHomology_homologyπ` computes it on the class of a
-  cocycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt)}`IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`:
+  the identification carries the coboundary of $`f` to the boundary of $`-f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyEquivNegHomology)}`IsMorseSmale.signedMorseCohomologyEquivNegHomology`:
+  the Morse cohomology of $`f` in degree $`i` is the Morse homology of $`-f` in degree $`k`, for
+  $`i + k = n`;
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseCohomologyEquivNegHomology_homologyπ)}`IsMorseSmale.signedMorseCohomologyEquivNegHomology_homologyπ`
+  computes it on the class of a cocycle.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of `-f` is the dual complex,
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the Morse complex of $`-f` is the dual complex,
   and Poincaré duality).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients and Poincaré duality).
 -/
 
@@ -82,21 +89,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [CompactSpace M] [T2Space M]
   {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
-/-! ### Cochains of `f` as chains of `-f` -/
+/-! ### Cochains of $`f` as chains of $`-f` -/
 
 namespace IsMorse
 
 variable (hf : IsMorse 𝓘(ℝ, E) f) (R : Type v) [Ring R]
 
-/-- **An integral cochain of `f` read as a chain of `-f`.** The coefficient at a critical point `q`
-of index `k` for `-f` of the chain associated with an additive map `a` from the integral chains of
-`f` of index `i` to `R` is `a q * (-1) ^ ((i + 1).choose 2)` when `q` has index `i` for `f`, and `0`
-otherwise. When `i + k = n` every critical point of index `k` for `-f` has index `i` for `f`, and
-this is an isomorphism (`TauCeti.IsMorse.bijective_signedCochainToNegChain`); otherwise it is
-zero (`TauCeti.IsMorse.signedCochainToNegChain_eq_zero`). The sign makes it carry the Morse
-coboundary of `f` to the Morse boundary of `-f` (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`). -/
+/-- *An integral cochain of {lean}`f` read as a chain of $`-f`.* The coefficient at a critical point
+$`q` of index {lean}`k` for $`-f` of the chain associated with an additive map $`a` from the
+integral chains of {lean}`f` of index {lean}`i` to {lean}`R` is
+$`a(q) \cdot (-1)^{\binom{i + 1}{2}}` when $`q` has index {lean}`i` for {lean}`f`, and $`0`
+otherwise. When $`i + k = n` every critical point of index {lean}`k` for $`-f` has index {lean}`i`
+for {lean}`f`, and this is an isomorphism
+({forward}`TauCeti.IsMorse.bijective_signedCochainToNegChain`); otherwise it is zero
+({forward}`TauCeti.IsMorse.signedCochainToNegChain_eq_zero`). The sign makes it carry the Morse
+coboundary of {lean}`f` to the Morse boundary of $`-f` (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt)}`IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt`).
+-/
 noncomputable def signedCochainToNegChain (i k : ℕ) :
     (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i} →₀ ℤ) →ₗ[ℤ] R) →ₗ[R]
       ({q : criticalPoints 𝓘(ℝ, E) (-f) // manifoldMorseIndex 𝓘(ℝ, E) (-f) q = k} →₀ R) :=
@@ -116,8 +126,9 @@ noncomputable def signedCochainToNegChain (i k : ℕ) :
 variable {R}
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The coefficient at `q` of the chain of `-f` associated with a cochain `a` of `f` of index `i`
-is `a q * (-1) ^ ((i + 1).choose 2)` if `q` has index `i` for `f`, and `0` otherwise. -/
+/-- The coefficient at {lean}`q` of the chain of $`-f` associated with a cochain {lean}`a` of
+{lean}`f` of index {lean}`i` is $`a(q) \cdot (-1)^{\binom{i + 1}{2}}` if {lean}`q` has index
+{lean}`i` for {lean}`f`, and $`0` otherwise. -/
 @[simp]
 theorem signedCochainToNegChain_apply {i k : ℕ}
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i} →₀ ℤ) →ₗ[ℤ] R)
@@ -130,9 +141,10 @@ theorem signedCochainToNegChain_apply {i k : ℕ}
   (rfl)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- When `i + k = n`, the coefficient at `q` of the chain of `-f` associated with a cochain `a` of
-`f` of index `i` is `a q * (-1) ^ ((i + 1).choose 2)`, with `q` read as a critical point of `f` of
-index `i` through `TauCeti.IsMorse.criticalPointsIndexNegEquiv`. -/
+/-- When $`i + k = n`, the coefficient at {lean}`q` of the chain of $`-f` associated with a cochain
+{lean}`a` of {lean}`f` of index {lean}`i` is $`a(q) \cdot (-1)^{\binom{i + 1}{2}}`, with {lean}`q`
+read as a critical point of {lean}`f` of index {lean}`i` through
+{name}`TauCeti.IsMorse.criticalPointsIndexNegEquiv`. -/
 theorem signedCochainToNegChain_apply_of_add_eq {i k : ℕ} (hik : i + k = finrank ℝ E)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i} →₀ ℤ) →ₗ[ℤ] R)
     (q : {q : criticalPoints 𝓘(ℝ, E) (-f) // manifoldMorseIndex 𝓘(ℝ, E) (-f) q = k}) :
@@ -149,8 +161,8 @@ theorem signedCochainToNegChain_apply_of_add_eq {i k : ℕ} (hik : i + k = finra
       (by simpa using (hf.criticalPointsIndexNegEquiv ((add_comm k i).trans hik) q).property) hq
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- Outside complementary degrees, a cochain of `f` gives the zero chain of `-f`: no critical
-point has index `k` for `-f` and index `i` for `f` unless `i + k = n`. -/
+/-- Outside complementary degrees, a cochain of {lean}`f` gives the zero chain of $`-f`: no critical
+point has index {lean}`k` for $`-f` and index {lean}`i` for {lean}`f` unless $`i + k = n`. -/
 theorem signedCochainToNegChain_eq_zero {i k : ℕ} (hik : i + k ≠ finrank ℝ E) :
     hf.signedCochainToNegChain R i k = 0 := by
   ext a q
@@ -162,9 +174,9 @@ theorem signedCochainToNegChain_eq_zero {i k : ℕ} (hik : i + k ≠ finrank ℝ
   · rfl
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **Cochains of `f` are chains of `-f`.** In complementary degrees `i + k = n`, reading an
-integral cochain of `f` of index `i` with values in `R` as a chain of `-f` of index `k` is an
-isomorphism. -/
+/-- *Cochains of {lean}`f` are chains of $`-f`.* In complementary degrees $`i + k = n`, reading an
+integral cochain of {lean}`f` of index {lean}`i` with values in {lean}`R` as a chain of $`-f` of
+index {lean}`k` is an isomorphism. -/
 theorem bijective_signedCochainToNegChain {i k : ℕ} (hik : i + k = finrank ℝ E) :
     Function.Bijective (hf.signedCochainToNegChain R i k) := by
   have := hf.neg.finite_criticalPoints.to_subtype
@@ -187,19 +199,20 @@ theorem bijective_signedCochainToNegChain {i k : ℕ} (hik : i + k = finrank ℝ
 
 end IsMorse
 
-/-! ### The coboundary of `f` is the boundary of `-f` -/
+/-! ### The coboundary of $`f` is the boundary of $`-f` -/
 
 namespace IsAdaptedPseudoGradient
 
 variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f)
   (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (Module.finrank ℝ E))) {R : Type v} [Ring R]
 
-/-- **The coboundary of `f` is the boundary of `-f`.** For the dual orientation data, reading
-integral cochains of `f` as chains of `-f` (`TauCeti.IsMorse.signedCochainToNegChain`) carries the
-Morse coboundary `a ↦ a ∘ ∂` of `f` from index `i` to index `i + 1` to the Morse boundary of `-f`
-from index `k + 1` to index `k`. Both count the trajectories of `X` between critical points of
-index `i + 1` and `i` for `f` with their signs: the sign `(-1) ^ ind_f p` of the transposition is
-absorbed by the change of the sign `(-1) ^ ((i + 1).choose 2)` from `i` to `i + 1`. -/
+/-- *The coboundary of {lean}`f` is the boundary of $`-f`.* For the dual orientation data, reading
+integral cochains of {lean}`f` as chains of $`-f` ({name}`TauCeti.IsMorse.signedCochainToNegChain`)
+carries the Morse coboundary $`a \mapsto a \circ \partial` of {lean}`f` from index {lean}`i` to
+index $`i + 1` to the Morse boundary of $`-f` from index $`k + 1` to index {lean}`k`. Both count the
+trajectories of {lean}`X` between critical points of index $`i + 1` and {lean}`i` for {lean}`f` with
+their signs: the sign $`(-1)^{\operatorname{ind}_f(p)}` of the transposition is absorbed by the
+change of the sign {lean}`(-1) ^ ((i + 1).choose 2)` from {lean}`i` to $`i + 1`. -/
 theorem IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt (hMS : hX.IsMorseSmale)
     (i k : ℕ)
     (a : ({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = i} →₀ ℤ) →ₗ[ℤ] R) :
@@ -241,11 +254,12 @@ theorem IsMorseSmale.signedCochainToNegChain_comp_signedMorseBoundaryAt (hMS : h
 
 variable {𝔬 hf} (hMS : hX.IsMorseSmale)
 
-/-- **Reading cochains of `f` as chains of `-f` commutes with the differentials.** For the dual
-orientation data, it intertwines the coboundary of the integral Morse cochain complex of `f` with
-coefficients in `R` from index `i` to index `i + 1` with the differential of the Morse chain complex
-of `-f` with coefficients in `R` from index `k + 1` to index `k`. The maps are bijective only in
-complementary degrees (`TauCeti.IsMorse.bijective_signedCochainToNegChain`). -/
+/-- *Reading cochains of {lean}`f` as chains of $`-f` commutes with the differentials.* For the dual
+orientation data, it intertwines the coboundary of the integral Morse cochain complex of {lean}`f`
+with coefficients in {lean}`R` from index {lean}`i` to index $`i + 1` with the differential of the
+Morse chain complex of $`-f` with coefficients in {lean}`R` from index $`k + 1` to index {lean}`k`.
+The maps are bijective only in complementary degrees
+({name}`TauCeti.IsMorse.bijective_signedCochainToNegChain`). -/
 theorem IsMorseSmale.signedMorseCochainComplex_d_comp_ofHom_signedCochainToNegChain (i k : ℕ) :
     (hMS.signedMorseCochainComplex 𝔬 hf R).d i (i + 1) ≫
         ModuleCat.ofHom (hf.signedCochainToNegChain R (i + 1) k) =
@@ -255,10 +269,11 @@ theorem IsMorseSmale.signedMorseCochainComplex_d_comp_ofHom_signedCochainToNegCh
   ext a : 2
   exact hMS.signedCochainToNegChain_comp_signedMorseBoundaryAt 𝔬 hf oM i k a
 
-/-- **Poincaré duality for Morse (co)homology.** On a manifold of dimension `n` oriented by `oM`,
-for `i + k = n`, reading integral cochains of `f` as chains of `-f` identifies the Morse cohomology
-of `f` with coefficients in `R` in degree `i` with the Morse homology of `-f`, for the
-pseudo-gradient `-X` and the dual orientation data, with coefficients in `R` in degree `k`. -/
+/-- *Poincaré duality for Morse (co)homology.* On a manifold of dimension $`n` oriented by
+{lean}`oM`, for $`i + k = n`, reading integral cochains of {lean}`f` as chains of $`-f` identifies
+the Morse cohomology of {lean}`f` with coefficients in {lean}`R` in degree {lean}`i` with the Morse
+homology of $`-f`, for the pseudo-gradient $`-X` and the dual orientation data, with coefficients in
+{lean}`R` in degree {lean}`k`. -/
 noncomputable def IsMorseSmale.signedMorseCohomologyEquivNegHomology {i k : ℕ}
     (hik : i + k = finrank ℝ E) :
     (hMS.signedMorseCochainComplex 𝔬 hf R).homology i ≃ₗ[R]
@@ -274,7 +289,8 @@ noncomputable def IsMorseSmale.signedMorseCohomologyEquivNegHomology {i k : ℕ}
     ((hMS.neg hf).isZero_signedMorseComplex_X_of_finrank_lt
       (by omega)) hik).toLinearEquiv
 
-/-- A cocycle of `f` of index `i`, read as a chain of `-f` of index `k`, is a cycle of `-f`. -/
+/-- A cocycle of {lean}`f` of index {lean}`i`, read as a chain of $`-f` of index {lean}`k`, is a
+cycle of $`-f`. -/
 theorem IsMorseSmale.iCycles_comp_ofHom_signedCochainToNegChain_comp_d (i k : ℕ) :
     ((hMS.signedMorseCochainComplex 𝔬 hf R).iCycles i ≫
         ModuleCat.ofHom (hf.signedCochainToNegChain R i k)) ≫
@@ -284,9 +300,9 @@ theorem IsMorseSmale.iCycles_comp_ofHom_signedCochainToNegChain_comp_d (i k : �
     (fun i k ↦ ModuleCat.ofHom (hf.signedCochainToNegChain R i k))
     (hMS.signedMorseCochainComplex_d_comp_ofHom_signedCochainToNegChain oM) i k
 
-/-- **Poincaré duality for Morse (co)homology on classes.** For `i + k = n`, the identification of
-the Morse cohomology of `f` with the Morse homology of `-f` sends the class of a cocycle of `f` to
-the class of the same cocycle read as a cycle of `-f`. -/
+/-- *Poincaré duality for Morse (co)homology on classes.* For $`i + k = n`, the identification of
+the Morse cohomology of {lean}`f` with the Morse homology of $`-f` sends the class of a cocycle of
+{lean}`f` to the class of the same cocycle read as a cycle of $`-f`. -/
 theorem IsMorseSmale.signedMorseCohomologyEquivNegHomology_homologyπ {i k : ℕ}
     (hik : i + k = finrank ℝ E) (x : (hMS.signedMorseCochainComplex 𝔬 hf R).cycles i) :
     hMS.signedMorseCohomologyEquivNegHomology oM hik

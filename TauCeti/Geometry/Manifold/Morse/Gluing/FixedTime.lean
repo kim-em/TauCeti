@@ -8,63 +8,69 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Broken
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Calculus.Morse.Gluing.FixedTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing in a fixed time at a critical point
 
-Let `X` be a pseudo-gradient adapted to a Morse function `f` on a compact boundaryless manifold
-`M`, and `q` a critical point. Let `A` be a set through a point `a` of the stable manifold
-`W^s(q)`, flattened near `a` by a chart of the maximal atlas and transverse to `W^s(q)` at `a`, and
-let `Z` be a set through a point `b` of the unstable manifold `W^u(q)`, flattened near `b` and
-transverse to `W^u(q)` at `b`. The orbit of `a` runs into `q` and that of `b` out of it, so
-`(a, b)` is a configuration broken at `q` (the points may be `q` itself). This file shows that it
-is glued by orbits of every large length: for all large `T` there is a point `w T` of `A` with
-`flow T (w T) ∈ Z`, depending continuously on `T`, and as `T → ∞` the points `w T` tend to `a`
-while the points `flow T (w T)` tend to `b`
-(`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart`). When
-moreover `dim A ≤ ind q` and `dim Z + ind q ≤ dim M`, so that by transversality `A` and `Z` have
-the dimensions of `W^u(q)` and `W^s(q)` and the glued orbits are isolated, these orbits are unique
-near `(a, b)` (`TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`): for
-every large `T` exactly one point of `A` near `a` is carried in time `T` into `Z` near `b`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`).
+Let $`X` be a pseudo-gradient adapted to a Morse function $`f` on a compact boundaryless manifold
+$`M`, and $`q` a critical point. Let $`A` be a set through a point $`a` of the stable manifold
+$`W^s(q)`, flattened near $`a` by a chart of the maximal atlas and transverse to $`W^s(q)` at $`a`,
+and let $`Z` be a set through a point $`b` of the unstable manifold $`W^u(q)`, flattened near $`b`
+and transverse to $`W^u(q)` at $`b`. The orbit of $`a` runs into $`q` and that of $`b` out of it, so
+$`(a, b)` is a configuration broken at $`q` (the points may be $`q` itself). This file shows that it
+is glued by orbits of every large length: for all large $`T` there is a point $`w(T)` of $`A` with
+$`\operatorname{flow}(T, w(T)) \in Z`, depending continuously on $`T`, and as $`T \to \infty` the
+points $`w(T)` tend to $`a` while the points $`\operatorname{flow}(T, w(T))` tend to $`b`
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart`).
+When moreover $`\dim A \le \operatorname{ind}(q)` and $`\dim Z + \operatorname{ind}(q) \le \dim M`,
+so that by transversality $`A` and $`Z` have the dimensions of $`W^u(q)` and $`W^s(q)` and the glued
+orbits are isolated, these orbits are unique near $`(a, b)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`): for every
+large $`T` exactly one point of $`A` near $`a` is carried in time $`T` into $`Z` near $`b`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`).
 
-No Morse–Smale condition is assumed: the two transversality conditions only concern the sets `A`
-and `Z`. In Morse homology `A` and `Z` are, for instance, the image of an unstable manifold of a
+No Morse–Smale condition is assumed: the two transversality conditions only concern the sets $`A`
+and $`Z`. In Morse homology $`A` and $`Z` are, for instance, the image of an unstable manifold of a
 first pseudo-gradient under a diffeomorphism and the preimage of a stable manifold of a third
-pseudo-gradient. A transverse continuation from `X₀` to `X` along a diffeomorphism `Φ`, followed
-by the flow of `X` for a long time `T` and a transverse continuation from `X` to `X₂` along `Ψ`,
-counts the points of `W^u_{X₀}(p) ∩ (Ψ ∘ flow T ∘ Φ)⁻¹ W^s_{X₂}(r)`. Each pair of trajectories
-broken at a critical point `q` of `f`, a point `Φ y ∈ W^s(q)` with `y ∈ W^u_{X₀}(p)` and a point
-`b ∈ W^u(q) ∩ Ψ⁻¹ W^s_{X₂}(r)`, is glued by such points for every large `T`. This is the local
-gluing step in comparing the composite of two continuation maps with the continuation along the
-concatenated data: the long flow time inserted at the intermediate Morse function breaks the
-concatenated continuation into the two given ones.
+pseudo-gradient. A transverse continuation from $`X_0` to $`X` along a diffeomorphism $`\Phi`,
+followed by the flow of $`X` for a long time $`T` and a transverse continuation from $`X` to $`X_2`
+along $`\Psi`, counts the points of
+$`W^u_{X_0}(p) \cap (\Psi \circ \operatorname{flow}_T \circ \Phi)^{-1} W^s_{X_2}(r)`. Each pair of
+trajectories broken at a critical point $`q` of $`f`, a point $`\Phi y \in W^s(q)` with
+$`y \in W^u_{X_0}(p)` and a point $`b \in W^u(q) \cap \Psi^{-1} W^s_{X_2}(r)`, is glued by such
+points for every large $`T`. This is the local gluing step in comparing the composite of two
+continuation maps with the continuation along the concatenated data: the long flow time inserted at
+the intermediate Morse function breaks the concatenated continuation into the two given ones.
 
-The proof flows `a` forward and `b` backward into a Morse box at `q`, where `X` is linear and its
-flow is the split hyperbolic flow. There the images of `A` and `Z` contain Lipschitz graphs
-`v ↦ (g v, v)` over the expanding factor and `u ↦ (u, k u)` over the contracting factor, by the
-inverse function theorem, and the fixed-time gluing of the split model
-(`TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`) joins them in every large time, by a
-point of the first graph that depends continuously on the time
-(`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`). For
-uniqueness, in complementary dimensions the images of `A` and `Z` are near these points nothing
-but such graphs (`TauCeti.exists_forall_norm_splitCoord_sub_le`), and an orbit between the two
-halves of the box cannot leave it, since `f` is below `f q` on the exit face and above it on the
-entrance face; so every glued orbit is an orbit of the split model between the two graphs.
+The proof flows $`a` forward and $`b` backward into a Morse box at $`q`, where $`X` is linear and
+its flow is the split hyperbolic flow. There the images of $`A` and $`Z` contain Lipschitz graphs
+$`v \mapsto (g v, v)` over the expanding factor and $`u \mapsto (u, k u)` over the contracting
+factor, by the inverse function theorem, and the fixed-time gluing of the split model
+({name}`TauCeti.eventually_existsUnique_splitQuadraticFlow_snd_eq`) joins them in every large time,
+by a point of the first graph that depends continuously on the time
+({name}`TauCeti.eventually_continuousAt_of_splitQuadraticFlow_snd_eq`). For uniqueness, in
+complementary dimensions the images of $`A` and $`Z` are near these points nothing but such graphs
+({name}`TauCeti.exists_forall_norm_splitCoord_sub_le`), and an orbit between the two halves of the
+box cannot leave it, since $`f` is below $`f(q)` on the exit face and above it on the entrance face;
+so every glued orbit is an orbit of the split model between the two graphs.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart`: a
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart`: a
   configuration broken at a critical point between two transverse sets is glued by orbits of every
   large length, converging to it and depending continuously on the length.
-* `TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`: in complementary
-  dimensions, the glued orbit of each large length is unique near the broken configuration.
-* `TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`: exactly one
-  glued orbit of each large length.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`: in
+  complementary dimensions, the glued orbit of each large length is unique near the broken
+  configuration.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eventually_existsUnique_flow_mem_of_isSliceChart`:
+  exactly one glued orbit of each large length.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
@@ -84,8 +90,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsAdaptedPseudoGradient
 
-/-- Flowing a point `a` of `W^s(q)` forward into the coordinate cube of radius `r` of a Morse chart
-at `q`, together with a set `A` through `a`, flattened and transverse to `W^s(q)` at `a`. -/
+/-- Flowing a point {lean}`a` of $`W^s(q)` forward into the coordinate cube of radius {lean}`r` of a
+Morse chart at {lean}`q`, together with a set {lean}`A` through {lean}`a`, flattened and transverse
+to $`W^s(q)` at {lean}`a`. -/
 private theorem exists_flow_mem_source_of_mem_stableSet (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q : M} (φ : MorseChart E f q) {r : ℝ} (hr : 0 < r) {a : M}
     {A : Set M} (ha : a ∈ hX.flow.stableSet q) {L : Submodule ℝ E}
@@ -105,8 +112,9 @@ private theorem exists_flow_mem_source_of_mem_stableSet (hX : IsAdaptedPseudoGra
     by rw [mem_preimage, Flow.map_neg_apply_map]; exact haA,
     hX.exists_isSliceChart_preimage_flow_of_stableSet hf hφA hA haφA htr t⟩
 
-/-- Flowing a point `b` of `W^u(q)` backward into the coordinate cube of radius `r` of a Morse
-chart at `q`, together with a set `Z` through `b`, flattened and transverse to `W^u(q)` at `b`. -/
+/-- Flowing a point {lean}`b` of $`W^u(q)` backward into the coordinate cube of radius {lean}`r` of
+a Morse chart at {lean}`q`, together with a set {lean}`Z` through {lean}`b`, flattened and
+transverse to $`W^u(q)` at {lean}`b`. -/
 private theorem exists_flow_mem_source_of_mem_unstableSet (hX : IsAdaptedPseudoGradient f X)
     {q : M} (φ : MorseChart E f q) {r : ℝ} (hr : 0 < r) {b : M} {Z : Set M}
     (hb : b ∈ hX.flow.unstableSet q) {L : Submodule ℝ E} {φZ : OpenPartialHomeomorph M E}
@@ -126,8 +134,9 @@ private theorem exists_flow_mem_source_of_mem_unstableSet (hX : IsAdaptedPseudoG
     by rw [mem_preimage, Flow.map_neg_apply_map]; exact hbZ,
     hX.exists_isSliceChart_preimage_flow hφZ hZ hbφZ htr s⟩
 
-/-- Flowing for a fixed time `t` the points read back on `M` through a Morse chart from split
-coordinates tending to those of a point `y` of the chart gives points tending to `flow t y`. -/
+/-- Flowing for a fixed time {lean}`t` the points read back on {lean}`M` through a Morse chart from
+split coordinates tending to those of a point {lean}`y` of the chart gives points tending to
+$`\operatorname{flow}(t, y)`. -/
 private theorem tendsto_flow_toChart_symm_coord_symm_splitCoord_symm
     (hX : IsAdaptedPseudoGradient f X) {q : M} (φ : MorseChart E f q) (t : ℝ) {y : M}
     (hy : y ∈ φ.toChart.source) {ι : Type*} {l : Filter ι}
@@ -140,9 +149,10 @@ private theorem tendsto_flow_toChart_symm_coord_symm_splitCoord_symm
   rw [φ.toChart_symm_coord_symm_splitCoord_symm_splitCoord_coord_toChart hy] at h
   exact ((hX.flow.continuous_toFun t).tendsto _).comp (h.comp hz)
 
-/-- A model orbit of model time `T - t₁ + s₂ ≥ 0` inside a Morse box in which `X` is linear, read
-back on `M`: flowing the point with split coordinates `z` back by `t₁` and then forward by `T`
-gives the point with split coordinates `φ_{T - t₁ + s₂} z` flowed back by `s₂`. -/
+/-- A model orbit of model time $`T - t_1 + s_2 \ge 0` inside a Morse box in which {lean}`X` is
+linear, read back on {lean}`M`: flowing the point with split coordinates {lean}`z` back by
+{lean}`t₁` and then forward by {lean}`T` gives the point with split coordinates
+$`\varphi_{T - t_1 + s_2} z` flowed back by {lean}`s₂`. -/
 private theorem flow_flow_neg_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudoGradient f X)
     {q : M} (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -158,9 +168,9 @@ private theorem flow_flow_neg_toChart_symm_splitCoord_symm (hX : IsAdaptedPseudo
     ← Flow.map_add]
   congr 1; ring
 
-/-- Reading the points `(g (y T), y T)` of a Lipschitz graph back on `M` through a Morse chart and
-flowing them for a fixed time is continuous at the times `T` where `y` is continuous with values
-inside the ball over which the graph is Lipschitz and read in the chart. -/
+/-- Reading the points {lean}`(g (y T), y T)` of a Lipschitz graph back on {lean}`M` through a Morse
+chart and flowing them for a fixed time is continuous at the times {lean}`T` where {lean}`y` is
+continuous with values inside the ball over which the graph is Lipschitz and read in the chart. -/
 private theorem continuousAt_flow_toChart_symm_graph (hX : IsAdaptedPseudoGradient f X) {q : M}
     (φ : MorseChart E f q) {δ : ℝ} {K : NNReal}
     {g : ({i // ¬φ.weight i = 1} → ℝ) → {i // φ.weight i = 1} → ℝ}
@@ -180,15 +190,16 @@ private theorem continuousAt_flow_toChart_symm_graph (hX : IsAdaptedPseudoGradie
       (hgt _ (ball_subset_closedBall hyT))).comp
       (f := fun T ↦ WithLp.toLp 2 (g (y T), y T)) (x := T) hz)
 
-/-- **Gluing in a fixed time at a critical point.** Let `X` be a pseudo-gradient adapted to a
-Morse function `f` on a compact manifold, and `q` a critical point. Let `A` be a set through a
-point `a` of `W^s(q)`, flattened near `a` by a chart of the maximal atlas and transverse to
-`W^s(q)` at `a`, and `Z` a set through a point `b` of `W^u(q)`, flattened near `b` by a chart of the
-maximal atlas and transverse to `W^u(q)` at `b`. Then there are points `w T` of `A`, for all large
-`T`, which the flow carries in time `T` into `Z`, and as `T → ∞` the points `w T` tend to `a` while
-the points `flow T (w T)` tend to `b`: the configuration broken at `q` is glued by orbits of every
-large length. The glued points depend continuously on the length: `w` is continuous at every large
-`T`. -/
+/-- *Gluing in a fixed time at a critical point.* Let {lean}`X` be a pseudo-gradient adapted to a
+Morse function {lean}`f` on a compact manifold, and {lean}`q` a critical point. Let {lean}`A` be a
+set through a point {lean}`a` of $`W^s(q)`, flattened near {lean}`a` by a chart of the maximal atlas
+and transverse to $`W^s(q)` at {lean}`a`, and {lean}`Z` a set through a point {lean}`b` of
+$`W^u(q)`, flattened near {lean}`b` by a chart of the maximal atlas and transverse to $`W^u(q)` at
+{lean}`b`. Then there are points $`w(T)` of {lean}`A`, for all large $`T`, which the flow carries in
+time $`T` into {lean}`Z`, and as $`T \to \infty` the points $`w(T)` tend to {lean}`a` while the
+points $`\operatorname{flow}(T, w(T))` tend to {lean}`b`: the configuration broken at {lean}`q` is
+glued by orbits of every large length. The glued points depend continuously on the length: $`w` is
+continuous at every large $`T`. -/
 theorem exists_tendsto_eventually_flow_mem_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q a b : M} {A Z : Set M} (ha : a ∈ hX.flow.stableSet q)
     (hb : b ∈ hX.flow.unstableSet q) {LA LZ : Submodule ℝ E}
@@ -259,17 +270,20 @@ theorem exists_tendsto_eventually_flow_mem_of_isSliceChart (hX : IsAdaptedPseudo
   · filter_upwards [hycont, hy₀.eventually (ball_mem_nhds 0 hδ)] with T hT hyT
     exact hX.continuousAt_flow_toChart_symm_graph φ hg (fun v hv ↦ (hgpts v hv).2.1) hT hyT
 
-/-- **The glued orbits are unique.** In the setting of
-`exists_tendsto_eventually_flow_mem_of_isSliceChart`, suppose also that `A` and `Z` have the
-dimensions for which the glued orbits are isolated: `dim A ≤ ind q`, the dimension of `W^u(q)`, and
-`dim Z + ind q ≤ dim M`, so that `dim Z ≤ dim W^s(q)`. By transversality both are then equalities.
-Then there are neighbourhoods `Na` of `a` and `Nb` of `b` such that, for all large `T`, at most one
-point of `A ∩ Na` is carried by the flow in time `T` into `Z ∩ Nb`.
+/-- *The glued orbits are unique.* In the setting of
+{name}`exists_tendsto_eventually_flow_mem_of_isSliceChart`, suppose also that {lean}`A` and
+{lean}`Z` have the dimensions for which the glued orbits are isolated:
+$`\dim A \le \operatorname{ind}(q)`, the dimension of $`W^u(q)`, and
+$`\dim Z + \operatorname{ind}(q) \le \dim M`, so that $`\dim Z \le \dim W^s(q)`. By transversality
+both are then equalities. Then there are neighbourhoods $`N_a` of {lean}`a` and $`N_b` of {lean}`b`
+such that, for all large $`T`, at most one point of $`A \cap N_a` is carried by the flow in time
+$`T` into $`Z \cap N_b`.
 
-In a Morse box at `q`, flowed into the box, `A` and `Z` are Lipschitz graphs over the expanding and
-the contracting factor (`TauCeti.exists_forall_norm_splitCoord_sub_le`), and two glued orbits of
-length `T` read there as orbits of the split hyperbolic flow between these graphs, which agree for
-large `T` (`TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`). -/
+In a Morse box at {lean}`q`, flowed into the box, {lean}`A` and {lean}`Z` are Lipschitz graphs over
+the expanding and the contracting factor ({name}`TauCeti.exists_forall_norm_splitCoord_sub_le`), and
+two glued orbits of length $`T` read there as orbits of the split hyperbolic flow between these
+graphs, which agree for large $`T`
+({name}`TauCeti.eq_of_norm_sub_le_of_norm_splitQuadraticFlow_sub_le`). -/
 theorem eventually_eq_of_flow_mem_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q a b : M} {A Z : Set M} (ha : a ∈ hX.flow.stableSet q)
     (hb : b ∈ hX.flow.unstableSet q) {LA LZ : Submodule ℝ E}
@@ -335,13 +349,14 @@ theorem eventually_eq_of_flow_mem_of_isSliceChart (hX : IsAdaptedPseudoGradient 
       ← φ.toChart_symm_coord_symm_splitCoord_symm_splitCoord_coord_toChart hw'C.1, hz]
   rw [← Flow.map_neg_apply_map hX.flow t₁ w, hP, Flow.map_neg_apply_map]
 
-/-- **Exactly one glued orbit of each large length.** Let `X` be a pseudo-gradient adapted to a
-Morse function `f` on a compact manifold, and `q` a critical point. Let `A` be a set through a
-point `a` of `W^s(q)` and `Z` a set through a point `b` of `W^u(q)`, each flattened by a chart of
-the maximal atlas, transverse to `W^s(q)` at `a` and to `W^u(q)` at `b` respectively, with
-`dim A ≤ ind q` and `dim Z + ind q ≤ dim M`. Then there are neighbourhoods `Na` of `a` and `Nb` of
-`b` such that, for all large `T`, exactly one point of `A ∩ Na` is carried by the flow in time `T`
-into `Z ∩ Nb`. -/
+/-- *Exactly one glued orbit of each large length.* Let {lean}`X` be a pseudo-gradient adapted to a
+Morse function {lean}`f` on a compact manifold, and {lean}`q` a critical point. Let {lean}`A` be a
+set through a point {lean}`a` of $`W^s(q)` and {lean}`Z` a set through a point {lean}`b` of
+$`W^u(q)`, each flattened by a chart of the maximal atlas, transverse to $`W^s(q)` at {lean}`a` and
+to $`W^u(q)` at {lean}`b` respectively, with $`\dim A \le \operatorname{ind}(q)` and
+$`\dim Z + \operatorname{ind}(q) \le \dim M`. Then there are neighbourhoods $`N_a` of {lean}`a` and
+$`N_b` of {lean}`b` such that, for all large $`T`, exactly one point of $`A \cap N_a` is carried by
+the flow in time $`T` into $`Z \cap N_b`. -/
 theorem eventually_existsUnique_flow_mem_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q a b : M} {A Z : Set M} (ha : a ∈ hX.flow.stableSet q)
     (hb : b ∈ hX.flow.unstableSet q) {LA LZ : Submodule ℝ E}

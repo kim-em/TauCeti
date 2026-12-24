@@ -18,99 +18,111 @@ import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.Geometry.Manifold.Morse.Boundary.SignedTriangleHomotopy
 import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Manifold
 import Mathlib.Geometry.Manifold.Metrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting the solutions across a long neck
 
-Let `X₀`, `X₁` and `X₂` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀`, `f₁` and
-`f₂` on a compact boundaryless manifold `M`, such that `(X₀, X₁)` and `(X₁, X₂)` are Morse–Smale
-pairs (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let `φ_T` be the flow of `X₁`. For
-critical points `p` of `f₀` and `r` of `f₂` with `ind p ≤ ind r`, this file shows that for every
-large time `T` the points `w` of `W^u_{X₀}(p)` whose image `φ_T w` lies in `W^s_{X₂}(r)` are counted
-by the composite of the two pair counts through the critical points `q` of `f₁`:
+Let $`X_0`, $`X_1` and $`X_2` be Morse–Smale pseudo-gradients adapted to Morse functions $`f_0`,
+$`f_1` and $`f_2` on a compact boundaryless manifold $`M`, such that $`(X_0, X_1)` and $`(X_1, X_2)`
+are Morse–Smale pairs ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and let
+$`\varphi_T` be the flow of $`X_1`. For critical points $`p` of $`f_0` and $`r` of $`f_2` with
+$`\operatorname{ind}(p) \le \operatorname{ind}(r)`, this file shows that for every large time $`T`
+the points $`w` of $`W^u_{X_0}(p)` whose image $`\varphi_T w` lies in $`W^s_{X_2}(r)` are counted by
+the composite of the two pair counts through the critical points $`q` of $`f_1`:
 
-`#(W^u_{X₀}(p) ∩ φ_T⁻¹ W^s_{X₂}(r))`
-`  = ∑_q #(W^u_{X₀}(p) ∩ W^s_{X₁}(q)) · #(W^u_{X₁}(q) ∩ W^s_{X₂}(r))`
+$`\#(W^u_{X_0}(p) \cap \varphi_T^{-1} W^s_{X_2}(r))`
+$`= \sum_q \#(W^u_{X_0}(p) \cap W^s_{X_1}(q)) \cdot \#(W^u_{X_1}(q) \cap W^s_{X_2}(r))`
 
-(`IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet)}`IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
-Since `φ_T⁻¹ W^s_{X₂}(r)` is the stable manifold `W^s_{φ_T^* X₂}(φ_T⁻¹ r)` of the pullback
-`φ_T^* X₂`, the left side counts the intersections of the pair `(X₀, φ_T^* X₂)` at `p` and
-`φ_T⁻¹ r`, that is, the rigid continuation trajectories from `X₀` to `X₂` along the
-diffeomorphism `φ_T`. So, for every large `T` at which this continuation is transverse, the integral
-continuation map along `φ_T` with coefficients in `ZMod 2`
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the signed pair map of `(X₀, X₁)`
-followed by that of `(X₁, X₂)`
-(`IsMorseSmalePair.eventually_signedContinuationMap_flowDiffeomorph_eq_comp`). This is the
-composition of continuation maps across a long neck, which flows for a long time `T` by the
-intermediate pseudo-gradient (M. Hutchings, §4.2; Audin–Damian, Chapter 6).
+Since $`\varphi_T^{-1} W^s_{X_2}(r)` is the stable manifold
+$`W^s_{\varphi_T^* X_2}(\varphi_T^{-1} r)` of the pullback $`\varphi_T^* X_2`, the left side counts
+the intersections of the pair $`(X_0, \varphi_T^* X_2)` at $`p` and $`\varphi_T^{-1} r`, that is,
+the rigid continuation trajectories from $`X_0` to $`X_2` along the diffeomorphism $`\varphi_T`. So,
+for every large $`T` at which this continuation is transverse, the integral continuation map along
+$`\varphi_T` with coefficients in {lean}`ZMod 2`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`) is the signed pair map of
+$`(X_0, X_1)` followed by that of $`(X_1, X_2)`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationMap_flowDiffeomorph_eq_comp)}`IsMorseSmalePair.eventually_signedContinuationMap_flowDiffeomorph_eq_comp`).
+This is the composition of continuation maps across a long neck, which flows for a long time $`T` by
+the intermediate pseudo-gradient (M. Hutchings, §4.2; Audin–Damian, Chapter 6).
 
-The same holds for continuations along diffeomorphisms `Φ` and `Ψ` of `M` such that the
-continuations from `X₀` to `X₁` along `Φ` and from `X₁` to `X₂` along `Ψ` are transverse, that is,
-`(X₀, Φ^* X₁)` and `(X₁, Ψ^* X₂)` are Morse–Smale pairs. For every large `T`, the points of
-`W^u_{X₀}(p)` which `Ψ ∘ φ_T ∘ Φ` carries into `W^s_{X₂}(r)` are counted by the composite of the
-two continuation counts
-(`IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet`), and for
-every large `T` at which the continuation along `Ψ ∘ φ_T ∘ Φ` is transverse, its continuation map
-modulo two is the continuation map along `Φ` followed by that along `Ψ`
-(`IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`), and so
-is its continuation morphism of Morse chain complexes
-(`IsMorseSmalePair.eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp`). The
-count is the count above for the pullbacks `Φ^* X₁` and `(Ψ ∘ Φ)^* X₂`, which `Φ` carries to `X₁`
-and to `Ψ^* X₂`, so that the time-`T` map of `Φ^* X₁` is `Φ⁻¹ ∘ φ_T ∘ Φ`. For `Φ = Ψ = id` the
-continuation maps along `Φ` and `Ψ` are the pair maps, which gives the map statement above.
+The same holds for continuations along diffeomorphisms $`\Phi` and $`\Psi` of $`M` such that the
+continuations from $`X_0` to $`X_1` along $`\Phi` and from $`X_1` to $`X_2` along $`\Psi` are
+transverse, that is, $`(X_0, \Phi^* X_1)` and $`(X_1, \Psi^* X_2)` are Morse–Smale pairs. For every
+large $`T`, the points of $`W^u_{X_0}(p)` which $`\Psi \circ \varphi_T \circ \Phi` carries into
+$`W^s_{X_2}(r)` are counted by the composite of the two continuation counts
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet)}`IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet`),
+and for every large $`T` at which the continuation along $`\Psi \circ \varphi_T \circ \Phi` is
+transverse, its continuation map modulo two is the continuation map along $`\Phi` followed by that
+along $`\Psi`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp)}`IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`),
+and so is its continuation morphism of Morse chain complexes
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp)}`IsMorseSmalePair.eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp`).
+The count is the count above for the pullbacks $`\Phi^* X_1` and $`(\Psi \circ \Phi)^* X_2`, which
+$`\Phi` carries to $`X_1` and to $`\Psi^* X_2`, so that the time-$`T` map of $`\Phi^* X_1` is
+$`\Phi^{-1} \circ \varphi_T \circ \Phi`. For $`\Phi = \Psi = id` the continuation maps along $`\Phi`
+and $`\Psi` are the pair maps, which gives the map statement above.
 
-The proof matches the solutions for large `T` with the configurations broken at the intermediate
-function: the pairs `(x, b)` with `x ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and
-`b ∈ W^u_{X₁}(q) ∩ W^s_{X₂}(r)` for some `q`. These form a finite set.
+The proof matches the solutions for large $`T` with the configurations broken at the intermediate
+function: the pairs $`(x, b)` with $`x \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and
+$`b \in W^u_{X_1}(q) \cap W^s_{X_2}(r)` for some $`q`. These form a finite set.
 
-* **Gluing.** Each broken configuration `(x, b)` is glued, for every large `T`, by exactly one
-  solution `w` with `(w, φ_T w)` near `(x, b)`, by the fixed-time gluing at `q`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart` and
-  `TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`). Its hypotheses are
-  the slice charts of the unstable and stable manifolds and the two Morse–Smale pair conditions; the
-  dimension conditions hold since `ind p ≤ ind r` forces `ind p = ind q = ind r`.
-* **Compactness.** Conversely, if solutions `wₙ` at times `Tₙ → ∞` have `(wₙ, φ_{Tₙ} wₙ)`
-  converging to `(y₀, z₀)`, then `(y₀, z₀)` is a broken configuration
-  (`IsMorseSmalePair.exists_mem_of_tendsto_flow`). The point `y₀` lies in the closure of
-  `W^u_{X₀}(p)`, hence in `W^u_{X₀}(p')` for some `p'` below `p`, and `z₀` in `W^s_{X₂}(r')` for
-  some `r'` above `r` (`TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_unstableSet`,
-  `TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_stableSet`). If
-  `y₀ ∈ W^s_{X₁}(a)` and `z₀ ∈ W^u_{X₁}(b)`, the long orbit segments of `X₁` give `ind b ≤ ind a`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`), and the
-  two pairs give `ind a ≤ ind p'` and `ind r' ≤ ind b`. So
-  `ind p ≤ ind r ≤ ind r' ≤ ind b ≤ ind a ≤ ind p' ≤ ind p`, all these are equalities, and the
-  Morse–Smale conditions force `p' = p`, `r' = r` and `a = b`.
+* *Gluing.* Each broken configuration $`(x, b)` is glued, for every large $`T`, by exactly one
+  solution $`w` with $`(w, \varphi_T w)` near $`(x, b)`, by the fixed-time gluing at $`q`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_tendsto_eventually_flow_mem_of_isSliceChart` and
+  {name}`TauCeti.IsAdaptedPseudoGradient.eventually_eq_of_flow_mem_of_isSliceChart`). Its hypotheses
+  are the slice charts of the unstable and stable manifolds and the two Morse–Smale pair conditions;
+  the dimension conditions hold since $`\operatorname{ind}(p) \le \operatorname{ind}(r)` forces
+  $`\operatorname{ind}(p) = \operatorname{ind}(q) = \operatorname{ind}(r)`.
+* *Compactness.* Conversely, if solutions $`w_n` at times $`T_n \to \infty` have
+  $`(w_n, \varphi_{T_n} w_n)` converging to $`(y_0, z_0)`, then $`(y_0, z_0)` is a broken
+  configuration
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_mem_of_tendsto_flow)}`IsMorseSmalePair.exists_mem_of_tendsto_flow`).
+  The point $`y_0` lies in the closure of $`W^u_{X_0}(p)`, hence in $`W^u_{X_0}(p')` for some $`p'`
+  below $`p`, and $`z_0` in $`W^s_{X_2}(r')` for some $`r'` above $`r`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_unstableSet`,
+  {name}`TauCeti.IsAdaptedPseudoGradient.reflTransGen_of_mem_closure_stableSet`). If
+  $`y_0 \in W^s_{X_1}(a)` and $`z_0 \in W^u_{X_1}(b)`, the long orbit segments of $`X_1` give
+  $`\operatorname{ind}(b) \le \operatorname{ind}(a)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.manifoldMorseIndex_le_of_tendsto_flow`), and
+  the two pairs give $`\operatorname{ind}(a) \le \operatorname{ind}(p')` and
+  $`\operatorname{ind}(r') \le \operatorname{ind}(b)`. So
+  $`\operatorname{ind}(p) \le \operatorname{ind}(r) \le \operatorname{ind}(r') \le \operatorname{ind}(b) \le \operatorname{ind}(a) \le \operatorname{ind}(p') \le \operatorname{ind}(p)`,
+  all these are equalities, and the Morse–Smale conditions force $`p' = p`, $`r' = r` and $`a = b`.
 
-Since `M × M` is compact, for every large `T` all solutions lie near broken configurations,
+Since $`M \times M` is compact, for every large $`T` all solutions lie near broken configurations,
 and near each there is exactly one.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
 
-* `exists_mem_of_tendsto_flow`: the limits of solutions across longer and longer necks are broken
-  configurations.
-* `finite_iUnion_unstableSet_inter_stableSet_prod`,
-  `ncard_iUnion_unstableSet_inter_stableSet_prod`: there are finitely many broken
-  configurations, counted by the composite of the two pair counts.
-* `eventually_ncard_unstableSet_inter_preimage_flow_stableSet`: for every large `T`, the solutions
-  are counted by the composite of the two pair counts.
-* `eventually_signedContinuationMap_flowDiffeomorph_eq_comp`: for every large `T` at which the
-  continuation along `φ_T` is transverse, its continuation map modulo two is the composite of the
-  two pair maps.
-* `eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet`,
-  `eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`,
-  `eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp`: the same for the
-  continuation along `Ψ ∘ φ_T ∘ Φ`, counted by the composite of the continuation counts along `Φ`
-  and `Ψ`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_mem_of_tendsto_flow)}`exists_mem_of_tendsto_flow`:
+  the limits of solutions across longer and longer necks are broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finite_iUnion_unstableSet_inter_stableSet_prod)}`finite_iUnion_unstableSet_inter_stableSet_prod`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.ncard_iUnion_unstableSet_inter_stableSet_prod)}`ncard_iUnion_unstableSet_inter_stableSet_prod`:
+  there are finitely many broken configurations, counted by the composite of the two pair counts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet)}`eventually_ncard_unstableSet_inter_preimage_flow_stableSet`:
+  for every large $`T`, the solutions are counted by the composite of the two pair counts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationMap_flowDiffeomorph_eq_comp)}`eventually_signedContinuationMap_flowDiffeomorph_eq_comp`:
+  for every large $`T` at which the continuation along $`\varphi_T` is transverse, its continuation
+  map modulo two is the composite of the two pair maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet)}`eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp)}`eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp)}`eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp`:
+  the same for the continuation along $`\Psi \circ \varphi_T \circ \Phi`, counted by the composite
+  of the continuation counts along $`\Phi` and $`\Psi`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (composition of continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation) and Chapter 3 (gluing and compactness).
 -/
 
@@ -137,10 +149,11 @@ variable (h₀₁ : IsMorseSmalePair hX₀ hX₁) (h₁₂ : IsMorseSmalePair hX
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **Limits of solutions across longer and longer necks are broken at the middle.** Let `wₙ` be
-points of `W^u_{X₀}(p)` whose images under the flow of `X₁` at times `Tₙ → ∞` lie in
-`W^s_{X₂}(r)`, with `ind p ≤ ind r`. If `wₙ → y₀` and `φ_{Tₙ} wₙ → z₀`, then for some critical
-point `q` of `f₁`, `y₀ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and `z₀ ∈ W^u_{X₁}(q) ∩ W^s_{X₂}(r)`. -/
+/-- *Limits of solutions across longer and longer necks are broken at the middle.* Let $`w_n` be
+points of $`W^u_{X_0}(p)` whose images under the flow of {lean}`X₁` at times $`T_n \to \infty` lie
+in $`W^s_{X_2}(r)`, with $`\operatorname{ind}(p) \le \operatorname{ind}(r)`. If $`w_n \to y_0` and
+$`\varphi_{T_n} w_n \to z_0`, then for some critical point $`q` of {lean}`f₁`,
+$`y_0 \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and $`z_0 \in W^u_{X_1}(q) \cap W^s_{X_2}(r)`. -/
 theorem exists_mem_of_tendsto_flow
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r)
     {w : ℕ → M} {T : ℕ → ℝ}
@@ -182,10 +195,11 @@ theorem exists_mem_of_tendsto_flow
   exact ⟨a, ⟨hp', ha⟩, hb, hr'⟩
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **There are finitely many configurations broken at the middle.** For `ind p ≤ ind r`, the
-pairs `(x, b)` with `x ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and `b ∈ W^u_{X₁}(q) ∩ W^s_{X₂}(r)` for a
-critical point `q` of `f₁` form a finite set. Only the critical points `q` of the index of `p` and
-`r` contribute. -/
+/-- *There are finitely many configurations broken at the middle.* For
+$`\operatorname{ind}(p) \le \operatorname{ind}(r)`, the pairs $`(x, b)` with
+$`x \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and $`b \in W^u_{X_1}(q) \cap W^s_{X_2}(r)` for a critical
+point $`q` of {lean}`f₁` form a finite set. Only the critical points $`q` of the index of {lean}`p`
+and {lean}`r` contribute. -/
 theorem finite_iUnion_unstableSet_inter_stableSet_prod
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) :
     (⋃ q : criticalPoints 𝓘(ℝ, E) f₁, (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet q) ×ˢ
@@ -202,9 +216,10 @@ theorem finite_iUnion_unstableSet_inter_stableSet_prod
     (h₁₂.finite_unstableSet_inter_stableSet h₁ h₂ hf₁ hf₂ (not_lt.1 hqr))
 
 include h₀₁ h₁₂ hf₀ hf₁ in
-/-- **Gluing at one broken configuration.** A configuration `(x, b)` broken at a critical point
-`q` of `f₁` is the limit of solutions `w T`, with `(w T, φ_T (w T)) → (x, b)`, and near `(x, b)`
-there is, for every large `T`, at most one solution. -/
+/-- *Gluing at one broken configuration.* A configuration $`(x, b)` broken at a critical point
+{lean}`q` of {lean}`f₁` is the limit of solutions $`w(T)`, with
+$`(w(T), \varphi_T(w(T))) \to (x, b)`, and near $`(x, b)` there is, for every large $`T`, at most
+one solution. -/
 private theorem exists_tendsto_and_eventually_eq
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) {q x b : M}
     (hx : x ∈ hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet q)
@@ -236,9 +251,10 @@ private theorem exists_tendsto_and_eventually_eq
   filter_upwards [huniq] with T hT w₁ hw₁ w₂ hw₂ h₁ h₂
   exact hT w₁ ⟨hw₁.1, h₁.1⟩ w₂ ⟨hw₂.1, h₂.1⟩ ⟨hw₁.2, h₁.2⟩ ⟨hw₂.2, h₂.2⟩
 
-/-- A point of `M × M` is a configuration broken at the middle exactly when its first component
-lies in `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and its second in `W^u_{X₁}(q) ∩ W^s_{X₂}(r)`, for some point
-`q`, necessarily a critical point of `f₁`. -/
+/-- A point of $`M \times M` is a configuration broken at the middle exactly when its first
+component lies in $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` and its second in
+$`W^u_{X_1}(q) \cap W^s_{X_2}(r)`, for some point $`q`, necessarily a critical point of {lean}`f₁`.
+-/
 private theorem mem_iUnion_unstableSet_inter_stableSet_prod_iff {β : M × M} :
     β ∈ ⋃ q : criticalPoints 𝓘(ℝ, E) f₁, (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet q) ×ˢ
       (hX₁.flow.unstableSet q ∩ hX₂.flow.stableSet r) ↔
@@ -249,9 +265,10 @@ private theorem mem_iUnion_unstableSet_inter_stableSet_prod_iff {β : M × M} :
   exact mem_criticalPoints_iff_mfderiv_eq_zero.2 (hX₁.mfderiv_eq_zero_of_mem_stableSet hq.1.2)
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **The number of configurations broken at the middle.** For `ind p ≤ ind r`, the pairs `(x, b)`
-with `x ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and `b ∈ W^u_{X₁}(q) ∩ W^s_{X₂}(r)` for a critical point `q`
-of `f₁` are counted by the composite of the two pair counts. -/
+/-- *The number of configurations broken at the middle.* For
+$`\operatorname{ind}(p) \le \operatorname{ind}(r)`, the pairs $`(x, b)` with
+$`x \in W^u_{X_0}(p) \cap W^s_{X_1}(q)` and $`b \in W^u_{X_1}(q) \cap W^s_{X_2}(r)` for a critical
+point $`q` of {lean}`f₁` are counted by the composite of the two pair counts. -/
 theorem ncard_iUnion_unstableSet_inter_stableSet_prod
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) :
     (⋃ q : criticalPoints 𝓘(ℝ, E) f₁, (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet q) ×ˢ
@@ -268,9 +285,9 @@ theorem ncard_iUnion_unstableSet_inter_stableSet_prod
       (Subtype.coe_injective.ne hqq'))).inter_right' _).set_prod_left _ _
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **For every large `T`, the solutions lie near the broken configurations.** Given a
-neighbourhood `V β` of each configuration `β` broken at the middle, for every large `T` each
-solution `w` has `(w, φ_T w)` in one of them. -/
+/-- *For every large $`T`, the solutions lie near the broken configurations.* Given a neighbourhood
+$`V \beta` of each configuration $`\beta` broken at the middle, for every large $`T` each solution
+$`w` has $`(w, \varphi_T w)` in one of them. -/
 private theorem eventually_forall_exists_mem
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r)
     {B : Set (M × M)}
@@ -297,12 +314,12 @@ private theorem eventually_forall_exists_mem
   exact hwV (φ n) β₀ hβ₀ hn
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **Counting the solutions across a long neck.** Let `(X₀, X₁)` and `(X₁, X₂)` be Morse–Smale
-pairs of Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless
-manifold, and `ind p ≤ ind r`. For every large `T`, the number of points of `W^u_{X₀}(p)` which
-the flow of `X₁` carries in time `T` into `W^s_{X₂}(r)` is the sum, over the critical points `q` of
-`f₁`, of the products of the numbers of points of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` and of
-`W^u_{X₁}(q) ∩ W^s_{X₂}(r)`. -/
+/-- *Counting the solutions across a long neck.* Let $`(X_0, X_1)` and $`(X_1, X_2)` be Morse–Smale
+pairs of Morse–Smale pseudo-gradients adapted to Morse functions on a compact boundaryless manifold,
+and $`\operatorname{ind}(p) \le \operatorname{ind}(r)`. For every large $`T`, the number of points
+of $`W^u_{X_0}(p)` which the flow of {lean}`X₁` carries in time $`T` into $`W^s_{X_2}(r)` is the
+sum, over the critical points $`q` of {lean}`f₁`, of the products of the numbers of points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q)` and of $`W^u_{X_1}(q) \cap W^s_{X_2}(r)`. -/
 theorem eventually_ncard_unstableSet_inter_preimage_flow_stableSet
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) :
     ∀ᶠ T in atTop, (hX₀.flow.unstableSet p ∩ hX₁.flow T ⁻¹' hX₂.flow.stableSet r).ncard =
@@ -358,17 +375,18 @@ variable {Φ Ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
   (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hf₂ : IsMorse 𝓘(ℝ, E) f₂)
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **Counting the continuation trajectories along `Ψ ∘ φ_T ∘ Φ`.** Let `Φ` and `Ψ` be
-diffeomorphisms of a compact boundaryless manifold such that `(X₀, Φ^* X₁)` and `(X₁, Ψ^* X₂)` are
-Morse–Smale pairs of Morse–Smale pseudo-gradients adapted to Morse functions, let `φ_T` be the flow
-of `X₁`, and let `r` be a critical point of `f₂` with `ind p ≤ ind r`. For every large `T`, the
-number of points of `W^u_{X₀}(p)` which `Ψ ∘ φ_T ∘ Φ` carries into `W^s_{X₂}(r)` is the sum, over
-the critical points `q` of `f₁`, of the products of the numbers of points of
-`W^u_{X₀}(p) ∩ Φ⁻¹ (W^s_{X₁}(q))` and of `W^u_{X₁}(q) ∩ Ψ⁻¹ (W^s_{X₂}(r))`.
+/-- *Counting the continuation trajectories along $`\Psi \circ \varphi_T \circ \Phi`.* Let {lean}`Φ`
+and {lean}`Ψ` be diffeomorphisms of a compact boundaryless manifold such that $`(X_0, \Phi^* X_1)`
+and $`(X_1, \Psi^* X_2)` are Morse–Smale pairs of Morse–Smale pseudo-gradients adapted to Morse
+functions, let $`\varphi_T` be the flow of {lean}`X₁`, and let {lean}`r` be a critical point of
+{lean}`f₂` with $`\operatorname{ind}(p) \le \operatorname{ind}(r)`. For every large $`T`, the number
+of points of $`W^u_{X_0}(p)` which $`\Psi \circ \varphi_T \circ \Phi` carries into $`W^s_{X_2}(r)`
+is the sum, over the critical points $`q` of {lean}`f₁`, of the products of the numbers of points of
+$`W^u_{X_0}(p) \cap \Phi^{-1} (W^s_{X_1}(q))` and of $`W^u_{X_1}(q) \cap \Psi^{-1} (W^s_{X_2}(r))`.
 
-This is `IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet` for the
-pullbacks `Φ^* X₁` and `(Ψ ∘ Φ)^* X₂`, whose flow and stable manifolds `Φ` carries to those of
-`X₁` and of `Ψ^* X₂`. -/
+This is {name}`IsMorseSmalePair.eventually_ncard_unstableSet_inter_preimage_flow_stableSet` for the
+pullbacks $`\Phi^* X_1` and $`(\Psi \circ \Phi)^* X_2`, whose flow and stable manifolds {lean}`Φ`
+carries to those of {lean}`X₁` and of $`\Psi^* X_2`. -/
 theorem eventually_ncard_unstableSet_inter_preimage_comp_flow_comp_stableSet
     (hr : r ∈ criticalPoints 𝓘(ℝ, E) f₂)
     (hpr : manifoldMorseIndex 𝓘(ℝ, E) f₀ p ≤ manifoldMorseIndex 𝓘(ℝ, E) f₂ r) :
@@ -417,13 +435,15 @@ variable (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁
   (𝔬₂ : MorseOrientation f₂ X₂)
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **Across a long neck, continuation along `Ψ ∘ φ_T ∘ Φ` is the composite modulo two.** Let `Φ`
-and `Ψ` be diffeomorphisms of a compact boundaryless manifold such that the continuations from `X₀`
-to `X₁` along `Φ` and from `X₁` to `X₂` along `Ψ` are transverse, that is `(X₀, Φ^* X₁)` and
-`(X₁, Ψ^* X₂)` are Morse–Smale pairs, for Morse–Smale pseudo-gradients adapted to Morse functions,
-and let `φ_T` be the time-`T` map of the flow of `X₁`. For every large `T` such that the
-continuation from `X₀` to `X₂` along `Ψ ∘ φ_T ∘ Φ` is transverse, its integral continuation map
-with coefficients in `ZMod 2` is the continuation map along `Φ` followed by that along `Ψ`. -/
+/-- *Across a long neck, continuation along $`\Psi \circ \varphi_T \circ \Phi` is the composite
+modulo two.* Let {lean}`Φ` and {lean}`Ψ` be diffeomorphisms of a compact boundaryless manifold such
+that the continuations from {lean}`X₀` to {lean}`X₁` along {lean}`Φ` and from {lean}`X₁` to
+{lean}`X₂` along {lean}`Ψ` are transverse, that is $`(X_0, \Phi^* X_1)` and $`(X_1, \Psi^* X_2)` are
+Morse–Smale pairs, for Morse–Smale pseudo-gradients adapted to Morse functions, and let $`\varphi_T`
+be the time-$`T` map of the flow of {lean}`X₁`. For every large $`T` such that the continuation from
+{lean}`X₀` to {lean}`X₂` along $`\Psi \circ \varphi_T \circ \Phi` is transverse, its integral
+continuation map with coefficients in {lean}`ZMod 2` is the continuation map along {lean}`Φ`
+followed by that along {lean}`Ψ`. -/
 theorem eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp :
     ∀ᶠ T in atTop,
       IsMorseSmalePair hX₀ (hX₂.mpullback (Φ.trans ((hX₁.flowDiffeomorph T).trans Ψ))) →
@@ -477,13 +497,14 @@ theorem eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp :
 
 open CategoryTheory in
 include h₀₁ h₁₂ in
-/-- **Across a long neck, the continuation morphism along `Ψ ∘ φ_T ∘ Φ` is the composite modulo
-two.** Under the hypotheses of
-`IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`, for every
-large `T` such that the continuation from `X₀` to `X₂` along `Ψ ∘ φ_T ∘ Φ` is transverse, the
-morphism of mod-two Morse chain complexes it induces is the continuation morphism along `Φ`
-followed by that along `Ψ`. So on Morse homology modulo two its map is the composite of the two
-continuation maps (`HomologicalComplex.homologyMap_comp`). -/
+/-- *Across a long neck, the continuation morphism along $`\Psi \circ \varphi_T \circ \Phi` is the
+composite modulo two.* Under the hypotheses of
+{name}`IsMorseSmalePair.eventually_signedContinuationMap_trans_flowDiffeomorph_trans_eq_comp`, for
+every large $`T` such that the continuation from {lean}`X₀` to {lean}`X₂` along
+$`\Psi \circ \varphi_T \circ \Phi` is transverse, the morphism of mod-two Morse chain complexes it
+induces is the continuation morphism along {lean}`Φ` followed by that along {lean}`Ψ`. So on Morse
+homology modulo two its map is the composite of the two continuation maps
+({name}`HomologicalComplex.homologyMap_comp`). -/
 theorem eventually_signedContinuationHom_trans_flowDiffeomorph_trans_eq_comp :
     ∀ᶠ T in atTop,
       ∀ hMS : IsMorseSmalePair hX₀ (hX₂.mpullback (Φ.trans ((hX₁.flowDiffeomorph T).trans Ψ))),
@@ -510,12 +531,12 @@ variable (h₀₁ : IsMorseSmalePair hX₀ hX₁) (h₁₂ : IsMorseSmalePair hX
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) (𝔬₂ : MorseOrientation f₂ X₂)
 
 include h₀₁ h₁₂ h₀ h₁ h₂ hf₀ hf₁ hf₂ in
-/-- **Across a long neck, the continuation map is the composite of the pair maps modulo two.** Let
-`(X₀, X₁)` and `(X₁, X₂)` be Morse–Smale pairs of Morse–Smale pseudo-gradients adapted to Morse
-functions on a compact boundaryless manifold. For every large `T` such that the continuation from
-`X₀` to `X₂` along the time-`T` map `φ_T` of the flow of `X₁` is transverse, its integral
-continuation map with coefficients in `ZMod 2` is the signed pair map of `(X₀, X₁)` followed by
-that of `(X₁, X₂)`. -/
+/-- *Across a long neck, the continuation map is the composite of the pair maps modulo two.* Let
+$`(X_0, X_1)` and $`(X_1, X_2)` be Morse–Smale pairs of Morse–Smale pseudo-gradients adapted to
+Morse functions on a compact boundaryless manifold. For every large $`T` such that the continuation
+from {lean}`X₀` to {lean}`X₂` along the time-$`T` map $`\varphi_T` of the flow of {lean}`X₁` is
+transverse, its integral continuation map with coefficients in {lean}`ZMod 2` is the signed pair map
+of $`(X_0, X_1)` followed by that of $`(X_1, X_2)`. -/
 theorem eventually_signedContinuationMap_flowDiffeomorph_eq_comp :
     ∀ᶠ T in atTop, IsMorseSmalePair hX₀ (hX₂.mpullback (hX₁.flowDiffeomorph T)) →
       hX₀.signedContinuationMap hX₂ 𝔬₀ 𝔬₂ (hX₁.flowDiffeomorph T) hf₂ (ZMod 2) =

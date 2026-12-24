@@ -10,75 +10,85 @@ public import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.MorseInequa
 public import TauCeti.Geometry.Manifold.Morse.Deformation.Homology
 public import TauCeti.Geometry.Manifold.Morse.RelCWComplex
 public import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative homology across a critical level of a Morse function
 
-Let `f` be a Morse function and `c` a value with a compact band `f⁻¹[c - δ, c + δ]`. Milnor's
-cell attachment theorem in CW form (`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`)
-gives a small `ε > 0` and a finite relative CW complex `C` over the lower sublevel
-`M_{c-ε} = {f ≤ c - ε}`, with one `m`-cell for each critical point of index `m` on the level `c`,
-onto which the upper sublevel `M_{c+ε}` strong deformation retracts. Since the deformation fixes
-`C ⊇ M_{c-ε}`, the relative singular homology of the sublevel pair
-`TauCeti.sublevelPair f : (M_{c+ε}, M_{c-ε})` is the relative homology of the CW pair
-`(C, M_{c-ε})`, by the map induced by the inclusion of pairs
-(`TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`).
+Let $`f` be a Morse function and $`c` a value with a compact band $`f^{-1}[c - \delta, c + \delta]`.
+Milnor's cell attachment theorem in CW form
+({name}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`) gives a small $`\varepsilon > 0`
+and a finite relative CW complex $`C` over the lower sublevel
+$`M_{c-\varepsilon} = \{f \le c - \varepsilon\}`, with one $`m`-cell for each critical point of
+index $`m` on the level $`c`, onto which the upper sublevel $`M_{c+\varepsilon}` strong deformation
+retracts. Since the deformation fixes $`C \supseteq M_{c-\varepsilon}`, the relative singular
+homology of the sublevel pair
+$`\operatorname{sublevelPair}(f) : (M_{c+\varepsilon}, M_{c-\varepsilon})` is the relative homology
+of the CW pair $`(C, M_{c-\varepsilon})`, by the map induced by the inclusion of pairs
+({forward}`TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`).
 
-Every cell of `C` is attached directly along `M_{c-ε}`, so all cellular differentials of `C`
-vanish, and the relative homology is free on the critical points
-(`TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma`): `Hₙ(M_{c+ε}, M_{c-ε}; R)` is
-the coproduct of one copy of `R` for each critical point of index `n` on the level `c`, for
-coefficients in any abelian category with coproducts. Over a ring with rank--nullity and the strong
-rank condition, it has rank the number of these critical points times the rank of the finitely
-generated coefficients (`TauCeti.IsMorse.exists_finrank_singularHomology_sublevelPair_eq`). This
-is the ordinary Morse case of the identification of the relative homology across a critical level
-with the homology of the critical set shifted by the index. In particular, if every critical point
-on the level has index at most `d`, the relative homology of the sublevel pair is concentrated in
-degrees at most `d`
-(`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`).
+Every cell of $`C` is attached directly along $`M_{c-\varepsilon}`, so all cellular differentials of
+$`C` vanish, and the relative homology is free on the critical points
+({forward}`TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma`):
+$`H_n(M_{c+\varepsilon}, M_{c-\varepsilon}; R)` is the coproduct of one copy of $`R` for each
+critical point of index $`n` on the level $`c`, for coefficients in any abelian category with
+coproducts. Over a ring with rank--nullity and the strong rank condition, it has rank the number of
+these critical points times the rank of the finitely generated coefficients
+({forward}`TauCeti.IsMorse.exists_finrank_singularHomology_sublevelPair_eq`). This is the ordinary
+Morse case of the identification of the relative homology across a critical level with the homology
+of the critical set shifted by the index. In particular, if every critical point on the level has
+index at most $`d`, the relative homology of the sublevel pair is concentrated in degrees at most
+$`d`
+({forward}`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`).
 
-The width `ε` can be removed: if `a < c < b`, the band `f⁻¹[a, b]` is compact and `c` is its only
-critical value, then the collars `f⁻¹[a, c - ε]` and `f⁻¹[c + ε, b]` carry no relative homology,
-and the long exact sequences of triples identify `Hₙ(M_b, M_a)` with `Hₙ(M_{c+ε}, M_{c-ε})`
-(`TauCeti.IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma` and
-`TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq`). These are the groups
-`Hₙ(M_{aⱼ₊₁}, M_{aⱼ})` of a filtration of `M` by sublevels at values `aⱼ` separating the critical
-values.
+The width $`\varepsilon` can be removed: if $`a < c < b`, the band $`f^{-1}[a, b]` is compact and
+$`c` is its only critical value, then the collars $`f^{-1}[a, c - \varepsilon]` and
+$`f^{-1}[c + \varepsilon, b]` carry no relative homology, and the long exact sequences of triples
+identify $`H_n(M_b, M_a)` with $`H_n(M_{c+\varepsilon}, M_{c-\varepsilon})`
+({forward}`TauCeti.IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma` and
+{forward}`TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq`). These are the groups
+$`H_n(M_{a_{j+1}}, M_{a_j})` of a filtration of $`M` by sublevels at values $`a_j` separating the
+critical values.
 
-The free generators are the cells themselves. For disjoint charts `ψ i` in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, whose sources contain the critical points of a compact
-band `f⁻¹[c - ε, c + ε]`, the characteristic maps `w ↦ ψ i⁻¹(√ε • (w, 0))` of the cells, as maps
-of pairs `(Dᵐ, ∂Dᵐ) ⟶ (M_{c+ε}, M_{c-ε})` (`OpenPartialHomeomorph.morseCharacteristicPairMap`),
-induce an isomorphism `∐_{k i = m} Hₘ(Dᵐ, ∂Dᵐ; R) ≅ Hₘ(M_{c+ε}, M_{c-ε}; R)` in every degree `m`
-(`TauCeti.isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`). So the summand of a
-critical point is the image of the fundamental class of its disc pair under the characteristic map
-of its own chart, not merely some copy of the coefficients. For a Morse function the normalized
+The free generators are the cells themselves. For disjoint charts $`\psi i` in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`, whose sources contain the critical
+points of a compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, the characteristic maps
+$`w \mapsto \psi i^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the cells, as maps of pairs
+$`(D^m, \partial D^m) \longrightarrow (M_{c+\varepsilon}, M_{c-\varepsilon})`
+({name}`OpenPartialHomeomorph.morseCharacteristicPairMap`), induce an isomorphism
+$`\coprod_{k i = m} H_m(D^m, \partial D^m; R) \cong H_m(M_{c+\varepsilon}, M_{c-\varepsilon}; R)` in
+every degree $`m`
+({forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`). So the summand
+of a critical point is the image of the fundamental class of its disc pair under the characteristic
+map of its own chart, not merely some copy of the coefficients. For a Morse function the normalized
 Morse charts at the critical points on the level provide such charts, for every small width
-(`TauCeti.IsMorse.exists_isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`).
+({forward}`TauCeti.IsMorse.exists_isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`).
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`: across a
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`: across a
   critical level, the inclusion of a finite CW pair with one cell for each critical point, of
   dimension its index, induces isomorphisms on relative homology with the sublevel pair.
-* `TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma` and
-  `TauCeti.IsMorse.exists_finrank_singularHomology_sublevelPair_eq`: the relative homology across
-  a critical level is free on the critical points of the level, graded by their index.
-* `TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`:
+* {forward}`TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma` and
+  {forward}`TauCeti.IsMorse.exists_finrank_singularHomology_sublevelPair_eq`: the relative homology
+  across a critical level is free on the critical points of the level, graded by their index.
+* {forward}`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`:
   vanishing above a bound on the indices of the critical points on the level.
-* `TauCeti.IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma` and
-  `TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq`: the same for a compact band with a
-  single critical value.
-* `TauCeti.isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap` and
-  `TauCeti.IsMorse.exists_isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`: the
-  characteristic maps of the cells induce an isomorphism from the coproduct of the relative
+* {forward}`TauCeti.IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma` and
+  {forward}`TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq`: the same for a compact band
+  with a single critical value.
+* {forward}`TauCeti.isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap` and
+  {forward}`TauCeti.IsMorse.exists_isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap`:
+  the characteristic maps of the cells induce an isomorphism from the coproduct of the relative
   homologies of their disc pairs onto the relative homology across the level.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Section 5.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Theorem 2.35.
 -/
 
@@ -97,12 +107,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {c δ : ℝ}
 
-/-- **The relative homology across a critical level is cellular.** Let `f` be a Morse function and
-`c` a value with a compact band `f⁻¹[c - δ, c + δ]`. For some `0 < ε ≤ δ` there is a finite
-relative CW complex `C` over `{f ≤ c - ε}`, whose `m`-cells correspond to the critical points of
-index `m` on the level `c`, such that for every coefficient object the inclusion of pairs
-`(C, {f ≤ c - ε}) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` induces isomorphisms on relative singular
-homology. -/
+/-- *The relative homology across a critical level is cellular.* Let {lean}`f` be a Morse function
+and {lean}`c` a value with a compact band $`f^{-1}[c - \delta, c + \delta]`. For some
+$`0 < \varepsilon \le \delta` there is a finite relative CW complex $`C` over
+$`\{f \le c - \varepsilon\}`, whose $`m`-cells correspond to the critical points of index $`m` on
+the level {lean}`c`, such that for every coefficient object the inclusion of pairs
+$`(C, \{f \le c - \varepsilon\}) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`
+induces isomorphisms on relative singular homology. -/
 theorem IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair
     (hf : IsMorse I f) (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧ ∃ (C : Set M) (_ : RelCWComplex C {x | f x ≤ c - ε})
@@ -121,12 +132,13 @@ theorem IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair
     TopPair.isIso_singularHomologyMap_ofInclusionMap_inclusion_of_homotopyRel
       (X := TopCat.of M) base_subset_complex hC r G R n⟩
 
-/-- **The relative homology across a critical level is free on the critical points.** Let `f` be
-a Morse function and `c` a value with a compact band `f⁻¹[c - δ, c + δ]`. For some `0 < ε ≤ δ`,
-the relative singular homology `Hₙ({f ≤ c + ε}, {f ≤ c - ε}; R)`, with coefficients in an object
-`R` of an abelian category with coproducts, is the coproduct of one copy of `R` for each critical
-point of index `n` on the level `c`. In particular it vanishes when no critical point of the level
-has index `n`. -/
+/-- *The relative homology across a critical level is free on the critical points.* Let {lean}`f` be
+a Morse function and {lean}`c` a value with a compact band $`f^{-1}[c - \delta, c + \delta]`. For
+some $`0 < \varepsilon \le \delta`, the relative singular homology
+$`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)`, with coefficients in an object $`R`
+of an abelian category with coproducts, is the coproduct of one copy of $`R` for each critical point
+of index $`n` on the level {lean}`c`. In particular it vanishes when no critical point of the level
+has index $`n`. -/
 theorem IsMorse.exists_singularHomology_sublevelPair_iso_sigma
     (hf : IsMorse I f) (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧
@@ -150,11 +162,13 @@ theorem IsMorse.exists_singularHomology_sublevelPair_iso_sigma
   exact ⟨(@asIso _ _ _ _ _ hiso).symm ≪≫ e ≪≫
     Sigma.whiskerEquiv (hcell n).choose fun _ ↦ Iso.refl R⟩
 
-/-- **The Morse numbers of a critical level.** Let `f` be a Morse function and `c` a value with a
-compact band `f⁻¹[c - δ, c + δ]`. For some `0 < ε ≤ δ`, the relative singular homology
-`Hₙ({f ≤ c + ε}, {f ≤ c - ε}; V)`, with coefficients in a finitely generated module `V` over a ring
-with rank--nullity and the strong rank condition, such as a division ring or `ℤ`, is finitely
-generated, of rank `rank V` times the number of critical points of index `n` on the level `c`. -/
+/-- *The Morse numbers of a critical level.* Let {lean}`f` be a Morse function and {lean}`c` a value
+with a compact band $`f^{-1}[c - \delta, c + \delta]`. For some $`0 < \varepsilon \le \delta`, the
+relative singular homology $`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; V)`, with
+coefficients in a finitely generated module $`V` over a ring with rank--nullity and the strong rank
+condition, such as a division ring or $`\mathbb{Z}`, is finitely generated, of rank
+$`\operatorname{rank} V` times the number of critical points of index $`n` on the level {lean}`c`.
+-/
 theorem IsMorse.exists_finrank_singularHomology_sublevelPair_eq
     (hf : IsMorse I f) (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧
@@ -175,11 +189,11 @@ theorem IsMorse.exists_finrank_singularHomology_sublevelPair_eq
   have := (hf.finite_criticalPoints_inter_level hδ.le hcompact).to_subtype
   exact ⟨ModuleCat.finite_of_iso_sigma e, ModuleCat.finrank_eq_natCard_mul_of_iso_sigma_const e⟩
 
-/-- **Vanishing above the indices across a critical level.** Let `f` be a Morse function whose
-critical points on the level `c` all have index at most `d`, and let the band `f⁻¹[c - δ, c + δ]`
-be compact. For some `0 < ε ≤ δ`, the relative singular homology `Hₙ({f ≤ c + ε}, {f ≤ c - ε}; R)`
-vanishes for every `n > d` and every coefficient object `R` of an abelian category with
-coproducts. -/
+/-- *Vanishing above the indices across a critical level.* Let {lean}`f` be a Morse function whose
+critical points on the level {lean}`c` all have index at most {lean}`d`, and let the band
+$`f^{-1}[c - \delta, c + \delta]` be compact. For some $`0 < \varepsilon \le \delta`, the relative
+singular homology $`H_n(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)` vanishes for every
+$`n > d` and every coefficient object $`R` of an abelian category with coproducts. -/
 theorem IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le
     (hf : IsMorse I f) {d : ℕ}
     (hd : ∀ p ∈ criticalPoints I f ∩ f ⁻¹' {c}, manifoldMorseIndex I f p ≤ d) (hδ : 0 < δ)
@@ -196,11 +210,12 @@ theorem IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseInde
 
 /-! ### Bands with a single critical value -/
 
-/-- **The relative homology of a band with one critical value is free on its critical points.**
-Let `f` be a Morse function and `a < c < b`, such that the band `f⁻¹[a, b]` is compact and `c` is
-the only critical value of `f` in `[a, b]`. Then `Hₙ({f ≤ b}, {f ≤ a}; R)`, with coefficients in
-an object `R` of an abelian category with coproducts, is the coproduct of one copy of `R` for each
-critical point of index `n` on the level `c`. -/
+/-- *The relative homology of a band with one critical value is free on its critical points.* Let
+{lean}`f` be a Morse function and $`a < c < b`, such that the band $`f^{-1}[a, b]` is compact and
+{lean}`c` is the only critical value of {lean}`f` in $`[a, b]`. Then
+$`H_n(\{f \le b\}, \{f \le a\}; R)`, with coefficients in an object {lean}`R` of an abelian category
+with coproducts, is the coproduct of one copy of {lean}`R` for each critical point of index
+{lean}`n` on the level {lean}`c`. -/
 theorem IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma (hf : IsMorse I f) {a b : ℝ}
     (hac : a < c) (hcb : c < b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) {A : Type v} [Category.{w} A]
@@ -213,11 +228,12 @@ theorem IsMorse.nonempty_singularHomology_sublevelPair_iso_sigma (hf : IsMorse I
   exact ⟨singularHomologySublevelPairIsoSymmetricBand hf.contMDiff hac hcb hcompact hcrit hε hεδ R
     n ≪≫ (hiso R n).some⟩
 
-/-- **The Morse numbers of a band with one critical value.** Let `f` be a Morse function and
-`a < c < b`, such that the band `f⁻¹[a, b]` is compact and `c` is the only critical value of `f` in
-`[a, b]`. Then, for a finitely generated module `V` over a ring with rank--nullity and the strong
-rank condition, such as a division ring or `ℤ`, `Hₙ({f ≤ b}, {f ≤ a}; V)` has rank `rank V` times
-the number of critical points of index `n` on the level `c`. -/
+/-- *The Morse numbers of a band with one critical value.* Let {lean}`f` be a Morse function and
+$`a < c < b`, such that the band $`f^{-1}[a, b]` is compact and {lean}`c` is the only critical value
+of {lean}`f` in $`[a, b]`. Then, for a finitely generated module {lean}`V` over a ring with
+rank--nullity and the strong rank condition, such as a division ring or $`\mathbb{Z}`,
+$`H_n(\{f \le b\}, \{f \le a\}; V)` has rank $`\operatorname{rank} V` times the number of critical
+points of index {lean}`n` on the level {lean}`c`. -/
 theorem IsMorse.finrank_singularHomology_sublevelPair_eq (hf : IsMorse I f) {a b : ℝ}
     (hac : a < c) (hcb : c < b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) {k : Type u} [Ring k]
@@ -242,8 +258,8 @@ open Function Metric
 variable {ι : Type u} [Finite ι] {n : ℕ} {ε : ℝ}
 
 /-- The characteristic maps of the cells of disjoint Morse charts induce isomorphisms on the
-relative homology across the level, given a strong deformation retraction of `{f ≤ c + ε}` onto
-the lower sublevel with the cells attached. -/
+relative homology across the level, given a strong deformation retraction of
+$`\{f \le c + \varepsilon\}` onto the lower sublevel with the cells attached. -/
 private theorem isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap_of_homotopyRel
     (hfc : Continuous f) (ψ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) {k : ι → ℕ} (hk : ∀ i, k i ≤ n)
@@ -300,16 +316,20 @@ private theorem isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap_o
   refine (Sigma.isIso_desc_comp_equiv_iff e _).1 ?_
   exact this
 
-/-- **The characteristic maps of Morse cells give the relative homology across a level.** Let `f`
-be smooth on a Hausdorff, finite-dimensional, boundaryless manifold, and let `ψ i`, for `i` in a
-finite type, be charts of `M` with pairwise disjoint sources, each containing the closed ball of
-radius `√(2ε)` about `0` in its target, in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`.
-Suppose the band `f⁻¹[c - ε, c + ε]` is compact and its critical points lie in the chart sources.
-Then, in every degree `m`, the characteristic maps `(D^m, ∂D^m) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of
-the cells of the charts of index `m` (`OpenPartialHomeomorph.morseCharacteristicPairMap`) induce an
-isomorphism `∐_{k i = m} Hₘ(D^m, ∂D^m; R) ≅ Hₘ({f ≤ c + ε}, {f ≤ c - ε}; R)`, with coefficients in
-any abelian category with coproducts. So the relative homology across the level is free on the
-cells, and the summand of a cell is the image of the fundamental class of its disc pair. -/
+/-- *The characteristic maps of Morse cells give the relative homology across a level.* Let
+{lean}`f` be smooth on a Hausdorff, finite-dimensional, boundaryless manifold, and let $`\psi i`,
+for $`i` in a finite type, be charts of {lean}`M` with pairwise disjoint sources, each containing
+the closed ball of radius $`\sqrt{2\varepsilon}` about $`0` in its target, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Suppose the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the chart
+sources. Then, in every degree {lean}`m`, the characteristic maps
+$`(D^m, \partial D^m) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` of the
+cells of the charts of index {lean}`m` ({name}`OpenPartialHomeomorph.morseCharacteristicPairMap`)
+induce an isomorphism
+$`\coprod_{k i = m} H_m(D^m, \partial D^m; R) \cong H_m(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)`,
+with coefficients in any abelian category with coproducts. So the relative homology across the level
+is free on the cells, and the summand of a cell is the image of the fundamental class of its disc
+pair. -/
 theorem isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
@@ -329,17 +349,20 @@ theorem isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap
     (fun i ↦ (hball i).trans' (closedBall_subset_closedBall (Real.sqrt_le_sqrt_two_mul ε))) hf
     r G R m
 
-/-- **The cells of a critical level of a Morse function give its relative homology.** Let `f` be a
-Morse function on a Hausdorff manifold whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`.
-Then there are a width `0 < ε₀ ≤ δ` and normalized Morse charts `ψ p` with pairwise disjoint
-sources, indexed by the critical points `p` on the level `f⁻¹(c)`, with `ψ p p = 0`, with the
-closed ball of radius `√(2ε₀)` in the target of `ψ p`, and in which
-`f = c - Σ_{i < λ} yᵢ² + Σ_{i ≥ λ} yᵢ²`, where `λ` is the Morse index of `f` at `p`, such that for
-every `0 < ε ≤ ε₀` and every degree `m` the characteristic maps
-`(D^m, ∂D^m) ⟶ ({f ≤ c + ε}, {f ≤ c - ε})` of the cells of the critical points of index `m`
-(`OpenPartialHomeomorph.morseCharacteristicPairMap`) induce an isomorphism
-`∐_{λ(p) = m} Hₘ(D^m, ∂D^m; R) ≅ Hₘ({f ≤ c + ε}, {f ≤ c - ε}; R)`, with coefficients in any abelian
-category with coproducts. -/
+/-- *The cells of a critical level of a Morse function give its relative homology.* Let {lean}`f` be
+a Morse function on a Hausdorff manifold whose band $`f^{-1}[c - \delta, c + \delta]` is compact,
+for some $`0 < \delta`. Then there are a width $`0 < \varepsilon_0 \le \delta` and normalized Morse
+charts $`\psi p` with pairwise disjoint sources, indexed by the critical points $`p` on the level
+$`f^{-1}(c)`, with $`\psi p p = 0`, with the closed ball of radius $`\sqrt{2\varepsilon_0}` in the
+target of $`\psi p`, and in which
+$`f = c - \Sigma_{i < \lambda} y_i^2 + \Sigma_{i \ge \lambda} y_i^2`, where $`\lambda` is the Morse
+index of {lean}`f` at $`p`, such that for every $`0 < \varepsilon \le \varepsilon_0` and every
+degree $`m` the characteristic maps
+$`(D^m, \partial D^m) \longrightarrow (\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})` of the
+cells of the critical points of index $`m`
+({name}`OpenPartialHomeomorph.morseCharacteristicPairMap`) induce an isomorphism
+$`\coprod_{\lambda(p) = m} H_m(D^m, \partial D^m; R) \cong H_m(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\}; R)`,
+with coefficients in any abelian category with coproducts. -/
 theorem IsMorse.exists_isIso_sigmaDesc_singularHomologyMap_morseCharacteristicPairMap
     (hf : IsMorse I f) (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε₀, 0 < ε₀ ∧ ε₀ ≤ δ ∧

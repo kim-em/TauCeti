@@ -8,84 +8,96 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
 public import TauCeti.Geometry.Manifold.Morse.DG.Coefficients
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuation cocycle along a map, and the continuation map of DG Morse complexes along it
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale adapted pseudo-gradients `X₀` and `X₁`, let `φ : M → M'` be continuous, and let
-`θ : M' → Y` send every critical point of `f₁`, and the image under `φ` of every critical point of
-`f₀`, to one point `y₀`. The Barraud–Cornea cocycles of twisting chain systems `S₀` and `S₁` on the
-trajectory spaces of `X₀` and of `X₁` evaluate broken trajectories into the Moore loops at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`), through `θ ∘ φ` for `X₀` and through `θ`
-for `X₁`. This file evaluates the spaces of broken continuation trajectories along `φ` between them
-the same way, and so carries a continuation chain system on these spaces to a continuation cocycle
-between the two Barraud–Cornea cocycles.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale adapted pseudo-gradients $`X_0` and $`X_1`, let $`\varphi : M \to M'` be continuous, and
+let $`\theta : M' \to Y` send every critical point of $`f_1`, and the image under $`\varphi` of
+every critical point of $`f_0`, to one point $`y_0`. The Barraud–Cornea cocycles of twisting chain
+systems $`S_0` and $`S_1` on the trajectory spaces of $`X_0` and of $`X_1` evaluate broken
+trajectories into the Moore loops at $`y_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`), through $`\theta \circ \varphi` for
+$`X_0` and through $`\theta` for $`X_1`. This file evaluates the spaces of broken continuation
+trajectories along $`\varphi` between them the same way, and so carries a continuation chain system
+on these spaces to a continuation cocycle between the two Barraud–Cornea cocycles.
 
-A point of the continuation space `N(p, r)` along `φ` from a critical point `p` of `f₀` to a
-critical point `r` of `f₁` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`) runs along a
-Moore path in `M'` from `φ p` to `r` (`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`): the
-image under `φ` of the Moore path of its broken half-trajectory of `X₀`, followed by the reversed
-Moore path of its broken half-trajectory of `-X₁`. Mapped by `θ`, it is a Moore loop at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation`).
+A point of the continuation space $`N(p, r)` along $`\varphi` from a critical point $`p` of $`f_0`
+to a critical point $`r` of $`f_1` ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationSpace`)
+runs along a Moore path in $`M'` from $`\varphi p` to $`r`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath`): the image under $`\varphi` of the
+Moore path of its broken half-trajectory of $`X_0`, followed by the reversed Moore path of its
+broken half-trajectory of $`-X_1`. Mapped by $`\theta`, it is a Moore loop at $`y_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation`).
 
 This evaluation is multiplicative along the composition maps of the continuation spaces, since the
 Moore paths concatenate along them
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceSourceComp`,
-`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceTargetComp`):
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceSourceComp`,
+{name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationPath_morseContinuationSpaceTargetComp`):
 
-* breaking at the source, the loop of a broken trajectory of `X₀` from `x` to `y`, evaluated
-  through `θ ∘ φ` (or any map `ψ` equal to it), followed by a configuration from `y` to `r` is the
-  product of their loops
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceSourceComp`);
-* breaking at the target, the loop of a configuration from `p` to `y` followed by a broken
-  trajectory of `X₁` from `y` to `z` is the product of their loops
-  (`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceTargetComp`).
+* breaking at the source, the loop of a broken trajectory of $`X_0` from $`x` to $`y`, evaluated
+  through $`\theta \circ \varphi` (or any map $`\psi` equal to it), followed by a configuration from
+  $`y` to $`r` is the product of their loops
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceSourceComp`);
+* breaking at the target, the loop of a configuration from $`p` to $`y` followed by a broken
+  trajectory of $`X_1` from $`y` to $`z` is the product of their loops
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceTargetComp`).
 
-Hence the push-forwards of the chains of a continuation chain system `T` on the continuation spaces
-form a continuation cocycle from the Barraud–Cornea cocycle of `S₀` to that of `S₁`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`). When the indices are the Morse
-indices, its continuation map is a morphism of DG Morse complexes `𝓕 ⊗ ⟨Crit f₀⟩ ⟶ 𝓕 ⊗ ⟨Crit f₁⟩`
-for every DG local system `𝓕` on `(Y, y₀)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`).
+Hence the push-forwards of the chains of a continuation chain system $`T` on the continuation spaces
+form a continuation cocycle from the Barraud–Cornea cocycle of $`S_0` to that of $`S_1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`). When the indices are the
+Morse indices, its continuation map is a morphism of DG Morse complexes
+$`\mathcal{F} \otimes \langle \operatorname{Crit} f_0 \rangle \longrightarrow \mathcal{F} \otimes \langle \operatorname{Crit} f_1 \rangle`
+for every DG local system $`\mathcal{F}` on $`(Y, y_0)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom`).
 
-For any continuation chain system `T`, this is the continuation map of the cocycle that `T` gives
-along `φ`. When `T` is given by fundamental chains of the continuation spaces (with `φ` smooth and
-transverse to the stable manifolds of `X₁` for a general `φ`), it models the maps of Barraud,
-Damian, Humilière and Oancea:
+For any continuation chain system $`T`, this is the continuation map of the cocycle that $`T` gives
+along $`\varphi`. When $`T` is given by fundamental chains of the continuation spaces (with
+$`\varphi` smooth and transverse to the stable manifolds of $`X_1` for a general $`\varphi`), it
+models the maps of Barraud, Damian, Humilière and Oancea:
 
-* for `M' = M` and `φ` the identity, their continuation map comparing the DG Morse complexes of two
-  choices of Morse data on `M`;
-* for a general `φ`, their direct map `φ_*` at the chain level, from the DG Morse complex of `M`
-  whose trajectories are evaluated into `Y` through `θ ∘ φ` to the DG Morse complex of `M'` whose
-  trajectories are evaluated through `θ`, with the same coefficients `𝓕`.
+* for $`M' = M` and $`\varphi` the identity, their continuation map comparing the DG Morse complexes
+  of two choices of Morse data on $`M`;
+* for a general $`\varphi`, their direct map $`\varphi_*` at the chain level, from the DG Morse
+  complex of $`M` whose trajectories are evaluated into $`Y` through $`\theta \circ \varphi` to the
+  DG Morse complex of $`M'` whose trajectories are evaluated through $`\theta`, with the same
+  coefficients $`\mathcal{F}`.
 
 The continuation chain system is an input here, as the twisting chain systems are for the
 Barraud–Cornea cocycles: this file does not construct fundamental chains of the continuation
 spaces. The morphism of DG Morse complexes compares two objects of one category of complexes, so
-it is stated for `M` and `M'` in one universe; the cocycle is not.
+it is stated for $`M` and $`M'` in one universe; the cocycle is not.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseContinuationEvaluation`: the evaluation of the continuation space along `φ` from `p` to
-  `r` into the Moore loops at `y₀`.
-* `morseContinuationCocycle`: the continuation cocycle of push-forwards of a continuation chain
-  system, between the Barraud–Cornea cocycles.
-* `dgMorseComplexContinuationHom`: its continuation map of DG Morse complexes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation)}`morseContinuationEvaluation`:
+  the evaluation of the continuation space along $`\varphi` from $`p` to $`r` into the Moore loops
+  at $`y_0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle)}`morseContinuationCocycle`:
+  the continuation cocycle of push-forwards of a continuation chain system, between the
+  Barraud–Cornea cocycles.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom)}`dgMorseComplexContinuationHom`:
+  its continuation map of DG Morse complexes.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseContinuationEvaluation_morseContinuationSpaceSourceComp` and
-  `morseContinuationEvaluation_morseContinuationSpaceTargetComp`: the evaluation into Moore loops
-  is multiplicative along the composition maps.
-* `morseContinuationCocycle_ν`: the entries of the continuation cocycle are the push-forwards of
-  the chains of the continuation chain system.
-* `dgMorseComplexContinuationHom_naturality`: the continuation map of DG Morse complexes along `φ`
-  is natural in the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceSourceComp)}`morseContinuationEvaluation_morseContinuationSpaceSourceComp`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationEvaluation_morseContinuationSpaceTargetComp)}`morseContinuationEvaluation_morseContinuationSpaceTargetComp`:
+  the evaluation into Moore loops is multiplicative along the composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle_ν)}`morseContinuationCocycle_ν`:
+  the entries of the continuation cocycle are the push-forwards of the chains of the continuation
+  chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexContinuationHom_naturality)}`dgMorseComplexContinuationHom_naturality`:
+  the continuation map of DG Morse complexes along $`\varphi` is natural in the coefficients.
 
 ## References
 
@@ -131,10 +143,11 @@ variable {Y : Type*} [TopologicalSpace Y] {θ : C(M', Y)} {y₀ : Y}
   (hθ₀ : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, θ (φ x) = y₀)
   (hθ₁ : ∀ x : criticalPoints 𝓘(ℝ, E') f₁, θ x = y₀)
 
-/-- **The evaluation of a continuation space into Moore loops.** The Moore path of a continuation
-configuration along `φ` from `p` to `r`, a Moore path in `M'` from `φ p` to `r`, mapped by `θ`,
-which sends every critical point of `f₁` and the image under `φ` of every critical point of `f₀`
-to `y₀`, is a Moore loop at `y₀`. -/
+/-- *The evaluation of a continuation space into Moore loops.* The Moore path of a continuation
+configuration along {lean}`φ` from {lean}`p` to {lean}`r`, a Moore path in {lean}`M'` from
+{lean}`φ p` to {lean}`r`, mapped by {lean}`θ`, which sends every critical point of {lean}`f₁` and
+the image under {lean}`φ` of every critical point of {lean}`f₀` to {lean}`y₀`, is a Moore loop at
+{lean}`y₀`. -/
 def morseContinuationEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) :
     C(hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r, MooreLoopSpace Y y₀) where
@@ -145,7 +158,7 @@ def morseContinuationEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
     (MoorePath.continuous_map θ).comp
       (hX₀.morseContinuationPath φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ p r).continuous
 
-/-- The Moore loop of a continuation configuration is its Moore path mapped by `θ`. -/
+/-- The Moore loop of a continuation configuration is its Moore path mapped by {lean}`θ`. -/
 @[simp]
 theorem toMoorePath_morseContinuationEvaluation (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E') f₁) (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p r) :
@@ -154,10 +167,11 @@ theorem toMoorePath_morseContinuationEvaluation (p : criticalPoints 𝓘(ℝ, E)
       (hX₀.morseContinuationPath φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ p r u).map θ :=
   (rfl)
 
-/-- **The evaluation into Moore loops is multiplicative when breaking at the source**: the loop of
-a broken trajectory of `X₀` from `x` to `y` followed by a configuration from `y` to `r` is the
-product of their loops, the loop of the trajectory being evaluated through a map `ψ` equal to
-`θ ∘ φ`. This is the hypothesis `hκ` of `TauCeti.ContinuationChainSystem.continuationCocycle`. -/
+/-- *The evaluation into Moore loops is multiplicative when breaking at the source*: the loop of a
+broken trajectory of {lean}`X₀` from {lean}`x` to {lean}`y` followed by a configuration from
+{lean}`y` to {lean}`r` is the product of their loops, the loop of the trajectory being evaluated
+through a map {lean}`ψ` equal to $`\theta \circ \varphi`. This is the hypothesis hκ of
+{name}`TauCeti.ContinuationChainSystem.continuationCocycle`. -/
 theorem morseContinuationEvaluation_morseContinuationSpaceSourceComp (ψ : C(M, Y))
     (hφ : ∀ x, θ (φ x) = ψ x) (x y : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E') f₁)
     (a : hX₀.morseBrokenTrajectorySpace c₀ x y)
@@ -175,10 +189,10 @@ theorem morseContinuationEvaluation_morseContinuationSpaceSourceComp (ψ : C(M, 
       morseContinuationPath_morseContinuationSpaceSourceComp, MoorePath.map_trans,
       MoorePath.map_map]
 
-/-- **The evaluation into Moore loops is multiplicative when breaking at the target**: the loop of
-a configuration from `p` to `y` followed by a broken trajectory of `X₁` from `y` to `z` is the
-product of their loops. This is the hypothesis `hκ'` of
-`TauCeti.ContinuationChainSystem.continuationCocycle`. -/
+/-- *The evaluation into Moore loops is multiplicative when breaking at the target*: the loop of a
+configuration from {lean}`p` to {lean}`y` followed by a broken trajectory of {lean}`X₁` from
+{lean}`y` to {lean}`z` is the product of their loops. This is the hypothesis hκ' of
+{name}`TauCeti.ContinuationChainSystem.continuationCocycle`. -/
 theorem morseContinuationEvaluation_morseContinuationSpaceTargetComp
     (p : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁)
     (u : hX₀.morseContinuationSpace φ hX₁ hf₁ c₀ c₁ p y)
@@ -203,12 +217,13 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
   {S₀ : TwistingChainSystem ind₀ (hX₀.morseBrokenTrajectorySpaceComp hc₀) R}
   {S₁ : TwistingChainSystem ind₁ (hX₁.morseBrokenTrajectorySpaceComp hc₁) R}
 
-/-- **The continuation cocycle along `φ`.** For a continuation chain system `T` from `S₀` to `S₁`
-on the continuation spaces along `φ`, with the composition maps breaking at the source and at the
-target, the push-forwards of its chains along the evaluation into the Moore loops at `y₀` form a
-continuation cocycle from the Barraud–Cornea cocycle of `S₀`, evaluated through a map `ψ` equal to
-`θ ∘ φ` (usually `θ ∘ φ` itself), to that of `S₁`, evaluated through `θ`. For `φ` the identity of
-`M` this is the continuation cocycle of a change of Morse data. -/
+/-- *The continuation cocycle along {lean}`φ`.* For a continuation chain system {lean}`T` from
+{lean}`S₀` to {lean}`S₁` on the continuation spaces along {lean}`φ`, with the composition maps
+breaking at the source and at the target, the push-forwards of its chains along the evaluation into
+the Moore loops at {lean}`y₀` form a continuation cocycle from the Barraud–Cornea cocycle of
+{lean}`S₀`, evaluated through a map {lean}`ψ` equal to $`\theta \circ \varphi` (usually
+$`\theta \circ \varphi` itself), to that of {lean}`S₁`, evaluated through {lean}`θ`. For {lean}`φ`
+the identity of {lean}`M` this is the continuation cocycle of a change of Morse data. -/
 def morseContinuationCocycle (ψ : C(M, Y)) (hφ : ∀ x, θ (φ x) = ψ x)
     (T : ContinuationChainSystem
       (fun (x y : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E') f₁) ↦
@@ -232,8 +247,8 @@ def morseContinuationCocycle (ψ : C(M, Y)) (hφ : ∀ x, θ (φ x) = ψ x)
     continuation := fun x y ↦ by
       simpa only [barraudCorneaCocycle_eq_twistingCocycle] using ν.continuation x y }
 
-/-- The entries of the continuation cocycle along `φ` are the push-forwards of the chains of the
-continuation chain system along the evaluation into Moore loops. -/
+/-- The entries of the continuation cocycle along {lean}`φ` are the push-forwards of the chains of
+the continuation chain system along the evaluation into Moore loops. -/
 @[simp]
 theorem morseContinuationCocycle_ν (ψ : C(M, Y)) (hφ : ∀ x, θ (φ x) = ψ x)
     (T : ContinuationChainSystem
@@ -287,21 +302,24 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
   {S₁ : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E') f₁ ↦
     (manifoldMorseIndex 𝓘(ℝ, E') f₁ x : ℤ)) (hX₁.morseBrokenTrajectorySpaceComp hc₁) R}
 
-/-- **The continuation map of DG Morse complexes along `φ`**, for a continuation chain system `T`
-from `S₀` to `S₁` on the continuation spaces along `φ` and a DG local system `𝓕` on `(Y, y₀)`: the
-continuation map of `morseContinuationCocycle T`, from the DG Morse complex `𝓕 ⊗ ⟨Crit f₀⟩` of `S₀`,
-whose trajectories are evaluated through `θ ∘ φ`, to the DG Morse complex `𝓕 ⊗ ⟨Crit f₁⟩` of `S₁`,
-whose trajectories are evaluated through `θ`. When `T` is given by fundamental chains of the
-continuation spaces, it models for `φ` the identity of `M` the comparison of the DG Morse complexes
-of two choices of Morse data on `M`, and for a general smooth `φ` transverse to the stable
-manifolds of `X₁` the chain-level direct map `φ_*` of Barraud, Damian, Humilière and Oancea. For
-`φ` the identity, with coefficients in a ring whose only unit is `1`, representing `S₀` and `S₁`,
-and levels `c₀` dense below the critical values of `f₀` and `c₁` dense above those of `f₁`, such
-systems exist by `IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`
+/-- *The continuation map of DG Morse complexes along {lean}`φ`*, for a continuation chain system
+{lean}`T` from {lean}`S₀` to {lean}`S₁` on the continuation spaces along {lean}`φ` and a DG local
+system {lean}`𝓕` on $`(Y, y_0)`: the continuation map of {name}`morseContinuationCocycle` applied to
+{lean}`T`, from the DG Morse complex $`\mathcal{F} \otimes \langle \operatorname{Crit} f_0 \rangle`
+of {lean}`S₀`, whose trajectories are evaluated through $`\theta \circ \varphi`, to the DG Morse
+complex $`\mathcal{F} \otimes \langle \operatorname{Crit} f_1 \rangle` of {lean}`S₁`, whose
+trajectories are evaluated through {lean}`θ`. When {lean}`T` is given by fundamental chains of the
+continuation spaces, it models for {lean}`φ` the identity of {lean}`M` the comparison of the DG
+Morse complexes of two choices of Morse data on {lean}`M`, and for a general smooth {lean}`φ`
+transverse to the stable manifolds of {lean}`X₁` the chain-level direct map $`\varphi_*` of Barraud,
+Damian, Humilière and Oancea. For {lean}`φ` the identity, with coefficients in a ring whose only
+unit is $`1`, representing {lean}`S₀` and {lean}`S₁`, and levels {lean}`c₀` dense below the critical
+values of {lean}`f₀` and {lean}`c₁` dense above those of {lean}`f₁`, such systems exist by
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Representing")}`TauCeti.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_isCollared`
 when every continuation space has dimension at most two and those of dimension two have collared
 boundaries, and with no collar hypothesis in dimension at most one by
-`IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`; for a general `φ`
-they are not constructed. -/
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Representing")}`TauCeti.IsMorseSmalePair.exists_continuationChainSystem_isRepresenting_of_le_add_one`;
+for a general {lean}`φ` they are not constructed. -/
 def dgMorseComplexContinuationHom
     (T : ContinuationChainSystem
       (fun (x y : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E') f₁) ↦
@@ -314,8 +332,8 @@ def dgMorseComplexContinuationHom
   (hX₀.morseContinuationCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθ₁ (θ.comp φ)
     (fun _ ↦ rfl) T).continuationHom 𝓕.isDGRightModule
 
-/-- The continuation map of DG Morse complexes along `φ` is the continuation map of the
-continuation cocycle along `φ`. -/
+/-- The continuation map of DG Morse complexes along {lean}`φ` is the continuation map of the
+continuation cocycle along {lean}`φ`. -/
 @[simp]
 theorem dgMorseComplexContinuationHom_def
     (T : ContinuationChainSystem
@@ -329,9 +347,10 @@ theorem dgMorseComplexContinuationHom_def
         (fun _ ↦ rfl) T).continuationHom 𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The continuation map of DG Morse complexes along `φ` is natural in the coefficients**: for a
-morphism `ψ : 𝓕 ⟶ 𝓖` of DG local systems on `(Y, y₀)`, it commutes with the morphisms of DG Morse
-complexes induced by `ψ` for `θ ∘ φ` and for `θ`. -/
+/-- *The continuation map of DG Morse complexes along {lean}`φ` is natural in the coefficients*: for
+a morphism $`\psi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems on $`(Y, y_0)`, it
+commutes with the morphisms of DG Morse complexes induced by {lean}`ψ` for $`\theta \circ \varphi`
+and for {lean}`θ`. -/
 @[reassoc]
 theorem dgMorseComplexContinuationHom_naturality
     (T : ContinuationChainSystem
@@ -348,10 +367,11 @@ theorem dgMorseComplexContinuationHom_naturality
     dgMorseComplexContinuationHom_def]
   exact (ContinuationCocycle.continuationHom_twistedCochainComplexMap _ _ _ ψ).symm
 
-/-- **The continuation map along `φ`, read from a map `ψ` equal to `θ ∘ φ`**: the continuation map
-of DG Morse complexes along `φ`, preceded by the equality of the DG Morse complexes of `S₀` for `ψ`
-and for `θ ∘ φ`, is the continuation map of the continuation cocycle along `φ` whose source
-Barraud–Cornea cocycle is evaluated through `ψ`. -/
+/-- *The continuation map along {lean}`φ`, read from a map {lean}`ψ` equal to
+$`\theta \circ \varphi`*: the continuation map of DG Morse complexes along {lean}`φ`, preceded by
+the equality of the DG Morse complexes of {lean}`S₀` for {lean}`ψ` and for $`\theta \circ \varphi`,
+is the continuation map of the continuation cocycle along {lean}`φ` whose source Barraud–Cornea
+cocycle is evaluated through {lean}`ψ`. -/
 theorem eqToHom_comp_dgMorseComplexContinuationHom {ψ : C(M, Y)} (hφ : ∀ x, θ (φ x) = ψ x)
     (T : ContinuationChainSystem
       (fun (x y : criticalPoints 𝓘(ℝ, E) f₀) (z : criticalPoints 𝓘(ℝ, E') f₁) ↦

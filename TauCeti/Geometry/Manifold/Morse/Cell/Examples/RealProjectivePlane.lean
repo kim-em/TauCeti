@@ -16,77 +16,91 @@ import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Circle
 import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Geometry.Manifold.Projectivization.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morse cells of the real projective plane with attaching maps of degree `±2`
+# Morse cells of the real projective plane with attaching maps of degree $`\pm2`
 
-On the real projective plane `ℝP² = ℙ ℝ (Fin 3 → ℝ)` consider the height
-`f [x : y : z] = (y² + 2z²) / (x² + y² + z²)`, the projective moment function with weights
-`(0, 1, 2)` (`TauCeti.projectiveMomentFunction ℝ ![0, 1, 2]`), with minimum
-`[1 : 0 : 0]`, saddle `[0 : 1 : 0]` and maximum `[0 : 0 : 1]` at the values `0`, `1`, `2`. This
-file computes the cell attached when passing the maximum, as an example of how the attaching maps
-of Morse cells (`OpenPartialHomeomorph.morseAttachingMap`) and the cell attachments
-(`TauCeti.morseCellAttachment`) depend on the chosen normal-form chart, on a compact manifold whose
-lower sublevel is not simply connected.
+On the real projective plane
+$`\mathbb{R}P^2 = \mathbb{P}(\mathbb{R}, \operatorname{Fin}(3) \to \mathbb{R})` consider the height
+$`f [x : y : z] = (y^2 + 2z^2) / (x^2 + y^2 + z^2)`, the projective moment function with weights
+$`(0, 1, 2)` ({lean}`TauCeti.projectiveMomentFunction ℝ ![0, 1, 2]`), with minimum $`[1 : 0 : 0]`,
+saddle $`[0 : 1 : 0]` and maximum $`[0 : 0 : 1]` at the values $`0`, $`1`, $`2`. This file computes
+the cell attached when passing the maximum, as an example of how the attaching maps of Morse cells
+({name}`OpenPartialHomeomorph.morseAttachingMap`) and the cell attachments
+({name}`TauCeti.morseCellAttachment`) depend on the chosen normal-form chart, on a compact manifold
+whose lower sublevel is not simply connected.
 
-In the affine coordinates `a = x / z`, `b = y / z` around the maximum, the chart
-`(a, b) ↦ (√2 a, b) / √(1 + a² + b²)` (`TauCeti.projectivePlaneTopChart`) has target the ellipse
-`u₀² / 2 + u₁² < 1` and puts `f` in the normal form `f = 2 - u₀² - u₁²` of index `2`. So does its
-composite with the reflection `r (u₀, u₁) = (-u₀, u₁)` of the first negative coordinate
-(`TauCeti.projectivePlaneTopChartReflect`), where `r` is the reflection of `ℝ²` in the axis
-spanned by `e₁`. For `0 ≤ ε < 1` the maximum is the only critical point in the compact band
-`f⁻¹[2 - ε, 2 + ε]` (`TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_Icc`) and
-both targets contain the closed disc of radius `√ε`, so the two charts give attaching maps
-`α₊, α₋ : ∂D² → {f ≤ 2 - ε}` of the `2`-cell (`TauCeti.projectivePlaneAttachingMap`,
-`TauCeti.projectivePlaneAttachingMapReflect`),
-`w ↦ [√ε w₀ / √2 : √ε w₁ : √(1 - ε (w₀² / 2 + w₁²))]` and its reflection. They are related
-strictly by the reflection `r` of the circle: `α₋ = α₊ ∘ r`
-(`TauCeti.projectivePlaneAttachingMapReflect_eq_comp`), and the characteristic maps satisfy
-`χ₋ = χ₊ ∘ r` on the disc. So the identity of `{f ≤ 2 - ε}` together with `r` on the disc is a
-homeomorphism between the two cell attachments relative to the lower sublevel, intertwining the
-handle-to-cell comparisons into `{f ≤ 2 + ε}`
-(`TauCeti.exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projectivePlaneTopChart`).
+In the affine coordinates $`a = x / z`, $`b = y / z` around the maximum, the chart
+$`(a, b) \mapsto (\sqrt{2} a, b) / \sqrt{1 + a^2 + b^2}`
+({forward}`TauCeti.projectivePlaneTopChart`) has target the ellipse $`u_0^2 / 2 + u_1^2 < 1` and
+puts $`f` in the normal form $`f = 2 - u_0^2 - u_1^2` of index $`2`. So does its composite with the
+reflection $`r (u_0, u_1) = (-u_0, u_1)` of the first negative coordinate
+({forward}`TauCeti.projectivePlaneTopChartReflect`), where $`r` is the reflection of $`\mathbb{R}^2`
+in the axis spanned by $`e_1`. For $`0 \le \varepsilon < 1` the maximum is the only critical point
+in the compact band $`f^{-1}[2 - \varepsilon, 2 + \varepsilon]`
+({forward}`TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_Icc`) and both targets
+contain the closed disc of radius $`\sqrt{\varepsilon}`, so the two charts give attaching maps
+$`\alpha_+, \alpha_- : \partial D^2 \to \{f \le 2 - \varepsilon\}` of the $`2`-cell
+({forward}`TauCeti.projectivePlaneAttachingMap`,
+{forward}`TauCeti.projectivePlaneAttachingMapReflect`),
+$`w \mapsto [\sqrt{\varepsilon} w_0 / \sqrt{2} : \sqrt{\varepsilon} w_1 : \sqrt{1 - \varepsilon (w_0^2 / 2 + w_1^2)}]`
+and its reflection. They are related strictly by the reflection $`r` of the circle:
+$`\alpha_- = \alpha_+ \circ r` ({forward}`TauCeti.projectivePlaneAttachingMapReflect_eq_comp`), and
+the characteristic maps satisfy $`\chi_- = \chi_+ \circ r` on the disc. So the identity of
+$`\{f \le 2 - \varepsilon\}` together with $`r` on the disc is a homeomorphism between the two cell
+attachments relative to the lower sublevel, intertwining the handle-to-cell comparisons into
+$`\{f \le 2 + \varepsilon\}`
+({forward}`TauCeti.exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projectivePlaneTopChart`).
 
-The lower sublevel `{f ≤ c}`, `1 ≤ c < 2`, misses the maximum, and the flattening
-`[x : y : z] ↦ [x : y : (1 - t) z]` lowers `f`. So the projection `[x : y : z] ↦ [x : y]` is a
-homotopy equivalence onto the projective line `z = 0`
-(`TauCeti.projectivePlaneSublevelHomotopyEquiv`), which is a circle by
-`[x : y] ↦ (x + i y)² / (x² + y²)` (`TauCeti.projectivePlaneSublevelCircleEquiv`). The core circle
-`t ↦ [cos πt : sin πt : 0]` (`TauCeti.projectivePlaneCoreLoop`) has degree `1` in this circle, and
-so generates `π₁({f ≤ c})` (`TauCeti.zpowers_projectivePlaneCoreLoop_eq_top`). For `0 < ε < 1`
-(at `ε = 0` both attaching maps are constant), read along the counterclockwise loop of `∂D²`
-(`TauCeti.diskBoundaryTwoLoop`), the attaching map `α₊` has degree `2` and `α₋` has degree `-2`
-(`TauCeti.degree_projectivePlaneAttachingMap`, `TauCeti.degree_projectivePlaneAttachingMapReflect`):
-`α₊` is the core circle run twice and `α₋` the reversed core circle run twice, up to homotopy
-and conjugation (`TauCeti.homotopic_projectivePlaneAttachingMap`,
-`TauCeti.homotopic_projectivePlaneAttachingMapReflect`). In particular `α₊` and `α₋` are not
-homotopic with their labelled source fixed
-(`TauCeti.not_homotopic_projectivePlaneAttachingMap_reflect`), although they differ only by the
-reflection `r` of their source and give homeomorphic cell attachments.
+The lower sublevel $`\{f \le c\}`, $`1 \le c < 2`, misses the maximum, and the flattening
+$`[x : y : z] \mapsto [x : y : (1 - t) z]` lowers $`f`. So the projection
+$`[x : y : z] \mapsto [x : y]` is a homotopy equivalence onto the projective line $`z = 0`
+({forward}`TauCeti.projectivePlaneSublevelHomotopyEquiv`), which is a circle by
+$`[x : y] \mapsto (x + i y)^2 / (x^2 + y^2)`
+({forward}`TauCeti.projectivePlaneSublevelCircleEquiv`). The core circle
+$`t \mapsto [\cos \pi t : \sin \pi t : 0]` ({forward}`TauCeti.projectivePlaneCoreLoop`) has degree
+$`1` in this circle, and so generates $`\pi_1(\{f \le c\})`
+({forward}`TauCeti.zpowers_projectivePlaneCoreLoop_eq_top`). For $`0 < \varepsilon < 1` (at
+$`\varepsilon = 0` both attaching maps are constant), read along the counterclockwise loop of
+$`\partial D^2` ({name}`TauCeti.diskBoundaryTwoLoop`), the attaching map $`\alpha_+` has degree $`2`
+and $`\alpha_-` has degree $`-2` ({forward}`TauCeti.degree_projectivePlaneAttachingMap`,
+{forward}`TauCeti.degree_projectivePlaneAttachingMapReflect`): $`\alpha_+` is the core circle run
+twice and $`\alpha_-` the reversed core circle run twice, up to homotopy and conjugation
+({forward}`TauCeti.homotopic_projectivePlaneAttachingMap`,
+{forward}`TauCeti.homotopic_projectivePlaneAttachingMapReflect`). In particular $`\alpha_+` and
+$`\alpha_-` are not homotopic with their labelled source fixed
+({forward}`TauCeti.not_homotopic_projectivePlaneAttachingMap_reflect`), although they differ only by
+the reflection $`r` of their source and give homeomorphic cell attachments.
 
 ## Main results
 
-* `TauCeti.projectiveMomentFunction_eq_of_mem_projectivePlaneTopChart_source`: the normal form at
-  the maximum.
-* `TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_Icc`: every width `0 ≤ ε < 1` is
-  admissible.
-* `TauCeti.projectivePlaneAttachingMapReflect_eq_comp`: the strict relation `α₋ = α₊ ∘ r`.
-* `TauCeti.exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projectivePlaneTopChart`:
-  the resulting homeomorphism of cell attachments relative to `{f ≤ 2 - ε}`.
-* `TauCeti.projectivePlaneSublevelHomotopyEquiv`, `TauCeti.projectivePlaneSublevelCircleEquiv`:
-  the sublevels below the maximum are homotopy equivalent to the projective line and the circle.
-* `TauCeti.degree_projectivePlaneAttachingMap`, `TauCeti.degree_projectivePlaneAttachingMapReflect`:
-  for `0 < ε < 1` the attaching maps have degrees `2` and `-2`.
-* `TauCeti.not_homotopic_projectivePlaneAttachingMap_reflect`: for `0 < ε < 1` the two attaching
-  maps are not homotopic.
+* {forward}`TauCeti.projectiveMomentFunction_eq_of_mem_projectivePlaneTopChart_source`: the normal
+  form at the maximum.
+* {forward}`TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_Icc`: every width
+  $`0 \le \varepsilon < 1` is admissible.
+* {forward}`TauCeti.projectivePlaneAttachingMapReflect_eq_comp`: the strict relation
+  $`\alpha_- = \alpha_+ \circ r`.
+* {forward}`TauCeti.exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projectivePlaneTopChart`:
+  the resulting homeomorphism of cell attachments relative to $`\{f \le 2 - \varepsilon\}`.
+* {forward}`TauCeti.projectivePlaneSublevelHomotopyEquiv`,
+  {forward}`TauCeti.projectivePlaneSublevelCircleEquiv`: the sublevels below the maximum are
+  homotopy equivalent to the projective line and the circle.
+* {forward}`TauCeti.degree_projectivePlaneAttachingMap`,
+  {forward}`TauCeti.degree_projectivePlaneAttachingMapReflect`: for $`0 < \varepsilon < 1` the
+  attaching maps have degrees $`2` and $`-2`.
+* {forward}`TauCeti.not_homotopic_projectivePlaneAttachingMap_reflect`: for $`0 < \varepsilon < 1`
+  the two attaching maps are not homotopic.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3 (Theorem 3.2, Remark 3.3 and Lemma 3.6).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Example 2.42 (cellular
-  homology of `ℝPⁿ`: the attaching map of the top cell of `ℝP²` has degree `2` onto the core
-  circle).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Example 2.42 (cellular
+  homology of $`\mathbb{R}P^n`: the attaching map of the top cell of $`\mathbb{R}P^2` has degree
+  $`2` onto the core circle).
 -/
 
 public section
@@ -99,16 +113,16 @@ open scoped LinearAlgebra.Projectivization
 
 namespace TauCeti
 
-/-- The height `[x : y : z] ↦ (y² + 2z²) / (x² + y² + z²)`, the projective moment function with
-weights `(0, 1, 2)`, in homogeneous coordinates. -/
+/-- The height $`[x : y : z] \mapsto (y^2 + 2z^2) / (x^2 + y^2 + z^2)`, the projective moment
+function with weights $`(0, 1, 2)`, in homogeneous coordinates. -/
 theorem projectiveMomentFunction_zero_one_two_mk (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     projectiveMomentFunction ℝ ![0, 1, 2] (mk ℝ v hv) =
       (v 1 ^ 2 + 2 * v 2 ^ 2) / (v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2) := by
   simp [projectiveMomentFunction_mk, Fin.sum_univ_three]
 
-/-- The homogeneous coordinates `(u₀ / √2, u₁, √(1 - u₀² / 2 - u₁²))` of the inverse of the top
-chart `TauCeti.projectivePlaneTopChart` are nonzero everywhere: if the first two vanish then
-`u = 0` and the last one is `√1 = 1`. -/
+/-- The homogeneous coordinates $`(u_0 / \sqrt{2}, u_1, \sqrt{1 - u_0^2 / 2 - u_1^2})` of the
+inverse of the top chart {forward}`TauCeti.projectivePlaneTopChart` are nonzero everywhere: if the
+first two vanish then $`u = 0` and the last one is $`\sqrt{1} = 1`. -/
 theorem projectivePlaneTopChart_symm_coords_ne_zero (u : EuclideanSpace ℝ (Fin 2)) :
     ![u 0 / √2, u 1, √(1 - (u 0 ^ 2 / 2 + u 1 ^ 2))] ≠ 0 := by
   intro h
@@ -118,8 +132,8 @@ theorem projectivePlaneTopChart_symm_coords_ne_zero (u : EuclideanSpace ℝ (Fin
   have hu0 : u 0 = 0 := by simpa [Real.sqrt_ne_zero'] using h0
   simp [hu0, h1] at h2
 
-/-- The stretch `(u₀, u₁) ↦ (√2 u₀, u₁)` of `ℝ²`, carrying the open unit disc onto the open
-ellipse `u₀² / 2 + u₁² < 1`. -/
+/-- The stretch $`(u_0, u_1) \mapsto (\sqrt{2} u_0, u_1)` of $`\mathbb{R}^2`, carrying the open unit
+disc onto the open ellipse $`u_0^2 / 2 + u_1^2 < 1`. -/
 private def stretchFirst : EuclideanSpace ℝ (Fin 2) ≃ₜ EuclideanSpace ℝ (Fin 2) where
   toFun u := !₂[√2 * u 0, u 1]
   invFun w := !₂[w 0 / √2, w 1]
@@ -132,10 +146,10 @@ private def stretchFirst : EuclideanSpace ℝ (Fin 2) ≃ₜ EuclideanSpace ℝ 
   continuous_toFun := (PiLp.continuous_toLp 2 _).comp (by fun_prop)
   continuous_invFun := (PiLp.continuous_toLp 2 _).comp (by fun_prop)
 
-/-- The top chart in the affine coordinates `a = (x / z, y / z)`,
-`a ↦ (√2 a₀, a₁) / √(1 + a₀² + a₁²)`: Mathlib's radial homeomorphism
-`OpenPartialHomeomorph.univUnitBall` onto the open unit disc, followed by the stretch
-`(u₀, u₁) ↦ (√2 u₀, u₁)` onto the open ellipse `u₀² / 2 + u₁² < 1`. -/
+/-- The top chart in the affine coordinates $`a = (x / z, y / z)`,
+$`a \mapsto (\sqrt{2} a_0, a_1) / \sqrt{1 + a_0^2 + a_1^2}`: Mathlib's radial homeomorphism
+{name}`OpenPartialHomeomorph.univUnitBall` onto the open unit disc, followed by the stretch
+$`(u_0, u_1) \mapsto (\sqrt{2} u_0, u_1)` onto the open ellipse $`u_0^2 / 2 + u_1^2 < 1`. -/
 private def topChartCoord : OpenPartialHomeomorph (Fin 2 → ℝ) (EuclideanSpace ℝ (Fin 2)) :=
   ((EuclideanSpace.equiv (Fin 2) ℝ).symm.toHomeomorph.transOpenPartialHomeomorph
     OpenPartialHomeomorph.univUnitBall).transHomeomorph stretchFirst
@@ -173,16 +187,17 @@ private theorem affineChart_two_mk_one (v : Fin 3 → ℝ) (hv : v ≠ 0) :
   rw [affineChart_mk]
   rfl
 
-/-- The normalized Morse chart of `projectiveMomentFunction ℝ ![0, 1, 2]` at its maximum
-`[0 : 0 : 1]`: the affine chart `z ≠ 0` followed by the radial homeomorphism onto the unit disc
-and the stretch `(u₀, u₁) ↦ (√2 u₀, u₁)`. In the affine coordinates `a = x / z`, `b = y / z` it
-is `(√2 a, b) / √(1 + a² + b²)`. Its target is the open ellipse `u₀² / 2 + u₁² < 1`, and its
-inverse there is `u ↦ [u₀ / √2 : u₁ : √(1 - u₀² / 2 - u₁²)]`. -/
+/-- The normalized Morse chart of {lean}`projectiveMomentFunction ℝ ![0, 1, 2]` at its maximum
+$`[0 : 0 : 1]`: the affine chart $`z \ne 0` followed by the radial homeomorphism onto the unit disc
+and the stretch $`(u_0, u_1) \mapsto (\sqrt{2} u_0, u_1)`. In the affine coordinates $`a = x / z`,
+$`b = y / z` it is $`(\sqrt{2} a, b) / \sqrt{1 + a^2 + b^2}`. Its target is the open ellipse
+$`u_0^2 / 2 + u_1^2 < 1`, and its inverse there is
+$`u \mapsto [u_0 / \sqrt{2} : u_1 : \sqrt{1 - u_0^2 / 2 - u_1^2}]`. -/
 def projectivePlaneTopChart :
     OpenPartialHomeomorph (ℙ ℝ (Fin 3 → ℝ)) (EuclideanSpace ℝ (Fin 2)) :=
   (affineOpenPartialHomeomorph 2).trans topChartCoord
 
-/-- The top chart is `topChartCoord` read in the affine chart `z ≠ 0`. -/
+/-- The top chart is {name}`topChartCoord` read in the affine chart $`z \ne 0`. -/
 private theorem projectivePlaneTopChart_apply (y : ℙ ℝ (Fin 3 → ℝ)) :
     projectivePlaneTopChart y = topChartCoord (affineChart 2 y) := by
   rw [projectivePlaneTopChart, OpenPartialHomeomorph.coe_trans, Function.comp_apply,
@@ -197,8 +212,8 @@ theorem projectivePlaneTopChart_target :
     projectivePlaneTopChart.target = {u | u 0 ^ 2 / 2 + u 1 ^ 2 < 1} := by
   simp [projectivePlaneTopChart, topChartCoord_target]
 
-/-- The top chart in homogeneous coordinates: with `a = x / z` and `b = y / z`, it sends
-`[x : y : z]` to `(√2 a, b) / √(1 + a² + b²)`. -/
+/-- The top chart in homogeneous coordinates: with $`a = x / z` and $`b = y / z`, it sends
+$`[x : y : z]` to $`(\sqrt{2} a, b) / \sqrt{1 + a^2 + b^2}`. -/
 theorem projectivePlaneTopChart_apply_mk (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     projectivePlaneTopChart (mk ℝ v hv) = (√(1 + (v 0 / v 2) ^ 2 + (v 1 / v 2) ^ 2))⁻¹ •
       !₂[√2 * (v 0 / v 2), v 1 / v 2] := by
@@ -206,7 +221,7 @@ theorem projectivePlaneTopChart_apply_mk (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     affineChart_two_mk_one]
 
 /-- The inverse of the top chart in homogeneous coordinates on its target ellipse:
-`u ↦ [u₀ / √2 : u₁ : √(1 - u₀² / 2 - u₁²)]`. -/
+$`u \mapsto [u_0 / \sqrt{2} : u_1 : \sqrt{1 - u_0^2 / 2 - u_1^2}]`. -/
 theorem projectivePlaneTopChart_symm_apply {u : EuclideanSpace ℝ (Fin 2)}
     (hu : u ∈ projectivePlaneTopChart.target) :
     projectivePlaneTopChart.symm u = mk ℝ ![u 0 / √2, u 1, √(1 - (u 0 ^ 2 / 2 + u 1 ^ 2))]
@@ -220,14 +235,14 @@ theorem projectivePlaneTopChart_symm_apply {u : EuclideanSpace ℝ (Fin 2)}
   ext j
   fin_cases j <;> simp [Fin.insertNth, Fin.succAboveCases, hs.ne', mul_comm]
 
-/-- The inverse chart sends the origin to the maximum `[0 : 0 : 1]`. -/
+/-- The inverse chart sends the origin to the maximum $`[0 : 0 : 1]`. -/
 @[simp]
 theorem projectivePlaneTopChart_symm_zero :
     projectivePlaneTopChart.symm 0 = mk ℝ ![0, 0, 1] (by simp) := by
   rw [projectivePlaneTopChart_symm_apply (by simp)]
   simp
 
-/-- In the affine chart at `[0 : 0 : 1]` the height is `(2 + a₁²) / (1 + a₀² + a₁²)`. -/
+/-- In the affine chart at $`[0 : 0 : 1]` the height is $`(2 + a_1^2) / (1 + a_0^2 + a_1^2)`. -/
 private theorem projectiveMomentFunction_affineChart_symm (a : Fin 2 → ℝ) :
     projectiveMomentFunction ℝ ![0, 1, 2] ((affineChart 2).symm a) =
       (2 + a 1 ^ 2) / (1 + a 0 ^ 2 + a 1 ^ 2) := by
@@ -236,8 +251,8 @@ private theorem projectiveMomentFunction_affineChart_symm (a : Fin 2 → ℝ) :
   simp [Fin.sum_univ_two, Fin.succAbove]
   ring
 
-/-- **The normal form at the maximum.** In the top chart the height is
-`2 - u₀² - u₁²`, the normal form `c - Σ_{j < 2} uⱼ²` of index `2` at the value `c = 2`. -/
+/-- *The normal form at the maximum.* In the top chart the height is $`2 - u_0^2 - u_1^2`, the
+normal form $`c - \Sigma_{j < 2} u_j^2` of index $`2` at the value $`c = 2`. -/
 theorem projectiveMomentFunction_eq_of_mem_projectivePlaneTopChart_source {y : ℙ ℝ (Fin 3 → ℝ)}
     (hy : y ∈ projectivePlaneTopChart.source) :
     projectiveMomentFunction ℝ ![0, 1, 2] y = 2 + ∑ j : Fin 2,
@@ -254,8 +269,8 @@ theorem projectiveMomentFunction_eq_of_mem_projectivePlaneTopChart_source {y : �
   field_simp
   ring
 
-/-- The target of the top chart contains the closed ball of radius `√ε` for `ε < 1`: the ellipse
-`u₀² / 2 + u₁² < 1` contains the open unit disc. -/
+/-- The target of the top chart contains the closed ball of radius $`\sqrt{\varepsilon}` for
+$`\varepsilon < 1`: the ellipse $`u_0^2 / 2 + u_1^2 < 1` contains the open unit disc. -/
 theorem closedBall_subset_projectivePlaneTopChart_target {ε : ℝ} (hε : ε < 1) :
     closedBall 0 √ε ⊆ projectivePlaneTopChart.target := fun u hu ↦ by
   have h := EuclideanSpace.real_norm_sq_eq u
@@ -268,9 +283,9 @@ theorem closedBall_subset_projectivePlaneTopChart_target {ε : ℝ} (hε : ε < 
   rw [projectivePlaneTopChart_target, mem_ofPred_eq]
   nlinarith [sq_nonneg (u 0)]
 
-/-- The top chart followed by the reflection `(u₀, u₁) ↦ (-u₀, u₁)` of its first negative
-coordinate, the reflection of `ℝ²` in the axis spanned by `e₁`: a second normalized Morse chart at
-the maximum `[0 : 0 : 1]`. -/
+/-- The top chart followed by the reflection $`(u_0, u_1) \mapsto (-u_0, u_1)` of its first negative
+coordinate, the reflection of $`\mathbb{R}^2` in the axis spanned by $`e_1`: a second normalized
+Morse chart at the maximum $`[0 : 0 : 1]`. -/
 def projectivePlaneTopChartReflect :
     OpenPartialHomeomorph (ℙ ℝ (Fin 3 → ℝ)) (EuclideanSpace ℝ (Fin 2)) :=
   projectivePlaneTopChart.transHomeomorph
@@ -282,7 +297,8 @@ theorem projectivePlaneTopChartReflect_source :
     projectivePlaneTopChartReflect.source = affineOpen 2 := by
   simp [projectivePlaneTopChartReflect]
 
-/-- The reflected chart has the same target as the top chart, the ellipse `u₀² / 2 + u₁² < 1`. -/
+/-- The reflected chart has the same target as the top chart, the ellipse $`u_0^2 / 2 + u_1^2 < 1`.
+-/
 @[simp]
 theorem projectivePlaneTopChartReflect_target :
     projectivePlaneTopChartReflect.target = {u | u 0 ^ 2 / 2 + u 1 ^ 2 < 1} := by
@@ -290,7 +306,7 @@ theorem projectivePlaneTopChartReflect_target :
   simp [projectivePlaneTopChartReflect, Submodule.reflection_symm]
 
 /-- The reflected chart is the top chart followed by the reflection in the axis spanned by
-`e₁`. -/
+$`e_1`. -/
 theorem projectivePlaneTopChartReflect_apply (y : ℙ ℝ (Fin 3 → ℝ)) :
     projectivePlaneTopChartReflect y =
       (ℝ ∙ EuclideanSpace.single 1 (1 : ℝ)).reflection (projectivePlaneTopChart y) :=
@@ -309,7 +325,7 @@ theorem projectivePlaneTopChartReflect_apply_one (y : ℙ ℝ (Fin 3 → ℝ)) :
   simp [projectivePlaneTopChartReflect_apply]
 
 /-- The inverse of the reflected chart is the inverse of the top chart after the reflection
-`(u₀, u₁) ↦ (-u₀, u₁)` in the axis spanned by `e₁`. -/
+$`(u_0, u_1) \mapsto (-u_0, u_1)` in the axis spanned by $`e_1`. -/
 theorem projectivePlaneTopChartReflect_symm_apply (u : EuclideanSpace ℝ (Fin 2)) :
     projectivePlaneTopChartReflect.symm u =
       projectivePlaneTopChart.symm ((ℝ ∙ EuclideanSpace.single 1 (1 : ℝ)).reflection u) := by
@@ -325,20 +341,23 @@ theorem projectiveMomentFunction_eq_of_mem_projectivePlaneTopChartReflect_source
     Fin.sum_univ_two, Fin.sum_univ_two, projectivePlaneTopChartReflect_apply_zero,
     projectivePlaneTopChartReflect_apply_one, neg_sq]
 
-/-- The target of the reflected chart contains the closed ball of radius `√ε` for `ε < 1`. -/
+/-- The target of the reflected chart contains the closed ball of radius $`\sqrt{\varepsilon}` for
+$`\varepsilon < 1`. -/
 theorem closedBall_subset_projectivePlaneTopChartReflect_target {ε : ℝ} (hε : ε < 1) :
     closedBall 0 √ε ⊆ projectivePlaneTopChartReflect.target := by
   rw [projectivePlaneTopChartReflect_target, ← projectivePlaneTopChart_target]
   exact closedBall_subset_projectivePlaneTopChart_target hε
 
-/-! ### Admissibility of the widths `0 ≤ ε < 1` -/
+/-! ### Admissibility of the widths $`0 \le \varepsilon < 1` -/
 
 private theorem injective_weights : Function.Injective (![0, 1, 2] : Fin 3 → ℝ) := by
   intro i j h
   fin_cases i <;> fin_cases j <;> norm_num at h <;> rfl
 
-/-- For `0 ≤ ε < 1` the only critical point of `f[x : y : z] = (y² + 2z²) / (x² + y² + z²)` in the
-band `f⁻¹[2 - ε, 2 + ε]` is the maximum `[0 : 0 : 1]`. (The band is compact, as `ℝP²` is.) -/
+/-- For $`0 \le \varepsilon < 1` the only critical point of
+$`f[x : y : z] = (y^2 + 2z^2) / (x^2 + y^2 + z^2)` in the band
+$`f^{-1}[2 - \varepsilon, 2 + \varepsilon]` is the maximum $`[0 : 0 : 1]`. (The band is compact, as
+$`\mathbb{R}P^2` is.) -/
 theorem criticalPoints_projectiveMomentFunction_inter_preimage_Icc {ε : ℝ} (hε₀ : 0 ≤ ε)
     (hε₁ : ε < 1) :
     criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ ![0, 1, 2]) ∩
@@ -365,7 +384,8 @@ section Attaching
 
 variable {ε : ℝ}
 
-/-- The cell parametrization of the top chart is `w ↦ ψ⁻¹(√ε • w)`. -/
+/-- The cell parametrization of the top chart is $`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot w)`.
+-/
 theorem morseCellMap_projectivePlaneTopChart (w : EuclideanSpace ℝ (Fin 2)) :
     projectivePlaneTopChart.morseCellMap le_rfl ε w = projectivePlaneTopChart.symm (√ε • w) := by
   rw [OpenPartialHomeomorph.morseCellMap_def]
@@ -374,7 +394,7 @@ theorem morseCellMap_projectivePlaneTopChart (w : EuclideanSpace ℝ (Fin 2)) :
   simp
 
 /-- The cell parametrization of the reflected chart is that of the top chart precomposed with the
-reflection `(w₀, w₁) ↦ (-w₀, w₁)` in the axis spanned by `e₁`. -/
+reflection $`(w_0, w_1) \mapsto (-w_0, w_1)` in the axis spanned by $`e_1`. -/
 theorem morseCellMap_projectivePlaneTopChartReflect (w : EuclideanSpace ℝ (Fin 2)) :
     projectivePlaneTopChartReflect.morseCellMap le_rfl ε w =
       projectivePlaneTopChart.morseCellMap le_rfl ε
@@ -385,31 +405,34 @@ theorem morseCellMap_projectivePlaneTopChartReflect (w : EuclideanSpace ℝ (Fin
   ext j
   simp
 
-/-- The attaching map `α₊ : ∂D² → {f ≤ 2 - ε}` of the cell of the maximum in the top chart,
-`OpenPartialHomeomorph.morseAttachingMap` for `projectivePlaneTopChart`, at level `2 - ε`. -/
+/-- The attaching map $`\alpha_+ : \partial D^2 \to \{f \le 2 - \varepsilon\}` of the cell of the
+maximum in the top chart, {name}`OpenPartialHomeomorph.morseAttachingMap` for
+{name}`projectivePlaneTopChart`, at level $`2 - \varepsilon`. -/
 abbrev projectivePlaneAttachingMap (hε : 0 ≤ ε) (hε1 : ε < 1) :
     TopCat.diskBoundary.{0} 2 ⟶ TopCat.of {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ 2 - ε} :=
   projectivePlaneTopChart.morseAttachingMap le_rfl hε
     (inter_subset_left.trans (closedBall_subset_projectivePlaneTopChart_target hε1))
     (fun _ ↦ projectiveMomentFunction_eq_of_mem_projectivePlaneTopChart_source)
 
-/-- The attaching map `α₋ : ∂D² → {f ≤ 2 - ε}` of the cell of the maximum in the reflected chart,
-`OpenPartialHomeomorph.morseAttachingMap` for `projectivePlaneTopChartReflect`. -/
+/-- The attaching map $`\alpha_- : \partial D^2 \to \{f \le 2 - \varepsilon\}` of the cell of the
+maximum in the reflected chart, {name}`OpenPartialHomeomorph.morseAttachingMap` for
+{name}`projectivePlaneTopChartReflect`. -/
 abbrev projectivePlaneAttachingMapReflect (hε : 0 ≤ ε) (hε1 : ε < 1) :
     TopCat.diskBoundary.{0} 2 ⟶ TopCat.of {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ 2 - ε} :=
   projectivePlaneTopChartReflect.morseAttachingMap le_rfl hε
     (inter_subset_left.trans (closedBall_subset_projectivePlaneTopChartReflect_target hε1))
     (fun _ ↦ projectiveMomentFunction_eq_of_mem_projectivePlaneTopChartReflect_source)
 
-/-- The attaching map `∂D² → {f ≤ 2 - ε}` of the top chart is `w ↦ ψ⁻¹(√ε • w)`. -/
+/-- The attaching map $`\partial D^2 \to \{f \le 2 - \varepsilon\}` of the top chart is
+$`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot w)`. -/
 theorem coe_projectivePlaneAttachingMap_apply (hε : 0 ≤ ε) (hε1 : ε < 1)
     (w : TopCat.diskBoundary.{0} 2) :
     (projectivePlaneAttachingMap hε hε1 w : ℙ ℝ (Fin 3 → ℝ)) =
       projectivePlaneTopChart.symm (√ε • (w.down : EuclideanSpace ℝ (Fin 2))) := by
   rw [OpenPartialHomeomorph.coe_morseAttachingMap_apply, morseCellMap_projectivePlaneTopChart]
 
-/-- The attaching map of the reflected chart at `w` is the attaching map of the top chart at the
-reflection `r w = (-w₀, w₁)` of `w` in the axis spanned by `e₁`. -/
+/-- The attaching map of the reflected chart at {lean}`w` is the attaching map of the top chart at
+the reflection $`r w = (-w_0, w_1)` of {lean}`w` in the axis spanned by $`e_1`. -/
 theorem projectivePlaneAttachingMapReflect_apply (hε : 0 ≤ ε) (hε1 : ε < 1)
     (w : TopCat.diskBoundary.{0} 2) :
     projectivePlaneAttachingMapReflect hε hε1 w = projectivePlaneAttachingMap hε hε1
@@ -420,9 +443,10 @@ theorem projectivePlaneAttachingMapReflect_apply (hε : 0 ≤ ε) (hε1 : ε < 1
     LinearIsometryEquiv.coe_diskBoundaryIso_hom_apply_down]
 
 open CategoryTheory in
-/-- **The two attaching maps differ strictly by a reflection.** The attaching map of the reflected
+/-- *The two attaching maps differ strictly by a reflection.* The attaching map of the reflected
 chart is the attaching map of the top chart precomposed with the reflection
-`r (w₀, w₁) = (-w₀, w₁)` of the boundary circle in the axis spanned by `e₁`: `α₋ = α₊ ∘ r`. -/
+$`r (w_0, w_1) = (-w_0, w_1)` of the boundary circle in the axis spanned by $`e_1`:
+$`\alpha_- = \alpha_+ \circ r`. -/
 theorem projectivePlaneAttachingMapReflect_eq_comp (hε : 0 ≤ ε) (hε1 : ε < 1) :
     projectivePlaneAttachingMapReflect hε hε1 =
       (ℝ ∙ EuclideanSpace.single 1 (1 : ℝ)).reflection.diskBoundaryIso.hom ≫
@@ -430,8 +454,8 @@ theorem projectivePlaneAttachingMapReflect_eq_comp (hε : 0 ≤ ε) (hε1 : ε <
   TopCat.ext (projectivePlaneAttachingMapReflect_apply hε hε1)
 
 open CategoryTheory in
-/-- The characteristic maps `D² → {f ≤ 2 + ε}` of the two charts differ strictly by the same
-reflection: `χ₋ = χ₊ ∘ r` on `D²`. -/
+/-- The characteristic maps $`D^2 \to \{f \le 2 + \varepsilon\}` of the two charts differ strictly
+by the same reflection: $`\chi_- = \chi_+ \circ r` on $`D^2`. -/
 theorem morseCharacteristicMap_projectivePlaneTopChartReflect (hε : 0 ≤ ε) (hε1 : ε < 1) :
     projectivePlaneTopChartReflect.morseCharacteristicMap le_rfl hε
         (inter_subset_left.trans (closedBall_subset_projectivePlaneTopChartReflect_target hε1))
@@ -446,11 +470,12 @@ theorem morseCharacteristicMap_projectivePlaneTopChartReflect (hε : 0 ≤ ε) (
     morseCellMap_projectivePlaneTopChartReflect, LinearIsometryEquiv.coe_diskIso_hom_apply_down]
 
 open CategoryTheory in
-/-- **The two cell attachments are homeomorphic.** Since `α₋ = α₊ ∘ r` strictly, the map which is
-the identity on the lower sublevel `{f ≤ 2 - ε}` and the reflection `r` on the disc is a
-homeomorphism between the two cell attachments `{f ≤ 2 - ε} ∪_{α₋} D² ≅ {f ≤ 2 - ε} ∪_{α₊} D²`,
-relative to the lower sublevel. Since also `χ₋ = χ₊ ∘ r`, it intertwines the handle-to-cell
-comparisons into `{f ≤ 2 + ε}`. -/
+/-- *The two cell attachments are homeomorphic.* Since $`\alpha_- = \alpha_+ \circ r` strictly, the
+map which is the identity on the lower sublevel $`\{f \le 2 - \varepsilon\}` and the reflection $`r`
+on the disc is a homeomorphism between the two cell attachments
+$`\{f \le 2 - \varepsilon\} \cup_{\alpha_-} D^2 \cong \{f \le 2 - \varepsilon\} \cup_{\alpha_+} D^2`,
+relative to the lower sublevel. Since also $`\chi_- = \chi_+ \circ r`, it intertwines the
+handle-to-cell comparisons into $`\{f \le 2 + \varepsilon\}`. -/
 theorem exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projectivePlaneTopChart
     (hε : 0 ≤ ε) (hε1 : ε < 1) :
     ∃ Φ : morseCellAttachment (fun _ : Unit ↦ projectivePlaneTopChartReflect) (fun _ ↦ 2)
@@ -509,15 +534,15 @@ theorem exists_iso_morseCellAttachment_projectivePlaneTopChartReflect_projective
 
 end Attaching
 
-/-! ### The lower sublevels are homotopy equivalent to the projective line `z = 0` -/
+/-! ### The lower sublevels are homotopy equivalent to the projective line $`z = 0` -/
 
 section Sublevel
 
-/-- The linear map `(x, y, z) ↦ (x, y)`. -/
+/-- The linear map $`(x, y, z) \mapsto (x, y)`. -/
 private def dropLast : (Fin 3 → ℝ) →ₗ[ℝ] Fin 2 → ℝ :=
   LinearMap.funLeft ℝ ℝ Fin.castSucc
 
-/-- The linear map `(x, y) ↦ (x, y, 0)`. -/
+/-- The linear map $`(x, y) \mapsto (x, y, 0)`. -/
 private def addLast : (Fin 2 → ℝ) →ₗ[ℝ] Fin 3 → ℝ :=
   Function.ExtendByZero.linearMap ℝ ℝ Fin.castSucc
 
@@ -544,7 +569,7 @@ private theorem sum_sq_pos {v : Fin 3 → ℝ} (hv : v ≠ 0) :
     0 < v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 := by
   simpa [Fin.sum_univ_three] using sum_norm_sq_pos hv
 
-/-- A point lies below the maximum value `2` exactly when it is off the maximum `[0 : 0 : 1]`,
+/-- A point lies below the maximum value $`2` exactly when it is off the maximum $`[0 : 0 : 1]`,
 that is, when its first two homogeneous coordinates do not both vanish. -/
 private theorem mk_lt_two_iff_dropLast_ne_zero (v : Fin 3 → ℝ) (hv : v ≠ 0) :
     projectiveMomentFunction ℝ ![0, 1, 2] (mk ℝ v hv) < 2 ↔ dropLast v ≠ 0 := by
@@ -560,8 +585,8 @@ private theorem mk_lt_two_iff_dropLast_ne_zero (v : Fin 3 → ℝ) (hv : v ≠ 0
     · nlinarith [sq_pos_of_ne_zero h, sq_nonneg (v 1), sq_nonneg (v 2)]
     · nlinarith [sq_pos_of_ne_zero h, sq_nonneg (v 0), sq_nonneg (v 2)]
 
-/-- The linear maps `(x, y, z) ↦ (x, y, (1 - t) z)`, flattening the plane onto `z = 0` as `t`
-goes from `0` to `1`. -/
+/-- The linear maps $`(x, y, z) \mapsto (x, y, (1 - t) z)`, flattening the plane onto $`z = 0` as
+{lean}`t` goes from $`0` to $`1`. -/
 private def flatten (t : ℝ) : (Fin 3 → ℝ) →ₗ[ℝ] Fin 3 → ℝ where
   toFun v := ![v 0, v 1, (1 - t) * v 2]
   map_add' v w := by
@@ -601,7 +626,7 @@ private theorem continuous_flatten :
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] <;>
     fun_prop
 
-/-- Flattening towards the line `z = 0` lowers the height. -/
+/-- Flattening towards the line $`z = 0` lowers the height. -/
 private theorem projectiveMomentFunction_flatten_le {v : Fin 3 → ℝ} (hv : v ≠ 0)
     (hd : dropLast v ≠ 0) {t : ℝ} (ht₀ : 0 ≤ t) (ht₁ : t ≤ 1) :
     projectiveMomentFunction ℝ ![0, 1, 2] (mk ℝ (flatten t v) (flatten_ne_zero hd t)) ≤
@@ -616,8 +641,8 @@ private theorem projectiveMomentFunction_flatten_le {v : Fin 3 → ℝ} (hv : v 
   rw [div_le_div_iff₀ (by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]) (sum_sq_pos hv)]
   nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 hs₁) (sq_nonneg (v 2))) hd'.le]
 
-/-- The family of projections `[v] ↦ [x : y : (1 - t) z]` is jointly continuous off the
-maximum `[0 : 0 : 1]`. -/
+/-- The family of projections $`[v] \mapsto [x : y : (1 - t) z]` is jointly continuous off the
+maximum $`[0 : 0 : 1]`. -/
 private theorem continuousOn_linearProjection_flatten :
     ContinuousOn (fun p : I × ℙ ℝ (Fin 3 → ℝ) ↦ linearProjection (flatten p.1) p.2)
       (univ ×ˢ linearProjectionDomain dropLast) := by
@@ -658,14 +683,16 @@ private theorem projectiveMomentFunction_map_addLast_le_one (x : ℙ ℝ (Fin 2 
   rw [div_le_one (by simpa using hs)]
   nlinarith [sq_nonneg (w 0)]
 
-/-- The projection `[x : y : z] ↦ [x : y]` of a sublevel below `2` onto the projective line. -/
+/-- The projection $`[x : y : z] \mapsto [x : y]` of a sublevel below $`2` onto the projective line.
+-/
 private def sublevelToLine (hc : c < 2) :
     C({y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}, ℙ ℝ (Fin 2 → ℝ)) where
   toFun y := linearProjection dropLast y.val
   continuous_toFun := (contMDiffOn_linearProjection dropLast 0).continuousOn.comp_continuous
     continuous_subtypeVal fun y ↦ mem_linearProjectionDomain_of_le hc y.property
 
-/-- The inclusion `[x : y] ↦ [x : y : 0]` of the projective line into a sublevel above `1`. -/
+/-- The inclusion $`[x : y] \mapsto [x : y : 0]` of the projective line into a sublevel above $`1`.
+-/
 private def lineToSublevel (hc : 1 ≤ c) :
     C(ℙ ℝ (Fin 2 → ℝ), {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}) where
   toFun x := ⟨map addLast addLast_injective x,
@@ -673,7 +700,8 @@ private def lineToSublevel (hc : 1 ≤ c) :
   continuous_toFun := (continuous_map addLast_injective
     addLast.continuous_of_finiteDimensional).subtype_mk _
 
-/-- The deformation `[x : y : z] ↦ [x : y : (1 - t) z]` of a sublevel onto the line `z = 0`. -/
+/-- The deformation $`[x : y : z] \mapsto [x : y : (1 - t) z]` of a sublevel onto the line $`z = 0`.
+-/
 private def flattenHomotopy (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     ContinuousMap.Homotopy (ContinuousMap.id _) ((lineToSublevel hc₁).comp (sublevelToLine hc₂))
     where
@@ -701,12 +729,12 @@ private def flattenHomotopy (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     rw [linearProjection_mk _ _ (flatten_ne_zero hd 1), linearProjection_mk _ _ hd, map_mk]
     exact mk_eq_mk_of_eq (flatten_one v)
 
-/-- **The lower sublevels are homotopy equivalent to the projective line.** For `1 ≤ c < 2` the
-projection `[x : y : z] ↦ [x : y]` is a homotopy equivalence from the sublevel `{f ≤ c}` onto
-the projective line, with homotopy inverse the inclusion `[x : y] ↦ [x : y : 0]` of the line
-`z = 0`. One of the two homotopies is constructed by the flattening
-`[x : y : z] ↦ [x : y : (1 - t) z]`, from the identity of the sublevel to the composite of the
-projection with the inclusion. -/
+/-- *The lower sublevels are homotopy equivalent to the projective line.* For $`1 \le c < 2` the
+projection $`[x : y : z] \mapsto [x : y]` is a homotopy equivalence from the sublevel $`\{f \le c\}`
+onto the projective line, with homotopy inverse the inclusion $`[x : y] \mapsto [x : y : 0]` of the
+line $`z = 0`. One of the two homotopies is constructed by the flattening
+$`[x : y : z] \mapsto [x : y : (1 - t) z]`, from the identity of the sublevel to the composite of
+the projection with the inclusion. -/
 def projectivePlaneSublevelHomotopyEquiv (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c} ≃ₕ ℙ ℝ (Fin 2 → ℝ) where
   toFun := sublevelToLine hc₂
@@ -727,7 +755,7 @@ private theorem projectivePlaneSublevelHomotopyEquiv_apply (hc₁ : 1 ≤ c) (hc
     projectivePlaneSublevelHomotopyEquiv hc₁ hc₂ y = linearProjection dropLast y.val :=
   (rfl)
 
-/-- A point `[x : y : z]` below the maximum value `2` has `(x, y) ≠ 0`. -/
+/-- A point $`[x : y : z]` below the maximum value $`2` has $`(x, y) \ne 0`. -/
 theorem coords_ne_zero_of_projectiveMomentFunction_lt_two {y : ℙ ℝ (Fin 3 → ℝ)}
     (hy : projectiveMomentFunction ℝ ![0, 1, 2] y < 2) {v : Fin 3 → ℝ} {hv : v ≠ 0}
     (hyv : y = mk ℝ v hv) :
@@ -737,7 +765,7 @@ theorem coords_ne_zero_of_projectiveMomentFunction_lt_two {y : ℙ ℝ (Fin 3 �
   exact (mk_lt_two_iff_dropLast_ne_zero v hv).1 hy
 
 /-- The projection of the sublevel onto the line in homogeneous coordinates:
-`[x : y : z] ↦ [x : y]`. -/
+$`[x : y : z] \mapsto [x : y]`. -/
 theorem projectivePlaneSublevelHomotopyEquiv_apply_of_eq (hc₁ : 1 ≤ c) (hc₂ : c < 2)
     {y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}} {v : Fin 3 → ℝ} {hv : v ≠ 0}
     (hy : (y : ℙ ℝ (Fin 3 → ℝ)) = mk ℝ v hv) :
@@ -749,7 +777,7 @@ theorem projectivePlaneSublevelHomotopyEquiv_apply_of_eq (hc₁ : 1 ≤ c) (hc�
   rw [linearProjection_mk _ _ (by rwa [dropLast_apply])]
   exact mk_eq_mk_of_eq (dropLast_apply v)
 
-/-- The homotopy inverse of the projection is the inclusion `[x : y] ↦ [x : y : 0]`. -/
+/-- The homotopy inverse of the projection is the inclusion $`[x : y] \mapsto [x : y : 0]`. -/
 theorem coe_projectivePlaneSublevelHomotopyEquiv_symm_apply_mk (hc₁ : 1 ≤ c) (hc₂ : c < 2)
     (w : Fin 2 → ℝ) (hw : w ≠ 0) :
     ((projectivePlaneSublevelHomotopyEquiv hc₁ hc₂).symm (mk ℝ w hw) : ℙ ℝ (Fin 3 → ℝ)) =
@@ -766,11 +794,11 @@ section Circle
 
 variable {c : ℝ}
 
-/-- **The lower sublevels are homotopy equivalent to the circle.** For `1 ≤ c < 2` the map
-`[x : y : z] ↦ (x + i y)² / (x² + y²)` from the sublevel `{f ≤ c}` to the circle is a homotopy
-equivalence: the composite of the homotopy equivalence of the sublevel with the line `z = 0`
-(`TauCeti.projectivePlaneSublevelHomotopyEquiv`) with the identification of the projective line
-with the circle. -/
+/-- *The lower sublevels are homotopy equivalent to the circle.* For $`1 \le c < 2` the map
+$`[x : y : z] \mapsto (x + i y)^2 / (x^2 + y^2)` from the sublevel $`\{f \le c\}` to the circle is a
+homotopy equivalence: the composite of the homotopy equivalence of the sublevel with the line
+$`z = 0` ({name}`TauCeti.projectivePlaneSublevelHomotopyEquiv`) with the identification of the
+projective line with the circle. -/
 def projectivePlaneSublevelCircleEquiv (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c} ≃ₕ Circle :=
   (projectivePlaneSublevelHomotopyEquiv hc₁ hc₂).trans lineHomeomorphCircle.toHomotopyEquiv
@@ -784,7 +812,7 @@ private theorem projectivePlaneSublevelCircleEquiv_apply (hc₁ : 1 ≤ c) (hc�
   (rfl)
 
 /-- The circle map of the sublevel in homogeneous coordinates:
-`[x : y : z] ↦ (x + i y)² / (x² + y²)`. -/
+$`[x : y : z] \mapsto (x + i y)^2 / (x^2 + y^2)`. -/
 theorem coe_projectivePlaneSublevelCircleEquiv_apply_of_eq (hc₁ : 1 ≤ c) (hc₂ : c < 2)
     {y : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c}} {v : Fin 3 → ℝ} {hv : v ≠ 0}
     (hy : (y : ℙ ℝ (Fin 3 → ℝ)) = mk ℝ v hv) :
@@ -794,18 +822,18 @@ theorem coe_projectivePlaneSublevelCircleEquiv_apply_of_eq (hc₁ : 1 ≤ c) (hc
     projectivePlaneSublevelHomotopyEquiv_apply_of_eq hc₁ hc₂ hy, coe_lineHomeomorphCircle_mk]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
 
-/-- The point `[1 : 0 : 0]`, the minimum of the height, as a point of a sublevel. -/
+/-- The point $`[1 : 0 : 0]`, the minimum of the height, as a point of a sublevel. -/
 def projectivePlaneSublevelBase (hc : 0 ≤ c) : {y | projectiveMomentFunction ℝ ![0, 1, 2] y ≤ c} :=
   ⟨mk ℝ ![1, 0, 0] (by simp), by simpa [Fin.sum_univ_three] using hc⟩
 
-/-- The base point of the sublevel is `[1 : 0 : 0]`. -/
+/-- The base point of the sublevel is $`[1 : 0 : 0]`. -/
 @[simp]
 theorem coe_projectivePlaneSublevelBase (hc : 0 ≤ c) :
     (projectivePlaneSublevelBase hc : ℙ ℝ (Fin 3 → ℝ)) = mk ℝ ![1, 0, 0] (by simp) :=
   (rfl)
 
-/-- The homogeneous coordinates `(cos θ, sin θ, 0)` of the core circle
-`TauCeti.projectivePlaneCoreLoop` are nonzero. -/
+/-- The homogeneous coordinates $`(\cos \theta, \sin \theta, 0)` of the core circle
+{forward}`TauCeti.projectivePlaneCoreLoop` are nonzero. -/
 theorem projectivePlaneCoreLoop_coords_ne_zero (θ : ℝ) :
     ![Real.cos θ, Real.sin θ, 0] ≠ 0 := fun h ↦ by
   have h0 : Real.cos θ = 0 := congrFun h 0
@@ -832,8 +860,8 @@ private theorem mk_core_pi :
   ext i
   fin_cases i <;> simp
 
-/-- The core circle `t ↦ [cos πt : sin πt : 0]` of a sublevel: the projective line `z = 0`, run
-once from `[1 : 0 : 0]` back to `[-1 : 0 : 0] = [1 : 0 : 0]`. -/
+/-- The core circle $`t \mapsto [\cos \pi t : \sin \pi t : 0]` of a sublevel: the projective line
+$`z = 0`, run once from $`[1 : 0 : 0]` back to $`[-1 : 0 : 0] = [1 : 0 : 0]`. -/
 def projectivePlaneCoreLoop (hc : 1 ≤ c) :
     Path (projectivePlaneSublevelBase (zero_le_one.trans hc))
       (projectivePlaneSublevelBase (zero_le_one.trans hc)) where
@@ -844,14 +872,15 @@ def projectivePlaneCoreLoop (hc : 1 ≤ c) :
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simpa using mk_core_pi)
 
-/-- The core circle at time `t` is `[cos πt : sin πt : 0]`. -/
+/-- The core circle at time {lean}`t` is $`[\cos \pi t : \sin \pi t : 0]`. -/
 @[simp]
 theorem coe_projectivePlaneCoreLoop_apply (hc : 1 ≤ c) (t : I) :
     (projectivePlaneCoreLoop hc t : ℙ ℝ (Fin 3 → ℝ)) =
       mk ℝ ![Real.cos (π * t), Real.sin (π * t), 0] (projectivePlaneCoreLoop_coords_ne_zero _) :=
   (rfl)
 
-/-- The core circle has degree `1` in the circle `TauCeti.projectivePlaneSublevelCircleEquiv`. -/
+/-- The core circle has degree $`1` in the circle
+{name}`TauCeti.projectivePlaneSublevelCircleEquiv`. -/
 theorem degree_projectivePlaneCoreLoop_map (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     Circle.degree ((projectivePlaneCoreLoop hc₁).map
       (projectivePlaneSublevelCircleEquiv hc₁ hc₂).continuous) = 1 := by
@@ -875,7 +904,7 @@ section Degree
 
 variable {ε : ℝ}
 
-/-- Scaling `(x, y)` does not change `(x + i y)² / (x² + y²)`. -/
+/-- Scaling $`(x, y)` does not change $`(x + i y)^2 / (x^2 + y^2)`. -/
 private theorem sq_div_sq_add_sq_mul (r x y : ℝ) (hr : r ≠ 0) :
     (((r * x : ℝ) : ℂ) + ((r * y : ℝ) : ℂ) * Complex.I) ^ 2 /
         (((r * x) ^ 2 + (r * y) ^ 2 : ℝ) : ℂ) =
@@ -908,9 +937,9 @@ private theorem coe_projectivePlaneSublevelCircleEquiv_projectivePlaneAttachingM
     √ε * ((√2)⁻¹ * (w.down : EuclideanSpace ℝ (Fin 2)) 0) by ring,
     sq_div_sq_add_sq_mul √ε _ _ (Real.sqrt_pos.2 hε).ne']
 
-/-- **The attaching map of the top chart has degree `2`.** Read in the circle
-`TauCeti.projectivePlaneSublevelCircleEquiv`, in which the core circle has degree `1`, the
-attaching map `α₊` along the counterclockwise loop of `∂D²` has degree `2`. -/
+/-- *The attaching map of the top chart has degree $`2`.* Read in the circle
+{name}`TauCeti.projectivePlaneSublevelCircleEquiv`, in which the core circle has degree $`1`, the
+attaching map $`\alpha_+` along the counterclockwise loop of $`\partial D^2` has degree $`2`. -/
 theorem degree_projectivePlaneAttachingMap (hε : 0 < ε) (hε1 : ε < 1) :
     Circle.degree ((diskBoundaryTwoLoop.map
       (projectivePlaneAttachingMap hε.le hε1).hom.continuous).map
@@ -923,7 +952,7 @@ theorem degree_projectivePlaneAttachingMap (hε : 0 < ε) (hε1 : ε < 1) :
     diskBoundaryTwoLoop_apply_zero, diskBoundaryTwoLoop_apply_one]
 
 /-- The value of the circle map on the attaching map of the reflected chart, read off from the
-strict relation `α₋ = α₊ ∘ r`. -/
+strict relation $`\alpha_- = \alpha_+ \circ r`. -/
 private theorem coe_projectivePlaneSublevelCircleEquiv_projectivePlaneAttachingMapReflect
     (hε : 0 < ε) (hε1 : ε < 1) (w : TopCat.diskBoundary.{0} 2) :
     (projectivePlaneSublevelCircleEquiv (c := 2 - ε) (by linarith) (by linarith)
@@ -937,10 +966,10 @@ private theorem coe_projectivePlaneSublevelCircleEquiv_projectivePlaneAttachingM
     LinearIsometryEquiv.coe_diskBoundaryIso_hom_apply_down]
   simp only [EuclideanSpace.reflection_singleton_single_apply, zero_ne_one, ↓reduceIte, mul_neg]
 
-/-- **The attaching map of the reflected chart has degree `-2`.** Read in the circle
-`TauCeti.projectivePlaneSublevelCircleEquiv`, the attaching map `α₋ = α₊ ∘ r` along the
-counterclockwise loop of `∂D²` has degree `-2`: its values are the complex conjugates of those of
-`α₊`. -/
+/-- *The attaching map of the reflected chart has degree $`-2`.* Read in the circle
+{name}`TauCeti.projectivePlaneSublevelCircleEquiv`, the attaching map $`\alpha_- = \alpha_+ \circ r`
+along the counterclockwise loop of $`\partial D^2` has degree $`-2`: its values are the complex
+conjugates of those of $`\alpha_+`. -/
 theorem degree_projectivePlaneAttachingMapReflect (hε : 0 < ε) (hε1 : ε < 1) :
     Circle.degree ((diskBoundaryTwoLoop.map
       (projectivePlaneAttachingMapReflect hε.le hε1).hom.continuous).map
@@ -967,9 +996,10 @@ section FundamentalGroup
 
 variable {ε c : ℝ}
 
-/-- **The core circle generates the fundamental group of the sublevel.** For `1 ≤ c < 2`,
-`π₁({f ≤ c}, [1 : 0 : 0])` is generated by the class of the core circle
-`t ↦ [cos πt : sin πt : 0]`: the sublevel retracts onto the line `z = 0`, a circle. -/
+/-- *The core circle generates the fundamental group of the sublevel.* For $`1 \le c < 2`,
+$`\pi_1(\{f \le c\}, [1 : 0 : 0])` is generated by the class of the core circle
+$`t \mapsto [\cos \pi t : \sin \pi t : 0]`: the sublevel retracts onto the line $`z = 0`, a circle.
+-/
 theorem zpowers_projectivePlaneCoreLoop_eq_top (hc₁ : 1 ≤ c) (hc₂ : c < 2) :
     Subgroup.zpowers (FundamentalGroup.fromPath
       (Path.Homotopic.Quotient.mk (projectivePlaneCoreLoop hc₁))) = ⊤ :=
@@ -978,10 +1008,10 @@ theorem zpowers_projectivePlaneCoreLoop_eq_top (hc₁ : 1 ≤ c) (hc₂ : c < 2)
     ((projectivePlaneSublevelCircleEquiv hc₁ hc₂).fundamentalGroup_map_bijective _).1
     (degree_projectivePlaneCoreLoop_map hc₁ hc₂)
 
-/-- **The attaching map of the top chart is twice the core circle.** Along the counterclockwise
-loop of `∂D²`, the attaching map `α₊` of the cell of the maximum is homotopic, through loops based
-at its basepoint, to the core circle run twice, conjugated by any path from that basepoint to
-`[1 : 0 : 0]`. -/
+/-- *The attaching map of the top chart is twice the core circle.* Along the counterclockwise loop
+of $`\partial D^2`, the attaching map $`\alpha_+` of the cell of the maximum is homotopic, through
+loops based at its basepoint, to the core circle run twice, conjugated by any path from that
+basepoint to $`[1 : 0 : 0]`. -/
 theorem homotopic_projectivePlaneAttachingMap (hε : 0 < ε) (hε1 : ε < 1)
     (p : Path (projectivePlaneAttachingMap hε.le hε1 diskBoundaryTwoBase)
       (projectivePlaneSublevelBase (c := 2 - ε) (by linarith))) :
@@ -997,10 +1027,10 @@ theorem homotopic_projectivePlaneAttachingMap (hε : 0 < ε) (hε1 : ε < 1)
   exact (degree_projectivePlaneAttachingMap hε hε1).trans
     (by rw [degree_projectivePlaneCoreLoop_map hc₁ hc₂]; norm_num)
 
-/-- **The attaching map of the reflected chart is twice the reversed core circle.** Along the
-counterclockwise loop of `∂D²`, the attaching map `α₋` of the cell of the maximum is homotopic,
-through loops based at its basepoint, to the reversed core circle run twice, conjugated by any
-path from that basepoint to `[1 : 0 : 0]`. -/
+/-- *The attaching map of the reflected chart is twice the reversed core circle.* Along the
+counterclockwise loop of $`\partial D^2`, the attaching map $`\alpha_-` of the cell of the maximum
+is homotopic, through loops based at its basepoint, to the reversed core circle run twice,
+conjugated by any path from that basepoint to $`[1 : 0 : 0]`. -/
 theorem homotopic_projectivePlaneAttachingMapReflect (hε : 0 < ε) (hε1 : ε < 1)
     (p : Path (projectivePlaneAttachingMapReflect hε.le hε1 diskBoundaryTwoBase)
       (projectivePlaneSublevelBase (c := 2 - ε) (by linarith))) :
@@ -1017,9 +1047,10 @@ theorem homotopic_projectivePlaneAttachingMapReflect (hε : 0 < ε) (hε1 : ε <
   exact (degree_projectivePlaneAttachingMapReflect hε hε1).trans
     (by rw [degree_projectivePlaneCoreLoop_map hc₁ hc₂]; norm_num)
 
-/-- **The two attaching maps are not homotopic.** The attaching maps `α₊` and `α₋ = α₊ ∘ r` of the
-cell of the maximum in the top chart and in its reflection are not homotopic as maps
-`∂D² → {f ≤ 2 - ε}`, with their labelled source fixed: their degrees `2` and `-2` differ. -/
+/-- *The two attaching maps are not homotopic.* The attaching maps $`\alpha_+` and
+$`\alpha_- = \alpha_+ \circ r` of the cell of the maximum in the top chart and in its reflection are
+not homotopic as maps $`\partial D^2 \to \{f \le 2 - \varepsilon\}`, with their labelled source
+fixed: their degrees $`2` and $`-2` differ. -/
 theorem not_homotopic_projectivePlaneAttachingMap_reflect (hε : 0 < ε) (hε1 : ε < 1) :
     ¬ (projectivePlaneAttachingMap hε.le hε1).hom.Homotopic
       (projectivePlaneAttachingMapReflect hε.le hε1).hom := by

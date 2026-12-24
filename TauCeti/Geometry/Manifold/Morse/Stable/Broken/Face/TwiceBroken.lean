@@ -7,59 +7,69 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Chart
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Face.Breaks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory space near a twice-broken trajectory
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
-levels `c i` that avoid the critical values and are dense between them. For critical points `x`
-and `y`, let `L(x, y)` be the compactified space of trajectories from `x` to `y`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) and `∂L(x, y)` its boundary, the
-trajectories that break (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
+levels $`c(i)` that avoid the critical values and are dense between them. For critical points $`x`
+and $`y`, let $`L(x, y)` be the compactified space of trajectories from $`x` to $`y`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) and $`\partial L(x, y)` its
+boundary, the trajectories that break
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`).
 
-This file reads `L(x, y)` on three levels near a corner, a trajectory `a ⋆ r ⋆ b` broken exactly
-twice, at critical points `z₁` and `z₂`, into unbroken trajectories `a` from `x` to `z₁`, `r` from
-`z₁` to `z₂` and `b` from `z₂` to `y`. It holds in every index difference. Fix levels `a₁`, `a₂`,
-`a₃`, one strictly inside each of the intervals `(f z₁, f x)`, `(f z₂, f z₁)` and `(f y, f z₂)`,
-and read a trajectory `w` by its points `ℓ w a₁`, `ℓ w a₂`, `ℓ w a₃` on them
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`).
+This file reads $`L(x, y)` on three levels near a corner, a trajectory $`a \star r \star b` broken
+exactly twice, at critical points $`z_1` and $`z_2`, into unbroken trajectories $`a` from $`x` to
+$`z_1`, $`r` from $`z_1` to $`z_2` and $`b` from $`z_2` to $`y`. It holds in every index difference.
+Fix levels $`a_1`, $`a_2`, $`a_3`, one strictly inside each of the intervals $`(f z_1, f x)`,
+$`(f z_2, f z_1)` and $`(f y, f z_2)`, and read a trajectory $`w` by its points
+$`\mathcal{l} w a_1`, $`\mathcal{l} w a_2`, $`\mathcal{l} w a_3` on them
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`).
 
 * Near the corner a trajectory is of one of four kinds
-  (`IsMorseSmale.exists_isOpen_injOn_morseLevelPoint_corner`): unbroken, with `ℓ w a₁` on a
-  trajectory from `x` to `y`; broken exactly at `z₁`, with `ℓ w a₁` on a trajectory from `x` to
-  `z₁` and `ℓ w a₂` on one from `z₁` to `y`; broken exactly at `z₂`, with `ℓ w a₁` on a trajectory
-  from `x` to `z₂` and `ℓ w a₃` on one from `z₂` to `y`; or broken at both, with its three points
-  on trajectories from `x` to `z₁`, from `z₁` to `z₂` and from `z₂` to `y`.
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint_corner)}`IsMorseSmale.exists_isOpen_injOn_morseLevelPoint_corner`):
+  unbroken, with $`\mathcal{l} w a_1` on a trajectory from $`x` to $`y`; broken exactly at $`z_1`,
+  with $`\mathcal{l} w a_1` on a trajectory from $`x` to $`z_1` and $`\mathcal{l} w a_2` on one from
+  $`z_1` to $`y`; broken exactly at $`z_2`, with $`\mathcal{l} w a_1` on a trajectory from $`x` to
+  $`z_2` and $`\mathcal{l} w a_3` on one from $`z_2` to $`y`; or broken at both, with its three
+  points on trajectories from $`x` to $`z_1`, from $`z_1` to $`z_2` and from $`z_2` to $`y`.
 * On that neighbourhood the three points determine the trajectory: the reading
-  `w ↦ (ℓ w a₁, ℓ w a₂, ℓ w a₃)` is injective there.
+  $`w \mapsto (\mathcal{l} w a_1, \mathcal{l} w a_2, \mathcal{l} w a_3)` is injective there.
 
-The first statement is the once-broken one (`IsMorseSmale.exists_isOpen_forall_morseLevelPoint_mem`)
-applied twice. The corner lies on the faces of `z₁` and `z₂` only, as `a ⋆ (r ⋆ b)` and as
-`(a ⋆ r) ⋆ b` (`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_morseBrokenTrajectorySpaceComp_eq`).
-So near the corner a broken trajectory is `a' ⋆ u'` with `a'` unbroken and `u'` near the
-once-broken `r ⋆ b` in `L(z₁, y)`, or `v' ⋆ b'` with `b'` unbroken and `v'` near the once-broken
-`a ⋆ r` in `L(x, z₂)` (`IsMorseSmale.exists_isOpen_forall_mem_image_corner`); the once-broken
-statement for `u'` and `v'` gives the four kinds. The second statement is the case of two breaks
-of the injective reading near a trajectory broken any number of times
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint`): the corner
-breaks only at `z₁` and `z₂`, so the three levels meet each of its three gaps.
+The first statement is the once-broken one
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_forall_morseLevelPoint_mem)}`IsMorseSmale.exists_isOpen_forall_morseLevelPoint_mem`)
+applied twice. The corner lies on the faces of $`z_1` and $`z_2` only, as $`a \star (r \star b)` and
+as $`(a \star r) \star b`
+({name}`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_morseBrokenTrajectorySpaceComp_eq`). So near the
+corner a broken trajectory is $`a' \star u'` with $`a'` unbroken and $`u'` near the once-broken
+$`r \star b` in $`L(z_1, y)`, or $`v' \star b'` with $`b'` unbroken and $`v'` near the once-broken
+$`a \star r` in $`L(x, z_2)`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_forall_mem_image_corner)}`IsMorseSmale.exists_isOpen_forall_mem_image_corner`);
+the once-broken statement for $`u'` and $`v'` gives the four kinds. The second statement is the case
+of two breaks of the injective reading near a trajectory broken any number of times
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint`): the
+corner breaks only at $`z_1` and $`z_2`, so the three levels meet each of its three gaps.
 
-This reading is the input of a chart of `L(x, y)` at the corner: in Morse boxes at `z₁` and `z₂`
-the three points give the two gluing parameters and the transverse coordinates of the two-box
+This reading is the input of a chart of $`L(x, y)` at the corner: in Morse boxes at $`z_1` and
+$`z_2` the three points give the two gluing parameters and the transverse coordinates of the two-box
 corner model
-`IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`.
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Corner")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_isOpen_injOn_morseLevelPoint_corner`: near a trajectory broken exactly twice, every
-  trajectory is of one of the four kinds above, and the reading on three levels is injective.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_injOn_morseLevelPoint_corner)}`exists_isOpen_injOn_morseLevelPoint_corner`:
+  near a trajectory broken exactly twice, every trajectory is of one of the four kinds above, and
+  the reading on three levels is injective.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 (Theorem 5.2.1, the
@@ -90,10 +100,11 @@ variable (hf : IsMorse 𝓘(ℝ, E) f) {c : ι → ℝ}
   {x z₁ z₂ y : criticalPoints 𝓘(ℝ, E) f}
 
 include hf hc hdense in
-/-- **Near a corner, every trajectory is of one of four kinds.** Some open neighbourhood of a
-trajectory `a ⋆ (r ⋆ b)` broken at `z₁` and `z₂` into unbroken trajectories consists of unbroken
-trajectories, trajectories broken exactly at `z₁`, exactly at `z₂`, and at both, with their points
-on the levels `a₁`, `a₂` and `a₃` on the corresponding trajectories between critical points. -/
+/-- *Near a corner, every trajectory is of one of four kinds.* Some open neighbourhood of a
+trajectory $`a \star (r \star b)` broken at {lean}`z₁` and {lean}`z₂` into unbroken trajectories
+consists of unbroken trajectories, trajectories broken exactly at {lean}`z₁`, exactly at {lean}`z₂`,
+and at both, with their points on the levels {lean}`a₁`, {lean}`a₂` and {lean}`a₃` on the
+corresponding trajectories between critical points. -/
 private theorem exists_isOpen_forall_morseLevelPoint_mem_corner (h : hX.IsMorseSmale) [Countable ι]
     {a : hX.morseBrokenTrajectorySpace c x z₁} {r : hX.morseBrokenTrajectorySpace c z₁ z₂}
     {b : hX.morseBrokenTrajectorySpace c z₂ y}
@@ -164,18 +175,20 @@ private theorem exists_isOpen_forall_morseLevelPoint_mem_corner (h : hX.IsMorseS
       hw' ⟨by linarith [ha₁.1, ha₂.1, ha₂.2, ha₃.1, ha₃.2], ha₁.2⟩⟩
 
 include hf hc hdense in
-/-- **The trajectory space near a corner, read on three levels.** Let `a ⋆ (r ⋆ b)` be a
-trajectory of `L(x, y)` broken at `z₁` and `z₂` into unbroken trajectories `a`, `r` and `b`, and let
-`a₁`, `a₂` and `a₃` be levels strictly between `f z₁` and `f x`, between `f z₂` and `f z₁`, and
-between `f y` and `f z₂`. Some open neighbourhood of `a ⋆ (r ⋆ b)` consists of
+/-- *The trajectory space near a corner, read on three levels.* Let $`a \star (r \star b)` be a
+trajectory of $`L(x, y)` broken at {lean}`z₁` and {lean}`z₂` into unbroken trajectories {lean}`a`,
+{lean}`r` and {lean}`b`, and let {lean}`a₁`, {lean}`a₂` and {lean}`a₃` be levels strictly between
+{lean}`f z₁` and {lean}`f x`, between {lean}`f z₂` and {lean}`f z₁`, and between {lean}`f y` and
+{lean}`f z₂`. Some open neighbourhood of $`a \star (r \star b)` consists of
 
-* unbroken trajectories, whose points on `a₁` lie on trajectories from `x` to `y`;
-* trajectories broken exactly at `z₁`, whose points on `a₁` and `a₂` lie on trajectories from `x`
-  to `z₁` and from `z₁` to `y`;
-* trajectories broken exactly at `z₂`, whose points on `a₁` and `a₃` lie on trajectories from `x`
-  to `z₂` and from `z₂` to `y`;
-* trajectories broken at `z₁` and `z₂`, whose points on `a₁`, `a₂` and `a₃` lie on trajectories
-  from `x` to `z₁`, from `z₁` to `z₂` and from `z₂` to `y`,
+* unbroken trajectories, whose points on {lean}`a₁` lie on trajectories from {lean}`x` to {lean}`y`;
+* trajectories broken exactly at {lean}`z₁`, whose points on {lean}`a₁` and {lean}`a₂` lie on
+  trajectories from {lean}`x` to {lean}`z₁` and from {lean}`z₁` to {lean}`y`;
+* trajectories broken exactly at {lean}`z₂`, whose points on {lean}`a₁` and {lean}`a₃` lie on
+  trajectories from {lean}`x` to {lean}`z₂` and from {lean}`z₂` to {lean}`y`;
+* trajectories broken at {lean}`z₁` and {lean}`z₂`, whose points on {lean}`a₁`, {lean}`a₂` and
+  {lean}`a₃` lie on trajectories from {lean}`x` to {lean}`z₁`, from {lean}`z₁` to {lean}`z₂` and
+  from {lean}`z₂` to {lean}`y`,
 
 and on it the points on the three levels determine the trajectory. -/
 theorem exists_isOpen_injOn_morseLevelPoint_corner (h : hX.IsMorseSmale) [Countable ι]

@@ -12,47 +12,52 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
 public import TauCeti.Topology.CWComplex.Classical.ComplexProjective
 import TauCeti.Analysis.Calculus.Morse.NormSq
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of the CW model of a Morse function
 
-A manifold `M` with a proper Morse function `f` bounded below is homotopy equivalent to a Hausdorff
-CW complex whose `m`-cells correspond to the critical points of `f` of index `m`
-(`TauCeti.IsMorse.exists_cwComplex_homotopyEquiv`); for compact `M` the complex is finite
-(`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`). This file reads off the cells of the
-model in five cases: two compact manifolds, a noncompact one, one with infinitely many critical
+A manifold $`M` with a proper Morse function $`f` bounded below is homotopy equivalent to a
+Hausdorff CW complex whose $`m`-cells correspond to the critical points of $`f` of index $`m`
+({name}`TauCeti.IsMorse.exists_cwComplex_homotopyEquiv`); for compact $`M` the complex is finite
+({name}`TauCeti.IsMorse.exists_finite_cwComplex_homotopyEquiv`). This file reads off the cells of
+the model in five cases: two compact manifolds, a noncompact one, one with infinitely many critical
 points, and the empty manifold.
 
-* **The sphere.** The height function on `Sⁿ`, `n ≥ 1`, has a minimum of index `0` and a maximum
-  of index `n` and no other critical point, so `Sⁿ` is homotopy equivalent to a finite CW complex
-  with one `0`-cell, one `n`-cell and no other cells
-  (`TauCeti.exists_cwComplex_homotopyEquiv_sphere`).
-* **Complex projective space.** The moment function `[z] ↦ (∑ⱼ j |zⱼ|²) / ∑ⱼ |zⱼ|²` on `ℂℙⁿ` has
-  one critical point of each even index `0, 2, …, 2n` and no others
-  (`TauCeti.criticalCount_projectiveMomentFunction_complex`), so its CW model has one cell
-  in each even dimension up to `2n` and no others
-  (`TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`). In every dimension it
-  therefore has as many cells as the standard CW structure on `ℂℙⁿ`
-  (`TauCeti.ComplexProjectiveSpace.cwComplex`), one in each even dimension up to `2n`
-  (`TauCeti.exists_cwComplex_homotopyEquiv_projectivization_complex`).
-* **The real line.** The function `x ↦ x²` on `ℝ` has the single critical point `0`, of index `0`,
-  so `ℝ` is homotopy equivalent to a CW complex with one `0`-cell and no other cells, which is
-  contractible (`TauCeti.exists_cwComplex_homotopyEquiv_real`).
-* **A countable discrete manifold.** On a manifold modelled on a zero-dimensional space every
-  function is Morse and every point is critical of index `0` (`TauCeti.isMorse_of_subsingleton`,
-  `TauCeti.manifoldMorseIndex_eq_zero_of_subsingleton`). For the discrete manifold `ℕ` with the
-  proper function `n ↦ n` the model therefore has one `0`-cell for each natural number and no
-  other cells (`TauCeti.exists_cwComplex_homotopyEquiv_nat`): infinitely many critical points of
-  one index give infinitely many cells of that dimension.
-* **The empty manifold.** On an empty manifold every function is a proper Morse function, bounded
+* *The sphere.* The height function on $`S^n`, $`n \ge 1`, has a minimum of index $`0` and a maximum
+  of index $`n` and no other critical point, so $`S^n` is homotopy equivalent to a finite CW complex
+  with one $`0`-cell, one $`n`-cell and no other cells
+  ({forward}`TauCeti.exists_cwComplex_homotopyEquiv_sphere`).
+* *Complex projective space.* The moment function
+  $`[z] \mapsto \left(\sum_j j\,|z_j|^2\right) / \sum_j |z_j|^2` on $`\mathbb{CP}^n` has one
+  critical point of each even index $`0, 2, \ldots, 2n` and no others
+  ({name}`TauCeti.criticalCount_projectiveMomentFunction_complex`), so its CW model has one cell in
+  each even dimension up to $`2n` and no others
+  ({name}`TauCeti.exists_finite_cwComplex_homotopyEquiv_projectivization`). In every dimension it
+  therefore has as many cells as the standard CW structure on $`\mathbb{CP}^n`
+  ({name}`TauCeti.ComplexProjectiveSpace.cwComplex`), one in each even dimension up to $`2n`
+  ({forward}`TauCeti.exists_cwComplex_homotopyEquiv_projectivization_complex`).
+* *The real line.* The function $`x \mapsto x^2` on $`\mathbb{R}` has the single critical point
+  $`0`, of index $`0`, so $`\mathbb{R}` is homotopy equivalent to a CW complex with one $`0`-cell
+  and no other cells, which is contractible
+  ({forward}`TauCeti.exists_cwComplex_homotopyEquiv_real`).
+* *A countable discrete manifold.* On a manifold modelled on a zero-dimensional space every function
+  is Morse and every point is critical of index $`0` ({name}`TauCeti.isMorse_of_subsingleton`,
+  {name}`TauCeti.manifoldMorseIndex_eq_zero_of_subsingleton`). For the discrete manifold
+  $`\mathbb{N}` with the proper function $`n \mapsto n` the model therefore has one $`0`-cell for
+  each natural number and no other cells ({forward}`TauCeti.exists_cwComplex_homotopyEquiv_nat`):
+  infinitely many critical points of one index give infinitely many cells of that dimension.
+* *The empty manifold.* On an empty manifold every function is a proper Morse function, bounded
   below, with no critical points, so its CW model is empty and has no cells in any dimension
-  (`TauCeti.exists_cwComplex_homotopyEquiv_empty`): in particular no `0`-cell, so the
+  ({forward}`TauCeti.exists_cwComplex_homotopyEquiv_empty`): in particular no $`0`-cell, so the
   model is not a point.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  Theorem 3.5 and §4 (the example of `ℂℙⁿ`).
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  Theorem 3.5 and §4 (the example of $`\mathbb{CP}^n`).
 -/
 
 public section
@@ -73,8 +78,8 @@ section Sphere
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The critical points of index `m` of the height function on the sphere: the south pole when
-`m = 0`, the north pole when `m = n`. -/
+/-- The critical points of index {lean}`m` of the height function on the sphere: the south pole when
+$`m = 0`, the north pole when $`m = n`. -/
 private theorem setOf_mem_criticalPoints_sphereHeight (v : sphere (0 : E) 1) (m : ℕ) :
     {x ∈ criticalPoints (𝓡 n) (sphereHeight v) | manifoldMorseIndex (𝓡 n) (sphereHeight v) x = m} =
       {x | (x = v ∧ n = m) ∨ (x = -v ∧ 0 = m)} := by
@@ -84,10 +89,10 @@ private theorem setOf_mem_criticalPoints_sphereHeight (v : sphere (0 : E) 1) (m 
   · rintro ⟨rfl | rfl, rfl⟩ <;> simp
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> simp
 
-/-- **The CW model of the sphere.** For `n ≥ 1` the sphere `Sⁿ` is homotopy equivalent to a finite
-Hausdorff CW complex with exactly one `0`-cell, exactly one `n`-cell and no cells in any other
-dimension: the cells of the CW model of the height function, whose critical points are a minimum
-of index `0` and a maximum of index `n`. -/
+/-- *The CW model of the sphere.* For $`n \ge 1` the sphere $`S^n` is homotopy equivalent to a
+finite Hausdorff CW complex with exactly one $`0`-cell, exactly one {lean}`n`-cell and no cells in
+any other dimension: the cells of the CW model of the height function, whose critical points are a
+minimum of index $`0` and a maximum of index {lean}`n`. -/
 theorem exists_cwComplex_homotopyEquiv_sphere (hn : n ≠ 0) :
     ∃ (X : Type u) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
       RelCWComplex.Finite (univ : Set X) ∧ Nonempty (X ≃ₕ sphere (0 : E) 1) ∧
@@ -116,11 +121,11 @@ end Sphere
 
 /-! ### Complex projective space -/
 
-/-- **The CW model of complex projective space.** `ℂℙⁿ` is homotopy equivalent to a finite
+/-- *The CW model of complex projective space.* $`\mathbb{CP}^n` is homotopy equivalent to a finite
 Hausdorff CW complex whose cells in each dimension correspond to those of the standard CW structure
-on `ℂℙⁿ`, one in each even dimension up to `2n` and none in other dimensions: the cells of the CW
-model of the moment function with weights `0, 1, …, n`, whose critical points have the even
-indices `0, 2, …, 2n`, one of each. -/
+on $`\mathbb{CP}^n`, one in each even dimension up to $`2n` and none in other dimensions: the cells
+of the CW model of the moment function with weights $`0, 1, \ldots, n`, whose critical points have
+the even indices $`0, 2, \ldots, 2n`, one of each. -/
 theorem exists_cwComplex_homotopyEquiv_projectivization_complex (n : ℕ) :
     letI := ComplexProjectiveSpace.cwComplex n
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
@@ -143,10 +148,10 @@ theorem exists_cwComplex_homotopyEquiv_projectivization_complex (n : ℕ) :
 
 /-! ### The real line -/
 
-/-- **The CW model of the real line.** The real line is homotopy equivalent to a Hausdorff CW
-complex with exactly one `0`-cell and no cells of positive dimension, which is therefore
-contractible: the cells of the CW model of `x ↦ x²`, whose only critical point is the minimum `0`,
-of index `0`. -/
+/-- *The CW model of the real line.* The real line is homotopy equivalent to a Hausdorff CW complex
+with exactly one $`0`-cell and no cells of positive dimension, which is therefore contractible: the
+cells of the CW model of $`x \mapsto x^2`, whose only critical point is the minimum $`0`, of index
+$`0`. -/
 theorem exists_cwComplex_homotopyEquiv_real :
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
       ContractibleSpace X ∧ Nonempty (ℝ ≃ₕ X) ∧ Nonempty (cell (univ : Set X) 0 ≃ Unit) ∧
@@ -167,11 +172,11 @@ theorem exists_cwComplex_homotopyEquiv_real :
 /-! ### A countable discrete manifold -/
 
 attribute [local instance] ChartedSpace.ofDiscreteTopology in
-/-- **The CW model of a countable discrete manifold.** The natural numbers form a discrete manifold
-modelled on the zero space `Fin 0 → ℝ`, and `n ↦ n` is a proper function on it, bounded below.
-Every function on a zero-dimensional manifold is Morse with all its points critical of index `0`,
-so the CW model of `n ↦ n` has one `0`-cell for each natural number and no cells of positive
-dimension: infinitely many critical points of one index give infinitely many cells of that
+/-- *The CW model of a countable discrete manifold.* The natural numbers form a discrete manifold
+modelled on the zero space {lean}`Fin 0 → ℝ`, and $`n \mapsto n` is a proper function on it, bounded
+below. Every function on a zero-dimensional manifold is Morse with all its points critical of index
+$`0`, so the CW model of $`n \mapsto n` has one $`0`-cell for each natural number and no cells of
+positive dimension: infinitely many critical points of one index give infinitely many cells of that
 dimension. -/
 theorem exists_cwComplex_homotopyEquiv_nat :
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
@@ -192,10 +197,10 @@ theorem exists_cwComplex_homotopyEquiv_nat :
 /-! ### The empty manifold -/
 
 attribute [local instance] ChartedSpace.empty in
-/-- **The CW model of the empty manifold.** The empty type is a manifold modelled on `ℝ`, and every
-function on it is a proper Morse function, bounded below, with no critical points. So its CW model
-is an empty CW complex with no cells in any dimension; in particular it has no `0`-cell, so it is
-not a point. -/
+/-- *The CW model of the empty manifold.* The empty type is a manifold modelled on $`\mathbb{R}`,
+and every function on it is a proper Morse function, bounded below, with no critical points. So its
+CW model is an empty CW complex with no cells in any dimension; in particular it has no $`0`-cell,
+so it is not a point. -/
 theorem exists_cwComplex_homotopyEquiv_empty :
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (_ : CWComplex (univ : Set X)),
       IsEmpty X ∧ Nonempty (Empty ≃ₕ X) ∧ ∀ m, IsEmpty (cell (univ : Set X) m) := by

@@ -8,95 +8,104 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Cell.Width
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Inv
 public import TauCeti.Topology.Homotopy.Homotopic.Rel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reattaching Morse cells along a homotopy of characteristic maps
 
-Passing a critical level `c` of a Morse function attaches one cell at each critical point on the
-level (`TauCeti.morseCellAttachment`), but the attaching maps depend on the chosen normal-form
-charts. This file compares the attachments built from two chart families `φ₀` and `φ₁` with the
-same indices, following Milnor's Lemma 3.6.
+Passing a critical level $`c` of a Morse function attaches one cell at each critical point on the
+level ({name}`TauCeti.morseCellAttachment`), but the attaching maps depend on the chosen normal-form
+charts. This file compares the attachments built from two chart families $`\varphi_0` and
+$`\varphi_1` with the same indices, following Milnor's Lemma 3.6.
 
-Write `M_a = {f ≤ a}`, `χⱼ i : (D^{k i}, ∂D^{k i}) → (M_{c+ε}, M_{c-ε})` for the characteristic
-maps of the cells and `αⱼ i` for their attaching maps. Suppose given, for each chart index `i`, a
-self-map `h i` of the pair `(D^{k i}, ∂D^{k i})` and a homotopy of maps of pairs
-`K i : χ₁ i ≃ χ₀ i ∘ h i`, that is, a homotopy whose restriction `H i` to the boundary sphere stays
-in the lower sublevel `M_{c-ε}`. Then `H i` is a homotopy from `α₁ i` to `α₀ i ∘ h i`, and the
-*reattachment map*
+Write $`M_a = \{f \le a\}`,
+$`\chi_j i : (D^{k i}, \partial D^{k i}) \to (M_{c+\varepsilon}, M_{c-\varepsilon})` for the
+characteristic maps of the cells and $`\alpha_j i` for their attaching maps. Suppose given, for each
+chart index $`i`, a self-map $`h i` of the pair $`(D^{k i}, \partial D^{k i})` and a homotopy of
+maps of pairs $`K i : \chi_1 i \simeq \chi_0 i \circ h i`, that is, a homotopy whose restriction
+$`H i` to the boundary sphere stays in the lower sublevel $`M_{c-\varepsilon}`. Then $`H i` is a
+homotopy from $`\alpha_1 i` to $`\alpha_0 i \circ h i`, and the _reattachment map_
 
-`E : M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}`
+$`E : M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`
 
-(`TauCeti.morseCellReattachment`) is the identity on `M_{c-ε}`, sends a point `x` of the disc of
-`i` with `‖x‖ ≤ 1/2` to the point `h i (2x)` of the disc of `i`, and sends a point with
-`1/2 ≤ ‖x‖` to the point `H i (2 - 2‖x‖, x/‖x‖)` of `M_{c-ε}`. These pieces agree on the seam
-`‖x‖ = 1/2`, because `H i (1, ·) = α₀ i ∘ h i` and `h i` preserves the boundary sphere, and on the
-attaching sphere `‖x‖ = 1`, because `H i (0, ·) = α₁ i`. It is the fiberwise reattachment map
-`TauCeti.fiberwiseCellReattachment` over a point. When `0 < ε`, any self-map `h i` of the
-disc admitting such a homotopy `K i` preserves the boundary sphere: at the end of `K i` the sphere
-is sent by `χ₀ i ∘ h i` into `M_{c-ε}`, which `χ₀ i` meets exactly on the sphere.
+({forward}`TauCeti.morseCellReattachment`) is the identity on $`M_{c-\varepsilon}`, sends a point
+$`x` of the disc of $`i` with $`\|x\| \le 1/2` to the point $`h i (2x)` of the disc of $`i`, and
+sends a point with $`1/2 \le \|x\|` to the point $`H i (2 - 2\|x\|, x/\|x\|)` of
+$`M_{c-\varepsilon}`. These pieces agree on the seam $`\|x\| = 1/2`, because
+$`H i (1, \cdot) = \alpha_0 i \circ h i` and $`h i` preserves the boundary sphere, and on the
+attaching sphere $`\|x\| = 1`, because $`H i (0, \cdot) = \alpha_1 i`. It is the fiberwise
+reattachment map {name}`TauCeti.fiberwiseCellReattachment` over a point. When $`0 < \varepsilon`,
+any self-map $`h i` of the disc admitting such a homotopy $`K i` preserves the boundary sphere: at
+the end of $`K i` the sphere is sent by $`\chi_0 i \circ h i` into $`M_{c-\varepsilon}`, which
+$`\chi_0 i` meets exactly on the sphere.
 
-Composed with the handle-to-cell comparison `Φ₀ : M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i} → M_{c+ε}`
-(`TauCeti.morseCellComparison`), the map `E` reads `K i` along the map
-`x ↦ (τ x, ρ x)` from the disc to the cylinder `I × D^{k i}`, where `τ x = 1` and `ρ x = 2x` for
-`‖x‖ ≤ 1/2` and `τ x = 2 - 2‖x‖` and `ρ x = x/‖x‖` for `1/2 ≤ ‖x‖`. On the boundary sphere this
-map is `x ↦ (0, x)`, so the straight-line homotopy to `x ↦ (0, x)` in the convex cylinder fixes
-the boundary sphere. Through `K i`, it gives a homotopy from `Φ₀ ∘ E` to `Φ₁` relative to the
-lower sublevel (`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellComparison`), which is
-the homotopy `TauCeti.fiberwiseCellReattachmentHomotopy` over a point.
+Composed with the handle-to-cell comparison
+$`\Phi_0 : M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i} \to M_{c+\varepsilon}`
+({name}`TauCeti.morseCellComparison`), the map $`E` reads $`K i` along the map
+$`x \mapsto (\tau x, \rho x)` from the disc to the cylinder $`I \times D^{k i}`, where $`\tau x = 1`
+and $`\rho x = 2x` for $`\|x\| \le 1/2` and $`\tau x = 2 - 2\|x\|` and $`\rho x = x/\|x\|` for
+$`1/2 \le \|x\|`. On the boundary sphere this map is $`x \mapsto (0, x)`, so the straight-line
+homotopy to $`x \mapsto (0, x)` in the convex cylinder fixes the boundary sphere. Through $`K i`, it
+gives a homotopy from $`\Phi_0 \circ E` to $`\Phi_1` relative to the lower sublevel
+({forward}`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellComparison`), which is the
+homotopy {name}`TauCeti.fiberwiseCellReattachmentHomotopy` over a point.
 
-Consequently, if `g₀` is a left homotopy inverse of `Φ₀` relative to the lower sublevel, then `E`
-is homotopic to `g₀ ∘ Φ₁` relative to the lower sublevel. Milnor's cell attachment theorem supplies
-homotopy inverses of the comparison maps, relative to the lower sublevel, for every admissible
-width, at which the targets of the charts contain the closed negative-coordinate discs of radius
-`√ε` (`TauCeti.exists_morseCellAttachment_homotopyEquiv`). From this:
+Consequently, if $`g_0` is a left homotopy inverse of $`\Phi_0` relative to the lower sublevel, then
+$`E` is homotopic to $`g_0 \circ \Phi_1` relative to the lower sublevel. Milnor's cell attachment
+theorem supplies homotopy inverses of the comparison maps, relative to the lower sublevel, for every
+admissible width, at which the targets of the charts contain the closed negative-coordinate discs of
+radius $`\sqrt{\varepsilon}` ({name}`TauCeti.exists_morseCellAttachment_homotopyEquiv`). From this:
 
-* `E` is a homotopy equivalence whose homotopy inverse and both homotopies fix the lower sublevel;
-* the relative homotopy class of `E` does not depend on the homotopies `K i`;
+* $`E` is a homotopy equivalence whose homotopy inverse and both homotopies fix the lower sublevel;
+* the relative homotopy class of $`E` does not depend on the homotopies $`K i`;
 * for three chart families the reattachment maps compose up to homotopy relative to the lower
   sublevel.
 
-When every `h i` is a linear isometry `e i` of the disc, as for the polar factors of the
-transitions of two Morse charts, no (left) homotopy inverse of `Φ₀` is needed: the reattachment
-map of the inverse isometries `(e i)⁻¹` and of the reversed homotopies
-`(t, x) ↦ K i (1 - t, (e i)⁻¹ x)` is a homotopy inverse of `E` relative to the lower sublevel. This
-is the inverse `TauCeti.fiberwiseCellReattachmentInv` of a fiberwise reattachment map over a point.
-Then `E` is a homotopy equivalence relative to `M_{c-ε}` with no smoothness of `f`, compactness of
-the band or charts around its critical points.
+When every $`h i` is a linear isometry $`e i` of the disc, as for the polar factors of the
+transitions of two Morse charts, no (left) homotopy inverse of $`\Phi_0` is needed: the reattachment
+map of the inverse isometries $`(e i)^{-1}` and of the reversed homotopies
+$`(t, x) \mapsto K i (1 - t, (e i)^{-1} x)` is a homotopy inverse of $`E` relative to the lower
+sublevel. This is the inverse {name}`TauCeti.fiberwiseCellReattachmentInv` of a fiberwise
+reattachment map over a point. Then $`E` is a homotopy equivalence relative to $`M_{c-\varepsilon}`
+with no smoothness of $`f`, compactness of the band or charts around its critical points.
 
 ## Main definitions
 
-* `TauCeti.morseCellReattachment`: the reattachment map
-  `M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}` of a family of homotopies of pairs
-  `χ₁ i ≃ χ₀ i ∘ h i`.
+* {forward}`TauCeti.morseCellReattachment`: the reattachment map
+  $`M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`
+  of a family of homotopies of pairs $`\chi_1 i \simeq \chi_0 i \circ h i`.
 
 ## Main results
 
-* `TauCeti.homotopicRel_morseCellReattachment_comp_morseCellComparison`: `Φ₀ ∘ E` is homotopic to
-  `Φ₁` relative to the lower sublevel.
-* `TauCeti.homotopicRel_morseCellReattachment_of_homotopicRel_comp`: for a left homotopy inverse
-  `g₀` of `Φ₀`, `E` is homotopic to `g₀ ∘ Φ₁` relative to the lower sublevel.
-* `TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment_of_homotopicRel_comp`: two
-  reattachment maps between the same attachments are homotopic relative to the lower sublevel,
-  provided `Φ₀` has a left homotopy inverse.
-* `TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment_of_homotopicRel_comp`:
-  reattachment maps compose up to homotopy relative to the lower sublevel, provided `Φ₀` has a left
-  homotopy inverse.
-* `TauCeti.exists_homotopicRel_morseCellReattachment_comp`: **Milnor's Lemma 3.6 for Morse
-  cells.** For chart families at an admissible width, the reattachment map is a homotopy
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellComparison`: $`\Phi_0 \circ E`
+  is homotopic to $`\Phi_1` relative to the lower sublevel.
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_of_homotopicRel_comp`: for a left homotopy
+  inverse $`g_0` of $`\Phi_0`, $`E` is homotopic to $`g_0 \circ \Phi_1` relative to the lower
+  sublevel.
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment_of_homotopicRel_comp`:
+  two reattachment maps between the same attachments are homotopic relative to the lower sublevel,
+  provided $`\Phi_0` has a left homotopy inverse.
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment_of_homotopicRel_comp`:
+  reattachment maps compose up to homotopy relative to the lower sublevel, provided $`\Phi_0` has a
+  left homotopy inverse.
+* {forward}`TauCeti.exists_homotopicRel_morseCellReattachment_comp`: *Milnor's Lemma 3.6 for Morse
+  cells.* For chart families at an admissible width, the reattachment map is a homotopy
   equivalence relative to the lower sublevel.
-* `TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_linearIsometryEquiv`: when the
+* {forward}`TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_linearIsometryEquiv`: when the
   self-maps of the discs are linear isometries, the reattachment map is a homotopy equivalence
   relative to the lower sublevel, with no hypothesis on the comparison maps.
-* `TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment`: for chart
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_morseCellReattachment`: for chart
   families at an admissible width, the relative homotopy class of the reattachment map does not
   depend on the homotopies of characteristic maps.
-* `TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment`: for chart
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_comp_morseCellReattachment`: for chart
   families at an admissible width, reattachment maps compose up to homotopy relative to the lower
   sublevel.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -116,22 +125,24 @@ variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type u} {f : M → �
 section Fiberwise
 
 /-! The cell attachment of a chart family is the fiberwise cell attachment over a point, with the
-lower sublevel `M_{c-ε}` viewed inside the upper sublevel `M_{c+ε}`. -/
+lower sublevel $`M_{c-\varepsilon}` viewed inside the upper sublevel $`M_{c+\varepsilon}`. -/
 
 variable (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (k : ι → ℕ)
   (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
   (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
   (hf : ∀ i, ∀ y ∈ (φ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ i y j ^ 2)
 
-/-- The inclusion of the lower sublevel `M_{c-ε}` over a point, into `PUnit × M_{c-ε}` with
-`M_{c-ε}` viewed inside `M_{c+ε}`. -/
+/-- The inclusion of the lower sublevel $`M_{c-\varepsilon}` over a point, into
+$`\operatorname{PUnit} \times M_{c-\varepsilon}` with $`M_{c-\varepsilon}` viewed inside
+$`M_{c+\varepsilon}`. -/
 private def morseFiberwiseBase :
     C({x | f x ≤ c - ε}, PUnit.{u + 1} × {y : {x | f x ≤ c + ε} | f y ≤ c - ε}) :=
   (ContinuousMap.const _ PUnit.unit).prodMk
     (sublevelInclusionHomeomorph f (c - ε) (c + ε) (by linarith)).toContinuousMap
 
-/-- The projection of `PUnit × M_{c-ε}`, with `M_{c-ε}` viewed inside `M_{c+ε}`, to the lower
-sublevel `M_{c-ε}`: the inverse of `TauCeti.morseFiberwiseBase`. -/
+/-- The projection of $`\operatorname{PUnit} \times M_{c-\varepsilon}`, with $`M_{c-\varepsilon}`
+viewed inside $`M_{c+\varepsilon}`, to the lower sublevel $`M_{c-\varepsilon}`: the inverse of
+{name}`TauCeti.morseFiberwiseBase`. -/
 private def morseFiberwiseBaseInv :
     C(PUnit.{u + 1} × {y : {x | f x ≤ c + ε} | f y ≤ c - ε}, {x | f x ≤ c - ε}) :=
   (sublevelInclusionHomeomorph f (c - ε) (c + ε) (by linarith)).symm.toContinuousMap.comp
@@ -151,14 +162,14 @@ private theorem coe_morseFiberwiseBaseInv (p : PUnit.{u + 1})
     (morseFiberwiseBaseInv hε (p, y) : M) = y :=
   coe_sublevelInclusionHomeomorph_symm_apply f _ y
 
-/-- The attaching maps of the cells of `φ`, as families over a point: the attaching family of `φ`
-viewed as a constant family of charts. -/
+/-- The attaching maps of the cells of {lean}`φ`, as families over a point: the attaching family of
+{lean}`φ` viewed as a constant family of charts. -/
 private abbrev morseFiberwiseAttachingMap :=
   morseFamilyAttachingMap (fun (_ : PUnit.{u + 1}) ↦ φ) k hk hε (fun _ ↦ hdisc) (fun _ ↦ hf)
     (continuousOn_symm_const φ hdisc)
 
-/-- The characteristic maps of the cells of `φ`, as families over a point: the characteristic
-family of `φ` viewed as a constant family of charts. -/
+/-- The characteristic maps of the cells of {lean}`φ`, as families over a point: the characteristic
+family of {lean}`φ` viewed as a constant family of charts. -/
 private abbrev morseFiberwiseCharacteristicMap :=
   morseFamilyCharacteristicMap (fun (_ : PUnit.{u + 1}) ↦ φ) k hk hε (fun _ ↦ hdisc)
     (fun _ ↦ hf) (continuousOn_symm_const φ hdisc)
@@ -170,7 +181,7 @@ private theorem morseFiberwiseBaseInv_morseFiberwiseAttachingMap (i : ι) (p q :
   rw [morseFamilyAttachingMap_const_apply]
   exact Homeomorph.symm_apply_apply _ _
 
-/-- The map from the cell attachment of `φ` to the fiberwise cell attachment over a point. -/
+/-- The map from the cell attachment of {lean}`φ` to the fiberwise cell attachment over a point. -/
 private def morseCellAttachmentToFiberwise :
     morseCellAttachment φ k hk hε hdisc hf ⟶
       fiberwiseCellAttachment (morseFiberwiseAttachingMap φ k hk hε hdisc hf) :=
@@ -183,7 +194,7 @@ private def morseCellAttachmentToFiberwise :
     rw [morseFamilyAttachingMap_const_apply, ConcreteCategory.comp_apply,
       ConcreteCategory.comp_apply, TopCat.ofHom_apply, morseFiberwiseBase_apply]
 
-/-- The map from the fiberwise cell attachment over a point to the cell attachment of `φ`. -/
+/-- The map from the fiberwise cell attachment over a point to the cell attachment of {lean}`φ`. -/
 private def morseCellAttachmentOfFiberwise :
     fiberwiseCellAttachment (morseFiberwiseAttachingMap φ k hk hε hdisc hf) ⟶
       morseCellAttachment φ k hk hε hdisc hf :=
@@ -254,8 +265,8 @@ private theorem morseCellAttachmentOfFiberwise_comp_morseCellAttachmentToFiberwi
   exact morseCellAttachmentToFiberwise_morseCellAttachmentOfFiberwise φ k hk hε hdisc hf y
 
 /-- A self-map of the fiberwise cell attachment over a point which is homotopic to the identity
-relative to the lower sublevel, read on the cell attachment of `φ`, is homotopic to the identity
-relative to the lower sublevel. -/
+relative to the lower sublevel, read on the cell attachment of {lean}`φ`, is homotopic to the
+identity relative to the lower sublevel. -/
 private theorem homotopicRel_morseCellAttachmentToFiberwise_comp_comp
     {F : fiberwiseCellAttachment (morseFiberwiseAttachingMap φ k hk hε hdisc hf) ⟶
       fiberwiseCellAttachment (morseFiberwiseAttachingMap φ k hk hε hdisc hf)}
@@ -273,8 +284,8 @@ private theorem homotopicRel_morseCellAttachmentToFiberwise_comp_comp
   exact ContinuousMap.ext fun y ↦
     (morseCellAttachmentOfFiberwise_morseCellAttachmentToFiberwise φ k hk hε hdisc hf y).symm
 
-/-- The comparison map of `φ` is the comparison map of the fiberwise cell attachment over a point,
-read in `M_{c+ε}`. -/
+/-- The comparison map of {lean}`φ` is the comparison map of the fiberwise cell attachment over a
+point, read in $`M_{c+\varepsilon}`. -/
 private theorem morseCellComparison_morseCellAttachmentOfFiberwise
     (y : fiberwiseCellAttachment (morseFiberwiseAttachingMap φ k hk hε hdisc hf)) :
     morseCellComparison φ k hk hε hdisc hf (morseCellAttachmentOfFiberwise φ k hk hε hdisc hf y) =
@@ -312,7 +323,7 @@ variable (φ₀ φ₁ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 
   (hK : ∀ i t (s : TopCat.diskBoundary.{u} (k i)),
     f (K i (t, TopCat.diskBoundaryInclusion (k i) s)) ≤ c - ε)
 
-/-- The homotopy `K i : χ₁ i ≃ χ₀ i ∘ h i`, as a family over a point. -/
+/-- The homotopy $`K i : \chi_1 i \simeq \chi_0 i \circ h i`, as a family over a point. -/
 private def morseFiberwiseHomotopy (i : ι) :
     (morseFiberwiseCharacteristicMap φ₁ k hk hε hdisc₁ hf₁ i).Homotopy
       ((morseFiberwiseCharacteristicMap φ₀ k hk hε hdisc₀ hf₀ i).comp
@@ -329,7 +340,8 @@ private theorem morseFiberwiseHomotopy_apply (i : ι) (t : I)
   rfl
 
 include hK in
-/-- The homotopies `K i`, as families over a point, keep the boundary spheres in `M_{c-ε}`. -/
+/-- The homotopies {lean}`K i`, as families over a point, keep the boundary spheres in
+$`M_{c-\varepsilon}`. -/
 private theorem morseFiberwiseHomotopy_mem (i : ι) (t : I) (p : PUnit.{u + 1})
     (s : TopCat.diskBoundary.{u} (k i)) :
     morseFiberwiseHomotopy φ₀ φ₁ k hk hε hdisc₀ hdisc₁ hf₀ hf₁ h K i
@@ -339,14 +351,15 @@ private theorem morseFiberwiseHomotopy_mem (i : ι) (t : I) (p : PUnit.{u + 1})
   exact hK i t s
 
 include hh in
-/-- The self-maps `h i` of the disc pairs, as families over a point, preserve the boundary
+/-- The self-maps {lean}`h i` of the disc pairs, as families over a point, preserve the boundary
 spheres. -/
 private theorem mapsTo_morseFiberwise (i : ι) (p : PUnit.{u + 1}) :
     MapsTo (fun w ↦ ((h i).hom.comp ContinuousMap.snd) (p, w))
       (range (TopCat.diskBoundaryInclusion (k i))) (range (TopCat.diskBoundaryInclusion (k i))) :=
   fun _ hw ↦ hh i hw
 
-/-- The reattachment map over a point, between the fiberwise cell attachments of `φ₁` and `φ₀`. -/
+/-- The reattachment map over a point, between the fiberwise cell attachments of {lean}`φ₁` and
+{lean}`φ₀`. -/
 private def morseFiberwiseReattachment :
     fiberwiseCellAttachment (morseFiberwiseAttachingMap φ₁ k hk hε hdisc₁ hf₁) ⟶
       fiberwiseCellAttachment (morseFiberwiseAttachingMap φ₀ k hk hε hdisc₀ hf₀) :=
@@ -360,7 +373,7 @@ private def morseFiberwiseReattachment :
     (morseFiberwiseHomotopy φ₀ φ₁ k hk hε hdisc₀ hdisc₁ hf₀ hf₁ h K)
     (morseFiberwiseHomotopy_mem φ₀ φ₁ k hk hε hdisc₀ hdisc₁ hf₀ hf₁ h K hK)
 
-/-- The inverse over a point of the reattachment map along linear isometries `e i` of the discs:
+/-- The inverse over a point of the reattachment map along linear isometries $`e i` of the discs:
 the reattachment map of the inverse isometries and of the reversed homotopies. -/
 private def morseFiberwiseReattachmentInv
     (e : ∀ i, EuclideanSpace ℝ (Fin (k i)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k i)))
@@ -386,13 +399,15 @@ private theorem morseFiberwiseReattachmentInv_fiberwiseCellAttachmentIncl
         (fiberwiseCellAttachmentIncl _ x) = fiberwiseCellAttachmentIncl _ x :=
   fiberwiseCellReattachmentInv_fiberwiseCellAttachmentIncl _ _ _ _ _ _ _ _ _ _ _ x
 
-/-- **The reattachment map** `E : M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}` of a
-family of self-maps `h i` of the disc pairs `(D^{k i}, ∂D^{k i})` and of homotopies of maps of pairs
-`K i : χ₁ i ≃ χ₀ i ∘ h i` between the characteristic maps of the cells of the chart families `φ₁`
-and `φ₀`. It is the identity on the lower sublevel `M_{c-ε}`; on the disc of `i` it sends `x` to
-the point `h i (2x)` of the disc of `i` when `‖x‖ ≤ 1/2`, and to the point
-`K i (2 - 2‖x‖, x/‖x‖)` of `M_{c-ε}` when `1/2 ≤ ‖x‖`. It is the fiberwise reattachment map
-`TauCeti.fiberwiseCellReattachment` over a point. -/
+/-- *The reattachment map*
+$`E : M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`
+of a family of self-maps $`h i` of the disc pairs $`(D^{k i}, \partial D^{k i})` and of homotopies
+of maps of pairs $`K i : \chi_1 i \simeq \chi_0 i \circ h i` between the characteristic maps of the
+cells of the chart families {lean}`φ₁` and {lean}`φ₀`. It is the identity on the lower sublevel
+$`M_{c-\varepsilon}`; on the disc of $`i` it sends $`x` to the point $`h i (2x)` of the disc of $`i`
+when $`\|x\| \le 1/2`, and to the point $`K i (2 - 2\|x\|, x/\|x\|)` of $`M_{c-\varepsilon}` when
+$`1/2 \le \|x\|`. It is the fiberwise reattachment map {name}`TauCeti.fiberwiseCellReattachment`
+over a point. -/
 def morseCellReattachment : morseCellAttachment φ₁ k hk hε hdisc₁ hf₁ ⟶
     morseCellAttachment φ₀ k hk hε hdisc₀ hf₀ :=
   morseCellAttachmentToFiberwise φ₁ k hk hε hdisc₁ hf₁ ≫
@@ -421,8 +436,8 @@ theorem morseCellAttachmentIncl_comp_morseCellReattachment :
   exact morseCellReattachment_morseCellAttachmentIncl φ₀ φ₁ k hk hε hdisc₀ hdisc₁ hf₀ hf₁ h hh K
     hK x
 
-/-- On the disc of radius `1/2` of the cell of `i`, the reattachment map is `x ↦ h i (2x)`, read in
-the cell of `i`. -/
+/-- On the disc of radius $`1/2` of the cell of {lean}`i`, the reattachment map is
+$`x \mapsto h i (2x)`, read in the cell of {lean}`i`. -/
 theorem morseCellReattachment_morseCellAttachmentCell_of_norm_le (i : ι)
     {w v : TopCat.disk.{u} (k i)} (hw : ‖w.down.val‖ ≤ 1 / 2) (hv : v.down.val =
         (2 : ℝ) • w.down.val) :
@@ -435,8 +450,8 @@ theorem morseCellReattachment_morseCellAttachmentCell_of_norm_le (i : ι)
     morseCellAttachmentOfFiberwise_fiberwiseCellAttachmentCell, ContinuousMap.comp_apply,
     ContinuousMap.snd_apply]
 
-/-- Outside the disc of radius `1/2` of the cell of `i`, the reattachment map is
-`x ↦ K i (2 - 2‖x‖, x/‖x‖)`, read in the lower sublevel. -/
+/-- Outside the disc of radius $`1/2` of the cell of {lean}`i`, the reattachment map is
+$`x \mapsto K i (2 - 2\|x\|, x/\|x\|)`, read in the lower sublevel. -/
 theorem morseCellReattachment_morseCellAttachmentCell_of_le_norm (i : ι)
     {w : TopCat.disk.{u} (k i)} (hw : 1 / 2 ≤ ‖w.down.val‖) {t : I}
     (ht : (t : ℝ) = 2 - 2 * ‖w.down.val‖) {s : TopCat.diskBoundary.{u} (k i)}
@@ -453,10 +468,10 @@ theorem morseCellReattachment_morseCellAttachmentCell_of_le_norm (i : ι)
   refine congrArg _ (Subtype.ext ?_)
   rw [coe_morseFiberwiseBaseInv, Subtype.coe_mk, morseFiberwiseHomotopy_apply]
 
-/-- **`Φ₀ ∘ E` is homotopic to `Φ₁` relative to the lower sublevel.** The reattachment map followed
-by the handle-to-cell comparison `Φ₀` is homotopic to the handle-to-cell comparison `Φ₁`, by a
-homotopy fixing the lower sublevel `M_{c-ε}`: the homotopy
-`TauCeti.fiberwiseCellReattachmentHomotopy` over a point. -/
+/-- *$`\Phi_0 \circ E` is homotopic to $`\Phi_1` relative to the lower sublevel.* The reattachment
+map followed by the handle-to-cell comparison $`\Phi_0` is homotopic to the handle-to-cell
+comparison $`\Phi_1`, by a homotopy fixing the lower sublevel $`M_{c-\varepsilon}`: the homotopy
+{name}`TauCeti.fiberwiseCellReattachmentHomotopy` over a point. -/
 theorem homotopicRel_morseCellReattachment_comp_morseCellComparison :
     (morseCellReattachment φ₀ φ₁ k hk hε hdisc₀ hdisc₁ hf₀ hf₁ h hh K hK ≫
         morseCellComparison φ₀ k hk hε hdisc₀ hf₀).hom.HomotopicRel
@@ -483,8 +498,9 @@ theorem homotopicRel_morseCellReattachment_comp_morseCellComparison :
       hdisc₁ hf₁ y]
     exact morseCellComparison_morseCellAttachmentOfFiberwise φ₁ k hk hε hdisc₁ hf₁ _
 
-/-- For a left homotopy inverse `g₀` of the handle-to-cell comparison `Φ₀`, relative to the lower
-sublevel, the reattachment map is homotopic to `g₀ ∘ Φ₁` relative to the lower sublevel. -/
+/-- For a left homotopy inverse {lean}`g₀` of the handle-to-cell comparison $`\Phi_0`, relative to
+the lower sublevel, the reattachment map is homotopic to $`g_0 \circ \Phi_1` relative to the lower
+sublevel. -/
 theorem homotopicRel_morseCellReattachment_of_homotopicRel_comp
     (g₀ : C(TopCat.of {x | f x ≤ c + ε}, morseCellAttachment φ₀ k hk hε hdisc₀ hf₀))
     (hg₀ : (g₀.comp (morseCellComparison φ₀ k hk hε hdisc₀ hf₀).hom).HomotopicRel
@@ -502,10 +518,10 @@ theorem homotopicRel_morseCellReattachment_of_homotopicRel_comp
   exact hE.symm.trans ((homotopicRel_morseCellReattachment_comp_morseCellComparison φ₀ φ₁ k hk hε
     hdisc₀ hdisc₁ hf₀ hf₁ h hh K hK).comp_continuousMap g₀)
 
-/-- **The reattachment map does not depend on the homotopy of characteristic maps.** Two
+/-- *The reattachment map does not depend on the homotopy of characteristic maps.* Two
 reattachment maps between the same attachments, built from any self-maps of the disc pairs and any
 homotopies of maps of pairs, are homotopic relative to the lower sublevel, provided the target
-handle-to-cell comparison `Φ₀` has a left homotopy inverse relative to the lower sublevel. -/
+handle-to-cell comparison $`\Phi_0` has a left homotopy inverse relative to the lower sublevel. -/
 theorem homotopicRel_morseCellReattachment_morseCellReattachment_of_homotopicRel_comp
     (h' : ∀ i, TopCat.disk.{u} (k i) ⟶ TopCat.disk.{u} (k i))
     (hh' : ∀ i, MapsTo (h' i) (range (TopCat.diskBoundaryInclusion (k i)))
@@ -535,8 +551,9 @@ variable (φ₀ φ₁ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 
   (hf₀ : ∀ i, ∀ y ∈ (φ₀ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ₀ i y j ^ 2)
   (hf₁ : ∀ i, ∀ y ∈ (φ₁ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ₁ i y j ^ 2)
 
-/-- A map `g₁` from `M_{c+ε}` to the attachment of `φ₁` which is the identity on the lower
-sublevel sends the image under `Φ₀` of a point of the lower sublevel back to that point. -/
+/-- A map {lean}`g₁` from $`M_{c+\varepsilon}` to the attachment of {lean}`φ₁` which is the identity
+on the lower sublevel sends the image under $`\Phi_0` of a point of the lower sublevel back to that
+point. -/
 private theorem apply_morseCellComparison_morseCellAttachmentIncl
     {g₁ : C(TopCat.of {x | f x ≤ c + ε}, morseCellAttachment φ₁ k hk hε hdisc₁ hf₁)}
     (hg₁ : ∀ x : {x | f x ≤ c - ε}, g₁ (sublevelInclusion f (c - ε) (c + ε) (by linarith) x) =
@@ -546,9 +563,9 @@ private theorem apply_morseCellComparison_morseCellAttachmentIncl
       morseCellAttachmentIncl φ₁ k hk hε hdisc₁ hf₁ x := by
   rw [morseCellComparison_morseCellAttachmentIncl, hg₁ x]
 
-/-- If `Φ₁ ∘ g₁` is homotopic to the identity relative to the lower sublevel, then for any `g₀` the
-map `g₀ ∘ Φ₁ ∘ g₁ ∘ Φ₂` is homotopic to `g₀ ∘ Φ₂` relative to the lower sublevel, for every third
-chart family `φ₂`. -/
+/-- If $`\Phi_1 \circ g_1` is homotopic to the identity relative to the lower sublevel, then for any
+{lean}`g₀` the map $`g_0 \circ \Phi_1 \circ g_1 \circ \Phi_2` is homotopic to $`g_0 \circ \Phi_2`
+relative to the lower sublevel, for every third chart family {lean}`φ₂`. -/
 private theorem homotopicRel_comp_morseCellComparison_comp
     (φ₂ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (hdisc₂ : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ₂ i).target)
@@ -567,10 +584,10 @@ private theorem homotopicRel_comp_morseCellComparison_comp
   rw [mem_preimage, mem_ofPred_eq, coe_morseCellComparison_morseCellAttachmentIncl]
   exact x.property
 
-/-- **Reattachment maps compose up to homotopy.** For three chart families `φ₀`, `φ₁`, `φ₂` and
-reattachment maps `E₀₁`, `E₁₂`, `E₀₂` between their attachments, `E₀₁ ∘ E₁₂` is homotopic to `E₀₂`
-relative to the lower sublevel, provided `Φ₀` has a left homotopy inverse relative to the lower
-sublevel. -/
+/-- *Reattachment maps compose up to homotopy.* For three chart families {lean}`φ₀`, {lean}`φ₁`,
+{lean}`φ₂` and reattachment maps $`E_{01}`, $`E_{12}`, $`E_{02}` between their attachments,
+$`E_{01} \circ E_{12}` is homotopic to $`E_{02}` relative to the lower sublevel, provided $`\Phi_0`
+has a left homotopy inverse relative to the lower sublevel. -/
 theorem homotopicRel_morseCellReattachment_comp_morseCellReattachment_of_homotopicRel_comp
     (φ₂ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (hdisc₂ : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ₂ i).target)
@@ -625,12 +642,13 @@ variable (h : ∀ i, TopCat.disk.{u} (k i) ⟶ TopCat.disk.{u} (k i))
   (hK : ∀ i t (s : TopCat.diskBoundary.{u} (k i)),
     f (K i (t, TopCat.diskBoundaryInclusion (k i) s)) ≤ c - ε)
 
-/-- **The reattachment map is a homotopy equivalence relative to the lower sublevel.** Let `g₀`
-be a left homotopy inverse of `Φ₀` relative to the lower sublevel, and let `g₁` be a homotopy
-inverse of `Φ₁` which is the identity on the lower sublevel, with `g₁ ∘ Φ₁` and `Φ₁ ∘ g₁` homotopic
-to the identities relative to the lower sublevel. Then the reattachment map `E` has a homotopy
-inverse `E'` which is the identity on the lower sublevel, with `E' ∘ E` and `E ∘ E'` homotopic to
-the identities relative to the lower sublevel. The inverse is `g₁ ∘ Φ₀`. -/
+/-- *The reattachment map is a homotopy equivalence relative to the lower sublevel.* Let {lean}`g₀`
+be a left homotopy inverse of $`\Phi_0` relative to the lower sublevel, and let {lean}`g₁` be a
+homotopy inverse of $`\Phi_1` which is the identity on the lower sublevel, with $`g_1 \circ \Phi_1`
+and $`\Phi_1 \circ g_1` homotopic to the identities relative to the lower sublevel. Then the
+reattachment map $`E` has a homotopy inverse $`E'` which is the identity on the lower sublevel, with
+$`E' \circ E` and $`E \circ E'` homotopic to the identities relative to the lower sublevel. The
+inverse is $`g_1 \circ \Phi_0`. -/
 theorem exists_homotopicRel_morseCellReattachment_comp_of_homotopicRel_comp
     (g₀ : C(TopCat.of {x | f x ≤ c + ε}, morseCellAttachment φ₀ k hk hε hdisc₀ hf₀))
     (hg₀ : (g₀.comp (morseCellComparison φ₀ k hk hε hdisc₀ hf₀).hom).HomotopicRel
@@ -707,16 +725,16 @@ private theorem homotopicRel_morseFiberwiseReattachmentInv_comp_morseFiberwiseRe
   exact ⟨G⟩
 
 include e he in
-/-- **Reattachment along isometries of the discs is a homotopy equivalence relative to the lower
-sublevel.** Suppose that each self-map `h i` of the disc is a linear isometry `e i`, as for the
+/-- *Reattachment along isometries of the discs is a homotopy equivalence relative to the lower
+sublevel.* Suppose that each self-map $`h i` of the disc is a linear isometry $`e i`, as for the
 polar factors of the transitions in Milnor's comparison of two charts, for which
-`TauCeti.exists_homotopy_morseCharacteristicMap_polarFactor` supplies the homotopies `K i`. Then
-the reattachment map
-`E` has a homotopy inverse `E'` which is the identity on the lower sublevel, with `E' ∘ E` and
-`E ∘ E'` homotopic to the identities relative to the lower sublevel. The inverse is the
-reattachment map of the inverse isometries `(e i)⁻¹` and of the reversed homotopies
-`(t, x) ↦ K i (1 - t, (e i)⁻¹ x)`, the inverse `TauCeti.fiberwiseCellReattachmentInv` over a point.
-Unlike `TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_homotopicRel_comp`, this needs no
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.CharacteristicHomotopy")}`TauCeti.exists_homotopy_morseCharacteristicMap_polarFactor`
+supplies the homotopies $`K i`. Then the reattachment map $`E` has a homotopy inverse $`E'` which is
+the identity on the lower sublevel, with $`E' \circ E` and $`E \circ E'` homotopic to the identities
+relative to the lower sublevel. The inverse is the reattachment map of the inverse isometries
+$`(e i)^{-1}` and of the reversed homotopies $`(t, x) \mapsto K i (1 - t, (e i)^{-1} x)`, the
+inverse {name}`TauCeti.fiberwiseCellReattachmentInv` over a point. Unlike
+{name}`TauCeti.exists_homotopicRel_morseCellReattachment_comp_of_homotopicRel_comp`, this needs no
 homotopy inverse of the handle-to-cell comparisons, so Milnor's cell attachment theorem and its
 hypotheses (smoothness, a compact band, charts covering its critical points) do not enter. -/
 theorem exists_homotopicRel_morseCellReattachment_comp_of_linearIsometryEquiv :
@@ -757,17 +775,19 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [ChartedSpace H M] [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ∞ M] [T2Space M]
 
-/-- **Milnor's Lemma 3.6 for Morse cells.** Let `f` be smooth and let `ψ₀`, `ψ₁` be two families of
-normal-form charts with the same indices `k i`, each with pairwise disjoint sources, targets
-containing the closed negative-coordinate disc of radius `√ε`, and sources covering the critical
-points of the compact band `f⁻¹[c - ε, c + ε]`. Given self-maps `h i` of the discs and homotopies
-of maps of pairs `K i : χ₁ i ≃ χ₀ i ∘ h i` between the characteristic maps of the cells, the
-reattachment map `E : M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}` is a homotopy
-equivalence relative to the lower sublevel: it has a homotopy inverse which is the identity on
-`M_{c-ε}`, and both composites are homotopic to the identities relative to `M_{c-ε}`. The maps
-`h i` need not be given as maps of pairs: since `0 < ε`, the homotopies `K i` force them to
-preserve the boundary spheres
-(`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseCharacteristicMap`). -/
+/-- *Milnor's Lemma 3.6 for Morse cells.* Let {lean}`f` be smooth and let {lean}`ψ₀`, {lean}`ψ₁` be
+two families of normal-form charts with the same indices $`k i`, each with pairwise disjoint
+sources, targets containing the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`, and
+sources covering the critical points of the compact band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]`. Given self-maps $`h i` of the discs and homotopies of
+maps of pairs $`K i : \chi_1 i \simeq \chi_0 i \circ h i` between the characteristic maps of the
+cells, the reattachment map
+$`E : M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`
+is a homotopy equivalence relative to the lower sublevel: it has a homotopy inverse which is the
+identity on $`M_{c-\varepsilon}`, and both composites are homotopic to the identities relative to
+$`M_{c-\varepsilon}`. The maps $`h i` need not be given as maps of pairs: since $`0 < \varepsilon`,
+the homotopies $`K i` force them to preserve the boundary spheres
+({name}`TauCeti.mapsTo_range_diskBoundaryInclusion_of_homotopy_morseCharacteristicMap`). -/
 theorem exists_homotopicRel_morseCellReattachment_comp [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ₀ ψ₁ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ₀ : Pairwise (Disjoint on fun i ↦ (ψ₀ i).source))
@@ -832,19 +852,22 @@ theorem exists_homotopicRel_morseCellReattachment_comp [Finite ι] (hfs : ContMD
   exact exists_homotopicRel_morseCellReattachment_comp_of_homotopicRel_comp _ _ k hk hε.le _ _ hf₀
     hf₁ h _ K hK g₀ hg₀ g₁ hg₁ hg₁Φ₁ hΦ₁
 
-/-- **Milnor's reattachment class does not depend on the homotopy of characteristic maps.** Let `f`
-be smooth and let `ψ₀` be a family of normal-form charts with pairwise disjoint sources, targets
-containing the closed negative-coordinate disc of radius `√ε`, and sources covering the critical
-points of the compact band `f⁻¹[c - ε, c + ε]`. Let `φ₁` be any family of normal-form charts with
+/-- *Milnor's reattachment class does not depend on the homotopy of characteristic maps.* Let
+{lean}`f` be smooth and let {lean}`ψ₀` be a family of normal-form charts with pairwise disjoint
+sources, targets containing the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`, and
+sources covering the critical points of the compact band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]`. Let {lean}`φ₁` be any family of normal-form charts with
 the same indices whose targets contain that disc. Two reattachment maps
-`M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}`, built from self-maps `h i` and `h' i` of
-the discs and homotopies of maps of pairs `K i : χ₁ i ≃ χ₀ i ∘ h i` and `K' i : χ₁ i ≃ χ₀ i ∘ h' i`
+$`M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`,
+built from self-maps $`h i` and $`h' i` of the discs and homotopies of maps of pairs
+$`K i : \chi_1 i \simeq \chi_0 i \circ h i` and $`K' i : \chi_1 i \simeq \chi_0 i \circ h' i`
 between the characteristic maps of the cells, are homotopic relative to the lower sublevel
-`M_{c-ε}`. In particular the relative class of the reattachment map does not depend on the homotopy
-`K` with given endpoints. Milnor's cell attachment theorem supplies the left homotopy inverse of
-the comparison map of `ψ₀` that this needs; for a general cell attachment, whose comparison map
-need not have one, the conclusion can fail
-(`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`). -/
+$`M_{c-\varepsilon}`. In particular the relative class of the reattachment map does not depend on
+the homotopy {lean}`K` with given endpoints. Milnor's cell attachment theorem supplies the left
+homotopy inverse of the comparison map of {lean}`ψ₀` that this needs; for a general cell attachment,
+whose comparison map need not have one, the conclusion can fail
+({name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.BoundaryHomotopy")}`TauCeti.exists_not_homotopicRel_fiberwiseCellReattachment_fiberwiseCellReattachment`).
+-/
 theorem homotopicRel_morseCellReattachment_morseCellReattachment [Finite ι]
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ₀ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
@@ -884,14 +907,15 @@ theorem homotopicRel_morseCellReattachment_morseCellReattachment [Finite ι]
   exact homotopicRel_morseCellReattachment_morseCellReattachment_of_homotopicRel_comp _ φ₁ k hk
     hε.le _ hdisc₁ hf₀ hf₁ h _ K hK h' _ K' hK' g₀ hg₀
 
-/-- **Milnor's reattachment maps compose up to homotopy.** Let `f` be smooth and let `ψ₀` be a
-family of normal-form charts with pairwise disjoint sources, targets containing the closed
-negative-coordinate disc of radius `√ε`, and sources covering the critical points of the compact
-band `f⁻¹[c - ε, c + ε]`. Let `φ₁` and `φ₂` be any families of normal-form charts with the same
-indices whose targets contain that disc. For reattachment maps `E₀₁`, `E₁₂` and `E₀₂` between the
-cell attachments of these families, each built from self-maps of the discs and homotopies of maps
-of pairs between the characteristic maps of the cells, `E₀₁ ∘ E₁₂` is homotopic to `E₀₂` relative to
-the lower sublevel `M_{c-ε}`. -/
+/-- *Milnor's reattachment maps compose up to homotopy.* Let {lean}`f` be smooth and let {lean}`ψ₀`
+be a family of normal-form charts with pairwise disjoint sources, targets containing the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`, and sources covering the critical points
+of the compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]`. Let {lean}`φ₁` and {lean}`φ₂` be
+any families of normal-form charts with the same indices whose targets contain that disc. For
+reattachment maps $`E_{01}`, $`E_{12}` and $`E_{02}` between the cell attachments of these families,
+each built from self-maps of the discs and homotopies of maps of pairs between the characteristic
+maps of the cells, $`E_{01} \circ E_{12}` is homotopic to $`E_{02}` relative to the lower sublevel
+$`M_{c-\varepsilon}`. -/
 theorem homotopicRel_morseCellReattachment_comp_morseCellReattachment [Finite ι]
     (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ₀ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)

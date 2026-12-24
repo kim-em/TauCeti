@@ -7,34 +7,37 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Fibration.PuncturedBase.Twisted
 public import TauCeti.Geometry.Manifold.Morse.MaximumSublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre fibrations over a manifold with a nondegenerate strict maximum
 
-Let `f` be a continuous function on a compact Hausdorff manifold `M` with a boundaryless
-finite-dimensional model, smooth near `b`, with a nondegenerate critical point at `b` which is a
-strict global maximum. The sublevel set `{f ≤ a}` just below `f b` is then the Morse model of the
-lower skeleton of a base with a single top cell centred at `b`: the complement of `b` deforms into
-it relative to it (`TauCeti.exists_lt_forall_homotopyRel_sublevel`). It contains every other
-critical point, and for a Serre fibration `p : E → M` with fibre `F` over `b` the homology of `E`
-relative to the part over `{f ≤ a}` is the local homology along `F`
-(`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`, whose acyclicity hypothesis
-`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel` supplies). So a class of `E`
-lives over the fundamental class at `b` exactly when it does not come from the part of `E` over the
-sublevel set, the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for the sublevel
-filtration.
+Let $`f` be a continuous function on a compact Hausdorff manifold $`M` with a boundaryless
+finite-dimensional model, smooth near $`b`, with a nondegenerate critical point at $`b` which is a
+strict global maximum. The sublevel set $`\{f \le a\}` just below $`f(b)` is then the Morse model of
+the lower skeleton of a base with a single top cell centred at $`b`: the complement of $`b` deforms
+into it relative to it ({name}`TauCeti.exists_lt_forall_homotopyRel_sublevel`). It contains every
+other critical point, and for a Serre fibration $`p : E \to M` with fibre $`F` over $`b` the
+homology of $`E` relative to the part over $`\{f \le a\}` is the local homology along $`F`
+({name}`TauCeti.TopCat.isIso_twistedHomologyTotalToOuter_complFiber`, whose acyclicity hypothesis
+{name}`TauCeti.TopCat.isZero_twistedHomology_complFiber_of_homotopyRel` supplies). So a class of
+$`E` lives over the fundamental class at $`b` exactly when it does not come from the part of $`E`
+over the sublevel set, the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for the
+sublevel filtration.
 
-By `TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`, this applies to a Morse
-function whose only critical point of index `dim M` is `b`. This is the hypothesis under which the
-component at the maximum of the DG Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_eq_zero_iff`) detects the classes that do
-not come from the critical points of lower index.
+By {name}`TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`, this applies to a Morse
+function whose only critical point of index $`\dim M` is $`b`. This is the hypothesis under which
+the component at the maximum of the DG Morse complex
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.TopColumn")}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_eq_zero_iff`)
+detects the classes that do not come from the critical points of lower index.
 
 ## Main results
 
-* `TauCeti.TopCat.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range`,
-  `TauCeti.LocalCoefficientSystem.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range`: a
-  class of the total space of a Serre fibration lives over the fundamental class at the maximum
+* {forward}`TauCeti.TopCat.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range`,
+  {forward}`TauCeti.LocalCoefficientSystem.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range`:
+  a class of the total space of a Serre fibration lives over the fundamental class at the maximum
   exactly when it does not come from the part over a sublevel set just below the maximum, with
   constant and with local coefficients.
 
@@ -64,13 +67,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   (hmax : ∀ x ≠ b, f x < f b)
 include hp hf hfb h hmax
 
-/-- **Living over the fundamental class at a nondegenerate strict maximum through the sublevel
-sets below it**: the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for the sublevel
-filtration. Let `p : Y ⟶ M` be a Serre fibration over a compact Hausdorff manifold, and `f` a
-continuous function on `M`, smooth near `b`, with a nondegenerate critical point at `b` which is a
-strict global maximum. Then there is `a < f b` such that for every level `a'` with `a ≤ a' < f b`,
-a class `α ∈ Hₖ(Y; N)` lives over the fundamental class at `b` exactly when it does not come from
-the homology of the part of `Y` over the sublevel set `{f ≤ a'}`. -/
+/-- *Living over the fundamental class at a nondegenerate strict maximum through the sublevel sets
+below it*: the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea for the sublevel
+filtration. Let $`p : Y \longrightarrow M` be a Serre fibration over a compact Hausdorff manifold,
+and {lean}`f` a continuous function on {lean}`M`, smooth near {lean}`b`, with a nondegenerate
+critical point at {lean}`b` which is a strict global maximum. Then there is $`a < f(b)` such that
+for every level $`a'` with $`a \le a' < f b`, a class $`\alpha \in H_k(Y; N)` lives over the
+fundamental class at {lean}`b` exactly when it does not come from the homology of the part of
+{lean}`Y` over the sublevel set $`\{f \le a'\}`. -/
 theorem TopCat.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range :
     ∃ a < f b, ∀ a' ∈ Ico a (f b), ∀ {R : Type*} [Ring R] (N : ModuleCat.{u} R) {k : ℕ}
       (α : ((_root_.TopCat.toSSet.obj Y).homology N k : ModuleCat.{u} R)),
@@ -81,15 +85,15 @@ theorem TopCat.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range :
   exact ⟨a, ha, fun a' ha' _ _ N _ α ↦ livesOverFundamentalClass_iff_notMem_range_of_homotopyRel
     hp (fun hb ↦ not_le.2 ha'.2 hb) (hA a' ha') N α⟩
 
-/-- **Living over the fundamental class at a nondegenerate strict maximum through the sublevel
-sets below it, with local coefficients**: the form of Proposition 2.6 of
-Barraud–Damian–Humilière–Oancea for the sublevel filtration over a base which need not be
-orientable. Let `p : Y ⟶ M` be a Serre fibration over a compact Hausdorff manifold, and `f` a
-continuous function on `M`, smooth near `b`, with a nondegenerate critical point at `b` which is a
-strict global maximum. Then there is `a < f b` such that for every level `a'` with `a ≤ a' < f b`
-and every local coefficient system `K` on `Y`, a class `α ∈ Hₖ(Y; K)` lives over the fundamental
-class at `b` exactly when it does not come from the homology of the part of `Y` over the sublevel
-set `{f ≤ a'}`. -/
+/-- *Living over the fundamental class at a nondegenerate strict maximum through the sublevel sets
+below it, with local coefficients*: the form of Proposition 2.6 of Barraud–Damian–Humilière–Oancea
+for the sublevel filtration over a base which need not be orientable. Let $`p : Y \longrightarrow M`
+be a Serre fibration over a compact Hausdorff manifold, and {lean}`f` a continuous function on
+{lean}`M`, smooth near {lean}`b`, with a nondegenerate critical point at {lean}`b` which is a strict
+global maximum. Then there is $`a < f(b)` such that for every level $`a'` with $`a \le a' < f b` and
+every local coefficient system $`K` on {lean}`Y`, a class $`\alpha \in H_k(Y; K)` lives over the
+fundamental class at {lean}`b` exactly when it does not come from the homology of the part of
+{lean}`Y` over the sublevel set $`\{f \le a'\}`. -/
 theorem LocalCoefficientSystem.exists_lt_forall_livesOverFundamentalClass_iff_notMem_range :
     ∃ a < f b, ∀ a' ∈ Ico a (f b), ∀ {R : Type*} [Ring R]
       (K : LocalCoefficientSystem.{_, u, u} R Y) {k : ℕ} (α : K.twistedHomology k),

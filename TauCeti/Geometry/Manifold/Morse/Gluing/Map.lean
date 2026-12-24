@@ -19,93 +19,109 @@ import TauCeti.Geometry.Manifold.TangentCone.Graph
 import TauCeti.Geometry.Manifold.TangentCone.Prod
 import TauCeti.LinearAlgebra.Prod.Graph
 import TauCeti.Topology.Neighborhoods
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing the broken configurations of a Morse–Smale map
 
-Let `f₀` be a Morse function on a compact boundaryless manifold `M`, `f₁` one on `M'`, `X₀` and
-`X₁` Morse–Smale pseudo-gradients adapted to them, and `φ : M → M'` a smooth map which is
-Morse–Smale for `(X₀, X₁)` (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The intersections
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` are the moduli spaces behind the continuation map along `φ`, and
-the direct map of Barraud, Damian, Humilière and Oancea, Chapter 6. A limit of their points breaks
-at the source, along trajectories of `X₀` leaving `p`, or at the target, along trajectories of `X₁`
-arriving at `r`. This file proves the converse, the gluing step, which for the identity of `M` is
-`TauCeti.Geometry.Manifold.Morse.Gluing.Pair`.
+Let $`f_0` be a Morse function on a compact boundaryless manifold $`M`, $`f_1` one on $`M'`, $`X_0`
+and $`X_1` Morse–Smale pseudo-gradients adapted to them, and $`\varphi : M \to M'` a smooth map
+which is Morse–Smale for $`(X_0, X_1)` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`).
+The intersections $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` are the moduli spaces behind the
+continuation map along $`\varphi`, and the direct map of Barraud, Damian, Humilière and Oancea,
+Chapter 6. A limit of their points breaks at the source, along trajectories of $`X_0` leaving $`p`,
+or at the target, along trajectories of $`X_1` arriving at $`r`. This file proves the converse, the
+gluing step, which for the identity of $`M` is
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Gluing.Pair`.
 
 For the identity, a break at the target turns into a break at the source by reversing both fields.
 Along a general map there is no such symmetry, and the proof instead reads both breaks at once in
-the product `M × M'`. The product field `(X₀, -X₁)` (`TauCeti.IsAdaptedPseudoGradient.prod`) is a
-Morse–Smale pseudo-gradient adapted to `f₀ ∘ fst - f₁ ∘ snd`, with unstable manifolds
-`W^u_{X₀}(a) × W^s_{X₁}(b)`, so that
+the product $`M \times M'`. The product field $`(X_0, -X_1)`
+({name}`TauCeti.IsAdaptedPseudoGradient.prod`) is a Morse–Smale pseudo-gradient adapted to
+$`f_0 \circ \operatorname{fst} - f_1 \circ \operatorname{snd}`, with unstable manifolds
+$`W^u_{X_0}(a) \times W^s_{X_1}(b)`, so that
 
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r) ≅ W^u_{(X₀, -X₁)}(p, r) ∩ graph φ`
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r) \cong W^u_{(X_0, -X_1)}(p, r) \cap \operatorname{graph} \varphi`
 
-through `w ↦ (w, φ w)`. At each point of the graph of `φ`, a chart of the maximal atlas of `M × M'`
-flattens a set of points of the graph containing it, with tangent space the graph of the
-differential of `φ` (`ContMDiff.exists_isSliceChart_graph`), and the Morse–Smale condition for `φ`
-at a point `y ∈ W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(b)` says exactly that this set meets
-`W^u_{(X₀, -X₁)}(a, b)` transversally at `(y, φ y)` (`LinearMap.codisjoint_graph_prod_iff`). A
-trajectory of `(X₀, -X₁)` from `(p, r)` to `(a, b)` is a trajectory of `X₀` from `p` to `a` together
-with a trajectory of `X₁` from `b` to `r`, either of which may be constant. So the gluing of a
-broken trajectory into a transverse set
-(`IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`), applied to `(X₀, -X₁)` and the graph, glues a break at the
-source and a break at the target in a single step
-(`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem`). The breaks at the
-source alone and at the target alone are the cases of a constant trajectory of `X₁`, respectively of
-`X₀`.
+through $`w \mapsto (w, \varphi w)`. At each point of the graph of $`\varphi`, a chart of the
+maximal atlas of $`M \times M'` flattens a set of points of the graph containing it, with tangent
+space the graph of the differential of $`\varphi` ({name}`ContMDiff.exists_isSliceChart_graph`), and
+the Morse–Smale condition for $`\varphi` at a point
+$`y \in W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(b)` says exactly that this set meets
+$`W^u_{(X_0, -X_1)}(a, b)` transversally at $`(y, \varphi y)`
+({name}`LinearMap.codisjoint_graph_prod_iff`). A trajectory of $`(X_0, -X_1)` from $`(p, r)` to
+$`(a, b)` is a trajectory of $`X_0` from $`p` to $`a` together with a trajectory of $`X_1` from $`b`
+to $`r`, either of which may be constant. So the gluing of a broken trajectory into a transverse set
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart)}`IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), applied to $`(X_0, -X_1)` and the graph,
+glues a break at the source and a break at the target in a single step
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem)}`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem`).
+The breaks at the source alone and at the target alone are the cases of a constant trajectory of
+$`X_1`, respectively of $`X_0`.
 
-Gluing one break at a time (`TauCeti.exists_mem_forall_mem_of_chain`), the same holds for
+Gluing one break at a time ({name}`TauCeti.exists_mem_forall_mem_of_chain`), the same holds for
 configurations broken any number of times at both ends, with no condition on the Morse indices
-(`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem` and its
-sequential form `IsMorseSmaleMap.exists_seq_tendsto_broken`). These give the density of the
-unbroken configurations in the continuation spaces along `φ` (`Continuation/Dense.lean`), one
-ingredient of the hypothesis `hU` of
-`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem)}`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`
+and its sequential form
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_seq_tendsto_broken)}`IsMorseSmaleMap.exists_seq_tendsto_broken`).
+These give the density of the unbroken configurations in the continuation spaces along $`\varphi`
+(Continuation/Dense.lean), one ingredient of the hypothesis hU of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.FundamentalChainSystem")}`TauCeti.ContinuationChainSystem.exists_isRepresenting_of_subsingleton_units`.
 
-When `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` is one-dimensional, a configuration broken once is an endpoint
-of its compactification. In the product this is a trajectory of `(X₀, -X₁)` from `(p, r)` to a
-critical point `(a, b)` of index one less, broken at `(a, b)`, so the half-open gluing chart into a
-transverse set (`IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart`) applies to `(X₀, -X₁)` and
-the graph of `φ`, whose dimension `dim M` is the codimension of `W^u_{X₀}(a) × W^s_{X₁}(b)`
-exactly when `ind a = ind b`. The flattened part of the graph contains all its points near
-`(y, φ y)`, so the records of the chart are those of all of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`: a
-point `x` is recorded by `x` and the point of the orbit of `(x, φ x)` on the level of the
-trajectory through which the configuration breaks. This gives the half-open charts at a break at
-the source (`IsMorseSmaleMap.exists_homeomorph_Ico_of_source`) and at the target
-(`IsMorseSmaleMap.exists_homeomorph_Ico_of_target`). For the identity, the latter is the gluing
-at the source for the reversed fields (`IsMorseSmalePair.exists_homeomorph_Ico_of_target`), but a
-general `φ` has no inverse to reverse along. These are the local models at the boundary of the
-compactified one-dimensional intersections along `φ`, whose collars are the input in dimension
-one of the representing continuation chain systems along `φ`.
+When $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` is one-dimensional, a configuration broken once
+is an endpoint of its compactification. In the product this is a trajectory of $`(X_0, -X_1)` from
+$`(p, r)` to a critical point $`(a, b)` of index one less, broken at $`(a, b)`, so the half-open
+gluing chart into a transverse set
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart)}`IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart`)
+applies to $`(X_0, -X_1)` and the graph of $`\varphi`, whose dimension $`\dim M` is the codimension
+of $`W^u_{X_0}(a) \times W^s_{X_1}(b)` exactly when
+$`\operatorname{ind}(a) = \operatorname{ind}(b)`. The flattened part of the graph contains all its
+points near $`(y, \varphi y)`, so the records of the chart are those of all of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`: a point $`x` is recorded by $`x` and the point of
+the orbit of $`(x, \varphi x)` on the level of the trajectory through which the configuration
+breaks. This gives the half-open charts at a break at the source
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_homeomorph_Ico_of_source)}`IsMorseSmaleMap.exists_homeomorph_Ico_of_source`)
+and at the target
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_homeomorph_Ico_of_target)}`IsMorseSmaleMap.exists_homeomorph_Ico_of_target`).
+For the identity, the latter is the gluing at the source for the reversed fields
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Pair")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_Ico_of_target`),
+but a general $`\varphi` has no inverse to reverse along. These are the local models at the boundary
+of the compactified one-dimensional intersections along $`\varphi`, whose collars are the input in
+dimension one of the representing continuation chain systems along $`\varphi`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`:
 
-* `exists_mem_unstableSet_inter_preimage_stableSet_flow_mem`: a break at the source and a break at
-  the target, glued at once.
-* `exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_source`,
-  `mem_closure_unstableSet_inter_preimage_stableSet_of_source`: a configuration breaking at the
-  source is a limit of points of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`, whose `X₀`-orbits pass near the
-  trajectory of `X₀`.
-* `exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_target`,
-  `mem_closure_unstableSet_inter_preimage_stableSet_of_target`: a configuration breaking at the
-  target is a limit of such points, whose images under `φ` have `X₁`-orbits passing near the
-  trajectory of `X₁`.
-* `exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`, `exists_seq_tendsto_broken`:
-  a configuration broken any number of times at the source and at the target is a limit of points
-  of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` whose orbits pass near all its components.
-* `exists_homeomorph_Ico_of_source`, `exists_homeomorph_Ico_of_target`: when
-  `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` is one-dimensional, a configuration broken once at the source or
-  at the target is an endpoint of its compactification, recorded through the product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem)}`exists_mem_unstableSet_inter_preimage_stableSet_flow_mem`:
+  a break at the source and a break at the target, glued at once.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_source)}`exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_source`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.mem_closure_unstableSet_inter_preimage_stableSet_of_source)}`mem_closure_unstableSet_inter_preimage_stableSet_of_source`:
+  a configuration breaking at the source is a limit of points of
+  $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`, whose $`X_0`-orbits pass near the trajectory of
+  $`X_0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_target)}`exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_target`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.mem_closure_unstableSet_inter_preimage_stableSet_of_target)}`mem_closure_unstableSet_inter_preimage_stableSet_of_target`:
+  a configuration breaking at the target is a limit of such points, whose images under $`\varphi`
+  have $`X_1`-orbits passing near the trajectory of $`X_1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem)}`exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_seq_tendsto_broken)}`exists_seq_tendsto_broken`:
+  a configuration broken any number of times at the source and at the target is a limit of points of
+  $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` whose orbits pass near all its components.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_homeomorph_Ico_of_source)}`exists_homeomorph_Ico_of_source`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_homeomorph_Ico_of_target)}`exists_homeomorph_Ico_of_target`:
+  when $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` is one-dimensional, a configuration broken
+  once at the source or at the target is an endpoint of its compactification, recorded through the
+  product.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6 (the spaces of
   continuation trajectories along a map and the direct maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories) and Chapter 6 (invariance of Morse homology by
   continuation).
 -/
@@ -136,32 +152,33 @@ variable {f₀ : M → ℝ} {f₁ : M' → ℝ} {X₀ : (x : M) → TangentSpace
   {X₁ : (x : M') → TangentSpace 𝓘(ℝ, E') x} {hX₀ : IsAdaptedPseudoGradient f₀ X₀}
   {hX₁ : IsAdaptedPseudoGradient f₁ X₁} {φ : M → M'} {p a a₁ y : M} {r b a₂ : M'}
 
-/-- The unstable manifolds of the product field `(X₀, -X₁)` are the products
-`W^u_{X₀} × W^s_{X₁}`. -/
+/-- The unstable manifolds of the product field $`(X_0, -X_1)` are the products
+$`W^u_{X_0} \times W^s_{X_1}`. -/
 private theorem unstableSet_prod_neg (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (c : M × M') :
     (hX₀.prod (hX₁.neg hf₁)).flow.unstableSet c =
       hX₀.flow.unstableSet c.1 ×ˢ hX₁.flow.stableSet c.2 := by
   rw [hX₀.unstableSet_prod (hX₁.neg hf₁), ← hX₁.stableSet_eq_unstableSet_neg hf₁]
 
-/-- The stable manifolds of the product field `(X₀, -X₁)` are the products
-`W^s_{X₀} × W^u_{X₁}`. -/
+/-- The stable manifolds of the product field $`(X_0, -X_1)` are the products
+$`W^s_{X_0} \times W^u_{X_1}`. -/
 private theorem stableSet_prod_neg (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (c : M × M') :
     (hX₀.prod (hX₁.neg hf₁)).flow.stableSet c =
       hX₀.flow.stableSet c.1 ×ˢ hX₁.flow.unstableSet c.2 := by
   rw [hX₀.stableSet_prod (hX₁.neg hf₁), ← hX₁.unstableSet_eq_stableSet_neg hf₁]
 
-/-- The flow of the product field `(X₀, -X₁)` runs `X₀` forwards and `X₁` backwards. -/
+/-- The flow of the product field $`(X_0, -X_1)` runs {lean}`X₀` forwards and {lean}`X₁` backwards.
+-/
 private theorem flow_prod_neg_apply (hX₀ : IsAdaptedPseudoGradient f₀ X₀)
     (hX₁ : IsAdaptedPseudoGradient f₁ X₁) (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (t : ℝ) (c : M × M') :
     (hX₀.prod (hX₁.neg hf₁)).flow t c = (hX₀.flow t c.1, hX₁.flow (-t) c.2) := by
   rw [hX₀.flow_prod_apply (hX₁.neg hf₁), hX₁.neg_flow hf₁, Flow.reverse_apply]
 
-/-- At `(y, φ y)` with `y ∈ W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(b)`, a set whose tangent space is the graph
-of the differential of `φ` is transverse to the unstable manifold `W^u_{X₀}(a) × W^s_{X₁}(b)` of
-`(a, b)` for the product field `(X₀, -X₁)`: this is the Morse–Smale condition for `φ` at `y`
-(`LinearMap.codisjoint_graph_prod_iff`). -/
+/-- At {lean}`(y, φ y)` with $`y \in W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(b)`, a set whose
+tangent space is the graph of the differential of {lean}`φ` is transverse to the unstable manifold
+$`W^u_{X_0}(a) \times W^s_{X_1}(b)` of $`(a, b)` for the product field $`(X_0, -X_1)`: this is the
+Morse–Smale condition for {lean}`φ` at {lean}`y` ({name}`LinearMap.codisjoint_graph_prod_iff`). -/
 private theorem span_mtangentConeAt_sup_eq_top_of_graph (h : IsMorseSmaleMap hX₀ hX₁ φ)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) {Z : Set (M × M')}
     (hspan : Submodule.span ℝ (mtangentConeAt 𝓘(ℝ, E × E') Z (y, φ y)) =
@@ -178,14 +195,16 @@ private theorem span_mtangentConeAt_sup_eq_top_of_graph (h : IsMorseSmaleMap hX�
   rw [modelWithCornersSelf_prod]
   exact hle
 
-/-- **Gluing a break at the source and a break at the target at once.** Let `X₀` and `X₁` be
-Morse–Smale pseudo-gradients adapted to Morse functions and `φ : M → M'` a smooth Morse–Smale map.
-Let `z = (z₁, z₂)`, with `z₁` a point of a trajectory of `X₀` from `p` to `a` and `z₂` one of a
-trajectory of `X₁` from `b` to `r`, either of which may be constant, but not both:
-`(p, r) ≠ (a, b)`. Let `y` be a point of `W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(b)`, possibly `a` itself.
-For all neighbourhoods `N₁` of `z` and `N` of `y`, some point `w` of
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` lies in `N`, and for some time `s` the points `flow_{X₀} s w` and
-`flow_{X₁} (-s) (φ w)` lie together in `N₁`. -/
+/-- *Gluing a break at the source and a break at the target at once.* Let {lean}`X₀` and {lean}`X₁`
+be Morse–Smale pseudo-gradients adapted to Morse functions and $`\varphi : M \to M'` a smooth
+Morse–Smale map. Let $`z = (z_1, z_2)`, with $`z_1` a point of a trajectory of {lean}`X₀` from
+{lean}`p` to {lean}`a` and $`z_2` one of a trajectory of {lean}`X₁` from {lean}`b` to {lean}`r`,
+either of which may be constant, but not both: $`(p, r) \ne (a, b)`. Let {lean}`y` be a point of
+$`W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(b)`, possibly {lean}`a` itself. For all neighbourhoods
+{lean}`N₁` of {lean}`z` and {lean}`N` of {lean}`y`, some point $`w` of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` lies in {lean}`N`, and for some time $`s` the points
+$`\operatorname{flow}_{X_0}(s, w)` and $`\operatorname{flow}_{X_1}(-s, \varphi(w))` lie together in
+{lean}`N₁`. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem (h : IsMorseSmaleMap hX₀ hX₁ φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ) (hne : (p, r) ≠ (a, b))
@@ -211,11 +230,13 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem (h : IsMorseSma
   refine ⟨w, hwu, hwN, s, ?_⟩
   rwa [flow_prod_neg_apply hX₀ hX₁ hf₁] at hws
 
-/-- **Gluing at the source.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse
-functions and `φ` a smooth Morse–Smale map, `a₁` a point of a trajectory of `X₀` from `p` to a
-critical point `a ≠ p`, and `y` a point of `W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(r)`, possibly `a` itself.
-For all neighbourhoods `N₁` of `a₁` and `N` of `y`, some point of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`
-lies in `N` and its `X₀`-orbit passes through `N₁`. -/
+/-- *Gluing at the source.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients adapted to
+Morse functions and {lean}`φ` a smooth Morse–Smale map, {lean}`a₁` a point of a trajectory of
+{lean}`X₀` from {lean}`p` to a critical point $`a \ne p`, and {lean}`y` a point of
+$`W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(r)`, possibly {lean}`a` itself. For all neighbourhoods
+{lean}`N₁` of {lean}`a₁` and {lean}`N` of {lean}`y`, some point of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` lies in {lean}`N` and its {lean}`X₀`-orbit passes
+through {lean}`N₁`. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_source
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -232,9 +253,10 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_source
     (continuous_fst.continuousAt.preimage_mem_nhds hN₁) hN
   exact ⟨w, hw, hwN, s, hs⟩
 
-/-- **Configurations breaking at the source are limits.** If a trajectory of `X₀` runs from `p` to
-a critical point `a ≠ p`, then every point `y` of `W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(r)`, `a` included,
-lies in the closure of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`. -/
+/-- *Configurations breaking at the source are limits.* If a trajectory of {lean}`X₀` runs from
+{lean}`p` to a critical point $`a \ne p`, then every point {lean}`y` of
+$`W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(r)`, {lean}`a` included, lies in the closure of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`. -/
 theorem mem_closure_unstableSet_inter_preimage_stableSet_of_source
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -248,11 +270,12 @@ theorem mem_closure_unstableSet_inter_preimage_stableSet_of_source
       hy univ_mem hN
   exact ⟨w, hwN, hw⟩
 
-/-- **Gluing at the target.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse
-functions and `φ` a smooth Morse–Smale map, `a₂` a point of a trajectory of `X₁` from a critical
-point `b` to `r ≠ b`, and `y` a point of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(b)`. For all neighbourhoods
-`N₂` of `a₂` and `N` of `y`, some point `w` of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` lies in `N` and the
-`X₁`-orbit of `φ w` passes through `N₂`. -/
+/-- *Gluing at the target.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients adapted to
+Morse functions and {lean}`φ` a smooth Morse–Smale map, {lean}`a₂` a point of a trajectory of
+{lean}`X₁` from a critical point {lean}`b` to $`r \ne b`, and {lean}`y` a point of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(b)`. For all neighbourhoods {lean}`N₂` of {lean}`a₂` and
+{lean}`N` of {lean}`y`, some point $`w` of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` lies in
+{lean}`N` and the {lean}`X₁`-orbit of $`\varphi w` passes through {lean}`N₂`. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_target
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -269,9 +292,10 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_flow_mem_of_target
     (continuous_snd.continuousAt.preimage_mem_nhds hN₂) hN
   exact ⟨w, hw, hwN, -s, hs⟩
 
-/-- **Configurations breaking at the target are limits.** If a trajectory of `X₁` runs from a
-critical point `b` to `r ≠ b`, then every point `y` of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(b)` lies in the
-closure of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`. -/
+/-- *Configurations breaking at the target are limits.* If a trajectory of {lean}`X₁` runs from a
+critical point {lean}`b` to $`r \ne b`, then every point {lean}`y` of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(b)` lies in the closure of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`. -/
 theorem mem_closure_unstableSet_inter_preimage_stableSet_of_target
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -289,11 +313,11 @@ theorem mem_closure_unstableSet_inter_preimage_stableSet_of_target
 
 section HalfOpen
 
-/-- The records of `IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart` for the product field
-`(X₀, -X₁)` and a flattened part `Z` of the graph of `φ` containing its points near `(y, φ y)`, read
-on the first component `x` of the points `(x, φ x)` of the graph: a half-open chart at
-`(z, (y, φ y))` among the former gives one at `(z, y)` among the records of
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)`. -/
+/-- The records of {name}`IsMorseSmale.exists_homeomorph_Ico_of_isSliceChart` for the product field
+$`(X_0, -X_1)` and a flattened part {lean}`Z` of the graph of {lean}`φ` containing its points near
+{lean}`(y, φ y)`, read on the first component $`x` of the points $`(x, \varphi x)` of the graph: a
+half-open chart at {lean}`(z, (y, φ y))` among the former gives one at $`(z, y)` among the records
+of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)`. -/
 private theorem exists_homeomorph_Ico_fst_of_graph (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     (hφ : Continuous φ) {z : M × M'} {Z : Set (M × M')} (hZg : ∀ w ∈ Z, w.2 = φ w.1)
     (hZ : Z ∈ 𝓝[{w | w.2 = φ w.1}] (y, φ y)) {N : Set ((M × M') × (M × M'))} {δ : ℝ}
@@ -345,14 +369,18 @@ private theorem exists_homeomorph_Ico_fst_of_graph (hf₁ : IsMorse 𝓘(ℝ, E'
     · rw [flow_prod_neg_apply hX₀ hX₁ hf₁]
       exact Prod.ext ht₀ ht₁
 
-/-- **Half-open charts at a configuration broken once, read in the product.** Let `z` be a point
-of a trajectory of the product field `(X₀, -X₁)` from `(p, r)` to `(a, b)`, so that `z.1` lies on a
-trajectory of `X₀` from `p` to `a` and `z.2` on one of `X₁` from `b` to `r`, with
-`ind p + ind b = ind a + ind r + 1` and `ind a = ind b`, and let `y` be a point of
-`W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(b)`. Recording a point `x` of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` by the
-point `w` of the orbit of `(x, φ x)` under `(X₀, -X₁)` on the level of `z` for
-`f₀ ∘ fst - f₁ ∘ snd`, together with `x`, the configuration `(z, y)` has a neighbourhood among these
-records homeomorphic to `[0, δ)`, with `(z, y)` corresponding to `0`. -/
+/-- *Half-open charts at a configuration broken once, read in the product.* Let {lean}`z` be a point
+of a trajectory of the product field $`(X_0, -X_1)` from $`(p, r)` to $`(a, b)`, so that {lean}`z.1`
+lies on a trajectory of {lean}`X₀` from {lean}`p` to {lean}`a` and {lean}`z.2` on one of {lean}`X₁`
+from {lean}`b` to {lean}`r`, with
+$`\operatorname{ind}(p) + \operatorname{ind}(b) = \operatorname{ind}(a) + \operatorname{ind}(r) + 1`
+and $`\operatorname{ind}(a) = \operatorname{ind}(b)`, and let {lean}`y` be a point of
+$`W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(b)`. Recording a point $`x` of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` by the point $`w` of the orbit of $`(x, \varphi x)`
+under $`(X_0, -X_1)` on the level of {lean}`z` for
+$`f_0 \circ \operatorname{fst} - f_1 \circ \operatorname{snd}`, together with $`x`, the
+configuration $`(z, y)` has a neighbourhood among these records homeomorphic to $`[0, \delta)`, with
+$`(z, y)` corresponding to $`0`. -/
 private theorem exists_homeomorph_Ico_of_prod (h : IsMorseSmaleMap hX₀ hX₁ φ)
     (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E') f₁) (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ)
@@ -411,15 +439,18 @@ private theorem exists_homeomorph_Ico_of_prod (h : IsMorseSmaleMap hX₀ hX₁ �
     exists_homeomorph_Ico_fst_of_graph hf₁ hφ.continuous hZg hZnhds hδ e he hNR hN
   exact ⟨N', δ, hδ, e', he', hN'S, hN'⟩
 
-/-- **Half-open charts at the source.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted
-to Morse functions and `φ` a smooth Morse–Smale map, `a₁` a point of a trajectory of `X₀` from `p`
-to a critical point `a` with `ind p = ind a + 1`, and `y` a point of
-`W^u_{X₀}(a) ∩ φ⁻¹ W^s_{X₁}(r)`, possibly `a` itself, where `ind a = ind r`. Record a point `x` of
-the one-dimensional intersection `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` by `(w, x)`, where
-`w = (flow_{X₀} (-t) x, flow_{X₁} t (φ x))` is the point of the orbit of `(x, φ x)` under the
-product field `(X₀, -X₁)` with `f₀ w.1 - f₁ w.2 = f₀ a₁ - f₁ r`, and the configuration breaking
-at the source by `((a₁, r), y)`. Then `((a₁, r), y)` has a neighbourhood among these records
-homeomorphic to a half-open interval `[0, δ)`, with `((a₁, r), y)` corresponding to `0`. -/
+/-- *Half-open charts at the source.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients
+adapted to Morse functions and {lean}`φ` a smooth Morse–Smale map, {lean}`a₁` a point of a
+trajectory of {lean}`X₀` from {lean}`p` to a critical point {lean}`a` with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1`, and {lean}`y` a point of
+$`W^u_{X_0}(a) \cap \varphi^{-1} W^s_{X_1}(r)`, possibly {lean}`a` itself, where
+$`\operatorname{ind}(a) = \operatorname{ind}(r)`. Record a point $`x` of the one-dimensional
+intersection $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` by $`(w, x)`, where
+$`w = (\operatorname{flow}_{X_0}(-t, x), \operatorname{flow}_{X_1}(t, \varphi(x)))` is the point of
+the orbit of $`(x, \varphi x)` under the product field $`(X_0, -X_1)` with
+$`f_0(w_1) - f_1(w_2) = f_0(a_1) - f_1(r)`, and the configuration breaking at the source by
+$`((a_1, r), y)`. Then $`((a_1, r), y)` has a neighbourhood among these records homeomorphic to a
+half-open interval $`[0, \delta)`, with $`((a_1, r), y)` corresponding to $`0`. -/
 theorem exists_homeomorph_Ico_of_source (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale)
     (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ)
@@ -439,18 +470,22 @@ theorem exists_homeomorph_Ico_of_source (h : IsMorseSmaleMap hX₀ hX₁ φ) (h�
   h.exists_homeomorph_Ico_of_prod h₀ h₁ hf₀ hf₁ hφ (by omega) har (z := (a₁, r)) ha₁
     (hX₁.mem_unstableSet_inter_stableSet_self (hX₁.mfderiv_eq_zero_of_mem_stableSet hy.2)) hy
 
-/-- **Half-open charts at the target.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted
-to Morse functions and `φ` a smooth Morse–Smale map, `a₂` a point of a trajectory of `X₁` from a
-critical point `b` to `r` with `ind b = ind r + 1`, and `y` a point of
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(b)`, where `ind p = ind b`. Record a point `x` of the one-dimensional
-intersection `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(r)` by `(w, x)`, where
-`w = (flow_{X₀} (-t) x, flow_{X₁} t (φ x))` is the point of the orbit of `(x, φ x)` under the
-product field `(X₀, -X₁)` with `f₀ w.1 - f₁ w.2 = f₀ p - f₁ a₂`, and the configuration breaking
-at the target by `((p, a₂), y)`. Then `((p, a₂), y)` has a neighbourhood among these records
-homeomorphic to a half-open interval `[0, δ)`, with `((p, a₂), y)` corresponding to `0`.
+/-- *Half-open charts at the target.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients
+adapted to Morse functions and {lean}`φ` a smooth Morse–Smale map, {lean}`a₂` a point of a
+trajectory of {lean}`X₁` from a critical point {lean}`b` to {lean}`r` with
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, and {lean}`y` a point of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(b)`, where
+$`\operatorname{ind}(p) = \operatorname{ind}(b)`. Record a point $`x` of the one-dimensional
+intersection $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(r)` by $`(w, x)`, where
+$`w = (\operatorname{flow}_{X_0}(-t, x), \operatorname{flow}_{X_1}(t, \varphi(x)))` is the point of
+the orbit of $`(x, \varphi x)` under the product field $`(X_0, -X_1)` with
+$`f_0(w_1) - f_1(w_2) = f_0(p) - f_1(a_2)`, and the configuration breaking at the target by
+$`((p, a_2), y)`. Then $`((p, a_2), y)` has a neighbourhood among these records homeomorphic to a
+half-open interval $`[0, \delta)`, with $`((p, a_2), y)` corresponding to $`0`.
 
-Unlike the case of the identity (`IsMorseSmalePair.exists_homeomorph_Ico_of_target`), this is not
-the gluing at the source for reversed fields: `φ` need not be invertible. -/
+Unlike the case of the identity
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Gluing.Pair")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_Ico_of_target`),
+this is not the gluing at the source for reversed fields: {lean}`φ` need not be invertible. -/
 theorem exists_homeomorph_Ico_of_target (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale)
     (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ)
@@ -475,12 +510,13 @@ end HalfOpen
 
 section Chain
 
-/-- **Gluing a chain at the source.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to
-Morse functions and `φ` a smooth Morse–Smale map, `x 0, …, x k` a chain of critical points of `f₀`,
-consecutive ones distinct, with a point `z j` of a trajectory of `X₀` from `x j` to `x (j + 1)` for
-each `j`, and `y` a point of `W^u_{X₀}(x k) ∩ φ⁻¹ W^s_{X₁}(r)`. For all neighbourhoods `N j` of the
-points `z j` and `U` of `y`, some point of `W^u_{X₀}(x 0) ∩ φ⁻¹ W^s_{X₁}(r)` lies in `U` and its
-`X₀`-orbit passes through every `N j`. -/
+/-- *Gluing a chain at the source.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients
+adapted to Morse functions and {lean}`φ` a smooth Morse–Smale map, $`x 0, \ldots, x k` a chain of
+critical points of {lean}`f₀`, consecutive ones distinct, with a point $`z(j)` of a trajectory of
+{lean}`X₀` from $`x(j)` to $`x(j + 1)` for each $`j`, and {lean}`y` a point of
+$`W^u_{X_0}(x k) \cap \varphi^{-1} W^s_{X_1}(r)`. For all neighbourhoods $`N(j)` of the points
+$`z(j)` and {lean}`U` of {lean}`y`, some point of $`W^u_{X_0}(x 0) \cap \varphi^{-1} W^s_{X_1}(r)`
+lies in {lean}`U` and its {lean}`X₀`-orbit passes through every $`N(j)`. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem_of_source
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -501,13 +537,14 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem_of_sourc
         hR.2 hy hN hU)
     (fun j ↦ ⟨hxne j, hz j⟩) hy hN hU
 
-/-- **Gluing a chain at the target.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to
-Morse functions and `φ` a smooth Morse–Smale map, and `x 0, …, x l` a chain of critical points of
-`f₁`, consecutive ones distinct, indexed from its end: for each `j` a point `z j` lies on a
-trajectory of `X₁` from `x (j + 1)` to `x j`. Let `y` be a point of
-`W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(x l)`. For all neighbourhoods `N j` of the points `z j` and `U` of `y`,
-some point `w` of `W^u_{X₀}(p) ∩ φ⁻¹ W^s_{X₁}(x 0)` lies in `U` and the `X₁`-orbit of `φ w` passes
-through every `N j`. -/
+/-- *Gluing a chain at the target.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale pseudo-gradients
+adapted to Morse functions and {lean}`φ` a smooth Morse–Smale map, and $`x 0, \ldots, x l` a chain
+of critical points of {lean}`f₁`, consecutive ones distinct, indexed from its end: for each $`j` a
+point $`z(j)` lies on a trajectory of {lean}`X₁` from $`x(j + 1)` to $`x(j)`. Let {lean}`y` be a
+point of $`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(x l)`. For all neighbourhoods $`N(j)` of the
+points $`z(j)` and {lean}`U` of {lean}`y`, some point $`w` of
+$`W^u_{X_0}(p) \cap \varphi^{-1} W^s_{X_1}(x 0)` lies in {lean}`U` and the {lean}`X₁`-orbit of
+$`\varphi w` passes through every $`N(j)`. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem_of_target
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -528,15 +565,17 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem_of_targe
         hR.2 hy hN hU)
     (fun j ↦ ⟨hxne j, hz j⟩) hy hN hU
 
-/-- **Configurations broken at the source and at the target are limits.** Let `X₀` and `X₁` be
-Morse–Smale pseudo-gradients adapted to Morse functions and `φ` a smooth Morse–Smale map. Let
-`x 0, …, x k` be a chain of critical points of `f₀` joined by trajectories of `X₀` through points
-`z j`, from `x j` to `x (j + 1)`, and `x' 0, …, x' l` a chain of critical points of `f₁` joined by
-trajectories of `X₁` through points `z' j`, from `x' (j + 1)` to `x' j`, consecutive points of each
-chain distinct, and let `y` be a point of `W^u_{X₀}(x k) ∩ φ⁻¹ W^s_{X₁}(x' l)`. For all
-neighbourhoods `N j` of the `z j`, `N' j` of the `z' j` and `U` of `y`, some point `w` of
-`W^u_{X₀}(x 0) ∩ φ⁻¹ W^s_{X₁}(x' 0)` lies in `U`, its `X₀`-orbit passes through every `N j` and the
-`X₁`-orbit of `φ w` through every `N' j`. There is no condition on the Morse indices. -/
+/-- *Configurations broken at the source and at the target are limits.* Let {lean}`X₀` and
+{lean}`X₁` be Morse–Smale pseudo-gradients adapted to Morse functions and {lean}`φ` a smooth
+Morse–Smale map. Let $`x 0, \ldots, x k` be a chain of critical points of {lean}`f₀` joined by
+trajectories of {lean}`X₀` through points $`z(j)`, from $`x(j)` to $`x(j + 1)`, and
+$`x' 0, \ldots, x' l` a chain of critical points of {lean}`f₁` joined by trajectories of {lean}`X₁`
+through points $`z'(j)`, from $`x'(j + 1)` to $`x'(j)`, consecutive points of each chain distinct,
+and let {lean}`y` be a point of $`W^u_{X_0}(x k) \cap \varphi^{-1} W^s_{X_1}(x' l)`. For all
+neighbourhoods $`N(j)` of the $`z(j)`, $`N'(j)` of the $`z'(j)` and {lean}`U` of {lean}`y`, some
+point $`w` of $`W^u_{X_0}(x 0) \cap \varphi^{-1} W^s_{X_1}(x' 0)` lies in {lean}`U`, its
+{lean}`X₀`-orbit passes through every $`N(j)` and the {lean}`X₁`-orbit of $`\varphi w` through every
+$`N'(j)`. There is no condition on the Morse indices. -/
 theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem
     (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
@@ -567,11 +606,13 @@ theorem exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem
       hxne hz hw' hN hO
   exact ⟨w, hw, hwO.1, ⟨s, hs⟩, s', mem_iInter.1 hwO.2⟩
 
-/-- **Configurations broken at the source and at the target are limits of sequences.** Under the
-hypotheses of `IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`,
-there are points `w n` of `W^u_{X₀}(x 0) ∩ φ⁻¹ W^s_{X₁}(x' 0)` tending to `y`, and times `s j n`
-and `s' j n`, such that `flow_{X₀} (s j n) (w n)` tends to `z j` and `flow_{X₁} (s' j n) (φ (w n))`
-tends to `z' j` for each `j`. -/
+/-- *Configurations broken at the source and at the target are limits of sequences.* Under the
+hypotheses of
+{name}`IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`, there are
+points $`w(n)` of $`W^u_{X_0}(x 0) \cap \varphi^{-1} W^s_{X_1}(x' 0)` tending to {lean}`y`, and
+times $`s(j, n)` and $`s'(j, n)`, such that $`\operatorname{flow}_{X_0}(s(j, n), w(n))` tends to
+$`z(j)` and $`\operatorname{flow}_{X_1}(s'(j, n), \varphi(w(n)))` tends to $`z'(j)` for each $`j`.
+-/
 theorem exists_seq_tendsto_broken (h : IsMorseSmaleMap hX₀ hX₁ φ) (h₀ : hX₀.IsMorseSmale)
     (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E') f₁)
     (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ φ) {k l : ℕ} {x : Fin (k + 1) → M} {z : Fin k → M}

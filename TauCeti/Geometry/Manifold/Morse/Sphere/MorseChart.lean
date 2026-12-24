@@ -10,58 +10,66 @@ public import TauCeti.Geometry.Manifold.Morse.Lemma
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
 import TauCeti.Analysis.Normed.Module.Ball.UnivUnitBall
 import TauCeti.Geometry.Diffeomorphism.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit Morse charts of the height function on the sphere
 
-Let `Sⁿ` be the unit sphere of a real inner product space `E` of dimension `n + 1` and `c` a point
-of `Sⁿ`. This file writes down a chart of `Sⁿ` centred at `c` in which the height function
-`h = ⟪·, c⟫` (`TauCeti.sphereHeight c`) is exactly quadratic, and which is equivariant under
-every linear isometry of `E` fixing `c`.
+Let $`S^n` be the unit sphere of a real inner product space $`E` of dimension $`n + 1` and $`c` a
+point of $`S^n`. This file writes down a chart of $`S^n` centred at $`c` in which the height
+function $`h = \langle \cdot, c \rangle` ({name}`TauCeti.sphereHeight` of $`c`) is exactly
+quadratic, and which is equivariant under every linear isometry of $`E` fixing $`c`.
 
-The chart (`TauCeti.sphereHeightChart c`) is the stereographic projection `y` from the antipode
-`-c`, followed by the radial map `y ↦ (y / 2) / √(1 + ‖y / 2‖²)` of `ℝⁿ` onto the unit ball. A point
-with stereographic coordinate `y` has height `(4 - ‖y‖²) / (4 + ‖y‖²)`, while its chart coordinate
-`z` has `‖z‖² = ‖y‖² / (4 + ‖y‖²)`, so on the whole complement of `-c`
+The chart ({forward}`TauCeti.sphereHeightChart` centred at $`c`) is the stereographic projection
+$`y` from the antipode $`-c`, followed by the radial map
+$`y \mapsto (y / 2) / \sqrt{1 + \|y / 2\|^2}` of $`\mathbb{R}^n` onto the unit ball. A point with
+stereographic coordinate $`y` has height $`(4 - \|y\|^2) / (4 + \|y\|^2)`, while its chart
+coordinate $`z` has $`\|z\|^2 = \|y\|^2 / (4 + \|y\|^2)`, so on the whole complement of $`-c`
 
-`h = 1 - 2 ‖z‖²`
+$`h = 1 - 2 \|z\|^2`
 
-(`TauCeti.sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq`). With the coordinates `2 z`
-read in an orthonormal basis (`TauCeti.sphereHeightCoord`) this is the normal form
-`h = 1 + (1/2) Σᵢ (-1) (2 zᵢ)²` of a Morse chart at the maximum `c`
-(`TauCeti.sphereHeightMorseChartSelf`), and the chart centred at `-c` is a Morse chart at the
-minimum `-c`, with all weights `+1` (`TauCeti.sphereHeightMorseChartNeg`). Up to the factor `2`,
-the chart is Lambert's azimuthal equal-area projection.
+({forward}`TauCeti.sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq`). With the coordinates
+$`2 z` read in an orthonormal basis ({forward}`TauCeti.sphereHeightCoord`) this is the normal form
+$`h = 1 + (1/2) \Sigma_i (-1) (2 z_i)^2` of a Morse chart at the maximum $`c`
+({forward}`TauCeti.sphereHeightMorseChartSelf`), and the chart centred at $`-c` is a Morse chart at
+the minimum $`-c`, with all weights $`+1` ({forward}`TauCeti.sphereHeightMorseChartNeg`). Up to the
+factor $`2`, the chart is Lambert's azimuthal equal-area projection.
 
 Both the stereographic projection and the radial map commute with linear isometries, so a linear
-isometry `σ` of `E` fixing `c` acts in the chart by a linear isometry of `ℝⁿ`, the one by which it
-acts in the stereographic coordinates (`LinearIsometry.stereographicModelMap`)
-(`TauCeti.sphereHeightChart_unitSphereEquiv`). Consequently its differential preserves the
+isometry $`\sigma` of $`E` fixing $`c` acts in the chart by a linear isometry of $`\mathbb{R}^n`,
+the one by which it acts in the stereographic coordinates
+({name}`LinearIsometry.stereographicModelMap`)
+({forward}`TauCeti.sphereHeightChart_unitSphereEquiv`). Consequently its differential preserves the
 Euclidean inner product of chart coordinates
-(`TauCeti.inner_mfderiv_sphereHeightChart_unitSphereEquiv`). This is what allows a metric which is
-Euclidean in these Morse charts near the poles to be chosen invariant under all the symmetries of
-the height function, in `TauCeti.Geometry.Manifold.Morse.Sphere.StandardMetric`.
+({forward}`TauCeti.inner_mfderiv_sphereHeightChart_unitSphereEquiv`). This is what allows a metric
+which is Euclidean in these Morse charts near the poles to be chosen invariant under all the
+symmetries of the height function, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Sphere.StandardMetric`.
 
 ## Main definitions
 
-* `TauCeti.sphereHeightChart c`: the chart centred at `c` in which `h = 1 - 2 ‖z‖²`.
-* `TauCeti.sphereHeightCoord`: the linear coordinates `2 z` in an orthonormal basis.
-* `TauCeti.sphereHeightMorseChartSelf c`, `TauCeti.sphereHeightMorseChartNeg c`: the resulting
-  Morse charts of `TauCeti.sphereHeight c` at its maximum `c` and at its minimum `-c`.
+* {forward}`TauCeti.sphereHeightChart` centred at $`c`: the chart centred at $`c` in which
+  $`h = 1 - 2 \|z\|^2`.
+* {forward}`TauCeti.sphereHeightCoord`: the linear coordinates $`2 z` in an orthonormal basis.
+* {forward}`TauCeti.sphereHeightMorseChartSelf` at $`c`,
+  {forward}`TauCeti.sphereHeightMorseChartNeg` for $`c`: the resulting Morse charts of
+  {name}`TauCeti.sphereHeight` $`c` at its maximum $`c` and at its minimum $`-c`.
 
 ## Main results
 
-* `TauCeti.sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq`: `h = 1 - 2 ‖z‖²` on the
-  source of the chart.
-* `TauCeti.sphereHeightChart_mem_maximalAtlas`: the chart belongs to the smooth atlas.
-* `TauCeti.sphereHeightChart_unitSphereEquiv`: a linear isometry fixing `c` acts linearly and
-  isometrically in the chart.
-* `TauCeti.inner_mfderiv_sphereHeightChart_unitSphereEquiv`: its differential preserves the
+* {forward}`TauCeti.sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq`: $`h = 1 - 2 \|z\|^2`
+  on the source of the chart.
+* {forward}`TauCeti.sphereHeightChart_mem_maximalAtlas`: the chart belongs to the smooth atlas.
+* {forward}`TauCeti.sphereHeightChart_unitSphereEquiv`: a linear isometry fixing $`c` acts linearly
+  and isometrically in the chart.
+* {forward}`TauCeti.inner_mfderiv_sphereHeightChart_unitSphereEquiv`: its differential preserves the
   Euclidean inner product of the chart coordinates.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.2 (Morse charts and adapted pseudo-gradients).
 -/
 
@@ -79,9 +87,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-! ### The chart -/
 
-/-- The chart of the unit sphere centred at `c` in which the height `⟪·, c⟫` is `1 - 2 ‖z‖²`:
-the stereographic projection from the antipode `-c`, followed by the radial map
-`y ↦ (y / 2) / √(1 + ‖y / 2‖²)` onto the unit ball. -/
+/-- The chart of the unit sphere centred at {lean}`c` in which the height
+$`\langle \cdot, c \rangle` is $`1 - 2 \|z\|^2`: the stereographic projection from the antipode
+$`-c`, followed by the radial map $`y \mapsto (y / 2) / \sqrt{1 + \|y / 2\|^2}` onto the unit ball.
+-/
 def sphereHeightChart (c : sphere (0 : E) 1) :
     OpenPartialHomeomorph (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin n)) :=
   (stereographic' n (-c)).trans
@@ -98,7 +107,7 @@ theorem sphereHeightChart_symm_apply (c : sphere (0 : E) 1) (z : EuclideanSpace 
       (stereographic' n (-c)).symm ((2 : ℝ) • OpenPartialHomeomorph.univUnitBall.symm z) := by
   simp [sphereHeightChart]
 
-/-- The chart centred at `c` is defined away from the antipode `-c`. -/
+/-- The chart centred at {lean}`c` is defined away from the antipode $`-c`. -/
 @[simp]
 theorem sphereHeightChart_source (c : sphere (0 : E) 1) :
     (sphereHeightChart (n := n) c).source = {-c}ᶜ := by
@@ -110,7 +119,7 @@ theorem sphereHeightChart_target (c : sphere (0 : E) 1) :
     (sphereHeightChart (n := n) c).target = ball 0 1 := by
   simp [sphereHeightChart, OpenPartialHomeomorph.univUnitBall_target]
 
-/-- The chart is centred at `c`. -/
+/-- The chart is centred at {lean}`c`. -/
 @[simp]
 theorem sphereHeightChart_self (c : sphere (0 : E) 1) : sphereHeightChart (n := n) c c = 0 := by
   have h : stereographic' n (-c) c = 0 := by
@@ -118,7 +127,7 @@ theorem sphereHeightChart_self (c : sphere (0 : E) 1) : sphereHeightChart (n := 
   rw [sphereHeightChart_apply, h, smul_zero, OpenPartialHomeomorph.univUnitBall_apply_zero]
 
 /-- The chart belongs to the maximal smooth atlas of the sphere: it is a stereographic chart
-followed by a diffeomorphism of `ℝⁿ` onto the unit ball. -/
+followed by a diffeomorphism of $`\mathbb{R}^n` onto the unit ball. -/
 theorem sphereHeightChart_mem_maximalAtlas (c : sphere (0 : E) 1) :
     sphereHeightChart c ∈ IsManifold.maximalAtlas (𝓡 n) ∞ (sphere (0 : E) 1) := by
   have hA : stereographic' n (-c) ∈ IsManifold.maximalAtlas (𝓡 n) ∞ (sphere (0 : E) 1) :=
@@ -141,8 +150,8 @@ theorem sphereHeightChart_mem_maximalAtlas (c : sphere (0 : E) 1) :
     · intro z _
       exact sphereHeightChart_symm_apply c z
 
-/-- The squared norm of the chart coordinate `z` of a point with stereographic coordinate `y`
-from `-c` is `‖y‖² / (4 + ‖y‖²)`. -/
+/-- The squared norm of the chart coordinate $`z` of a point with stereographic coordinate $`y`
+from $`-c` is $`\|y\|^2 / (4 + \|y\|^2)`. -/
 theorem norm_sphereHeightChart_sq (c x : sphere (0 : E) 1) :
     ‖sphereHeightChart (n := n) c x‖ ^ 2 =
       ‖stereographic' n (-c) x‖ ^ 2 / (4 + ‖stereographic' n (-c) x‖ ^ 2) := by
@@ -153,8 +162,8 @@ theorem norm_sphereHeightChart_sq (c x : sphere (0 : E) 1) :
   field_simp
   ring
 
-/-- **The height is quadratic in the chart.** On the source of the chart centred at `c`, the
-height `⟪·, c⟫` is `1 - 2 ‖z‖²` in the chart coordinate `z`. -/
+/-- *The height is quadratic in the chart.* On the source of the chart centred at {lean}`c`, the
+height $`\langle \cdot, c \rangle` is $`1 - 2 \|z\|^2` in the chart coordinate $`z`. -/
 theorem sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq (c : sphere (0 : E) 1)
     {x : sphere (0 : E) 1} (hx : x ∈ (sphereHeightChart (n := n) c).source) :
     sphereHeight c x = 1 - 2 * ‖sphereHeightChart (n := n) c x‖ ^ 2 := by
@@ -172,7 +181,7 @@ theorem sphereHeight_eq_one_sub_two_mul_norm_sphereHeightChart_sq (c : sphere (0
 /-! ### The Morse charts -/
 
 /-- The linear coordinates of the Morse charts: twice the coordinates in the standard orthonormal
-basis of `ℝⁿ`, so that `2 ‖z‖² = (1/2) Σᵢ (2 zᵢ)²`. -/
+basis of $`\mathbb{R}^n`, so that $`2 \|z\|^2 = (1/2) \Sigma_i (2 z_i)^2`. -/
 def sphereHeightCoord :
     EuclideanSpace ℝ (Fin n) ≃ₗ[ℝ] (Fin (finrank ℝ (EuclideanSpace ℝ (Fin n))) → ℝ) :=
   ((stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin n))).repr.toLinearEquiv.trans
@@ -199,9 +208,10 @@ theorem dotProduct_sphereHeightCoord (z w : EuclideanSpace ℝ (Fin n)) :
   rw [real_inner_comm z]
   ring
 
-/-- **A Morse chart of the height at its maximum.** The chart `TauCeti.sphereHeightChart c` with
-the coordinates `TauCeti.sphereHeightCoord` and all weights `-1` is a Morse chart of
-`TauCeti.sphereHeight c` at `c`: there `h = 1 - (1/2) Σᵢ (2 zᵢ)²`. -/
+/-- *A Morse chart of the height at its maximum.* The chart {forward}`TauCeti.sphereHeightChart`
+centred at $`c` with the coordinates {name}`TauCeti.sphereHeightCoord` and all weights $`-1` is a
+Morse chart of {lean}`TauCeti.sphereHeight c` at {lean}`c`: there
+$`h = 1 - (1/2) \Sigma_i (2 z_i)^2`. -/
 def sphereHeightMorseChartSelf (c : sphere (0 : E) 1) :
     MorseChart (EuclideanSpace ℝ (Fin n)) (sphereHeight c) c where
   toChart := sphereHeightChart c
@@ -233,9 +243,10 @@ theorem sphereHeightMorseChartSelf_weight (c : sphere (0 : E) 1) :
     (sphereHeightMorseChartSelf (n := n) c).weight = fun _ ↦ -1 :=
   (rfl)
 
-/-- **A Morse chart of the height at its minimum.** The chart `TauCeti.sphereHeightChart (-c)`
-with the coordinates `TauCeti.sphereHeightCoord` and all weights `1` is a Morse chart of
-`TauCeti.sphereHeight c` at `-c`: there `h = -1 + (1/2) Σᵢ (2 zᵢ)²`. -/
+/-- *A Morse chart of the height at its minimum.* The chart
+{lean}`TauCeti.sphereHeightChart (n := n) (-c)` with the coordinates
+{name}`TauCeti.sphereHeightCoord` and all weights $`1` is a Morse chart of
+{lean}`TauCeti.sphereHeight c` at $`-c`: there $`h = -1 + (1/2) \Sigma_i (2 z_i)^2`. -/
 def sphereHeightMorseChartNeg (c : sphere (0 : E) 1) :
     MorseChart (EuclideanSpace ℝ (Fin n)) (sphereHeight c) (-c) where
   toChart := sphereHeightChart (-c)
@@ -277,15 +288,15 @@ section Equivariance
 
 variable {σ : E ≃ₗᵢ[ℝ] E}
 
-/-- A linear isometry fixing `c` also fixes `-c` as a point of the sphere. -/
+/-- A linear isometry fixing {lean}`c` also fixes $`-c` as a point of the sphere. -/
 private theorem toLinearIsometry_unitSphereMap_neg (c : sphere (0 : E) 1) (hσ : σ c = c) :
     σ.toLinearIsometry.unitSphereMap (-c) = -c := by
   rw [LinearIsometry.unitSphereMap_neg,
     show σ.toLinearIsometry.unitSphereMap c = c from Subtype.ext (by simpa using hσ)]
 
-/-- **The chart is equivariant.** A linear isometry `σ` of `E` fixing `c` acts in the chart
-centred at `c` by the linear isometry of `ℝⁿ` by which it acts in the stereographic coordinates
-from `-c`. -/
+/-- *The chart is equivariant.* A linear isometry {lean}`σ` of {lean}`E` fixing {lean}`c` acts in
+the chart centred at {lean}`c` by the linear isometry of $`\mathbb{R}^n` by which it acts in the
+stereographic coordinates from $`-c`. -/
 theorem sphereHeightChart_unitSphereEquiv (c : sphere (0 : E) 1) (hσ : σ c = c)
     (x : sphere (0 : E) 1) :
     sphereHeightChart (n := n) c (σ.unitSphereEquiv x) =
@@ -297,8 +308,8 @@ theorem sphereHeightChart_unitSphereEquiv (c : sphere (0 : E) 1) (hσ : σ c = c
   rw [sphereHeightChart_apply, sphereHeightChart_apply, hx, h, ← LinearIsometry.map_smul,
     OpenPartialHomeomorph.univUnitBall_linearIsometry_apply]
 
-/-- The differential of a linear isometry `σ` fixing `c`, read in the chart centred at `c`, is the
-linear isometry by which `σ` acts in the chart. -/
+/-- The differential of a linear isometry {lean}`σ` fixing {lean}`c`, read in the chart centred at
+{lean}`c`, is the linear isometry by which {lean}`σ` acts in the chart. -/
 theorem mfderiv_sphereHeightChart_unitSphereEquiv (c : sphere (0 : E) 1) (hσ : σ c = c)
     {x : sphere (0 : E) 1} (hx : x ∈ (sphereHeightChart (n := n) c).source)
     (v : TangentSpace (𝓡 n) x) :
@@ -332,9 +343,9 @@ theorem mfderiv_sphereHeightChart_unitSphereEquiv (c : sphere (0 : E) 1) (hσ : 
   rw [mfderiv_comp x hdσx hdσ, mfderiv_comp x hT hdx, ContinuousLinearMap.mfderiv_eq] at h
   exact congrArg (fun L ↦ L v) h
 
-/-- **Linear isometries fixing the centre preserve the Euclidean metric of the chart.** The
-differential of a linear isometry `σ` of `E` fixing `c` preserves the Euclidean inner product of
-the coordinates of the chart centred at `c`. -/
+/-- *Linear isometries fixing the centre preserve the Euclidean metric of the chart.* The
+differential of a linear isometry {lean}`σ` of {lean}`E` fixing {lean}`c` preserves the Euclidean
+inner product of the coordinates of the chart centred at {lean}`c`. -/
 theorem inner_mfderiv_sphereHeightChart_unitSphereEquiv (c : sphere (0 : E) 1) (hσ : σ c = c)
     {x : sphere (0 : E) 1} (hx : x ∈ (sphereHeightChart (n := n) c).source)
     (v w : TangentSpace (𝓡 n) x) :

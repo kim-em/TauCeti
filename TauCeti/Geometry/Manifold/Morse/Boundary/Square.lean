@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The square of the mod-two Morse boundary on a compact manifold counts broken trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold and `X` an adapted pseudo-gradient
-satisfying the Morse–Smale condition. For critical points `p` and `r` whose Morse indices differ by
-two, a *broken trajectory* from `p` to `r` is a pair of trajectories, from `p` to a critical point
-`q` of the intermediate index and from `q` to `r`. Representing each component by its point on the
-middle level between its ends, the broken trajectories form the set
-`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet` of triples `(q, z₁, z₂)`.
+Let $`f` be a Morse function on a compact boundaryless manifold and $`X` an adapted pseudo-gradient
+satisfying the Morse–Smale condition. For critical points $`p` and $`r` whose Morse indices differ
+by two, a _broken trajectory_ from $`p` to $`r` is a pair of trajectories, from $`p` to a critical
+point $`q` of the intermediate index and from $`q` to $`r`. Representing each component by its point
+on the middle level between its ends, the broken trajectories form the set
+{forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet` of triples $`(q, z_1, z_2)`.
 
-This set is finite, and the `r`-coefficient of `∂ (∂ p)` is its cardinality modulo two.
-Consequently `∂ ∘ ∂ = 0` holds exactly when every set of broken index-two trajectories has even
-cardinality. This is the algebraic half of `∂² = 0`. The geometric half, that broken trajectories
-are the boundary points of a compact one-dimensional manifold of trajectories and therefore come in
-pairs, needs the compactification and gluing of index-two trajectory spaces; it is proved in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`.
+This set is finite, and the $`r`-coefficient of $`\partial (\partial p)` is its cardinality modulo
+two. Consequently $`\partial \circ \partial = 0` holds exactly when every set of broken index-two
+trajectories has even cardinality. This is the algebraic half of $`\partial^2 = 0`. The geometric
+half, that broken trajectories are the boundary points of a compact one-dimensional manifold of
+trajectories and therefore come in pairs, needs the compactification and gluing of index-two
+trajectory spaces; it is proved in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`.
 
-This is the manifold form of `TauCeti.Analysis.Calculus.Morse.Boundary.Square`.
+This is the manifold form of {module -checked}`TauCeti.Analysis.Calculus.Morse.Boundary.Square`.
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseBrokenTrajectorySet`: the broken index-two trajectories from `p` to `r`.
-* `IsMorseSmale.finite_morseBrokenTrajectorySet`: there are finitely many.
-* `IsMorseSmale.morseBoundary_morseBoundary_single_apply`: the coefficients of `∂ (∂ p)` count
-  broken trajectories modulo two.
-* `IsMorseSmale.morseBoundary_comp_morseBoundary_eq_zero_iff`: `∂ ∘ ∂ = 0` exactly when every set
-  of broken trajectories has even cardinality.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySet)}`morseBrokenTrajectorySet`:
+  the broken index-two trajectories from $`p` to $`r`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_morseBrokenTrajectorySet)}`IsMorseSmale.finite_morseBrokenTrajectorySet`:
+  there are finitely many.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_morseBoundary_single_apply)}`IsMorseSmale.morseBoundary_morseBoundary_single_apply`:
+  the coefficients of $`\partial (\partial p)` count broken trajectories modulo two.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBoundary_comp_morseBoundary_eq_zero_iff)}`IsMorseSmale.morseBoundary_comp_morseBoundary_eq_zero_iff`:
+  $`\partial \circ \partial = 0` exactly when every set of broken trajectories has even cardinality.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
-  Chapter 4 (the Morse complex): the proof that `∂ ∘ ∂ = 0` counts the coefficient of `r` in
-  `∂ (∂ p)` as the number of broken trajectories from `p` to `r`.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014, Chapter 4
+  (the Morse complex): the proof that $`\partial \circ \partial = 0` counts the coefficient of $`r`
+  in $`\partial (\partial p)` as the number of broken trajectories from $`p` to $`r`.
 -/
 
 public section
@@ -61,10 +67,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- The broken index-two trajectories from `p` to `r`: triples `(q, z₁, z₂)` of a critical point
-`q` whose Morse index lies one below that of `p` and one above that of `r`, a point `z₁` on the
-middle-level slice of trajectories from `p` to `q`, and a point `z₂` on the middle-level slice of
-trajectories from `q` to `r`. -/
+/-- The broken index-two trajectories from {lean}`p` to {lean}`r`: triples $`(q, z_1, z_2)` of a
+critical point $`q` whose Morse index lies one below that of {lean}`p` and one above that of
+{lean}`r`, a point $`z_1` on the middle-level slice of trajectories from {lean}`p` to $`q`, and a
+point $`z_2` on the middle-level slice of trajectories from $`q` to {lean}`r`. -/
 def morseBrokenTrajectorySet (p r : M) : Set (criticalPoints 𝓘(ℝ, E) f × M × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f x.1 + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f x.1 = manifoldMorseIndex 𝓘(ℝ, E) f r + 1 ∧
@@ -84,7 +90,7 @@ namespace IsMorseSmale
 variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
 
 include h hf in
-/-- **Finitely many broken trajectories.** Under the Morse–Smale condition, there are finitely
+/-- *Finitely many broken trajectories.* Under the Morse–Smale condition, there are finitely
 many broken index-two trajectories between two critical points. -/
 theorem finite_morseBrokenTrajectorySet (p r : criticalPoints 𝓘(ℝ, E) f) :
     (hX.morseBrokenTrajectorySet p r).Finite := by
@@ -92,9 +98,9 @@ theorem finite_morseBrokenTrajectorySet (p r : criticalPoints 𝓘(ℝ, E) f) :
   exact finite_setOf_and_and_mem_and_mem (fun _ ↦ h.finite_morseTrajectorySlice hf)
     fun _ ↦ h.finite_morseTrajectorySlice hf
 
-/-- **`∂ ∘ ∂` counts broken trajectories.** The `r`-coefficient of the boundary of the boundary
-of a critical point `p` is the number of broken index-two trajectories from `p` to `r`, modulo
-two. -/
+/-- *$`\partial \circ \partial` counts broken trajectories.* The {lean}`r`-coefficient of the
+boundary of the boundary of a critical point {lean}`p` is the number of broken index-two
+trajectories from {lean}`p` to {lean}`r`, modulo two. -/
 theorem morseBoundary_morseBoundary_single_apply (p r : criticalPoints 𝓘(ℝ, E) f) :
     h.morseBoundary hf (h.morseBoundary hf (Finsupp.single p 1)) r =
       ((hX.morseBrokenTrajectorySet p r).ncard : ZMod 2) := by
@@ -115,8 +121,8 @@ theorem morseBoundary_morseBoundary_single_apply (p r : criticalPoints 𝓘(ℝ,
   · rw [morseBoundary_single_apply, one_mul,
       h.morseBoundaryCoeff_eq_zero_of_morseIndex_ne_add_one hf hind]
 
-/-- **`∂² = 0` reduces to counting broken trajectories.** The mod-two Morse boundary squares to
-zero exactly when, between any two critical points, the number of broken index-two trajectories
+/-- *$`\partial^2 = 0` reduces to counting broken trajectories.* The mod-two Morse boundary squares
+to zero exactly when, between any two critical points, the number of broken index-two trajectories
 is even. -/
 theorem morseBoundary_comp_morseBoundary_eq_zero_iff :
     h.morseBoundary hf ∘ₗ h.morseBoundary hf = 0 ↔

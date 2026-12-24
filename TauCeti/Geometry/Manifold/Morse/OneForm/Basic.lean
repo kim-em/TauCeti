@@ -11,13 +11,16 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 public import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse closed one-forms
 
-A smooth closed real one-form is Morse when its zeros are nondegenerate critical points
-of local potentials. `IsMorseOneForm` uses the actual alternating cotangent fibers and local
-primitives; it imposes no condition on trajectories or periodic orbits.
+A smooth closed real one-form is Morse when its zeros are nondegenerate critical points of local
+potentials. {forward (full := TauCeti.IsMorseOneForm)}`IsMorseOneForm` uses the actual alternating
+cotangent fibers and local primitives; it imposes no condition on trajectories or periodic orbits.
 
 Two local primitives differ locally by a constant. Their critical Hessians and Morse indices
 therefore agree, and nondegeneracy can be checked with any local primitive. Zeros of a Morse
@@ -25,15 +28,16 @@ one-form are isolated and there are finitely many in every compact set. On a smo
 boundaryless manifold, the exact-form comparison identifies this notion with the existing
 Morse-function predicate.
 
-Morse one-forms pull back along smooth local diffeomorphisms, and descend along surjective ones.
-If `π` is a smooth local diffeomorphism and `g` is a potential with `dg = π^* α` for a Morse
-one-form `α`, then `g` is a Morse function whose critical set is the preimage under `π` of the
-zeros of `α`, with the Morse index at `x` equal to that of any local primitive of `α` at `π x`.
+Morse one-forms pull back along smooth local diffeomorphisms, and descend along surjective ones. If
+$`\pi` is a smooth local diffeomorphism and $`g` is a potential with $`dg = \pi^* \alpha` for a
+Morse one-form $`\alpha`, then $`g` is a Morse function whose critical set is the preimage under
+$`\pi` of the zeros of $`\alpha`, with the Morse index at $`x` equal to that of any local primitive
+of $`\alpha` at $`\pi x`.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*,
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_,
   Forum Math. 14 (2002), Section 2.
 -/
 
@@ -190,8 +194,9 @@ section Pullback
 
 variable {N : Type*} [TopologicalSpace N] {π : N → M} {g : N → ℝ}
 
-/-- **Critical points of a lifted potential.** If `π` is a local diffeomorphism and `g` is a
-function with `dg = π^* α`, the critical points of `g` are the preimages of the zeros of `α`. -/
+/-- *Critical points of a lifted potential.* If {lean}`π` is a local diffeomorphism and {lean}`g` is
+a function with $`dg = \pi^* \alpha`, the critical points of {lean}`g` are the preimages of the
+zeros of {lean}`α`. -/
 theorem _root_.IsLocalDiffeomorph.criticalPoints_eq_preimage_of_mextDeriv_eq_mpullback
     {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [ChartedSpace H' N] {n : WithTop ℕ∞}
@@ -204,7 +209,7 @@ theorem _root_.IsLocalDiffeomorph.criticalPoints_eq_preimage_of_mextDeriv_eq_mpu
 
 variable [ChartedSpace H N] [IsManifold I ∞ M] [IsManifold I ∞ N] [I.Boundaryless]
 
-/-- **Morse one-forms pull back along local diffeomorphisms.** The pullback of a Morse one-form
+/-- *Morse one-forms pull back along local diffeomorphisms.* The pullback of a Morse one-form
 along a smooth local diffeomorphism is a Morse one-form. -/
 theorem IsMorseOneForm.mpullback (hα : IsMorseOneForm α) (hπ : IsLocalDiffeomorph I I ∞ π) :
     IsMorseOneForm (mpullback I I π α) := by
@@ -218,8 +223,8 @@ theorem IsMorseOneForm.mpullback (hα : IsMorseOneForm α) (hπ : IsLocalDiffeom
   exact ⟨f ∘ π, π ⁻¹' U, hxU, hf.mpullback (hπ.contMDiff.mdifferentiable (by simp)),
     ((hπ x).isManifoldNondegenerateCriticalPoint_comp_iff (by simp)).2 hcrit⟩
 
-/-- **Morse one-forms descend along surjective local diffeomorphisms.** For a surjective smooth
-local diffeomorphism `π`, a one-form is Morse exactly when its pullback along `π` is. -/
+/-- *Morse one-forms descend along surjective local diffeomorphisms.* For a surjective smooth
+local diffeomorphism {lean}`π`, a one-form is Morse exactly when its pullback along {lean}`π` is. -/
 theorem _root_.IsLocalDiffeomorph.isMorseOneForm_mpullback_iff
     (hπ : IsLocalDiffeomorph I I ∞ π) (hsurj : Function.Surjective π) :
     IsMorseOneForm (TauCeti.mpullback I I π α) ↔ IsMorseOneForm α := by
@@ -248,18 +253,19 @@ theorem _root_.IsLocalDiffeomorph.isMorseOneForm_mpullback_iff
   exact h.isManifoldNondegenerateCriticalPoint
     (hf.mpullback (hπ.contMDiff.mdifferentiable (by simp))) hxU hx
 
-/-- **A lifted potential is Morse.** If `π` is a smooth local diffeomorphism, `α` is a Morse
-one-form and `g` is a smooth function with `dg = π^* α`, then `g` is a Morse function. -/
+/-- *A lifted potential is Morse.* If {lean}`π` is a smooth local diffeomorphism, {lean}`α` is a
+Morse one-form and {lean}`g` is a smooth function with $`dg = \pi^* \alpha`, then {lean}`g` is a
+Morse function. -/
 theorem IsMorseOneForm.isMorse_of_mextDeriv_eq_mpullback (hα : IsMorseOneForm α)
     (hπ : IsLocalDiffeomorph I I ∞ π) (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hdg : mextDeriv (RoughForm.ofFunction I g) = TauCeti.mpullback I I π α) : IsMorse I g :=
   (isMorseOneForm_mextDeriv_ofFunction_iff hg).mp (hdg ▸ hα.mpullback hπ)
 
 omit [IsManifold I ∞ M] in
-/-- **Morse indices of a lifted potential.** If `π` is a smooth local diffeomorphism and `g` is a
-differentiable function with `dg = π^* α`, then at a point `x` over a zero of `α` the Morse index
-of `g` is the Morse index at `π x` of any local primitive of `α` which is `C²` at `π x`. The
-zero need not be nondegenerate. -/
+/-- *Morse indices of a lifted potential.* If {lean}`π` is a smooth local diffeomorphism and
+{lean}`g` is a differentiable function with $`dg = \pi^* \alpha`, then at a point {lean}`x` over a
+zero of {lean}`α` the Morse index of {lean}`g` is the Morse index at {lean}`π x` of any local
+primitive of {lean}`α` which is $`C^2` at {lean}`π x`. The zero need not be nondegenerate. -/
 theorem _root_.IsLocalDiffeomorph.manifoldMorseIndex_eq_of_mextDeriv_eq_mpullback
     (hπ : IsLocalDiffeomorph I I ∞ π) (hg : MDifferentiable I 𝓘(ℝ) g)
     (hdg : mextDeriv (RoughForm.ofFunction I g) = TauCeti.mpullback I I π α) {x : N}
@@ -270,10 +276,10 @@ theorem _root_.IsLocalDiffeomorph.manifoldMorseIndex_eq_of_mextDeriv_eq_mpullbac
       (hf.mpullback (hπ.contMDiff.mdifferentiable (by simp))) (mem_univ x) hxU,
     (hπ x).manifoldMorseIndex_comp (by simp) hf₂ ((hf.eq_zero_iff_mem_criticalPoints hxU).1 hx)]
 
-/-- **Morse indices of a lifted potential of a Morse one-form.** If `π` is a smooth local
-diffeomorphism, `α` is a Morse one-form and `g` is a differentiable function with `dg = π^* α`,
-then at a point `x` over a zero of `α` the Morse index of `g` is the Morse index at `π x` of any
-local primitive of `α`. -/
+/-- *Morse indices of a lifted potential of a Morse one-form.* If {lean}`π` is a smooth local
+diffeomorphism, {lean}`α` is a Morse one-form and {lean}`g` is a differentiable function with
+$`dg = \pi^* \alpha`, then at a point {lean}`x` over a zero of {lean}`α` the Morse index of
+{lean}`g` is the Morse index at {lean}`π x` of any local primitive of {lean}`α`. -/
 theorem IsMorseOneForm.manifoldMorseIndex_eq_of_mextDeriv_eq_mpullback (hα : IsMorseOneForm α)
     (hπ : IsLocalDiffeomorph I I ∞ π) (hg : MDifferentiable I 𝓘(ℝ) g)
     (hdg : mextDeriv (RoughForm.ofFunction I g) = TauCeti.mpullback I I π α) {x : N}

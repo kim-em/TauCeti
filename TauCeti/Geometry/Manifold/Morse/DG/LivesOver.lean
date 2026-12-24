@@ -7,47 +7,50 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.LivesOver
 public import TauCeti.Geometry.Manifold.Morse.DG.Fibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes living over the fundamental class, read on the DG Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient, `θ : M → Y` a map sending every critical point to one point `y₀`, and `Γ` a cell
-chain system on the Latour cells. Suppose `hε`: the augmentation of the DG Morse complex with
-loop-chain coefficients, formed from the cells of `Γ` evaluated into the Moore paths from `y₀`, is a
-quasi-isomorphism onto `R`. This is a hypothesis on the chosen chain system, not a consequence of
-the contractibility of the based path space. Under it the Barraud–Cornea cocycle with the evaluated
-Latour cells is a Brown model at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`). Its fibration comparison is the Morse
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient, $`\theta : M \to Y` a map sending every critical point to one point $`y_0`, and
+$`\Gamma` a cell chain system on the Latour cells. Suppose that the augmentation of the DG Morse
+complex with loop-chain coefficients, formed from the cells of $`\Gamma` evaluated into the Moore
+paths from $`y_0`, is a quasi-isomorphism onto $`R`. This is a hypothesis on the chosen chain
+system, not a consequence of the contractibility of the based path space. Under it the
+Barraud–Cornea cocycle with the evaluated Latour cells is a Brown model at $`y_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`). Its fibration comparison is the Morse
 fibration comparison
 
-`Ψ : C_*(F'_{y₀}) ⊗ ⟨Crit f⟩ → C_*(Z')`
+$`\Psi : C_*(F'_{y_0}) \otimes \langle \operatorname{Crit}(f) \rangle \to C_*(Z')`
 
-from the DG Morse complex with coefficients in the chains on the fibre of the Moore-path
-replacement `Z'` of a map `p : Z → Y` (`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`).
+from the DG Morse complex with coefficients in the chains on the fibre of the Moore-path replacement
+$`Z'` of a map $`p : Z \to Y` ({name}`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`).
 
-Let `Y` carry a CW structure whose `n`-skeleton is all of `Y`, with a single `n`-cell `j`, and
-suppose that the critical points of `f` have index at most `n`, with a single critical point
-`x_max` of index `n`, as for a Morse function on a closed `n`-manifold with a unique maximum. Then
-the classes of the total space living over the fundamental class of the base
-(`TauCeti.LivesOverFundamentalClass`, localized at the fibre over the centre of `j`) are read off
-the DG Morse complex: for a cycle `u` of the DG Morse complex, the class of `Ψ u` lives over the
-fundamental class exactly when the coefficient `u_{x_max}` of `u` at the maximum is not a boundary
-of `C_*(F'_{y₀})`, and for a Hurewicz fibration `p` the same holds for the classes of `Z` itself.
-This is the chain characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.5) on
-the DG Morse complex, for the DG local system of chains on the fibre (their Example 2.4). It is the
-Morse case of the same statement for every Brown model
-(`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`), which compares the Morse model
-with Brown's model of the CW structure.
+Let $`Y` carry a CW structure whose $`n`-skeleton is all of $`Y`, with a single $`n`-cell $`j`, and
+suppose that the critical points of $`f` have index at most $`n`, with a single critical point
+$`x_{\max}` of index $`n`, as for a Morse function on a closed $`n`-manifold with a unique maximum.
+Then the classes of the total space living over the fundamental class of the base
+({name}`TauCeti.LivesOverFundamentalClass`, localized at the fibre over the centre of $`j`) are read
+off the DG Morse complex: for a cycle $`u` of the DG Morse complex, the class of $`\Psi u` lives
+over the fundamental class exactly when the coefficient $`u_{x_{\max}}` of $`u` at the maximum is
+not a boundary of $`C_*(F'_{y_0})`, and for a Hurewicz fibration $`p` the same holds for the classes
+of $`Z` itself. This is the chain characterization of Barraud, Damian, Humilière and Oancea
+(Proposition 2.5) on the DG Morse complex, for the DG local system of chains on the fibre (their
+Example 2.4). It is the Morse case of the same statement for every Brown model
+({name}`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`), which compares the Morse
+model with Brown's model of the CW structure.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `livesOverFundamentalClass_endpoint_iff_notMem_range_of_morseFibrationComparison`: the criterion
-  for the classes of the Moore-path replacement `Z'`, for any map `p`.
-* `livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison`: the criterion for the
-  classes of `Z`, for a Hurewicz fibration `p`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.livesOverFundamentalClass_endpoint_iff_notMem_range_of_morseFibrationComparison)}`livesOverFundamentalClass_endpoint_iff_notMem_range_of_morseFibrationComparison`:
+  the criterion for the classes of the Moore-path replacement $`Z'`, for any map $`p`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison)}`livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison`:
+  the criterion for the classes of $`Z`, for a Hurewicz fibration $`p`.
 
 ## References
 
@@ -98,19 +101,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Z : Type} [TopologicalSpace Z] {p : C(Z, Y)}
 
 include hε hτ in
-/-- **The chain characterization of classes living over the fundamental class, on the Moore-path
-replacement, read on the DG Morse complex** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for
-the chains on the fibre). Suppose `hε`, the hypothesis of
-`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`: the augmentation of the DG Morse complex with
-loop-chain coefficients, formed from the evaluated Latour cells of `Γ`, is a quasi-isomorphism onto
-`R`. Let `W ⊆ Y` be a CW complex whose `n`-skeleton is all of `Y`, with a single `n`-cell `j`, such
-that Moore paths from `y₀` to the centres of its cells exist (`hτ`), and suppose that the critical
-points of `f` have index at most `n`, with a single critical point `x_max` of index `n`. Let `u` be
-a cycle of the DG Morse complex with coefficients in the chains on the fibre `F'_{y₀}` of a map
-`p : Z → Y`, whose image under the Morse fibration comparison is a cubical `k`-cycle `z` of the
-Moore-path replacement `Z'`. Then the singular class of `z` lives over the fundamental class at the
-centre of `j`, for the end point map `Z' → Y`, exactly when the coefficient of `u` at `x_max` is not
-a boundary of the chains on `F'_{y₀}`. -/
+/-- *The chain characterization of classes living over the fundamental class, on the Moore-path
+replacement, read on the DG Morse complex* (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for
+the chains on the fibre). Suppose {lean}`hε`, the hypothesis of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`: the augmentation of the DG Morse complex
+with loop-chain coefficients, formed from the evaluated Latour cells of {lean}`Γ`, is a
+quasi-isomorphism onto {lean}`R`. Let $`W \subseteq Y` be a CW complex whose {lean}`n`-skeleton is
+all of {lean}`Y`, with a single {lean}`n`-cell {lean}`j`, such that Moore paths from {lean}`y₀` to
+the centres of its cells exist ({lean}`hτ`), and suppose that the critical points of {lean}`f` have
+index at most {lean}`n`, with a single critical point $`x_{\max}` of index {lean}`n`. Let {lean}`u`
+be a cycle of the DG Morse complex with coefficients in the chains on the fibre $`F'_{y_0}` of a map
+$`p : Z \to Y`, whose image under the Morse fibration comparison is a cubical {lean}`k`-cycle
+{lean}`z` of the Moore-path replacement $`Z'`. Then the singular class of {lean}`z` lives over the
+fundamental class at the centre of {lean}`j`, for the end point map $`Z' \to Y`, exactly when the
+coefficient of {lean}`u` at $`x_{\max}` is not a boundary of the chains on $`F'_{y_0}`. -/
 theorem livesOverFundamentalClass_endpoint_iff_notMem_range_of_morseFibrationComparison {n : ℕ}
     (hB : (skeletonLT W ((n + 1 : ℕ) : ℕ∞) : Set Y) = univ) [Subsingleton (cell W n)]
     (j : cell W n) (hind : ∀ x, ind x ≤ n) {xmax : criticalPoints 𝓘(ℝ, E) f} (hx : ind xmax = n)
@@ -136,19 +140,21 @@ theorem livesOverFundamentalClass_endpoint_iff_notMem_range_of_morseFibrationCom
     (hX.morseBrownModel h hf hc hdense hθ K Γ hε) hB j hind hx hxu hu z hz
 
 include hε hτ in
-/-- **The chain characterization of classes living over the fundamental class, read on the DG Morse
-complex** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre). Suppose
-`hε`, the hypothesis of `TauCeti.IsAdaptedPseudoGradient.morseBrownModel`: the augmentation of the
-DG Morse complex with loop-chain coefficients, formed from the evaluated Latour cells of `Γ`, is a
-quasi-isomorphism onto `R`. Let `p : Z → Y` be a Hurewicz fibration and `W ⊆ Y` a CW complex whose
-`n`-skeleton is all of `Y`, with a single `n`-cell `j`, such that Moore paths from `y₀` to the
-centres of its cells exist (`hτ`), and suppose that the critical points of `f` have index at most
-`n`, with a single critical point `x_max` of index `n`. Let `u` be a cycle of the DG Morse complex
-with coefficients in the chains on the fibre `F'_{y₀}` of the Moore-path replacement `Z'`, whose
-image under the Morse fibration comparison is a cubical `k`-cycle `z` of `Z'`. A class `α ∈ Hₖ(Z)`
-whose image under the inclusion `Z → Z'` is the singular class of `z` lives over the fundamental
-class at the centre of `j` exactly when the coefficient of `u` at `x_max` is not a boundary of the
-chains on `F'_{y₀}`, that is, when its class in the homology of the fibre is nonzero. -/
+/-- *The chain characterization of classes living over the fundamental class, read on the DG Morse
+complex* (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre). Suppose
+{lean}`hε`, the hypothesis of {name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`: the
+augmentation of the DG Morse complex with loop-chain coefficients, formed from the evaluated Latour
+cells of {lean}`Γ`, is a quasi-isomorphism onto {lean}`R`. Let $`p : Z \to Y` be a Hurewicz
+fibration and $`W \subseteq Y` a CW complex whose {lean}`n`-skeleton is all of {lean}`Y`, with a
+single {lean}`n`-cell {lean}`j`, such that Moore paths from {lean}`y₀` to the centres of its cells
+exist ({lean}`hτ`), and suppose that the critical points of {lean}`f` have index at most {lean}`n`,
+with a single critical point $`x_{\max}` of index {lean}`n`. Let {lean}`u` be a cycle of the DG
+Morse complex with coefficients in the chains on the fibre $`F'_{y_0}` of the Moore-path replacement
+$`Z'`, whose image under the Morse fibration comparison is a cubical {lean}`k`-cycle {lean}`z` of
+$`Z'`. A class $`\alpha \in H_k(Z)` whose image under the inclusion $`Z \to Z'` is the singular
+class of {lean}`z` lives over the fundamental class at the centre of {lean}`j` exactly when the
+coefficient of {lean}`u` at $`x_{\max}` is not a boundary of the chains on $`F'_{y_0}`, that is,
+when its class in the homology of the fibre is nonzero. -/
 theorem livesOverFundamentalClass_iff_notMem_range_of_morseFibrationComparison
     (hp : IsHurewiczFibration.{0} p) {n : ℕ}
     (hB : (skeletonLT W ((n + 1 : ℕ) : ℕ∞) : Set Y) = univ) [Subsingleton (cell W n)]

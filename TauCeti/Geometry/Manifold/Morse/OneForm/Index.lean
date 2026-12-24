@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.OneForm.Basic
 
+set_option doc.verso true
+
 /-!
 # The index of a zero of a Morse one-form
 
@@ -17,7 +19,7 @@ For an exact form it agrees with the manifold Morse index of the potential.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
 -/
 
 public section

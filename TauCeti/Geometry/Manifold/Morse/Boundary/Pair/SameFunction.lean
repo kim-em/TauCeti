@@ -10,76 +10,92 @@ public import TauCeti.LinearAlgebra.Finsupp.Transvection
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.Morse.Bott.Flow
 import TauCeti.LinearAlgebra.Finsupp.TriangularIntMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two pseudo-gradients of one Morse function, and handle slides
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, and `X₀`, `X₁` two Morse–Smale
-pseudo-gradients adapted to `f` forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), with orientation data `𝔬₀` and `𝔬₁`. The
-signed pair map `TauCeti.IsAdaptedPseudoGradient.signedPairMap` counts the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with signs, and commutes with the integral Morse boundaries
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap`). This
-file shows that, because both fields decrease the same function, it is bijective, and computes how
-the integral Morse boundary changes when it is an elementary matrix, the algebraic form of the
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, and $`X_0`, $`X_1` two
+Morse–Smale pseudo-gradients adapted to $`f` forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), with orientation data $`\mathfrak{o}_0`
+and $`\mathfrak{o}_1`. The signed pair map {name}`TauCeti.IsAdaptedPseudoGradient.signedPairMap`
+counts the points of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with signs, and commutes with the integral
+Morse boundaries
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap`).
+This file shows that, because both fields decrease the same function, it is bijective, and computes
+how the integral Morse boundary changes when it is an elementary matrix, the algebraic form of the
 handle-slide chain change.
 
-* **Triangularity.** The function `f` decreases along the flows of both fields, strictly away from
-  the critical points. So a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with `p ≠ q` forces `f q < f p`
-  (`TauCeti.IsAdaptedPseudoGradient.value_lt_of_mem_unstableSet_inter_stableSet`), and
-  `W^u_{X₀}(p) ∩ W^s_{X₁}(p) = {p}`
-  (`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_eq_singleton`). Hence the
-  coefficient of `q` in the image of `p` vanishes when `p ≠ q` and `f p ≤ f q`
-  (`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_eq_zero_of_ne_of_value_le`), and for a
-  Morse–Smale pair the coefficient of `p` in its own image is the sign `±1` of the single point `p`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one`).
-* **Invertibility.** Ordered by decreasing critical value, the matrix of the pair map is triangular
-  with diagonal entries `±1`, so the map is bijective over every ring
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.bijective_signedPairMap`). The resulting
-  isomorphism of integral Morse chain complexes, the continuation morphism along the identity, is
-  in `TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Refl`.
-* **Handle slides.** In a generic one-parameter family of pseudo-gradients of `f`, the Morse–Smale
+* *Triangularity.* The function $`f` decreases along the flows of both fields, strictly away from
+  the critical points. So a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with $`p \ne q` forces
+  $`f(q) < f(p)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.value_lt_of_mem_unstableSet_inter_stableSet`), and
+  $`W^u_{X_0}(p) \cap W^s_{X_1}(p) = \{p\}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_eq_singleton`). Hence the
+  coefficient of $`q` in the image of $`p` vanishes when $`p \ne q` and $`f p \le f q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_eq_zero_of_ne_of_value_le`), and for a
+  Morse–Smale pair the coefficient of $`p` in its own image is the sign $`\pm1` of the single point
+  $`p`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one`).
+* *Invertibility.* Ordered by decreasing critical value, the matrix of the pair map is triangular
+  with diagonal entries $`\pm1`, so the map is bijective over every ring
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.bijective_signedPairMap`). The
+  resulting isomorphism of integral Morse chain complexes, the continuation morphism along the
+  identity, is in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Refl`.
+* *Handle slides.* In a generic one-parameter family of pseudo-gradients of $`f`, the Morse–Smale
   condition fails at isolated handle-slide events, where a trajectory appears between two critical
-  points `p` and `q` of equal index. The integral Morse complexes on either side are then
-  classically related by an elementary change of basis. This file proves the algebraic half of
-  that chain change: if the pair map is the identity except for one coefficient `ε` from `p` to
-  `q ≠ p`, it is the transvection `p ↦ p + ε q`
-  (`TauCeti.IsAdaptedPseudoGradient.signedPairMap_eq_transvection`), which conjugates one integral
-  Morse boundary into the other
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_transvection`). In
-  coefficients this is the handle-slide formula
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide`): the
-  boundary of `p` loses `ε` times the boundary of `q`, the coefficient of `q` in the boundary of
-  every other critical point `r` gains `ε` times the coefficient of `p`, and all other
-  coefficients are unchanged. The diagonal coefficients can always be made `1` by reversing
-  orientations (`IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one`). That the pair map across
-  a handle-slide event has this elementary form is a statement about the family, not proved here.
+  points $`p` and $`q` of equal index. The integral Morse complexes on either side are then
+  classically related by an elementary change of basis. This file proves the algebraic half of that
+  chain change: if the pair map is the identity except for one coefficient $`\varepsilon` from $`p`
+  to $`q \ne p`, it is the transvection $`p \mapsto p + \varepsilon q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairMap_eq_transvection`), which conjugates one
+  integral Morse boundary into the other
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_transvection`).
+  In coefficients this is the handle-slide formula
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide`):
+  the boundary of $`p` loses $`\varepsilon` times the boundary of $`q`, the coefficient of $`q` in
+  the boundary of every other critical point $`r` gains $`\varepsilon` times the coefficient of
+  $`p`, and all other coefficients are unchanged. The diagonal coefficients can always be made $`1`
+  by reversing orientations
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one)}`IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one`).
+  That the pair map across a handle-slide event has this elementary form is a statement about the
+  family, not proved here.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `value_lt_of_mem_unstableSet_inter_stableSet`, `unstableSet_inter_stableSet_eq_singleton`: the
-  intersections of the unstable manifolds of `X₀` with the stable manifolds of `X₁` descend in `f`.
-* `signedPairCoeff_eq_zero_of_ne_of_value_le`, `value_lt_of_signedPairCoeff_ne_zero`: the matrix of
-  the pair map is triangular for the critical values.
-* `IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one`,
-  `IsMorseSmalePair.isUnit_signedPairCoeff_self`: its diagonal entries are `±1`, and
-  `IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one` makes them `1` by reversing orientations.
-* `IsMorseSmalePair.bijective_signedPairMap`: the pair map is bijective.
-* `signedPairMap_eq_transvection`, `IsMorseSmalePair.signedMorseBoundary_comp_transvection`: an
-  elementary pair map is a transvection intertwining the integral Morse boundaries.
-* `IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide`: the handle-slide formula for the
-  boundary coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.value_lt_of_mem_unstableSet_inter_stableSet)}`value_lt_of_mem_unstableSet_inter_stableSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_eq_singleton)}`unstableSet_inter_stableSet_eq_singleton`:
+  the intersections of the unstable manifolds of $`X_0` with the stable manifolds of $`X_1` descend
+  in $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_eq_zero_of_ne_of_value_le)}`signedPairCoeff_eq_zero_of_ne_of_value_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.value_lt_of_signedPairCoeff_ne_zero)}`value_lt_of_signedPairCoeff_ne_zero`:
+  the matrix of the pair map is triangular for the critical values.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one)}`IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isUnit_signedPairCoeff_self)}`IsMorseSmalePair.isUnit_signedPairCoeff_self`:
+  its diagonal entries are $`\pm1`, and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one)}`IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one`
+  makes them $`1` by reversing orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.bijective_signedPairMap)}`IsMorseSmalePair.bijective_signedPairMap`:
+  the pair map is bijective.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairMap_eq_transvection)}`signedPairMap_eq_transvection`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_transvection)}`IsMorseSmalePair.signedMorseBoundary_comp_transvection`:
+  an elementary pair map is a transvection intertwining the integral Morse boundaries.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide)}`IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide`:
+  the handle-slide formula for the boundary coefficients.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps over `ℤ`).
+  pseudoholomorphic curves)*, 2002, §4.1 (continuation maps over $`\mathbb{Z}`).
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*, Publ. Math. IHÉS 39 (1970), 5–173 (handle slides in generic
   one-parameter families).
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965 (handle
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965 (handle
   slides as elementary changes of basis of the cellular chains).
 -/
 
@@ -103,10 +119,10 @@ section Intersection
 
 variable (hX₀ : IsAdaptedPseudoGradient f X₀) (hX₁ : IsAdaptedPseudoGradient f X₁)
 
-/-- **An intersection of an unstable and a stable manifold descends.** For two pseudo-gradients
-`X₀` and `X₁` adapted to the same function `f`, if `W^u_{X₀}(p)` and `W^s_{X₁}(q)` meet with
-`p ≠ q`, then `f q < f p`: `f` decreases along both flows, strictly at the common point, which is
-not critical. -/
+/-- *An intersection of an unstable and a stable manifold descends.* For two pseudo-gradients
+{lean}`X₀` and {lean}`X₁` adapted to the same function {lean}`f`, if $`W^u_{X_0}(p)` and
+$`W^s_{X_1}(q)` meet with $`p \ne q`, then {lean}`f q < f p`: {lean}`f` decreases along both flows,
+strictly at the common point, which is not critical. -/
 theorem value_lt_of_mem_unstableSet_inter_stableSet {p q y : M}
     (hy : y ∈ hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet q) (hpq : p ≠ q) : f q < f p := by
   have hyp : y ≠ p := by
@@ -118,8 +134,8 @@ theorem value_lt_of_mem_unstableSet_inter_stableSet {p q y : M}
   exact (Flow.le_of_mem_stableSet_of_antitone hy.2
     hX₁.mdifferentiable.continuous.continuousAt (hX₁.antitone_flow y)).trans_lt hlt
 
-/-- **The unstable manifold of a critical point for one field meets its stable manifold for the
-other only at the point itself**, for two pseudo-gradients adapted to the same function. -/
+/-- *The unstable manifold of a critical point for one field meets its stable manifold for the
+other only at the point itself*, for two pseudo-gradients adapted to the same function. -/
 theorem unstableSet_inter_stableSet_eq_singleton {p : M} (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) :
     hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet p = {p} := by
   refine eq_singleton_iff_unique_mem.2 ⟨⟨(hX₀.mem_unstableSet_inter_stableSet_self hp).1,
@@ -140,8 +156,9 @@ section Coeff
 variable {hX₀ : IsAdaptedPseudoGradient f X₀} {hX₁ : IsAdaptedPseudoGradient f X₁}
   {𝔬₀ : MorseOrientation f X₀} {𝔬₁ : MorseOrientation f X₁}
 
-/-- **The pair map of two pseudo-gradients of one function is triangular**: the coefficient of `q`
-in the image of `p ≠ q` vanishes unless the critical value drops from `p` to `q`. -/
+/-- *The pair map of two pseudo-gradients of one function is triangular*: the coefficient of
+{lean}`q` in the image of $`p \ne q` vanishes unless the critical value drops from {lean}`p` to
+{lean}`q`. -/
 theorem signedPairCoeff_eq_zero_of_ne_of_value_le {p q : criticalPoints 𝓘(ℝ, E) f} (hpq : p ≠ q)
     (hle : f p ≤ f q) : hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p q = 0 := by
   by_cases hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q
@@ -158,10 +175,10 @@ theorem value_lt_of_signedPairCoeff_ne_zero {p q : criticalPoints 𝓘(ℝ, E) f
     (h : hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p q ≠ 0) : f q < f p :=
   lt_of_not_ge fun hle ↦ h (signedPairCoeff_eq_zero_of_ne_of_value_le hpq hle)
 
-/-- **The diagonal of the pair map.** For a Morse–Smale pair of pseudo-gradients adapted to the
-same Morse function, the coefficient of a critical point `p` in its own image is `1` or `-1`: it is
-the sign of `p`, the only point of `W^u_{X₀}(p) ∩ W^s_{X₁}(p)`, where the two manifolds are
-transverse. -/
+/-- *The diagonal of the pair map.* For a Morse–Smale pair of pseudo-gradients adapted to the same
+Morse function, the coefficient of a critical point {lean}`p` in its own image is $`1` or $`-1`: it
+is the sign of {lean}`p`, the only point of $`W^u_{X_0}(p) \cap W^s_{X_1}(p)`, where the two
+manifolds are transverse. -/
 theorem IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one
     (h : IsMorseSmalePair hX₀ hX₁) (hf : IsMorse 𝓘(ℝ, E) f) (p : criticalPoints 𝓘(ℝ, E) f) :
     hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p p = 1 ∨ hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p p = -1 := by
@@ -173,15 +190,15 @@ theorem IsMorseSmalePair.signedPairCoeff_self_eq_one_or_eq_neg_one
       (hX₁.mem_unstableSet_inter_stableSet_self hp).2⟩
 
 /-- For a Morse–Smale pair of pseudo-gradients adapted to the same Morse function, the diagonal
-coefficients of the pair map are units of `ℤ`. -/
+coefficients of the pair map are units of $`\mathbb{Z}`. -/
 theorem IsMorseSmalePair.isUnit_signedPairCoeff_self (h : IsMorseSmalePair hX₀ hX₁)
     (hf : IsMorse 𝓘(ℝ, E) f) (p : criticalPoints 𝓘(ℝ, E) f) :
     IsUnit (hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ p p) :=
   (h.signedPairCoeff_self_eq_one_or_eq_neg_one hf p).elim (· ▸ isUnit_one) (· ▸ isUnit_one.neg)
 
 open scoped Classical in
-/-- **Normalizing the diagonal.** Reversing the orientations of `𝔬₁` at the critical points where
-the diagonal coefficient of the pair map is `-1` makes every diagonal coefficient `1`. -/
+/-- *Normalizing the diagonal.* Reversing the orientations of {lean}`𝔬₁` at the critical points
+where the diagonal coefficient of the pair map is $`-1` makes every diagonal coefficient $`1`. -/
 theorem IsMorseSmalePair.signedPairCoeff_reverse_self_eq_one (h : IsMorseSmalePair hX₀ hX₁)
     (hf : IsMorse 𝓘(ℝ, E) f) (p : criticalPoints 𝓘(ℝ, E) f) :
     hX₀.signedPairCoeff hX₁ 𝔬₀ (𝔬₁.reverse {a | hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a a = -1}) p p =
@@ -203,9 +220,9 @@ variable {hX₀ : IsAdaptedPseudoGradient f X₀} {hX₁ : IsAdaptedPseudoGradie
   {𝔬₀ : MorseOrientation f X₀} {𝔬₁ : MorseOrientation f X₁} {hf : IsMorse 𝓘(ℝ, E) f}
   {R : Type*} [Ring R]
 
-/-- **The pair map of two pseudo-gradients of one Morse function is bijective**, for a Morse–Smale
+/-- *The pair map of two pseudo-gradients of one Morse function is bijective*, for a Morse–Smale
 pair and with coefficients in any ring: its matrix is triangular for the critical values, with
-diagonal entries `±1`. -/
+diagonal entries $`\pm1`. -/
 theorem IsMorseSmalePair.bijective_signedPairMap (h : IsMorseSmalePair hX₀ hX₁) :
     Bijective (hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf R) := by
   have := hf.finite_criticalPoints.to_subtype
@@ -226,10 +243,10 @@ variable {hX₀ : IsAdaptedPseudoGradient f X₀} {hX₁ : IsAdaptedPseudoGradie
   {𝔬₀ : MorseOrientation f X₀} {𝔬₁ : MorseOrientation f X₁} {hf : IsMorse 𝓘(ℝ, E) f}
   {R : Type*} [Ring R] {p q : criticalPoints 𝓘(ℝ, E) f}
 
-/-- **An elementary pair map is a transvection.** If the coefficients of the pair map are `1` on
-the diagonal and vanish off it, except possibly for the coefficient from `p` to `q ≠ p`, then the
-pair map is the transvection `p ↦ p + ε q`, `ε` being that coefficient, with coefficients in any
-ring. -/
+/-- *An elementary pair map is a transvection.* If the coefficients of the pair map are $`1` on the
+diagonal and vanish off it, except possibly for the coefficient from {lean}`p` to $`q \ne p`, then
+the pair map is the transvection $`p \mapsto p + \varepsilon q`, $`\varepsilon` being that
+coefficient, with coefficients in any ring. -/
 theorem signedPairMap_eq_transvection (hpq : p ≠ q)
     (hdiag : ∀ a, hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a a = 1)
     (hoff : ∀ a b, a ≠ b → (a, b) ≠ (p, q) → hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a b = 0) :
@@ -254,10 +271,12 @@ theorem signedPairMap_eq_transvection (hpq : p ≠ q)
 variable (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
 include h h₀ h₁
 
-/-- **The handle-slide chain change.** For a Morse–Smale pair of Morse–Smale pseudo-gradients
-adapted to the same Morse function, whose pair map is the identity except for the coefficient `ε`
-from `p` to `q ≠ p`, the transvection `T : p ↦ p + ε q` intertwines the integral Morse boundaries,
-`∂₁ ∘ T = T ∘ ∂₀`, with coefficients in any ring; so `∂₁ = T ∘ ∂₀ ∘ T⁻¹`. -/
+/-- *The handle-slide chain change.* For a Morse–Smale pair of Morse–Smale pseudo-gradients adapted
+to the same Morse function, whose pair map is the identity except for the coefficient $`\varepsilon`
+from {lean}`p` to $`q \ne p`, the transvection $`T : p \mapsto p + \varepsilon q` intertwines the
+integral Morse boundaries, $`\partial_1 \circ T = T \circ \partial_0`, with coefficients in any
+ring; so $`\partial_1 = T \circ \partial_0 \circ T^{-1}`.
+-/
 theorem IsMorseSmalePair.signedMorseBoundary_comp_transvection (hpq : p ≠ q)
     (hdiag : ∀ a, hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a a = 1)
     (hoff : ∀ a b, a ≠ b → (a, b) ≠ (p, q) → hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a b = 0) :
@@ -269,15 +288,17 @@ theorem IsMorseSmalePair.signedMorseBoundary_comp_transvection (hpq : p ≠ q)
   exact h.signedMorseBoundary_comp_signedPairMap h₀ h₁ hf hf 𝔬₀ 𝔬₁
 
 open scoped Classical in
-/-- **The handle-slide formula.** For a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to
-the same Morse function, whose pair map is the identity except for the coefficient `ε` from `p` to
-`q ≠ p`, the integral boundary coefficients `∂₁` of `X₁` are obtained from those `∂₀` of `X₀` as
-follows: the coefficient of `s` in the boundary of `r` is
+/-- *The handle-slide formula.* For a Morse–Smale pair of Morse–Smale pseudo-gradients adapted to
+the same Morse function, whose pair map is the identity except for the coefficient $`\varepsilon`
+from {lean}`p` to $`q \ne p`, the integral boundary coefficients $`\partial_1` of {lean}`X₁` are
+obtained from those $`\partial_0` of {lean}`X₀` as follows: the coefficient of {lean}`s` in the
+boundary of {lean}`r` is
 
-* `∂₀(p, s) - ε ∂₀(q, s)` when `r = p`: the boundary of `p` loses `ε` times that of `q`;
-* `∂₀(r, q) + ε ∂₀(r, p)` when `r ≠ p` and `s = q`: the coefficient of `q` gains `ε` times that
-  of `p`;
-* `∂₀(r, s)` otherwise. -/
+* $`\partial_0(p, s) - \varepsilon \partial_0(q, s)` when $`r = p`: the boundary of {lean}`p` loses
+  $`\varepsilon` times that of {lean}`q`;
+* $`\partial_0(r, q) + \varepsilon \partial_0(r, p)` when $`r \ne p` and $`s = q`: the coefficient
+  of {lean}`q` gains $`\varepsilon` times that of {lean}`p`;
+* $`\partial_0(r, s)` otherwise. -/
 theorem IsMorseSmalePair.signedMorseBoundaryCoeff_handleSlide (hf : IsMorse 𝓘(ℝ, E) f)
     (hpq : p ≠ q) (hdiag : ∀ a, hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a a = 1)
     (hoff : ∀ a b, a ≠ b → (a, b) ≠ (p, q) → hX₀.signedPairCoeff hX₁ 𝔬₀ 𝔬₁ a b = 0)

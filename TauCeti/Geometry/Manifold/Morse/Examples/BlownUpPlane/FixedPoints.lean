@@ -10,80 +10,88 @@ public import TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import TauCeti.LinearAlgebra.Projectivization.AffineChart
 import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The blown-up plane in `ℂP² × ℂP¹` and the fixed points of its circle action
+# The blown-up plane in $`\mathbb{CP}^2 \times \mathbb{CP}^1` and the fixed points of its circle
+action
 
-The plane blown up at `[0 : 1 : 0]` is the incidence surface
+The plane blown up at $`[0 : 1 : 0]` is the incidence surface
 
-`B = {([z₀ : z₁ : z₂], [w₀ : w₁]) | z₀ w₁ = z₂ w₀} ⊆ ℂP² × ℂP¹`
+$`B = \{([z_0 : z_1 : z_2], [w_0 : w_1]) \mid z_0 w_1 = z_2 w_0\} \subseteq \mathbb{CP}^2 \times \mathbb{CP}^1`
 
-(`TauCeti.projectiveBlownUpPlane`), the image in `ℂP² × ℂP¹` of the homogeneous coordinates
-`TauCeti.blownUpPlane`. It is closed (`TauCeti.isClosed_projectiveBlownUpPlane`), as its preimage
-in the nonzero homogeneous coordinates is cut out by an equation, hence compact
-(`TauCeti.isCompact_projectiveBlownUpPlane`). The circle acts on it by
+({forward}`TauCeti.projectiveBlownUpPlane`), the image in $`\mathbb{CP}^2 \times \mathbb{CP}^1` of
+the homogeneous coordinates {name}`TauCeti.blownUpPlane`. It is closed
+({forward}`TauCeti.isClosed_projectiveBlownUpPlane`), as its preimage in the nonzero homogeneous
+coordinates is cut out by an equation, hence compact
+({forward}`TauCeti.isCompact_projectiveBlownUpPlane`). The circle acts on it by
 
-`t • ([z₀ : z₁ : z₂], [w₀ : w₁]) = ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} w₀ : e^{-it} w₁])`
+$`t \cdot ([z_0 : z_1 : z_2], [w_0 : w_1]) = ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`
 
-(`TauCeti.projectiveBlownUpPlaneCircleAction`), the action induced by
-`TauCeti.blownUpPlaneCircleAction` on homogeneous coordinates; it is an action of the additive group
-`ℝ` by homeomorphisms preserving `B`.
+({forward}`TauCeti.projectiveBlownUpPlaneCircleAction`), the action induced by
+{name}`TauCeti.blownUpPlaneCircleAction` on homogeneous coordinates; it is an action of the additive
+group $`\mathbb{R}` by homeomorphisms preserving $`B`.
 
-**The fixed points.** The circle action has exactly four fixed points on `B`
-(`TauCeti.setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self`): the two poles
-`([0 : 1 : 0], [1 : 0])` and `([0 : 1 : 0], [0 : 1])` of the exceptional sphere and the points
-`([1 : 0 : 0], [1 : 0])` and `([0 : 0 : 1], [0 : 1])`. These are the four points around which
-`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Basic` reads the invariant height in affine
-charts, where, for `0 < ε`, it has nondegenerate critical points of Morse indices `2`, `2`, `0`
-and `4`. A single rotation by a quarter turn
-already has only these fixed points
-(`TauCeti.projectiveBlownUpPlaneCircleAction_pi_div_two_eq_self_iff`): the weights `1, 0, -1` of
-`ℂP²` and `1, -1` of `ℂP¹` become the distinct eigenvalues `i, 1, -i` and `i, -i`, so a fixed point
-has a single nonzero homogeneous coordinate in each factor, and the incidence relation selects four
-of the six coordinate pairs.
+*The fixed points.* The circle action has exactly four fixed points on $`B`
+({forward}`TauCeti.setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self`): the two poles
+$`([0 : 1 : 0], [1 : 0])` and $`([0 : 1 : 0], [0 : 1])` of the exceptional sphere and the points
+$`([1 : 0 : 0], [1 : 0])` and $`([0 : 0 : 1], [0 : 1])`. These are the four points around which
+{module}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Basic` reads the invariant height in
+affine charts, where, for $`0 < \varepsilon`, it has nondegenerate critical points of Morse indices
+$`2`, $`2`, $`0` and $`4`. A single rotation by a quarter turn already has only these fixed points
+({forward}`TauCeti.projectiveBlownUpPlaneCircleAction_pi_div_two_eq_self_iff`): the weights
+$`1, 0, -1` of $`\mathbb{CP}^2` and $`1, -1` of $`\mathbb{CP}^1` become the distinct eigenvalues
+$`i, 1, -i` and $`i, -i`, so a fixed point has a single nonzero homogeneous coordinate in each
+factor, and the incidence relation selects four of the six coordinate pairs.
 
-**The fixed set of the subgroup of order two.** The half turn `t = π` acts by
-`([z₀ : z₁ : z₂], [w₀ : w₁]) ↦ ([-z₀ : z₁ : -z₂], [w₀ : w₁])`. Its fixed points on `B` are the
-points with `z₁ = 0` or `z₀ = z₂ = 0` (`TauCeti.projectiveBlownUpPlaneCircleAction_pi_eq_self_iff`),
-that is, the union of two disjoint spheres:
+*The fixed set of the subgroup of order two.* The half turn $`t = \pi` acts by
+$`([z_0 : z_1 : z_2], [w_0 : w_1]) \mapsto ([-z_0 : z_1 : -z_2], [w_0 : w_1])`. Its fixed points on
+$`B` are the points with $`z_1 = 0` or $`z_0 = z_2 = 0`
+({forward}`TauCeti.projectiveBlownUpPlaneCircleAction_pi_eq_self_iff`), that is, the union of two
+disjoint spheres:
 
-* the exceptional sphere `E = {[0 : 1 : 0]} × ℂP¹` (`TauCeti.blownUpPlaneExceptionalSphere`), the
-  fibre of `B → ℂP²` over the centre of the blow-up;
-* the proper transform `{([w₀ : 0 : w₁], [w₀ : w₁])}` of the line `z₁ = 0`
-  (`TauCeti.blownUpPlaneProperTransform`), the points of `B` with `z₁ = 0`.
+* the exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{CP}^1`
+  ({forward}`TauCeti.blownUpPlaneExceptionalSphere`), the fibre of $`B \to \mathbb{CP}^2` over the
+  centre of the blow-up;
+* the proper transform $`\{([w_0 : 0 : w_1], [w_0 : w_1])\}` of the line $`z_1 = 0`
+  ({forward}`TauCeti.blownUpPlaneProperTransform`), the points of $`B` with $`z_1 = 0`.
 
-Both are closed, and `E` is connected, so `E` is a connected component of the fixed set of the half
-turn (`TauCeti.connectedComponentIn_eq_blownUpPlaneExceptionalSphere`). This is the
-input to the classical observation that the invariant height admits no invariant Morse–Smale
-metric: the flow of a pseudo-gradient invariant under the half turn commutes with it, so it
-preserves the fixed set, and its orbits through `E` stay in `E`
-(`TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`) and join the two poles, critical points of
-the same Morse index (`TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`). That argument
-needs the manifold structure of `B` and is made in
-`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MorseSmale`.
+Both are closed, and $`E` is connected, so $`E` is a connected component of the fixed set of the
+half turn ({forward}`TauCeti.connectedComponentIn_eq_blownUpPlaneExceptionalSphere`). This is the
+input to the classical observation that the invariant height admits no invariant Morse–Smale metric:
+the flow of a pseudo-gradient invariant under the half turn commutes with it, so it preserves the
+fixed set, and its orbits through $`E` stay in $`E`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MorseSmale")}`TauCeti.coe_flow_mem_blownUpPlaneExceptionalSphere`)
+and join the two poles, critical points of the same Morse index
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MorseSmale")}`TauCeti.not_isMorseSmale_projectiveBlownUpPlaneHeight`).
+That argument needs the manifold structure of $`B` and is made in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MorseSmale`.
 
 ## Main declarations
 
-* `TauCeti.projectiveBlownUpPlane`, `TauCeti.mk_mem_projectiveBlownUpPlane_iff`,
-  `TauCeti.isCompact_projectiveBlownUpPlane`: the incidence surface and its compactness.
-* `TauCeti.projectiveBlownUpPlaneCircleAction`: the circle action, with
-  `TauCeti.projectiveBlownUpPlaneCircleAction_add`,
-  `TauCeti.continuous_projectiveBlownUpPlaneCircleAction` and
-  `TauCeti.mapsTo_projectiveBlownUpPlaneCircleAction`.
-* `TauCeti.setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self`: the four fixed points.
-* `TauCeti.blownUpPlaneExceptionalSphere` and `TauCeti.blownUpPlaneProperTransform`, with the
-  membership tests `TauCeti.mk_mem_blownUpPlaneExceptionalSphere_iff` and
-  `TauCeti.mk_mem_blownUpPlaneProperTransform_iff`.
-* `TauCeti.projectiveBlownUpPlaneCircleAction_pi_eq_self_iff` and
-  `TauCeti.connectedComponentIn_eq_blownUpPlaneExceptionalSphere`: the fixed set of the half turn
-  and its component `E`.
+* {forward}`TauCeti.projectiveBlownUpPlane`, {forward}`TauCeti.mk_mem_projectiveBlownUpPlane_iff`,
+  {forward}`TauCeti.isCompact_projectiveBlownUpPlane`: the incidence surface and its compactness.
+* {forward}`TauCeti.projectiveBlownUpPlaneCircleAction`: the circle action, with
+  {forward}`TauCeti.projectiveBlownUpPlaneCircleAction_add`,
+  {forward}`TauCeti.continuous_projectiveBlownUpPlaneCircleAction` and
+  {forward}`TauCeti.mapsTo_projectiveBlownUpPlaneCircleAction`.
+* {forward}`TauCeti.setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self`: the four fixed points.
+* {forward}`TauCeti.blownUpPlaneExceptionalSphere` and
+  {forward}`TauCeti.blownUpPlaneProperTransform`, with the membership tests
+  {forward}`TauCeti.mk_mem_blownUpPlaneExceptionalSphere_iff` and
+  {forward}`TauCeti.mk_mem_blownUpPlaneProperTransform_iff`.
+* {forward}`TauCeti.projectiveBlownUpPlaneCircleAction_pi_eq_self_iff` and
+  {forward}`TauCeti.connectedComponentIn_eq_blownUpPlaneExceptionalSphere`: the fixed set of the
+  half turn and its component $`E`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Chapter 7 (blowing up and down) and Chapter 5 (circle actions and their
   fixed points).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1 (the
   blow-up of a point of a surface).
 -/
 
@@ -95,12 +103,12 @@ open scoped LinearAlgebra.Projectivization Real
 
 namespace TauCeti
 
-/-! ### The incidence surface in `ℂP² × ℂP¹` -/
+/-! ### The incidence surface in $`\mathbb{CP}^2 \times \mathbb{CP}^1` -/
 
-/-- The plane blown up at `[0 : 1 : 0]` as a subset of `ℂP² × ℂP¹`: the pairs of points whose
-homogeneous coordinates satisfy the incidence relation `z₀ w₁ = z₂ w₀` of `TauCeti.blownUpPlane`.
-Membership does not depend on the homogeneous coordinates
-(`TauCeti.mk_mem_projectiveBlownUpPlane_iff`). -/
+/-- The plane blown up at $`[0 : 1 : 0]` as a subset of $`\mathbb{CP}^2 \times \mathbb{CP}^1`: the
+pairs of points whose homogeneous coordinates satisfy the incidence relation $`z_0 w_1 = z_2 w_0` of
+{name}`TauCeti.blownUpPlane`. Membership does not depend on the homogeneous coordinates
+({forward}`TauCeti.mk_mem_projectiveBlownUpPlane_iff`). -/
 def projectiveBlownUpPlane : Set (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :=
   {x | (x.1.rep, x.2.rep) ∈ blownUpPlane}
 
@@ -108,8 +116,8 @@ theorem mem_projectiveBlownUpPlane_iff {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (
     x ∈ projectiveBlownUpPlane ↔ (x.1.rep, x.2.rep) ∈ blownUpPlane :=
   Iff.rfl
 
-/-- A pair of points of `ℂP² × ℂP¹` lies on the blown-up plane exactly when any of its homogeneous
-coordinates satisfy the incidence relation. -/
+/-- A pair of points of $`\mathbb{CP}^2 \times \mathbb{CP}^1` lies on the blown-up plane exactly
+when any of its homogeneous coordinates satisfy the incidence relation. -/
 @[simp]
 theorem mk_mem_projectiveBlownUpPlane_iff {z : Fin 3 → ℂ} {w : Fin 2 → ℂ} (hz : z ≠ 0)
     (hw : w ≠ 0) : (mk ℂ z hz, mk ℂ w hw) ∈ projectiveBlownUpPlane ↔ (z, w) ∈ blownUpPlane := by
@@ -119,7 +127,7 @@ theorem mk_mem_projectiveBlownUpPlane_iff {z : Fin 3 → ℂ} {w : Fin 2 → ℂ
     smul_mem_blownUpPlane_iff a.ne_zero b.ne_zero]
 
 /-- The blown-up plane is closed: its preimage in pairs of nonzero homogeneous coordinate vectors is
-cut out by the incidence relation `z₀ w₁ = z₂ w₀`. -/
+cut out by the incidence relation $`z_0 w_1 = z_2 w_0`. -/
 theorem isClosed_projectiveBlownUpPlane : IsClosed projectiveBlownUpPlane := by
   rw [← (isOpenQuotientMap_mk'.prodMap isOpenQuotientMap_mk').isQuotientMap.isClosed_preimage]
   have h₁ : Continuous fun p : {v : Fin 3 → ℂ // v ≠ 0} × {w : Fin 2 → ℂ // w ≠ 0} ↦ p.1.val :=
@@ -131,17 +139,18 @@ theorem isClosed_projectiveBlownUpPlane : IsClosed projectiveBlownUpPlane := by
   ext ⟨⟨v, hv⟩, ⟨w, hw⟩⟩
   simp [mem_blownUpPlane_iff, hv, hw]
 
-/-- **The blown-up plane is compact**, as a closed subset of the compact space `ℂP² × ℂP¹`. -/
+/-- *The blown-up plane is compact*, as a closed subset of the compact space
+$`\mathbb{CP}^2 \times \mathbb{CP}^1`. -/
 theorem isCompact_projectiveBlownUpPlane : IsCompact projectiveBlownUpPlane :=
   isClosed_projectiveBlownUpPlane.isCompact
 
 /-! ### The circle action -/
 
 /-- The circle action
-`t • ([z₀ : z₁ : z₂], [w₀ : w₁]) = ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} w₀ : e^{-it} w₁])` on
-`ℂP² × ℂP¹`, induced by `TauCeti.blownUpPlaneCircleAction` on homogeneous coordinates
-(`TauCeti.projectiveBlownUpPlaneCircleAction_mk`). It preserves the blown-up plane
-(`TauCeti.mapsTo_projectiveBlownUpPlaneCircleAction`). -/
+$`t \cdot ([z_0 : z_1 : z_2], [w_0 : w_1]) = ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`
+on $`\mathbb{CP}^2 \times \mathbb{CP}^1`, induced by {name}`TauCeti.blownUpPlaneCircleAction` on
+homogeneous coordinates ({forward}`TauCeti.projectiveBlownUpPlaneCircleAction_mk`). It preserves the
+blown-up plane ({forward}`TauCeti.mapsTo_projectiveBlownUpPlaneCircleAction`). -/
 noncomputable def projectiveBlownUpPlaneCircleAction (t : ℝ)
     (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ) :=
   (map (LinearEquiv.piCongrRight fun i ↦ LinearEquiv.smulOfNeZero ℂ ℂ
@@ -151,8 +160,9 @@ noncomputable def projectiveBlownUpPlaneCircleAction (t : ℝ)
         (![exp (t * I), exp (-(t * I))] i) (by fin_cases i <;> simp [exp_ne_zero])).toLinearMap
       (LinearEquiv.injective _) x.2)
 
-/-- The circle action on `ℂP² × ℂP¹` is the product of the maps of `ℂP²` and `ℂP¹` induced by
-the diagonal linear automorphisms with entries `e^{it}, 1, e^{-it}` and `e^{it}, e^{-it}`. -/
+/-- The circle action on $`\mathbb{CP}^2 \times \mathbb{CP}^1` is the product of the maps of
+$`\mathbb{CP}^2` and $`\mathbb{CP}^1` induced by the diagonal linear automorphisms with entries
+$`e^{it}, 1, e^{-it}` and $`e^{it}, e^{-it}`. -/
 theorem projectiveBlownUpPlaneCircleAction_eq_prodMap (t : ℝ) :
     projectiveBlownUpPlaneCircleAction t =
       Prod.map
@@ -164,7 +174,7 @@ theorem projectiveBlownUpPlaneCircleAction_eq_prodMap (t : ℝ) :
           (LinearEquiv.injective _)) :=
   (rfl)
 
-/-- The circle action on `ℂP² × ℂP¹` in homogeneous coordinates. -/
+/-- The circle action on $`\mathbb{CP}^2 \times \mathbb{CP}^1` in homogeneous coordinates. -/
 @[simp]
 theorem projectiveBlownUpPlaneCircleAction_mk (t : ℝ) {z : Fin 3 → ℂ} {w : Fin 2 → ℂ}
     (hz : z ≠ 0) (hw : w ≠ 0) :
@@ -184,7 +194,8 @@ theorem projectiveBlownUpPlaneCircleAction_zero (x : ℙ ℂ (Fin 3 → ℂ) × 
   rw [projectiveBlownUpPlaneCircleAction_mk]
   simp
 
-/-- The circle action on `ℂP² × ℂP¹` is an action of the additive group `ℝ`. -/
+/-- The circle action on $`\mathbb{CP}^2 \times \mathbb{CP}^1` is an action of the additive group
+$`\mathbb{R}`. -/
 theorem projectiveBlownUpPlaneCircleAction_add (s t : ℝ)
     (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :
     projectiveBlownUpPlaneCircleAction (s + t) x =
@@ -211,34 +222,36 @@ theorem mapsTo_projectiveBlownUpPlaneCircleAction (t : ℝ) :
   exact blownUpPlaneCircleAction_mem_blownUpPlane hx t
 
 
-/-! ### Nonzero vectors of `ℂ²` and `ℂ³` -/
+/-! ### Nonzero vectors of $`\mathbb{C}^2` and $`\mathbb{C}^3` -/
 
-/-- A vector of `ℂ²` is nonzero exactly when one of its two coordinates is. -/
+/-- A vector of $`\mathbb{C}^2` is nonzero exactly when one of its two coordinates is. -/
 private theorem ne_zero_iff_fin_two {w : Fin 2 → ℂ} : w ≠ 0 ↔ w 0 ≠ 0 ∨ w 1 ≠ 0 := by
   simp [Function.ne_iff, Fin.exists_fin_two]
 
-/-- A vector of `ℂ³` is nonzero exactly when one of its three coordinates is. -/
+/-- A vector of $`\mathbb{C}^3` is nonzero exactly when one of its three coordinates is. -/
 private theorem ne_zero_iff_fin_three {z : Fin 3 → ℂ} :
     z ≠ 0 ↔ z 0 ≠ 0 ∨ z 1 ≠ 0 ∨ z 2 ≠ 0 := by
   simp [Function.ne_iff, Fin.exists_fin_succ]
 
 /-! ### The four fixed points -/
 
-/-- The lower pole `([0 : 1 : 0], [1 : 0])` of the exceptional sphere, the point `u = v = 0` of
-`TauCeti.blownUpPlaneLowerPoleChart`. -/
+/-- The lower pole $`([0 : 1 : 0], [1 : 0])` of the exceptional sphere, the point $`u = v = 0` of
+{name}`TauCeti.blownUpPlaneLowerPoleChart`. -/
 noncomputable def blownUpPlaneLowerPole : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ) :=
   (mk ℂ (Pi.single 1 1) (by simp), mk ℂ (Pi.single 0 1) (by simp))
 
-/-- The upper pole `([0 : 1 : 0], [0 : 1])` of the exceptional sphere, the point `s = w = 0` of
-`TauCeti.blownUpPlaneUpperPoleChart`. -/
+/-- The upper pole $`([0 : 1 : 0], [0 : 1])` of the exceptional sphere, the point $`s = w = 0` of
+{name}`TauCeti.blownUpPlaneUpperPoleChart`. -/
 noncomputable def blownUpPlaneUpperPole : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ) :=
   (mk ℂ (Pi.single 1 1) (by simp), mk ℂ (Pi.single 1 1) (by simp))
 
-/-- The fixed point `([1 : 0 : 0], [1 : 0])`, the centre of `TauCeti.blownUpPlaneMinChart`. -/
+/-- The fixed point $`([1 : 0 : 0], [1 : 0])`, the centre of {name}`TauCeti.blownUpPlaneMinChart`.
+-/
 noncomputable def blownUpPlaneMinPoint : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ) :=
   (mk ℂ (Pi.single 0 1) (by simp), mk ℂ (Pi.single 0 1) (by simp))
 
-/-- The fixed point `([0 : 0 : 1], [0 : 1])`, the centre of `TauCeti.blownUpPlaneMaxChart`. -/
+/-- The fixed point $`([0 : 0 : 1], [0 : 1])`, the centre of {name}`TauCeti.blownUpPlaneMaxChart`.
+-/
 noncomputable def blownUpPlaneMaxPoint : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ) :=
   (mk ℂ (Pi.single 2 1) (by simp), mk ℂ (Pi.single 1 1) (by simp))
 
@@ -274,7 +287,8 @@ theorem blownUpPlaneMaxPoint_mem_projectiveBlownUpPlane :
     blownUpPlaneMaxPoint ∈ projectiveBlownUpPlane := by
   simp [blownUpPlaneMaxPoint, mem_blownUpPlane_iff]
 
-/-- Each coordinate pair of `ℂP² × ℂP¹` is fixed by the whole circle action. -/
+/-- Each coordinate pair of $`\mathbb{CP}^2 \times \mathbb{CP}^1` is fixed by the whole circle
+action. -/
 private theorem projectiveBlownUpPlaneCircleAction_mk_single (t : ℝ) (k : Fin 3) (l : Fin 2) :
     projectiveBlownUpPlaneCircleAction t (mk ℂ (Pi.single k 1) (by simp),
       mk ℂ (Pi.single l 1) (by simp)) =
@@ -311,15 +325,15 @@ theorem projectiveBlownUpPlaneCircleAction_blownUpPlaneMaxPoint (t : ℝ) :
   rw [blownUpPlaneMaxPoint]
   exact projectiveBlownUpPlaneCircleAction_mk_single t 2 1
 
-/-- The rotation by a quarter turn in homogeneous coordinates: the weights `1, 0, -1` and `1, -1`
-become the eigenvalues `i, 1, -i` and `i, -i`. -/
+/-- The rotation by a quarter turn in homogeneous coordinates: the weights $`1, 0, -1` and $`1, -1`
+become the eigenvalues $`i, 1, -i` and $`i, -i`. -/
 private theorem blownUpPlaneCircleAction_pi_div_two (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) :
     blownUpPlaneCircleAction (π / 2) p =
       (![I * p.1 0, p.1 1, -I * p.1 2], ![I * p.2 0, -I * p.2 1]) := by
   ext i <;> fin_cases i <;> simp [exp_neg]
 
-/-- A vector of `ℂ³` spanning a line fixed by the quarter turn `diag(i, 1, -i)` has a single nonzero
-coordinate. -/
+/-- A vector of $`\mathbb{C}^3` spanning a line fixed by the quarter turn
+$`\operatorname{diag}(i, 1, -i)` has a single nonzero coordinate. -/
 private theorem eq_zero_of_smul_eq_quarterTurn {z : Fin 3 → ℂ} {a : ℂ}
     (h : a • z = ![I * z 0, z 1, -I * z 2]) :
     (z 1 = 0 ∧ z 2 = 0) ∨ (z 0 = 0 ∧ z 2 = 0) ∨ (z 0 = 0 ∧ z 1 = 0) := by
@@ -339,8 +353,8 @@ private theorem eq_zero_of_smul_eq_quarterTurn {z : Fin 3 → ℂ} {a : ℂ}
       (Or.inl ⟨h₀, (mul_eq_zero.1 h₂).resolve_left (by norm_num [Complex.ext_iff])⟩)
   · exact Or.inr (Or.inr ⟨h₀, h₁⟩)
 
-/-- A vector of `ℂ²` spanning a line fixed by the quarter turn `diag(i, -i)` has a single nonzero
-coordinate. -/
+/-- A vector of $`\mathbb{C}^2` spanning a line fixed by the quarter turn
+$`\operatorname{diag}(i, -i)` has a single nonzero coordinate. -/
 private theorem eq_zero_of_smul_eq_quarterTurn' {w : Fin 2 → ℂ} {b : ℂ}
     (h : b • w = ![I * w 0, -I * w 1]) : w 0 = 0 ∨ w 1 = 0 := by
   have e₀ : b * w 0 = I * w 0 := by simpa using congrFun h 0
@@ -352,9 +366,9 @@ private theorem eq_zero_of_smul_eq_quarterTurn' {w : Fin 2 → ℂ} {b : ℂ}
     exact Or.inr ((mul_eq_zero.1 h₁).resolve_left (by norm_num [Complex.ext_iff]))
   · exact Or.inl h₀
 
-/-- **The quarter turn already has only the four fixed points.** A point of the blown-up plane is
-fixed by the rotation `t = π / 2` exactly when it is one of the two poles of the exceptional sphere
-or one of the points `([1 : 0 : 0], [1 : 0])` and `([0 : 0 : 1], [0 : 1])`. -/
+/-- *The quarter turn already has only the four fixed points.* A point of the blown-up plane is
+fixed by the rotation $`t = \pi / 2` exactly when it is one of the two poles of the exceptional
+sphere or one of the points $`([1 : 0 : 0], [1 : 0])` and $`([0 : 0 : 1], [0 : 1])`. -/
 theorem projectiveBlownUpPlaneCircleAction_pi_div_two_eq_self_iff
     {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)} (hx : x ∈ projectiveBlownUpPlane) :
     projectiveBlownUpPlaneCircleAction (π / 2) x = x ↔
@@ -382,9 +396,9 @@ theorem projectiveBlownUpPlaneCircleAction_pi_div_two_eq_self_iff
     · exact projectiveBlownUpPlaneCircleAction_blownUpPlaneMinPoint _
     · exact projectiveBlownUpPlaneCircleAction_blownUpPlaneMaxPoint _
 
-/-- **The fixed points of the circle action.** A point of the blown-up plane is fixed by the whole
+/-- *The fixed points of the circle action.* A point of the blown-up plane is fixed by the whole
 circle exactly when it is one of the two poles of the exceptional sphere or one of the points
-`([1 : 0 : 0], [1 : 0])` and `([0 : 0 : 1], [0 : 1])`. -/
+$`([1 : 0 : 0], [1 : 0])` and $`([0 : 0 : 1], [0 : 1])`. -/
 theorem forall_projectiveBlownUpPlaneCircleAction_eq_self_iff
     {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)} (hx : x ∈ projectiveBlownUpPlane) :
     (∀ t, projectiveBlownUpPlaneCircleAction t x = x) ↔
@@ -397,8 +411,8 @@ theorem forall_projectiveBlownUpPlaneCircleAction_eq_self_iff
   · exact projectiveBlownUpPlaneCircleAction_blownUpPlaneMinPoint t
   · exact projectiveBlownUpPlaneCircleAction_blownUpPlaneMaxPoint t
 
-/-- **The circle action on the blown-up plane has exactly four fixed points**: the two poles of the
-exceptional sphere and the points `([1 : 0 : 0], [1 : 0])` and `([0 : 0 : 1], [0 : 1])`. -/
+/-- *The circle action on the blown-up plane has exactly four fixed points*: the two poles of the
+exceptional sphere and the points $`([1 : 0 : 0], [1 : 0])` and $`([0 : 0 : 1], [0 : 1])`. -/
 theorem setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self :
     {x ∈ projectiveBlownUpPlane | ∀ t, projectiveBlownUpPlaneCircleAction t x = x} =
       {blownUpPlaneLowerPole, blownUpPlaneUpperPole, blownUpPlaneMinPoint,
@@ -414,10 +428,10 @@ theorem setOf_forall_projectiveBlownUpPlaneCircleAction_eq_self :
     | exact blownUpPlaneMinPoint_mem_projectiveBlownUpPlane
     | exact blownUpPlaneMaxPoint_mem_projectiveBlownUpPlane
 
-/-! ### The exceptional sphere and the proper transform of the line `z₁ = 0` -/
+/-! ### The exceptional sphere and the proper transform of the line $`z_1 = 0` -/
 
-/-- The exceptional sphere `E = {[0 : 1 : 0]} × ℂP¹` of the blown-up plane, the fibre over the
-centre `[0 : 1 : 0]` of the blow-up. -/
+/-- The exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{CP}^1` of the blown-up plane, the
+fibre over the centre $`[0 : 1 : 0]` of the blow-up. -/
 def blownUpPlaneExceptionalSphere : Set (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :=
   {x | x.1 = mk ℂ (Pi.single 1 1) (by simp)}
 
@@ -425,8 +439,8 @@ theorem mem_blownUpPlaneExceptionalSphere_iff {x : ℙ ℂ (Fin 3 → ℂ) × �
     x ∈ blownUpPlaneExceptionalSphere ↔ x.1 = mk ℂ (Pi.single 1 1) (by simp) :=
   Iff.rfl
 
-/-- A point of `ℂP² × ℂP¹` lies on the exceptional sphere exactly when its first factor has
-homogeneous coordinates with `z₀ = z₂ = 0`. -/
+/-- A point of $`\mathbb{CP}^2 \times \mathbb{CP}^1` lies on the exceptional sphere exactly when its
+first factor has homogeneous coordinates with $`z_0 = z_2 = 0`. -/
 @[simp]
 theorem mk_mem_blownUpPlaneExceptionalSphere_iff {z : Fin 3 → ℂ} (hz : z ≠ 0)
     (y : ℙ ℂ (Fin 2 → ℂ)) :
@@ -434,7 +448,8 @@ theorem mk_mem_blownUpPlaneExceptionalSphere_iff {z : Fin 3 → ℂ} (hz : z ≠
   rw [mem_blownUpPlaneExceptionalSphere_iff, mk_eq_mk_single_iff]
   simp [Fin.forall_fin_succ]
 
-/-- The linear embedding `(w₀, w₁) ↦ (w₀, 0, w₁)` of `ℂ²` onto the plane `z₁ = 0` of `ℂ³`. -/
+/-- The linear embedding $`(w_0, w_1) \mapsto (w_0, 0, w_1)` of $`\mathbb{C}^2` onto the plane
+$`z_1 = 0` of $`\mathbb{C}^3`. -/
 private noncomputable def lineEmbedding : (Fin 2 → ℂ) →ₗ[ℂ] Fin 3 → ℂ :=
   LinearMap.pi ![LinearMap.proj 0, 0, LinearMap.proj 1]
 
@@ -449,14 +464,15 @@ private theorem injective_lineEmbedding : Injective lineEmbedding := fun u v h �
   · simpa using congrFun h 0
   · simpa using congrFun h 2
 
-/-- The proper transform `{([w₀ : 0 : w₁], [w₀ : w₁])}` in the blown-up plane of the line `z₁ = 0`
-of `ℂP²`, the image of `ℂP¹` under `[w₀ : w₁] ↦ ([w₀ : 0 : w₁], [w₀ : w₁])`. Its points are the
-points of the blown-up plane with `z₁ = 0` (`TauCeti.mk_mem_blownUpPlaneProperTransform_iff`). -/
+/-- The proper transform $`\{([w_0 : 0 : w_1], [w_0 : w_1])\}` in the blown-up plane of the line
+$`z_1 = 0` of $`\mathbb{CP}^2`, the image of $`\mathbb{CP}^1` under
+$`[w_0 : w_1] \mapsto ([w_0 : 0 : w_1], [w_0 : w_1])`. Its points are the points of the blown-up
+plane with $`z_1 = 0` ({forward}`TauCeti.mk_mem_blownUpPlaneProperTransform_iff`). -/
 noncomputable def blownUpPlaneProperTransform : Set (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :=
   range fun y ↦ (map lineEmbedding injective_lineEmbedding y, y)
 
-/-- A point `[z₀ : 0 : z₂]` of the line `z₁ = 0` incident to `[w₀ : w₁]` is the point
-`[w₀ : 0 : w₁]` of the proper transform. -/
+/-- A point $`[z_0 : 0 : z_2]` of the line $`z_1 = 0` incident to $`[w_0 : w_1]` is the point
+$`[w_0 : 0 : w_1]` of the proper transform. -/
 private theorem mk_eq_mk_lineEmbedding {z : Fin 3 → ℂ} {w : Fin 2 → ℂ} (hz : z ≠ 0) (hw : w ≠ 0)
     (hzw : z 0 * w 1 = z 2 * w 0) (h₁ : z 1 = 0) :
     mk ℂ z hz =
@@ -478,8 +494,9 @@ private theorem mk_eq_mk_lineEmbedding {z : Fin 3 → ℂ} {w : Fin 2 → ℂ} (
       field_simp
       linear_combination hzw
 
-/-- A point of `ℂP² × ℂP¹` lies on the proper transform of the line `z₁ = 0` exactly when its
-homogeneous coordinates satisfy `z₁ = 0` and the incidence relation `z₀ w₁ = z₂ w₀`. -/
+/-- A point of $`\mathbb{CP}^2 \times \mathbb{CP}^1` lies on the proper transform of the line
+$`z_1 = 0` exactly when its homogeneous coordinates satisfy $`z_1 = 0` and the incidence relation
+$`z_0 w_1 = z_2 w_0`. -/
 @[simp]
 theorem mk_mem_blownUpPlaneProperTransform_iff {z : Fin 3 → ℂ} {w : Fin 2 → ℂ} (hz : z ≠ 0)
     (hw : w ≠ 0) :
@@ -514,7 +531,7 @@ theorem blownUpPlaneProperTransform_subset_projectiveBlownUpPlane :
   rw [mk_mem_projectiveBlownUpPlane_iff, mem_blownUpPlane_iff]
   exact ⟨hz, hw, ((mk_mem_blownUpPlaneProperTransform_iff hz hw).1 hx).2⟩
 
-/-- The exceptional sphere and the proper transform of the line `z₁ = 0` are disjoint. -/
+/-- The exceptional sphere and the proper transform of the line $`z_1 = 0` are disjoint. -/
 theorem disjoint_blownUpPlaneExceptionalSphere_blownUpPlaneProperTransform :
     Disjoint blownUpPlaneExceptionalSphere blownUpPlaneProperTransform := by
   rw [Set.disjoint_left]
@@ -545,13 +562,13 @@ theorem isClosed_blownUpPlaneProperTransform : IsClosed blownUpPlaneProperTransf
 
 /-! ### The fixed set of the half turn -/
 
-/-- The half turn in homogeneous coordinates: `diag(-1, 1, -1)` and `-1`. -/
+/-- The half turn in homogeneous coordinates: $`\operatorname{diag}(-1, 1, -1)` and $`-1`. -/
 private theorem blownUpPlaneCircleAction_pi (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) :
     blownUpPlaneCircleAction π p = (![-p.1 0, p.1 1, -p.1 2], ![-p.2 0, -p.2 1]) := by
   ext i <;> fin_cases i <;> simp [exp_neg, exp_pi_mul_I]
 
-/-- A vector of `ℂ³` spanning a line fixed by the half turn `diag(-1, 1, -1)` lies in the plane
-`z₁ = 0` or on the line `z₀ = z₂ = 0`. -/
+/-- A vector of $`\mathbb{C}^3` spanning a line fixed by the half turn
+$`\operatorname{diag}(-1, 1, -1)` lies in the plane $`z_1 = 0` or on the line $`z_0 = z_2 = 0`. -/
 private theorem eq_zero_of_smul_eq_halfTurn {z : Fin 3 → ℂ} {a : ℂ}
     (h : a • z = ![-z 0, z 1, -z 2]) : z 1 = 0 ∨ (z 0 = 0 ∧ z 2 = 0) := by
   have e₀ : a * z 0 = -z 0 := by simpa using congrFun h 0
@@ -562,9 +579,9 @@ private theorem eq_zero_of_smul_eq_halfTurn {z : Fin 3 → ℂ} {a : ℂ}
     exact Or.inr ⟨by linear_combination e₀ / 2, by linear_combination e₂ / 2⟩
   · exact Or.inl h₁
 
-/-- **The fixed set of the half turn.** A point of the blown-up plane is fixed by the rotation
-`t = π`, which generates the subgroup of order two of the circle, exactly when it lies on the
-exceptional sphere or on the proper transform of the line `z₁ = 0`. -/
+/-- *The fixed set of the half turn.* A point of the blown-up plane is fixed by the rotation
+$`t = \pi`, which generates the subgroup of order two of the circle, exactly when it lies on the
+exceptional sphere or on the proper transform of the line $`z_1 = 0`. -/
 theorem projectiveBlownUpPlaneCircleAction_pi_eq_self_iff
     {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)} (hx : x ∈ projectiveBlownUpPlane) :
     projectiveBlownUpPlaneCircleAction π x = x ↔
@@ -589,7 +606,7 @@ theorem projectiveBlownUpPlaneCircleAction_pi_eq_self_iff
     · exact ⟨-1, funext fun i ↦ by fin_cases i <;> simp [hz₁]⟩
 
 /-- The fixed set of the half turn on the blown-up plane is the union of the exceptional sphere and
-the proper transform of the line `z₁ = 0`. -/
+the proper transform of the line $`z_1 = 0`. -/
 theorem setOf_projectiveBlownUpPlaneCircleAction_pi_eq_self :
     {x ∈ projectiveBlownUpPlane | projectiveBlownUpPlaneCircleAction π x = x} =
       blownUpPlaneExceptionalSphere ∪ blownUpPlaneProperTransform := by
@@ -600,9 +617,9 @@ theorem setOf_projectiveBlownUpPlaneCircleAction_pi_eq_self :
       fun h ↦ blownUpPlaneProperTransform_subset_projectiveBlownUpPlane h
   exact ⟨hx, (projectiveBlownUpPlaneCircleAction_pi_eq_self_iff hx).2 h⟩
 
-/-- **The exceptional sphere is a connected component of the fixed set of the half turn.** The
-fixed set of the rotation `t = π` on the blown-up plane is the disjoint union of the exceptional
-sphere and the proper transform of the line `z₁ = 0`, two closed sets of which the first is
+/-- *The exceptional sphere is a connected component of the fixed set of the half turn.* The
+fixed set of the rotation $`t = \pi` on the blown-up plane is the disjoint union of the exceptional
+sphere and the proper transform of the line $`z_1 = 0`, two closed sets of which the first is
 connected, so the connected component through any point of the exceptional sphere is the
 exceptional sphere. -/
 theorem connectedComponentIn_eq_blownUpPlaneExceptionalSphere

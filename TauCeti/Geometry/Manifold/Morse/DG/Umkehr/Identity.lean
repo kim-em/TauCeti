@@ -8,63 +8,72 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.TwistedPullbackId
 public import TauCeti.Geometry.Manifold.Morse.DG.DirectMap.TotalSpace
 public import TauCeti.Geometry.Manifold.Morse.DG.Umkehr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG Morse cochain pullback and Umkehr map along the identity
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient, `S` a twisting chain system on its trajectory spaces, and `θ : M → Y` a map
-sending every critical point to `y₀`. A continuation chain system `T` along the identity of `M`
-gives the cochain pullback `id^* : C^*(M; 𝓕) → C^*(M; id^* 𝓕)` of DG Morse cochain complexes
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`) and the Umkehr map
-`id_! = D_M⁻¹ ∘ id^* ∘ D_M` of DG Morse complexes
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`). Both are quasi-isomorphisms over any
-ring as soon as the diagonal chains of `T` have unit augmentation
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseCochainPullbackHom_id`,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`). This file
-shows that they are the identity, read through the identification `𝓕 ≅ id^* 𝓕` of
-`TauCeti.DGLocalSystem.pullbackId`: the identity law `id_! = id` of the Umkehr maps of Barraud,
-Damian, Humilière and Oancea.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient, $`S` a twisting chain system on its trajectory spaces, and $`\theta : M \to Y` a
+map sending every critical point to $`y_0`. A continuation chain system $`T` along the identity of
+$`M` gives the cochain pullback
+$`\operatorname{id}^* : C^*(M; \mathcal{F}) \to C^*(M; \operatorname{id}^* \mathcal{F})` of DG Morse
+cochain complexes ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`) and the Umkehr
+map $`\operatorname{id}_! = D_M^{-1} \circ \operatorname{id}^* \circ D_M` of DG Morse complexes
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`). Both are quasi-isomorphisms over
+any ring as soon as the diagonal chains of $`T` have unit augmentation
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseCochainPullbackHom_id`,
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`). This file
+shows that they are the identity, read through the identification
+$`\mathcal{F} \cong \operatorname{id}^* \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`:
+the identity law $`\operatorname{id}_! = \operatorname{id}` of the Umkehr maps of Barraud, Damian,
+Humilière and Oancea.
 
 The hypotheses are those under which the DG Morse direct map of the identity is the identity in
-homology (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id`):
-the coefficient ring has `1` as its only unit, as `ZMod 2` does; `T` represents fundamental classes
-of the continuation spaces; and the DG Morse complex with coefficients in the loop chains is a
-Brown model (`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`), through a cell chain system on the
-Latour cells representing classes fundamental at the minima.
+homology
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.DirectMap.Functoriality")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id`):
+the coefficient ring has $`1` as its only unit, as {lean}`ZMod 2` does; $`T` represents fundamental
+classes of the continuation spaces; and the DG Morse complex with coefficients in the loop chains is
+a Brown model ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`), through a cell chain system
+on the Latour cells representing classes fundamental at the minima.
 
 The argument is the dual of the one for direct maps. There, the direct map of the identity is a
 direct map of Brown models lifting the identity, which is the identity in homology. Here a direct
 map in homology does not suffice: the cochain pullback is the continuation map of the transpose of
 the direct cocycle, and transposition acts on cocycles, not on maps. So the Brown model is used to
 join the direct cocycle of the identity to the identity cocycle by a parametrized cocycle
-(`TauCeti.BrownModel.exists_rowFiniteParametrizedCocycle_refl_of_augmentation_eq`), which on the
-finitely many critical points is a parametrized cocycle of finite cocycles
-(`TauCeti.ParametrizedCocycle.ofRowFinite`;
-`IsMorseSmale.nonempty_parametrizedCocycle_morseDirectCocycle_id_refl` in
-`TauCeti.IsAdaptedPseudoGradient`). Its transpose, carried back by the reversal of loops
-(`TauCeti.ParametrizedCocycle.transpose`), joins the cochain continuation cocycle of the identity
-to the identity matrix, and its homotopy joins the cochain pullback to the identification of
-coefficients (`IsMorseSmale.nonempty_homotopy_dgMorseCochainPullbackHom_id`). Conjugating by the
-chain-level Poincaré duality, whose naturality in the coefficients cancels the two dualities, gives
-the Umkehr map (`IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id`).
+({name}`TauCeti.BrownModel.exists_rowFiniteParametrizedCocycle_refl_of_augmentation_eq`), which on
+the finitely many critical points is a parametrized cocycle of finite cocycles
+({name}`TauCeti.ParametrizedCocycle.ofRowFinite`;
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_parametrizedCocycle_morseDirectCocycle_id_refl)}`IsMorseSmale.nonempty_parametrizedCocycle_morseDirectCocycle_id_refl`
+in {name}`TauCeti.IsAdaptedPseudoGradient`). Its transpose, carried back by the reversal of loops
+({name}`TauCeti.ParametrizedCocycle.transpose`), joins the cochain continuation cocycle of the
+identity to the identity matrix, and its homotopy joins the cochain pullback to the identification
+of coefficients
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_dgMorseCochainPullbackHom_id)}`IsMorseSmale.nonempty_homotopy_dgMorseCochainPullbackHom_id`).
+Conjugating by the chain-level Poincaré duality, whose naturality in the coefficients cancels the
+two dualities, gives the Umkehr map
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id)}`IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `nonempty_parametrizedCocycle_morseDirectCocycle_id_refl`: the direct cocycle of the identity is
-  joined to the identity cocycle by a parametrized cocycle.
-* `nonempty_homotopy_dgMorseCochainPullbackHom_id`, `homologyMap_dgMorseCochainPullbackHom_id`: the
-  cochain pullback along the identity is the identity, up to chain homotopy and in cohomology.
-* `homologyMap_dgMorseComplexUmkehrHom_id`: the Umkehr map along the identity is the identity in
-  homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_parametrizedCocycle_morseDirectCocycle_id_refl)}`nonempty_parametrizedCocycle_morseDirectCocycle_id_refl`:
+  the direct cocycle of the identity is joined to the identity cocycle by a parametrized cocycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_homotopy_dgMorseCochainPullbackHom_id)}`nonempty_homotopy_dgMorseCochainPullbackHom_id`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseCochainPullbackHom_id)}`homologyMap_dgMorseCochainPullbackHom_id`:
+  the cochain pullback along the identity is the identity, up to chain homotopy and in cohomology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id)}`homologyMap_dgMorseComplexUmkehrHom_id`:
+  the Umkehr map along the identity is the identity in homology.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 7, 9 and 10.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -102,7 +111,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
 
 /-- A lift of the identity from a Brown model to itself which preserves augmentations is joined by
 a parametrized cocycle to a continuation cocycle with the rows of the identity continuation
-cocycle. The cocycle of the Brown model is given up to an equation `𝓜.cocycle = m`. -/
+cocycle. The cocycle of the Brown model is given up to an equation {lean}`𝓜.cocycle = m`. -/
 private theorem exists_rowFiniteParametrizedCocycle_refl_of_cocycle_eq {K P : Type}
     {ind : P → ℤ} (𝓜 : BrownModel Y y₀ K R P ind)
     {m : RowFiniteTwistingCocycle (R := R) (A := loopChainAlgebra Y y₀ R)
@@ -151,13 +160,14 @@ variable (K : Type) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S)
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ).toNat}
 
 include K Γ hε in
-/-- **The direct cocycle of the identity is joined to the identity cocycle.** Over a coefficient
-ring whose only unit is `1`, such as `ZMod 2`, let the continuation chain system `T` along the
-identity of `M` represent fundamental classes of the continuation spaces, and let the DG Morse
-complex of `f` with coefficients in the loop chains be a Brown model, through a cell chain system
-`Γ` on the Latour cells which represents classes fundamental at the minima. Then the continuation
-cocycle of the direct map along the identity of `M` and of `Y` is joined by a parametrized cocycle
-to the identity continuation cocycle of the Barraud–Cornea cocycle. -/
+/-- *The direct cocycle of the identity is joined to the identity cocycle.* Over a coefficient ring
+whose only unit is $`1`, such as {lean}`ZMod 2`, let the continuation chain system {lean}`T` along
+the identity of {lean}`M` represent fundamental classes of the continuation spaces, and let the DG
+Morse complex of {lean}`f` with coefficients in the loop chains be a Brown model, through a cell
+chain system {lean}`Γ` on the Latour cells which represents classes fundamental at the minima. Then
+the continuation cocycle of the direct map along the identity of {lean}`M` and of {lean}`Y` is
+joined by a parametrized cocycle to the identity continuation cocycle of the Barraud–Cornea cocycle.
+-/
 theorem nonempty_parametrizedCocycle_morseDirectCocycle_id_refl [Subsingleton Rˣ]
     (hT : T.IsRepresenting
       (N := fun x y : criticalPoints 𝓘(ℝ, E) f ↦
@@ -198,7 +208,7 @@ theorem nonempty_parametrizedCocycle_morseDirectCocycle_id_refl [Subsingleton R�
 /-- A parametrized cocycle from the direct cocycle of the identity to the identity cocycle,
 transposed and carried back by the reversal of loops: a parametrized cocycle from the cochain
 continuation cocycle of the identity to the identity matrix, from the Barraud–Cornea cochain cocycle
-to its image under `C_*(Ω id)`, which is the same cocycle. -/
+to its image under $`C_*(\Omega \operatorname{id})`, which is the same cocycle. -/
 private noncomputable def morseDirectCochainParametrizedCocycleId
     (η : ParametrizedCocycle
       (hX.morseDirectCocycle (ContinuousMap.id M) hX h h hf hf hc hc hdense hdense hθ hθ hθ
@@ -236,14 +246,16 @@ private noncomputable def morseDirectCochainParametrizedCocycleId
       exact h' }
 
 include K Γ hε in
-/-- **The DG Morse cochain pullback along the identity is homotopic to the identity.** Over a
-coefficient ring whose only unit is `1`, such as `ZMod 2`, let the continuation chain system `T`
-along the identity of `M` represent fundamental classes of the continuation spaces, and let the DG
-Morse complex of `f` with coefficients in the loop chains be a Brown model, through a cell chain
-system `Γ` on the Latour cells which represents classes fundamental at the minima. Then the cochain
-pullback `id^* : C^*(M; 𝓕) → C^*(M; id^* 𝓕)` along the identity of `M` and of `Y`, for any
-homotopy `H` from `θ` to itself and any marked homotopy `Tm`, is chain homotopic to the morphism
-induced by the identification `𝓕 ≅ id^* 𝓕` of `TauCeti.DGLocalSystem.pullbackId`. -/
+/-- *The DG Morse cochain pullback along the identity is homotopic to the identity.* Over a
+coefficient ring whose only unit is $`1`, such as {lean}`ZMod 2`, let the continuation chain system
+{lean}`T` along the identity of {lean}`M` represent fundamental classes of the continuation spaces,
+and let the DG Morse complex of {lean}`f` with coefficients in the loop chains be a Brown model,
+through a cell chain system {lean}`Γ` on the Latour cells which represents classes fundamental at
+the minima. Then the cochain pullback
+$`\operatorname{id}^* : C^*(M; \mathcal{F}) \to C^*(M; \operatorname{id}^* \mathcal{F})` along the
+identity of {lean}`M` and of {lean}`Y`, for any homotopy {lean}`H` from {lean}`θ` to itself and any
+marked homotopy {lean}`Tm`, is chain homotopic to the morphism induced by the identification
+$`\mathcal{F} \cong \operatorname{id}^* \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`. -/
 theorem nonempty_homotopy_dgMorseCochainPullbackHom_id [Subsingleton Rˣ]
     (hT : T.IsRepresenting
       (N := fun x y : criticalPoints 𝓘(ℝ, E) f ↦
@@ -273,10 +285,11 @@ theorem nonempty_homotopy_dgMorseCochainPullbackHom_id [Subsingleton Rˣ]
     𝓕.isDGRightModule).compRight _).symm⟩
 
 include K Γ hε in
-/-- **The DG Morse cochain pullback along the identity is the identity in cohomology.** Under the
-hypotheses of `nonempty_homotopy_dgMorseCochainPullbackHom_id`, the cochain pullback along the
-identity of `M` and of `Y` is, in every degree of DG Morse cohomology, the map induced by the
-identification `𝓕 ≅ id^* 𝓕` of `TauCeti.DGLocalSystem.pullbackId`. -/
+/-- *The DG Morse cochain pullback along the identity is the identity in cohomology.* Under the
+hypotheses of {name}`nonempty_homotopy_dgMorseCochainPullbackHom_id`, the cochain pullback along the
+identity of {lean}`M` and of {lean}`Y` is, in every degree of DG Morse cohomology, the map induced
+by the identification $`\mathcal{F} \cong \operatorname{id}^* \mathcal{F}` of
+{name}`TauCeti.DGLocalSystem.pullbackId`. -/
 theorem homologyMap_dgMorseCochainPullbackHom_id [Subsingleton Rˣ]
     (hT : T.IsRepresenting
       (N := fun x y : criticalPoints 𝓘(ℝ, E) f ↦
@@ -299,12 +312,13 @@ theorem homologyMap_dgMorseCochainPullbackHom_id [Subsingleton Rˣ]
     𝓕).some.homologyMap_eq n
 
 include K Γ hε in
-/-- **The DG Morse Umkehr map along the identity is the identity in homology.** Under the
-hypotheses of `nonempty_homotopy_dgMorseCochainPullbackHom_id`, the Umkehr map
-`id_! = D_M⁻¹ ∘ id^* ∘ D_M` along the identity of `M` and of `Y` is, in every degree of DG Morse
-homology, the map induced by the identification `𝓕 ≅ id^* 𝓕` of
-`TauCeti.DGLocalSystem.pullbackId`, followed by the identification of the shift by
-`dim M - dim M` with the identity. -/
+/-- *The DG Morse Umkehr map along the identity is the identity in homology.* Under the hypotheses
+of {name}`nonempty_homotopy_dgMorseCochainPullbackHom_id`, the Umkehr map
+$`\operatorname{id}_! = D_M^{-1} \circ \operatorname{id}^* \circ D_M` along the identity of
+{lean}`M` and of {lean}`Y` is, in every degree of DG Morse homology, the map induced by the
+identification $`\mathcal{F} \cong \operatorname{id}^* \mathcal{F}` of
+{name}`TauCeti.DGLocalSystem.pullbackId`, followed by the identification of the shift by
+$`\dim M - \dim M` with the identity. -/
 theorem homologyMap_dgMorseComplexUmkehrHom_id [Subsingleton Rˣ]
     [Fintype (criticalPoints 𝓘(ℝ, E) (-f))]
     (hT : T.IsRepresenting

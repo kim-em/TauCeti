@@ -16,82 +16,98 @@ import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
 import TauCeti.Geometry.Manifold.Projectivization.Map
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.LinearAlgebra.Projectivization.AffineChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The blown-up plane is a compact complex surface
 
-The plane blown up at `[0 : 1 : 0]` is the incidence surface
+The plane blown up at $`[0 : 1 : 0]` is the incidence surface
 
-`B = {([z₀ : z₁ : z₂], [w₀ : w₁]) | z₀ w₁ = z₂ w₀} ⊆ ℂP² × ℂP¹`
+$`B = \{([z_0 : z_1 : z_2], [w_0 : w_1]) \mid z_0 w_1 = z_2 w_0\} \subseteq \mathbb{C}P^2 \times \mathbb{C}P^1`
 
-(`TauCeti.projectiveBlownUpPlane`). This file makes `B` a compact complex analytic surface, embedded
-in `ℂP² × ℂP¹`, shows that its projection to `ℂP²` is biholomorphic away from the exceptional
-sphere `E = {[0 : 1 : 0]} × ℂP¹`, and identifies `E` with `ℂP¹`. These are the manifold inputs of
-the classical observation that the circle-invariant height of
-`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Basic` admits no invariant Morse–Smale
-metric: that argument reads gradients tangent to `E`, inside the manifold `B`.
+({name}`TauCeti.projectiveBlownUpPlane`). This file makes $`B` a compact complex analytic surface,
+embedded in $`\mathbb{C}P^2 \times \mathbb{C}P^1`, shows that its projection to $`\mathbb{C}P^2` is
+biholomorphic away from the exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{C}P^1`, and
+identifies $`E` with $`\mathbb{C}P^1`. These are the manifold inputs of the classical observation
+that the circle-invariant height of
+{module}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Basic` admits no invariant
+Morse–Smale metric: that argument reads gradients tangent to $`E`, inside the manifold $`B`.
 
-**The atlas.** In a product `U_i × V_j` of standard affine opens of `ℂP²` and `ℂP¹`, dividing the
-incidence relation by `z_i w_j` writes `B` as the zero set of a polynomial in the affine coordinates
-which is linear, with coefficient `±1`, in one of them. So `B` is a graph there, and the ambient
-affine coordinates followed by a polynomial change of coordinates of `ℂ³` flatten it onto
-`ℂ² × {0}`. Four such products cover `B`:
+*The atlas.* In a product $`U_i \times V_j` of standard affine opens of $`\mathbb{C}P^2` and
+$`\mathbb{C}P^1`, dividing the incidence relation by $`z_i w_j` writes $`B` as the zero set of a
+polynomial in the affine coordinates which is linear, with coefficient $`\pm1`, in one of them. So
+$`B` is a graph there, and the ambient affine coordinates followed by a polynomial change of
+coordinates of $`\mathbb{C}^3` flatten it onto $`\mathbb{C}^2 \times \{0\}`. Four such products
+cover $`B`:
 
-* `U₁ × V₀`, where `B` is `z₂/z₁ = (z₀/z₁)(w₁/w₀)`, with coordinates `(u, v) = (z₀/z₁, w₁/w₀)`;
-* `U₁ × V₁`, where `B` is `z₀/z₁ = (w₀/w₁)(z₂/z₁)`, with coordinates `(s, w) = (w₀/w₁, z₂/z₁)`;
-* `U₀ × V₀`, where `B` is `w₁/w₀ = z₂/z₀`, with coordinates `(x, y) = (z₁/z₀, z₂/z₀)`;
-* `U₂ × V₁`, where `B` is `w₀/w₁ = z₀/z₂`, with coordinates `(x, y) = (z₀/z₂, z₁/z₂)`.
+* $`U_1 \times V_0`, where $`B` is $`z_2/z_1 = (z_0/z_1)(w_1/w_0)`, with coordinates
+  $`(u, v) = (z_0/z_1, w_1/w_0)`;
+* $`U_1 \times V_1`, where $`B` is $`z_0/z_1 = (w_0/w_1)(z_2/z_1)`, with coordinates
+  $`(s, w) = (w_0/w_1, z_2/z_1)`;
+* $`U_0 \times V_0`, where $`B` is $`w_1/w_0 = z_2/z_0`, with coordinates
+  $`(x, y) = (z_1/z_0, z_2/z_0)`;
+* $`U_2 \times V_1`, where $`B` is $`w_0/w_1 = z_0/z_2`, with coordinates
+  $`(x, y) = (z_0/z_2, z_1/z_2)`.
 
-The first two are the two blowup charts over `z₁ ≠ 0`, around the lower and upper poles of `E`;
-the last two cover the points with `z₁ = 0`, where the incidence relation forces `w₀ ≠ 0` when
-`z₀ ≠ 0` and `w₁ ≠ 0` when `z₂ ≠ 0`. The inverse charts are the parametrizations
-`TauCeti.blownUpPlaneLowerPoleChart`, `TauCeti.blownUpPlaneUpperPoleChart`,
-`TauCeti.blownUpPlaneMinChart` and `TauCeti.blownUpPlaneMaxChart` read in `ℂP² × ℂP¹`
-(for instance `TauCeti.coe_chartAt_blownUpPlaneLowerPole_symm`), so the Hessians computed in those
-coordinates are Hessians in charts of the manifold `B`. The induced atlas
-(`TauCeti.linearSliceChartedSpace`) makes `B` an analytic manifold modelled on `ℂ × ℂ`, and its
-inclusion into `ℂP² × ℂP¹` an analytic embedding
-(`TauCeti.isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane`), so a map into `B` is analytic
-exactly when it is analytic into `ℂP² × ℂP¹` (`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`).
+The first two are the two blowup charts over $`z_1 \ne 0`, around the lower and upper poles of $`E`;
+the last two cover the points with $`z_1 = 0`, where the incidence relation forces $`w_0 \ne 0` when
+$`z_0 \ne 0` and $`w_1 \ne 0` when $`z_2 \ne 0`. The inverse charts are the parametrizations
+{name}`TauCeti.blownUpPlaneLowerPoleChart`, {name}`TauCeti.blownUpPlaneUpperPoleChart`,
+{name}`TauCeti.blownUpPlaneMinChart` and {name}`TauCeti.blownUpPlaneMaxChart` read in
+$`\mathbb{C}P^2 \times \mathbb{C}P^1` (for instance
+{forward}`TauCeti.coe_chartAt_blownUpPlaneLowerPole_symm`), so the Hessians computed in those
+coordinates are Hessians in charts of the manifold $`B`. The induced atlas
+({name}`TauCeti.linearSliceChartedSpace`) makes $`B` an analytic manifold modelled on
+$`\mathbb{C} \times \mathbb{C}`, and its inclusion into $`\mathbb{C}P^2 \times \mathbb{C}P^1` an
+analytic embedding ({forward}`TauCeti.isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane`), so a
+map into $`B` is analytic exactly when it is analytic into $`\mathbb{C}P^2 \times \mathbb{C}P^1`
+({name}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`).
 
-**The blow-down.** Away from the centre `c = [0 : 1 : 0]`, the point `[z₀ : z₁ : z₂]` determines
-the unique point `[z₀ : z₂]` of `ℂP¹` with `([z₀ : z₁ : z₂], [z₀ : z₂]) ∈ B`, its projection from
-the centre (`Projectivization.linearProjection` of `TauCeti.blownUpPlaneCenterProjection`). The
-projection `B → ℂP²` restricts to a biholomorphism from the complement of `E` onto `ℂP² ∖ {c}`,
-with inverse the lift `x ↦ (x, [z₀ : z₂])` (`TauCeti.blownUpPlaneBlowDown`,
-`TauCeti.blownUpPlaneLift`).
+*The blow-down.* Away from the centre $`c = [0 : 1 : 0]`, the point $`[z_0 : z_1 : z_2]` determines
+the unique point $`[z_0 : z_2]` of $`\mathbb{C}P^1` with $`([z_0 : z_1 : z_2], [z_0 : z_2]) \in B`,
+its projection from the centre ({name}`Projectivization.linearProjection` of
+{forward}`TauCeti.blownUpPlaneCenterProjection`). The projection $`B \to \mathbb{C}P^2` restricts to
+a biholomorphism from the complement of $`E` onto $`\mathbb{C}P^2 \setminus \{c\}`, with inverse the
+lift $`x \mapsto (x, [z_0 : z_2])` ({forward}`TauCeti.blownUpPlaneBlowDown`,
+{forward}`TauCeti.blownUpPlaneLift`).
 
-**The exceptional sphere.** The map `w ↦ (c, w)` from `ℂP¹` to `B` is analytic
-(`TauCeti.contMDiff_blownUpPlaneExceptionalSphereEmbedding`) and a topological closed embedding
-with image `E` (`TauCeti.isClosedEmbedding_blownUpPlaneExceptionalSphereEmbedding`,
-`TauCeti.range_blownUpPlaneExceptionalSphereEmbedding`).
+*The exceptional sphere.* The map $`w \mapsto (c, w)` from $`\mathbb{C}P^1` to $`B` is analytic
+({forward}`TauCeti.contMDiff_blownUpPlaneExceptionalSphereEmbedding`) and a topological closed
+embedding with image $`E`
+({forward}`TauCeti.isClosedEmbedding_blownUpPlaneExceptionalSphereEmbedding`,
+{forward}`TauCeti.range_blownUpPlaneExceptionalSphereEmbedding`).
 
-**The circle action.** Each rotation of the circle action is induced by linear automorphisms of the
-homogeneous coordinates, so it is holomorphic on `ℂP² × ℂP¹`
-(`TauCeti.contMDiff_projectiveBlownUpPlaneCircleAction`) and restricts to a diffeomorphism of the
-underlying real manifold of `B` (`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`).
+*The circle action.* Each rotation of the circle action is induced by linear automorphisms of the
+homogeneous coordinates, so it is holomorphic on $`\mathbb{C}P^2 \times \mathbb{C}P^1`
+({forward}`TauCeti.contMDiff_projectiveBlownUpPlaneCircleAction`) and restricts to a diffeomorphism
+of the underlying real manifold of $`B`
+({forward}`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`).
 
 ## Main declarations
 
-* `TauCeti.projectiveBlownUpPlaneChartedSpace` (the instance
-  `TauCeti.instChartedSpaceProjectiveBlownUpPlane`) and
-  `TauCeti.instIsManifoldProjectiveBlownUpPlane`: the analytic structure of `B`, which is also a
-  compact space. `TauCeti.instIsManifoldRealProjectiveBlownUpPlane` is the underlying real-analytic
-  structure.
-* `TauCeti.isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane`: `B` is an embedded complex
-  submanifold of `ℂP² × ℂP¹`.
-* `TauCeti.coe_chartAt_blownUpPlaneLowerPole_symm` and its three analogues: the charts of `B` at
-  the four fixed points of the circle action.
-* `TauCeti.blownUpPlaneBlowDown`: the projection to `ℂP²` as a biholomorphism off `E`.
-* `TauCeti.blownUpPlaneExceptionalSphereEmbedding`: the parametrization of the exceptional sphere
-  by `ℂP¹`, an analytic map and a topological closed embedding.
-* `TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`: the circle action by diffeomorphisms of `B`.
+* {forward}`TauCeti.projectiveBlownUpPlaneChartedSpace` (the instance
+  {forward}`TauCeti.instChartedSpaceProjectiveBlownUpPlane`) and
+  {forward}`TauCeti.instIsManifoldProjectiveBlownUpPlane`: the analytic structure of $`B`, which is
+  also a compact space. {forward}`TauCeti.instIsManifoldRealProjectiveBlownUpPlane` is the
+  underlying real-analytic structure.
+* {forward}`TauCeti.isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane`: $`B` is an embedded
+  complex submanifold of $`\mathbb{C}P^2 \times \mathbb{C}P^1`.
+* {forward}`TauCeti.coe_chartAt_blownUpPlaneLowerPole_symm` and its three analogues: the charts of
+  $`B` at the four fixed points of the circle action.
+* {forward}`TauCeti.blownUpPlaneBlowDown`: the projection to $`\mathbb{C}P^2` as a biholomorphism
+  off $`E`.
+* {forward}`TauCeti.blownUpPlaneExceptionalSphereEmbedding`: the parametrization of the exceptional
+  sphere by $`\mathbb{C}P^1`, an analytic map and a topological closed embedding.
+* {forward}`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`: the circle action by diffeomorphisms
+  of $`B`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §4 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §4 (the
   blow-up of a point of a surface and its affine charts).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Chapter 7 (complex blowing up).
 -/
 
@@ -108,8 +124,8 @@ section SliceChart
 
 variable (Ψ : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (ℂ × ℂ) × ℂ)
 
-/-- The chart of `ℂP² × ℂP¹` given by the product of the standard affine charts `i` and `j`,
-followed by a change of coordinates `Ψ` of `ℂ³`. -/
+/-- The chart of $`\mathbb{C}P^2 \times \mathbb{C}P^1` given by the product of the standard affine
+charts {lean}`i` and {lean}`j`, followed by a change of coordinates {lean}`Ψ` of $`\mathbb{C}^3`. -/
 private noncomputable def sliceChart (i : Fin 3) (j : Fin 2) :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   ((affineOpenPartialHomeomorph i).prod (affineOpenPartialHomeomorph j)).transHomeomorph Ψ
@@ -160,8 +176,8 @@ end SliceChart
 
 /-! ### The four coordinate changes -/
 
-/-- A map into `ℂ² × ℂ` whose two vector components are given by polynomial entries is analytic;
-this covers the inverses of the four coordinate changes. -/
+/-- A map into $`\mathbb{C}^2 \times \mathbb{C}` whose two vector components are given by polynomial
+entries is analytic; this covers the inverses of the four coordinate changes. -/
 private theorem contDiff_vecCons_prod {f₀ f₁ g : (ℂ × ℂ) × ℂ → ℂ} (h₀ : ContDiff ℂ ω f₀)
     (h₁ : ContDiff ℂ ω f₁) (hg : ContDiff ℂ ω g) :
     ContDiff ℂ ω fun q ↦ ((![f₀ q, f₁ q], ![g q]) : (Fin 2 → ℂ) × (Fin 1 → ℂ)) := by
@@ -169,9 +185,9 @@ private theorem contDiff_vecCons_prod {f₀ f₁ g : (ℂ × ℂ) × ℂ → ℂ
   · fin_cases k <;> simpa
   · fin_cases k; simpa
 
-/-- The coordinate change of the lower pole chart on `U₁ × V₀`, in the affine coordinates
-`(a, b) = (z₀/z₁, z₂/z₁)` and `v = w₁/w₀`: it keeps `(u, v) = (a, v)` and records the incidence
-equation `a v - b`. -/
+/-- The coordinate change of the lower pole chart on $`U_1 \times V_0`, in the affine coordinates
+$`(a, b) = (z_0/z_1, z_2/z_1)` and $`v = w_1/w_0`: it keeps $`(u, v) = (a, v)` and records the
+incidence equation $`a v - b`. -/
 @[simps apply symm_apply]
 private noncomputable def lowerPoleCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (ℂ × ℂ) × ℂ where
   toFun p := ((p.1 0, p.2 0), p.1 0 * p.2 0 - p.1 1)
@@ -184,9 +200,9 @@ private noncomputable def lowerPoleCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) �
   continuous_toFun := by fun_prop
   continuous_invFun := (contDiff_vecCons_prod (by fun_prop) (by fun_prop) (by fun_prop)).continuous
 
-/-- The coordinate change of the upper pole chart on `U₁ × V₁`, in the affine coordinates
-`(a, b) = (z₀/z₁, z₂/z₁)` and `s = w₀/w₁`: it keeps `(s, w) = (s, b)` and records the incidence
-equation `a - s b`. -/
+/-- The coordinate change of the upper pole chart on $`U_1 \times V_1`, in the affine coordinates
+$`(a, b) = (z_0/z_1, z_2/z_1)` and $`s = w_0/w_1`: it keeps $`(s, w) = (s, b)` and records the
+incidence equation $`a - s b`. -/
 @[simps apply symm_apply]
 private noncomputable def upperPoleCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (ℂ × ℂ) × ℂ where
   toFun p := ((p.2 0, p.1 1), p.1 0 - p.2 0 * p.1 1)
@@ -199,8 +215,9 @@ private noncomputable def upperPoleCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) �
   continuous_toFun := by fun_prop
   continuous_invFun := (contDiff_vecCons_prod (by fun_prop) (by fun_prop) (by fun_prop)).continuous
 
-/-- The coordinate change on `U₀ × V₀`, in the affine coordinates `(x, y) = (z₁/z₀, z₂/z₀)` and
-`v = w₁/w₀`: it keeps `(x, y)` and records the incidence equation `v - y`. -/
+/-- The coordinate change on $`U_0 \times V_0`, in the affine coordinates
+$`(x, y) = (z_1/z_0, z_2/z_0)` and $`v = w_1/w_0`: it keeps $`(x, y)` and records the incidence
+equation $`v - y`. -/
 @[simps apply symm_apply]
 private noncomputable def minCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (ℂ × ℂ) × ℂ where
   toFun p := ((p.1 0, p.1 1), p.2 0 - p.1 1)
@@ -213,8 +230,9 @@ private noncomputable def minCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (
   continuous_toFun := by fun_prop
   continuous_invFun := (contDiff_vecCons_prod (by fun_prop) (by fun_prop) (by fun_prop)).continuous
 
-/-- The coordinate change on `U₂ × V₁`, in the affine coordinates `(x, y) = (z₀/z₂, z₁/z₂)` and
-`s = w₀/w₁`: it keeps `(x, y)` and records the incidence equation `x - s`. -/
+/-- The coordinate change on $`U_2 \times V_1`, in the affine coordinates
+$`(x, y) = (z_0/z_2, z_1/z_2)` and $`s = w_0/w_1`: it keeps $`(x, y)` and records the incidence
+equation $`x - s`. -/
 @[simps apply symm_apply]
 private noncomputable def maxCoord : (Fin 2 → ℂ) × (Fin 1 → ℂ) ≃ₜ (ℂ × ℂ) × ℂ where
   toFun p := ((p.1 0, p.1 1), p.1 0 - p.2 0)
@@ -277,8 +295,8 @@ private theorem insertNth_one_two (b : Fin 1 → ℂ) :
     Fin.insertNth (α := fun _ ↦ ℂ) (1 : Fin 2) 1 b = ![b 0, 1] := by
   funext k; fin_cases k <;> rfl
 
-/-- In the product of the standard affine charts `i` and `j`, the blown-up plane is cut out by the
-incidence relation of the homogeneous coordinates normalized in those charts. -/
+/-- In the product of the standard affine charts {lean}`i` and {lean}`j`, the blown-up plane is cut
+out by the incidence relation of the homogeneous coordinates normalized in those charts. -/
 private theorem mem_projectiveBlownUpPlane_iff_of_mem {i : Fin 3} {j : Fin 2}
     {y : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)} (hy : y ∈ affineOpen i ×ˢ affineOpen j) :
     y ∈ projectiveBlownUpPlane ↔
@@ -313,30 +331,30 @@ private theorem isSliceChart_sliceChart {Ψ : (Fin 2 → ℂ) × (Fin 1 → ℂ)
 
 /-! ### The atlas -/
 
-/-- The lower pole chart `(u, v)` on `U₁ × V₀`. -/
+/-- The lower pole chart $`(u, v)` on $`U_1 \times V_0`. -/
 private noncomputable abbrev lowerPoleSliceChart :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   sliceChart lowerPoleCoord 1 0
 
-/-- The upper pole chart `(s, w)` on `U₁ × V₁`. -/
+/-- The upper pole chart $`(s, w)` on $`U_1 \times V_1`. -/
 private noncomputable abbrev upperPoleSliceChart :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   sliceChart upperPoleCoord 1 1
 
-/-- The chart `(x, y)` on `U₀ × V₀`, around `([1 : 0 : 0], [1 : 0])`. -/
+/-- The chart $`(x, y)` on $`U_0 \times V_0`, around $`([1 : 0 : 0], [1 : 0])`. -/
 private noncomputable abbrev minSliceChart :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   sliceChart minCoord 0 0
 
-/-- The chart `(x, y)` on `U₂ × V₁`, around `([0 : 0 : 1], [0 : 1])`. -/
+/-- The chart $`(x, y)` on $`U_2 \times V_1`, around $`([0 : 0 : 1], [0 : 1])`. -/
 private noncomputable abbrev maxSliceChart :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   sliceChart maxCoord 2 1
 
 open scoped Classical in
-/-- The slice chart used at a point `x`: the lower pole chart where `z₁ ≠ 0` and `w₀ ≠ 0`, the
-upper pole chart where `z₁ ≠ 0` and `w₀ = 0`, and otherwise the chart on `U₀ × V₀` or on
-`U₂ × V₁`, according to whether `z₀ ≠ 0`. -/
+/-- The slice chart used at a point {lean}`x`: the lower pole chart where $`z_1 \ne 0` and
+$`w_0 \ne 0`, the upper pole chart where $`z_1 \ne 0` and $`w_0 = 0`, and otherwise the chart on
+$`U_0 \times V_0` or on $`U_2 \times V_1`, according to whether $`z_0 \ne 0`. -/
 private noncomputable def chartOf (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :
     OpenPartialHomeomorph (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) ((ℂ × ℂ) × ℂ) :=
   if x.1 ∈ affineOpen 1 then
@@ -365,8 +383,9 @@ private theorem chartOf_target (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 �
   unfold chartOf
   split_ifs <;> exact sliceChart_target _ _ _
 
-/-- Each point of the blown-up plane lies in the source of its chart. When `z₁ = 0`, the incidence
-relation `z₀ w₁ = z₂ w₀` forces `w₀ ≠ 0` if `z₀ ≠ 0`, and `w₁ ≠ 0` if `z₀ = 0`. -/
+/-- Each point of the blown-up plane lies in the source of its chart. When $`z_1 = 0`, the incidence
+relation $`z_0 w_1 = z_2 w_0` forces $`w_0 \ne 0` if $`z_0 \ne 0`, and $`w_1 \ne 0` if $`z_0 = 0`.
+-/
 private theorem mem_chartOf_source {x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)}
     (hx : x ∈ projectiveBlownUpPlane) : x ∈ (chartOf x).source := by
   obtain ⟨hz, hw, hzw⟩ := mem_blownUpPlane_iff.1 (mem_projectiveBlownUpPlane_iff.1 hx)
@@ -416,9 +435,10 @@ private theorem hinv_chartOf (r : ℕ∞ω) (x : projectiveBlownUpPlane) :
       (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 1 → ℂ)) r (chartOf x).symm z :=
   fun _ _ ↦ (contMDiff_chartOf_symm x r).contMDiffAt
 
-/-- **The atlas of the blown-up plane**, modelled on `ℂ × ℂ`: the charts induced by the four
-product charts of `ℂP² × ℂP¹` that flatten `B` (the lower and upper pole blowup charts over
-`z₁ ≠ 0`, and the charts around `([1 : 0 : 0], [1 : 0])` and `([0 : 0 : 1], [0 : 1])`). -/
+/-- *The atlas of the blown-up plane*, modelled on $`\mathbb{C} \times \mathbb{C}`: the charts
+induced by the four product charts of $`\mathbb{C}P^2 \times \mathbb{C}P^1` that flatten $`B` (the
+lower and upper pole blowup charts over $`z_1 \ne 0`, and the charts around
+$`([1 : 0 : 0], [1 : 0])` and $`([0 : 0 : 1], [0 : 1])`). -/
 @[instance_reducible]
 noncomputable def projectiveBlownUpPlaneChartedSpace :
     ChartedSpace (ℂ × ℂ) projectiveBlownUpPlane :=
@@ -431,14 +451,15 @@ noncomputable instance instChartedSpaceProjectiveBlownUpPlane :
     ChartedSpace (ℂ × ℂ) projectiveBlownUpPlane :=
   projectiveBlownUpPlaneChartedSpace
 
-/-- **The blown-up plane is a complex analytic surface**: its atlas has analytic transition maps,
-so it is a `C^r` manifold over `ℂ` for every `r`, including `ω`. -/
+/-- *The blown-up plane is a complex analytic surface*: its atlas has analytic transition maps,
+so it is a $`C^r` manifold over $`\mathbb{C}` for every {lean}`r`, including $`\omega`. -/
 instance instIsManifoldProjectiveBlownUpPlane (r : ℕ∞ω) :
     IsManifold 𝓘(ℂ, ℂ × ℂ) r projectiveBlownUpPlane :=
   isManifold_linearSliceChartedSpace _ _ (hsmooth_chartOf r) (hinv_chartOf r) _
 
-/-- **The underlying real manifold of the blown-up plane.** With the same charts, `B` is a real
-`C^r` manifold modelled on `ℂ × ℂ` for every `r`, real-analytic for `r = ω`. -/
+/-- *The underlying real manifold of the blown-up plane.* With the same charts, $`B` is a real
+$`C^r` manifold modelled on $`\mathbb{C} \times \mathbb{C}` for every {lean}`r`, real-analytic for
+$`r = \omega`. -/
 instance instIsManifoldRealProjectiveBlownUpPlane (r : ℕ∞ω) :
     IsManifold 𝓘(ℝ, ℂ × ℂ) r projectiveBlownUpPlane :=
   (instIsManifoldProjectiveBlownUpPlane r).restrictScalars ℝ
@@ -446,8 +467,9 @@ instance instIsManifoldRealProjectiveBlownUpPlane (r : ℕ∞ω) :
 instance instCompactSpaceProjectiveBlownUpPlane : CompactSpace projectiveBlownUpPlane :=
   isCompact_iff_compactSpace.1 isCompact_projectiveBlownUpPlane
 
-/-- **The blown-up plane is an embedded complex submanifold of `ℂP² × ℂP¹`**: its inclusion is a
-`C^r` embedding for every `r`, analytic for `r = ω`. -/
+/-- *The blown-up plane is an embedded complex submanifold of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`*: its inclusion is a $`C^r` embedding for every {lean}`r`,
+analytic for $`r = \omega`. -/
 theorem isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane (r : ℕ∞ω) :
     Manifold.IsSmoothEmbedding 𝓘(ℂ, ℂ × ℂ) (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 1 → ℂ)) r
       (Subtype.val : projectiveBlownUpPlane → ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :=
@@ -458,8 +480,9 @@ theorem isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane (r : ℕ∞ω) :
     (fun x ↦ contMDiffOn_chartOf x r) (fun x ↦ (contMDiff_chartOf_symm x r).contMDiffOn)
     (fun x ↦ mem_chartOf_source x.property)
 
-/-- **The underlying real embedding of the blown-up plane.** The inclusion of `B` into
-`ℂP² × ℂP¹` is a `C^r` embedding of the underlying real manifolds, for every `r`. -/
+/-- *The underlying real embedding of the blown-up plane.* The inclusion of $`B` into
+$`\mathbb{C}P^2 \times \mathbb{C}P^1` is a $`C^r` embedding of the underlying real manifolds, for
+every {lean}`r`. -/
 theorem isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane_real (r : ℕ∞ω) :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) r
       (Subtype.val : projectiveBlownUpPlane → ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) := by
@@ -475,7 +498,7 @@ private theorem chartAt_eq (x : projectiveBlownUpPlane) :
   linearSliceChartedSpace_chartAt _ _ (fun x ↦ mem_chartOf_source x.property) x
 
 /-- The inverse of the chart of the blown-up plane at a point is the inverse of its ambient slice
-chart on the slice `ℂ² × {0}`. -/
+chart on the slice $`\mathbb{C}^2 \times \{0\}`. -/
 private theorem coe_chartAt_symm (x : projectiveBlownUpPlane) (q : ℂ × ℂ) :
     ((chartAt (ℂ × ℂ) x).symm q : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) = (chartOf x).symm (q, 0) := by
   rw [chartAt_eq, coe_linearSliceChart_symm_apply _ _ x (by rw [chartOf_target]; exact mem_univ _)]
@@ -484,8 +507,9 @@ private theorem chartAt_apply (x y : projectiveBlownUpPlane) :
     chartAt (ℂ × ℂ) x y = (chartOf x y).1 := by
   rw [chartAt_eq, linearSliceChart_apply]
 
-/-- Every chart of the blown-up plane is defined on all of `ℂ × ℂ`: the coordinate changes of the
-four ambient slice charts are polynomial automorphisms of `ℂ³`. -/
+/-- Every chart of the blown-up plane is defined on all of $`\mathbb{C} \times \mathbb{C}`: the
+coordinate changes of the four ambient slice charts are polynomial automorphisms of $`\mathbb{C}^3`.
+-/
 @[simp]
 theorem chartAt_projectiveBlownUpPlane_target (x : projectiveBlownUpPlane) :
     (chartAt (ℂ × ℂ) x).target = univ := by
@@ -503,8 +527,8 @@ private theorem chartOf_minPoint : chartOf blownUpPlaneMinPoint = minSliceChart 
 private theorem chartOf_maxPoint : chartOf blownUpPlaneMaxPoint = maxSliceChart := by
   simp [chartOf, blownUpPlaneMaxPoint_def]
 
-/-- **The chart of the blown-up plane at the lower pole** `([0 : 1 : 0], [1 : 0])` of the
-exceptional sphere is the inverse of the blowup chart `(u, v) ↦ ([u : 1 : u v], [1 : v])`. -/
+/-- *The chart of the blown-up plane at the lower pole* $`([0 : 1 : 0], [1 : 0])` of the
+exceptional sphere is the inverse of the blowup chart $`(u, v) \mapsto ([u : 1 : u v], [1 : v])`. -/
 theorem coe_chartAt_blownUpPlaneLowerPole_symm (q : ℂ × ℂ) :
     ((chartAt (ℂ × ℂ) (⟨blownUpPlaneLowerPole, blownUpPlaneLowerPole_mem_projectiveBlownUpPlane⟩ :
       projectiveBlownUpPlane)).symm q : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) =
@@ -514,8 +538,8 @@ theorem coe_chartAt_blownUpPlaneLowerPole_symm (q : ℂ × ℂ) :
   rw [coe_chartAt_symm, chartOf_lowerPole, coe_sliceChart_symm]
   simp [lowerPoleCoord_symm_apply, insertNth_one_three]
 
-/-- **The chart of the blown-up plane at the upper pole** `([0 : 1 : 0], [0 : 1])` of the
-exceptional sphere is the inverse of the blowup chart `(s, w) ↦ ([s w : 1 : w], [s : 1])`. -/
+/-- *The chart of the blown-up plane at the upper pole* $`([0 : 1 : 0], [0 : 1])` of the
+exceptional sphere is the inverse of the blowup chart $`(s, w) \mapsto ([s w : 1 : w], [s : 1])`. -/
 theorem coe_chartAt_blownUpPlaneUpperPole_symm (q : ℂ × ℂ) :
     ((chartAt (ℂ × ℂ) (⟨blownUpPlaneUpperPole, blownUpPlaneUpperPole_mem_projectiveBlownUpPlane⟩ :
       projectiveBlownUpPlane)).symm q : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) =
@@ -525,8 +549,8 @@ theorem coe_chartAt_blownUpPlaneUpperPole_symm (q : ℂ × ℂ) :
   rw [coe_chartAt_symm, chartOf_upperPole, coe_sliceChart_symm]
   simp [upperPoleCoord_symm_apply, insertNth_one_three, insertNth_one_two]
 
-/-- **The chart of the blown-up plane at `([1 : 0 : 0], [1 : 0])`** is the inverse of
-`(x, y) ↦ ([1 : x : y], [1 : y])`. -/
+/-- *The chart of the blown-up plane at $`([1 : 0 : 0], [1 : 0])`* is the inverse of
+$`(x, y) \mapsto ([1 : x : y], [1 : y])`. -/
 theorem coe_chartAt_blownUpPlaneMinPoint_symm (q : ℂ × ℂ) :
     ((chartAt (ℂ × ℂ) (⟨blownUpPlaneMinPoint, blownUpPlaneMinPoint_mem_projectiveBlownUpPlane⟩ :
       projectiveBlownUpPlane)).symm q : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) =
@@ -535,8 +559,8 @@ theorem coe_chartAt_blownUpPlaneMinPoint_symm (q : ℂ × ℂ) :
   rw [coe_chartAt_symm, chartOf_minPoint, coe_sliceChart_symm]
   simp [minCoord_symm_apply]
 
-/-- **The chart of the blown-up plane at `([0 : 0 : 1], [0 : 1])`** is the inverse of
-`(x, y) ↦ ([x : y : 1], [x : 1])`. -/
+/-- *The chart of the blown-up plane at $`([0 : 0 : 1], [0 : 1])`* is the inverse of
+$`(x, y) \mapsto ([x : y : 1], [x : 1])`. -/
 theorem coe_chartAt_blownUpPlaneMaxPoint_symm (q : ℂ × ℂ) :
     ((chartAt (ℂ × ℂ) (⟨blownUpPlaneMaxPoint, blownUpPlaneMaxPoint_mem_projectiveBlownUpPlane⟩ :
       projectiveBlownUpPlane)).symm q : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) =
@@ -563,7 +587,7 @@ theorem chartAt_blownUpPlaneUpperPole_self :
   rw [chartAt_apply, chartOf_upperPole, coe_sliceChart]
   simp [blownUpPlaneUpperPole_def, upperPoleCoord]
 
-/-- The chart of the blown-up plane at `([1 : 0 : 0], [1 : 0])` is centred there. -/
+/-- The chart of the blown-up plane at $`([1 : 0 : 0], [1 : 0])` is centred there. -/
 @[simp]
 theorem chartAt_blownUpPlaneMinPoint_self :
     chartAt (ℂ × ℂ) (⟨blownUpPlaneMinPoint, blownUpPlaneMinPoint_mem_projectiveBlownUpPlane⟩ :
@@ -572,7 +596,7 @@ theorem chartAt_blownUpPlaneMinPoint_self :
   rw [chartAt_apply, chartOf_minPoint, coe_sliceChart]
   simp [blownUpPlaneMinPoint_def, minCoord]
 
-/-- The chart of the blown-up plane at `([0 : 0 : 1], [0 : 1])` is centred there. -/
+/-- The chart of the blown-up plane at $`([0 : 0 : 1], [0 : 1])` is centred there. -/
 @[simp]
 theorem chartAt_blownUpPlaneMaxPoint_self :
     chartAt (ℂ × ℂ) (⟨blownUpPlaneMaxPoint, blownUpPlaneMaxPoint_mem_projectiveBlownUpPlane⟩ :
@@ -583,12 +607,13 @@ theorem chartAt_blownUpPlaneMaxPoint_self :
 
 /-! ### The blow-down -/
 
-/-- The linear map `(z₀, z₁, z₂) ↦ (z₀, z₂)` from `ℂ³` to `ℂ²`, whose kernel is the line of the
-centre `[0 : 1 : 0]` of the blow-up. Its map `Projectivization.linearProjection` is the projection
-of `ℂP²` from the centre: it sends a point `[z₀ : z₁ : z₂]` other than the centre to the unique
-point `[z₀ : z₂]` of `ℂP¹` paired with it in the blown-up plane
-(`TauCeti.eq_linearProjection_blownUpPlaneCenterProjection`). Every point of `ℂP¹` is paired with
-the centre. -/
+/-- The linear map $`(z_0, z_1, z_2) \mapsto (z_0, z_2)` from $`\mathbb{C}^3` to $`\mathbb{C}^2`,
+whose kernel is the line of the centre $`[0 : 1 : 0]` of the blow-up. Its map
+{name}`Projectivization.linearProjection` is the projection of $`\mathbb{C}P^2` from the centre: it
+sends a point $`[z_0 : z_1 : z_2]` other than the centre to the unique point $`[z_0 : z_2]` of
+$`\mathbb{C}P^1` paired with it in the blown-up plane
+({forward}`TauCeti.eq_linearProjection_blownUpPlaneCenterProjection`). Every point of
+$`\mathbb{C}P^1` is paired with the centre. -/
 noncomputable def blownUpPlaneCenterProjection : (Fin 3 → ℂ) →ₗ[ℂ] Fin 2 → ℂ :=
   LinearMap.pi ![LinearMap.proj 0, LinearMap.proj 2]
 
@@ -598,7 +623,8 @@ theorem blownUpPlaneCenterProjection_apply (v : Fin 3 → ℂ) :
   funext k
   fin_cases k <;> simp [blownUpPlaneCenterProjection, LinearMap.pi_apply]
 
-/-- The projection from the centre is defined at every point of `ℂP²` other than the centre. -/
+/-- The projection from the centre is defined at every point of $`\mathbb{C}P^2` other than the
+centre. -/
 private theorem mem_linearProjectionDomain_blownUpPlaneCenterProjection {x : ℙ ℂ (Fin 3 → ℂ)}
     (hx : x ≠ mk ℂ (Pi.single 1 1) (by simp)) :
     x ∈ linearProjectionDomain blownUpPlaneCenterProjection := by
@@ -608,7 +634,8 @@ private theorem mem_linearProjectionDomain_blownUpPlaneCenterProjection {x : ℙ
     ((mk_mem_blownUpPlaneExceptionalSphere_iff hz (Classical.arbitrary _)).2
       ⟨congrFun h 0, congrFun h 1⟩))
 
-/-- Every point of `ℂP²` is paired in the blown-up plane with its projection from the centre. -/
+/-- Every point of $`\mathbb{C}P^2` is paired in the blown-up plane with its projection from the
+centre. -/
 theorem prodMk_linearProjection_mem_projectiveBlownUpPlane (x : ℙ ℂ (Fin 3 → ℂ)) :
     (x, linearProjection blownUpPlaneCenterProjection x) ∈ projectiveBlownUpPlane := by
   induction x using Projectivization.ind with | h v hv =>
@@ -621,10 +648,10 @@ theorem prodMk_linearProjection_mem_projectiveBlownUpPlane (x : ℙ ℂ (Fin 3 �
   · rw [linearProjection_mk _ hv h, mk_mem_projectiveBlownUpPlane_iff, mem_blownUpPlane_iff]
     exact ⟨hv, h, by simp [mul_comm]⟩
 
-/-- **Uniqueness of the lift away from the centre.** A point of the blown-up plane whose first
-factor is not the centre `[0 : 1 : 0]` has second factor the projection of its first factor from
-the centre: the incidence relation `z₀ w₁ = z₂ w₀` with `(z₀, z₂) ≠ 0` makes `(w₀, w₁)`
-proportional to `(z₀, z₂)`. -/
+/-- *Uniqueness of the lift away from the centre.* A point of the blown-up plane whose first
+factor is not the centre $`[0 : 1 : 0]` has second factor the projection of its first factor from
+the centre: the incidence relation $`z_0 w_1 = z_2 w_0` with $`(z_0, z_2) \ne 0` makes $`(w_0, w_1)`
+proportional to $`(z_0, z_2)`. -/
 theorem eq_linearProjection_blownUpPlaneCenterProjection
     {y : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)} (hy : y ∈ projectiveBlownUpPlane)
     (hc : y.1 ≠ mk ℂ (Pi.single 1 1) (by simp)) :
@@ -656,8 +683,8 @@ theorem eq_linearProjection_blownUpPlaneCenterProjection
       rw [div_mul_eq_mul_div, div_eq_iff h₀]
       linear_combination -hzw
 
-/-- The lift `x ↦ (x, [z₀ : z₂])` of `ℂP²` to the blown-up plane, the inverse of the blow-down away
-from the centre. -/
+/-- The lift $`x \mapsto (x, [z_0 : z_2])` of $`\mathbb{C}P^2` to the blown-up plane, the inverse of
+the blow-down away from the centre. -/
 noncomputable def blownUpPlaneLift (x : ℙ ℂ (Fin 3 → ℂ)) : projectiveBlownUpPlane :=
   ⟨(x, linearProjection blownUpPlaneCenterProjection x),
     prodMk_linearProjection_mem_projectiveBlownUpPlane x⟩
@@ -668,10 +695,11 @@ theorem coe_blownUpPlaneLift (x : ℙ ℂ (Fin 3 → ℂ)) :
       (x, linearProjection blownUpPlaneCenterProjection x) :=
   (rfl)
 
-/-- **The blow-down.** The projection of the blown-up plane to `ℂP²` restricts to a biholomorphism
-from the complement of the exceptional sphere `E` onto the complement of the centre `[0 : 1 : 0]`,
-with inverse `TauCeti.blownUpPlaneLift`; it is a `C^r` partial diffeomorphism for every `r`,
-analytic for `r = ω`. Over the centre itself the projection collapses the whole sphere `E`. -/
+/-- *The blow-down.* The projection of the blown-up plane to $`\mathbb{C}P^2` restricts to a
+biholomorphism from the complement of the exceptional sphere $`E` onto the complement of the centre
+$`[0 : 1 : 0]`, with inverse {name}`TauCeti.blownUpPlaneLift`; it is a $`C^r` partial diffeomorphism
+for every {lean}`r`, analytic for $`r = \omega`. Over the centre itself the projection collapses the
+whole sphere $`E`. -/
 noncomputable def blownUpPlaneBlowDown (r : ℕ∞ω) :
     PartialDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, Fin 2 → ℂ) projectiveBlownUpPlane (ℙ ℂ (Fin 3 → ℂ)) r where
   toFun x := (x : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)).1
@@ -709,9 +737,10 @@ theorem blownUpPlaneBlowDown_target (r : ℕ∞ω) :
     (blownUpPlaneBlowDown r).target = {mk ℂ (Pi.single 1 1) (by simp)}ᶜ :=
   (rfl)
 
-/-- The inverse of the blow-down is the lift. This is stated through `toPartialEquiv.symm`, the
-simp normal form of `(blownUpPlaneBlowDown r).symm x` (`PartialDiffeomorph.symm_toPartialEquiv`),
-so `simp` also evaluates the bundled inverse. -/
+/-- The inverse of the blow-down is the lift. This is stated through
+{lean}`(blownUpPlaneBlowDown r).toPartialEquiv.symm`, the simp normal form of
+{lean}`(blownUpPlaneBlowDown r).symm x` ({name}`PartialDiffeomorph.symm_toPartialEquiv`), so
+{tactic}`simp` also evaluates the bundled inverse. -/
 @[simp]
 theorem blownUpPlaneBlowDown_symm_apply (r : ℕ∞ω) (x : ℙ ℂ (Fin 3 → ℂ)) :
     (blownUpPlaneBlowDown r).toPartialEquiv.symm x = blownUpPlaneLift x :=
@@ -719,8 +748,9 @@ theorem blownUpPlaneBlowDown_symm_apply (r : ℕ∞ω) (x : ℙ ℂ (Fin 3 → �
 
 /-! ### The exceptional sphere -/
 
-/-- The exceptional sphere `E = {[0 : 1 : 0]} × ℂP¹` parametrized by `ℂP¹`: `w ↦ ([0 : 1 : 0], w)`.
-It is an analytic map, and a topological closed embedding with image `E`. -/
+/-- The exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{C}P^1` parametrized by
+$`\mathbb{C}P^1`: $`w \mapsto ([0 : 1 : 0], w)`. It is an analytic map, and a topological closed
+embedding with image $`E`. -/
 noncomputable def blownUpPlaneExceptionalSphereEmbedding (w : ℙ ℂ (Fin 2 → ℂ)) :
     projectiveBlownUpPlane :=
   ⟨(mk ℂ (Pi.single 1 1) (by simp), w), blownUpPlaneExceptionalSphere_subset_projectiveBlownUpPlane
@@ -732,7 +762,8 @@ theorem coe_blownUpPlaneExceptionalSphereEmbedding (w : ℙ ℂ (Fin 2 → ℂ))
       (mk ℂ (Pi.single 1 1) (by simp), w) :=
   (rfl)
 
-/-- The parametrization of the exceptional sphere is `C^r` for every `r`, analytic for `r = ω`. -/
+/-- The parametrization of the exceptional sphere is $`C^r` for every {lean}`r`, analytic for
+$`r = \omega`. -/
 theorem contMDiff_blownUpPlaneExceptionalSphereEmbedding (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, Fin 1 → ℂ) 𝓘(ℂ, ℂ × ℂ) r blownUpPlaneExceptionalSphereEmbedding :=
   (isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane r).contMDiff_iff_comp.2
@@ -754,8 +785,8 @@ theorem range_blownUpPlaneExceptionalSphereEmbedding :
   rw [← hw]
   exact mem_blownUpPlaneExceptionalSphere_iff.2 rfl
 
-/-- **The exceptional sphere is a copy of `ℂP¹`**: its parametrization is a closed embedding,
-hence a homeomorphism of `ℂP¹` onto `E`. -/
+/-- *The exceptional sphere is a copy of $`\mathbb{C}P^1`*: its parametrization is a closed
+embedding, hence a homeomorphism of $`\mathbb{C}P^1` onto $`E`. -/
 theorem isClosedEmbedding_blownUpPlaneExceptionalSphereEmbedding :
     IsClosedEmbedding blownUpPlaneExceptionalSphereEmbedding :=
   ((contMDiff_blownUpPlaneExceptionalSphereEmbedding 0).continuous).isClosedEmbedding
@@ -763,14 +794,15 @@ theorem isClosedEmbedding_blownUpPlaneExceptionalSphereEmbedding :
 
 /-! ### The circle action by diffeomorphisms -/
 
-/-- The circle action on `ℂP² × ℂP¹` is holomorphic, indeed `C^r` over `ℂ` for every `r`. -/
+/-- The circle action on $`\mathbb{C}P^2 \times \mathbb{C}P^1` is holomorphic, indeed $`C^r` over
+$`\mathbb{C}` for every {lean}`r`. -/
 theorem contMDiff_projectiveBlownUpPlaneCircleAction (t : ℝ) (r : ℕ∞ω) :
     ContMDiff (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 1 → ℂ)) (𝓘(ℂ, Fin 2 → ℂ).prod 𝓘(ℂ, Fin 1 → ℂ)) r
       (projectiveBlownUpPlaneCircleAction t) := by
   rw [projectiveBlownUpPlaneCircleAction_eq_prodMap]
   exact (contMDiff_map _ _ r).prodMap (contMDiff_map _ _ r)
 
-/-- The rotation by `t` of the blown-up plane is holomorphic. -/
+/-- The rotation by {lean}`t` of the blown-up plane is holomorphic. -/
 private theorem contMDiff_restrict_projectiveBlownUpPlaneCircleAction (t : ℝ) (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) r
       ((mapsTo_projectiveBlownUpPlaneCircleAction t).restrict _ _ _) :=
@@ -778,17 +810,17 @@ private theorem contMDiff_restrict_projectiveBlownUpPlaneCircleAction (t : ℝ) 
     ((contMDiff_projectiveBlownUpPlaneCircleAction t r).comp
       (isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane r).contMDiff)
 
-/-- The rotation by `t` of the blown-up plane is smooth on its underlying real manifold. -/
+/-- The rotation by {lean}`t` of the blown-up plane is smooth on its underlying real manifold. -/
 private theorem contMDiff_real_restrict_projectiveBlownUpPlaneCircleAction (t : ℝ) :
     ContMDiff 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞
       ((mapsTo_projectiveBlownUpPlaneCircleAction t).restrict _ _ _) := by
   simpa only [modelWithCornersSelf_restrictScalars] using
     (contMDiff_restrict_projectiveBlownUpPlaneCircleAction t ∞).restrictScalars ℝ
 
-/-- **The circle action on the blown-up plane by diffeomorphisms.** The rotation by `t`,
-`([z₀ : z₁ : z₂], [w₀ : w₁]) ↦ ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} w₀ : e^{-it} w₁])`, is a
-diffeomorphism of the underlying real manifold of `B`, with inverse the rotation by `-t`. It is
-holomorphic (`TauCeti.contMDiff_projectiveBlownUpPlaneCircleAction`). -/
+/-- *The circle action on the blown-up plane by diffeomorphisms.* The rotation by {lean}`t`,
+$`([z_0 : z_1 : z_2], [w_0 : w_1]) \mapsto ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`,
+is a diffeomorphism of the underlying real manifold of $`B`, with inverse the rotation by $`-t`. It
+is holomorphic ({name}`TauCeti.contMDiff_projectiveBlownUpPlaneCircleAction`). -/
 noncomputable def projectiveBlownUpPlaneCircleDiffeomorph (t : ℝ) :
     projectiveBlownUpPlane ≃ₘ^∞⟮𝓘(ℝ, ℂ × ℂ), 𝓘(ℝ, ℂ × ℂ)⟯ projectiveBlownUpPlane where
   toFun := (mapsTo_projectiveBlownUpPlaneCircleAction t).restrict _ _ _

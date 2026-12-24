@@ -9,56 +9,63 @@ public import TauCeti.Geometry.Manifold.Morse.Cell.Comparison
 public import TauCeti.Geometry.Manifold.Morse.Deformation
 public import TauCeti.Topology.CWComplex.Classical.AdjunctionModel
 import TauCeti.Geometry.Manifold.Morse.Deformation.Attachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing a critical value between regular levels attaches cells
 
-Let `f` be a Morse function on a boundaryless finite-dimensional manifold `M`, write
-`M_t = {f ≤ t}`, and let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is its
-only critical value. This file shows that `M_b` is homotopy equivalent to `M_a` with one cell of
-dimension `λ p` attached for each critical point `p` of index `λ p` on the level `c`, by a homotopy
-equivalence which is the inclusion `M_a → M_b` on `M_a`
-(`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`). This is Milnor's Theorem 3.2
-between arbitrary regular levels around `c`, in the form of a cell attachment
-`M_a ∪_α ⨆ₚ D^{λ p}`: the adjunction space `TauCeti.relCWAdjunctionSpace` of the disjoint union of
-disks `TauCeti.sigmaDiskRelCWComplex` along `TauCeti.sigmaDiskAttachingMap α`. Its cells are
-the critical points of the level, labelled by their indices
-(`TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`).
+Let $`f` be a Morse function on a boundaryless finite-dimensional manifold $`M`, write
+$`M_t = \{f \le t\}`, and let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and $`c`
+is its only critical value. This file shows that $`M_b` is homotopy equivalent to $`M_a` with one
+cell of dimension $`\lambda p` attached for each critical point $`p` of index $`\lambda p` on the
+level $`c`, by a homotopy equivalence which is the inclusion $`M_a \to M_b` on $`M_a`
+({forward}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`). This is Milnor's Theorem
+3.2 between arbitrary regular levels around $`c`, in the form of a cell attachment
+$`M_a \cup_\alpha \coprod_p D^{\lambda p}`: the adjunction space
+{name}`TauCeti.relCWAdjunctionSpace` of the disjoint union of disks
+{name}`TauCeti.sigmaDiskRelCWComplex` along {name}`TauCeti.sigmaDiskAttachingMap` of the
+attaching maps $`\alpha`. Its cells are the critical points of the level, labelled by their indices
+({name}`TauCeti.sigmaDiskAdjunctionSpaceCellEquiv`).
 
-The attaching maps are explicit. For a small width `ε > 0`, normalized Morse charts `ψ p` at the
-critical points give attaching maps `∂D^{λ p} → M_{c-ε}`,
-`OpenPartialHomeomorph.morseAttachingMap`, the restriction of `w ↦ ψ p⁻¹(√ε • (w, 0))` to the
-boundary sphere. The attaching map `α p` into `M_a` is this map followed by a retraction `r` of
-`M_{c-ε}` onto `M_a` along the band `f⁻¹[a, c - ε]`, which contains no critical point.
+The attaching maps are explicit. For a small width $`\varepsilon > 0`, normalized Morse charts
+$`\psi p` at the critical points give attaching maps
+$`\partial D^{\lambda p} \to M_{c-\varepsilon}`, {name}`OpenPartialHomeomorph.morseAttachingMap`,
+the restriction of $`w \mapsto \psi p^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` to the boundary sphere.
+The attaching map $`\alpha p` into $`M_a` is this map followed by a retraction $`r` of
+$`M_{c-\varepsilon}` onto $`M_a` along the band $`f^{-1}[a, c - \varepsilon]`, which contains no
+critical point.
 
-The homotopy equivalence is the composite of three. First, the cells attached to `M_{c-ε}` along
-the attaching maps of the charts give the same space as Milnor's
-`TauCeti.morseCellAttachment`, the pushout of the coproduct of these maps along the coproduct
-of the boundary inclusions of the disks (`TauCeti.sigmaDiskAdjunctionIsoPushout`); Milnor's
-cell attachment theorem makes its comparison map to `M_{c+ε}` a homotopy equivalence which is the
-inclusion on `M_{c-ε}` (`TauCeti.IsMorse.exists_morseCellAttachment_deformation`). Second, the
-inclusion `M_{c+ε} → M_b` is a homotopy equivalence across the band `f⁻¹[c + ε, b]`
-(`TauCeti.exists_sublevelHomotopyEquiv`). Third, the retraction `r` is a homotopy equivalence with
-homotopy inverse the inclusion (`ContinuousMap.HomotopyEquiv.ofDeformationRetraction`), and
-attaching cells is homotopy invariant under a change of base
-(`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`): attaching the cells to `M_a` along
-`r ∘ α` is homotopy equivalent to attaching them to `M_{c-ε}` along `α`, by a map which is the
-inclusion on `M_a`. These last two steps move any attachment across regular collars
-(`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`).
+The homotopy equivalence is the composite of three. First, the cells attached to
+$`M_{c-\varepsilon}` along the attaching maps of the charts give the same space as Milnor's
+{name}`TauCeti.morseCellAttachment`, the pushout of the coproduct of these maps along the coproduct
+of the boundary inclusions of the disks ({name}`TauCeti.sigmaDiskAdjunctionIsoPushout`); Milnor's
+cell attachment theorem makes its comparison map to $`M_{c+\varepsilon}` a homotopy equivalence
+which is the inclusion on $`M_{c-\varepsilon}`
+({name}`TauCeti.IsMorse.exists_morseCellAttachment_deformation`). Second, the inclusion
+$`M_{c+\varepsilon} \to M_b` is a homotopy equivalence across the band $`f^{-1}[c + \varepsilon, b]`
+({name}`TauCeti.exists_sublevelHomotopyEquiv`). Third, the retraction $`r` is a homotopy equivalence
+with homotopy inverse the inclusion ({name}`ContinuousMap.HomotopyEquiv.ofDeformationRetraction`),
+and attaching cells is homotopy invariant under a change of base
+({name}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`): attaching the cells to $`M_a`
+along $`r \circ \alpha` is homotopy equivalent to attaching them to $`M_{c-\varepsilon}` along
+$`\alpha`, by a map which is the inclusion on $`M_a`. These last two steps move any attachment
+across regular collars ({name}`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`).
 
 This is the step by which the sublevels of a Morse function are built cell by cell along a
 sequence of regular levels separating its critical values.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`: if `a < c < b`, the band
-  `f⁻¹[a, b]` is compact and `c` is its only critical value, then `M_b` is homotopy equivalent to
-  `M_a` with one `λ p`-cell attached at each critical point `p` of index `λ p` on the level `c`, by
-  a homotopy equivalence which is the inclusion on `M_a`.
+* {forward}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`: if $`a < c < b`, the
+  band $`f^{-1}[a, b]` is compact and $`c` is its only critical value, then $`M_b` is homotopy
+  equivalent to $`M_a` with one $`\lambda p`-cell attached at each critical point $`p` of index
+  $`\lambda p` on the level $`c`, by a homotopy equivalence which is the inclusion on $`M_a`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorems 3.1 and 3.2, Remark 3.3 and Theorem 3.5.
 -/
 
@@ -79,11 +86,13 @@ section Comparison
 
 variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type u} {f : M → ℝ} {c ε : ℝ}
 
-/-- If the handle-to-cell comparison `Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` of
-`TauCeti.morseCellAttachment` has a left inverse `g` with `Φ ∘ g` homotopic to the identity, then
-attaching the cells to `M_{c-ε}` along the same attaching maps, as
-`TauCeti.relCWAdjunctionSpace` of `TauCeti.sigmaDiskRelCWComplex k`, gives a space homotopy
-equivalent to `M_{c+ε}` by a homotopy equivalence which is the inclusion on `M_{c-ε}`. -/
+/-- If the handle-to-cell comparison
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \coprod_i D^{k i} \to M_{c+\varepsilon}` of
+{name}`TauCeti.morseCellAttachment` has a left inverse {lean}`g` with $`\Phi \circ g` homotopic to
+the identity, then attaching the cells to $`M_{c-\varepsilon}` along the same attaching maps, as
+{name}`TauCeti.relCWAdjunctionSpace` of {lean}`TauCeti.sigmaDiskRelCWComplex k`, gives a space
+homotopy equivalent to $`M_{c+\varepsilon}` by a homotopy equivalence which is the inclusion on
+$`M_{c-\varepsilon}`. -/
 private theorem exists_homotopyEquiv_sigmaDiskAdjunctionSpace_of_leftInverse
     (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (k : ι → ℕ) (hk : ∀ i, k i ≤ n)
     (hε : 0 ≤ ε)
@@ -125,14 +134,15 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b c : ℝ}
 
-/-- **Crossing a critical value between regular levels attaches cells.** Let `f` be a Morse
-function, and let `a < c < b` be such that the band `f⁻¹[a, b]` is compact and `c` is the only
-critical value of `f` in `[a, b]`. Then for some width `ε > 0` with `a ≤ c - ε` and
-`c + ε ≤ b` there are normalized Morse charts `ψ p` at the critical points `p` on the level `c`,
-with pairwise disjoint sources, and a retraction `r` of `M_{c-ε} = {f ≤ c - ε}` onto
-`M_a = {f ≤ a}`, such that `M_b = {f ≤ b}` is homotopy equivalent to `M_a` with one cell of
-dimension the Morse index `λ p` attached at each `p` along `r ∘ α p`, where `α p` is the attaching
-map of the chart `ψ p`. The homotopy equivalence is the inclusion `M_a → M_b` on `M_a`. -/
+/-- *Crossing a critical value between regular levels attaches cells.* Let {lean}`f` be a Morse
+function, and let $`a < c < b` be such that the band $`f^{-1}[a, b]` is compact and {lean}`c` is the
+only critical value of {lean}`f` in $`[a, b]`. Then for some width $`\varepsilon > 0` with
+$`a \le c - \varepsilon` and $`c + \varepsilon \le b` there are normalized Morse charts $`\psi p` at
+the critical points $`p` on the level {lean}`c`, with pairwise disjoint sources, and a retraction
+$`r` of $`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` onto $`M_a = \{f \le a\}`, such that
+$`M_b = \{f \le b\}` is homotopy equivalent to $`M_a` with one cell of dimension the Morse index
+$`\lambda p` attached at each $`p` along $`r \circ \alpha p`, where $`\alpha p` is the attaching map
+of the chart $`\psi p`. The homotopy equivalence is the inclusion $`M_a \to M_b` on $`M_a`. -/
 theorem IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace (hf : IsMorse I f) (hac : a < c)
     (hcb : c < b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) :

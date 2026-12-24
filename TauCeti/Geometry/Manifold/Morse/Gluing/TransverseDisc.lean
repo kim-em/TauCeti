@@ -7,61 +7,68 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.Transversality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unstable and stable manifolds cross a Morse box in transverse discs
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition, and `φ` a Morse chart at a critical point `x`
-in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. In the split coordinates `(u, v)` of `φ`
-(`TauCeti.MorseChart.splitCoord`), the flow near `x` is the split hyperbolic flow, the stable set
-`W^s(x)` is the plane `v = 0` and the unstable set `W^u(x)` is the plane `u = 0`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f` satisfying the Morse–Smale condition, and $`\varphi` a Morse chart at a critical
+point $`x` in which $`X` is the linear field $`z \mapsto (-w_i z_i)_i`. In the split coordinates
+$`(u, v)` of $`\varphi` ({name}`TauCeti.MorseChart.splitCoord`), the flow near $`x` is the split
+hyperbolic flow, the stable set $`W^s(x)` is the plane $`v = 0` and the unstable set $`W^u(x)` is
+the plane $`u = 0`.
 
-A trajectory broken at `x` arrives along `W^s(x)` from a critical point `a`, and leaves along
-`W^u(x)` towards a critical point `b`. The gluing of such a broken trajectory through the split box
-(`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`) takes as input a disc
-in `W^u(a)` through a point `(x₀, 0)` of the incoming half, on which the expanding coordinate `v`
-has invertible derivative, and a disc in `W^s(b)` through a point `(0, y₀)` of the outgoing half, on
-which the contracting coordinate `u` has invertible derivative. This file produces both discs.
+A trajectory broken at $`x` arrives along $`W^s(x)` from a critical point $`a`, and leaves along
+$`W^u(x)` towards a critical point $`b`. The gluing of such a broken trajectory through the split
+box
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Gluing.TransverseDisc")}`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`)
+takes as input a disc in $`W^u(a)` through a point $`(x_0, 0)` of the incoming half, on which the
+expanding coordinate $`v` has invertible derivative, and a disc in $`W^s(b)` through a point
+$`(0, y_0)` of the outgoing half, on which the contracting coordinate $`u` has invertible
+derivative. This file produces both discs.
 
-Near `x` the set `W^s(x)` is the kernel of `v` read in `φ`, so the Morse–Smale condition at a
-point `y` of `W^u(a) ∩ W^s(x)`, which says that the tangent spaces of `W^u(a)` and `W^s(x)` span
-`T_y M`, says that `v` maps the tangent space of `W^u(a)` onto the expanding factor. A section of
-this surjection, followed by a slice chart of `W^u(a)`, is the disc
-(`TauCeti.exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top`). The outgoing
-side is the same argument for `W^s(b)` and `W^u(x)`, the plane `u = 0`, which is the stable set of
-`x` for the reversed field `-X` (`TauCeti.IsAdaptedPseudoGradient.neg`).
+Near $`x` the set $`W^s(x)` is the kernel of $`v` read in $`\varphi`, so the Morse–Smale condition
+at a point $`y` of $`W^u(a) \cap W^s(x)`, which says that the tangent spaces of $`W^u(a)` and
+$`W^s(x)` span $`T_y M`, says that $`v` maps the tangent space of $`W^u(a)` onto the expanding
+factor. A section of this surjection, followed by a slice chart of $`W^u(a)`, is the disc
+({name}`TauCeti.exists_hasStrictFDerivAt_comp_eq_id_of_span_mtangentConeAt_sup_eq_top`). The
+outgoing side is the same argument for $`W^s(b)` and $`W^u(x)`, the plane $`u = 0`, which is the
+stable set of $`x` for the reversed field $`-X` ({name}`TauCeti.IsAdaptedPseudoGradient.neg`).
 
 When the transverse set has the complementary dimension, the disc is near the point the whole set:
 read in the split coordinates, the set is a Lipschitz graph over the target of the surjection
-(`TauCeti.exists_forall_norm_splitCoord_sub_le`). This is what makes glued trajectories unique.
+({forward}`TauCeti.exists_forall_norm_splitCoord_sub_le`). This is what makes glued trajectories
+unique.
 
 ## Main results
 
-* `TauCeti.exists_hasStrictFDerivAt_splitCoord`: a set flattened by a chart and
+* {forward}`TauCeti.exists_hasStrictFDerivAt_splitCoord`: a set flattened by a chart and
   transverse, at a point of a Morse chart, to the kernel of a surjection of the split coordinates
   contains a disc through that point whose derivative, read in the split coordinates, is a section
-  of the surjection. The discs below are the cases of `W^u(a)` against `W^s(x)` and of `W^s(b)`
-  against `W^u(x)`.
-* `TauCeti.exists_forall_norm_splitCoord_sub_le`: in complementary dimensions, the transverse set
-  is, in the split coordinates, a Lipschitz graph over the target of the surjection.
+  of the surjection. The discs below are the cases of $`W^u(a)` against $`W^s(x)` and of $`W^s(b)`
+  against $`W^u(x)`.
+* {forward}`TauCeti.exists_forall_norm_splitCoord_sub_le`: in complementary dimensions, the
+  transverse set is, in the split coordinates, a Lipschitz graph over the target of the surjection.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_hasStrictFDerivAt_mem_unstableSet`: near `x`, each point of `W^u(a) ∩ W^s(x)` is the
-  centre of a disc in `W^u(a)` parametrized, in the split coordinates, as a section of the
-  expanding coordinate.
-* `exists_hasStrictFDerivAt_mem_stableSet`: near `x`, each point of `W^u(x) ∩ W^s(b)` is the
-  centre of a disc in `W^s(b)` parametrized, in the split coordinates, as a section of the
-  contracting coordinate.
-* `exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff`,
-  `exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff`: the same discs
-  through a single point near which `W^s(x)`, respectively `W^u(x)`, is the coordinate plane, with
-  no condition on its distance to `x`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_unstableSet)}`exists_hasStrictFDerivAt_mem_unstableSet`:
+  near $`x`, each point of $`W^u(a) \cap W^s(x)` is the centre of a disc in $`W^u(a)` parametrized,
+  in the split coordinates, as a section of the expanding coordinate.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_stableSet)}`exists_hasStrictFDerivAt_mem_stableSet`:
+  near $`x`, each point of $`W^u(x) \cap W^s(b)` is the centre of a disc in $`W^s(b)` parametrized,
+  in the split coordinates, as a section of the contracting coordinate.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff)}`exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff)}`exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff`:
+  the same discs through a single point near which $`W^s(x)`, respectively $`W^u(x)`, is the
+  coordinate plane, with no condition on its distance to $`x`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -82,9 +89,9 @@ namespace MorseChart
 variable (φ : MorseChart E f x)
 
 omit [FiniteDimensional ℝ E] in
-/-- If, on the open coordinate cube of radius `ε` of a Morse chart, membership in `s` is read off
-the chart image by a predicate `P`, then it is read off by `P` on a neighbourhood of each point of
-that cube. -/
+/-- If, on the open coordinate cube of radius {lean}`ε` of a Morse chart, membership in {lean}`s` is
+read off the chart image by a predicate {lean}`P`, then it is read off by {lean}`P` on a
+neighbourhood of each point of that cube. -/
 theorem eventually_iff_of_norm_lt {ε : ℝ} {s : Set M} {P : E → Prop}
     (h : ∀ y ∈ φ.toChart.source, ‖φ.coord (φ.toChart y)‖ < ε → (y ∈ s ↔ P (φ.toChart y)))
     {y : M} (hy : y ∈ φ.toChart.source) (hyε : ‖φ.coord (φ.toChart y)‖ < ε) :
@@ -97,12 +104,13 @@ end MorseChart
 variable [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **A transverse disc read in split coordinates.** Let `φ` be a Morse chart and `pr` a
-surjection of the split model onto a finite-dimensional space, and let `s₂` be, near a point `y`
-of the chart, the set where `pr` vanishes on the split coordinates. A set `s₁` flattened by a chart
-`q` near `y`, and meeting `s₂` transversally at `y`, contains a disc through `y` which, read in the
-split coordinates, is a map `ψ` with `ψ 0 = (u, v)(y)`, strictly differentiable at `0`, whose
-derivative is a section of `pr`. -/
+/-- *A transverse disc read in split coordinates.* Let {lean}`φ` be a Morse chart and {lean}`pr` a
+surjection of the split model onto a finite-dimensional space, and let {lean}`s₂` be, near a point
+{lean}`y` of the chart, the set where {lean}`pr` vanishes on the split coordinates. A set {lean}`s₁`
+flattened by a chart {lean}`q` near {lean}`y`, and meeting {lean}`s₂` transversally at {lean}`y`,
+contains a disc through {lean}`y` which, read in the split coordinates, is a map $`\psi` with
+$`\psi 0 = (u, v)(y)`, strictly differentiable at $`0`, whose derivative is a section of {lean}`pr`.
+-/
 theorem exists_hasStrictFDerivAt_splitCoord {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] (φ : MorseChart E f x)
     {pr : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ)) →L[ℝ] G}
@@ -136,12 +144,14 @@ theorem exists_hasStrictFDerivAt_splitCoord {G : Type*} [NormedAddCommGroup G]
     simpa [← φ.splitCoordL_symm_apply] using hz
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **A transverse set of complementary dimension is a Lipschitz graph in split coordinates.** Let
-`φ` be a Morse chart and `pr` a surjection of the split model onto a finite-dimensional space `G`,
-and let `s₂` be, near a point `y` of the chart, the set where `pr` vanishes on the split
-coordinates. If a set `s₁`, flattened onto `L` by a chart `q` near `y`, meets `s₂` transversally at
-`y` and `dim L ≤ dim G`, then near `y` the split coordinates `Φ` of the points of `s₁` are
-determined by their images under `pr`: `‖Φ w - Φ w'‖ ≤ K ‖pr (Φ w) - pr (Φ w')‖`. -/
+/-- *A transverse set of complementary dimension is a Lipschitz graph in split coordinates.* Let
+{lean}`φ` be a Morse chart and {lean}`pr` a surjection of the split model onto a finite-dimensional
+space {lean}`G`, and let {lean}`s₂` be, near a point {lean}`y` of the chart, the set where
+{lean}`pr` vanishes on the split coordinates. If a set {lean}`s₁`, flattened onto {lean}`L` by a
+chart {lean}`q` near {lean}`y`, meets {lean}`s₂` transversally at {lean}`y` and
+$`\dim L \le \dim G`, then near {lean}`y` the split coordinates $`\Phi` of the points of {lean}`s₁`
+are determined by their images under {lean}`pr`:
+$`\|\Phi w - \Phi w'\| \le K \|pr (\Phi w) - pr (\Phi w')\|`. -/
 theorem exists_forall_norm_splitCoord_sub_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] (φ : MorseChart E f x)
     {pr : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ)) →L[ℝ] G}
@@ -184,12 +194,12 @@ namespace IsMorseSmale
 
 variable {hX : IsAdaptedPseudoGradient f X}
 
-/-- **A transverse disc in the unstable manifold of `a`, from the local plane of `W^s(x)`.** Let
-`φ` be a Morse chart at the critical point `x`, and `y` a point of `W^u(a) ∩ W^s(x)` in the chart
-near which `W^s(x)` is the plane where the expanding coordinate `v` of `φ` vanishes. Then `y` is the
-centre of a disc in `W^u(a)` which, read in the split coordinates `(u, v)` of `φ`, is a map `ψ` of
-the expanding factor with `ψ 0 = (u, v)(y)`, strictly differentiable at `0`, whose derivative is a
-section of `v`. -/
+/-- *A transverse disc in the unstable manifold of {lean}`a`, from the local plane of $`W^s(x)`.*
+Let {lean}`φ` be a Morse chart at the critical point {lean}`x`, and {lean}`y` a point of
+$`W^u(a) \cap W^s(x)` in the chart near which $`W^s(x)` is the plane where the expanding coordinate
+$`v` of {lean}`φ` vanishes. Then {lean}`y` is the centre of a disc in $`W^u(a)` which, read in the
+split coordinates $`(u, v)` of {lean}`φ`, is a map $`\psi` of the expanding factor with
+$`\psi 0 = (u, v)(y)`, strictly differentiable at $`0`, whose derivative is a section of $`v`. -/
 theorem exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff
     (hMS : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (φ : MorseChart E f x) {a y : M}
     (hy : y ∈ hX.flow.unstableSet a ∩ hX.flow.stableSet x) (hyφ : y ∈ φ.toChart.source)
@@ -211,12 +221,13 @@ theorem exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff
     (fun v ↦ ⟨WithLp.toLp 2 (0, v), rfl⟩) hloc hq hsq hyφ hyq hy.1 hy.2
     (hMS.span_mtangentConeAt_sup_eq_top hy)
 
-/-- **A transverse disc in the stable manifold of `b`, from the local plane of `W^u(x)`.** Let `φ`
-be a Morse chart at the critical point `x`, and `y` a point of `W^u(x) ∩ W^s(b)` in the chart near
-which `W^u(x)` is the plane where the contracting coordinate `u` of `φ` vanishes. Then `y` is the
-centre of a disc in `W^s(b)` which, read in the split coordinates `(u, v)` of `φ`, is a map `χ` of
-the contracting factor with `χ 0 = (u, v)(y)`, strictly differentiable at `0`, whose derivative is
-a section of `u`. -/
+/-- *A transverse disc in the stable manifold of {lean}`b`, from the local plane of $`W^u(x)`.* Let
+{lean}`φ` be a Morse chart at the critical point {lean}`x`, and {lean}`y` a point of
+$`W^u(x) \cap W^s(b)` in the chart near which $`W^u(x)` is the plane where the contracting
+coordinate $`u` of {lean}`φ` vanishes. Then {lean}`y` is the centre of a disc in $`W^s(b)` which,
+read in the split coordinates $`(u, v)` of {lean}`φ`, is a map $`\chi` of the contracting factor
+with $`\chi 0 = (u, v)(y)`, strictly differentiable at $`0`, whose derivative is a section of $`u`.
+-/
 theorem exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff
     (hMS : hX.IsMorseSmale) (φ : MorseChart E f x) {b y : M}
     (hy : y ∈ hX.flow.unstableSet x ∩ hX.flow.stableSet b) (hyφ : y ∈ φ.toChart.source)
@@ -238,12 +249,12 @@ theorem exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff
     (fun u ↦ ⟨WithLp.toLp 2 (u, 0), rfl⟩) hloc hq hsq hyφ hyq hy.2 hy.1
     (by rw [sup_comm]; exact hMS.span_mtangentConeAt_sup_eq_top hy)
 
-/-- **The unstable manifold of `a` crosses a Morse box at `x` in transverse discs.** Let `φ` be a
-Morse chart at the critical point `x` in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. On a
-small coordinate cube, every point `y` of `W^u(a) ∩ W^s(x)` is the centre of a disc in `W^u(a)`
-which, read in the split coordinates `(u, v)` of `φ`, is a map `ψ` of the expanding factor with
-`ψ 0 = (u, v)(y)`, strictly differentiable at `0`, whose derivative is a section of the expanding
-coordinate `v`. -/
+/-- *The unstable manifold of $`a` crosses a Morse box at {lean}`x` in transverse discs.* Let
+{lean}`φ` be a Morse chart at the critical point {lean}`x` in which {lean}`X` is the linear field
+$`z \mapsto (-w_i z_i)_i`. On a small coordinate cube, every point $`y` of $`W^u(a) \cap W^s(x)` is
+the centre of a disc in $`W^u(a)` which, read in the split coordinates $`(u, v)` of {lean}`φ`, is a
+map $`\psi` of the expanding factor with $`\psi 0 = (u, v)(y)`, strictly differentiable at $`0`,
+whose derivative is a section of the expanding coordinate $`v`. -/
 theorem exists_hasStrictFDerivAt_mem_unstableSet (hMS : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -269,12 +280,12 @@ theorem exists_hasStrictFDerivAt_mem_unstableSet (hMS : hX.IsMorseSmale)
     (fun z hz hzε ↦ (hεs z hz hzε).trans ?_) hyφ hyε
   simp [funext_iff, φ.weight_ne_one_iff]
 
-/-- **The stable manifold of `b` crosses a Morse box at `x` in transverse discs.** Let `φ` be a
-Morse chart at the critical point `x` in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. On a
-small coordinate cube, every point `y` of `W^u(x) ∩ W^s(b)` is the centre of a disc in `W^s(b)`
-which, read in the split coordinates `(u, v)` of `φ`, is a map `χ` of the contracting factor with
-`χ 0 = (u, v)(y)`, strictly differentiable at `0`, whose derivative is a section of the contracting
-coordinate `u`. -/
+/-- *The stable manifold of $`b` crosses a Morse box at {lean}`x` in transverse discs.* Let
+{lean}`φ` be a Morse chart at the critical point {lean}`x` in which {lean}`X` is the linear field
+$`z \mapsto (-w_i z_i)_i`. On a small coordinate cube, every point $`y` of $`W^u(x) \cap W^s(b)` is
+the centre of a disc in $`W^s(b)` which, read in the split coordinates $`(u, v)` of {lean}`φ`, is a
+map $`\chi` of the contracting factor with $`\chi 0 = (u, v)(y)`, strictly differentiable at $`0`,
+whose derivative is a section of the contracting coordinate $`u`. -/
 theorem exists_hasStrictFDerivAt_mem_stableSet (hMS : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =

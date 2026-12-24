@@ -8,67 +8,76 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Cell.Annulus
 import TauCeti.AlgebraicTopology.Disk.Annulus
 import TauCeti.Topology.UnitInterval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopies of characteristic maps from homotopies of small Morse discs
 
-Let `χ₀, χ₁ : P × D^k → M` be two families, over a parameter space `P`, of characteristic maps of
-Morse cells at a critical level `c` of a function `f : M → ℝ`, in the sense that
-`f (χⱼ (p, w)) ≤ c - ε ‖w‖²`. For instance, `χ(w) = ψ⁻¹(√ε • (w, 0))` for a normal-form chart `ψ`
-in which `f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, where equality holds, and the same map
-precomposed with a linear isometry of `ℝᵏ`. Write `M_a = {f ≤ a}`. For `ε ≥ 0` each `χⱼ (p, ·)` is
-then a map of pairs `(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})`.
+Let $`\chi_0, \chi_1 : P \times D^k \to M` be two families, over a parameter space $`P`, of
+characteristic maps of Morse cells at a critical level $`c` of a function $`f : M \to \mathbb{R}`,
+in the sense that $`f(\chi_j(p, w)) \le c - \varepsilon \|w\|^2`. For instance,
+$`\chi(w) = \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` for a normal-form chart $`\psi` in which
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, where equality holds, and the same map
+precomposed with a linear isometry of $`\mathbb{R}^k`. Write $`M_a = \{f \le a\}`. For
+$`\varepsilon \ge 0` each $`\chi_j (p, \cdot)` is then a map of pairs
+$`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`.
 
 Milnor's comparison of the cells attached by two charts first compares only small discs: for a
-radius `0 ≤ d ≤ 1` one constructs a homotopy `G` from `χ₁` to `χ₀` on the discs `‖w‖ ≤ d` which
-stays in `M_{c+ε}` and keeps the small spheres `‖w‖ = d` in `M_{c-εd²}`. This file shows that such
-a homotopy of small discs yields a homotopy `K : χ₁ ≃ χ₀` on the whole discs, keeping the
-boundary spheres in the lower sublevel `M_{c-ε}`
-(`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`), provided the
-band `f⁻¹[c - ε, c - εd²]` is compact and free of critical points
-(`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc`). Everything depends
-continuously on `p ∈ P`, as needed for the fiberwise reattachment map
-`TauCeti.fiberwiseCellReattachment`, which takes such a homotopy of families as input; the
-critical-free band and its deformation do not depend on `p`.
-For a single pair of charts (`P` a point) this is the homotopy of pairs that the change-of-chart
-comparison, the reattachment map `TauCeti.morseCellReattachment`, takes as input
-(`TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc`).
+radius $`0 \le d \le 1` one constructs a homotopy $`G` from $`\chi_1` to $`\chi_0` on the discs
+$`\|w\| \le d` which stays in $`M_{c+\varepsilon}` and keeps the small spheres $`\|w\| = d` in
+$`M_{c-\varepsilon d^2}`. This file shows that such a homotopy of small discs yields a homotopy
+$`K : \chi_1 \simeq \chi_0` on the whole discs, keeping the boundary spheres in the lower sublevel
+$`M_{c-\varepsilon}`
+({forward}`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`), provided
+the band $`f^{-1}[c - \varepsilon, c - \varepsilon d^2]` is compact and free of critical points
+({forward}`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc`). Everything depends
+continuously on $`p \in P`, as needed for the fiberwise reattachment map
+{name (scope := "TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Basic")}`TauCeti.fiberwiseCellReattachment`,
+which takes such a homotopy of families as input; the critical-free band and its deformation do not
+depend on $`p`. For a single pair of charts ($`P` a point) this is the homotopy of pairs that the
+change-of-chart comparison, the reattachment map
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.morseCellReattachment`,
+takes as input ({forward}`TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc`).
 
-For `d > 0` the construction follows Milnor. Let `R` deform `M_{c-εd²}` onto `M_{c-ε}` across the
-band (`TauCeti.exists_sublevelDeformation`). Write a point of the annulus `d ≤ ‖w‖ ≤ 1` of the disc
-as `(d + (1 - d) s) • θ` with `s ∈ [0, 1]` and `θ` on the unit sphere. The annuli of `χ₁` and
-`χ₀`, parametrized by `I × (P × ∂D^k)`, take values in `M_{c-εd²}`, their outer circles lie in
-`M_{c-ε}`, and their inner circles are joined by `G` restricted to the small spheres. So they are
-homotopic keeping the outer circles in `M_{c-ε}`
-(`ContinuousMap.HomotopyRel.exists_annulus_homotopy`): deform each annulus to the retraction
-track of its inner circle and move the tracks along `G`. Glued along the seam `‖w‖ = d` with `G`,
-run at the time at which the annulus homotopy runs it on the inner circles
-(`TauCeti.TopCat.discGlue`), this is the homotopy `K`. No overlap of the whole characteristic
+For $`d > 0` the construction follows Milnor. Let $`R` deform $`M_{c-\varepsilon d^2}` onto
+$`M_{c-\varepsilon}` across the band ({name}`TauCeti.exists_sublevelDeformation`). Write a point of
+the annulus $`d \le \|w\| \le 1` of the disc as $`(d + (1 - d) s) \cdot \theta` with $`s \in [0, 1]`
+and $`\theta` on the unit sphere. The annuli of $`\chi_1` and $`\chi_0`, parametrized by
+$`I \times (P \times \partial D^k)`, take values in $`M_{c-\varepsilon d^2}`, their outer circles
+lie in $`M_{c-\varepsilon}`, and their inner circles are joined by $`G` restricted to the small
+spheres. So they are homotopic keeping the outer circles in $`M_{c-\varepsilon}`
+({name}`ContinuousMap.HomotopyRel.exists_annulus_homotopy`): deform each annulus to the retraction
+track of its inner circle and move the tracks along $`G`. Glued along the seam $`\|w\| = d` with
+$`G`, run at the time at which the annulus homotopy runs it on the inner circles
+({name}`TauCeti.TopCat.discGlue`), this is the homotopy $`K`. No overlap of the whole characteristic
 discs of the two families is used.
 
-For `d = 0` the small discs are just their centres. The band now reaches `c`, so `R` acts on
-the whole image of each family. After deforming both families into `M_{c-ε}`, contract the
-discs to their centres, then use the retraction applied to `G` to join those centres. In
-both cases the conclusion concerns the endpoints and sublevels. It does not prescribe
-the restriction of `K` to the small discs at each time.
+For $`d = 0` the small discs are just their centres. The band now reaches $`c`, so $`R` acts on the
+whole image of each family. After deforming both families into $`M_{c-\varepsilon}`, contract the
+discs to their centres, then use the retraction applied to $`G` to join those centres. In both cases
+the conclusion concerns the endpoints and sublevels. It does not prescribe the restriction of $`K`
+to the small discs at each time.
 
 ## Main results
 
-* `TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`: a homotopy of
-  the small discs of two families of characteristic maps, keeping the small spheres in
-  `M_{c-εd²}`, yields a homotopy of the families keeping the boundary spheres in `M_{c-ε}`,
-  given a deformation of `M_{c-εd²}` into `M_{c-ε}` fixing `M_{c-ε}`.
-* `TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc`: the same when `M` is a
-  manifold and the band `f⁻¹[c - ε, c - εd²]` is compact and free of critical points, which
-  supplies the deformation.
-* `TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc_of_homotopyRel`,
-  `TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc`: the case of the characteristic
-  maps `χ₁` and `χ₀ ∘ g` of two Morse charts and a linear isometry `g`, as maps of pairs into
-  `M_{c+ε}`.
+* {forward}`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`: a
+  homotopy of the small discs of two families of characteristic maps, keeping the small spheres in
+  $`M_{c-\varepsilon d^2}`, yields a homotopy of the families keeping the boundary spheres in
+  $`M_{c-\varepsilon}`, given a deformation of $`M_{c-\varepsilon d^2}` into $`M_{c-\varepsilon}`
+  fixing $`M_{c-\varepsilon}`.
+* {forward}`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc`: the same when $`M` is a
+  manifold and the band $`f^{-1}[c - \varepsilon, c - \varepsilon d^2]` is compact and free of
+  critical points, which supplies the deformation.
+* {forward}`TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc_of_homotopyRel`,
+  {forward}`TauCeti.exists_homotopy_morseCharacteristicMap_of_innerDisc`: the case of the
+  characteristic maps $`\chi_1` and $`\chi_0 \circ g` of two Morse charts and a linear isometry
+  $`g`, as maps of pairs into $`M_{c+\varepsilon}`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3.
 -/
 
@@ -87,8 +96,8 @@ section Family
 
 variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M] {f : M → ℝ} {c ε : ℝ} {k : ℕ}
 
-/-- The annulus `(s, (p, θ)) ↦ χ (p, (d + (1 - d) s) • θ)` of a family of characteristic maps,
-with values in `M_{c-εd²}`. -/
+/-- The annulus $`(s, (p, \theta)) \mapsto \chi (p, (d + (1 - d) s) \cdot \theta)` of a family of
+characteristic maps, with values in $`M_{c-\varepsilon d^2}`. -/
 private def familyAnnulus (hε : 0 ≤ ε) (d : I) (χ : C(P × TopCat.disk.{u} k, M))
     (hχ : ∀ p w, f (χ (p, w)) ≤ c - ε * ‖w.down.val‖ ^ 2) :
     C(I × (P × TopCat.diskBoundary.{u} k), {x : M | f x ≤ c - ε * (d : ℝ) ^ 2}) where
@@ -105,7 +114,7 @@ private theorem coe_familyAnnulus_apply (hε : 0 ≤ ε) (d : I) (χ : C(P × To
       χ (x.2.1, TopCat.annulusPoint d.property.1 d.property.2 x.1 x.2.2) :=
   (rfl)
 
-/-- The outer circle of the annulus of a family lies in `M_{c-ε}`. -/
+/-- The outer circle of the annulus of a family lies in $`M_{c-\varepsilon}`. -/
 private theorem familyAnnulus_one_mem (hε : 0 ≤ ε) (d : I) (χ : C(P × TopCat.disk.{u} k, M))
     (hχ : ∀ p w, f (χ (p, w)) ≤ c - ε * ‖w.down.val‖ ^ 2) (x : P × TopCat.diskBoundary.{u} k) :
     familyAnnulus hε d χ hχ (1, x) ∈ {x | f x.val ≤ c - ε} := by
@@ -113,7 +122,7 @@ private theorem familyAnnulus_one_mem (hε : 0 ≤ ε) (d : I) (χ : C(P × TopC
   rw [TopCat.norm_annulusPoint, Icc.coe_one]
   ring
 
-/-- Restrict the small-disc homotopy to the spheres of radius `d`. Its endpoints are
+/-- Restrict the small-disc homotopy to the spheres of radius {lean}`d`. Its endpoints are
 the inner circles of the two annuli, including when the radius is zero. -/
 private theorem exists_innerSphereHomotopy (hε : 0 ≤ ε)
     {χ₀ χ₁ : C(P × TopCat.disk.{u} k, M)}
@@ -171,9 +180,9 @@ private theorem discGlue_familyAnnulus (hε : 0 ≤ ε) {d : I} (hd : 0 < (d : �
     exact (TopCat.coe_annulusPoint _ _ _ _).trans
       (TopCat.add_one_sub_mul_annulusParam_smul_annulusDir hd d.property.2 ⟨w, hw⟩)
 
-/-- When the deformation starts at a level `a` between `c` and `c + ε`, its domain contains
-both families. Push them into the lower sublevel, contract the discs there, and join the
-centres by their retracted homotopy. -/
+/-- When the deformation starts at a level {lean}`a` between {lean}`c` and $`c + \varepsilon`, its
+domain contains both families. Push them into the lower sublevel, contract the discs there, and join
+the centres by their retracted homotopy. -/
 private theorem exists_homotopy_of_centers {a : ℝ} (ha : a ∈ Icc c (c + ε))
     {χ₀ χ₁ : C(P × TopCat.disk.{u} k, M)}
     (hχ₀ : ∀ p w, f (χ₀ (p, w)) ≤ c - ε * ‖w.down.val‖ ^ 2)
@@ -233,14 +242,16 @@ private theorem exists_homotopy_of_centers {a : ℝ} (ha : a ∈ Icc c (c + ε))
   exact ⟨K.toHomotopy, fun q ↦ ((K.prop q.1).1 q.2).trans ha.2,
     fun t ↦ (K.prop t).2⟩
 
-/-- **Small-disc homotopies yield homotopies of characteristic families, given a deformation
-of the band.** Let `χ₀, χ₁ : P × D^k → M` be families of maps with `f (χⱼ (p, w)) ≤ c - ε ‖w‖²`,
-for instance families of characteristic maps of Morse charts, so that `χⱼ (p, ·)` sends the
-boundary sphere into `M_{c-ε}`. Let `0 ≤ d ≤ 1`, and let `R` be a homotopy from the identity of
-`M_{c-εd²}` to a self-map `r` with values in `M_{c-ε}`, fixing `M_{c-ε}`. Suppose that `G` is a
-homotopy, on the discs `‖w‖ ≤ d`, from `χ₁` to `χ₀`, with values in `M_{c+ε}`, which keeps the
-spheres `‖w‖ = d` in `M_{c-εd²}`. Then `χ₁` is homotopic to `χ₀` through maps with values in
-`M_{c+ε}` which send `P × ∂D^k` into `M_{c-ε}`. -/
+/-- *Small-disc homotopies yield homotopies of characteristic families, given a deformation of the
+band.* Let $`\chi_0, \chi_1 : P \times D^k \to M` be families of maps with
+$`f(\chi_j(p, w)) \le c - \varepsilon \|w\|^2`, for instance families of characteristic maps of
+Morse charts, so that $`\chi_j (p, \cdot)` sends the boundary sphere into $`M_{c-\varepsilon}`. Let
+$`0 \le d \le 1`, and let {lean}`R` be a homotopy from the identity of $`M_{c-\varepsilon d^2}` to a
+self-map {lean}`r` with values in $`M_{c-\varepsilon}`, fixing $`M_{c-\varepsilon}`. Suppose that
+{lean}`G` is a homotopy, on the discs $`\|w\| \le d`, from {lean}`χ₁` to {lean}`χ₀`, with values in
+$`M_{c+\varepsilon}`, which keeps the spheres $`\|w\| = d` in $`M_{c-\varepsilon d^2}`. Then
+{lean}`χ₁` is homotopic to {lean}`χ₀` through maps with values in $`M_{c+\varepsilon}` which send
+$`P \times \partial D^k` into $`M_{c-\varepsilon}`. -/
 theorem exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel (hε : 0 ≤ ε)
     {χ₀ χ₁ : C(P × TopCat.disk.{u} k, M)}
     (hχ₀ : ∀ p w, f (χ₀ (p, w)) ≤ c - ε * ‖w.down.val‖ ^ 2)
@@ -311,9 +322,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {Iₘ : ModelWithCorners ℝ E H} [Iₘ.Boundaryless]
   [ChartedSpace H M] [IsManifold Iₘ ∞ M] [T2Space M]
 
-/-- A compact band `f⁻¹[c - ε, c - εd²]` free of critical points gives a deformation `R` of
-`M_{c-εd²}` into `M_{c-ε}` fixing `M_{c-ε}`, as used by
-`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`. -/
+/-- A compact band $`f^{-1}[c - \varepsilon, c - \varepsilon d^2]` free of critical points gives a
+deformation $`R` of $`M_{c-\varepsilon d^2}` into $`M_{c-\varepsilon}` fixing $`M_{c-\varepsilon}`,
+as used by {name}`TauCeti.exists_homotopy_morseCharacteristicFamily_of_innerDisc_of_homotopyRel`. -/
 private theorem exists_homotopyRel_of_band (hf : ContMDiff Iₘ 𝓘(ℝ) ∞ f) (hε : 0 ≤ ε) (d : I)
     (hcompact : IsCompact (f ⁻¹' Icc (c - ε) (c - ε * (d : ℝ) ^ 2)))
     (hreg : ∀ x, c - ε ≤ f x → f x ≤ c - ε * (d : ℝ) ^ 2 → mfderiv Iₘ 𝓘(ℝ) f x ≠ 0) :
@@ -325,13 +336,15 @@ private theorem exists_homotopyRel_of_band (hf : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
   rw [ContinuousMap.comp_apply, coe_sublevelInclusion_apply]
   exact (r x).property
 
-/-- **Small-disc homotopies yield homotopies of characteristic families.** Let
-`χ₀, χ₁ : P × D^k → M` be families of maps with `f (χⱼ (p, w)) ≤ c - ε ‖w‖²`, for instance
-families of characteristic maps of Morse charts. Let `0 ≤ d ≤ 1` be such that the band
-`f⁻¹[c - ε, c - εd²]` is compact and free of critical points. Suppose that `G` is a homotopy, on
-the discs `‖w‖ ≤ d`, from `χ₁` to `χ₀`, with values in `M_{c+ε}`, which keeps the spheres
-`‖w‖ = d` in `M_{c-εd²}`. Then `χ₁` is homotopic to `χ₀` through maps with values in `M_{c+ε}`
-which send `P × ∂D^k` into `M_{c-ε}`. -/
+/-- *Small-disc homotopies yield homotopies of characteristic families.* Let
+$`\chi_0, \chi_1 : P \times D^k \to M` be families of maps with
+$`f(\chi_j(p, w)) \le c - \varepsilon \|w\|^2`, for instance families of characteristic maps of
+Morse charts. Let $`0 \le d \le 1` be such that the band
+$`f^{-1}[c - \varepsilon, c - \varepsilon d^2]` is compact and free of critical points. Suppose that
+{lean}`G` is a homotopy, on the discs $`\|w\| \le d`, from {lean}`χ₁` to {lean}`χ₀`, with values in
+$`M_{c+\varepsilon}`, which keeps the spheres $`\|w\| = d` in $`M_{c-\varepsilon d^2}`. Then
+{lean}`χ₁` is homotopic to {lean}`χ₀` through maps with values in $`M_{c+\varepsilon}` which send
+$`P \times \partial D^k` into $`M_{c-\varepsilon}`. -/
 theorem exists_homotopy_morseCharacteristicFamily_of_innerDisc (hf : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (hε : 0 ≤ ε)
     {χ₀ χ₁ : C(P × TopCat.disk.{u} k, M)}
@@ -360,8 +373,8 @@ section Charts
 
 variable {M : Type u} [TopologicalSpace M] {f : M → ℝ} {c ε : ℝ} {n k : ℕ}
 
-/-- The characteristic map `w ↦ χ (g w)` of a chart precomposed with a linear isometry, as a
-family over a point. -/
+/-- The characteristic map $`w \mapsto \chi(g(w))` of a chart precomposed with a linear isometry, as
+a family over a point. -/
 private def chartFamily (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (hdisc : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ.target)
     (g : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) :
@@ -391,15 +404,18 @@ private theorem apply_chartFamily_le (ψ : OpenPartialHomeomorph M (EuclideanSpa
   exact (ψ.apply_morseCellMap_eq_sub_mul_norm_sq hdisc hf hk hε hw).trans_le
     (by rw [g.norm_map])
 
-/-- **Small-disc homotopies yield homotopies of characteristic maps, given a deformation of
-the band.** Let `ψ₀` and `ψ₁` be charts with values in `ℝⁿ` in which
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, whose targets contain the closed negative-coordinate disc
-of radius `√ε`, with characteristic maps `χ₀` and `χ₁`, and let `g` be a linear isometry of `ℝᵏ`.
-Let `0 ≤ d ≤ 1`, and let `R` be a homotopy from the identity of `M_{c-εd²}` to a self-map `r` with
-values in `M_{c-ε}`, fixing `M_{c-ε}`. Suppose that `G` is a homotopy, on the disc `‖w‖ ≤ d`, from
-`w ↦ χ₁ w` to `w ↦ χ₀ (g w)`, with values in `M_{c+ε}`, which keeps the sphere `‖w‖ = d` in
-`M_{c-εd²}`. Then `χ₁` is homotopic to `χ₀ ∘ g` as a map of pairs
-`(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})`: the homotopy keeps the boundary sphere in `M_{c-ε}`. -/
+/-- *Small-disc homotopies yield homotopies of characteristic maps, given a deformation of the
+band.* Let {lean}`ψ₀` and {lean}`ψ₁` be charts with values in $`\mathbb{R}^n` in which
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`, with characteristic maps $`\chi_0` and
+$`\chi_1`, and let {lean}`g` be a linear isometry of $`\mathbb{R}^k`. Let $`0 \le d \le 1`, and let
+{lean}`R` be a homotopy from the identity of $`M_{c-\varepsilon d^2}` to a self-map {lean}`r` with
+values in $`M_{c-\varepsilon}`, fixing $`M_{c-\varepsilon}`. Suppose that {lean}`G` is a homotopy,
+on the disc $`\|w\| \le d`, from $`w \mapsto \chi_1 w` to $`w \mapsto \chi_0(g(w))`, with values in
+$`M_{c+\varepsilon}`, which keeps the sphere $`\|w\| = d` in $`M_{c-\varepsilon d^2}`. Then
+$`\chi_1` is homotopic to $`\chi_0 \circ g` as a map of pairs
+$`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`: the homotopy keeps the boundary
+sphere in $`M_{c-\varepsilon}`. -/
 theorem exists_homotopy_morseCharacteristicMap_of_innerDisc_of_homotopyRel
     {ψ₀ ψ₁ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} (hk : k ≤ n) (hε : 0 ≤ ε)
     (hdisc₀ : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ₀.target)
@@ -440,14 +456,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {Iₘ : ModelWithCorners ℝ E H} [Iₘ.Boundaryless]
   [ChartedSpace H M] [IsManifold Iₘ ∞ M] [T2Space M]
 
-/-- **Small-disc homotopies yield homotopies of characteristic maps.** Let `ψ₀` and `ψ₁` be
-charts with values in `ℝⁿ` in which `f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, whose targets contain
-the closed negative-coordinate disc of radius `√ε`, with characteristic maps `χ₀` and `χ₁`, and let
-`g` be a linear isometry of `ℝᵏ`. Let `0 ≤ d ≤ 1` be such that the band `f⁻¹[c - ε, c - εd²]` is
-compact and free of critical points. Suppose that `G` is a homotopy, on the disc `‖w‖ ≤ d`, from
-`w ↦ χ₁ w` to `w ↦ χ₀ (g w)`, with values in `M_{c+ε}`, which keeps the sphere `‖w‖ = d` in
-`M_{c-εd²}`. Then `χ₁` is homotopic to `χ₀ ∘ g` as a map of pairs
-`(D^k, ∂D^k) → (M_{c+ε}, M_{c-ε})`: the homotopy keeps the boundary sphere in `M_{c-ε}`. -/
+/-- *Small-disc homotopies yield homotopies of characteristic maps.* Let {lean}`ψ₀` and {lean}`ψ₁`
+be charts with values in $`\mathbb{R}^n` in which
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`, with characteristic maps $`\chi_0` and
+$`\chi_1`, and let {lean}`g` be a linear isometry of $`\mathbb{R}^k`. Let $`0 \le d \le 1` be such
+that the band $`f^{-1}[c - \varepsilon, c - \varepsilon d^2]` is compact and free of critical
+points. Suppose that {lean}`G` is a homotopy, on the disc $`\|w\| \le d`, from $`w \mapsto \chi_1 w`
+to $`w \mapsto \chi_0(g(w))`, with values in $`M_{c+\varepsilon}`, which keeps the sphere
+$`\|w\| = d` in $`M_{c-\varepsilon d^2}`. Then $`\chi_1` is homotopic to $`\chi_0 \circ g` as a map
+of pairs $`(D^k, \partial D^k) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`: the homotopy keeps the
+boundary sphere in $`M_{c-\varepsilon}`. -/
 theorem exists_homotopy_morseCharacteristicMap_of_innerDisc (hf : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     {ψ₀ ψ₁ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))} (hk : k ≤ n) (hε : 0 ≤ ε)
     (hdisc₀ : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ₀.target)

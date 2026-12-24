@@ -19,10 +19,10 @@ set_option doc.verso true
 # The Morse boundary with local coefficients squares to zero
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
-pseudo-gradient adapted to $`f`, `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable
-manifolds, and $`L` a local coefficient system on $`M`. This file proves that the Morse boundary
-with coefficients in $`L`, {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`, squares to
-zero
+pseudo-gradient adapted to $`f`, $`\mathfrak{o}`, a term of {name}`TauCeti.MorseOrientation` for
+$`f` and $`X`, giving orientations of the unstable manifolds, and $`L` a local coefficient system on
+$`M`. This file proves that the Morse boundary with coefficients in $`L`,
+{name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundary`, squares to zero
 ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary)}`IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
 The manifold need not be orientable, and $`L` is arbitrary.
 
@@ -69,7 +69,7 @@ In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §2.3 (orientations and `∂² = 0` over $`\mathbb{Z}`).
+  pseudoholomorphic curves)*, 2002, §2.3 (orientations and $`\partial^2 = 0` over $`\mathbb{Z}`).
 * M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (the compactified spaces of trajectories of index difference two).
 * J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
@@ -297,7 +297,7 @@ private theorem finsum_mem_brokenTrajectorySign_eq_zero_of_levels (𝔬 : MorseO
 
 end LocallyConstant
 
-/-! ### `∂² = 0` with local coefficients -/
+/-! ### $`\partial^2 = 0` with local coefficients -/
 
 variable (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrientation f X)
   {R : Type u} [Ring R] (L : LocalCoefficientSystem.{u, v, w} R (TopCat.of M))

@@ -11,64 +11,72 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Analysis.Calculus.Morse.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cubic family `x³ - t x`: a pair of critical points born at a degenerate one
+# The cubic family $`x^3 - t x`: a pair of critical points born at a degenerate one
 
-The one-parameter family of functions `f_t(x) = x³ - t x` on the manifold `ℝ` is the simplest family
-in which nondegenerate critical points appear and disappear. Its derivative is `3 x² - t` and its
-second derivative `6 x`, so:
+The one-parameter family of functions $`f_t(x) = x^3 - t x` on the manifold $`\mathbb{R}` is the
+simplest family in which nondegenerate critical points appear and disappear. Its derivative is
+$`3 x^2 - t` and its second derivative $`6 x`, so:
 
-* for `t < 0` it has no critical point (`TauCeti.criticalPoints_pow_three_sub_mul_of_neg`,
-  `TauCeti.totalCriticalCount_pow_three_sub_mul_of_neg`);
-* for `t = 0` it has exactly one, the origin (`TauCeti.criticalPoints_pow_three_sub_mul_zero`,
-  `TauCeti.totalCriticalCount_pow_three_sub_mul_zero`), and it is degenerate
-  (`TauCeti.not_isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_zero`);
-* for `t > 0` it has exactly two, `±√(t / 3)` (`TauCeti.criticalPoints_pow_three_sub_mul_of_pos`,
-  `TauCeti.totalCriticalCount_pow_three_sub_mul_of_pos`),
-  a local maximum of Morse index `1` at `-√(t / 3)` and a local minimum of Morse index `0` at
-  `√(t / 3)` (`TauCeti.manifoldMorseIndex_pow_three_sub_mul_neg_sqrt`,
-  `TauCeti.manifoldMorseIndex_pow_three_sub_mul_sqrt`,
-  `TauCeti.sep_criticalPoints_pow_three_sub_mul_manifoldMorseIndex_eq_of_pos`,
-  `TauCeti.criticalCount_pow_three_sub_mul_of_pos`).
+* for $`t < 0` it has no critical point ({forward}`TauCeti.criticalPoints_pow_three_sub_mul_of_neg`,
+  {forward}`TauCeti.totalCriticalCount_pow_three_sub_mul_of_neg`);
+* for $`t = 0` it has exactly one, the origin
+  ({forward}`TauCeti.criticalPoints_pow_three_sub_mul_zero`,
+  {forward}`TauCeti.totalCriticalCount_pow_three_sub_mul_zero`), and it is degenerate
+  ({forward}`TauCeti.not_isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_zero`);
+* for $`t > 0` it has exactly two, $`\pm\sqrt{t / 3}`
+  ({forward}`TauCeti.criticalPoints_pow_three_sub_mul_of_pos`,
+  {forward}`TauCeti.totalCriticalCount_pow_three_sub_mul_of_pos`), a local maximum of Morse index
+  $`1` at $`-\sqrt{t / 3}` and a local minimum of Morse index $`0` at $`\sqrt{t / 3}`
+  ({forward}`TauCeti.manifoldMorseIndex_pow_three_sub_mul_neg_sqrt`,
+  {forward}`TauCeti.manifoldMorseIndex_pow_three_sub_mul_sqrt`,
+  {forward}`TauCeti.sep_criticalPoints_pow_three_sub_mul_manifoldMorseIndex_eq_of_pos`,
+  {forward}`TauCeti.criticalCount_pow_three_sub_mul_of_pos`).
 
-So `f_t` is a Morse function exactly when `t ≠ 0` (`TauCeti.isMorse_pow_three_sub_mul_iff`). Up
-to the factor `3` and the reparametrization `s = t / 3` this is the birth–death potential
-`TauCeti.birthDeathPotential`, `x³ - t x = 3 (x³ / 3 - (t / 3) x)`.
+So $`f_t` is a Morse function exactly when $`t \ne 0`
+({forward}`TauCeti.isMorse_pow_three_sub_mul_iff`). Up to the factor $`3` and the reparametrization
+$`s = t / 3` this is the birth–death potential {name}`TauCeti.birthDeathPotential`,
+$`x^3 - t x = 3 (x^3 / 3 - (t / 3) x)`.
 
-The family is jointly smooth, so at every critical point of `f_t` with `t ≠ 0` the continuation
-theorem `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
-gives a locally unique `C²` branch of nondegenerate critical points through it. Its hypothesis of
-nondegeneracy cannot be dropped: at the degenerate critical point `(t, x) = (0, 0)` the existence,
+The family is jointly smooth, so at every critical point of $`f_t` with $`t \ne 0` the continuation
+theorem
+{name}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation`
+gives a locally unique $`C^2` branch of nondegenerate critical points through it. Its hypothesis of
+nondegeneracy cannot be dropped: at the degenerate critical point $`(t, x) = (0, 0)` the existence,
 the local uniqueness and the regularity of such a branch all fail.
 
-* **No branch exists.** There is no function `ψ` with `ψ t` a critical point of `f_t` for all `t`
-  near `0` (`TauCeti.not_exists_eventually_mem_criticalPoints_pow_three_sub_mul`), since there is no
-  critical point at all for `t < 0`.
-* **Critical points near `(0, 0)` are not locally unique.** No function `ψ` describes the critical
-  points of the family near `(0, 0)` as its graph
-  (`TauCeti.not_eventually_mem_criticalPoints_pow_three_sub_mul_iff_eq`): for small `t > 0` the two
-  critical points `±√(t / 3)` are both close to `0`.
-* **No branch is differentiable, even from one side.** A choice `ψ t` of critical points of `f_t`
-  for all small `t > 0` satisfies `|ψ t| = √(t / 3)`, so no extension of `ψ` to `t = 0` is
-  differentiable at `0` within `[0, ∞)`
-  (`TauCeti.not_differentiableWithinAt_of_eventually_mem_criticalPoints_pow_three_sub_mul`), whereas
-  the continuation theorem gives `C²` branches.
+* *No branch exists.* There is no function $`\psi` with $`\psi t` a critical point of $`f_t` for all
+  $`t` near $`0` ({forward}`TauCeti.not_exists_eventually_mem_criticalPoints_pow_three_sub_mul`),
+  since there is no critical point at all for $`t < 0`.
+* *Critical points near $`(0, 0)` are not locally unique.* No function $`\psi` describes the
+  critical points of the family near $`(0, 0)` as its graph
+  ({forward}`TauCeti.not_eventually_mem_criticalPoints_pow_three_sub_mul_iff_eq`): for small
+  $`t > 0` the two critical points $`\pm\sqrt{t / 3}` are both close to $`0`.
+* *No branch is differentiable, even from one side.* A choice $`\psi t` of critical points of $`f_t`
+  for all small $`t > 0` satisfies $`|\psi t| = \sqrt{t / 3}`, so no extension of $`\psi` to
+  $`t = 0` is differentiable at $`0` within $`[0, \infty)`
+  ({forward}`TauCeti.not_differentiableWithinAt_of_eventually_mem_criticalPoints_pow_three_sub_mul`),
+  whereas the continuation theorem gives $`C^2` branches.
 
-The branches of critical points that do exist for `t > 0` end at the degenerate critical point:
+The branches of critical points that do exist for $`t > 0` end at the degenerate critical point:
 
-* every choice `ψ t` of critical points of `f_t` along a filter of parameters converging to `0`
-  tends to `0` (`TauCeti.tendsto_zero_of_eventually_mem_criticalPoints_pow_three_sub_mul`);
-* a continuous choice over a preconnected set of parameters, such as an interval, is one of the
-  two branches `t ↦ √(t / 3)` and `t ↦ -√(t / 3)`
-  (`TauCeti.eqOn_sqrt_or_eqOn_neg_sqrt_of_mem_criticalPoints_pow_three_sub_mul`), and these two
-  branches meet at `t = 0`.
+* every choice $`\psi t` of critical points of $`f_t` along a filter of parameters converging to
+  $`0` tends to $`0`
+  ({forward}`TauCeti.tendsto_zero_of_eventually_mem_criticalPoints_pow_three_sub_mul`);
+* a continuous choice over a preconnected set of parameters, such as an interval, is one of the two
+  branches $`t \mapsto \sqrt{t / 3}` and $`t \mapsto -\sqrt{t / 3}`
+  ({forward}`TauCeti.eqOn_sqrt_or_eqOn_neg_sqrt_of_mem_criticalPoints_pow_three_sub_mul`), and these
+  two branches meet at $`t = 0`.
 
 These two statements are instances of the corresponding statements for the birth–death potential.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
   théorème de la pseudo-isotopie*, Publications Mathématiques de l'IHÉS 39 (1970), 5–173.
@@ -85,13 +93,13 @@ variable {t x : ℝ}
 
 /-! ### Derivatives -/
 
-/-- The derivative of `y ↦ y³ - t y` is `3 x² - t`. -/
+/-- The derivative of $`y \mapsto y^3 - t y` is $`3 x^2 - t`. -/
 private theorem hasDerivAt_pow_three_sub_mul (t x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ y ^ 3 - t * y) (3 * x ^ 2 - t) x := by
   refine ((hasDerivAt_pow 3 x).sub ((hasDerivAt_id' x).const_mul t)).congr_deriv ?_
   norm_num
 
-/-- The second derivative of `y ↦ y³ - t y` is `6 x`. -/
+/-- The second derivative of $`y \mapsto y^3 - t y` is $`6 x`. -/
 private theorem iteratedDeriv_two_pow_three_sub_mul (t x : ℝ) :
     iteratedDeriv 2 (fun y : ℝ ↦ y ^ 3 - t * y) x = 6 * x := by
   have hd : deriv (fun y : ℝ ↦ y ^ 3 - t * y) = fun y ↦ 3 * y ^ 2 - t :=
@@ -103,32 +111,32 @@ private theorem iteratedDeriv_two_pow_three_sub_mul (t x : ℝ) :
 
 /-! ### Critical points and their count -/
 
-/-- **The critical points of `x³ - t x`** are the solutions of `3 x² = t`. -/
+/-- *The critical points of $`x^3 - t x`* are the solutions of $`3 x^2 = t`. -/
 theorem mem_criticalPoints_pow_three_sub_mul_iff :
     x ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) ↔ 3 * x ^ 2 = t := by
   rw [mem_criticalPoints_iff_deriv_eq_zero, (hasDerivAt_pow_three_sub_mul t x).deriv, sub_eq_zero]
 
-/-- The critical points of `x³ - t x` are those of the birth–death potential `x³ / 3 - s x` at the
-parameter `s = t / 3`. -/
+/-- The critical points of $`x^3 - t x` are those of the birth–death potential $`x^3 / 3 - s x` at
+the parameter $`s = t / 3`. -/
 private theorem mem_criticalPoints_pow_three_sub_mul_iff_fderiv_birthDeathPotential_eq_zero :
     x ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) ↔
       fderiv ℝ (birthDeathPotential (t / 3)) x = 0 := by
   rw [mem_criticalPoints_pow_three_sub_mul_iff, fderiv_birthDeathPotential_eq_zero_iff]
   constructor <;> intro h <;> linarith
 
-/-- For `t < 0` the function `x³ - t x` has no critical point. -/
+/-- For $`t < 0` the function $`x^3 - t x` has no critical point. -/
 theorem criticalPoints_pow_three_sub_mul_of_neg (ht : t < 0) :
     criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) = ∅ :=
   eq_empty_of_forall_notMem fun x hx ↦ by
     have := mem_criticalPoints_pow_three_sub_mul_iff.1 hx
     nlinarith [sq_nonneg x]
 
-/-- For `t = 0` the only critical point of `x³ - t x` is the origin. -/
+/-- For $`t = 0` the only critical point of $`x^3 - t x` is the origin. -/
 theorem criticalPoints_pow_three_sub_mul_zero :
     criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - 0 * y) = {0} := by
   simpa using criticalPoints_pow (m := 3) (by norm_num)
 
-/-- For `t > 0` the critical points of `x³ - t x` are `-√(t / 3)` and `√(t / 3)`. -/
+/-- For $`t > 0` the critical points of $`x^3 - t x` are $`-\sqrt{t / 3}` and $`\sqrt{t / 3}`. -/
 theorem criticalPoints_pow_three_sub_mul_of_pos (ht : 0 < t) :
     criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) = {-√(t / 3), √(t / 3)} := by
   ext x
@@ -142,17 +150,17 @@ theorem criticalPoints_pow_three_sub_mul_of_pos (ht : 0 < t) :
     · exact .inl h
   · rintro (rfl | rfl) <;> simp only [neg_sq, h3] <;> ring
 
-/-- For `t < 0` the function `x³ - t x` has no critical point. -/
+/-- For $`t < 0` the function $`x^3 - t x` has no critical point. -/
 theorem totalCriticalCount_pow_three_sub_mul_of_neg (ht : t < 0) :
     totalCriticalCount 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) = 0 := by
   rw [totalCriticalCount_def, criticalPoints_pow_three_sub_mul_of_neg ht, encard_empty]
 
-/-- For `t = 0` the function `x³ - t x` has exactly one critical point. -/
+/-- For $`t = 0` the function $`x^3 - t x` has exactly one critical point. -/
 theorem totalCriticalCount_pow_three_sub_mul_zero :
     totalCriticalCount 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - 0 * y) = 1 := by
   rw [totalCriticalCount_def, criticalPoints_pow_three_sub_mul_zero, encard_singleton]
 
-/-- For `t > 0` the function `x³ - t x` has exactly two critical points. -/
+/-- For $`t > 0` the function $`x^3 - t x` has exactly two critical points. -/
 theorem totalCriticalCount_pow_three_sub_mul_of_pos (ht : 0 < t) :
     totalCriticalCount 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) = 2 := by
   have hne : -√(t / 3) ≠ √(t / 3) := by
@@ -162,9 +170,9 @@ theorem totalCriticalCount_pow_three_sub_mul_of_pos (ht : 0 < t) :
 
 /-! ### Nondegeneracy and Morse indices -/
 
-/-- **Nondegenerate critical points of `x³ - t x`.** A point is a nondegenerate critical point
-exactly when it solves `3 x² = t` with `t ≠ 0`: all critical points are nondegenerate for `t ≠ 0`,
-and the only critical point for `t = 0` is degenerate. -/
+/-- *Nondegenerate critical points of $`x^3 - t x`.* A point is a nondegenerate critical point
+exactly when it solves $`3 x^2 = t` with $`t \ne 0`: all critical points are nondegenerate for
+$`t \ne 0`, and the only critical point for $`t = 0` is degenerate. -/
 theorem isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_iff :
     IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) x ↔
       3 * x ^ 2 = t ∧ t ≠ 0 := by
@@ -175,13 +183,13 @@ theorem isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_iff :
   subst hx
   simp
 
-/-- At `t = 0` the critical point `0` of `x³ - t x` is degenerate. -/
+/-- At $`t = 0` the critical point $`0` of $`x^3 - t x` is degenerate. -/
 theorem not_isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_zero :
     ¬IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - 0 * y) 0 := by
   rw [isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_iff]
   simp
 
-/-- **`x³ - t x` is a Morse function exactly when `t ≠ 0`.** -/
+/-- *$`x^3 - t x` is a Morse function exactly when $`t \ne 0`.* -/
 theorem isMorse_pow_three_sub_mul_iff :
     IsMorse 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) ↔ t ≠ 0 := by
   refine ⟨?_, fun ht ↦ isMorse_modelSpace_iff.2
@@ -194,8 +202,8 @@ theorem isMorse_pow_three_sub_mul_iff :
     exact isManifoldNondegenerateCriticalPoint_pow_three_sub_mul_iff.2
       ⟨mem_criticalPoints_pow_three_sub_mul_iff.1 (mem_criticalPoints_iff_fderiv_eq_zero.2 hx), ht⟩
 
-/-- For `t > 0` the critical point `-√(t / 3)` of `x³ - t x` is a local maximum: its Morse index
-is `1`. -/
+/-- For $`t > 0` the critical point $`-\sqrt{t / 3}` of $`x^3 - t x` is a local maximum: its Morse
+index is $`1`. -/
 theorem manifoldMorseIndex_pow_three_sub_mul_neg_sqrt (ht : 0 < t) :
     manifoldMorseIndex 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) (-√(t / 3)) = 1 := by
   rw [manifoldMorseIndex_modelSpace]
@@ -203,8 +211,8 @@ theorem manifoldMorseIndex_pow_three_sub_mul_neg_sqrt (ht : 0 < t) :
   rw [iteratedDeriv_two_pow_three_sub_mul]
   linarith [Real.sqrt_pos.2 (show 0 < t / 3 by positivity)]
 
-/-- For `t > 0` the critical point `√(t / 3)` of `x³ - t x` is a local minimum: its Morse index
-is `0`. -/
+/-- For $`t > 0` the critical point $`\sqrt{t / 3}` of $`x^3 - t x` is a local minimum: its Morse
+index is $`0`. -/
 theorem manifoldMorseIndex_pow_three_sub_mul_sqrt (ht : 0 < t) :
     manifoldMorseIndex 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) √(t / 3) = 0 := by
   rw [manifoldMorseIndex_modelSpace]
@@ -212,8 +220,8 @@ theorem manifoldMorseIndex_pow_three_sub_mul_sqrt (ht : 0 < t) :
   rw [iteratedDeriv_two_pow_three_sub_mul]
   linarith [Real.sqrt_pos.2 (show 0 < t / 3 by positivity)]
 
-/-- For `t > 0`, the critical points of index `j` of `x³ - t x` are the local maximum `-√(t / 3)`
-if `j = 1` and the local minimum `√(t / 3)` if `j = 0`. -/
+/-- For $`t > 0`, the critical points of index {lean}`j` of $`x^3 - t x` are the local maximum
+$`-\sqrt{t / 3}` if $`j = 1` and the local minimum $`\sqrt{t / 3}` if $`j = 0`. -/
 theorem sep_criticalPoints_pow_three_sub_mul_manifoldMorseIndex_eq_of_pos (ht : 0 < t) (j : ℕ) :
     {x ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) |
         manifoldMorseIndex 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) x = j} =
@@ -229,8 +237,8 @@ theorem sep_criticalPoints_pow_three_sub_mul_manifoldMorseIndex_eq_of_pos (ht : 
     · rw [h₀]; simp
   · rintro (h | h) <;> split_ifs at h with hj <;> simp_all
 
-/-- For `t > 0`, the function `x³ - t x` has one critical point of Morse index `1`, the local
-maximum `-√(t / 3)`, and one of index `0`, the local minimum `√(t / 3)`. -/
+/-- For $`t > 0`, the function $`x^3 - t x` has one critical point of Morse index $`1`, the local
+maximum $`-\sqrt{t / 3}`, and one of index $`0`, the local minimum $`\sqrt{t / 3}`. -/
 theorem criticalCount_pow_three_sub_mul_of_pos (ht : 0 < t) (j : ℕ) :
     criticalCount 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) j =
       (if j = 1 then 1 else 0) + if j = 0 then 1 else 0 := by
@@ -240,8 +248,8 @@ theorem criticalCount_pow_three_sub_mul_of_pos (ht : 0 < t) (j : ℕ) :
 
 /-! ### Continuation fails at the degenerate critical point -/
 
-/-- **No branch of critical points through `t = 0`.** No function `ψ` picks a critical point
-`ψ t` of `x³ - t x` for every `t` near `0`: there is none for `t < 0`. -/
+/-- *No branch of critical points through $`t = 0`.* No function $`\psi` picks a critical point
+$`\psi t` of $`x^3 - t x` for every $`t` near $`0`: there is none for $`t < 0`. -/
 theorem not_exists_eventually_mem_criticalPoints_pow_three_sub_mul :
     ¬∃ ψ : ℝ → ℝ, ∀ᶠ t in 𝓝 0, ψ t ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y) := by
   rintro ⟨ψ, hψ⟩
@@ -250,9 +258,9 @@ theorem not_exists_eventually_mem_criticalPoints_pow_three_sub_mul :
   rw [criticalPoints_pow_three_sub_mul_of_neg ht] at hψt
   exact hψt
 
-/-- **The critical points near `(0, 0)` are not the graph of a function.** For no function `ψ`
-are the critical points `x` of `x³ - t x`, for `(t, x)` near `(0, 0)`, exactly the points with
-`x = ψ t`: for small `t > 0` the two critical points `±√(t / 3)` are both near `0`. -/
+/-- *The critical points near $`(0, 0)` are not the graph of a function.* For no function {lean}`ψ`
+are the critical points $`x` of $`x^3 - t x`, for $`(t, x)` near $`(0, 0)`, exactly the points with
+$`x = \psi t`: for small $`t > 0` the two critical points $`\pm\sqrt{t / 3}` are both near $`0`. -/
 theorem not_eventually_mem_criticalPoints_pow_three_sub_mul_iff_eq (ψ : ℝ → ℝ) :
     ¬∀ᶠ q : ℝ × ℝ in 𝓝 (0, 0),
       (q.2 ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - q.1 * y) ↔ ψ q.1 = q.2) := by
@@ -268,9 +276,9 @@ theorem not_eventually_mem_criticalPoints_pow_three_sub_mul_iff_eq (ψ : ℝ →
   have := Real.sqrt_pos.2 (show 0 < t / 3 by positivity)
   linarith
 
-/-- **No branch of critical points is differentiable at the birth.** Let `ψ t` be a critical point
-of `x³ - t x` for every small `t > 0`. Then `|ψ t| = √(t / 3)`, so `ψ`, whatever its value at `0`,
-is not differentiable at `0` within `[0, ∞)`. -/
+/-- *No branch of critical points is differentiable at the birth.* Let $`\psi t` be a critical point
+of $`x^3 - t x` for every small $`t > 0`. Then $`|\psi t| = \sqrt{t / 3}`, so {lean}`ψ`, whatever
+its value at $`0`, is not differentiable at $`0` within $`[0, \infty)`. -/
 theorem not_differentiableWithinAt_of_eventually_mem_criticalPoints_pow_three_sub_mul {ψ : ℝ → ℝ}
     (hψ : ∀ᶠ t in 𝓝[>] 0, ψ t ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y)) :
     ¬DifferentiableWithinAt ℝ ψ (Ici 0) 0 := by
@@ -301,9 +309,10 @@ theorem not_differentiableWithinAt_of_eventually_mem_criticalPoints_pow_three_su
   rw [sq_abs, abs_of_pos ht0] at habs
   nlinarith
 
-/-- **Branches of critical points end at the degenerate critical point.** Let `l` be a filter of
-parameters converging to `0`, such as `𝓝[>] 0`. If `ψ t` is a critical point of `x³ - t x`
-eventually along `l`, then `ψ t` tends to `0`, the degenerate critical point of `x³`. -/
+/-- *Branches of critical points end at the degenerate critical point.* Let {lean}`l` be a filter of
+parameters converging to $`0`, such as $`\mathcal{N}[>] 0`. If $`\psi t` is a critical point of
+$`x^3 - t x` eventually along {lean}`l`, then $`\psi t` tends to $`0`, the degenerate critical point
+of $`x^3`. -/
 theorem tendsto_zero_of_eventually_mem_criticalPoints_pow_three_sub_mul {l : Filter ℝ}
     (hl : l ≤ 𝓝 0) {ψ : ℝ → ℝ}
     (h : ∀ᶠ t in l, ψ t ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y)) :
@@ -313,11 +322,12 @@ theorem tendsto_zero_of_eventually_mem_criticalPoints_pow_three_sub_mul {l : Fil
     (h.mono fun _ ↦
       mem_criticalPoints_pow_three_sub_mul_iff_fderiv_birthDeathPotential_eq_zero.1)
 
-/-- **The two branches of critical points.** A continuous choice `ψ t` of critical points of
-`x³ - t x` over a preconnected set `T` of parameters, such as an interval, is one of the two
-branches: `ψ t = √(t / 3)` for all `t ∈ T`, the local minima, or `ψ t = -√(t / 3)` for all
-`t ∈ T`, the local maxima. The two branches meet at `t = 0`, where `ψ 0 = 0`; no parameter in `T`
-is negative, since `x³ - t x` has no critical point for `t < 0`. -/
+/-- *The two branches of critical points.* A continuous choice $`\psi t` of critical points of
+$`x^3 - t x` over a preconnected set {lean}`T` of parameters, such as an interval, is one of the two
+branches: $`\psi t = \sqrt{t / 3}` for all $`t \in T`, the local minima, or
+$`\psi t = -\sqrt{t / 3}` for all $`t \in T`, the local maxima. The two branches meet at $`t = 0`,
+where {lean}`ψ 0 = 0`; no parameter in {lean}`T` is negative, since $`x^3 - t x` has no critical
+point for $`t < 0`. -/
 theorem eqOn_sqrt_or_eqOn_neg_sqrt_of_mem_criticalPoints_pow_three_sub_mul {T : Set ℝ}
     {ψ : ℝ → ℝ} (hT : IsPreconnected T) (hψ : ContinuousOn ψ T)
     (h : ∀ t ∈ T, ψ t ∈ criticalPoints 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 3 - t * y)) :

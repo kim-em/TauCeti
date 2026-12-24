@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Cell.CharacteristicHomotopy
 public import TauCeti.Topology.CWComplex.Abstract.FiberwiseCell.Reattachment.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting the reattachment data of families of Morse charts
 
-Let `ψ₀ p i` and `ψ₁ p i`, for `p` in a parameter space `P` and `i : ι`, be two families of charts
-of a manifold `M` with common centres, in which a smooth function `f` has the normal form
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. Write `M_a = {f ≤ a}`. Each family attaches, over each
-`p`, one cell `D^{k i}` to the lower sublevel `M_{c-ε}` along its attaching maps
-(`TauCeti.morseFamilyAttachingMap`), giving the fiberwise adjunction spaces
+Let $`\psi_0 p i` and $`\psi_1 p i`, for $`p` in a parameter space $`P` and $`i : \iota`, be two
+families of charts of a manifold $`M` with common centres, in which a smooth function $`f` has the
+normal form $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Write
+$`M_a = \{f \le a\}`. Each family attaches, over each $`p`, one cell $`D^{k i}` to the lower
+sublevel $`M_{c-\varepsilon}` along its attaching maps ({name}`TauCeti.morseFamilyAttachingMap`),
+giving the fiberwise adjunction spaces
 
-`Xⱼ = (P × M_{c-ε}) ∪_{αⱼ} ⨆ᵢ (P × D^{k i})`
+$`X_j = (P \times M_{c-\varepsilon}) \cup_{\alpha_j} \bigsqcup_i (P \times D^{k i})`
 
-over `P` (`TauCeti.fiberwiseCellAttachment`). Given linear isometries `g i p` of `ℝ^{k i}` depending
-continuously on `p` and homotopies `K i` over `P` from the characteristic maps of `ψ₁` to those of
-`ψ₀` composed with `g i`, keeping the boundary spheres in `M_{c-ε}`, the fiberwise reattachment map
-`E : X₁ → X₀` (`TauCeti.fiberwiseCellReattachment`) and its inverse
-(`TauCeti.fiberwiseCellReattachmentInv`) are defined. For the polar factors of the transitions and
-the homotopies of `TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`, `E` is a
-homotopy equivalence over a compact `P` relative to `P × M_{c-ε}`
-(`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`), which is Milnor's
-Lemma 3.6 over a compact parameter space.
+over $`P` ({name}`TauCeti.fiberwiseCellAttachment`). Given linear isometries $`g(i, p)` of
+$`\mathbb{R}^{k i}` depending continuously on $`p` and homotopies $`K(i)` over $`P` from the
+characteristic maps of $`\psi_1` to those of $`\psi_0` composed with $`g(i)`, keeping the boundary
+spheres in $`M_{c-\varepsilon}`, the fiberwise reattachment map $`E : X_1 \to X_0`
+({name}`TauCeti.fiberwiseCellReattachment`) and its inverse
+({name}`TauCeti.fiberwiseCellReattachmentInv`) are defined. For the polar factors of the transitions
+and the homotopies of {name}`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`, $`E`
+is a homotopy equivalence over a compact $`P` relative to $`P \times M_{c-\varepsilon}`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Family.FiberHomotopyEquiv")}`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`),
+which is Milnor's Lemma 3.6 over a compact parameter space.
 
-This file shows that these data restrict along any continuous map `φ : P' → P` of parameter
+This file shows that these data restrict along any continuous map $`\varphi : P' \to P` of parameter
 spaces, for instance the inclusion of a subcomplex
-(`TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`): the
-homotopies `K i` restricted along `φ` are homotopies of the same kind for the charts `ψⱼ (φ p) i`
-and the isometries `g i (φ p)`, and the reattachment maps and their inverses built from the
-restricted data commute with the maps of fiberwise adjunction spaces over `φ`
-(`TauCeti.fiberwiseCellAttachmentMap`).
+({forward}`TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`):
+the homotopies $`K(i)` restricted along $`\varphi` are homotopies of the same kind for the charts
+$`\psi_j(\varphi(p), i)` and the isometries $`g(i, \varphi(p))`, and the reattachment maps and their
+inverses built from the restricted data commute with the maps of fiberwise adjunction spaces over
+$`\varphi` ({name}`TauCeti.fiberwiseCellAttachmentMap`).
 
 ## Main results
 
-* `TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`: the
-  reattachment data restrict along maps of parameter spaces, compatibly with the reattachment maps
-  and their inverses.
+* {forward}`TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`:
+  the reattachment data restrict along maps of parameter spaces, compatibly with the reattachment
+  maps and their inverses.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -64,16 +69,18 @@ section Restriction
 
 variable {M : Type u} [TopologicalSpace M] {f : M → ℝ} {c ε : ℝ} {n : ℕ}
 
-/-- **The reattachment data of two families of Morse charts restrict along maps of parameter
-spaces.** Let `ψ₀ p i` and `ψ₁ p i` be families of charts over `P` as in
-`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`, `g i p` linear isometries
-of `ℝ^{k i}` depending continuously on `p`, and `K i` homotopies over `P` from the characteristic
-maps of the cells of `ψ₁` to those of `ψ₀` composed with `g i`, keeping the boundary spheres in
-`M_{c-ε}`. Let `φ : P' → P` be continuous, for instance the inclusion of a subcomplex. Then the
-homotopies `K' i (t, (p, x)) = K i (t, (φ p, x))` are homotopies of the same kind for the charts
-`ψⱼ (φ p) i` and the isometries `g i (φ p)`. The fiberwise reattachment map over `P'` of these
-restricted data, followed by the map of fiberwise adjunction spaces over `φ`, is the map over `φ`
-followed by the reattachment map over `P`; the same holds for their inverses. -/
+/-- *The reattachment data of two families of Morse charts restrict along maps of parameter spaces.*
+Let $`\psi_0 p i` and $`\psi_1 p i` be families of charts over {lean}`P` as in
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Family.FiberHomotopyEquiv")}`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`,
+$`g(i, p)` linear isometries of $`\mathbb{R}^{k i}` depending continuously on $`p`, and $`K(i)`
+homotopies over {lean}`P` from the characteristic maps of the cells of {lean}`ψ₁` to those of
+{lean}`ψ₀` composed with $`g(i)`, keeping the boundary spheres in $`M_{c-\varepsilon}`. Let
+$`\varphi : P' \to P` be continuous, for instance the inclusion of a subcomplex. Then the homotopies
+$`K' i (t, (p, x)) = K i (t, (\varphi p, x))` are homotopies of the same kind for the charts
+$`\psi_j(\varphi(p), i)` and the isometries $`g(i, \varphi(p))`. The fiberwise reattachment map over
+{lean}`P'` of these restricted data, followed by the map of fiberwise adjunction spaces over
+{lean}`φ`, is the map over {lean}`φ` followed by the reattachment map over {lean}`P`; the same holds
+for their inverses. -/
 theorem exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily
     {ι P P' : Type u} [TopologicalSpace P] [TopologicalSpace P'] (φ : C(P', P))
     (ψ₀ ψ₁ : P → ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))

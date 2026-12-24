@@ -12,85 +12,92 @@ import TauCeti.Geometry.Manifold.Boundary.LocalModels
 import Mathlib.Geometry.Manifold.Metrizable
 import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mod-two pair map is a chain map
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them, forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`). The pair map counts the points of the rigid
-intersections `W^u_{X₀}(p) ∩ W^s_{X₁}(q)`; for the pair transported by the transition
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them, forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`). The pair map counts the points of the
+rigid intersections $`W^u_{X_0}(p) \cap W^s_{X_1}(q)`; for the pair transported by the transition
 diffeomorphism of a transverse continuation these are the continuation trajectories
-(`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`). By
-`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`, the pair map commutes with the
-Morse boundaries modulo two exactly when, between a critical point `p` of `f₀` and a critical
-point `r` of `f₁`, the configurations broken at the source
-(`TauCeti.IsAdaptedPseudoGradient.morseSourceBrokenPairSet`) and at the target
-(`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`) are evenly many in total. This file
-proves that they are
-(`IsMorseSmalePair.even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet`), so the
-pair map with coefficients in `ZMod 2` is a chain map
-(`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two`).
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transverse")}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`).
+By
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`,
+the pair map commutes with the Morse boundaries modulo two exactly when, between a critical point
+$`p` of $`f_0` and a critical point $`r` of $`f_1`, the configurations broken at the source
+({name}`TauCeti.IsAdaptedPseudoGradient.morseSourceBrokenPairSet`) and at the target
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`) are evenly many in total. This
+file proves that they are
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet)}`IsMorseSmalePair.even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet`),
+so the pair map with coefficients in {lean}`ZMod 2` is a chain map
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two`).
 
-When `ind p = ind r + 1`, the broken configurations are the endpoints of the compactified
-one-dimensional intersection `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, and the count is that of the
-boundary of a compact one-manifold (`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`). The
-compactification is built inside `M × M × M`. Choose a level `c₀` below `f₀ p` and above every
-critical value of `f₀` below `f₀ p`, and a level `c₁` above `f₁ r` and below every critical value
-of `f₁` above `f₁ r`. A point `x` of `S` is recorded by the triple of
+When $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, the broken configurations are the
+endpoints of the compactified one-dimensional intersection $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)`,
+and the count is that of the boundary of a compact one-manifold
+({name}`TauCeti.even_ncard_of_forall_exists_homeomorph_Ico`). The compactification is built inside
+$`M \times M \times M`. Choose a level $`c_0` below $`f_0 p` and above every critical value of
+$`f_0` below $`f_0 p`, and a level $`c_1` above $`f_1 r` and below every critical value of $`f_1`
+above $`f_1 r`. A point $`x` of $`S` is recorded by the triple of
 
-* the point of its `X₀`-orbit on the level `max (f₀ x) c₀`,
-* the point `x` itself, and
-* the point of its `X₁`-orbit on the level `min (f₁ x) c₁`.
+* the point of its $`X_0`-orbit on the level $`\max(f_0(x), c_0)`,
+* the point $`x` itself, and
+* the point of its $`X_1`-orbit on the level $`\min(f_1(x), c_1)`.
 
-Truncating the levels at `f₀ x` and `f₁ x` makes both outer points depend continuously on `x`,
-also at the critical points `p` and `r`, which may lie on `S`. The records of the points of `S`
-form a copy of `S`, hence a one-manifold. Their limits break at most once: at the source, along a
-trajectory of `X₀` from `p` to a critical point `a`, whose point on the level `c₀` is the limit of
-the first components; or at the target, along a trajectory of `X₁` from a critical point `b` to
-`r`, whose point on the level `c₁` is the limit of the third components. The records of the broken
-configurations are in bijection with the configurations themselves, so they are finitely many.
-Near each of them, the half-open gluing charts of
-`TauCeti.Geometry.Manifold.Morse.Gluing.Pair`, which record a point by a single orbit, transfer
-to the triple records (`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`), since the
-remaining component is a continuous function of the middle one.
+Truncating the levels at $`f_0 x` and $`f_1 x` makes both outer points depend continuously on $`x`,
+also at the critical points $`p` and $`r`, which may lie on $`S`. The records of the points of $`S`
+form a copy of $`S`, hence a one-manifold. Their limits break at most once: at the source, along a
+trajectory of $`X_0` from $`p` to a critical point $`a`, whose point on the level $`c_0` is the
+limit of the first components; or at the target, along a trajectory of $`X_1` from a critical point
+$`b` to $`r`, whose point on the level $`c_1` is the limit of the third components. The records of
+the broken configurations are in bijection with the configurations themselves, so they are finitely
+many. Near each of them, the half-open gluing charts of
+{module}`TauCeti.Geometry.Manifold.Morse.Gluing.Pair`, which record a point by a single orbit,
+transfer to the triple records ({name}`TauCeti.exists_homeomorph_Ico_closure_of_homeomorph_Ico`),
+since the remaining component is a continuous function of the middle one.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `pairRecord`: the record of a point of the intersection.
-* `sourceBrokenRecords`, `targetBrokenRecords`: the records of the configurations broken at the
-  source and at the target.
-* `disjoint_pairRecords_brokenRecords`: no record of a point of the intersection is the record of a
-  broken configuration.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.pairRecord)}`pairRecord`: the record of a point
+  of the intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.sourceBrokenRecords)}`sourceBrokenRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.targetBrokenRecords)}`targetBrokenRecords`: the
+  records of the configurations broken at the source and at the target.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.disjoint_pairRecords_brokenRecords)}`disjoint_pairRecords_brokenRecords`:
+  no record of a point of the intersection is the record of a broken configuration.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
 
-* `closure_pairRecords_subset`: the limits of records are records of points of the intersection
-  or of broken configurations.
-* `exists_nhds_homeomorph_of_mem_pairRecords`,
-  `exists_homeomorph_Ico_of_mem_sourceBrokenRecords`,
-  `exists_homeomorph_Ico_of_mem_targetBrokenRecords`: the local models of the compactified
-  intersection, with the records of broken configurations as its endpoints. The oriented count of
-  these endpoints, which gives the integral chain map, is in
-  `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
-* `isCollared_closure_diff_pairRecords`: the records of broken configurations are a collared
-  boundary of the compactified intersection.
-* `even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet`: between any two
-  critical points, the configurations broken at the source and at the target are evenly many in
-  total.
-* `signedMorseBoundary_comp_signedPairMap_zmod_two`: the pair map with coefficients in `ZMod 2`
-  commutes with the Morse boundaries.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.closure_pairRecords_subset)}`closure_pairRecords_subset`:
+  the limits of records are records of points of the intersection or of broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_nhds_homeomorph_of_mem_pairRecords)}`exists_nhds_homeomorph_of_mem_pairRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_Ico_of_mem_sourceBrokenRecords)}`exists_homeomorph_Ico_of_mem_sourceBrokenRecords`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_homeomorph_Ico_of_mem_targetBrokenRecords)}`exists_homeomorph_Ico_of_mem_targetBrokenRecords`:
+  the local models of the compactified intersection, with the records of broken configurations as
+  its endpoints. The oriented count of these endpoints, which gives the integral chain map, is in
+  {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.isCollared_closure_diff_pairRecords)}`isCollared_closure_diff_pairRecords`:
+  the records of broken configurations are a collared boundary of the compactified intersection.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet)}`even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet`:
+  between any two critical points, the configurations broken at the source and at the target are
+  evenly many in total.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two)}`signedMorseBoundary_comp_signedPairMap_zmod_two`:
+  the pair map with coefficients in {lean}`ZMod 2` commutes with the Morse boundaries.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.1 (the continuation map is a chain map, by counting the
   ends of the one-dimensional moduli spaces of continuation trajectories).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (compactness and gluing of trajectories) and Chapter 6 (invariance of Morse homology
   by continuation).
 -/
@@ -115,9 +122,9 @@ section Pair
 variable {f₀ f₁ : M → ℝ} {X₀ X₁ : (x : M) → TangentSpace 𝓘(ℝ, E) x}
   (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
 
-/-- The record of a point `x` of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`: the point of its `X₀`-orbit on the
-level `max (f₀ x) c₀`, the point itself, and the point of its `X₁`-orbit on the level
-`min (f₁ x) c₁`. -/
+/-- The record of a point {lean}`x` of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`: the point of its
+{lean}`X₀`-orbit on the level {lean}`max (f₀ x) c₀`, the point itself, and the point of its
+{lean}`X₁`-orbit on the level {lean}`min (f₁ x) c₁`. -/
 noncomputable def pairRecord (c₀ c₁ : ℝ) (x : M) : M × M × M :=
   (hX₀.upperLevelPoint c₀ x, x, hX₁.lowerLevelPoint c₁ x)
 
@@ -128,9 +135,10 @@ theorem pairRecord_apply (c₀ c₁ : ℝ) (x : M) :
     hX₀.pairRecord hX₁ c₀ c₁ x = (hX₀.upperLevelPoint c₀ x, x, hX₁.lowerLevelPoint c₁ x) :=
   (rfl)
 
-/-- The records of the configurations broken at the source: a point of a trajectory of `X₀` from
-`p` to a critical point `a` on the level `c₀`, a point `y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, and the
-point of the `X₁`-orbit of `y` on the level `min (f₁ y) c₁`. -/
+/-- The records of the configurations broken at the source: a point of a trajectory of {lean}`X₀`
+from {lean}`p` to a critical point $`a` on the level {lean}`c₀`, a point $`y` of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, and the point of the {lean}`X₁`-orbit of $`y` on the level
+$`\min(f_1(y), c_1)`. -/
 def sourceBrokenRecords (p r : M) (c₀ c₁ : ℝ) : Set (M × M × M) :=
   {w | ∃ a, manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₀ a = manifoldMorseIndex 𝓘(ℝ, E) f₁ r ∧
@@ -138,9 +146,9 @@ def sourceBrokenRecords (p r : M) (c₀ c₁ : ℝ) : Set (M × M × M) :=
     w.2.1 ∈ hX₀.flow.unstableSet a ∩ hX₁.flow.stableSet r ∧
     w.2.2 = hX₁.lowerLevelPoint c₁ w.2.1}
 
-/-- The records of the configurations broken at the target: the point of the `X₀`-orbit of a
-point `y` of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` on the level `max (f₀ y) c₀`, the point `y`, and a point
-of a trajectory of `X₁` from `b` to `r` on the level `c₁`. -/
+/-- The records of the configurations broken at the target: the point of the {lean}`X₀`-orbit of a
+point $`y` of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` on the level $`\max(f_0(y), c_0)`, the point $`y`,
+and a point of a trajectory of {lean}`X₁` from $`b` to {lean}`r` on the level {lean}`c₁`. -/
 def targetBrokenRecords (p r : M) (c₀ c₁ : ℝ) : Set (M × M × M) :=
   {w | ∃ b, manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₁ b = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1 ∧
@@ -178,7 +186,8 @@ theorem mem_targetBrokenRecords_iff {w : M × M × M} :
         w.2.2 ∈ hX₁.flow.unstableSet b ∩ hX₁.flow.stableSet r ∧ f₁ w.2.2 = c₁ :=
   Iff.rfl
 
-/-- No record of a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is the record of a broken configuration. -/
+/-- No record of a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` is the record of a broken
+configuration. -/
 theorem disjoint_pairRecords_brokenRecords :
     Disjoint (hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r))
       (hX₀.sourceBrokenRecords hX₁ p r c₀ c₁ ∪ hX₀.targetBrokenRecords hX₁ p r c₀ c₁) := by
@@ -193,8 +202,9 @@ theorem disjoint_pairRecords_brokenRecords :
     exact (Flow.disjoint_stableSet (x := r) (y := b) (by rintro rfl; omega)).notMem_of_mem_left
       hy.2 hyb.2
 
-/-- The records of the configurations broken at the source are the images of the configurations
-of `morseSourceBrokenPairSet`, moving the point of the trajectory from `p` to the level `c₀`. -/
+/-- The records of the configurations broken at the source are the images of the configurations of
+{name}`morseSourceBrokenPairSet`, moving the point of the trajectory from {lean}`p` to the level
+{lean}`c₀`. -/
 theorem sourceBrokenRecords_eq_image (hc₀ : c₀ < f₀ p)
     (hgap₀ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₀, f₀ x < f₀ p → f₀ x < c₀) :
     hX₀.sourceBrokenRecords hX₁ p r c₀ c₁ =
@@ -228,8 +238,9 @@ theorem injOn_sourceBrokenRecords (hc₀ : c₀ < f₀ p)
       ((hX₀.mem_morseSourceBrokenPairSet hX₁).1 hx) ((hX₀.mem_morseSourceBrokenPairSet hX₁).1 hx')
       (congrArg (fun w : M × M × M ↦ (w.1, w.2.1)) heq)
 
-/-- The records of the configurations broken at the target are the images of the configurations
-of `morseTargetBrokenPairSet`, moving the point of the trajectory to `r` to the level `c₁`. -/
+/-- The records of the configurations broken at the target are the images of the configurations of
+{name}`morseTargetBrokenPairSet`, moving the point of the trajectory to {lean}`r` to the level
+{lean}`c₁`. -/
 theorem targetBrokenRecords_eq_image (hc₁ : f₁ r < c₁)
     (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ r < f₁ x → c₁ < f₁ x) :
     hX₀.targetBrokenRecords hX₁ p r c₀ c₁ =
@@ -263,8 +274,8 @@ theorem injOn_targetBrokenRecords (hc₁ : f₁ r < c₁)
       ((hX₀.mem_morseTargetBrokenPairSet hX₁).1 hx) ((hX₀.mem_morseTargetBrokenPairSet hX₁).1 hx')
       (congrArg (fun w : M × M × M ↦ (w.2.1, w.2.2)) heq)
 
-/-- **Reversing the pair reverses the records.** Reading triples backwards carries the records of
-the reversed pair `(-X₁, -X₀)`, on the levels `-c₁` and `-c₀`, to those of `(X₀, X₁)`. -/
+/-- *Reversing the pair reverses the records.* Reading triples backwards carries the records of
+the reversed pair $`(-X_1, -X_0)`, on the levels $`-c_1` and $`-c_0`, to those of $`(X_0, X_1)`. -/
 private theorem image_pairRecord_neg (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hc₀ : c₀ < f₀ p) (hc₁ : f₁ r < c₁) :
     (fun q : M × M × M ↦ (q.2.2, q.2.1, q.1)) ''
@@ -287,8 +298,9 @@ variable {hX₀ hX₁} (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseS
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁
 
-/-- **The limits of records of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`**, for `ind p = ind r + 1`, are records
-of its points or of configurations broken at the source or at the target. -/
+/-- *The limits of records of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`*, for
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, are records of its points or of configurations
+broken at the source or at the target. -/
 theorem closure_pairRecords_subset :
     closure (hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)) ⊆
       hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r) ∪
@@ -347,9 +359,9 @@ private theorem finite_closure_diff_pairRecords :
   (h.finite_brokenRecords h₀ h₁ hf₀ hf₁ hc₀ hgap₀ hc₁ hgap₁).subset fun _ hw ↦
     (h.closure_pairRecords_subset h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ hw.1).resolve_left hw.2
 
-/-- **The compactified intersection is one-dimensional at unbroken records.** Every record of a
-point of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` has a neighbourhood in the closure of the records
-homeomorphic to an open subset of `ℝ`. -/
+/-- *The compactified intersection is one-dimensional at unbroken records.* Every record of a
+point of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` has a neighbourhood in the closure of the records
+homeomorphic to an open subset of $`\mathbb{R}`. -/
 theorem exists_nhds_homeomorph_of_mem_pairRecords {q : M × M × M}
     (hq : q ∈ closure (hX₀.pairRecord hX₁ c₀ c₁ ''
       (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)))
@@ -370,10 +382,10 @@ theorem exists_nhds_homeomorph_of_mem_pairRecords {q : M × M × M}
       hc₀ hgap₀ hc₁ hgap₁).isClosed.isOpen_compl).isOpen_preimage_val_closure
     hq (mem_image_of_mem _ hx₀)
 
-/-- **A configuration broken at the source is an endpoint.** The record of a configuration broken
-at the source lies in the closure of the records of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, and has a
-neighbourhood there homeomorphic to a half-open interval `[0, δ)`, by a homeomorphism sending `0`
-to it. -/
+/-- *A configuration broken at the source is an endpoint.* The record of a configuration broken at
+the source lies in the closure of the records of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, and has a
+neighbourhood there homeomorphic to a half-open interval $`[0, \delta)`, by a homeomorphism sending
+$`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_sourceBrokenRecords {w : M × M × M}
     (hw : w ∈ hX₀.sourceBrokenRecords hX₁ p r c₀ c₁) :
     ∃ hb : w ∈ closure (hX₀.pairRecord hX₁ c₀ c₁ ''
@@ -425,10 +437,10 @@ theorem exists_homeomorph_Ico_of_mem_sourceBrokenRecords {w : M × M × M}
       exact ⟨Or.inr ⟨hxS, (hX₀.apply_upperLevelPoint_of_mem_unstableSet hxS.1 hc₀ hqc).trans
         ha₁c.symm, hX₀.exists_flow_upperLevelPoint_eq c₀ x⟩, rfl⟩
 
-/-- **A configuration broken at the target is an endpoint.** The record of a configuration broken
-at the target lies in the closure of the records of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, and has a
-neighbourhood there homeomorphic to a half-open interval `[0, δ)`, by a homeomorphism sending `0`
-to it. -/
+/-- *A configuration broken at the target is an endpoint.* The record of a configuration broken at
+the target lies in the closure of the records of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, and has a
+neighbourhood there homeomorphic to a half-open interval $`[0, \delta)`, by a homeomorphism sending
+$`0` to it. -/
 theorem exists_homeomorph_Ico_of_mem_targetBrokenRecords {w : M × M × M}
     (hw : w ∈ hX₀.targetBrokenRecords hX₁ p r c₀ c₁) :
     ∃ hb : w ∈ closure (hX₀.pairRecord hX₁ c₀ c₁ ''
@@ -485,14 +497,15 @@ theorem exists_homeomorph_Ico_of_mem_targetBrokenRecords {w : M × M × M}
     ?_⟩
   rw [Homeomorph.trans_apply, Homeomorph.image_apply_coe, he, hΦ]
 
-/-- **The boundary of the compactified one-dimensional intersection is collared.** For a
-Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions, with
-`ind p = ind r + 1` and levels `c₀` just below `f₀ p` and `c₁` just above `f₁ r`, the points of the
-closure of the records of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` that are not such records, the records of
-the broken configurations, have a collar: an open embedding of their set times `[0, 1)` into the
-closure which is the inclusion at depth `0`. The closure is a compact space modelled on the
-half-line whose boundary is that set, so this boundary is collared
-(`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
+/-- *The boundary of the compactified one-dimensional intersection is collared.* For a Morse–Smale
+pair of Morse–Smale pseudo-gradients adapted to Morse functions, with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1` and levels {lean}`c₀` just below {lean}`f₀ p`
+and {lean}`c₁` just above {lean}`f₁ r`, the points of the closure of the records of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` that are not such records, the records of the broken
+configurations, have a collar: an open embedding of their set times $`[0, 1)` into the closure which
+is the inclusion at depth $`0`. The closure is a compact space modelled on the half-line whose
+boundary is that set, so this boundary is collared
+({name}`TauCeti.isCollared_of_forall_exists_homeomorph_Ico`). -/
 theorem isCollared_closure_diff_pairRecords :
     IsCollared (Subtype.val : {x : closure (hX₀.pairRecord hX₁ c₀ c₁ ''
         (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)) | (x : M × M × M) ∉
@@ -522,12 +535,13 @@ variable {hX₀ hX₁} (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseS
   (h₁ : hX₁.IsMorseSmale) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
 include h h₀ h₁ hf₀ hf₁
 
-/-- **Broken configurations of a Morse–Smale pair come in pairs.** Let `(X₀, X₁)` be a Morse–Smale
-pair of Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold. Between any critical point `p` of `f₀` and any critical point `r` of `f₁`,
-the configurations broken at the source and those broken at the target are evenly many in total:
-when `ind p = ind r + 1` they are the endpoints of the compactified one-dimensional intersection
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, and otherwise there are none. -/
+/-- *Broken configurations of a Morse–Smale pair come in pairs.* Let $`(X_0, X_1)` be a Morse–Smale
+pair of Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁` on a
+compact boundaryless manifold. Between any critical point {lean}`p` of {lean}`f₀` and any critical
+point {lean}`r` of {lean}`f₁`, the configurations broken at the source and those broken at the
+target are evenly many in total: when $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1` they are
+the endpoints of the compactified one-dimensional intersection $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`,
+and otherwise there are none. -/
 theorem even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁) :
     Even ((hX₀.morseSourceBrokenPairSet hX₁ p r).ncard +
@@ -577,10 +591,10 @@ theorem even_ncard_morseSourceBrokenPairSet_add_ncard_morseTargetBrokenPairSet
     (hX₀.injOn_targetBrokenRecords hX₁ hc₁ hgap₁).ncard_image] at hE
   exact hE
 
-/-- **The mod-two pair map is a chain map.** For a Morse–Smale pair `(X₀, X₁)` of Morse–Smale
+/-- *The mod-two pair map is a chain map.* For a Morse–Smale pair $`(X_0, X_1)` of Morse–Smale
 pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, and any choice of
-orientations, the pair map with coefficients in `ZMod 2` commutes with the Morse boundaries:
-`∂₁ ∘ Φ = Φ ∘ ∂₀`. -/
+orientations, the pair map with coefficients in {lean}`ZMod 2` commutes with the Morse boundaries:
+$`\partial_1 \circ \Phi = \Phi \circ \partial_0`. -/
 theorem signedMorseBoundary_comp_signedPairMap_zmod_two {𝔬₀ : MorseOrientation f₀ X₀}
     {𝔬₁ : MorseOrientation f₁ X₁} :
     hX₁.signedMorseBoundary 𝔬₁ hf₁ (ZMod 2) ∘ₗ hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ (ZMod 2) =

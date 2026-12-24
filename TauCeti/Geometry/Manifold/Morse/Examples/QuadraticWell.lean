@@ -18,69 +18,79 @@ import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.Examples.ExponentialConvergence
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient trajectories of the quadratic well
 
-This file computes the negative gradient flow of `f(x) = x²` on `ℝ`, for the standard metric and
-for its constant multiples, and uses it to test the convergence and decay theorems for gradient
-trajectories of Morse functions
-(`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient` and
-`TauCeti.IsMorse.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient`).
+This file computes the negative gradient flow of $`f(x) = x^2` on $`\mathbb{R}`, for the standard
+metric and for its constant multiples, and uses it to test the convergence and decay theorems for
+gradient trajectories of Morse functions
+({name}`TauCeti.IsMorse.exists_tendsto_of_isMIntegralCurveOn_neg_mgradient` and
+{name}`TauCeti.IsMorse.exists_riemannianEDist_le_mul_exp_of_tendsto_neg_mgradient`).
 
-* **The Morse data.** The function `x²` is a Morse function (`TauCeti.isMorse_sq_real`) whose
-  only critical point is `0` (`TauCeti.criticalPoints_sq_real`, `TauCeti.mfderiv_sq_real_zero`),
-  a minimum of index `0` (`TauCeti.manifoldMorseIndex_sq_real_zero`); its derivative is
-  `v ↦ 2 x v` (`TauCeti.mvfderiv_sq_real_apply`). The critical Hessian of `x²` is
-  `(u, v) ↦ 2 u v` at every point (`TauCeti.criticalHessian_sq_real_apply`), the second derivative
-  with no factor `1 / 2`. The inverted well `-x²` is a Morse function
-  (`TauCeti.isMorse_neg_sq_real`) with the same critical point
-  (`TauCeti.criticalPoints_neg_sq_real`), a maximum of index `1`
-  (`TauCeti.manifoldMorseIndex_neg_sq_real`).
-* **The trajectories.** The trajectory of `-grad f`
-  through `x₀` is `t ↦ x₀ exp (-2 t)`, defined for all time
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_sq`). For `t ≥ 0` it stays in
-  `[-|x₀|, |x₀|]` (`TauCeti.mapsTo_maximalIntegralCurve_neg_mgradient_sq`) and it converges to
-  `0` (`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq`).
-* **Energy, tail length and distance.** Along the trajectory the energy `f(γ t) - f(0)` is
-  `x₀² exp (-4 t)` (`TauCeti.sq_maximalIntegralCurve_neg_mgradient_sq`). The length of the piece
-  between the times `t` and `s` is `|x₀| (exp (-2 t) - exp (-2 s))`, both sides vanishing for
-  `s < t` (`TauCeti.pathELength_maximalIntegralCurve_neg_mgradient_sq`), so the tail length from
-  time `t` on is `|x₀| exp (-2 t)`
-  (`TauCeti.iSup_pathELength_maximalIntegralCurve_neg_mgradient_sq`). This is also the Riemannian
-  distance from `γ t` to `0` (`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq`),
-  and it is the square root of the energy. So the trajectory converges at the rate `2`, the Hessian
-  eigenvalue at `0`, and for `x₀ ≠ 0` at no faster rate
-  (`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq`). For
-  `x₀ = 0` the trajectory is the equilibrium at the critical point: its energy and tail length
-  vanish, and the decay bound holds with the constant `0`.
-* **A forward curve with an endpoint.** The convergence and decay theorems are stated for curves
-  that solve the curve equation on `[0, ∞)`, with a one-sided derivative at the endpoint `0`, and
+* *The Morse data.* The function $`x^2` is a Morse function ({forward}`TauCeti.isMorse_sq_real`)
+  whose only critical point is $`0` ({forward}`TauCeti.criticalPoints_sq_real`,
+  {forward}`TauCeti.mfderiv_sq_real_zero`), a minimum of index $`0`
+  ({forward}`TauCeti.manifoldMorseIndex_sq_real_zero`); its derivative is $`v \mapsto 2 x v`
+  ({forward}`TauCeti.mvfderiv_sq_real_apply`). The critical Hessian of $`x^2` is
+  $`(u, v) \mapsto 2 u v` at every point ({forward}`TauCeti.criticalHessian_sq_real_apply`), the
+  second derivative with no factor $`1 / 2`. The inverted well $`-x^2` is a Morse function
+  ({forward}`TauCeti.isMorse_neg_sq_real`) with the same critical point
+  ({forward}`TauCeti.criticalPoints_neg_sq_real`), a maximum of index $`1`
+  ({forward}`TauCeti.manifoldMorseIndex_neg_sq_real`).
+* *The trajectories.* The trajectory of $`-\operatorname{grad}(f)` through $`x_0` is
+  $`t \mapsto x_0 \exp (-2 t)`, defined for all time
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_sq`). For $`t \ge 0` it stays in
+  $`[-|x_0|, |x_0|]` ({forward}`TauCeti.mapsTo_maximalIntegralCurve_neg_mgradient_sq`) and it
+  converges to $`0` ({forward}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq`).
+* *Energy, tail length and distance.* Along the trajectory the energy $`f(\gamma t) - f(0)` is
+  $`x_0^2 \exp (-4 t)` ({forward}`TauCeti.sq_maximalIntegralCurve_neg_mgradient_sq`). The length of
+  the piece between the times $`t` and $`s` is $`|x_0| (\exp (-2 t) - \exp (-2 s))`, both sides
+  vanishing for $`s < t` ({forward}`TauCeti.pathELength_maximalIntegralCurve_neg_mgradient_sq`), so
+  the tail length from time $`t` on is $`|x_0| \exp (-2 t)`
+  ({forward}`TauCeti.iSup_pathELength_maximalIntegralCurve_neg_mgradient_sq`). This is also the
+  Riemannian distance from $`\gamma t` to $`0`
+  ({forward}`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq`), and it is the square
+  root of the energy. So the trajectory converges at the rate $`2`, the Hessian eigenvalue at $`0`,
+  and for $`x_0 \ne 0` at no faster rate
+  ({forward}`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq`).
+  For $`x_0 = 0` the trajectory is the equilibrium at the critical point: its energy and tail length
+  vanish, and the decay bound holds with the constant $`0`.
+* *A forward curve with an endpoint.* The convergence and decay theorems are stated for curves that
+  solve the curve equation on $`[0, \infty)`, with a one-sided derivative at the endpoint $`0`, and
   a prescribed continuation of such a curve to negative times need not be an integral curve. The
-  curve `γ(t) = x₀ exp (-2 max(t, 0))`, which is `x₀ exp (-2 t)` for `t ≥ 0` and the constant
-  `x₀` for `t < 0`, solves the curve equation on `[0, ∞)`
-  (`TauCeti.isMIntegralCurveOn_Ici_neg_mgradient_sq`). For `x₀ ≠ 0` its left derivative at `0`
-  vanishes while `-grad f (x₀) = -2 x₀` does not, so it is an integral curve on no open interval
-  containing `0` (`TauCeti.not_isMIntegralCurveOn_Ioo_neg_mgradient_sq`). The maximal trajectory
-  `Γ` through `γ(1)` agrees with `s ↦ γ(1 + s)` exactly for `s ≥ -1`
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_sq_eq_iff`). This is why those theorems compare a
-  forward curve with the maximal trajectory through one of its values at a positive time. That
-  comparison makes `γ` converge to `0` (`TauCeti.tendsto_mul_exp_neg_two_mul_max_zero`), and at
-  every time `t ≥ 0`, the endpoint included, `γ t` is at Riemannian distance exactly
-  `|x₀| exp (-2 t)` from `0` (`TauCeti.riemannianEDist_mul_exp_neg_two_mul_max_zero`).
-* **A rescaled metric.** The rate of convergence depends on the metric, through the Hessian read
-  in it. For `a > 0`, give `ℝ` the metric `a dx²` (`TauCeti.scaledLineMetric`), on the copy
-  `TauCeti.WithMetric (scaledLineMetric ha)` of `ℝ`. Then `grad x² = 2 x / a`
-  (`TauCeti.mgradient_sq_scaledLineMetric`), the trajectory through `x₀` is `t ↦ x₀ exp (-2 t / a)`
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`), and it converges to `0`
-  (`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`). The Riemannian
-  distance of `a dx²` is `√a |x - y|` (`TauCeti.riemannianEDist_toWithMetric_scaledLineMetric`), so
-  the trajectory is at distance `√a |x₀| exp (-2 t / a)` from `0`
-  (`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`), and for
-  `x₀ ≠ 0` no rate faster than `2 / a` holds
-  (`not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`).
-  For `a = 4` the trajectory is `x₀ exp (-t / 2)` at distance `2 |x₀| exp (-t / 2)`: the rate `2`
-  of the standard metric is not preserved under rescaling the metric.
+  curve $`\gamma(t) = x_0 \exp (-2 \max(t, 0))`, which is $`x_0 \exp (-2 t)` for $`t \ge 0` and the
+  constant $`x_0` for $`t < 0`, solves the curve equation on $`[0, \infty)`
+  ({forward}`TauCeti.isMIntegralCurveOn_Ici_neg_mgradient_sq`). For $`x_0 \ne 0` its left derivative
+  at $`0` vanishes while $`-\operatorname{grad}(f, x_0) = -2 x_0` does not, so it is an integral
+  curve on no open interval containing $`0`
+  ({forward}`TauCeti.not_isMIntegralCurveOn_Ioo_neg_mgradient_sq`). The maximal trajectory $`\Gamma`
+  through $`\gamma(1)` agrees with $`s \mapsto \gamma(1 + s)` exactly for $`s \ge -1`
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_sq_eq_iff`). This is why those theorems
+  compare a forward curve with the maximal trajectory through one of its values at a positive time.
+  That comparison makes $`\gamma` converge to $`0`
+  ({forward}`TauCeti.tendsto_mul_exp_neg_two_mul_max_zero`), and at every time $`t \ge 0`, the
+  endpoint included, $`\gamma t` is at Riemannian distance exactly $`|x_0| \exp (-2 t)` from $`0`
+  ({forward}`TauCeti.riemannianEDist_mul_exp_neg_two_mul_max_zero`).
+* *A rescaled metric.* The rate of convergence depends on the metric, through the Hessian read in
+  it. For $`a > 0`, give $`\mathbb{R}` the metric $`a dx^2` ({forward}`TauCeti.scaledLineMetric`),
+  on the copy {forward_lean (ns := TauCeti)}`fun (ha : 0 < a) => WithMetric (scaledLineMetric ha)`
+  of $`\mathbb{R}`. Then $`\operatorname{grad}(x^2) = 2 x / a`
+  ({forward}`TauCeti.mgradient_sq_scaledLineMetric`), the trajectory through $`x_0` is
+  $`t \mapsto x_0 \exp (-2 t / a)`
+  ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`), and it converges to
+  $`0` ({forward}`TauCeti.tendsto_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`). The
+  Riemannian distance of $`a dx^2` is $`\sqrt{a} |x - y|`
+  ({forward}`TauCeti.riemannianEDist_toWithMetric_scaledLineMetric`), so the trajectory is at
+  distance $`\sqrt{a} |x_0| \exp (-2 t / a)` from $`0`
+  ({forward}`TauCeti.riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`), and
+  for $`x_0 \ne 0` no rate faster than $`2 / a` holds
+  ({forward (full := TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric)}`not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric`).
+  For $`a = 4` the trajectory is $`x_0 \exp (-t / 2)` at distance $`2 |x_0| \exp (-t / 2)`: the rate
+  $`2` of the standard metric is not preserved under rescaling the metric.
 
 ## References
 
@@ -95,7 +105,8 @@ open scoped Bundle ContDiff ENNReal Manifold
 
 namespace TauCeti
 
-/-- For the standard metric on `ℝ`, the negative gradient of `x ↦ x²` at `x` is `-2 x`. -/
+/-- For the standard metric on $`\mathbb{R}`, the negative gradient of $`x \mapsto x^2` at {lean}`x`
+is {lean}`-2 * x`. -/
 theorem neg_mgradient_sq_real_apply (x : ℝ) :
     (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x = (-(2 * x) : ℝ) := by
   rw [Pi.neg_apply, mgradient_eq_gradient_of_eq rfl, gradient_eq_deriv']
@@ -104,12 +115,12 @@ theorem neg_mgradient_sq_real_apply (x : ℝ) :
   -- Both sides are the real number `-2 x`, read in `ℝ` and in its tangent space.
   rfl
 
-/-- The function `x ↦ x²` on `ℝ` has the single critical point `0`. -/
+/-- The function $`x \mapsto x^2` on $`\mathbb{R}` has the single critical point $`0`. -/
 theorem criticalPoints_sq_real : criticalPoints 𝓘(ℝ, ℝ) (fun x : ℝ ↦ x ^ 2) = {0} :=
   criticalPoints_pow le_rfl
 
-/-- **The function `x ↦ x²` on `ℝ` is a Morse function**: its only critical point `0` has second
-derivative `2 ≠ 0`. -/
+/-- *The function $`x \mapsto x^2` on $`\mathbb{R}` is a Morse function*: its only critical point
+$`0` has second derivative $`2 \ne 0`. -/
 theorem isMorse_sq_real : IsMorse 𝓘(ℝ, ℝ) (fun x : ℝ ↦ x ^ 2) := by
   refine isMorse_modelSpace_iff.2
     ⟨contDiff_id.pow 2, hasNondegenerateCriticalPointsOn_iff.2 fun x _ hx ↦ ?_⟩
@@ -124,7 +135,8 @@ theorem isMorse_sq_real : IsMorse 𝓘(ℝ, ℝ) (fun x : ℝ ↦ x ^ 2) := by
   rw [hd]
   simp
 
-/-- The derivative of `x ↦ x²` on `ℝ` at `x`, applied to a tangent vector `v`, is `2 x v`. -/
+/-- The derivative of $`x \mapsto x^2` on $`\mathbb{R}` at {lean}`x`, applied to a tangent vector
+{lean}`v`, is {lean}`2 * x * v`. -/
 theorem mvfderiv_sq_real_apply (x v : ℝ) :
     mvfderiv 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) x v = 2 * x * v := by
   refine (mvfderiv_eq_fderiv_apply _ x v).trans ?_
@@ -132,27 +144,27 @@ theorem mvfderiv_sq_real_apply (x v : ℝ) :
   simp
   ring
 
-/-- `0` is the critical point of `x ↦ x²` on `ℝ`. -/
+/-- $`0` is the critical point of $`x \mapsto x^2` on $`\mathbb{R}`. -/
 theorem mfderiv_sq_real_zero : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ) (fun y : ℝ ↦ y ^ 2) 0 = 0 := by
   refine mvfderiv_eq_zero_iff.1 (ContinuousLinearMap.ext fun v ↦ ?_)
   simp
 
-/-- The Morse index of `x ↦ x²` at its minimum `0` is `0`. -/
+/-- The Morse index of $`x \mapsto x^2` at its minimum $`0` is $`0`. -/
 theorem manifoldMorseIndex_sq_real_zero :
     manifoldMorseIndex 𝓘(ℝ, ℝ) (fun x : ℝ ↦ x ^ 2) 0 = 0 :=
   manifoldMorseIndex_eq_zero_of_isLocalMin (contDiff_id.pow 2).contMDiff.contMDiffAt
     BoundarylessManifold.isInteriorPoint
     (Eventually.of_forall fun y ↦ by simp [sq_nonneg])
 
-/-- The inverted well `x ↦ -x²` is a Morse function on `ℝ`. -/
+/-- The inverted well $`x \mapsto -x^2` is a Morse function on $`\mathbb{R}`. -/
 theorem isMorse_neg_sq_real : IsMorse 𝓘(ℝ, ℝ) (fun x : ℝ ↦ -x ^ 2) :=
   isMorse_sq_real.neg
 
-/-- The only critical point of the inverted well is `0`. -/
+/-- The only critical point of the inverted well is $`0`. -/
 theorem criticalPoints_neg_sq_real : criticalPoints 𝓘(ℝ, ℝ) (fun x : ℝ ↦ -x ^ 2) = {0} :=
   (criticalPoints_neg (f := fun x : ℝ ↦ x ^ 2)).trans criticalPoints_sq_real
 
-/-- The critical point `0` of the inverted well is a maximum: its Morse index is `1`. -/
+/-- The critical point $`0` of the inverted well is a maximum: its Morse index is $`1`. -/
 theorem manifoldMorseIndex_neg_sq_real :
     manifoldMorseIndex 𝓘(ℝ, ℝ) (fun x : ℝ ↦ -x ^ 2) 0 = 1 := by
   have hcrit : (0 : ℝ) ∈ criticalPoints 𝓘(ℝ, ℝ) (fun x : ℝ ↦ x ^ 2) := by
@@ -162,8 +174,8 @@ theorem manifoldMorseIndex_neg_sq_real :
   have h := hnd.manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank
   rwa [manifoldMorseIndex_sq_real_zero, Module.finrank_self] at h
 
-/-- **The critical Hessian of `x ↦ x²`** is the bilinear form `(u, v) ↦ 2 u v` at every point:
-the Hessian of `x²` is `2`, with no factor `1 / 2`. -/
+/-- *The critical Hessian of $`x \mapsto x^2`* is the bilinear form $`(u, v) \mapsto 2 u v` at every
+point: the Hessian of $`x^2` is $`2`, with no factor $`1 / 2`. -/
 theorem criticalHessian_sq_real_apply (x u v : ℝ) :
     criticalHessian 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2) x u v = 2 * u * v := by
   have h : (fun y : ℝ ↦ y ^ 2) = fun y : ℝ ↦ ‖y‖ ^ 2 := by
@@ -176,8 +188,9 @@ theorem criticalHessian_sq_real_apply (x u v : ℝ) :
 
 /-! ### The trajectories -/
 
-/-- **The trajectories of the quadratic well.** For the standard metric, the trajectory of
-`-grad x²` through `x₀` is `t ↦ x₀ exp (-2 t)`, defined for all time. -/
+/-- *The trajectories of the quadratic well.* For the standard metric, the trajectory of
+$`-\operatorname{grad}(x^2)` through {lean}`x₀` is $`t \mapsto x_0 \exp (-2 t)`, defined for all
+time. -/
 theorem maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀ t =
       x₀ * Real.exp (-(2 * t)) := by
@@ -193,8 +206,8 @@ private theorem maximalIntegralCurve_neg_mgradient_sq_eq (x₀ : ℝ) :
       fun t ↦ x₀ * Real.exp (-(2 * t)) :=
   funext (maximalIntegralCurve_neg_mgradient_sq x₀)
 
-/-- The forward trajectory of `-grad x²` through `x₀` stays in the compact interval
-`[-|x₀|, |x₀|]`. -/
+/-- The forward trajectory of $`-\operatorname{grad}(x^2)` through {lean}`x₀` stays in the compact
+interval $`[-|x_0|, |x_0|]`. -/
 theorem mapsTo_maximalIntegralCurve_neg_mgradient_sq (x₀ : ℝ) :
     MapsTo (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀) (Ici 0)
       (Icc (-|x₀|) |x₀|) := by
@@ -202,7 +215,8 @@ theorem mapsTo_maximalIntegralCurve_neg_mgradient_sq (x₀ : ℝ) :
   rw [mem_Icc, ← abs_le, maximalIntegralCurve_neg_mgradient_sq, abs_mul, Real.abs_exp]
   exact mul_le_of_le_one_right (abs_nonneg x₀) (Real.exp_le_one_iff.2 (by linarith))
 
-/-- The trajectory of `-grad x²` through any `x₀` converges to the critical point `0`. -/
+/-- The trajectory of $`-\operatorname{grad}(x^2)` through any {lean}`x₀` converges to the critical
+point $`0`. -/
 theorem tendsto_maximalIntegralCurve_neg_mgradient_sq (x₀ : ℝ) :
     Tendsto (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀) atTop (𝓝 0) := by
   rw [maximalIntegralCurve_neg_mgradient_sq_eq]
@@ -211,16 +225,18 @@ theorem tendsto_maximalIntegralCurve_neg_mgradient_sq (x₀ : ℝ) :
 
 /-! ### Energy, tail length and distance -/
 
-/-- **The energy of a trajectory of the quadratic well.** Along the trajectory of `-grad x²`
-through `x₀`, the energy `f(γ t) - f(0) = γ(t)²` is `x₀² exp (-4 t)`. -/
+/-- *The energy of a trajectory of the quadratic well.* Along the trajectory of
+$`-\operatorname{grad}(x^2)` through {lean}`x₀`, the energy $`f(\gamma t) - f(0) = \gamma(t)^2` is
+$`x_0^2 \exp (-4 t)`. -/
 theorem sq_maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀ t ^ 2 =
       x₀ ^ 2 * Real.exp (-(4 * t)) := by
   rw [maximalIntegralCurve_neg_mgradient_sq, mul_pow, ← Real.exp_natCast_mul]
   ring_nf
 
-/-- The length of the trajectory of `-grad x²` through `x₀` between the times `t` and `s` is
-`|x₀| (exp (-2 t) - exp (-2 s))`; for `s < t` both sides vanish. -/
+/-- The length of the trajectory of $`-\operatorname{grad}(x^2)` through {lean}`x₀` between the
+times {lean}`t` and {lean}`s` is $`|x_0| (\exp (-2 t) - \exp (-2 s))`; for $`s < t` both sides
+vanish. -/
 theorem pathELength_maximalIntegralCurve_neg_mgradient_sq (x₀ t s : ℝ) :
     Manifold.pathELength 𝓘(ℝ, ℝ)
         (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀) t s =
@@ -261,8 +277,8 @@ theorem pathELength_maximalIntegralCurve_neg_mgradient_sq (x₀ t s : ℝ) :
       (hcont.intervalIntegrable t s)]
   ring_nf
 
-/-- **The tail length of a trajectory of the quadratic well.** From time `t` on, the trajectory
-of `-grad x²` through `x₀` has length `|x₀| exp (-2 t)`. -/
+/-- *The tail length of a trajectory of the quadratic well.* From time {lean}`t` on, the trajectory
+of $`-\operatorname{grad}(x^2)` through {lean}`x₀` has length $`|x_0| \exp (-2 t)`. -/
 theorem iSup_pathELength_maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
     ⨆ s, Manifold.pathELength 𝓘(ℝ, ℝ)
         (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀) t s =
@@ -274,8 +290,8 @@ theorem iSup_pathELength_maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
   simpa using (tendsto_const_nhds.sub (Real.tendsto_exp_neg_atTop_nhds_zero.comp
     (tendsto_id.const_mul_atTop two_pos))).const_mul |x₀|
 
-/-- The trajectory of `-grad x²` through `x₀` is at Riemannian distance exactly
-`|x₀| exp (-2 t)` from the critical point `0` at time `t`. -/
+/-- The trajectory of $`-\operatorname{grad}(x^2)` through {lean}`x₀` is at Riemannian distance
+exactly $`|x_0| \exp (-2 t)` from the critical point $`0` at time {lean}`t`. -/
 theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
     Manifold.riemannianEDist 𝓘(ℝ, ℝ)
         (maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) x₀ t) 0 =
@@ -283,9 +299,9 @@ theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq (x₀ t : ℝ) :
   rw [maximalIntegralCurve_neg_mgradient_sq, ← IsRiemannianManifold.out, edist_dist,
     dist_zero_right, Real.norm_eq_abs, abs_mul, Real.abs_exp]
 
-/-- **The rate `2` is sharp.** For `x₀ ≠ 0` and `μ > 2`, the distance from the trajectory of
-`-grad x²` through `x₀` to the critical point `0` is not bounded by `C exp (-μ t)` for large `t`,
-for any `C > 0`. -/
+/-- *The rate $`2` is sharp.* For $`x_0 \ne 0` and $`\mu > 2`, the distance from the trajectory of
+$`-\operatorname{grad}(x^2)` through {lean}`x₀` to the critical point $`0` is not bounded by
+$`C \exp(-\mu t)` for large $`t`, for any $`C > 0`. -/
 theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq
     {x₀ μ : ℝ} (hx₀ : x₀ ≠ 0) (hμ : 2 < μ) :
     ¬ ∃ C > 0, ∀ᶠ t in atTop,
@@ -301,8 +317,8 @@ theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient
 
 /-! ### A forward curve with an endpoint -/
 
-/-- The curve `t ↦ x₀ exp (-2 max(t, 0))` solves the curve equation of `-grad x²` on `[0, ∞)`,
-with a one-sided derivative at `0`. -/
+/-- The curve $`t \mapsto x_0 \exp (-2 \max(t, 0))` solves the curve equation of
+$`-\operatorname{grad}(x^2)` on $`[0, \infty)`, with a one-sided derivative at $`0`. -/
 theorem isMIntegralCurveOn_Ici_neg_mgradient_sq (x₀ : ℝ) :
     IsMIntegralCurveOn (fun t ↦ x₀ * Real.exp (-(2 * max t 0)))
       (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2)) (Ici 0) := by
@@ -316,10 +332,11 @@ theorem isMIntegralCurveOn_Ici_neg_mgradient_sq (x₀ : ℝ) :
   dsimp only
   rw [neg_mgradient_sq_real_apply, max_eq_left ht]
 
-/-- **A prescribed backward continuation need not be an integral curve.** For `x₀ ≠ 0`, the curve
-`t ↦ x₀ exp (-2 max(t, 0))` is an integral curve of `-grad x²` on no open interval containing
-`0`, although its forward part extends to the trajectory `t ↦ x₀ exp (-2 t)`: it is constant for
-`t ≤ 0`, so its left derivative at `0` vanishes, while `-grad x²` is `-2 x₀ ≠ 0` there. -/
+/-- *A prescribed backward continuation need not be an integral curve.* For $`x_0 \ne 0`, the curve
+$`t \mapsto x_0 \exp (-2 \max(t, 0))` is an integral curve of $`-\operatorname{grad}(x^2)` on no
+open interval containing $`0`, although its forward part extends to the trajectory
+$`t \mapsto x_0 \exp (-2 t)`: it is constant for $`t \le 0`, so its left derivative at $`0`
+vanishes, while $`-\operatorname{grad}(x^2)` is $`-2 x_0 \ne 0` there. -/
 theorem not_isMIntegralCurveOn_Ioo_neg_mgradient_sq {x₀ a b : ℝ} (hx₀ : x₀ ≠ 0) (ha : a < 0)
     (hb : 0 < b) :
     ¬ IsMIntegralCurveOn (fun t ↦ x₀ * Real.exp (-(2 * max t 0)))
@@ -337,10 +354,10 @@ theorem not_isMIntegralCurveOn_Ioo_neg_mgradient_sq {x₀ a b : ℝ} (hx₀ : x�
   simp only [max_self, mul_zero, neg_zero, Real.exp_zero, mul_one] at this
   exact hx₀ (by linarith)
 
-/-- **The maximal trajectory through a later value.** For `x₀ ≠ 0`, write
-`γ(t) = x₀ exp (-2 max(t, 0))`. The maximal trajectory of `-grad x²` through `γ(1)` agrees with
-`s ↦ γ(1 + s)` exactly for `s ≥ -1`: it continues `x₀ exp (-2 (1 + s))` backwards past the time
-`-1`, where `γ` is constant. -/
+/-- *The maximal trajectory through a later value.* For $`x_0 \ne 0`, write
+$`\gamma(t) = x_0 \exp (-2 \max(t, 0))`. The maximal trajectory of $`-\operatorname{grad}(x^2)`
+through $`\gamma(1)` agrees with $`s \mapsto \gamma(1 + s)` exactly for $`s \ge -1`: it continues
+$`x_0 \exp (-2 (1 + s))` backwards past the time $`-1`, where $`\gamma` is constant. -/
 theorem maximalIntegralCurve_neg_mgradient_sq_eq_iff {x₀ : ℝ} (hx₀ : x₀ ≠ 0) (s : ℝ) :
     maximalIntegralCurve (-mgradient 𝓘(ℝ, ℝ) (fun y : ℝ ↦ y ^ 2))
         (x₀ * Real.exp (-(2 * max 1 0))) s = x₀ * Real.exp (-(2 * max (1 + s) 0)) ↔
@@ -357,18 +374,18 @@ theorem maximalIntegralCurve_neg_mgradient_sq_eq_iff {x₀ : ℝ} (hx₀ : x₀ 
     rw [max_eq_left (by linarith : 0 ≤ 1 + s)]
     ring_nf
 
-/-- **The forward curve with an endpoint converges to the critical point.** The curve
-`t ↦ x₀ exp (-2 max(t, 0))` converges to `0`: it is the trajectory through its value at time `1`,
-shifted in time, from that time on. -/
+/-- *The forward curve with an endpoint converges to the critical point.* The curve
+$`t \mapsto x_0 \exp (-2 \max(t, 0))` converges to $`0`: it is the trajectory through its value at
+time $`1`, shifted in time, from that time on. -/
 theorem tendsto_mul_exp_neg_two_mul_max_zero (x₀ : ℝ) :
     Tendsto (fun t ↦ x₀ * Real.exp (-(2 * max t 0))) atTop (𝓝 0) :=
   ((isMIntegralCurveOn_Ici_neg_mgradient_sq x₀).tendsto_maximalIntegralCurve_iff
     (contMDiff_neg_mgradient_one (isMorse_sq_real.contMDiff.of_le (by norm_num))) one_pos).1
     (tendsto_maximalIntegralCurve_neg_mgradient_sq _)
 
-/-- **The forward curve with an endpoint decays at the rate `2` from time `0`.** At every time
-`t ≥ 0`, including the endpoint `0`, the curve `t ↦ x₀ exp (-2 max(t, 0))` is at Riemannian
-distance exactly `|x₀| exp (-2 t)` from the critical point `0`. -/
+/-- *The forward curve with an endpoint decays at the rate $`2` from time $`0`.* At every time
+$`t \ge 0`, including the endpoint $`0`, the curve $`t \mapsto x_0 \exp (-2 \max(t, 0))` is at
+Riemannian distance exactly $`|x_0| \exp (-2 t)` from the critical point $`0`. -/
 theorem riemannianEDist_mul_exp_neg_two_mul_max_zero (x₀ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     Manifold.riemannianEDist 𝓘(ℝ, ℝ) (x₀ * Real.exp (-(2 * max t 0))) 0 =
       ENNReal.ofReal (|x₀| * Real.exp (-(2 * t))) := by
@@ -383,13 +400,13 @@ open Bundle WithMetric
 
 variable {a : ℝ} (ha : 0 < a)
 
-/-- The metric `a dx²` on `ℝ`, for `a > 0`: the standard metric rescaled by the constant `a`. Its
-copy of `ℝ` is `WithMetric (scaledLineMetric ha)`. -/
+/-- The metric $`a dx^2` on $`\mathbb{R}`, for $`a > 0`: the standard metric rescaled by the
+constant {lean}`a`. Its copy of $`\mathbb{R}` is {lean}`WithMetric (scaledLineMetric ha)`. -/
 noncomputable def scaledLineMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℝ) ω ℝ (fun x : ℝ ↦ TangentSpace 𝓘(ℝ, ℝ) x) :=
   (riemannianMetricVectorSpace ℝ).rescale (fun _ ↦ a) contMDiff_const fun _ ↦ ha
 
-/-- The inner products of `scaledLineMetric`: `⟪v, w⟫ₓ = a v w`. -/
+/-- The inner products of {name}`scaledLineMetric`: $`\langle v, w \rangle_x = a v w`. -/
 @[simp]
 theorem scaledLineMetric_inner (x v w : ℝ) : (scaledLineMetric ha).inner x v w = a * (v * w) := by
   unfold scaledLineMetric
@@ -398,7 +415,8 @@ theorem scaledLineMetric_inner (x v w : ℝ) : (scaledLineMetric ha).inner x v w
   -- The standard inner product of `ℝ` is `w * v` by definition.
   exact congrArg (a * ·) (mul_comm w v)
 
-/-- **The gradient for the metric `a dx²`.** The gradient of `x ↦ x²` at `x` is `2 x / a`. -/
+/-- *The gradient for the metric $`a dx^2`.* The gradient of $`x \mapsto x^2` at {lean}`x` is
+{lean}`2 * x.ofWithMetric / a`. -/
 theorem mgradient_sq_scaledLineMetric (x : WithMetric (scaledLineMetric ha)) :
     mgradient 𝓘(ℝ, ℝ) (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2) x =
       (2 / a * x.ofWithMetric : ℝ) := by
@@ -419,7 +437,9 @@ theorem mgradient_sq_scaledLineMetric (x : WithMetric (scaledLineMetric ha)) :
     hd]
   field_simp
 
-/-- For the metric `a dx²`, the negative gradient of `x ↦ x²` at `x` is `-2 x / a`. -/
+/-- For the metric $`a dx^2`, the negative gradient of $`x \mapsto x^2` at {lean}`x` is
+{lean}`-2 * x.ofWithMetric / a`.
+-/
 theorem neg_mgradient_sq_scaledLineMetric_apply (x : WithMetric (scaledLineMetric ha)) :
     (-mgradient 𝓘(ℝ, ℝ) (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2)) x =
       (-(2 / a * x.ofWithMetric) : ℝ) := by
@@ -427,7 +447,8 @@ theorem neg_mgradient_sq_scaledLineMetric_apply (x : WithMetric (scaledLineMetri
   -- Both sides are the real number `-2 x / a`, read in `ℝ` and in a tangent space of the copy.
   rfl
 
-/-- For the metric `a dx²`, the curve `t ↦ x₀ exp (-2 t / a)` is a trajectory of `-grad x²`. -/
+/-- For the metric $`a dx^2`, the curve $`t \mapsto x_0 \exp (-2 t / a)` is a trajectory of
+$`-\operatorname{grad}(x^2)`. -/
 private theorem isMIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ : ℝ) :
     IsMIntegralCurve (fun t ↦ toWithMetric (scaledLineMetric ha) (x₀ * Real.exp (-(2 / a * t))))
       (-mgradient 𝓘(ℝ, ℝ) (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2)) := by
@@ -439,9 +460,9 @@ private theorem isMIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ : ℝ) 
   erw [neg_mgradient_sq_scaledLineMetric_apply]
   exact ContinuousLinearMap.id_comp _
 
-/-- **The trajectories of the quadratic well for the metric `a dx²`.** The trajectory of `-grad x²`
-through `x₀` is `t ↦ x₀ exp (-2 t / a)`, defined for all time. For `a = 4` it is
-`t ↦ x₀ exp (-t / 2)`. -/
+/-- *The trajectories of the quadratic well for the metric $`a dx^2`.* The trajectory of
+$`-\operatorname{grad}(x^2)` through {lean}`x₀` is $`t \mapsto x_0 \exp (-2 t / a)`, defined for all
+time. For $`a = 4` it is $`t \mapsto x_0 \exp (-t / 2)`. -/
 theorem maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ t : ℝ) :
     maximalIntegralCurve
         (-mgradient 𝓘(ℝ, ℝ) (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2))
@@ -456,8 +477,8 @@ theorem maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ t : ℝ) :
     ⟨neg_lt_zero.2 hb, hb⟩ (by simp)
     ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
 
-/-- For the metric `a dx²`, the trajectory of `-grad x²` through any `x₀` converges to the critical
-point `0`. -/
+/-- For the metric $`a dx^2`, the trajectory of $`-\operatorname{grad}(x^2)` through any {lean}`x₀`
+converges to the critical point $`0`. -/
 theorem tendsto_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ : ℝ) :
     Tendsto (maximalIntegralCurve
         (-mgradient 𝓘(ℝ, ℝ) (fun y : WithMetric (scaledLineMetric ha) ↦ y.ofWithMetric ^ 2))
@@ -467,8 +488,8 @@ theorem tendsto_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ : �
   simpa using (Real.tendsto_exp_neg_atTop_nhds_zero.comp
     (tendsto_id.const_mul_atTop (div_pos two_pos ha))).const_mul x₀
 
-/-- **The distance for the metric `a dx²`.** The Riemannian distance between `x` and `y` is
-`√a |x - y|`. -/
+/-- *The distance for the metric $`a dx^2`.* The Riemannian distance between {lean}`x` and {lean}`y`
+is $`\sqrt{a} |x - y|`. -/
 theorem riemannianEDist_toWithMetric_scaledLineMetric (x y : ℝ) :
     Manifold.riemannianEDist 𝓘(ℝ, ℝ) (toWithMetric (scaledLineMetric ha) x)
         (toWithMetric (scaledLineMetric ha) y) =
@@ -486,9 +507,9 @@ theorem riemannianEDist_toWithMetric_scaledLineMetric (x y : ℝ) :
     -- `NormedSpace.fromTangentSpace x v` is `v` itself, read in `ℝ`, by definition.
     rfl
 
-/-- For the metric `a dx²`, the trajectory of `-grad x²` through `x₀` is at Riemannian distance
-exactly `√a |x₀| exp (-2 t / a)` from the critical point `0` at time `t`. For `a = 4` this is
-`2 |x₀| exp (-t / 2)`. -/
+/-- For the metric $`a dx^2`, the trajectory of $`-\operatorname{grad}(x^2)` through {lean}`x₀` is
+at Riemannian distance exactly $`\sqrt{a} |x_0| \exp (-2 t / a)` from the critical point $`0` at
+time {lean}`t`. For $`a = 4` this is $`2 |x_0| \exp (-t / 2)`. -/
 theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (x₀ t : ℝ) :
     Manifold.riemannianEDist 𝓘(ℝ, ℝ)
         (maximalIntegralCurve
@@ -498,12 +519,12 @@ theorem riemannianEDist_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric (
   rw [maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric,
     riemannianEDist_toWithMetric_scaledLineMetric, sub_zero, abs_mul, Real.abs_exp, mul_assoc]
 
-/-- **The rate `2 / a` is sharp.** For the metric `a dx²`, `x₀ ≠ 0` and `μ > 2 / a`, the distance
-from the trajectory of `-grad x²` through `x₀` to the critical point `0` is not bounded by
-`C exp (-μ t)` for large `t`, for any `C > 0`. So the rate of convergence depends on the metric:
-it is `2` for the standard metric
-(`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq`) and `1 / 2`
-for `4 dx²`. -/
+/-- *The rate $`2 / a` is sharp.* For the metric $`a dx^2`, $`x_0 \ne 0` and $`\mu > 2 / a`, the
+distance from the trajectory of $`-\operatorname{grad}(x^2)` through {lean}`x₀` to the critical
+point $`0` is not bounded by $`C \exp(-\mu t)` for large $`t`, for any $`C > 0`. So the rate of
+convergence depends on the metric: it is $`2` for the standard metric
+({name}`TauCeti.not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq`) and
+$`1 / 2` for $`4 dx^2`. -/
 theorem not_exists_riemannianEDist_le_mul_exp_maximalIntegralCurve_neg_mgradient_sq_scaledLineMetric
     {x₀ μ : ℝ} (hx₀ : x₀ ≠ 0) (hμ : 2 / a < μ) :
     ¬ ∃ C > 0, ∀ᶠ t in atTop,

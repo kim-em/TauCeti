@@ -10,60 +10,73 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Invertible
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted complex of `-f` is the transposed twisted complex of `f`
+# The twisted complex of $`-f` is the transposed twisted complex of $`f`
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f`, `S` a twisting chain system on the trajectory spaces of `X`, graded by `ind`, and
-`m = BC(S)` its Barraud–Cornea cocycle over the chain algebra `A = C_*(Ω_{y₀} Y; R)`. Reading `S`
-backwards gives the twisting chain system `negTwistingChainSystem S` on the trajectory spaces of
-`-X`, graded by `-ind` (`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f`, $`S` a twisting chain system on the trajectory spaces of $`X`, graded by
+$`\operatorname{ind}`, and $`m = \operatorname{BC}(S)` its Barraud–Cornea cocycle over the chain
+algebra $`A = C_*(\Omega_{y_0} Y; R)`. Reading $`S` backwards gives the twisting chain system
+$`\operatorname{negTwistingChainSystem}(S)` on the trajectory spaces of $`-X`, graded by
+$`-\operatorname{ind}` ({name}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystem`).
 
-This file identifies the twisted complex of `-f` built from this chain system with the cochain
-side of the twisted complex of `f`. Let `𝓕` be a DG local system, a DG right module over `A`.
+This file identifies the twisted complex of $`-f` built from this chain system with the cochain side
+of the twisted complex of $`f`. Let $`\mathcal{F}` be a DG local system, a DG right module over
+$`A`.
 
-* **The cocycle.** The Barraud–Cornea cocycle of `negTwistingChainSystem S` is, entry by entry,
-  the transpose `mᵀ` (`TauCeti.TwistingCocycle.transpose`), a twisting cocycle over the graded
-  opposite `Aᵒᵖ`, carried to `A` by the reversal of loops `rev : Aᵒᵖ → A`
-  (`TauCeti.loopChainOpReversal`), on the critical points of `f`, which are those of `-f`
-  (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). So the
-  bijection `Crit(-f) ≃ Crit(f)` identifies the two twisted complexes
-  (`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`).
-* **The complexes.** Hence the twisted complex `𝓕 ⊗ ⟨Crit(-f), -ind⟩` of that cocycle is isomorphic
-  to the twisted complex of `mᵀ` with coefficients in the restriction `rev^* 𝓕` of `𝓕` along the
-  reversal of loops, a DG right module over `Aᵒᵖ`, that is a DG left module over `A`
-  (`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso`). The
-  isomorphism and its inverse are the identity on coefficients, read on the critical points of `f`
-  and of `-f` respectively
-  (`twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_hom_f` and
-  `twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_inv_f`, in the
-  namespace `TauCeti.IsAdaptedPseudoGradient`).
-* **Naturality.** The isomorphism is natural in the DG local system: a morphism `φ : 𝓕 ⟶ 𝓖`,
-  applied coefficientwise, corresponds to its restriction along the reversal of loops
-  (`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso_hom_naturality`).
+* *The cocycle.* The Barraud–Cornea cocycle of $`\operatorname{negTwistingChainSystem}(S)` is, entry
+  by entry, the transpose $`m^T` ({name}`TauCeti.TwistingCocycle.transpose`), a twisting cocycle
+  over the graded opposite $`A^{\mathrm{op}}`, carried to $`A` by the reversal of loops
+  $`\operatorname{rev} : A^{\mathrm{op}} \to A` ({name}`TauCeti.loopChainOpReversal`), on the
+  critical points of $`f`, which are those of $`-f`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`). So the
+  bijection $`\operatorname{Crit}(-f) \simeq \operatorname{Crit}(f)` identifies the two twisted
+  complexes ({name}`TauCeti.TwistingCocycle.twistedCochainComplexIsoOfEquiv`).
+* *The complexes.* Hence the twisted complex
+  $`\mathcal{F} \otimes \langle \operatorname{Crit}(-f), -\operatorname{ind} \rangle` of that
+  cocycle is isomorphic to the twisted complex of $`m^T` with coefficients in the restriction
+  $`\operatorname{rev}^* \mathcal{F}` of $`\mathcal{F}` along the reversal of loops, a DG right
+  module over $`A^{\mathrm{op}}`, that is a DG left module over $`A`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso`). The
+  isomorphism and its inverse are the identity on coefficients, read on the critical points of $`f`
+  and of $`-f` respectively
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_hom_f)}`twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_hom_f`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_inv_f)}`twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_inv_f`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
+* *Naturality.* The isomorphism is natural in the DG local system: a morphism
+  $`\varphi : \mathcal{F} \longrightarrow \mathcal{G}`, applied coefficientwise, corresponds to its
+  restriction along the reversal of loops
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso_hom_naturality`).
 
 The twisted complex of the transpose with coefficients in a left module is the complex of cochains
-on `m` with values in that module
-(`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`, and
-`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso` for its Hom-complex form): its differential
-runs against the trajectories of `f`, raising the Morse index. So this is the chain-level
-comparison between the DG Morse chains of `-f` with coefficients in `𝓕` and the DG Morse cochains
-of `f` with coefficients in `𝓕` read through the reversal of loops, on which Poincaré duality for
-DG Morse homology and the Umkehr maps built from it rest (Barraud, Damian, Humilière and Oancea,
-Chapter 9). The grading here is `-ind`; the DG Morse complex of `-f` is graded by the Morse index
-`dim M - ind` of `-f`, which shifts the complex by `dim M` and is not treated here.
+on $`m` with values in that module
+({name}`TauCeti.TwistingCocycle.twistedDifferential_transpose_single_apply`, and
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.HomDual")}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`
+for its Hom-complex form): its differential runs against the trajectories of $`f`, raising the Morse
+index. So this is the chain-level comparison between the DG Morse chains of $`-f` with coefficients
+in $`\mathcal{F}` and the DG Morse cochains of $`f` with coefficients in $`\mathcal{F}` read through
+the reversal of loops, on which Poincaré duality for DG Morse homology and the Umkehr maps built
+from it rest (Barraud, Damian, Humilière and Oancea, Chapter 9). The grading here is
+$`-\operatorname{ind}`; the DG Morse complex of $`-f` is graded by the Morse index
+$`\dim M - \operatorname{ind}` of $`-f`, which shifts the complex by $`\dim M` and is not treated
+here.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso`: the twisted
-  complex of `negTwistingChainSystem S` with coefficients in `𝓕` is the transposed twisted complex
-  of `S` with coefficients in `rev^* 𝓕`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso`: the
+  twisted complex of $`\operatorname{negTwistingChainSystem}(S)` with coefficients in $`\mathcal{F}`
+  is the transposed twisted complex of $`S` with coefficients in
+  $`\operatorname{rev}^* \mathcal{F}`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso_hom_naturality`:
-  the isomorphism is natural in `𝓕`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.negTwistingChainSystemTwistedCochainComplexIso_hom_naturality`:
+  the isomorphism is natural in $`\mathcal{F}`.
 
 ## References
 
@@ -94,11 +107,12 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
   (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The twisted complex of `-f` is the transposed twisted complex of `f`.** For a DG local system
-`𝓕`, the twisted complex of the Barraud–Cornea cocycle of `negTwistingChainSystem S`, on the
-critical points of `-f` graded by `-ind`, is isomorphic to the twisted complex of the transposed
-Barraud–Cornea cocycle of `S` with coefficients in the restriction of `𝓕` along the reversal of
-loops `C_*(Ω_{y₀} Y)ᵒᵖ → C_*(Ω_{y₀} Y)`. -/
+/-- *The twisted complex of $`-f` is the transposed twisted complex of {lean}`f`.* For a DG local
+system {lean}`𝓕`, the twisted complex of the Barraud–Cornea cocycle of
+$`\operatorname{negTwistingChainSystem}(S)`, on the critical points of $`-f` graded by {lean}`-ind`,
+is isomorphic to the twisted complex of the transposed Barraud–Cornea cocycle of {lean}`S` with
+coefficients in the restriction of {lean}`𝓕` along the reversal of loops
+$`C_*(\Omega_{y_0} Y)^{\mathrm{op}} \to C_*(\Omega_{y_0} Y)`. -/
 noncomputable def negTwistingChainSystemTwistedCochainComplexIso (𝓕 : DGLocalSystem Y y₀ R) :
     ((hX.neg hf).barraudCorneaCocycle hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense
@@ -121,10 +135,10 @@ noncomputable def negTwistingChainSystemTwistedCochainComplexIso (𝓕 : DGLocal
       𝓕.isDGRightModule ≪≫
     (TwistingCocycle.twistedCochainComplexRestrictScalarsIso _ _ _).symm
 
-/-- The isomorphism `negTwistingChainSystemTwistedCochainComplexIso` is the identity on
-coefficients: a family `g` on the critical points of `-f` is sent to the family on the critical
-points of `f` with the same coefficients, read in the restriction of `𝓕` along the reversal of
-loops. -/
+/-- The isomorphism {name}`negTwistingChainSystemTwistedCochainComplexIso` is the identity on
+coefficients: a family {lean}`g` on the critical points of $`-f` is sent to the family on the
+critical points of {lean}`f` with the same coefficients, read in the restriction of {lean}`𝓕` along
+the reversal of loops. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_hom_f
     (𝓕 : DGLocalSystem Y y₀ R) (n : ℤ)
@@ -151,10 +165,10 @@ theorem twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexI
       (hM := 𝓕.isDGRightModule), LinearEquiv.apply_symm_apply,
     TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_hom_f_apply]
 
-/-- The inverse of `negTwistingChainSystemTwistedCochainComplexIso` is the identity on
-coefficients: a family `g` on the critical points of `f`, with values in the restriction of `𝓕`
-along the reversal of loops, is sent to the family on the critical points of `-f` with the same
-coefficients. -/
+/-- The inverse of {name}`negTwistingChainSystemTwistedCochainComplexIso` is the identity on
+coefficients: a family {lean}`g` on the critical points of {lean}`f`, with values in the restriction
+of {lean}`𝓕` along the reversal of loops, is sent to the family on the critical points of $`-f` with
+the same coefficients. -/
 @[simp]
 theorem twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexIso_inv_f
     (𝓕 : DGLocalSystem Y y₀ R) (n : ℤ)
@@ -175,10 +189,11 @@ theorem twistedCochainComplexXEquiv_negTwistingChainSystemTwistedCochainComplexI
     TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply,
     TwistingCocycle.twistedCochainComplexXEquiv_restrictScalarsXEquiv]
 
-/-- **Naturality in the coefficients.** For a morphism `φ : 𝓕 ⟶ 𝓖` of DG local systems, applied
-coefficientwise to the twisted complexes, the isomorphism
-`negTwistingChainSystemTwistedCochainComplexIso` commutes with `φ` on the side of `-f` and with
-its restriction along the reversal of loops on the transposed side. -/
+/-- *Naturality in the coefficients.* For a morphism
+$`\varphi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems, applied coefficientwise to
+the twisted complexes, the isomorphism {name}`negTwistingChainSystemTwistedCochainComplexIso`
+commutes with {lean}`φ` on the side of $`-f` and with its restriction along the reversal of loops on
+the transposed side. -/
 theorem negTwistingChainSystemTwistedCochainComplexIso_hom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R}
     (φ : 𝓕 ⟶ 𝓖) :
     TwistingCocycle.twistedCochainComplexMap 𝓕.isDGRightModule 𝓖.isDGRightModule _ φ ≫

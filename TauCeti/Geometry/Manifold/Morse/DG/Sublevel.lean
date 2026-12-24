@@ -8,90 +8,102 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Restrict
 public import TauCeti.Geometry.Manifold.Morse.DG.Cochain
 public import TauCeti.Geometry.Manifold.Morse.DG.TwistedComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict sublevel and superlevel DG Morse complexes
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted pseudo-gradient,
-`S` a twisting chain system on its trajectory spaces, graded by the Morse index, and `𝓕` a DG local
-system on `(Y, y₀)`. The DG Morse complex `𝓕 ⊗ ⟨Crit f⟩`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is the twisted complex of the Barraud–Cornea
-cocycle `m` of `S`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted
+pseudo-gradient, $`S` a twisting chain system on its trajectory spaces, graded by the Morse index,
+and $`\mathcal{F}` a DG local system on $`(Y, y_0)`. The DG Morse complex
+$`\mathcal{F} \otimes \langle \operatorname{Crit}(f) \rangle`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) is the twisted complex of the
+Barraud–Cornea cocycle $`m` of $`S`.
 
-`f` decreases strictly along every broken trajectory, so the trajectory space from `x` to `y` is
-empty unless `f y < f x`, and `m x y = 0` as soon as `f x ≤ f y`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m_eq_zero_of_le`). Hence, for every real
-`b`, the critical points below `b` span a subcomplex and those at or above `b` a quotient complex:
+$`f` decreases strictly along every broken trajectory, so the trajectory space from $`x` to $`y` is
+empty unless $`f(y) < f(x)`, and $`m(x, y) = 0` as soon as $`f x \le f y`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m_eq_zero_of_le`). Hence, for every
+real $`b`, the critical points below $`b` span a subcomplex and those at or above $`b` a quotient
+complex:
 
-* the **strict sublevel DG Morse complex** `𝓕 ⊗ ⟨Crit f ∩ {f < b}⟩`
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`), the twisted complex of the
-  entries of `m` between critical points below `b`;
-* the **superlevel DG Morse complex** `𝓕 ⊗ ⟨Crit f ∩ {b ≤ f}⟩`
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`), the twisted complex of the entries
-  of `m` between critical points at or above `b`.
+* the *strict sublevel DG Morse complex*
+  $`\mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{f < b\} \rangle`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`), the twisted complex of
+  the entries of $`m` between critical points below $`b`;
+* the *superlevel DG Morse complex*
+  $`\mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{b \le f\} \rangle`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`), the twisted complex of the
+  entries of $`m` between critical points at or above $`b`.
 
-They form a short exact sequence `0 → 𝓕 ⊗ ⟨Crit f ∩ {f < b}⟩ → 𝓕 ⊗ ⟨Crit f⟩ →
-𝓕 ⊗ ⟨Crit f ∩ {b ≤ f}⟩ → 0` (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex`,
-`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`). Its homology long
-exact sequence relates the DG Morse homology of the strict sublevel, that of `M`, and that of `M`
-relative to the strict sublevel.
+They form a short exact sequence
+$`0 \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{f < b\} \rangle \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \rangle \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{b \le f\} \rangle \to 0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`). Its
+homology long exact sequence relates the DG Morse homology of the strict sublevel, that of $`M`, and
+that of $`M` relative to the strict sublevel.
 
-When `b` is a regular value, `W = {f ≤ b}` and `W' = {f ≥ b}` are compact manifolds with common
-boundary the level `f⁻¹(b)`. Since `f` decreases along broken trajectories, the generators and the
-trajectory spaces of the strict sublevel complex are the critical points and the broken
-trajectories of `f` inside `W`, and those of the superlevel complex are the critical points and the
-broken trajectories of `f` inside `W'`. These are the data of the absolute DG Morse complex of `W`
-and of the relative DG Morse complex of `(W', ∂W')` of Barraud, Damian, Humilière and Oancea.
-Compact manifolds with boundary that are not presented as a sublevel or a superlevel of a Morse
-function on a closed manifold are not treated here.
+When $`b` is a regular value, $`W = \{f \le b\}` and $`W' = \{f \ge b\}` are compact manifolds with
+common boundary the level $`f^{-1}(b)`. Since $`f` decreases along broken trajectories, the
+generators and the trajectory spaces of the strict sublevel complex are the critical points and the
+broken trajectories of $`f` inside $`W`, and those of the superlevel complex are the critical points
+and the broken trajectories of $`f` inside $`W'`. These are the data of the absolute DG Morse
+complex of $`W` and of the relative DG Morse complex of $`(W', \partial W')` of Barraud, Damian,
+Humilière and Oancea. Compact manifolds with boundary that are not presented as a sublevel or a
+superlevel of a Morse function on a closed manifold are not treated here.
 
 On the cochain side the Barraud–Cornea cochain cocycle
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`) runs up `f`: its entry from `y`
-to `x` vanishes unless `f y < f x`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m_eq_zero_of_le`). So the critical
-points above `b` span a subcomplex of the DG Morse cochain complex, the **strict superlevel DG Morse
-cochain complex** (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`), the
-cochains of `M` relative to `{f ≤ b}`, and those at or below `b` span the quotient, the **sublevel
-DG Morse cochain complex** (`TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`), the
-cochains of `{f ≤ b}`. They form a short exact sequence
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`).
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`) runs up $`f`: its entry from
+$`y` to $`x` vanishes unless $`f(y) < f(x)`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m_eq_zero_of_le`). So the
+critical points above $`b` span a subcomplex of the DG Morse cochain complex, the *strict superlevel
+DG Morse cochain complex*
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`), the cochains of
+$`M` relative to $`\{f \le b\}`, and those at or below $`b` span the quotient, the *sublevel DG
+Morse cochain complex* ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`),
+the cochains of $`\{f \le b\}`. They form a short exact sequence
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`).
 
-The chain-side complexes do not depend on the chain system. A homotopy `T` of chain systems gives a
-continuation cocycle between the Barraud–Cornea cocycles which does not raise `f` either
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaContinuationCocycle_ν_eq_zero_of_lt`), and which
-under the Morse–Smale condition is the Kronecker symbol between critical points of nondecreasing
-index (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaContinuationCocycle_ν_eq_one_of_le`). Its
+The chain-side complexes do not depend on the chain system. A homotopy $`T` of chain systems gives a
+continuation cocycle between the Barraud–Cornea cocycles which does not raise $`f` either
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaContinuationCocycle_ν_eq_zero_of_lt`), and
+which under the Morse–Smale condition is the Kronecker symbol between critical points of
+nondecreasing index
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaContinuationCocycle_ν_eq_one_of_le`). Its
 restrictions are therefore invertible and give isomorphisms of strict sublevel and of superlevel
-complexes (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplexIsoOfHomotopy`,
-`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplexIsoOfHomotopy`), compatible with the
-inclusion and the projection, so that the short exact sequences of homotopic chain systems are
-isomorphic (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexIsoOfHomotopy`).
+complexes ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplexIsoOfHomotopy`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplexIsoOfHomotopy`), compatible with
+the inclusion and the projection, so that the short exact sequences of homotopic chain systems are
+isomorphic
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexIsoOfHomotopy`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`: the DG Morse complex of the
-  critical points below `b`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`: the DG Morse complex of the critical
-  points at or above `b`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex`: the inclusion of the strict
-  sublevel complex followed by the projection onto the superlevel complex.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`,
-  `TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`: the DG Morse cochain complexes
-  of the critical points above `b` and at or below `b`.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex`: the inclusion of
-  the first followed by the projection onto the second.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplexIsoOfHomotopy`,
-  `TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplexIsoOfHomotopy`,
-  `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexIsoOfHomotopy`: the continuation
-  isomorphisms of a homotopy of chain systems.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`: the DG Morse complex of
+  the critical points below $`b`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`: the DG Morse complex of the
+  critical points at or above $`b`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex`: the inclusion of the
+  strict sublevel complex followed by the projection onto the superlevel complex.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`: the DG Morse cochain
+  complexes of the critical points above $`b` and at or below $`b`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex`: the
+  inclusion of the first followed by the projection onto the second.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplexIsoOfHomotopy`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplexIsoOfHomotopy`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexIsoOfHomotopy`: the
+  continuation isomorphisms of a homotopy of chain systems.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`: the strict
-  sublevel complex, the DG Morse complex and the superlevel complex form a short exact sequence.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`: the
-  strict superlevel cochain complex, the DG Morse cochain complex and the sublevel cochain complex
-  form a short exact sequence.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`: the
+  strict sublevel complex, the DG Morse complex and the superlevel complex form a short exact
+  sequence.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`:
+  the strict superlevel cochain complex, the DG Morse cochain complex and the sublevel cochain
+  complex form a short exact sequence.
 
 ## References
 
@@ -128,7 +140,7 @@ section Complexes
 variable (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R) (b : ℝ)
 
-/-- The Barraud–Cornea cocycle never leaves the critical points below `b`. -/
+/-- The Barraud–Cornea cocycle never leaves the critical points below {lean}`b`. -/
 theorem barraudCorneaCocycle_m_eq_zero_of_mem_setOf_lt :
     ∀ x y, x ∈ {x : criticalPoints 𝓘(ℝ, E) f | f x < b} →
       y ∉ {x : criticalPoints 𝓘(ℝ, E) f | f x < b} →
@@ -136,7 +148,8 @@ theorem barraudCorneaCocycle_m_eq_zero_of_mem_setOf_lt :
   (hX.barraudCorneaCocycle hf hdense hθ hc S).m_eq_zero_of_mem_setOf_lt (act := fun x ↦ f x)
     fun _ _ h ↦ hX.barraudCorneaCocycle_m_eq_zero_of_le hf hdense hθ hc S h.le
 
-/-- The Barraud–Cornea cocycle never enters the critical points at or above `b` from outside. -/
+/-- The Barraud–Cornea cocycle never enters the critical points at or above {lean}`b` from outside.
+-/
 theorem barraudCorneaCocycle_m_eq_zero_of_notMem_setOf_le :
     ∀ x y, x ∉ {x : criticalPoints 𝓘(ℝ, E) f | b ≤ f x} →
       y ∈ {x : criticalPoints 𝓘(ℝ, E) f | b ≤ f x} →
@@ -144,11 +157,12 @@ theorem barraudCorneaCocycle_m_eq_zero_of_notMem_setOf_le :
   (hX.barraudCorneaCocycle hf hdense hθ hc S).m_eq_zero_of_notMem_setOf_le (act := fun x ↦ f x)
     fun _ _ h ↦ hX.barraudCorneaCocycle_m_eq_zero_of_le hf hdense hθ hc S h.le
 
-/-- **The strict sublevel DG Morse complex** `𝓕 ⊗ ⟨Crit f ∩ {f < b}⟩`: the twisted complex of the
-entries of the Barraud–Cornea cocycle between the critical points of `f` below `b`, the subcomplex
-of the DG Morse complex they span. For a regular value `b`, its generators and trajectory spaces
-are the critical points and broken trajectories of `f` inside the compact manifold with boundary
-`{f ≤ b}`. -/
+/-- *The strict sublevel DG Morse complex*
+$`\mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{f < b\} \rangle`: the twisted complex of
+the entries of the Barraud–Cornea cocycle between the critical points of {lean}`f` below {lean}`b`,
+the subcomplex of the DG Morse complex they span. For a regular value {lean}`b`, its generators and
+trajectory spaces are the critical points and broken trajectories of {lean}`f` inside the compact
+manifold with boundary $`\{f \le b\}`. -/
 @[expose] def dgMorseStrictSublevelComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   TwistingCocycle.twistedCochainComplex
     ((hX.barraudCorneaCocycle hf hdense hθ hc S).restrict {x : criticalPoints 𝓘(ℝ, E) f | f x < b}
@@ -157,7 +171,7 @@ are the critical points and broken trajectories of `f` inside the compact manifo
     𝓕.differential 𝓕.isDGRightModule
 
 /-- The strict sublevel DG Morse complex is the twisted complex of the restriction of the
-Barraud–Cornea cocycle to the critical points below `b`. -/
+Barraud–Cornea cocycle to the critical points below {lean}`b`. -/
 theorem dgMorseStrictSublevelComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseStrictSublevelComplex hf hdense hθ hc S b 𝓕 =
       TwistingCocycle.twistedCochainComplex
@@ -168,11 +182,12 @@ theorem dgMorseStrictSublevelComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
         𝓕.differential 𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The superlevel DG Morse complex** `𝓕 ⊗ ⟨Crit f ∩ {b ≤ f}⟩`: the twisted complex of the entries
-of the Barraud–Cornea cocycle between the critical points of `f` at or above `b`, the quotient of
-the DG Morse complex by the strict sublevel complex. For a regular value `b`, its generators and
-trajectory spaces are the critical points and broken trajectories of `f` inside the compact
-manifold with boundary `{f ≥ b}`. -/
+/-- *The superlevel DG Morse complex*
+$`\mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{b \le f\} \rangle`: the twisted complex
+of the entries of the Barraud–Cornea cocycle between the critical points of {lean}`f` at or above
+{lean}`b`, the quotient of the DG Morse complex by the strict sublevel complex. For a regular value
+{lean}`b`, its generators and trajectory spaces are the critical points and broken trajectories of
+{lean}`f` inside the compact manifold with boundary $`\{f \ge b\}`. -/
 @[expose] def dgMorseSuperlevelComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   TwistingCocycle.twistedCochainComplex
     ((hX.barraudCorneaCocycle hf hdense hθ hc S).restrict {x : criticalPoints 𝓘(ℝ, E) f | b ≤ f x}
@@ -181,7 +196,7 @@ manifold with boundary `{f ≥ b}`. -/
     𝓕.differential 𝓕.isDGRightModule
 
 /-- The superlevel DG Morse complex is the twisted complex of the restriction of the Barraud–Cornea
-cocycle to the critical points at or above `b`. -/
+cocycle to the critical points at or above {lean}`b`. -/
 theorem dgMorseSuperlevelComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseSuperlevelComplex hf hdense hθ hc S b 𝓕 =
       TwistingCocycle.twistedCochainComplex
@@ -194,10 +209,10 @@ theorem dgMorseSuperlevelComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
 
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
 
-/-- **The short complex of the strict sublevel `{f < b}`**: the inclusion of the strict sublevel DG
+/-- *The short complex of the strict sublevel $`\{f < b\}`*: the inclusion of the strict sublevel DG
 Morse complex into the DG Morse complex (extension by zero), followed by the projection onto the
-superlevel DG Morse complex (restriction to the critical points at or above `b`). It is short exact
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`). -/
+superlevel DG Morse complex (restriction to the critical points at or above {lean}`b`). It is short
+exact ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplex_shortExact`). -/
 @[expose] def dgMorseStrictSublevelShortComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   (hX.barraudCorneaCocycle hf hdense hθ hc S).actionShortComplex (act := fun x ↦ f x)
     (fun _ _ h ↦ hX.barraudCorneaCocycle_m_eq_zero_of_le hf hdense hθ hc S h.le)
@@ -239,8 +254,10 @@ theorem dgMorseStrictSublevelShortComplex_g (𝓕 : DGLocalSystem Y y₀ R) :
         𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The strict sublevel, the whole and the superlevel DG Morse complexes form a short exact
-sequence** `0 → 𝓕 ⊗ ⟨Crit f ∩ {f < b}⟩ → 𝓕 ⊗ ⟨Crit f⟩ → 𝓕 ⊗ ⟨Crit f ∩ {b ≤ f}⟩ → 0`. -/
+/-- *The strict sublevel, the whole and the superlevel DG Morse complexes form a short exact
+sequence*
+$`0 \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{f < b\} \rangle \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \rangle \to \mathcal{F} \otimes \langle \operatorname{Crit}(f) \cap \{b \le f\} \rangle \to 0`.
+-/
 theorem dgMorseStrictSublevelShortComplex_shortExact (𝓕 : DGLocalSystem Y y₀ R) :
     (hX.dgMorseStrictSublevelShortComplex hf hdense hθ hc S b 𝓕).ShortExact :=
   TwistingCocycle.actionShortComplex_shortExact _ _ _ _
@@ -254,7 +271,7 @@ section Cochain
 variable (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R) (b : ℝ)
 
-/-- The Barraud–Cornea cochain cocycle never leaves the critical points above `b`. -/
+/-- The Barraud–Cornea cochain cocycle never leaves the critical points above {lean}`b`. -/
 theorem barraudCorneaCochainCocycle_m_eq_zero_of_mem_setOf_lt :
     ∀ y x, y ∈ {x : criticalPoints 𝓘(ℝ, E) f | b < f x} →
       x ∉ {x : criticalPoints 𝓘(ℝ, E) f | b < f x} →
@@ -265,7 +282,7 @@ theorem barraudCorneaCochainCocycle_m_eq_zero_of_mem_setOf_lt :
     (act := fun x ↦ OrderDual.toDual (f x)) (a := OrderDual.toDual b)
     fun _ _ h ↦ hX.barraudCorneaCochainCocycle_m_eq_zero_of_le hf hdense hθ hc S h.le
 
-/-- The Barraud–Cornea cochain cocycle never enters the critical points at or below `b` from
+/-- The Barraud–Cornea cochain cocycle never enters the critical points at or below {lean}`b` from
 outside. -/
 theorem barraudCorneaCochainCocycle_m_eq_zero_of_notMem_setOf_le :
     ∀ y x, y ∉ {x : criticalPoints 𝓘(ℝ, E) f | f x ≤ b} →
@@ -275,10 +292,10 @@ theorem barraudCorneaCochainCocycle_m_eq_zero_of_notMem_setOf_le :
     (act := fun x ↦ OrderDual.toDual (f x)) (a := OrderDual.toDual b)
     fun _ _ h ↦ hX.barraudCorneaCochainCocycle_m_eq_zero_of_le hf hdense hθ hc S h.le
 
-/-- **The strict superlevel DG Morse cochain complex**: the twisted complex of the entries of the
-Barraud–Cornea cochain cocycle between the critical points of `f` above `b`, the subcomplex of the
-DG Morse cochain complex they span. For a regular value `b` it computes the DG Morse cohomology of
-`M` relative to the sublevel `{f ≤ b}`. -/
+/-- *The strict superlevel DG Morse cochain complex*: the twisted complex of the entries of the
+Barraud–Cornea cochain cocycle between the critical points of {lean}`f` above {lean}`b`, the
+subcomplex of the DG Morse cochain complex they span. For a regular value {lean}`b` it computes the
+DG Morse cohomology of {lean}`M` relative to the sublevel $`\{f \le b\}`. -/
 @[expose] def dgMorseStrictSuperlevelCochainComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   TwistingCocycle.twistedCochainComplex
     ((hX.barraudCorneaCochainCocycle hf hdense hθ hc S).restrict
@@ -288,7 +305,7 @@ DG Morse cochain complex they span. For a regular value `b` it computes the DG M
     𝓕.differential 𝓕.isDGRightModule
 
 /-- The strict superlevel DG Morse cochain complex is the twisted complex of the restriction of the
-Barraud–Cornea cochain cocycle to the critical points above `b`. -/
+Barraud–Cornea cochain cocycle to the critical points above {lean}`b`. -/
 theorem dgMorseStrictSuperlevelCochainComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseStrictSuperlevelCochainComplex hf hdense hθ hc S b 𝓕 =
       TwistingCocycle.twistedCochainComplex
@@ -299,10 +316,10 @@ theorem dgMorseStrictSuperlevelCochainComplex_def (𝓕 : DGLocalSystem Y y₀ R
         𝓕.differential 𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The sublevel DG Morse cochain complex**: the twisted complex of the entries of the
-Barraud–Cornea cochain cocycle between the critical points of `f` at or below `b`, the quotient of
-the DG Morse cochain complex by the strict superlevel cochain complex. For a regular value `b` it
-computes the DG Morse cohomology of the sublevel `{f ≤ b}`. -/
+/-- *The sublevel DG Morse cochain complex*: the twisted complex of the entries of the
+Barraud–Cornea cochain cocycle between the critical points of {lean}`f` at or below {lean}`b`, the
+quotient of the DG Morse cochain complex by the strict superlevel cochain complex. For a regular
+value {lean}`b` it computes the DG Morse cohomology of the sublevel $`\{f \le b\}`. -/
 @[expose] def dgMorseSublevelCochainComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   TwistingCocycle.twistedCochainComplex
     ((hX.barraudCorneaCochainCocycle hf hdense hθ hc S).restrict
@@ -312,7 +329,7 @@ computes the DG Morse cohomology of the sublevel `{f ≤ b}`. -/
     𝓕.differential 𝓕.isDGRightModule
 
 /-- The sublevel DG Morse cochain complex is the twisted complex of the restriction of the
-Barraud–Cornea cochain cocycle to the critical points at or below `b`. -/
+Barraud–Cornea cochain cocycle to the critical points at or below {lean}`b`. -/
 theorem dgMorseSublevelCochainComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseSublevelCochainComplex hf hdense hθ hc S b 𝓕 =
       TwistingCocycle.twistedCochainComplex
@@ -325,11 +342,12 @@ theorem dgMorseSublevelCochainComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
 
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
 
-/-- **The short complex of the strict superlevel cochains `{f > b}`**: the inclusion of the strict
+/-- *The short complex of the strict superlevel cochains $`\{f > b\}`*: the inclusion of the strict
 superlevel DG Morse cochain complex into the DG Morse cochain complex (extension by zero), followed
 by the projection onto the sublevel DG Morse cochain complex (restriction to the critical points at
-or below `b`). It is short exact
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`). -/
+or below {lean}`b`). It is short exact
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`).
+-/
 @[expose] def dgMorseStrictSuperlevelCochainShortComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   (hX.barraudCorneaCochainCocycle hf hdense hθ hc S).restrictShortComplex 𝓕.isDGRightModule
     {x | b < f x} {x | f x ≤ b}
@@ -372,8 +390,10 @@ theorem dgMorseStrictSuperlevelCochainShortComplex_g (𝓕 : DGLocalSystem Y y�
           b)).continuationHom 𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The strict superlevel, the whole and the sublevel DG Morse cochain complexes form a short
-exact sequence** `0 → C^*(f; 𝓕)|_{f > b} → C^*(f; 𝓕) → C^*(f; 𝓕)|_{f ≤ b} → 0`. -/
+/-- *The strict superlevel, the whole and the sublevel DG Morse cochain complexes form a short exact
+sequence*
+$`0 \to C^*(f; \mathcal{F})|_{f > b} \to C^*(f; \mathcal{F}) \to C^*(f; \mathcal{F})|_{f \le b} \to 0`.
+-/
 theorem dgMorseStrictSuperlevelCochainShortComplex_shortExact (𝓕 : DGLocalSystem Y y₀ R) :
     (hX.dgMorseStrictSuperlevelCochainShortComplex hf hdense hθ hc S b 𝓕).ShortExact :=
   TwistingCocycle.restrictShortComplex_shortExact _ _ _ _ _ _
@@ -390,7 +410,7 @@ variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)]
   (T : S.Homotopy S') (b : ℝ)
 
 /-- The continuation cocycle of a homotopy of chain systems never leaves the critical points
-below `b`. -/
+below {lean}`b`. -/
 theorem barraudCorneaContinuationCocycle_ν_eq_zero_of_mem_setOf_lt :
     ∀ x y, x ∈ {x : criticalPoints 𝓘(ℝ, E) f | f x < b} →
       y ∉ {x : criticalPoints 𝓘(ℝ, E) f | f x < b} →
@@ -399,7 +419,7 @@ theorem barraudCorneaContinuationCocycle_ν_eq_zero_of_mem_setOf_lt :
     (lt_of_lt_of_le hx (not_lt.1 hy))
 
 /-- The continuation cocycle of a homotopy of chain systems never enters the critical points at or
-above `b` from outside. -/
+above {lean}`b` from outside. -/
 theorem barraudCorneaContinuationCocycle_ν_eq_zero_of_notMem_setOf_le :
     ∀ x y, x ∉ {x : criticalPoints 𝓘(ℝ, E) f | b ≤ f x} →
       y ∈ {x : criticalPoints 𝓘(ℝ, E) f | b ≤ f x} →
@@ -407,9 +427,9 @@ theorem barraudCorneaContinuationCocycle_ν_eq_zero_of_notMem_setOf_le :
   fun _ _ hx hy ↦ hX.barraudCorneaContinuationCocycle_ν_eq_zero_of_lt hf hdense hθ hc T
     (lt_of_lt_of_le (not_le.1 hx) hy)
 
-/-- **The strict sublevel continuation cocycle of a homotopy of chain systems**: the restriction of
-`barraudCorneaContinuationCocycle T` to the critical points below `b`, a continuation cocycle
-between the restrictions of the Barraud–Cornea cocycles. -/
+/-- *The strict sublevel continuation cocycle of a homotopy of chain systems*: the restriction of
+$`\operatorname{barraudCorneaContinuationCocycle}(T)` to the critical points below {lean}`b`, a
+continuation cocycle between the restrictions of the Barraud–Cornea cocycles. -/
 def barraudCorneaStrictSublevelContinuationCocycle :=
   (hX.barraudCorneaContinuationCocycle hf hdense hθ hc T).restrictSubcomplex _
     (hX.barraudCorneaCocycle_m_eq_zero_of_mem_setOf_lt hf hdense hθ hc S b) _
@@ -423,9 +443,9 @@ theorem barraudCorneaStrictSublevelContinuationCocycle_ν
       (hX.barraudCorneaContinuationCocycle hf hdense hθ hc T).ν x y :=
   ContinuationCocycle.restrictSubcomplex_ν ..
 
-/-- **The superlevel continuation cocycle of a homotopy of chain systems**: the restriction of
-`barraudCorneaContinuationCocycle T` to the critical points at or above `b`, a continuation cocycle
-between the restrictions of the Barraud–Cornea cocycles. -/
+/-- *The superlevel continuation cocycle of a homotopy of chain systems*: the restriction of
+$`\operatorname{barraudCorneaContinuationCocycle}(T)` to the critical points at or above {lean}`b`,
+a continuation cocycle between the restrictions of the Barraud–Cornea cocycles. -/
 def barraudCorneaSuperlevelContinuationCocycle :=
   (hX.barraudCorneaContinuationCocycle hf hdense hθ hc T).restrictQuotient _
     (hX.barraudCorneaCocycle_m_eq_zero_of_notMem_setOf_le hf hdense hθ hc S b) _
@@ -490,7 +510,7 @@ theorem barraudCorneaSuperlevelContinuationCocycle_trans
 variable (hMS : hX.IsMorseSmale)
 
 include hMS in
-/-- **The strict sublevel continuation cocycle of a homotopy is invertible** under the Morse–Smale
+/-- *The strict sublevel continuation cocycle of a homotopy is invertible* under the Morse–Smale
 condition: it is unitriangular for the order by index. -/
 theorem isUnit_barraudCorneaStrictSublevelContinuationCocycle :
     IsUnit (Matrix.of (hX.barraudCorneaStrictSublevelContinuationCocycle hf hdense hθ hc T b).ν) :=
@@ -501,7 +521,7 @@ theorem isUnit_barraudCorneaStrictSublevelContinuationCocycle :
     simp only [Matrix.one_apply, Subtype.val_inj]
 
 include hMS in
-/-- **The superlevel continuation cocycle of a homotopy is invertible** under the Morse–Smale
+/-- *The superlevel continuation cocycle of a homotopy is invertible* under the Morse–Smale
 condition: it is unitriangular for the order by index. -/
 theorem isUnit_barraudCorneaSuperlevelContinuationCocycle :
     IsUnit (Matrix.of (hX.barraudCorneaSuperlevelContinuationCocycle hf hdense hθ hc T b).ν) :=
@@ -511,9 +531,9 @@ theorem isUnit_barraudCorneaSuperlevelContinuationCocycle :
         (by exact_mod_cast hxy)]
     simp only [Matrix.one_apply, Subtype.val_inj]
 
-/-- **The continuation isomorphism of strict sublevel DG Morse complexes** induced by a homotopy
-`T` from the chain system `S` to `S'`, under the Morse–Smale condition: the continuation map of the
-strict sublevel continuation cocycle of `T`. -/
+/-- *The continuation isomorphism of strict sublevel DG Morse complexes* induced by a homotopy
+{lean}`T` from the chain system {lean}`S` to {lean}`S'`, under the Morse–Smale condition: the
+continuation map of the strict sublevel continuation cocycle of {lean}`T`. -/
 def dgMorseStrictSublevelComplexIsoOfHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseStrictSublevelComplex hf hdense hθ hc S b 𝓕 ≅
       hX.dgMorseStrictSublevelComplex hf hdense hθ hc S' b 𝓕 :=
@@ -546,9 +566,9 @@ theorem dgMorseStrictSublevelComplexIsoOfHomotopy_inv (𝓕 : DGLocalSystem Y y�
         𝓕.isDGRightModule :=
   ContinuationCocycle.continuationIsoOfIsUnit_inv ..
 
-/-- **The continuation isomorphism of superlevel DG Morse complexes** induced by a homotopy `T`
-from the chain system `S` to `S'`, under the Morse–Smale condition: the continuation map of the
-superlevel continuation cocycle of `T`. -/
+/-- *The continuation isomorphism of superlevel DG Morse complexes* induced by a homotopy {lean}`T`
+from the chain system {lean}`S` to {lean}`S'`, under the Morse–Smale condition: the continuation map
+of the superlevel continuation cocycle of {lean}`T`. -/
 def dgMorseSuperlevelComplexIsoOfHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseSuperlevelComplex hf hdense hθ hc S b 𝓕 ≅
       hX.dgMorseSuperlevelComplex hf hdense hθ hc S' b 𝓕 :=
@@ -607,7 +627,7 @@ theorem dgMorseSuperlevelComplexIsoOfHomotopy_refl (𝓕 : DGLocalSystem Y y₀ 
   -- (`dgMorseSuperlevelComplex_def`), so the two identities agree.
   rfl
 
-/-- **The continuation isomorphisms of strict sublevel complexes compose**: the continuation
+/-- *The continuation isomorphisms of strict sublevel complexes compose*: the continuation
 isomorphism of a composite of homotopies is the composite of their continuation isomorphisms. -/
 @[simp]
 theorem dgMorseStrictSublevelComplexIsoOfHomotopy_trans
@@ -628,7 +648,7 @@ theorem dgMorseStrictSublevelComplexIsoOfHomotopy_trans
   -- (`dgMorseStrictSublevelComplex_def`), on the right.
   rfl
 
-/-- **The continuation isomorphisms of superlevel complexes compose**: the continuation
+/-- *The continuation isomorphisms of superlevel complexes compose*: the continuation
 isomorphism of a composite of homotopies is the composite of their continuation isomorphisms. -/
 @[simp]
 theorem dgMorseSuperlevelComplexIsoOfHomotopy_trans
@@ -672,10 +692,10 @@ theorem dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseStrictSublevelShortComplex_g
   rw [dgMorseSuperlevelComplexIsoOfHomotopy_hom, dgMorseComplexIsoOfHomotopy_hom]
   exact (ContinuationCocycle.toRestrict_continuationHom_comp ..).symm
 
-/-- **The continuation isomorphism of the short exact sequences of the strict sublevel below `b`**
-induced by a homotopy `T` from the chain system `S` to `S'`, under the Morse–Smale condition:
-the continuation isomorphisms of the strict sublevel, whole and superlevel DG Morse complexes, which
-commute with the inclusions and the projections. -/
+/-- *The continuation isomorphism of the short exact sequences of the strict sublevel below
+{lean}`b`* induced by a homotopy {lean}`T` from the chain system {lean}`S` to {lean}`S'`, under the
+Morse–Smale condition: the continuation isomorphisms of the strict sublevel, whole and superlevel DG
+Morse complexes, which commute with the inclusions and the projections. -/
 @[simps! hom_τ₁ hom_τ₂ hom_τ₃]
 def dgMorseStrictSublevelShortComplexIsoOfHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
     hX.dgMorseStrictSublevelShortComplex hf hdense hθ hc S b 𝓕 ≅

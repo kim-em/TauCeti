@@ -10,48 +10,54 @@ public import TauCeti.Geometry.Manifold.Morse.Projectivization
 public import TauCeti.Geometry.Manifold.Morse.SpectralSequence
 import TauCeti.Order.Fin.Basic
 import TauCeti.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical-band spectral sequence of real projective space
 
-Let `f = TauCeti.projectiveMomentFunction ℝ w` be the moment function on
-`ℝℙᴺ = ℙ ℝ (Fin (N + 1) → ℝ)`, `f[x] = (∑ i, w i * x i ^ 2) / ∑ i, x i ^ 2`, and let `a : ℤ → ℝ` be
-monotone with `a k < w k < a (k + 1)` for `k = 0, …, N`. Then the weights increase, `f` is a Morse
-function whose critical points are the coordinate points `[eₖ]`, of index `k` and value `w k`, and
-for `0 ≤ k ≤ N` the band `f⁻¹[a k, a (k + 1)]` contains `[eₖ]` and no other critical point; the
-other bands contain no critical point. This file studies the spectral sequence of the filtration
-`q ↦ {f ≤ a q}` (`TauCeti.filteredSpaceSpectralSequence`), with singular chains of degree `n` in
-degree `-n`, so that the band of `[eₖ]` sits at `(-2k, k)`.
+Let {forward_lean}`f = TauCeti.projectiveMomentFunction ℝ w` be the moment function on
+$`\mathbb{RP}^N = \mathbb{P}(\mathbb{R}, \operatorname{Fin}(N + 1) \to \mathbb{R})`,
+$`f[x] = \left(\sum_i w(i) \cdot x(i)^2\right) / \sum_i x(i)^2`, and let
+$`a : \mathbb{Z} \to \mathbb{R}` be monotone with $`a(k) < w(k) < a(k + 1)` for $`k = 0, \ldots, N`.
+Then the weights increase, $`f` is a Morse function whose critical points are the coordinate points
+$`[e_k]`, of index $`k` and value $`w(k)`, and for $`0 \le k \le N` the band
+$`f^{-1}[a k, a (k + 1)]` contains $`[e_k]` and no other critical point; the other bands contain no
+critical point. This file studies the spectral sequence of the filtration
+$`q \mapsto \{f \le a(q)\}` ({name}`TauCeti.filteredSpaceSpectralSequence`), with singular chains of
+degree $`n` in degree $`-n`, so that the band of $`[e_k]` sits at $`(-2k, k)`.
 
-* **First page.** For any coefficients, the object at `(-2k, k)`, `k ≤ N`, is one copy of the
+* *First page.* For any coefficients, the object at $`(-2k, k)`, $`k \le N`, is one copy of the
   coefficients
-  (`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`), and
-  every other object is zero
-  (`TauCeti.isZero_filteredSpaceSpectralSequence_page_two_X_projectiveMomentFunction`).
-* **The differential into the minimum.** For any coefficients, the first differential from
-  `(-2, 1)`, the position of `[e₁]` when `N ≥ 1`, to `(0, 0)`, the position of the minimum `[e₀]`,
+  ({forward}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`),
+  and every other object is zero
+  ({forward}`TauCeti.isZero_filteredSpaceSpectralSequence_page_two_X_projectiveMomentFunction`).
+* *The differential into the minimum.* For any coefficients, the first differential from $`(-2, 1)`,
+  the position of $`[e_1]` when $`N \ge 1`, to $`(0, 0)`, the position of the minimum $`[e_0]`,
   vanishes
-  (`TauCeti.filteredSpaceSpectralSequence_page_two_d_neg_two_one_eq_zero_projectiveMomentFunction`).
-  So the object at `(0, 0)` of the second page (numbered `3`) is still one copy of the
+  ({forward}`TauCeti.filteredSpaceSpectralSequence_page_two_d_neg_two_one_eq_zero_projectiveMomentFunction`).
+  So the object at $`(0, 0)` of the second page (numbered $`3`) is still one copy of the
   coefficients
-  (`TauCeti.nonempty_filteredSpaceSpectralSequence_page_three_X_zero_iso_projectiveMomentFunction`).
+  ({forward}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_three_X_zero_iso_projectiveMomentFunction`).
 
-The vanishing comes from the sublevel `{f ≤ a 1}` around the minimum, which is contractible
-(`TauCeti.contractibleSpace_sublevel_projectiveMomentFunction_of_mem_Ioo`): the differential is
-the connecting map of the triple `({f ≤ a 2}, {f ≤ a 1}, {f ≤ a 0})`, and it factors through the
-connecting map of the pair `({f ≤ a 2}, {f ≤ a 1})`, which vanishes
-(`TopPair.singularHomologyδ_eq_zero_of_contractibleSpace`).
+The vanishing comes from the sublevel $`\{f \le a(1)\}` around the minimum, which is contractible
+({forward}`TauCeti.contractibleSpace_sublevel_projectiveMomentFunction_of_mem_Ioo`): the
+differential is the connecting map of the triple
+$`(\{f \le a(2)\}, \{f \le a(1)\}, \{f \le a(0)\})`, and it factors through the connecting map of
+the pair $`(\{f \le a(2)\}, \{f \le a(1)\})`, which vanishes
+({name}`TopPair.singularHomologyδ_eq_zero_of_contractibleSpace`).
 
-The real projective plane, where with integer coefficients the first differential from `(-4, 2)`
-to `(-2, 1)` is multiplication by `±2` after identifying its source and target with `ℤ`, is
-studied in the module
-`TauCeti.Geometry.Manifold.Morse.Examples.RealProjectivePlane`.
+The real projective plane, where with integer coefficients the first differential from $`(-4, 2)` to
+$`(-2, 1)` is multiplication by $`\pm2` after identifying its source and target with $`\mathbb{Z}`,
+is studied in the module
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.RealProjectivePlane`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3 and §4.
-* J. McCleary, *A User's Guide to Spectral Sequences*, 2nd ed., Cambridge University Press, 2001,
+* J. McCleary, _A User's Guide to Spectral Sequences_, 2nd ed., Cambridge University Press, 2001,
   §2.2.
 -/
 
@@ -68,8 +74,9 @@ variable {N : ℕ} {w : Fin (N + 1) → ℝ}
 
 variable {A : Type*} [Category A] [Abelian A] [HasCoproducts.{0} A] (R : A)
 
-/-- The relative homology across a band of the moment function on `ℝℙᴺ` whose only critical value
-is `w k`, as a coproduct over the critical points of index `n` on that level. -/
+/-- The relative homology across a band of the moment function on $`\mathbb{RP}^N` whose only
+critical value is {lean}`w k`, as a coproduct over the critical points of index {lean}`n` on that
+level. -/
 private theorem nonempty_singularHomology_sublevelPair_iso_sigma (hw : StrictMono w) {s t : ℝ}
     (k : Fin (N + 1)) (hs : s < w k) (ht : w k < t) (hcrit : ∀ i, w i ∈ Icc s t → i = k)
     (n : ℕ) :
@@ -87,8 +94,8 @@ private theorem nonempty_singularHomology_sublevelPair_iso_sigma (hw : StrictMon
   rw [projectiveMomentFunction_mk_single] at hxst ⊢
   rw [hcrit j hxst]
 
-/-- Across a band of the moment function on `ℝℙᴺ` whose only critical value is `w k`, the relative
-homology in degree `k` is one copy of the coefficients. -/
+/-- Across a band of the moment function on $`\mathbb{RP}^N` whose only critical value is
+{lean}`w k`, the relative homology in degree {lean}`k` is one copy of the coefficients. -/
 private theorem nonempty_singularHomology_sublevelPair_iso (hw : StrictMono w) {s t : ℝ}
     (k : Fin (N + 1)) (hs : s < w k) (ht : w k < t) (hcrit : ∀ i, w i ∈ Icc s t → i = k) :
     Nonempty ((sublevelPair (projectiveMomentFunction ℝ w) (hs.trans ht).le).singularHomology
@@ -105,8 +112,8 @@ private theorem nonempty_singularHomology_sublevelPair_iso (hw : StrictMono w) {
       uniq := fun p ↦ Subtype.ext (Subtype.ext ((Set.ext_iff.1 hk p.val.val).1 p.val.property)) }
   exact ⟨e ≪≫ coproductUniqueIso _⟩
 
-/-- Across a band of the moment function on `ℝℙᴺ` whose only critical value is `w k`, the relative
-homology vanishes in every degree other than `k`. -/
+/-- Across a band of the moment function on $`\mathbb{RP}^N` whose only critical value is
+{lean}`w k`, the relative homology vanishes in every degree other than {lean}`k`. -/
 private theorem isZero_singularHomology_sublevelPair (hw : StrictMono w) {s t : ℝ}
     (k : Fin (N + 1)) (hs : s < w k) (ht : w k < t) (hcrit : ∀ i, w i ∈ Icc s t → i = k) {n : ℕ}
     (hn : n ≠ k) :
@@ -130,12 +137,12 @@ private theorem eq_of_mem_Icc (ha : Monotone a)
     ∀ i, w i ∈ Icc (a k) (a ((k : ℕ) + 1)) → i = k := fun i hi ↦
   Fin.ext (by exact_mod_cast ((ha.mem_Icc_iff_eq_of_mem_Ioo (hcut i)).1 hi).symm)
 
-/-- **The first page of the critical-band spectral sequence of `ℝℙᴺ`.** Let `f` be the moment
-function on `ℝℙᴺ` with weights `w`, and let `a` be a monotone sequence with
-`a k < w k < a (k + 1)` for `k = 0, …, N`, so that the band `f⁻¹[a k, a (k + 1)]` contains the
-critical point `[eₖ]` of index `k` and no other. On the first page of the spectral sequence of the
-filtration `q ↦ {f ≤ a q}`, the object at `(-2k, k)`, of total degree `-k`, is one copy of the
-coefficients. -/
+/-- *The first page of the critical-band spectral sequence of $`\mathbb{RP}^N`.* Let $`f` be the
+moment function on $`\mathbb{RP}^N` with weights {lean}`w`, and let {lean}`a` be a monotone sequence
+with $`a(k) < w(k) < a(k + 1)` for $`k = 0, \ldots, N`, so that the band $`f^{-1}[a k, a (k + 1)]`
+contains the critical point $`[e_k]` of index {lean}`k` and no other. On the first page of the
+spectral sequence of the filtration $`q \mapsto \{f \le a(q)\}`, the object at $`(-2k, k)`, of total
+degree $`-k`, is one copy of the coefficients. -/
 theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction
     (ha : Monotone a) (hcut : ∀ k : Fin (N + 1), w k ∈ Ioo (a k) (a ((k : ℕ) + 1)))
     (k : Fin (N + 1)) :
@@ -148,10 +155,10 @@ theorem nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFu
     ((sublevel_mono (projectiveMomentFunction ℝ w)).comp ha) _ _ _ rfl rfl _ rfl k
       (by push_cast; ring) ≪≫ e⟩
 
-/-- **The first page of the critical-band spectral sequence of `ℝℙᴺ` away from the critical
-points.** Under the hypotheses of
-`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, every
-object of the first page other than those at `(-2k, k)`, `k ≤ N`, is zero. -/
+/-- *The first page of the critical-band spectral sequence of $`\mathbb{RP}^N` away from the
+critical points.* Under the hypotheses of
+{name}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`,
+every object of the first page other than those at $`(-2k, k)`, $`k \le N`, is zero. -/
 theorem isZero_filteredSpaceSpectralSequence_page_two_X_projectiveMomentFunction
     (ha : Monotone a) (hcut : ∀ k : Fin (N + 1), w k ∈ Ioo (a k) (a ((k : ℕ) + 1)))
     (pq : ℤ × ℤ) (hpq : ∀ k : Fin (N + 1), pq ≠ (-(2 * (k : ℕ) : ℤ), ((k : ℕ) : ℤ))) :
@@ -180,39 +187,40 @@ theorem isZero_filteredSpaceSpectralSequence_page_two_X_projectiveMomentFunction
     rw [projectiveMomentFunction_mk_single] at hfx
     exact hq k ((ha.mem_Icc_iff_eq_of_mem_Ioo (hcut k)).1 hfx).symm
 
-/-- **The sublevel around the minimum is contractible.** Under the hypotheses of
-`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, the
-sublevel `{f ≤ a 1}` of the moment function on `ℝℙᴺ`, which contains the minimum `[e₀]` and no
-other critical point, is contractible. -/
+/-- *The sublevel around the minimum is contractible.* Under the hypotheses of
+{name}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, the
+sublevel $`\{f \le a(1)\}` of the moment function on $`\mathbb{RP}^N`, which contains the minimum
+$`[e_0]` and no other critical point, is contractible. -/
 theorem contractibleSpace_sublevel_projectiveMomentFunction_of_mem_Ioo (ha : Monotone a)
     (hcut : ∀ k : Fin (N + 1), w k ∈ Ioo (a k) (a ((k : ℕ) + 1))) :
     ContractibleSpace {x : ℙ ℝ (Fin (N + 1) → ℝ) | projectiveMomentFunction ℝ w x ≤ a 1} :=
   contractibleSpace_sublevel_projectiveMomentFunction (k := 0) (by simpa using (hcut 0).2.le)
     fun i hi ↦ (ha (by have := Fin.val_ne_zero_iff.2 hi; omega)).trans_lt (hcut i).1
 
-/-- The sublevel triple `({f ≤ a 2}, {f ≤ a 1}, {f ≤ a 0})` of the moment function on `ℝℙᴺ`. -/
+/-- The sublevel triple $`(\{f \le a(2)\}, \{f \le a(1)\}, \{f \le a(0)\})` of the moment function
+on $`\mathbb{RP}^N`. -/
 private abbrev lowerTriple (w : Fin (N + 1) → ℝ) (ha : Monotone a) : TopTriple :=
   TopTriple.ofInclusions (X := TopCat.of (ℙ ℝ (Fin (N + 1) → ℝ)))
     ((sublevel_mono (projectiveMomentFunction ℝ w)).comp ha (by norm_num : (0 : ℤ) ≤ 1))
     ((sublevel_mono (projectiveMomentFunction ℝ w)).comp ha (by norm_num : (1 : ℤ) ≤ 2))
 
-/-- The object at `(0, 0)` on the first page is `H₀({f ≤ a 1}, {f ≤ a 0})`. -/
+/-- The object at $`(0, 0)` on the first page is $`H_0(\{f \le a(1)\}, \{f \le a(0)\})`. -/
 private def firstPageXZeroIso (ha : Monotone a) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of (ℙ ℝ (Fin (N + 1) → ℝ))) R
       ((sublevel_mono (projectiveMomentFunction ℝ w)).comp ha)).page 2).X (0, 0) ≅
       (TopTriple.innerPair.obj (lowerTriple w ha)).singularHomology R 0 :=
   filteredSpaceSpectralSequenceFirstPageXIso R _ (0, 0) 0 1 rfl rfl 0 rfl 0 rfl
 
-/-- The object at `(-2, 1)` on the first page is `H₁({f ≤ a 2}, {f ≤ a 1})`. -/
+/-- The object at $`(-2, 1)` on the first page is $`H_1(\{f \le a(2)\}, \{f \le a(1)\})`. -/
 private def firstPageXOneIso (ha : Monotone a) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of (ℙ ℝ (Fin (N + 1) → ℝ))) R
       ((sublevel_mono (projectiveMomentFunction ℝ w)).comp ha)).page 2).X (-2, 1) ≅
       (TopTriple.outerPair.obj (lowerTriple w ha)).singularHomology R 1 :=
   filteredSpaceSpectralSequenceFirstPageXIso R _ (-2, 1) 1 2 rfl rfl (-1) rfl 1 rfl
 
-/-- **The first differential into the minimum vanishes.** Under the hypotheses of
-`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, for any
-coefficients, the differential from `(-2, 1)` to `(0, 0)` on the first page is zero. -/
+/-- *The first differential into the minimum vanishes.* Under the hypotheses of
+{name}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, for
+any coefficients, the differential from $`(-2, 1)` to $`(0, 0)` on the first page is zero. -/
 theorem filteredSpaceSpectralSequence_page_two_d_neg_two_one_eq_zero_projectiveMomentFunction
     (ha : Monotone a) (hcut : ∀ k : Fin (N + 1), w k ∈ Ioo (a k) (a ((k : ℕ) + 1))) :
     ((filteredSpaceSpectralSequence (Y := TopCat.of (ℙ ℝ (Fin (N + 1) → ℝ))) R
@@ -236,10 +244,10 @@ theorem filteredSpaceSpectralSequence_page_two_d_neg_two_one_eq_zero_projectiveM
     exact zero_comp
   rw [h, hδ, zero_comp, comp_zero]
 
-/-- **The second page of `ℝℙᴺ` at the minimum is one copy of the coefficients.** Under the
+/-- *The second page of $`\mathbb{RP}^N` at the minimum is one copy of the coefficients.* Under the
 hypotheses of
-`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, for any
-coefficients, the object at `(0, 0)` on the second page (numbered `3`) is one copy of the
+{name}`TauCeti.nonempty_filteredSpaceSpectralSequence_page_two_X_iso_projectiveMomentFunction`, for
+any coefficients, the object at $`(0, 0)` on the second page (numbered $`3`) is one copy of the
 coefficients. -/
 theorem nonempty_filteredSpaceSpectralSequence_page_three_X_zero_iso_projectiveMomentFunction
     (ha : Monotone a) (hcut : ∀ k : Fin (N + 1), w k ∈ Ioo (a k) (a ((k : ℕ) + 1))) :

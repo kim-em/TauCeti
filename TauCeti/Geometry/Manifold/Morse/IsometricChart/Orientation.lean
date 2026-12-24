@@ -14,26 +14,30 @@ import TauCeti.Analysis.InnerProductSpace.Reflection
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Euclidean
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation-preserving isometric Morse charts
 
-An isometric Morse chart is a local Riemannian isometry and open embedding `φ : U → M` from an open
-subset `U` of a Euclidean space `V`, in which a function `g` on `M` is the quadratic model
-`f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - x₀⟩² / 2` for an orthonormal basis `(eᵢ)` of `V`, centred at `x₀ ∈ U`. For
-oriented `M` and `V`, there is one inside `φ` which preserves orientation at every point, with the
-same centre and quadratic model
-(`TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`).
+An isometric Morse chart is a local Riemannian isometry and open embedding $`\varphi : U \to M` from
+an open subset $`U` of a Euclidean space $`V`, in which a function $`g` on $`M` is the quadratic
+model $`f_0 + \sum_i a_i \langle e_i, y - x_0\rangle^2 / 2` for an orthonormal basis $`(e_i)` of
+$`V`, centred at $`x_0 \in U`. For oriented $`M` and $`V`, there is one inside $`\varphi` which
+preserves orientation at every point, with the same centre and quadratic model
+({forward}`TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`).
 
-Orientation preservation and reversal are open conditions, so `φ` does one of them on a ball about
-`x₀`. In the second case it is precomposed with the reflection of `V` about `x₀` in the hyperplane
-orthogonal to one of the basis vectors, which has determinant `-1` and leaves the diagonal
-quadratic model unchanged.
+Orientation preservation and reversal are open conditions, so $`\varphi` does one of them on a ball
+about $`x_0`. In the second case it is precomposed with the reflection of $`V` about $`x_0` in the
+hyperplane orthogonal to one of the basis vectors, which has determinant $`-1` and leaves the
+diagonal quadratic model unchanged.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`: an orientation-preserving
-  isometric Morse chart with the same centre and quadratic model inside a given one.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`: an
+  orientation-preserving isometric Morse chart with the same centre and quadratic model inside a
+  given one.
 -/
 
 public section
@@ -52,9 +56,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {n : ℕ} [Fact (finrank ℝ V = n)] {ι : Type*} [Fintype ι]
 
-/-- The reflection `A` of `V` about `x₀` in the hyperplane orthogonal to a vector `eᵢ₀` of an
-orthonormal basis `(eᵢ)` fixes `x₀`, leaves the quadratic model `∑ᵢ aᵢ ⟨eᵢ, y - x₀⟩² / 2`
-unchanged, since it only changes the sign of `⟨eᵢ₀, y - x₀⟩`, and has determinant `-1`. -/
+/-- The reflection $`A` of {lean}`V` about {lean}`x₀` in the hyperplane orthogonal to a vector
+$`e_{i0}` of an orthonormal basis $`(e_i)` fixes {lean}`x₀`, leaves the quadratic model
+$`\sum_i a_i \langle e_i, y - x_0\rangle^2 / 2` unchanged, since it only changes the sign of
+$`\langle e_{i0}, y - x_0\rangle`, and has determinant $`-1`. -/
 private theorem exists_affineIsometryEquiv_det_fderiv_neg (b : OrthonormalBasis ι ℝ V) (i₀ : ι)
     (a : ι → ℝ) (x₀ : V) :
     ∃ A : V ≃ᵃⁱ[ℝ] V, A x₀ = x₀ ∧
@@ -100,9 +105,10 @@ private theorem exists_affineIsometryEquiv_det_fderiv_neg (b : OrthonormalBasis 
 namespace IsLocalRiemannianIsometry
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ V] in
-/-- Precomposing a chart `φ : U → M` with an affine isometry `A` of `V` fixing `x₀` and preserving
-the quadratic model about `x₀`, restricted to a ball `B` about `x₀` inside `U`, gives a chart
-`φ ∘ R : B → M` with the same properties and the same quadratic model. -/
+/-- Precomposing a chart $`\varphi : U \to M` with an affine isometry {lean}`A` of {lean}`V` fixing
+{lean}`x₀` and preserving the quadratic model about {lean}`x₀`, restricted to a ball $`B` about
+{lean}`x₀` inside {lean}`U`, gives a chart $`\varphi \circ R : B \to M` with the same properties and
+the same quadratic model. -/
 private theorem exists_comp_affineIsometryEquiv {g : M → ℝ} {U : Opens V} {φ : U → M}
     (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ) (hφ' : Topology.IsOpenEmbedding φ)
     (b : OrthonormalBasis ι ℝ V) {a : ι → ℝ} {x₀ : V} {f₀ : ℝ} (hx₀ : x₀ ∈ U)
@@ -141,15 +147,16 @@ private theorem exists_comp_affineIsometryEquiv {g : M → ℝ} {U : Opens V} {�
 
 variable [NeZero n]
 
-/-- **An orientation-preserving isometric Morse chart inside a given one.** Let `φ : U → M` be a
-local Riemannian isometry and open embedding from an open subset `U` of a Euclidean space `V` of
-positive dimension `n`, in which `g ∘ φ` is the quadratic model
-`f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - x₀⟩² / 2` for an orthonormal basis `(eᵢ)` of `V`, with `x₀ ∈ U`. Then, for
-any orientations of `M` and `V`, there is such a chart `φ' : U' → M` with the same quadratic model,
-centred at the same point `x₀ ∈ U'` with `φ' x₀ = φ x₀` and image inside that of `φ`, which
-preserves orientation at every point. It is the restriction of `φ` to a ball about `x₀`, after the
-reflection of `V` about `x₀` in the hyperplane orthogonal to a basis vector `eᵢ₀` if `φ` reverses
-orientation at `x₀`; the quadratic model is invariant under this reflection. -/
+/-- *An orientation-preserving isometric Morse chart inside a given one.* Let $`\varphi : U \to M`
+be a local Riemannian isometry and open embedding from an open subset {lean}`U` of a Euclidean space
+{lean}`V` of positive dimension {lean}`n`, in which $`g \circ \varphi` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, y - x_0\rangle^2 / 2` for an orthonormal basis $`(e_i)` of
+{lean}`V`, with $`x_0 \in U`. Then, for any orientations of {lean}`M` and {lean}`V`, there is such a
+chart $`\varphi' : U' \to M` with the same quadratic model, centred at the same point $`x_0 \in U'`
+with $`\varphi' x_0 = \varphi x_0` and image inside that of {lean}`φ`, which preserves orientation
+at every point. It is the restriction of {lean}`φ` to a ball about {lean}`x₀`, after the reflection
+of {lean}`V` about {lean}`x₀` in the hyperplane orthogonal to a basis vector $`e_{i0}` if {lean}`φ`
+reverses orientation at {lean}`x₀`; the quadratic model is invariant under this reflection. -/
 theorem exists_isOrientationPreservingAt {g : M → ℝ} {U : Opens V} {φ : U → M}
     (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ) (hφ' : Topology.IsOpenEmbedding φ)
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))

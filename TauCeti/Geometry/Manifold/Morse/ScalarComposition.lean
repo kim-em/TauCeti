@@ -11,49 +11,59 @@ public import TauCeti.Geometry.Manifold.Morse.Index
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar reparametrization of manifold Morse functions
 
-For a scalar change of values `φ : ℝ → ℝ`, the differential of `φ ∘ f` is `φ'(f x)` times the
-differential of `f` (`TauCeti.mvfderiv_scalar_comp`), so the critical points of `φ ∘ f` are those
-of `f` together with the points where `f` takes a critical point of `φ`. At a critical point of
-`f` the critical Hessian of `φ ∘ f` is `φ'(f x)` times that of `f`. In particular, when
-`φ'(f x) = 0` it vanishes, so a scalar change with a critical point can turn a nondegenerate
-critical point into a degenerate one. At a point where `φ'(f x) = 0`, whether or not it is a
-critical point of `f`, the second-order chain rule gives the critical Hessian `φ''(f x) df ⊗ df`
-instead; this is how a scalar change turns regular levels of `f` into critical submanifolds of
-`φ ∘ f` (`TauCeti.Geometry.Manifold.Morse.Bott.ScalarComposition`).
+For a scalar change of values $`\varphi : \mathbb{R} \to \mathbb{R}`, the differential of
+$`\varphi \circ f` is $`\varphi'(f x)` times the differential of $`f`
+({name}`TauCeti.mvfderiv_scalar_comp`), so the critical points of $`\varphi \circ f` are those of
+$`f` together with the points where $`f` takes a critical point of $`\varphi`. At a critical point
+of $`f` the critical Hessian of $`\varphi \circ f` is $`\varphi'(f x)` times that of $`f`. In
+particular, when $`\varphi'(f x) = 0` it vanishes, so a scalar change with a critical point can turn
+a nondegenerate critical point into a degenerate one. At a point where $`\varphi'(f x) = 0`, whether
+or not it is a critical point of $`f`, the second-order chain rule gives the critical Hessian
+$`\varphi''(f x) df \otimes df` instead; this is how a scalar change turns regular levels of $`f`
+into critical submanifolds of $`\varphi \circ f`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.ScalarComposition`).
 
 A smooth scalar change of values with nonvanishing derivative preserves Morse functions.
 An increasing change preserves the Morse index at a critical point, and at a nondegenerate
 critical point a decreasing change complements it.
-In particular, for a nonnegative Morse exhaustion ρ, the reciprocal function `(1 + ρ)⁻¹`
+In particular, for a nonnegative Morse exhaustion ρ, the reciprocal function $`(1 + \rho)^{-1}`
 is Morse and its indices are complementary to those of ρ. This local statement does not
 assert properness of the reciprocal function or extension to a compactification.
 
 ## Main results
 
-* `TauCeti.criticalPoints_scalar_comp`: the critical points of `φ ∘ f`.
-* `TauCeti.criticalHessian_scalar_comp`: the critical Hessian of `φ ∘ f` at a critical point
-  of `f`.
-* `TauCeti.manifoldMorseIndex_scalar_comp_of_pos`: an increasing scalar change preserves the Morse
-  index at a critical point.
-* `TauCeti.criticalHessian_scalar_comp_apply_of_deriv_eq_zero`: where `φ` is critical at the value
-  `f x`, the critical Hessian of `φ ∘ f` is `φ''(f x) df ⊗ df`.
-* `TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`: there, if
-  `φ''(f x) ≥ 0`, the Morse index of `φ ∘ f` is `0`.
-* `TauCeti.ker_criticalHessian_scalar_comp_of_deriv_eq_zero`: there, if `φ''(f x) ≠ 0` and `x` is
-  a regular point of `f`, the kernel of the critical Hessian of `φ ∘ f` is `ker df`.
-* `TauCeti.manifoldMorseIndex_scalar_comp_eq_one_of_iteratedDeriv_two_neg`: there, if
-  `φ''(f x) < 0` and `x` is a regular point of `f`, the Morse index of `φ ∘ f` is `1`.
-* `TauCeti.IsMorse.scalar_comp`: a scalar change with nonzero derivative preserves Morse functions.
-* `TauCeti.IsMorseOn.const_smul`, `TauCeti.IsMorse.const_smul` and `TauCeti.isMorse_const_smul_iff`:
-  scaling by a nonzero constant preserves Morse functions.
+* {forward}`TauCeti.criticalPoints_scalar_comp`: the critical points of $`\varphi \circ f`.
+* {forward}`TauCeti.criticalHessian_scalar_comp`: the critical Hessian of $`\varphi \circ f` at a
+  critical point of $`f`.
+* {forward}`TauCeti.manifoldMorseIndex_scalar_comp_of_pos`: an increasing scalar change preserves
+  the Morse index at a critical point.
+* {forward}`TauCeti.criticalHessian_scalar_comp_apply_of_deriv_eq_zero`: where $`\varphi` is
+  critical at the value $`f(x)`, the critical Hessian of $`\varphi \circ f` is
+  $`\varphi''(f x) df \otimes df`.
+* {forward}`TauCeti.manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg`: there, if
+  $`\varphi''(f x) \ge 0`, the Morse index of $`\varphi \circ f` is $`0`.
+* {forward}`TauCeti.ker_criticalHessian_scalar_comp_of_deriv_eq_zero`: there, if
+  $`\varphi''(f x) \ne 0` and $`x` is a regular point of $`f`, the kernel of the critical Hessian of
+  $`\varphi \circ f` is $`\ker df`.
+* {forward}`TauCeti.manifoldMorseIndex_scalar_comp_eq_one_of_iteratedDeriv_two_neg`: there, if
+  $`\varphi''(f x) < 0` and $`x` is a regular point of $`f`, the Morse index of $`\varphi \circ f`
+  is $`1`.
+* {forward}`TauCeti.IsMorse.scalar_comp`: a scalar change with nonzero derivative preserves Morse
+  functions.
+* {forward}`TauCeti.IsMorseOn.const_smul`, {forward}`TauCeti.IsMorse.const_smul` and
+  {forward}`TauCeti.isMorse_const_smul_iff`: scaling by a nonzero constant preserves Morse
+  functions.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Sections 3 and 7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Sections 3 and 7.
 -/
 
 public section
@@ -100,8 +110,8 @@ theorem manifoldMorseIndex_scalar_comp_add_manifoldMorseIndex_eq_finrank
 
 end IsManifoldNondegenerateCriticalPoint
 
-/-- A point is critical for `φ ∘ f` exactly when `φ` is critical at `f x` or `x` is critical
-for `f`. -/
+/-- A point is critical for $`\varphi \circ f` exactly when {lean}`φ` is critical at {lean}`f x` or
+{lean}`x` is critical for {lean}`f`. -/
 theorem mem_criticalPoints_scalar_comp_iff_or (hf : MDifferentiableAt I 𝓘(ℝ) f x)
     (hφ : DifferentiableAt ℝ φ (f x)) :
     x ∈ criticalPoints I (φ ∘ f) ↔ deriv φ (f x) = 0 ∨ x ∈ criticalPoints I f := by
@@ -114,14 +124,15 @@ theorem mem_criticalPoints_scalar_comp_iff (hf : MDifferentiableAt I 𝓘(ℝ) f
   rw [mem_criticalPoints_scalar_comp_iff_or hf (differentiableAt_of_deriv_ne_zero hφ'),
     or_iff_right hφ']
 
-/-- The critical points of `φ ∘ f` are the critical points of `f` together with the points where
-`f` takes a critical point of `φ`, that is, a value at which `φ'` vanishes. -/
+/-- The critical points of $`\varphi \circ f` are the critical points of {lean}`f` together with the
+points where {lean}`f` takes a critical point of {lean}`φ`, that is, a value at which $`\varphi'`
+vanishes. -/
 theorem criticalPoints_scalar_comp (hf : MDifferentiable I 𝓘(ℝ) f) (hφ : Differentiable ℝ φ) :
     criticalPoints I (φ ∘ f) = f ⁻¹' {t | deriv φ t = 0} ∪ criticalPoints I f :=
   Set.ext fun x ↦ mem_criticalPoints_scalar_comp_iff_or (hf x) (hφ (f x))
 
-/-- At a critical point of `f`, a scalar change of values scales the critical Hessian by
-`φ'(f x)`. -/
+/-- At a critical point of {lean}`f`, a scalar change of values scales the critical Hessian by
+$`\varphi'(f x)`. -/
 theorem criticalHessian_scalar_comp [I.Boundaryless] (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hφ : ContDiffAt ℝ 2 φ (f x)) (hx : x ∈ criticalPoints I f) :
     criticalHessian I (φ ∘ f) x = deriv φ (f x) • criticalHessian I f x := by
@@ -142,8 +153,9 @@ theorem manifoldMorseIndex_scalar_comp_of_pos [I.Boundaryless] (hf : ContMDiffAt
   exact morseIndex_scalar_comp_of_pos (by simpa using hφ) hf.contDiffAt_comp_extChartAt_symm
     (mem_criticalPoints_iff_fderiv_comp_extChartAt_symm_eq_zero.1 hx) (by simpa using hφ')
 
-/-- Where the value `f x` is a critical point of `φ`, the critical Hessian of `φ ∘ f` at `x` is
-`φ''(f x) df ⊗ df`, whether or not `x` is a critical point of `f`. -/
+/-- Where the value {lean}`f x` is a critical point of {lean}`φ`, the critical Hessian of
+$`\varphi \circ f` at {lean}`x` is $`\varphi''(f x) df \otimes df`, whether or not {lean}`x` is a
+critical point of {lean}`f`. -/
 theorem criticalHessian_scalar_comp_apply_of_deriv_eq_zero [I.Boundaryless]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hφ : ContDiffAt ℝ 2 φ (f x)) (hφ' : deriv φ (f x) = 0)
     (v w : TangentSpace I x) :
@@ -158,8 +170,9 @@ theorem criticalHessian_scalar_comp_apply_of_deriv_eq_zero [I.Boundaryless]
   -- The two sides differ only in reading the model space `E` as `TangentSpace I x`.
   exact h.trans (mul_comm _ _)
 
-/-- Where the value `f x` is a critical point of `φ` with `φ''(f x) ≥ 0`, the Morse index of
-`φ ∘ f` at `x` is `0`: its critical Hessian `φ''(f x) df ⊗ df` is nonnegative. -/
+/-- Where the value {lean}`f x` is a critical point of {lean}`φ` with $`\varphi''(f x) \ge 0`, the
+Morse index of $`\varphi \circ f` at {lean}`x` is $`0`: its critical Hessian
+$`\varphi''(f x) df \otimes df` is nonnegative. -/
 theorem manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg [I.Boundaryless]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hφ : ContDiffAt ℝ 2 φ (f x)) (hφ' : deriv φ (f x) = 0)
     (hφ'' : 0 ≤ iteratedDeriv 2 φ (f x)) :
@@ -174,9 +187,9 @@ theorem manifoldMorseIndex_scalar_comp_eq_zero_of_iteratedDeriv_two_nonneg [I.Bo
     criticalHessian_scalar_comp_apply_of_deriv_eq_zero hf hφ hφ']
   exact mul_nonneg hφ'' (mul_self_nonneg _)
 
-/-- Where the value `f x` is a nondegenerate critical point of `φ` and `x` is a regular point of
-`f`, the kernel of the critical Hessian `φ''(f x) df ⊗ df` of `φ ∘ f` at `x` is the hyperplane
-`ker df`. -/
+/-- Where the value {lean}`f x` is a nondegenerate critical point of {lean}`φ` and {lean}`x` is a
+regular point of {lean}`f`, the kernel of the critical Hessian $`\varphi''(f x) df \otimes df` of
+$`\varphi \circ f` at {lean}`x` is the hyperplane $`\ker df`. -/
 theorem ker_criticalHessian_scalar_comp_of_deriv_eq_zero [I.Boundaryless]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hreg : IsRegularPoint I 𝓘(ℝ) f x)
     (hφ : ContDiffAt ℝ 2 φ (f x)) (hφ' : deriv φ (f x) = 0)
@@ -194,9 +207,10 @@ theorem ker_criticalHessian_scalar_comp_of_deriv_eq_zero [I.Boundaryless]
     exact (mul_eq_zero.1 hvw).resolve_left hφ''
   · rw [hH, hv, zero_mul, mul_zero, zero_apply]
 
-/-- Where the value `f x` is a critical point of `φ` with `φ''(f x) < 0` and `x` is a regular
-point of `f`, the Morse index of `φ ∘ f` at `x` is `1`: its critical Hessian
-`φ''(f x) df ⊗ df` is nonpositive, and its kernel is the hyperplane `ker df`. -/
+/-- Where the value {lean}`f x` is a critical point of {lean}`φ` with $`\varphi''(f x) < 0` and
+{lean}`x` is a regular point of {lean}`f`, the Morse index of $`\varphi \circ f` at {lean}`x` is
+$`1`: its critical Hessian $`\varphi''(f x) df \otimes df` is nonpositive, and its kernel is the
+hyperplane $`\ker df`. -/
 theorem manifoldMorseIndex_scalar_comp_eq_one_of_iteratedDeriv_two_neg [I.Boundaryless]
     [FiniteDimensional ℝ E] (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hreg : IsRegularPoint I 𝓘(ℝ) f x)
     (hφ : ContDiffAt ℝ 2 φ (f x)) (hφ' : deriv φ (f x) = 0)

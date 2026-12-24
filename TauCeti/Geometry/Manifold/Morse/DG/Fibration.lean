@@ -9,95 +9,109 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Augmentation
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Independence
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor
 public import TauCeti.Geometry.Manifold.Morse.DG.CellEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibration comparison of the DG Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient `X`, and `θ : M → Y` a map sending every critical point to one point `y₀`. A
-twisting chain system `S` on the compactified trajectory spaces gives the Barraud–Cornea cocycle
-`m` over the chains `C_*(Ω_{y₀} Y)` on the Moore loops at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`), and a cell chain system `Γ` over `S` on
-the Latour cells, the compactified unstable manifolds, evaluated into the Moore paths starting at
-`y₀`, gives chains `g(x) = e_*(σ x)` of the based path space solving its cocycle equation
-(`TauCeti.IsAdaptedPseudoGradient.linearCombination_evaluatedChain_morseCellEvaluation`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient $`X`, and $`\theta : M \to Y` a map sending every critical point to one point
+$`y_0`. A twisting chain system $`S` on the compactified trajectory spaces gives the Barraud–Cornea
+cocycle $`m` over the chains $`C_*(\Omega_{y_0} Y)` on the Moore loops at $`y_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`), and a cell chain system $`\Gamma`
+over $`S` on the Latour cells, the compactified unstable manifolds, evaluated into the Moore paths
+starting at $`y_0`, gives chains $`g(x) = e_*(\sigma(x))` of the based path space solving its
+cocycle equation
+({name}`TauCeti.IsAdaptedPseudoGradient.linearCombination_evaluatedChain_morseCellEvaluation`).
 
-For a map `p : Z → Y`, the DG local system of `p` at `y₀` is the chain module `C_*(F'_{y₀})` of the
-fibre of the Moore-path replacement `Z' = {(z, γ) | γ starts at p z}` of `p`
-(`TauCeti.fibrationLocalSystem`), and the twisted complex of `m` with coefficients in it, written on
-finitely supported coefficient vectors, is the DG Morse complex `C_*(F'_{y₀}) ⊗ ⟨Crit f⟩`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`). Appending the evaluated Latour
-cells to the points of the fibre gives the **fibration comparison** of Barraud, Damian, Humilière
-and Oancea (`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`)
+For a map $`p : Z \to Y`, the DG local system of $`p` at $`y_0` is the chain module $`C_*(F'_{y_0})`
+of the fibre of the Moore-path replacement
+$`Z' = \{(z, \gamma) \mid \gamma \text{ starts at } p(z)\}` of $`p`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Fibration")}`TauCeti.fibrationLocalSystem`),
+and the twisted complex of $`m` with coefficients in it, written on finitely supported coefficient
+vectors, is the DG Morse complex $`C_*(F'_{y_0}) \otimes \langle \operatorname{Crit}(f) \rangle`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.TwistedComplex")}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`).
+Appending the evaluated Latour cells to the points of the fibre gives the *fibration comparison* of
+Barraud, Damian, Humilière and Oancea
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`)
 
-`Ψ : C_*(F'_{y₀}) ⊗ ⟨Crit f⟩ → C_*(Z')`,  `σ ⊗ x ↦ append_*(σ × g(x))`,
+$`\Psi : C_*(F'_{y_0}) \otimes \langle \operatorname{Crit}(f) \rangle \to C_*(Z')`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`,
 
-a chain map (`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison_coefficientDifferential`)
-natural in maps over `Y` (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange`).
+a chain map
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison_coefficientDifferential`)
+natural in maps over $`Y` (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange)}`cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange`).
 The fibration theorem of Barraud, Damian, Humilière and Oancea (their Theorem 7.2.1) says that for
-`Y = M` and `θ` homotopic to the identity, `Ψ` is a quasi-isomorphism for every Hurewicz fibration
-`p`, so that the DG Morse homology of `M` with coefficients in the chains on the fibre is the
-homology of the total space `Z' ≃ Z`. That theorem is not proved here.
+$`Y = M` and $`\theta` homotopic to the identity, $`\Psi` is a quasi-isomorphism for every Hurewicz
+fibration $`p`, so that the DG Morse homology of $`M` with coefficients in the chains on the fibre
+is the homology of the total space $`Z' \simeq Z`. That theorem is not proved here.
 
-Following Brown, this reduces to the path-loop fibration. The Barraud–Cornea cocycle is a
-twisting cocycle on the finitely many critical points, so its free module
-`K_m = ⟨Crit f⟩ ⊗ C_*(Ω_{y₀} Y)` is semi-free
-(`TauCeti.TwistingCocycle.wellFounded_mem_support_toRowFinite`). Suppose that the
-DG Morse complex with coefficients in the loop chains themselves, the DG local system of the
-path-loop fibration `Ω_{y₀} Y → P_{y₀} Y → Y`, has the homology of the contractible total space
-`P_{y₀} Y`: the augmentation `u ↦ ε(g(u))` is a quasi-isomorphism from `K_m` onto the ground ring.
-Since `P_{y₀} Y` is contractible, `g : K_m → C_*(P_{y₀} Y)` is then a quasi-isomorphism
-(`TauCeti.exists_differential_eq_and_linearCombination_add_eq_of_augmentation`), so the
+Following Brown, this reduces to the path-loop fibration. The Barraud–Cornea cocycle is a twisting
+cocycle on the finitely many critical points, so its free module
+$`K_m = \langle \operatorname{Crit}(f) \rangle \otimes C_*(\Omega_{y_0} Y)` is semi-free
+({name}`TauCeti.TwistingCocycle.wellFounded_mem_support_toRowFinite`). Suppose that the DG Morse
+complex with coefficients in the loop chains themselves, the DG local system of the path-loop
+fibration $`\Omega_{y_0} Y \to P_{y_0} Y \to Y`, has the homology of the contractible total space
+$`P_{y_0} Y`: the augmentation $`u \mapsto \varepsilon(g(u))` is a quasi-isomorphism from $`K_m`
+onto the ground ring. Since $`P_{y_0} Y` is contractible, $`g : K_m \to C_*(P_{y_0} Y)` is then a
+quasi-isomorphism
+({name}`TauCeti.exists_differential_eq_and_linearCombination_add_eq_of_augmentation`), so the
 Barraud–Cornea cocycle with the evaluated Latour cells is a Brown model
-(`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`) whose fibration comparison is `Ψ`
-(`TauCeti.IsAdaptedPseudoGradient.fibrationComparison_morseBrownModel`). Brown's theorem for every
-Brown model then makes `Ψ` a quasi-isomorphism for every map `p` whose Moore-path replacement has
-its end points in a CW complex containing the path component of `y₀` (in the namespace
-`TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`) whose fibration comparison is $`\Psi`
+({forward}`TauCeti.IsAdaptedPseudoGradient.fibrationComparison_morseBrownModel`). Brown's theorem
+for every Brown model then makes $`\Psi` a quasi-isomorphism for every map $`p` whose Moore-path
+replacement has its end points in a CW complex containing the path component of $`y_0` (in the
+namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`).
 
 The hypothesis on the path-loop fibration reduces to a statement about the DG Morse complex alone
-when some critical point `q` lies below all the others, `ind q < ind x` for `x ≠ q`, and its Latour
-cell, a point, carries a chain of unit augmentation. The evaluated cells of the other critical
-points then have positive degree, so `ε(g(u))` only sees the coefficient of `u` at `q`. If the
-entries `m x q` of the cocycle have augmentation zero and every cycle of `K_m` whose coefficient at
-`q` has augmentation zero is a boundary, the augmentation `u ↦ ε(g(u))` is a quasi-isomorphism
-(`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`, in the
-namespace `TauCeti.IsAdaptedPseudoGradient`). The circle and the spheres are the examples
-(`TauCeti.Geometry.Manifold.Morse.DG.Circle.Fibration`,
-`TauCeti.Geometry.Manifold.Morse.DG.Sphere.Fibration`).
+when some critical point $`q` lies below all the others,
+$`\operatorname{ind}(q) < \operatorname{ind}(x)` for $`x \ne q`, and its Latour cell, a point,
+carries a chain of unit augmentation. The evaluated cells of the other critical points then have
+positive degree, so $`\varepsilon(g(u))` only sees the coefficient of $`u` at $`q`. If the entries
+$`m(x, q)` of the cocycle have augmentation zero and every cycle of $`K_m` whose coefficient at $`q`
+has augmentation zero is a boundary, the augmentation $`u \mapsto \varepsilon(g(u))` is a
+quasi-isomorphism
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The circle and the spheres are the
+examples ({module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Circle.Fibration`,
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.Fibration`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseFibrationComparison`: the map `C_*(F'_{y₀}) ⊗ ⟨Crit f⟩ → C_*(Z')`,
-  `σ ⊗ x ↦ append_*(σ × g(x))`.
-* `morseBrownModel`: the Barraud–Cornea cocycle with the evaluated Latour cells, as a Brown model,
-  when the path-loop fibration has the homology of a point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison)}`morseFibrationComparison`:
+  the map $`C_*(F'_{y_0}) \otimes \langle \operatorname{Crit}(f) \rangle \to C_*(Z')`,
+  $`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrownModel)}`morseBrownModel`: the
+  Barraud–Cornea cocycle with the evaluated Latour cells, as a Brown model, when the path-loop
+  fibration has the homology of a point.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseFibrationComparison_coefficientDifferential`: the comparison commutes with the
-  differentials.
-* `cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange`: followed by the
-  projection to `Z`, it is natural in maps over `Y`.
-* `fibrationComparison_morseBrownModel`: the fibration comparison of the Brown model is the Morse
-  fibration comparison.
-* `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`: when the path-loop
-  fibration has the homology of a point, the Morse fibration comparison is a quasi-isomorphism for
-  every map whose Moore-path replacement ends in a CW complex containing the path component of
-  `y₀`.
-* `exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`: the
-  hypothesis on the path-loop fibration, from a critical point of minimal index at which the cycles
-  with augmentation zero are boundaries.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison_coefficientDifferential)}`morseFibrationComparison_coefficientDifferential`:
+  the comparison commutes with the differentials.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange)}`cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange`:
+  followed by the projection to $`Z`, it is natural in maps over $`Y`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.fibrationComparison_morseBrownModel)}`fibrationComparison_morseBrownModel`:
+  the fibration comparison of the Brown model is the Morse fibration comparison.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq`:
+  when the path-loop fibration has the homology of a point, the Morse fibration comparison is a
+  quasi-isomorphism for every map whose Moore-path replacement ends in a CW complex containing the
+  path component of $`y_0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`:
+  the hypothesis on the path-loop fibration, from a critical point of minimal index at which the
+  cycles with augmentation zero are boundaries.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1).
 -/
@@ -131,13 +145,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The fibration comparison -/
 
-/-- The **fibration comparison** of the DG Morse complex, for a cell chain system `Γ` on the Latour
-cells and a map `p : Z → Y`: the map `C_*(F'_{y₀}) ⊗ ⟨Crit f⟩ → C_*(Z')` from the DG Morse complex
-with coefficients in the DG local system `C_*(F'_{y₀})` of `p`, written on finitely supported
-coefficient vectors, to the chains on the total space `Z'` of the Moore-path replacement of `p`. A
-coefficient `σ` at the critical point `x` goes to the push-forward, along appending paths from `y₀`
-to the points of the fibre, of the cross product of `σ` with the evaluation into the Moore paths
-from `y₀` of the chain of the Latour cell of `x`. -/
+/-- The *fibration comparison* of the DG Morse complex, for a cell chain system {lean}`Γ` on the
+Latour cells and a map $`p : Z \to Y`: the map
+$`C_*(F'_{y_0}) \otimes \langle \operatorname{Crit}(f) \rangle \to C_*(Z')` from the DG Morse
+complex with coefficients in the DG local system $`C_*(F'_{y_0})` of {lean}`p`, written on finitely
+supported coefficient vectors, to the chains on the total space $`Z'` of the Moore-path replacement
+of {lean}`p`. A coefficient $`\sigma` at the critical point $`x` goes to the push-forward, along
+appending paths from {lean}`y₀` to the points of the fibre, of the cross product of $`\sigma` with
+the evaluation into the Moore paths from {lean}`y₀` of the chain of the Latour cell of $`x`. -/
 def morseFibrationComparison {Z : Type u} [TopologicalSpace Z] (p : C(Z, Y)) :
     (criticalPoints 𝓘(ℝ, E) f →₀
         cubicalChainModule (MooreReplacement.Fiber p y₀) (MooreLoopSpace Y y₀) R) →ₗ[R]
@@ -146,15 +161,15 @@ def morseFibrationComparison {Z : Type u} [TopologicalSpace Z] (p : C(Z, Y)) :
     (MooreReplacement.Fiber.appendFromMap p y₀)
 
 /-- The fibration comparison is the pairing of coefficient vectors with the evaluated Latour cells
-along appending paths from `y₀` to the points of the fibre. -/
+along appending paths from {lean}`y₀` to the points of the fibre. -/
 theorem morseFibrationComparison_def {Z : Type u} [TopologicalSpace Z] (p : C(Z, Y)) :
     hX.morseFibrationComparison h hf hc hdense hθ K Γ p =
       coefficientPairing (Γ.evaluatedChain (hX.morseCellEvaluation h hf hc hdense hθ) K)
         (MooreReplacement.Fiber.appendFromMap p y₀) :=
   (rfl)
 
-/-- The comparison of a coefficient `σ` at a single critical point `x` appends the evaluated chain
-of the Latour cell of `x` to `σ`. -/
+/-- The comparison of a coefficient {lean}`σ` at a single critical point {lean}`x` appends the
+evaluated chain of the Latour cell of {lean}`x` to {lean}`σ`. -/
 @[simp]
 theorem morseFibrationComparison_single {Z : Type u} [TopologicalSpace Z] (p : C(Z, Y))
     (x : criticalPoints 𝓘(ℝ, E) f)
@@ -164,10 +179,10 @@ theorem morseFibrationComparison_single {Z : Type u} [TopologicalSpace Z] (p : C
         (Γ.evaluatedChain (hX.morseCellEvaluation h hf hc hdense hθ) K x) :=
   coefficientPairing_single _ _ x σ
 
-/-- **The fibration comparison commutes with the differentials**: it sends the differential of the
+/-- *The fibration comparison commutes with the differentials*: it sends the differential of the
 DG Morse complex, the twisted differential of the Barraud–Cornea cocycle with coefficients in the
-DG local system `C_*(F'_{y₀})` of `p`, to the boundary of chains on the total space of the
-Moore-path replacement of `p`. -/
+DG local system $`C_*(F'_{y_0})` of {lean}`p`, to the boundary of chains on the total space of the
+Moore-path replacement of {lean}`p`. -/
 theorem morseFibrationComparison_coefficientDifferential {Z : Type u} [TopologicalSpace Z]
     (p : C(Z, Y))
     (u : criticalPoints 𝓘(ℝ, E) f →₀
@@ -182,11 +197,12 @@ theorem morseFibrationComparison_coefficientDifferential {Z : Type u} [Topologic
     (hX.linearCombination_evaluatedChain_morseCellEvaluation h hf hc hdense hθ Γ)
     MooreReplacement.Fiber.appendFromMap_op_smul u
 
-/-- **Naturality of the fibration comparison in maps over `Y`.** Let `g : Z → Z''` be a map over
-`Y`, from `p` to `p''`. Followed by the projections of the total spaces of the replacements to
-`Z''` and to `Z`, the comparison of `p''` on the coefficients pushed forward along the induced map
-of fibres (the map `TauCeti.fibrationLocalSystemMap` of DG local systems) is the push-forward
-along `g` of the comparison of `p`. -/
+/-- *Naturality of the fibration comparison in maps over {lean}`Y`.* Let $`g : Z \to Z''` be a map
+over {lean}`Y`, from {lean}`p` to {lean}`p''`. Followed by the projections of the total spaces of
+the replacements to {lean}`Z''` and to {lean}`Z`, the comparison of {lean}`p''` on the coefficients
+pushed forward along the induced map of fibres (the map
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Fibration")}`TauCeti.fibrationLocalSystemMap`
+of DG local systems) is the push-forward along {lean}`g` of the comparison of {lean}`p`. -/
 theorem cubicalChainModuleLinearMap_proj_morseFibrationComparison_mapRange {Z Z'' : Type u}
     [TopologicalSpace Z] [TopologicalSpace Z''] {p : C(Z, Y)} {p'' : C(Z'', Y)} (g : C(Z, Z''))
     (hg : p''.comp g = p)
@@ -220,12 +236,12 @@ variable
             Γ.evaluatedChain (hX.morseCellEvaluation h hf hc hdense hθ) K) u' +
           (loopChainAugmentation Y y₀ R).bimoduleDifferential w' = w)
 
-/-- **The Brown model of a Morse function.** The Barraud–Cornea cocycle of `S`, with the
-evaluations into the Moore paths from `y₀` of the chains of a cell chain system `Γ` on the Latour
-cells, is a Brown model at `y₀` as soon as the path-loop fibration has the homology of a point: the
-hypothesis `hε` says that the augmentation `u ↦ ε(g(u))` of the evaluated cells is a
-quasi-isomorphism from the free module `K_m`, the DG Morse complex with coefficients in the loop
-chains, onto the ground ring. -/
+/-- *The Brown model of a Morse function.* The Barraud–Cornea cocycle of {lean}`S`, with the
+evaluations into the Moore paths from {lean}`y₀` of the chains of a cell chain system {lean}`Γ` on
+the Latour cells, is a Brown model at {lean}`y₀` as soon as the path-loop fibration has the homology
+of a point: the hypothesis {lean}`hε` says that the augmentation $`u \mapsto \varepsilon(g(u))` of
+the evaluated cells is a quasi-isomorphism from the free module $`K_m`, the DG Morse complex with
+coefficients in the loop chains, onto the ground ring. -/
 def morseBrownModel : BrownModel Y y₀ K R (criticalPoints 𝓘(ℝ, E) f) ind where
   cocycle := (hX.barraudCorneaCocycle hf hdense hθ hc S).toRowFinite
   wellFounded := TwistingCocycle.wellFounded_mem_support_toRowFinite _
@@ -258,8 +274,8 @@ theorem morseBrownModel_cocycle_m_eq_zero {x y : criticalPoints 𝓘(ℝ, E) f}
   rw [morseBrownModel_cocycle, TwistingCocycle.toRowFinite_m]
   exact (hX.barraudCorneaCocycle hf hdense hθ hc S).m_eq_zero_of_le hxy
 
-/-- **The fibration comparison of the Brown model of a Morse function is the Morse fibration
-comparison**: both append the evaluated Latour cells to the points of the fibre. -/
+/-- *The fibration comparison of the Brown model of a Morse function is the Morse fibration
+comparison*: both append the evaluated Latour cells to the points of the fibre. -/
 @[simp]
 theorem fibrationComparison_morseBrownModel {Z : Type u} [TopologicalSpace Z] (p : C(Z, Y)) :
     (hX.morseBrownModel h hf hc hdense hθ K Γ hε).fibrationComparison p =
@@ -269,9 +285,10 @@ theorem fibrationComparison_morseBrownModel {Z : Type u} [TopologicalSpace Z] (p
 
 /-! ### The path-loop hypothesis from a critical point of minimal index -/
 
-/-- Over a nontrivial ring, the evaluated Latour cell of a critical point `x` has augmentation zero
-when `ind q < ind x` and the cell of `q` has unit augmentation: the evaluated cell of `x` has degree
-`-ind x`, and a unit augmentation at `q` forces `ind q = 0`. -/
+/-- Over a nontrivial ring, the evaluated Latour cell of a critical point {lean}`x` has augmentation
+zero when {lean}`ind q < ind x` and the cell of {lean}`q` has unit augmentation: the evaluated cell
+of {lean}`x` has degree {lean}`-ind x`, and a unit augmentation at {lean}`q` forces
+{lean}`ind q = 0`. -/
 private theorem cubicalChainModuleAugmentation_evaluatedChain_eq_zero_of_lt
     {q x : criticalPoints 𝓘(ℝ, E) f} (hqx : ind q < ind x)
     (hΓ : IsUnit (NormalizedCubicalChain.augment _ R (Γ.chain q 0))) :
@@ -289,9 +306,9 @@ private theorem cubicalChainModuleAugmentation_evaluatedChain_eq_zero_of_lt
     exact Subsingleton.elim _ _
   · exact hx
 
-/-- The augmentation of the image of `v` in the chains on the based path space only sees the
-coefficient of `v` at `q`, when the other critical points have index above `ind q`: their evaluated
-cells have augmentation zero. -/
+/-- The augmentation of the image of {lean}`v` in the chains on the based path space only sees the
+coefficient of {lean}`v` at {lean}`q`, when the other critical points have index above
+{lean}`ind q`: their evaluated cells have augmentation zero. -/
 private theorem bimoduleOf_symm_linearCombination_evaluatedChain_of_lt
     {q : criticalPoints 𝓘(ℝ, E) f} (hq : ∀ x, x ≠ q → ind q < ind x)
     (hΓ : IsUnit (NormalizedCubicalChain.augment _ R (Γ.chain q 0)))
@@ -311,15 +328,16 @@ private theorem bimoduleOf_symm_linearCombination_evaluatedChain_of_lt
       hX.cubicalChainModuleAugmentation_evaluatedChain_eq_zero_of_lt h hf hc hdense hθ K Γ
         (hq x hx) hΓ, mul_zero]
 
-/-- **The path-loop hypothesis of the Morse Brown model from a critical point of minimal index.**
-Let `q` be a critical point with `ind q < ind x` for every other critical point `x`, whose Latour
-cell carries a chain of unit augmentation, as the point `{q}` carrying its fundamental class does,
-and suppose that every entry `m x q` of the Barraud–Cornea cocycle ending at `q` has augmentation
-zero. If every cycle `u` of the DG Morse complex with coefficients in the loop chains
-`C_*(Ω_{y₀} Y)` whose coefficient of `q` has augmentation zero is a boundary, then the augmentation
-`u ↦ ε(g(u))` of the evaluated Latour cells is a quasi-isomorphism from that complex onto the
-ground ring: every relative cycle `(u, w)` is a relative boundary. This is the hypothesis `hε` of
-`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
+/-- *The path-loop hypothesis of the Morse Brown model from a critical point of minimal index.* Let
+{lean}`q` be a critical point with $`\operatorname{ind}(q) < \operatorname{ind}(x)` for every other
+critical point $`x`, whose Latour cell carries a chain of unit augmentation, as the point $`\{q\}`
+carrying its fundamental class does, and suppose that every entry $`m(x, q)` of the Barraud–Cornea
+cocycle ending at {lean}`q` has augmentation zero. If every cycle {lean}`u` of the DG Morse complex
+with coefficients in the loop chains $`C_*(\Omega_{y_0} Y)` whose coefficient of {lean}`q` has
+augmentation zero is a boundary, then the augmentation $`u \mapsto \varepsilon(g(u))` of the
+evaluated Latour cells is a quasi-isomorphism from that complex onto the ground ring: every relative
+cycle $`(u, w)` is a relative boundary. This is the hypothesis hε of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
 theorem exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation
     {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : ∀ x, x ≠ q → ind q < ind x)
@@ -425,14 +443,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R}
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S) {W : Set Y} [CWComplex W]
 
-/-- **Brown's theorem for the Morse fibration comparison.** Suppose that the path-loop fibration
-has the homology of a point (the hypothesis `hε` of
-`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`). Let `W ⊆ Y` be a CW complex containing the
-path component of `y₀`, with Moore paths `τ` from `y₀` to the centres of its cells, and `p : Z → Y`
-a map whose Moore-path replacement has its end points in `W`. Then the Morse fibration comparison
-of `p` is a quasi-isomorphism: every relative cycle `(u, w)`, with `D u = 0` and `Ψ u = ∂ w`, is a
-relative boundary `(D u', Ψ u' + ∂ w')`. So the DG Morse complex with coefficients in the DG local
-system of `p` computes the homology of the total space. -/
+/-- *Brown's theorem for the Morse fibration comparison.* Suppose that the path-loop fibration has
+the homology of a point (the hypothesis {lean}`hε` of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`). Let $`W \subseteq Y` be a CW complex
+containing the path component of {lean}`y₀`, with Moore paths {lean}`τ` from {lean}`y₀` to the
+centres of its cells, and $`p : Z \to Y` a map whose Moore-path replacement has its end points in
+{lean}`W`. Then the Morse fibration comparison of {lean}`p` is a quasi-isomorphism: every relative
+cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. So the DG Morse complex with coefficients in the DG local system
+of {lean}`p` computes the homology of the total space. -/
 theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq
     (hε : ∀ u w, rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra Y y₀ R)
         (𝒜 := cubicalChainGrading (MooreLoopSpace Y y₀) R)

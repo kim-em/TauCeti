@@ -9,111 +9,131 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RestrictedCoefficients
 public import TauCeti.Algebra.Homology.DG.Twisted.Transpose
 public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra.Reversal
 public import TauCeti.Geometry.Manifold.Morse.DG.Parametrized
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG Morse cochains and the cochain pullback along a map
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with an adapted
-pseudo-gradient, and `S` a twisting chain system on its trajectory spaces, graded by `ind`. The
-Barraud–Cornea cocycle `m` of `S` (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates
-the broken trajectories into the Moore loops of a space `Y` at `y₀`, through a map `θ : M → Y`
-sending every critical point to `y₀`, and the DG Morse complex is its twisted complex with
-coefficients in a DG local system, a right DG module over `C_*(Ω_{y₀} Y)`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with an adapted
+pseudo-gradient, and $`S` a twisting chain system on its trajectory spaces, graded by
+$`\operatorname{ind}`. The Barraud–Cornea cocycle $`m` of $`S`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) evaluates the broken trajectories
+into the Moore loops of a space $`Y` at $`y_0`, through a map $`\theta : M \to Y` sending every
+critical point to $`y_0`, and the DG Morse complex is its twisted complex with coefficients in a DG
+local system, a right DG module over $`C_*(\Omega_{y_0} Y)`.
 
-The DG Morse **cochains** are the twisted complex of the transpose `mᵀ`
-(`TauCeti.TwistingCocycle.transpose`), the cocycle with values in the graded opposite of
-`C_*(Ω_{y₀} Y)` that runs against the trajectories, on the generators graded by `-ind`. With
-coefficients in a left module `N` this twisted complex is the Hom complex `Hom(K_m, N)` out of the
-semi-free module of `m` (`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`), the cochain side of
-Poincaré duality for DG Morse homology. A DG local system `𝓕` is a right module; the reversal of
-loops `C_*(Ω_{y₀} Y)ᵒᵖ → C_*(Ω_{y₀} Y)` (`TauCeti.loopChainOpReversal`) makes it a left module, and
-carrying `mᵀ` along the reversal gives the **Barraud–Cornea cochain cocycle**
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`), with values in `C_*(Ω_{y₀} Y)`
-itself, whose twisted complexes with coefficients in `𝓕` are those of `mᵀ` with coefficients in `𝓕`
-restricted along the reversal
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), and whose entry from `y`
-to `x` is the reversed chain of trajectories from `x` down to `y`, with the transpose sign
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m`). Its
-twisted complex with coefficients in `𝓕` is the **DG Morse cochain complex**
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplex`), functorial in `𝓕`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplexFunctor`). Like the Barraud–Cornea cocycle,
-the cochain cocycle is natural in the target space: for a based map `g : (Y, y₀) → (Y', y₁)` the
-cochain cocycle for `g ∘ θ` is the image of the one for `θ` under `C_*(Ωg)`
-(`TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCochainCocycle`), and the twisted
-complex of that image with coefficients `𝓖` is the DG Morse cochain complex for `θ` with the
-pulled-back coefficients `g^* 𝓖`
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`).
+The DG Morse *cochains* are the twisted complex of the transpose $`m^T`
+({name}`TauCeti.TwistingCocycle.transpose`), the cocycle with values in the graded opposite of
+$`C_*(\Omega_{y_0} Y)` that runs against the trajectories, on the generators graded by
+$`-\operatorname{ind}`. With coefficients in a left module $`N` this twisted complex is the Hom
+complex $`\operatorname{Hom}(K_m, N)` out of the semi-free module of $`m`
+({name (scope := "TauCeti.Algebra.Homology.DG.Twisted.HomDual")}`TauCeti.TwistingCocycle.dgRightModuleHomComplexIso`),
+the cochain side of Poincaré duality for DG Morse homology. A DG local system $`\mathcal{F}` is a
+right module; the reversal of loops $`C_*(\Omega_{y_0} Y)^{\mathrm{op}} \to C_*(\Omega_{y_0} Y)`
+({name}`TauCeti.loopChainOpReversal`) makes it a left module, and carrying $`m^T` along the reversal
+gives the *Barraud–Cornea cochain cocycle*
+({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`), with values in
+$`C_*(\Omega_{y_0} Y)` itself, whose twisted complexes with coefficients in $`\mathcal{F}` are those
+of $`m^T` with coefficients in $`\mathcal{F}` restricted along the reversal
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), and whose entry from
+$`y` to $`x` is the reversed chain of trajectories from $`x` down to $`y`, with the transpose sign
+({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m`). Its twisted complex with
+coefficients in $`\mathcal{F}` is the *DG Morse cochain complex*
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplex`), functorial in $`\mathcal{F}`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplexFunctor`). Like the Barraud–Cornea
+cocycle, the cochain cocycle is natural in the target space: for a based map
+$`g : (Y, y_0) \to (Y', y_1)` the cochain cocycle for $`g \circ \theta` is the image of the one for
+$`\theta` under $`C_*(\Omega g)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCochainCocycle`), and the
+twisted complex of that image with coefficients $`\mathcal{G}` is the DG Morse cochain complex for
+$`\theta` with the pulled-back coefficients $`g^* \mathcal{G}`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`).
 
-For a continuous map `φ : M → M'` between such manifolds and a continuation chain system `T` on
-the continuation spaces along `φ`, the transpose of the continuation cocycle of `T`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), carried along the reversal of loops,
-is a continuation cocycle between the cochain cocycles running against `T`
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCochainCocycle`). Its continuation map is the
-**cochain continuation map** `C^*(M'; 𝓕) → C^*(M; 𝓕)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom`), natural in the coefficients. For
-`φ` the identity it is the map that Poincaré duality matches with the continuation map of the
-opposite functions.
+For a continuous map $`\varphi : M \to M'` between such manifolds and a continuation chain system
+$`T` on the continuation spaces along $`\varphi`, the transpose of the continuation cocycle of $`T`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), carried along the reversal of
+loops, is a continuation cocycle between the cochain cocycles running against $`T`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCochainCocycle`). Its continuation map
+is the *cochain continuation map* $`C^*(M'; \mathcal{F}) \to C^*(M; \mathcal{F})`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom`), natural in the
+coefficients. For $`\varphi` the identity it is the map that Poincaré duality matches with the
+continuation map of the opposite functions.
 
-For such a map `φ`, the direct map
-`φ_* : H_*(M; g^* 𝓕) → H_*(M'; 𝓕)` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`) is,
-after reading the pulled-back coefficients through the pushed-forward cocycle, the continuation map
-of a single continuation cocycle `ν` (`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`). Its
-transpose `νᵀ` runs backwards (`TauCeti.ContinuationCocycle.transpose`), and carried along the
-reversal of loops it is the **cochain continuation cocycle**
-(`TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle`), from the cochain cocycle of `M'` to
-the image under `C_*(Ωg)` of that of `M`. Its continuation map, followed by the identification of
-coefficients, is the **cochain pullback**
+For such a map $`\varphi`, the direct map
+$`\varphi_* : H_*(M; g^* \mathcal{F}) \to H_*(M'; \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`) is, after reading the pulled-back
+coefficients through the pushed-forward cocycle, the continuation map of a single continuation
+cocycle $`\nu` ({name}`TauCeti.IsAdaptedPseudoGradient.morseDirectCocycle`). Its transpose $`\nu^T`
+runs backwards ({name}`TauCeti.ContinuationCocycle.transpose`), and carried along the reversal of
+loops it is the *cochain continuation cocycle*
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle`), from the cochain cocycle of
+$`M'` to the image under $`C_*(\Omega g)` of that of $`M`. Its continuation map, followed by the
+identification of coefficients, is the *cochain pullback*
 
-`φ^* : C^*(M'; 𝓕) → C^*(M; g^* 𝓕)`
+$`\varphi^* : C^*(M'; \mathcal{F}) \to C^*(M; g^* \mathcal{F})`
 
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`), a morphism of DG Morse cochain
-complexes running against `φ`, natural in the coefficients
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom_naturality`). It does not depend on the
-continuation chain system up to chain homotopy: the parametrized cocycle joining the direct maps of
-two continuation chain systems transposes to a parametrized cocycle between their cochain
-continuation cocycles (`TauCeti.ParametrizedCocycle.transpose`), whence a chain homotopy between
-the cochain pullbacks (`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHomHomotopy`), and the
-same map on DG Morse cohomology
-(`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseCochainPullbackHom_eq`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`), a morphism of DG Morse
+cochain complexes running against $`\varphi`, natural in the coefficients
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom_naturality`). It does not
+depend on the continuation chain system up to chain homotopy: the parametrized cocycle joining the
+direct maps of two continuation chain systems transposes to a parametrized cocycle between their
+cochain continuation cocycles ({name}`TauCeti.ParametrizedCocycle.transpose`), whence a chain
+homotopy between the cochain pullbacks
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHomHomotopy`), and the same map on
+DG Morse cohomology
+({forward}`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseCochainPullbackHom_eq`).
 
 This is the cochain pullback from which Barraud, Damian, Humilière and Oancea build the Umkehr map
-`φ_! = D_M ∘ φ^* ∘ D_{M'}⁻¹` through Poincaré duality. As for the direct map, the continuation chain
-system and the marked homotopy of the chain system of `f` are inputs.
+$`\varphi_! = D_M \circ \varphi^* \circ D_{M'}^{-1}` through Poincaré duality. As for the direct
+map, the continuation chain system and the marked homotopy of the chain system of $`f` are inputs.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `barraudCorneaCochainCocycle`: the transposed Barraud–Cornea cocycle, read through the reversal
-  of loops.
-* `dgMorseCochainComplex`, `dgMorseCochainComplexFunctor`: the DG Morse cochain complex with
-  coefficients in a DG local system, and its functoriality in the coefficients.
-* `morseContinuationCochainCocycle`, `dgMorseCochainContinuationHom`: the transposed continuation
-  cocycle of a continuation chain system along a map, read through the reversal of loops, and its
-  continuation map of DG Morse cochain complexes.
-* `morseDirectCochainCocycle`: the transposed continuation cocycle of the direct map, read through
-  the reversal of loops.
-* `dgMorseCochainPullbackHom`: the cochain pullback `φ^*`.
-* `dgMorseCochainPullbackHomHomotopy`: the chain homotopy between the cochain pullbacks of two
-  continuation chain systems joined by a parametrized chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle)}`barraudCorneaCochainCocycle`:
+  the transposed Barraud–Cornea cocycle, read through the reversal of loops.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplex)}`dgMorseCochainComplex`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplexFunctor)}`dgMorseCochainComplexFunctor`:
+  the DG Morse cochain complex with coefficients in a DG local system, and its functoriality in the
+  coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationCochainCocycle)}`morseContinuationCochainCocycle`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom)}`dgMorseCochainContinuationHom`:
+  the transposed continuation cocycle of a continuation chain system along a map, read through the
+  reversal of loops, and its continuation map of DG Morse cochain complexes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle)}`morseDirectCochainCocycle`:
+  the transposed continuation cocycle of the direct map, read through the reversal of loops.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom)}`dgMorseCochainPullbackHom`:
+  the cochain pullback $`\varphi^*`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHomHomotopy)}`dgMorseCochainPullbackHomHomotopy`:
+  the chain homotopy between the cochain pullbacks of two continuation chain systems joined by a
+  parametrized chain system.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `twistedCochainComplexXEquiv_dgMorseCochainContinuationHom_f`,
-  `dgMorseCochainContinuationHom_naturality`: the cochain continuation map on the underlying
-  functions on the critical points, and its naturality in the coefficients.
-* `barraudCorneaCochainCocycle_m`, `morseContinuationCochainCocycle_ν`,
-  `morseDirectCochainCocycle_ν`, `morseDirectCochainParametrizedCocycle_h`: the entries of the three
-  cochain cocycles and of the parametrized cochain cocycle.
-* `barraudCorneaCochainCocycle_m_eq_zero_of_le`: the cochain cocycle runs up `f`.
-* `map_loopChainMap_barraudCorneaCochainCocycle`: the cochain cocycle is natural in the target.
-* `twistedCochainComplexXEquiv_dgMorseCochainPullbackHom_f`: the cochain pullback on the underlying
-  functions on the critical points.
-* `dgMorseCochainPullbackHom_naturality`: the cochain pullback is natural in the coefficients.
-* `homologyMap_dgMorseCochainPullbackHom_eq`: on DG Morse cohomology it does not depend on the
-  continuation chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseCochainContinuationHom_f)}`twistedCochainComplexXEquiv_dgMorseCochainContinuationHom_f`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainContinuationHom_naturality)}`dgMorseCochainContinuationHom_naturality`:
+  the cochain continuation map on the underlying functions on the critical points, and its
+  naturality in the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m)}`barraudCorneaCochainCocycle_m`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseContinuationCochainCocycle_ν)}`morseContinuationCochainCocycle_ν`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle_ν)}`morseDirectCochainCocycle_ν`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseDirectCochainParametrizedCocycle_h)}`morseDirectCochainParametrizedCocycle_h`:
+  the entries of the three cochain cocycles and of the parametrized cochain cocycle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle_m_eq_zero_of_le)}`barraudCorneaCochainCocycle_m_eq_zero_of_le`:
+  the cochain cocycle runs up $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_loopChainMap_barraudCorneaCochainCocycle)}`map_loopChainMap_barraudCorneaCochainCocycle`:
+  the cochain cocycle is natural in the target.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseCochainPullbackHom_f)}`twistedCochainComplexXEquiv_dgMorseCochainPullbackHom_f`:
+  the cochain pullback on the underlying functions on the critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom_naturality)}`dgMorseCochainPullbackHom_naturality`:
+  the cochain pullback is natural in the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseCochainPullbackHom_eq)}`homologyMap_dgMorseCochainPullbackHom_eq`:
+  on DG Morse cohomology it does not depend on the continuation chain system.
 
 ## References
 
@@ -153,10 +173,10 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f)]
   {ind : criticalPoints 𝓘(ℝ, E) f → ℤ}
 
-/-- **The Barraud–Cornea cochain cocycle** of a twisting chain system `S` graded by `ind`: the
-transpose of the Barraud–Cornea cocycle of `S`, a twisting cocycle over the graded opposite of
-`C_*(Ω_{y₀} Y)` graded by `-ind`, carried back to `C_*(Ω_{y₀} Y)` by the reversal of loops. Its
-twisted complexes are the DG Morse cochains of `S`. -/
+/-- *The Barraud–Cornea cochain cocycle* of a twisting chain system {lean}`S` graded by {lean}`ind`:
+the transpose of the Barraud–Cornea cocycle of {lean}`S`, a twisting cocycle over the graded
+opposite of $`C_*(\Omega_{y_0} Y)` graded by {lean}`-ind`, carried back to $`C_*(\Omega_{y_0} Y)` by
+the reversal of loops. Its twisted complexes are the DG Morse cochains of {lean}`S`. -/
 def barraudCorneaCochainCocycle
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
     TwistingCocycle (R := R) (A := loopChainAlgebra Y y₀ R)
@@ -176,10 +196,10 @@ theorem barraudCorneaCochainCocycle_def
           (loopChainOpReversal Y y₀ R) :=
   (rfl)
 
-/-- **The entries of the Barraud–Cornea cochain cocycle**: the entry from `y` to `x` is
-`-(-1) ^ ((ind x - ind y) choose 2)` times the reversal of the entry of the Barraud–Cornea cocycle
-from `x` to `y`, the chain of trajectories from `x` down to `y` with its loops and its coordinates
-reversed. -/
+/-- *The entries of the Barraud–Cornea cochain cocycle*: the entry from {lean}`y` to {lean}`x` is
+$`-(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(y)}{2}}` times the reversal of the entry
+of the Barraud–Cornea cocycle from {lean}`x` to {lean}`y`, the chain of trajectories from {lean}`x`
+down to {lean}`y` with its loops and its coordinates reversed. -/
 @[simp]
 theorem barraudCorneaCochainCocycle_m
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -191,8 +211,9 @@ theorem barraudCorneaCochainCocycle_m
   rw [barraudCorneaCochainCocycle_def, TwistingCocycle.map_m, TwistingCocycle.transpose_m,
     map_neg, map_zsmul_unit, loopChainOpReversal_op]
 
-/-- **The Barraud–Cornea cochain cocycle runs up `f`**: its entry from `y` to `x` vanishes unless
-`f y < f x`, since the trajectory spaces from `x` down to `y` are then empty. -/
+/-- *The Barraud–Cornea cochain cocycle runs up {lean}`f`*: its entry from {lean}`y` to {lean}`x`
+vanishes unless {lean}`f y < f x`, since the trajectory spaces from {lean}`x` down to {lean}`y` are
+then empty. -/
 theorem barraudCorneaCochainCocycle_m_eq_zero_of_le
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     {y x : criticalPoints 𝓘(ℝ, E) f} (hxy : f x ≤ f y) :
@@ -200,9 +221,9 @@ theorem barraudCorneaCochainCocycle_m_eq_zero_of_le
   rw [barraudCorneaCochainCocycle_m, hX.barraudCorneaCocycle_m_eq_zero_of_le hf hdense hθ hc S hxy]
   simp
 
-/-- **The Barraud–Cornea cochain cocycle is natural in the target**: the cochain cocycle of `S`
-for `g ∘ θ` is the image of the cochain cocycle for `θ` under the morphism `C_*(Ωg)` of chain
-algebras. -/
+/-- *The Barraud–Cornea cochain cocycle is natural in the target*: the cochain cocycle of {lean}`S`
+for $`g \circ \theta` is the image of the cochain cocycle for {lean}`θ` under the morphism
+$`C_*(\Omega g)` of chain algebras. -/
 @[simp]
 theorem map_loopChainMap_barraudCorneaCochainCocycle {Y' : Type*} [TopologicalSpace Y'] {y₁ : Y'}
     (g : C(Y, Y')) (hg : g y₀ = y₁)
@@ -235,12 +256,12 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The DG Morse cochain complex** of a twisting chain system `S` on the trajectory spaces of
-`f`, graded by the Morse index, with coefficients in a DG local system `𝓕` on `(Y, y₀)`: the
-twisted complex of the Barraud–Cornea cochain cocycle of `S`, in which the generator `x` sits in
-cohomological degree `ind x` and the differential runs from `y` to the critical points `x` above
-it. Its body is exposed so that the continuation maps of twisted complexes are morphisms of DG
-Morse cochain complexes. -/
+/-- *The DG Morse cochain complex* of a twisting chain system {lean}`S` on the trajectory spaces of
+{lean}`f`, graded by the Morse index, with coefficients in a DG local system {lean}`𝓕` on
+$`(Y, y_0)`: the twisted complex of the Barraud–Cornea cochain cocycle of {lean}`S`, in which the
+generator $`x` sits in cohomological degree $`\operatorname{ind}(x)` and the differential runs from
+$`y` to the critical points $`x` above it. Its body is exposed so that the continuation maps of
+twisted complexes are morphisms of DG Morse cochain complexes. -/
 @[expose] def dgMorseCochainComplex (𝓕 : DGLocalSystem Y y₀ R) :=
   (hX.barraudCorneaCochainCocycle hf hdense hθ hc S).twistedCochainComplex 𝓕.differential
     𝓕.isDGRightModule
@@ -252,9 +273,9 @@ theorem dgMorseCochainComplex_def (𝓕 : DGLocalSystem Y y₀ R) :
         𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The DG Morse cochain complex as a functor of the coefficients**: a DG local system `𝓕` on
-`(Y, y₀)` goes to the DG Morse cochain complex of `S`, and a morphism of DG local systems acts on
-the coefficient of every critical point. -/
+/-- *The DG Morse cochain complex as a functor of the coefficients*: a DG local system
+$`\mathcal{F}` on $`(Y, y_0)` goes to the DG Morse cochain complex of {lean}`S`, and a morphism of
+DG local systems acts on the coefficient of every critical point. -/
 @[expose] def dgMorseCochainComplexFunctor :
     DGLocalSystem.{uM} Y y₀ R ⥤ CochainComplex (ModuleCat R) ℤ where
   obj 𝓕 := hX.dgMorseCochainComplex hf hdense hθ hc S 𝓕
@@ -280,8 +301,9 @@ theorem dgMorseCochainComplexFunctor_map {𝓕 𝓖 : DGLocalSystem.{uM} Y y₀ 
         𝓕.isDGRightModule 𝓖.isDGRightModule φ :=
   (rfl)
 
-/-- **DG Morse cohomology is invariant under quasi-isomorphisms of DG local systems**: a
-quasi-isomorphism `𝓕 → 𝓖` induces a quasi-isomorphism of DG Morse cochain complexes. -/
+/-- *DG Morse cohomology is invariant under quasi-isomorphisms of DG local systems*: a
+quasi-isomorphism $`\mathcal{F} \to \mathcal{G}` induces a quasi-isomorphism of DG Morse cochain
+complexes. -/
 theorem quasiIso_dgMorseCochainComplexFunctor_map {𝓕 𝓖 : DGLocalSystem.{uM} Y y₀ R} {φ : 𝓕 ⟶ 𝓖}
     (hφ : DGRightModuleCat.IsQuasiIso φ) :
     QuasiIso ((hX.dgMorseCochainComplexFunctor hf hdense hθ hc S).map φ) :=
@@ -328,19 +350,21 @@ variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The cochain continuation cocycle along `φ`**: the transpose of the continuation cocycle along
-`φ` of a continuation chain system `T` (`morseContinuationCocycle`), carried back from the graded
-opposite of `C_*(Ω_{y₀} Y)` by the reversal of loops. It runs against `T`, from the Barraud–Cornea
-cochain cocycle of `S₁` for `θ` to that of `S₀` for `θ ∘ φ`. -/
+/-- *The cochain continuation cocycle along {lean}`φ`*: the transpose of the continuation cocycle
+along {lean}`φ` of a continuation chain system {lean}`T` ({name}`morseContinuationCocycle`), carried
+back from the graded opposite of $`C_*(\Omega_{y_0} Y)` by the reversal of loops. It runs against
+{lean}`T`, from the Barraud–Cornea cochain cocycle of {lean}`S₁` for {lean}`θ` to that of {lean}`S₀`
+for $`\theta \circ \varphi`. -/
 def morseContinuationCochainCocycle :
     ContinuationCocycle (hX₁.barraudCorneaCochainCocycle hf₁ hdense₁ hθ₁ hc₁ S₁)
       (hX₀.barraudCorneaCochainCocycle (θ := θ.comp φ) hf₀ hdense₀ hθ₀ hc₀ S₀) :=
   (hX₀.morseContinuationCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθ₁ (θ.comp φ)
     (fun _ ↦ rfl) T).transpose.map (loopChainOpReversal Y y₀ R)
 
-/-- **The entries of the cochain continuation cocycle**: the entry from `z`, a critical point of
-`f₁`, to `x`, a critical point of `f₀`, is `(-1) ^ ((ind x - ind z) choose 2)` times the reversal
-of the entry of the continuation cocycle along `φ` from `x` to `z`. -/
+/-- *The entries of the cochain continuation cocycle*: the entry from {lean}`z`, a critical point of
+{lean}`f₁`, to {lean}`x`, a critical point of {lean}`f₀`, is
+$`(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(z)}{2}}` times the reversal of the entry
+of the continuation cocycle along {lean}`φ` from {lean}`x` to {lean}`z`. -/
 @[simp]
 theorem morseContinuationCochainCocycle_ν (z : criticalPoints 𝓘(ℝ, E') f₁)
     (x : criticalPoints 𝓘(ℝ, E) f₀) :
@@ -354,12 +378,13 @@ theorem morseContinuationCochainCocycle_ν (z : criticalPoints 𝓘(ℝ, E') f�
   simp only [morseContinuationCochainCocycle, ContinuationCocycle.map_ν,
     ContinuationCocycle.transpose_ν, map_zsmul_unit, loopChainOpReversal_op]
 
-/-- **The cochain continuation map of DG Morse cochain complexes along `φ`**, for a continuation
-chain system `T` from `S₀` to `S₁` on the continuation spaces along `φ` and a DG local system `𝓕`
-on `(Y, y₀)`: the continuation map of `morseContinuationCochainCocycle T`, from the DG Morse cochain
-complex of `S₁` for `θ` to the DG Morse cochain complex of `S₀` for `θ ∘ φ`. It runs against the
-continuation map of DG Morse complexes along `φ` (`dgMorseComplexContinuationHom`), whose matrix it
-transposes. -/
+/-- *The cochain continuation map of DG Morse cochain complexes along {lean}`φ`*, for a continuation
+chain system {lean}`T` from {lean}`S₀` to {lean}`S₁` on the continuation spaces along {lean}`φ` and
+a DG local system {lean}`𝓕` on $`(Y, y_0)`: the continuation map of the cochain continuation
+cocycle {name}`morseContinuationCochainCocycle` of {lean}`T`, from the DG Morse cochain complex of
+{lean}`S₁` for {lean}`θ` to the DG Morse cochain complex of {lean}`S₀` for
+$`\theta \circ \varphi`. It runs against the continuation map of DG Morse complexes along
+{lean}`φ` ({name}`dgMorseComplexContinuationHom`), whose matrix it transposes. -/
 def dgMorseCochainContinuationHom (𝓕 : DGLocalSystem Y y₀ R) :
     hX₁.dgMorseCochainComplex hf₁ hdense₁ hθ₁ hc₁ S₁ 𝓕 ⟶
       hX₀.dgMorseCochainComplex (θ := θ.comp φ) hf₀ hdense₀ hθ₀ hc₀ S₀ 𝓕 :=
@@ -373,9 +398,10 @@ theorem dgMorseCochainContinuationHom_def (𝓕 : DGLocalSystem Y y₀ R) :
         T).continuationHom 𝓕.isDGRightModule :=
   (rfl)
 
-/-- **The cochain continuation map on the underlying functions**: it sends a function `a` on the
-critical points of `f₁` to the function on the critical points of `f₀` whose value at `x` is
-`Σ_z a z · νᵀ z x`, the right action of the entries of the cochain continuation cocycle `νᵀ`. -/
+/-- *The cochain continuation map on the underlying functions*: it sends a function {lean}`a` on the
+critical points of {lean}`f₁` to the function on the critical points of {lean}`f₀` whose value at
+$`x` is $`\Sigma_z a z \cdot \nu^T z x`, the right action of the entries of the cochain continuation
+cocycle $`\nu^T`. -/
 theorem twistedCochainComplexXEquiv_dgMorseCochainContinuationHom_f (𝓕 : DGLocalSystem Y y₀ R)
     (n : ℤ) (a : (hX₁.dgMorseCochainComplex hf₁ hdense₁ hθ₁ hc₁ S₁ 𝓕).X n) :
     (twistedCochainComplexXEquiv
@@ -394,9 +420,10 @@ theorem twistedCochainComplexXEquiv_dgMorseCochainContinuationHom_f (𝓕 : DGLo
     hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθ₁ T) 𝓕.isDGRightModule n a).trans
     (funext fun _ ↦ continuationMap_apply _ _ _)
 
-/-- **The cochain continuation map is natural in the coefficients**: for a morphism `ψ : 𝓕 ⟶ 𝓖` of
-DG local systems on `(Y, y₀)`, it commutes with the morphisms of DG Morse cochain complexes induced
-by `ψ` for `θ` and for `θ ∘ φ`. -/
+/-- *The cochain continuation map is natural in the coefficients*: for a morphism
+$`\psi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems on $`(Y, y_0)`, it commutes
+with the morphisms of DG Morse cochain complexes induced by {lean}`ψ` for {lean}`θ` and for
+$`\theta \circ \varphi`. -/
 @[reassoc]
 theorem dgMorseCochainContinuationHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (ψ : 𝓕 ⟶ 𝓖) :
     (hX₁.dgMorseCochainComplexFunctor hf₁ hdense₁ hθ₁ hc₁ S₁).map ψ ≫
@@ -453,12 +480,13 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The cochain continuation cocycle of the direct map along `φ`**: the transpose of the
-continuation cocycle of the direct map (`morseDirectCocycle`), carried back from the graded
-opposite of `C_*(Ω_{y₀} Y)` by the reversal of loops. It runs against `φ`, from the Barraud–Cornea
-cochain cocycle of `S₁` for `θ` to the one of `S₀` for `g ∘ θ₀`, which is the image under `C_*(Ωg)`
-of the one for `θ₀` (`map_loopChainMap_barraudCorneaCochainCocycle`); it is stated with the
-latter target, from which the pulled-back coefficients are read. -/
+/-- *The cochain continuation cocycle of the direct map along {lean}`φ`*: the transpose of the
+continuation cocycle of the direct map ({name}`morseDirectCocycle`), carried back from the graded
+opposite of $`C_*(\Omega_{y_0} Y)` by the reversal of loops. It runs against {lean}`φ`, from the
+Barraud–Cornea cochain cocycle of {lean}`S₁` for {lean}`θ` to the one of {lean}`S₀` for
+$`g \circ \theta_0`, which is the image under $`C_*(\Omega g)` of the one for {lean}`θ₀`
+({name}`map_loopChainMap_barraudCorneaCochainCocycle`); it is stated with the latter target, from
+which the pulled-back coefficients are read. -/
 def morseDirectCochainCocycle :
     ContinuationCocycle (hX₁.barraudCorneaCochainCocycle hf₁ hdense₁ hθ hc₁ S₁)
       ((hX₀.barraudCorneaCochainCocycle hf₀ hdense₀ hθ₀ hc₀ S₀).map (loopChainMap R g hg)) :=
@@ -470,9 +498,10 @@ def morseDirectCochainCocycle :
       rw [map_loopChainMap_barraudCorneaCochainCocycle]
       exact ν.continuation z x }
 
-/-- **The entries of the cochain continuation cocycle**: the entry from `z`, a critical point of
-`f₁`, to `x`, a critical point of `f₀`, is `(-1) ^ ((ind x - ind z) choose 2)` times the reversal
-of the entry of the continuation cocycle of the direct map from `x` to `z`. -/
+/-- *The entries of the cochain continuation cocycle*: the entry from {lean}`z`, a critical point of
+{lean}`f₁`, to {lean}`x`, a critical point of {lean}`f₀`, is
+$`(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(z)}{2}}` times the reversal of the entry
+of the continuation cocycle of the direct map from {lean}`x` to {lean}`z`. -/
 @[simp]
 theorem morseDirectCochainCocycle_ν (z : criticalPoints 𝓘(ℝ, E') f₁)
     (x : criticalPoints 𝓘(ℝ, E) f₀) :
@@ -486,14 +515,15 @@ theorem morseDirectCochainCocycle_ν (z : criticalPoints 𝓘(ℝ, E') f₁)
   simp only [morseDirectCochainCocycle, ContinuationCocycle.map_ν, ContinuationCocycle.transpose_ν,
     map_zsmul_unit, loopChainOpReversal_op]
 
-/-- **The cochain pullback of DG Morse cochain complexes along `φ`**, from the DG Morse cochain
-complex of `S₁` for `θ` with coefficients in `𝓕` to the DG Morse cochain complex of `S₀` for `θ₀`
-with coefficients in the pullback `g^* 𝓕`: the continuation map of the cochain continuation cocycle
-`morseDirectCochainCocycle`, followed by the identification
-`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the twisted complex of the
-pushed-forward cochain cocycle with that of the cochain cocycle with pulled-back coefficients. For
-`Y₀ = M`, `Y = M'`, `g = φ` and `T` given by fundamental chains of the continuation spaces, it
-models the chain-level pullback `φ^* : C^*(M'; 𝓕) → C^*(M; φ^* 𝓕)`. -/
+/-- *The cochain pullback of DG Morse cochain complexes along {lean}`φ`*, from the DG Morse cochain
+complex of {lean}`S₁` for {lean}`θ` with coefficients in {lean}`𝓕` to the DG Morse cochain complex
+of {lean}`S₀` for {lean}`θ₀` with coefficients in the pullback $`g^* \mathcal{F}`: the continuation
+map of the cochain continuation cocycle {name}`morseDirectCochainCocycle`, followed by the
+identification {name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso` of the
+twisted complex of the pushed-forward cochain cocycle with that of the cochain cocycle with
+pulled-back coefficients. For $`Y_0 = M`, $`Y = M'`, $`g = \varphi` and {lean}`T` given by
+fundamental chains of the continuation spaces, it models the chain-level pullback
+$`\varphi^* : C^*(M'; \mathcal{F}) \to C^*(M; \varphi^* \mathcal{F})`. -/
 def dgMorseCochainPullbackHom (𝓕 : DGLocalSystem Y y₀ R) :
     hX₁.dgMorseCochainComplex hf₁ hdense₁ hθ hc₁ S₁ 𝓕 ⟶
       hX₀.dgMorseCochainComplex hf₀ hdense₀ hθ₀ hc₀ S₀ ((DGLocalSystem.pullback R g hg).obj 𝓕) :=
@@ -513,10 +543,10 @@ theorem dgMorseCochainPullbackHom_def (𝓕 : DGLocalSystem Y y₀ R) :
           S₀).twistedCochainComplexRestrictScalarsObjIso (loopChainMap R g hg) 𝓕).inv :=
   (rfl)
 
-/-- **The cochain pullback on the underlying functions**: it sends a function `a` on the critical
-points of `f₁` to the function on the critical points of `f₀` whose value at `x` is
-`Σ_z a z · νᵀ z x`, the right action of the entries of the cochain continuation cocycle `νᵀ`, read
-in the pulled-back coefficients. -/
+/-- *The cochain pullback on the underlying functions*: it sends a function {lean}`a` on the
+critical points of {lean}`f₁` to the function on the critical points of {lean}`f₀` whose value at
+$`x` is $`\Sigma_z a z \cdot \nu^T z x`, the right action of the entries of the cochain continuation
+cocycle $`\nu^T`, read in the pulled-back coefficients. -/
 theorem twistedCochainComplexXEquiv_dgMorseCochainPullbackHom_f (𝓕 : DGLocalSystem Y y₀ R)
     (n : ℤ) (a : (hX₁.dgMorseCochainComplex hf₁ hdense₁ hθ hc₁ S₁ 𝓕).X n) :
     (twistedCochainComplexXEquiv (hX₀.barraudCorneaCochainCocycle hf₀ hdense₀ hθ₀ hc₀ S₀).mem_graded
@@ -546,9 +576,10 @@ theorem twistedCochainComplexXEquiv_dgMorseCochainPullbackHom_f (𝓕 : DGLocalS
       T) 𝓕.isDGRightModule n a) x).trans ?_)
   rw [continuationMap_apply]
 
-/-- **The cochain pullback is natural in the coefficients**: for a morphism `ψ : 𝓕 ⟶ 𝓖` of DG local
-systems on `(Y, y₀)`, the cochain pullback commutes with the morphism of DG Morse cochain complexes
-induced by `ψ` on the source and by its pullback `g^* ψ` on the target. -/
+/-- *The cochain pullback is natural in the coefficients*: for a morphism
+$`\psi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems on $`(Y, y_0)`, the cochain
+pullback commutes with the morphism of DG Morse cochain complexes induced by {lean}`ψ` on the source
+and by its pullback $`g^* \psi` on the target. -/
 @[reassoc]
 theorem dgMorseCochainPullbackHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (ψ : 𝓕 ⟶ 𝓖) :
     (hX₁.dgMorseCochainComplexFunctor hf₁ hdense₁ hθ hc₁ S₁).map ψ ≫
@@ -570,9 +601,10 @@ theorem dgMorseCochainPullbackHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R
   exact (Category.assoc _ _ _).symm.trans ((eq_whisker hK _).trans
     ((Category.assoc _ _ _).trans ((whisker_eq _ hP').trans (Category.assoc _ _ _).symm)))
 
-/-- **The cochain pullbacks as a natural transformation**: the cochain pullbacks form a natural
-transformation from the DG Morse cochain complex functor of `S₁` for `θ` to the DG Morse cochain
-complex functor of `S₀` for `θ₀`, precomposed with the pullback along `g`. -/
+/-- *The cochain pullbacks as a natural transformation*: the cochain pullbacks form a natural
+transformation from the DG Morse cochain complex functor of {lean}`S₁` for {lean}`θ` to the DG Morse
+cochain complex functor of {lean}`S₀` for {lean}`θ₀`, precomposed with the pullback along {lean}`g`.
+-/
 def dgMorseCochainComplexFunctorPullbackHom :
     hX₁.dgMorseCochainComplexFunctor hf₁ hdense₁ hθ hc₁ S₁ ⟶
       DGLocalSystem.pullback R g hg ⋙ hX₀.dgMorseCochainComplexFunctor hf₀ hdense₀ hθ₀ hc₀ S₀ where
@@ -581,7 +613,7 @@ def dgMorseCochainComplexFunctorPullbackHom :
   naturality _ _ ψ := hX₀.dgMorseCochainPullbackHom_naturality φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀
     hdense₁ hθ₀ hθφ hθ g hg H Tm T ψ
 
-/-- The components of `dgMorseCochainComplexFunctorPullbackHom` are the cochain pullbacks. -/
+/-- The components of {name}`dgMorseCochainComplexFunctorPullbackHom` are the cochain pullbacks. -/
 @[simp]
 theorem dgMorseCochainComplexFunctorPullbackHom_app (𝓕 : DGLocalSystem Y y₀ R) :
     (hX₀.dgMorseCochainComplexFunctorPullbackHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ
@@ -607,12 +639,13 @@ variable {T} {T' : ContinuationChainSystem
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseParametrizedSpaceIncl (φ.comp ContinuousMap.snd) hX₁ hf₁ c₀ c₁ 1 x y) T T')
 
-/-- **The parametrized cocycle between the cochain continuation cocycles** of two continuation
-chain systems `T` and `T'` along `φ`, joined by a parametrized chain system `η` on the constant
-homotopy at `φ`: the parametrized cocycle of `η` (`morseParametrizedCocycle`), composed on the left
-with the continuation cocycle of the homotopy of collapse maps, is a parametrized cocycle between
-the continuation cocycles of the two direct maps; its transpose, carried back by the reversal of
-loops, joins the two cochain continuation cocycles. -/
+/-- *The parametrized cocycle between the cochain continuation cocycles* of two continuation chain
+systems {lean}`T` and {lean}`T'` along {lean}`φ`, joined by a parametrized chain system {lean}`η` on
+the constant homotopy at {lean}`φ`: the parametrized cocycle of {lean}`η`
+({name}`morseParametrizedCocycle`), composed on the left with the continuation cocycle of the
+homotopy of collapse maps, is a parametrized cocycle between the continuation cocycles of the two
+direct maps; its transpose, carried back by the reversal of loops, joins the two cochain
+continuation cocycles. -/
 def morseDirectCochainParametrizedCocycle :
     ParametrizedCocycle
       (hX₀.morseDirectCochainCocycle φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H
@@ -635,9 +668,10 @@ def morseDirectCochainParametrizedCocycle :
       simp only [map_loopChainMap_barraudCorneaCochainCocycle]
       exact η'.parametrized z x }
 
-/-- **The entries of the parametrized cochain cocycle**: the entry from `z`, a critical point of
-`f₁`, to `x`, a critical point of `f₀`, is `(-1) ^ ((ind x - ind z) choose 2)` times the reversal
-of the entry from `x` to `z` of the parametrized cocycle of `η` composed on the left with the
+/-- *The entries of the parametrized cochain cocycle*: the entry from {lean}`z`, a critical point of
+{lean}`f₁`, to {lean}`x`, a critical point of {lean}`f₀`, is
+$`(-1)^{\binom{\operatorname{ind}(x) - \operatorname{ind}(z)}{2}}` times the reversal of the entry
+from {lean}`x` to {lean}`z` of the parametrized cocycle of {lean}`η` composed on the left with the
 continuation cocycle of the homotopy of collapse maps. -/
 @[simp]
 theorem morseDirectCochainParametrizedCocycle_h (z : criticalPoints 𝓘(ℝ, E') f₁)
@@ -665,10 +699,10 @@ theorem morseDirectCochainParametrizedCocycle_h (z : criticalPoints 𝓘(ℝ, E'
   rw [Pi.add_apply, Pi.add_apply]
   exact (congrArg (_ + ·) (congrFun₂ (ParametrizedCocycle.ofEq_h _) x z)).trans (add_zero _)
 
-/-- **The cochain pullback along `φ` does not depend on the continuation chain system, up to chain
-homotopy.** Two continuation chain systems `T` and `T'` along `φ`, joined by a parametrized chain
-system `η` on the constant homotopy at `φ`, give chain homotopic cochain pullbacks, by the homotopy
-of `morseDirectCochainParametrizedCocycle`. -/
+/-- *The cochain pullback along {lean}`φ` does not depend on the continuation chain system, up to
+chain homotopy.* Two continuation chain systems {lean}`T` and {lean}`T'` along {lean}`φ`, joined by
+a parametrized chain system {lean}`η` on the constant homotopy at {lean}`φ`, give chain homotopic
+cochain pullbacks, by the homotopy of {name}`morseDirectCochainParametrizedCocycle`. -/
 def dgMorseCochainPullbackHomHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
     Homotopy
       (hX₀.dgMorseCochainPullbackHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H
@@ -680,9 +714,9 @@ def dgMorseCochainPullbackHomHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
       ((hX₀.barraudCorneaCochainCocycle hf₀ hdense₀ hθ₀ hc₀
         S₀).twistedCochainComplexRestrictScalarsObjIso (loopChainMap R g hg) 𝓕).inv
 
-/-- The components of the chain homotopy between the cochain pullbacks of `T'` and of `T` are those
-of the homotopy of `morseDirectCochainParametrizedCocycle`, followed by the identification of the
-pulled-back coefficients. -/
+/-- The components of the chain homotopy between the cochain pullbacks of {lean}`T'` and of
+{lean}`T` are those of the homotopy of {name}`morseDirectCochainParametrizedCocycle`, followed by
+the identification of the pulled-back coefficients. -/
 @[simp]
 theorem dgMorseCochainPullbackHomHomotopy_hom (𝓕 : DGLocalSystem Y y₀ R) (i j : ℤ) :
     (hX₀.dgMorseCochainPullbackHomHomotopy φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g
@@ -694,9 +728,9 @@ theorem dgMorseCochainPullbackHomHomotopy_hom (𝓕 : DGLocalSystem Y y₀ R) (i
   (rfl)
 
 include η in
-/-- **The cochain pullback along `φ` on DG Morse cohomology does not depend on the continuation
-chain system**: two continuation chain systems along `φ`, joined by a parametrized chain system on
-the constant homotopy at `φ`, induce the same map in every degree. -/
+/-- *The cochain pullback along {lean}`φ` on DG Morse cohomology does not depend on the continuation
+chain system*: two continuation chain systems along {lean}`φ`, joined by a parametrized chain system
+on the constant homotopy at {lean}`φ`, induce the same map in every degree. -/
 theorem homologyMap_dgMorseCochainPullbackHom_eq (𝓕 : DGLocalSystem Y y₀ R) (n : ℤ) :
     HomologicalComplex.homologyMap
         (hX₀.dgMorseCochainPullbackHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H

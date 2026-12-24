@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Generic.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative Morse approximation on compact sets
 
@@ -18,14 +20,14 @@ the local relative step used when treating successively larger compact regions o
 No global Morse approximation or convergence of infinitely many perturbations is asserted.
 
 The proof first finds an open neighbourhood of the intersection on which the function is Morse
-(`TauCeti.IsMorseOn.exists_isOpen_superset`), then applies compactly supported local Morse
+({name}`TauCeti.IsMorseOn.exists_isOpen_superset`), then applies compactly supported local Morse
 approximation away from a smaller neighbourhood of the protected set, preserving nondegeneracy on
 the remaining compact region.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Chapter 6, Section 1.
-* V. Guillemin and A. Pollack, *Differential Topology*, Chapter 1, Section 7.
+* M. Hirsch, _Differential Topology_, Chapter 6, Section 1.
+* V. Guillemin and A. Pollack, _Differential Topology_, Chapter 1, Section 7.
 -/
 
 public section
@@ -40,11 +42,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Relative compact Morse approximation.** If `f` is Morse on `K ∩ C`, where `K` is compact and
-`C` is closed, it admits arbitrarily small weak Whitney perturbations which are Morse on `K` and
-whose difference from `f` has compact support disjoint from `C`. Consequently the perturbed function
-agrees with `f` on a neighbourhood of all of `C`, not only on `C` itself. Neither `C` nor `K` is
-required to be open or to contain the other. -/
+/-- *Relative compact Morse approximation.* If {lean}`f` is Morse on $`K \cap C`, where {lean}`K` is
+compact and {name}`C` is closed, it admits arbitrarily small weak Whitney perturbations which are
+Morse on {lean}`K` and whose difference from {lean}`f` has compact support disjoint from {name}`C`.
+Consequently the perturbed function agrees with {lean}`f` on a neighbourhood of all of {name}`C`,
+not only on {name}`C` itself. Neither {name}`C` nor {lean}`K` is required to be open or to contain
+the other. -/
 theorem exists_isMorseOn_hasCompactSupport_sub_compl
     (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {K C : Set M} (hK : IsCompact K) (hC : IsClosed C)
     (hfKC : IsMorseOn I f (K ∩ C))

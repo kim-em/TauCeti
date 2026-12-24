@@ -9,35 +9,40 @@ public import TauCeti.Geometry.Manifold.Morse.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
 import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-gradient flows under diffeomorphisms
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds, and `X`, `X'`
-pseudo-gradients adapted to functions `f` on `M` and `f'` on `M'` which `σ` intertwines:
-`dσ (X y) = X' (σ y)`. The image under `σ` of an orbit of `X` is an integral curve of `X'`, so `σ`
-conjugates the flows, `Φ'_t ∘ σ = σ ∘ Φ_t`, and carries the stable and unstable manifolds of `X`
-to those of `X'`. In the pullback of a Morse chart along `σ`, the linear flow is that of the chart.
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds, and $`X`, $`X'`
+pseudo-gradients adapted to functions $`f` on $`M` and $`f'` on $`M'` which $`\sigma` intertwines:
+$`d\sigma(X(y)) = X'(\sigma(y))`. The image under $`\sigma` of an orbit of $`X` is an integral curve
+of $`X'`, so $`\sigma` conjugates the flows, $`\Phi'_t \circ \sigma = \sigma \circ \Phi_t`, and
+carries the stable and unstable manifolds of $`X` to those of $`X'`. In the pullback of a Morse
+chart along $`\sigma`, the linear flow is that of the chart.
 
-Every pseudo-gradient `X'` adapted to `f'` arises this way: its pullback
-`σ^* X' = (dσ)⁻¹ ∘ X' ∘ σ` (Mathlib's `VectorField.mpullback`) is a pseudo-gradient adapted to
-`f' ∘ σ`, which `σ` intertwines with `X'` (`Diffeomorph.mfderiv_apply_mpullback`), so the
-results below apply to it. This is how a continuation carries the pseudo-gradient
-of one end of a slab back to the other end through the transition diffeomorphism of the slab.
+Every pseudo-gradient $`X'` adapted to $`f'` arises this way: its pullback
+$`\sigma^* X' = (d\sigma)^{-1} \circ X' \circ \sigma` (Mathlib's {name}`VectorField.mpullback`) is a
+pseudo-gradient adapted to $`f' \circ \sigma`, which $`\sigma` intertwines with $`X'`
+({name}`Diffeomorph.mfderiv_apply_mpullback`), so the results below apply to it. This is how a
+continuation carries the pseudo-gradient of one end of a slab back to the other end through the
+transition diffeomorphism of the slab.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.mpullback`: the pullback of an adapted pseudo-gradient along a
-  diffeomorphism is adapted to the pulled-back function.
-* `TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_criticalPointsEquivOfComp`: the bijection of
-  critical points preserves Morse indices.
-* `TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph`,
-  `TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph_eq_apply_iff`: the diffeomorphism
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mpullback`: the pullback of an adapted pseudo-gradient
+  along a diffeomorphism is adapted to the pulled-back function.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_criticalPointsEquivOfComp`: the
+  bijection of critical points preserves Morse indices.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.flow_apply_diffeomorph_eq_apply_iff`: the diffeomorphism
   conjugates the flows.
-* `TauCeti.IsAdaptedPseudoGradient.preimage_unstableSet_diffeomorph`,
-  `TauCeti.IsAdaptedPseudoGradient.preimage_stableSet_diffeomorph`,
-  `TauCeti.IsAdaptedPseudoGradient.apply_mem_unstableSet_inter_stableSet_diffeomorph_iff`: it
-  carries unstable and stable manifolds to those of `X'`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.preimage_unstableSet_diffeomorph`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.preimage_stableSet_diffeomorph`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.apply_mem_unstableSet_inter_stableSet_diffeomorph_iff`:
+  it carries unstable and stable manifolds to those of $`X'`.
 -/
 
 public section
@@ -55,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E) ∞ M']
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M'] in
-/-- The linear flow of the pullback is the linear flow of `φ`. -/
+/-- The linear flow of the pullback is the linear flow of {lean}`φ`. -/
 @[simp]
 theorem MorseChart.pullback_linearFlow (hf : f' ∘ σ = f) {x : M} (φ : MorseChart E f' (σ x)) :
     (φ.pullback hf).linearFlow = φ.linearFlow := by
@@ -64,12 +69,13 @@ theorem MorseChart.pullback_linearFlow (hf : f' ∘ σ = f) {x : M} (φ : MorseC
 
 namespace IsAdaptedPseudoGradient
 
-/-- **Pulling back an adapted pseudo-gradient along a diffeomorphism.** If `X'` is a
-pseudo-gradient adapted to `f'` and `σ : M → M'` is a diffeomorphism, then the pullback
-`σ^* X' = (dσ)⁻¹ ∘ X' ∘ σ` is a pseudo-gradient adapted to `f' ∘ σ`. It is smooth as the pullback
-of a smooth field by a smooth map with invertible differential, `f' ∘ σ` decreases along it since
-`d (f' ∘ σ) (σ^* X') = df' (X' ∘ σ)`, and a Morse chart in which `X'` is linear pulls back to one
-in which `σ^* X'` is linear. -/
+/-- *Pulling back an adapted pseudo-gradient along a diffeomorphism.* If {lean}`X'` is a
+pseudo-gradient adapted to {lean}`f'` and $`\sigma : M \to M'` is a diffeomorphism, then the
+pullback $`\sigma^* X' = (d\sigma)^{-1} \circ X' \circ \sigma` is a pseudo-gradient adapted to
+$`f' \circ \sigma`. It is smooth as the pullback of a smooth field by a smooth map with invertible
+differential, $`f' \circ \sigma` decreases along it since
+$`d(f' \circ \sigma)(\sigma^* X') = df'(X' \circ \sigma)`, and a Morse chart in which {lean}`X'` is
+linear pulls back to one in which $`\sigma^* X'` is linear. -/
 theorem mpullback [CompleteSpace E] (hX' : IsAdaptedPseudoGradient f' X')
     (σ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M') :
     IsAdaptedPseudoGradient (f' ∘ σ) (VectorField.mpullback 𝓘(ℝ, E) 𝓘(ℝ, E) σ X') where
@@ -92,10 +98,11 @@ theorem mpullback [CompleteSpace E] (hX' : IsAdaptedPseudoGradient f' X')
       (σ.mfderiv_apply_mpullback (by simp) X') hφ⟩
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **The bijection of critical points preserves Morse indices** for a function with an adapted
-pseudo-gradient: if `f' ∘ σ = f`, the Morse index of `f'` at the critical point matched with a
-critical point `x` of `f` is the Morse index of `f` at `x`. The Morse charts of `X'` supply the
-regularity of `f'` that `TauCeti.manifoldMorseIndex_criticalPointsEquivOfComp` asks for. -/
+/-- *The bijection of critical points preserves Morse indices* for a function with an adapted
+pseudo-gradient: if $`f' \circ \sigma = f`, the Morse index of {lean}`f'` at the critical point
+matched with a critical point {lean}`x` of {lean}`f` is the Morse index of {lean}`f` at {lean}`x`.
+The Morse charts of {lean}`X'` supply the regularity of {lean}`f'` that
+{name}`TauCeti.manifoldMorseIndex_criticalPointsEquivOfComp` asks for. -/
 theorem manifoldMorseIndex_criticalPointsEquivOfComp (hX' : IsAdaptedPseudoGradient f' X')
     (hf : f' ∘ σ = f) (x : criticalPoints 𝓘(ℝ, E) f) :
     manifoldMorseIndex 𝓘(ℝ, E) f' (criticalPointsEquivOfComp hf x) =
@@ -110,35 +117,39 @@ variable [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] [CompactSpace M'
 
 include hσX
 
-/-- **A diffeomorphism intertwining two pseudo-gradients conjugates their flows**:
-`Φ'_t (σ y) = σ (Φ_t y)`. This is `Diffeomorph.apply_flowOf` for the global flows. -/
+/-- *A diffeomorphism intertwining two pseudo-gradients conjugates their flows*:
+$`\Phi'_t(\sigma(y)) = \sigma(\Phi_t(y))`. This is {name}`Diffeomorph.apply_flowOf` for the global
+flows. -/
 theorem flow_apply_diffeomorph (t : ℝ) (y : M) : hX'.flow t (σ y) = σ (hX.flow t y) := by
   rw [hX.flow_apply, hX'.flow_apply, ← flowOf_apply, ← flowOf_apply]
   exact (σ.apply_flowOf (by simp) (hX'.contMDiff.of_le (by simp)) hσX t y).symm
 
-/-- **A diffeomorphism intertwining two pseudo-gradients conjugates their flows**, read at a
-pair of points: `Φ'_t (σ y) = σ z` exactly when `Φ_t y = z`. -/
+/-- *A diffeomorphism intertwining two pseudo-gradients conjugates their flows*, read at a
+pair of points: $`\Phi'_t(\sigma(y)) = \sigma(z)` exactly when $`\Phi_t y = z`. -/
 theorem flow_apply_diffeomorph_eq_apply_iff (t : ℝ) (y z : M) :
     hX'.flow t (σ y) = σ z ↔ hX.flow t y = z := by
   rw [flow_apply_diffeomorph hX hX' hσX]
   exact σ.injective.eq_iff
 
-/-- **`σ` carries unstable manifolds to unstable manifolds**: `W^u(p) = σ⁻¹ (W'^u(σ p))`. -/
+/-- *{lean}`σ` carries unstable manifolds to unstable manifolds*:
+$`W^u(p) = \sigma^{-1} (W'^u(\sigma p))`. -/
 theorem preimage_unstableSet_diffeomorph (p : M) :
     σ ⁻¹' hX'.flow.unstableSet (σ p) = hX.flow.unstableSet p := by
   ext y
   exact σ.toHomeomorph.isInducing.map_mem_unstableSet_iff fun t z ↦
     (flow_apply_diffeomorph hX hX' hσX t z).symm
 
-/-- **`σ` carries stable manifolds to stable manifolds**: `W^s(q) = σ⁻¹ (W'^s(σ q))`. -/
+/-- *{lean}`σ` carries stable manifolds to stable manifolds*:
+$`W^s(q) = \sigma^{-1} (W'^s(\sigma q))`. -/
 theorem preimage_stableSet_diffeomorph (q : M) :
     σ ⁻¹' hX'.flow.stableSet (σ q) = hX.flow.stableSet q := by
   ext y
   exact σ.toHomeomorph.isInducing.map_mem_stableSet_iff fun t z ↦
     (flow_apply_diffeomorph hX hX' hσX t z).symm
 
-/-- **`σ` carries connecting orbits to connecting orbits**: `σ y` lies on an orbit of `X'` from
-`σ p` to `σ q` exactly when `y` lies on an orbit of `X` from `p` to `q`. -/
+/-- *{lean}`σ` carries connecting orbits to connecting orbits*: {lean}`σ y` lies on an orbit of
+{lean}`X'` from {lean}`σ p` to {lean}`σ q` exactly when {lean}`y` lies on an orbit of {lean}`X` from
+{lean}`p` to {lean}`q`. -/
 theorem apply_mem_unstableSet_inter_stableSet_diffeomorph_iff (y p q : M) :
     σ y ∈ hX'.flow.unstableSet (σ p) ∩ hX'.flow.stableSet (σ q) ↔
       y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q := by

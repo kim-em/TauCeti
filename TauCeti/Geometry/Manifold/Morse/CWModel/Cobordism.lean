@@ -8,53 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.Morse.CWModel
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative CW models of regular cobordisms
 
-Let `f` be a Morse function on a boundaryless manifold `M`, and let `a ≤ b` be regular values of
-`f` with compact band `W = f⁻¹[a, b]`. Then `W` is a cobordism from its incoming boundary
-`f⁻¹(a)` to its outgoing boundary `f⁻¹(b)`. This file builds its CW models relative to either
-boundary.
+Let $`f` be a Morse function on a boundaryless manifold $`M`, and let $`a \le b` be regular values
+of $`f` with compact band $`W = f^{-1}[a, b]`. Then $`W` is a cobordism from its incoming boundary
+$`f^{-1}(a)` to its outgoing boundary $`f^{-1}(b)`. This file builds its CW models relative to
+either boundary.
 
-Relative to the incoming boundary, `W` is homotopy equivalent to `f⁻¹(a)` with one `λ`-cell
-attached for each critical point of index `λ` in `W`, arranged as a CW complex relative to a copy
-of `f⁻¹(a)`, by a homotopy equivalence which is the inclusion on `f⁻¹(a)`
-(`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`). Relative to the outgoing boundary the
-same holds with the cells indexed by the critical points of `-f`, so that a critical point of
-index `λ` of `f` gives a cell of the complementary dimension `dim M - λ`
-(`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`). These are the CW forms of the
-Morse inequalities for the band pairs `(f⁻¹[a, b], f⁻¹(a))` and `(f⁻¹[a, b], f⁻¹(b))` in
-`TauCeti.Geometry.Manifold.Morse.Inequalities`.
+Relative to the incoming boundary, $`W` is homotopy equivalent to $`f^{-1}(a)` with one
+$`\lambda`-cell attached for each critical point of index $`\lambda` in $`W`, arranged as a CW
+complex relative to a copy of $`f^{-1}(a)`, by a homotopy equivalence which is the inclusion on
+$`f^{-1}(a)` ({forward}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`). Relative to the
+outgoing boundary the same holds with the cells indexed by the critical points of $`-f`, so that a
+critical point of index $`\lambda` of $`f` gives a cell of the complementary dimension
+$`\dim M - \lambda` ({forward}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`). These
+are the CW forms of the Morse inequalities for the band pairs $`(f^{-1}[a, b], f^{-1}(a))` and
+$`(f^{-1}[a, b], f^{-1}(b))` in {module -checked}`TauCeti.Geometry.Manifold.Morse.Inequalities`.
 
-The incoming model is the relative CW model of the sublevels of `f` on the open submanifold
-`V = {a < f}` (`TauCeti.IsMorse.exists_relCWComplex_extension_homotopyEquiv_sublevel`), started
-from `f⁻¹(a)` itself. Since `a` is a regular value, the band `f⁻¹[a, s]` is a collar without
-critical points for some `s > a`, along which a flow `φ` moves `f` at unit speed
-(`TauCeti.exists_flow_apply_eq_sub`). Pushing the level `f⁻¹(a)` up into `V` along `φ` identifies
-it, up to homotopy, with the sublevel `{x ∈ V | f x ≤ s}`
-(`Flow.exists_homotopyEquiv_level_sublevel`), and pushing the bottom of the collar back down
-identifies `{x ∈ V | f x ≤ b} = f⁻¹(a, b]` with `W` (`Flow.exists_homotopyEquiv_sublevel_band`).
-The two pushes are chosen to cancel on `f⁻¹(a)`, so the resulting homotopy equivalence is exactly
-the inclusion there.
+The incoming model is the relative CW model of the sublevels of $`f` on the open submanifold
+$`V = \{a < f\}` ({name}`TauCeti.IsMorse.exists_relCWComplex_extension_homotopyEquiv_sublevel`),
+started from $`f^{-1}(a)` itself. Since $`a` is a regular value, the band $`f^{-1}[a, s]` is a
+collar without critical points for some $`s > a`, along which a flow $`\varphi` moves $`f` at unit
+speed ({name}`TauCeti.exists_flow_apply_eq_sub`). Pushing the level $`f^{-1}(a)` up into $`V` along
+$`\varphi` identifies it, up to homotopy, with the sublevel $`\{x \in V \mid f(x) \le s\}`
+({name}`Flow.exists_homotopyEquiv_level_sublevel`), and pushing the bottom of the collar back down
+identifies $`\{x \in V \mid f(x) \le b\} = f^{-1}(a, b]` with $`W`
+({name}`Flow.exists_homotopyEquiv_sublevel_band`). The two pushes are chosen to cancel on
+$`f^{-1}(a)`, so the resulting homotopy equivalence is exactly the inclusion there.
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`: **the relative CW model of a regular
-  cobordism.** `f⁻¹[a, b]` is homotopy equivalent to a finite CW complex relative to a copy of
-  `f⁻¹(a)` with one `m`-cell for each critical point of index `m` in the band, by a homotopy
-  equivalence restricting to the inclusion on `f⁻¹(a)`.
-* `TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`: the relative CW model of
-  `f⁻¹[a, b]` relative to its outgoing boundary `f⁻¹(b)`, with one `m`-cell for each critical
-  point of index `dim M - m` in the band.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_band`: *the relative CW model of a
+  regular cobordism.* $`f^{-1}[a, b]` is homotopy equivalent to a finite CW complex relative to a
+  copy of $`f^{-1}(a)` with one $`m`-cell for each critical point of index $`m` in the band, by a
+  homotopy equivalence restricting to the inclusion on $`f^{-1}(a)`.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_homotopyEquiv_upperBand`: the relative CW model of
+  $`f^{-1}[a, b]` relative to its outgoing boundary $`f^{-1}(b)`, with one $`m`-cell for each
+  critical point of index $`\dim M - m` in the band.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5 and its proof.
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, Theorem 3.4,
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, Theorem 3.4,
   for the collar of a regular level.
-* R. L. Cohen, K. Iga and P. Norbury, *Topics in Morse Theory*, lecture notes, 2006, Theorem 5.7.
+* R. L. Cohen, K. Iga and P. Norbury, _Topics in Morse Theory_, lecture notes, 2006, Theorem 5.7.
 -/
 
 public section
@@ -72,12 +75,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ}
 
-/-- **The relative CW model of a regular cobordism.** Let `f` be a Morse function and `a ≤ b`
-regular values of `f` with compact band `f⁻¹[a, b]`. Then the band is homotopy equivalent to a CW
-complex `X` relative to a copy of its incoming boundary `f⁻¹(a)`, with one `m`-cell for each
-critical point of index `m` with value in `(a, b]`: there are a closed embedding
-`j : f⁻¹(a) → X`, a finite relative CW structure on `X` with base the image of `j`, and a homotopy
-equivalence `h : X ≃ₕ f⁻¹[a, b]` such that `h ∘ j` is the inclusion `f⁻¹(a) ⊆ f⁻¹[a, b]`. -/
+/-- *The relative CW model of a regular cobordism.* Let {lean}`f` be a Morse function and $`a \le b`
+regular values of {lean}`f` with compact band $`f^{-1}[a, b]`. Then the band is homotopy equivalent
+to a CW complex $`X` relative to a copy of its incoming boundary $`f^{-1}(a)`, with one $`m`-cell
+for each critical point of index $`m` with value in $`(a, b]`: there are a closed embedding
+$`j : f^{-1}(a) \to X`, a finite relative CW structure on $`X` with base the image of $`j`, and a
+homotopy equivalence $`h : X \simeq_h f^{-1}[a, b]` such that $`h \circ j` is the inclusion
+$`f^{-1}(a) \subseteq f^{-1}[a, b]`. -/
 theorem IsMorse.exists_relCWComplex_homotopyEquiv_band (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -172,14 +176,15 @@ theorem IsMorse.exists_relCWComplex_homotopyEquiv_band (hf : IsMorse I f) {a b :
   rw [ContinuousMap.HomotopyEquiv.trans_apply, hk _ hm, hx, ← Flow.map_add, sub_add_sub_cancel,
     sub_self, Flow.map_zero_apply]
 
-/-- **The relative CW model of a regular cobordism relative to its outgoing boundary.** Let `f` be
-a Morse function on a manifold of dimension `n`, and `a ≤ b` regular values of `f` with compact
-band `f⁻¹[a, b]`. Then the band is homotopy equivalent to a CW complex `X` relative to a copy of
-its outgoing boundary `f⁻¹(b)`, with one `m`-cell for each critical point of index `n - m` with
-value in `[a, b)`: there are a closed embedding `j : f⁻¹(b) → X`, a finite relative CW structure
-on `X` with base the image of `j`, and a homotopy equivalence `h : X ≃ₕ f⁻¹[a, b]` such that
-`h ∘ j` is the inclusion `f⁻¹(b) ⊆ f⁻¹[a, b]`. This is the model of the same band for `-f`,
-relative to its incoming boundary `(-f)⁻¹(-b) = f⁻¹(b)`. -/
+/-- *The relative CW model of a regular cobordism relative to its outgoing boundary.* Let {lean}`f`
+be a Morse function on a manifold of dimension $`n`, and $`a \le b` regular values of {lean}`f` with
+compact band $`f^{-1}[a, b]`. Then the band is homotopy equivalent to a CW complex $`X` relative to
+a copy of its outgoing boundary $`f^{-1}(b)`, with one $`m`-cell for each critical point of index
+$`n - m` with value in $`[a, b)`: there are a closed embedding $`j : f^{-1}(b) \to X`, a finite
+relative CW structure on $`X` with base the image of $`j`, and a homotopy equivalence
+$`h : X \simeq_h f^{-1}[a, b]` such that $`h \circ j` is the inclusion
+$`f^{-1}(b) \subseteq f^{-1}[a, b]`. This is the model of the same band for $`-f`, relative to its
+incoming boundary $`(-f)^{-1}(-b) = f^{-1}(b)`. -/
 theorem IsMorse.exists_relCWComplex_homotopyEquiv_upperBand (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) :

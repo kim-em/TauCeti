@@ -10,56 +10,64 @@ public import TauCeti.Algebra.Homology.ModuleCat.Shift.Sequence
 public import TauCeti.Algebra.Ring.Int.Units
 public import TauCeti.Geometry.Manifold.Morse.DG.TopColumn
 public import TauCeti.Geometry.Manifold.Morse.DG.Umkehr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component at the maximum under the Umkehr map
 
-Let `φ : M → M'` be a continuous map between compact boundaryless manifolds of dimensions `n` and
-`n'`, carrying Morse functions `f₀` and `f₁` with Morse–Smale adapted pseudo-gradients. The DG
-Morse Umkehr map `φ_! : H_*(M'; 𝓕) → H_{* + n - n'}(M; g^* 𝓕)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`) runs from the DG Morse complex of
-`-f₁` to that of `-f₀`, and is read in DG Morse homology through the shift sequence of the
-cohomology functor (`CategoryTheory.Functor.shiftMap`). A critical point of top index of `-f₀` is
-a minimum of `f₀`, and the component of a class at it
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`) is the class of the coefficient of a
+Let $`\varphi : M \to M'` be a continuous map between compact boundaryless manifolds of dimensions
+$`n` and $`n'`, carrying Morse functions $`f_0` and $`f_1` with Morse–Smale adapted
+pseudo-gradients. The DG Morse Umkehr map
+$`\varphi_! : H_*(M'; \mathcal{F}) \to H_{* + n - n'}(M; g^* \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`) runs from the DG Morse complex of
+$`-f_1` to that of $`-f_0`, and is read in DG Morse homology through the shift sequence of the
+cohomology functor ({name}`CategoryTheory.Functor.shiftMap`). A critical point of top index of
+$`-f_0` is a minimum of $`f_0`, and the component of a class at it
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent`) is the class of the coefficient of a
 representing cycle there.
 
-This file computes the Umkehr map on these components. On families, `φ_!` sends `a` to
-`x ↦ ± Σ_z a_z · νᵀ z x` for the cochain continuation cocycle `νᵀ`
-(`TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle`), whose entries never go from a
-critical point of `f₁` to one of `f₀` of smaller index. So at a minimum `x_max` of `f₀` only the
-minima of `f₁` contribute, and when only the minimum `z_max` has a nonzero entry into `x_max`,
+This file computes the Umkehr map on these components. On families, $`\varphi_!` sends $`a` to
+$`x \mapsto \pm \Sigma_z a_z \cdot \nu^T z x` for the cochain continuation cocycle $`\nu^T`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseDirectCochainCocycle`), whose entries never go from a
+critical point of $`f_1` to one of $`f_0` of smaller index. So at a minimum $`x_{\max}` of $`f_0`
+only the minima of $`f_1` contribute, and when only the minimum $`z_{\max}` has a nonzero entry into
+$`x_{\max}`,
 
-`m₀(φ_! α) = ± m₁(α) · [νᵀ z_max x_max]`,
+$`m_0(\varphi_! \alpha) = \pm m_1(\alpha) \cdot [\nu^T(z_{\max}, x_{\max})]`,
 
-where `m₀`, `m₁` are the components at `x_max` and `z_max` and `[νᵀ z_max x_max]` is the class of
-the entry in `H₀(Ω_{y₀} Y; R)`
-(`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`). When
-that class is a unit, `φ_!` preserves exactly the classes with nonzero component at the maximum
-(`IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`).
+where $`m_0`, $`m_1` are the components at $`x_{\max}` and $`z_{\max}` and
+$`[\nu^T(z_{\max}, x_{\max})]` is the class of the entry in $`H_0(\Omega_{y_0} Y; R)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`).
+When that class is a unit, $`\varphi_!` preserves exactly the classes with nonzero component at the
+maximum
+({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff)}`IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`).
 
-If `M` is a point, `φ_!` is the shriek map `i_!` of the inclusion of a point, and the component at
-its single critical point detects every class
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_eq_zero_iff_of_forall_eq`). So, when the
-class of the entry is a unit, `i_! α` vanishes exactly when the component of `α` at the maximum of
-`-f₁` vanishes
-(`TauCeti.IsAdaptedPseudoGradient.shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`).
-Barraud, Damian, Humilière and Oancea say that a class lives over the fundamental class of `M'`
-when `i_! α ≠ 0`; this is the Morse side of their characterization of such classes by the
+If $`M` is a point, $`\varphi_!` is the shriek map $`i_!` of the inclusion of a point, and the
+component at its single critical point detects every class
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_eq_zero_iff_of_forall_eq`). So, when the
+class of the entry is a unit, $`i_! \alpha` vanishes exactly when the component of $`\alpha` at the
+maximum of $`-f_1` vanishes
+({forward}`TauCeti.IsAdaptedPseudoGradient.shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`).
+Barraud, Damian, Humilière and Oancea say that a class lives over the fundamental class of $`M'`
+when $`i_! \alpha \ne 0`; this is the Morse side of their characterization of such classes by the
 component at the maximum (Proposition 2.5), with the components computed in
-`TauCeti.Geometry.Manifold.Morse.DG.TopColumn`.
+{module}`TauCeti.Geometry.Manifold.Morse.DG.TopColumn`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`: the Umkehr map multiplies the
-  component at the maximum by the class of an entry of the cochain continuation cocycle, up to
-  the sign of the two Poincaré dualities.
-* `dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`: when that class is a unit,
-  the Umkehr map preserves exactly the classes with nonzero component at the maximum.
-* `shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`: the Umkehr map of the inclusion of a
-  point vanishes on a class exactly when its component at the maximum does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom)}`coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`:
+  the Umkehr map multiplies the component at the maximum by the class of an entry of the cochain
+  continuation cocycle, up to the sign of the two Poincaré dualities.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff)}`dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`:
+  when that class is a unit, the Umkehr map preserves exactly the classes with nonzero component at
+  the maximum.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq)}`shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq`:
+  the Umkehr map of the inclusion of a point vanishes on a class exactly when its component at the
+  maximum does.
 
 ## References
 
@@ -128,20 +136,22 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
 namespace IsAdaptedPseudoGradient
 
 include hxmax hzmax in
-/-- **The component at the maximum under the Umkehr map.** Let `x_max` be a critical point of
-`-f₀` of top index `n`, that is a minimum of `f₀`, and `z_max` one of `-f₁` of top index `n'`, a
-minimum of `f₁`. Suppose that no other critical point of `-f₁` of index `n'` has a nonzero entry
-into `x_max` in the cochain continuation cocycle `νᵀ` (`morseDirectCochainCocycle`), as when
-`z_max` is the only minimum of `f₁`. Then the Umkehr map `φ_!` (`dgMorseComplexUmkehrHom`), read in
-DG Morse homology through `Functor.shiftMap`, multiplies the component at the maximum by the class
-in `H₀(Ω_{y₀} Y; R)` of the entry `νᵀ z_max x_max`, up to the sign of the two Poincaré dualities:
+/-- *The component at the maximum under the Umkehr map.* Let $`x_{\max}` be a critical point of
+$`-f_0` of top index $`n`, that is a minimum of {lean}`f₀`, and $`z_{\max}` one of $`-f_1` of top
+index $`n'`, a minimum of {lean}`f₁`. Suppose that no other critical point of $`-f_1` of index $`n'`
+has a nonzero entry into $`x_{\max}` in the cochain continuation cocycle $`\nu^T`
+({name}`morseDirectCochainCocycle`), as when $`z_{\max}` is the only minimum of {lean}`f₁`. Then the
+Umkehr map $`\varphi_!` ({name}`dgMorseComplexUmkehrHom`), read in DG Morse homology through
+{name}`Functor.shiftMap`, multiplies the component at the maximum by the class in
+$`H_0(\Omega_{y_0} Y; R)` of the entry $`\nu^T(z_{\max}, x_{\max})`, up to the sign of the two
+Poincaré dualities:
 
-`m₀(φ_! α) = (-1)^(n' k) (-1)^(n (k + n' - n)) m₁(α) · [νᵀ z_max x_max]`,
+$`m_0(\varphi_! \alpha) = (-1)^{n' k} (-1)^{n (k + n' - n)} m_1(\alpha) \cdot [\nu^T(z_{\max}, x_{\max})]`,
 
-where `m₀` and `m₁` are the components at the maximum of `-f₀` and of `-f₁`, and the cohomology of
-the pulled-back coefficients `g^* 𝓕` is read as that of `𝓕`
-(`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`). Only this entry contributes, because
-the entries of `νᵀ` never lower the index of `f₀` below that of `f₁`. -/
+where $`m_0` and $`m_1` are the components at the maximum of $`-f_0` and of $`-f_1`, and the
+cohomology of the pulled-back coefficients $`g^* \mathcal{F}` is read as that of {lean}`𝓕`
+({name}`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`). Only this entry contributes,
+because the entries of $`\nu^T` never lower the index of {lean}`f₀` below that of {lean}`f₁`. -/
 theorem coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom
     (hν : ∀ z : criticalPoints 𝓘(ℝ, E') (-f₁),
       manifoldMorseIndex 𝓘(ℝ, E') (-f₁) z = finrank ℝ E' → z ≠ zmax →
@@ -233,11 +243,12 @@ theorem coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom
   rw [Equiv.symm_apply_apply, Submodule.coe_smul, IsDGAlgebra.cycles_op_smul_def]
 
 include hxmax hzmax in
-/-- **Classes with nonzero component at the maximum under the Umkehr map.** Under the hypotheses of
-`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`, if the
-class of the entry `νᵀ z_max x_max` is a unit of `H₀(Ω_{y₀} Y; R)`, the Umkehr map sends a class to
-one with zero component at the maximum exactly when the class has zero component at the
-maximum. -/
+/-- *Classes with nonzero component at the maximum under the Umkehr map.* Under the hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.coe_dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom`, if
+the class of the entry $`\nu^T(z_{\max}, x_{\max})` is a unit of $`H_0(\Omega_{y_0} Y; R)`, the
+Umkehr map sends a class to one with zero component at the maximum exactly when the class has zero
+component at the maximum.
+-/
 theorem dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff
     (hν : ∀ z : criticalPoints 𝓘(ℝ, E') (-f₁),
       manifoldMorseIndex 𝓘(ℝ, E') (-f₁) z = finrank ℝ E' → z ≠ zmax →
@@ -286,13 +297,14 @@ theorem dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff
     Submodule.coe_eq_zero]
 
 include hxmax hzmax in
-/-- **The Umkehr map of the inclusion of a point is detected by the component at the maximum.**
-Let `x_max` be the only critical point of `-f₀`, of top index, as for the point `M = ℝ⁰`, so that
-the Umkehr map along `φ : M → M'` is the shriek map `i_! : H_*(M'; 𝓕) → H_{* - n'}(i^* 𝓕)` of the
-inclusion of a point. Under the hypotheses of
-`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`,
-`i_! α` vanishes exactly when the component of `α` at the maximum of `-f₁` vanishes: a class has
-nonzero image under the shriek map of a point exactly when its component at the maximum is
+/-- *The Umkehr map of the inclusion of a point is detected by the component at the maximum.* Let
+$`x_{\max}` be the only critical point of $`-f_0`, of top index, as for the point
+$`M = \mathbb{R}^0`, so that the Umkehr map along $`\varphi : M \to M'` is the shriek map
+$`i_! : H_*(M'; \mathcal{F}) \to H_{* - n'}(i^* \mathcal{F})` of the inclusion of a point. Under the
+hypotheses of
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseMaxComponent_shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff`,
+$`i_! \alpha` vanishes exactly when the component of {lean}`α` at the maximum of $`-f_1` vanishes: a
+class has nonzero image under the shriek map of a point exactly when its component at the maximum is
 nonzero (Proposition 2.5 of Barraud–Damian–Humilière–Oancea). -/
 theorem shiftMap_dgMorseComplexUmkehrHom_eq_zero_iff_of_forall_eq
     (hall : ∀ x : criticalPoints 𝓘(ℝ, E) (-f₀), x = xmax)

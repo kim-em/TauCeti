@@ -9,29 +9,33 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 import TauCeti.Geometry.Manifold.Morse.Boundary.Augmentation
 import TauCeti.Geometry.Manifold.Morse.Stable.Frontier
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One trajectory from each of two critical points of top index
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, and `X` a
-pseudo-gradient adapted to `f`. Let `q` be a critical point of index `n - 1` such that every other
-critical point has index `0` or `n`, and suppose that `M` minus its critical points of index `0` is
-connected. Then `X` is Morse–Smale, and the stable manifold `W^s(q)` is `q` together with two
-trajectories, each coming from a critical point of index `n`
-(`IsMorseSmale.exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank`). Every critical point
-of index `n` sends one of them (`exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`).
-So if `f` has two critical points of index `n`, exactly one trajectory runs from each of them to
-`q`. This is the trajectory count behind the Morse complex of the sphere with two maxima, a saddle
-and a minimum, where each maximum has boundary `±` the saddle. With a single critical point of
-index `n`, both trajectories come from it
-(`IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, and $`X` a
+pseudo-gradient adapted to $`f`. Let $`q` be a critical point of index $`n - 1` such that every
+other critical point has index $`0` or $`n`, and suppose that $`M` minus its critical points of
+index $`0` is connected. Then $`X` is Morse–Smale, and the stable manifold $`W^s(q)` is $`q`
+together with two trajectories, each coming from a critical point of index $`n`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank)}`IsMorseSmale.exists_morseTrajectorySlice_eq_image_of_add_one_eq_finrank`).
+Every critical point of index $`n` sends one of them
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected)}`exists_mem_unstableSet_inter_stableSet_ne_of_isPreconnected`).
+So if $`f` has two critical points of index $`n`, exactly one trajectory runs from each of them to
+$`q`. This is the trajectory count behind the Morse complex of the sphere with two maxima, a saddle
+and a minimum, where each maximum has boundary $`\pm` the saddle. With a single critical point of
+index $`n`, both trajectories come from it
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ncard_morseTrajectorySlice_eq_two_of_unique_index_finrank`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `ncard_morseTrajectorySlice_eq_one_of_isPreconnected`: with two critical points of index `n`,
-  exactly one trajectory runs from each of them to `q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.ncard_morseTrajectorySlice_eq_one_of_isPreconnected)}`ncard_morseTrajectorySlice_eq_one_of_isPreconnected`:
+  with two critical points of index $`n`, exactly one trajectory runs from each of them to $`q`.
 
 ## References
 
@@ -56,11 +60,12 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **One trajectory from each of two critical points of top index.** Let `q` be a critical point
-of index `n - 1` such that every other critical point has index `0` or `n`, suppose that `M` minus
-its critical points of index `0` is connected, and let `m₁ ≠ m₂` be critical points of index `n`.
-Then exactly one trajectory runs from `m₁` to `q`: the stable manifold `W^s(q)` is `q` together with
-two trajectories, and each of `m₁` and `m₂` sends one of them to `q`. -/
+/-- *One trajectory from each of two critical points of top index.* Let {lean}`q` be a critical
+point of index $`n - 1` such that every other critical point has index $`0` or $`n`, suppose that
+{lean}`M` minus its critical points of index $`0` is connected, and let $`m_1 \ne m_2` be critical
+points of index $`n`. Then exactly one trajectory runs from {lean}`m₁` to {lean}`q`: the stable
+manifold $`W^s(q)` is {lean}`q` together with two trajectories, and each of {lean}`m₁` and
+{lean}`m₂` sends one of them to {lean}`q`. -/
 theorem ncard_morseTrajectorySlice_eq_one_of_isPreconnected (hf : IsMorse 𝓘(ℝ, E) f)
     {q m₁ m₂ : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     (hqind : manifoldMorseIndex 𝓘(ℝ, E) f q + 1 = finrank ℝ E)

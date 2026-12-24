@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 
+set_option doc.verso true
+
 /-!
 # Morse functions under boundaryless model transport
 

@@ -10,33 +10,38 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.Morse.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bowl of a product of inner product spaces and of the plane
 
-On a product `E × F` of finite-dimensional real inner product spaces, with its self-model, the
-function `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` is the model of a nondegenerate minimum. This file reads off
-its critical data, and that of its negative, as functions on a manifold. The saddle
-`(u, v) ↦ -‖u‖ ^ 2 + ‖v‖ ^ 2` is treated in `TauCeti.Geometry.Manifold.Morse.Examples.Saddle`.
+On a product $`E \times F` of finite-dimensional real inner product spaces, with its self-model, the
+function $`(u, v) \mapsto \|u\|^2 + \|v\|^2` is the model of a nondegenerate minimum. This file
+reads off its critical data, and that of its negative, as functions on a manifold. The saddle
+$`(u, v) \mapsto -\|u\|^2 + \|v\|^2` is treated in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.Saddle`.
 
-* **The bowl model.** On `E × F` the function `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` has the origin as its
-  only critical point (`TauCeti.criticalPoints_norm_sq_add_norm_sq`), so it has one critical point
-  (`TauCeti.totalCriticalCount_norm_sq_add_norm_sq`), which is nondegenerate
-  (`TauCeti.isMorse_norm_sq_add_norm_sq`), a minimum of Morse index `0`
-  (`TauCeti.manifoldMorseIndex_norm_sq_add_norm_sq`). Its negative
-  `(u, v) ↦ -‖u‖ ^ 2 - ‖v‖ ^ 2` has Morse index `dim E + dim F`
-  (`TauCeti.manifoldMorseIndex_neg_norm_sq_sub_norm_sq`).
-* **The bowl of the plane.** For `E = F = ℝ` this is `f (x, y) = x² + y²` on `ℝ × ℝ`. It has the
-  origin as its only critical point (`TauCeti.criticalPoints_sq_add_sq`), so it has one critical
-  point (`TauCeti.totalCriticalCount_sq_add_sq`), which is nondegenerate
-  (`TauCeti.isMorse_sq_add_sq`), a minimum of Morse index `0`
-  (`TauCeti.manifoldMorseIndex_sq_add_sq`). Its negative `-x² - y²` has Morse index `2`
-  (`TauCeti.manifoldMorseIndex_neg_sq_sub_sq`), the dimension of the plane, so the bowl splits the
-  dimension `2` as `0 + 2`.
+* *The bowl model.* On $`E \times F` the function $`(u, v) \mapsto \|u\|^2 + \|v\|^2` has the origin
+  as its only critical point ({forward}`TauCeti.criticalPoints_norm_sq_add_norm_sq`), so it has one
+  critical point ({forward}`TauCeti.totalCriticalCount_norm_sq_add_norm_sq`), which is nondegenerate
+  ({forward}`TauCeti.isMorse_norm_sq_add_norm_sq`), a minimum of Morse index $`0`
+  ({forward}`TauCeti.manifoldMorseIndex_norm_sq_add_norm_sq`). Its negative
+  $`(u, v) \mapsto -\|u\|^2 - \|v\|^2` has Morse index $`\dim E + \dim F`
+  ({forward}`TauCeti.manifoldMorseIndex_neg_norm_sq_sub_norm_sq`).
+* *The bowl of the plane.* For $`E = F = \mathbb{R}` this is $`f (x, y) = x^2 + y^2` on
+  $`\mathbb{R} \times \mathbb{R}`. It has the origin as its only critical point
+  ({forward}`TauCeti.criticalPoints_sq_add_sq`), so it has one critical point
+  ({forward}`TauCeti.totalCriticalCount_sq_add_sq`), which is nondegenerate
+  ({forward}`TauCeti.isMorse_sq_add_sq`), a minimum of Morse index $`0`
+  ({forward}`TauCeti.manifoldMorseIndex_sq_add_sq`). Its negative $`-x^2 - y^2` has Morse index $`2`
+  ({forward}`TauCeti.manifoldMorseIndex_neg_sq_sub_sq`), the dimension of the plane, so the bowl
+  splits the dimension $`2` as $`0 + 2`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §2, Lemma 2.2 (the Morse lemma), whose normal form at a minimum this model is.
 -/
 
@@ -55,13 +60,14 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedA
   [InnerProductSpace ℝ F]
 
 omit [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] in
-/-- The bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` as a separated sum. -/
+/-- The bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2` as a separated sum. -/
 private theorem norm_sq_add_norm_sq_eq_comp :
     (fun p : E × F ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) =
       (fun u : E ↦ ‖u‖ ^ 2) ∘ Prod.fst + (fun v : F ↦ ‖v‖ ^ 2) ∘ Prod.snd :=
   rfl
 
-/-- **The origin is the only critical point** of the bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2`. -/
+/-- *The origin is the only critical point* of the bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2`.
+-/
 @[simp]
 theorem criticalPoints_norm_sq_add_norm_sq :
     criticalPoints 𝓘(ℝ, E × F) (fun p : E × F ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = {0} := by
@@ -71,7 +77,7 @@ theorem criticalPoints_norm_sq_add_norm_sq :
       ((contDiff_norm_sq ℝ).differentiable one_ne_zero v), fderiv_norm_sq_eq_zero_iff,
     fderiv_norm_sq_eq_zero_iff, mem_singleton_iff, Prod.mk_eq_zero]
 
-/-- The bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` has exactly one critical point. -/
+/-- The bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2` has exactly one critical point. -/
 @[simp]
 theorem totalCriticalCount_norm_sq_add_norm_sq :
     totalCriticalCount 𝓘(ℝ, E × F) (fun p : E × F ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) = 1 := by
@@ -79,8 +85,8 @@ theorem totalCriticalCount_norm_sq_add_norm_sq :
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- **The bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` is a Morse function**: its only critical point,
-the origin, is nondegenerate. -/
+/-- *The bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2` is a Morse function*: its only critical
+point, the origin, is nondegenerate. -/
 theorem isMorse_norm_sq_add_norm_sq :
     IsMorse 𝓘(ℝ, E × F) (fun p : E × F ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) := by
   refine isMorse_modelSpace_iff.2 ⟨((contDiff_norm_sq ℝ).comp contDiff_fst).add
@@ -92,7 +98,7 @@ theorem isMorse_norm_sq_add_norm_sq :
   exact isNondegenerateCriticalPoint_norm_sq.comp_fst_add_comp_snd
     isNondegenerateCriticalPoint_norm_sq
 
-/-- **The bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` has Morse index `0`** at every point. -/
+/-- *The bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2` has Morse index $`0`* at every point. -/
 theorem manifoldMorseIndex_norm_sq_add_norm_sq (p : E × F) :
     manifoldMorseIndex 𝓘(ℝ, E × F) (fun p : E × F ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2) p = 0 := by
   obtain ⟨u, v⟩ := p
@@ -100,8 +106,8 @@ theorem manifoldMorseIndex_norm_sq_add_norm_sq (p : E × F) :
     (contDiff_norm_sq ℝ).contDiffAt (contDiff_norm_sq ℝ).contDiffAt, morseIndex_norm_sq,
     morseIndex_norm_sq]
 
-/-- **The negative `(u, v) ↦ -‖u‖ ^ 2 - ‖v‖ ^ 2` of the bowl model has Morse index
-`dim E + dim F`** at every point, the dimension of `E × F`. -/
+/-- *The negative $`(u, v) \mapsto -\|u\|^2 - \|v\|^2` of the bowl model has Morse index
+$`\dim E + \dim F`* at every point, the dimension of $`E \times F`. -/
 theorem manifoldMorseIndex_neg_norm_sq_sub_norm_sq (p : E × F) :
     manifoldMorseIndex 𝓘(ℝ, E × F) (fun p : E × F ↦ -‖p.1‖ ^ 2 - ‖p.2‖ ^ 2) p =
       finrank ℝ E + finrank ℝ F := by
@@ -120,35 +126,36 @@ end BowlModel
 
 section Bowl
 
-/-- The bowl `x² + y²` of the plane is the bowl model `(u, v) ↦ ‖u‖ ^ 2 + ‖v‖ ^ 2` on `ℝ × ℝ`. -/
+/-- The bowl $`x^2 + y^2` of the plane is the bowl model $`(u, v) \mapsto \|u\|^2 + \|v\|^2` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 private theorem sq_add_sq_eq :
     (fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) = fun p : ℝ × ℝ ↦ ‖p.1‖ ^ 2 + ‖p.2‖ ^ 2 := by
   ext p
   simp [Real.norm_eq_abs, sq_abs]
 
-/-- **The origin is the only critical point of the bowl** `x² + y²` of the plane. -/
+/-- *The origin is the only critical point of the bowl* $`x^2 + y^2` of the plane. -/
 @[simp]
 theorem criticalPoints_sq_add_sq :
     criticalPoints 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) = {0} := by
   rw [sq_add_sq_eq, criticalPoints_norm_sq_add_norm_sq]
 
-/-- The bowl `x² + y²` of the plane has exactly one critical point. -/
+/-- The bowl $`x^2 + y^2` of the plane has exactly one critical point. -/
 @[simp]
 theorem totalCriticalCount_sq_add_sq :
     totalCriticalCount 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) = 1 := by
   rw [sq_add_sq_eq, totalCriticalCount_norm_sq_add_norm_sq]
 
-/-- The bowl `x² + y²` of the plane is a Morse function. -/
+/-- The bowl $`x^2 + y^2` of the plane is a Morse function. -/
 theorem isMorse_sq_add_sq : IsMorse 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) := by
   rw [sq_add_sq_eq]
   exact isMorse_norm_sq_add_norm_sq
 
-/-- **The bowl `x² + y²` of the plane has Morse index `0`** at every point. -/
+/-- *The bowl $`x^2 + y^2` of the plane has Morse index $`0`* at every point. -/
 theorem manifoldMorseIndex_sq_add_sq (p : ℝ × ℝ) :
     manifoldMorseIndex 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ p.1 ^ 2 + p.2 ^ 2) p = 0 := by
   rw [sq_add_sq_eq, manifoldMorseIndex_norm_sq_add_norm_sq]
 
-/-- **The negative `-x² - y²` of the bowl of the plane has Morse index `2`** at every point, the
+/-- *The negative $`-x^2 - y^2` of the bowl of the plane has Morse index $`2`* at every point, the
 dimension of the plane. -/
 theorem manifoldMorseIndex_neg_sq_sub_sq (p : ℝ × ℝ) :
     manifoldMorseIndex 𝓘(ℝ, ℝ × ℝ) (fun p : ℝ × ℝ ↦ -p.1 ^ 2 - p.2 ^ 2) p = 2 := by

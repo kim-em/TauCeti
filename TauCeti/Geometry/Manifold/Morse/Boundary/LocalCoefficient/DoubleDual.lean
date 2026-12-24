@@ -11,22 +11,25 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Morse cochains with values in $`L` and the dual of the Morse complex with coefficients in `L^∨`
+# Morse cochains with values in $`L` and the dual of the Morse complex with coefficients in
+$`L^\vee`
 
 Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
 pseudo-gradient adapted to $`f` with orientation data $`\mathfrak{o}` for its unstable manifolds,
 and $`L` a local coefficient system of modules over a commutative ring $`R` on $`M`. The direct
 Morse cochains with values in $`L`
 ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex`) need no dual module. The dual
-of the Morse complex with coefficients in $`L` is the cochain complex with values in `L^∨`
+of the Morse complex with coefficients in $`L` is the cochain complex with values in $`L^\vee`
 ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso`), so the dual
-complex `Hom_R(C_*(f; L^∨), R)` is the cochain complex with values in `L^∨∨`. This file compares the
-cochains with values in $`L` with those with values in `L^∨∨`, and says exactly when they agree.
+complex $`\operatorname{Hom}_R(C_*(f; L^\vee), R)` is the cochain complex with values in
+$`L^{\vee\vee}`. This file compares the cochains with values in $`L` with those with values in
+$`L^{\vee\vee}`, and says exactly when they agree.
 
-* *The cochain map.* The evaluation morphism `L ⟶ L^∨∨`, $`a \mapsto (\varphi \mapsto \varphi a)`
-  ({name}`TauCeti.LocalCoefficientSystem.dualDualEval`), induces a map of cochain complexes from the
-  cochains with values in $`L` to the cochains with values in `L^∨∨`
-  (`twistedMorseCochainComplexMap`).
+* *The cochain map.* The evaluation morphism $`L \to L^{\vee\vee}`,
+  $`a \mapsto (\varphi \mapsto \varphi a)` ({name}`TauCeti.LocalCoefficientSystem.dualDualEval`),
+  induces a map of cochain complexes from the cochains with values in $`L` to the cochains with
+  values in $`L^{\vee\vee}`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplexMap)}`twistedMorseCochainComplexMap`).
 * *When it is an isomorphism.* This map is an isomorphism exactly when the fibre of $`L` at every
   critical point of $`f` is reflexive
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isIso_twistedMorseCochainComplexMap_dualDualEval_iff)}`IsMorseSmale.isIso_twistedMorseCochainComplexMap_dualDualEval_iff`):
@@ -37,16 +40,17 @@ cochains with values in $`L` with those with values in `L^∨∨`, and says exac
   projectivity is assumed. Finitely generated projective fibres, for instance free fibres of finite
   rank, are reflexive.
 * *The identification.* When these fibres are reflexive, composing with
-  `twistedMorseComplexLinearDualIso` for `L^∨` identifies the Morse cochain complex with values in
-  $`L` with the dual complex `Hom_R(C_*(f; L^∨), R)`
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso)}`twistedMorseComplexLinearDualIso`
+  for $`L^\vee` identifies the Morse cochain complex with values in $`L` with the dual complex
+  $`\operatorname{Hom}_R(C_*(f; L^\vee), R)`
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexIsoLinearDual)}`IsMorseSmale.twistedMorseCochainComplexIsoLinearDual`);
-  in degree $`i` a cochain $`a` goes to the form `x ↦ ±∑_q x q (a q)` on the chains of index $`i`
-  with coefficients in `L^∨`
+  in degree $`i` a cochain $`a` goes to the form $`x \mapsto \pm\sum_q x(q)(a(q))` on the chains of
+  index $`i` with coefficients in $`L^\vee`
   ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseDualToCochain_twistedMorseCochainComplexIsoLinearDual_hom_f)}`IsMorseSmale.twistedMorseDualToCochain_twistedMorseCochainComplexIsoLinearDual_hom_f`).
 
 Over $`\mathbb{Z}` the fibre $`\mathbb{Z}/2` is not reflexive, as its dual vanishes: the dual
-complex with coefficients in `L^∨` is then zero, while the cochains with values in $`L` need not be.
-This is why the direct cochains are the cochain model of Morse cohomology with values in an
+complex with coefficients in $`L^\vee` is then zero, while the cochains with values in $`L` need not
+be. This is why the direct cochains are the cochain model of Morse cohomology with values in an
 arbitrary local system.
 
 ## Main declarations
@@ -54,11 +58,11 @@ arbitrary local system.
 In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isIso_twistedMorseCochainComplexMap_dualDualEval_iff)}`isIso_twistedMorseCochainComplexMap_dualDualEval_iff`:
-  the cochain map into `L^∨∨` is an isomorphism exactly when the fibres of $`L` at the critical
-  points are reflexive.
+  the cochain map into $`L^{\vee\vee}` is an isomorphism exactly when the fibres of $`L` at the
+  critical points are reflexive.
 * {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCochainComplexIsoLinearDual)}`twistedMorseCochainComplexIsoLinearDual`:
   for such fibres, the Morse cochain complex with values in $`L` is the dual of the Morse complex
-  with coefficients in `L^∨`.
+  with coefficients in $`L^\vee`.
 
 ## References
 
@@ -93,11 +97,12 @@ variable {R : Type u} [CommRing R] {hX : IsAdaptedPseudoGradient f X}
   {L : LocalCoefficientSystem.{u, uM, max u w} R (TopCat.of M)}
   (hδ : hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0)
 
-/-- *The cochain map into `L^∨∨` is an isomorphism exactly when the fibres of {lean}`L` at the
-critical points are reflexive.* Under the Morse–Smale condition, the cochain map induced by the
-evaluation `a ↦ (q ↦ (φ ↦ φ (a q)))` from the Morse cochain complex with values in {lean}`L` to the
-one with values in `L^∨∨` is an isomorphism exactly when the evaluation `L(q) → L(q)^∨∨` is
-bijective at every critical point $`q`, that is, when these fibres are reflexive. -/
+/-- *The cochain map into $`L^{\vee\vee}` is an isomorphism exactly when the fibres of {lean}`L` at
+the critical points are reflexive.* Under the Morse–Smale condition, the cochain map induced by the
+evaluation $`a \mapsto (q \mapsto (\varphi \mapsto \varphi(a(q))))` from the Morse cochain complex
+with values in {lean}`L` to the one with values in $`L^{\vee\vee}` is an isomorphism exactly when
+the evaluation $`L(q) \to L(q)^{\vee\vee}` is bijective at every critical point $`q`, that is, when
+these fibres are reflexive. -/
 theorem isIso_twistedMorseCochainComplexMap_dualDualEval_iff :
     IsIso (twistedMorseCochainComplexMap hf 𝔬 hδ
         (h.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual 𝔬 hf) L.dualDualEval) ↔
@@ -115,13 +120,13 @@ variable {R : Type (max uM w)} [CommRing R] {hX : IsAdaptedPseudoGradient f X}
   (hδ : hX.twistedMorseCoboundary 𝔬 L hf ∘ₗ hX.twistedMorseCoboundary 𝔬 L hf = 0)
 
 /-- *The Morse cochains with values in {lean}`L` are the dual of the Morse complex with coefficients
-in `L^∨`, for reflexive fibres.* Under the Morse–Smale condition, when the fibre of {lean}`L` at
+in $`L^\vee`, for reflexive fibres.* Under the Morse–Smale condition, when the fibre of {lean}`L` at
 every critical point of {lean}`f` is reflexive, the Morse cochain complex of {lean}`f` with values
-in {lean}`L` is isomorphic to the dual `Hom_R(C_*(f; L^∨), R)` of the Morse complex of {lean}`f`
-with coefficients in `L^∨`: the cochain map induced by evaluation into `L^∨∨`
-({name}`TauCeti.LocalCoefficientSystem.dualDualEval`) followed by the inverse of
-{name}`IsMorseSmale.twistedMorseComplexLinearDualIso` for `L^∨`. Reflexivity at the critical points
-is also necessary for the first map to be an isomorphism
+in {lean}`L` is isomorphic to the dual $`\operatorname{Hom}_R(C_*(f; L^\vee), R)` of the Morse
+complex of {lean}`f` with coefficients in $`L^\vee`: the cochain map induced by evaluation into
+$`L^{\vee\vee}` ({name}`TauCeti.LocalCoefficientSystem.dualDualEval`) followed by the inverse of
+{name}`IsMorseSmale.twistedMorseComplexLinearDualIso` for $`L^\vee`. Reflexivity at the critical
+points is also necessary for the first map to be an isomorphism
 ({name}`IsMorseSmale.isIso_twistedMorseCochainComplexMap_dualDualEval_iff`). -/
 noncomputable def twistedMorseCochainComplexIsoLinearDual
     (hL : ∀ q : criticalPoints 𝓘(ℝ, E) f, IsReflexive R (L.obj (FundamentalGroupoid.mk (q : M)))) :
@@ -133,7 +138,7 @@ noncomputable def twistedMorseCochainComplexIsoLinearDual
     (h.twistedMorseComplexLinearDualIso hf 𝔬 L.dual).symm
 
 /-- In degree {lean}`i`, the isomorphism {name}`twistedMorseCochainComplexIsoLinearDual` sends a
-cochain {lean}`a` to the form on the chains of index {lean}`i` with coefficients in `L^∨` whose
+cochain {lean}`a` to the form on the chains of index {lean}`i` with coefficients in $`L^\vee` whose
 cochain {name}`IsMorseSmale.twistedMorseDualToCochain` is the evaluation of {lean}`a` at each
 critical point. -/
 theorem twistedMorseDualToCochain_twistedMorseCochainComplexIsoLinearDual_hom_f

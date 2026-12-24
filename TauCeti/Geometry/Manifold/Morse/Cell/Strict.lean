@@ -6,40 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Cell.Reattachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict reattachment of Morse cells
 
-Passing a critical level `c` of a Morse function attaches one cell at each critical point on the
-level (`TauCeti.morseCellAttachment`), along attaching maps `αⱼ i : ∂D^{k i} → M_{c-ε}` that
-depend on the chosen normal-form charts `φⱼ`, where `M_a = {f ≤ a}`. In general two choices are
-compared by Milnor's reattachment map (`TauCeti.morseCellReattachment`), which is only a homotopy
-equivalence relative to the lower sublevel. This file treats the case where the attaching maps
-agree on the nose up to homeomorphisms of the discs.
+Passing a critical level $`c` of a Morse function attaches one cell at each critical point on the
+level ({name}`TauCeti.morseCellAttachment`), along attaching maps
+$`\alpha_j i : \partial D^{k i} \to M_{c-\varepsilon}` that depend on the chosen normal-form charts
+$`\varphi_j`, where $`M_a = \{f \le a\}`. In general two choices are compared by Milnor's
+reattachment map ({name}`TauCeti.morseCellReattachment`), which is only a homotopy equivalence
+relative to the lower sublevel. This file treats the case where the attaching maps agree on the nose
+up to homeomorphisms of the discs.
 
-Let `h i : D^{k i} ≅ D^{k i}` and `h∂ i : ∂D^{k i} ≅ ∂D^{k i}` be homeomorphisms forming an
-isomorphism of the pair `(D^{k i}, ∂D^{k i})`, and suppose `α₁ i = α₀ i ∘ h∂ i`. Then the map
-`id ⊔ h : M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} → M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}`, which is the identity on the
-lower sublevel and `h i` on the disc of `i`, is a homeomorphism (`TauCeti.morseCellAttachmentIso`,
-in `Cell/Comparison.lean`). If moreover the characteristic maps satisfy `χ₁ i = χ₀ i ∘ h i`, it
-intertwines the handle-to-cell comparisons `Φ₀` and `Φ₁`
-(`TauCeti.morseCellAttachmentIso_hom_comp_morseCellComparison`, also in `Cell/Comparison.lean`).
+Let $`h i : D^{k i} \cong D^{k i}` and $`h\partial i : \partial D^{k i} \cong \partial D^{k i}` be
+homeomorphisms forming an isomorphism of the pair $`(D^{k i}, \partial D^{k i})`, and suppose
+$`\alpha_1 i = \alpha_0 i \circ h\partial i`. Then the map
+$`\operatorname{id} \sqcup h : M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`,
+which is the identity on the lower sublevel and $`h i` on the disc of $`i`, is a homeomorphism
+({name}`TauCeti.morseCellAttachmentIso`, in
+{module}`TauCeti.Geometry.Manifold.Morse.Cell.Comparison`). If moreover the characteristic maps
+satisfy $`\chi_1 i = \chi_0 i \circ h i`, it intertwines the handle-to-cell comparisons $`\Phi_0`
+and $`\Phi_1` ({name}`TauCeti.morseCellAttachmentIso_hom_comp_morseCellComparison`, also in
+{module}`TauCeti.Geometry.Manifold.Morse.Cell.Comparison`).
 
 This homeomorphism represents the relative homotopy class of Milnor's reattachment map whenever the
-homotopy of pairs `K i : χ₁ i ≃ χ₀ i ∘ h i` is stationary on the boundary sphere
-(`TauCeti.homotopicRel_morseCellReattachment_morseCellAttachmentIso`): there the reattachment map
-is `id ⊔ (h ∘ ρ)` for the radial map `ρ` of the disc pushing the shell `1/2 ≤ ‖x‖` onto the
-boundary sphere, and the radial push from the identity to `ρ` fixes that sphere.
+homotopy of pairs $`K i : \chi_1 i \simeq \chi_0 i \circ h i` is stationary on the boundary sphere
+({forward}`TauCeti.homotopicRel_morseCellReattachment_morseCellAttachmentIso`): there the
+reattachment map is $`id \sqcup (h \circ \rho)` for the radial map $`\rho` of the disc pushing the
+shell $`1/2 \le \|x\|` onto the boundary sphere, and the radial push from the identity to $`\rho`
+fixes that sphere.
 
 ## Main results
 
-* `TauCeti.homotopicRel_morseCellReattachment_morseCellAttachmentIso`: a reattachment map whose
-  homotopy is stationary on the boundary spheres is homotopic to `id ⊔ h` relative to the lower
-  sublevel.
+* {forward}`TauCeti.homotopicRel_morseCellReattachment_morseCellAttachmentIso`: a reattachment map
+  whose homotopy is stationary on the boundary spheres is homotopic to $`id \sqcup h` relative to
+  the lower sublevel.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6 and Remark 3.3.
 -/
 
@@ -69,8 +77,8 @@ variable (φ₀ φ₁ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 
     (hb i).hom ≫ (φ₀ i).morseAttachingMap (hk i) hε (hdisc₀ i) (hf₀ i))
 
 include hhb in
-/-- Along the boundary homeomorphisms, the attaching maps of the charts `φ₀` followed by the lower
-sublevel inclusion are the boundary inclusions followed by `h i` and the cells. -/
+/-- Along the boundary homeomorphisms, the attaching maps of the charts {lean}`φ₀` followed by the
+lower sublevel inclusion are the boundary inclusions followed by {lean}`h i` and the cells. -/
 private theorem hom_comp_morseAttachingMap_comp_morseCellAttachmentIncl (i : ι) :
     (hb i).hom ≫ (φ₀ i).morseAttachingMap (hk i) hε (hdisc₀ i) (hf₀ i) ≫
         morseCellAttachmentIncl φ₀ k hk hε hdisc₀ hf₀ =
@@ -88,8 +96,9 @@ variable
   (hK : ∀ i t (s : TopCat.diskBoundary.{u} (k i)),
     f (K i (t, TopCat.diskBoundaryInclusion (k i) s)) ≤ c - ε)
 
-/-- If the homotopy `K i` is stationary on the boundary sphere, then the reattachment map is
-`h i ∘ ρ` on the disc of `i`, where `ρ` is the end of the radial push with radius `1/2`. -/
+/-- If the homotopy {lean}`K i` is stationary on the boundary sphere, then the reattachment map is
+$`h i \circ \rho` on the disc of {lean}`i`, where $`\rho` is the end of the radial push with radius
+$`1/2`. -/
 private theorem morseCellReattachment_morseCellAttachmentCell_of_stationary
     (hKb : ∀ i t (s : TopCat.diskBoundary.{u} (k i)),
       (K i (t, TopCat.diskBoundaryInclusion (k i) s) : M) =
@@ -117,10 +126,10 @@ private theorem morseCellReattachment_morseCellAttachmentCell_of_stationary
       hf₁ _ _ K hK i (not_le.1 hw).le
       ((TopCat.coe_diskRadialPush_one_of_norm_le _ (not_le.1 hw).le).trans (by norm_num))
 
-/-- **The strict comparison represents the reattachment map.** If the homotopies of pairs
-`K i : χ₁ i ≃ χ₀ i ∘ h i` are stationary on the boundary spheres, where they are
-`α₁ i = α₀ i ∘ hb i`, then Milnor's reattachment map is homotopic to the adjunction homeomorphism
-`id ⊔ h` relative to the lower sublevel. -/
+/-- *The strict comparison represents the reattachment map.* If the homotopies of pairs
+$`K i : \chi_1 i \simeq \chi_0 i \circ h i` are stationary on the boundary spheres, where they are
+$`\alpha_1 i = \alpha_0 i \circ hb i`, then Milnor's reattachment map is homotopic to the adjunction
+homeomorphism $`id \sqcup h` relative to the lower sublevel. -/
 theorem homotopicRel_morseCellReattachment_morseCellAttachmentIso
     (hKb : ∀ i t (s : TopCat.diskBoundary.{u} (k i)),
       (K i (t, TopCat.diskBoundaryInclusion (k i) s) : M) =

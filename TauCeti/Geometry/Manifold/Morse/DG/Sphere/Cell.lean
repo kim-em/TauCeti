@@ -8,48 +8,53 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.Fibration
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Slide.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cell chain system of the height function on the sphere
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`Sⁿ`, `n = m + 2`, with its maximum at the north pole `v` and its minimum at the south pole `-v`.
-The Barraud–Cornea cocycle of a twisting chain system `S` on the trajectory spaces, paired with a
-cell chain system over `S` on the Latour cells (`TauCeti.CellChainSystem`), gives the comparison of
-the DG Morse complex with the chains on the total space of a fibration over the sphere. The
-fibration theorem for the sphere
-(`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`, in the
-namespace `TauCeti.IsAdaptedPseudoGradient`) takes such a cell chain system as a hypothesis,
-asking only that the chain of the Latour cell of the south pole have unit augmentation. This file
-constructs one over every twisting chain system
-(`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem`).
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^n`, $`n = m + 2`, with its maximum at the north pole $`v` and its minimum at the
+south pole $`-v`. The Barraud–Cornea cocycle of a twisting chain system $`S` on the trajectory
+spaces, paired with a cell chain system over $`S` on the Latour cells
+({name}`TauCeti.CellChainSystem`), gives the comparison of the DG Morse complex with the chains on
+the total space of a fibration over the sphere. The fibration theorem for the sphere
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`) takes such a cell chain system as a
+hypothesis, asking only that the chain of the Latour cell of the south pole have unit augmentation.
+This file constructs one over every twisting chain system
+({forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem`).
 
-The south pole `q` has index `0`, and its Latour cell contains the trivial half-trajectory at `q`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`); its point chain, of augmentation `1`
-(`TauCeti.IsAdaptedPseudoGradient.augment_sphereHeightCellChainSystem_chain`), is the chain of `q`.
-Every other critical point `x` is the north pole, of index `n`, and the equation of a cell chain
-system asks for a chain of its Latour cell whose boundary is the push-forward of the chain `s` of
-`S` on `L(x, q) ≅ Sⁿ⁻¹` along `w ↦ κ (w, (q, (q)ᵢ))`. The chain `s` is a cycle
-(`TauCeti.IsAdaptedPseudoGradient.cubicalChainDifferential_chain_sphereHeight_eq_zero`), and sliding
-along the trajectories (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`) is a homotopy from
-the constant map at the trivial half-trajectory at `x` to `w ↦ κ (w, (q, (q)ᵢ))`. Its prism applied
-to `s` is the chain of `x`: by the prism identity its boundary is the push-forward of `s` minus the
-push-forward of `s` along a constant map, which vanishes since `s` has positive dimension `n - 1`.
+The south pole $`q` has index $`0`, and its Latour cell contains the trivial half-trajectory at $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellBase`); its point chain, of augmentation $`1`
+({forward}`TauCeti.IsAdaptedPseudoGradient.augment_sphereHeightCellChainSystem_chain`), is the chain
+of $`q`. Every other critical point $`x` is the north pole, of index $`n`, and the equation of a
+cell chain system asks for a chain of its Latour cell whose boundary is the push-forward of the
+chain $`s` of $`S` on $`L(x, q) \cong S^{n-1}` along $`w \mapsto \kappa (w, (q, (q)_i))`. The chain
+$`s` is a cycle
+({name}`TauCeti.IsAdaptedPseudoGradient.cubicalChainDifferential_chain_sphereHeight_eq_zero`), and
+sliding along the trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellSlide`) is a
+homotopy from the constant map at the trivial half-trajectory at $`x` to
+$`w \mapsto \kappa (w, (q, (q)_i))`. Its prism applied to $`s` is the chain of $`x`: by the prism
+identity its boundary is the push-forward of $`s` minus the push-forward of $`s` along a constant
+map, which vanishes since $`s` has positive dimension $`n - 1`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem`: a cell chain system over every
-  twisting chain system of the height function on the sphere.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem`: a cell chain system over
+  every twisting chain system of the height function on the sphere.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem_chain_self`,
-  `TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem_chain_of_ne`: its chains.
-* `TauCeti.IsAdaptedPseudoGradient.augment_sphereHeightCellChainSystem_chain`: its chain of the
-  Latour cell of the south pole has augmentation `1`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem_chain_self`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem_chain_of_ne`: its chains.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.augment_sphereHeightCellChainSystem_chain`: its chain of
+  the Latour cell of the south pole has augmentation $`1`.
 * The fibration theorem for the sphere with this cell chain system, which then needs no
-  hypothesis on the cell chains: the theorem of this file whose name ends in
-  `morseFibrationComparison_add_eq_sphereHeightCellChainSystem`.
+  hypothesis on the cell chains:
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeightCellChainSystem`.
 
 ## References
 
@@ -87,12 +92,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℕ}
       (manifoldMorseIndex (𝓡 (m + 2)) (sphereHeight v) x : ℤ))
     (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **The cell chain system of the height function on the sphere.** For every twisting chain system
-`S` on the trajectory spaces of a pseudo-gradient adapted to the height function on `Sⁿ`,
-`n = m + 2`, with the south pole `q`, the chain of the Latour cell of `q` is the point chain of the
-trivial half-trajectory at `q`, and the chain of the Latour cell of the north pole is the prism of
-the slide along the trajectories applied to the chain of `S` on `L(v, q) ≅ Sⁿ⁻¹`
-(`TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem`). -/
+/-- *The cell chain system of the height function on the sphere.* For every twisting chain system
+{lean}`S` on the trajectory spaces of a pseudo-gradient adapted to the height function on $`S^n`,
+$`n = m + 2`, with the south pole {lean}`q`, the chain of the Latour cell of {lean}`q` is the point
+chain of the trivial half-trajectory at {lean}`q`, and the chain of the Latour cell of the north
+pole is the prism of the slide along the trajectories applied to the chain of {lean}`S` on
+$`L(v, q) \cong S^{n-1}` ({name}`TauCeti.IsAdaptedPseudoGradient.slideCellChainSystem`). -/
 def sphereHeightCellChainSystem : CellChainSystem (hX.morseLatourCellComp hc) S :=
   hX.slideCellChainSystem hc (isMorse_sphereHeight v) hdense
     (fun x ↦ hX.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty c
@@ -122,8 +127,9 @@ theorem sphereHeightCellChainSystem_chain_self :
       cubicalChainPoint _ R (hX.morseLatourCellBase c q) :=
   hX.slideCellChainSystem_chain_self ..
 
-/-- The chain of the Latour cell of a critical point `x` other than the south pole `q` is the prism
-of the slide along the trajectories from `x` to `q` applied to the chain of `S` on `L(x, q)`. -/
+/-- The chain of the Latour cell of a critical point {lean}`x` other than the south pole {lean}`q`
+is the prism of the slide along the trajectories from {lean}`x` to {lean}`q` applied to the chain of
+{lean}`S` on $`L(x, q)`. -/
 theorem sphereHeightCellChainSystem_chain_of_ne {x : criticalPoints (𝓡 (m + 2)) (sphereHeight v)}
     (hxq : x ≠ q) :
     (hX.sphereHeightCellChainSystem hc hdense hq S).chain x =
@@ -135,7 +141,7 @@ theorem sphereHeightCellChainSystem_chain_of_ne {x : criticalPoints (𝓡 (m + 2
         (S.chain x q (m + 1))) :=
   hX.slideCellChainSystem_chain_of_ne (hxq := hxq) ..
 
-/-- **The chain of the Latour cell of the south pole has augmentation `1`**: it is the point chain
+/-- *The chain of the Latour cell of the south pole has augmentation $`1`*: it is the point chain
 of the trivial half-trajectory at the south pole. This is the hypothesis on the cell chain system
 of the fibration theorem for the sphere. -/
 theorem augment_sphereHeightCellChainSystem_chain :
@@ -168,16 +174,18 @@ variable {ι : Type} [Fintype ι] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace �
   (K : Type*)
 
 include hp hq in
-/-- **The fibration theorem for the height function of the sphere, with its cell chain system**
-(Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, for `B = Sⁿ`, `n = m + 2`). Let `p` and `q`
-be the north and south poles, as critical points, and `θ` a map homotopic to the identity and
-sending them to the pole `b = spherePolePoint h` of the two-cell decomposition. Suppose that the
-chain of `S` on the trajectory space `L(p, q) ≅ Sⁿ⁻¹` represents a class `μ` generating the local
-homology of `L(p, q)` at some trajectory, as a fundamental class does. Then with the cell chain
-system `TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem` over `S`, for every map
-`p' : Z → Sⁿ` and every CW structure on the sphere, the Morse fibration comparison
-`C_*(F'_b) ⊗ ⟨Crit⟩ → C_*(Z')` is a quasi-isomorphism: every relative cycle `(u, w)`, with
-`D u = 0` and `Ψ u = ∂ w`, is a relative boundary `(D u', Ψ u' + ∂ w')`. -/
+/-- *The fibration theorem for the height function of the sphere, with its cell chain system*
+(Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, for $`B = S^n`, $`n = m + 2`). Let {lean}`p`
+and {lean}`q` be the north and south poles, as critical points, and {lean}`θ` a map homotopic to the
+identity and sending them to the pole $`b = \operatorname{spherePolePoint}(h)` of the two-cell
+decomposition. Suppose that the chain of {lean}`S` on the trajectory space $`L(p, q) \cong S^{n-1}`
+represents a class {lean}`μ` generating the local homology of $`L(p, q)` at some trajectory, as a
+fundamental class does. Then with the cell chain system
+{name}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem` over {lean}`S`, for every map
+$`p' : Z \to S^n` and every CW structure on the sphere, the Morse fibration comparison
+$`C_*(F'_b) \otimes \langle \mathrm{Crit} \rangle \to C_*(Z')` is a quasi-isomorphism: every
+relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. -/
 theorem
   exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeightCellChainSystem
     (hθh : θ.Homotopic (ContinuousMap.id _))

@@ -10,31 +10,37 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 -- Private: used only inside proofs.
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.Morse.Hessian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squared distance from almost every point is a Morse function on an immersed manifold
 
-Let `i : M → V` be an immersion of a second-countable boundaryless finite-dimensional manifold
-into a finite-dimensional real inner product space. For almost every point `a ∈ V`, with respect
-to any Haar measure, the squared distance `x ↦ ‖i x - a‖²` has only nondegenerate critical points:
-for a `C²` immersion every critical point is nondegenerate
-(`TauCeti.ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp`), and for a smooth
-immersion the squared distance is a Morse function (`TauCeti.ae_isMorse_norm_sq_sub_comp`).
+Let $`i : M \to V` be an immersion of a second-countable boundaryless finite-dimensional manifold
+into a finite-dimensional real inner product space. For almost every point $`a \in V`, with respect
+to any Haar measure, the squared distance $`x \mapsto \|i(x) - a\|^2` has only nondegenerate
+critical points: for a $`C^2` immersion every critical point is nondegenerate
+({forward}`TauCeti.ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp`), and for a
+smooth immersion the squared distance is a Morse function
+({forward}`TauCeti.ae_isMorse_norm_sq_sub_comp`).
 
-No closedness or properness of `i` is needed for genericity. When `i` is proper, for instance a
-closed embedding, the squared distance is moreover proper (`TauCeti.isProperMap_norm_sq_sub`
-with `IsProperMap.comp`), and together these give a proper Morse exhaustion of `M` bounded below.
-For a holomorphic immersion of a complex manifold its critical points also have real Morse index
-at most the complex dimension (`TauCeti.manifoldMorseIndex_norm_sq_sub_comp_le`), which is
-Milnor's route to the homotopy type of affine varieties and Stein manifolds.
+No closedness or properness of $`i` is needed for genericity. When $`i` is proper, for instance a
+closed embedding, the squared distance is moreover proper
+({name (scope := "TauCeti.Topology.Maps.Proper.Metric")}`TauCeti.isProperMap_norm_sq_sub` with
+{name}`IsProperMap.comp`), and together these give a proper Morse exhaustion of $`M` bounded below.
+For a holomorphic immersion of a complex manifold its critical points also have real Morse index at
+most the complex dimension
+({name (scope := "TauCeti.Geometry.Manifold.Complex.SquaredDistance")}`TauCeti.manifoldMorseIndex_norm_sq_sub_comp_le`),
+which is Milnor's route to the homotopy type of affine varieties and Stein manifolds.
 
-The proof reads `i` in countably many charts, where
-`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp` applies, and transfers criticality
-and nondegeneracy between those charts and the preferred charts of the manifold.
+The proof reads $`i` in countably many charts, where
+{name}`TauCeti.ae_hasNondegenerateCriticalPointsOn_norm_sq_sub_comp` applies, and transfers
+criticality and nondegeneracy between those charts and the preferred charts of the manifold.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §6, Theorem 6.6, and §7.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §6, Theorem 6.6, and §7.
 -/
 
 public section
@@ -50,10 +56,10 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {i : M → V}
 
-/-- **The squared distance from almost every point has nondegenerate critical points along a
-`C²` immersion.** If `i : M → V` is `C²` with injective differential everywhere, then for almost
-every `a ∈ V`, with respect to any Haar measure `μ`, every critical point of `x ↦ ‖i x - a‖²` is
-nondegenerate. -/
+/-- *The squared distance from almost every point has nondegenerate critical points along a $`C^2`
+immersion.* If $`i : M \to V` is $`C^2` with injective differential everywhere, then for almost
+every $`a \in V`, with respect to any Haar measure {lean}`μ`, every critical point of
+$`x \mapsto \|i(x) - a\|^2` is nondegenerate. -/
 theorem ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp (μ : Measure V)
     [μ.IsAddHaarMeasure] (hi : ContMDiff I 𝓘(ℝ, V) 2 i)
     (hinj : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) i x)) :
@@ -92,9 +98,10 @@ theorem ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp (μ : Me
     (IsManifold.chart_mem_maximalAtlas x₀) (by simpa using hxs)).2
     (hasNondegenerateCriticalPointsOn_iff.1 (ha x₀ hx₀) hz hcrit)
 
-/-- **The squared distance from almost every point is a Morse function on a smoothly immersed
-manifold.** If `i : M → V` is smooth with injective differential everywhere, then for almost every
-`a ∈ V`, with respect to any Haar measure `μ`, the function `x ↦ ‖i x - a‖²` is Morse. -/
+/-- *The squared distance from almost every point is a Morse function on a smoothly immersed
+manifold.* If $`i : M \to V` is smooth with injective differential everywhere, then for almost every
+$`a \in V`, with respect to any Haar measure {lean}`μ`, the function $`x \mapsto \|i(x) - a\|^2` is
+Morse. -/
 theorem ae_isMorse_norm_sq_sub_comp (μ : Measure V) [μ.IsAddHaarMeasure]
     (hi : ContMDiff I 𝓘(ℝ, V) ∞ i) (hinj : ∀ x, Injective (mfderiv I 𝓘(ℝ, V) i x)) :
     ∀ᵐ a ∂μ, IsMorse I (fun y ↦ ‖i y - a‖ ^ 2) := by

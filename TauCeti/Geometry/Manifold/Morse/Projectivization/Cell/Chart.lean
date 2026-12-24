@@ -13,86 +13,99 @@ public import TauCeti.LinearAlgebra.Complex.Orientation
 public import TauCeti.LinearAlgebra.Complex.Realification.Index
 public import TauCeti.Topology.CWComplex.Classical.ComplexProjective
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Morse chart of the moment function at a coordinate point of `ℂℙⁿ`
+# The Morse chart of the moment function at a coordinate point of $`\mathbb{CP}^n`
 
-Let `f [z] = (∑ j, j * ‖z j‖ ^ 2) / ∑ j, ‖z j‖ ^ 2` be the moment function with the standard
-weights on `ℂℙⁿ = ℙ ℂ (Fin (n + 1) → ℂ)`, whose critical point `[eₘ]` has value `m` and Morse
-index `2m`. This file writes down a normal-form Morse chart of `f` at `[eₘ]` explicitly and shows
-that the cell it attaches when the critical value `m` is crossed is the standard `2m`-cell of
-`ℂℙⁿ`, the image of the characteristic map `TauCeti.ComplexProjectiveSpace.cellMap m` of the CW
-structure `TauCeti.ComplexProjectiveSpace.cwComplex`, restricted to a small ellipsoid.
+Let $`f([z]) = (\sum_j j \|z_j\|^2) / \sum_j \|z_j\|^2` be the moment function with the standard
+weights on $`\mathbb{CP}^n = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`,
+whose critical point $`[e_m]` has value $`m` and Morse index $`2m`. This file writes down a
+normal-form Morse chart of $`f` at $`[e_m]` explicitly and shows that the cell it attaches when the
+critical value $`m` is crossed is the standard $`2m`-cell of $`\mathbb{CP}^n`, the image of the
+characteristic map {forward_lean}`TauCeti.ComplexProjectiveSpace.cellMap m` of the CW structure
+{name}`TauCeti.ComplexProjectiveSpace.cwComplex`, restricted to a small ellipsoid.
 
-**The chart.** In the affine coordinates `z ∈ ℂⁿ` at `[eₘ]`, write `νⱼ = m.succAbove j` for the
-weight of the coordinate `zⱼ`. The radial map `u = z / √(1 + ‖z‖²)` sends `ℂⁿ` onto the open unit
-ball, and there `f = m + ∑ j, (νⱼ - m) * ‖uⱼ‖ ^ 2`: multiplying out the denominator,
-`(m + ∑ νⱼ ‖zⱼ‖²) / (1 + ‖z‖²) - m = ∑ (νⱼ - m) ‖zⱼ‖² / (1 + ‖z‖²)`. Scaling `uⱼ` by
-`√|νⱼ - m|` and reading each coordinate as its real and imaginary parts, in the interleaved order
-`(Re u₀, Im u₀, Re u₁, Im u₁, …)`, gives a chart `y ∈ ℝ²ⁿ` with
-`f = m - ∑_{r < 2m} yᵣ² + ∑_{r ≥ 2m} yᵣ²`, since `νⱼ < m` exactly for `j < m`
-(`TauCeti.projectiveMomentCellChart`,
-`TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`). It is a smooth
-partial diffeomorphism from the affine open at `m` onto an ellipsoid containing the open unit ball,
-as the scalings are at least `1`. It has the form taken by the cell attachment theorems of
-`TauCeti/Geometry/Manifold/Morse/Cell/`: values in `ℝ²ⁿ`, the negative coordinates first, and unit
-coefficients. Over `ℝ`, `TauCeti.projectiveMomentMorseChart` is the analogous chart in the form of a
-`TauCeti.MorseChart`, with the same radial map (`TauCeti.radialChart`, which is real); here the
-radial map is Mathlib's `OpenPartialHomeomorph.univUnitBall` on the Euclidean space `ℂⁿ`.
+*The chart.* In the affine coordinates $`z \in \mathbb{C}^n` at $`[e_m]`, write
+$`\nu_j = \operatorname{succAbove}(m, j)` for the weight of the coordinate $`z_j`. The radial map
+$`u = z / \sqrt{1 + \|z\|^2}` sends $`\mathbb{C}^n` onto the open unit ball, and there
+$`f = m + \sum_j (\nu_j - m) \|u_j\|^2`: multiplying out the denominator,
+$`(m + \sum \nu_j \|z_j\|^2) / (1 + \|z\|^2) - m = \sum (\nu_j - m) \|z_j\|^2 / (1 + \|z\|^2)`.
+Scaling $`u_j` by $`\sqrt{|}\nu_j - m|` and reading each coordinate as its real and imaginary parts,
+in the interleaved order
+$`(\operatorname{Re} u_0, \operatorname{Im} u_0, \operatorname{Re} u_1, \operatorname{Im} u_1, \ldots)`,
+gives a chart $`y \in \mathbb{R}^{2n}` with $`f = m - \sum_{r < 2m} y_r^2 + \sum_{r \ge 2m} y_r^2`,
+since $`\nu_j < m` exactly for $`j < m` ({forward}`TauCeti.projectiveMomentCellChart`,
+{forward}`TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`). It is a
+smooth partial diffeomorphism from the affine open at $`m` onto an ellipsoid containing the open
+unit ball, as the scalings are at least $`1`. It has the form taken by the cell attachment theorems
+of the directory TauCeti/Geometry/Manifold/Morse/Cell: values in $`\mathbb{R}^{2n}`, the negative
+coordinates first, and unit coefficients. Over $`\mathbb{R}`,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.PseudoGradient.Projectivization")}`TauCeti.projectiveMomentMorseChart`
+is the analogous chart in the form of a {name}`TauCeti.MorseChart`, with the same radial map
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.Radial.Chart")}`TauCeti.radialChart`,
+which is real); here the radial map is Mathlib's {name}`OpenPartialHomeomorph.univUnitBall` on the
+Euclidean space $`\mathbb{C}^n`.
 
-**The cell.** The inverse chart sends `y` to `[u₀ : ⋯ : uₘ₋₁ : √(1 - ‖u‖²) : uₘ : ⋯]`. On the
-negative disc, where `yᵣ = 0` for `r ≥ 2m`, the coordinates `uⱼ` with `j ≥ m` vanish and this is
-the point `[u₀ : ⋯ : uₘ₋₁ : √(1 - ‖u‖²) : 0 : ⋯ : 0]` over `(u₀, …, uₘ₋₁)` in the closed unit
-disc of `ℂᵐ`, exactly the formula of the characteristic map of the standard `2m`-cell
-(`TauCeti.ComplexProjectiveSpace.hemispherePoint`). The standard characteristic map
-`TauCeti.ComplexProjectiveSpace.cellMap m` is defined on the sup-norm ball of `ℝ²ᵐ`; read through
-the radial homeomorphism `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` from the
-Euclidean disc of `ℂᵐ` onto that ball, it is this formula. So the Morse characteristic map
-`w ↦ ψ⁻¹(√ε • (w, 0))` of the chart, on the unit disc `D^{2m}`, is `cellMap m` composed with
-`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, precomposed with the real-linear map
-`TauCeti.projectiveMomentCellScaling ε m`, which sends `w` to
-`vⱼ = √(ε / (m - j)) * (w₂ⱼ + w₂ⱼ₊₁ i)` and for `0 ≤ ε` maps the disc onto the ellipsoid
-`{v ∈ ℂᵐ | ∑ⱼ (m - j) ‖vⱼ‖² ≤ ε}` of the Euclidean disc
-(`TauCeti.morseCellMap_projectiveMomentCellChart`).
+*The cell.* The inverse chart sends $`y` to
+$`[u_0 : \cdots : u_{m-1} : \sqrt{1 - \|u\|^2} : u_m : \cdots]`. On the negative disc, where
+$`y_r = 0` for $`r \ge 2m`, the coordinates $`u_j` with $`j \ge m` vanish and this is the point
+$`[u_0 : \cdots : u_{m-1} : \sqrt{1 - \|u\|^2} : 0 : \cdots : 0]` over $`(u_0, \ldots, u_{m-1})` in
+the closed unit disc of $`\mathbb{C}^m`, exactly the formula of the characteristic map of the
+standard $`2m`-cell ({name}`TauCeti.ComplexProjectiveSpace.hemispherePoint`). The standard
+characteristic map {forward_lean}`TauCeti.ComplexProjectiveSpace.cellMap m` is defined on the
+sup-norm ball of $`\mathbb{R}^{2m}`; read through the radial homeomorphism
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` from the Euclidean disc of
+$`\mathbb{C}^m` onto that ball, it is this formula. So the Morse characteristic map
+$`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the chart, on the unit disc $`D^{2m}`, is
+$`\operatorname{cellMap}(m)` composed with
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, precomposed with the real-linear
+map {forward_lean}`TauCeti.projectiveMomentCellScaling ε m`, which sends $`w` to
+$`v_j = \sqrt{\varepsilon / (m - j)} \cdot (w_{2j} + w_{2j+1} i)` and for $`0 \le \varepsilon` maps
+the disc onto the ellipsoid $`\{v \in \mathbb{C}^m \mid \sum_j (m - j) \|v_j\|^2 \le \varepsilon\}`
+of the Euclidean disc ({forward}`TauCeti.morseCellMap_projectiveMomentCellChart`).
 
 Feeding the chart into Milnor's cell attachment theorem
-(`TauCeti.exists_sublevel_union_cells_deformation`) shows that, for `0 < ε < 1/2`, the sublevel
-`{f ≤ m + ε}` strong deformation retracts onto `{f ≤ m - ε}` together with this piece of the
-standard `2m`-cell
-(`TauCeti.exists_sublevel_union_projectiveMomentCell_deformation_projectiveMomentFunction`).
+({name}`TauCeti.exists_sublevel_union_cells_deformation`) shows that, for $`0 < \varepsilon < 1/2`,
+the sublevel $`\{f \le m + \varepsilon\}` strong deformation retracts onto
+$`\{f \le m - \varepsilon\}` together with this piece of the standard $`2m`-cell
+({forward}`TauCeti.exists_sublevel_union_projectiveMomentCell_deformation_projectiveMomentFunction`).
 This refines the identification of the sublevels with the skeleta
-(`TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_complex`): crossing the
-critical value `m` attaches, through the Morse chart at `[eₘ]`, a piece of the standard `2m`-cell:
-the piece over a small ellipsoid in the Euclidean coordinates of `ℂᵐ`
-(`TauCeti.projectiveMomentCell`).
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Projectivization.Sublevel")}`TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_complex`):
+crossing the critical value $`m` attaches, through the Morse chart at $`[e_m]`, a piece of the
+standard $`2m`-cell: the piece over a small ellipsoid in the Euclidean coordinates of
+$`\mathbb{C}^m` ({forward}`TauCeti.projectiveMomentCell`).
 
 ## Main results
 
-* `TauCeti.projectiveMomentCellChart`: the normal-form Morse chart of the moment function at
-  `[eₘ]`, with source the affine open at `m`
-  (`TauCeti.projectiveMomentCellChart_source`), centre `[eₘ]`
-  (`TauCeti.projectiveMomentCellChart_symm_zero`) and target an ellipsoid containing the open unit
-  ball (`TauCeti.projectiveMomentCellChart_target`,
-  `TauCeti.closedBall_subset_projectiveMomentCellChart_target`), with explicit formulas
-  (`TauCeti.projectiveMomentCellChart_apply_two_mul`,
-  `TauCeti.projectiveMomentCellChart_symm_apply`).
-* `TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`: the normal form
-  `f = m - ∑_{r < 2m} yᵣ² + ∑_{r ≥ 2m} yᵣ²` in the chart.
-* `TauCeti.morseCellMap_projectiveMomentCellChart`: the Morse cell of the chart is the standard
-  `2m`-cell, read through `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, restricted
-  to the ellipsoid `TauCeti.projectiveMomentCellScaling ε m '' D^{2m}` of the Euclidean disc
-  (`TauCeti.projectiveMomentCellScaling_image_closedBall`); its image is
-  `TauCeti.projectiveMomentCell ε m`.
-* `TauCeti.exists_sublevel_union_projectiveMomentCell_deformation_projectiveMomentFunction`:
-  Milnor's cell attachment at the level `m`, with the piece `TauCeti.projectiveMomentCell ε m` of
-  the standard cell.
+* {forward}`TauCeti.projectiveMomentCellChart`: the normal-form Morse chart of the moment function
+  at $`[e_m]`, with source the affine open at $`m`
+  ({forward}`TauCeti.projectiveMomentCellChart_source`), centre $`[e_m]`
+  ({forward}`TauCeti.projectiveMomentCellChart_symm_zero`) and target an ellipsoid containing the
+  open unit ball ({forward}`TauCeti.projectiveMomentCellChart_target`,
+  {forward}`TauCeti.closedBall_subset_projectiveMomentCellChart_target`), with explicit formulas
+  ({forward}`TauCeti.projectiveMomentCellChart_apply_two_mul`,
+  {forward}`TauCeti.projectiveMomentCellChart_symm_apply`).
+* {forward}`TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`: the normal
+  form $`f = m - \sum_{r < 2m} y_r^2 + \sum_{r \ge 2m} y_r^2` in the chart.
+* {forward}`TauCeti.morseCellMap_projectiveMomentCellChart`: the Morse cell of the chart is the
+  standard $`2m`-cell, read through
+  {lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, restricted to the ellipsoid
+  $`\operatorname{projectiveMomentCellScaling}(\varepsilon, m)(D^{2m})` of the Euclidean disc
+  ({forward}`TauCeti.projectiveMomentCellScaling_image_closedBall`); its image is
+  {forward_lean}`TauCeti.projectiveMomentCell ε m`.
+* {forward}`TauCeti.exists_sublevel_union_projectiveMomentCell_deformation_projectiveMomentFunction`:
+  Milnor's cell attachment at the level $`m`, with the piece
+  {forward_lean}`TauCeti.projectiveMomentCell ε m` of the standard cell.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  Theorem 3.2 and the example of `ℂℙⁿ` in §4.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, Example 0.6 (the cell structure of `ℂℙⁿ`).
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  Theorem 3.2 and the example of $`\mathbb{CP}^n` in §4.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, Example 0.6 (the cell structure of $`\mathbb{CP}^n`).
 -/
 
 public section
@@ -108,8 +121,8 @@ variable {n : ℕ}
 
 /-! ### The real coordinates of the chart -/
 
-/-- The gap `|νⱼ - m|` between the weight `νⱼ = m.succAbove j` of the affine coordinate `j` at
-`[eₘ]` and the weight `m` of `[eₘ]`. -/
+/-- The gap $`|\nu_j - m|` between the weight $`\nu_j = \operatorname{succAbove}(m, j)` of the
+affine coordinate {lean}`j` at $`[e_m]` and the weight {lean}`m` of $`[e_m]`. -/
 private def gap (m : Fin (n + 1)) (j : Fin n) : ℝ := |((m.succAbove j : ℕ) : ℝ) - m|
 
 private theorem one_le_gap (m : Fin (n + 1)) (j : Fin n) : 1 ≤ gap m j := by
@@ -129,7 +142,7 @@ private theorem gap_pos (m : Fin (n + 1)) (j : Fin n) : 0 < gap m j :=
 private theorem gap_nonneg (m : Fin (n + 1)) (j : Fin n) : 0 ≤ gap m j :=
   (gap_pos m j).le
 
-/-- The weights below `m` are those of the coordinates `j < m`. -/
+/-- The weights below {lean}`m` are those of the coordinates $`j < m`. -/
 private theorem sub_eq_sign_mul_gap (m : Fin (n + 1)) (j : Fin n) :
     ((m.succAbove j : ℕ) : ℝ) - m = (if j.val < m.val then -1 else 1) * gap m j := by
   unfold gap
@@ -151,8 +164,8 @@ private theorem gap_of_lt (m : Fin (n + 1)) {j : Fin n} (hj : (j : ℕ) < m) :
   rw [ite_eq_left hj, Fin.succAbove_of_castSucc_lt _ _ (Fin.lt_def.2 hj), Fin.val_castSucc] at h
   linarith
 
-/-- The basis `{eⱼ, i eⱼ}` of `ℂⁿ` over `ℝ`, in the interleaved order, with the vectors of index
-`j` divided by `√|νⱼ - m|`. -/
+/-- The basis $`\{e_j, i e_j\}` of $`\mathbb{C}^n` over $`\mathbb{R}`, in the interleaved order,
+with the vectors of index $`j` divided by $`\sqrt{|}\nu_j - m|`. -/
 private def realBasis (m : Fin (n + 1)) :
     Module.Basis (Fin (2 * n)) ℝ (EuclideanSpace ℂ (Fin n)) :=
   ((EuclideanSpace.basisFun (Fin n) ℂ).toBasis.complexToReal.reindex
@@ -160,7 +173,9 @@ private def realBasis (m : Fin (n + 1)) :
       fun r ↦ (Units.mk0 √(gap m ((complexRealIndexEquiv n).symm r).1)
         (Real.sqrt_ne_zero'.2 (gap_pos _ _)))⁻¹
 
-/-- The scaled real coordinates `u ↦ (√|νⱼ - m| Re uⱼ, √|νⱼ - m| Im uⱼ)ⱼ` of `ℂⁿ`. -/
+/-- The scaled real coordinates
+$`u \mapsto (\sqrt{|}\nu_j - m| \operatorname{Re} u_j, \sqrt{|}\nu_j - m| \operatorname{Im} u_j)_j`
+of $`\mathbb{C}^n`. -/
 private def realCoords (m : Fin (n + 1)) :
     EuclideanSpace ℂ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin (2 * n)) :=
   ((realBasis m).equivFun.trans
@@ -172,7 +187,8 @@ private theorem realCoords_apply (m : Fin (n + 1)) (u : EuclideanSpace ℂ (Fin 
       √(gap m j) * Complex.basisOneI.repr (u j) a := by
   simp [realCoords, realBasis, Module.Basis.repr_unitsSMul]
 
-/-- The two real coordinates of index `j` have squares summing to `|νⱼ - m| * ‖uⱼ‖ ^ 2`. -/
+/-- The two real coordinates of index {lean}`j` have squares summing to
+$`|\nu_j - m| \cdot \|u_j\|^2`. -/
 private theorem sum_realCoords_sq (m : Fin (n + 1)) (u : EuclideanSpace ℂ (Fin n)) (j : Fin n) :
     ∑ a : Fin 2, realCoords m u (complexRealIndexEquiv n (j, a)) ^ 2 = gap m j * ‖u j‖ ^ 2 := by
   rw [Complex.sq_norm, Complex.normSq_apply]
@@ -181,7 +197,7 @@ private theorem sum_realCoords_sq (m : Fin (n + 1)) (u : EuclideanSpace ℂ (Fin
   ring
 
 /-- The signed sum of squares of the real coordinates is the weighted sum
-`∑ j, (νⱼ - m) * ‖uⱼ‖ ^ 2`. -/
+$`\sum_j (\nu_j - m) \|u_j\|^2`. -/
 private theorem sum_sign_mul_realCoords_sq (m : Fin (n + 1)) (u : EuclideanSpace ℂ (Fin n)) :
     ∑ r : Fin (2 * n), (if r.val < 2 * m then -1 else 1) * realCoords m u r ^ 2 =
       ∑ j, (((m.succAbove j : ℕ) : ℝ) - m) * ‖u j‖ ^ 2 := by
@@ -220,7 +236,7 @@ private theorem norm_sq_realCoords_symm (m : Fin (n + 1)) (y : EuclideanSpace �
     div_pow, Real.sq_sqrt (gap_nonneg m j), Complex.sq_norm,
     Complex.normSq_add_mul_I]
 
-/-- The scalings are at least `1`, so the real coordinates do not decrease norms. -/
+/-- The scalings are at least $`1`, so the real coordinates do not decrease norms. -/
 private theorem norm_le_norm_realCoords (m : Fin (n + 1)) (u : EuclideanSpace ℂ (Fin n)) :
     ‖u‖ ≤ ‖realCoords m u‖ := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
@@ -230,9 +246,9 @@ private theorem norm_le_norm_realCoords (m : Fin (n + 1)) (u : EuclideanSpace �
 
 /-! ### The chart -/
 
-/-- The chart in the affine coordinates `z` at `[eₘ]`: the radial map
-`z ↦ z / √(1 + ‖z‖²)` onto the unit ball of `ℂⁿ` (`OpenPartialHomeomorph.univUnitBall`),
-followed by the scaled real coordinates. -/
+/-- The chart in the affine coordinates $`z` at $`[e_m]`: the radial map
+$`z \mapsto z / \sqrt{1 + \|z\|^2}` onto the unit ball of $`\mathbb{C}^n`
+({name}`OpenPartialHomeomorph.univUnitBall`), followed by the scaled real coordinates. -/
 private def coordChart (m : Fin (n + 1)) :
     OpenPartialHomeomorph (Fin n → ℂ) (EuclideanSpace ℝ (Fin (2 * n))) :=
   ((EuclideanSpace.equiv (Fin n) ℂ).symm.toHomeomorph.transOpenPartialHomeomorph
@@ -279,14 +295,16 @@ private theorem contDiffOn_coordChart_symm (m : Fin (n + 1)) :
     (OpenPartialHomeomorph.contDiffOn_univUnitBall_symm.comp
       (realCoords m).symm.contDiff.contDiffOn fun _ h ↦ h)
 
-/-- **The Morse chart of the moment function at `[eₘ]`.** On `ℂℙⁿ = ℙ ℂ (Fin (n + 1) → ℂ)`, the
-smooth chart centred at the coordinate point `[eₘ]` in which the moment function with the standard
-weights has the normal form `m - ∑_{r < 2m} yᵣ² + ∑_{r ≥ 2m} yᵣ²`
-(`TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`). In the affine
-coordinates `z` at `[eₘ]` it is `z ↦ u = z / √(1 + ‖z‖²)` followed by the real coordinates
-`y₂ⱼ = √|νⱼ - m| Re uⱼ`, `y₂ⱼ₊₁ = √|νⱼ - m| Im uⱼ`, where `νⱼ = m.succAbove j` is the weight of
-`zⱼ`. Its source is the affine open at `m` and its target an ellipsoid containing the open unit
-ball. -/
+/-- *The Morse chart of the moment function at $`[e_m]`.* On
+$`\mathbb{CP}^n = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`, the smooth
+chart centred at the coordinate point $`[e_m]` in which the moment function with the standard
+weights has the normal form $`m - \sum_{r < 2m} y_r^2 + \sum_{r \ge 2m} y_r^2`
+({forward}`TauCeti.projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source`). In the
+affine coordinates $`z` at $`[e_m]` it is $`z \mapsto u = z / \sqrt{1 + \|z\|^2}` followed by the
+real coordinates $`y_{2j} = \sqrt{|}\nu_j - m| \operatorname{Re} u_j`,
+$`y_{2j+1} = \sqrt{|}\nu_j - m| \operatorname{Im} u_j`, where
+$`\nu_j = \operatorname{succAbove}(m, j)` is the weight of $`z_j`. Its source is the affine open at
+{lean}`m` and its target an ellipsoid containing the open unit ball. -/
 def projectiveMomentCellChart (m : Fin (n + 1)) :
     PartialDiffeomorph 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, EuclideanSpace ℝ (Fin (2 * n)))
       (ℙ ℂ (Fin (n + 1) → ℂ)) (EuclideanSpace ℝ (Fin (2 * n))) ∞ :=
@@ -318,23 +336,23 @@ private theorem projectiveMomentCellChart_symm_apply_coordChart (m : Fin (n + 1)
     projectiveMomentCellChart_toPartialEquiv]
   simp
 
-/-- The source of the Morse chart at `[eₘ]` is the affine open at `m`. -/
+/-- The source of the Morse chart at $`[e_m]` is the affine open at {lean}`m`. -/
 @[simp]
 theorem projectiveMomentCellChart_source (m : Fin (n + 1)) :
     (projectiveMomentCellChart m).source = affineOpen m := by
   rw [projectiveMomentCellChart_toPartialEquiv]
   simp [coordChart_source]
 
-/-- The Morse chart at `[eₘ]` is centred at `[eₘ]`. -/
+/-- The Morse chart at $`[e_m]` is centred at $`[e_m]`. -/
 theorem projectiveMomentCellChart_symm_zero (m : Fin (n + 1)) :
     (projectiveMomentCellChart m).symm 0 = mk ℂ (Pi.single m 1) (by simp) := by
   rw [← PartialDiffeomorph.coe_toOpenPartialHomeomorph_symm,
     projectiveMomentCellChart_symm_apply_coordChart, coordChart_symm_apply, map_zero, smul_zero,
     WithLp.ofLp_zero, affineChart_symm_zero]
 
-/-- The real coordinates of the Morse chart at `[eₘ]`, in the affine coordinates `z` at `[eₘ]`:
-the coordinate `(j, a)` is `√|νⱼ - m|` times the `a`-th real coordinate of `zⱼ`, divided by
-`√(1 + ‖z‖²)`. -/
+/-- The real coordinates of the Morse chart at $`[e_m]`, in the affine coordinates $`z` at $`[e_m]`:
+the coordinate $`(j, a)` is $`\sqrt{|}\nu_j - m|` times the {lean}`a`-th real coordinate of $`z_j`,
+divided by $`\sqrt{1 + \|z\|^2}`. -/
 private theorem projectiveMomentCellChart_apply_complexRealIndexEquiv (m : Fin (n + 1))
     (x : ℙ ℂ (Fin (n + 1) → ℂ)) (j : Fin n) (a : Fin 2) :
     projectiveMomentCellChart m x (complexRealIndexEquiv n (j, a)) =
@@ -346,8 +364,8 @@ private theorem projectiveMomentCellChart_apply_complexRealIndexEquiv (m : Fin (
   simp only [gap]
   ring
 
-/-- The even real coordinates of the Morse chart at `[eₘ]`: in the affine coordinates `z` at `[eₘ]`,
-`y₂ⱼ = √|νⱼ - m| Re zⱼ / √(1 + ‖z‖²)`. -/
+/-- The even real coordinates of the Morse chart at $`[e_m]`: in the affine coordinates $`z` at
+$`[e_m]`, $`y_{2j} = \sqrt{|\nu_j - m|} \operatorname{Re} z_j / \sqrt{1 + \|z\|^2}`. -/
 theorem projectiveMomentCellChart_apply_two_mul (m : Fin (n + 1)) (x : ℙ ℂ (Fin (n + 1) → ℂ))
     (j : Fin n) :
     projectiveMomentCellChart m x ⟨2 * j, by omega⟩ =
@@ -356,8 +374,8 @@ theorem projectiveMomentCellChart_apply_two_mul (m : Fin (n + 1)) (x : ℙ ℂ (
   rw [← complexRealIndexEquiv_apply_zero, projectiveMomentCellChart_apply_complexRealIndexEquiv,
     Complex.coe_basisOneI_repr, Matrix.cons_val_zero]
 
-/-- The odd real coordinates of the Morse chart at `[eₘ]`: in the affine coordinates `z` at `[eₘ]`,
-`y₂ⱼ₊₁ = √|νⱼ - m| Im zⱼ / √(1 + ‖z‖²)`. -/
+/-- The odd real coordinates of the Morse chart at $`[e_m]`: in the affine coordinates $`z` at
+$`[e_m]`, $`y_{2j+1} = \sqrt{|\nu_j - m|} \operatorname{Im} z_j / \sqrt{1 + \|z\|^2}`. -/
 theorem projectiveMomentCellChart_apply_two_mul_add_one (m : Fin (n + 1))
     (x : ℙ ℂ (Fin (n + 1) → ℂ)) (j : Fin n) :
     projectiveMomentCellChart m x ⟨2 * j + 1, by omega⟩ =
@@ -366,9 +384,11 @@ theorem projectiveMomentCellChart_apply_two_mul_add_one (m : Fin (n + 1))
   rw [← complexRealIndexEquiv_apply_one, projectiveMomentCellChart_apply_complexRealIndexEquiv,
     Complex.coe_basisOneI_repr, Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- The inverse of the Morse chart at `[eₘ]`: it sends `y` to the point with affine coordinates
-`(√(1 - ‖u‖²))⁻¹ • u` at `[eₘ]`, where `uⱼ = (y₂ⱼ + y₂ⱼ₊₁ i) / √|νⱼ - m|`, so that
-`‖u‖² = ∑ⱼ (y₂ⱼ² + y₂ⱼ₊₁²) / |νⱼ - m|`. -/
+/-- The inverse of the Morse chart at $`[e_m]`: it sends {lean}`y` to the point with affine
+coordinates $`(\sqrt{1 - \|u\|^2})^{-1} \cdot u` at $`[e_m]`, where
+$`u_j = (y_{2j} + y_{2j+1} i) / \sqrt{|}\nu_j - m|`, so that
+$`\|u\|^2 = \sum_j (y_{2j}^2 + y_{2j+1}^2) / |\nu_j - m|`.
+-/
 theorem projectiveMomentCellChart_symm_apply (m : Fin (n + 1))
     (y : EuclideanSpace ℝ (Fin (2 * n))) :
     (projectiveMomentCellChart m).symm y = (affineChart m).symm
@@ -382,8 +402,8 @@ theorem projectiveMomentCellChart_symm_apply (m : Fin (n + 1))
   simp only [complexRealIndexEquiv_apply_zero, complexRealIndexEquiv_apply_one, gap,
     WithLp.ofLp_smul]
 
-/-- The target of the Morse chart at `[eₘ]` is the open ellipsoid
-`{y | ∑ⱼ (y₂ⱼ² + y₂ⱼ₊₁²) / |νⱼ - m| < 1}`. -/
+/-- The target of the Morse chart at $`[e_m]` is the open ellipsoid
+$`\{y \mid \sum_j (y_{2j}^2 + y_{2j+1}^2) / |\nu_j - m| < 1\}`. -/
 theorem projectiveMomentCellChart_target (m : Fin (n + 1)) :
     (projectiveMomentCellChart m).target = {y | ∑ j : Fin n,
       (y ⟨2 * j, by omega⟩ ^ 2 + y ⟨2 * j + 1, by omega⟩ ^ 2) /
@@ -396,7 +416,8 @@ theorem projectiveMomentCellChart_target (m : Fin (n + 1)) :
     norm_sq_realCoords_symm]
   simp [complexRealIndexEquiv_apply_zero, complexRealIndexEquiv_apply_one, gap]
 
-/-- The target of the Morse chart at `[eₘ]` contains every closed ball of radius less than `1`. -/
+/-- The target of the Morse chart at $`[e_m]` contains every closed ball of radius less than $`1`.
+-/
 theorem closedBall_subset_projectiveMomentCellChart_target (m : Fin (n + 1)) {r : ℝ}
     (hr : r < 1) : closedBall 0 r ⊆ (projectiveMomentCellChart m).target := fun y hy ↦ by
   rw [projectiveMomentCellChart_toPartialEquiv]
@@ -406,17 +427,18 @@ theorem closedBall_subset_projectiveMomentCellChart_target (m : Fin (n + 1)) {r 
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact h.trans_lt ((mem_closedBall_zero_iff.1 hy).trans_lt hr)
 
-/-- For `ε < 1`, the part of the closed ball of radius `√ε` cut out by any set lies in the target
-of the Morse chart at `[eₘ]`: the containment that the Morse cell of this chart needs. -/
+/-- For $`\varepsilon < 1`, the part of the closed ball of radius $`\sqrt{\varepsilon}` cut out by
+any set lies in the target of the Morse chart at $`[e_m]`: the containment that the Morse cell of
+this chart needs. -/
 theorem closedBall_sqrt_inter_subset_projectiveMomentCellChart_target (m : Fin (n + 1)) {ε : ℝ}
     (hε₁ : ε < 1) {s : Set (EuclideanSpace ℝ (Fin (2 * n)))} :
     closedBall 0 √ε ∩ s ⊆ (projectiveMomentCellChart m).target :=
   inter_subset_left.trans (closedBall_subset_projectiveMomentCellChart_target m
     ((Real.sqrt_lt' one_pos).2 (by rwa [one_pow])))
 
-/-- **The normal form at `[eₘ]`.** In the Morse chart at `[eₘ]`, the moment function with the
-standard weights is `m - ∑_{r < 2m} yᵣ² + ∑_{r ≥ 2m} yᵣ²`, the normal form of index `2m` at the
-value `m`. -/
+/-- *The normal form at $`[e_m]`.* In the Morse chart at $`[e_m]`, the moment function with the
+standard weights is $`m - \sum_{r < 2m} y_r^2 + \sum_{r \ge 2m} y_r^2`, the normal form of index
+$`2m` at the value {lean}`m`. -/
 theorem projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source (m : Fin (n + 1))
     {x : ℙ ℂ (Fin (n + 1) → ℂ)} (hx : x ∈ (projectiveMomentCellChart m).source) :
     projectiveMomentFunction ℂ (fun i ↦ ((i : ℕ) : ℝ)) x = (m : ℕ) + ∑ r : Fin (2 * n),
@@ -440,14 +462,17 @@ theorem projectiveMomentFunction_eq_of_mem_projectiveMomentCellChart_source (m :
 
 /-! ### The cell of the chart -/
 
-/-- The `ℝ`-linear map `ℝ²ᵐ → ℂᵐ`, `w ↦ (√(ε / (m - j)) (w₂ⱼ + w₂ⱼ₊₁ i))ⱼ`, which for `0 ≤ ε`
-carries the unit disc `D^{2m}` onto the ellipsoid `{v | ∑ⱼ (m - j) ‖vⱼ‖² ≤ ε}`
-(`TauCeti.projectiveMomentCellScaling_image_closedBall`). For `ε < 1`, on `D^{2m}`, the
-characteristic map `TauCeti.ComplexProjectiveSpace.cellMap m` of the standard `2m`-cell of `ℂℙⁿ`,
-read through `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, precomposed with this map gives the
-Morse characteristic map of `TauCeti.projectiveMomentCellChart m`
-(`TauCeti.morseCellMap_projectiveMomentCellChart`). -/
+/-- The $`\mathbb{R}`-linear map $`\mathbb{R}^{2m} \to \mathbb{C}^m`,
+$`w \mapsto (\sqrt{\varepsilon / (m - j)} (w_{2j} + w_{2j+1} i))_j`, which for $`0 \le \varepsilon`
+carries the unit disc $`D^{2m}` onto the ellipsoid
+$`\{v \mid \sum_j (m - j) \|v_j\|^2 \le \varepsilon\}`
+({forward}`TauCeti.projectiveMomentCellScaling_image_closedBall`). For $`\varepsilon < 1`, on
+$`D^{2m}`, the characteristic map {forward_lean}`TauCeti.ComplexProjectiveSpace.cellMap m` of the
+standard $`2m`-cell of $`\mathbb{CP}^n`, read through
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, precomposed with this map gives
+the Morse characteristic map of {forward_lean}`TauCeti.projectiveMomentCellChart m`
+({forward}`TauCeti.morseCellMap_projectiveMomentCellChart`). -/
 def projectiveMomentCellScaling (ε : ℝ) (m : ℕ) :
     EuclideanSpace ℝ (Fin (2 * m)) →L[ℝ] EuclideanSpace ℂ (Fin m) :=
   LinearMap.toContinuousLinearMap
@@ -470,21 +495,22 @@ theorem projectiveMomentCellScaling_apply (ε : ℝ) (m : ℕ) (w : EuclideanSpa
       (√(ε / (m - j)) : ℂ) * (w ⟨2 * j, by omega⟩ + w ⟨2 * j + 1, by omega⟩ * Complex.I) :=
   (rfl)
 
-/-- The weights `m - j` of the ellipsoid, for `j < m`, are at least `1`. -/
+/-- The weights $`m - j` of the ellipsoid, for $`j < m`, are at least $`1`. -/
 private theorem one_le_natCast_sub_natCast {m j : ℕ} (hj : j < m) : (1 : ℝ) ≤ m - j :=
   le_sub_iff_add_le'.2 (by exact_mod_cast hj)
 
 private theorem natCast_sub_natCast_pos {m j : ℕ} (hj : j < m) : (0 : ℝ) < m - j :=
   zero_lt_one.trans_le (one_le_natCast_sub_natCast hj)
 
-/-- The weights `m - j ≥ 1` of the ellipsoid do not decrease square norms. -/
+/-- The weights $`m - j \ge 1` of the ellipsoid do not decrease square norms. -/
 private theorem norm_sq_le_sum_mul_norm_sq {m : ℕ} (v : EuclideanSpace ℂ (Fin m)) :
     ‖v‖ ^ 2 ≤ ∑ j : Fin m, ((m : ℝ) - j) * ‖v j‖ ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
   exact Finset.sum_le_sum fun j _ ↦ le_mul_of_one_le_left (sq_nonneg _)
     (one_le_natCast_sub_natCast j.isLt)
 
-/-- The scaling multiplies the weighted square norm `∑ⱼ (m - j) ‖vⱼ‖²` of its image by `ε`. -/
+/-- The scaling multiplies the weighted square norm $`\sum_j (m - j) \|v_j\|^2` of its image by
+{lean}`ε`. -/
 theorem sum_mul_norm_sq_projectiveMomentCellScaling {ε : ℝ} (hε : 0 ≤ ε) (m : ℕ)
     (w : EuclideanSpace ℝ (Fin (2 * m))) :
     ∑ j : Fin m, ((m : ℝ) - j) * ‖projectiveMomentCellScaling ε m w j‖ ^ 2 = ε * ‖w‖ ^ 2 := by
@@ -498,7 +524,8 @@ theorem sum_mul_norm_sq_projectiveMomentCellScaling {ε : ℝ} (hε : 0 ≤ ε) 
     complexRealIndexEquiv_apply_one]
   field_simp
 
-/-- For `ε < 1`, the scaling carries the closed unit disc into the open unit disc of `ℂᵐ`. -/
+/-- For $`\varepsilon < 1`, the scaling carries the closed unit disc into the open unit disc of
+$`\mathbb{C}^m`. -/
 theorem norm_projectiveMomentCellScaling_lt_one {ε : ℝ} (hε : ε < 1) (m : ℕ)
     {w : EuclideanSpace ℝ (Fin (2 * m))} (hw : ‖w‖ ≤ 1) :
     ‖projectiveMomentCellScaling ε m w‖ < 1 := by
@@ -516,8 +543,8 @@ theorem norm_projectiveMomentCellScaling_lt_one {ε : ℝ} (hε : ε < 1) (m : �
     _ ≤ ε * 1 := by gcongr; exact pow_le_one₀ (norm_nonneg _) hw
     _ < 1 := by linarith
 
-/-- For `0 ≤ ε`, the scaling carries the closed unit disc `D^{2m}` onto the ellipsoid
-`{v | ∑ⱼ (m - j) ‖vⱼ‖² ≤ ε}` of `ℂᵐ`. -/
+/-- For $`0 \le \varepsilon`, the scaling carries the closed unit disc $`D^{2m}` onto the ellipsoid
+$`\{v \mid \sum_j (m - j) \|v_j\|^2 \le \varepsilon\}` of $`\mathbb{C}^m`. -/
 theorem projectiveMomentCellScaling_image_closedBall {ε : ℝ} (hε : 0 ≤ ε) (m : ℕ) :
     projectiveMomentCellScaling ε m '' closedBall 0 1 =
       {v | ∑ j : Fin m, ((m : ℝ) - j) * ‖v j‖ ^ 2 ≤ ε} := by
@@ -555,7 +582,7 @@ theorem projectiveMomentCellScaling_image_closedBall {ε : ℝ} (hε : 0 ≤ ε)
   exact (mul_le_iff_le_one_right hε0).1 (h ▸ hv)
 
 /-- On the negative disc, the real coordinates are those of the vector
-`TauCeti.projectiveMomentCellScaling ε m w` of `ℂᵐ`, extended by zero. -/
+{lean}`TauCeti.projectiveMomentCellScaling ε m w` of $`\mathbb{C}^m`, extended by zero. -/
 private theorem realCoords_symm_smul_piLpExtendByZero (m : Fin (n + 1)) (ε : ℝ)
     (w : EuclideanSpace ℝ (Fin (2 * m))) :
     (realCoords m).symm (√ε • LinearIsometry.piLpExtendByZero 2 ℝ ℝ
@@ -579,14 +606,16 @@ private theorem realCoords_symm_smul_piLpExtendByZero (m : Fin (n + 1)) (ε : �
     rw [dite_eq_right hj, dite_eq_right hja]
     simp
 
-/-- **The Morse cell at `[eₘ]` is the standard `2m`-cell restricted to an ellipsoid.** For
-`ε < 1`, the Morse characteristic map `w ↦ ψ⁻¹(√ε • (w, 0))` of the chart
-`ψ = TauCeti.projectiveMomentCellChart m`, on the unit disc `D^{2m}`, is the characteristic map
-`TauCeti.ComplexProjectiveSpace.cellMap m` of the standard `2m`-cell of `ℂℙⁿ`, read in
-`ℙ ℂ (Fin (n + 1) → ℂ)`, precomposed with the real-linear map
-`TauCeti.projectiveMomentCellScaling ε m` onto an ellipsoid of the Euclidean disc of `ℂᵐ`. The
-radial homeomorphism `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` carries this disc
-onto the sup-norm ball on which `cellMap` is defined. -/
+/-- *The Morse cell at $`[e_m]` is the standard $`2m`-cell restricted to an ellipsoid.* For
+$`\varepsilon < 1`, the Morse characteristic map
+$`w \mapsto \psi^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the chart
+{forward_lean}`ψ = TauCeti.projectiveMomentCellChart m`, on the unit disc $`D^{2m}`, is the
+characteristic map {lean}`TauCeti.ComplexProjectiveSpace.cellMap m` of the standard $`2m`-cell of
+$`\mathbb{CP}^n`, read in {lean}`ℙ ℂ (Fin (n + 1) → ℂ)`, precomposed with the real-linear map
+{lean}`TauCeti.projectiveMomentCellScaling ε m` onto an ellipsoid of the Euclidean disc of
+$`\mathbb{C}^m`. The radial homeomorphism
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` carries this disc onto the
+sup-norm ball on which {name}`cellMap` is defined. -/
 theorem morseCellMap_projectiveMomentCellChart (m : Fin (n + 1)) {ε : ℝ} (hε : ε < 1)
     {w : EuclideanSpace ℝ (Fin (2 * m))} (hw : ‖w‖ ≤ 1) :
     (projectiveMomentCellChart m).toOpenPartialHomeomorph.morseCellMap
@@ -628,24 +657,25 @@ theorem morseCellMap_projectiveMomentCellChart (m : Fin (n + 1)) {ε : ℝ} (hε
     rw [Fin.insertNth_apply_succAbove, Pi.smul_apply, WithLp.ofLp_smul, Pi.smul_apply, key,
       Complex.coe_smul]
 
-/-- The piece of the standard `2m`-cell of `ℂℙⁿ` attached by the Morse chart at `[eₘ]` when the
-critical value `m` of the moment function is crossed: the image of the unit disc `D^{2m}` under
-the characteristic map `TauCeti.ComplexProjectiveSpace.cellMap m`, read in
-`ℙ ℂ (Fin (n + 1) → ℂ)`, precomposed with the radial homeomorphism
-`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` from the Euclidean disc of `ℂᵐ` onto
-the sup-norm ball and with `TauCeti.projectiveMomentCellScaling ε m`
-(`TauCeti.projectiveMomentCell_eq_image`). So for `0 ≤ ε` it is the piece of the cell over the
-ellipsoid `{v | ∑ⱼ (m - j) ‖vⱼ‖² ≤ ε}` in the Euclidean coordinates of `ℂᵐ`, that is, over the
-radial image of that ellipsoid in the coordinates of `cellMap m`. For `ε < 0` the scaling is zero
-and it is the single point `[eₘ]`. For `0 < ε < 1` it is the image of the Morse
-characteristic map of `TauCeti.projectiveMomentCellChart m`
-(`TauCeti.morseCellMap_projectiveMomentCellChart`). -/
+/-- The piece of the standard $`2m`-cell of $`\mathbb{CP}^n` attached by the Morse chart at $`[e_m]`
+when the critical value {lean}`m` of the moment function is crossed: the image of the unit disc
+$`D^{2m}` under the characteristic map {lean}`TauCeti.ComplexProjectiveSpace.cellMap m`, read in
+{lean}`ℙ ℂ (Fin (n + 1) → ℂ)`, precomposed with the radial homeomorphism
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` from the Euclidean disc of
+$`\mathbb{C}^m` onto the sup-norm ball and with {lean}`TauCeti.projectiveMomentCellScaling ε m`
+({forward}`TauCeti.projectiveMomentCell_eq_image`). So for $`0 \le \varepsilon` it is the piece of
+the cell over the ellipsoid $`\{v \mid \sum_j (m - j) \|v_j\|^2 \le \varepsilon\}` in the Euclidean
+coordinates of $`\mathbb{C}^m`, that is, over the radial image of that ellipsoid in the coordinates
+of $`\operatorname{cellMap}(m)`. For $`\varepsilon < 0` the scaling is zero and it is the single
+point $`[e_m]`. For $`0 < \varepsilon < 1` it is the image of the Morse characteristic map of
+{lean}`TauCeti.projectiveMomentCellChart m`
+({name}`TauCeti.morseCellMap_projectiveMomentCellChart`). -/
 def projectiveMomentCell (ε : ℝ) (m : Fin (n + 1)) : Set (ℙ ℂ (Fin (n + 1) → ℂ)) :=
   (fun w ↦ ComplexProjectiveSpace.homeomorphProjectivization n
     (ComplexProjectiveSpace.cellMap m rfl ((complexEuclideanRealCoords rfl).unitBallHomeomorph
       (projectiveMomentCellScaling ε m w)))) '' closedBall 0 1
 
-/-- The piece `TauCeti.projectiveMomentCell ε m` of the standard `2m`-cell, unfolded. -/
+/-- The piece {lean}`TauCeti.projectiveMomentCell ε m` of the standard $`2m`-cell, unfolded. -/
 theorem projectiveMomentCell_eq_image (ε : ℝ) (m : Fin (n + 1)) :
     projectiveMomentCell ε m =
       (fun w ↦ ComplexProjectiveSpace.homeomorphProjectivization n
@@ -653,10 +683,11 @@ theorem projectiveMomentCell_eq_image (ε : ℝ) (m : Fin (n + 1)) :
           (projectiveMomentCellScaling ε m w)))) '' closedBall 0 1 :=
   (rfl)
 
-/-! ### Milnor's cell attachment at the level `m` -/
+/-! ### Milnor's cell attachment at the level $`m` -/
 
-/-- For `2ε < 1`, every critical point of the moment function in the band `f⁻¹[m - ε, m + ε]` lies
-in the source of the Morse chart at `[eₘ]` (in fact it is `[eₘ]`). -/
+/-- For $`2\varepsilon < 1`, every critical point of the moment function in the band
+$`f^{-1}[m - \varepsilon, m + \varepsilon]` lies in the source of the Morse chart at $`[e_m]` (in
+fact it is $`[e_m]`). -/
 theorem criticalPoints_inter_preimage_Icc_subset_projectiveMomentCellChart_source
     (m : Fin (n + 1)) {ε : ℝ} (hε : 2 * ε < 1) :
     criticalPoints 𝓘(ℝ, Fin n → ℂ) (projectiveMomentFunction ℂ fun i ↦ ((i : ℕ) : ℝ)) ∩
@@ -676,19 +707,21 @@ theorem criticalPoints_inter_preimage_Icc_subset_projectiveMomentCellChart_sourc
     exact Fin.ext (le_antisymm h1' h2')
   rw [hk, projectiveMomentCellChart_source, mk_single_mem_affineOpen_iff]
 
-/-- **Crossing the critical value `m` attaches a piece of the standard `2m`-cell.** For the moment
-function `f` with the standard weights on `ℂℙⁿ` and `2ε < 1`, the sublevel `{f ≤ m + ε}` strong
-deformation retracts onto its intersection with the lower sublevel `{f ≤ m - ε}` together with
-`TauCeti.projectiveMomentCell ε m`, the image of the unit disc under the characteristic map
-`TauCeti.ComplexProjectiveSpace.cellMap m` of the standard `2m`-cell precomposed with the radial
-homeomorphism `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` and with
-`TauCeti.projectiveMomentCellScaling ε m`. For `0 ≤ ε` this is the piece of the cell over an
-ellipsoid in the Euclidean coordinates of `ℂᵐ`, and for `ε < 0` it is the single point `[eₘ]`.
-There is a retraction `r` onto it and a homotopy from the retraction to the identity which fixes it
-pointwise. For `0 < ε` this image is the cell of the Morse chart
-`TauCeti.projectiveMomentCellChart m`, and the retraction is Milnor's
-(`TauCeti.exists_sublevel_union_cells_deformation`); for `ε ≤ 0` the sublevel `{f ≤ m + ε}` lies
-in `{f ≤ m - ε}` and the retraction is the identity. -/
+/-- *Crossing the critical value {lean}`m` attaches a piece of the standard $`2m`-cell.* For the
+moment function $`f` with the standard weights on $`\mathbb{CP}^n` and $`2\varepsilon < 1`, the
+sublevel $`\{f \le m + \varepsilon\}` strong deformation retracts onto its intersection with the
+lower sublevel $`\{f \le m - \varepsilon\}` together with {lean}`TauCeti.projectiveMomentCell ε m`,
+the image of the unit disc under the characteristic map
+{lean}`TauCeti.ComplexProjectiveSpace.cellMap m` of the standard $`2m`-cell precomposed with the
+radial homeomorphism {lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph` and with
+{lean}`TauCeti.projectiveMomentCellScaling ε m`. For $`0 \le \varepsilon` this is the piece of the
+cell over an ellipsoid in the Euclidean coordinates of $`\mathbb{C}^m`, and for $`\varepsilon < 0`
+it is the single point $`[e_m]`. There is a retraction $`r` onto it and a homotopy from the
+retraction to the identity which fixes it pointwise. For $`0 < \varepsilon` this image is the cell
+of the Morse chart {lean}`TauCeti.projectiveMomentCellChart m`, and the retraction is Milnor's
+({name}`TauCeti.exists_sublevel_union_cells_deformation`); for $`\varepsilon \le 0` the sublevel
+$`\{f \le m + \varepsilon\}` lies in $`\{f \le m - \varepsilon\}` and the retraction is the
+identity. -/
 theorem exists_sublevel_union_projectiveMomentCell_deformation_projectiveMomentFunction
     (m : Fin (n + 1)) {ε : ℝ} (hε : 2 * ε < 1) :
     ∃ r : C({x | projectiveMomentFunction ℂ (fun i ↦ ((i : ℕ) : ℝ)) x ≤ m + ε},

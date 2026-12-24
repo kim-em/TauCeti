@@ -9,93 +9,103 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.MooreEvaluation
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 public import TauCeti.Geometry.Manifold.Morse.Stable.LevelPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Barraud–Cornea cocycle of a Morse function
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X`. Index the critical points of `f` by `P = criticalPoints 𝓘(ℝ, E) f`, and record
-the broken trajectories from `x` to `y` by their points on the levels of a family `c` between `f y`
-and `f x` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). Under the Morse–Smale
-condition these records form the compactified space `L(x, y)` of trajectories from `x` to `y`.
-When the levels of `c` avoid the critical values, concatenation of broken trajectories at a
-critical point `y` (`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`) gives the composition maps
-`L(x, y) × L(y, z) → L(x, z)` of a twisting chain system on these spaces.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X`. Index the critical points of $`f` by
+$`P = \operatorname{criticalPoints}(\mathcal{I}(\mathbb{R}, E), f)`, and record the broken
+trajectories from $`x` to $`y` by their points on the levels of a family $`c` between $`f(y)` and
+$`f(x)` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). Under the
+Morse–Smale condition these records form the compactified space $`L(x, y)` of trajectories from $`x`
+to $`y`. When the levels of $`c` avoid the critical values, concatenation of broken trajectories at
+a critical point $`y` ({name}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`) gives the
+composition maps $`L(x, y) \times L(y, z) \to L(x, z)` of a twisting chain system on these spaces.
 
-A broken trajectory from `x` to `y`, parametrized by the values of `f`, is a Moore path from `x` to
-`y` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`). To obtain loops, map it by a map
-`θ : M → Y` which sends every critical point to one point `y₀`. In the construction of Barraud and
-Cornea, `Y = M` and `θ` is the composite of the collapse of an embedded tree through the critical
-points and a homotopy inverse of that collapse, a map homotopic to the identity which sends all
-the critical points to one point. Such a map, even homotopic to the identity relative to `y₀`,
-exists on every preconnected manifold, in every dimension
-(`Set.Finite.exists_homotopicRel_id_apply_eq`, applied to the finite set of critical points,
-`TauCeti.IsMorse.finite_criticalPoints`). This gives the evaluation of the compactified
-spaces of trajectories into the Moore loops at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`), multiplicative along the concatenation of
-broken trajectories (`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_morseRecordsConcat`).
+A broken trajectory from $`x` to $`y`, parametrized by the values of $`f`, is a Moore path from $`x`
+to $`y` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`). To obtain loops, map it by a map
+$`\theta : M \to Y` which sends every critical point to one point $`y_0`. In the construction of
+Barraud and Cornea, $`Y = M` and $`\theta` is the composite of the collapse of an embedded tree
+through the critical points and a homotopy inverse of that collapse, a map homotopic to the identity
+which sends all the critical points to one point. Such a map, even homotopic to the identity
+relative to $`y_0`, exists on every preconnected manifold, in every dimension
+({name (scope := "TauCeti.Geometry.Manifold.CollapsePoints")}`Set.Finite.exists_homotopicRel_id_apply_eq`,
+applied to the finite set of critical points, {name}`TauCeti.IsMorse.finite_criticalPoints`). This
+gives the evaluation of the compactified spaces of trajectories into the Moore loops at $`y_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`), multiplicative along the
+concatenation of broken trajectories
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_morseRecordsConcat`).
 
 Every twisting chain system on the compactified spaces of trajectories is therefore carried to a
-twisting cocycle with values in the chains `C^□_*(Ω_{y₀} Y; R)` on the Moore loop space
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle`), whose entry at `(x, y)`
-is the push-forward of the chain of `L(x, y)` along the evaluation into loops
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle_m`). The representing chain
-systems of fundamental chains relative to the boundary, which the cocycle of Barraud and Cornea is
-built from, live on the trajectory spaces with boundary
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), where the same construction gives
-the Barraud–Cornea cocycle (`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`). Barraud,
-Damian, Humilière and Oancea define the Morse complex of `f` with coefficients in a DG local
-system on `Y` as the twisted complex of that cocycle.
+twisting cocycle with values in the chains $`C^\square_*(\Omega_{y_0} Y; R)` on the Moore loop space
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle`), whose entry at
+$`(x, y)` is the push-forward of the chain of $`L(x, y)` along the evaluation into loops
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle_m`). The representing
+chain systems of fundamental chains relative to the boundary, which the cocycle of Barraud and
+Cornea is built from, live on the trajectory spaces with boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), where the same construction
+gives the Barraud–Cornea cocycle ({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`).
+Barraud, Damian, Humilière and Oancea define the Morse complex of $`f` with coefficients in a DG
+local system on $`Y` as the twisted complex of that cocycle.
 
-The levels `c` only need to avoid the critical values and to be dense between any two of them. Since
-a Morse function on a compact manifold has finitely many critical values, the inclusion of the set
-of regular values into `ℝ` is such a family.
+The levels $`c` only need to avoid the critical values and to be dense between any two of them.
+Since a Morse function on a compact manifold has finitely many critical values, the inclusion of the
+set of regular values into $`\mathbb{R}` is such a family.
 
 ## Trajectory spaces with boundary
 
-The trajectory spaces with boundary (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`,
-`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) and their composition maps
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComp`) satisfy the hypotheses `hι` and
-`hA` of `TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`. A twisting chain system on
-the trajectory spaces is carried to the Barraud–Cornea cocycle over `C^□_*(Ω_{y₀} Y; R)`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) whose entries are the
-push-forwards of its chains along the restriction of `morseLoopEvaluation`.
+The trajectory spaces with boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`,
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) and their composition
+maps ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComp`) satisfy the hypotheses
+hι and hA of {name}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy`. A twisting chain
+system on the trajectory spaces is carried to the Barraud–Cornea cocycle over
+$`C^\square_*(\Omega_{y_0} Y; R)` ({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`)
+whose entries are the push-forwards of its chains along the restriction of
+{forward (full := TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation)}`morseLoopEvaluation`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`: the evaluation of the compactified space
-  of trajectories from `x` to `y` into the Moore loops at `y₀`.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle`: the twisting cocycle
-  over `C^□_*(Ω_{y₀} Y; R)` of a twisting chain system on the compactified spaces of trajectories.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`: the Barraud–Cornea cocycle, the
-  twisting cocycle over `C^□_*(Ω_{y₀} Y; R)` of a twisting chain system on the trajectory spaces.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`: the evaluation of the compactified
+  space of trajectories from $`x` to $`y` into the Moore loops at $`y_0`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle`: the twisting
+  cocycle over $`C^\square_*(\Omega_{y_0} Y; R)` of a twisting chain system on the compactified
+  spaces of trajectories.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`: the Barraud–Cornea cocycle, the
+  twisting cocycle over $`C^\square_*(\Omega_{y_0} Y; R)` of a twisting chain system on the
+  trajectory spaces.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.toMoorePath_morseLoopEvaluation`: the loop of a recorded broken
-  trajectory is its Moore path mapped by `θ`.
-* `TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_morseRecordsConcat`: the evaluation into
-  loops takes concatenation of broken trajectories to the product of Moore loops.
-* `IsAdaptedPseudoGradient.morseLoopEvaluation_comp_inclusion_morseBrokenTrajectorySpaceComp`: the
-  same multiplicativity on the trajectory spaces, along their composition maps.
-* `TauCeti.IsAdaptedPseudoGradient.morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.toMoorePath_morseLoopEvaluation`: the loop of a recorded
+  broken trajectory is its Moore path mapped by $`\theta`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_morseRecordsConcat`: the evaluation
+  into loops takes concatenation of broken trajectories to the product of Moore loops.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation_comp_inclusion_morseBrokenTrajectorySpaceComp)}`IsAdaptedPseudoGradient.morseLoopEvaluation_comp_inclusion_morseBrokenTrajectorySpaceComp`:
+  the same multiplicativity on the trajectory spaces, along their composition maps.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp`:
   the evaluation of the trajectory spaces into Moore paths takes their composition maps to
   concatenations.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle_m`: the entries of the
-  twisting cocycle of a twisting chain system on the compactified spaces of trajectories.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m`: the entries of the Barraud–Cornea
-  cocycle of a twisting chain system on the trajectory spaces.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m_eq_zero_of_le`: the Barraud–Cornea
-  cocycle vanishes from `x` to `y` when `f x ≤ f y`.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_eq_mooreTwistingCocycle`: the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsCocycle_m`: the entries of
+  the twisting cocycle of a twisting chain system on the compactified spaces of trajectories.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m`: the entries of the
+  Barraud–Cornea cocycle of a twisting chain system on the trajectory spaces.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_m_eq_zero_of_le`: the
+  Barraud–Cornea cocycle vanishes from $`x` to $`y` when $`f x \le f y`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_eq_mooreTwistingCocycle`: the
   Barraud–Cornea cocycle is the twisting cocycle over the Moore loops of the evaluations of the
   trajectory spaces into Moore paths.
-* `TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_eq_twistingCocycle`: the Barraud–Cornea
-  cocycle is the twisting cocycle of the evaluations of the trajectory spaces into Moore loops.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_eq_twistingCocycle`: the
+  Barraud–Cornea cocycle is the twisting cocycle of the evaluations of the trajectory spaces into
+  Moore loops.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3 and 5.
@@ -122,10 +132,11 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
 
 /-! ### The evaluation into Moore loops -/
 
-/-- **The evaluation of the compactified spaces of trajectories into Moore loops.** A broken
-trajectory from the critical point `x` to the critical point `y`, recorded on the levels of `c`,
-runs along a Moore path from `x` to `y`, parametrized by the values of `f`. Mapped by `θ`, which
-sends every critical point to `y₀`, it is a Moore loop at `y₀`. -/
+/-- *The evaluation of the compactified spaces of trajectories into Moore loops.* A broken
+trajectory from the critical point {lean}`x` to the critical point {lean}`y`, recorded on the levels
+of {lean}`c`, runs along a Moore path from {lean}`x` to {lean}`y`, parametrized by the values of
+{lean}`f`. Mapped by {lean}`θ`, which sends every critical point to {lean}`y₀`, it is a Moore loop
+at {lean}`y₀`. -/
 noncomputable def morseLoopEvaluation (x y : criticalPoints 𝓘(ℝ, E) f) :
     C(hX.morseBrokenTrajectoryRecords x y ((c ⁻¹' Ioo (f y) (f x)).domRestrict c),
       MooreLoopSpace Y y₀) :=
@@ -135,7 +146,7 @@ noncomputable def morseLoopEvaluation (x y : criticalPoints 𝓘(ℝ, E) f) :
     (fun _ _ _ ↦ hX.source_morseLevelPath ..) (fun _ _ _ ↦ hX.target_morseLevelPath ..) hθ x y
 
 /-- The Moore loop of a recorded broken trajectory is its Moore path, parametrized by the values of
-`f`, mapped by `θ`. -/
+{lean}`f`, mapped by {lean}`θ`. -/
 @[simp]
 theorem toMoorePath_morseLoopEvaluation (x y : criticalPoints 𝓘(ℝ, E) f)
     (w : hX.morseBrokenTrajectoryRecords x y ((c ⁻¹' Ioo (f y) (f x)).domRestrict c)) :
@@ -144,9 +155,10 @@ theorem toMoorePath_morseLoopEvaluation (x y : criticalPoints 𝓘(ℝ, E) f)
         (subset_closure_range_domRestrict_preimage isOpen_Ioo (hdense x y)) w).map θ :=
   toMoorePath_mooreLoopEvaluation ..
 
-/-- **The evaluation into Moore loops is multiplicative along the concatenation of broken
-trajectories**, for levels avoiding the critical values: the loop of the concatenation at `y` of a
-broken trajectory from `x` to `y` and one from `y` to `z` is the product of their loops. -/
+/-- *The evaluation into Moore loops is multiplicative along the concatenation of broken
+trajectories*, for levels avoiding the critical values: the loop of the concatenation at {lean}`y`
+of a broken trajectory from {lean}`x` to {lean}`y` and one from {lean}`y` to {lean}`z` is the
+product of their loops. -/
 theorem morseLoopEvaluation_morseRecordsConcat
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) (x y z : criticalPoints 𝓘(ℝ, E) f)
     (u : hX.morseBrokenTrajectoryRecords x y ((c ⁻¹' Ioo (f y) (f x)).domRestrict c))
@@ -175,9 +187,9 @@ theorem morseLoopEvaluation_comp_inclusion_morseBrokenTrajectorySpaceComp
     (hX.inclusion_morseBrokenTrajectorySpaceComp hc x z y (u, v))).trans
       (hX.morseLoopEvaluation_morseRecordsConcat hf hdense hθ hc x z y _ _)
 
-/-- The evaluation of the trajectory spaces into Moore paths, parametrized by the values of `f`,
-takes the composition maps of the trajectory spaces to concatenations of Moore paths, for levels
-avoiding the critical values. -/
+/-- The evaluation of the trajectory spaces into Moore paths, parametrized by the values of
+{lean}`f`, takes the composition maps of the trajectory spaces to concatenations of Moore paths, for
+levels avoiding the critical values. -/
 theorem morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) (x z y : criticalPoints 𝓘(ℝ, E) f)
     (u : hX.morseBrokenTrajectorySpace c x z) (v : hX.morseBrokenTrajectorySpace c z y) :
@@ -202,13 +214,13 @@ theorem morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp
 variable {R : Type*} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f)]
   {ind : criticalPoints 𝓘(ℝ, E) f → ℤ} (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x)
 
-/-- **The twisting cocycle of a twisting chain system on the compactified spaces of
-trajectories** between the critical points of `f`, graded by `ind`, with composition maps the
-concatenation of broken trajectories: the push-forwards of its chains along the evaluation into
-the Moore loops at `y₀` form a twisting cocycle over `C^□_*(Ω_{y₀} Y; R)`. When `ind` is the Morse
-index and `θ : M → M` is homotopic to the identity, it has the form of the Barraud–Cornea cocycle,
-whose representing chain systems live on the trajectory spaces with boundary
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`). -/
+/-- *The twisting cocycle of a twisting chain system on the compactified spaces of trajectories*
+between the critical points of {lean}`f`, graded by {lean}`ind`, with composition maps the
+concatenation of broken trajectories: the push-forwards of its chains along the evaluation into the
+Moore loops at {lean}`y₀` form a twisting cocycle over $`C^\square_*(\Omega_{y_0} Y; R)`. When
+{lean}`ind` is the Morse index and $`\theta : M \to M` is homotopic to the identity, it has the form
+of the Barraud–Cornea cocycle, whose representing chain systems live on the trajectory spaces with
+boundary ({forward}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`). -/
 noncomputable def morseBrokenTrajectoryRecordsCocycle
     (S : TwistingChainSystem ind
       (fun x y z ↦ hX.morseRecordsConcat (p := x) (q := y) (r := z) fun i ↦ hc i y) R) :
@@ -221,9 +233,9 @@ noncomputable def morseBrokenTrajectoryRecordsCocycle
     (fun _ _ _ ↦ hX.source_morseLevelPath ..) (fun _ _ _ ↦ hX.target_morseLevelPath ..) hθ
     fun x z y u v ↦ hX.morseLevelPath_morseRecordsConcat hf (hdense x y) (fun i ↦ hc i z) (u, v)
 
-/-- The entry at `(x, y)` of the twisting cocycle of a twisting chain system on the compactified
+/-- The entry at $`(x, y)` of the twisting cocycle of a twisting chain system on the compactified
 spaces of trajectories is the push-forward of the chain of the compactified space of trajectories
-from `x` to `y` along its evaluation into Moore loops. -/
+from {lean}`x` to {lean}`y` along its evaluation into Moore loops. -/
 @[simp]
 theorem morseBrokenTrajectoryRecordsCocycle_m
     (S : TwistingChainSystem ind
@@ -235,13 +247,14 @@ theorem morseBrokenTrajectoryRecordsCocycle_m
 
 /-! ### The Barraud–Cornea cocycle -/
 
-/-- **The Barraud–Cornea cocycle** of a twisting chain system `S` on the trajectory spaces: the
-push-forwards of the chains of `S` along the restrictions of `morseLoopEvaluation` to the trajectory
-spaces form a twisting cocycle over `C^□_*(Ω_{y₀} Y; R)`. When `ind` is the Morse index, `S` is a
-representing chain system and `θ : M → M` is homotopic to the identity, this is the twisting cocycle
-of Barraud and Cornea, and the twisting cocycles of two representing chain systems are related
-through `TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy` once its injectivity
-hypothesis `hinj` holds for the trajectory spaces. -/
+/-- *The Barraud–Cornea cocycle* of a twisting chain system {lean}`S` on the trajectory spaces: the
+push-forwards of the chains of {lean}`S` along the restrictions of {name}`morseLoopEvaluation` to
+the trajectory spaces form a twisting cocycle over $`C^\square_*(\Omega_{y_0} Y; R)`. When
+{lean}`ind` is the Morse index, {lean}`S` is a representing chain system and $`\theta : M \to M` is
+homotopic to the identity, this is the twisting cocycle of Barraud and Cornea, and the twisting
+cocycles of two representing chain systems are related through
+{name}`TauCeti.TwistingChainSystem.IsRepresenting.nonempty_homotopy` once its injectivity hypothesis
+hinj holds for the trajectory spaces. -/
 noncomputable def barraudCorneaCocycle
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
     TwistingCocycle (R := R) (A := loopChainAlgebra Y y₀ R)
@@ -254,8 +267,8 @@ noncomputable def barraudCorneaCocycle
     (fun _ _ _ ↦ hX.source_morseLevelPath ..) (fun _ _ _ ↦ hX.target_morseLevelPath ..) hθ
     (hX.morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc)
 
-/-- The entry of the Barraud–Cornea cocycle at `(x, y)` is the push-forward of the chain of the
-trajectory space from `x` to `y` along its evaluation into Moore loops. -/
+/-- The entry of the Barraud–Cornea cocycle at $`(x, y)` is the push-forward of the chain of the
+trajectory space from {lean}`x` to {lean}`y` along its evaluation into Moore loops. -/
 @[simp]
 theorem barraudCorneaCocycle_m
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
@@ -267,8 +280,9 @@ theorem barraudCorneaCocycle_m
     congrArg (cubicalChainSumMap R · (S.chain x y)) <| ContinuousMap.ext fun _ ↦
       MooreLoopSpace.ext <| by simp
 
-/-- **The Barraud–Cornea cocycle does not raise the value of `f`**: its entry from `x` to `y`
-vanishes when `f x ≤ f y`, since the trajectory space from `x` to `y` is then empty. -/
+/-- *The Barraud–Cornea cocycle does not raise the value of {lean}`f`*: its entry from {lean}`x` to
+{lean}`y` vanishes when {lean}`f x ≤ f y`, since the trajectory space from {lean}`x` to {lean}`y` is
+then empty. -/
 theorem barraudCorneaCocycle_m_eq_zero_of_le
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R)
     {x y : criticalPoints 𝓘(ℝ, E) f} (hxy : f x ≤ f y) :
@@ -278,8 +292,8 @@ theorem barraudCorneaCocycle_m_eq_zero_of_le
     infer_instance
   rw [barraudCorneaCocycle_m, Subsingleton.elim (S.chain x y) 0, map_zero]
 
-/-- The Barraud–Cornea cocycle of `S` is the twisting cocycle of `S` over the Moore loops for the
-evaluations of the trajectory spaces into Moore paths. -/
+/-- The Barraud–Cornea cocycle of {lean}`S` is the twisting cocycle of {lean}`S` over the Moore
+loops for the evaluations of the trajectory spaces into Moore paths. -/
 theorem barraudCorneaCocycle_eq_mooreTwistingCocycle
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
     hX.barraudCorneaCocycle hf hdense hθ hc S =
@@ -291,8 +305,8 @@ theorem barraudCorneaCocycle_eq_mooreTwistingCocycle
         (hX.morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc) :=
   (rfl)
 
-/-- The Barraud–Cornea cocycle of `S` is the twisting cocycle of `S` for the evaluations of the
-trajectory spaces into Moore loops, the restrictions of `morseLoopEvaluation`. -/
+/-- The Barraud–Cornea cocycle of {lean}`S` is the twisting cocycle of {lean}`S` for the evaluations
+of the trajectory spaces into Moore loops, the restrictions of {name}`morseLoopEvaluation`. -/
 theorem barraudCorneaCocycle_eq_twistingCocycle
     (S : TwistingChainSystem ind (hX.morseBrokenTrajectorySpaceComp hc) R) :
     hX.barraudCorneaCocycle hf hdense hθ hc S =

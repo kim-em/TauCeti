@@ -11,72 +11,82 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.GradedIntegral
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
 public import TauCeti.Geometry.Manifold.Morse.Stable.OrbitIntegral
 public import Mathlib.Analysis.SpecialFunctions.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten integration map in degrees zero and one
 
-Helffer and Sjöstrand compare Witten's deformation `d_t = e^{-t f} d e^{t f}` of the de Rham complex
-with the Morse cochain complex through the integration map `I_t(ω)(p) = ∫_{W^u(p)} e^{t f} ω`,
-which integrates a form of degree `ind p` against the weight `e^{t f}` over the unstable manifold of
-the critical point `p`. This file constructs that map in degrees zero and one, on every compact
-manifold, and proves the cochain identity relating them.
+Helffer and Sjöstrand compare Witten's deformation $`d_t = e^{-t f} d e^{t f}` of the de Rham
+complex with the Morse cochain complex through the integration map
+$`I_t(\omega)(p) = \int_{W^u(p)} e^{t f} \omega`, which integrates a form of degree
+$`\operatorname{ind}(p)` against the weight $`e^{t f}` over the unstable manifold of the critical
+point $`p`. This file constructs that map in degrees zero and one, on every compact manifold, and
+proves the cochain identity relating them.
 
-**Degree zero.** At a critical point `q` of index `0` the unstable manifold is the point `q`
-itself, oriented by the augmentation sign `η_q = ±1` of the orientation data
-(`TauCeti.MorseOrientation.augmentationSign`). So in degree zero the integration map needs no
-integration theory: it sends a function `g` to the integral Morse cochain
-`q ↦ η_q e^{t f(q)} g(q)` of index `0` (`TauCeti.MorseOrientation.wittenIntegralZero`), for every
-function `f`, every vector field `X` and all orientation data on any manifold.
+*Degree zero.* At a critical point $`q` of index $`0` the unstable manifold is the point $`q`
+itself, oriented by the augmentation sign $`\eta_q = \pm1` of the orientation data
+({name}`TauCeti.MorseOrientation.augmentationSign`). So in degree zero the integration map needs no
+integration theory: it sends a function $`g` to the integral Morse cochain
+$`q \mapsto \eta_q e^{t f(q)} g(q)` of index $`0`
+({forward}`TauCeti.MorseOrientation.wittenIntegralZero`), for every function $`f`, every vector
+field $`X` and all orientation data on any manifold.
 
-**Degree one.** Let `X` be an adapted pseudo-gradient of a Morse function `f` on a compact
-manifold. At a critical point `p` of index `1` the unstable manifold is a line through `p`, made of
-`p` and of the trajectories leaving it. The integration map sends a `1`-form `α` to the integral
-Morse cochain of index `1` whose value at `p` is the sum, over these trajectories, of the integral
-of `e^{t f} α` along the trajectory, oriented by the orientation of `W^u(p)` chosen by the
-orientation data (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne`). The integrals along the
-trajectories are the orbit integrals of `TauCeti.Geometry.Manifold.Morse.Stable.OrbitIntegral`,
-which converge since the integrands decay exponentially at both ends.
+*Degree one.* Let $`X` be an adapted pseudo-gradient of a Morse function $`f` on a compact manifold.
+At a critical point $`p` of index $`1` the unstable manifold is a line through $`p`, made of $`p`
+and of the trajectories leaving it. The integration map sends a $`1`-form $`\alpha` to the integral
+Morse cochain of index $`1` whose value at $`p` is the sum, over these trajectories, of the integral
+of $`e^{t f} \alpha` along the trajectory, oriented by the orientation of $`W^u(p)` chosen by the
+orientation data ({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne`). The integrals along
+the trajectories are the orbit integrals of
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.OrbitIntegral`, which converge since the integrands
+decay exponentially at both ends.
 
-**The cochain identity.** Under the Morse–Smale condition each trajectory leaving `p` ends at a
-critical point `q` of index `0`. Since `e^{t f} d_t g = d (e^{t f} g)`, the integral of
-`e^{t f} d_t g` along it is the change of `e^{t f} g` from `p` to `q`. The values at the ends `q`
-assemble, with the signs of the trajectories, into the value of `I_t g` on the integral Morse
-boundary of `p`. The values at `p` cancel, since the augmentation vanishes on boundaries: the two
-trajectories leaving `p` run in opposite directions (in the namespace
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
-`finsum_augmentationSign_mul_signedMorseBoundaryCoeff`). Hence `I_t (d_t g) = -(I_t g) ∘ ∂`
-(`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_wittenExtDerivₗ`). The sign records that the
-boundary coefficients orient the ends of the unstable line opposite to the outward-normal-first
-convention of Stokes' theorem; equivalently, `I_t` in degree zero and `-I_t` in degree one commute
-with the differentials. On the circle with `f = δ cos (2 (θ - r))` this is
-`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_wittenExtDerivₗ`.
+*The cochain identity.* Under the Morse–Smale condition each trajectory leaving $`p` ends at a
+critical point $`q` of index $`0`. Since $`e^{t f} d_t g = d(e^{t f} g)`, the integral of
+$`e^{t f} d_t g` along it is the change of $`e^{t f} g` from $`p` to $`q`. The values at the ends
+$`q` assemble, with the signs of the trajectories, into the value of $`I_t g` on the integral Morse
+boundary of $`p`. The values at $`p` cancel, since the augmentation vanishes on boundaries: the two
+trajectories leaving $`p` run in opposite directions (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_augmentationSign_mul_signedMorseBoundaryCoeff)}`finsum_augmentationSign_mul_signedMorseBoundaryCoeff`).
+Hence $`I_t(d_t g) = -(I_t g) \circ \partial`
+({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_wittenExtDerivₗ`). The sign records
+that the boundary coefficients orient the ends of the unstable line opposite to the
+outward-normal-first convention of Stokes' theorem; equivalently, $`I_t` in degree zero and $`-I_t`
+in degree one commute with the differentials. On the circle with $`f = \delta \cos (2 (\theta - r))`
+this is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Circle.WittenIntegral")}`TauCeti.IsAdaptedPseudoGradient.circleCosTwoWittenIntegralOne_wittenExtDerivₗ`.
 
 ## Main definitions
 
-* `TauCeti.MorseOrientation.wittenIntegralZero`: the Witten integration map on functions.
-* `TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne`: the Witten integration map on `1`-forms.
+* {forward}`TauCeti.MorseOrientation.wittenIntegralZero`: the Witten integration map on functions.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne`: the Witten integration map on
+  $`1`-forms.
 
 ## Main results
 
-* `TauCeti.MorseOrientation.wittenIntegralZero_single`: its value at a critical point `q` of
-  index `0` is `η_q e^{t f(q)} g(q)`.
-* `TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`: it sends
-  `e^{-t f}`, which spans the kernel of Witten's differential `d_t` on functions on a connected
-  manifold, to the cochain `q ↦ η_q`.
-* `TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`: on a
-  connected manifold with a critical point of index `0`, it is injective on the kernel of `d_t`.
-* `TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_single`: the value of the integration map on
-  `1`-forms at a critical point of index `1`, as a signed sum of orbit integrals.
-* `TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_wittenExtDerivₗ`: the cochain identity
-  `I_t (d_t g) = -(I_t g) ∘ ∂`.
-* `TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`: the
-  integral of a function `g` with `d_t g = 0` is a Morse cocycle.
+* {forward}`TauCeti.MorseOrientation.wittenIntegralZero_single`: its value at a critical point $`q`
+  of index $`0` is $`\eta_q e^{t f(q)} g(q)`.
+* {forward}`TauCeti.MorseOrientation.wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single`: it
+  sends $`e^{-t f}`, which spans the kernel of Witten's differential $`d_t` on functions on a
+  connected manifold, to the cochain $`q \mapsto \eta_q`.
+* {forward}`TauCeti.MorseOrientation.eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero`:
+  on a connected manifold with a critical point of index $`0`, it is injective on the kernel of
+  $`d_t`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_single`: the value of the integration
+  map on $`1`-forms at a critical point of index $`1`, as a signed sum of orbit integrals.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_wittenExtDerivₗ`: the cochain identity
+  $`I_t(d_t g) = -(I_t g) \circ \partial`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero`:
+  the integral of a function $`g` with $`d_t g = 0` is a Morse cocycle.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the
   comparison of the Witten complex with the Morse complex by integration over the unstable
   manifolds).
 -/
@@ -97,11 +107,11 @@ namespace MorseOrientation
 
 variable (𝔬 : MorseOrientation f X)
 
-/-- **The Witten integration map in degree zero.** For orientation data of the unstable manifolds of
-`f` and `t : ℝ`, the linear map sending a function `g` to the integral Morse cochain of index `0`
-whose value at a critical point `q` of index `0` is the integral `η_q e^{t f(q)} g(q)` of
-`e^{t f} g` over the point `W^u(q) = {q}`, oriented by the augmentation sign `η_q`
-(`TauCeti.MorseOrientation.wittenIntegralZero_single`). -/
+/-- *The Witten integration map in degree zero.* For orientation data of the unstable manifolds of
+{lean}`f` and $`t : \mathbb{R}`, the linear map sending a function $`g` to the integral Morse
+cochain of index $`0` whose value at a critical point $`q` of index $`0` is the integral
+$`\eta_q e^{t f(q)} g(q)` of $`e^{t f} g` over the point $`W^u(q) = \{q\}`, oriented by the
+augmentation sign $`\eta_q` ({forward}`TauCeti.MorseOrientation.wittenIntegralZero_single`). -/
 def wittenIntegralZero (t : ℝ) :
     SmoothForm 𝓘(ℝ, E) M ℝ 0 →ₗ[ℝ]
       (({q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = 0} →₀ ℤ) →ₗ[ℤ] ℝ) where
@@ -118,8 +128,8 @@ def wittenIntegralZero (t : ℝ) :
     funext q
     simp [mul_left_comm]
 
-/-- The Witten integration map in degree zero at a critical point `q` of index `0`: the value of
-`e^{t f} g` at `q`, weighted by the augmentation sign of `q`. -/
+/-- The Witten integration map in degree zero at a critical point {lean}`q` of index $`0`: the value
+of $`e^{t f} g` at {lean}`q`, weighted by the augmentation sign of {lean}`q`. -/
 @[simp]
 theorem wittenIntegralZero_single (t : ℝ) (g : SmoothForm 𝓘(ℝ, E) M ℝ 0)
     (q : {q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = 0}) (n : ℤ) :
@@ -131,8 +141,8 @@ section Witten
 
 variable {f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯} (𝔬 : MorseOrientation (⇑f) X)
 
-/-- The Witten integration map in degree zero sends `e^{-t f}` to the cochain `q ↦ η_q` of
-augmentation signs at the critical points of index `0`. -/
+/-- The Witten integration map in degree zero sends $`e^{-t f}` to the cochain $`q \mapsto \eta_q`
+of augmentation signs at the critical points of index $`0`. -/
 theorem wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single (t : ℝ)
     (q : {q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = 0}) (n : ℤ) :
     𝔬.wittenIntegralZero t (expSMulEquiv 0 f (-t) (SmoothForm.ofFunction (ContMDiffMap.const 1)))
@@ -142,10 +152,10 @@ theorem wittenIntegralZero_expSMulEquiv_neg_ofFunction_one_single (t : ℝ)
     RoughForm.ofFunction_apply, ContMDiffMap.const_apply, smul_eq_mul, mul_one, ← Real.exp_add,
     neg_mul, add_neg_cancel, Real.exp_zero]
 
-/-- **The Witten integration map in degree zero is injective on the kernel of `d_t`.** On a
-connected manifold with a critical point `q` of index `0`, a function `g` with `d_t g = 0` whose
-Witten integral vanishes is zero: `g` is a multiple `c e^{-t f}`, and its integral at `q` is
-`c η_q`. -/
+/-- *The Witten integration map in degree zero is injective on the kernel of $`d_t`.* On a connected
+manifold with a critical point {lean}`q` of index $`0`, a function {lean}`g` with $`d_t g = 0` whose
+Witten integral vanishes is zero: {lean}`g` is a multiple $`c e^{-t f}`, and its integral at
+{lean}`q` is $`c \eta_q`. -/
 theorem eq_zero_of_wittenExtDerivₗ_eq_zero_of_wittenIntegralZero_eq_zero [IsManifold 𝓘(ℝ, E) 2 M]
     [PreconnectedSpace M]
     (q : {q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = 0}) {t : ℝ}
@@ -173,19 +183,20 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
   {f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯} (hX : IsAdaptedPseudoGradient (⇑f) X) (𝔬 : MorseOrientation (⇑f) X)
   (hf : IsMorse 𝓘(ℝ, E) f)
 
-/-- **The Witten integration map in degree one.** For an adapted pseudo-gradient of a Morse
-function `f`, orientation data of its unstable manifolds and `t : ℝ`, the linear map sending a
-`1`-form `α` to the integral Morse cochain of index `1` whose value at a critical point `p` of
-index `1` is the sum, over the critical points `q` of index `0` and the trajectories from `p` to
-`q`, of the integral of `e^{t f} α` along the trajectory, oriented by `𝔬`: the orbit integral
-`TauCeti.IsAdaptedPseudoGradient.orbitIntegral` through the point `y` where the trajectory crosses
-the middle level, which integrates along the flow, times the opposite of the sign
-`TauCeti.IsAdaptedPseudoGradient.indexOneTrajectorySign`, which compares `𝔬` with the direction
-against the flow (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_single`).
+/-- *The Witten integration map in degree one.* For an adapted pseudo-gradient of a Morse function
+{lean}`f`, orientation data of its unstable manifolds and $`t : \mathbb{R}`, the linear map sending
+a $`1`-form $`\alpha` to the integral Morse cochain of index $`1` whose value at a critical point
+$`p` of index $`1` is the sum, over the critical points $`q` of index $`0` and the trajectories from
+$`p` to $`q`, of the integral of $`e^{t f} \alpha` along the trajectory, oriented by {lean}`𝔬`: the
+orbit integral {name}`TauCeti.IsAdaptedPseudoGradient.orbitIntegral` through the point $`y` where
+the trajectory crosses the middle level, which integrates along the flow, times the opposite of the
+sign {name}`TauCeti.IsAdaptedPseudoGradient.indexOneTrajectorySign`, which compares {lean}`𝔬` with
+the direction against the flow
+({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralOne_single`).
 
-Apart from `p`, the unstable manifold `W^u(p)` is made of two trajectories leaving `p`. Under the
-Morse–Smale condition each of them ends at a critical point of index `0`, so the value at `p` is
-the integral of `e^{t f} α` over `W^u(p)`, oriented by `𝔬`. -/
+Apart from $`p`, the unstable manifold $`W^u(p)` is made of two trajectories leaving $`p`. Under the
+Morse–Smale condition each of them ends at a critical point of index $`0`, so the value at $`p` is
+the integral of $`e^{t f} \alpha` over $`W^u(p)`, oriented by {lean}`𝔬`. -/
 def wittenIntegralOne (t : ℝ) :
     SmoothForm 𝓘(ℝ, E) M ℝ 1 →ₗ[ℝ]
       (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = 1} →₀ ℤ) →ₗ[ℤ] ℝ) :=
@@ -197,10 +208,10 @@ def wittenIntegralOne (t : ℝ) :
 
 variable {hX 𝔬 hf}
 
-/-- **The Witten integration map in degree one at a critical point `p` of index `1`.** Under the
-Morse–Smale condition, it is minus the sum, over the critical points `q` of index `0` and the
-trajectories from `p` to `q`, of the sign of the trajectory times the orbit integral of
-`e^{t f} α` through its point `y` on the middle level. -/
+/-- *The Witten integration map in degree one at a critical point {lean}`p` of index $`1`.* Under
+the Morse–Smale condition, it is minus the sum, over the critical points $`q` of index $`0` and the
+trajectories from {lean}`p` to $`q`, of the sign of the trajectory times the orbit integral of
+$`e^{t f} \alpha` through its point $`y` on the middle level. -/
 theorem wittenIntegralOne_single (h : hX.IsMorseSmale) (t : ℝ) (α : SmoothForm 𝓘(ℝ, E) M ℝ 1)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = 1}) (n : ℤ) :
     hX.wittenIntegralOne 𝔬 hf t α (Finsupp.single p n) =
@@ -228,10 +239,11 @@ theorem wittenIntegralOne_single (h : hX.IsMorseSmale) (t : ℝ) (α : SmoothFor
   simp only [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     orbitIntegralₗ_apply, smul_eq_mul]
 
-/-- **The cochain identity of the Witten integration map in degree zero.** For an adapted
+/-- *The cochain identity of the Witten integration map in degree zero.* For an adapted
 pseudo-gradient of a Morse function satisfying the Morse–Smale condition and all orientation data,
-the Witten integration maps intertwine the Witten differential `d_t` with the integral Morse
-coboundary `δa = a ∘ ∂` up to sign: `I_t (d_t g) = -(I_t g) ∘ ∂` for every function `g`. -/
+the Witten integration maps intertwine the Witten differential $`d_t` with the integral Morse
+coboundary $`\delta a = a \circ \partial` up to sign: $`I_t(d_t g) = -(I_t g) \circ \partial` for
+every function {lean}`g`. -/
 theorem wittenIntegralOne_wittenExtDerivₗ (h : hX.IsMorseSmale) (t : ℝ)
     (g : SmoothForm 𝓘(ℝ, E) M ℝ 0) :
     hX.wittenIntegralOne 𝔬 hf t (wittenExtDerivₗ f t 0 g) =
@@ -273,8 +285,8 @@ theorem wittenIntegralOne_wittenExtDerivₗ (h : hX.IsMorseSmale) (t : ℝ)
   push_cast
   ring
 
-/-- **The Witten integral of a `d_t`-closed function is a Morse cocycle.** Under the Morse–Smale
-condition, if `d_t g = 0`, then `(I_t g) ∘ ∂ = 0`. -/
+/-- *The Witten integral of a $`d_t`-closed function is a Morse cocycle.* Under the Morse–Smale
+condition, if $`d_t g = 0`, then $`(I_t g) \circ \partial = 0`. -/
 theorem wittenIntegralZero_comp_signedMorseBoundaryAt_eq_zero (h : hX.IsMorseSmale) {t : ℝ}
     {g : SmoothForm 𝓘(ℝ, E) M ℝ 0} (hg : wittenExtDerivₗ f t 0 g = 0) :
     𝔬.wittenIntegralZero t g ∘ₗ hX.signedMorseBoundaryAt 𝔬 hf ℤ 0 = 0 := by

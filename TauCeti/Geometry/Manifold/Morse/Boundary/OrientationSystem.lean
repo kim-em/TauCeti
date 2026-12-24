@@ -12,96 +12,104 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Orientation.Cover
 public import TauCeti.Topology.VectorBundle.Orientation.LocalSystem
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.Topology.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse boundary of the opposite function with coefficients in the orientation system
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, not assumed
-orientable, and `X` a Morse–Smale pseudo-gradient adapted to `f`. Then `-X` is a Morse–Smale
-pseudo-gradient adapted to `-f`, and a trajectory of `X` from `p` to `q`, run backwards, is a
-trajectory of `-X` from `q` to `p`. On an oriented manifold, compatible orientation data make
-every such trajectory count for `-f` with `(-1) ^ ind_f p` times its sign for `f`
-(`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). This file
-removes the orientation of `M`: the trajectory then also records how the orientation local system
-of `M` twists along it.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, not assumed
+orientable, and $`X` a Morse–Smale pseudo-gradient adapted to $`f`. Then $`-X` is a Morse–Smale
+pseudo-gradient adapted to $`-f`, and a trajectory of $`X` from $`p` to $`q`, run backwards, is a
+trajectory of $`-X` from $`q` to $`p`. On an oriented manifold, compatible orientation data make
+every such trajectory count for $`-f` with $`(-1)^{\operatorname{ind}_f(p)}` times its sign for $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_of_unstableFrameOrientation`). This file
+removes the orientation of $`M`: the trajectory then also records how the orientation local system
+of $`M` twists along it.
 
-At each critical point `x`, orientations `ox` of the unstable manifold of `X` and `ox'` of the
-unstable manifold of `-X` give the orientation of `T_x M` with `ox` first
-(`TauCeti.IsAdaptedPseudoGradient.criticalOrientation`). For a trajectory from `p` to `q`, compare
-the transport of this orientation at `p` along the path the trajectory traces
-(`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the orientation
-double cover of `M`) with the orientation at `q`, and let `τ` be `1` if they agree and `-1`
+At each critical point $`x`, orientations $`o_x` of the unstable manifold of $`X` and $`o'_x` of the
+unstable manifold of $`-X` give the orientation of $`T_x M` with $`o_x` first
+({forward}`TauCeti.IsAdaptedPseudoGradient.criticalOrientation`). For a trajectory from $`p` to
+$`q`, compare the transport of this orientation at $`p` along the path the trajectory traces
+({name}`TauCeti.VectorBundleOrientationCover.orientationTransport`, the monodromy of the orientation
+double cover of $`M`) with the orientation at $`q`, and let $`\tau` be $`1` if they agree and $`-1`
 otherwise. Then
 
-`sign_{-X}(y) = (-1) ^ ind_f p * τ(y) * sign_X(y)`
+$`\operatorname{sign}_{-X}(y) = (-1)^{\operatorname{ind}_f(p)} \cdot \tau(y) \cdot \operatorname{sign}_X(y)`
 
-(`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_eq_ite_orientationTransport`). On an oriented
-manifold with the orientations chosen to orient `M` at every critical point, `τ = 1` and this is
-the oriented rule. The proof cuts the trajectory at the point `y`: the half from `p` to `y` lies in
-the unstable manifold of `p` and the half from `y` to `q` in the stable manifold of `q`, along
-which the frame orientations are continuous in the orientation double cover
-(`TauCeti.IsAdaptedPseudoGradient.orientationTransport_unstableFrameOrientation`,
-`TauCeti.IsAdaptedPseudoGradient.orientationTransport_stableNormalOrientation`). So `τ` is the
-comparison of the two frame orientations at `y` in the general sign rule
-`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign`, up to the sign of exchanging the factors at
-`q`.
+({forward}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_eq_ite_orientationTransport`). On an
+oriented manifold with the orientations chosen to orient $`M` at every critical point, $`\tau = 1`
+and this is the oriented rule. The proof cuts the trajectory at the point $`y`: the half from $`p`
+to $`y` lies in the unstable manifold of $`p` and the half from $`y` to $`q` in the stable manifold
+of $`q`, along which the frame orientations are continuous in the orientation double cover
+({name}`TauCeti.IsAdaptedPseudoGradient.orientationTransport_unstableFrameOrientation`,
+{name}`TauCeti.IsAdaptedPseudoGradient.orientationTransport_stableNormalOrientation`). So $`\tau` is
+the comparison of the two frame orientations at $`y` in the general sign rule
+{name}`TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign`, up to the sign of exchanging the factors
+at $`q`.
 
-**The opposite function with coefficients in the orientation system.** Given orientation data `𝔬`
-for `f` and orientations `o'` of the unstable manifolds of `-X` in the negated Morse charts
-(`TauCeti.MorseOrientation.neg`), let `o(TM)` be the orientation local system of `M` with
-coefficients in a ring `R` (`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre
-over `x` is a copy of `R` with the two orientations of `T_x M` as opposite generators. Evaluation
-at the orientation `ox` followed by `ox'` identifies its fibre at each critical point with `R`.
-Read through these identifications, the component from `q` to `p` of the Morse boundary of `-f`
-with coefficients in `o(TM)` is multiplication by `(-1) ^ ind_f p` times the coefficient of `q` in
-the integral Morse boundary of `p` for `f`
-(`IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg` in the namespace
-`TauCeti.IsAdaptedPseudoGradient`):
-the factor `τ` of each trajectory is exactly the transport of `o(TM)` along it. So the Morse
-complex of `-f` with coefficients in the orientation system is, up to the signs `(-1) ^ ind_f p`,
-the dual of the integral Morse complex of `f`, with the degrees exchanged as `k ↔ n - k`, on every
-compact manifold. This is the chain-level comparison behind Poincaré duality with coefficients in
-the orientation system, which on a nonorientable manifold such as `ℝP²` differs from untwisted
-duality: there `H₂(ℝP²; ℤ) = 0` while `H⁰(ℝP²; ℤ) = ℤ`.
+*The opposite function with coefficients in the orientation system.* Given orientation data
+$`\mathfrak{o}` for $`f` and orientations $`o'` of the unstable manifolds of $`-X` in the negated
+Morse charts ({name}`TauCeti.MorseOrientation.neg`), let $`o(TM)` be the orientation local system of
+$`M` with coefficients in a ring $`R`
+({name}`TauCeti.VectorBundleOrientationCover.signLocalSystem`), whose fibre over $`x` is a copy of
+$`R` with the two orientations of $`T_x M` as opposite generators. Evaluation at the orientation
+$`o_x` followed by $`o'_x` identifies its fibre at each critical point with $`R`. Read through these
+identifications, the component from $`q` to $`p` of the Morse boundary of $`-f` with coefficients in
+$`o(TM)` is multiplication by $`(-1)^{\operatorname{ind}_f(p)}` times the coefficient of $`q` in the
+integral Morse boundary of $`p` for $`f`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg)}`IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg`
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): the factor $`\tau` of each trajectory is
+exactly the transport of $`o(TM)` along it. So the Morse complex of $`-f` with coefficients in the
+orientation system is, up to the signs $`(-1)^{\operatorname{ind}_f(p)}`, the dual of the integral
+Morse complex of $`f`, with the degrees exchanged as $`k \leftrightarrow n - k`, on every compact
+manifold. This is the chain-level comparison behind Poincaré duality with coefficients in the
+orientation system, which on a nonorientable manifold such as $`\mathbb{R}P^2` differs from
+untwisted duality: there $`H_2(\mathbb{R}P^2; \mathbb{Z}) = 0` while
+$`H^0(\mathbb{R}P^2; \mathbb{Z}) = \mathbb{Z}`.
 
-**Local coefficients.** The same cancellation holds with coefficients in a local system `N` of
-modules over a commutative ring `S` on `M`, with `S` and the fibres in the universe of `M` and its
-model space. Read the fibre of `N ⊗ o(TM)` at each critical point as the fibre of `N` by evaluation
-at the orientation given by `ox` and `ox'`
-(`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`). Then along each
-trajectory, the sign for `-f` times transport in `N ⊗ o(TM)` is `(-1) ^ ind_f p` times the sign for
-`f` times transport in `N` (`trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport`):
-transport in `o(TM)` again cancels the factor `τ` of the sign. Summed over the trajectories, this
-identifies the Morse boundary of `-f` with coefficients in `L ⊗ o(TM)`, and in particular in
-`L^∨ ⊗ o(TM)`, with the signed coboundary of `f` with values in `L`, respectively the signed
-transpose of the Morse boundary of `f` with coefficients in `L`, without an orientation of `M`
-(`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`).
+*Local coefficients.* The same cancellation holds with coefficients in a local system $`N` of
+modules over a commutative ring $`S` on $`M`, with $`S` and the fibres in the universe of $`M` and
+its model space. Read the fibre of $`N \otimes o(TM)` at each critical point as the fibre of $`N` by
+evaluation at the orientation given by $`o_x` and $`o'_x`
+({name}`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`). Then along each
+trajectory, the sign for $`-f` times transport in $`N \otimes o(TM)` is
+$`(-1)^{\operatorname{ind}_f(p)}` times the sign for $`f` times transport in $`N`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport)}`trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport`):
+transport in $`o(TM)` again cancels the factor $`\tau` of the sign. Summed over the trajectories,
+this identifies the Morse boundary of $`-f` with coefficients in $`L \otimes o(TM)`, and in
+particular in $`L^\vee \otimes o(TM)`, with the signed coboundary of $`f` with values in $`L`,
+respectively the signed transpose of the Morse boundary of $`f` with coefficients in $`L`, without
+an orientation of $`M`
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.criticalOrientation`: the orientation of `T_x M` at a critical
-  point given by an orientation of the unstable manifold of `X` followed by one of the unstable
-  manifold of `-X`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.criticalOrientation`: the orientation of $`T_x M` at a
+  critical point given by an orientation of the unstable manifold of $`X` followed by one of the
+  unstable manifold of $`-X`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `neg_trajectorySign_eq_ite_orientationTransport`: the sign rule for the reversed
-  pseudo-gradient on a manifold that need not be orientable.
-* `IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg`: the Morse boundary of `-f`
-  with coefficients in the orientation system is the signed transpose of the integral Morse
-  boundary of `f`.
-* `trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport`: along one trajectory, the sign
-  for `-f` times transport in `N ⊗ o(TM)` is `(-1) ^ ind_f p` times the sign for `f` times transport
-  in `N`, for any local system `N`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.neg_trajectorySign_eq_ite_orientationTransport)}`neg_trajectorySign_eq_ite_orientationTransport`:
+  the sign rule for the reversed pseudo-gradient on a manifold that need not be orientable.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg)}`IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg`:
+  the Morse boundary of $`-f` with coefficients in the orientation system is the signed transpose of
+  the integral Morse boundary of $`f`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport)}`trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport`:
+  along one trajectory, the sign for $`-f` times transport in $`N \otimes o(TM)` is
+  $`(-1)^{\operatorname{ind}_f(p)}` times the sign for $`f` times transport in $`N`, for any local
+  system $`N`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations) and §3, Exercise 5 (the Morse complex of
-  `-f` and Poincaré duality).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (Poincaré duality with
+  $`-f` and Poincaré duality).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (Poincaré duality with
   coefficients in the orientation system).
 -/
 
@@ -130,10 +138,11 @@ variable (hX : IsAdaptedPseudoGradient f X) {x : M} {φ : MorseChart E f x}
     φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
 
-/-- The orientation of `T_x M` at a critical point `x` given by an orientation `op` of the
-coordinates of negative weight of a Morse chart, the unstable directions of `X`, followed by an
-orientation `op'` of those of positive weight, the unstable directions of `-X`: the frame
-orientation `unstableFrameOrientation` at `x`, indexed by `Fin n` for the dimension `n` of `M`. -/
+/-- The orientation of $`T_x M` at a critical point {lean}`x` given by an orientation {lean}`op` of
+the coordinates of negative weight of a Morse chart, the unstable directions of {lean}`X`, followed
+by an orientation {lean}`op'` of those of positive weight, the unstable directions of $`-X`: the
+frame orientation {name}`unstableFrameOrientation` at {lean}`x`, indexed by {forward_lean}`Fin n`
+for the dimension $`n` of {lean}`M`. -/
 noncomputable def criticalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -144,7 +153,7 @@ noncomputable def criticalOrientation (hf : IsMorse 𝓘(ℝ, E) f)
       hx.manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank))
     (unstableFrameOrientation hφ hf hx op op' (hX.mem_unstableSet_self hx.mem_criticalPoints))
 
-/-- The defining formula of `criticalOrientation`. -/
+/-- The defining formula of {name}`criticalOrientation`. -/
 theorem criticalOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
     (hx : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x)
     (op : Orientation ℝ ({i // φ.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f x)))
@@ -159,7 +168,7 @@ theorem criticalOrientation_def (hf : IsMorse 𝓘(ℝ, E) f)
 
 end CriticalOrientation
 
-/-! ### The sign rule without an orientation of `M` -/
+/-! ### The sign rule without an orientation of $`M` -/
 
 section SignRule
 
@@ -183,11 +192,12 @@ variable {hX : IsAdaptedPseudoGradient f X} {p q : M} {φp : MorseChart E f p}
 include hφp hφq
 
 open scoped Classical in
-/-- Along the path traced by a trajectory from `p` to `q` through `y`, orientation transport
-carries the orientation at `p` given by `op` and `op'` to the orientation at `q` given by `oq` and
-`oq'` exactly when the two frame orientations at `y` compared by the sign rule
-`neg_trajectorySign` agree, up to the sign `(-1) ^ (ind_f q * ind_{-f} q)` of exchanging the
-factors at `q`. -/
+/-- Along the path traced by a trajectory from {lean}`p` to {lean}`q` through {lean}`y`, orientation
+transport carries the orientation at {lean}`p` given by {lean}`op` and {lean}`op'` to the
+orientation at {lean}`q` given by {lean}`oq` and {lean}`oq'` exactly when the two frame orientations
+at {lean}`y` compared by the sign rule {name}`neg_trajectorySign` agree, up to the sign
+$`(-1)^{\operatorname{ind}_f(q) \cdot \operatorname{ind}_{-f}(q)}` of exchanging the factors at
+{lean}`q`. -/
 private theorem orientationTransport_connectingPath_criticalOrientation
     {y : M} (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) :
@@ -247,11 +257,13 @@ private theorem orientationTransport_connectingPath_criticalOrientation
     exact (Module.Ray.neg_units_smul _ _).symm
 
 open scoped Classical in
-/-- **The sign rule for the reversed pseudo-gradient, without an orientation of `M`.** Let `y` be a
-point of a trajectory of `X` from `p` to `q`, with `ind p = ind q + 1`. Orient `T_p M` by `op`
-followed by `op'` and `T_q M` by `oq` followed by `oq'` (`criticalOrientation`). If orientation
-transport along the path traced by the trajectory carries the first to the second, the trajectory
-counts for `-f` with `(-1) ^ ind_f p` times its sign for `f`; otherwise with the opposite sign. -/
+/-- *The sign rule for the reversed pseudo-gradient, without an orientation of {lean}`M`.* Let
+{lean}`y` be a point of a trajectory of {lean}`X` from {lean}`p` to {lean}`q`, with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`. Orient $`T_p M` by {lean}`op` followed by
+{lean}`op'` and $`T_q M` by {lean}`oq` followed by {lean}`oq'` ({name}`criticalOrientation`). If
+orientation transport along the path traced by the trajectory carries the first to the second, the
+trajectory counts for $`-f` with $`(-1)^{\operatorname{ind}_f(p)}` times its sign for {lean}`f`;
+otherwise with the opposite sign. -/
 theorem neg_trajectorySign_eq_ite_orientationTransport (hMS : hX.IsMorseSmale)
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1) {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) :
@@ -286,7 +298,7 @@ theorem neg_trajectorySign_eq_ite_orientationTransport (hMS : hX.IsMorseSmale)
 
 end SignRule
 
-/-! ### The Morse boundary of `-f` with coefficients in the orientation system -/
+/-! ### The Morse boundary of $`-f` with coefficients in the orientation system -/
 
 variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : IsMorse 𝓘(ℝ, E) f)
   (o' : ∀ p : criticalPoints 𝓘(ℝ, E) (-f),
@@ -297,10 +309,10 @@ variable {hX : IsAdaptedPseudoGradient f X} (𝔬 : MorseOrientation f X) (hf : 
   {R : Type*} [Ring R]
 
 open scoped Classical in
-/-- **One trajectory of the opposite function with coefficients in the orientation system.** For a
-trajectory of `X` from `p` to `q` through `y`, run backwards as a trajectory of `-X`, its sign for
-`-f` times transport in `o(TM)` along it, read at the orientations of `q` and `p`, is
-`(-1) ^ ind_f p` times its sign for `f`. -/
+/-- *One trajectory of the opposite function with coefficients in the orientation system.* For a
+trajectory of {lean}`X` from {lean}`p` to {lean}`q` through {lean}`y`, run backwards as a trajectory
+of $`-X`, its sign for $`-f` times transport in $`o(TM)` along it, read at the orientations of
+{lean}`q` and {lean}`p`, is $`(-1)^{\operatorname{ind}_f(p)}` times its sign for {lean}`f`. -/
 private theorem trajectorySign_smul_signLocalSystemFiberEquiv_transport (hMS : hX.IsMorseSmale)
     (q p : criticalPoints 𝓘(ℝ, E) (-f))
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f (Set.equivOfEq criticalPoints_neg p) =
@@ -376,14 +388,16 @@ private theorem trajectorySign_smul_signLocalSystemFiberEquiv_transport (hMS : h
     rw [hsign, ite_eq_right hT]
     ring
 
-/-- **The Morse boundary of `-f` with coefficients in the orientation system.** Let `o(TM)` be the
-orientation local system of `M` with coefficients in `R`. Orient `T_p M`, at each critical point
-`p`, by `𝔬.orientation p` followed by `o' p` (`criticalOrientation`), and read the fibre of `o(TM)`
-at `p` as `R` by evaluation at this orientation. Then the component from `q` to `p` of the Morse
-boundary of `-f`, for the orientation data `𝔬.neg hf o'` and with coefficients in `o(TM)`, is
-multiplication by `(-1) ^ ind_f p` times the coefficient of `q` in the integral Morse boundary of
-`p` for `f`. No orientation of `M` is assumed: the transport of `o(TM)` along each trajectory
-cancels the twist in its sign (`neg_trajectorySign_eq_ite_orientationTransport`). -/
+/-- *The Morse boundary of $`-f` with coefficients in the orientation system.* Let $`o(TM)` be the
+orientation local system of {lean}`M` with coefficients in {lean}`R`. Orient $`T_p M`, at each
+critical point {lean}`p`, by {name}`TauCeti.MorseOrientation.orientation` of {lean}`𝔬` at {lean}`p`
+followed by {lean}`o' p` ({name}`criticalOrientation`), and read the fibre of $`o(TM)` at {lean}`p`
+as {lean}`R` by evaluation at this orientation. Then the component from {lean}`q` to {lean}`p` of
+the Morse boundary of $`-f`, for the orientation data {lean}`𝔬.neg hf o'` and with coefficients in
+$`o(TM)`, is multiplication by $`(-1)^{\operatorname{ind}_f(p)}` times the coefficient of {lean}`q`
+in the integral Morse boundary of {lean}`p` for {lean}`f`. No orientation of {lean}`M` is assumed:
+the transport of $`o(TM)` along each trajectory cancels the twist in its sign
+({name}`neg_trajectorySign_eq_ite_orientationTransport`). -/
 theorem IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg
     (hMS : hX.IsMorseSmale) (q p : criticalPoints 𝓘(ℝ, E) (-f))
     (c : (VectorBundleOrientationCover.signLocalSystem E (TangentSpace 𝓘(ℝ, E) : M → Type _) R
@@ -438,7 +452,7 @@ theorem IsMorseSmale.signLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg
       mul_zero, zero_smul, LinearMap.zero_apply]
     exact map_zero _
 
-/-! ### One trajectory of `-f` with coefficients in `N ⊗ o(TM)` -/
+/-! ### One trajectory of $`-f` with coefficients in $`N \otimes o(TM)` -/
 
 section TensorSign
 
@@ -449,10 +463,11 @@ variable {S : Type (max uM uE)} [CommRing S]
   (N : LocalCoefficientSystem.{max uM uE, uM, max uM uE} S (TopCat.of M))
 
 open scoped Classical in
-/-- **One trajectory of the opposite function with coefficients in `N ⊗ o(TM)`.** For a trajectory
-of `X` from `p` to `q` through `y`, run backwards as a trajectory of `-X`, its sign for `-f` times
-transport in `N ⊗ o(TM)` along it, read at the orientations of `q` and `p`, is `(-1) ^ ind_f p`
-times its sign for `f` times transport in `N`. -/
+/-- *One trajectory of the opposite function with coefficients in $`N \otimes o(TM)`.* For a
+trajectory of {lean}`X` from {lean}`p` to {lean}`q` through {lean}`y`, run backwards as a trajectory
+of $`-X`, its sign for $`-f` times transport in $`N \otimes o(TM)` along it, read at the
+orientations of {lean}`q` and {lean}`p`, is $`(-1)^{\operatorname{ind}_f(p)}` times its sign for
+{lean}`f` times transport in {lean}`N`. -/
 theorem trajectorySign_smul_tensorSignLocalSystemFiberEquiv_transport
     (hMS : hX.IsMorseSmale) (q p : criticalPoints 𝓘(ℝ, E) (-f))
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f (Set.equivOfEq criticalPoints_neg p) =

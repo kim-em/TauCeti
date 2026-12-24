@@ -15,70 +15,76 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Lp.ProdLp.Congr
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a twice-broken Morse trajectory through two Morse boxes
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a Morse–Smale
-pseudo-gradient adapted to `f`. Near a trajectory from `p` to `q₃` broken twice, at critical
-points `q₁` and `q₂` with `ind p = ind q₁ + 1 = ind q₂ + 2`, the compactified space of trajectories
-from `p` to `q₃` is expected to have a corner, with one gluing parameter at each break. This file
-instantiates the model of that corner in two split hyperbolic boxes
-(`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`) for the flow of `X`, in Morse
-charts `φ₁` at `q₁` and `φ₂` at `q₂` in which `X` is linear
-(`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`. Near a trajectory from $`p` to $`q_3` broken twice, at critical
+points $`q_1` and $`q_2` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q_1) + 1 = \operatorname{ind}(q_2) + 2`, the
+compactified space of trajectories from $`p` to $`q_3` is expected to have a corner, with one gluing
+parameter at each break. This file instantiates the model of that corner in two split hyperbolic
+boxes ({name}`TauCeti.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`) for the flow of
+$`X`, in Morse charts $`\varphi_1` at $`q_1` and $`\varphi_2` at $`q_2` in which $`X` is linear
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner)}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 The model needs four inputs, which the Morse–Smale condition supplies.
 
-* **The entrance trace of `W^u(p)` in the first box**, a Lipschitz graph `y ↦ (g y, y)` in the
-  entrance face, from the level cut `W^u(p) ∩ {f = f y₁}`, transverse to the stable plane of `q₁`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_level_param`).
-* **A family `σ` of exit directions from the first box**, on the sphere of radius `ε` of its
-  expanding factor, whose image under the flow `Ψ` from the first box to the second is transverse to
-  the stable plane of `q₂`. The level cut of `W^u(q₁)` through the entrance point `y₃` into the
-  second box is transverse to that plane. Flowed back to the unstable plane of `q₁` and pushed
-  radially to the sphere, it gives `σ`. The radial direction is the direction of the flow, which
-  `Ψ` carries into the stable plane of `q₂`, so `Ψ` carries the directions of `σ` onto the
-  expanding factor of `φ₂` as the level cut does. The same transversality shows that `σ` reaches
-  every point of the sphere near the exit direction of `y₂`, by the inverse function theorem
-  applied to `(z, t) ↦ eᵗ σ z`.
-* **Injectivity of the reading in the second box**: two points of the first box near the broken exit
-  point, on the sphere, whose images under `Ψ` lie on one model orbit of the second box, lie on one
-  orbit of `X` at a short time apart, hence on one model orbit of the first box, which meets the
-  sphere once.
-* **The exit trace of `W^s(q₃)` in the second box**, from the level cut `W^s(q₃) ∩ {f = f y₄}`,
-  a family of discs with a parameter in `ℝᵐ` when `ind q₂ = ind q₃ + m + 1`.
+* *The entrance trace of $`W^u(p)` in the first box*, a Lipschitz graph $`y \mapsto (g y, y)` in the
+  entrance face, from the level cut $`W^u(p) \cap \{f = f(y_1)\}`, transverse to the stable plane of
+  $`q_1` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_unstableSet_level_param`).
+* *A family $`\sigma` of exit directions from the first box*, on the sphere of radius $`\varepsilon`
+  of its expanding factor, whose image under the flow $`\Psi` from the first box to the second is
+  transverse to the stable plane of $`q_2`. The level cut of $`W^u(q_1)` through the entrance point
+  $`y_3` into the second box is transverse to that plane. Flowed back to the unstable plane of
+  $`q_1` and pushed radially to the sphere, it gives $`\sigma`. The radial direction is the
+  direction of the flow, which $`\Psi` carries into the stable plane of $`q_2`, so $`\Psi` carries
+  the directions of $`\sigma` onto the expanding factor of $`\varphi_2` as the level cut does. The
+  same transversality shows that $`\sigma` reaches every point of the sphere near the exit direction
+  of $`y_2`, by the inverse function theorem applied to $`(z, t) \mapsto e^t \sigma z`.
+* *Injectivity of the reading in the second box*: two points of the first box near the broken exit
+  point, on the sphere, whose images under $`\Psi` lie on one model orbit of the second box, lie on
+  one orbit of $`X` at a short time apart, hence on one model orbit of the first box, which meets
+  the sphere once.
+* *The exit trace of $`W^s(q_3)` in the second box*, from the level cut
+  $`W^s(q_3) \cap \{f = f(y_4)\}`, a family of discs with a parameter in $`\mathbb{R}^m` when
+  $`\operatorname{ind}(q_2) = \operatorname{ind}(q_3) + m + 1`.
 
 The faces of a box of a Morse chart are cubes for the sup norms of its split coordinates, and a
 strictly differentiable family of exit directions cannot pass through a corner of a cube with
 injective derivative. So the first box is read with Euclidean norms on the two factors (through
-`ContinuousLinearEquiv.withLpProdCongr` applied to `EuclideanSpace.equiv`), in which its exit face
-is a round sphere; the model flow and the gluing are the same, and a Euclidean box of
-radius `ε` lies in the sup-norm box of the same radius.
+{name}`ContinuousLinearEquiv.withLpProdCongr` applied to {name}`EuclideanSpace.equiv`), in which its
+exit face is a round sphere; the model flow and the gluing are the same, and a Euclidean box of
+radius $`\varepsilon` lies in the sup-norm box of the same radius.
 
-The two boxes exist at every twice-broken trajectory: the first, with round faces, at `q₁`
-(`TauCeti.IsAdaptedPseudoGradient.exists_euclideanMorseBox_of_broken`), and the second at `q₂`, with
-the flow carrying the exit point of the first to the entrance point of the second
-(`exists_morseBoxes_of_twiceBroken`). Near the four points where the broken trajectory crosses
-their faces, the stable or unstable set of the centre of each box lies in a coordinate plane, as
-the corner chart requires.
+The two boxes exist at every twice-broken trajectory: the first, with round faces, at $`q_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_euclideanMorseBox_of_broken`), and the second at
+$`q_2`, with the flow carrying the exit point of the first to the entrance point of the second
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBoxes_of_twiceBroken)}`exists_morseBoxes_of_twiceBroken`).
+Near the four points where the broken trajectory crosses their faces, the stable or unstable set of
+the centre of each box lies in a coordinate plane, as the corner chart requires.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`: the corner chart of
-  glued trajectories at a twice-broken trajectory, in the split coordinates of the two boxes.
-* `exists_morseBoxes_of_twiceBroken`: the two Morse boxes at a twice-broken trajectory, with the
-  four crossing points of its faces.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner)}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner`:
+  the corner chart of glued trajectories at a twice-broken trajectory, in the split coordinates of
+  the two boxes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBoxes_of_twiceBroken)}`exists_morseBoxes_of_twiceBroken`:
+  the two Morse boxes at a twice-broken trajectory, with the four crossing points of its faces.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A (the compactified trajectory spaces are manifolds with
   corners).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -98,9 +104,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : M → ℝ} {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- Read with Euclidean norms on the two factors, the point `(0, v)` of the unstable plane of a
-Morse chart `φ`, where `v` is the expanding split coordinate of a point `w` on that plane, is the
-split coordinate of `w`. -/
+/-- Read with Euclidean norms on the two factors, the point $`(0, v)` of the unstable plane of a
+Morse chart {lean}`φ`, where $`v` is the expanding split coordinate of a point {lean}`w` on that
+plane, is the split coordinate of {lean}`w`. -/
 private theorem withLpProdCongr_toLp_zero_snd_splitCoord {x : M} (φ : MorseChart E f x) {w : M}
     (hw : (φ.splitCoord (φ.coord (φ.toChart w))).fst = 0) :
     (EuclideanSpace.equiv _ ℝ).withLpProdCongr 2 (EuclideanSpace.equiv _ ℝ)
@@ -113,10 +119,11 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **The flow reads the level cut back.** Let `y₂` lie on the unstable plane of `φ₁`, near which
-`W^u(q₁)` lies in that plane, and `y₃ = Φ_T y₂` in `φ₂`. For a family `ι` of points of `W^u(q₁)`
-through `y₃`, flowing `ι z` back by `T`, reading its expanding coordinate in `φ₁`, and flowing the
-point `(0, ·)` forward by `T` gives back `ι z`. -/
+/-- *The flow reads the level cut back.* Let {lean}`y₂` lie on the unstable plane of {lean}`φ₁`,
+near which $`W^u(q_1)` lies in that plane, and $`y_3 = \Phi_T y_2` in {lean}`φ₂`. For a family
+{lean}`ι` of points of $`W^u(q_1)` through {lean}`y₃`, flowing $`\iota z` back by {lean}`T`, reading
+its expanding coordinate in {lean}`φ₁`, and flowing the point $`(0, \cdot)` forward by {lean}`T`
+gives back $`\iota z`. -/
 private theorem eventually_flow_withLpProdCongr_toLp_zero_eq {q₁ q₂ : M} (φ₁ : MorseChart E f q₁)
     (φ₂ : MorseChart E f q₂) {y₂ y₃ : M} (hy₂φ : y₂ ∈ φ₁.toChart.source)
     (hloc₂ : ∀ᶠ w in 𝓝 y₂, w ∈ hX.flow.unstableSet q₁ →
@@ -152,9 +159,9 @@ private theorem eventually_flow_withLpProdCongr_toLp_zero_eq {q₁ q₂ : M} (φ
     φ₁.toChart_symm_coord_symm_splitCoord_symm_splitCoord_coord_toChart hz₁.1, ← Flow.map_add,
     add_neg_cancel, Flow.map_zero_apply]
 
-/-- The flow at time `T` from the split coordinates of `φ₁`, read with Euclidean norms, to those of
-`φ₂` is strictly differentiable at a point reading a point `y₂` of the first chart sent into the
-second. -/
+/-- The flow at time {lean}`T` from the split coordinates of {lean}`φ₁`, read with Euclidean norms,
+to those of {lean}`φ₂` is strictly differentiable at a point reading a point {lean}`y₂` of the first
+chart sent into the second. -/
 private theorem hasStrictFDerivAt_flow_withLpProdCongr {q₁ q₂ : M} (φ₁ : MorseChart E f q₁)
     (φ₂ : MorseChart E f q₂) {T : ℝ} {y₂ : M} (hy₂φ : y₂ ∈ φ₁.toChart.source)
     (hTy₂ : hX.flow T y₂ ∈ φ₂.toChart.source)
@@ -180,11 +187,12 @@ private theorem hasStrictFDerivAt_flow_withLpProdCongr {q₁ q₂ : M} (φ₁ : 
   have := hc.hasStrictFDerivAt_fderiv (by simp)
   exact this
 
-/-- **The flow direction lies in the stable plane of the second box.** Let `y₂` lie on the unstable
-plane of `φ₁`, in which `X` is linear, with expanding coordinate `w₀` of Euclidean norm `ε`, and let
-`y₃ = Φ_T y₂ ∈ W^s(q₂)` lie in `φ₂`, near which `W^s(q₂)` is the stable plane. Along the radial
-curve `s ↦ (0, eˢ w₀)`, the flow `Ψ` at time `T` follows the orbit of `y₃`, so the derivative of
-`Ψ` at `(0, w₀)` in the direction `(0, w₀)` has no expanding component. -/
+/-- *The flow direction lies in the stable plane of the second box.* Let {lean}`y₂` lie on the
+unstable plane of {lean}`φ₁`, in which {lean}`X` is linear, with expanding coordinate $`w_0` of
+Euclidean norm {lean}`ε`, and let $`y_3 = \Phi_T y_2 \in W^s(q_2)` lie in {lean}`φ₂`, near which
+$`W^s(q_2)` is the stable plane. Along the radial curve $`s \mapsto (0, e^s w_0)`, the flow $`\Psi`
+at time {lean}`T` follows the orbit of {lean}`y₃`, so the derivative of $`\Psi` at $`(0, w_0)` in
+the direction $`(0, w_0)` has no expanding component. -/
 private theorem sndL_fderiv_flow_withLpProdCongr_toLp_zero {q₁ q₂ : M} (φ₁ : MorseChart E f q₁)
     (φ₂ : MorseChart E f q₂)
     (hφ₁ : ∀ y ∈ φ₁.toChart.source, φ₁.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ₁.toChart y (X y)) =
@@ -256,14 +264,16 @@ private theorem sndL_fderiv_flow_withLpProdCongr_toLp_zero {q₁ q₂ : M} (φ�
 
 variable {hX}
 
-/-- **Exit directions from the first box, transverse after the flow.** Let `y₂` be a point of a
-trajectory from `q₁` to `q₂`, `ind q₁ = ind q₂ + 1`, on the unstable plane of a Morse chart `φ₁` at
-`q₁` in which `X` is linear, with Euclidean norm `ε` of its expanding split coordinate, and let
-`y₃ = Φ_T y₂` lie in a Morse chart `φ₂` at `q₂` near which the stable manifold of `q₂` is the
-stable plane. Then there is a family `σ` of points of the Euclidean sphere of radius `ε` in the
-expanding factor of `φ₁`, through the expanding coordinate of `y₂`, strictly differentiable at `0`,
-such that the flow `Ψ` from the split coordinates of `φ₁` (with Euclidean norms) to those of `φ₂`
-at time `T` carries the unstable directions `(0, σ' h)` onto the expanding factor of `φ₂`. -/
+/-- *Exit directions from the first box, transverse after the flow.* Let {lean}`y₂` be a point of a
+trajectory from {lean}`q₁` to {lean}`q₂`, $`\operatorname{ind}(q_1) = \operatorname{ind}(q_2) + 1`,
+on the unstable plane of a Morse chart {lean}`φ₁` at {lean}`q₁` in which {lean}`X` is linear, with
+Euclidean norm {lean}`ε` of its expanding split coordinate, and let $`y_3 = \Phi_T y_2` lie in a
+Morse chart {lean}`φ₂` at {lean}`q₂` near which the stable manifold of {lean}`q₂` is the stable
+plane. Then there is a family $`\sigma` of points of the Euclidean sphere of radius {lean}`ε` in the
+expanding factor of {lean}`φ₁`, through the expanding coordinate of {lean}`y₂`, strictly
+differentiable at $`0`, such that the flow $`\Psi` from the split coordinates of {lean}`φ₁` (with
+Euclidean norms) to those of {lean}`φ₂` at time {lean}`T` carries the unstable directions
+$`(0, \sigma' h)` onto the expanding factor of {lean}`φ₂`. -/
 private theorem exists_exitDirection (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {q₁ q₂ : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f q₁ = manifoldMorseIndex 𝓘(ℝ, E) f q₂ + 1)
     (φ₁ : MorseChart E f q₁) (φ₂ : MorseChart E f q₂)
@@ -413,13 +423,13 @@ private theorem exists_exitDirection (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(�
   rw [hσ0]
   exact hinv
 
-/-- **The entry into the second box determines the point on the first slice.** With `Ψ` the flow at
-time `T` from the split coordinates of `φ₁`, with Euclidean norms, to those of `φ₂`, and `X` linear
-in both charts, two points `a` and `a'` near the broken exit point `(0, w₀)` whose expanding
-coordinates have Euclidean norm `ε`, and whose images under `Ψ` lie on one model orbit of `φ₂`, are
-equal. Indeed their points on `M` then lie on one orbit of `X`, at a short time `t` apart, so `a'`
-is the image of `a` under the split hyperbolic flow at time `t`, which multiplies the expanding
-coordinate by `eᵗ`. -/
+/-- *The entry into the second box determines the point on the first slice.* With $`\Psi` the flow
+at time {lean}`T` from the split coordinates of {lean}`φ₁`, with Euclidean norms, to those of
+{lean}`φ₂`, and {lean}`X` linear in both charts, two points $`a` and $`a'` near the broken exit
+point $`(0, w_0)` whose expanding coordinates have Euclidean norm {lean}`ε`, and whose images under
+$`\Psi` lie on one model orbit of {lean}`φ₂`, are equal. Indeed their points on {lean}`M` then lie
+on one orbit of {lean}`X`, at a short time $`t` apart, so $`a'` is the image of $`a` under the split
+hyperbolic flow at time $`t`, which multiplies the expanding coordinate by $`e^t`. -/
 private theorem exists_mem_nhds_eq_of_splitEntryTime_eq {q₁ q₂ : M} (φ₁ : MorseChart E f q₁)
     (φ₂ : MorseChart E f q₂)
     (hφ₁ : ∀ y ∈ φ₁.toChart.source, φ₁.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ₁.toChart y (X y)) =
@@ -560,12 +570,13 @@ private theorem exists_mem_nhds_eq_of_splitEntryTime_eq {q₁ q₂ : M} (φ₁ :
     (by rw [hflow', hεa', hεa]) (norm_ne_zero_iff.1 (hεa.trans_ne hε.ne'))
   rwa [ht0, Flow.map_zero_apply] at hflow'
 
-/-- **The entrance trace of an unstable manifold, with Euclidean norms.** Let `y₁` be a point of a
-trajectory from `p` to `q₁`, `ind p = ind q₁ + 1`, near which the stable manifold of `q₁` is the
-stable plane of a Morse chart `φ₁`, with Euclidean norm `ε` of its contracting split coordinate.
-Read with Euclidean norms on the two factors of the split coordinates, the entrance points into the
-box of radius `ε` of the model orbits of the points of `W^u(p) ∩ {f = f y₁}` near `y₁` form, near
-the broken entrance point, a Lipschitz graph `y ↦ (g y, y)` in the entrance face. -/
+/-- *The entrance trace of an unstable manifold, with Euclidean norms.* Let {lean}`y₁` be a point of
+a trajectory from {lean}`p` to {lean}`q₁`, $`\operatorname{ind}(p) = \operatorname{ind}(q_1) + 1`,
+near which the stable manifold of {lean}`q₁` is the stable plane of a Morse chart {lean}`φ₁`, with
+Euclidean norm {lean}`ε` of its contracting split coordinate. Read with Euclidean norms on the two
+factors of the split coordinates, the entrance points into the box of radius {lean}`ε` of the model
+orbits of the points of $`W^u(p) \cap \{f = f(y_1)\}` near {lean}`y₁` form, near the broken entrance
+point, a Lipschitz graph $`y \mapsto (g y, y)` in the entrance face. -/
 private theorem exists_entranceGraph (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p q₁ : M}
     (hind : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q₁ + 1)
     (φ₁ : MorseChart E f q₁) {ε : ℝ} (hε : 0 < ε) {y₁ : M}
@@ -616,11 +627,13 @@ private theorem exists_entranceGraph (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(�
     ContinuousLinearEquiv.withLpProdCongr_apply, PiLp.continuousLinearEquiv_symm_apply] at hz
   exact ⟨hgy, ι z, hzU, hzu, hzf, hz⟩
 
-/-- **The exit trace of a stable manifold, as a family of discs.** For a point `y₄` of a trajectory
-from `q₂` to `q₃`, `ind q₂ = ind q₃ + m + 1`, near which the unstable manifold of `q₂` is the
-unstable plane of a Morse chart `φ₂`, the level cut `W^s(q₃) ∩ {f = f y₄}` is a disc through `y₄`
-with a parameter `d` in `ℝᵐ` whose slices are transverse to the unstable plane, and the parameter of
-a point of the cut near `y₄` is determined by its model orbit. -/
+/-- *The exit trace of a stable manifold, as a family of discs.* For a point {lean}`y₄` of a
+trajectory from {lean}`q₂` to {lean}`q₃`,
+$`\operatorname{ind}(q_2) = \operatorname{ind}(q_3) + m + 1`, near which the unstable manifold of
+{lean}`q₂` is the unstable plane of a Morse chart {lean}`φ₂`, the level cut
+$`W^s(q_3) \cap \{f = f(y_4)\}` is a disc through {lean}`y₄` with a parameter $`d` in
+$`\mathbb{R}^m` whose slices are transverse to the unstable plane, and the parameter of a point of
+the cut near {lean}`y₄` is determined by its model orbit. -/
 private theorem exists_exitDisc (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {q₂ q₃ : M}
     {m : ℕ} (hind : manifoldMorseIndex 𝓘(ℝ, E) f q₂ = manifoldMorseIndex 𝓘(ℝ, E) f q₃ + m + 1)
     (φ₂ : MorseChart E f q₂) {y₄ : M} (hy₄ : y₄ ∈ hX.flow.unstableSet q₂ ∩ hX.flow.stableSet q₃)
@@ -655,45 +668,51 @@ private theorem exists_exitDisc (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E)
   · obtain ⟨h₁, h₂, h₃⟩ := hV' z hz
     exact ⟨h₁, h₂, hι0 ▸ h₃⟩
 
-/-- **Gluing a twice-broken trajectory through two Morse boxes.** Let `p`, `q₁`, `q₂`, `q₃` be
-critical points of a Morse function with `ind p = ind q₁ + 1 = ind q₂ + 2` and
-`ind q₂ = ind q₃ + m + 1`, for a Morse–Smale adapted pseudo-gradient `X` that is linear in Morse
-charts `φ₁` at `q₁` and `φ₂` at `q₂`. Consider a broken trajectory from `p` to `q₃` through `q₁` and
-`q₂`: it enters the first box at a point `y₁` of `W^u(p) ∩ W^s(q₁)`, leaves it at a point `y₂` of
-`W^u(q₁) ∩ W^s(q₂)`, which the flow carries at time `T` to the point `y₃` where it enters the second
-box, and leaves the second box at a point `y₄` of `W^u(q₂) ∩ W^s(q₃)`. The first box is read with
-Euclidean norms on the two factors of the split coordinates of `φ₁`, of radius `ε`, and the second
-with the sup norms of `φ₂`, of radius `δ`.
+/-- *Gluing a twice-broken trajectory through two Morse boxes.* Let {lean}`p`, {lean}`q₁`,
+{lean}`q₂`, {lean}`q₃` be critical points of a Morse function with
+$`\operatorname{ind}(p) = \operatorname{ind}(q_1) + 1 = \operatorname{ind}(q_2) + 2` and
+$`\operatorname{ind}(q_2) = \operatorname{ind}(q_3) + m + 1`, for a Morse–Smale adapted
+pseudo-gradient {lean}`X` that is linear in Morse charts {lean}`φ₁` at {lean}`q₁` and {lean}`φ₂` at
+{lean}`q₂`. Consider a broken trajectory from {lean}`p` to {lean}`q₃` through {lean}`q₁` and
+{lean}`q₂`: it enters the first box at a point {lean}`y₁` of $`W^u(p) \cap W^s(q_1)`, leaves it at a
+point {lean}`y₂` of $`W^u(q_1) \cap W^s(q_2)`, which the flow carries at time {lean}`T` to the point
+{lean}`y₃` where it enters the second box, and leaves the second box at a point {lean}`y₄` of
+$`W^u(q_2) \cap W^s(q_3)`. The first box is read with Euclidean norms on the two factors of the
+split coordinates of {lean}`φ₁`, of radius {lean}`ε`, and the second with the sup norms of
+{lean}`φ₂`, of radius {lean}`δ`.
 
-The theorem provides the entrance trace `y ↦ (g y, y)` of `W^u(p)` in the first box, and maps `g₂`
-and `k` describing the entrance and exit faces of the second box, such that, writing `P(r, v)` for
-the split coordinates in `φ₂` of the point carried by the flow at time `T` from the point
-`(r g(r v), v)` of the first box, and `E(r, v)` for the entrance point into the second box of its
-model orbit:
+The theorem provides the entrance trace $`y \mapsto (g y, y)` of $`W^u(p)` in the first box, and
+maps $`g_2` and $`k` describing the entrance and exit faces of the second box, such that, writing
+$`P(r, v)` for the split coordinates in {lean}`φ₂` of the point carried by the flow at time
+{lean}`T` from the point $`(r g(r v), v)` of the first box, and $`E(r, v)` for the entrance point
+into the second box of its model orbit:
 
-* the closure of the union over `(r, t)` in a closed ball of `ℝ × ℝᵐ` of the arcs
-  `splitGluingPairs δ r₀ (g₂ (r, ·)) (k (t, ·))` is homeomorphic to `[0, r₀]` times this ball, the
-  broken pairs sitting at gluing parameter `0`;
-* the entrance points of the broken pairs and of the arcs of the member `(r, t)` are points
-  `E(r, v)` with `v` on the Euclidean sphere of radius `ε`, in a prescribed neighbourhood `O` of the
-  exit direction of `y₂`, and with `‖r v‖ ≤ s₀`, and their exit points are those of points of
-  `W^s(q₃) ∩ {f = f y₄}` in a prescribed neighbourhood `V` of `y₄`;
-* conversely, for `(r, v)` near `(0, w₀)`, `w₀` the exit direction of `y₂`, with `‖v‖ = ε`, and
-  `w ∈ W^s(q₃) ∩ {f = f y₄}` near `y₄`, if the expanding coordinate of `E(r, v)` is nonzero, so that
-  the passage map of the second box is defined there, and that passage map joins `E(r, v)` to the
-  exit point of `w`, then this pair lies on the arc of a member `(r, t)`.
+* the closure of the union over $`(r, t)` in a closed ball of $`\mathbb{R} \times \mathbb{R}^m` of
+  the arcs $`\operatorname{splitGluingPairs}(\delta, r_0, g_2(r, \cdot), k(t, \cdot))` is
+  homeomorphic to $`[0, r_0]` times this ball, the broken pairs sitting at gluing parameter $`0`;
+* the entrance points of the broken pairs and of the arcs of the member $`(r, t)` are points
+  $`E(r, v)` with $`v` on the Euclidean sphere of radius {lean}`ε`, in a prescribed neighbourhood
+  {lean}`O` of the exit direction of {lean}`y₂`, and with $`\|r v\| \le s_0`, and their exit points
+  are those of points of $`W^s(q_3) \cap \{f = f(y_4)\}` in a prescribed neighbourhood {lean}`V` of
+  {lean}`y₄`;
+* conversely, for $`(r, v)` near $`(0, w_0)`, $`w_0` the exit direction of {lean}`y₂`, with
+  $`\|v\| = \varepsilon`, and $`w \in W^s(q_3) \cap \{f = f(y_4)\}` near {lean}`y₄`, if the
+  expanding coordinate of $`E(r, v)` is nonzero, so that the passage map of the second box is
+  defined there, and that passage map joins $`E(r, v)` to the exit point of $`w`, then this pair
+  lies on the arc of a member $`(r, t)`.
 
-For `0 < r` the point `(r g(r v), v)` lies on the model orbit entering the first box at
-`(g(r v), r v)`, on the trace of `W^u(p)` (as `‖r v‖ ≤ s₀`), and for `r = 0` it is the point
-`(0, v)` of the unstable plane of `q₁`. The parameter `r` of the statement also takes negative
-values, for which `(r g(r v), v)` does not come from `W^u(p)`: only the members with `r ≥ 0`
-correspond to trajectories from `p`. Restricted to `r ≥ 0`, the second-box gluing parameter in
-`[0, r₀]` and the parameter `(r, t)` in the half `r ≥ 0` of the closed ball of radius `ρ` of
-`ℝ × ℝᵐ`, with `r` the gluing parameter at the first break, form a product of two half-spaces near
-`0`. This is the local model, in the split coordinates of the two boxes, of the corner of the
-compactified space of trajectories from `p` to `q₃` at a trajectory broken at `q₁` and `q₂`, with a
-codimension-two stratum of twice-broken trajectories, of dimension `m`. The theorem does not
-itself build a chart of that space of trajectories. -/
+For $`0 < r` the point $`(r g(r v), v)` lies on the model orbit entering the first box at
+$`(g(r v), r v)`, on the trace of $`W^u(p)` (as $`\|r v\| \le s_0`), and for $`r = 0` it is the
+point $`(0, v)` of the unstable plane of {lean}`q₁`. The parameter $`r` of the statement also takes
+negative values, for which $`(r g(r v), v)` does not come from $`W^u(p)`: only the members with
+$`r \ge 0` correspond to trajectories from {lean}`p`. Restricted to $`r \ge 0`, the second-box
+gluing parameter in $`[0, r_0]` and the parameter $`(r, t)` in the half $`r \ge 0` of the closed
+ball of radius $`\rho` of $`\mathbb{R} \times \mathbb{R}^m`, with $`r` the gluing parameter at the
+first break, form a product of two half-spaces near $`0`. This is the local model, in the split
+coordinates of the two boxes, of the corner of the compactified space of trajectories from {lean}`p`
+to {lean}`q₃` at a trajectory broken at {lean}`q₁` and {lean}`q₂`, with a codimension-two stratum of
+twice-broken trajectories, of dimension {lean}`m`. The theorem does not itself build a chart of that
+space of trajectories. -/
 theorem IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner
     (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {p q₁ q₂ q₃ y₁ y₂ y₃ y₄ : M} {m : ℕ}
     (hpq₁ : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q₁ + 1)
@@ -905,8 +924,9 @@ theorem IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner
 
 /-! ### Morse boxes at a twice-broken trajectory -/
 
-/-- Near a point of a Morse chart `φ` at `q` lying in a cube of radius `ρ` on which the stable and
-unstable sets of `q` are the coordinate planes, these sets still lie in the coordinate planes. -/
+/-- Near a point of a Morse chart {lean}`φ` at {lean}`q` lying in a cube of radius {lean}`ρ` on
+which the stable and unstable sets of {lean}`q` are the coordinate planes, these sets still lie in
+the coordinate planes. -/
 private theorem eventually_mem_coordPlanes_of_norm_coord_lt {q y : M} (φ : MorseChart E f q)
     {ρ : ℝ} (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
       (w ∈ hX.flow.stableSet q ↔ (φ.splitCoord (φ.coord (φ.toChart w))).snd = 0) ∧
@@ -921,22 +941,28 @@ private theorem eventually_mem_coordPlanes_of_norm_coord_lt {q y : M} (φ : Mors
     with w hw hwρ
   exact ⟨(hloc w hw hwρ).1.1, (hloc w hw hwρ).2.1⟩
 
-/-- **Two Morse boxes at a twice-broken trajectory.** Let `a₁`, `a₂` and `a₃` be points of
-trajectories from `p` to `q₁`, from `q₁` to `q₂` and from `q₂` to `q₃`, with `p ≠ q₁`, `q₁ ≠ q₂` and
-`q₂ ≠ q₃`. There are Morse charts `φ₁` at `q₁` and `φ₂` at `q₂` in which `X` is linear, and boxes
-in them, of radius `ε` read with Euclidean norms on the two split factors of `φ₁` and of radius `δ`
-read with the sup norms of `φ₂`, such that the broken trajectory
+/-- *Two Morse boxes at a twice-broken trajectory.* Let {lean}`a₁`, {lean}`a₂` and {lean}`a₃` be
+points of trajectories from {lean}`p` to {lean}`q₁`, from {lean}`q₁` to {lean}`q₂` and from
+{lean}`q₂` to {lean}`q₃`, with $`p \ne q_1`, $`q_1 \ne q_2` and $`q_2 \ne q_3`. There are Morse
+charts $`\varphi_1` at {lean}`q₁` and $`\varphi_2` at {lean}`q₂` in which {lean}`X` is linear, and
+boxes in them, of radius $`\varepsilon` read with Euclidean norms on the two split factors of
+$`\varphi_1` and of radius $`\delta` read with the sup norms of $`\varphi_2`, such that the broken
+trajectory
 
-* enters the first box at the point `y₁ = Φ_{T₁} a₁` of its entrance face `‖u‖₂ = ε`, `v = 0`;
-* leaves it at the point `y₂ = Φ_{T₂} a₂` of its exit face `u = 0`, `‖v‖₂ = ε`;
-* enters the second box at the point `y₃ = Φ_T y₂` of its entrance face `‖u‖ = δ`, `v = 0`;
-* leaves it at the point `y₄ = Φ_{T₄} a₃` of its exit face `u = 0`, `‖v‖ = δ`.
+* enters the first box at the point $`y_1 = \Phi_{T_1} a_1` of its entrance face
+  $`\|u\|_2 = \varepsilon`, $`v = 0`;
+* leaves it at the point $`y_2 = \Phi_{T_2} a_2` of its exit face $`u = 0`,
+  $`\|v\|_2 = \varepsilon`;
+* enters the second box at the point $`y_3 = \Phi_T y_2` of its entrance face $`\|u\| = \delta`,
+  $`v = 0`;
+* leaves it at the point $`y_4 = \Phi_{T_4} a_3` of its exit face $`u = 0`, $`\|v\| = \delta`.
 
-The cubes of radii `2 ε` and `2 δ` lie in the two charts, on cubes of radii `ρ₁ > 2 ε` and
-`ρ₂ > 2 δ` the stable and unstable sets of `q₁` and `q₂` are the coordinate planes, and near each of
-the four points the stable or unstable set of the centre of its box lies in the corresponding
-coordinate plane. These are the data of a twice-broken trajectory that the corner chart of glued
-trajectories `IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner` takes. -/
+The cubes of radii $`2 \varepsilon` and $`2 \delta` lie in the two charts, on cubes of radii
+$`\rho_1 > 2 \varepsilon` and $`\rho_2 > 2 \delta` the stable and unstable sets of {lean}`q₁` and
+{lean}`q₂` are the coordinate planes, and near each of the four points the stable or unstable set of
+the centre of its box lies in the corresponding coordinate plane. These are the data of a
+twice-broken trajectory that the corner chart of glued trajectories
+{name}`IsMorseSmale.exists_homeomorph_closure_biUnion_splitGluingPairs_corner` takes. -/
 theorem exists_morseBoxes_of_twiceBroken (hf : IsMorse 𝓘(ℝ, E) f) {p q₁ q₂ q₃ a₁ a₂ a₃ : M}
     (hpq₁ : p ≠ q₁) (hq₁q₂ : q₁ ≠ q₂) (hq₂q₃ : q₂ ≠ q₃)
     (ha₁ : a₁ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q₁)

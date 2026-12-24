@@ -13,136 +13,152 @@ import TauCeti.Algebra.Polynomial.AlternatingSum
 import TauCeti.Geometry.Manifold.Morse.Cell.Homology
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 import TauCeti.Geometry.Manifold.Morse.Deformation.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse inequalities
 
-Let `f` be a Morse function on a boundaryless finite-dimensional manifold `M`, let `V` be a
-finitely generated module over a noetherian ring `k` with rank--nullity, such as a division ring
-or `ℤ`, and write `M_a = {f ≤ a}`. Let `a ≤ b` be values of `f` at no critical point, with compact
-band `f⁻¹[a, b]`. Write `bᵢ = rank Hᵢ(M_b, M_a; V)` for the ranks (`Module.finrank`) of relative
-singular homology, and `cᵢ` for the number of critical points of index `i` with value in
-`(a, b]`. Then, for every `n`:
+Let $`f` be a Morse function on a boundaryless finite-dimensional manifold $`M`, let $`V` be a
+finitely generated module over a noetherian ring $`k` with rank--nullity, such as a division ring or
+$`\mathbb{Z}`, and write $`M_a = \{f \le a\}`. Let $`a \le b` be values of $`f` at no critical
+point, with compact band $`f^{-1}[a, b]`. Write $`b_i = \operatorname{rank} H_i(M_b, M_a; V)` for
+the ranks ({name}`Module.finrank`) of relative singular homology, and $`c_i` for the number of
+critical points of index $`i` with value in $`(a, b]`. Then, for every $`n`:
 
-* `Hₙ(M_b, M_a; V)` is finitely generated, and `bₙ ≤ cₙ rank V` (the weak Morse inequalities);
-* `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) rank V` (the strong Morse inequalities);
-* if `n ≥ dim M`, then `∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V` (Euler's equality);
-* if `n ≥ dim M`, then `∑ᵢ₌₀ⁿ cᵢ rank V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a polynomial `Q` with
-  natural number coefficients, the coefficient of `tⁱ` being the gap in the `i`-th strong
-  inequality (the Morse polynomial identity);
-* `b₀ + ⋯ + bₙ` is at most `rank V` times the number of critical points with values in `(a, b]`;
-* if no two of these critical points have indices differing by one, then `bₙ = cₙ rank V` (the
-  lacunary principle).
+* $`H_n(M_b, M_a; V)` is finitely generated, and $`b_n \le c_n \operatorname{rank} V` (the weak
+  Morse inequalities);
+* $`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V` (the
+  strong Morse inequalities);
+* if $`n \ge \dim M`, then
+  $`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V` (Euler's
+  equality);
+* if $`n \ge \dim M`, then
+  $`\sum_{i=0}^n c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a
+  polynomial $`Q` with natural number coefficients, the coefficient of $`t^i` being the gap in the
+  $`i`-th strong inequality (the Morse polynomial identity);
+* $`b_0 + \cdots + b_n` is at most $`\operatorname{rank} V` times the number of critical points with
+  values in $`(a, b]`;
+* if no two of these critical points have indices differing by one, then
+  $`b_n = c_n \operatorname{rank} V` (the lacunary principle).
 
-The band `W = f⁻¹[a, b]` is then a compact cobordism from the level `f⁻¹(a)` to the level
-`f⁻¹(b)`, and the inclusion of pairs `(W, f⁻¹(a)) ⟶ (M_b, M_a)` induces isomorphisms on relative
-homology (`TauCeti.isIso_singularHomologyMap_bandPairInclusion`). So the finiteness, the weak and
-strong inequalities, Euler's equality and the polynomial identity hold as well for the numbers
-`bᵢ = rank Hᵢ(W, f⁻¹(a); V)` of the cobordism relative to its incoming boundary.
+The band $`W = f^{-1}[a, b]` is then a compact cobordism from the level $`f^{-1}(a)` to the level
+$`f^{-1}(b)`, and the inclusion of pairs $`(W, f^{-1}(a)) \longrightarrow (M_b, M_a)` induces
+isomorphisms on relative homology ({name}`TauCeti.isIso_singularHomologyMap_bandPairInclusion`). So
+the finiteness, the weak and strong inequalities, Euler's equality and the polynomial identity hold
+as well for the numbers $`b_i = \operatorname{rank} H_i(W, f^{-1}(a); V)` of the cobordism relative
+to its incoming boundary.
 
-Read from the other end, `W` is the band of `-f` between `-b` and `-a`, relative to its incoming
-boundary `f⁻¹(b)` (`TauCeti.bandPair_neg`). A critical point of index `λ` of `f` has index
-`dim M - λ` for `-f`. So the same statements hold for the numbers `bᵢ = rank Hᵢ(W, f⁻¹(b); V)` of
-the cobordism relative to its outgoing boundary, with `cᵢ` the number of critical points of index
-`dim M - i` with values in `[a, b)`. Comparing the two Euler equalities, the Euler characteristics
-of `(W, f⁻¹(b))` and `(W, f⁻¹(a))` agree up to the sign `(-1)^(dim M)`.
+Read from the other end, $`W` is the band of $`-f` between $`-b` and $`-a`, relative to its incoming
+boundary $`f^{-1}(b)` ({name}`TauCeti.bandPair_neg`). A critical point of index $`\lambda` of $`f`
+has index $`\dim M - \lambda` for $`-f`. So the same statements hold for the numbers
+$`b_i = \operatorname{rank} H_i(W, f^{-1}(b); V)` of the cobordism relative to its outgoing
+boundary, with $`c_i` the number of critical points of index $`\dim M - i` with values in $`[a, b)`.
+Comparing the two Euler equalities, the Euler characteristics of $`(W, f^{-1}(b))` and
+$`(W, f^{-1}(a))` agree up to the sign $`(-1)^{\dim M}`.
 
-For compact `M` all of `M` is such a band, with `M_a = ∅`, and the same statements hold for the
-singular homology `Hᵢ(M; V)` and the numbers `cᵢ` of critical points of index `i` on `M`. In
-particular the singular homology of a compact manifold admitting a Morse function is finitely
-generated in every degree.
+For compact $`M` all of $`M` is such a band, with $`M_a = \emptyset`, and the same statements hold
+for the singular homology $`H_i(M; V)` and the numbers $`c_i` of critical points of index $`i` on
+$`M`. In particular the singular homology of a compact manifold admitting a Morse function is
+finitely generated in every degree.
 
-Over `ℤ` the ranks ignore torsion, so these are the inequalities for the ranks of integral
-homology. The finiteness needs no rank--nullity: for a finitely generated module `V` over a
-noetherian ring `k`, the relative homology `Hₙ(M_b, M_a; V)` is finitely generated
-(`TauCeti.IsMorse.finite_singularHomology_sublevelPair`), and so is the homology of the cobordism
-relative to either boundary. For compact `M`, `Hₙ(M; V)` is finitely generated over a noetherian
-ring (`TauCeti.IsMorse.finite_singularHomology`); this also follows from the finite CW type of `M`
-(`TauCeti.IsMorse.finiteCWType` and `TauCeti.finite_singularHomology_of_finiteCWType`).
+Over $`\mathbb{Z}` the ranks ignore torsion, so these are the inequalities for the ranks of integral
+homology. The finiteness needs no rank--nullity: for a finitely generated module $`V` over a
+noetherian ring $`k`, the relative homology $`H_n(M_b, M_a; V)` is finitely generated
+({forward}`TauCeti.IsMorse.finite_singularHomology_sublevelPair`), and so is the homology of the
+cobordism relative to either boundary. For compact $`M`, $`H_n(M; V)` is finitely generated over a
+noetherian ring ({forward}`TauCeti.IsMorse.finite_singularHomology`); this also follows from the
+finite CW type of $`M`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.CWModel")}`TauCeti.IsMorse.finiteCWType` and
+{name (scope := "TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType")}`TauCeti.finite_singularHomology_of_finiteCWType`).
 
-The proof is Milnor's. Across a single critical level the sublevel pair has the relative homology
-of a finite CW pair with one `i`-cell for each critical point of index `i`
-(`TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`), where finiteness
-over a noetherian ring and the strong Morse inequalities hold for CW pairs. Across a band without
-critical points the relative homology vanishes, by the deformation retraction of `M_b` onto `M_a`
-(`TauCeti.isZero_singularHomology_sublevelPair_of_mfderiv_ne_zero`).
-A band is cut at the critical values it contains into finitely many such pieces
-(`TauCeti.IsMorse.band_induction`), and the long exact sequence of the triple
-`M_a ⊆ M_m ⊆ M_b` shows that the alternating sums `Sₙ` are subadditive
-(`TauCeti.TopTriple.sum_range_neg_one_pow_mul_finrank_singularHomology_totalPair_le`, in the form
-`TauCeti.finite_and_sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le_add`),
+The proof is Milnor's. Across a single critical level the sublevel pair has the relative homology of
+a finite CW pair with one $`i`-cell for each critical point of index $`i`
+({name}`TauCeti.IsMorse.exists_relCWComplex_isIso_singularHomologyMap_sublevelPair`), where
+finiteness over a noetherian ring and the strong Morse inequalities hold for CW pairs. Across a band
+without critical points the relative homology vanishes, by the deformation retraction of $`M_b` onto
+$`M_a` ({name}`TauCeti.isZero_singularHomology_sublevelPair_of_mfderiv_ne_zero`). A band is cut at
+the critical values it contains into finitely many such pieces
+({name}`TauCeti.IsMorse.band_induction`), and the long exact sequence of the triple
+$`M_a \subseteq M_m \subseteq M_b` shows that the alternating sums $`S_n` are subadditive
+({name}`TauCeti.TopTriple.sum_range_neg_one_pow_mul_finrank_singularHomology_totalPair_le`, in the
+form
+{name}`TauCeti.finite_and_sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le_add`),
 while the critical counts are additive. The weak inequalities follow from
-`TauCeti.le_of_forall_sum_range_neg_one_pow_mul_le`, and Euler’s equality follows from
-`TauCeti.sum_range_neg_one_pow_mul_eq_of_le_succ`. The polynomial identity follows from
-`TauCeti.exists_sum_range_monomial_eq_add_mul`, and the lacunary principle follows from
-`TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le`.
+{name}`TauCeti.le_of_forall_sum_range_neg_one_pow_mul_le`, and Euler’s equality follows from
+{name}`TauCeti.sum_range_neg_one_pow_mul_eq_of_le_succ`. The polynomial identity follows from
+{name}`TauCeti.exists_sum_range_monomial_eq_add_mul`, and the lacunary principle follows from
+{name}`TauCeti.eq_of_forall_sum_range_neg_one_pow_mul_le`.
 
-The coefficients of `Q` are ranks of boundary maps. Cut the band at regular values
-`a = s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1) = b` so that each piece `f⁻¹[s j, s (j + 1)]` contains at most one
-critical value; on a compact manifold such values exist, since a Morse function has finitely many
-critical values (`TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`). Each
-piece then has `bᵢ = cᵢ rank V`, and summing the defects of subadditivity of `Sₙ` over the triples
-`(M_{s (j + 2)}, M_{s (j + 1)}, M_{s 0})` (`Monotone.sum_range_finrank_range_singularHomologyδ_eq`)
-shows that the coefficient of `tⁿ` in `Q` is the sum over `j < N` of the ranks of the connecting
-maps `Hₙ₊₁(M_{s (j + 2)}, M_{s (j + 1)}) ⟶ Hₙ(M_{s (j + 1)}, M_{s 0})`
-(`TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair`).
+The coefficients of $`Q` are ranks of boundary maps. Cut the band at regular values
+$`a = s 0 \le s 1 \le \cdots \le s (N + 1) = b` so that each piece $`f^{-1}[s j, s (j + 1)]`
+contains at most one critical value; on a compact manifold such values exist, since a Morse function
+has finitely many critical values
+({name}`TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`). Each piece then has
+$`b_i = c_i \operatorname{rank} V`, and summing the defects of subadditivity of $`S_n` over the
+triples $`(M_{s (j + 2)}, M_{s (j + 1)}, M_{s 0})`
+({name}`Monotone.sum_range_finrank_range_singularHomologyδ_eq`) shows that the coefficient of $`t^n`
+in $`Q` is the sum over $`j < N` of the ranks of the connecting maps
+$`H_{n+1}(M_{s (j + 2)}, M_{s (j + 1)}) \longrightarrow H_n(M_{s (j + 1)}, M_{s 0})`
+({forward}`TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair`).
 
 ## Main results
 
-* `TauCeti.IsMorse.finite_singularHomology_sublevelPair`,
-  `TauCeti.IsMorse.finite_singularHomology_bandPair`,
-  `TauCeti.IsMorse.finite_singularHomology_upperBandPair`: finite generation of the relative
-  homology of a compact band and of the cobordism relative to either boundary, with coefficients
-  in a finitely generated module over a noetherian ring.
-* `TauCeti.IsMorse.finrank_singularHomology_sublevelPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq` and
-  `sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq_of_manifoldMorseIndex_ne`:
+* {forward}`TauCeti.IsMorse.finite_singularHomology_sublevelPair`,
+  {forward}`TauCeti.IsMorse.finite_singularHomology_bandPair`,
+  {forward}`TauCeti.IsMorse.finite_singularHomology_upperBandPair`: finite generation of the
+  relative homology of a compact band and of the cobordism relative to either boundary, with
+  coefficients in a finitely generated module over a noetherian ring.
+* {forward}`TauCeti.IsMorse.finrank_singularHomology_sublevelPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq` and
+  {forward (full := TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq_of_manifoldMorseIndex_ne)}`sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq_of_manifoldMorseIndex_ne`:
   the weak and strong Morse inequalities and Euler's equality for a compact band between regular
-  values (for `n ≥ dim M`, or whenever no critical point in `(a, b]` has index `n + 1`).
-* `TauCeti.IsMorse.exists_sum_range_monomial_sublevelPair_eq_add_mul`,
-  `TauCeti.IsMorse.sum_range_finrank_singularHomology_sublevelPair_le` and
-  `TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq_of_forall_ne_add_one`: the Morse
-  polynomial identity, the bound on the total Betti number and the lacunary principle for such a
-  band.
-* `TauCeti.IsMorse.finrank_singularHomology_bandPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_eq` and
-  `TauCeti.IsMorse.exists_sum_range_monomial_bandPair_eq_add_mul`: the same statements for the
-  cobordism `f⁻¹[a, b]` relative to its incoming boundary `f⁻¹(a)`.
-* `TauCeti.IsMorse.finrank_singularHomology_upperBandPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq` and
-  `TauCeti.IsMorse.exists_sum_range_monomial_upperBandPair_eq_add_mul`: the same statements for
-  the cobordism relative to its outgoing boundary `f⁻¹(b)`, with critical points counted by their
-  complementary index.
-* `IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq_neg_one_pow_mul`:
+  values (for $`n \ge \dim M`, or whenever no critical point in $`(a, b]` has index $`n + 1`).
+* {forward}`TauCeti.IsMorse.exists_sum_range_monomial_sublevelPair_eq_add_mul`,
+  {forward}`TauCeti.IsMorse.sum_range_finrank_singularHomology_sublevelPair_le` and
+  {forward}`TauCeti.IsMorse.finrank_singularHomology_sublevelPair_eq_of_forall_ne_add_one`: the
+  Morse polynomial identity, the bound on the total Betti number and the lacunary principle for such
+  a band.
+* {forward}`TauCeti.IsMorse.finrank_singularHomology_bandPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_eq` and
+  {forward}`TauCeti.IsMorse.exists_sum_range_monomial_bandPair_eq_add_mul`: the same statements for
+  the cobordism $`f^{-1}[a, b]` relative to its incoming boundary $`f^{-1}(a)`.
+* {forward}`TauCeti.IsMorse.finrank_singularHomology_upperBandPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq` and
+  {forward}`TauCeti.IsMorse.exists_sum_range_monomial_upperBandPair_eq_add_mul`: the same statements
+  for the cobordism relative to its outgoing boundary $`f^{-1}(b)`, with critical points counted by
+  their complementary index.
+* {forward (full := TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq_neg_one_pow_mul)}`IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq_neg_one_pow_mul`:
   the Euler characteristics of the cobordism relative to its two boundaries agree up to the sign
-  `(-1)^(dim M)`.
-* `TauCeti.IsMorse.sum_range_finrank_range_singularHomologyδ_sublevelPair_eq` and
-  `TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair`: for a band
-  cut at regular values into pieces with at most one critical value each, the gap in the `n`-th
-  strong inequality, which is the coefficient of `tⁿ` in `Q`, is a sum of ranks of connecting maps
-  of triples of sublevels.
-* `TauCeti.IsMorse.finrank_singularHomology_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`,
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_eq`,
-  `TauCeti.IsMorse.exists_sum_range_monomial_eq_add_mul`,
-  `TauCeti.IsMorse.sum_range_finrank_singularHomology_le` and
-  `TauCeti.IsMorse.finrank_singularHomology_eq_of_forall_ne_add_one`: the same for a compact
-  manifold, with the numbers `TauCeti.criticalCount` of critical points of each index and their
-  total `TauCeti.totalCriticalCount`.
-* `TauCeti.IsMorse.sum_range_finrank_range_singularHomologyδ_eq` and
-  `TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ`: on a compact manifold, the
-  coefficients of `Q` as sums of ranks of connecting maps along a cut of the values of `f` into
-  pieces with at most one critical value each, which exists by
-  `TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`.
+  $`(-1)^{\dim M}`.
+* {forward}`TauCeti.IsMorse.sum_range_finrank_range_singularHomologyδ_sublevelPair_eq` and
+  {forward}`TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair`: for a
+  band cut at regular values into pieces with at most one critical value each, the gap in the
+  $`n`-th strong inequality, which is the coefficient of $`t^n` in $`Q`, is a sum of ranks of
+  connecting maps of triples of sublevels.
+* {forward}`TauCeti.IsMorse.finrank_singularHomology_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`,
+  {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_eq`,
+  {forward}`TauCeti.IsMorse.exists_sum_range_monomial_eq_add_mul`,
+  {forward}`TauCeti.IsMorse.sum_range_finrank_singularHomology_le` and
+  {forward}`TauCeti.IsMorse.finrank_singularHomology_eq_of_forall_ne_add_one`: the same for a
+  compact manifold, with the numbers {name}`TauCeti.criticalCount` of critical points of each index
+  and their total {name}`TauCeti.totalCriticalCount`.
+* {forward}`TauCeti.IsMorse.sum_range_finrank_range_singularHomologyδ_eq` and
+  {forward}`TauCeti.IsMorse.coeff_eq_sum_range_finrank_range_singularHomologyδ`: on a compact
+  manifold, the coefficients of $`Q` as sums of ranks of connecting maps along a cut of the values
+  of $`f` into pieces with at most one critical value each, which exists by
+  {name}`TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331--358, Section 1.
 -/
 
@@ -164,12 +180,12 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
 section BandCount
 
 variable (I f) in
-/-- The number of critical points of `f` of index `i` with value in `(a, b]`. -/
+/-- The number of critical points of {lean}`f` of index {lean}`i` with value in $`(a, b]`. -/
 private abbrev bandCount (a b : ℝ) (i : ℕ) : ℕ :=
   {x ∈ criticalPoints I f ∩ f ⁻¹' Ioc a b | manifoldMorseIndex I f x = i}.ncard
 
-/-- Critical counts are additive along `a ≤ m ≤ b`, when there are finitely many critical points
-with values in `(a, b]`. -/
+/-- Critical counts are additive along $`a \le m \le b`, when there are finitely many critical
+points with values in $`(a, b]`. -/
 private theorem bandCount_add {a m b : ℝ} (ham : a ≤ m) (hmb : m ≤ b)
     (hfin : (criticalPoints I f ∩ f ⁻¹' Ioc a b).Finite) (i : ℕ) :
     bandCount I f a b i = bandCount I f a m i + bandCount I f m b i := by
@@ -187,7 +203,7 @@ private theorem bandCount_add {a m b : ℝ} (ham : a ≤ m) (hmb : m ≤ b)
   simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_union]
   tauto
 
-/-- The count vanishes if no critical point with value in `(a, b]` has index `i`. -/
+/-- The count vanishes if no critical point with value in $`(a, b]` has index {lean}`i`. -/
 private theorem bandCount_eq_zero_of_forall {a b : ℝ} {i : ℕ}
     (h : ∀ x ∈ criticalPoints I f, f x ∈ Ioc a b → manifoldMorseIndex I f x ≠ i) :
     bandCount I f a b i = 0 := by
@@ -195,13 +211,13 @@ private theorem bandCount_eq_zero_of_forall {a b : ℝ} {i : ℕ}
     eq_empty_iff_forall_notMem.2 fun x hx ↦ h x hx.1.1 hx.1.2 hx.2
   rw [bandCount, this, ncard_empty]
 
-/-- There is no critical point of index larger than the dimension of `M`. -/
+/-- There is no critical point of index larger than the dimension of {lean}`M`. -/
 private theorem bandCount_eq_zero {a b : ℝ} {i : ℕ} (hi : finrank ℝ E < i) :
     bandCount I f a b i = 0 :=
   bandCount_eq_zero_of_forall fun _ _ _ ↦ (manifoldMorseIndex_le_finrank.trans_lt hi).ne
 
-/-- If `c ∈ (a, b]` is the only critical value in `[a, b]`, the critical points of index `i` on the
-level `c` are counted by `bandCount I f a b i`. -/
+/-- If $`c \in (a, b]` is the only critical value in $`[a, b]`, the critical points of index
+{lean}`i` on the level {lean}`c` are counted by {lean}`bandCount I f a b i`. -/
 private theorem natCard_eq_bandCount {a b c : ℝ} (hac : a < c) (hcb : c ≤ b)
     (hcrit : ∀ x ∈ criticalPoints I f, f x ∈ Icc a b → f x = c) (i : ℕ) :
     Nat.card {p : ↥(criticalPoints I f ∩ f ⁻¹' {c}) // manifoldMorseIndex I f p = i} =
@@ -217,7 +233,7 @@ private theorem natCard_eq_bandCount {a b c : ℝ} (hac : a < c) (hcb : c ≤ b)
   · rintro ⟨⟨hx, h₁, h₂⟩, hi⟩
     exact ⟨⟨hx, hcrit x hx ⟨h₁.le, h₂⟩⟩, hi⟩
 
-/-- Finitely many critical points with values in `(a, b]` bound the critical counts in total. -/
+/-- Finitely many critical points with values in $`(a, b]` bound the critical counts in total. -/
 private theorem sum_range_bandCount_le {a b : ℝ}
     (hfin : (criticalPoints I f ∩ f ⁻¹' Ioc a b).Finite) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), bandCount I f a b i ≤
@@ -233,7 +249,7 @@ private theorem sum_range_bandCount_le {a b : ℝ}
   rw [Finset.sum_card_fiberwise_eq_card_filter, ncard_eq_toFinset_card _ hfin]
   exact Finset.card_filter_le _ _
 
-/-- If no two critical points with values in `(a, b]` have indices differing by one, then of two
+/-- If no two critical points with values in $`(a, b]` have indices differing by one, then of two
 consecutive critical counts one vanishes. -/
 private theorem bandCount_eq_zero_or {a b : ℝ}
     (h : ∀ x ∈ criticalPoints I f ∩ f ⁻¹' Ioc a b, ∀ y ∈ criticalPoints I f ∩ f ⁻¹' Ioc a b,
@@ -244,8 +260,8 @@ private theorem bandCount_eq_zero_or {a b : ℝ}
   obtain ⟨x, hx, hxi⟩ := nonempty_of_ncard_ne_zero hne.2
   exact h x hx y hy (by rw [hxi, hyi])
 
-/-- Critical counts are additive along `s 0 ≤ s 1 ≤ ⋯ ≤ s N`, when there are finitely many critical
-points with values in `(s 0, s N]`. -/
+/-- Critical counts are additive along $`s 0 \le s 1 \le \cdots \le s N`, when there are finitely
+many critical points with values in $`(s 0, s N]`. -/
 private theorem sum_range_bandCount {s : ℕ → ℝ} (hs : Monotone s) {N : ℕ}
     (hfin : (criticalPoints I f ∩ f ⁻¹' Ioc (s 0) (s N)).Finite) (i : ℕ) :
     ∑ j ∈ Finset.range N, bandCount I f (s j) (s (j + 1)) i = bandCount I f (s 0) (s N) i := by
@@ -256,8 +272,8 @@ private theorem sum_range_bandCount {s : ℕ → ℝ} (hs : Monotone s) {N : ℕ
       (preimage_mono (Ioc_subset_Ioc_right (hs N.le_succ))))),
       bandCount_add (hs (Nat.zero_le N)) (hs N.le_succ) hfin]
 
-/-- If all values of `f` lie in `(a, b]`, the critical points with values in `(a, b]` are all
-critical points. -/
+/-- If all values of {lean}`f` lie in $`(a, b]`, the critical points with values in $`(a, b]` are
+all critical points. -/
 private theorem ncard_eq_toNat_criticalCount {a b : ℝ} (h : ∀ x, f x ∈ Ioc a b) (i : ℕ) :
     bandCount I f a b i = (criticalCount I f i).toNat := by
   rw [bandCount, criticalCount_def, ← ncard_def]
@@ -274,9 +290,9 @@ section MorseInequalities
 variable {k : Type u} [Ring k] (V : ModuleCat.{u} k)
 
 variable (I f) in
-/-- Finiteness and the strong Morse inequalities for the sublevel pair `({f ≤ b}, {f ≤ a})` with
-coefficients `V`, in every degree `n`. The weak inequalities, Euler's equality, the polynomial
-identity and the lacunary principle are all numerical consequences of this predicate. -/
+/-- Finiteness and the strong Morse inequalities for the sublevel pair $`(\{f \le b\}, \{f \le a\})`
+with coefficients {lean}`V`, in every degree $`n`. The weak inequalities, Euler's equality, the
+polynomial identity and the lacunary principle are all numerical consequences of this predicate. -/
 private def MorseInequalities (a b : ℝ) (hab : a ≤ b) : Prop :=
   ∀ n : ℕ, Module.Finite k ((sublevelPair f hab).singularHomology V n : ModuleCat k) ∧
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) *
@@ -293,8 +309,8 @@ private theorem MorseInequalities.finrank_le {a b : ℝ} {hab : a ≤ b}
     (c := fun i ↦ bandCount I f a b i * finrank k V)
     (fun m ↦ (h m).2.trans_eq (natCast_mul_sum_mul_natCast _ _ _ _)) n
 
-/-- Euler's equality at any degree `n` with no critical point of index `n + 1` follows from the
-strong Morse inequalities in degrees `n` and `n + 1`. -/
+/-- Euler's equality at any degree {lean}`n` with no critical point of index $`n + 1` follows from
+the strong Morse inequalities in degrees {lean}`n` and $`n + 1`. -/
 private theorem MorseInequalities.sum_range_neg_one_pow_mul_eq {a b : ℝ} {hab : a ≤ b}
     (h : MorseInequalities I f V a b hab) {n : ℕ} (hno : bandCount I f a b (n + 1) = 0) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i *
@@ -355,9 +371,9 @@ private theorem MorseInequalities.finrank_eq_of_eq_zero_or {a b : ℝ} {hab : a 
 end MorseInequalities
 
 variable {k : Type u} [Ring k] [IsNoetherianRing k] [HasRankNullity.{u} k] (V : ModuleCat.{u} k) in
-/-- **The Morse inequalities along a triple of sublevels.** If they hold for
-`({f ≤ m}, {f ≤ a})` and for `({f ≤ b}, {f ≤ m})`, and only finitely many critical points have
-values in `(a, b]`, they hold for `({f ≤ b}, {f ≤ a})`. -/
+/-- *The Morse inequalities along a triple of sublevels.* If they hold for
+$`(\{f \le m\}, \{f \le a\})` and for $`(\{f \le b\}, \{f \le m\})`, and only finitely many critical
+points have values in $`(a, b]`, they hold for $`(\{f \le b\}, \{f \le a\})`. -/
 private theorem MorseInequalities.trans {a m b : ℝ} {ham : a ≤ m} {hmb : m ≤ b}
     (hfin : (criticalPoints I f ∩ f ⁻¹' Ioc a b).Finite) (h₁ : MorseInequalities I f V a m ham)
     (h₂ : MorseInequalities I f V m b hmb) : MorseInequalities I f V a b (ham.trans hmb) := by
@@ -406,8 +422,8 @@ private theorem morseInequalities_of_forall_notMem [Nontrivial k] (hf : IsMorse 
   intro n
   simp [hfin, hrank, hcount]
 
-/-- Above a regular value `a`, the band pair `(f⁻¹[a, b], f⁻¹(a))` has the relative homology of the
-sublevel pair `({f ≤ b}, {f ≤ a})`, through the inclusion of pairs. -/
+/-- Above a regular value {lean}`a`, the band pair $`(f^{-1}[a, b], f^{-1}(a))` has the relative
+homology of the sublevel pair $`(\{f \le b\}, \{f \le a\})`, through the inclusion of pairs. -/
 private theorem nonempty_linearEquiv_singularHomology_bandPair (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (n : ℕ) :
@@ -432,7 +448,7 @@ section Noetherian
 variable {k : Type u} [Ring k] [IsNoetherianRing k] (V : ModuleCat.{u} k) [Module.Finite k V]
 
 /-- Over a noetherian ring, a pair whose homology receives an isomorphism from the homology of a
-finite relative CW complex `(C, D)` has finitely generated homology. -/
+finite relative CW complex $`(C, D)` has finitely generated homology. -/
 private theorem finite_singularHomology_of_isIso_complexBasePair {C D : Set M}
     [Topology.RelCWComplex C D] [Topology.RelCWComplex.Finite C] {P : TopPair.{u}}
     {φ : TopPair.ofInclusion (X := TopCat.of M) (base_subset_complex (C := C)) ⟶ P} {n : ℕ}
@@ -445,10 +461,10 @@ private theorem finite_singularHomology_of_isIso_complexBasePair {C D : Set M}
 
 namespace IsMorse
 
-/-- **Finiteness of relative homology for a band.** Let `f` be a Morse function, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Then the relative singular homology
-`Hₙ({f ≤ b}, {f ≤ a}; V)` with coefficients in a finitely generated module `V` over a noetherian
-ring is finitely generated. -/
+/-- *Finiteness of relative homology for a band.* Let {lean}`f` be a Morse function, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Then the relative singular homology
+$`H_n(\{f \le b\}, \{f \le a\}; V)` with coefficients in a finitely generated module {lean}`V` over
+a noetherian ring is finitely generated. -/
 theorem finite_singularHomology_sublevelPair (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -474,10 +490,10 @@ theorem finite_singularHomology_sublevelPair (hf : IsMorse I f) {a b : ℝ} (hab
       h₂ n
     exact T.finite_singularHomology_totalPair V n
 
-/-- **Finiteness of relative homology for a cobordism.** Let `f` be a Morse function, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Then the relative singular homology
-`Hₙ(f⁻¹[a, b], f⁻¹(a); V)` of the band relative to its lower level, with coefficients in a
-finitely generated module `V` over a noetherian ring, is finitely generated. -/
+/-- *Finiteness of relative homology for a cobordism.* Let {lean}`f` be a Morse function, and
+$`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then the relative singular homology
+$`H_n(f^{-1}[a, b], f^{-1}(a); V)` of the band relative to its lower level, with coefficients in a
+finitely generated module {lean}`V` over a noetherian ring, is finitely generated. -/
 theorem finite_singularHomology_bandPair (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -486,10 +502,11 @@ theorem finite_singularHomology_bandPair (hf : IsMorse I f) {a b : ℝ} (hab : a
   Module.Finite.equiv
     (nonempty_linearEquiv_singularHomology_bandPair V hf.contMDiff hab hcompact ha n).some.symm
 
-/-- **Finiteness of relative homology for a cobordism relative to its outgoing boundary.** Let `f`
-be a Morse function, and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then the relative
-singular homology `Hₙ(f⁻¹[a, b], f⁻¹(b); V)` of the band relative to its upper level, with
-coefficients in a finitely generated module `V` over a noetherian ring, is finitely generated. -/
+/-- *Finiteness of relative homology for a cobordism relative to its outgoing boundary.* Let
+{lean}`f` be a Morse function, and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. Then
+the relative singular homology $`H_n(f^{-1}[a, b], f^{-1}(b); V)` of the band relative to its upper
+level, with coefficients in a finitely generated module {lean}`V` over a noetherian ring, is
+finitely generated. -/
 theorem finite_singularHomology_upperBandPair (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -502,9 +519,9 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- **Finiteness of homology.** The singular homology of a compact boundaryless manifold carrying
-a Morse function, with coefficients in a finitely generated module `V` over a noetherian ring, is
-finitely generated in every degree. -/
+/-- *Finiteness of homology.* The singular homology of a compact boundaryless manifold carrying a
+Morse function, with coefficients in a finitely generated module {lean}`V` over a noetherian ring,
+is finitely generated in every degree. -/
 theorem finite_singularHomology (hf : IsMorse I f) (n : ℕ) :
     Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj V).obj
       (TopCat.of M)) := by
@@ -515,8 +532,8 @@ theorem finite_singularHomology (hf : IsMorse I f) (n : ℕ) :
     (fun x ↦ (hf' x).2.le) V n).symm.toLinearEquiv
 
 /-- On a compact boundaryless manifold carrying a Morse function, the singular homology with
-coefficients in a finitely generated module `V` over a noetherian ring has rank in `ℕ∞` equal to
-its `finrank`. -/
+coefficients in a finitely generated module {lean}`V` over a noetherian ring has rank in {lean}`ℕ∞`
+equal to its {name}`finrank`. -/
 theorem toENat_rank_singularHomology (hf : IsMorse I f) (n : ℕ) :
     (Module.rank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj V).obj
       (TopCat.of M))).toENat =
@@ -542,9 +559,9 @@ namespace IsMorse
 
 section Sublevel
 
-/-- **The Morse inequalities across one critical level.** If the band `f⁻¹[c - δ, c + δ]` is
-compact, then for some `0 < ε ≤ δ` the Morse inequalities hold for
-`({f ≤ c + ε}, {f ≤ c - ε})`. -/
+/-- *The Morse inequalities across one critical level.* If the band
+$`f^{-1}[c - \delta, c + \delta]` is compact, then for some $`0 < \varepsilon \le \delta` the Morse
+inequalities hold for $`(\{f \le c + \varepsilon\}, \{f \le c - \varepsilon\})`. -/
 private theorem exists_morseInequalities_level (hf : IsMorse I f) {c δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧ MorseInequalities I f V (c - ε) (c + ε) (by linarith) := by
@@ -572,7 +589,7 @@ private theorem exists_morseInequalities_level (hf : IsMorse I f) {c δ : ℝ} (
     (n := n) fun i _ ↦ FiniteType.finite_cell i
   simpa only [hrank, hcount] using h
 
-/-- **The Morse inequalities across a compact band between regular values**, by induction over its
+/-- *The Morse inequalities across a compact band between regular values*, by induction over its
 critical levels. -/
 private theorem morseInequalities (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
@@ -586,9 +603,10 @@ private theorem morseInequalities (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
 
 /-! ### Sublevel pairs -/
 
-/-- **The weak Morse inequalities for a band.** Let `f` be a Morse function, and `a ≤ b` regular
-values with compact band `f⁻¹[a, b]`. Then `Hₙ({f ≤ b}, {f ≤ a}; V)` has rank at most `rank V`
-times the number of critical points of index `n` with values in `(a, b]`. -/
+/-- *The weak Morse inequalities for a band.* Let {lean}`f` be a Morse function, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Then $`H_n(\{f \le b\}, \{f \le a\}; V)` has rank
+at most $`\operatorname{rank} V` times the number of critical points of index {lean}`n` with values
+in $`(a, b]`. -/
 theorem finrank_singularHomology_sublevelPair_le (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -597,10 +615,11 @@ theorem finrank_singularHomology_sublevelPair_le (hf : IsMorse I f) {a b : ℝ}
         finrank k V :=
   (hf.morseInequalities V hab hcompact ha hb).finrank_le V n
 
-/-- **The strong Morse inequalities for a band.** Let `f` be a Morse function, and `a ≤ b` regular
-values with compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ({f ≤ b}, {f ≤ a}; V)` and
-`cᵢ` for the number of critical points of index `i` with values in `(a, b]`. Then
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) rank V`. -/
+/-- *The strong Morse inequalities for a band.* Let {lean}`f` be a Morse function, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of
+$`H_i(\{f \le b\}, \{f \le a\}; V)` and $`c_i` for the number of critical points of index $`i` with
+values in $`(a, b]`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -610,11 +629,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le
         {x ∈ criticalPoints I f ∩ f ⁻¹' Ioc a b | manifoldMorseIndex I f x = i}.ncard :=
   (hf.morseInequalities V hab hcompact ha hb n).2
 
-/-- **Euler's equality for a band at a degree with no critical point of index `n + 1`.** Let `f` be
-a Morse function, and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. If no critical point of
-`f` with value in `(a, b]` has Morse index `n + 1`, then
-`∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V`, generalizing
-`IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq` beyond `n ≥ dim M`.
+/-- *Euler's equality for a band at a degree with no critical point of index $`n + 1`.* Let
+{lean}`f` be a Morse function, and $`a \le b` regular values with compact band $`f^{-1}[a, b]`. If
+no critical point of {lean}`f` with value in $`(a, b]` has Morse index $`n + 1`, then
+$`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V`,
+generalizing {forward}`IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq`
+beyond $`n \ge \dim M`.
 -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq_of_manifoldMorseIndex_ne
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
@@ -627,10 +647,11 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq_of_ma
   (hf.morseInequalities V hab hcompact ha hb).sum_range_neg_one_pow_mul_eq V
     (bandCount_eq_zero_of_forall fun x hx hIoc ↦ hno x ⟨hx, hIoc⟩)
 
-/-- **Euler's equality for a band.** Let `f` be a Morse function, and `a ≤ b` regular values with
-compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ({f ≤ b}, {f ≤ a}; V)` and `cᵢ` for
-the number of critical points of index `i` with values in `(a, b]`. Then
-`∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V` for every `n ≥ dim M`. -/
+/-- *Euler's equality for a band.* Let {lean}`f` be a Morse function, and $`a \le b` regular values
+with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of $`H_i(\{f \le b\}, \{f \le a\}; V)`
+and $`c_i` for the number of critical points of index $`i` with values in $`(a, b]`. Then
+$`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V` for every
+$`n \ge \dim M`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ}
@@ -642,13 +663,14 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq
   (hf.morseInequalities V hab hcompact ha hb).sum_range_neg_one_pow_mul_eq V
     (bandCount_eq_zero (by lia))
 
-/-- **The Morse polynomial identity for a band.** Let `f` be a Morse function, and `a ≤ b` regular
-values with compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ({f ≤ b}, {f ≤ a}; V)`
-and `cᵢ` for the number of critical points of index `i` with values in `(a, b]`. Then for every
-`n ≥ dim M`, `∑ᵢ₌₀ⁿ cᵢ rank V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a polynomial `Q` with natural
-number coefficients. The coefficient of `tⁱ` in `Q` is the gap
-`(cᵢ - cᵢ₋₁ + ⋯ ± c₀) rank V - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong Morse inequality for
-`i < n`, and zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity for a band.* Let {lean}`f` be a Morse function, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of
+$`H_i(\{f \le b\}, \{f \le a\}; V)` and $`c_i` for the number of critical points of index $`i` with
+values in $`(a, b]`. Then for every $`n \ge \dim M`,
+$`\sum_{i=0}^n c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a
+polynomial $`Q` with natural number coefficients. The coefficient of $`t^i` in $`Q` is the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) \operatorname{rank} V - (b_i - b_{i-1} + \cdots \pm b_0)` in the
+$`i`-th strong Morse inequality for $`i < n`, and zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_sublevelPair_eq_add_mul (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ} (hn : finrank ℝ E ≤ n) :
@@ -666,10 +688,11 @@ theorem exists_sum_range_monomial_sublevelPair_eq_add_mul (hf : IsMorse I f) {a 
       ∀ i, n ≤ i → Q.coeff i = 0 :=
   (hf.morseInequalities V hab hcompact ha hb).exists_sum_range_monomial_eq_add_mul V hn
 
-/-- **The total Betti number of a band is at most `rank V` times its number of critical points.**
-Let `f` be a Morse function, and `a ≤ b` regular values with compact band `f⁻¹[a, b]`. Then for
-every `n`, `∑ᵢ₌₀ⁿ rank Hᵢ({f ≤ b}, {f ≤ a}; V)` is at most `rank V` times the number of critical
-points with values in `(a, b]`. -/
+/-- *The total Betti number of a band is at most $`\operatorname{rank} V` times its number of
+critical points.* Let {lean}`f` be a Morse function, and $`a \le b` regular values with compact band
+$`f^{-1}[a, b]`. Then for every {lean}`n`,
+$`\sum_{i=0}^n \operatorname{rank} H_i(\{f \le b\}, \{f \le a\}; V)` is at most
+$`\operatorname{rank} V` times the number of critical points with values in $`(a, b]`. -/
 theorem sum_range_finrank_singularHomology_sublevelPair_le (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -680,10 +703,11 @@ theorem sum_range_finrank_singularHomology_sublevelPair_le (hf : IsMorse I f) {a
     ((hf.finite_criticalPoints_inter hcompact).subset fun _ hx ↦ ⟨hx.1, Ioc_subset_Icc_self hx.2⟩)
     n
 
-/-- **The lacunary principle for a band.** Let `f` be a Morse function, and `a ≤ b` regular values
-with compact band `f⁻¹[a, b]`. If no two critical points with values in `(a, b]` have indices
-differing by one, then for every `n` the rank of `Hₙ({f ≤ b}, {f ≤ a}; V)` is `rank V` times the
-number of critical points of index `n` with values in `(a, b]`. -/
+/-- *The lacunary principle for a band.* Let {lean}`f` be a Morse function, and $`a \le b` regular
+values with compact band $`f^{-1}[a, b]`. If no two critical points with values in $`(a, b]` have
+indices differing by one, then for every {lean}`n` the rank of $`H_n(\{f \le b\}, \{f \le a\}; V)`
+is $`\operatorname{rank} V` times the number of critical points of index {lean}`n` with values in
+$`(a, b]`. -/
 theorem finrank_singularHomology_sublevelPair_eq_of_forall_ne_add_one (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -697,8 +721,8 @@ theorem finrank_singularHomology_sublevelPair_eq_of_forall_ne_add_one (hf : IsMo
 
 /-! ### The quotient polynomial as a sum of ranks -/
 
-/-- Across a compact band between regular values containing at most one critical value, the
-relative homology has rank `rank V` times the number of critical points of each index. -/
+/-- Across a compact band between regular values containing at most one critical value, the relative
+homology has rank $`\operatorname{rank} V` times the number of critical points of each index. -/
 private theorem finrank_singularHomology_sublevelPair_eq_bandCount (hf : IsMorse I f)
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -724,15 +748,16 @@ private theorem finrank_singularHomology_sublevelPair_eq_bandCount (hf : IsMorse
     rw [finrank_zero_of_subsingleton, bandCount_eq_zero_of_forall
       fun x hx hxab ↦ (h x hx (Ioc_subset_Icc_self hxab)).elim, zero_mul]
 
-/-- **The gaps in the strong Morse inequalities are ranks of connecting maps.** Let `f` be a Morse
-function and `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)` regular values with compact band `f⁻¹[s 0, s (N + 1)]`,
-such that each band `f⁻¹[s j, s (j + 1)]` contains at most one critical value. Write `M_t` for the
-sublevel `{f ≤ t}`, `bᵢ = rank Hᵢ(M_{s (N + 1)}, M_{s 0}; V)` and `cᵢ` for the number of critical
-points of index `i` with values in `(s 0, s (N + 1)]`. Then the gap
-`(cₙ - cₙ₋₁ + ⋯ ± c₀) rank V - (bₙ - bₙ₋₁ + ⋯ ± b₀)` in the `n`-th strong Morse inequality is the
-sum over `j < N` of the ranks of the connecting maps
-`Hₙ₊₁(M_{s (j + 2)}, M_{s (j + 1)}) ⟶ Hₙ(M_{s (j + 1)}, M_{s 0})` of the triples of sublevels
-`(M_{s (j + 2)}, M_{s (j + 1)}, M_{s 0})`. -/
+/-- *The gaps in the strong Morse inequalities are ranks of connecting maps.* Let {lean}`f` be a
+Morse function and $`s 0 \le s 1 \le \cdots \le s (N + 1)` regular values with compact band
+$`f^{-1}[s 0, s (N + 1)]`, such that each band $`f^{-1}[s j, s (j + 1)]` contains at most one
+critical value. Write $`M_t` for the sublevel $`\{f \le t\}`,
+$`b_i = \operatorname{rank} H_i(M_{s (N + 1)}, M_{s 0}; V)` and $`c_i` for the number of critical
+points of index $`i` with values in $`(s 0, s (N + 1)]`. Then the gap
+$`(c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V - (b_n - b_{n-1} + \cdots \pm b_0)` in the
+{lean}`n`-th strong Morse inequality is the sum over $`j < N` of the ranks of the connecting maps
+$`H_{n+1}(M_{s (j + 2)}, M_{s (j + 1)}) \longrightarrow H_n(M_{s (j + 1)}, M_{s 0})` of the triples
+of sublevels $`(M_{s (j + 2)}, M_{s (j + 1)}, M_{s 0})`. -/
 theorem sum_range_finrank_range_singularHomologyδ_sublevelPair_eq (hf : IsMorse I f)
     {s : ℕ → ℝ} (hs : Monotone s) {N : ℕ} (hcompact : IsCompact (f ⁻¹' Icc (s 0) (s (N + 1))))
     (hreg : ∀ j ≤ N + 1, IsRegularValue I 𝓘(ℝ) f (s j))
@@ -773,15 +798,16 @@ theorem sum_range_finrank_range_singularHomologyδ_sublevelPair_eq (hf : IsMorse
   have h := hA.sum_range_finrank_range_singularHomologyδ_eq V n fun j hj i _ ↦ hfin j hj i
   linarith
 
-/-- **The coefficients of the quotient polynomial are ranks of connecting maps.** Let `f` be a
-Morse function and `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)` regular values with compact band
-`f⁻¹[s 0, s (N + 1)]`, such that each band `f⁻¹[s j, s (j + 1)]` contains at most one critical
-value. Write `M_t` for the sublevel `{f ≤ t}`, `bᵢ = rank Hᵢ(M_{s (N + 1)}, M_{s 0}; V)` and
-`cᵢ` for the number of critical points of index `i` with values in `(s 0, s (N + 1)]`. If
-`m ≥ dim M` and `∑ᵢ₌₀ᵐ cᵢ rank V · tⁱ = ∑ᵢ₌₀ᵐ bᵢ tⁱ + (1 + t) Q(t)`, then the coefficient of `tⁿ` in
-`Q` is the sum over `j < N` of the ranks of the connecting maps
-`Hₙ₊₁(M_{s (j + 2)}, M_{s (j + 1)}) ⟶ Hₙ(M_{s (j + 1)}, M_{s 0})`. Such a `Q` exists by
-`TauCeti.IsMorse.exists_sum_range_monomial_sublevelPair_eq_add_mul`. -/
+/-- *The coefficients of the quotient polynomial are ranks of connecting maps.* Let {lean}`f` be a
+Morse function and $`s 0 \le s 1 \le \cdots \le s (N + 1)` regular values with compact band
+$`f^{-1}[s 0, s (N + 1)]`, such that each band $`f^{-1}[s j, s (j + 1)]` contains at most one
+critical value. Write $`M_t` for the sublevel $`\{f \le t\}`,
+$`b_i = \operatorname{rank} H_i(M_{s (N + 1)}, M_{s 0}; V)` and $`c_i` for the number of critical
+points of index $`i` with values in $`(s 0, s (N + 1)]`. If $`m \ge \dim M` and
+$`\sum_{i=0}^m c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^m b_i t^i + (1 + t) Q(t)`, then the
+coefficient of $`t^n` in {lean}`Q` is the sum over $`j < N` of the ranks of the connecting maps
+$`H_{n+1}(M_{s (j + 2)}, M_{s (j + 1)}) \longrightarrow H_n(M_{s (j + 1)}, M_{s 0})`. Such a
+{lean}`Q` exists by {name}`TauCeti.IsMorse.exists_sum_range_monomial_sublevelPair_eq_add_mul`. -/
 theorem coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair
     (hf : IsMorse I f) {s : ℕ → ℝ} (hs : Monotone s) {N : ℕ}
     (hcompact : IsCompact (f ⁻¹' Icc (s 0) (s (N + 1))))
@@ -821,9 +847,10 @@ section BandPair
 
 /-! ### The cobordism relative to its incoming boundary -/
 
-/-- **The weak Morse inequalities for a cobordism.** Let `f` be a Morse function, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Then `Hₙ(f⁻¹[a, b], f⁻¹(a); V)` has rank at
-most `rank V` times the number of critical points of index `n` with values in `(a, b]`. -/
+/-- *The weak Morse inequalities for a cobordism.* Let {lean}`f` be a Morse function, and $`a \le b`
+regular values with compact band $`f^{-1}[a, b]`. Then $`H_n(f^{-1}[a, b], f^{-1}(a); V)` has rank
+at most $`\operatorname{rank} V` times the number of critical points of index {lean}`n` with values
+in $`(a, b]`. -/
 theorem finrank_singularHomology_bandPair_le (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -833,10 +860,11 @@ theorem finrank_singularHomology_bandPair_le (hf : IsMorse I f) {a b : ℝ} (hab
   rw [finrank_singularHomology_bandPair V hf.contMDiff hab hcompact ha]
   exact hf.finrank_singularHomology_sublevelPair_le V hab hcompact ha hb n
 
-/-- **The strong Morse inequalities for a cobordism.** Let `f` be a Morse function, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of
-`Hᵢ(f⁻¹[a, b], f⁻¹(a); V)` and `cᵢ` for the number of critical points of index `i` with values in
-`(a, b]`. Then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) rank V`. -/
+/-- *The strong Morse inequalities for a cobordism.* Let {lean}`f` be a Morse function, and
+$`a \le b` regular values with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of
+$`H_i(f^{-1}[a, b], f^{-1}(a); V)` and $`c_i` for the number of critical points of index $`i` with
+values in $`(a, b]`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_le
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -847,10 +875,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_le
   simpa only [finrank_singularHomology_bandPair V hf.contMDiff hab hcompact ha] using
     hf.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_le V hab hcompact ha hb n
 
-/-- **Euler's equality for a cobordism.** Let `f` be a Morse function, and `a ≤ b` regular values
-with compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ(f⁻¹[a, b], f⁻¹(a); V)` and `cᵢ`
-for the number of critical points of index `i` with values in `(a, b]`. Then
-`∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V` for every `n ≥ dim M`. -/
+/-- *Euler's equality for a cobordism.* Let {lean}`f` be a Morse function, and $`a \le b` regular
+values with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of
+$`H_i(f^{-1}[a, b], f^{-1}(a); V)` and $`c_i` for the number of critical points of index $`i` with
+values in $`(a, b]`. Then
+$`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V` for every
+$`n \ge \dim M`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_eq
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ}
@@ -862,13 +892,14 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_eq
   simpa only [finrank_singularHomology_bandPair V hf.contMDiff hab hcompact ha] using
     hf.sum_range_neg_one_pow_mul_finrank_singularHomology_sublevelPair_eq V hab hcompact ha hb hn
 
-/-- **The Morse polynomial identity for a cobordism.** Let `f` be a Morse function, and `a ≤ b`
-regular values with compact band `f⁻¹[a, b]`. Write `bᵢ` for the rank of
-`Hᵢ(f⁻¹[a, b], f⁻¹(a); V)` and `cᵢ` for the number of critical points of index `i` with values in
-`(a, b]`. Then for every `n ≥ dim M`, `∑ᵢ₌₀ⁿ cᵢ rank V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a
-polynomial `Q` with natural number coefficients. The coefficient of `tⁱ` in `Q` is the gap
-`(cᵢ - cᵢ₋₁ + ⋯ ± c₀) rank V - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong Morse inequality for
-`i < n`, and zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity for a cobordism.* Let {lean}`f` be a Morse function, and
+$`a \le b` regular values with compact band $`f^{-1}[a, b]`. Write $`b_i` for the rank of
+$`H_i(f^{-1}[a, b], f^{-1}(a); V)` and $`c_i` for the number of critical points of index $`i` with
+values in $`(a, b]`. Then for every $`n \ge \dim M`,
+$`\sum_{i=0}^n c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a
+polynomial $`Q` with natural number coefficients. The coefficient of $`t^i` in $`Q` is the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) \operatorname{rank} V - (b_i - b_{i-1} + \cdots \pm b_0)` in the
+$`i`-th strong Morse inequality for $`i < n`, and zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_bandPair_eq_add_mul (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ} (hn : finrank ℝ E ≤ n) :
@@ -893,16 +924,16 @@ section UpperBand
 
 /-! ### The cobordism relative to its outgoing boundary
 
-The band of `-f` between `-b` and `-a` is the band of `f` relative to its upper level
-(`TauCeti.bandPair_neg`), and the critical points of index `i` of `-f` are those of index
-`dim M - i` of `f`. So the statements for the band pair of `-f` give the Morse inequalities for the
-upper band pair `(f⁻¹[a, b], f⁻¹(b))`, with the critical points counted by their complementary
-index. -/
+The band of $`-f` between $`-b` and $`-a` is the band of $`f` relative to its upper level
+({name}`TauCeti.bandPair_neg`), and the critical points of index $`i` of $`-f` are those of index
+$`\dim M - i` of $`f`. So the statements for the band pair of $`-f` give the Morse inequalities for
+the upper band pair $`(f^{-1}[a, b], f^{-1}(b))`, with the critical points counted by their
+complementary index. -/
 
-/-- **The weak Morse inequalities for a cobordism relative to its outgoing boundary.** Let `f` be
-a Morse function on a manifold of dimension `m`, and `a ≤ b` regular values with compact band
-`f⁻¹[a, b]`. Then `Hₙ(f⁻¹[a, b], f⁻¹(b); V)` has rank at most `rank V` times the number of
-critical points of index `m - n` with values in `[a, b)`. -/
+/-- *The weak Morse inequalities for a cobordism relative to its outgoing boundary.* Let {lean}`f`
+be a Morse function on a manifold of dimension $`m`, and $`a \le b` regular values with compact band
+$`f^{-1}[a, b]`. Then $`H_n(f^{-1}[a, b], f^{-1}(b); V)` has rank at most $`\operatorname{rank} V`
+times the number of critical points of index $`m - n` with values in $`[a, b)`. -/
 theorem finrank_singularHomology_upperBandPair_le (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -913,11 +944,11 @@ theorem finrank_singularHomology_upperBandPair_le (hf : IsMorse I f) {a b : ℝ}
   rw [← bandPair_neg, ← hf.setOf_neg_band_eq]
   exact h₁.finrank_singularHomology_bandPair_le V (neg_le_neg hab) h₂ h₃ h₄ n
 
-/-- **The strong Morse inequalities for a cobordism relative to its outgoing boundary.** Let `f`
-be a Morse function on a manifold of dimension `m`, and `a ≤ b` regular values with compact band
-`f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ(f⁻¹[a, b], f⁻¹(b); V)` and `cᵢ` for the number of
-critical points of index `m - i` with values in `[a, b)`. Then
-`bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) rank V`. -/
+/-- *The strong Morse inequalities for a cobordism relative to its outgoing boundary.* Let {lean}`f`
+be a Morse function on a manifold of dimension $`m`, and $`a \le b` regular values with compact band
+$`f^{-1}[a, b]`. Write $`b_i` for the rank of $`H_i(f^{-1}[a, b], f^{-1}(b); V)` and $`c_i` for the
+number of critical points of index $`m - i` with values in $`[a, b)`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_le
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) (n : ℕ) :
@@ -931,11 +962,12 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_le
   simpa only [hf.setOf_neg_band_eq] using
     h₁.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_le V (neg_le_neg hab) h₂ h₃ h₄ n
 
-/-- **Euler's equality for a cobordism relative to its outgoing boundary.** Let `f` be a Morse
-function on a manifold of dimension `m`, and `a ≤ b` regular values with compact band `f⁻¹[a, b]`.
-Write `bᵢ` for the rank of `Hᵢ(f⁻¹[a, b], f⁻¹(b); V)` and `cᵢ` for the number of critical
-points of index `m - i` with values in `[a, b)`. Then `∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V` for
-every `n ≥ m`. -/
+/-- *Euler's equality for a cobordism relative to its outgoing boundary.* Let {lean}`f` be a Morse
+function on a manifold of dimension $`m`, and $`a \le b` regular values with compact band
+$`f^{-1}[a, b]`. Write $`b_i` for the rank of $`H_i(f^{-1}[a, b], f^{-1}(b); V)` and $`c_i` for the
+number of critical points of index $`m - i` with values in $`[a, b)`. Then
+$`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V` for every
+$`n \ge m`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ}
@@ -951,14 +983,14 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq
     h₁.sum_range_neg_one_pow_mul_finrank_singularHomology_bandPair_eq V (neg_le_neg hab) h₂ h₃ h₄
       hn
 
-/-- **The Morse polynomial identity for a cobordism relative to its outgoing boundary.** Let `f`
-be a Morse function on a manifold of dimension `m`, and `a ≤ b` regular values with compact band
-`f⁻¹[a, b]`. Write `bᵢ` for the rank of `Hᵢ(f⁻¹[a, b], f⁻¹(b); V)` and `cᵢ` for the number of
-critical points of index `m - i` with values in `[a, b)`. Then for every `n ≥ m`,
-`∑ᵢ₌₀ⁿ cᵢ rank V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a polynomial `Q` with natural number
-coefficients. The coefficient of `tⁱ` in `Q` is the gap
-`(cᵢ - cᵢ₋₁ + ⋯ ± c₀) rank V - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong Morse inequality for
-`i < n`, and zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity for a cobordism relative to its outgoing boundary.* Let {lean}`f`
+be a Morse function on a manifold of dimension $`m`, and $`a \le b` regular values with compact band
+$`f^{-1}[a, b]`. Write $`b_i` for the rank of $`H_i(f^{-1}[a, b], f^{-1}(b); V)` and $`c_i` for the
+number of critical points of index $`m - i` with values in $`[a, b)`. Then for every $`n \ge m`,
+$`\sum_{i=0}^n c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a
+polynomial $`Q` with natural number coefficients. The coefficient of $`t^i` in $`Q` is the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) \operatorname{rank} V - (b_i - b_{i-1} + \cdots \pm b_0)` in the
+$`i`-th strong Morse inequality for $`i < n`, and zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_upperBandPair_eq_add_mul (hf : IsMorse I f) {a b : ℝ}
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ} (hn : finrank ℝ E ≤ n) :
@@ -980,11 +1012,13 @@ theorem exists_sum_range_monomial_upperBandPair_eq_add_mul (hf : IsMorse I f) {a
   simpa only [hf.setOf_neg_band_eq] using
     h₁.exists_sum_range_monomial_bandPair_eq_add_mul V (neg_le_neg hab) h₂ h₃ h₄ hn
 
-/-- **Euler characteristics of a cobordism relative to its two boundaries.** Let `f` be a Morse
-function on a manifold of dimension `m`, and `a ≤ b` regular values with compact band
-`W = f⁻¹[a, b]`, with incoming boundary `∂₋W = f⁻¹(a)` and outgoing boundary `∂₊W = f⁻¹(b)`. Then
-for every `n ≥ m`, `∑ᵢ₌₀ⁿ (-1)ⁱ rank Hᵢ(W, ∂₊W; V) = (-1)ᵐ ∑ᵢ₌₀ⁿ (-1)ⁱ rank Hᵢ(W, ∂₋W; V)`: the
-Euler characteristics of `(W, ∂₊W)` and `(W, ∂₋W)` agree up to the sign `(-1)ᵐ`. -/
+/-- *Euler characteristics of a cobordism relative to its two boundaries.* Let {lean}`f` be a Morse
+function on a manifold of dimension $`m`, and $`a \le b` regular values with compact band
+$`W = f^{-1}[a, b]`, with incoming boundary $`\partial_- W = f^{-1}(a)` and outgoing boundary
+$`\partial_+ W = f^{-1}(b)`. Then for every $`n \ge m`,
+$`\sum_{i=0}^n (-1)^i \operatorname{rank} H_i(W, \partial_+ W; V) = (-1)^m \sum_{i=0}^n (-1)^i \operatorname{rank} H_i(W, \partial_- W; V)`:
+the Euler characteristics of $`(W, \partial_+ W)` and $`(W, \partial_- W)` agree up to the sign
+$`(-1)^m`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_upperBandPair_eq_neg_one_pow_mul
     (hf : IsMorse I f) {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ}
@@ -1034,9 +1068,9 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- On a compact manifold, take `a < f < b`. The Morse inequalities hold for the sublevel pair
-`({f ≤ b}, {f ≤ a}) = (M, ∅)`, whose relative homology is the singular homology of `M` and whose
-critical counts are those of `f`. -/
+/-- On a compact manifold, take $`a < f < b`. The Morse inequalities hold for the sublevel pair
+$`(\{f \le b\}, \{f \le a\}) = (M, \emptyset)`, whose relative homology is the singular homology of
+{lean}`M` and whose critical counts are those of {lean}`f`. -/
 private theorem exists_morseInequalities_univ (hf : IsMorse I f) :
     ∃ a b : ℝ, ∃ hab : a ≤ b, MorseInequalities I f V a b hab ∧
       (∀ n, Nonempty (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj V).obj
@@ -1049,9 +1083,9 @@ private theorem exists_morseInequalities_univ (hf : IsMorse I f) :
     fun n ↦ ⟨singularHomologyIsoSublevelPair hab (fun x ↦ (hf' x).1)
       (fun x ↦ (hf' x).2) V n⟩, ncard_eq_toNat_criticalCount hf', hf'⟩
 
-/-- **The weak Morse inequalities.** For a Morse function `f` on a compact boundaryless manifold
-`M`, the singular homology `Hₙ(M; V)` has rank at most `rank V` times the number of critical
-points of index `n`. -/
+/-- *The weak Morse inequalities.* For a Morse function {lean}`f` on a compact boundaryless manifold
+{lean}`M`, the singular homology $`H_n(M; V)` has rank at most $`\operatorname{rank} V` times the
+number of critical points of index {lean}`n`. -/
 theorem finrank_singularHomology_le (hf : IsMorse I f) (n : ℕ) :
     finrank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) n).obj V).obj
         (TopCat.of M)) ≤
@@ -1069,9 +1103,10 @@ theorem finrank_singularHomology_eq_zero_of_finrank_lt (hf : IsMorse I f)
   have h := hf.finrank_singularHomology_le V j
   simpa [criticalCount_eq_zero_of_finrank_lt hj] using h
 
-/-- **The strong Morse inequalities.** For a Morse function `f` on a compact boundaryless manifold
-`M`, write `bᵢ` for the rank of `Hᵢ(M; V)` and `cᵢ` for the number of critical points of
-index `i`. Then `bₙ - bₙ₋₁ + ⋯ ± b₀ ≤ (cₙ - cₙ₋₁ + ⋯ ± c₀) rank V`. -/
+/-- *The strong Morse inequalities.* For a Morse function {lean}`f` on a compact boundaryless
+manifold {lean}`M`, write $`b_i` for the rank of $`H_i(M; V)` and $`c_i` for the number of critical
+points of index $`i`. Then
+$`b_n - b_{n-1} + \cdots \pm b_0 \le (c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_le (hf : IsMorse I f)
     (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ (n - i) *
@@ -1084,9 +1119,10 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_le (hf : IsMorse I f)
   simp only [hr, ← hc]
   exact (h n).2
 
-/-- **Euler's equality.** For a Morse function `f` on a compact boundaryless manifold `M`, write
-`bᵢ` for the rank of `Hᵢ(M; V)` and `cᵢ` for the number of critical points of index `i`.
-Then `∑ᵢ₌₀ⁿ (-1)ⁱ bᵢ = (∑ᵢ₌₀ⁿ (-1)ⁱ cᵢ) rank V` for every `n ≥ dim M`. -/
+/-- *Euler's equality.* For a Morse function {lean}`f` on a compact boundaryless manifold {lean}`M`,
+write $`b_i` for the rank of $`H_i(M; V)` and $`c_i` for the number of critical points of index
+$`i`. Then $`\sum_{i=0}^n (-1)^i b_i = \left(\sum_{i=0}^n (-1)^i c_i\right) \operatorname{rank} V`
+for every $`n \ge \dim M`. -/
 theorem sum_range_neg_one_pow_mul_finrank_singularHomology_eq (hf : IsMorse I f)
     {n : ℕ} (hn : finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i *
@@ -1098,12 +1134,13 @@ theorem sum_range_neg_one_pow_mul_finrank_singularHomology_eq (hf : IsMorse I f)
   simp only [hr, ← hc]
   exact h.sum_range_neg_one_pow_mul_eq V (bandCount_eq_zero (by lia))
 
-/-- **The Morse polynomial identity.** For a Morse function `f` on a compact boundaryless manifold
-`M`, write `bᵢ` for the rank of `Hᵢ(M; V)` and `cᵢ` for the number of critical points of index
-`i`. Then for every `n ≥ dim M`, `∑ᵢ₌₀ⁿ cᵢ rank V · tⁱ = ∑ᵢ₌₀ⁿ bᵢ tⁱ + (1 + t) Q(t)` for a
-polynomial `Q` with natural number coefficients. The coefficient of `tⁱ` in `Q` is the gap
-`(cᵢ - cᵢ₋₁ + ⋯ ± c₀) rank V - (bᵢ - bᵢ₋₁ + ⋯ ± b₀)` in the `i`-th strong Morse inequality for
-`i < n`, and zero for `i ≥ n`. -/
+/-- *The Morse polynomial identity.* For a Morse function {lean}`f` on a compact boundaryless
+manifold {lean}`M`, write $`b_i` for the rank of $`H_i(M; V)` and $`c_i` for the number of critical
+points of index $`i`. Then for every $`n \ge \dim M`,
+$`\sum_{i=0}^n c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^n b_i t^i + (1 + t) Q(t)` for a
+polynomial $`Q` with natural number coefficients. The coefficient of $`t^i` in $`Q` is the gap
+$`(c_i - c_{i-1} + \cdots \pm c_0) \operatorname{rank} V - (b_i - b_{i-1} + \cdots \pm b_0)` in the
+$`i`-th strong Morse inequality for $`i < n`, and zero for $`i \ge n`. -/
 theorem exists_sum_range_monomial_eq_add_mul (hf : IsMorse I f) {n : ℕ}
     (hn : finrank ℝ E ≤ n) :
     ∃ Q : ℕ[X], ∑ i ∈ Finset.range (n + 1),
@@ -1123,14 +1160,15 @@ theorem exists_sum_range_monomial_eq_add_mul (hf : IsMorse I f) {n : ℕ}
   simp only [hr, ← hc]
   exact h.exists_sum_range_monomial_eq_add_mul V hn
 
-/-- **The gaps in the strong Morse inequalities are ranks of connecting maps.** Let `f` be a Morse
-function on a compact boundaryless manifold `M`, and `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)` regular values with
-`s 0 < f ≤ s (N + 1)` on `M`, such that each band `f⁻¹[s j, s (j + 1)]` contains at most one
-critical value. Write `M_t` for the sublevel `{f ≤ t}`, so that `M_{s 0}` is empty, `bᵢ` for the
-rank of `Hᵢ(M; V)` and `cᵢ` for the number of critical points of index `i`. Then the gap
-`(cₙ - cₙ₋₁ + ⋯ ± c₀) rank V - (bₙ - bₙ₋₁ + ⋯ ± b₀)` in the `n`-th strong Morse inequality is the
-sum over `j < N` of the ranks of the connecting maps
-`Hₙ₊₁(M_{s (j + 2)}, M_{s (j + 1)}) ⟶ Hₙ(M_{s (j + 1)}, M_{s 0})`. -/
+/-- *The gaps in the strong Morse inequalities are ranks of connecting maps.* Let {lean}`f` be a
+Morse function on a compact boundaryless manifold {lean}`M`, and
+$`s 0 \le s 1 \le \cdots \le s (N + 1)` regular values with $`s 0 < f \le s (N + 1)` on {lean}`M`,
+such that each band $`f^{-1}[s j, s (j + 1)]` contains at most one critical value. Write $`M_t` for
+the sublevel $`\{f \le t\}`, so that $`M_{s 0}` is empty, $`b_i` for the rank of $`H_i(M; V)` and
+$`c_i` for the number of critical points of index $`i`. Then the gap
+$`(c_n - c_{n-1} + \cdots \pm c_0) \operatorname{rank} V - (b_n - b_{n-1} + \cdots \pm b_0)` in the
+{lean}`n`-th strong Morse inequality is the sum over $`j < N` of the ranks of the connecting maps
+$`H_{n+1}(M_{s (j + 2)}, M_{s (j + 1)}) \longrightarrow H_n(M_{s (j + 1)}, M_{s 0})`. -/
 theorem sum_range_finrank_range_singularHomologyδ_eq (hf : IsMorse I f) {s : ℕ → ℝ}
     (hs : Monotone s) {N : ℕ} (hlow : ∀ x, s 0 < f x) (hup : ∀ x, f x ≤ s (N + 1))
     (hreg : ∀ j ≤ N + 1, IsRegularValue I 𝓘(ℝ) f (s j))
@@ -1150,15 +1188,16 @@ theorem sum_range_finrank_range_singularHomologyδ_eq (hf : IsMorse I f) {s : �
   exact hf.sum_range_finrank_range_singularHomologyδ_sublevelPair_eq V hs
     (isClosed_Icc.preimage hf.contMDiff.continuous).isCompact hreg hcrit n
 
-/-- **The coefficients of the quotient polynomial are ranks of connecting maps.** Let `f` be a
-Morse function on a compact boundaryless manifold `M`, and `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)` regular
-values with `s 0 < f ≤ s (N + 1)` on `M`, such that each band `f⁻¹[s j, s (j + 1)]` contains at
-most one critical value. Write `M_t` for the sublevel `{f ≤ t}`, so that `M_{s 0}` is empty, `bᵢ`
-for the rank of `Hᵢ(M; V)` and `cᵢ` for the number of critical points of index `i`. If
-`m ≥ dim M` and `∑ᵢ₌₀ᵐ cᵢ rank V · tⁱ = ∑ᵢ₌₀ᵐ bᵢ tⁱ + (1 + t) Q(t)`, then the coefficient of `tⁿ`
-in `Q` is the sum over `j < N` of the ranks of the connecting maps
-`Hₙ₊₁(M_{s (j + 2)}, M_{s (j + 1)}) ⟶ Hₙ(M_{s (j + 1)}, M_{s 0})`. Such a `Q` exists by
-`TauCeti.IsMorse.exists_sum_range_monomial_eq_add_mul`. -/
+/-- *The coefficients of the quotient polynomial are ranks of connecting maps.* Let {lean}`f` be a
+Morse function on a compact boundaryless manifold {lean}`M`, and
+$`s 0 \le s 1 \le \cdots \le s (N + 1)` regular values with $`s 0 < f \le s (N + 1)` on {lean}`M`,
+such that each band $`f^{-1}[s j, s (j + 1)]` contains at most one critical value. Write $`M_t` for
+the sublevel $`\{f \le t\}`, so that $`M_{s 0}` is empty, $`b_i` for the rank of $`H_i(M; V)` and
+$`c_i` for the number of critical points of index $`i`. If $`m \ge \dim M` and
+$`\sum_{i=0}^m c_i \operatorname{rank} V \cdot t^i = \sum_{i=0}^m b_i t^i + (1 + t) Q(t)`, then the
+coefficient of $`t^n` in {lean}`Q` is the sum over $`j < N` of the ranks of the connecting maps
+$`H_{n+1}(M_{s (j + 2)}, M_{s (j + 1)}) \longrightarrow H_n(M_{s (j + 1)}, M_{s 0})`. Such a
+{lean}`Q` exists by {name}`TauCeti.IsMorse.exists_sum_range_monomial_eq_add_mul`. -/
 theorem coeff_eq_sum_range_finrank_range_singularHomologyδ (hf : IsMorse I f)
     {s : ℕ → ℝ} (hs : Monotone s) {N : ℕ} (hlow : ∀ x, s 0 < f x) (hup : ∀ x, f x ≤ s (N + 1))
     (hreg : ∀ j ≤ N + 1, IsRegularValue I 𝓘(ℝ) f (s j))
@@ -1179,9 +1218,10 @@ theorem coeff_eq_sum_range_finrank_range_singularHomologyδ (hf : IsMorse I f)
   exact hf.coeff_eq_sum_range_finrank_range_singularHomologyδ_sublevelPair V hs
     (isClosed_Icc.preimage hf.contMDiff.continuous).isCompact hreg hcrit hm hQ n
 
-/-- **The total Betti number is at most `rank V` times the number of critical points.** For a Morse
-function `f` on a compact boundaryless manifold `M` and every `n`, `∑ᵢ₌₀ⁿ rank Hᵢ(M; V)` is at most
-`rank V` times the number of critical points of `f`. -/
+/-- *The total Betti number is at most $`\operatorname{rank} V` times the number of critical
+points.* For a Morse function {lean}`f` on a compact boundaryless manifold {lean}`M` and every
+{lean}`n`, $`\sum_{i=0}^n \operatorname{rank} H_i(M; V)` is at most $`\operatorname{rank} V` times
+the number of critical points of {lean}`f`. -/
 theorem sum_range_finrank_singularHomology_le (hf : IsMorse I f) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1),
         finrank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) i).obj V).obj
@@ -1195,9 +1235,10 @@ theorem sum_range_finrank_singularHomology_le (hf : IsMorse I f) (n : ℕ) :
   rw [totalCriticalCount_def, ← ncard_def, ← hS]
   exact h.sum_range_finrank_le V (by rw [hS]; exact hf.finite_criticalPoints) n
 
-/-- **The lacunary principle.** Let `f` be a Morse function on a compact boundaryless manifold `M`
-such that no two critical points have indices differing by one. Then for every `n` the rank
-of `Hₙ(M; V)` is `rank V` times the number of critical points of index `n`. -/
+/-- *The lacunary principle.* Let {lean}`f` be a Morse function on a compact boundaryless manifold
+{lean}`M` such that no two critical points have indices differing by one. Then for every {lean}`n`
+the rank of $`H_n(M; V)` is $`\operatorname{rank} V` times the number of critical points of index
+{lean}`n`. -/
 theorem finrank_singularHomology_eq_of_forall_ne_add_one (hf : IsMorse I f)
     (hind : ∀ x ∈ criticalPoints I f, ∀ y ∈ criticalPoints I f,
       manifoldMorseIndex I f x ≠ manifoldMorseIndex I f y + 1) (n : ℕ) :

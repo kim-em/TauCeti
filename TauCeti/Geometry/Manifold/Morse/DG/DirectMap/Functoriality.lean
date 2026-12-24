@@ -6,92 +6,105 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.DirectMap.TotalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the DG Morse direct maps in homology
 
-Let `φ : M → M'` be a continuous map between compact boundaryless manifolds carrying Morse
-functions with Morse–Smale adapted pseudo-gradients, whose trajectories are evaluated into the
-Moore loops of `(Y₀, x₀)` and of `(Y, y₀)`, and let `g : (Y₀, x₀) → (Y, y₀)` be a based map with a
-homotopy `H` comparing the two collapse maps. With a marked homotopy `Tm` and a continuation chain
-system `T` along `φ`, these data give the direct map of DG Morse complexes
-`g_* : C_*(M; g^* 𝓕) → C_*(M'; 𝓕)` (`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), and
-with a coefficient morphism `α : 𝓖 → g^* 𝓕` the direct map
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`. This file shows that in homology the
-direct maps form a functor of the based space `(Y, y₀)`, as in Chapter 7 of Barraud, Damian,
+Let $`\varphi : M \to M'` be a continuous map between compact boundaryless manifolds carrying Morse
+functions with Morse–Smale adapted pseudo-gradients, whose trajectories are evaluated into the Moore
+loops of $`(Y_0, x_0)` and of $`(Y, y_0)`, and let $`g : (Y_0, x_0) \to (Y, y_0)` be a based map
+with a homotopy $`H` comparing the two collapse maps. With a marked homotopy $`\mathit{Tm}` and a
+continuation chain system $`T` along $`\varphi`, these data give the direct map of DG Morse
+complexes $`g_* : C_*(M; g^* \mathcal{F}) \to C_*(M'; \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom`), and with a coefficient morphism
+$`\alpha : \mathcal{G} \to g^* \mathcal{F}` the direct map
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectMap`. This file shows that in homology
+the direct maps form a functor of the based space $`(Y, y_0)`, as in Chapter 7 of Barraud, Damian,
 Humilière and Oancea:
 
-* the direct map in homology depends only on `g`, not on `φ`, `H`, `Tm` or `T`
-  (`IsMorseSmale.homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`; compare
-  `TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`, for two continuation
-  chain systems along the same `φ` joined by a given parametrized chain system);
-* the direct map along the identity of `M` and of `Y`, read through the identification
-  `id^* 𝓕 = 𝓕` of `TauCeti.DGLocalSystem.pullbackId`, is the identity
-  (`IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`);
-* the direct map along `ψ ∘ φ` and `g' ∘ g`, read through the identification
-  `g^* g'^* 𝓕 = (g' ∘ g)^* 𝓕` of `TauCeti.DGLocalSystem.pullbackComp`, is the composite of the
-  direct maps along `φ`, `g` and along `ψ`, `g'`
-  (`IsMorseSmale.homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`).
+* the direct map in homology depends only on $`g`, not on $`\varphi`, $`H`, $`\mathit{Tm}` or $`T`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq)}`IsMorseSmale.homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`;
+  compare
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`,
+  for two continuation chain systems along the same $`\varphi` joined by a given parametrized chain
+  system);
+* the direct map along the identity of $`M` and of $`Y`, read through the identification
+  $`\operatorname{id}^* \mathcal{F} = \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`, is
+  the identity
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id_of_augment_eq)}`IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`);
+* the direct map along $`\psi \circ \varphi` and $`g' \circ g`, read through the identification
+  $`g^* g'^* \mathcal{F} = (g' \circ g)^* \mathcal{F}` of
+  {name}`TauCeti.DGLocalSystem.pullbackComp`, is the composite of the direct maps along $`\varphi`,
+  $`g` and along $`\psi`, $`g'`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq)}`IsMorseSmale.homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`).
 
-These are statements in the namespace `TauCeti.IsAdaptedPseudoGradient`. The chain-level identity
-`id_*` is only a quasi-isomorphism
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexDirectHom_id`); that it is
-the identity in homology is proved here.
+These are statements in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`. The chain-level
+identity $`\operatorname{id}_*` is only a quasi-isomorphism
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Identity")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexDirectHom_id`);
+that it is the identity in homology is proved here.
 
 All three hold over any coefficient ring under the hypotheses with which the DG Morse direct map is
-the direct map between Morse Brown models (`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`) that
-preserves the augmentations of the minima
-(`TauCeti.IsAdaptedPseudoGradient.augmentation_morseBrownModel_comparison_eq_of_augment_eq`):
+the direct map between Morse Brown models ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`)
+that preserves the augmentations of the minima
+({name}`TauCeti.IsAdaptedPseudoGradient.augmentation_morseBrownModel_comparison_eq_of_augment_eq`):
 each DG Morse complex with coefficients in the loop chains is a Brown model, and at every critical
-point `x` of index `0` of the source the chain of the Latour cell of `x` has the augmentation
-`∑ r, ε(T(x, r)) ε(Γ(r))` of the chains of the continuation spaces from `x` followed by the chains
-of the Latour cells of the target. The first condition, the hypothesis `hε` of
-`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`, says that the DG Morse complex with
-coefficients in the chains on the based path space has the homology of a point. Under these
-hypotheses the direct maps are direct maps of Brown models along lifts of `g`, and direct maps of
-Brown models in homology are independent of the lift and functorial
-(`TauCeti.BrownModel.homologyMap_directMap_eq_of_augmentation_eq`,
-`TauCeti.BrownModel.homologyMap_directMap_id_of_augmentation_eq`,
-`TauCeti.BrownModel.homologyMap_directMap_comp_of_augmentation_eq`).
+point $`x` of index $`0` of the source the chain of the Latour cell of $`x` has the augmentation
+$`\sum_r \varepsilon(T(x, r))\, \varepsilon(\Gamma(r))` of the chains of the continuation spaces
+from $`x` followed by the chains of the Latour cells of the target. The first condition, the
+hypothesis $`h\varepsilon` of {name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`, says that the
+DG Morse complex with coefficients in the chains on the based path space has the homology of a
+point. Under these hypotheses the direct maps are direct maps of Brown models along lifts of $`g`,
+and direct maps of Brown models in homology are independent of the lift and functorial
+({name}`TauCeti.BrownModel.homologyMap_directMap_eq_of_augmentation_eq`,
+{name}`TauCeti.BrownModel.homologyMap_directMap_id_of_augmentation_eq`,
+{name}`TauCeti.BrownModel.homologyMap_directMap_comp_of_augmentation_eq`).
 
-Over a coefficient ring whose only unit is `1`, as `ZMod 2`, the condition on augmentations holds
-when the maps are Morse–Smale, the continuation chain systems represent fundamental classes of
+Over a coefficient ring whose only unit is $`1`, as {lean}`ZMod 2`, the condition on augmentations
+holds when the maps are Morse–Smale, the continuation chain systems represent fundamental classes of
 the continuation spaces and the cell chain systems on the Latour cells represent classes that are
 fundamental at the minima
-(`IsAdaptedPseudoGradient.IsMorseSmaleMap.augment_chain_eq_sum_augment_mul_of_isRepresenting`).
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.augment_chain_eq_sum_augment_mul_of_isRepresenting)}`IsAdaptedPseudoGradient.IsMorseSmaleMap.augment_chain_eq_sum_augment_mul_of_isRepresenting`).
 The three laws are restated in that form. When the maps are Morse–Smale and the chains are of
 integral fundamental classes, the condition is a compatibility of the signs of the points that the
 chains at the minima represent.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`, over any coefficient ring:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`, over any coefficient ring:
 
-* `homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`: the direct map in homology depends only
-  on the based map `g`.
-* `homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`: the direct map of the identity is the
-  identity in homology.
-* `homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`: the direct map of a composite is the
-  composite of the direct maps in homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq)}`homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`:
+  the direct map in homology depends only on the based map $`g`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id_of_augment_eq)}`homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`:
+  the direct map of the identity is the identity in homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq)}`homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`:
+  the direct map of a composite is the composite of the direct maps in homology.
 
-Over a coefficient ring whose only unit is `1`, for Morse–Smale maps and chains of fundamental
-classes: `homologyMap_dgMorseComplexDirectHom_eq_of_subsingleton_units`,
-`homologyMap_dgMorseComplexDirectMap_id` and `homologyMap_dgMorseComplexDirectMap_comp`.
+Over a coefficient ring whose only unit is $`1`, for Morse–Smale maps and chains of fundamental
+classes:
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectHom_eq_of_subsingleton_units)}`homologyMap_dgMorseComplexDirectHom_eq_of_subsingleton_units`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id)}`homologyMap_dgMorseComplexDirectMap_id`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_comp)}`homologyMap_dgMorseComplexDirectMap_comp`.
 
 ## Implementation notes
 
 The Morse Brown model is a definition whose body is not exposed, so its cocycle is the row-finite
-Barraud–Cornea cocycle only up to the equation `morseBrownModel_cocycle`, while the DG Morse direct
-map is the direct map of a continuation cocycle into that row-finite cocycle
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`).
-The private lemmas of the first section state the functoriality of Brown models for a cocycle
-given up to such an equation, which they substitute away.
+Barraud–Cornea cocycle only up to the equation
+{name (full := TauCeti.IsAdaptedPseudoGradient.morseBrownModel_cocycle)}`morseBrownModel_cocycle`,
+while the DG Morse direct map is the direct map of a continuation cocycle into that row-finite
+cocycle
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexDirectHom_twistedCochainComplexIsoToRowFinite_hom`).
+The private lemmas of the first section state the functoriality of Brown models for a cocycle given
+up to such an equation, which they substitute away.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -111,9 +124,10 @@ variable {Y₀ Y Y₂ : Type} [TopologicalSpace Y₀] [TopologicalSpace Y] [Topo
   {x₀ : Y₀} {y₀ : Y} {z₀ : Y₂} {K R : Type} [CommRing R] {P Q W : Type} {ind : P → ℤ}
   {indQ : Q → ℤ} {indW : W → ℤ}
 
-/-- Two continuation cocycles between Brown models which lift the same based map `g`, in the sense
-that they preserve the augmentations of the generators of index zero, have the same direct map in
-homology. The cocycles of the Brown models are given up to equations `𝓜ᵢ.cocycle = mᵢ`. -/
+/-- Two continuation cocycles between Brown models which lift the same based map {lean}`g`, in the
+sense that they preserve the augmentations of the generators of index zero, have the same direct map
+in homology. The cocycles of the Brown models are given up to equations
+$`\operatorname{cocycle}(\mathcal{M}_i) = m_i`. -/
 private theorem homologyMap_directMap_eq_of_cocycle_eq (𝓜₀ : BrownModel Y₀ x₀ K R P ind)
     (𝓜₁ : BrownModel Y y₀ K R Q indQ)
     {m₀ : RowFiniteTwistingCocycle (R := R) (A := loopChainAlgebra Y₀ x₀ R)
@@ -139,7 +153,7 @@ private theorem homologyMap_directMap_eq_of_cocycle_eq (𝓜₀ : BrownModel Y�
 
 /-- A continuation cocycle from a Brown model to itself which lifts the identity, in the sense that
 it preserves the augmentations of the generators of index zero, has the identity as direct map in
-homology. The cocycle of the Brown model is given up to an equation `𝓜.cocycle = m`. -/
+homology. The cocycle of the Brown model is given up to an equation {lean}`𝓜.cocycle = m`. -/
 private theorem homologyMap_directMap_id_of_cocycle_eq (𝓜 : BrownModel Y y₀ K R P ind)
     {m : RowFiniteTwistingCocycle (R := R) (A := loopChainAlgebra Y y₀ R)
       (cubicalChainGrading (MooreLoopSpace Y y₀) R)
@@ -157,10 +171,10 @@ private theorem homologyMap_directMap_id_of_cocycle_eq (𝓜 : BrownModel Y y₀
   subst hm
   exact 𝓜.homologyMap_directMap_id_of_augmentation_eq ν hε 𝓕 n
 
-/-- Continuation cocycles between Brown models which lift `g`, `g'` and `g' ∘ g`, in the sense that
-they preserve the augmentations of the generators of index zero, have direct maps in homology
-satisfying `(g' ∘ g)_* = g'_* ∘ g_*`. The cocycles of the Brown models are given up to equations
-`𝓜ᵢ.cocycle = mᵢ`. -/
+/-- Continuation cocycles between Brown models which lift {lean}`g`, {lean}`g'` and $`g' \circ g`,
+in the sense that they preserve the augmentations of the generators of index zero, have direct maps
+in homology satisfying $`(g' \circ g)_* = g'_* \circ g_*`. The cocycles of the Brown models are
+given up to equations $`\operatorname{cocycle}(\mathcal{M}_i) = m_i`. -/
 private theorem homologyMap_directMap_comp_of_cocycle_eq (𝓜₀ : BrownModel Y₀ x₀ K R P ind)
     (𝓜₁ : BrownModel Y y₀ K R Q indQ) (𝓜₂ : BrownModel Y₂ z₀ K R W indW)
     {m₀ : RowFiniteTwistingCocycle (R := R) (A := loopChainAlgebra Y₀ x₀ R)
@@ -257,14 +271,16 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
       (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ).toNat}
 
 include K Γ hε in
-/-- **The DG Morse direct map of the identity is the identity in homology, over any ring.** Let the
-DG Morse complex of `f` with coefficients in the loop chains be a Brown model, through a cell chain
-system `Γ` on the Latour cells, and suppose that at every critical point `x` of index `0` the chain
-of the Latour cell of `x` has the augmentation `∑ r, ε(T(x, r)) ε(Γ(r))` of the chains of the
-continuation spaces from `x` along the identity of `M` followed by the chains of the Latour cells.
-Then the direct map along the identity of `M` and the identity of `Y`, for any homotopy `H` from
-`θ` to itself and any marked homotopy `Tm`, with the coefficient morphism `𝓕 → id^* 𝓕` of
-`TauCeti.DGLocalSystem.pullbackId`, is the identity of the DG Morse homology `H_n(M; 𝓕)`. -/
+/-- *The DG Morse direct map of the identity is the identity in homology, over any ring.* Let the DG
+Morse complex of {lean}`f` with coefficients in the loop chains be a Brown model, through a cell
+chain system {lean}`Γ` on the Latour cells, and suppose that at every critical point $`x` of index
+$`0` the chain of the Latour cell of $`x` has the augmentation
+$`\sum_r \varepsilon(T(x, r))\, \varepsilon(\Gamma(r))` of the chains of the continuation spaces
+from $`x` along the identity of {lean}`M` followed by the chains of the Latour cells. Then the
+direct map along the identity of {lean}`M` and the identity of {lean}`Y`, for any homotopy {lean}`H`
+from {lean}`θ` to itself and any marked homotopy {lean}`Tm`, with the coefficient morphism
+$`\mathcal{F} \to \operatorname{id}^* \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`, is
+the identity of the DG Morse homology $`H_n(M; \mathcal{F})`. -/
 theorem homologyMap_dgMorseComplexDirectMap_id_of_augment_eq
     (hnorm : ∀ x : criticalPoints 𝓘(ℝ, E) f, manifoldMorseIndex 𝓘(ℝ, E) f x = 0 →
       NormalizedCubicalChain.augment _ R (Γ.chain x 0) =
@@ -293,16 +309,17 @@ theorem homologyMap_dgMorseComplexDirectMap_id_of_augment_eq
       (whisker_eq _ hB)).trans ((Category.comp_id _).trans (Category.id_comp _).symm)
 
 include K Γ hε in
-/-- **The DG Morse direct map of the identity is the identity in homology.** Over a coefficient
-ring whose only unit is `1`, such as `ZMod 2`, let the continuation chain system `T` along the
-identity of `M` represent fundamental classes of the continuation spaces, and let the DG Morse
-complex of `f` with coefficients in the loop chains be a Brown model, through a cell chain system
-`Γ` on the Latour cells which represents classes fundamental at the minima. Then the direct map
-along the identity of `M` and the identity of `Y`, for any homotopy `H` from `θ` to itself and any
-marked homotopy `Tm`, with the coefficient morphism `𝓕 → id^* 𝓕` of
-`TauCeti.DGLocalSystem.pullbackId`, is the identity of the DG Morse homology `H_n(M; 𝓕)`. This is
-`homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`, whose hypothesis on augmentations holds
-for chains of fundamental classes over such a ring. -/
+/-- *The DG Morse direct map of the identity is the identity in homology.* Over a coefficient ring
+whose only unit is $`1`, such as {lean}`ZMod 2`, let the continuation chain system {lean}`T` along
+the identity of {lean}`M` represent fundamental classes of the continuation spaces, and let the DG
+Morse complex of {lean}`f` with coefficients in the loop chains be a Brown model, through a cell
+chain system {lean}`Γ` on the Latour cells which represents classes fundamental at the minima. Then
+the direct map along the identity of {lean}`M` and the identity of {lean}`Y`, for any homotopy
+{lean}`H` from {lean}`θ` to itself and any marked homotopy {lean}`Tm`, with the coefficient morphism
+$`\mathcal{F} \to \operatorname{id}^* \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`, is
+the identity of the DG Morse homology $`H_n(M; \mathcal{F})`. This is
+{name}`homologyMap_dgMorseComplexDirectMap_id_of_augment_eq`, whose hypothesis on augmentations
+holds for chains of fundamental classes over such a ring. -/
 theorem homologyMap_dgMorseComplexDirectMap_id [Subsingleton Rˣ]
     (hT : T.IsRepresenting
       (N := fun x y : criticalPoints 𝓘(ℝ, E) f ↦
@@ -475,14 +492,15 @@ variable {E E' E'' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E') f₁)] in
 include K Γ₀ Γ₁ hε₀ hε₁ in
-/-- **The DG Morse direct map in homology depends only on the based map `g`, over any ring.** Let
-the DG Morse complexes of `f₀` and `f₁` with coefficients in the loop chains be Brown models,
-through cell chain systems `Γ₀` and `Γ₁` on the Latour cells. Two direct maps along the same based
-map `g`, built from maps `φ` and `φ'`, homotopies `H` and `Hφ'` comparing the collapse maps, marked
-homotopies `Tm₀` and `Tm₀'`, and continuation chain systems `T` and `Tφ'`, agree in homology, with
-coefficients in every DG local system `𝓕` on `(Y, y₀)`, as soon as at every critical point `x` of
-index `0` of `f₀` the chain of the Latour cell of `x` has the augmentation
-`∑ r, ε(T(x, r)) ε(Γ₁(r))`, and likewise for `Tφ'`. -/
+/-- *The DG Morse direct map in homology depends only on the based map {lean}`g`, over any ring.*
+Let the DG Morse complexes of {lean}`f₀` and {lean}`f₁` with coefficients in the loop chains be
+Brown models, through cell chain systems {lean}`Γ₀` and {lean}`Γ₁` on the Latour cells. Two direct
+maps along the same based map {lean}`g`, built from maps {lean}`φ` and {lean}`φ'`, homotopies
+{lean}`H` and {lean}`Hφ'` comparing the collapse maps, marked homotopies {lean}`Tm₀` and
+{lean}`Tm₀'`, and continuation chain systems {lean}`T` and {lean}`Tφ'`, agree in homology, with
+coefficients in every DG local system {lean}`𝓕` on $`(Y, y_0)`, as soon as at every critical point
+$`x` of index $`0` of {lean}`f₀` the chain of the Latour cell of $`x` has the augmentation
+$`\sum_r \varepsilon(T(x, r))\, \varepsilon(\Gamma_1(r))`, and likewise for {lean}`Tφ'`. -/
 theorem homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq
     {φ' : C(M, M')}
     (hθφ' : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, θ (φ' x) = y₀)
@@ -532,18 +550,19 @@ theorem homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E') f₁)] in
 include K Γ₀ Γ₁ hε₀ hε₁ in
-/-- **The DG Morse direct map in homology depends only on the based map `g`.** Over a coefficient
-ring whose only unit is `1`, such as `ZMod 2`, let the DG Morse complexes of `f₀` and `f₁` with
-coefficients in the loop chains be Brown models, through cell chain systems `Γ₀` and `Γ₁` on the
-Latour cells which represent classes fundamental at the minima. Two direct maps along the same
-based map `g`, built from Morse–Smale maps `φ` and `φ'`, homotopies `H` and `Hφ'` comparing the
-collapse maps, marked homotopies `Tm₀` and `Tm₀'`, and continuation chain systems `T` and `Tφ'`
-representing fundamental classes of the continuation spaces, agree in homology, with coefficients
-in every DG local system `𝓕` on `(Y, y₀)`. Compare
-`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`, over any ring, for two
-continuation chain systems along the same `φ` joined by a given parametrized chain system. This is
-`homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`, whose hypotheses on augmentations hold for
-chains of fundamental classes over such a ring. -/
+/-- *The DG Morse direct map in homology depends only on the based map {lean}`g`.* Over a
+coefficient ring whose only unit is $`1`, such as {lean}`ZMod 2`, let the DG Morse complexes of
+{lean}`f₀` and {lean}`f₁` with coefficients in the loop chains be Brown models, through cell chain
+systems {lean}`Γ₀` and {lean}`Γ₁` on the Latour cells which represent classes fundamental at the
+minima. Two direct maps along the same based map {lean}`g`, built from Morse–Smale maps {lean}`φ`
+and {lean}`φ'`, homotopies {lean}`H` and {lean}`Hφ'` comparing the collapse maps, marked homotopies
+{lean}`Tm₀` and {lean}`Tm₀'`, and continuation chain systems {lean}`T` and {lean}`Tφ'` representing
+fundamental classes of the continuation spaces, agree in homology, with coefficients in every DG
+local system {lean}`𝓕` on $`(Y, y_0)`. Compare
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Parametrized")}`TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexDirectHom_eq`,
+over any ring, for two continuation chain systems along the same {lean}`φ` joined by a given
+parametrized chain system. This is {name}`homologyMap_dgMorseComplexDirectHom_eq_of_augment_eq`,
+whose hypotheses on augmentations hold for chains of fundamental classes over such a ring. -/
 theorem homologyMap_dgMorseComplexDirectHom_eq_of_subsingleton_units [Subsingleton Rˣ]
     {φ' : C(M, M')}
     (hθφ' : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, θ (φ' x) = y₀)
@@ -597,17 +616,20 @@ theorem homologyMap_dgMorseComplexDirectHom_eq_of_subsingleton_units [Subsinglet
       hTφ' hμTφ' hμ₀ hΓ₀ hμ₁ hΓ₁) 𝓕 n
 
 include K Γ₀ Γ₁ Γ₂ hε₀ hε₁ hε₂ in
-/-- **The DG Morse direct map of a composite is the composite of the direct maps in homology, over
-any ring.** Let the DG Morse complexes of `f₀`, `f₁` and `f₂` with coefficients in the loop chains
-be Brown models, through cell chain systems `Γ₀`, `Γ₁` and `Γ₂` on the Latour cells, and let `T`,
-`T'` and `T''` be continuation chain systems along `φ`, `ψ` and `ψ ∘ φ`. Suppose that at every
-critical point `x` of index `0` of the source the chain of the Latour cell of `x` has the
-augmentation `∑ r, ε(T(x, r)) ε(Γ(r))` of the chains of the continuation spaces from `x` followed by
-the chains of the Latour cells of the target, for each of the three. Then, for based maps
-`g : (Y₀, x₀) → (Y, y₀)` and `g' : (Y, y₀) → (Y₂, z₀)` and any homotopies comparing the collapse
-maps, the direct map along `ψ ∘ φ` and `g' ∘ g`, with the coefficient morphism
-`g^* g'^* 𝓕 → (g' ∘ g)^* 𝓕` of `TauCeti.DGLocalSystem.pullbackComp`, is in homology the direct map
-along `φ` and `g` with coefficients in `g'^* 𝓕` followed by the direct map along `ψ` and `g'`. -/
+/-- *The DG Morse direct map of a composite is the composite of the direct maps in homology, over
+any ring.* Let the DG Morse complexes of {lean}`f₀`, {lean}`f₁` and {lean}`f₂` with coefficients in
+the loop chains be Brown models, through cell chain systems {lean}`Γ₀`, {lean}`Γ₁` and {lean}`Γ₂` on
+the Latour cells, and let {lean}`T`, {lean}`T'` and {lean}`T''` be continuation chain systems along
+{lean}`φ`, {lean}`ψ` and $`\psi \circ \varphi`. Suppose that at every critical point $`x` of index
+$`0` of the source the chain of the Latour cell of $`x` has the augmentation
+$`\sum_r \varepsilon(T(x, r))\, \varepsilon(\Gamma(r))` of the chains of the continuation spaces
+from $`x` followed by the chains of the Latour cells of the target, for each of the three. Then, for
+based maps $`g : (Y_0, x_0) \to (Y, y_0)` and $`g' : (Y, y_0) \to (Y_2, z_0)` and any homotopies
+comparing the collapse maps, the direct map along $`\psi \circ \varphi` and $`g' \circ g`, with the
+coefficient morphism $`g^* g'^* \mathcal{F} \to (g' \circ g)^* \mathcal{F}` of
+{name}`TauCeti.DGLocalSystem.pullbackComp`, is in homology the direct map along {lean}`φ` and
+{lean}`g` with coefficients in $`g'^* \mathcal{F}` followed by the direct map along {lean}`ψ` and
+{lean}`g'`. -/
 theorem homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq
     (hnorm : ∀ x : criticalPoints 𝓘(ℝ, E) f₀, manifoldMorseIndex 𝓘(ℝ, E) f₀ x = 0 →
       NormalizedCubicalChain.augment _ R (Γ₀.chain x 0) =
@@ -667,18 +689,19 @@ theorem homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq
 
 
 include K Γ₀ Γ₁ Γ₂ hε₀ hε₁ hε₂ in
-/-- **The DG Morse direct map of a composite is the composite of the direct maps in homology.**
-Over a coefficient ring whose only unit is `1`, such as `ZMod 2`, let the DG Morse complexes of
-`f₀`, `f₁` and `f₂` with coefficients in the loop chains be Brown models, through cell chain
-systems on the Latour cells which represent classes fundamental at the minima, and let the
-continuation chain systems `T`, `T'` and `T''` along the Morse–Smale maps `φ`, `ψ` and `ψ ∘ φ`
-represent fundamental classes of the continuation spaces. Then, for based maps
-`g : (Y₀, x₀) → (Y, y₀)` and `g' : (Y, y₀) → (Y₂, z₀)` and any homotopies comparing the collapse
-maps, the direct map along `ψ ∘ φ` and `g' ∘ g`, with the coefficient morphism
-`g^* g'^* 𝓕 → (g' ∘ g)^* 𝓕` of `TauCeti.DGLocalSystem.pullbackComp`, is in homology the direct map
-along `φ` and `g` with coefficients in `g'^* 𝓕` followed by the direct map along `ψ` and `g'`.
-This is `homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`, whose hypotheses on
-augmentations hold for chains of fundamental classes over such a ring. -/
+/-- *The DG Morse direct map of a composite is the composite of the direct maps in homology.* Over a
+coefficient ring whose only unit is $`1`, such as {lean}`ZMod 2`, let the DG Morse complexes of
+{lean}`f₀`, {lean}`f₁` and {lean}`f₂` with coefficients in the loop chains be Brown models, through
+cell chain systems on the Latour cells which represent classes fundamental at the minima, and let
+the continuation chain systems {lean}`T`, {lean}`T'` and {lean}`T''` along the Morse–Smale maps
+{lean}`φ`, {lean}`ψ` and $`\psi \circ \varphi` represent fundamental classes of the continuation
+spaces. Then, for based maps $`g : (Y_0, x_0) \to (Y, y_0)` and $`g' : (Y, y_0) \to (Y_2, z_0)` and
+any homotopies comparing the collapse maps, the direct map along $`\psi \circ \varphi` and
+$`g' \circ g`, with the coefficient morphism $`g^* g'^* \mathcal{F} \to (g' \circ g)^* \mathcal{F}`
+of {name}`TauCeti.DGLocalSystem.pullbackComp`, is in homology the direct map along {lean}`φ` and
+{lean}`g` with coefficients in $`g'^* \mathcal{F}` followed by the direct map along {lean}`ψ` and
+{lean}`g'`. This is {name}`homologyMap_dgMorseComplexDirectMap_comp_of_augment_eq`, whose hypotheses
+on augmentations hold for chains of fundamental classes over such a ring. -/
 theorem homologyMap_dgMorseComplexDirectMap_comp [Subsingleton Rˣ]
     (hφ : IsMorseSmaleMap hX₀ hX₁ φ) (hψ : IsMorseSmaleMap hX₁ hX₂ ψ)
     (hψφ : IsMorseSmaleMap hX₀ hX₂ (ψ.comp φ))

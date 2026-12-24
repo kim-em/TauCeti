@@ -9,70 +9,79 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime
 import TauCeti.Data.Set.Card
 import TauCeti.Geometry.Manifold.Boundary.EndpointCoordinate
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral pair map is a chain map
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them forming a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and orientation data `𝔬₀`, `𝔬₁` orienting
-their unstable manifolds. The signed pair map `Φ = TauCeti.IsAdaptedPseudoGradient.signedPairMap`
-counts the rigid points of `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with signs; for the pair transported by the
-transition diffeomorphism of a continuation it is the integral continuation map. By
-`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff` it commutes with the integral
-Morse boundaries exactly when, between any critical points `p` of `f₀` and `r` of `f₁`, the
-configurations broken at the source and at the target have the same signed counts. This file
-proves that they do
-(`IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`),
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them forming a Morse–Smale pair
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and orientation data $`\mathfrak{o}_0`,
+$`\mathfrak{o}_1` orienting their unstable manifolds. The signed pair map $`\Phi` =
+{name}`TauCeti.IsAdaptedPseudoGradient.signedPairMap` counts the rigid points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with signs; for the pair transported by the transition
+diffeomorphism of a continuation it is the integral continuation map. By
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`
+it commutes with the integral Morse boundaries exactly when, between any critical points $`p` of
+$`f_0` and $`r` of $`f_1`, the configurations broken at the source and at the target have the same
+signed counts. This file proves that they do
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign)}`IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`),
 so the signed pair map is a chain map over every ring
-(`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap`). This is the integral refinement of
-`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two`.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap`).
+This is the integral refinement of
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_zmod_two`.
 
-For `ind p = ind r + 1`, the broken configurations are the endpoints of the compactified
-one-dimensional intersection `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, built from records in `M × M × M`
-in `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`. The orientation of `S` by `𝔬₀` and
-`𝔬₁` (`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`) is given by local
-coordinates (`IsMorseSmalePair.exists_isOrientingCoordinates`), and the oriented count of the
-endpoints of a compact space oriented by coordinates
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`) gives
-the identity, once a coordinate is found at each endpoint, compatible with those of `S`, with a
-local maximum or minimum there according to the sign of the configuration.
+For $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, the broken configurations are the
+endpoints of the compactified one-dimensional intersection $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)`,
+built from records in $`M \times M \times M` in
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.ChainMap`. The orientation of $`S` by
+$`\mathfrak{o}_0` and $`\mathfrak{o}_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`) is given by local coordinates
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_isOrientingCoordinates)}`IsMorseSmalePair.exists_isOrientingCoordinates`),
+and the oriented count of the endpoints of a compact space oriented by coordinates
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
+gives the identity, once a coordinate is found at each endpoint, compatible with those of $`S`, with
+a local maximum or minimum there according to the sign of the configuration.
 
-**The coordinate at an endpoint.** Near a configuration broken at the source, through a trajectory
-of `X₀` from `p` to `a` and a point `y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, the points `w` of `S` have
-`X₀`-orbits crossing the level `c₀` of the record at times `σ(w) → -∞`. By
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`, near `w` the function `ε σ`, `ε`
-being the sign of the configuration, orders `S` as its orientation does. The
-coordinate is then `ε exp σ`, set to `0` at the endpoint, which has a local minimum there when
-`ε = 1` and a local maximum when `ε = -1`. Near a configuration broken at the target the crossing
-times `τ` of the level `c₁` along the orbits of `X₁` tend to `+∞`, and the coordinate is
-`-ε exp (-τ)`, with a local maximum when `ε = 1`. So the outgoing endpoints are the configurations
-broken at the source of sign `-1` and at the target of sign `1`, the incoming ones the others, and
-their equal numbers give the equality of the signed counts.
+*The coordinate at an endpoint.* Near a configuration broken at the source, through a trajectory of
+$`X_0` from $`p` to $`a` and a point $`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, the points $`w` of
+$`S` have $`X_0`-orbits crossing the level $`c_0` of the record at times $`\sigma(w) \to -\infty`.
+By {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.CrossingTime`, near $`w` the function
+$`\varepsilon \sigma`, $`\varepsilon` being the sign of the configuration, orders $`S` as its
+orientation does. The coordinate is then $`\varepsilon \exp \sigma`, set to $`0` at the endpoint,
+which has a local minimum there when $`\varepsilon = 1` and a local maximum when
+$`\varepsilon = -1`. Near a configuration broken at the target the crossing times $`\tau` of the
+level $`c_1` along the orbits of $`X_1` tend to $`+\infty`, and the coordinate is
+$`-\varepsilon \exp (-\tau)`, with a local maximum when $`\varepsilon = 1`. So the outgoing
+endpoints are the configurations broken at the source of sign $`-1` and at the target of sign $`1`,
+the incoming ones the others, and their equal numbers give the equality of the signed counts.
 
-The endpoint coordinates are built by `TauCeti.exists_orientingCoordinate_of_tendsto_atBot` and
-assembled with the coordinates of `S`, pulled back to the records, by the general constructions of
-`TauCeti.Geometry.Manifold.Boundary.EndpointCoordinate`.
+The endpoint coordinates are built by {name}`TauCeti.exists_orientingCoordinate_of_tendsto_atBot`
+and assembled with the coordinates of $`S`, pulled back to the records, by the general constructions
+of {module}`TauCeti.Geometry.Manifold.Boundary.EndpointCoordinate`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`:
 
-* `exists_isOrientingCoordinates_closure_pairRecords`: the compactified intersection is oriented
-  by coordinates with a local minimum or maximum at each broken configuration according to its
-  sign.
-* `finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`: the configurations broken
-  at the target and at the source have the same signed counts.
-* `signedMorseBoundary_comp_signedPairMap`: the integral pair map is a chain map, over every ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_isOrientingCoordinates_closure_pairRecords)}`exists_isOrientingCoordinates_closure_pairRecords`:
+  the compactified intersection is oriented by coordinates with a local minimum or maximum at each
+  broken configuration according to its sign.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign)}`finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`:
+  the configurations broken at the target and at the source have the same signed counts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap)}`signedMorseBoundary_comp_signedPairMap`:
+  the integral pair map is a chain map, over every ring.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and the signed count of the ends of the
-  one-dimensional moduli spaces) and §4.1 (the continuation map over `ℤ` is a chain map).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  one-dimensional moduli spaces) and §4.1 (the continuation map over $`\mathbb{Z}` is a chain map).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold have signs adding up to zero).
 -/
 
@@ -109,15 +118,16 @@ variable (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseSmale) (h₁ : 
 
 variable (hX₀ hX₁) in
 /-- The compactified one-dimensional intersection: the closure of the records
-(`TauCeti.IsAdaptedPseudoGradient.pairRecord`) of the points of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`. -/
+({name}`TauCeti.IsAdaptedPseudoGradient.pairRecord`) of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)`. -/
 private noncomputable abbrev pairRecordClosure (p r : M) (c₀ c₁ : ℝ) : Set (M × M × M) :=
   closure (hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r))
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The records in the compactified intersection.** In the closure of the records of the points
-of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, the records whose middle component lies in `S` form an open set,
-on which a record is the record of its middle component. The other records are those of broken
-configurations, and near every record the other records have their middle component in `S`. -/
+/-- *The records in the compactified intersection.* In the closure of the records of the points of
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)`, the records whose middle component lies in $`S` form an open
+set, on which a record is the record of its middle component. The other records are those of broken
+configurations, and near every record the other records have their middle component in $`S`. -/
 private theorem pairRecords_facts :
     IsOpen {w : pairRecordClosure hX₀ hX₁ p r c₀ c₁ |
       (w : M × M × M).2.1 ∈ hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r} ∧
@@ -148,10 +158,10 @@ private theorem pairRecords_facts :
     exact (Flow.disjoint_stableSet (x := (x.1 : M)) (y := r)
       (fun hbr' ↦ by rw [hbr'] at hbr; omega)).notMem_of_mem_left hy.2 hwS.2
 
-/-- Coordinates of the records near the records of points of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, read
-through functions `g z` on `M`: for each such record `z`, the function `w ↦ g z.2.1 w.2.1` is
-continuous and injective on an open neighbourhood `Uref z` of `z` made of records of points of
-`S`. -/
+/-- Coordinates of the records near the records of points of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)`,
+read through functions $`g(z)` on {lean}`M`: for each such record $`z`, the function
+{lean}`fun (z w : M × M × M) ↦ g z.2.1 w.2.1` is continuous and injective on an open neighbourhood
+$`\operatorname{Uref}(z)` of $`z` made of records of points of $`S`. -/
 private abbrev IsRecordCoordinates (g : M → M → ℝ)
     (Uref : pairRecordClosure hX₀ hX₁ p r c₀ c₁ → Set (pairRecordClosure hX₀ hX₁ p r c₀ c₁)) :
     Prop :=
@@ -159,13 +169,15 @@ private abbrev IsRecordCoordinates (g : M → M → ℝ)
     (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r) g Uref
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **Coordinates at the endpoints of the compactified intersection.** Let `g z` be functions
-increasing along the orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)` at each point `z` of `S`,
-whose pullbacks are coordinates of the records near the records of points of `S`. Every record `x`
-whose middle component is not in `S` has a coordinate `ψ`, continuous and injective near it,
-ordering the records near every other nearby record `z` as `g z.2.1` does. If `x` records a
-configuration broken at the source, of sign `ε`, then `ψ` has a local minimum at `x` if `ε = 1`
-and a local maximum if `ε = -1`; at a configuration broken at the target, the other way round. -/
+/-- *Coordinates at the endpoints of the compactified intersection.* Let $`g(z)` be functions
+increasing along the orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)` at each point $`z` of
+$`S`, whose pullbacks are coordinates of the records near the records of points of $`S`. Every
+record {lean}`x` whose middle component is not in $`S` has a coordinate $`\psi`, continuous and
+injective near it, ordering the records near every other nearby record $`z` as
+{lean}`fun z : M × M × M ↦ g z.2.1` does. If {lean}`x` records a configuration broken at the source,
+of sign $`\varepsilon`, then $`\psi` has a local minimum at {lean}`x` if $`\varepsilon = 1` and a
+local maximum if $`\varepsilon = -1`; at a configuration broken at the target, the other way round.
+-/
 private theorem exists_coordinate_of_notMem {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart r)
       hf₀ (𝔬₀.orientation p) (𝔬₁.orientation r) (hind.trans (add_comm _ _)) g)
@@ -258,12 +270,12 @@ private theorem exists_coordinate_of_notMem {g : M → M → ℝ}
       exact ⟨fun h' ↦ hmax (by simp [h']), fun h' ↦ hmin (by simp [h'])⟩
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The compactified intersection is oriented.** The closure of the records of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is oriented by coordinates (`TauCeti.IsOrientingCoordinates`)
-extending the orientation of the intersection given by `𝔬₀` and `𝔬₁`. At the record of a
-configuration broken at the source, the coordinate has a local minimum when the sign of the
-configuration is `1` and a local maximum when it is `-1`; at the record of a configuration broken
-at the target, the other way round. -/
+/-- *The compactified intersection is oriented.* The closure of the records of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` is oriented by coordinates
+({name}`TauCeti.IsOrientingCoordinates`) extending the orientation of the intersection given by
+{lean}`𝔬₀` and {lean}`𝔬₁`. At the record of a configuration broken at the source, the coordinate has
+a local minimum when the sign of the configuration is $`1` and a local maximum when it is $`-1`; at
+the record of a configuration broken at the target, the other way round. -/
 theorem exists_isOrientingCoordinates_closure_pairRecords :
     ∃ (U : closure (hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)) →
         Set (closure (hX₀.pairRecord hX₁ c₀ c₁ ''
@@ -301,11 +313,11 @@ theorem exists_isOrientingCoordinates_closure_pairRecords :
       (isIncreasingAlongOrientation_of_forall_mem hg.mem hgp hG) hUref x hx
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **Local models of the compactified intersection.** The closure of the records of the points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is compact; its points recording broken configurations have half-open
-charts sending `0` to them, the others have neighbourhoods homeomorphic to open sets of `ℝ`, and
-the records of broken configurations are those of `morseSourceBrokenPairSet` and
-`morseTargetBrokenPairSet`. -/
+/-- *Local models of the compactified intersection.* The closure of the records of the points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` is compact; its points recording broken configurations have
+half-open charts sending $`0` to them, the others have neighbourhoods homeomorphic to open sets of
+$`\mathbb{R}`, and the records of broken configurations are those of
+{name}`morseSourceBrokenPairSet` and {name}`morseTargetBrokenPairSet`. -/
 private theorem pairRecordClosure_localModels :
     CompactSpace (pairRecordClosure hX₀ hX₁ p r c₀ c₁) ∧
     (∀ x ∈ ((↑) ⁻¹' (hX₀.sourceBrokenRecords hX₁ p r c₀ c₁ ∪
@@ -341,10 +353,10 @@ private theorem pairRecordClosure_localModels :
       hX₀.targetBrokenRecords_eq_image hX₁ hc₁ hgap₁]
 
 include h h₀ h₁ hf₀ hf₁ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The oriented count of the broken configurations.** The configurations broken at the source of
-sign `-1` and those broken at the target of sign `1`, where the orientation of the compactified
-intersection points out, are as many as those broken at the source of sign `1` and at the target of
-sign `-1`, where it points in. -/
+/-- *The oriented count of the broken configurations.* The configurations broken at the source of
+sign $`-1` and those broken at the target of sign $`1`, where the orientation of the compactified
+intersection points out, are as many as those broken at the source of sign $`1` and at the target of
+sign $`-1`, where it points in. -/
 private theorem ncard_add_ncard_eq_ncard_add_ncard :
     {c ∈ hX₀.morseSourceBrokenPairSet hX₁ p r |
           hX₀.sourceBrokenPairSign hX₁ 𝔬₀ 𝔬₁ p r c = -1}.ncard +
@@ -414,13 +426,14 @@ variable (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseSmale) (h₁ : 
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 include h h₀ h₁ hf₀ hf₁
 
-/-- **Broken configurations of a Morse–Smale pair cancel with signs.** Let `(X₀, X₁)` be a
+/-- *Broken configurations of a Morse–Smale pair cancel with signs.* Let $`(X_0, X_1)` be a
 Morse–Smale pair of Morse–Smale pseudo-gradients adapted to Morse functions on a compact
-boundaryless manifold, with orientation data `𝔬₀` and `𝔬₁`. Between any critical point `p` of `f₀`
-and any critical point `r` of `f₁`, the signs of the configurations broken at the target and of
-those broken at the source have the same sum. When `ind p = ind r + 1` these configurations are the
-endpoints of the compactified one-dimensional intersection `W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, oriented
-by `𝔬₀` and `𝔬₁`; the sign of a configuration says whether the orientation points into the
+boundaryless manifold, with orientation data {lean}`𝔬₀` and {lean}`𝔬₁`. Between any critical point
+{lean}`p` of {lean}`f₀` and any critical point {lean}`r` of {lean}`f₁`, the signs of the
+configurations broken at the target and of those broken at the source have the same sum. When
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1` these configurations are the endpoints of the
+compactified one-dimensional intersection $`W^u_{X_0}(p) \cap W^s_{X_1}(r)`, oriented by {lean}`𝔬₀`
+and {lean}`𝔬₁`; the sign of a configuration says whether the orientation points into the
 intersection or out of it there, and the two kinds of endpoints are equally many. -/
 theorem finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁) :
@@ -447,10 +460,10 @@ theorem finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign
       fun x hx ↦ h.sourceBrokenPairSign_eq_one_or_eq_neg_one h₀ hf₀ hx]
   omega
 
-/-- **The integral pair map is a chain map.** For a Morse–Smale pair `(X₀, X₁)` of Morse–Smale
+/-- *The integral pair map is a chain map.* For a Morse–Smale pair $`(X_0, X_1)` of Morse–Smale
 pseudo-gradients adapted to Morse functions on a compact boundaryless manifold, and any orientation
-data, the signed pair map with coefficients in any ring `R` commutes with the integral Morse
-boundaries: `∂₁ ∘ Φ = Φ ∘ ∂₀`. -/
+data, the signed pair map with coefficients in any ring {lean}`R` commutes with the integral Morse
+boundaries: $`\partial_1 \circ \Phi = \Phi \circ \partial_0`. -/
 theorem signedMorseBoundary_comp_signedPairMap {R : Type*} [Ring R] :
     hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R =
       hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R :=

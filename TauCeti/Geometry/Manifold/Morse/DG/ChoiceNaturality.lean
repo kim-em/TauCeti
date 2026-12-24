@@ -9,60 +9,67 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Twisted
 public import TauCeti.Geometry.Manifold.Morse.DG.Classical
 public import TauCeti.Geometry.Manifold.Morse.DG.CollapseMap
 public import TauCeti.Geometry.Manifold.Morse.DG.LocalSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical recovery is natural in the choices
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
 pseudo-gradient satisfying the Morse–Smale condition. Its DG Morse complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) depends on two choices: a twisting chain system
-`S` on the trajectory spaces, and a map `θ : M → Y` sending every critical point to `y₀`, through
-which the trajectories are evaluated into Moore loops. Changing either choice is compared by a
-continuation map: a homotopy `T` from `S` to `S'` gives the continuation isomorphism
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy`, and a homotopy `H` from `θ₀` to `θ₁`
-(with a marked homotopy of `S`) gives the continuation map
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`. For a local system `L` on `Y`, read at
-`y₀` as a DG local system concentrated in degree zero, the DG Morse complex is the Morse complex
-with coefficients in `θ^* L`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`).
-This file shows that this classical recovery is natural in both choices.
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplex`) depends on two choices: a twisting chain
+system $`S` on the trajectory spaces, and a map $`\theta : M \to Y` sending every critical point to
+$`y_0`, through which the trajectories are evaluated into Moore loops. Changing either choice is
+compared by a continuation map: a homotopy $`T` from $`S` to $`S'` gives the continuation
+isomorphism {name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfHomotopy`, and a homotopy $`H`
+from $`\theta_0` to $`\theta_1` (with a marked homotopy of $`S`) gives the continuation map
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexCollapseHom`. For a local system $`L` on $`Y`,
+read at $`y_0` as a DG local system concentrated in degree zero, the DG Morse complex is the Morse
+complex with coefficients in $`\theta^* L`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`). This file shows
+that this classical recovery is natural in both choices.
 
-* **The degree-zero continuation cocycles.** The image in the group ring `R[π₁(Y, y₀)]` of the
-  continuation cocycle `1 + q_* h` of a homotopy of chain systems is the identity matrix
-  (`IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν`): the chains `h x y`
-  have positive dimension when `ind x > ind y`, and vanish otherwise, the trajectory spaces being
-  empty. The image of the continuation cocycle of a homotopy `H` of collapse maps is the diagonal
-  matrix of the classes of the tracks `t ↦ H (t, x)` at the critical points
-  (`IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν`), for the same reason.
-* **Changing the chain system.** Through the classical recovery for `S` and for `S'`, the
-  continuation isomorphism of `T` is the identity of the Morse complex with coefficients in `θ^* L`
-  (`IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`). When
-  `Y = M` and `θ` is homotopic to the identity, the same holds for the identification with the
-  Morse complex with coefficients in `L` itself
-  (`IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom`).
-* **Changing the collapse map.** Through the classical recovery for `θ₀` and for `θ₁`, the
-  continuation map of `H` is the map of Morse complexes induced by the isomorphism
-  `θ₀^* L ≅ θ₁^* L` given by transport along the tracks of `H`
-  (`LocalCoefficientSystem.pullbackHomotopyIso`,
-  `IsMorseSmale.dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom`). The track at a
-  critical point is a loop at `y₀`, and its point chain acts on the fibre `L(y₀)` by transport along
-  the track itself.
+* *The degree-zero continuation cocycles.* The image in the group ring $`R[\pi_1(Y, y_0)]` of the
+  continuation cocycle {forward_lean}`1 + q_* h` of a homotopy of chain systems is the identity
+  matrix
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν)}`IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν`):
+  the chains $`h(x, y)` have positive dimension when
+  $`\operatorname{ind}(x) > \operatorname{ind}(y)`, and vanish otherwise, the trajectory spaces
+  being empty. The image of the continuation cocycle of a homotopy $`H` of collapse maps is the
+  diagonal matrix of the classes of the tracks $`t \mapsto H (t, x)` at the critical points
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν)}`IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν`),
+  for the same reason.
+* *Changing the chain system.* Through the classical recovery for $`S` and for $`S'`, the
+  continuation isomorphism of $`T` is the identity of the Morse complex with coefficients in
+  $`\theta^* L`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom)}`IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`).
+  When $`Y = M` and $`\theta` is homotopic to the identity, the same holds for the identification
+  with the Morse complex with coefficients in $`L` itself
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom)}`IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom`).
+* *Changing the collapse map.* Through the classical recovery for $`\theta_0` and for $`\theta_1`,
+  the continuation map of $`H` is the map of Morse complexes induced by the isomorphism
+  $`\theta_0^* L \cong \theta_1^* L` given by transport along the tracks of $`H`
+  ({name (full := TauCeti.LocalCoefficientSystem.pullbackHomotopyIso)}`LocalCoefficientSystem.pullbackHomotopyIso`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom)}`IsMorseSmale.dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom`).
+  The track at a critical point is a loop at $`y_0`, and its point chain acts on the fibre $`L(y_0)`
+  by transport along the track itself.
 
 So DG Morse homology with coefficients concentrated in degree zero is Morse homology with local
 coefficients, compatibly with the identifications of the DG Morse complexes for different choices.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν`,
-  `loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν`: the degree-zero truncations of the two
-  continuation cocycles.
-* `dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`,
-  `dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom`: classical recovery
-  does not depend on the chain system.
-* `dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom`: classical recovery carries the
-  change of collapse map to transport along the homotopy.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν)}`loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν)}`loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν`:
+  the degree-zero truncations of the two continuation cocycles.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom)}`dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom)}`dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom`:
+  classical recovery does not depend on the chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom)}`dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom`:
+  classical recovery carries the change of collapse map to transport along the homotopy.
 
 ## References
 
@@ -101,8 +108,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (L : LocalCoefficientSystem.{u, u, w} R Y)
 
 omit [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] in
-/-- The degree-zero truncation of the push-forward of a homogeneous chain of degree `k` into the
-Moore loops vanishes when `k ≠ 0`, and also when `k = 0` if the source space is empty. -/
+/-- The degree-zero truncation of the push-forward of a homogeneous chain of degree {lean}`k` into
+the Moore loops vanishes when $`k \ne 0`, and also when $`k = 0` if the source space is empty. -/
 private theorem loopChainToGroupAlgebra_cubicalChainSumMap_eq_zero {Z : Type*}
     [TopologicalSpace Z] (q : C(Z, MooreLoopSpace Y y₀)) {k : ℤ}
     {a : normalizedCubicalChainAlgebra Z R} (ha : a ∈ cubicalChainGrading Z R k)
@@ -114,11 +121,12 @@ private theorem loopChainToGroupAlgebra_cubicalChainSumMap_eq_zero {Z : Type*}
   · exact loopChainToGroupAlgebra_eq_zero_of_mem hk (cubicalChainSumMap_mem _ ha)
 
 include h in
-/-- **The continuation cocycle of a homotopy of chain systems is the identity in degree zero.**
-Under the Morse–Smale condition, the image in the group ring `R[π₁(Y, y₀)]` of the continuation
-cocycle `1 + q_* h` of a homotopy `T` between chain systems graded by the Morse index is the
-identity matrix: the chain `h x y` has positive dimension when `ind x > ind y`, and the trajectory
-space from `x` to `y` is empty otherwise. -/
+/-- *The continuation cocycle of a homotopy of chain systems is the identity in degree zero.* Under
+the Morse–Smale condition, the image in the group ring $`R[\pi_1(Y, y_0)]` of the continuation
+cocycle {forward_lean}`1 + q_* h` of a homotopy {lean}`T` between chain systems graded by the Morse
+index is the identity matrix: the chain $`h(x, y)` has positive dimension when
+$`\operatorname{ind}(x) > \operatorname{ind}(y)`, and the trajectory space from {lean}`x` to
+{lean}`y` is empty otherwise. -/
 theorem loopChainToGroupAlgebra_barraudCorneaContinuationCocycle_ν (T : S.Homotopy S')
     (x y : criticalPoints 𝓘(ℝ, E) f) :
     loopChainToGroupAlgebra Y y₀ R ((hX.barraudCorneaContinuationCocycle hf hdense hθ hc T).ν x y) =
@@ -158,13 +166,14 @@ variable (𝔬 : MorseOrientation f X)
       hX.trajectorySign (𝔬.chart x) (𝔬.chart y) (𝔬.orientation x) (𝔬.orientation y) hxy
         (h.morseBrokenTrajectorySpaceEquivSlice hf (hdense x y) hxy w))
 
-/-- **Classical recovery does not depend on the chain system.** Under the Morse–Smale condition,
-let `S` and `S'` be twisting chain systems graded by the Morse index that give each trajectory
-between critical points of consecutive index its sign for the orientations `𝔬`, and `T` a homotopy
-from `S` to `S'`. For a local system `L` on `Y`, read at `y₀` as a DG local system concentrated in
-degree zero, the continuation isomorphism of `T` followed by the classical recovery for `S'` is the
-classical recovery for `S`: through the two identifications with the Morse complex with
-coefficients in `θ^* L`, the continuation isomorphism is the identity. -/
+/-- *Classical recovery does not depend on the chain system.* Under the Morse–Smale condition, let
+{lean}`S` and {lean}`S'` be twisting chain systems graded by the Morse index that give each
+trajectory between critical points of consecutive index its sign for the orientations {lean}`𝔬`, and
+{lean}`T` a homotopy from {lean}`S` to {lean}`S'`. For a local system {lean}`L` on {lean}`Y`, read
+at {lean}`y₀` as a DG local system concentrated in degree zero, the continuation isomorphism of
+{lean}`T` followed by the classical recovery for {lean}`S'` is the classical recovery for {lean}`S`:
+through the two identifications with the Morse complex with coefficients in $`\theta^* L`, the
+continuation isomorphism is the identity. -/
 @[reassoc]
 theorem dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom (T : S.Homotopy S') :
     (hX.dgMorseComplexIsoOfHomotopy hf hdense hθ hc h T (classicalDGLocalSystem y₀ L)).hom ≫
@@ -187,11 +196,12 @@ variable {θ₀ θ₁ : C(M, Y)} (hθ₀ : ∀ x : criticalPoints 𝓘(ℝ, E) f
   (hθ₁ : ∀ x : criticalPoints 𝓘(ℝ, E) f, θ₁ x = y₀) (H : θ₀.Homotopy θ₁)
 
 include h in
-/-- **The continuation cocycle of a homotopy of collapse maps in degree zero.** Under the
-Morse–Smale condition, the image in the group ring `R[π₁(Y, y₀)]` of the continuation cocycle of a
-homotopy `H` from `θ₀` to `θ₁` is the diagonal matrix of the classes of the tracks of `H` at the
-critical points, loops at `y₀`: the chains of the marked homotopy have positive dimension when
-`ind x > ind y`, and the marked trajectory space from `x` to `y` is empty otherwise. -/
+/-- *The continuation cocycle of a homotopy of collapse maps in degree zero.* Under the Morse–Smale
+condition, the image in the group ring $`R[\pi_1(Y, y_0)]` of the continuation cocycle of a homotopy
+{lean}`H` from {lean}`θ₀` to {lean}`θ₁` is the diagonal matrix of the classes of the tracks of
+{lean}`H` at the critical points, loops at {lean}`y₀`: the chains of the marked homotopy have
+positive dimension when $`\operatorname{ind}(x) > \operatorname{ind}(y)`, and the marked trajectory
+space from {lean}`x` to {lean}`y` is empty otherwise. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCollapseCocycle_ν
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -229,8 +239,9 @@ private theorem continuationMap_barraudCorneaCollapseCocycle_ν
   simp [classicalGroupAlgebraAction_op_apply]
 
 include h in
-/-- Read in the fibres at the critical points, the continuation map of a homotopy `H` of collapse
-maps on the fibre of a classical local system is transport along the paths `t ↦ H (t, x)`. -/
+/-- Read in the fibres at the critical points, the continuation map of a homotopy {lean}`H` of
+collapse maps on the fibre of a classical local system is transport along the paths
+$`t \mapsto H (t, x)`. -/
 private theorem criticalPointsFiberTransportEquiv_continuationMap_barraudCorneaCollapseCocycle_ν
     (T : S.MarkedHomotopy
       (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense hc))
@@ -265,14 +276,15 @@ variable (𝔬 : MorseOrientation f X)
       hX.trajectorySign (𝔬.chart x) (𝔬.chart y) (𝔬.orientation x) (𝔬.orientation y) hxy
         (h.morseBrokenTrajectorySpaceEquivSlice hf (hdense x y) hxy w))
 
-/-- **Classical recovery carries the change of collapse map to transport along the homotopy.**
-Under the Morse–Smale condition, let `S` be a twisting chain system graded by the Morse index that
+/-- *Classical recovery carries the change of collapse map to transport along the homotopy.* Under
+the Morse–Smale condition, let {lean}`S` be a twisting chain system graded by the Morse index that
 gives each trajectory between critical points of consecutive index its sign for the orientations
-`𝔬`, `H` a homotopy from `θ₀` to `θ₁`, and `T` a marked homotopy of `S`. For a local system `L` on
-`Y`, read at `y₀` as a DG local system concentrated in degree zero, the continuation map of `H`
-followed by the classical recovery for `θ₁` is the classical recovery for `θ₀` followed by the map
-of Morse complexes induced by the isomorphism `θ₀^* L ≅ θ₁^* L` of transport along the paths
-`t ↦ H (t, x)` (`TauCeti.LocalCoefficientSystem.pullbackHomotopyIso`). -/
+{lean}`𝔬`, {lean}`H` a homotopy from {lean}`θ₀` to {lean}`θ₁`, and {lean}`T` a marked homotopy of
+{lean}`S`. For a local system {lean}`L` on {lean}`Y`, read at {lean}`y₀` as a DG local system
+concentrated in degree zero, the continuation map of {lean}`H` followed by the classical recovery
+for {lean}`θ₁` is the classical recovery for {lean}`θ₀` followed by the map of Morse complexes
+induced by the isomorphism $`\theta_0^* L \cong \theta_1^* L` of transport along the paths
+$`t \mapsto H (t, x)` ({name}`TauCeti.LocalCoefficientSystem.pullbackHomotopyIso`). -/
 @[reassoc]
 theorem dgMorseComplexCollapseHom_comp_dgMorseComplexClassicalIso_hom
     (T : S.MarkedHomotopy
@@ -337,13 +349,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
         (h.morseBrokenTrajectorySpaceEquivSlice hf (hdense x y) hxy w))
   (H : θ.Homotopy (ContinuousMap.id M)) (L : LocalCoefficientSystem.{u, u, w} R (TopCat.of M))
 
-/-- **Classical recovery on the manifold does not depend on the chain system.** Under the
-Morse–Smale condition, let the Barraud–Cornea cocycles be evaluated into the Moore loops of `M`
-through a map `θ : M → M` homotopic to the identity by `H`, and let `T` be a homotopy between
-chain systems `S` and `S'` as in
-`dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`. For a local system `L` on
-`M`, the continuation isomorphism of `T` followed by the identification of the DG Morse complex of
-`S'` with the Morse complex with coefficients in `L` is that identification for `S`. -/
+/-- *Classical recovery on the manifold does not depend on the chain system.* Under the Morse–Smale
+condition, let the Barraud–Cornea cocycles be evaluated into the Moore loops of {lean}`M` through a
+map $`\theta : M \to M` homotopic to the identity by {lean}`H`, and let {lean}`T` be a homotopy
+between chain systems {lean}`S` and {lean}`S'` as in
+{name}`dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalIso_hom`. For a local system
+{lean}`L` on {lean}`M`, the continuation isomorphism of {lean}`T` followed by the identification of
+the DG Morse complex of {lean}`S'` with the Morse complex with coefficients in {lean}`L` is that
+identification for {lean}`S`. -/
 @[reassoc]
 theorem dgMorseComplexIsoOfHomotopy_hom_comp_dgMorseComplexClassicalHomotopyIso_hom
     (T : S.Homotopy S') :

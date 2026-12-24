@@ -12,102 +12,116 @@ import TauCeti.Algebra.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle
 import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 import TauCeti.Geometry.Manifold.Morse.Examples.Circle.PseudoGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Barraud–Cornea cocycle of the height function of the circle
 
-The cosine `circleCos` is the height function of the circle `S¹ = ℝ ⧸ 2πℤ`, with its maximum at
-`0` and its minimum at `π`. This file computes the trajectory space from the maximum to the
-minimum for every adapted pseudo-gradient, and the degree-zero entry of the Barraud–Cornea cocycle
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) between them: its image in the group ring
-of the fundamental group is `∑_ε r_ε [θ ∘ γ_ε]`, the sum of the classes of the loops traced along
-the two half-circles `γ_ε`, weighted by the coefficients `r_ε` of the two trajectories. When both
-coefficients are `1`, as in the mod-two fundamental chain, it is `(1 + t) g`, with `t` the image of
-a generator of `π₁(S¹)`. For `g = 1` and coefficients mod two this is the twisted Morse
-differential `1 + t` of the circle, with its `π₁`-monodromy, which the classical mod-two Morse
-differential `1 + 1 = 0` forgets.
+The cosine {forward_lean (ns := TauCeti.IsAdaptedPseudoGradient)}`circleCos` is the height function
+of the circle $`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, with its maximum at $`0` and its minimum at
+$`\pi`. This file computes the trajectory space from the maximum to the minimum for every adapted
+pseudo-gradient, and the degree-zero entry of the Barraud–Cornea cocycle
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle`) between them: its image in the group
+ring of the fundamental group is
+$`\sum_{\varepsilon} r_{\varepsilon} [\theta \circ \gamma_{\varepsilon}]`, the sum of the classes of
+the loops traced along the two half-circles $`\gamma_{\varepsilon}`, weighted by the coefficients
+$`r_{\varepsilon}` of the two trajectories. When both coefficients are $`1`, as in the mod-two
+fundamental chain, it is $`(1 + t) g`, with $`t` the image of a generator of $`\pi_1(S^1)`. For
+$`g = 1` and coefficients mod two this is the twisted Morse differential $`1 + t` of the circle,
+with its $`\pi_1`-monodromy, which the classical mod-two Morse differential $`1 + 1 = 0` forgets.
 
-* **The two half-circles.** The Moore path `circleCosHalfPath ε`, `ε = ±1`, is at the angle
-  `ε · arccos (1 - t)` at time `t`, so that the cosine decreases along it at unit speed from `1`
-  to `-1`; it runs through the upper half-circle for `ε = 1` and through the lower one for
-  `ε = -1`.
-* **Every trajectory from the maximum to the minimum is a half-circle.** A broken trajectory from
-  `0` to `π`, parametrized by the values of the cosine, is at a point with `cos = 1 - t` at time
-  `t`, that is at one of the two angles `± arccos (1 - t)`
-  (`TauCeti.eq_or_eq_neg_arccos_of_circleCos_eq`). These two angles differ for `0 < t < 2`, so by
-  connectedness of `(0, 2)` the path follows one half-circle throughout
-  (`IsAdaptedPseudoGradient.exists_morseLevelPath_eq_circleCosHalfPath`). Only the values of the
-  cosine along the path enter, not the Morse–Smale condition.
-* **Both half-circles occur.** The midpoints `± π / 2` of the half-circles lie on trajectories from
-  `0` to `π`, since every point other than `0` and `π` does
-  (`IsAdaptedPseudoGradient.circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet`).
-  Recording these trajectories on the levels of `c` gives two points of the trajectory space
-  (`IsAdaptedPseudoGradient.circleCosTrajectory`), whose Moore paths are the two half-circles
-  (`IsAdaptedPseudoGradient.morseLevelPath_circleCosTrajectory`). A record is determined by its
-  Moore path (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_injective`), so when the levels of
-  `c` are dense in `(-1, 1)` these are all the points of the trajectory space, and they are
-  distinct (`IsAdaptedPseudoGradient.bijective_circleCosTrajectory`). No trajectory of the cosine
-  breaks, since none of its critical values lies strictly between two others
-  (`IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_circleCos_eq_empty`).
-* **The degree-zero entry of the cocycle.** For a map `θ` from the circle to `Y` sending `0` and
-  `π` to `y₀`, the image in `R[π₁(Y, y₀)]` of the entry of the Barraud–Cornea cocycle of a
-  twisting chain system `S` at `(0, π)` is `∑_ε r_ε [θ ∘ γ_ε]`, over the loops traced by `θ`
-  along the two half-circles (`TauCeti.circleCosHalfLoop`), weighted by the coefficients of the
-  two trajectories in `S`
-  (`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos`).
-* **The two loops differ by a generator.** The lower half-circle followed by the upper one run
-  backwards is a loop once around the circle (`TauCeti.circleCosLoop`), whose class has winding
-  number `1` (`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). The class of the lower
-  half-loop is its image under `θ` times the class of the upper half-loop
-  (`TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one`). So when `S` gives both trajectories
-  the coefficient `1`, as the mod-two fundamental chain of the two-point trajectory space does,
-  the entry is `(1 + t) g`, with `g` the class of the upper half-loop and `t` the image under `θ`
-  of the generator
-  (`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul`).
-  When `S` gives them opposite coefficients `r` and `-r`, the entry is `(1 - t) g r`
-  (`..._eq_one_sub_mul`).
-  When `θ` is constant on the upper half-circle, as the collapse of an embedded tree through the
-  critical points along it is, the upper half-loop is constant, so `g = 1`
-  (`TauCeti.fundamentalGroupHom_circleCosHalfLoop_one_eq_one`) and the entry is `1 + t`.
-* **The loop around the circle generates.** For `Y` the circle itself, the class of the loop once
-  around the circle generates `π₁(S¹, 0)` and has infinite order
-  (`TauCeti.zpowers_fundamentalGroupHom_circleCosLoop`,
-  `TauCeti.not_isOfFinOrder_fundamentalGroupHom_circleCosLoop`).
+* *The two half-circles.* The Moore path
+  {forward_lean (ns := TauCeti.IsAdaptedPseudoGradient)}`circleCosHalfPath ε`,
+  $`\varepsilon = \pm1`, is at the angle $`\varepsilon \cdot \operatorname{arccos}(1 - t)` at time
+  $`t`, so that the cosine decreases along it at unit speed from $`1` to $`-1`; it runs through the
+  upper half-circle for $`\varepsilon = 1` and through the lower one for $`\varepsilon = -1`.
+* *Every trajectory from the maximum to the minimum is a half-circle.* A broken trajectory from $`0`
+  to $`\pi`, parametrized by the values of the cosine, is at a point with $`\cos = 1 - t` at time
+  $`t`, that is at one of the two angles $`\pm \operatorname{arccos}(1 - t)`
+  ({name}`TauCeti.eq_or_eq_neg_arccos_of_circleCos_eq`). These two angles differ for $`0 < t < 2`,
+  so by connectedness of $`(0, 2)` the path follows one half-circle throughout
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLevelPath_eq_circleCosHalfPath)}`IsAdaptedPseudoGradient.exists_morseLevelPath_eq_circleCosHalfPath`).
+  Only the values of the cosine along the path enter, not the Morse–Smale condition.
+* *Both half-circles occur.* The midpoints $`\pm \pi / 2` of the half-circles lie on trajectories
+  from $`0` to $`\pi`, since every point other than $`0` and $`\pi` does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet)}`IsAdaptedPseudoGradient.circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet`).
+  Recording these trajectories on the levels of $`c` gives two points of the trajectory space
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosTrajectory)}`IsAdaptedPseudoGradient.circleCosTrajectory`),
+  whose Moore paths are the two half-circles
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_circleCosTrajectory)}`IsAdaptedPseudoGradient.morseLevelPath_circleCosTrajectory`).
+  A record is determined by its Moore path
+  ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath_injective`), so when the levels of $`c` are
+  dense in $`(-1, 1)` these are all the points of the trajectory space, and they are distinct
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.bijective_circleCosTrajectory)}`IsAdaptedPseudoGradient.bijective_circleCosTrajectory`).
+  No trajectory of the cosine breaks, since none of its critical values lies strictly between two
+  others
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_circleCos_eq_empty)}`IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_circleCos_eq_empty`).
+* *The degree-zero entry of the cocycle.* For a map $`\theta` from the circle to $`Y` sending $`0`
+  and $`\pi` to $`y_0`, the image in $`R[\pi_1(Y, y_0)]` of the entry of the Barraud–Cornea cocycle
+  of a twisting chain system $`S` at $`(0, \pi)` is
+  $`\sum_{\varepsilon} r_{\varepsilon} [\theta \circ \gamma_{\varepsilon}]`, over the loops traced
+  by $`\theta` along the two half-circles ({forward}`TauCeti.circleCosHalfLoop`), weighted by the
+  coefficients of the two trajectories in $`S`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos)}`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos`).
+* *The two loops differ by a generator.* The lower half-circle followed by the upper one run
+  backwards is a loop once around the circle ({forward}`TauCeti.circleCosLoop`), whose class has
+  winding number $`1` ({forward}`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). The
+  class of the lower half-loop is its image under $`\theta` times the class of the upper half-loop
+  ({forward}`TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one`). So when $`S` gives both
+  trajectories the coefficient $`1`, as the mod-two fundamental chain of the two-point trajectory
+  space does, the entry is $`(1 + t) g`, with $`g` the class of the upper half-loop and $`t` the
+  image under $`\theta` of the generator
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul)}`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul`).
+  When $`S` gives them opposite coefficients $`r` and $`-r`, the entry is $`(1 - t) g r`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul)}`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul`).
+  When $`\theta` is constant on the upper half-circle, as the collapse of an
+  embedded tree through the critical points along it is, the upper half-loop is constant, so
+  $`g = 1` ({forward}`TauCeti.fundamentalGroupHom_circleCosHalfLoop_one_eq_one`) and the entry is
+  $`1 + t`.
+* *The loop around the circle generates.* For $`Y` the circle itself, the class of the loop once
+  around the circle generates $`\pi_1(S^1, 0)` and has infinite order
+  ({forward}`TauCeti.zpowers_fundamentalGroupHom_circleCosLoop`,
+  {forward}`TauCeti.not_isOfFinOrder_fundamentalGroupHom_circleCosLoop`).
 
-The lemmas in the namespace `TauCeti.IsAdaptedPseudoGradient` are abbreviated above.
+The lemmas in the namespace {name}`TauCeti.IsAdaptedPseudoGradient` are abbreviated above.
 
 ## Main definitions
 
-* `TauCeti.circleCosHalfPath`: the two half-circles, parametrized by the values of the cosine.
-* `TauCeti.circleCosHalfLoop`: the loops traced along them by a map from the circle.
-* `TauCeti.circleCosLoop`: the loop once around the circle.
-* `TauCeti.IsAdaptedPseudoGradient.circleCosTrajectory`: the two trajectories from the maximum to
-  the minimum, as points of the trajectory space.
+* {forward}`TauCeti.circleCosHalfPath`: the two half-circles, parametrized by the values of the
+  cosine.
+* {forward}`TauCeti.circleCosHalfLoop`: the loops traced along them by a map from the circle.
+* {forward}`TauCeti.circleCosLoop`: the loop once around the circle.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.circleCosTrajectory`: the two trajectories from the
+  maximum to the minimum, as points of the trajectory space.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_morseLevelPath_eq_circleCosHalfPath`: every broken
-  trajectory from the maximum to the minimum runs along a half-circle.
-* `TauCeti.IsAdaptedPseudoGradient.bijective_circleCosTrajectory`: the trajectory space from the
-  maximum to the minimum consists of the two trajectories through the half-circles.
-* `TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`: the loop around the circle has winding
-  number one.
-* `TauCeti.zpowers_fundamentalGroupHom_circleCosLoop`,
-  `TauCeti.not_isOfFinOrder_fundamentalGroupHom_circleCosLoop`: the loop around the circle
-  generates `π₁(S¹, 0)` and has infinite order.
-* `TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one`: the two half-loops differ by the loop
-  around the circle.
-* `TauCeti.fundamentalGroupHom_circleCosHalfLoop_one_eq_one`,
-  `TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one_eq_one`: the upper (lower) half-loop of a
-  map constant on the upper (lower) half-circle is trivial.
-* `TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos`,
-  `..._eq_mul` and `..._eq_one_sub_mul`: the degree-zero entry of the Barraud–Cornea cocycle from
-  the maximum to the minimum, in general, for the coefficients `1` and for opposite coefficients
-  `r` and `-r`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_morseLevelPath_eq_circleCosHalfPath`: every
+  broken trajectory from the maximum to the minimum runs along a half-circle.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.bijective_circleCosTrajectory`: the trajectory space
+  from the maximum to the minimum consists of the two trajectories through the half-circles.
+* {forward}`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`: the loop around the circle has
+  winding number one.
+* {forward}`TauCeti.zpowers_fundamentalGroupHom_circleCosLoop`,
+  {forward}`TauCeti.not_isOfFinOrder_fundamentalGroupHom_circleCosLoop`: the loop around the circle
+  generates $`\pi_1(S^1, 0)` and has infinite order.
+* {forward}`TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one`: the two half-loops differ by the
+  loop around the circle.
+* {forward}`TauCeti.fundamentalGroupHom_circleCosHalfLoop_one_eq_one`,
+  {forward}`TauCeti.fundamentalGroupHom_circleCosHalfLoop_neg_one_eq_one`: the upper (lower)
+  half-loop of a map constant on the upper (lower) half-circle is trivial.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos`,
+  {name}`TauCeti.IsAdaptedPseudoGradient` and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul)}`IsAdaptedPseudoGradient.loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul`:
+  the degree-zero entry of the
+  Barraud–Cornea cocycle from the maximum to the minimum, in general, for the coefficients $`1` and
+  for opposite coefficients $`r` and $`-r`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3 and 5.
@@ -126,10 +140,11 @@ local instance morseDGCircleTwoPiPos : Fact (0 < 2 * π) := ⟨Real.two_pi_pos�
 
 /-! ### The two half-circles -/
 
-/-- **The half-circle along which the cosine decreases at unit speed.** The Moore path of
-length `2` from `0` to `π` on the circle `ℝ ⧸ 2πℤ` which is at the angle `ε · arccos (1 - t)` at
-time `t`, so that the cosine takes the value `1 - t` there. It runs through the upper half-circle
-`[0, π]` for `ε = 1` and through the lower half-circle `[-π, 0]` for `ε = -1`. -/
+/-- *The half-circle along which the cosine decreases at unit speed.* The Moore path of length $`2`
+from $`0` to $`\pi` on the circle $`\mathbb{R} / 2\pi\mathbb{Z}` which is at the angle
+$`\varepsilon \cdot \operatorname{arccos}(1 - t)` at time $`t`, so that the cosine takes the value
+$`1 - t` there. It runs through the upper half-circle $`[0, \pi]` for $`\varepsilon = 1` and through
+the lower half-circle $`[-\pi, 0]` for $`\varepsilon = -1`. -/
 noncomputable def circleCosHalfPath (ε : ℤˣ) : MoorePath (AddCircle (2 * π)) where
   toFun t := (((ε : ℤ) : ℝ) * Real.arccos (1 - t) : ℝ)
   continuous_toFun := (AddCircle.continuous_mk' _).comp <| continuous_const.mul <|
@@ -140,33 +155,34 @@ noncomputable def circleCosHalfPath (ε : ℤˣ) : MoorePath (AddCircle (2 * π)
     simp only [NNReal.coe_ofNat]
     rw [Real.arccos_of_le_neg_one (by linarith), Real.arccos_of_le_neg_one (by norm_num)]
 
-/-- The point of `circleCosHalfPath ε` at time `t` is the angle `ε · arccos (1 - t)`. -/
+/-- The point of {lean}`circleCosHalfPath ε` at time {lean}`t` is the angle
+$`\varepsilon \cdot \operatorname{arccos}(1 - t)`. -/
 @[simp]
 theorem circleCosHalfPath_apply (ε : ℤˣ) (t : ℝ≥0) :
     circleCosHalfPath ε t = (((ε : ℤ) : ℝ) * Real.arccos (1 - t) : ℝ) :=
   (rfl)
 
-/-- The upper half-circle is at the angle `arccos (1 - t)` at time `t`. -/
+/-- The upper half-circle is at the angle $`\operatorname{arccos}(1 - t)` at time {lean}`t`. -/
 theorem circleCosHalfPath_one_apply (t : ℝ≥0) :
     circleCosHalfPath 1 t = (Real.arccos (1 - t) : ℝ) := by
   simp
 
-/-- The lower half-circle is at the angle `-arccos (1 - t)` at time `t`. -/
+/-- The lower half-circle is at the angle $`-\operatorname{arccos}(1 - t)` at time {lean}`t`. -/
 theorem circleCosHalfPath_neg_one_apply (t : ℝ≥0) :
     circleCosHalfPath (-1) t = (-Real.arccos (1 - t) : ℝ) := by
   simp
 
-/-- The half-circles have length `2`, the drop of the cosine from `1` to `-1`. -/
+/-- The half-circles have length $`2`, the drop of the cosine from $`1` to $`-1`. -/
 @[simp]
 theorem length_circleCosHalfPath (ε : ℤˣ) : (circleCosHalfPath ε).length = 2 :=
   (rfl)
 
-/-- The half-circles start at the maximum `0` of the cosine. -/
+/-- The half-circles start at the maximum $`0` of the cosine. -/
 @[simp]
 theorem source_circleCosHalfPath (ε : ℤˣ) : (circleCosHalfPath ε).source = 0 := by
   simp [MoorePath.source_def]
 
-/-- The half-circles end at the minimum `π` of the cosine. -/
+/-- The half-circles end at the minimum $`\pi` of the cosine. -/
 @[simp]
 theorem target_circleCosHalfPath (ε : ℤˣ) : (circleCosHalfPath ε).target = (π : ℝ) := by
   have h : Real.arccos (1 - ((2 : ℝ≥0) : ℝ)) = π := by
@@ -176,7 +192,7 @@ theorem target_circleCosHalfPath (ε : ℤˣ) : (circleCosHalfPath ε).target = 
   · rw [circleCosHalfPath_one_apply, h]
   · rw [circleCosHalfPath_neg_one_apply, h, AddCircle.coe_neg_pi]
 
-/-- Along each half-circle the cosine decreases at unit speed: at time `t ≤ 2` it is `1 - t`. -/
+/-- Along each half-circle the cosine decreases at unit speed: at time $`t \le 2` it is $`1 - t`. -/
 theorem circleCos_circleCosHalfPath (ε : ℤˣ) {t : ℝ≥0} (ht : t ≤ 2) :
     circleCos (circleCosHalfPath ε t) = 1 - t := by
   have ht' : (t : ℝ) ≤ 2 := by exact_mod_cast ht
@@ -185,7 +201,7 @@ theorem circleCos_circleCosHalfPath (ε : ℤˣ) {t : ℝ≥0} (ht : t ≤ 2) :
   · rw [circleCosHalfPath_one_apply, circleCos_coe, h]
   · rw [circleCosHalfPath_neg_one_apply, circleCos_coe, Real.cos_neg, h]
 
-/-- At a time `t ∈ (0, 2)` the two half-circles are at different points. -/
+/-- At a time $`t \in (0, 2)` the two half-circles are at different points. -/
 theorem circleCosHalfPath_one_ne_neg_one {t : ℝ≥0} (ht₀ : 0 < t) (ht₂ : t < 2) :
     circleCosHalfPath 1 t ≠ circleCosHalfPath (-1) t := by
   have ht₀' : (0 : ℝ) < t := by exact_mod_cast ht₀
@@ -199,7 +215,7 @@ theorem circleCosHalfPath_one_ne_neg_one {t : ℝ≥0} (ht₀ : 0 < t) (ht₂ : 
     linarith)
   linarith
 
-/-- The half-circles are distinguished by their points at time `1`, `π / 2` and `-π / 2`. -/
+/-- The half-circles are distinguished by their points at time $`1`, $`\pi / 2` and $`-\pi / 2`. -/
 theorem circleCosHalfPath_apply_one_injective :
     Injective fun ε : ℤˣ ↦ circleCosHalfPath ε 1 := by
   intro ε ε' h
@@ -207,30 +223,30 @@ theorem circleCosHalfPath_apply_one_injective :
   rcases Int.units_eq_one_or ε with rfl | rfl <;> rcases Int.units_eq_one_or ε' with rfl | rfl
   exacts [rfl, (hne h).elim, (hne h.symm).elim, rfl]
 
-/-- The point of a half-circle at time `1` lies on the level `0` of the cosine. -/
+/-- The point of a half-circle at time $`1` lies on the level $`0` of the cosine. -/
 theorem circleCos_circleCosHalfPath_apply_one (ε : ℤˣ) :
     circleCos (circleCosHalfPath ε 1) = 0 := by
   simpa using circleCos_circleCosHalfPath ε (t := 1) one_le_two
 
 /-! ### Loops along the half-circles -/
 
-/-- **The half-loops.** The Moore loop at `y₀` traced by a map `θ` from the circle along the
-half-circle `ε`, when `θ` sends both ends `0` and `π` to `y₀`. -/
+/-- *The half-loops.* The Moore loop at {lean}`y₀` traced by a map {lean}`θ` from the circle along
+the half-circle {lean}`ε`, when {lean}`θ` sends both ends $`0` and $`\pi` to {lean}`y₀`. -/
 noncomputable def circleCosHalfLoop {Y : Type*} [TopologicalSpace Y] {y₀ : Y}
     (θ : C(AddCircle (2 * π), Y)) (h₀ : θ 0 = y₀) (hπ : θ ((π : ℝ) : AddCircle (2 * π)) = y₀)
     (ε : ℤˣ) : MooreLoopSpace Y y₀ :=
   ⟨(circleCosHalfPath ε).map θ, by rw [MoorePath.source_map, source_circleCosHalfPath, h₀],
     by rw [MoorePath.target_map, target_circleCosHalfPath, hπ]⟩
 
-/-- The Moore path of a half-loop is the half-circle mapped by `θ`. -/
+/-- The Moore path of a half-loop is the half-circle mapped by {lean}`θ`. -/
 @[simp]
 theorem toMoorePath_circleCosHalfLoop {Y : Type*} [TopologicalSpace Y] {y₀ : Y}
     (θ : C(AddCircle (2 * π), Y)) (h₀ : θ 0 = y₀) (hπ : θ ((π : ℝ) : AddCircle (2 * π)) = y₀)
     (ε : ℤˣ) : (circleCosHalfLoop θ h₀ hπ ε).toMoorePath = (circleCosHalfPath ε).map θ :=
   (rfl)
 
-/-- **The loop once around the circle**: the lower half-circle from `0` to `π`, followed by the
-upper half-circle run backwards from `π` to `0`. It goes once around the circle in the direction
+/-- *The loop once around the circle*: the lower half-circle from $`0` to $`\pi`, followed by the
+upper half-circle run backwards from $`\pi` to $`0`. It goes once around the circle in the direction
 of decreasing angles. -/
 noncomputable def circleCosLoop : MooreLoopSpace (AddCircle (2 * π)) 0 :=
   ⟨(circleCosHalfPath (-1)).trans (circleCosHalfPath 1).symm
@@ -246,9 +262,10 @@ theorem toMoorePath_circleCosLoop :
       (by rw [target_circleCosHalfPath, MoorePath.source_symm, target_circleCosHalfPath]) :=
   (rfl)
 
-/-- **The loop around the circle has winding number one**: in the convention of
-`MooreLoopSpace.fundamentalGroupHom`, which sends a Moore loop to the inverse of the class of its
-fixed-interval loop, its class is the generator of `π₁(S¹, 0) ≅ ℤ` of winding number `1`. -/
+/-- *The loop around the circle has winding number one*: in the convention of
+{name}`MooreLoopSpace.fundamentalGroupHom`, which sends a Moore loop to the inverse of the class of
+its fixed-interval loop, its class is the generator of $`\pi_1(S^1, 0) \cong \mathbb{Z}` of winding
+number $`1`. -/
 theorem windingNumber_fundamentalGroupHom_circleCosLoop :
     AddCircle.windingNumber (MooreLoopSpace.fundamentalGroupHom 0 circleCosLoop) = 1 := by
   -- A lift of the fixed-interval loop: it runs from `0` down to `-π` along the lower half-circle,
@@ -293,10 +310,10 @@ theorem windingNumber_fundamentalGroupHom_circleCosLoop :
   rw [MooreLoopSpace.fundamentalGroupHom_apply, AddCircle.windingNumber, map_inv, toAdd_inv]
   exact_mod_cast congrArg Neg.neg h
 
-/-- **The two half-loops differ by the loop around the circle.** For a map `θ` from the circle
-sending `0` and `π` to `y₀`, the class in `π₁(Y, y₀)` of the loop traced along the lower
-half-circle is the image under `θ` of the class of the loop around the circle, times the class of
-the loop traced along the upper half-circle. -/
+/-- *The two half-loops differ by the loop around the circle.* For a map {lean}`θ` from the circle
+sending $`0` and $`\pi` to {lean}`y₀`, the class in $`\pi_1(Y, y_0)` of the loop traced along the
+lower half-circle is the image under {lean}`θ` of the class of the loop around the circle, times the
+class of the loop traced along the upper half-circle. -/
 theorem fundamentalGroupHom_circleCosHalfLoop_neg_one {Y : Type*} [TopologicalSpace Y] {y₀ : Y}
     (θ : C(AddCircle (2 * π), Y)) (h₀ : θ 0 = y₀) (hπ : θ ((π : ℝ) : AddCircle (2 * π)) = y₀) :
     MooreLoopSpace.fundamentalGroupHom y₀ (circleCosHalfLoop θ h₀ hπ (-1)) =
@@ -312,14 +329,14 @@ theorem fundamentalGroupHom_circleCosHalfLoop_neg_one {Y : Type*} [TopologicalSp
   rw [← MooreLoopSpace.fundamentalGroupHom_map, ← h, map_mul,
     MooreLoopSpace.fundamentalGroupHom_symm, inv_mul_cancel_right]
 
-/-- **The loop around the circle generates `π₁(S¹, 0)`**, having winding number `1`
-(`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). -/
+/-- *The loop around the circle generates $`\pi_1(S^1, 0)`*, having winding number $`1`
+({name}`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). -/
 theorem zpowers_fundamentalGroupHom_circleCosLoop :
     Subgroup.zpowers (MooreLoopSpace.fundamentalGroupHom 0 circleCosLoop) = ⊤ :=
   (AddCircle.zpowers_eq_top_iff_isUnit_windingNumber _).2
     (windingNumber_fundamentalGroupHom_circleCosLoop ▸ isUnit_one)
 
-/-- **The loop around the circle has infinite order in `π₁(S¹, 0)`**, having nonzero winding
+/-- *The loop around the circle has infinite order in $`\pi_1(S^1, 0)`*, having nonzero winding
 number. -/
 theorem not_isOfFinOrder_fundamentalGroupHom_circleCosLoop :
     ¬IsOfFinOrder (MooreLoopSpace.fundamentalGroupHom 0 circleCosLoop) := by
@@ -327,10 +344,10 @@ theorem not_isOfFinOrder_fundamentalGroupHom_circleCosLoop :
     windingNumber_fundamentalGroupHom_circleCosLoop]
   exact one_ne_zero
 
-/-- **The upper half-loop of a map constant on the upper half-circle is trivial.** If `θ` sends the
-whole upper half-circle `[0, π]` to `y₀`, as the collapse of the arc joining the two critical
-points along it does, the loop traced by `θ` along the upper half-circle is constant, so its class
-in `π₁(Y, y₀)` is `1`. -/
+/-- *The upper half-loop of a map constant on the upper half-circle is trivial.* If {lean}`θ` sends
+the whole upper half-circle $`[0, \pi]` to {lean}`y₀`, as the collapse of the arc joining the two
+critical points along it does, the loop traced by {lean}`θ` along the upper half-circle is constant,
+so its class in $`\pi_1(Y, y_0)` is $`1`. -/
 theorem fundamentalGroupHom_circleCosHalfLoop_one_eq_one {Y : Type*} [TopologicalSpace Y] {y₀ : Y}
     (θ : C(AddCircle (2 * π), Y)) (h₀ : θ 0 = y₀) (hπ : θ ((π : ℝ) : AddCircle (2 * π)) = y₀)
     (harc : ∀ φ ∈ Icc 0 π, θ (φ : AddCircle (2 * π)) = y₀) :
@@ -340,10 +357,10 @@ theorem fundamentalGroupHom_circleCosHalfLoop_one_eq_one {Y : Type*} [Topologica
     circleCosHalfPath_one_apply]
   exact harc _ ⟨Real.arccos_nonneg _, Real.arccos_le_pi _⟩
 
-/-- **The lower half-loop of a map constant on the lower half-circle is trivial.** If `θ` sends the
-whole lower half-circle `[-π, 0]` to `y₀`, as the collapse of the arc joining the two critical
-points along it does, the loop traced by `θ` along the lower half-circle is constant, so its class
-in `π₁(Y, y₀)` is `1`. -/
+/-- *The lower half-loop of a map constant on the lower half-circle is trivial.* If {lean}`θ` sends
+the whole lower half-circle $`[-\pi, 0]` to {lean}`y₀`, as the collapse of the arc joining the two
+critical points along it does, the loop traced by {lean}`θ` along the lower half-circle is constant,
+so its class in $`\pi_1(Y, y_0)` is $`1`. -/
 theorem fundamentalGroupHom_circleCosHalfLoop_neg_one_eq_one {Y : Type*} [TopologicalSpace Y]
     {y₀ : Y} (θ : C(AddCircle (2 * π), Y)) (h₀ : θ 0 = y₀)
     (hπ : θ ((π : ℝ) : AddCircle (2 * π)) = y₀)
@@ -365,10 +382,10 @@ namespace IsAdaptedPseudoGradient
 variable {X : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x}
   (hX : IsAdaptedPseudoGradient circleCos X) {ι : Type*} {c : ι → ℝ}
 
-/-- **Every broken trajectory from the maximum to the minimum of the cosine is a half-circle.**
+/-- *Every broken trajectory from the maximum to the minimum of the cosine is a half-circle.*
 For every pseudo-gradient adapted to the cosine on the circle, the Moore path of a recorded broken
-trajectory from `0` to `π`, parametrized by the values of the cosine, is one of the two
-half-circles `circleCosHalfPath ε`. -/
+trajectory from $`0` to $`\pi`, parametrized by the values of the cosine, is one of the two
+half-circles {forward_lean}`circleCosHalfPath ε`. -/
 theorem exists_morseLevelPath_eq_circleCosHalfPath
     (hdense : Ioo (circleCos ((π : ℝ) : AddCircle (2 * π))) (circleCos 0) ⊆ closure (range c))
     (w : hX.morseBrokenTrajectoryRecords 0 ((π : ℝ) : AddCircle (2 * π)) c) :
@@ -409,10 +426,10 @@ theorem exists_morseLevelPath_eq_circleCosHalfPath
       MoorePath.apply_of_length_le _ (by simpa using ht₂), target_morseLevelPath,
       target_circleCosHalfPath]
 
-/-- **The midpoints of the half-circles lie on trajectories from `0` to `π`.** For every
-pseudo-gradient adapted to the cosine, the points `± π / 2` flow down to the minimum `π` and come
-from the maximum `0`, since the cosine vanishes there
-(`IsAdaptedPseudoGradient.mem_unstableSet_inter_stableSet_circleCos`). -/
+/-- *The midpoints of the half-circles lie on trajectories from $`0` to $`\pi`.* For every
+pseudo-gradient adapted to the cosine, the points $`\pm \pi / 2` flow down to the minimum $`\pi` and
+come from the maximum $`0`, since the cosine vanishes there
+({name}`IsAdaptedPseudoGradient.mem_unstableSet_inter_stableSet_circleCos`). -/
 theorem circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet (ε : ℤˣ) :
     circleCosHalfPath ε 1 ∈
       hX.flow.unstableSet 0 ∩ hX.flow.stableSet ((π : ℝ) : AddCircle (2 * π)) :=
@@ -422,8 +439,8 @@ theorem circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet (ε : ℤˣ)
 
 variable (c)
 
-/-- The time at which the trajectory through the midpoint of the half-circle `ε` crosses the
-level `c i`. -/
+/-- The time at which the trajectory through the midpoint of the half-circle {lean}`ε` crosses the
+level {lean}`c i`. -/
 private noncomputable def circleCosCrossingTime (ε : ℤˣ)
     (i : c ⁻¹' Ioo (circleCos ((π : ℝ) : AddCircle (2 * π))) (circleCos 0)) : ℝ :=
   (hX.existsUnique_flow_eq_of_mem_unstableSet_inter_stableSet
@@ -437,9 +454,9 @@ private theorem circleCos_flow_circleCosCrossingTime (ε : ℤˣ)
     (hX.circleCosHalfPath_apply_one_mem_unstableSet_inter_stableSet ε) i.property.1
     i.property.2).exists.choose_spec
 
-/-- **The trajectory through the half-circle `ε`**: the point of the trajectory space from `0` to
-`π` which records, on the levels of `c` strictly between `-1` and `1`, the trajectory through the
-midpoint `ε π / 2` of the half-circle `ε`. -/
+/-- *The trajectory through the half-circle {lean}`ε`*: the point of the trajectory space from $`0`
+to $`\pi` which records, on the levels of {lean}`c` strictly between $`-1` and $`1`, the trajectory
+through the midpoint $`\varepsilon \pi / 2` of the half-circle {lean}`ε`. -/
 noncomputable def circleCosTrajectory (ε : ℤˣ) :
     hX.morseBrokenTrajectorySpace c 0 ((π : ℝ) : AddCircle (2 * π)) :=
   ⟨fun i ↦ hX.flow (circleCosCrossingTime hX c ε i) (circleCosHalfPath ε 1),
@@ -454,7 +471,7 @@ noncomputable def circleCosTrajectory (ε : ℤˣ) :
 variable {c}
   (hdense : Ioo (circleCos ((π : ℝ) : AddCircle (2 * π))) (circleCos 0) ⊆ closure (range c))
 
-/-- **The Moore path of the trajectory through the half-circle `ε` is that half-circle.** -/
+/-- *The Moore path of the trajectory through the half-circle {lean}`ε` is that half-circle.* -/
 theorem morseLevelPath_circleCosTrajectory (ε : ℤˣ) :
     hX.morseLevelPath isMorse_circleCos
         (subset_closure_range_domRestrict_preimage isOpen_Ioo hdense)
@@ -483,8 +500,8 @@ theorem morseLevelPath_circleCosTrajectory (ε : ℤˣ) :
   exact h1.symm.trans hmid
 
 include hdense in
-/-- **The trajectory space from the maximum to the minimum of the cosine has exactly two points**:
-for every pseudo-gradient adapted to the cosine and levels dense in `(-1, 1)`, the trajectories
+/-- *The trajectory space from the maximum to the minimum of the cosine has exactly two points*:
+for every pseudo-gradient adapted to the cosine and levels dense in $`(-1, 1)`, the trajectories
 through the two half-circles are distinct and are all of its points. -/
 theorem bijective_circleCosTrajectory : Bijective (hX.circleCosTrajectory c) := by
   have hdense' := subset_closure_range_domRestrict_preimage isOpen_Ioo hdense
@@ -499,7 +516,7 @@ theorem bijective_circleCosTrajectory : Bijective (hX.circleCosTrajectory c) := 
       hX.morseLevelPath_injective isMorse_circleCos hdense' ?_⟩
     rw [hX.morseLevelPath_circleCosTrajectory hdense, hε]
 
-/-- **No trajectory of the cosine breaks**: its critical values are `1` and `-1`, so none lies
+/-- *No trajectory of the cosine breaks*: its critical values are $`1` and $`-1`, so none lies
 strictly between two others. -/
 @[simp]
 theorem morseBrokenTrajectorySpaceBoundary_circleCos_eq_empty
@@ -524,12 +541,13 @@ variable {Y : Type u} [TopologicalSpace Y] {θ : C(AddCircle (2 * π), Y)} {y₀
   {R : Type u} [CommRing R]
   {ind : criticalPoints 𝓘(ℝ) circleCos → ℤ}
 
-/-- **The entry of the Barraud–Cornea cocycle of the cosine from the maximum to the minimum, in
-degree zero.** For every pseudo-gradient adapted to the cosine on the circle and every twisting
-chain system `S` on its trajectory spaces, the image in the group ring `R[π₁(Y, y₀)]` of the entry
-at `(0, π)` is `∑_ε r_ε [θ ∘ γ_ε]`, the sum over the two half-circles `γ_ε` of the classes of
-their loops `θ ∘ γ_ε`, weighted by the coefficients `r_ε` of the two trajectories in the
-`0`-chain of `S`. -/
+/-- *The entry of the Barraud–Cornea cocycle of the cosine from the maximum to the minimum, in
+degree zero.* For every pseudo-gradient adapted to the cosine on the circle and every twisting chain
+system {lean}`S` on its trajectory spaces, the image in the group ring $`R[\pi_1(Y, y_0)]` of the
+entry at $`(0, \pi)` is $`\sum_{\varepsilon} r_{\varepsilon} [\theta \circ \gamma_{\varepsilon}]`,
+the sum over the two half-circles $`\gamma_{\varepsilon}` of the classes of their loops
+$`\theta \circ \gamma_{\varepsilon}`, weighted by the coefficients $`r_{\varepsilon}` of the two
+trajectories in the $`0`-chain of {lean}`S`. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ) circleCos,
       Ioo (circleCos y) (circleCos x) ⊆ closure (range c))
@@ -555,10 +573,11 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos
     (congrArg (MoorePath.map θ) (hX.morseLevelPath_circleCosTrajectory
       (hdense circleCosMaxCrit circleCosMinCrit) ε)).trans (toMoorePath_circleCosHalfLoop ..).symm
 
-/-- **The degree-zero entry of the Barraud–Cornea cocycle of the cosine is
-`r₊ [θ ∘ γ₊] + r₋ [θ ∘ γ₋]`**: the sum of the classes in `π₁(Y, y₀)` of the loops traced by `θ`
-along the upper and the lower half-circle, weighted by the coefficients `r₊` and `r₋` of the two
-trajectories from the maximum to the minimum in the `0`-chain of `S`. -/
+/-- *The degree-zero entry of the Barraud–Cornea cocycle of the cosine is
+$`r_+ [\theta \circ \gamma_+] + r_- [\theta \circ \gamma_-]`*: the sum of the classes in
+$`\pi_1(Y, y_0)` of the loops traced by {lean}`θ` along the upper and the lower half-circle,
+weighted by the coefficients $`r_+` and $`r_-` of the two trajectories from the maximum to the
+minimum in the $`0`-chain of {lean}`S`. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_single_add_single
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ) circleCos,
       Ioo (circleCos y) (circleCos x) ⊆ closure (range c))
@@ -579,11 +598,11 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_single_add_s
     Fintype.sum_eq_add 1 (-1) (by decide) fun ε hε ↦
       ((Int.units_eq_one_or ε).elim hε.1 hε.2).elim]
 
-/-- **The degree-zero entry of the Barraud–Cornea cocycle of the cosine is `(1 - t) g r`** when `S`
-gives the trajectories from the maximum to the minimum through the upper and the lower
-half-circle opposite coefficients `r` and `-r`: here `g` is the class of the loop traced by `θ`
-along the upper half-circle and `t` is the image under `θ` of the class of the loop once around
-the circle. -/
+/-- *The degree-zero entry of the Barraud–Cornea cocycle of the cosine is $`(1 - t) g r`* when
+{lean}`S` gives the trajectories from the maximum to the minimum through the upper and the lower
+half-circle opposite coefficients {lean}`r` and $`-r`: here $`g` is the class of the loop traced by
+{lean}`θ` along the upper half-circle and $`t` is the image under {lean}`θ` of the class of the loop
+once around the circle. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ) circleCos,
       Ioo (circleCos y) (circleCos x) ⊆ closure (range c))
@@ -608,10 +627,11 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_one_sub_mul
   -- The two sides differ only in the base point `0 = ↑circleCosMaxCrit` of `mapOfEq`.
   rfl
 
-/-- **The degree-zero entry of the Barraud–Cornea cocycle of the cosine is `[θ ∘ γ₊] + [θ ∘ γ₋]`**
-when `S` gives both trajectories from the maximum to the minimum the coefficient `1`, as the
-mod-two fundamental chain of the two-point trajectory space does: the sum of the classes in
-`π₁(Y, y₀)` of the loops traced by `θ` along the upper and the lower half-circle. -/
+/-- *The degree-zero entry of the Barraud–Cornea cocycle of the cosine is
+$`[\theta \circ \gamma_+] + [\theta \circ \gamma_-]`* when {lean}`S` gives both trajectories from
+the maximum to the minimum the coefficient $`1`, as the mod-two fundamental chain of the two-point
+trajectory space does: the sum of the classes in $`\pi_1(Y, y_0)` of the loops traced by {lean}`θ`
+along the upper and the lower half-circle. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_of_forall_eq_one
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ) circleCos,
       Ioo (circleCos y) (circleCos x) ⊆ closure (range c))
@@ -630,11 +650,12 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_of_forall_eq_on
     S]
   exact congrArg₂ (· + ·) (congrArg _ (hS _)) (congrArg _ (hS _))
 
-/-- **The degree-zero entry of the Barraud–Cornea cocycle of the cosine is `(1 + t) g`.** When `S`
-gives both trajectories from the maximum to the minimum the coefficient `1`, the image of the
-entry at `(0, π)` in `R[π₁(Y, y₀)]` is `(1 + t) g`, where `g` is the class of the loop traced by
-`θ` along the upper half-circle and `t` is the image under `θ` of the class of the loop once around
-the circle, of winding number `1` (`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). -/
+/-- *The degree-zero entry of the Barraud–Cornea cocycle of the cosine is $`(1 + t) g`.* When
+{lean}`S` gives both trajectories from the maximum to the minimum the coefficient $`1`, the image of
+the entry at $`(0, \pi)` in $`R[\pi_1(Y, y_0)]` is $`(1 + t) g`, where $`g` is the class of the loop
+traced by {lean}`θ` along the upper half-circle and $`t` is the image under {lean}`θ` of the class
+of the loop once around the circle, of winding number $`1`
+({name}`TauCeti.windingNumber_fundamentalGroupHom_circleCosLoop`). -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_circleCos_eq_mul
     (hdense : ∀ x y : criticalPoints 𝓘(ℝ) circleCos,
       Ioo (circleCos y) (circleCos x) ⊆ closure (range c))

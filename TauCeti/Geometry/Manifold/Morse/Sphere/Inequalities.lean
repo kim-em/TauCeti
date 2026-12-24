@@ -9,41 +9,47 @@ public import TauCeti.Geometry.Manifold.Morse.Connected
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
 import Mathlib.Analysis.Normed.Module.Connected
 import TauCeti.AlgebraicTopology.Singular.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counts satisfying the weak Morse inequalities and Euler's equality but not the strong ones
 
-Let `bⱼ = dim Hⱼ(M; V)` for a finite-dimensional module `V` over a division ring, and let `cⱼ` be
-the number of critical points of index `j` of a Morse function on `M`. Neither the weak inequalities
-`bⱼ ≤ cⱼ dim V` nor Euler's equality `∑ⱼ (-1)ʲ bⱼ = ∑ⱼ (-1)ʲ cⱼ dim V` see the bound `c₀ ≤ c₁ + 1`
-on a connected manifold (`TauCeti.IsMorse.criticalCount_zero_le_criticalCount_one_add_one`). On
-the sphere `Sⁿ` of odd dimension `n ≥ 3`, whose homology has dimension `dim V` in degrees `0` and
-`n` and vanishes otherwise, the counts `c₀ = cₙ = 2` and `cⱼ = 0` for all other `j` satisfy both:
-the weak inequalities hold termwise, and both alternating sums vanish because `n` is odd. When
-`dim V > 0` they violate the strong inequality in degree one,
-`b₁ - b₀ = -dim V > -2 dim V = (c₁ - c₀) dim V`. Taking `V` nonzero, for instance `V = ℚ`, shows
-that no Morse function on `Sⁿ` has two local minima, two local maxima and no other critical point,
-whatever coefficients the weak inequalities and Euler's equality are checked with
-(`TauCeti.finrank_singularHomology_sphere_le_and_sum_eq_and_not_exists_isMorse`). So the strong
-inequalities, equivalently the nonnegativity of the coefficients of the polynomial `Q` in the Morse
-polynomial identity `∑ⱼ cⱼ tʲ dim V = ∑ⱼ bⱼ tʲ + (1 + t) Q(t)`, are strictly stronger than the weak
-inequalities together with Euler's equality. Here `∑ⱼ (cⱼ dim V - bⱼ) tʲ = (1 + tⁿ) dim V` and
-`Q = (1 - t + t² - ⋯ + tⁿ⁻¹) dim V`, which has negative coefficients when `dim V > 0`. The parity of
-`n` matters: on `S¹` the counts `c₀ = c₁ = 2` are those of a Morse function with two minima and two
-maxima, and on even-dimensional spheres such counts already violate Euler's equality when
-`dim V > 0`.
+Let $`b_j = \dim H_j(M; V)` for a finite-dimensional module $`V` over a division ring, and let
+$`c_j` be the number of critical points of index $`j` of a Morse function on $`M`. Neither the weak
+inequalities $`b_j \le c_j \dim V` nor Euler's equality
+$`\sum_j (-1)^j b_j = \sum_j (-1)^j c_j \dim V` see the bound $`c_0 \le c_1 + 1` on a connected
+manifold ({name}`TauCeti.IsMorse.criticalCount_zero_le_criticalCount_one_add_one`). On the sphere
+$`S^n` of odd dimension $`n \ge 3`, whose homology has dimension $`\dim V` in degrees $`0` and $`n`
+and vanishes otherwise, the counts $`c_0 = c_n = 2` and $`c_j = 0` for all other $`j` satisfy both:
+the weak inequalities hold termwise, and both alternating sums vanish because $`n` is odd. When
+$`\dim V > 0` they violate the strong inequality in degree one,
+$`b_1 - b_0 = -\dim V > -2 \dim V = (c_1 - c_0) \dim V`. Taking $`V` nonzero, for instance
+$`V = \mathbb{Q}`, shows that no Morse function on $`S^n` has two local minima, two local maxima and
+no other critical point, whatever coefficients the weak inequalities and Euler's equality are
+checked with
+({forward}`TauCeti.finrank_singularHomology_sphere_le_and_sum_eq_and_not_exists_isMorse`). So the
+strong inequalities, equivalently the nonnegativity of the coefficients of the polynomial $`Q` in
+the Morse polynomial identity $`\sum_j c_j t^j \dim V = \sum_j b_j t^j + (1 + t) Q(t)`, are strictly
+stronger than the weak inequalities together with Euler's equality. Here
+$`\sum_j (c_j \dim V - b_j) t^j = (1 + t^n) \dim V` and
+$`Q = (1 - t + t^2 - \cdots + t^{n-1}) \dim V`, which has negative coefficients when $`\dim V > 0`.
+The parity of $`n` matters: on $`S^1` the counts $`c_0 = c_1 = 2` are those of a Morse function with
+two minima and two maxima, and on even-dimensional spheres such counts already violate Euler's
+equality when $`\dim V > 0`.
 
 ## Main results
 
-* `TauCeti.finrank_singularHomology_sphere_le_and_sum_eq_and_not_exists_isMorse`: counts satisfying
-  the weak inequalities and Euler's equality for `Sⁿ`, `n ≥ 3` odd, which are not the counts of a
-  Morse function.
+* {forward}`TauCeti.finrank_singularHomology_sphere_le_and_sum_eq_and_not_exists_isMorse`: counts
+  satisfying the weak inequalities and Euler's equality for $`S^n`, $`n \ge 3` odd, which are not
+  the counts of a Morse function.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 5.
-* R. Bott, *Lectures on Morse theory, old and new*, Bulletin of the American Mathematical
+* R. Bott, _Lectures on Morse theory, old and new_, Bulletin of the American Mathematical
   Society 7 (1982), 331--358, Section 1.
 -/
 
@@ -61,14 +67,15 @@ namespace TauCeti
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The weak Morse inequalities and Euler's equality do not imply the strong ones.** Let `n ≥ 3`
-be odd, and let `cⱼ = 2` for `j = 0` and `j = n`, and `cⱼ = 0` otherwise. For every
-finite-dimensional module `V` over a division ring, the dimensions `bⱼ` of the homology
-`Hⱼ(Sⁿ; V)` satisfy the weak Morse inequalities `bⱼ ≤ cⱼ dim V` and Euler's equality
-`∑ⱼ (-1)ʲ bⱼ = (∑ⱼ (-1)ʲ cⱼ) dim V`, but no Morse function on `Sⁿ` has `cⱼ` critical points of index
-`j` for every `j`. Indeed, whenever `dim V > 0` the strong inequality in degree one fails, since
-`b₁ - b₀ = -dim V` while `(c₁ - c₀) dim V = -2 dim V`; the nonexistence is proved with the nonzero
-coefficients `V = ℚ`, so it holds whatever `V` the first two statements are read with. -/
+/-- *The weak Morse inequalities and Euler's equality do not imply the strong ones.* Let $`n \ge 3`
+be odd, and let $`c_j = 2` for $`j = 0` and $`j = n`, and $`c_j = 0` otherwise. For every
+finite-dimensional module {lean}`V` over a division ring, the dimensions $`b_j` of the homology
+$`H_j(S^n; V)` satisfy the weak Morse inequalities $`b_j \le c_j \dim V` and Euler's equality
+$`\sum_j (-1)^j b_j = \left(\sum_j (-1)^j c_j\right) \dim V`, but no Morse function on $`S^n` has
+$`c_j` critical points of index $`j` for every $`j`. Indeed, whenever $`\dim V > 0` the strong
+inequality in degree one fails, since $`b_1 - b_0 = -\dim V` while
+$`(c_1 - c_0) \dim V = -2 \dim V`; the nonexistence is proved with the nonzero coefficients
+$`V = \mathbb{Q}`, so it holds whatever {lean}`V` the first two statements are read with. -/
 theorem finrank_singularHomology_sphere_le_and_sum_eq_and_not_exists_isMorse (hn : Odd n)
     (h3 : 3 ≤ n) {k : Type u} [DivisionRing k] (V : ModuleCat.{u} k) [Module.Finite k V] :
     (∀ j, finrank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) j).obj V).obj

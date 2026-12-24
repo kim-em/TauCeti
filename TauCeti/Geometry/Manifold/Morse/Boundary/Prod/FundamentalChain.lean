@@ -8,58 +8,66 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral
 public import TauCeti.Geometry.Manifold.Orientation.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental chain of a product manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `m`, with an
-adapted pseudo-gradient `X` and orientation data `𝔬` for its integral Morse complex, and likewise
-`g`, `Y`, `𝔬'` on `N` of dimension `n`. On `M × N` the separated sum `f ∘ Prod.fst + g ∘ Prod.snd`
-carries the product field and the product orientation data `𝔬.prod 𝔬'`
-(`TauCeti.MorseOrientation.prod`), which orient the unstable manifold of `(p, q)` by that of `p`
-followed by that of `q`. Orientations `oM` of `M` and `oN` of `N` give the product orientation
-`oM.prodChartedSpaceProd oN` of `M × N` (`TauCeti.Manifold.Orientation.prodChartedSpaceProd`),
-which lists the tangent directions of `M` before those of `N`. This file shows that the integral
-Morse fundamental chain (`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`) of the
-product is the cross product of the fundamental chains of the factors:
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`m`, with an
+adapted pseudo-gradient $`X` and orientation data $`\mathfrak{o}` for its integral Morse complex,
+and likewise $`g`, $`Y`, $`\mathfrak{o}'` on $`N` of dimension $`n`. On $`M \times N` the separated
+sum $`f \circ \operatorname{fst} + g \circ \operatorname{snd}` carries the product field and the
+product orientation data $`\operatorname{prod}(\mathfrak{o}, \mathfrak{o}')`
+({name}`TauCeti.MorseOrientation.prod`), which orient the unstable manifold of $`(p, q)` by that of
+$`p` followed by that of $`q`. Orientations $`o_M` of $`M` and $`o_N` of $`N` give the product
+orientation $`\operatorname{prodChartedSpaceProd}(o_M, o_N)` of $`M \times N`
+({name}`TauCeti.Manifold.Orientation.prodChartedSpaceProd`), which lists the tangent directions of
+$`M` before those of $`N`. This file shows that the integral Morse fundamental chain
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`) of the product is the cross
+product of the fundamental chains of the factors:
 
-`[M × N] = [M] × [N]`
+$`[M \times N] = [M] \times [N]`
 
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain_prod`), under the identification of
-the Morse chains of the separated sum with the tensor product of the Morse chains of the summands
-(`TauCeti.morseChainProdEquiv`). No transversality is assumed.
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain_prod`), under the
+identification of the Morse chains of the separated sum with the tensor product of the Morse chains
+of the summands ({name}`TauCeti.morseChainProdEquiv`). No transversality is assumed.
 
-The critical points of top index `m + n` of the separated sum are the pairs of critical points of
-top indices `m` and `n`. At such a pair the unstable frame of the product is the product of the
+The critical points of top index $`m + n` of the separated sum are the pairs of critical points of
+top indices $`m` and $`n`. At such a pair the unstable frame of the product is the product of the
 unstable frames of the factors
-(`TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`), so the unstable
-orientation of `(p, q)` is the product of the unstable orientations of `p` and `q`
-(`TauCeti.IsAdaptedPseudoGradient.unstableOrientation_prod`). It agrees with the product
-orientation `oM × oN` exactly when the unstable orientations of `p` and `q` both agree or both
-disagree with `oM` and `oN` (`Orientation.prod_eq_prod_iff`), so the fundamental signs multiply:
-`σ(p, q) = σ(p) σ(q)` (`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_prod`). At the other
-critical points both sides vanish, since one of the factors has less than top index.
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_prod_prodNegativeEquiv_symm`), so the unstable
+orientation of $`(p, q)` is the product of the unstable orientations of $`p` and $`q`
+({forward}`TauCeti.IsAdaptedPseudoGradient.unstableOrientation_prod`). It agrees with the product
+orientation $`o_M \times o_N` exactly when the unstable orientations of $`p` and $`q` both agree or
+both disagree with $`o_M` and $`o_N` ({name}`Orientation.prod_eq_prod_iff`), so the fundamental
+signs multiply: $`\sigma(p, q) = \sigma(p) \sigma(q)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_prod`). At the other critical points both
+sides vanish, since one of the factors has less than top index.
 
-In particular, on the two-torus `S¹ × S¹` the cross product `[S¹] × [S¹]` on which the Morse cup
-products of `TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus` are evaluated is the Morse
-fundamental chain of the torus for the product orientation.
+In particular, on the two-torus $`S^1 \times S^1` the cross product $`[S^1] \times [S^1]` on which
+the Morse cup products of {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Torus`
+are evaluated is the Morse fundamental chain of the torus for the product orientation.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `unstableOrientation_prod`: the unstable orientation of a pair of critical points of top index is
-  the product of their unstable orientations.
-* `fundamentalSign_prod`: the fundamental sign of a pair is the product of the fundamental signs.
-* `signedMorseFundamentalChain_prod`: the fundamental chain of the product is the cross product of
-  the fundamental chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableOrientation_prod)}`unstableOrientation_prod`:
+  the unstable orientation of a pair of critical points of top index is the product of their
+  unstable orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.fundamentalSign_prod)}`fundamentalSign_prod`:
+  the fundamental sign of a pair is the product of the fundamental signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain_prod)}`signedMorseFundamentalChain_prod`:
+  the fundamental chain of the product is the cross product of the fundamental chains.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds) and §3,
   Exercise 2 (the Morse complex of a product).
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 15 (product
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 15 (product
   orientations).
 -/
 
@@ -74,9 +82,10 @@ variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCom
   [NormedSpace ℝ E'] {M N : Type*} [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace N]
   [ChartedSpace E' N]
 
-/-- Let `o` be an orientation of `C` which `L : C ≃ A × B` carries to the product `op × oq`. Then
-`o` is carried along `L` followed by `Fp × Fq` to the product of the orientations carried by `Fp`
-and `Fq`, up to the recasting of index types. -/
+/-- Let {lean}`o` be an orientation of {lean}`C` which $`L : C \simeq A \times B` carries to the
+product $`op \times oq`. Then {lean}`o` is carried along {lean}`L` followed by
+{lean}`Fp.prodCongr Fq` to the product of the orientations carried by {lean}`Fp` and {lean}`Fq`, up
+to the recasting of index types. -/
 -- This is the computation behind `TauCeti.IsAdaptedPseudoGradient.unstableOrientation_prod`, stated
 -- on abstract spaces: on the tangent spaces of the product, whose module structures are those of
 -- the model `E × E'`, `rw` and `simp` cannot carry it out, so it is applied there by `exact`.
@@ -111,9 +120,9 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E') ∞ N] [Finit
   {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z} {hX : IsAdaptedPseudoGradient f X}
   {hY : IsAdaptedPseudoGradient g Y}
 
-/-- **The unstable orientation of a product.** At a pair `(p, q)` of critical points of top indices,
-the unstable orientation of `(p, q)` for the product orientation data is the product of the
-unstable orientations of `p` and `q`, the tangent directions of `M` first. -/
+/-- *The unstable orientation of a product.* At a pair $`(p, q)` of critical points of top indices,
+the unstable orientation of $`(p, q)` for the product orientation data is the product of the
+unstable orientations of {lean}`p` and {lean}`q`, the tangent directions of {lean}`M` first. -/
 theorem unstableOrientation_prod (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse 𝓘(ℝ, E') g)
     (𝔬 : MorseOrientation f X) (𝔬' : MorseOrientation g Y) {p : criticalPoints 𝓘(ℝ, E) f}
     {q : criticalPoints 𝓘(ℝ, E') g} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E)
@@ -152,9 +161,9 @@ theorem unstableOrientation_prod (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse �
     (hc := (𝔬.chart p).manifoldMorseIndex_comp_fst_add_comp_snd_chartedSpaceProd (𝔬'.chart q))
     MorseChart.map_prodNegativeEquiv_prodOrientation hpq hp hq _ rfl rfl
 
-/-- **The fundamental sign of a product.** For the product orientation data and the product
-orientation of `M × N`, the fundamental sign of the critical point `(p, q)` of the separated sum is
-the product of the fundamental signs of `p` and `q`. -/
+/-- *The fundamental sign of a product.* For the product orientation data and the product
+orientation of $`M \times N`, the fundamental sign of the critical point $`(p, q)` of the separated
+sum is the product of the fundamental signs of {lean}`p` and {lean}`q`. -/
 theorem fundamentalSign_prod (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse 𝓘(ℝ, E') g)
     (𝔬 : MorseOrientation f X) (𝔬' : MorseOrientation g Y)
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
@@ -211,10 +220,11 @@ theorem fundamentalSign_prod (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse 𝓘(�
     by_cases h₂ : hY.unstableOrientation 𝔬' hq = oN.orientationAt q <;>
     simp only [key, h₁, h₂] <;> simp
 
-/-- **The fundamental chain of a product is the cross product of the fundamental chains.** For the
-product orientation data and the product orientation of `M × N`, the integral Morse fundamental
-chain of the separated sum corresponds to `[M] ⊗ [N]` under the identification of the Morse chains
-of the separated sum with the tensor product of the Morse chains of the summands. -/
+/-- *The fundamental chain of a product is the cross product of the fundamental chains.* For the
+product orientation data and the product orientation of $`M \times N`, the integral Morse
+fundamental chain of the separated sum corresponds to $`[M] \otimes [N]` under the identification of
+the Morse chains of the separated sum with the tensor product of the Morse chains of the summands.
+-/
 theorem signedMorseFundamentalChain_prod (hf : IsMorse 𝓘(ℝ, E) f) (hg : IsMorse 𝓘(ℝ, E') g)
     (𝔬 : MorseOrientation f X) (𝔬' : MorseOrientation g Y)
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))

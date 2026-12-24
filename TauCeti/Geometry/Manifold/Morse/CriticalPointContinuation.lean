@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.Morse.Hessian
 public import TauCeti.Geometry.Manifold.Morse.ModelTransport
 import TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation
 
+set_option doc.verso true
+
 /-!
 # Continuation of nondegenerate critical points on manifolds
 
-A nondegenerate critical point of a jointly `C³` real family on a finite-dimensional
-boundaryless manifold extends to a locally unique `C²` branch. Nondegeneracy and the Morse
-index persist, and the critical value is `C²`. At the base parameter, its derivative agrees
+A nondegenerate critical point of a jointly $`C^3` real family on a finite-dimensional
+boundaryless manifold extends to a locally unique $`C^2` branch. Nondegeneracy and the Morse
+index persist, and the critical value is $`C^2`. At the base parameter, its derivative agrees
 with the parameter derivative of the family at the original critical point.
 
 The uniqueness assertion concerns a neighbourhood in the product of parameter and manifold,
@@ -22,12 +24,12 @@ not all critical points of a nearby member. The branch is a total function, but 
 away from the base parameter are asserted. No compactness or properness is required.
 
 The construction uses
-`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation` in fixed
+{name}`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation` in fixed
 coordinates and the boundaryless model transport to retain the original manifold structure.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -109,13 +111,13 @@ variable {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 3 M]
   {F : P × M → ℝ} {p : P} {x : M}
 
-/-- **Continuation of a nondegenerate critical point on a manifold.**
+/-- *Continuation of a nondegenerate critical point on a manifold.*
 
-For a jointly `C³` family, a nondegenerate critical point extends to a locally unique `C²`
-branch with unchanged Morse index. Its critical value is `C²`; at the base parameter its
+For a jointly $`C^3` family, a nondegenerate critical point extends to a locally unique $`C^2`
+branch with unchanged Morse index. Its critical value is $`C^2`; at the base parameter its
 derivative agrees with the parameter derivative of the family at the original spatial point.
 All assertions except the value at the base parameter are local. In particular uniqueness
-holds only near `(p, x)` and makes no global claim about the critical set. -/
+holds only near $`(p, x)` and makes no global claim about the critical set. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_contMDiffAt_criticalPoint_continuation
     (h : IsManifoldNondegenerateCriticalPoint I (fun y ↦ F (p, y)) x)
     (hF : ContMDiffAt (𝓘(ℝ, P).prod I) 𝓘(ℝ) 3 F (p, x)) :

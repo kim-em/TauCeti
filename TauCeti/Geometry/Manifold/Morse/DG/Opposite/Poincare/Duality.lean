@@ -10,62 +10,69 @@ public import TauCeti.Algebra.Homology.HomotopyCategory.ShiftSequence
 public import TauCeti.Geometry.Manifold.Morse.DG.Cochain
 public import TauCeti.Geometry.Manifold.Morse.DG.Coefficients
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain-level Poincaré duality for DG Morse homology
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, `X` a
-pseudo-gradient adapted to `f`, and `S` a twisting chain system on the trajectory spaces of `X`,
-graded by the Morse index of `f`. Reading `S` backwards gives a twisting chain system
-`negMorseTwistingChainSystem S` on the trajectory spaces of `-X`, graded by the Morse index
-`n - ind` of `-f` (`TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, $`X` a
+pseudo-gradient adapted to $`f`, and $`S` a twisting chain system on the trajectory spaces of $`X`,
+graded by the Morse index of $`f`. Reading $`S` backwards gives a twisting chain system
+$`\operatorname{negMorseTwistingChainSystem}(S)` on the trajectory spaces of $`-X`, graded by the
+Morse index $`n - \operatorname{ind}` of $`-f`
+({name}`TauCeti.IsAdaptedPseudoGradient.negMorseTwistingChainSystem`).
 
-This file proves that, for every DG local system `𝓕` on `(Y, y₀)`, the DG Morse complex of `-f`
-built from this chain system is the DG Morse cochain complex of `f` built from `S`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplex`), shifted by `n`:
+This file proves that, for every DG local system $`\mathcal{F}` on $`(Y, y_0)`, the DG Morse complex
+of $`-f` built from this chain system is the DG Morse cochain complex of $`f` built from $`S`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainComplex`), shifted by $`n`:
 
-`C_*(-f; 𝓕) ≅ C^{n - *}(f; 𝓕)`
+$`C_*(-f; \mathcal{F}) \cong C^{n - *}(f; \mathcal{F})`
 
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`). This is the chain-level Poincaré
-duality of Barraud, Damian, Humilière and Oancea for DG Morse homology: a critical point `x` of
-Morse index `k` for `f` has Morse index `n - k` for `-f`, the trajectories of `-X` out of `x` are
-those of `X` into `x` read backwards, and the Barraud–Cornea cocycle of the reversed chain system
-is the transpose of that of `S`, read through the reversal of loops
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`), which is the
-Barraud–Cornea cochain cocycle of `S`
-(`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`). This is the chain-level
+Poincaré duality of Barraud, Damian, Humilière and Oancea for DG Morse homology: a critical point
+$`x` of Morse index $`k` for $`f` has Morse index $`n - k` for $`-f`, the trajectories of $`-X` out
+of $`x` are those of $`X` into $`x` read backwards, and the Barraud–Cornea cocycle of the reversed
+chain system is the transpose of that of $`S`, read through the reversal of loops
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCocycle_negTwistingChainSystem_m`), which is
+the Barraud–Cornea cochain cocycle of $`S`
+({name}`TauCeti.IsAdaptedPseudoGradient.barraudCorneaCochainCocycle`).
 
-The isomorphism is the identity of the coefficients up to the sign `(-1)^(n k)` in degree `k`,
-read on the critical points of `f`, which are those of `-f`
-(`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply` and
-`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). It is natural in the DG local system
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_hom_naturality`). On homology it
-identifies the DG Morse homology of `-f` with the DG Morse cohomology of `f`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso`): with the cohomological
-indexing of `CochainComplex`, the homology of the DG Morse complex in degree `k`, which is DG Morse
-homology in degree `-k`, is the cohomology of the DG Morse cochain complex in degree `n + k`, again
-naturally in the DG local system
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom_naturality`).
+The isomorphism is the identity of the coefficients up to the sign $`(-1)^{n k}` in degree $`k`,
+read on the critical points of $`f`, which are those of $`-f`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply)}`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply)}`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). It is natural in the DG local system
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_hom_naturality`). On homology
+it identifies the DG Morse homology of $`-f` with the DG Morse cohomology of $`f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso`): with the
+cohomological indexing of {name}`CochainComplex`, the homology of the DG Morse complex in degree
+$`k`, which is DG Morse homology in degree $`-k`, is the cohomology of the DG Morse cochain complex
+in degree $`n + k`, again naturally in the DG local system
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom_naturality`).
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`: the DG Morse complex of `-f` is the
-  DG Morse cochain complex of `f` shifted by the dimension.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso`: the resulting isomorphism
-  between DG Morse homology of `-f` and DG Morse cohomology of `f`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`: the DG Morse complex of
+  $`-f` is the DG Morse cochain complex of $`f` shifted by the dimension.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso`: the resulting
+  isomorphism between DG Morse homology of $`-f` and DG Morse cohomology of $`f`.
 
 ## Main results
 
-* `twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply` and
-  `twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the isomorphism and its inverse on coefficients.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_hom_naturality`,
-  `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_inv_naturality` and
-  `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom_naturality`: the
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply)}`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply)}`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the isomorphism and its inverse on
+  coefficients.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_hom_naturality`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_inv_naturality` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom_naturality`: the
   isomorphisms are natural in the DG local system.
-* `TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom` and
-  `TauCeti.IsAdaptedPseudoGradient.homologyπ_dgMorsePoincareDualityHomologyIso_hom`: the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityHomologyIso_hom` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.homologyπ_dgMorsePoincareDualityHomologyIso_hom`: the
   isomorphism on homology, and on homology classes.
 
 ## References
@@ -98,12 +105,13 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
   (S : TwistingChainSystem (fun x : criticalPoints 𝓘(ℝ, E) f ↦
     (manifoldMorseIndex 𝓘(ℝ, E) f x : ℤ)) (hX.morseBrokenTrajectorySpaceComp hc) R)
 
-/-- **Chain-level Poincaré duality for DG Morse homology.** For a twisting chain system `S` on the
-trajectory spaces of `X`, graded by the Morse index of `f`, and a DG local system `𝓕`, the DG Morse
-complex of `-f` of the backward reading `negMorseTwistingChainSystem S` is isomorphic to the DG
-Morse cochain complex of `f` of `S`, shifted by the dimension `n` of `M`. In degree `k` the
-isomorphism is the identity of the coefficients times `(-1)^(n k)`
-(`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply`). -/
+/-- *Chain-level Poincaré duality for DG Morse homology.* For a twisting chain system {lean}`S` on
+the trajectory spaces of {lean}`X`, graded by the Morse index of {lean}`f`, and a DG local system
+{lean}`𝓕`, the DG Morse complex of $`-f` of the backward reading
+$`\operatorname{negMorseTwistingChainSystem}(S)` is isomorphic to the DG Morse cochain complex of
+{lean}`f` of {lean}`S`, shifted by the dimension $`n` of {lean}`M`. In degree $`k` the isomorphism
+is the identity of the coefficients times $`(-1)^{n k}`
+({forward}`twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply`). -/
 noncomputable def dgMorsePoincareDualityIso (𝓕 : DGLocalSystem Y y₀ R) :
     (hX.neg hf).dgMorseComplex hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense
@@ -123,9 +131,10 @@ noncomputable def dgMorsePoincareDualityIso (𝓕 : DGLocalSystem Y y₀ R) :
             hX.barraudCorneaCocycle_negTwistingChainSystem_m hf hdense hθ hc S x y])
         𝓕.isDGRightModule)
 
-/-- **The components of Poincaré duality.** In degree `k`, `dgMorsePoincareDualityIso` sends a
-family `g` on the critical points of `-f` to the family `(-1)^(n k) • g` on the critical points of
-`f`, the same points, in degree `k + n` of the DG Morse cochain complex. -/
+/-- *The components of Poincaré duality.* In degree {lean}`k`, {name}`dgMorsePoincareDualityIso`
+sends a family {lean}`g` on the critical points of $`-f` to the family $`(-1)^{n k} \cdot g` on the
+critical points of {lean}`f`, the same points, in degree $`k + n` of the DG Morse cochain complex.
+-/
 theorem twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.neg hf).dgMorseComplex hf.neg
@@ -150,9 +159,10 @@ theorem twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_hom_f_apply
     _ _ _ _ _ _).trans ?_
   rw [twistedCochainComplexXEquiv_dgMorseComplexNegIso_hom_f_apply, Pi.smul_comp]
 
-/-- **The inverse components of Poincaré duality.** In degree `k`, the inverse of
-`dgMorsePoincareDualityIso` sends a family `g` on the critical points of `f`, in degree `k + n` of
-the DG Morse cochain complex, to the family `(-1)^(n k) • g` on the critical points of `-f`. -/
+/-- *The inverse components of Poincaré duality.* In degree {lean}`k`, the inverse of
+{name}`dgMorsePoincareDualityIso` sends a family {lean}`g` on the critical points of {lean}`f`, in
+degree $`k + n` of the DG Morse cochain complex, to the family $`(-1)^{n k} \cdot g` on the critical
+points of $`-f`. -/
 theorem twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.dgMorseCochainComplex hf hdense hθ hc S 𝓕)⟦(Module.finrank ℝ E : ℤ)⟧).X k) :
@@ -171,9 +181,10 @@ theorem twistedCochainComplexXEquiv_dgMorsePoincareDualityIso_inv_f_apply
     (TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply
       _ _ _ _ _ _)
 
-/-- **Poincaré duality is natural in the coefficients.** For a morphism `φ : 𝓕 ⟶ 𝓖` of DG local
-systems, `dgMorsePoincareDualityIso` commutes with the action of `φ` on the DG Morse complexes of
-`-f` and on the shifted DG Morse cochain complexes of `f`. -/
+/-- *Poincaré duality is natural in the coefficients.* For a morphism
+$`\varphi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems,
+{name}`dgMorsePoincareDualityIso` commutes with the action of {lean}`φ` on the DG Morse complexes of
+$`-f` and on the shifted DG Morse cochain complexes of {lean}`f`. -/
 @[reassoc]
 theorem dgMorsePoincareDualityIso_hom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (φ : 𝓕 ⟶ 𝓖) :
     ((hX.neg hf).dgMorseComplexFunctor hf.neg
@@ -219,9 +230,10 @@ theorem dgMorsePoincareDualityIso_hom_naturality {𝓕 𝓖 : DGLocalSystem Y y�
   funext x
   simp only [Function.comp_apply, Pi.smul_apply, Units.smul_def, map_zsmul]
 
-/-- **The inverse of Poincaré duality is natural in the coefficients.** For a morphism
-`φ : 𝓕 ⟶ 𝓖` of DG local systems, the inverse of `dgMorsePoincareDualityIso` commutes with the action
-of `φ` on the shifted DG Morse cochain complexes of `f` and on the DG Morse complexes of `-f`. -/
+/-- *The inverse of Poincaré duality is natural in the coefficients.* For a morphism
+$`\varphi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems, the inverse of
+{name}`dgMorsePoincareDualityIso` commutes with the action of {lean}`φ` on the shifted DG Morse
+cochain complexes of {lean}`f` and on the DG Morse complexes of $`-f`. -/
 @[reassoc]
 theorem dgMorsePoincareDualityIso_inv_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (φ : 𝓕 ⟶ 𝓖) :
     ((hX.dgMorseCochainComplexFunctor hf hdense hθ hc S).map φ)⟦(Module.finrank ℝ E : ℤ)⟧' ≫
@@ -240,11 +252,12 @@ theorem dgMorsePoincareDualityIso_inv_naturality {𝓕 𝓖 : DGLocalSystem Y y�
   (Iso.eq_inv_comp _).2 ((Category.assoc _ _ _).symm.trans
     ((Iso.comp_inv_eq _).2 (hX.dgMorsePoincareDualityIso_hom_naturality hf hdense hθ hc S φ).symm))
 
-/-- **Poincaré duality for DG Morse homology.** The homology in degree `k` of the DG Morse complex
-of `-f` of `negMorseTwistingChainSystem S`, with coefficients in `𝓕`, is the cohomology in degree
-`n + k` of the DG Morse cochain complex of `f` of `S`, for `n` the dimension of `M`. With the
-cohomological indexing of `CochainComplex`, this identifies DG Morse homology of `-f` in degree
-`-k` with DG Morse cohomology of `f` in degree `n + k`. -/
+/-- *Poincaré duality for DG Morse homology.* The homology in degree {lean}`k` of the DG Morse
+complex of $`-f` of $`\operatorname{negMorseTwistingChainSystem}(S)`, with coefficients in
+{lean}`𝓕`, is the cohomology in degree $`n + k` of the DG Morse cochain complex of {lean}`f` of
+{lean}`S`, for $`n` the dimension of {lean}`M`. With the cohomological indexing of
+{name}`CochainComplex`, this identifies DG Morse homology of $`-f` in degree $`-k` with DG Morse
+cohomology of {lean}`f` in degree $`n + k`. -/
 noncomputable def dgMorsePoincareDualityHomologyIso (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
     ((hX.neg hf).dgMorseComplex hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense
@@ -259,9 +272,9 @@ noncomputable def dgMorsePoincareDualityHomologyIso (𝓕 : DGLocalSystem Y y₀
     ((HomologicalComplex.homologyFunctor (ModuleCat R) (ComplexShape.up ℤ) 0).shiftIso
       (Module.finrank ℝ E : ℤ) k _ rfl).app _
 
-/-- Poincaré duality on homology is the map that `dgMorsePoincareDualityIso` induces on homology in
-degree `k`, followed by the identification of the homology of the shifted DG Morse cochain complex
-in degree `k` with its homology in degree `n + k`. -/
+/-- Poincaré duality on homology is the map that {name}`dgMorsePoincareDualityIso` induces on
+homology in degree {lean}`k`, followed by the identification of the homology of the shifted DG Morse
+cochain complex in degree {lean}`k` with its homology in degree $`n + k`. -/
 theorem dgMorsePoincareDualityHomologyIso_hom (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
     (hX.dgMorsePoincareDualityHomologyIso hf hdense hθ hc S 𝓕 k).hom =
       HomologicalComplex.homologyMap (hX.dgMorsePoincareDualityIso hf hdense hθ hc S 𝓕).hom k ≫
@@ -271,10 +284,10 @@ theorem dgMorsePoincareDualityHomologyIso_hom (𝓕 : DGLocalSystem Y y₀ R) (k
   rw [dgMorsePoincareDualityHomologyIso, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom,
     HomologicalComplex.homologyFunctor_map]
 
-/-- **Poincaré duality on homology classes.** `dgMorsePoincareDualityHomologyIso` sends the class of
-a cycle in degree `k` of the DG Morse complex of `-f` to the class of its image under
-`dgMorsePoincareDualityIso`, read as a cycle in degree `n + k` of the DG Morse cochain complex of
-`f` (`CochainComplex.shiftCyclesIso`). -/
+/-- *Poincaré duality on homology classes.* {name}`dgMorsePoincareDualityHomologyIso` sends the
+class of a cycle in degree {lean}`k` of the DG Morse complex of $`-f` to the class of its image
+under {name}`dgMorsePoincareDualityIso`, read as a cycle in degree $`n + k` of the DG Morse cochain
+complex of {lean}`f` ({name}`CochainComplex.shiftCyclesIso`). -/
 @[reassoc (attr := simp)]
 theorem homologyπ_dgMorsePoincareDualityHomologyIso_hom (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
     HomologicalComplex.homologyπ _ k ≫
@@ -287,9 +300,10 @@ theorem homologyπ_dgMorsePoincareDualityHomologyIso_hom (𝓕 : DGLocalSystem Y
     HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyπ_naturality_assoc,
     CochainComplex.homologyπ_homologyFunctor_shiftIso_hom_app]
 
-/-- **Poincaré duality on homology is natural in the coefficients.** For a morphism `φ : 𝓕 ⟶ 𝓖`
-of DG local systems, `dgMorsePoincareDualityHomologyIso` commutes with the maps that `φ` induces on
-the DG Morse homology of `-f` and on the DG Morse cohomology of `f`. -/
+/-- *Poincaré duality on homology is natural in the coefficients.* For a morphism
+$`\varphi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems,
+{name}`dgMorsePoincareDualityHomologyIso` commutes with the maps that {lean}`φ` induces on the DG
+Morse homology of $`-f` and on the DG Morse cohomology of {lean}`f`. -/
 @[reassoc]
 theorem dgMorsePoincareDualityHomologyIso_hom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R}
     (φ : 𝓕 ⟶ 𝓖) (k : ℤ) :

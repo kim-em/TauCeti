@@ -11,24 +11,27 @@ public import TauCeti.Geometry.Manifold.Morse.Deformation
 public import TauCeti.Topology.Homotopy.RetractionTrack
 import TauCeti.Topology.UnitInterval.Basic
 
+set_option doc.verso true
+
 /-!
 # Annulus deformations of Morse characteristic discs
 
-For a normalized Morse chart with characteristic disc of radius `√ε`, parametrize its
-negative-coordinate annulus between radii `d * √ε` and `√ε`, where `d ∈ [0,1]`. The radial
-parameter `s ∈ [0,1]` corresponds to radius `(d + (1-d)*s) * √ε`, via the annulus point
-`TauCeti.TopCat.annulusPoint` of the unit disc. The annulus lies in
-`{f ≤ c - ε*d²}`, its inner circle has value `c - ε*d²`, and its outer circle is the
-existing attaching map at level `c - ε`.
+For a normalized Morse chart with characteristic disc of radius $`\sqrt{\varepsilon}`, parametrize
+its negative-coordinate annulus between radii $`d \cdot \sqrt{\varepsilon}` and
+$`\sqrt{\varepsilon}`, where $`d \in [0,1]`. The radial parameter $`s \in [0,1]` corresponds to
+radius $`(d + (1-d)\cdot s) \cdot \sqrt{\varepsilon}`, via the annulus point
+{name}`TauCeti.TopCat.annulusPoint` of the unit disc. The annulus lies in
+$`\{f \le c - \varepsilon\cdot d^2\}`, its inner circle has value $`c - \varepsilon\cdot d^2`, and
+its outer circle is the existing attaching map at level $`c - \varepsilon`.
 
-If the compact band between these two levels has no critical points, deform the annulus
-to the retraction track of its inner circle. The homotopy fixes the inner seam and keeps
-the outer seam in `{f ≤ c - ε}`. Consequently the inner disc can subsequently move, together
-with its entire track, without losing the attaching-boundary condition. No overlap of whole
-characteristic discs of different charts is required.
+If the compact band between these two levels has no critical points, deform the annulus to the
+retraction track of its inner circle. The homotopy fixes the inner seam and keeps the outer seam in
+$`\{f \le c - \varepsilon\}`. Consequently the inner disc can subsequently move, together with its
+entire track, without losing the attaching-boundary condition. No overlap of whole characteristic
+discs of different charts is required.
 
-The construction uses `TauCeti.exists_sublevelDeformation` and the characteristic map
-`OpenPartialHomeomorph.morseCellMap`. See J. Milnor, *Morse Theory*, Princeton University
+The construction uses {name}`TauCeti.exists_sublevelDeformation` and the characteristic map
+{name}`OpenPartialHomeomorph.morseCellMap`. See J. Milnor, _Morse Theory_, Princeton University
 Press, 1963, §3, Remark 3.3, for the comparison of characteristic discs.
 -/
 
@@ -58,7 +61,7 @@ private theorem apply_morseCellMap_annulusPoint
     TauCeti.TopCat.norm_annulusPoint]
 
 /-- The negative-coordinate annulus of a Morse characteristic disc, with normalized inner
-radius `d`. Its radial coordinate runs from `d` to `1`. -/
+radius {lean}`d`. Its radial coordinate runs from {lean}`d` to $`1`. -/
 def morseAnnulusMap (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (hε : 0 ≤ ε) (hdisc : closedBall 0 √ε ∩ {y | ∀ j : Fin n, k ≤ j.val → y j = 0} ⊆ ψ.target)
     (hf : ∀ y ∈ ψ.source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ y j ^ 2)

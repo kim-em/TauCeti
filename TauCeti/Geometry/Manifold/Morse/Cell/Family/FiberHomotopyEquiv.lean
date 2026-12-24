@@ -6,74 +6,84 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.Cell.Family.Reattachment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor's comparison of Morse cells for compact families of charts
 
-Let `f` be a smooth function on a boundaryless manifold `M`, write `M_a = {f ≤ a}`, and let
-`ψ₀ p i` and `ψ₁ p i` be two families of normal-form charts at a critical level `c`, indexed by `i`
-in a type `ι` and depending continuously on a parameter `p` in a compact space `P`, with common
-centres and the same indices `k i`. Each family attaches, over every `p`, one disc `D^{k i}` to the
-lower sublevel `M_{c-ε}` for each `i`, along its attaching maps `αⱼ i (p, ·) : ∂D^{k i} → M_{c-ε}`;
-together these are the fiberwise adjunction spaces
+Let $`f` be a smooth function on a boundaryless manifold $`M`, write $`M_a = \{f \le a\}`, and let
+$`\psi_0 p i` and $`\psi_1 p i` be two families of normal-form charts at a critical level $`c`,
+indexed by $`i` in a type $`\iota` and depending continuously on a parameter $`p` in a compact space
+$`P`, with common centres and the same indices $`k(i)`. Each family attaches, over every $`p`, one
+disc $`D^{k i}` to the lower sublevel $`M_{c-\varepsilon}` for each $`i`, along its attaching maps
+$`\alpha_j i (p, \cdot) : \partial D^{k i} \to M_{c-\varepsilon}`; together these are the fiberwise
+adjunction spaces
 
-`(P × M_{c-ε}) ∪_{αⱼ} ⨆ᵢ (P × D^{k i})`
+$`(P \times M_{c-\varepsilon}) \cup_{\alpha_j} \bigsqcup_i (P \times D^{k i})`
 
-(`TauCeti.fiberwiseCellAttachment` of `TauCeti.morseFamilyAttachingMap`), lying over `P`, with
-comparison maps `Φⱼ` to `P × M_{c+ε}` given by the characteristic maps of the charts
-(`TauCeti.fiberwiseCellComparison` of `TauCeti.morseFamilyCharacteristicMap`).
+({name}`TauCeti.fiberwiseCellAttachment` of {name}`TauCeti.morseFamilyAttachingMap`), lying over
+$`P`, with comparison maps $`\Phi_j` to $`P \times M_{c+\varepsilon}` given by the characteristic
+maps of the charts ({name}`TauCeti.fiberwiseCellComparison` of
+{name}`TauCeti.morseFamilyCharacteristicMap`).
 
-This file compares the two families continuously in `p`
-(`TauCeti.exists_fiberwiseCellReattachment_morseFamily`). Let `g i p` be the polar factor of the
-negative block of the derivative at the origin of the transition `ψ₀ p i ∘ (ψ₁ p i)⁻¹`, an
-orthogonal map of `ℝ^{k i}` depending continuously on `p`. Then there is a map
+This file compares the two families continuously in $`p`
+({forward}`TauCeti.exists_fiberwiseCellReattachment_morseFamily`). Let $`g(i, p)` be the polar
+factor of the negative block of the derivative at the origin of the transition
+$`\psi_0 p i \circ (\psi_1 p i)^{-1}`, an orthogonal map of $`\mathbb{R}^{k i}` depending
+continuously on $`p`. Then there is a map
 
-`ρ : (P × M_{c-ε}) ∪_{α₁} ⨆ᵢ (P × D^{k i}) → (P × M_{c-ε}) ∪_{α₀} ⨆ᵢ (P × D^{k i})`
+$`\rho : (P \times M_{c-\varepsilon}) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i}) \to (P \times M_{c-\varepsilon}) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i})`
 
-over `P` which is the identity on `P × M_{c-ε}`, which on the disc of radius `1/2` of the `i`-th
-cell over `p` is `x ↦ g i p (2x)`, and which is a homotopy equivalence over `P` relative to
-`P × M_{c-ε}`: it has an inverse over `P` which is also the identity on `P × M_{c-ε}`, both
-composites are homotopic to the identities relative to `P × M_{c-ε}` through maps over `P`, and
-`Φ₀ ∘ ρ` is homotopic to `Φ₁` relative to `P × M_{c-ε}` through maps over `P`. For `P` a point
-this is Milnor's Lemma 3.6 for the cells of two charts.
+over $`P` which is the identity on $`P \times M_{c-\varepsilon}`, which on the disc of radius $`1/2`
+of the $`i`-th cell over $`p` is $`x \mapsto g i p (2x)`, and which is a homotopy equivalence over
+$`P` relative to $`P \times M_{c-\varepsilon}`: it has an inverse over $`P` which is also the
+identity on $`P \times M_{c-\varepsilon}`, both composites are homotopic to the identities relative
+to $`P \times M_{c-\varepsilon}` through maps over $`P`, and $`\Phi_0 \circ \rho` is homotopic to
+$`\Phi_1` relative to $`P \times M_{c-\varepsilon}` through maps over $`P`. For $`P` a point this is
+Milnor's Lemma 3.6 for the cells of two charts.
 
-The map `ρ` is the fiberwise reattachment map `TauCeti.fiberwiseCellReattachment` of the polar
-factors and of the homotopies of characteristic maps
-`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`, and its inverse is
-`TauCeti.fiberwiseCellReattachmentInv`, the reattachment map of the inverse isometries and the
-reversed homotopies. The statement keeps the polar factors: even when every `g i p` lies in the
-special orthogonal group, a map `P → SO(k i)` need not be homotopic to a constant one, so the
-argument removing an orientation-preserving polar factor for a single pair of charts
-(`TauCeti.homotopic_morseAttachingMap_of_det_pos`) does not apply over `P`.
+The map $`\rho` is the fiberwise reattachment map {name}`TauCeti.fiberwiseCellReattachment` of the
+polar factors and of the homotopies of characteristic maps
+{name}`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`, and its inverse is
+{name}`TauCeti.fiberwiseCellReattachmentInv`, the reattachment map of the inverse isometries and the
+reversed homotopies. The statement keeps the polar factors: even when every $`g(i, p)` lies in the
+special orthogonal group, a map $`P \to \operatorname{SO}(k i)` need not be homotopic to a constant
+one, so the argument removing an orientation-preserving polar factor for a single pair of charts
+({name}`TauCeti.homotopic_morseAttachingMap_of_det_pos`) does not apply over $`P`.
 
-With the reattachment data `(g, K)` stated explicitly, the homotopy equivalence is
-`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`: there `ρ` is the fiberwise
-reattachment map of the given polar factors `g` and of the homotopies `K` of characteristic maps,
-and `ρ'` that of the inverse isometries and the reversed homotopies.
+With the reattachment data $`(g, K)` stated explicitly, the homotopy equivalence is
+{forward}`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`: there $`\rho` is the
+fiberwise reattachment map of the given polar factors $`g` and of the homotopies $`K` of
+characteristic maps, and $`\rho'` that of the inverse isometries and the reversed homotopies.
 
 The maps and homotopies are compatible with restriction of the parameter along a continuous map
-`u : P' → P`, for instance the inclusion of a subcomplex. For the chart families `ψⱼ (u p) i` the
-theorem gives maps `ρᵤ` and `ρᵤ'` over `P'` between their cell attachments, both the identity on
-`P' × M_{c-ε}`, with homotopies `G₁ᵤ : ρᵤ' ∘ ρᵤ ≃ id`, `G₂ᵤ : ρᵤ ∘ ρᵤ' ≃ id` and
-`G₃ᵤ : Φ₀ ∘ ρᵤ ≃ Φ₁` relative to `P' × M_{c-ε}` through maps over `P'`. The maps of fiberwise
-adjunction spaces over `u` (`TauCeti.fiberwiseCellAttachmentMap`) carry `ρᵤ`, `ρᵤ'`, `G₁ᵤ` and
-`G₂ᵤ` to `ρ`, `ρ'`, `G₁` and `G₂`, and `u × id` on `P' × M_{c+ε}` carries `G₃ᵤ` to `G₃`. The
-proof builds these from the polar factors `g i (u p)` and the homotopies `K i` read at `u p`
-(`TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`).
+$`u : P' \to P`, for instance the inclusion of a subcomplex. For the chart families
+$`\psi_j(u(p), i)` the theorem gives maps $`\rho_u` and $`\rho_u'` over $`P'` between their cell
+attachments, both the identity on $`P' \times M_{c-\varepsilon}`, with homotopies
+$`G_{1u} : \rho_u' \circ \rho_u \simeq id`, $`G_{2u} : \rho_u \circ \rho_u' \simeq id` and
+$`G_{3u} : \Phi_0 \circ \rho_u \simeq \Phi_1` relative to $`P' \times M_{c-\varepsilon}` through
+maps over $`P'`. The maps of fiberwise adjunction spaces over $`u`
+({name}`TauCeti.fiberwiseCellAttachmentMap`) carry $`\rho_u`, $`\rho_u'`, $`G_{1u}` and $`G_{2u}` to
+$`\rho`, $`\rho'`, $`G_1` and $`G_2`, and $`u \times id` on $`P' \times M_{c+\varepsilon}` carries
+$`G_{3u}` to $`G_3`. The proof builds these from the polar factors $`g(i, u(p))` and the homotopies
+$`K(i)` read at $`u(p)`
+({name}`TauCeti.exists_fiberwiseCellReattachment_comp_fiberwiseCellAttachmentMap_morseFamily`).
 
 ## Main results
 
-* `TauCeti.exists_fiberwiseCellReattachment_morseFamily`: **Milnor's Lemma 3.6 for compact
-  families of Morse charts.** The cell attachments of two compact families of normal-form charts
+* {forward}`TauCeti.exists_fiberwiseCellReattachment_morseFamily`: *Milnor's Lemma 3.6 for compact
+  families of Morse charts.* The cell attachments of two compact families of normal-form charts
   are homotopy equivalent over the parameter space relative to the lower sublevel, by the
   reattachment map of the polar factors of their transitions, compatibly with the comparison maps
   and with restriction of the parameter, homotopies included.
-* `TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`: the same homotopy
+* {forward}`TauCeti.exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily`: the same homotopy
   equivalence, with the polar factors and the homotopies of characteristic maps given explicitly.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -94,25 +104,27 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold Iₘ ∞ M] [T2Space M]
   {f : M → ℝ} {c ε : ℝ} {n : ℕ}
 
-/-- **The cells of two compact families of Morse charts are reattached by a homotopy equivalence
-over the parameter space.** Let `ψ₀ p i` and `ψ₁ p i`, for `p` in a compact space `P` and `i : ι`,
-be charts with common centres `(ψ₀ p i)⁻¹ 0 = (ψ₁ p i)⁻¹ 0` in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, whose targets contain the closed negative-coordinate
-disc of radius `√ε` and whose inverses are jointly continuous in `p` and the point of that disc.
-Suppose that on a ball of radius `r i` about the origin, contained in the targets of `ψ₀ p i` and
-`ψ₁ p i` and on which the inverses of `ψ₀ p i` are jointly continuous in `p`, the transitions
-`ψ₀ p i ∘ (ψ₁ p i)⁻¹` are defined and differentiable, with derivatives `D i p y` jointly continuous
-in `p` and `y`, that `f⁻¹[c - ε, c]` is compact and that `f` has no critical point with value in
-`[c - ε, c)`.
+/-- *The cells of two compact families of Morse charts are reattached by a homotopy equivalence over
+the parameter space.* Let $`\psi_0 p i` and $`\psi_1 p i`, for $`p` in a compact space {lean}`P` and
+$`i : \iota`, be charts with common centres $`(\psi_0 p i)^{-1} 0 = (\psi_1 p i)^{-1} 0` in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`, whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}` and whose inverses are jointly continuous
+in $`p` and the point of that disc. Suppose that on a ball of radius $`r(i)` about the origin,
+contained in the targets of $`\psi_0 p i` and $`\psi_1 p i` and on which the inverses of
+$`\psi_0 p i` are jointly continuous in $`p`, the transitions $`\psi_0 p i \circ (\psi_1 p i)^{-1}`
+are defined and differentiable, with derivatives $`D(i, p, y)` jointly continuous in $`p` and $`y`,
+that $`f^{-1}[c - \varepsilon, c]` is compact and that {lean}`f` has no critical point with value in
+$`[c - \varepsilon, c)`.
 
-Then the polar factors `g i p` of the negative blocks `ι† (D i p 0) ι` are linear isometries
-depending continuously on `p`, where `ι : ℝ^{k i} → ℝⁿ` extends by zero onto the first `k i`
-coordinates, and there are homotopies `K i` over `P` from the characteristic maps of `ψ₁` to those
-of `ψ₀` composed with `g i`, keeping the boundary spheres in `M_{c-ε}`. The fiberwise reattachment
-map `E : (P × M_{c-ε}) ∪_{α₁} ⨆ᵢ (P × D^{k i}) → (P × M_{c-ε}) ∪_{α₀} ⨆ᵢ (P × D^{k i})` of this
-data and the reattachment map `E⁻¹` of the inverse isometries and the reversed homotopies are
-homotopy inverse to each other: `E⁻¹ ∘ E` and `E ∘ E⁻¹` are homotopic to the identities relative to
-`P × M_{c-ε}`, through maps over `P`. -/
+Then the polar factors $`g(i, p)` of the negative blocks $`\iota^\dagger \, D(i, p, 0) \, \iota` are
+linear isometries depending continuously on $`p`, where $`\iota : \mathbb{R}^{k i} \to \mathbb{R}^n`
+extends by zero onto the first $`k(i)` coordinates, and there are homotopies $`K(i)` over {lean}`P`
+from the characteristic maps of {lean}`ψ₁` to those of {lean}`ψ₀` composed with $`g(i)`, keeping the
+boundary spheres in $`M_{c-\varepsilon}`. The fiberwise reattachment map
+$`E : (P \times M_{c-\varepsilon}) \cup_{\alpha_1} \bigsqcup_i (P \times D^{k i}) \to (P \times M_{c-\varepsilon}) \cup_{\alpha_0} \bigsqcup_i (P \times D^{k i})`
+of this data and the reattachment map $`E^{-1}` of the inverse isometries and the reversed
+homotopies are homotopy inverse to each other: $`E^{-1} \circ E` and $`E \circ E^{-1}` are homotopic
+to the identities relative to $`P \times M_{c-\varepsilon}`, through maps over {lean}`P`. -/
 theorem exists_fiberwiseCellReattachmentInv_homotopyRel_morseFamily
     (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f) {ι P : Type u} [TopologicalSpace P] [CompactSpace P]
     (ψ₀ ψ₁ : P → ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -214,13 +226,15 @@ variable {ι P : Type u} [TopologicalSpace P]
     (univ ×ˢ (closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0})))
 
 omit [T2Space M] in
-/-- **The reattachment map of two chart families and its inverse.** For the data `(g, K)` of a
-fiberwise reattachment map `ρ` between the cell attachments of two chart families over `P`, with
-inverse `ρ'`, both lie over `P` and are the identity on `P × M_{c-ε}`, and the homotopies
-`ρ' ∘ ρ ≃ id`, `ρ ∘ ρ' ≃ id` and `Φ₀ ∘ ρ ≃ Φ₁` relative to `P × M_{c-ε}` built from these data
-(`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`,
-`TauCeti.fiberwiseCellReattachmentInvCompHomotopy` and `TauCeti.fiberwiseCellReattachmentHomotopy`)
-lie over `P` at all times. -/
+/-- *The reattachment map of two chart families and its inverse.* For the data $`(g, K)` of a
+fiberwise reattachment map $`\rho` between the cell attachments of two chart families over
+{lean}`P`, with inverse $`\rho'`, both lie over {lean}`P` and are the identity on
+$`P \times M_{c-\varepsilon}`, and the homotopies $`\rho' \circ \rho \simeq id`,
+$`\rho \circ \rho' \simeq id` and $`\Phi_0 \circ \rho \simeq \Phi_1` relative to
+$`P \times M_{c-\varepsilon}` built from these data
+({name}`TauCeti.fiberwiseCellReattachmentCompInvHomotopy`,
+{name}`TauCeti.fiberwiseCellReattachmentInvCompHomotopy` and
+{name}`TauCeti.fiberwiseCellReattachmentHomotopy`) lie over {lean}`P` at all times. -/
 private theorem fiberwiseCellReattachment_morseFamily_spec
     (g : ∀ i, P → EuclideanSpace ℝ (Fin (k i)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k i)))
     (hgc : ∀ i, Continuous fun p ↦
@@ -263,34 +277,40 @@ private theorem fiberwiseCellReattachment_morseFamily_spec
   · ext x
     exact fiberwiseCellReattachmentInv_fiberwiseCellAttachmentIncl _ _ _ _ hχ₀ hχ₁ _ K hK g he x
 
-/-- **Milnor's Lemma 3.6 for compact families of Morse charts.** Let `ψ₀ p i` and `ψ₁ p i`, for
-`p` in a compact space `P` and `i : ι`, be charts with common centres
-`(ψ₀ p i)⁻¹ 0 = (ψ₁ p i)⁻¹ 0` in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, whose targets
-contain the closed negative-coordinate disc of radius `√ε` and whose inverses are jointly
-continuous in `p` and the point of that disc. Suppose that on a ball of radius `r i` about the
-origin, contained in the targets of `ψ₀ p i` and `ψ₁ p i` and on which the inverses of `ψ₀ p i`
-are jointly continuous in `p`, the transitions `ψ₀ p i ∘ (ψ₁ p i)⁻¹` are defined and differentiable,
-with derivatives `D i p y` jointly continuous in `p` and `y`, that `f⁻¹[c - ε, c]` is compact and
-that `f` has no critical point with value in `[c - ε, c)`. Let `g i p` be the polar factor of the
-negative block `ι† (D i p 0) ι`, where `ι : ℝ^{k i} → ℝⁿ` extends by zero onto the first `k i`
-coordinates.
+/-- *Milnor's Lemma 3.6 for compact families of Morse charts.* Let $`\psi_0 p i` and $`\psi_1 p i`,
+for $`p` in a compact space {lean}`P` and $`i : \iota`, be charts with common centres
+$`(\psi_0 p i)^{-1} 0 = (\psi_1 p i)^{-1} 0` in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`, whose targets contain the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}` and whose inverses are jointly continuous
+in $`p` and the point of that disc. Suppose that on a ball of radius $`r(i)` about the origin,
+contained in the targets of $`\psi_0 p i` and $`\psi_1 p i` and on which the inverses of
+$`\psi_0 p i` are jointly continuous in $`p`, the transitions $`\psi_0 p i \circ (\psi_1 p i)^{-1}`
+are defined and differentiable, with derivatives $`D(i, p, y)` jointly continuous in $`p` and $`y`,
+that $`f^{-1}[c - \varepsilon, c]` is compact and that {lean}`f` has no critical point with value in
+$`[c - \varepsilon, c)`. Let $`g(i, p)` be the polar factor of the negative block
+$`\iota^\dagger \, D(i, p, 0) \, \iota`, where $`\iota : \mathbb{R}^{k i} \to \mathbb{R}^n` extends
+by zero onto the first $`k(i)` coordinates.
 
-Then each `g i p` is a linear isometry, depending continuously on `p`, and there are maps `ρ` and
-`ρ'` over `P` between the cell attachments `(P × M_{c-ε}) ∪_{αⱼ} ⨆ᵢ (P × D^{k i})` of the two
-families, in both directions, with homotopies `G₁`, `G₂` and `G₃`, such that:
-* both maps are the identity on `P × M_{c-ε}`;
-* on the disc of radius `1/2` of the `i`-th cell over `p`, `ρ` is `x ↦ g i p (2x)`;
-* `G₁ : ρ' ∘ ρ ≃ id` and `G₂ : ρ ∘ ρ' ≃ id` are homotopies relative to `P × M_{c-ε}` through maps
-  over `P`;
-* `G₃ : Φ₀ ∘ ρ ≃ Φ₁` is a homotopy relative to `P × M_{c-ε}` through maps over `P`, for the
-  comparison maps `Φⱼ` to `P × M_{c+ε}` of the characteristic maps of the two families;
-* the maps and homotopies restrict along every continuous `u : P' → P`, for instance the
-  inclusion of a subcomplex: for the chart families `ψⱼ (u p) i` there are maps `ρᵤ`, `ρᵤ'` over
-  `P'`, both the identity on `P' × M_{c-ε}`, and homotopies `G₁ᵤ : ρᵤ' ∘ ρᵤ ≃ id`,
-  `G₂ᵤ : ρᵤ ∘ ρᵤ' ≃ id` and `G₃ᵤ : Φ₀ ∘ ρᵤ ≃ Φ₁` relative to `P' × M_{c-ε}` through maps over
-  `P'`; the maps of fiberwise adjunction spaces over `u` (`TauCeti.fiberwiseCellAttachmentMap`)
-  carry `ρᵤ`, `ρᵤ'`, `G₁ᵤ` and `G₂ᵤ` to `ρ`, `ρ'`, `G₁` and `G₂`, and `u × id` on
-  `P' × M_{c+ε}` carries `G₃ᵤ` to `G₃`. -/
+Then each $`g(i, p)` is a linear isometry, depending continuously on $`p`, and there are maps
+$`\rho` and $`\rho'` over {lean}`P` between the cell attachments
+$`(P \times M_{c-\varepsilon}) \cup_{\alpha_j} \bigsqcup_i (P \times D^{k i})` of the two families,
+in both directions, with homotopies $`G_1`, $`G_2` and $`G_3`, such that:
+* both maps are the identity on $`P \times M_{c-\varepsilon}`;
+* on the disc of radius $`1/2` of the $`i`-th cell over $`p`, $`\rho` is $`x \mapsto g i p (2x)`;
+* $`G_1 : \rho' \circ \rho \simeq id` and $`G_2 : \rho \circ \rho' \simeq id` are homotopies
+  relative to $`P \times M_{c-\varepsilon}` through maps over {lean}`P`;
+* $`G_3 : \Phi_0 \circ \rho \simeq \Phi_1` is a homotopy relative to $`P \times M_{c-\varepsilon}`
+  through maps over {lean}`P`, for the comparison maps $`\Phi_j` to $`P \times M_{c+\varepsilon}` of
+  the characteristic maps of the two families;
+* the maps and homotopies restrict along every continuous $`u : P' \to P`, for instance the
+  inclusion of a subcomplex: for the chart families $`\psi_j(u(p), i)` there are maps $`\rho_u`,
+  $`\rho_u'` over $`P'`, both the identity on $`P' \times M_{c-\varepsilon}`, and homotopies
+  $`G_{1u} : \rho_u' \circ \rho_u \simeq id`, $`G_{2u} : \rho_u \circ \rho_u' \simeq id` and
+  $`G_{3u} : \Phi_0 \circ \rho_u \simeq \Phi_1` relative to $`P' \times M_{c-\varepsilon}` through
+  maps over $`P'`; the maps of fiberwise adjunction spaces over $`u`
+  ({name}`TauCeti.fiberwiseCellAttachmentMap`) carry $`\rho_u`, $`\rho_u'`, $`G_{1u}` and $`G_{2u}`
+  to $`\rho`, $`\rho'`, $`G_1` and $`G_2`, and $`u \times id` on $`P' \times M_{c+\varepsilon}`
+  carries $`G_{3u}` to $`G_3`. -/
 theorem exists_fiberwiseCellReattachment_morseFamily [CompactSpace P]
     (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f) (hp : ∀ p i, (ψ₀ p i).symm 0 = (ψ₁ p i).symm 0)
     {r : ι → ℝ} (hr : ∀ i, 0 < r i)

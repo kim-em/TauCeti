@@ -13,59 +13,65 @@ import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable sets of a Łojasiewicz critical set
 
-Let `M` be a boundaryless manifold with a `C¹` Riemannian metric, let `f : M → ℝ` be `C²` with a
-complete negative gradient `-grad f` (for instance, `M` compact), and let `C` be a compact set of
-critical points of `f` on which `f` takes the value `b`. The **stable set** of `C`
-(`TauCeti.negGradientStableSet`) consists of the points whose trajectory under the negative
-gradient flow of `f` converges to a point of `C`. For a point `x` of it, write `ℓ x` for the limit
-of its trajectory, `limUnder atTop (γ_x)`, a point of `C`
-(`TauCeti.limUnder_mem_of_mem_negGradientStableSet`).
+Let $`M` be a boundaryless manifold with a $`C^1` Riemannian metric, let $`f : M \to \mathbb{R}` be
+$`C^2` with a complete negative gradient $`-\operatorname{grad}(f)` (for instance, $`M` compact),
+and let $`C` be a compact set of critical points of $`f` on which $`f` takes the value $`b`. The
+*stable set* of $`C` ({name}`TauCeti.negGradientStableSet`) consists of the points whose trajectory
+under the negative gradient flow of $`f` converges to a point of $`C`. For a point $`x` of it, write
+$`\mathcal{l} x` for the limit of its trajectory,
+$`\operatorname{limUnder}(\operatorname{atTop}, \gamma_x)`, a point of $`C`
+({name}`TauCeti.limUnder_mem_of_mem_negGradientStableSet`).
 
-Suppose that near `C` the function `f` satisfies a **Łojasiewicz gradient inequality** where
-`f ≥ b`:
+Suppose that near $`C` the function $`f` satisfies a *Łojasiewicz gradient inequality* where
+$`f \ge b`:
 
-`c (f y - b) ^ θ ≤ ‖grad f y‖` whenever `b ≤ f y`, with `c > 0` and `θ < 1`.
+$`c (f(y) - b)^{\theta} \le \|\operatorname{grad}(f)(y)\|` whenever $`b \le f y`, with $`c > 0` and
+$`\theta < 1`.
 
-The exponent `θ` may exceed `1 / 2`, so the critical points need not be nondegenerate in any
-sense, nor isolated, and `C` need not be a submanifold. Under this hypothesis:
+The exponent $`\theta` may exceed $`1 / 2`, so the critical points need not be nondegenerate in any
+sense, nor isolated, and $`C` need not be a submanifold. Under this hypothesis:
 
-* every forward trajectory that starts close enough to `C`, with `f ≥ b` along it, stays in any
-  given neighbourhood of `C`
-  (`TauCeti.eventually_nhdsSet_forall_maximalIntegralCurve_mem_of_lojasiewicz`);
-* the trajectories converge to their limits **locally uniformly on the stable set**, measured by the
+* every forward trajectory that starts close enough to $`C`, with $`f \ge b` along it, stays in any
+  given neighbourhood of $`C`
+  ({forward}`TauCeti.eventually_nhdsSet_forall_maximalIntegralCurve_mem_of_lojasiewicz`);
+* the trajectories converge to their limits *locally uniformly on the stable set*, measured by the
   Riemannian distance
-  (`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`), hence
-  uniformly on its compact subsets
-  (`TauCeti.eventually_forall_riemannianEDist_lt_of_lojasiewicz`);
-* the limit map `ℓ` is **continuous** on the stable set
-  (`TauCeti.continuousOn_limUnder_negGradientStableSet_of_lojasiewicz`);
-* the stable set **strong deformation retracts** onto `C`
-  (`TauCeti.exists_strong_deformation_retraction_negGradientStableSet_of_lojasiewicz`).
+  ({forward}`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`),
+  hence uniformly on its compact subsets
+  ({forward}`TauCeti.eventually_forall_riemannianEDist_lt_of_lojasiewicz`);
+* the limit map $`\mathcal{l}` is *continuous* on the stable set
+  ({forward}`TauCeti.continuousOn_limUnder_negGradientStableSet_of_lojasiewicz`);
+* the stable set *strong deformation retracts* onto $`C`
+  ({forward}`TauCeti.exists_strong_deformation_retraction_negGradientStableSet_of_lojasiewicz`).
 
 The input is Łojasiewicz's finite-length bound
-(`TauCeti.pathELength_maximalIntegralCurve_neg_mgradient_le_of_lojasiewicz`): an orbit segment
-near `C` along which `f ≥ b` has Riemannian length, hence Riemannian displacement, at most
-`(f x - b) ^ (1 - θ) / (c (1 - θ))`. The topological consequences of such a bound hold for every
-flow on a metric space with a Lyapunov function, by
-`Flow.exists_strong_deformation_retraction_biUnion_stableSet` and its companions. They are applied
-to the negative gradient flow, which is a global flow because `-grad f` is complete, and to the
-Riemannian distance truncated at `1` (`TauCeti.MetricSpace.ofTruncatedRiemannianMetric`), a
-metric inducing the topology of `M` that is finite even between different components of `M`.
+({name}`TauCeti.pathELength_maximalIntegralCurve_neg_mgradient_le_of_lojasiewicz`): an orbit segment
+near $`C` along which $`f \ge b` has Riemannian length, hence Riemannian displacement, at most
+$`(f x - b)^{1 - \theta} / (c (1 - \theta))`. The topological consequences of such a bound hold for
+every flow on a metric space with a Lyapunov function, by
+{name}`Flow.exists_strong_deformation_retraction_biUnion_stableSet` and its companions. They are
+applied to the negative gradient flow, which is a global flow because $`-\operatorname{grad}(f)` is
+complete, and to the Riemannian distance truncated at $`1`
+({name}`TauCeti.MetricSpace.ofTruncatedRiemannianMetric`), a metric inducing the topology of $`M`
+that is finite even between different components of $`M`.
 
 This is the manifold counterpart of the Hilbert-space statements of
-`TauCeti.Analysis.Calculus.Morse.Lojasiewicz.Retraction`. It applies to the norm square of a moment
-map, whose Łojasiewicz exponent is `3 / 4`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet`).
+{module -checked}`TauCeti.Analysis.Calculus.Morse.Lojasiewicz.Retraction`. It applies to the norm
+square of a moment map, whose Łojasiewicz exponent is $`3 / 4`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.NormSq.Lojasiewicz")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mul_abs_sub_rpow_le_norm_mgradient_nhdsSet`).
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. 51 (2005),
   117–127, arXiv:math/0410568, Theorem 1.1 and its proof.
-* S. Łojasiewicz, *Une propriété topologique des sous-ensembles analytiques réels*, Les Équations
+* S. Łojasiewicz, _Une propriété topologique des sous-ensembles analytiques réels_, Les Équations
   aux Dérivées Partielles, CNRS, Paris, 1963, 87–89.
 -/
 
@@ -84,7 +90,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : M → ℝ} {C : Set M}
 
 omit [FiniteDimensional ℝ E] in
-/-- A `C¹` metric is continuous. -/
+/-- A $`C^1` metric is continuous. -/
 private theorem isContinuousRiemannianBundle :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := 1)
@@ -102,7 +108,7 @@ section Flow
 
 variable (hf : ContMDiff I 𝓘(ℝ) 2 f) (hcomp : IsCompleteVectorField (-mgradient I f))
 
-/-- The negative gradient flow of a `C²` function with complete negative gradient, as a global
+/-- The negative gradient flow of a $`C^2` function with complete negative gradient, as a global
 flow. -/
 private noncomputable def negGradientFlow : Flow ℝ M :=
   haveI : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
@@ -112,8 +118,8 @@ private theorem negGradientFlow_apply (t : ℝ) (x : M) :
     negGradientFlow hf hcomp t x = maximalIntegralCurve (-mgradient I f) x t :=
   globalFlow_apply _ _ t x
 
-/-- The stable set of `C` is the union of the stable sets of its points for the negative gradient
-flow. -/
+/-- The stable set of {lean}`C` is the union of the stable sets of its points for the negative
+gradient flow. -/
 private theorem negGradientStableSet_eq_biUnion_stableSet :
     negGradientStableSet I f C = ⋃ p ∈ C, (negGradientFlow hf hcomp).stableSet p := by
   ext x
@@ -124,7 +130,7 @@ private theorem negGradientFlow_eq_self {p : M} (hp : p ∈ criticalPoints I f) 
     negGradientFlow hf hcomp t p = p := by
   rw [negGradientFlow_apply, maximalIntegralCurve_neg_mgradient_eq_self hf hp]
 
-/-- The value of `f` decreases along the negative gradient flow. -/
+/-- The value of {lean}`f` decreases along the negative gradient flow. -/
 private theorem antitone_negGradientFlow (x : M) :
     Antitone fun t ↦ f (negGradientFlow hf hcomp t x) := by
   have huniv := hcomp.maximalIntegralCurveInterval_eq_univ x
@@ -133,9 +139,10 @@ private theorem antitone_negGradientFlow (x : M) :
   exact antitoneOn_comp_maximalIntegralCurve_neg_mgradient hf (by simp [huniv]) (by simp [huniv])
     hst
 
-/-- **Łojasiewicz's displacement bound.** If `c (f - b) ^ θ ≤ ‖grad f‖` wherever `f ≥ b` along an
-orbit segment of the negative gradient flow, with `c > 0` and `θ < 1`, and `f ≥ b` at its end, then
-the segment moves by at most `(f x - b) ^ (1 - θ) / (c (1 - θ))` in Riemannian distance. -/
+/-- *Łojasiewicz's displacement bound.* If $`c (f - b)^{\theta} \le \|\operatorname{grad}(f)\|`
+wherever $`f \ge b` along an orbit segment of the negative gradient flow, with $`c > 0` and
+$`\theta < 1`, and $`f \ge b` at its end, then the segment moves by at most
+$`(f x - b)^{1 - \theta} / (c (1 - \theta))` in Riemannian distance. -/
 private theorem riemannianEDist_negGradientFlow_le {b c θ : ℝ} (hc : 0 < c) (hθ : θ < 1) {x : M}
     {T : ℝ} (hT : 0 ≤ T)
     (hloj : ∀ t ∈ Icc 0 T,
@@ -181,8 +188,9 @@ private theorem forall_dist_negGradientFlow_le [MetricSpace M]
   have hbx : b ≤ f x := hb.trans (by simpa using antitone_negGradientFlow hf hcomp x hT)
   exact div_nonneg (Real.rpow_nonneg (sub_nonneg.2 hbx) _) (mul_pos hc (sub_pos.2 hθ)).le
 
-/-- A trajectory within distance `min ε 1` of its limit for
-`TauCeti.MetricSpace.ofTruncatedRiemannianMetric` is within Riemannian distance `ε` of it. -/
+/-- A trajectory within distance {lean}`min ε 1` of its limit for
+{name}`TauCeti.MetricSpace.ofTruncatedRiemannianMetric` is within Riemannian distance {lean}`ε` of
+it. -/
 private theorem riemannianEDist_lt_of_dist_negGradientFlow_lt [Nonempty M] [T3Space M] {y : M}
     {t ε : ℝ}
     (h : @dist M (MetricSpace.ofTruncatedRiemannianMetric I M).toDist
@@ -206,11 +214,12 @@ variable (hf : ContMDiff I 𝓘(ℝ) 2 f) (hcomp : IsCompleteVectorField (-mgrad
   (hloj : ∀ᶠ y in 𝓝ˢ C, b ≤ f y → c * (f y - b) ^ θ ≤ ‖mgradient I f y‖)
 include hf hcomp hC hCb hc hθ hloj
 
-/-- **Trapping near a Łojasiewicz critical set.** Let `M` be a boundaryless manifold with a `C¹`
-metric, `f` a `C²` function with complete negative gradient, and `C` a compact set on which `f = b`,
-near which `c (f y - b) ^ θ ≤ ‖grad f y‖` whenever `b ≤ f y`, with `c > 0` and `θ < 1`. Then for
-every neighbourhood `W` of `C`, every forward trajectory of `-grad f` starting close enough to `C`
-along which `f` stays at least `b` remains in `W`. -/
+/-- *Trapping near a Łojasiewicz critical set.* Let {lean}`M` be a boundaryless manifold with a
+$`C^1` metric, {lean}`f` a $`C^2` function with complete negative gradient, and {lean}`C` a compact
+set on which $`f = b`, near which $`c (f(y) - b)^{\theta} \le \|\operatorname{grad}(f)(y)\|`
+whenever $`b \le f y`, with $`c > 0` and $`\theta < 1`. Then for every neighbourhood {lean}`W` of
+{lean}`C`, every forward trajectory of $`-\operatorname{grad}(f)` starting close enough to {lean}`C`
+along which {lean}`f` stays at least {lean}`b` remains in {lean}`W`. -/
 theorem eventually_nhdsSet_forall_maximalIntegralCurve_mem_of_lojasiewicz {W : Set M}
     (hW : W ∈ 𝓝ˢ C) :
     ∀ᶠ y in 𝓝ˢ C, (∀ t, 0 ≤ t → b ≤ f (maximalIntegralCurve (-mgradient I f) y t)) →
@@ -242,12 +251,13 @@ theorem eventually_nhdsSet_forall_maximalIntegralCurve_mem_of_lojasiewicz {W : S
   refine (hδW ((mem_thickening_iff_infDist_lt hCne).2 ?_)).1
   linarith [infDist_le_infDist_add_dist (x := negGradientFlow hf hcomp t y) (y := y) (s := C)]
 
-/-- **Trajectories converge locally uniformly on the stable set of a Łojasiewicz critical set.**
-Let `M` be a boundaryless manifold with a `C¹` metric, `f` a `C²` function with complete negative
-gradient, and `C` a compact set on which `f = b`, near which `c (f y - b) ^ θ ≤ ‖grad f y‖` whenever
-`b ≤ f y`, with `c > 0` and `θ < 1`. Near every point `x` of the stable set of `C`, relative to
-the stable set, the trajectories of `-grad f` are eventually within Riemannian distance `ε` of
-their limits, after one common time. -/
+/-- *Trajectories converge locally uniformly on the stable set of a Łojasiewicz critical set.* Let
+{lean}`M` be a boundaryless manifold with a $`C^1` metric, {lean}`f` a $`C^2` function with complete
+negative gradient, and {lean}`C` a compact set on which $`f = b`, near which
+$`c (f(y) - b)^{\theta} \le \|\operatorname{grad}(f)(y)\|` whenever $`b \le f y`, with $`c > 0` and
+$`\theta < 1`. Near every point {lean}`x` of the stable set of {lean}`C`, relative to the stable
+set, the trajectories of $`-\operatorname{grad}(f)` are eventually within Riemannian distance
+{lean}`ε` of their limits, after one common time. -/
 theorem exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz [Nonempty M]
     {x : M} (hx : x ∈ negGradientStableSet I f C) {ε : ℝ} (hε : 0 < ε) :
     ∃ V ∈ 𝓝[negGradientStableSet I f C] x, ∀ᶠ t in atTop, ∀ y ∈ V,
@@ -265,11 +275,12 @@ theorem exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewic
   exact ⟨V, hV, hVt.mono fun t ht y hy ↦ riemannianEDist_lt_of_dist_negGradientFlow_lt hf hcomp
     (ht y hy)⟩
 
-/-- **Trajectories converge uniformly on compact subsets of the stable set of a Łojasiewicz
-critical set.** In the setting of
-`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`, on a compact
-subset `K` of the stable set of `C` the trajectories of `-grad f` are eventually within Riemannian
-distance `ε` of their limits, after one common time. -/
+/-- *Trajectories converge uniformly on compact subsets of the stable set of a Łojasiewicz critical
+set.* In the setting of
+{name}`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`, on a
+compact subset {lean}`K` of the stable set of {lean}`C` the trajectories of
+$`-\operatorname{grad}(f)` are eventually within Riemannian distance {lean}`ε` of their limits,
+after one common time. -/
 theorem eventually_forall_riemannianEDist_lt_of_lojasiewicz [Nonempty M] {K : Set M}
     (hK : IsCompact K) (hKS : K ⊆ negGradientStableSet I f C) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in atTop, ∀ x ∈ K,
@@ -287,10 +298,10 @@ theorem eventually_forall_riemannianEDist_lt_of_lojasiewicz [Nonempty M] {K : Se
   exact (h (min ε 1) (lt_min hε one_pos)).mono fun t ht x hx ↦
     riemannianEDist_lt_of_dist_negGradientFlow_lt hf hcomp (ht x hx)
 
-/-- **The limit map is continuous on the stable set of a Łojasiewicz critical set.** In the
-setting of `TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`,
-the map sending a point of the stable set of `C` to the limit of its trajectory of `-grad f` is
-continuous on that stable set. -/
+/-- *The limit map is continuous on the stable set of a Łojasiewicz critical set.* In the setting of
+{name}`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`, the map
+sending a point of the stable set of {lean}`C` to the limit of its trajectory of
+$`-\operatorname{grad}(f)` is continuous on that stable set. -/
 theorem continuousOn_limUnder_negGradientStableSet_of_lojasiewicz [Nonempty M] :
     ContinuousOn (fun x ↦ limUnder atTop (maximalIntegralCurve (-mgradient I f) x))
       (negGradientStableSet I f C) := by
@@ -303,10 +314,10 @@ theorem continuousOn_limUnder_negGradientStableSet_of_lojasiewicz [Nonempty M] :
   rw [← negGradientStableSet_eq_biUnion_stableSet hf hcomp] at h
   simpa only [negGradientFlow_apply] using h
 
-/-- **The stable set of a Łojasiewicz critical set deformation retracts onto it.** In the setting
-of `TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`, let `C`
-consist of critical points of `f`. Then the stable set of `C` strong deformation retracts onto
-`C`. -/
+/-- *The stable set of a Łojasiewicz critical set deformation retracts onto it.* In the setting of
+{name}`TauCeti.exists_mem_nhdsWithin_eventually_forall_riemannianEDist_lt_of_lojasiewicz`, let
+{lean}`C` consist of critical points of {lean}`f`. Then the stable set of {lean}`C` strong
+deformation retracts onto {lean}`C`. -/
 theorem exists_strong_deformation_retraction_negGradientStableSet_of_lojasiewicz
     (hCcrit : C ⊆ criticalPoints I f) :
     ∃ r : C(negGradientStableSet I f C, C),

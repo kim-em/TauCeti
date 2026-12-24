@@ -16,83 +16,103 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Data.Set.Function
 import TauCeti.Analysis.Normed.Lp.ProdLp.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing at a broken trajectory
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient field
-adapted to `f` satisfying the Morse–Smale condition, and `p`, `q`, `r` critical points with
-`p ≠ q` and `q ≠ r`, with no condition on their Morse indices. A broken trajectory from `p` to `r`
-through `q` enters a Morse box at `q` along the stable set of `q` and leaves it along its unstable
-set. This file sets up such a box and shows that every once-broken trajectory is a limit of
-unbroken ones: the Morse–Smale condition gives a disc in `W^u(p)` through the entrance point and a
-disc in `W^s(r)` through the exit point, transverse to the stable and unstable sets of `q` and of
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient field
+adapted to $`f` satisfying the Morse–Smale condition, and $`p`, $`q`, $`r` critical points with
+$`p \ne q` and $`q \ne r`, with no condition on their Morse indices. A broken trajectory from $`p`
+to $`r` through $`q` enters a Morse box at $`q` along the stable set of $`q` and leaves it along its
+unstable set. This file sets up such a box and shows that every once-broken trajectory is a limit of
+unbroken ones: the Morse–Smale condition gives a disc in $`W^u(p)` through the entrance point and a
+disc in $`W^s(r)` through the exit point, transverse to the stable and unstable sets of $`q` and of
 the dimensions of the expanding and contracting coordinates there
-(`IsMorseSmale.exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff` and
-`IsMorseSmale.exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff`, in the
-namespace `TauCeti.IsAdaptedPseudoGradient`), and the model gluing
-(`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`) joins them by
-trajectories from `p` to `r` converging to the broken one. These discs are in general only part of
-`W^u(p)` and `W^s(r)`, so these trajectories need not contain every nearby one.
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff)}`IsMorseSmale.exists_hasStrictFDerivAt_mem_unstableSet_of_eventually_mem_stableSet_iff`
+and
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff)}`IsMorseSmale.exists_hasStrictFDerivAt_mem_stableSet_of_eventually_mem_unstableSet_iff`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), and the model gluing
+({name}`TauCeti.exists_homeomorph_closure_splitGluingPairs_of_hasStrictFDerivAt`) joins them by
+trajectories from $`p` to $`r` converging to the broken one. These discs are in general only part of
+$`W^u(p)` and $`W^s(r)`, so these trajectories need not contain every nearby one.
 
-**Any transverse set.** The outgoing disc need not lie in a stable manifold. For any set `Z`
-flattened near a point `y ≠ q` of `W^u(q)` by a chart of the maximal atlas and transverse to
-`W^u(q)` at `y`, the flow carries `Z` to the exit face along the orbit of `y`, still flattened and
-transverse there (`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_preimage_flow`), and the
-same gluing produces points of `W^u(p) ∩ Z` converging to `y`, on orbits which follow the
-trajectory from `p` to `q`. With `Z` the stable manifold of a second pseudo-gradient, this glues
-the broken configurations of a Morse–Smale pair.
+*Any transverse set.* The outgoing disc need not lie in a stable manifold. For any set $`Z`
+flattened near a point $`y \ne q` of $`W^u(q)` by a chart of the maximal atlas and transverse to
+$`W^u(q)` at $`y`, the flow carries $`Z` to the exit face along the orbit of $`y`, still flattened
+and transverse there ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_preimage_flow`),
+and the same gluing produces points of $`W^u(p) \cap Z` converging to $`y`, on orbits which follow
+the trajectory from $`p` to $`q`. With $`Z` the stable manifold of a second pseudo-gradient, this
+glues the broken configurations of a Morse–Smale pair.
 
 The Morse box at the break, with the transverse set carried to its exit point
-(`exists_morseBox_of_broken_of_isSliceChart`), the local description of the
-split coordinates near its entrance and exit points (`eventually_of_morseBox`, with its halves
-`eventually_of_morseBox_entranceFace` and `eventually_of_morseBox_exitFace`) and the continuity of
-reading gluing pairs back on `M` (`continuousAt_toChart_symm_of_mem_insert_splitGluingPairs`), in
-the namespace `TauCeti.IsAdaptedPseudoGradient`, are also the setting of the half-open gluing
-charts of `TauCeti.Geometry.Manifold.Morse.Gluing.Transverse`. So are the Morse chart with a box
-at a critical point (`exists_morseChart_box`) and the crossing of the entrance face of every small
-box by a trajectory into the critical point (`eventually_exists_flow_mem_entranceFace`), which
-serve the case of a transverse set through the critical point.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken_of_isSliceChart)}`exists_morseBox_of_broken_of_isSliceChart`),
+the local description of the split coordinates near its entrance and exit points
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_of_morseBox)}`eventually_of_morseBox`,
+with its halves
+{forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_of_morseBox_entranceFace)}`eventually_of_morseBox_entranceFace`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_of_morseBox_exitFace)}`eventually_of_morseBox_exitFace`)
+and the continuity of reading gluing pairs back on $`M`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.continuousAt_toChart_symm_of_mem_insert_splitGluingPairs)}`continuousAt_toChart_symm_of_mem_insert_splitGluingPairs`),
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`, are also the setting of the half-open
+gluing charts of {module -checked}`TauCeti.Geometry.Manifold.Morse.Gluing.Transverse`. So are the
+Morse chart with a box at a critical point
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseChart_box)}`exists_morseChart_box`)
+and the crossing of the entrance face of every small box by a trajectory into the critical point
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_exists_flow_mem_entranceFace)}`eventually_exists_flow_mem_entranceFace`),
+which serve the case of a transverse set through the critical point.
 
-**Round faces.** The Morse box at a break (`exists_morseBox_of_broken`) is a cube for the sup norms
-of the two split coordinates. Read with Euclidean norms on the two factors instead, its faces are
-round spheres, which a strictly differentiable family of exit directions can sweep out with
-injective derivative; the trajectories cross them as well
-(`exists_euclideanMorseBox_of_broken`). This is the first box of the gluing at a twice-broken
-trajectory, in `TauCeti.Geometry.Manifold.Morse.Gluing.Corner`.
+*Round faces.* The Morse box at a break
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken)}`exists_morseBox_of_broken`)
+is a cube for the sup norms of the two split coordinates. Read with Euclidean norms on the two
+factors instead, its faces are round spheres, which a strictly differentiable family of exit
+directions can sweep out with injective derivative; the trajectories cross them as well
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_euclideanMorseBox_of_broken)}`exists_euclideanMorseBox_of_broken`).
+This is the first box of the gluing at a twice-broken trajectory, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Gluing.Corner`.
 
-**Through the critical point.** The point `y` may also be `q` itself, for a set `Z` through `q`
-transverse to `W^u(q)` there. Its orbit is then constant and never reaches the exit face; instead,
-`Z` is read in the Morse box as a Lipschitz graph through the centre, and the orbits from a disc
-of `W^u(p)` at the entrance face that meet it at a late time are the fixed points of a contraction
-(`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`). They converge to `q` as that time grows.
+*Through the critical point.* The point $`y` may also be $`q` itself, for a set $`Z` through $`q`
+transverse to $`W^u(q)` there. Its orbit is then constant and never reaches the exit face; instead,
+$`Z` is read in the Morse box as a Lipschitz graph through the centre, and the orbits from a disc of
+$`W^u(p)` at the entrance face that meet it at a late time are the fixed points of a contraction
+({name}`TauCeti.eventually_exists_splitQuadraticFlow_snd_eq`). They converge to $`q` as that time
+grows.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_morseBox_of_broken`: a Morse box at a broken trajectory.
-* `exists_euclideanMorseBox_of_broken`: the same box with round faces, its split coordinates read
-  with Euclidean norms.
-* `exists_morseBox_of_broken_of_isSliceChart`: a Morse box at a broken configuration ending in a
-  transverse set, with that set carried by the flow to the exit point.
-* `IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart`: points of `W^u(p) ∩ Z`
-  accumulate at each point `y` of `W^u(q)`, `q` included, where a flattened set `Z` meets
-  `W^u(q)` transversally, along orbits following a given trajectory from `p` to `q`.
-* `IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`: for any indices, a trajectory
-  from `p` to `r` passes through any given neighbourhoods of a point of a trajectory from `p` to
-  `q` and of a point of a trajectory from `q` to `r`.
-* `IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet`: for any indices, every broken
-  trajectory recorded on two levels is a limit of unbroken ones.
-* `exists_isSliceChart_preimage_flow`, `exists_isSliceChart_preimage_flow_of_stableSet`: the flow
-  carries a set transverse to an unstable, respectively stable, manifold to sets transverse to it.
-* `exists_graph_snd_of_isSliceChart`, `exists_graph_fst_of_isSliceChart`: in a Morse box, a set
-  transverse to the stable, respectively unstable, manifold contains near a point of it a
-  Lipschitz graph over the expanding, respectively contracting, factor.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken)}`exists_morseBox_of_broken`:
+  a Morse box at a broken trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_euclideanMorseBox_of_broken)}`exists_euclideanMorseBox_of_broken`:
+  the same box with round faces, its split coordinates read with Euclidean norms.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken_of_isSliceChart)}`exists_morseBox_of_broken_of_isSliceChart`:
+  a Morse box at a broken configuration ending in a transverse set, with that set carried by the
+  flow to the exit point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart)}`IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart`:
+  points of $`W^u(p) \cap Z` accumulate at each point $`y` of $`W^u(q)`, $`q` included, where a
+  flattened set $`Z` meets $`W^u(q)` transversally, along orbits following a given trajectory from
+  $`p` to $`q`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem)}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`:
+  for any indices, a trajectory from $`p` to $`r` passes through any given neighbourhoods of a point
+  of a trajectory from $`p` to $`q` and of a point of a trajectory from $`q` to $`r`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet)}`IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet`:
+  for any indices, every broken trajectory recorded on two levels is a limit of unbroken ones.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_preimage_flow)}`exists_isSliceChart_preimage_flow`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isSliceChart_preimage_flow_of_stableSet)}`exists_isSliceChart_preimage_flow_of_stableSet`:
+  the flow carries a set transverse to an unstable, respectively stable, manifold to sets transverse
+  to it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_graph_snd_of_isSliceChart)}`exists_graph_snd_of_isSliceChart`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_graph_fst_of_isSliceChart)}`exists_graph_fst_of_isSliceChart`:
+  in a Morse box, a set transverse to the stable, respectively unstable, manifold contains near a
+  point of it a Lipschitz graph over the expanding, respectively contracting, factor.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -121,10 +141,11 @@ private theorem MorseChart.continuousAt_norm_fst_and_norm_snd {q y : M} (φ : Mo
       (φ.continuousAt_splitCoord_coord_toChart hy)⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **Near a face of a Morse box.** Let `a` and `b` be the norms of the two split coordinates of a
-Morse chart `φ`, in either order, and let `P` hold at the points of the chart in the cube of
-radius `ρ > 2 ε`. At a point `y` of the chart where `a = ε` and `b = 0`, eventually
-`0 < a < 2 ε`, `b < ε` and `P` holds, and the product `a b` tends to `0`. -/
+/-- *Near a face of a Morse box.* Let {lean}`a` and {lean}`b` be the norms of the two split
+coordinates of a Morse chart {lean}`φ`, in either order, and let {lean}`P` hold at the points of the
+chart in the cube of radius $`\rho > 2 \varepsilon`. At a point {lean}`y` of the chart where
+$`a = \varepsilon` and $`b = 0`, eventually $`0 < a < 2 \varepsilon`, $`b < \varepsilon` and
+{lean}`P` holds, and the product {lean}`a * b` tends to $`0`. -/
 private theorem MorseChart.eventually_of_boxFace {q y : M} (φ : MorseChart E f q) {ε ρ : ℝ}
     (hε : 0 < ε) (hερ : 2 * ε < ρ) {a b : M → ℝ} {P : M → Prop}
     (hab : ∀ w, max (a w) (b w) = ‖φ.coord (φ.toChart w)‖)
@@ -141,9 +162,9 @@ private theorem MorseChart.eventually_of_boxFace {q y : M} (φ : MorseChart E f 
   exact max_lt (by linarith) (by linarith)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- The coordinates `z` of a Morse chart `φ`, read as the pair `(u, v)` of their split coordinates
-with Euclidean norms on the two factors and the `L²` norm on the pair: the sup norm of `z` is at
-most this norm. -/
+/-- The coordinates {lean}`z` of a Morse chart {lean}`φ`, read as the pair $`(u, v)` of their split
+coordinates with Euclidean norms on the two factors and the $`L^2` norm on the pair: the sup norm of
+{lean}`z` is at most this norm. -/
 private theorem MorseChart.norm_le_norm_toLp_splitCoord {q : M} (φ : MorseChart E f q)
     (z : Fin (Module.finrank ℝ E) → ℝ) :
     ‖z‖ ≤ ‖(WithLp.toLp 2 (WithLp.toLp 2 (φ.splitCoord z).fst,
@@ -165,10 +186,10 @@ private theorem MorseChart.norm_le_norm_toLp_splitCoord {q : M} (φ : MorseChart
 
 namespace IsAdaptedPseudoGradient
 
-/-- **A Morse chart with a box at a critical point.** At the critical point `q` there are a Morse
-chart `φ` in which `X` is linear and a radius `ρ > 0` such that the coordinates of sup norm less
-than `ρ` are coordinates of points of the chart, and on the cube of radius `ρ` the stable and
-unstable sets of `q` are the coordinate planes. -/
+/-- *A Morse chart with a box at a critical point.* At the critical point {lean}`q` there are a
+Morse chart $`\varphi` in which {lean}`X` is linear and a radius $`\rho > 0` such that the
+coordinates of sup norm less than $`\rho` are coordinates of points of the chart, and on the cube of
+radius $`\rho` the stable and unstable sets of {lean}`q` are the coordinate planes. -/
 theorem exists_morseChart_box (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0) :
     ∃ (φ : MorseChart E f q) (ρ : ℝ),
@@ -194,10 +215,11 @@ theorem exists_morseChart_box (hX : IsAdaptedPseudoGradient f X)
   · exact (hu w hw (hwρ.trans_le ((min_le_left _ _).trans (min_le_right _ _)))).trans
       (by simp [funext_iff, φ.weight_eq_one_iff])
 
-/-- **A trajectory enters every small box.** Let `φ` be a Morse chart at `q` in which `X` is linear,
-`a₁` a point of a trajectory from `p ≠ q` to `q`, and `L` an injective linear map on the coordinates
-of `φ`, such as the identity, which reads them with the sup norm. For every small `ε > 0`, the
-trajectory crosses the sphere `‖L z‖ = ε` of the coordinates `z` of `φ`. -/
+/-- *A trajectory enters every small box.* Let {lean}`φ` be a Morse chart at {lean}`q` in which
+{lean}`X` is linear, {lean}`a₁` a point of a trajectory from $`p \ne q` to {lean}`q`, and {lean}`L`
+an injective linear map on the coordinates of {lean}`φ`, such as the identity, which reads them with
+the sup norm. For every small $`\varepsilon > 0`, the trajectory crosses the sphere
+$`\|L z\| = \varepsilon` of the coordinates $`z` of {lean}`φ`. -/
 private theorem eventually_exists_flow_norm_coord_eq (hX : IsAdaptedPseudoGradient f X)
     {p q a₁ : M} (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -231,11 +253,12 @@ private theorem eventually_exists_flow_norm_coord_eq (hX : IsAdaptedPseudoGradie
     Real.exp_neg, Real.exp_log (div_pos hz hε.1)]
   field_simp
 
-/-- **A trajectory enters every small Morse box through its entrance face.** Let `φ` be a Morse
-chart at `q` in which `X` is linear and on whose cube of radius `ρ` the stable set of `q` is the
-plane where the expanding split coordinate `v` vanishes, and let `a₁` be a point of a trajectory
-from `p ≠ q` to `q`. For every small `ε > 0`, the trajectory crosses the entrance face
-`‖u‖ = ε, v = 0` of the box of radius `ε`. -/
+/-- *A trajectory enters every small Morse box through its entrance face.* Let {lean}`φ` be a Morse
+chart at {lean}`q` in which {lean}`X` is linear and on whose cube of radius {lean}`ρ` the stable set
+of {lean}`q` is the plane where the expanding split coordinate $`v` vanishes, and let {lean}`a₁` be
+a point of a trajectory from $`p \ne q` to {lean}`q`. For every small $`\varepsilon > 0`, the
+trajectory crosses the entrance face $`\|u\| = \varepsilon, v = 0` of the box of radius
+$`\varepsilon`. -/
 theorem eventually_exists_flow_mem_entranceFace (hX : IsAdaptedPseudoGradient f X)
     {p q a₁ : M} (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -254,12 +277,13 @@ theorem eventually_exists_flow_mem_entranceFace (hX : IsAdaptedPseudoGradient f 
     (hX.flow.isInvariant_unstableSet_inter_stableSet p q T ha₁).2
   exact ⟨T, hT, hs, (φ.norm_fst_splitCoord_eq_norm_of_snd_eq_zero hs).trans hTε⟩
 
-/-- **Crossing the spheres of a Morse chart around a break.** Let `φ` be a Morse chart at `q` in
-which `X` is linear and on whose cube of radius `ρ` the stable and unstable sets of `q` are the
-coordinate planes, and let `L` be a linear map on the coordinates of `φ` with `‖z‖ ≤ ‖L z‖`. For a
-trajectory from `p ≠ q` to `q` through `a₁` and one from `q` to `r ≠ q` through `a₂`, there is a
-radius `ε` with `2 ε < ρ` such that the first trajectory crosses the sphere `‖L z‖ = ε` on the
-stable plane and the second one on the unstable plane. -/
+/-- *Crossing the spheres of a Morse chart around a break.* Let {lean}`φ` be a Morse chart at
+{lean}`q` in which {lean}`X` is linear and on whose cube of radius {lean}`ρ` the stable and unstable
+sets of {lean}`q` are the coordinate planes, and let {lean}`L` be a linear map on the coordinates of
+{lean}`φ` with $`\|z\| \le \|L z\|`. For a trajectory from $`p \ne q` to {lean}`q` through
+{lean}`a₁` and one from {lean}`q` to $`r \ne q` through {lean}`a₂`, there is a radius $`\varepsilon`
+with $`2 \varepsilon < \rho` such that the first trajectory crosses the sphere
+$`\|L z\| = \varepsilon` on the stable plane and the second one on the unstable plane. -/
 private theorem exists_flow_mem_sphere_of_broken (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q r a₁ a₂ : M} (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -303,12 +327,13 @@ private theorem exists_flow_mem_sphere_of_broken (hX : IsAdaptedPseudoGradient f
     (hX.flow.isInvariant_unstableSet_inter_stableSet q r (-T₂) ha₂).1
   exact ⟨ε, T₁, -T₂, hε, hερ, hy₁, hs, hn₁, hy₂, hu, hn₂⟩
 
-/-- **A Morse box at the middle of a broken trajectory.** For a trajectory from `p` to `q` through
-`a₁` and one from `q` to `r` through `a₂`, there are a Morse chart `φ` at `q` in which `X` is
-linear and a radius `ε` such that the cube of radius `2 ε` lies in the chart, the stable and
-unstable sets of `q` are the coordinate planes on a cube of radius larger than `2 ε`, and the two
-trajectories cross the entrance and exit faces of the box at points `y₁` and `y₂` of the
-coordinate planes, on the sphere of radius `ε` of the coordinates. -/
+/-- *A Morse box at the middle of a broken trajectory.* For a trajectory from {lean}`p` to {lean}`q`
+through {lean}`a₁` and one from {lean}`q` to {lean}`r` through {lean}`a₂`, there are a Morse chart
+$`\varphi` at {lean}`q` in which {lean}`X` is linear and a radius $`\varepsilon` such that the cube
+of radius $`2 \varepsilon` lies in the chart, the stable and unstable sets of {lean}`q` are the
+coordinate planes on a cube of radius larger than $`2 \varepsilon`, and the two trajectories cross
+the entrance and exit faces of the box at points $`y_1` and $`y_2` of the coordinate planes, on the
+sphere of radius $`\varepsilon` of the coordinates. -/
 theorem exists_morseBox_of_broken (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q r a₁ a₂ : M}
     (hpq : p ≠ q) (hqr : q ≠ r) (ha₁ : a₁ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
@@ -336,12 +361,13 @@ theorem exists_morseBox_of_broken (hX : IsAdaptedPseudoGradient f X)
     hy₂, hy₁s, (φ.norm_fst_splitCoord_eq_norm_of_snd_eq_zero hy₁s).trans hn₁, hy₂u,
     (φ.norm_snd_splitCoord_eq_norm_of_fst_eq_zero hy₂u).trans hn₂, hn₁, hn₂⟩
 
-/-- **A Morse box with round faces at the middle of a broken trajectory.** A Morse box as in
-`TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken`, with the two split coordinates of its
-Morse chart `φ` read with Euclidean norms instead of sup norms: the trajectory from `p` to `q`
-through `a₁` crosses the entrance face `‖u‖₂ = ε, v = 0` at `y₁`, and the trajectory from `q` to
-`r` through `a₂` crosses the exit face `u = 0, ‖v‖₂ = ε` at `y₂`. These faces are round spheres in
-the split coordinates, and both points lie in the cube of radius `ε`. -/
+/-- *A Morse box with round faces at the middle of a broken trajectory.* A Morse box as in
+{name}`TauCeti.IsAdaptedPseudoGradient.exists_morseBox_of_broken`, with the two split coordinates of
+its Morse chart $`\varphi` read with Euclidean norms instead of sup norms: the trajectory from
+{lean}`p` to {lean}`q` through {lean}`a₁` crosses the entrance face $`\|u\|_2 = \varepsilon, v = 0`
+at $`y_1`, and the trajectory from {lean}`q` to {lean}`r` through {lean}`a₂` crosses the exit face
+$`u = 0, \|v\|_2 = \varepsilon` at $`y_2`. These faces are round spheres in the split coordinates,
+and both points lie in the cube of radius $`\varepsilon`. -/
 theorem exists_euclideanMorseBox_of_broken (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q r a₁ a₂ : M}
     (hpq : p ≠ q) (hqr : q ≠ r) (ha₁ : a₁ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
@@ -383,11 +409,12 @@ theorem exists_euclideanMorseBox_of_broken (hX : IsAdaptedPseudoGradient f X)
   exact ⟨φ, ε, ρ, T₁, T₂, _, _, hφ, hε, hερ, fun z hz ↦ hT z (by linarith), hloc, rfl, rfl, hy₁,
     hy₂, hy₁s, hn₁, hy₂u, hn₂, hle₁, hle₂⟩
 
-/-- **A Morse box near its entrance point.** Let `φ` be a Morse chart at `q` in which, on the cube
-of radius `ρ > 2 ε`, the stable set of `q` is the plane `v = 0`, and let `y₁` be a point of the
-entrance face `‖u‖ = ε, v = 0` of the box of radius `ε`, in the split coordinates `(u, v)` of `φ`.
-Near `y₁`, `0 < ‖u‖ < 2 ε`, `‖v‖ < ε` and the stable set of `q` is the plane `v = 0`. The product
-`‖u‖ ‖v‖` tends to `0` at `y₁`. -/
+/-- *A Morse box near its entrance point.* Let {lean}`φ` be a Morse chart at {lean}`q` in which, on
+the cube of radius $`\rho > 2 \varepsilon`, the stable set of {lean}`q` is the plane $`v = 0`, and
+let {lean}`y₁` be a point of the entrance face $`\|u\| = \varepsilon, v = 0` of the box of radius
+{lean}`ε`, in the split coordinates $`(u, v)` of {lean}`φ`. Near {lean}`y₁`,
+$`0 < \|u\| < 2 \varepsilon`, $`\|v\| < \varepsilon` and the stable set of {lean}`q` is the plane
+$`v = 0`. The product $`\|u\| \|v\|` tends to $`0` at {lean}`y₁`. -/
 theorem eventually_of_morseBox_entranceFace (hX : IsAdaptedPseudoGradient f X) {q y₁ : M}
     (φ : MorseChart E f q) {ε ρ : ℝ} (hε : 0 < ε) (hερ : 2 * ε < ρ)
     (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
@@ -409,11 +436,12 @@ theorem eventually_of_morseBox_entranceFace (hX : IsAdaptedPseudoGradient f X) {
   exact φ.eventually_of_boxFace hε hερ (fun _ ↦ φ.max_norm_fst_norm_snd_splitCoord _) hloc hy₁φ
     hy₁fst hy₁snd
 
-/-- **A Morse box near its exit point.** Let `φ` be a Morse chart at `q` in which, on the cube of
-radius `ρ > 2 ε`, the unstable set of `q` is the plane `u = 0`, and let `y₂` be a point of the exit
-face `u = 0, ‖v‖ = ε` of the box of radius `ε`, in the split coordinates `(u, v)` of `φ`. Near
-`y₂`, `0 < ‖v‖ < 2 ε`, `‖u‖ < ε` and the unstable set of `q` is the plane `u = 0`. The product
-`‖u‖ ‖v‖` tends to `0` at `y₂`. -/
+/-- *A Morse box near its exit point.* Let {lean}`φ` be a Morse chart at {lean}`q` in which, on the
+cube of radius $`\rho > 2 \varepsilon`, the unstable set of {lean}`q` is the plane $`u = 0`, and let
+{lean}`y₂` be a point of the exit face $`u = 0, \|v\| = \varepsilon` of the box of radius {lean}`ε`,
+in the split coordinates $`(u, v)` of {lean}`φ`. Near {lean}`y₂`, $`0 < \|v\| < 2 \varepsilon`,
+$`\|u\| < \varepsilon` and the unstable set of {lean}`q` is the plane $`u = 0`. The product
+$`\|u\| \|v\|` tends to $`0` at {lean}`y₂`. -/
 theorem eventually_of_morseBox_exitFace (hX : IsAdaptedPseudoGradient f X) {q y₂ : M}
     (φ : MorseChart E f q) {ε ρ : ℝ} (hε : 0 < ε) (hερ : 2 * ε < ρ)
     (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
@@ -436,12 +464,13 @@ theorem eventually_of_morseBox_exitFace (hX : IsAdaptedPseudoGradient f X) {q y�
     (fun _ ↦ (max_comm _ _).trans (φ.max_norm_fst_norm_snd_splitCoord _)) hloc hy₂φ hy₂snd hy₂fst
   exact ⟨h, by simpa only [mul_comm] using hκ⟩
 
-/-- **A Morse box near its entrance and exit points.** Let `φ` be a Morse chart at `q` in which,
-on the cube of radius `ρ > 2 ε`, the stable and unstable sets of `q` are the coordinate planes, and
-let `y₁` be a point of the entrance face `‖u‖ = ε, v = 0` and `y₂` a point of the exit face
-`u = 0, ‖v‖ = ε` of the box of radius `ε`, in the split coordinates `(u, v)` of `φ`. Near `y₁`,
-`0 < ‖u‖ < 2 ε`, `‖v‖ < ε` and the stable set of `q` is the plane `v = 0`; symmetrically near `y₂`.
-The product `‖u‖ ‖v‖` tends to `0` at both points. -/
+/-- *A Morse box near its entrance and exit points.* Let {lean}`φ` be a Morse chart at {lean}`q` in
+which, on the cube of radius $`\rho > 2 \varepsilon`, the stable and unstable sets of {lean}`q` are
+the coordinate planes, and let {lean}`y₁` be a point of the entrance face
+$`\|u\| = \varepsilon, v = 0` and {lean}`y₂` a point of the exit face $`u = 0, \|v\| = \varepsilon`
+of the box of radius {lean}`ε`, in the split coordinates $`(u, v)` of {lean}`φ`. Near {lean}`y₁`,
+$`0 < \|u\| < 2 \varepsilon`, $`\|v\| < \varepsilon` and the stable set of {lean}`q` is the plane
+$`v = 0`; symmetrically near {lean}`y₂`. The product $`\|u\| \|v\|` tends to $`0` at both points. -/
 theorem eventually_of_morseBox (hX : IsAdaptedPseudoGradient f X) {q y₁ y₂ : M}
     (φ : MorseChart E f q) {ε ρ : ℝ} (hε : 0 < ε) (hερ : 2 * ε < ρ)
     (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
@@ -470,13 +499,13 @@ theorem eventually_of_morseBox (hX : IsAdaptedPseudoGradient f X) {q y₁ y₂ :
     (fun w hw hwρ ↦ (hloc w hw hwρ).2) hy₂φ hy₂u hy₂ε
   exact ⟨h₁, h₂, hκ₁, hκ₂⟩
 
-/-- **The flow through a gluing pair of a Morse box.** Let `φ` be a Morse chart at `q` in which
-`X` is linear and which contains the cube of radius `2 ε`, and let `z` be a gluing pair of the box
-of radius `ε` whose entrance point is the model entry point of a point `w` near the entrance face,
-and whose exit point is the model exit point of a point `w'` near the exit face. Then `w` flows
-to the point with the coordinates of the entrance point at its entry time, that point flows to the
-point with the coordinates of the exit point at its exit time, and `w'` reaches the latter at its
-own exit time. -/
+/-- *The flow through a gluing pair of a Morse box.* Let {lean}`φ` be a Morse chart at {lean}`q` in
+which {lean}`X` is linear and which contains the cube of radius $`2 \varepsilon`, and let {lean}`z`
+be a gluing pair of the box of radius {lean}`ε` whose entrance point is the model entry point of a
+point {lean}`w` near the entrance face, and whose exit point is the model exit point of a point
+{lean}`w'` near the exit face. Then {lean}`w` flows to the point with the coordinates of the
+entrance point at its entry time, that point flows to the point with the coordinates of the exit
+point at its exit time, and {lean}`w'` reaches the latter at its own exit time. -/
 theorem flow_eq_of_mem_splitGluingPairs (hX : IsAdaptedPseudoGradient f X) {q : M}
     (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -509,11 +538,12 @@ theorem flow_eq_of_mem_splitGluingPairs (hX : IsAdaptedPseudoGradient f X) {q : 
   refine ⟨h₁, ?_, h₂⟩
   rw [hpass]; exact hX.flow_splitExitTime φ hφ (fun z hz ↦ hε₂ z (by linarith)) hsrc
 
-/-- **Gluing pairs of a Morse box lie on orbits from their entrance disc to their exit disc.**
-Let `φ` be a Morse chart at `q` in which `X` is linear and which contains the cube of radius
-`2 ε`, and let `z` be a gluing pair of the box of radius `ε` whose entrance point is the model entry
-point of a point `w` near the entrance face, and whose exit point is the model exit point of a
-point `w'` near the exit face. Then the orbit of `w` passes through `w'`. -/
+/-- *Gluing pairs of a Morse box lie on orbits from their entrance disc to their exit disc.* Let
+{lean}`φ` be a Morse chart at {lean}`q` in which {lean}`X` is linear and which contains the cube of
+radius $`2 \varepsilon`, and let {lean}`z` be a gluing pair of the box of radius {lean}`ε` whose
+entrance point is the model entry point of a point {lean}`w` near the entrance face, and whose exit
+point is the model exit point of a point {lean}`w'` near the exit face. Then the orbit of {lean}`w`
+passes through {lean}`w'`. -/
 private theorem exists_flow_eq_of_mem_splitGluingPairs (hX : IsAdaptedPseudoGradient f X) {q : M}
     (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -541,9 +571,9 @@ private theorem exists_flow_eq_of_mem_splitGluingPairs (hX : IsAdaptedPseudoGrad
   rw [Flow.map_add, Flow.map_add, h₁, h₃, ← h₂, Flow.map_neg_apply_map]
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- If a Morse chart contains the cube of radius `ε`, reading pairs of split coordinates back on
-`M` is continuous at the gluing pairs of the box of radius `ε`, and at the pair of coordinates of
-two points of the chart. -/
+/-- If a Morse chart contains the cube of radius {lean}`ε`, reading pairs of split coordinates back
+on {lean}`M` is continuous at the gluing pairs of the box of radius {lean}`ε`, and at the pair of
+coordinates of two points of the chart. -/
 theorem continuousAt_toChart_symm_of_mem_insert_splitGluingPairs {q y₁ y₂ : M}
     (φ : MorseChart E f q) {ε r₀ : ℝ} (hε₁ : ∀ z, ‖z‖ ≤ ε → φ.coord.symm z ∈ φ.toChart.target)
     (hy₁φ : y₁ ∈ φ.toChart.source) (hy₂φ : y₂ ∈ φ.toChart.source)
@@ -577,11 +607,12 @@ theorem continuousAt_toChart_symm_of_mem_insert_splitGluingPairs {q y₁ y₂ : 
     ((φ.continuousAt_toChart_symm_coord_symm_splitCoord_symm hb₂).comp
       continuous_snd.continuousAt)
 
-/-- **The flow carries a set transverse to an unstable manifold along it.** Let `Z` be a set
-through a point `y` of `W^u(q)`, flattened near `y` by a chart of the maximal atlas and transverse
-to `W^u(q)` at `y`. For every time `T`, the set `flow T '' Z`, written as the preimage of `Z`
-under `flow (-T)`, is flattened near `flow T y` by a chart of the maximal atlas and is transverse
-to `W^u(q)` there. -/
+/-- *The flow carries a set transverse to an unstable manifold along it.* Let {lean}`Z` be a set
+through a point {lean}`y` of $`W^u(q)`, flattened near {lean}`y` by a chart of the maximal atlas and
+transverse to $`W^u(q)` at {lean}`y`. For every time {lean}`T`, the set
+$`\operatorname{flow}(T) '' Z`, written as the preimage of {lean}`Z` under
+$`\operatorname{flow}(-T)`, is flattened near $`\operatorname{flow}(T, y)` by a chart of the maximal
+atlas and is transverse to $`W^u(q)` there. -/
 theorem exists_isSliceChart_preimage_flow (hX : IsAdaptedPseudoGradient f X) {q y : M}
     {Z : Set M} {L : Submodule ℝ E} {φZ : OpenPartialHomeomorph M E}
     (hφZ : φZ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (hZ : IsSliceChart φZ (L : Set E) Z)
@@ -616,11 +647,13 @@ theorem exists_isSliceChart_preimage_flow (hX : IsAdaptedPseudoGradient f X) {q 
   · rintro _ ⟨z, hz, rfl⟩
     simpa [G] using (Flow.apply_mem_unstableSet_iff _ _).2 hz
 
-/-- **The flow carries a set transverse to a stable manifold along it.** Let `A` be a set through a
-point `a` of `W^s(q)`, flattened near `a` by a chart of the maximal atlas and transverse to
-`W^s(q)` at `a`. For every time `t`, the set `flow t '' A`, written as the preimage of `A` under
-`flow (-t)`, is flattened near `flow t a` by a chart of the maximal atlas and is transverse to
-`W^s(q)` there. This is `exists_isSliceChart_preimage_flow` for the reversed field `-X`. -/
+/-- *The flow carries a set transverse to a stable manifold along it.* Let {lean}`A` be a set
+through a point {lean}`a` of $`W^s(q)`, flattened near {lean}`a` by a chart of the maximal atlas and
+transverse to $`W^s(q)` at {lean}`a`. For every time {lean}`t`, the set
+$`\operatorname{flow}(t) '' A`, written as the preimage of {lean}`A` under
+$`\operatorname{flow}(-t)`, is flattened near $`\operatorname{flow}(t, a)` by a chart of the maximal
+atlas and is transverse to $`W^s(q)` there. This is {name}`exists_isSliceChart_preimage_flow` for
+the reversed field $`-X`. -/
 theorem exists_isSliceChart_preimage_flow_of_stableSet (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {q a : M} {A : Set M} {L : Submodule ℝ E}
     {φA : OpenPartialHomeomorph M E} (hφA : φA ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -640,14 +673,16 @@ theorem exists_isSliceChart_preimage_flow_of_stableSet (hX : IsAdaptedPseudoGrad
   rw [← hset, ← hpt]
   exact (hX.neg hf).exists_isSliceChart_preimage_flow hφA hA haφA htr (-t)
 
-/-- **A Morse box at a broken configuration into a transverse set.** Let `a₁` be a point of a
-trajectory from `p` to a critical point `q ≠ p`, and `y ≠ q` a point of `W^u(q)`. Let `Z` be a set
-through `y`, flattened near `y` by a chart of the maximal atlas and transverse to `W^u(q)` at `y`.
-Then `y` lies on a trajectory from `q` to a critical point `r ≠ q`, and there is a Morse box at
-`q`, in a Morse chart in which `X` is linear and the stable and unstable sets of `q` are the
-coordinate planes, with entrance point `y₁` on the trajectory through `a₁` and exit point
-`y₂ = flow T₂ y`. The image `flow (-T₂) ⁻¹' Z` of `Z` under the flow passes through `y₂`, is
-flattened near `y₂` by a chart of the maximal atlas, and is transverse to `W^u(q)` there. -/
+/-- *A Morse box at a broken configuration into a transverse set.* Let {lean}`a₁` be a point of a
+trajectory from {lean}`p` to a critical point $`q \ne p`, and $`y \ne q` a point of $`W^u(q)`. Let
+{lean}`Z` be a set through {lean}`y`, flattened near {lean}`y` by a chart of the maximal atlas and
+transverse to $`W^u(q)` at {lean}`y`. Then {lean}`y` lies on a trajectory from {lean}`q` to a
+critical point $`r \ne q`, and there is a Morse box at {lean}`q`, in a Morse chart in which
+{lean}`X` is linear and the stable and unstable sets of {lean}`q` are the coordinate planes, with
+entrance point $`y_1` on the trajectory through {lean}`a₁` and exit point
+$`y_2 = \operatorname{flow}(T_2, y)`. The image $`\operatorname{flow}(-T_2)^{-1}(Z)` of {lean}`Z`
+under the flow passes through $`y_2`, is flattened near $`y_2` by a chart of the maximal atlas, and
+is transverse to $`W^u(q)` there. -/
 theorem exists_morseBox_of_broken_of_isSliceChart (hX : IsAdaptedPseudoGradient f X)
     (hf : IsMorse 𝓘(ℝ, E) f) {p q a₁ y : M} {Z : Set M} (hpq : p ≠ q)
     (ha₁ : a₁ ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) (hy : y ∈ hX.flow.unstableSet q)
@@ -691,13 +726,14 @@ theorem exists_morseBox_of_broken_of_isSliceChart (hX : IsAdaptedPseudoGradient 
   rw [mem_preimage, ← hT₂, Flow.map_neg_apply_map]
   exact hyZ
 
-/-- **A transverse disc crosses the entrance face of a Morse box in a Lipschitz graph.** Let `φ`
-be a Morse chart at `q` in which `X` is linear and whose cube of radius `2 ε` lies in the chart,
-and `y₁` a point of the chart on the entrance face `‖u‖ = ε, v = 0`. Let `ψ` be a disc through the
-split coordinates of `y₁`, strictly differentiable at `0` with derivative a section of the
-expanding coordinate `v`, whose points near `0` lie in a set `S`. For every neighbourhood `N₁` of
-`y₁` there is a Lipschitz graph `v ↦ (g v, v)` in the entrance face over a closed ball, each of
-whose points is reached by the flow from a point of `S ∩ N₁`. -/
+/-- *A transverse disc crosses the entrance face of a Morse box in a Lipschitz graph.* Let {lean}`φ`
+be a Morse chart at {lean}`q` in which {lean}`X` is linear and whose cube of radius $`2 \varepsilon`
+lies in the chart, and {lean}`y₁` a point of the chart on the entrance face
+$`\|u\| = \varepsilon, v = 0`. Let {lean}`ψ` be a disc through the split coordinates of {lean}`y₁`,
+strictly differentiable at $`0` with derivative a section of the expanding coordinate $`v`, whose
+points near $`0` lie in a set {lean}`S`. For every neighbourhood {lean}`N₁` of {lean}`y₁` there is a
+Lipschitz graph $`v \mapsto (g v, v)` in the entrance face over a closed ball, each of whose points
+is reached by the flow from a point of $`S \cap N_1`. -/
 private theorem exists_lipschitzOnWith_entranceFace_graph (hX : IsAdaptedPseudoGradient f X)
     {q y₁ : M} (φ : MorseChart E f q)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -759,14 +795,14 @@ private theorem exists_lipschitzOnWith_entranceFace_graph (hX : IsAdaptedPseudoG
   rw [hΦΨ, hzflow] at hentry
   exact ⟨_, ⟨hzS, hzN₁⟩, _, hentry⟩
 
-/-- **A set transverse to the stable manifold contains a Lipschitz graph near a point of the
-stable plane.** Let `φ` be a Morse chart at `q` on whose cube of radius `ρ` the stable set of `q`
-is the plane where the expanding split coordinate `v` vanishes, and let `A₁` be a set through a
-point `a₁` of `W^s(q)` in the cube of radius `ε < ρ`, flattened near `a₁` by a chart of the
-maximal atlas and transverse to `W^s(q)` at `a₁`. Near `a₁`, `A₁` contains a Lipschitz graph
-`v ↦ (g v, v)` over a closed ball of the expanding factor, read in the split coordinates, through
-the split coordinates `(g 0, 0)` of `a₁`, whose contracting coordinate stays below `ε`
-(`‖g v‖ < ε`). -/
+/-- *A set transverse to the stable manifold contains a Lipschitz graph near a point of the stable
+plane.* Let {lean}`φ` be a Morse chart at {lean}`q` on whose cube of radius {lean}`ρ` the stable set
+of {lean}`q` is the plane where the expanding split coordinate $`v` vanishes, and let {lean}`A₁` be
+a set through a point {lean}`a₁` of $`W^s(q)` in the cube of radius $`\varepsilon < \rho`, flattened
+near {lean}`a₁` by a chart of the maximal atlas and transverse to $`W^s(q)` at {lean}`a₁`. Near
+{lean}`a₁`, {lean}`A₁` contains a Lipschitz graph $`v \mapsto (g v, v)` over a closed ball of the
+expanding factor, read in the split coordinates, through the split coordinates $`(g(0), 0)` of
+{lean}`a₁`, whose contracting coordinate stays below {lean}`ε` ($`\|g v\| < \varepsilon`). -/
 theorem exists_graph_snd_of_isSliceChart (hX : IsAdaptedPseudoGradient f X) {q : M}
     (φ : MorseChart E f q) {ρ ε : ℝ} (hερ : ε < ρ)
     (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
@@ -805,14 +841,16 @@ theorem exists_graph_snd_of_isSliceChart (hX : IsAdaptedPseudoGradient f X) {q :
   rw [← hzv]
   exact hz
 
-/-- **A set transverse to the unstable manifold contains a Lipschitz graph near a point of the
-unstable plane.** Let `φ` be a Morse chart at `q` on whose cube of radius `ρ` the unstable set of
-`q` is the plane where the contracting split coordinate `u` vanishes, and let `Z₁` be a set through
-a point `b₁` of `W^u(q)` in the cube of radius `ε < ρ`, flattened near `b₁` by a chart of the
-maximal atlas and transverse to `W^u(q)` at `b₁`. Near `b₁`, `Z₁` contains a Lipschitz graph
-`u ↦ (u, k u)` over a closed ball of the contracting factor, read in the split coordinates, through
-the split coordinates `(0, k 0)` of `b₁`, whose expanding coordinate stays below `ε`
-(`‖k u‖ < ε`). The point `b₁` may be `q`, and then `k 0 = 0`. -/
+/-- *A set transverse to the unstable manifold contains a Lipschitz graph near a point of the
+unstable plane.* Let {lean}`φ` be a Morse chart at {lean}`q` on whose cube of radius {lean}`ρ` the
+unstable set of {lean}`q` is the plane where the contracting split coordinate $`u` vanishes, and let
+{lean}`Z₁` be a set through a point {lean}`b₁` of $`W^u(q)` in the cube of radius
+$`\varepsilon < \rho`, flattened near {lean}`b₁` by a chart of the maximal atlas and transverse to
+$`W^u(q)` at {lean}`b₁`. Near {lean}`b₁`, {lean}`Z₁` contains a Lipschitz graph
+$`u \mapsto (u, k u)` over a closed ball of the contracting factor, read in the split coordinates,
+through the split coordinates $`(0, k(0))` of {lean}`b₁`, whose expanding coordinate stays below
+{lean}`ε` ($`\|k u\| < \varepsilon`). The point {lean}`b₁` may be {lean}`q`, and then $`k(0) = 0`.
+-/
 theorem exists_graph_fst_of_isSliceChart (hX : IsAdaptedPseudoGradient f X) {q : M}
     (φ : MorseChart E f q) {ρ ε : ℝ} (hερ : ε < ρ)
     (hloc : ∀ w ∈ φ.toChart.source, ‖φ.coord (φ.toChart w)‖ < ρ →
@@ -851,12 +889,13 @@ theorem exists_graph_fst_of_isSliceChart (hX : IsAdaptedPseudoGradient f X) {q :
   rw [← hzu]
   exact hz
 
-/-- **Gluing a broken trajectory into a transverse set through the critical point.** Let `X` be a
-Morse–Smale adapted pseudo-gradient for a Morse function `f` on a compact manifold, and `a₁` a
-point of a trajectory from `p` to a critical point `q ≠ p`. Let `Z` be a set through `q`, flattened
-near `q` by a chart of the maximal atlas, which meets `W^u(q)` transversally at `q`. Then, for all
-neighbourhoods `N₁` of `a₁` and `N` of `q`, some point of `W^u(p) ∩ Z` lies in `N` and its orbit
-passes through `N₁`. -/
+/-- *Gluing a broken trajectory into a transverse set through the critical point.* Let {lean}`X` be
+a Morse–Smale adapted pseudo-gradient for a Morse function {lean}`f` on a compact manifold, and
+{lean}`a₁` a point of a trajectory from {lean}`p` to a critical point $`q \ne p`. Let {lean}`Z` be a
+set through {lean}`q`, flattened near {lean}`q` by a chart of the maximal atlas, which meets
+$`W^u(q)` transversally at {lean}`q`. Then, for all neighbourhoods {lean}`N₁` of {lean}`a₁` and
+{lean}`N` of {lean}`q`, some point of $`W^u(p) \cap Z` lies in {lean}`N` and its orbit passes
+through {lean}`N₁`. -/
 private theorem IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart_self
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {p q a₁ : M} {Z : Set M} (hpq : p ≠ q)
@@ -918,15 +957,16 @@ private theorem IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceCha
     convert mem_preimage.1 huN₁ using 2
     ring
 
-/-- **Gluing a broken trajectory into a transverse set.** Let `X` be a Morse–Smale adapted
-pseudo-gradient for a Morse function `f` on a compact manifold, `a₁` a point of a trajectory from
-`p` to a critical point `q ≠ p`, and `y` a point of the unstable manifold `W^u(q)`, possibly `q`
-itself. Let `Z` be a set through `y`, flattened near `y` by a chart of the maximal atlas, which
-meets `W^u(q)` transversally at `y`. Then, for all neighbourhoods `N₁` of `a₁` and `N` of `y`, some
-point of `W^u(p) ∩ Z` lies in `N` and its orbit passes through `N₁`. So `W^u(p) ∩ Z` accumulates at
-`y`, along orbits which follow the trajectory through `a₁`. For `Z` the stable manifold of a
-critical point this is the gluing of a broken trajectory
-(`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`). -/
+/-- *Gluing a broken trajectory into a transverse set.* Let {lean}`X` be a Morse–Smale adapted
+pseudo-gradient for a Morse function {lean}`f` on a compact manifold, {lean}`a₁` a point of a
+trajectory from {lean}`p` to a critical point $`q \ne p`, and {lean}`y` a point of the unstable
+manifold $`W^u(q)`, possibly {lean}`q` itself. Let {lean}`Z` be a set through {lean}`y`, flattened
+near {lean}`y` by a chart of the maximal atlas, which meets $`W^u(q)` transversally at {lean}`y`.
+Then, for all neighbourhoods {lean}`N₁` of {lean}`a₁` and {lean}`N` of {lean}`y`, some point of
+$`W^u(p) \cap Z` lies in {lean}`N` and its orbit passes through {lean}`N₁`. So $`W^u(p) \cap Z`
+accumulates at {lean}`y`, along orbits which follow the trajectory through {lean}`a₁`. For {lean}`Z`
+the stable manifold of a critical point this is the gluing of a broken trajectory
+({forward}`IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem`). -/
 theorem IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {p q a₁ y : M} {Z : Set M} (hpq : p ≠ q)
@@ -1032,13 +1072,14 @@ theorem IsMorseSmale.exists_mem_unstableSet_inter_flow_mem_of_isSliceChart
   convert mem_preimage.1 hwN₁ using 2
   ring
 
-/-- **Broken trajectories of any index are limits of unbroken ones.** Let `X` be a Morse–Smale
-adapted pseudo-gradient for a Morse function `f` on a compact manifold, and `p`, `q`, `r` critical
-points with `p ≠ q`, with no condition on their Morse indices. For a point `a₁` of a
-trajectory from `p` to `q`, a point `a₂` of a trajectory from `q` to `r`, and neighbourhoods `N₁`
-of `a₁` and `N₂` of `a₂`, there is a trajectory from `p` to `r` which passes through `N₁` and,
-later or earlier, through `N₂`: the broken trajectory through `a₁` and `a₂` is a limit of unbroken
-trajectories in the sense of Morse theory. -/
+/-- *Broken trajectories of any index are limits of unbroken ones.* Let {lean}`X` be a Morse–Smale
+adapted pseudo-gradient for a Morse function {lean}`f` on a compact manifold, and {lean}`p`,
+{lean}`q`, {lean}`r` critical points with $`p \ne q`, with no condition on their Morse indices. For
+a point {lean}`a₁` of a trajectory from {lean}`p` to {lean}`q`, a point {lean}`a₂` of a trajectory
+from {lean}`q` to {lean}`r`, and neighbourhoods {lean}`N₁` of {lean}`a₁` and {lean}`N₂` of
+{lean}`a₂`, there is a trajectory from {lean}`p` to {lean}`r` which passes through {lean}`N₁` and,
+later or earlier, through {lean}`N₂`: the broken trajectory through {lean}`a₁` and {lean}`a₂` is a
+limit of unbroken trajectories in the sense of Morse theory. -/
 theorem IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {p q r a₁ a₂ : M} (hpq : p ≠ q)
@@ -1055,10 +1096,10 @@ theorem IsMorseSmale.exists_mem_unstableSet_inter_stableSet_flow_mem
     hN₁ hN₂
   exact ⟨u, hu, s, 0, hs, by rwa [Flow.map_zero_apply]⟩
 
-/-- **Every broken trajectory is a limit of unbroken ones, on two levels.** Let `p`, `q`, `r` be
-critical points with `p ≠ q` and `q ≠ r`, with no condition on their Morse indices. The pair
-`(a₁, a₂)` recording a trajectory broken at `q` lies in the closure of the pairs recording the
-unbroken trajectories from `p` to `r` on the same two levels. -/
+/-- *Every broken trajectory is a limit of unbroken ones, on two levels.* Let {lean}`p`, {lean}`q`,
+{lean}`r` be critical points with $`p \ne q` and $`q \ne r`, with no condition on their Morse
+indices. The pair $`(a_1, a_2)` recording a trajectory broken at {lean}`q` lies in the closure of
+the pairs recording the unbroken trajectories from {lean}`p` to {lean}`r` on the same two levels. -/
 theorem IsMorseSmale.mem_closure_of_mem_unstableSet_inter_stableSet
     {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     {p q r a₁ a₂ : M} (hpq : p ≠ q) (hqr : q ≠ r)

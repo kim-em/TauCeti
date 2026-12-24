@@ -7,35 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable and unstable sets of the height function on the sphere
 
-Let `v` be a unit vector and `X` **any** pseudo-gradient field adapted to the height function
-`sphereHeight v` on the unit sphere `Sⁿ`. The height function has two critical points, the north
-pole `v` (its strict global maximum, of index `n`) and the south pole `-v` (its strict global
-minimum, of index `0`). For the flow of `X`:
+Let $`v` be a unit vector and $`X` *any* pseudo-gradient field adapted to the height function
+$`\operatorname{sphereHeight}(v)` on the unit sphere $`S^n`. The height function has two critical
+points, the north pole $`v` (its strict global maximum, of index $`n`) and the south pole $`-v` (its
+strict global minimum, of index $`0`). For the flow of $`X`:
 
-* nothing flows into the north pole: `W^s(v) = {v}`;
-* nothing flows out of the south pole: `W^u(-v) = {-v}`;
-* everything except the south pole flows out of the north pole: `W^u(v) = Sⁿ \ {-v}`;
-* everything except the north pole flows into the south pole: `W^s(-v) = Sⁿ \ {v}`.
+* nothing flows into the north pole: $`W^s(v) = \{v\}`;
+* nothing flows out of the south pole: $`W^u(-v) = \{-v\}`;
+* everything except the south pole flows out of the north pole: $`W^u(v) = S^n \setminus \{-v\}`;
+* everything except the north pole flows into the south pole: $`W^s(-v) = S^n \setminus \{v\}`.
 
 These are the stable and unstable sets of the standard Morse function on the sphere. They do not
-depend on the choice of `X`.
+depend on the choice of $`X`.
 
 ## Main declarations
 
-* `TauCeti.IsAdaptedPseudoGradient.stableSet_sphereHeight_self`,
-  `TauCeti.IsAdaptedPseudoGradient.unstableSet_sphereHeight_neg`,
-  `TauCeti.IsAdaptedPseudoGradient.unstableSet_sphereHeight_self` and
-  `TauCeti.IsAdaptedPseudoGradient.stableSet_sphereHeight_neg`: the four sets.
-* `TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq`: every
-  point of height `a ∈ (-1, 1)` lies on a trajectory from the north pole to the south pole.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_sphereHeight_self`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_sphereHeight_neg`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_sphereHeight_self` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_sphereHeight_neg`: the four sets.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq`:
+  every point of height $`a \in (-1, 1)` lies on a trajectory from the north pole to the south pole.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
 -/
 
@@ -54,20 +57,20 @@ namespace IsAdaptedPseudoGradient
 variable [FiniteDimensional ℝ E] {v : sphere (0 : E) 1}
   {X : (x : sphere (0 : E) 1) → TangentSpace (𝓡 n) x}
 
-/-- **Nothing flows into the north pole.** The stable set of the north pole `v` is `{v}`. -/
+/-- *Nothing flows into the north pole.* The stable set of the north pole {lean}`v` is $`\{v\}`. -/
 @[simp]
 theorem stableSet_sphereHeight_self (hX : IsAdaptedPseudoGradient (sphereHeight v) X) :
     hX.flow.stableSet v = {v} :=
   hX.stableSet_eq_singleton_of_lt fun _ ↦ sphereHeight_lt_self
 
-/-- **Nothing flows out of the south pole.** The unstable set of the south pole `-v` is `{-v}`. -/
+/-- *Nothing flows out of the south pole.* The unstable set of the south pole $`-v` is $`\{-v\}`. -/
 @[simp]
 theorem unstableSet_sphereHeight_neg (hX : IsAdaptedPseudoGradient (sphereHeight v) X) :
     hX.flow.unstableSet (-v) = {-v} :=
   hX.unstableSet_eq_singleton_of_lt fun _ ↦ sphereHeight_neg_lt
 
-/-- **Everything except the south pole flows out of the north pole.** The unstable set of the
-north pole `v` is the complement of the south pole `-v`. -/
+/-- *Everything except the south pole flows out of the north pole.* The unstable set of the
+north pole {lean}`v` is the complement of the south pole $`-v`. -/
 @[simp]
 theorem unstableSet_sphereHeight_self (hX : IsAdaptedPseudoGradient (sphereHeight v) X) :
     hX.flow.unstableSet v = {-v}ᶜ :=
@@ -75,8 +78,8 @@ theorem unstableSet_sphereHeight_self (hX : IsAdaptedPseudoGradient (sphereHeigh
     (fun y ↦ (mfderiv_sphereHeight_eq_zero_iff v y).1) (ne_neg_of_mem_unit_sphere ℝ v)
     hX.unstableSet_sphereHeight_neg
 
-/-- **Everything except the north pole flows into the south pole.** The stable set of the south
-pole `-v` is the complement of the north pole `v`. -/
+/-- *Everything except the north pole flows into the south pole.* The stable set of the south
+pole $`-v` is the complement of the north pole {lean}`v`. -/
 @[simp]
 theorem stableSet_sphereHeight_neg (hX : IsAdaptedPseudoGradient (sphereHeight v) X) :
     hX.flow.stableSet (-v) = {v}ᶜ :=
@@ -84,8 +87,9 @@ theorem stableSet_sphereHeight_neg (hX : IsAdaptedPseudoGradient (sphereHeight v
     (fun y ↦ (mfderiv_sphereHeight_eq_zero_iff v y).1) (ne_neg_of_mem_unit_sphere ℝ v)
     hX.stableSet_sphereHeight_self
 
-/-- **Every point off the poles lies on a trajectory from the north pole to the south pole.** For
-`a ∈ (-1, 1)`, the level slice `W^u(v) ∩ W^s(-v) ∩ {h = a}` is the whole parallel `{h = a}`. -/
+/-- *Every point off the poles lies on a trajectory from the north pole to the south pole.* For
+$`a \in (-1, 1)`, the level slice $`W^u(v) \cap W^s(-v) \cap \{h = a\}` is the whole parallel
+$`\{h = a\}`. -/
 theorem unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq
     (hX : IsAdaptedPseudoGradient (sphereHeight v) X) {a : ℝ} (ha : a ∈ Ioo (-1 : ℝ) 1) :
     hX.flow.unstableSet v ∩ hX.flow.stableSet (-v) ∩ {x | sphereHeight v x = a} =

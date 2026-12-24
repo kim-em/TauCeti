@@ -7,50 +7,58 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Complex
 public import TauCeti.Geometry.Manifold.Morse.DG.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG Morse homology with coefficients in a local system on the manifold
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X` satisfying the Morse–Smale condition, and let `S` be a twisting chain system on
-the spaces of broken trajectories, graded by the Morse index, that gives each trajectory between
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X` satisfying the Morse–Smale condition, and let $`S` be a twisting chain system
+on the spaces of broken trajectories, graded by the Morse index, that gives each trajectory between
 critical points of consecutive index its sign. Barraud, Damian, Humilière and Oancea evaluate the
-chains of `S` into the Moore loops of `M` itself, through a map `θ : M → M` that sends every
-critical point to one base point `y₀`: the collapse of an embedded tree through the critical points,
-followed by a homotopy inverse of that collapse. So `θ` is homotopic to the identity, though it does
-not fix the critical points.
+chains of $`S` into the Moore loops of $`M` itself, through a map $`\theta : M \to M` that sends
+every critical point to one base point $`y_0`: the collapse of an embedded tree through the critical
+points, followed by a homotopy inverse of that collapse. So $`\theta` is homotopic to the identity,
+though it does not fix the critical points.
 
-For a map `θ : M → Y` sending every critical point to `y₀` and a local system `L` on `Y`, the DG
-Morse complex with coefficients in `L`, read at `y₀` as a DG local system concentrated in degree
-zero, is isomorphic to the Morse complex with coefficients in the pullback `θ^* L`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`).
-This file removes the pullback when `Y = M` and `θ` is homotopic to the identity. Transport along
-the paths `t ↦ H(t, x)` traced by a homotopy `H` from `θ` to the identity identifies `θ^* L` with
-`L` (`TauCeti.LocalCoefficientSystem.pullbackHomotopyIso`,
-`TauCeti.LocalCoefficientSystem.pullbackIdIso`), and isomorphic local systems give isomorphic Morse
-complexes (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexIso`). The Morse
-complex with coefficients in `L` is built from the unconditional `∂² = 0` with local coefficients
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
+For a map $`\theta : M \to Y` sending every critical point to $`y_0` and a local system $`L` on
+$`Y`, the DG Morse complex with coefficients in $`L`, read at $`y_0` as a DG local system
+concentrated in degree zero, is isomorphic to the Morse complex with coefficients in the pullback
+$`\theta^* L` ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`).
+This file removes the pullback when $`Y = M` and $`\theta` is homotopic to the identity. Transport
+along the paths $`t \mapsto H(t, x)` traced by a homotopy $`H` from $`\theta` to the identity
+identifies $`\theta^* L` with $`L` ({name}`TauCeti.LocalCoefficientSystem.pullbackHomotopyIso`,
+{name}`TauCeti.LocalCoefficientSystem.pullbackIdIso`), and isomorphic local systems give isomorphic
+Morse complexes ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexIso`). The
+Morse complex with coefficients in $`L` is built from the unconditional $`\partial^2 = 0` with local
+coefficients
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseBoundary_comp_twistedMorseBoundary`).
 Hence:
 
-* **Classical recovery.** The DG Morse complex with coefficients in `L`, concentrated in degree
-  zero, is isomorphic to the Morse complex with coefficients in `L`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalHomotopyIso`). On the
-  chains it transports the value at each critical point `x` from `L(y₀)` to `L(θ x)` along
-  `θ x = y₀`, and then to `L(x)` along the track of the homotopy
-  (`IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f`, with
-  `IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalIso_hom_f` for the first step).
+* *Classical recovery.* The DG Morse complex with coefficients in $`L`, concentrated in degree zero,
+  is isomorphic to the Morse complex with coefficients in $`L`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalHomotopyIso`). On
+  the chains it transports the value at each critical point $`x` from $`L(y_0)` to $`L(\theta x)`
+  along $`\theta x = y_0`, and then to $`L(x)` along the track of the homotopy
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f)}`IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f`,
+  with
+  {name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalIso_hom_f)}`IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalIso_hom_f`
+  for the first step).
 
 So, for a DG local system concentrated in degree zero, DG Morse homology is Morse homology with
 classical local coefficients, with no pullback along the evaluation map left over.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `dgMorseComplexClassicalHomotopyIso`: the DG Morse complex with coefficients in a classical local
-  system `L` on `M` is isomorphic to the Morse complex with coefficients in `L`.
-* `twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f`: its value on chains.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalHomotopyIso)}`dgMorseComplexClassicalHomotopyIso`:
+  the DG Morse complex with coefficients in a classical local system $`L` on $`M` is isomorphic to
+  the Morse complex with coefficients in $`L`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f)}`twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f`:
+  its value on chains.
 
 ## References
 
@@ -97,16 +105,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include hθ hS H
 
-/-- **The DG Morse complex with coefficients in a classical local system on `M` is the Morse complex
-with local coefficients.** Under the Morse–Smale condition, let `S` be a twisting chain system
-graded by the Morse index that gives each trajectory between critical points of consecutive index
-its sign, with its Barraud–Cornea cocycle evaluated through a map `θ : M → M` homotopic to the
-identity, as the collapse of a tree through the critical points followed by a homotopy inverse is.
-For a local system `L` on `M`, the DG Morse complex of `S` with coefficients in `L`, read at `y₀` as
-a DG local system concentrated in degree zero (`TauCeti.classicalDGLocalSystem`), is isomorphic to
-the Morse complex of `f` with coefficients in `L` itself
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`). So DG Morse homology with
-coefficients concentrated in degree zero is Morse homology with local coefficients. -/
+/-- *The DG Morse complex with coefficients in a classical local system on {lean}`M` is the Morse
+complex with local coefficients.* Under the Morse–Smale condition, let {lean}`S` be a twisting chain
+system graded by the Morse index that gives each trajectory between critical points of consecutive
+index its sign, with its Barraud–Cornea cocycle evaluated through a map $`\theta : M \to M`
+homotopic to the identity, as the collapse of a tree through the critical points followed by a
+homotopy inverse is. For a local system {lean}`L` on {lean}`M`, the DG Morse complex of {lean}`S`
+with coefficients in {lean}`L`, read at {lean}`y₀` as a DG local system concentrated in degree zero
+({name}`TauCeti.classicalDGLocalSystem`), is isomorphic to the Morse complex of {lean}`f` with
+coefficients in {lean}`L` itself
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`). So DG Morse homology
+with coefficients concentrated in degree zero is Morse homology with local coefficients. -/
 noncomputable def dgMorseComplexClassicalHomotopyIso :
     hX.dgMorseComplex hf hdense hθ hc S (classicalDGLocalSystem y₀ L) ≅
       h.twistedMorseComplex hf 𝔬 L :=
@@ -115,12 +124,13 @@ noncomputable def dgMorseComplexClassicalHomotopyIso :
       ((LocalCoefficientSystem.pullbackHomotopyIso H).app L ≪≫
         (LocalCoefficientSystem.pullbackIdIso _).app L)
 
-/-- On the chains of degree `n`, the isomorphism of the DG Morse complex with coefficients in a
-classical local system `L` on `M` with the Morse complex with coefficients in `L` is the
-isomorphism with the Morse complex with coefficients in `θ^* L`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`), which transports the
-value at each critical point `x` from `L(y₀)` to `L(θ x)`, followed at each `x` by the transport
-from `L(θ x)` to `L(x)` along the path `t ↦ H(t, x)` traced by the homotopy. -/
+/-- On the chains of degree {lean}`n`, the isomorphism of the DG Morse complex with coefficients in
+a classical local system {lean}`L` on {lean}`M` with the Morse complex with coefficients in
+{lean}`L` is the isomorphism with the Morse complex with coefficients in $`\theta^* L`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseComplexClassicalIso`), which transports
+the value at each critical point {lean}`x` from $`L(y_0)` to $`L(\theta x)`, followed at each
+{lean}`x` by the transport from $`L(\theta x)` to $`L(x)` along the path $`t \mapsto H(t, x)` traced
+by the homotopy. -/
 theorem twistedMorseComplexXEquiv_dgMorseComplexClassicalHomotopyIso_hom_f (n : ℤ)
     (g : (hX.dgMorseComplex hf hdense hθ hc S (classicalDGLocalSystem y₀ L)).X n)
     (x : criticalPoints 𝓘(ℝ, E) f) :

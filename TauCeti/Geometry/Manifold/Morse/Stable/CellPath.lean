@@ -8,79 +8,90 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Gluing.Compactification
 public import TauCeti.Geometry.Manifold.Morse.Stable.LatourCell.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.LevelPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moore paths of the Latour cells
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` an adapted pseudo-gradient,
-`x` a critical point and `c` a family of levels of `f`. A point `(y, w)` of the Latour cell `Ū(x)`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) records a broken half-trajectory leaving `x`
-and ending at `y`, by its points `w i` on the levels `max (f y) (c i)`. Parametrized by the values
-of `f`, such a half-trajectory is a Moore path from `x` to `y` of length `f x - f y`. This file
-constructs it and shows that it depends continuously on the point of the cell
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourPath`), for a Morse–Smale pseudo-gradient and
-countably many levels, dense between the critical values and containing none of them.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` an adapted
+pseudo-gradient, $`x` a critical point and $`c` a family of levels of $`f`. A point $`(y, w)` of the
+Latour cell $`\bar{U}(x)` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCell`) records a broken
+half-trajectory leaving $`x` and ending at $`y`, by its points $`w(i)` on the levels
+$`\max(f(y), c(i))`. Parametrized by the values of $`f`, such a half-trajectory is a Moore path from
+$`x` to $`y` of length $`f(x) - f(y)`. This file constructs it and shows that it depends
+continuously on the point of the cell ({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourPath`),
+for a Morse–Smale pseudo-gradient and countably many levels, dense between the critical values and
+containing none of them.
 
-The point of the half-trajectory on a level `a` between `f y` and `f x`
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint`) is read off a broken trajectory
-prolonging it: following the orbit of `y` forward to its limit, a critical point `r`, extends the
-half-trajectory to a broken trajectory from `x` to `r`, recorded on the levels between `f r` and
-`f x` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`). Any broken trajectory from `x` through
-`y` and the recorded points `w i` gives the same points on the levels between `f y` and `f x`,
-since these recorded levels are dense there
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq`).
+The point of the half-trajectory on a level $`a` between $`f(y)` and $`f(x)`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint`) is read off a broken trajectory
+prolonging it: following the orbit of $`y` forward to its limit, a critical point $`r`, extends the
+half-trajectory to a broken trajectory from $`x` to $`r`, recorded on the levels between $`f(r)` and
+$`f(x)` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`). Any broken trajectory from $`x`
+through $`y` and the recorded points $`w(i)` gives the same points on the levels between $`f(y)` and
+$`f(x)`, since these recorded levels are dense there
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq`).
 
 The continuity of these points in the cell and the level together
-(`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLatourLevelPoint`) comes from that of the
-points of broken trajectories (`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLevelPoint`) and
-from the compactness of the spaces of broken trajectories. Along an ultrafilter converging to a
-point `(y, w)` of the cell, the end `r` of the chosen prolongations is eventually constant, as
-there are finitely many critical points, and the prolongations converge to a record of a broken
-trajectory from `x` to `r`, since the Morse–Smale condition makes the records of broken
-trajectories a closed set
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`). That limit
-passes through `y` and the points `w i`, so it prolongs `(y, w)`, and its points are
-the limits of the points of the prolongations.
+({forward}`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLatourLevelPoint`) comes from that of
+the points of broken trajectories
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLevelPoint`) and from the compactness of
+the spaces of broken trajectories. Along an ultrafilter converging to a point $`(y, w)` of the cell,
+the end $`r` of the chosen prolongations is eventually constant, as there are finitely many critical
+points, and the prolongations converge to a record of a broken trajectory from $`x` to $`r`, since
+the Morse–Smale condition makes the records of broken trajectories a closed set
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`). That limit
+passes through $`y` and the points $`w(i)`, so it prolongs $`(y, w)`, and its points are the limits
+of the points of the prolongations.
 
-A broken trajectory from `x` to `q` followed by a broken half-trajectory leaving `q` is a broken
-half-trajectory leaving `x` (`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`), and its Moore
-path is the concatenation of the two Moore paths
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourPath_morseLatourCellComp`). This is the equivariance
-of the evaluation of the cells along the composition maps under which a cell chain system gives
-solutions of the cocycle equation of the Barraud–Cornea cocycle
-(`TauCeti.CellChainSystem.linearCombination_evaluatedChain`).
+A broken trajectory from $`x` to $`q` followed by a broken half-trajectory leaving $`q` is a broken
+half-trajectory leaving $`x` ({name}`TauCeti.IsAdaptedPseudoGradient.morseLatourCellComp`), and its
+Moore path is the concatenation of the two Moore paths
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourPath_morseLatourCellComp`). This is the
+equivariance of the evaluation of the cells along the composition maps under which a cell chain
+system gives solutions of the cocycle equation of the Barraud–Cornea cocycle
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CellChainSystem")}`TauCeti.CellChainSystem.linearCombination_evaluatedChain`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLatourLevelPoint`: the point on a level of the broken half-trajectory recorded by a point
-  of a Latour cell.
-* `morseLatourPath`: the Moore path of a point of a Latour cell, from its critical point to its end.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint)}`morseLatourLevelPoint`:
+  the point on a level of the broken half-trajectory recorded by a point of a Latour cell.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourPath)}`morseLatourPath`: the Moore
+  path of a point of a Latour cell, from its critical point to its end.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLatourLevelPoint_eq`: the points of a half-trajectory are those of any recorded broken
-  trajectory passing through its end and its recorded points.
-* `exists_morseLatourLevelPoint_eq`: such a broken trajectory exists.
-* `morseLatourLevelPoint_apply_snd`, `morseLatourLevelPoint_of_le_apply`,
-  `morseLatourLevelPoint_of_apply_le`: on a recorded level the point is the recorded point, below
-  the level of the end it is the end, and above the level of the start it is the start.
-* `continuousOn_morseLatourLevelPoint`: the point depends continuously on the point of the cell and
-  the level.
-* `morseLatourLevelPoint_morseLatourCellComp_of_le`,
-  `morseLatourLevelPoint_morseLatourCellComp_of_ge`: the points of a composite are those of the
-  broken trajectory above the level of the breaking point, and those of the half-trajectory below.
-* `source_morseLatourPath`, `target_morseLatourPath`: the Moore path of a point of a Latour cell
-  runs from the critical point to the end.
-* `morseLatourPath_morseLatourCellComp`: the Moore path of a composite is the concatenation of the
-  Moore paths.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq)}`morseLatourLevelPoint_eq`:
+  the points of a half-trajectory are those of any recorded broken trajectory passing through its
+  end and its recorded points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_morseLatourLevelPoint_eq)}`exists_morseLatourLevelPoint_eq`:
+  such a broken trajectory exists.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_apply_snd)}`morseLatourLevelPoint_apply_snd`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_of_le_apply)}`morseLatourLevelPoint_of_le_apply`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_of_apply_le)}`morseLatourLevelPoint_of_apply_le`:
+  on a recorded level the point is the recorded point, below the level of the end it is the end, and
+  above the level of the start it is the start.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.continuousOn_morseLatourLevelPoint)}`continuousOn_morseLatourLevelPoint`:
+  the point depends continuously on the point of the cell and the level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_morseLatourCellComp_of_le)}`morseLatourLevelPoint_morseLatourCellComp_of_le`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_morseLatourCellComp_of_ge)}`morseLatourLevelPoint_morseLatourCellComp_of_ge`:
+  the points of a composite are those of the broken trajectory above the level of the breaking
+  point, and those of the half-trajectory below.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.source_morseLatourPath)}`source_morseLatourPath`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.target_morseLatourPath)}`target_morseLatourPath`:
+  the Moore path of a point of a Latour cell runs from the critical point to the end.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLatourPath_morseLatourCellComp)}`morseLatourPath_morseLatourCellComp`:
+  the Moore path of a composite is the concatenation of the Moore paths.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (the evaluation of the
@@ -109,9 +120,9 @@ section Prolongation
 
 variable {c : ι → ℝ} {x : M}
 
-/-- `W` records a broken trajectory from `x` to `r`, on the levels of `c` strictly between `f r`
-and `f x`, passing through the end `yw.1` and the recorded points `yw.2 i` of a broken
-half-trajectory leaving `x`. -/
+/-- {lean}`W` records a broken trajectory from {lean}`x` to {lean}`r`, on the levels of {lean}`c`
+strictly between {lean}`f r` and {lean}`f x`, passing through the end {lean}`yw.1` and the recorded
+points {lean}`fun i => yw.2 i` of a broken half-trajectory leaving {lean}`x`. -/
 private def IsProlongation (c : ι → ℝ) (x : M) (yw : M × (c ⁻¹' Iio (f x) → M)) (r : M)
     (W : c ⁻¹' Ioo (f r) (f x) → M) : Prop :=
   W ∈ hX.morseBrokenTrajectoryRecords x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ∧
@@ -120,10 +131,10 @@ private def IsProlongation (c : ι → ℝ) (x : M) (yw : M × (c ⁻¹' Iio (f 
 
 variable {hX}
 
-/-- **A broken half-trajectory extends to a broken trajectory.** Following the orbit of the end `y`
-of a broken half-trajectory forward to its limit `r` gives a broken trajectory ending at `r`
-through all the points of the half-trajectory. If `y` is itself a critical point, it is the last
-point of the chain, and the chain is already a broken trajectory. -/
+/-- *A broken half-trajectory extends to a broken trajectory.* Following the orbit of the end
+{lean}`y` of a broken half-trajectory forward to its limit $`r` gives a broken trajectory ending at
+$`r` through all the points of the half-trajectory. If {lean}`y` is itself a critical point, it is
+the last point of the chain, and the chain is already a broken trajectory. -/
 private theorem exists_chain_of_mem_unstableSet {k : ℕ} {xs : Fin (k + 1) → M} {z : Fin k → M}
     {y : M} (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (xs j) = 0)
     (hxne : ∀ j : Fin k, xs j.castSucc ≠ xs j.succ)
@@ -160,7 +171,7 @@ variable (hf : IsMorse 𝓘(ℝ, E) f)
   (hdense : ∀ r : criticalPoints 𝓘(ℝ, E) f, Ioo (f r) (f x) ⊆ closure (range c))
 include hf hdense
 
-/-- **Every point of a Latour cell has a prolongation**, a recorded broken trajectory through its
+/-- *Every point of a Latour cell has a prolongation*, a recorded broken trajectory through its
 end and its recorded points. -/
 private theorem exists_isProlongation (hc : ∀ i (q : criticalPoints 𝓘(ℝ, E) f), c i ≠ f q)
     {yw : M × (c ⁻¹' Iio (f x) → M)} (hyw : yw ∈ hX.morseLatourCell c x) :
@@ -199,7 +210,7 @@ private theorem IsProlongation.apply_le {yw : M × (c ⁻¹' Iio (f x) → M)} {
   rw [← hy] at hlt
   exact lt_irrefl _ hlt
 
-/-- **Two prolongations of a point of a Latour cell agree between its end and its start**: their
+/-- *Two prolongations of a point of a Latour cell agree between its end and its start*: their
 points agree on the recorded levels, which are dense there. -/
 private theorem IsProlongation.eq {yw : M × (c ⁻¹' Iio (f x) → M)}
     (hyw : yw ∈ hX.morseLatourCell c x) {r r' : M} {W : c ⁻¹' Ioo (f r) (f x) → M}
@@ -237,12 +248,12 @@ section LevelPoint
 variable {c : ι → ℝ} {x : M}
 
 open Classical in
-/-- **The point on the level `a` of the broken half-trajectory recorded by a point `yw` of a
-Latour cell.** It is the point on the level `max (f yw.1) a` of a recorded broken trajectory through
-the end and the recorded points of the half-trajectory, which agree there
-(`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq`): the start `x` above the level of `x`,
-and the end `yw.1` below the level of the end. For pairs `yw` that are not points of the cell it is
-not meaningful. -/
+/-- *The point on the level {lean}`a` of the broken half-trajectory recorded by a point {lean}`yw`
+of a Latour cell.* It is the point on the level {lean}`max (f yw.1) a` of a recorded broken
+trajectory through the end and the recorded points of the half-trajectory, which agree there
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq`): the start {lean}`x` above the
+level of {lean}`x`, and the end {lean}`yw.1` below the level of the end. For pairs {lean}`yw` that
+are not points of the cell it is not meaningful. -/
 noncomputable def morseLatourLevelPoint (c : ι → ℝ) (x : M) (yw : M × (c ⁻¹' Iio (f x) → M))
     (a : ℝ) : M :=
   if h : ∃ (r : M) (W : c ⁻¹' Ioo (f r) (f x) → M), hX.IsProlongation c x yw r W then
@@ -270,11 +281,12 @@ variable (hf : IsMorse 𝓘(ℝ, E) f) (hc : ∀ i (q : criticalPoints 𝓘(ℝ,
   {yw : M × (c ⁻¹' Iio (f x) → M)} (hyw : yw ∈ hX.morseLatourCell c x)
 include hf hdense hyw
 
-/-- **The points of a broken half-trajectory are those of a broken trajectory prolonging it.** Let
-`W` record a broken trajectory from `x` to `r`, on the levels of `c` between `f r` and `f x`, whose
-points on the levels of the end `yw.1` and of the recorded points `yw.2 i` of a point `yw` of the
-Latour cell of `x` are these points. Then the point of `yw` on the level `a` is the point of `W` on
-the level `max (f yw.1) a`. -/
+/-- *The points of a broken half-trajectory are those of a broken trajectory prolonging it.* Let
+{lean}`W` record a broken trajectory from {lean}`x` to {lean}`r`, on the levels of {lean}`c` between
+{lean}`f r` and {lean}`f x`, whose points on the levels of the end {lean}`yw.1` and of the recorded
+points {lean}`fun i => yw.2 i` of a point {lean}`yw` of the Latour cell of {lean}`x` are these
+points. Then the point of {lean}`yw` on the level {lean}`a` is the point of {lean}`W` on the level
+{lean}`max (f yw.1) a`. -/
 theorem morseLatourLevelPoint_eq {r : M} {W : c ⁻¹' Ioo (f r) (f x) → M}
     (hW : W ∈ hX.morseBrokenTrajectoryRecords x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c))
     (hWy : hX.morseLevelPoint x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) W (f yw.1) = yw.1)
@@ -288,9 +300,9 @@ theorem morseLatourLevelPoint_eq {r : M} {W : c ⁻¹' Ioo (f r) (f x) → M}
   exact IsProlongation.eq hf hdense hyw h.choose_spec.choose_spec ⟨hW, hWy, hWw⟩ a
 
 include hc in
-/-- **Every point of a Latour cell is prolonged by a recorded broken trajectory**, to which
-`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq` applies: following the orbit of the end
-forward to its limit `r`. -/
+/-- *Every point of a Latour cell is prolonged by a recorded broken trajectory*, to which
+{name}`TauCeti.IsAdaptedPseudoGradient.morseLatourLevelPoint_eq` applies: following the orbit of the
+end forward to its limit $`r`. -/
 theorem exists_morseLatourLevelPoint_eq :
     ∃ (r : M) (W : c ⁻¹' Ioo (f r) (f x) → M),
       W ∈ hX.morseBrokenTrajectoryRecords x r ((c ⁻¹' Ioo (f r) (f x)).domRestrict c) ∧
@@ -300,14 +312,14 @@ theorem exists_morseLatourLevelPoint_eq :
   exact ⟨r, W, hW, morseLatourLevelPoint_eq hf hdense hyw hW hWy hWw⟩
 
 include hc in
-/-- **The end of a broken half-trajectory is its point on the level of the end, and below.** -/
+/-- *The end of a broken half-trajectory is its point on the level of the end, and below.* -/
 theorem morseLatourLevelPoint_of_le_apply {a : ℝ} (ha : a ≤ f yw.1) :
     hX.morseLatourLevelPoint c x yw a = yw.1 := by
   obtain ⟨r, W, hW, hWy, hWw⟩ := exists_isProlongation hf hdense hc hyw
   rw [morseLatourLevelPoint_eq hf hdense hyw hW hWy hWw, max_eq_left ha, hWy]
 
 include hc in
-/-- **The start of a broken half-trajectory is its point on the level of the start, and above.** -/
+/-- *The start of a broken half-trajectory is its point on the level of the start, and above.* -/
 theorem morseLatourLevelPoint_of_apply_le {a : ℝ} (ha : f x ≤ a) :
     hX.morseLatourLevelPoint c x yw a = x := by
   obtain ⟨r, W, hW, hWy, hWw⟩ := exists_isProlongation hf hdense hc hyw
@@ -315,8 +327,8 @@ theorem morseLatourLevelPoint_of_apply_le {a : ℝ} (ha : f x ≤ a) :
     morseLevelPoint_of_apply_le (ha.trans (le_max_right _ _))]
 
 include hc in
-/-- **On the level of a recorded point, the point of a broken half-trajectory is the recorded
-point.** -/
+/-- *On the level of a recorded point, the point of a broken half-trajectory is the recorded
+point.* -/
 theorem morseLatourLevelPoint_apply_snd (i : c ⁻¹' Iio (f x)) :
     hX.morseLatourLevelPoint c x yw (f (yw.2 i)) = yw.2 i := by
   obtain ⟨r, W, hW, hWy, hWw⟩ := exists_isProlongation hf hdense hc hyw
@@ -326,11 +338,12 @@ theorem morseLatourLevelPoint_apply_snd (i : c ⁻¹' Iio (f x)) :
   rw [morseLatourLevelPoint_eq hf hdense hyw hW hWy hWw, max_eq_right hle, hWw]
 
 omit hyw in
-/-- **Limits of prolongations are prolongations.** Let points `q n` of the product of the Latour
-cell of `x` with `ℝ` converge to `q₀`, and let records `W n` of broken trajectories from `x` to one
-critical point `r`, prolonging the `(q n).1`, converge to a record `W` of a broken trajectory. Then
-`W` prolongs `q₀.1`, and the points of the `(q n).1` on the levels `(q n).2` converge to the point
-of `q₀.1` on the level `q₀.2`. -/
+/-- *Limits of prolongations are prolongations.* Let points $`q(n)` of the product of the Latour
+cell of {lean}`x` with $`\mathbb{R}` converge to {lean}`q₀`, and let records $`W_n` of broken
+trajectories from {lean}`x` to one critical point {lean}`r`, prolonging the $`q(n)_1`, converge to a
+record {lean}`W` of a broken trajectory. Then {lean}`W` prolongs {lean}`q₀.1`, and the points of the
+$`q(n)_1` on the levels $`q(n)_2` converge to the point of {lean}`q₀.1` on the level {lean}`q₀.2`.
+-/
 private theorem tendsto_morseLatourLevelPoint_of_isProlongation {α : Type*} {l : Filter α}
     [l.NeBot] {q : α → (M × (c ⁻¹' Iio (f x) → M)) × ℝ} {q₀ : (M × (c ⁻¹' Iio (f x) → M)) × ℝ}
     (hq : Tendsto q l (𝓝 q₀)) (hq₀ : q₀.1 ∈ hX.morseLatourCell c x)
@@ -367,8 +380,8 @@ private theorem tendsto_morseLatourLevelPoint_of_isProlongation {α : Type*} {l 
 
 include hc in
 omit hyw in
-/-- **The points on the levels of the broken half-trajectories of a Latour cell depend continuously
-on the point of the cell and the level together**, for a Morse–Smale pseudo-gradient and countably
+/-- *The points on the levels of the broken half-trajectories of a Latour cell depend continuously
+on the point of the cell and the level together*, for a Morse–Smale pseudo-gradient and countably
 many levels, dense between the critical values and containing none of them. -/
 theorem continuousOn_morseLatourLevelPoint [Countable ι] (h : hX.IsMorseSmale) :
     ContinuousOn (fun q : (M × (c ⁻¹' Iio (f x) → M)) × ℝ ↦ hX.morseLatourLevelPoint c x q.1 q.2)
@@ -417,11 +430,11 @@ section Path
 
 variable {c : ι → ℝ} {x : M} [Countable ι]
 
-/-- **The Moore path of a point of a Latour cell.** For a Morse–Smale pseudo-gradient and countably
-many levels, dense between the critical values and containing none of them, the Moore path of
-length `f x - f y` whose point at time `t` is the point of the broken half-trajectory recorded by
-`(y, w)` on the level `f x - t`. It runs from `x` to `y`, and depends continuously on the point of
-the cell. -/
+/-- *The Moore path of a point of a Latour cell.* For a Morse–Smale pseudo-gradient and countably
+many levels, dense between the critical values and containing none of them, the Moore path of length
+$`f(x) - f(y)` whose point at time $`t` is the point of the broken half-trajectory recorded by
+$`(y, w)` on the level $`f(x) - t`. It runs from {lean}`x` to $`y`, and depends continuously on the
+point of the cell. -/
 noncomputable def morseLatourPath (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
     (hc : ∀ i (q : criticalPoints 𝓘(ℝ, E) f), c i ≠ f q)
     (hdense : ∀ r : criticalPoints 𝓘(ℝ, E) f, Ioo (f r) (f x) ⊆ closure (range c)) :
@@ -457,26 +470,27 @@ variable (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f)
   (hdense : ∀ r : criticalPoints 𝓘(ℝ, E) f, Ioo (f r) (f x) ⊆ closure (range c))
   (yw : hX.morseLatourCell c x)
 
-/-- The point at time `t` of the Moore path of a point of a Latour cell is its point on the level
-`f x - t`. -/
+/-- The point at time {lean}`t` of the Moore path of a point of a Latour cell is its point on the
+level {lean}`f x - t`. -/
 @[simp]
 theorem morseLatourPath_apply (t : ℝ≥0) :
     hX.morseLatourPath h hf hc hdense yw t = hX.morseLatourLevelPoint c x yw (f x - t) :=
   (rfl)
 
-/-- The Moore path of a point `(y, w)` of the Latour cell of `x` has length `f x - f y`. -/
+/-- The Moore path of a point $`(y, w)` of the Latour cell of {lean}`x` has length $`f(x) - f(y)`.
+-/
 @[simp]
 theorem length_morseLatourPath :
     (hX.morseLatourPath h hf hc hdense yw).length = (f x - f yw.val.1).toNNReal :=
   (rfl)
 
-/-- The Moore path of a point of the Latour cell of `x` starts at `x`. -/
+/-- The Moore path of a point of the Latour cell of {lean}`x` starts at {lean}`x`. -/
 @[simp]
 theorem source_morseLatourPath : (hX.morseLatourPath h hf hc hdense yw).source = x := by
   rw [MoorePath.source_def, morseLatourPath_apply, NNReal.coe_zero, sub_zero,
     morseLatourLevelPoint_of_apply_le hf hc hdense yw.property le_rfl]
 
-/-- The Moore path of a point `(y, w)` of a Latour cell ends at `y`. -/
+/-- The Moore path of a point $`(y, w)` of a Latour cell ends at $`y`. -/
 @[simp]
 theorem target_morseLatourPath :
     (hX.morseLatourPath h hf hc hdense yw).target = yw.val.1 := by
@@ -497,9 +511,9 @@ variable {c : ι → ℝ} (hf : IsMorse 𝓘(ℝ, E) f) (hc : ∀ i (q : critica
 
 include hf hdense
 
-/-- **A prolongation of a half-trajectory prolongs its composites**: a broken trajectory from `x`
-to `q` concatenated with a prolongation of a broken half-trajectory leaving `q` prolongs their
-composite in the Latour cell of `x`. -/
+/-- *A prolongation of a half-trajectory prolongs its composites*: a broken trajectory from
+{lean}`x` to {lean}`q` concatenated with a prolongation of a broken half-trajectory leaving
+{lean}`q` prolongs their composite in the Latour cell of {lean}`x`. -/
 private theorem IsProlongation.morseLatourCellComp {r : M} {W : c ⁻¹' Ioo (f r) (f q) → M}
     (hW : hX.IsProlongation c q v.val r W) :
     hX.IsProlongation c x (hX.morseLatourCellComp hc x q (u, v)).val r
@@ -534,8 +548,8 @@ private theorem IsProlongation.morseLatourCellComp {r : M} {W : c ⁻¹' Ioo (f 
     rw [hX.morseLevelPoint_concatLevelRecords_of_le hq hu hW.1 hf hdR hd₁ hui', hui]
     exact hX.morseLevelPoint_apply_level hf hd₁ hu _
 
-/-- **Above the level of `q`, the points of a composite in the Latour cells are those of the broken
-trajectory.** -/
+/-- *Above the level of {lean}`q`, the points of a composite in the Latour cells are those of the
+broken trajectory.* -/
 theorem morseLatourLevelPoint_morseLatourCellComp_of_le {a : ℝ} (ha : f q ≤ a) :
     hX.morseLatourLevelPoint c x (hX.morseLatourCellComp hc x q (u, v)).val a =
       hX.morseLevelPoint x q ((c ⁻¹' Ioo (f q) (f x)).domRestrict c) u.val a := by
@@ -553,8 +567,8 @@ theorem morseLatourLevelPoint_morseLatourCellComp_of_le {a : ℝ} (ha : f q ≤ 
     (subset_closure_range_domRestrict_preimage isOpen_Ioo (hdense x ⟨r, hr'⟩))
     (subset_closure_range_domRestrict_preimage isOpen_Ioo (hdense x q)) ha
 
-/-- **Below the level of `q`, the points of a composite in the Latour cells are those of the broken
-half-trajectory.** -/
+/-- *Below the level of {lean}`q`, the points of a composite in the Latour cells are those of the
+broken half-trajectory.* -/
 theorem morseLatourLevelPoint_morseLatourCellComp_of_ge {a : ℝ} (ha : a ≤ f q) :
     hX.morseLatourLevelPoint c x (hX.morseLatourCellComp hc x q (u, v)).val a =
       hX.morseLatourLevelPoint c q v.val a := by
@@ -572,9 +586,9 @@ theorem morseLatourLevelPoint_morseLatourCellComp_of_ge {a : ℝ} (ha : a ≤ f 
     (max_le (hX.value_fst_le_of_mem_morseBrokenUnstableRecords (mem_morseLatourCell.1 v.property))
       ha)
 
-/-- **The Moore path of a composite in the Latour cells is the concatenation of the Moore paths**:
-a broken trajectory from `x` to `q` followed by a broken half-trajectory leaving `q` runs along the
-Moore path of the trajectory followed by that of the half-trajectory. -/
+/-- *The Moore path of a composite in the Latour cells is the concatenation of the Moore paths*: a
+broken trajectory from {lean}`x` to {lean}`q` followed by a broken half-trajectory leaving {lean}`q`
+runs along the Moore path of the trajectory followed by that of the half-trajectory. -/
 theorem morseLatourPath_morseLatourCellComp [Countable ι] (h : hX.IsMorseSmale) :
     hX.morseLatourPath h hf hc (hdense x) (hX.morseLatourCellComp hc x q (u, v)) =
       ((hX.morseLevelPath hf (subset_closure_range_domRestrict_preimage isOpen_Ioo

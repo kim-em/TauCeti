@@ -9,49 +9,57 @@ public import TauCeti.Analysis.InnerProductSpace.Polar.NegativeColumn
 public import TauCeti.Geometry.Manifold.Morse.Cell.NegativeDisc
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.Morse.ChartTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar factors of three families of Morse charts
 
-Let `ψ₀`, `ψ₁` and `ψ₂` be charts of a space `M` with a common centre, in which a function `f` has
-the normal form `f = c - ‖u‖² + ‖v‖²` on `E × F`. Write `A_ij` for the derivative at the origin of
-the transition `ψ_i ∘ ψ_j⁻¹`, and `h_ij` for the polar factor of its negative block
-`u ↦ (A_ij (u, 0)).1`. This orthogonal map of `E` compares the negative discs of the charts `j` and
-`i` (`OpenPartialHomeomorph.exists_negativeDisc_homotopy`). The comparisons do not compose
-strictly: `h₀₂ ≠ h₀₁ h₁₂` in general, although `A₀₂ = A₀₁ A₁₂`, because the negative block of
-`A₀₂` also involves the off-diagonal blocks of `A₀₁` and `A₁₂`.
+Let $`\psi_0`, $`\psi_1` and $`\psi_2` be charts of a space $`M` with a common centre, in which a
+function $`f` has the normal form $`f = c - \|u\|^2 + \|v\|^2` on $`E \times F`. Write $`A_{ij}` for
+the derivative at the origin of the transition $`\psi_i \circ \psi_j^{-1}`, and $`h_{ij}` for the
+polar factor of its negative block $`u \mapsto (A_{ij}(u, 0))_1`. This orthogonal map of $`E`
+compares the negative discs of the charts $`j` and $`i`
+({name}`OpenPartialHomeomorph.exists_negativeDisc_homotopy`). The comparisons do not compose
+strictly: $`h_{02} \ne h_{01} h_{12}` in general, although $`A_{02} = A_{01} A_{12}`, because the
+negative block of $`A_{02}` also involves the off-diagonal blocks of $`A_{01}` and $`A_{12}`.
 
-This file joins `h₀₁ h₁₂` to `h₀₂` by a path of linear isometric equivalences, continuously in
-the charts. For families of charts `ψᵢ p`, `p` in any topological space `P`, whose transitions
-`ψ₀ p ∘ (ψ₁ p)⁻¹` and `ψ₁ p ∘ (ψ₂ p)⁻¹` have derivatives at the origin depending continuously on
-`p`, there are linear isometric equivalences `γ p t`, jointly continuous in `p` and `t ∈ [0, 1]`,
-from `h₀₁ p ∘ h₁₂ p` at `t = 0` to `h₀₂ p` at `t = 1`
-(`TauCeti.exists_path_polarFactor_family_of_charts`). For a single choice of the three charts the
-determinants show that `h₀₁ h₁₂` and `h₀₂` lie in the same component of the orthogonal group
-(`PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`); over a parameter
-space this gives no path depending continuously on the parameter, which the explicit path here
-does. The derivatives preserve the quadratic form `-‖u‖² + ‖v‖²`
-(`OpenPartialHomeomorph.norm_sq_sub_apply_of_hasFDerivAt`) and compose by the chain rule
-(`OpenPartialHomeomorph.hasFDerivAt_comp_symm_trans`), so the path is the one of
-`ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp` for `A = A₀₁` and the negative column
-`C = A₁₂ ∘ inl`.
+This file joins $`h_{01} h_{12}` to $`h_{02}` by a path of linear isometric equivalences,
+continuously in the charts. For families of charts $`\psi_i p`, $`p` in any topological space $`P`,
+whose transitions $`\psi_0 p \circ (\psi_1 p)^{-1}` and $`\psi_1 p \circ (\psi_2 p)^{-1}` have
+derivatives at the origin depending continuously on $`p`, there are linear isometric equivalences
+$`\gamma p t`, jointly continuous in $`p` and $`t \in [0, 1]`, from $`h_{01} p \circ h_{12} p` at
+$`t = 0` to $`h_{02} p` at $`t = 1` ({forward}`TauCeti.exists_path_polarFactor_family_of_charts`).
+For a single choice of the three charts the determinants show that $`h_{01} h_{12}` and $`h_{02}`
+lie in the same component of the orthogonal group
+({name}`PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`); over a
+parameter space this gives no path depending continuously on the parameter, which the explicit path
+here does. The derivatives preserve the quadratic form $`-\|u\|^2 + \|v\|^2`
+({name}`OpenPartialHomeomorph.norm_sq_sub_apply_of_hasFDerivAt`) and compose by the chain rule
+({name}`OpenPartialHomeomorph.hasFDerivAt_comp_symm_trans`), so the path is the one of
+{name}`ContinuousLinearMap.exists_path_polarFactor_fst_comp_comp` for $`A = A_{01}` and the negative
+column $`C = A_{12} \circ \operatorname{inl}`.
 
-The same holds for charts with values in `ℝⁿ` in the normal form
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, the form of the Morse charts whose cells are compared over
-a parameter space (`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`). There
-`h_ij` is the polar factor of `ι† A_ij ι`, for the zero extension `ι : ℝᵏ → ℝⁿ` onto the first `k`
-coordinates (`TauCeti.exists_path_polarFactor_family_of_charts_euclidean`).
+The same holds for charts with values in $`\mathbb{R}^n` in the normal form
+$`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, the form of the Morse charts whose cells
+are compared over a parameter space
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.CharacteristicHomotopy")}`TauCeti.exists_homotopy_morseFamilyCharacteristicMap_polarFactor`).
+There $`h_{ij}` is the polar factor of $`\iota^\dagger A_{ij} \iota`, for the zero extension
+$`\iota : \mathbb{R}^k \to \mathbb{R}^n` onto the first $`k` coordinates
+({forward}`TauCeti.exists_path_polarFactor_family_of_charts_euclidean`).
 
 ## Main results
 
-* `TauCeti.exists_path_polarFactor_family_of_charts`: a path of linear isometric equivalences from
-  `h₀₁ h₁₂` to `h₀₂`, continuous in the parameter of three families of split Morse charts.
-* `TauCeti.exists_path_polarFactor_family_of_charts_euclidean`: the same for families of charts in
-  `ℝⁿ`.
+* {forward}`TauCeti.exists_path_polarFactor_family_of_charts`: a path of linear isometric
+  equivalences from $`h_{01} h_{12}` to $`h_{02}`, continuous in the parameter of three families of
+  split Morse charts.
+* {forward}`TauCeti.exists_path_polarFactor_family_of_charts_euclidean`: the same for families of
+  charts in $`\mathbb{R}^n`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -69,13 +77,15 @@ section Split
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The polar factors of three families of Morse charts are joined by a continuous path.** Let
-`ψ₀ p`, `ψ₁ p` and `ψ₂ p` be charts with a common centre, in which `f = c - ‖u‖² + ‖v‖²`, for `p`
-in a topological space `P`. Suppose that the transitions `ψ₀ p ∘ (ψ₁ p)⁻¹` and
-`ψ₁ p ∘ (ψ₂ p)⁻¹` have derivatives `D₀₁ p` and `D₁₂ p` at the origin, continuous in `p`. Let
-`h_ij p` be the polar factor of the negative block `fst ∘ D_ij p ∘ inl` of the derivative of the
-transition `ψ_i p ∘ (ψ_j p)⁻¹`. Then there are linear isometric equivalences `γ p t` of `E`,
-jointly continuous in `p` and `t ∈ [0, 1]`, with `γ p 0 = h₀₁ p ∘ h₁₂ p` and `γ p 1 = h₀₂ p`. -/
+/-- *The polar factors of three families of Morse charts are joined by a continuous path.* Let
+$`\psi_0 p`, $`\psi_1 p` and $`\psi_2 p` be charts with a common centre, in which
+$`f = c - \|u\|^2 + \|v\|^2`, for $`p` in a topological space {lean}`P`. Suppose that the
+transitions $`\psi_0 p \circ (\psi_1 p)^{-1}` and $`\psi_1 p \circ (\psi_2 p)^{-1}` have derivatives
+$`D_{01} p` and $`D_{12} p` at the origin, continuous in $`p`. Let $`h_{ij} p` be the polar factor
+of the negative block $`\operatorname{fst} \circ D_{ij} p \circ \operatorname{inl}` of the
+derivative of the transition $`\psi_i p \circ (\psi_j p)^{-1}`. Then there are linear isometric
+equivalences $`\gamma p t` of {lean}`E`, jointly continuous in $`p` and $`t \in [0, 1]`, with
+$`\gamma p 0 = h_{01} p \circ h_{12} p` and $`\gamma p 1 = h_{02} p`. -/
 theorem exists_path_polarFactor_family_of_charts (ψ₀ ψ₁ ψ₂ : P → OpenPartialHomeomorph M (E × F))
     (hf₀ : ∀ p, ∀ y ∈ (ψ₀ p).source, f y = c - ‖(ψ₀ p y).1‖ ^ 2 + ‖(ψ₀ p y).2‖ ^ 2)
     (hf₁ : ∀ p, ∀ y ∈ (ψ₁ p).source, f y = c - ‖(ψ₁ p y).1‖ ^ 2 + ‖(ψ₁ p y).2‖ ^ 2)
@@ -119,14 +129,17 @@ section Euclidean
 
 variable {n k : ℕ}
 
-/-- **The polar factors of three families of Euclidean Morse charts are joined by a continuous
-path.** Let `ψ₀ p`, `ψ₁ p` and `ψ₂ p` be charts with values in `ℝⁿ` and a common centre, in which
-`f = c - Σ_{j < k} yⱼ² + Σ_{j ≥ k} yⱼ²`, for `p` in a topological space `P`. Suppose that the
-transitions `ψ₀ p ∘ (ψ₁ p)⁻¹` and `ψ₁ p ∘ (ψ₂ p)⁻¹` have derivatives `D₀₁ p` and `D₁₂ p` at the
-origin, continuous in `p`. Let `ι : ℝᵏ → ℝⁿ` be the zero extension onto the first `k` coordinates
-and `h_ij p` the polar factor of the negative block `ι† A ι` of the derivative `A` of the
-transition `ψ_i p ∘ (ψ_j p)⁻¹`. Then there are linear isometric equivalences `γ p t` of `ℝᵏ`,
-jointly continuous in `p` and `t ∈ [0, 1]`, with `γ p 0 = h₀₁ p ∘ h₁₂ p` and `γ p 1 = h₀₂ p`. -/
+/-- *The polar factors of three families of Euclidean Morse charts are joined by a continuous path.*
+Let $`\psi_0 p`, $`\psi_1 p` and $`\psi_2 p` be charts with values in $`\mathbb{R}^n` and a common
+centre, in which $`f = c - \Sigma_{j < k} y_j^2 + \Sigma_{j \ge k} y_j^2`, for $`p` in a topological
+space {lean}`P`. Suppose that the transitions $`\psi_0 p \circ (\psi_1 p)^{-1}` and
+$`\psi_1 p \circ (\psi_2 p)^{-1}` have derivatives $`D_{01} p` and $`D_{12} p` at the origin,
+continuous in $`p`. Let $`\iota : \mathbb{R}^k \to \mathbb{R}^n` be the zero extension onto the
+first {lean}`k` coordinates and $`h_{ij} p` the polar factor of the negative block
+$`\iota^\dagger A \iota` of the derivative $`A` of the transition $`\psi_i p \circ (\psi_j p)^{-1}`.
+Then there are linear isometric equivalences $`\gamma p t` of $`\mathbb{R}^k`, jointly continuous in
+$`p` and $`t \in [0, 1]`, with $`\gamma p 0 = h_{01} p \circ h_{12} p` and $`\gamma p 1 = h_{02} p`.
+-/
 theorem exists_path_polarFactor_family_of_charts_euclidean
     (ψ₀ ψ₁ ψ₂ : P → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
     (hf₀ : ∀ p, ∀ y ∈ (ψ₀ p).source, f y = c + ∑ j, (if j.val < k then -1 else 1) * ψ₀ p y j ^ 2)

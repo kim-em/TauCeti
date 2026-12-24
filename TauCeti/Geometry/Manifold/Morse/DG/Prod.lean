@@ -9,68 +9,75 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.LocalCoefficient.Basic
 public import TauCeti.Geometry.Manifold.Morse.DG.Classical
 public import TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated Barraud–Cornea cocycle of a product
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` with a Morse–Smale adapted
-pseudo-gradient `X`, and likewise `g`, `Y` on `N`. The separated sum `f ∘ Prod.fst + g ∘ Prod.snd`
-on `M × N`, with the product field `(X, Y)`, is again Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`). Let `θ₁ : M → Y₁` and `θ₂ : N → Y₂` send the
-critical points to base points `y₁` and `y₂`, so that `θ₁ × θ₂` sends the critical points of the
-product to `(y₁, y₂)`. This file computes the truncation of the Barraud–Cornea cocycle of the
-product, its image in the group ring `R[π₁(Y₁ × Y₂, (y₁, y₂))]` (`TauCeti.loopChainToGroupAlgebra`),
-from the truncated cocycles of the factors, when every chain system gives each trajectory of index
-difference one its sign for orientations `𝔬` and `𝔬'` of the unstable manifolds, and the product
-the product orientations `𝔬.prod 𝔬'`, as the integral representing chain systems do.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` with a Morse–Smale adapted
+pseudo-gradient $`X`, and likewise $`g`, $`Y` on $`N`. The separated sum
+$`f \circ \operatorname{fst} + g \circ \operatorname{snd}` on $`M \times N`, with the product field
+$`(X, Y)`, is again Morse–Smale ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.prod`). Let
+$`\theta_1 : M \to Y_1` and $`\theta_2 : N \to Y_2` send the critical points to base points $`y_1`
+and $`y_2`, so that $`\theta_1 \times \theta_2` sends the critical points of the product to
+$`(y_1, y_2)`. This file computes the truncation of the Barraud–Cornea cocycle of the product, its
+image in the group ring $`R[\pi_1(Y_1 \times Y_2, (y_1, y_2))]`
+({name}`TauCeti.loopChainToGroupAlgebra`), from the truncated cocycles of the factors, when every
+chain system gives each trajectory of index difference one its sign for orientations $`\mathfrak{o}`
+and $`\mathfrak{o}'` of the unstable manifolds, and the product the product orientations
+$`\mathfrak{o} \times \mathfrak{o}'`, as the integral representing chain systems do.
 
-Write `π₁(Y₁ × Y₂) ≅ π₁(Y₁) × π₁(Y₂)` (`FundamentalGroup.prodMulEquiv`). Then the entries of the
-truncated cocycle of the product are, for critical points `p, p'` of `f` and `q, q'` of `g` (the
-results are in the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`):
+Write $`\pi_1(Y_1 \times Y_2) \cong \pi_1(Y_1) \times \pi_1(Y_2)`
+({name}`FundamentalGroup.prodMulEquiv`). Then the entries of the truncated cocycle of the product
+are, for critical points $`p, p'` of $`f` and $`q, q'` of $`g` (the results are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`):
 
-* from `(p, q)` to `(p', q)`, the image of the entry of `f` from `p` to `p'` under the inclusion
-  `g ↦ (g, 1)` of `π₁(Y₁)` (`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right`);
-* from `(p, q)` to `(p, q')`, `(-1) ^ ind p` times the image of the entry of `g` from `q` to `q'`
-  under the inclusion `g ↦ (1, g)` of `π₁(Y₂)`
-  (`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left`);
-* zero from `(p, q)` to `(p', q')` when `p ≠ p'` and `q ≠ q'`
-  (`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne`).
+* from $`(p, q)` to $`(p', q)`, the image of the entry of $`f` from $`p` to $`p'` under the
+  inclusion $`g \mapsto (g, 1)` of $`\pi_1(Y_1)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right`);
+* from $`(p, q)` to $`(p, q')`, $`(-1)^{\operatorname{ind}(p)}` times the image of the entry of $`g`
+  from $`q` to $`q'` under the inclusion $`g \mapsto (1, g)` of $`\pi_1(Y_2)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left`);
+* zero from $`(p, q)` to $`(p', q')` when $`p \ne p'` and $`q \ne q'`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne`).
 
-Read through `R[π₁(Y₁ × Y₂)] ≅ R[π₁(Y₁)] ⊗ R[π₁(Y₂)]`, these are the entries of the tensor product
-of the matrices of the factors, with the Koszul sign on the second factor. The matrix of the
-truncated cocycle is the differential of the twisted complex over the group ring whose acyclicity
-away from a minimum is the remaining hypothesis of the fibration theorem over an aspherical base
-(in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`), for
-instance over a torus, a product of circles.
+Read through $`R[\pi_1(Y_1 \times Y_2)] \cong R[\pi_1(Y_1)] \otimes R[\pi_1(Y_2)]`, these are the
+entries of the tensor product of the matrices of the factors, with the Koszul sign on the second
+factor. The matrix of the truncated cocycle is the differential of the twisted complex over the
+group ring whose acyclicity away from a minimum is the remaining hypothesis of the fibration theorem
+over an aspherical base (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Aspherical")}`TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_of_trajectorySign`),
+for instance over a torus, a product of circles.
 
 Every trajectory of index difference one of the product moves a single factor
-(`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`,
-`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left`), with the sign of that factor up
-to the Koszul sign (`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_right`,
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_left`). The truncated entries are the weighted
-sums of the classes of the images of the trajectories (in the namespace
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
-`loopChainToGroupAlgebra_barraudCorneaCocycle_m_eq_finsum`), and the class of the image under
-`θ₁ × θ₂` of a trajectory moving only the first factor has coordinates the class of the image under
-`θ₁` of that trajectory and the trivial class
-(`TauCeti.IsAdaptedPseudoGradient.map_fst_trajectoryPathClass_prod_right`,
-`TauCeti.IsAdaptedPseudoGradient.map_snd_trajectoryPathClass_prod_right`).
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_right`,
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice_prod_left`), with the sign of that
+factor up to the Koszul sign ({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_right`,
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_prod_left`). The truncated entries are the
+weighted sums of the classes of the images of the trajectories (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_eq_finsum)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_eq_finsum`),
+and the class of the image under $`\theta_1 \times \theta_2` of a trajectory moving only the first
+factor has coordinates the class of the image under $`\theta_1` of that trajectory and the trivial
+class ({name}`TauCeti.IsAdaptedPseudoGradient.map_fst_trajectoryPathClass_prod_right`,
+{name}`TauCeti.IsAdaptedPseudoGradient.map_snd_trajectoryPathClass_prod_right`).
 
-As in `TauCeti.Geometry.Manifold.Morse.Boundary.Prod.LocalCoefficient.Basic`, the charts of `M × N`
-are read on the normed space `E × E'` (`TauCeti.chartedSpaceProd` and
-`TauCeti.isManifold_chartedSpaceProd`, local instances).
+As in {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Prod.LocalCoefficient.Basic`, the charts of
+$`M \times N` are read on the normed space $`E \times E'` ({name}`TauCeti.chartedSpaceProd` and
+{name}`TauCeti.isManifold_chartedSpaceProd`, local instances).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right`: the truncated entries of the product
-  moving the first factor.
-* `loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left`: the truncated entries of the product
-  moving the second factor.
-* `loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne`: the truncated entries of the
-  product moving both factors vanish.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right`:
+  the truncated entries of the product moving the first factor.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left`:
+  the truncated entries of the product moving the second factor.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne)}`loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne`:
+  the truncated entries of the product moving both factors vanish.
 
 ## References
 
@@ -109,9 +116,9 @@ variable {f : M → ℝ} {g : N → ℝ} {X : (z : M) → TangentSpace 𝓘(ℝ,
   (hY : IsAdaptedPseudoGradient g Y) {Y₁ Y₂ : Type*} [TopologicalSpace Y₁] [TopologicalSpace Y₂]
   {θ₁ : C(M, Y₁)} {θ₂ : C(N, Y₂)} {y₁ : Y₁} {y₂ : Y₂}
 
-/-- The class of the image under `θ₁ × θ₂` of a trajectory of the product constant in the second
-factor is the class of the image under `θ₁` of its trajectory in the first factor, included by
-`g ↦ (g, 1)`. -/
+/-- The class of the image under $`\theta_1 \times \theta_2` of a trajectory of the product constant
+in the second factor is the class of the image under {lean}`θ₁` of its trajectory in the first
+factor, included by $`g \mapsto (g, 1)`. -/
 private theorem fromPath_cast_map_trajectoryPathClass_prod_right {y : N} {p p' : M}
     (x : hX.morseTrajectorySlice p p')
     (hz : ((x : M), y) ∈ (hX.prod hY).morseTrajectorySlice (p, y) (p', y))
@@ -132,9 +139,9 @@ private theorem fromPath_cast_map_trajectoryPathClass_prod_right {y : N} {p p' :
       (congrArg Prod.snd h').symm)) (hX.map_snd_trajectoryPathClass_prod_right hY ⟨_, hz⟩)).trans
         (FundamentalGroup.fromPath_cast_map_refl θ₂ (congrArg Prod.snd h).symm))
 
-/-- The class of the image under `θ₁ × θ₂` of a trajectory of the product constant in the first
-factor is the class of the image under `θ₂` of its trajectory in the second factor, included by
-`g ↦ (1, g)`. -/
+/-- The class of the image under $`\theta_1 \times \theta_2` of a trajectory of the product constant
+in the first factor is the class of the image under {lean}`θ₂` of its trajectory in the second
+factor, included by $`g \mapsto (1, g)`. -/
 private theorem fromPath_cast_map_trajectoryPathClass_prod_left {x : M} {q q' : N}
     (w : hY.morseTrajectorySlice q q')
     (hz : (x, (w : N)) ∈ (hX.prod hY).morseTrajectorySlice (x, q) (x, q'))
@@ -194,8 +201,9 @@ omit [CompactSpace M] [T2Space M] [CompactSpace N] [T2Space N]
   [Fintype (criticalPoints 𝓘(ℝ, E) f)] [Fintype (criticalPoints 𝓘(ℝ, E') g)]
   [Fintype (criticalPoints 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd))] in
 include hf hg in
-/-- The Morse index of the separated sum drops by one from `(p, q)` to `(p', q')` exactly when
-`ind p + ind q = ind p' + ind q' + 1`. -/
+/-- The Morse index of the separated sum drops by one from $`(p, q)` to $`(p', q')` exactly when
+$`\operatorname{ind}(p) + \operatorname{ind}(q) = \operatorname{ind}(p') + \operatorname{ind}(q') + 1`.
+-/
 private theorem manifoldMorseIndex_prod_eq_add_one_iff (p p' : criticalPoints 𝓘(ℝ, E) f)
     (q q' : criticalPoints 𝓘(ℝ, E') g) :
     manifoldMorseIndex 𝓘(ℝ, E × E') (f ∘ Prod.fst + g ∘ Prod.snd)
@@ -214,9 +222,10 @@ private theorem manifoldMorseIndex_prod_eq_add_one_iff (p p' : criticalPoints �
 variable (hX hY) in
 omit [Fintype (criticalPoints 𝓘(ℝ, E) f)] [Fintype (criticalPoints 𝓘(ℝ, E') g)] in
 include hind in
-/-- The image in `R[π₁(Y₁ × Y₂)]` of the entry from `(p, q)` to `(p', q')` of the Barraud–Cornea
-cocycle of the product vanishes unless `ind p + ind q = ind p' + ind q' + 1`: otherwise the entry
-has nonzero degree, which the truncation kills. -/
+/-- The image in $`R[\pi_1(Y_1 \times Y_2)]` of the entry from $`(p, q)` to $`(p', q')` of the
+Barraud–Cornea cocycle of the product vanishes unless
+$`\operatorname{ind}(p) + \operatorname{ind}(q) = \operatorname{ind}(p') + \operatorname{ind}(q') + 1`:
+otherwise the entry has nonzero degree, which the truncation kills. -/
 private theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_not
     {p p' : criticalPoints 𝓘(ℝ, E) f} {q q' : criticalPoints 𝓘(ℝ, E') g}
     (hPQ : ¬manifoldMorseIndex 𝓘(ℝ, E) f p + manifoldMorseIndex 𝓘(ℝ, E') g q =
@@ -235,12 +244,14 @@ private theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_n
 
 omit [Fintype (criticalPoints 𝓘(ℝ, E') g)] in
 include hXs hYs hf hg hind₁ hind in
-/-- **The truncated cocycle of a product along the first factor.** Let the chain systems `S₁` of `f`
-and `S` of the separated sum be graded by the Morse index and give each trajectory of index
-difference one its sign, for orientations `𝔬` of the unstable manifolds of `f` and for the product
-orientations `𝔬.prod 𝔬'`. Then the image in `R[π₁(Y₁ × Y₂)]` of the entry from `(p, q)` to `(p', q)`
-of the Barraud–Cornea cocycle of the product is the image of the entry from `p` to `p'` of the
-cocycle of `f` under the inclusion `g ↦ (g, 1)` of `π₁(Y₁)` in `π₁(Y₁ × Y₂) ≅ π₁(Y₁) × π₁(Y₂)`. -/
+/-- *The truncated cocycle of a product along the first factor.* Let the chain systems {lean}`S₁` of
+{lean}`f` and {lean}`S` of the separated sum be graded by the Morse index and give each trajectory
+of index difference one its sign, for orientations {lean}`𝔬` of the unstable manifolds of {lean}`f`
+and for the product orientations {lean}`𝔬.prod 𝔬'`. Then the image in $`R[\pi_1(Y_1 \times Y_2)]` of
+the entry from $`(p, q)` to $`(p', q)` of the Barraud–Cornea cocycle of the product is the image of
+the entry from {lean}`p` to {lean}`p'` of the cocycle of {lean}`f` under the inclusion
+$`g \mapsto (g, 1)` of $`\pi_1(Y_1)` in $`\pi_1(Y_1 \times Y_2) \cong \pi_1(Y_1) \times \pi_1(Y_2)`.
+-/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right
     (hS₁ : ∀ {x y : criticalPoints 𝓘(ℝ, E) f}
       (hxy : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f y + 1) (w),
@@ -305,14 +316,16 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_right
 
 omit [Fintype (criticalPoints 𝓘(ℝ, E) f)] in
 include hXs hYs hf hg hind₂ hind in
-/-- **The truncated cocycle of a product along the second factor.** Let the chain systems `S₂` of
-`g` and `S` of the separated sum be graded by the Morse index and give each trajectory of index
-difference one its sign, for orientations `𝔬'` of the unstable manifolds of `g` and for the product
-orientations `𝔬.prod 𝔬'`. Then the image in `R[π₁(Y₁ × Y₂)]` of the entry from `(p, q)` to `(p, q')`
-of the Barraud–Cornea cocycle of the product is `(-1) ^ ind p` times the image of the entry from `q`
-to `q'` of the cocycle of `g` under the inclusion `g ↦ (1, g)` of `π₁(Y₂)` in
-`π₁(Y₁ × Y₂) ≅ π₁(Y₁) × π₁(Y₂)`. The sign is that of the trajectories of the product moving the
-second factor, whose unstable manifolds are oriented by that of `p` first. -/
+/-- *The truncated cocycle of a product along the second factor.* Let the chain systems {lean}`S₂`
+of {lean}`g` and {lean}`S` of the separated sum be graded by the Morse index and give each
+trajectory of index difference one its sign, for orientations {lean}`𝔬'` of the unstable manifolds
+of {lean}`g` and for the product orientations {lean}`𝔬.prod 𝔬'`. Then the image in
+$`R[\pi_1(Y_1 \times Y_2)]` of the entry from $`(p, q)` to $`(p, q')` of the Barraud–Cornea cocycle
+of the product is $`(-1)^{\operatorname{ind}(p)}` times the image of the entry from {lean}`q` to
+{lean}`q'` of the cocycle of {lean}`g` under the inclusion $`g \mapsto (1, g)` of $`\pi_1(Y_2)` in
+$`\pi_1(Y_1 \times Y_2) \cong \pi_1(Y_1) \times \pi_1(Y_2)`. The sign is that of the trajectories of
+the product moving the second factor, whose unstable manifolds are oriented by that of {lean}`p`
+first. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left
     (hS₂ : ∀ {x y : criticalPoints 𝓘(ℝ, E') g}
       (hxy : manifoldMorseIndex 𝓘(ℝ, E') g x = manifoldMorseIndex 𝓘(ℝ, E') g y + 1) (w),
@@ -383,10 +396,11 @@ theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_left
 
 omit [Fintype (criticalPoints 𝓘(ℝ, E) f)] [Fintype (criticalPoints 𝓘(ℝ, E') g)] in
 include hXs hYs hf hg hind in
-/-- **The truncated cocycle of a product does not move both factors at once.** For critical points
-`p ≠ p'` of `f` and `q ≠ q'` of `g`, the image in `R[π₁(Y₁ × Y₂)]` of the entry from `(p, q)` to
-`(p', q')` of the Barraud–Cornea cocycle of the product vanishes: if the index drops by one there
-is no trajectory between them, and otherwise the entry has nonzero degree. -/
+/-- *The truncated cocycle of a product does not move both factors at once.* For critical points
+$`p \ne p'` of {lean}`f` and $`q \ne q'` of {lean}`g`, the image in $`R[\pi_1(Y_1 \times Y_2)]` of
+the entry from $`(p, q)` to $`(p', q')` of the Barraud–Cornea cocycle of the product vanishes: if
+the index drops by one there is no trajectory between them, and otherwise the entry has nonzero
+degree. -/
 theorem loopChainToGroupAlgebra_barraudCorneaCocycle_m_prod_eq_zero_of_ne
     {p p' : criticalPoints 𝓘(ℝ, E) f} {q q' : criticalPoints 𝓘(ℝ, E') g} (hpp : p ≠ p')
     (hqq : q ≠ q') :

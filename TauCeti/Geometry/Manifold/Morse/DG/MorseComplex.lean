@@ -8,76 +8,84 @@ module
 public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import TauCeti.Geometry.Manifold.Morse.Boundary.ChainComplex
 public import TauCeti.Geometry.Manifold.Morse.DG.TrivialFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmented Barraud–Cornea complex is the mod-two Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient satisfying the Morse–Smale condition, and `S` a twisting chain system on its
-trajectory spaces with coefficients in `ZMod 2`. The augmented complex `𝒦` of the Barraud–Cornea
-cocycle of `S` (`TauCeti.TwistingCocycle.augmentedCochainComplex`) is the complex of free modules
-on the critical points, the critical point `x` in degree `-ind x`, whose differential has the
-augmentations `ε(m x y)` of the entries of the cocycle as matrix. With coefficients acted on
-trivially through `ε`, such as the chains on the fibre of a trivial fibration, the DG Morse complex
-only sees `𝒦` (`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethIso`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient satisfying the Morse–Smale condition, and $`S` a twisting chain system on its
+trajectory spaces with coefficients in {lean}`ZMod 2`. The augmented complex $`\mathcal{K}` of the
+Barraud–Cornea cocycle of $`S` ({name}`TauCeti.TwistingCocycle.augmentedCochainComplex`) is the
+complex of free modules on the critical points, the critical point $`x` in degree
+$`-\operatorname{ind}(x)`, whose differential has the augmentations $`\varepsilon(m x y)` of the
+entries of the cocycle as matrix. With coefficients acted on trivially through $`\varepsilon`, such
+as the chains on the fibre of a trivial fibration, the DG Morse complex only sees $`\mathcal{K}`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseHomologyTrivialActionKunnethIso`).
 
-If `S` gives every trajectory between critical points of consecutive index the coefficient `1`, as
+If $`S` gives every trajectory between critical points of consecutive index the coefficient $`1`, as
 the mod-two fundamental chain of a finite set of points does, then:
 
 * the augmented matrix is the matrix of the mod-two Morse boundary coefficients
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedMatrix_barraudCorneaCocycle`), between
-  critical points of consecutive index by the count of trajectories and elsewhere since both
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedMatrix_barraudCorneaCocycle`),
+  between critical points of consecutive index by the count of trajectories and elsewhere since both
   vanish;
-* hence `𝒦` is the mod-two Morse chain complex
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`), reindexed cohomologically: the
-  extension of the Morse complex along `n ↦ -n` from `ℕ` to `ℤ`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedCochainComplexIsoMorseComplex`), which
-  sends each critical point to itself;
-* so the cohomology of `𝒦` in degree `-n` is the mod-two Morse homology in degree `n`
-  (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedHomologyIsoMorseHomology`).
+* hence $`\mathcal{K}` is the mod-two Morse chain complex
+  ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseComplex`), reindexed cohomologically:
+  the extension of the Morse complex along $`n \mapsto -n` from $`\mathbb{N}` to $`\mathbb{Z}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedCochainComplexIsoMorseComplex`),
+  which sends each critical point to itself;
+* so the cohomology of $`\mathcal{K}` in degree $`-n` is the mod-two Morse homology in degree $`n`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedHomologyIsoMorseHomology`).
 
 For coefficients acted on trivially, and in particular for the DG local system of the trivial
-fibration `Y × F → Y`, the Künneth isomorphisms of the DG Morse complex then have the mod-two Morse
-homology of `f` as second factor
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyTrivialActionMorseKunnethIso`,
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyFstMorseKunnethIso`): the DG Morse
-homology of the trivial fibration is `⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(C)`, where `C` is the mod-two
-Morse complex of `f` extended along `n ↦ -n`. Its cohomology `H^q(C)` vanishes for `q > 0` and is
-the mod-two Morse homology `H_{-q}(f; ZMod 2)` for `q ≤ 0`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedHomologyIsoMorseHomology`). This is a
-Künneth-type splitting of DG Morse homology. Neither the identification of the DG Morse homology of
-the trivial fibration with `H_*(Y × F)` nor that of Morse homology with singular homology is made
-here.
+fibration $`Y \times F \to Y`, the Künneth isomorphisms of the DG Morse complex then have the
+mod-two Morse homology of $`f` as second factor
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyTrivialActionMorseKunnethIso`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyFstMorseKunnethIso`): the DG
+Morse homology of the trivial fibration is $`\bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(C)`,
+where $`C` is the mod-two Morse complex of $`f` extended along $`n \mapsto -n`. Its cohomology
+$`H^q(C)` vanishes for $`q > 0` and is the mod-two Morse homology $`H_{-q}(f; \mathbb{Z}/2)` for
+$`q \le 0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedHomologyIsoMorseHomology`). This is
+a Künneth-type splitting of DG Morse homology. Neither the identification of the DG Morse homology
+of the trivial fibration with $`H_*(Y \times F)` nor that of Morse homology with singular homology
+is made here.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `augmentedCochainComplexIsoMorseComplex`: the augmented complex is the extension of the mod-two
-  Morse complex along `n ↦ -n`.
-* `augmentedHomologyIsoMorseHomology`: its cohomology in degree `-n` is the mod-two Morse homology
-  in degree `n`.
-* `dgMorseHomologyTrivialActionMorseKunnethIso`, `dgMorseHomologyFstMorseKunnethIso`: the Künneth
-  isomorphisms of the DG Morse complex with the cohomology of the extended mod-two Morse complex
-  as second factor, for coefficients acted on trivially and for the trivial fibration.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedCochainComplexIsoMorseComplex)}`augmentedCochainComplexIsoMorseComplex`:
+  the augmented complex is the extension of the mod-two Morse complex along $`n \mapsto -n`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedHomologyIsoMorseHomology)}`augmentedHomologyIsoMorseHomology`:
+  its cohomology in degree $`-n` is the mod-two Morse homology in degree $`n`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyTrivialActionMorseKunnethIso)}`dgMorseHomologyTrivialActionMorseKunnethIso`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyFstMorseKunnethIso)}`dgMorseHomologyFstMorseKunnethIso`:
+  the Künneth isomorphisms of the DG Morse complex with the cohomology of the extended mod-two Morse
+  complex as second factor, for coefficients acted on trivially and for the trivial fibration.
 
 ## Main results
 
-* `augmentedMatrix_barraudCorneaCocycle`: the augmented matrix is the matrix of the mod-two Morse
-  boundary coefficients.
-* `extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis`: the isomorphism sends each
-  critical point to itself.
-* `homologyπ_augmentedHomologyIsoMorseHomology_hom`: the isomorphism in homology sends the class of
-  a cocycle to the class of its image in the Morse complex.
-* `ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv`,
-  `dgMorseHomologyFstMorseKunnethIso_inv_comp_homologyMap`: the inverses of the two Künneth
-  isomorphisms on each summand, in terms of those with the augmented complex as second factor.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.augmentedMatrix_barraudCorneaCocycle)}`augmentedMatrix_barraudCorneaCocycle`:
+  the augmented matrix is the matrix of the mod-two Morse boundary coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis)}`extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis`:
+  the isomorphism sends each critical point to itself.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyπ_augmentedHomologyIsoMorseHomology_hom)}`homologyπ_augmentedHomologyIsoMorseHomology_hom`:
+  the isomorphism in homology sends the class of a cocycle to the class of its image in the Morse
+  complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv)}`ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseHomologyFstMorseKunnethIso_inv_comp_homologyMap)}`dgMorseHomologyFstMorseKunnethIso_inv_comp_homologyMap`:
+  the inverses of the two Künneth isomorphisms on each summand, in terms of those with the augmented
+  complex as second factor.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex).
 -/
 
@@ -113,10 +121,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       ∀ w, NormalizedCubicalChain.zeroEquiv _ (ZMod 2) (S.chain x y 0) w = 1)
 
 include hS in
-/-- **The augmented Barraud–Cornea matrix is the mod-two Morse boundary.** If the chain system `S`
-gives every trajectory between critical points of consecutive index the coefficient `1`, the
-augmented matrix of its Barraud–Cornea cocycle has as entry at `(x, y)` the coefficient of `y` in
-the mod-two Morse boundary of `x`. -/
+/-- *The augmented Barraud–Cornea matrix is the mod-two Morse boundary.* If the chain system
+{lean}`S` gives every trajectory between critical points of consecutive index the coefficient $`1`,
+the augmented matrix of its Barraud–Cornea cocycle has as entry at $`(x, y)` the coefficient of $`y`
+in the mod-two Morse boundary of $`x`. -/
 theorem augmentedMatrix_barraudCorneaCocycle :
     (hX.barraudCorneaCocycle hf hdense hθ hc S).augmentedMatrix
         (loopChainAugmentation Y y₀ (ZMod 2)) =
@@ -150,11 +158,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       ∀ w, NormalizedCubicalChain.zeroEquiv _ (ZMod 2) (S.chain x y 0) w = 1)
 
 include hS in
-/-- **The augmented Barraud–Cornea complex is the mod-two Morse complex.** If the chain system `S`
-gives every trajectory between critical points of consecutive index the coefficient `1`, the
-augmented complex of its Barraud–Cornea cocycle is the mod-two Morse chain complex of `f`, extended
-along `n ↦ -n` to a cochain complex indexed by `ℤ`. The isomorphism sends each critical point to
-itself (`extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis`). -/
+/-- *The augmented Barraud–Cornea complex is the mod-two Morse complex.* If the chain system
+{lean}`S` gives every trajectory between critical points of consecutive index the coefficient $`1`,
+the augmented complex of its Barraud–Cornea cocycle is the mod-two Morse chain complex of {lean}`f`,
+extended along $`n \mapsto -n` to a cochain complex indexed by $`\mathbb{Z}`. The isomorphism sends
+each critical point to itself
+({forward}`extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis`). -/
 def augmentedCochainComplexIsoMorseComplex :
     (hX.barraudCorneaCocycle hf hdense hθ hc S).augmentedCochainComplex
         (loopChainAugmentation Y y₀ (ZMod 2)) ≅
@@ -170,9 +179,9 @@ def augmentedCochainComplexIsoMorseComplex :
     -- `ModuleCat.of`.
     rfl
 
-/-- The isomorphism `augmentedCochainComplexIsoMorseComplex` sends each critical point `x` of Morse
-index `n`, a generator of the augmented complex in degree `j = -n`, to the critical point `x` of the
-Morse complex in degree `n`. -/
+/-- The isomorphism {name}`augmentedCochainComplexIsoMorseComplex` sends each critical point
+{lean}`x` of Morse index {lean}`n`, a generator of the augmented complex in degree $`j = -n`, to the
+critical point {lean}`x` of the Morse complex in degree {lean}`n`. -/
 @[simp]
 theorem extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis {n : ℕ} {j : ℤ}
     (hj : ComplexShape.embeddingDownNat.f n = j)
@@ -186,10 +195,10 @@ theorem extendXIso_hom_augmentedCochainComplexIsoMorseComplex_hom_f_basis {n : �
   exact (extendXIso_hom_gradedMatrixComplexIsoExtendOfBasis_hom_f_basis _ _ _ _ _ _ _ hj x).trans
     (congrFun Finsupp.coe_basisSingleOne _)
 
-/-- **The cohomology of the augmented Barraud–Cornea complex is mod-two Morse homology.** If the
-chain system `S` gives every trajectory between critical points of consecutive index the coefficient
-`1`, the cohomology in degree `-n` of the augmented complex of its Barraud–Cornea cocycle is the
-mod-two Morse homology of `f` in degree `n`. -/
+/-- *The cohomology of the augmented Barraud–Cornea complex is mod-two Morse homology.* If the chain
+system {lean}`S` gives every trajectory between critical points of consecutive index the coefficient
+$`1`, the cohomology in degree $`-n` of the augmented complex of its Barraud–Cornea cocycle is the
+mod-two Morse homology of {lean}`f` in degree {lean}`n`. -/
 def augmentedHomologyIsoMorseHomology (n : ℕ) :
     ((hX.barraudCorneaCocycle hf hdense hθ hc S).augmentedCochainComplex
         (loopChainAugmentation Y y₀ (ZMod 2))).homology (-(n : ℤ)) ≅
@@ -198,9 +207,9 @@ def augmentedHomologyIsoMorseHomology (n : ℕ) :
       (-(n : ℤ)) ≪≫
     (h.morseComplex hf).extendHomologyIso ComplexShape.embeddingDownNat rfl
 
-/-- The isomorphism `augmentedHomologyIsoMorseHomology` sends the class of a cocycle of the
-augmented complex in degree `-n` to the class of its image in the Morse complex under
-`augmentedCochainComplexIsoMorseComplex`. -/
+/-- The isomorphism {name}`augmentedHomologyIsoMorseHomology` sends the class of a cocycle of the
+augmented complex in degree $`-n` to the class of its image in the Morse complex under
+{name}`augmentedCochainComplexIsoMorseComplex`. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_augmentedHomologyIsoMorseHomology_hom (n : ℕ) :
     ((hX.barraudCorneaCocycle hf hdense hθ hc S).augmentedCochainComplex
@@ -212,15 +221,17 @@ theorem homologyπ_augmentedHomologyIsoMorseHomology_hom (n : ℕ) :
           (h.morseComplex hf).homologyπ n := by
   simp [augmentedHomologyIsoMorseHomology]
 
-/-- **The Künneth theorem for the DG Morse complex with coefficients acted on trivially, through
-Morse homology.** If the chains on the loops act on a DG local system `𝓕` over `ZMod 2` through
-their augmentation, and `S` gives every trajectory between critical points of consecutive index the
-coefficient `1`, the homology of the DG Morse complex of `f` with coefficients in `𝓕` is
+/-- *The Künneth theorem for the DG Morse complex with coefficients acted on trivially, through
+Morse homology.* If the chains on the loops act on a DG local system {lean}`𝓕` over {lean}`ZMod 2`
+through their augmentation, and {lean}`S` gives every trajectory between critical points of
+consecutive index the coefficient $`1`, the homology of the DG Morse complex of {lean}`f` with
+coefficients in {lean}`𝓕` is
 
-`Hⁿ ≅ ⨁_{p + q = n} Hᵖ(𝓕) ⊗ H^q(C)`,
+$`H^n \cong \bigoplus_{p + q = n} H^p(\mathcal{F}) \otimes H^q(C)`,
 
-where `C` is the mod-two Morse chain complex of `f` extended along `n ↦ -n`, whose cohomology in
-degree `-k` is the mod-two Morse homology in degree `k` (`augmentedHomologyIsoMorseHomology`). -/
+where $`C` is the mod-two Morse chain complex of {lean}`f` extended along $`n \mapsto -n`, whose
+cohomology in degree $`-k` is the mod-two Morse homology in degree $`k`
+({name}`augmentedHomologyIsoMorseHomology`). -/
 def dgMorseHomologyTrivialActionMorseKunnethIso (𝓕 : DGLocalSystem.{0} Y y₀ (ZMod 2))
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ (ZMod 2)) (α : 𝓕),
       op a • α = loopChainAugmentation Y y₀ (ZMod 2) a • α)
@@ -233,10 +244,12 @@ def dgMorseHomologyTrivialActionMorseKunnethIso (𝓕 : DGLocalSystem.{0} Y y₀
       ((HomologicalComplex.gradedHomologyFunctor _ _).mapIso
         (h.augmentedCochainComplexIsoMorseComplex hf hdense hθ hc S hS))) n
 
-/-- On the summand `Hᵖ(𝓕) ⊗ H^q(C)`, the inverse of `dgMorseHomologyTrivialActionMorseKunnethIso` is
-the map in cohomology of the inverse of `augmentedCochainComplexIsoMorseComplex` on the second
-factor, followed by the inverse of `dgMorseHomologyTrivialActionKunnethIso` on the summand
-`Hᵖ(𝓕) ⊗ H^q(𝒦)`, which `ι_dgMorseHomologyTrivialActionKunnethIso_inv` describes. -/
+/-- On the summand $`H^p(\mathcal{F}) \otimes H^q(C)`, the inverse of
+{name}`dgMorseHomologyTrivialActionMorseKunnethIso` is the map in cohomology of the inverse of
+{name}`augmentedCochainComplexIsoMorseComplex` on the second factor, followed by the inverse of
+{name}`dgMorseHomologyTrivialActionKunnethIso` on the summand
+$`H^p(\mathcal{F}) \otimes H^q(\mathcal{K})`, which
+{name}`ι_dgMorseHomologyTrivialActionKunnethIso_inv` describes. -/
 @[reassoc (attr := simp)]
 theorem ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv (𝓕 : DGLocalSystem.{0} Y y₀ (ZMod 2))
     (h𝓕 : ∀ (a : loopChainAlgebra Y y₀ (ZMod 2)) (α : 𝓕),
@@ -261,17 +274,18 @@ theorem ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv (𝓕 : DGLocalSystem
   -- the cohomology of `𝒦` after unfolding the functor.
   rfl
 
-/-- **The DG Morse homology of a trivial fibration, through Morse homology.** If `S` gives every
-trajectory between critical points of consecutive index the coefficient `1`, the homology over
-`ZMod 2` of the DG Morse complex of `f` with coefficients in the DG local system `C_*(F')` of the
-projection `Y × F → Y` is
+/-- *The DG Morse homology of a trivial fibration, through Morse homology.* If {lean}`S` gives every
+trajectory between critical points of consecutive index the coefficient $`1`, the homology over
+{lean}`ZMod 2` of the DG Morse complex of {lean}`f` with coefficients in the DG local system
+$`C_*(F')` of the projection $`Y \times F \to Y` is
 
-`Hⁿ ≅ ⨁_{p + q = n} Hᵖ(C_*(F)) ⊗ H^q(C)`,
+$`H^n \cong \bigoplus_{p + q = n} H^p(C_*(F)) \otimes H^q(C)`,
 
-where `C_*(F)` is the complex of chains on the fibre of the projection and `C` is the mod-two Morse
-chain complex of `f` extended along `n ↦ -n`, whose cohomology in degree `-k` is the mod-two Morse
-homology in degree `k` (`augmentedHomologyIsoMorseHomology`). This is a Künneth-type splitting of
-DG Morse homology; its comparison with the homology of `Y × F` is not established here. -/
+where $`C_*(F)` is the complex of chains on the fibre of the projection and $`C` is the mod-two
+Morse chain complex of {lean}`f` extended along $`n \mapsto -n`, whose cohomology in degree $`-k` is
+the mod-two Morse homology in degree $`k` ({name}`augmentedHomologyIsoMorseHomology`). This is a
+Künneth-type splitting of DG Morse homology; its comparison with the homology of $`Y \times F` is
+not established here. -/
 def dgMorseHomologyFstMorseKunnethIso (F : Type) [TopologicalSpace F] (n : ℤ) :
     (hX.dgMorseComplex hf hdense hθ hc S
         (fibrationLocalSystem (ZMod 2) (ContinuousMap.fst : C(Y × F, Y)) y₀)).homology n ≅
@@ -284,9 +298,10 @@ def dgMorseHomologyFstMorseKunnethIso (F : Type) [TopologicalSpace F] (n : ℤ) 
       ((HomologicalComplex.gradedHomologyFunctor _ _).mapIso
         (h.augmentedCochainComplexIsoMorseComplex hf hdense hθ hc S hS))) n
 
-/-- The inverse of `dgMorseHomologyFstMorseKunnethIso`, followed by the map in homology of
-transport, is the inverse of `dgMorseHomologyTrivialActionMorseKunnethIso` for the chains on the
-fibre, which `ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv` describes on each summand. -/
+/-- The inverse of {name}`dgMorseHomologyFstMorseKunnethIso`, followed by the map in homology of
+transport, is the inverse of {name}`dgMorseHomologyTrivialActionMorseKunnethIso` for the chains on
+the fibre, which {name}`ι_dgMorseHomologyTrivialActionMorseKunnethIso_inv` describes on each
+summand. -/
 @[reassoc]
 theorem dgMorseHomologyFstMorseKunnethIso_inv_comp_homologyMap (F : Type) [TopologicalSpace F]
     (n : ℤ) :

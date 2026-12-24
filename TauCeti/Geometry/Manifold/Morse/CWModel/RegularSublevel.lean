@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Morse.CWModel
 import TauCeti.Geometry.Manifold.Morse.Generic.Inequalities
 
+set_option doc.verso true
+
 /-!
 # Finite CW type of a regular sublevel
 
 A closed sublevel at a regular value of a smooth real function on a compact boundaryless
-manifold has finite CW type. The theorem `TauCeti.exists_isMorse_isRegularValue_sublevel_eq`
+manifold has finite CW type. The theorem {name}`TauCeti.exists_isMorse_isRegularValue_sublevel_eq`
 supplies a Morse function with the same regular sublevel. Its finite CW model is built upwards
 from an empty sublevel below the minimum.
 -/

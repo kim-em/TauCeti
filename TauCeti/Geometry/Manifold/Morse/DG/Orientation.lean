@@ -7,58 +7,69 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.OrientationChange
 public import TauCeti.Geometry.Manifold.Morse.DG.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral DG Morse complex under a change of the orientations of the unstable manifolds
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and `𝔬` orientation data for the unstable manifolds
-(`TauCeti.MorseOrientation f X`): a Morse chart at every critical point and an orientation of its
-coordinates of negative weight. With integral coefficients, the DG Morse complex of Barraud,
-Damian, Humilière and Oancea is built from a twisting chain system on the spaces `L(x, y)` of
-broken trajectories which represents fundamental classes `μ x y` of
-`H_{ind x - ind y - 1}(L(x, y), ∂L(x, y); ℤ)` relative to the boundary, and whose `0`-chains are
-the signed counts of the rigid trajectories for `𝔬`. Such systems exist in index differences at
-most two (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_morseOrientation`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and $`\mathfrak{o}` orientation data for the unstable
+manifolds ({name}`TauCeti.MorseOrientation` of $`f` and $`X`): a Morse chart at every critical point
+and an orientation of its coordinates of negative weight. With integral coefficients, the DG Morse
+complex of Barraud, Damian, Humilière and Oancea is built from a twisting chain system on the spaces
+$`L(x, y)` of broken trajectories which represents fundamental classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); \mathbb{Z})`
+relative to the boundary, and whose $`0`-chains are the signed counts of the rigid trajectories for
+$`\mathfrak{o}`. Such systems exist in index differences at most two
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_morseOrientation`).
 
-This file shows that the choice of `𝔬` does not matter. Let `𝔬'` be other orientation data,
-possibly in other Morse charts. Its orientations are those of `𝔬`, carried into the charts of `𝔬'`
-along the changes of negative coordinates, and then reversed on the reversal set of `𝔬` and `𝔬'`
-(`TauCeti.MorseOrientation.reversalSet`). The transport keeps the sign of every trajectory
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_transport`), and the reversal multiplies the sign
-of a trajectory from `x` to `y` by `ε x * ε y`, where `ε p` is `-1` on the reversal set and `1` off
-it (`TauCeti.IsAdaptedPseudoGradient.trajectorySign_reversalSet`). The gauge transformation of the
-chain system by the units `ε` (`TauCeti.TwistingChainSystem.gauge`) multiplies the chain of
-`(x, y)` by the same factor, since `ε x⁻¹ = ε x`. So it turns a chain system for `𝔬` into one for
-`𝔬'`: its `0`-chains are the signed counts for `𝔬'`
-(`IsAdaptedPseudoGradient.IsMorseSmale.zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet`), it
-represents the classes `ε x * ε y • μ x y` (`TauCeti.TwistingChainSystem.IsRepresenting.gauge`),
-which are again fundamental classes (`TauCeti.isFundamentalClassRel_smul_iff`), and its DG Morse
-complex is isomorphic to that of the original system, with coefficients in every DG local system
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`). Hence every integral representing
-chain system for `𝔬` yields one for `𝔬'` with isomorphic DG Morse complexes
-(`IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso`).
+This file shows that the choice of $`\mathfrak{o}` does not matter. Let $`\mathfrak{o}'` be other
+orientation data, possibly in other Morse charts. Its orientations are those of $`\mathfrak{o}`,
+carried into the charts of $`\mathfrak{o}'` along the changes of negative coordinates, and then
+reversed on the reversal set of $`\mathfrak{o}` and $`\mathfrak{o}'`
+({name}`TauCeti.MorseOrientation.reversalSet`). The transport keeps the sign of every trajectory
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_transport`), and the reversal multiplies the
+sign of a trajectory from $`x` to $`y` by $`\varepsilon(x) \cdot \varepsilon(y)`, where
+$`\varepsilon p` is $`-1` on the reversal set and $`1` off it
+({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_reversalSet`). The gauge transformation of
+the chain system by the units $`\varepsilon` ({name}`TauCeti.TwistingChainSystem.gauge`) multiplies
+the chain of $`(x, y)` by the same factor, since $`\varepsilon x^{-1} = \varepsilon x`. So it turns
+a chain system for $`\mathfrak{o}` into one for $`\mathfrak{o}'`: its $`0`-chains are the signed
+counts for $`\mathfrak{o}'`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet)}`IsAdaptedPseudoGradient.IsMorseSmale.zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet`),
+it represents the classes $`\varepsilon(x) \cdot \varepsilon(y) \cdot \mu(x, y)`
+({name}`TauCeti.TwistingChainSystem.IsRepresenting.gauge`), which are again fundamental classes
+({name}`TauCeti.isFundamentalClassRel_smul_iff`), and its DG Morse complex is isomorphic to that of
+the original system, with coefficients in every DG local system
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`). Hence every integral
+representing chain system for $`\mathfrak{o}` yields one for $`\mathfrak{o}'` with isomorphic DG
+Morse complexes
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso)}`IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso`).
 
-This needs no bound on the index differences. It does not compare an arbitrary integral
-representing chain system for `𝔬'` with the gauge of one for `𝔬`: the fundamental classes `μ`
-asked of these systems are not determined by `𝔬` when `L(x, y)` has closed components, such as
-circles in index difference two, whose orientations no boundary condition fixes.
+This needs no bound on the index differences. It does not compare an arbitrary integral representing
+chain system for $`\mathfrak{o}'` with the gauge of one for $`\mathfrak{o}`: the fundamental classes
+$`\mu` asked of these systems are not determined by $`\mathfrak{o}` when $`L(x, y)` has closed
+components, such as circles in index difference two, whose orientations no boundary condition fixes.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet`: the gauge by the signs of the reversal set
-  turns the signed counts for `𝔬` into the signed counts for `𝔬'`.
-* `exists_isRepresenting_and_nonempty_dgMorseComplex_iso`: an integral representing chain system
-  for `𝔬` gives one for any orientation data `𝔬'`, with isomorphic DG Morse complexes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet)}`zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet`:
+  the gauge by the signs of the reversal set turns the signed counts for $`\mathfrak{o}` into the
+  signed counts for $`\mathfrak{o}'`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_and_nonempty_dgMorseComplex_iso)}`exists_isRepresenting_and_nonempty_dgMorseComplex_iso`:
+  an integral representing chain system for $`\mathfrak{o}` gives one for any orientation data
+  $`\mathfrak{o}'`, with isomorphic DG Morse complexes.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §5.2 (the orientations of the
   trajectory spaces, relation (5.11)) and Chapter 6 (independence of the choices).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the independence of the integral Morse complex from the choice of orientations).
 -/
 
@@ -82,13 +93,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hdense : ∀ x y : criticalPoints 𝓘(ℝ, E) f, Ioo (f y) (f x) ⊆ closure (range c))
   (𝔬 : MorseOrientation f X)
 
-/-- **The gauge by the signs of the reversal set turns the signed counts for `𝔬` into those for
-`𝔬'`.** Let `𝔬'` be orientation data, possibly in other Morse charts than `𝔬`, let `S` be a
-twisting chain system with integral coefficients on the trajectory spaces, and `x`, `y` critical
-points with `ind x = ind y + 1` such that the `0`-chain of `S` at `(x, y)` gives every rigid
-trajectory `w` its sign for `𝔬`. Then the `0`-chain at `(x, y)` of the gauge transformation of `S`
-by the signs `-1` on the reversal set of `𝔬` and `𝔬'` and `1` off it gives every `w` its sign for
-`𝔬'`. -/
+/-- *The gauge by the signs of the reversal set turns the signed counts for {lean}`𝔬` into those for
+{lean}`𝔬'`.* Let {lean}`𝔬'` be orientation data, possibly in other Morse charts than {lean}`𝔬`, let
+{lean}`S` be a twisting chain system with integral coefficients on the trajectory spaces, and
+{lean}`x`, {lean}`y` critical points with $`\operatorname{ind}(x) = \operatorname{ind}(y) + 1` such
+that the $`0`-chain of {lean}`S` at $`(x, y)` gives every rigid trajectory {lean}`w` its sign for
+{lean}`𝔬`. Then the $`0`-chain at $`(x, y)` of the gauge transformation of {lean}`S` by the signs
+$`-1` on the reversal set of {lean}`𝔬` and {lean}`𝔬'` and $`1` off it gives every {lean}`w` its sign
+for {lean}`𝔬'`. -/
 theorem zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] (𝔬' : MorseOrientation f X)
     [DecidablePred (· ∈ 𝔬.reversalSet 𝔬')]
@@ -113,17 +125,19 @@ theorem zeroEquiv_gauge_chain_eq_trajectorySign_reversalSet
   simp [DirectSum.smul_apply]
   by_cases hx : x ∈ 𝔬.reversalSet 𝔬' <;> by_cases hy : y ∈ 𝔬.reversalSet 𝔬' <;> simp [hx, hy]
 
-/-- **A representing chain system for one choice of orientations gives one for another, with an
-isomorphic DG Morse complex**, with integral coefficients. Let `𝔬` and `𝔬'` be orientation data,
-possibly in different Morse charts, and `S` a twisting chain system with integral coefficients on
-the trajectory spaces which represents classes `μ x y` of
-`H_{ind x - ind y - 1}(L(x, y), ∂L(x, y); ℤ)` that are fundamental classes relative to the
-boundary, and whose `0`-chains are the signed counts of the rigid trajectories for `𝔬`, as the
-chain systems of `exists_isRepresenting_of_morseOrientation` are. Then some twisting chain system
-`S'` has the same properties for `𝔬'`, and for every DG local system `𝓕` the DG Morse complexes of
-`S` and `S'` are isomorphic. The system `S'` is the gauge transformation of `S` by the signs `-1`
-on the reversal set of `𝔬` and `𝔬'` (`TauCeti.MorseOrientation.reversalSet`) and `1` elsewhere,
-and the isomorphism is `TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`. -/
+/-- *A representing chain system for one choice of orientations gives one for another, with an
+isomorphic DG Morse complex*, with integral coefficients. Let {lean}`𝔬` and {lean}`𝔬'` be
+orientation data, possibly in different Morse charts, and {lean}`S` a twisting chain system with
+integral coefficients on the trajectory spaces which represents classes $`\mu x y` of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); \mathbb{Z})` that
+are fundamental classes relative to the boundary, and whose $`0`-chains are the signed counts of the
+rigid trajectories for {lean}`𝔬`, as the chain systems of
+{name}`exists_isRepresenting_of_morseOrientation` are. Then some twisting chain system $`S'` has the
+same properties for {lean}`𝔬'`, and for every DG local system $`\mathcal{F}` the DG Morse complexes
+of {lean}`S` and $`S'` are isomorphic. The system $`S'` is the gauge transformation of {lean}`S` by
+the signs $`-1` on the reversal set of {lean}`𝔬` and {lean}`𝔬'`
+({name}`TauCeti.MorseOrientation.reversalSet`) and $`1` elsewhere, and the isomorphism is
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexIsoOfGauge`. -/
 theorem exists_isRepresenting_and_nonempty_dgMorseComplex_iso
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] {𝔬' : MorseOrientation f X}
     {μ : ∀ x y : criticalPoints 𝓘(ℝ, E) f,

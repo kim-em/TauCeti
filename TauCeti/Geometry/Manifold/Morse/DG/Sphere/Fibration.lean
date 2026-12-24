@@ -8,72 +8,78 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Fibration
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.AttachingCoefficient
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibration theorem for the height function of the sphere
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`Sⁿ`, `n = m + 2`, with its maximum at the north pole `p = v` and its minimum at the south pole
-`q = -v`, and let `θ : Sⁿ → Sⁿ` send both critical points to the pole `b = spherePolePoint h` of
-the two-cell decomposition of `Sⁿ` (`TauCeti.spherePolePoint`). A twisting chain system `S` on the
-trajectory spaces gives the Barraud–Cornea cocycle over the chains `C_*(Ω_b Sⁿ)` on the Moore loops
-at `b`, and a cell chain system `Γ` over `S` on the Latour cells, evaluated into the Moore paths
-from `b`, gives chains `g(x)` of the contractible based path space `P_b Sⁿ`
-(`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`).
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^n`, $`n = m + 2`, with its maximum at the north pole $`p = v` and its minimum at
+the south pole $`q = -v`, and let $`\theta : S^n \to S^n` send both critical points to the pole
+$`b = \operatorname{spherePolePoint}(h)` of the two-cell decomposition of $`S^n`
+({name}`TauCeti.spherePolePoint`). A twisting chain system $`S` on the trajectory spaces gives the
+Barraud–Cornea cocycle over the chains $`C_*(\Omega_b S^n)` on the Moore loops at $`b`, and a cell
+chain system $`\Gamma` over $`S` on the Latour cells, evaluated into the Moore paths from $`b`,
+gives chains $`g(x)` of the contractible based path space $`P_b S^n`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseFibrationComparison`).
 
 The fibration theorem of Barraud, Damian, Humilière and Oancea for a Morse function reduces, after
-Brown, to the path-loop fibration: once the augmentation `u ↦ ε(g(u))` of the evaluated Latour
-cells is a quasi-isomorphism from the DG Morse complex with coefficients in `C_*(Ω_b Sⁿ)` onto the
-ground ring, the cocycle with the evaluated cells is a Brown model
-(`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`), and Brown's theorem applies to every map into
-the base. This file proves that hypothesis for the sphere, as
-`TauCeti.Geometry.Manifold.Morse.DG.Circle.Fibration` does for the circle.
+Brown, to the path-loop fibration: once the augmentation $`u \mapsto \varepsilon(g(u))` of the
+evaluated Latour cells is a quasi-isomorphism from the DG Morse complex with coefficients in
+$`C_*(\Omega_b S^n)` onto the ground ring, the cocycle with the evaluated cells is a Brown model
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`), and Brown's theorem applies to every map
+into the base. This file proves that hypothesis for the sphere, as
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Circle.Fibration` does for the circle.
 
-* **The path-loop fibration.** The south pole has the minimal index `0`, and the entries of the
+* *The path-loop fibration.* The south pole has the minimal index $`0`, and the entries of the
   Barraud–Cornea cocycle ending there have augmentation zero
-  (`TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_barraudCorneaCocycle_m_sphereHeight`).
-  When the entry from the north to the south pole is homologous to `a x` for a unit `a` and the
-  attaching cycle `x` of the top cell, every cycle of the DG Morse complex with coefficients in
-  `C_*(Ω_b Sⁿ)` whose coefficient of the south pole has augmentation zero is a boundary
-  (`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_sphereHeight_of_eq_smul_add`). If
-  moreover the chain of the Latour cell of the south pole, a point, has unit augmentation, as a
+  ({name}`TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_barraudCorneaCocycle_m_sphereHeight`).
+  When the entry from the north to the south pole is homologous to $`a x` for a unit $`a` and the
+  attaching cycle $`x` of the top cell, every cycle of the DG Morse complex with coefficients in
+  $`C_*(\Omega_b S^n)` whose coefficient of the south pole has augmentation zero is a boundary
+  ({name}`TauCeti.IsAdaptedPseudoGradient.exists_twistedDifferential_eq_sphereHeight_of_eq_smul_add`).
+  If moreover the chain of the Latour cell of the south pole, a point, has unit augmentation, as a
   chain representing its fundamental class does, the hypothesis of the Morse Brown model follows
-  (`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight`), through
-  the reduction to a critical point of minimal index
-  (`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`).
-* **The fibration theorem.** The coefficient `a` is a unit as soon as `θ` is homotopic to the
-  identity and the chain of `S` on the trajectory space `L(p, q) ≅ Sⁿ⁻¹` represents a class
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight`),
+  through the reduction to a critical point of minimal index
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_of_augmentation`).
+* *The fibration theorem.* The coefficient $`a` is a unit as soon as $`\theta` is homotopic to the
+  identity and the chain of $`S` on the trajectory space $`L(p, q) \cong S^{n-1}` represents a class
   generating its local homology at some trajectory, as a fundamental class does
-  (`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`), so the
+  ({name}`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`), so the
   hypothesis of the Morse Brown model follows from these geometric hypotheses
-  (`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`).
-  Then for every map `p' : Z → Sⁿ` the Morse fibration comparison
-  `C_*(F'_b) ⊗ ⟨Crit⟩ → C_*(Z')`, from the DG Morse complex with coefficients in the chains on the
-  fibre of the Moore-path replacement of `p'` to the chains on its total space, is a
-  quasi-isomorphism
-  (`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`). So the DG
-  Morse homology `H_*(Sⁿ; C_*(F'))` is the homology of `Z' ≃ Z`. As in Brown's theorem
-  (`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`), the
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`).
+  Then for every map $`p' : Z \to S^n` the Morse fibration comparison
+  $`C_*(F'_b) \otimes \langle \operatorname{Crit} \rangle \to C_*(Z')`, from the DG Morse complex
+  with coefficients in the chains on the fibre of the Moore-path replacement of $`p'` to the chains
+  on its total space, is a quasi-isomorphism
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`).
+  So the DG Morse homology $`H_*(S^n; C_*(F'))` is the homology of $`Z' \simeq Z`. As in Brown's
+  theorem
+  ({name}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`), the
   sphere is given a CW structure, which is arbitrary: it need not be the two-cell decomposition
-  whose pole is `b`.
+  whose pole is $`b`.
 
-The lemmas named without namespace above are in the namespace `TauCeti.IsAdaptedPseudoGradient`.
+The lemmas named without namespace above are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight`: the
-  Barraud–Cornea cocycle of the sphere with its evaluated Latour cells satisfies the hypothesis of
-  `TauCeti.IsAdaptedPseudoGradient.morseBrownModel`.
-* `exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`:
-  the same hypothesis, from the geometric hypotheses on `θ`, `S` and `Γ`.
-* `exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`: the
-  fibration theorem for the height function of the sphere.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight`:
+  the Barraud–Cornea cocycle of the sphere with its evaluated Latour cells satisfies the hypothesis
+  of {name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic`:
+  the same hypothesis, from the geometric hypotheses on $`\theta`, $`S` and $`\Gamma`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`:
+  the fibration theorem for the height function of the sphere.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1).
 -/
@@ -109,15 +115,16 @@ variable {ι : Type} [Fintype ι] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace �
   (K : Type*) (Γ : CellChainSystem (hX.morseLatourCellComp hc) S)
 
 include hp hq in
-/-- **The path-loop hypothesis of the Morse Brown model holds for the sphere.** Let `p` and `q` be
-the north and south poles of the height function on `Sⁿ`, `n = m + 2`, as critical points, `θ` a
-map sending them to the pole `b = spherePolePoint h` of the two-cell decomposition, and suppose
-that the entry of the Barraud–Cornea cocycle of `S` at `(p, q)` is `a x + d y` for a unit `a` of
-`k` and the attaching cycle `x` of the top cell (`TauCeti.sphereAttachingChain`), and that the chain
-of the Latour cell of the south pole has unit augmentation. Then the augmentation `u ↦ ε(g(u))` of
-the evaluated Latour cells is a quasi-isomorphism from the DG Morse complex with coefficients in the
-chains `C_*(Ω_b Sⁿ)` onto the ground ring: every relative cycle `(u, w)` is a relative boundary.
-This is the hypothesis of `TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
+/-- *The path-loop hypothesis of the Morse Brown model holds for the sphere.* Let {lean}`p` and
+{lean}`q` be the north and south poles of the height function on $`S^n`, $`n = m + 2`, as critical
+points, {lean}`θ` a map sending them to the pole $`b = \operatorname{spherePolePoint}(h)` of the
+two-cell decomposition, and suppose that the entry of the Barraud–Cornea cocycle of {lean}`S` at
+$`(p, q)` is $`a x + d y` for a unit {lean}`a` of {lean}`k` and the attaching cycle $`x` of the top
+cell ({name}`TauCeti.sphereAttachingChain`), and that the chain of the Latour cell of the south pole
+has unit augmentation. Then the augmentation $`u \mapsto \varepsilon(g(u))` of the evaluated Latour
+cells is a quasi-isomorphism from the DG Morse complex with coefficients in the chains
+$`C_*(\Omega_b S^n)` onto the ground ring: every relative cycle $`(u, w)` is a relative boundary.
+This is the hypothesis of {name}`TauCeti.IsAdaptedPseudoGradient.morseBrownModel`. -/
 theorem exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight
     {a : k} (ha : IsUnit a)
     {y : loopChainAlgebra (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h) k}
@@ -164,12 +171,13 @@ theorem exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphe
     u w hu hw
 
 include hp hq in
-/-- **The path-loop hypothesis of the Morse Brown model of the sphere, from the geometric
-hypotheses.** If `θ` is homotopic to the identity, the chain of `S` on the trajectory space
-`L(p, q) ≅ Sⁿ⁻¹` represents a class generating its local homology at some trajectory, and the chain
-of the Latour cell of the south pole has unit augmentation, then the augmentation `u ↦ ε(g(u))` of
-the evaluated Latour cells is a quasi-isomorphism from the DG Morse complex with coefficients in the
-chains `C_*(Ω_b Sⁿ)` onto the ground ring: every relative cycle `(u, w)` is a relative boundary. -/
+/-- *The path-loop hypothesis of the Morse Brown model of the sphere, from the geometric
+hypotheses.* If {lean}`θ` is homotopic to the identity, the chain of {lean}`S` on the trajectory
+space $`L(p, q) \cong S^{n-1}` represents a class generating its local homology at some trajectory,
+and the chain of the Latour cell of the south pole has unit augmentation, then the augmentation
+$`u \mapsto \varepsilon(g(u))` of the evaluated Latour cells is a quasi-isomorphism from the DG
+Morse complex with coefficients in the chains $`C_*(\Omega_b S^n)` onto the ground ring: every
+relative cycle $`(u, w)` is a relative boundary. -/
 theorem
     exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_sphereHeight_of_homotopic
     (hθh : θ.Homotopic (ContinuousMap.id _))
@@ -216,18 +224,20 @@ theorem
     hy.symm hΓ u w hu hw
 
 include hp hq in
-/-- **The fibration theorem for the height function of the sphere** (Barraud, Damian, Humilière
-and Oancea, Theorem 7.2.1, for `B = Sⁿ`, `n = m + 2`). Let `p` and `q` be the north and south
-poles, as critical points, and `θ` a map homotopic to the identity and sending them to the pole
-`b = spherePolePoint h` of the two-cell decomposition. Suppose that the chain of `S` on the
-trajectory space `L(p, q) ≅ Sⁿ⁻¹` represents a class `μ` generating the local homology of `L(p, q)`
-at some trajectory, as a fundamental class does, and that the chain of the Latour cell of the south
-pole has unit augmentation. Then for every map `p' : Z → Sⁿ` and every CW structure on the sphere
-used for Brown's theorem, which is arbitrary and need not be the two-cell decomposition, the Morse
-fibration comparison `C_*(F'_b) ⊗ ⟨Crit⟩ → C_*(Z')` is a quasi-isomorphism: every relative cycle
-`(u, w)`, with `D u = 0` and `Ψ u = ∂ w`, is a relative boundary `(D u', Ψ u' + ∂ w')`. So the DG
-Morse homology of the sphere with coefficients in the chains on the fibre of the Moore-path
-replacement of `p'` is the homology of its total space `Z' ≃ Z`. -/
+/-- *The fibration theorem for the height function of the sphere* (Barraud, Damian, Humilière and
+Oancea, Theorem 7.2.1, for $`B = S^n`, $`n = m + 2`). Let {lean}`p` and {lean}`q` be the north and
+south poles, as critical points, and {lean}`θ` a map homotopic to the identity and sending them to
+the pole $`b = \operatorname{spherePolePoint}(h)` of the two-cell decomposition. Suppose that the
+chain of {lean}`S` on the trajectory space $`L(p, q) \cong S^{n-1}` represents a class {lean}`μ`
+generating the local homology of $`L(p, q)` at some trajectory, as a fundamental class does, and
+that the chain of the Latour cell of the south pole has unit augmentation. Then for every map
+$`p' : Z \to S^n` and every CW structure on the sphere used for Brown's theorem, which is arbitrary
+and need not be the two-cell decomposition, the Morse fibration comparison
+$`C_*(F'_b) \otimes \langle \operatorname{Crit} \rangle \to C_*(Z')` is a quasi-isomorphism: every
+relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. So the DG Morse homology of the sphere with coefficients in the
+chains on the fibre of the Moore-path replacement of {lean}`p'` is the homology of its total space
+$`Z' \simeq Z`. -/
 theorem exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight
     (hθh : θ.Homotopic (ContinuousMap.id _))
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c p q))

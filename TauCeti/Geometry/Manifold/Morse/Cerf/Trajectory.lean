@@ -16,50 +16,54 @@ import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory joining the two critical points born at a birth, on a manifold
 
-Let `f s : M → ℝ` be a one-parameter family of functions on a manifold `M` with vector fields
-`X s` along which `f s` does not increase, such as the negative gradients of a metric. Suppose
-that near a birth point the family is, in charts `ψ s` of `M`, the separated sum
+Let $`f s : M \to \mathbb{R}` be a one-parameter family of functions on a manifold $`M` with vector
+fields $`X s` along which $`f s` does not increase, such as the negative gradients of a metric.
+Suppose that near a birth point the family is, in charts $`\psi s` of $`M`, the separated sum
 
-`(a, y) ↦ g s a + Q y`
+$`(a, y) \mapsto g s a + Q y`
 
-on a fixed neighbourhood `U` of `(x, b)` in the `L²` product `ℝ × F`, where `(g t)'` vanishes to
-second order at `x` with `0 < (g t)'''(x)` and `b` is a nondegenerate critical point of `Q`, and
-that `X s` reads there as the negative gradient of the separated sum, as it does for a metric which
-is Euclidean in the charts. Cerf's normal form
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`) is expected to
-yield such charts at a birth–death point, with `g s a = a³ / 3 - σ(s) a + c(s)` and `Q` a
-nondegenerate quadratic form, once its chart of `ℝ × M` is sliced at each `s`, its target is given
-the `L²` product metric and the metric on `M` is Euclidean there; this file does not construct
-them. Then for `s` on the birth side of `t`, the two critical points `p < q` of `g s` near `x`
-give points `ψ_s⁻¹ (p, b)` and `ψ_s⁻¹ (q, b)` of `M`, joined by exactly one unparametrized integral
-curve of `X s`
-(`TauCeti.exists_pos_eventually_isMIntegralCurve_of_eqOn_separatedSum`). The uniqueness concerns
-all the integral curves of `X s` on `M`, including those that might leave the chart.
+on a fixed neighbourhood $`U` of $`(x, b)` in the $`L^2` product $`\mathbb{R} \times F`, where
+$`(g t)'` vanishes to second order at $`x` with $`0 < (g t)'''(x)` and $`b` is a nondegenerate
+critical point of $`Q`, and that $`X s` reads there as the negative gradient of the separated sum,
+as it does for a metric which is Euclidean in the charts. Cerf's normal form
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cerf.NormalForm")}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`)
+is expected to yield such charts at a birth–death point, with
+$`g s a = a^3 / 3 - \sigma(s) a + c(s)` and $`Q` a nondegenerate quadratic form, once its chart of
+$`\mathbb{R} \times M` is sliced at each $`s`, its target is given the $`L^2` product metric and the
+metric on $`M` is Euclidean there; this file does not construct them. Then for $`s` on the birth
+side of $`t`, the two critical points $`p < q` of $`g s` near $`x` give points $`\psi_s^{-1} (p, b)`
+and $`\psi_s^{-1} (q, b)` of $`M`, joined by exactly one unparametrized integral curve of $`X s`
+({forward}`TauCeti.exists_pos_eventually_isMIntegralCurve_of_eqOn_separatedSum`). The uniqueness
+concerns all the integral curves of $`X s` on $`M`, including those that might leave the chart.
 
-This is the Euclidean statement `TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum`
-transferred to manifolds, and the proof is the same energy argument. The energy `g s p - g s q` of
-a trajectory between the newborn pair tends to `0` with `s - t`, while crossing a fixed annulus
-around `(x, b)`, on which the gradient of the separated sum is bounded below, costs a fixed amount
-of energy (`TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`). On a
-manifold the annulus is read in the chart `ψ s`: the energy barrier
-`TauCeti.mem_source_and_dist_le_of_sub_lt_mul` keeps every integral curve between the newborn pair
-in the chart, where `IsIntegralCurve.isMIntegralCurve_symm_comp` and the Euclidean uniqueness
-apply.
+This is the Euclidean statement
+{name}`TauCeti.exists_pos_eventually_isIntegralCurve_of_eqOn_separatedSum` transferred to manifolds,
+and the proof is the same energy argument. The energy $`g s p - g s q` of a trajectory between the
+newborn pair tends to $`0` with $`s - t`, while crossing a fixed annulus around $`(x, b)`, on which
+the gradient of the separated sum is bounded below, costs a fixed amount of energy
+({name}`TauCeti.exists_pos_eventually_le_norm_gradient_separatedSum_and_sub_lt_mul`). On a manifold
+the annulus is read in the chart $`\psi s`: the energy barrier
+{name}`TauCeti.mem_source_and_dist_le_of_sub_lt_mul` keeps every integral curve between the newborn
+pair in the chart, where {name}`IsIntegralCurve.isMIntegralCurve_symm_comp` and the Euclidean
+uniqueness apply.
 
 ## Main results
 
-* `TauCeti.exists_pos_eventually_isMIntegralCurve_of_eqOn_separatedSum`: the newborn pair of a
-  family that is a separated sum in charts near a birth point, and the unique integral curve of
-  `X s` joining it.
+* {forward}`TauCeti.exists_pos_eventually_isMIntegralCurve_of_eqOn_separatedSum`: the newborn pair
+  of a family that is a separated sum in charts near a birth point, and the unique integral curve of
+  $`X s` joining it.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (births and deaths in generic one-parameter families).
 -/
@@ -80,25 +84,27 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   {g : ℝ → ℝ → ℝ} {t x : ℝ} {Q : F → ℝ}
 
-/-- **The birth on a manifold, for a family that is a separated sum in charts.** Let `g s` be a
-family of functions of one variable, jointly `C³` at `(t, x)` with `(g t)'(x) = 0`,
-`(g t)''(x) = 0` and `0 < (g t)'''(x)`, and let `Q` be a differentiable function on a
-finite-dimensional real inner product space `F` with a nondegenerate critical point `b`. Let
-`f s : M → ℝ` be differentiable functions on a Hausdorff manifold `M` and `X s` vector fields on
-`M` along which they do not increase. Suppose that for `s` close to `t` there are charts `ψ s` of
-`M`, differentiable in both directions, whose targets contain a fixed neighbourhood `U` of `(x, b)`
-in the `L²` product `ℝ × F`, in which on `U` the function `f s` is the separated sum
-`(a, y) ↦ g s a + Q y` and the field `X s` is its negative gradient. There is `r > 0` such that,
-for every `s` close to `t` with `(g s)'(x) < 0`, there are `p < x < q` in `(x - r, x + r)` with:
+/-- *The birth on a manifold, for a family that is a separated sum in charts.* Let $`g s` be a
+family of functions of one variable, jointly $`C^3` at $`(t, x)` with $`(g t)'(x) = 0`,
+$`(g t)''(x) = 0` and $`0 < (g t)'''(x)`, and let {lean}`Q` be a differentiable function on a
+finite-dimensional real inner product space {lean}`F` with a nondegenerate critical point {lean}`b`.
+Let $`f s : M \to \mathbb{R}` be differentiable functions on a Hausdorff manifold {lean}`M` and
+$`X s` vector fields on {lean}`M` along which they do not increase. Suppose that for $`s` close to
+{lean}`t` there are charts $`\psi s` of {lean}`M`, differentiable in both directions, whose targets
+contain a fixed neighbourhood {lean}`U` of $`(x, b)` in the $`L^2` product $`\mathbb{R} \times F`,
+in which on {lean}`U` the function $`f s` is the separated sum $`(a, y) \mapsto g s a + Q y` and the
+field $`X s` is its negative gradient. There is $`r > 0` such that, for every $`s` close to
+{lean}`t` with $`(g s)'(x) < 0`, there are $`p < x < q` in $`(x - r, x + r)` with:
 
-* the critical points of `g s` in `(x - r, x + r)` are `p` and `q`;
-* there is a negative gradient trajectory `γ` of `g s` with values in `(p, q)`, from `p` to `q`,
-  such that `σ ↦ ψ_s⁻¹ (γ σ, b)` is an integral curve of `X s`, and every integral curve of `X s`
-  on `M` from `ψ_s⁻¹ (p, b)` to `ψ_s⁻¹ (q, b)` is one of its time translates.
+* the critical points of $`g s` in $`(x - r, x + r)` are $`p` and $`q`;
+* there is a negative gradient trajectory $`\gamma` of $`g s` with values in $`(p, q)`, from $`p` to
+  $`q`, such that $`\sigma \mapsto \psi_s^{-1} (\gamma(\sigma), b)` is an integral curve of $`X s`,
+  and every integral curve of $`X s` on {lean}`M` from $`\psi_s^{-1} (p, b)` to
+  $`\psi_s^{-1} (q, b)` is one of its time translates.
 
-The points `ψ_s⁻¹ (p, b)` and `ψ_s⁻¹ (q, b)` are the pair born at the birth, and they are joined
-by exactly one unparametrized integral curve of `X s`, among all the integral curves on `M`, not
-only those in the chart. -/
+The points $`\psi_s^{-1} (p, b)` and $`\psi_s^{-1} (q, b)` are the pair born at the birth, and they
+are joined by exactly one unparametrized integral curve of $`X s`, among all the integral curves on
+{lean}`M`, not only those in the chart. -/
 theorem exists_pos_eventually_isMIntegralCurve_of_eqOn_separatedSum [T2Space M]
     {f : ℝ → M → ℝ} {X : ℝ → (w : M) → TangentSpace I w}
     {ψ : ℝ → OpenPartialHomeomorph M (WithLp 2 (ℝ × F))} {b : F}

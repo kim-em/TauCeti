@@ -7,47 +7,52 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Fibration.AttachedToBase
 public import TauCeti.Geometry.Manifold.Morse.RelCWComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology of a Serre fibration across a critical level of a Morse function
 
-Let `f` be a Morse function on a manifold `M`, `c` a value with a compact band
-`f⁻¹[c - δ, c + δ]`, and `p : E ⟶ M` a Serre fibration. For a small width `ε > 0`, the relative
-homology of the part of `E` over the upper sublevel `M_{c+ε} = {f ≤ c + ε}`, modulo the part over
-the lower sublevel `M_{c-ε}`, is the sum over the critical points `x` on the level `c` of the
-homology of the fibres `p⁻¹(x)`, each shifted by the Morse index:
+Let $`f` be a Morse function on a manifold $`M`, $`c` a value with a compact band
+$`f^{-1}[c - \delta, c + \delta]`, and $`p : E \longrightarrow M` a Serre fibration. For a small
+width $`\varepsilon > 0`, the relative homology of the part of $`E` over the upper sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}`, modulo the part over the lower sublevel
+$`M_{c-\varepsilon}`, is the sum over the critical points $`x` on the level $`c` of the homology of
+the fibres $`p^{-1}(x)`, each shifted by the Morse index:
 
-`Hₖ(p⁻¹(M_{c+ε}), p⁻¹(M_{c-ε}); R) ≅ ⨁_{ind x ≤ k} Hₖ₋ind x(p⁻¹(x); R)`
+$`H_k(p^{-1}(M_{c+\varepsilon}), p^{-1}(M_{c-\varepsilon}); R) \cong \bigoplus_{\operatorname{ind} x \le k} H_{k-\operatorname{ind} x}(p^{-1}(x); R)`
 
-(`TauCeti.IsMorse.exists_singularHomology_sublevelPair_comp_iso_sigma`, stated for the sublevel
-pair of `f ∘ p`, whose sublevels are the preimages of those of `f`). For the identity fibration
-this is `TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma`.
+({forward}`TauCeti.IsMorse.exists_singularHomology_sublevelPair_comp_iso_sigma`, stated for the
+sublevel pair of $`f \circ p`, whose sublevels are the preimages of those of $`f`). For the identity
+fibration this is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Homology")}`TauCeti.IsMorse.exists_singularHomology_sublevelPair_iso_sigma`.
 
-These groups are the first page of the spectral sequence of the filtration of `E` by the preimages
-of the sublevels of `f`. Comparing that page with the index filtration of the DG Morse complex
+These groups are the first page of the spectral sequence of the filtration of $`E` by the preimages
+of the sublevels of $`f`. Comparing that page with the index filtration of the DG Morse complex
 with coefficients in the chains on the fibre is the Morse-theoretic route to the fibration theorem
 of Barraud, Damian, Humilière and Oancea, which identifies the DG Morse homology of the base with
 the homology of the total space.
 
 By Milnor's cell attachment theorem in CW form
-(`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`), attaching to `M_{c-ε}` one disc for
-each critical point on the level, in its Morse chart, gives a finite relative CW complex `C` all
-of whose cells are attached along the base, with the critical point as the centre of its cell,
-onto which the upper sublevel deforms relative to `C`. So the pair
-`(p⁻¹(M_{c+ε}), p⁻¹(C))` has no relative homology
-(`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`), and the homology of
-`(p⁻¹(C), p⁻¹(M_{c-ε}))` splits over the cells
-(`TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`).
+({name}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`), attaching to
+$`M_{c-\varepsilon}` one disc for each critical point on the level, in its Morse chart, gives a
+finite relative CW complex $`C` all of whose cells are attached along the base, with the critical
+point as the centre of its cell, onto which the upper sublevel deforms relative to $`C`. So the pair
+$`(p^{-1}(M_{c+\varepsilon}), p^{-1}(C))` has no relative homology
+({name}`TauCeti.TopCat.isZero_singularHomology_preimage_of_homotopyRel`), and the homology of
+$`(p^{-1}(C), p^{-1}(M_{c-\varepsilon}))` splits over the cells
+({name}`TauCeti.TopCat.preimageComplexBasePairSingularHomologyIsoSigma`).
 
 ## Main results
 
-* `TauCeti.IsMorse.exists_singularHomology_sublevelPair_comp_iso_sigma`: the relative
+* {forward}`TauCeti.IsMorse.exists_singularHomology_sublevelPair_comp_iso_sigma`: the relative
   homology of a Serre fibration across a critical level is the sum of the homology of the fibres
   over the critical points, shifted by their indices.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Section 3.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (the fibration theorem).
@@ -70,15 +75,16 @@ variable {F H : Type*} {M : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] [
 
 variable {E : _root_.TopCat.{u}} {p : E ⟶ _root_.TopCat.of M}
 
-/-- **The homology of a Serre fibration across a critical level of a Morse function.** Let `f` be
-a Morse function, `c` a value with a compact band `f⁻¹[c - δ, c + δ]`, and `p : E ⟶ M` a Serre
-fibration. For some `0 < ε ≤ δ` and every degree `k`,
+/-- *The homology of a Serre fibration across a critical level of a Morse function.* Let {lean}`f`
+be a Morse function, {lean}`c` a value with a compact band $`f^{-1}[c - \delta, c + \delta]`, and
+$`p : E \longrightarrow M` a Serre fibration. For some $`0 < \varepsilon \le \delta` and every
+degree $`k`,
 
-`Hₖ(p⁻¹(M_{c+ε}), p⁻¹(M_{c-ε}); R) ≅ ⨁_{ind x ≤ k} Hₖ₋ind x(p⁻¹(x); R)`,
+$`H_k(p^{-1}(M_{c+\varepsilon}), p^{-1}(M_{c-\varepsilon}); R) \cong \bigoplus_{\operatorname{ind} x \le k} H_{k-\operatorname{ind} x}(p^{-1}(x); R)`,
 
-the sum running over the critical points `x` of `f` on the level `c` of Morse index at most `k`.
-The pair on the left is the sublevel pair of `f ∘ p`, whose sublevels are the preimages
-`p⁻¹(M_{c±ε})`. -/
+the sum running over the critical points $`x` of {lean}`f` on the level {lean}`c` of Morse index at
+most $`k`. The pair on the left is the sublevel pair of $`f \circ p`, whose sublevels are the
+preimages $`p^{-1}(M_{c\pm\varepsilon})`. -/
 theorem IsMorse.exists_singularHomology_sublevelPair_comp_iso_sigma
     (hf : IsMorse I f) (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ)))
     (hp : TopCat.serreFibrations p) (R : Type u) [Ring R] :

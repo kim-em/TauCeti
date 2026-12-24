@@ -8,33 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative gradient as an adapted pseudo-gradient
 
-Let `f` be a smooth function on a boundaryless manifold `M` with a smooth Riemannian metric. If
-near each critical point `x` of `f` the metric is the Euclidean metric of the coordinates of a
-Morse chart (`TauCeti.MorseChart.IsEuclidean`), then the negative gradient `-grad f` is a
-pseudo-gradient field adapted to `f`. In such a chart `f = f x + (1/2) Σᵢ wᵢ zᵢ²`, so the
-gradient reads `z ↦ (wᵢ zᵢ)ᵢ` and the negative gradient is the linear field `z ↦ (-wᵢ zᵢ)ᵢ` of the
-chart (`TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`). Away from the critical
-points, `df(-grad f) = -‖grad f‖² < 0`.
+Let $`f` be a smooth function on a boundaryless manifold $`M` with a smooth Riemannian metric. If
+near each critical point $`x` of $`f` the metric is the Euclidean metric of the coordinates of a
+Morse chart ({forward}`TauCeti.MorseChart.IsEuclidean`), then the negative gradient
+$`-\operatorname{grad}(f)` is a pseudo-gradient field adapted to $`f`. In such a chart
+$`f = f x + (1/2) \Sigma_i w_i z_i^2`, so the gradient reads $`z \mapsto (w_i z_i)_i` and the
+negative gradient is the linear field $`z \mapsto (-w_i z_i)_i` of the chart
+({forward}`TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`). Away from the critical points,
+$`df(-\operatorname{grad}(f)) = -\|\operatorname{grad}(f)\|^2 < 0`.
 
 The results on the flows of adapted pseudo-gradients therefore apply to the negative gradient flow
 of such a metric.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.IsEuclidean`: the metric is Euclidean in the coordinates of a Morse chart,
-  with `TauCeti.MorseChart.isEuclidean_iff` and `TauCeti.MorseChart.IsEuclidean.inner_eq`.
-* `TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`: in such a chart the negative
+* {forward}`TauCeti.MorseChart.IsEuclidean`: the metric is Euclidean in the coordinates of a Morse
+  chart, with {forward}`TauCeti.MorseChart.isEuclidean_iff` and
+  {forward}`TauCeti.MorseChart.IsEuclidean.inner_eq`.
+* {forward}`TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`: in such a chart the negative
   gradient is the linear field of the chart.
-* `TauCeti.isAdaptedPseudoGradient_neg_mgradient`: the negative gradient is an adapted
+* {forward}`TauCeti.isAdaptedPseudoGradient_neg_mgradient`: the negative gradient is an adapted
   pseudo-gradient.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.2.
 -/
 
@@ -54,8 +59,8 @@ namespace MorseChart
 
 variable (φ : MorseChart E f x)
 
-/-- The metric is **Euclidean in the Morse chart** `φ` when, on the source of the chart, it is the
-dot product of the coordinates `L (dψ v)` of tangent vectors. -/
+/-- The metric is *Euclidean in the Morse chart* {lean}`φ` when, on the source of the chart, it is
+the dot product of the coordinates $`L(d\psi(v))` of tangent vectors. -/
 def IsEuclidean : Prop :=
   ∀ y ∈ φ.toChart.source, ∀ v w : TangentSpace 𝓘(ℝ, E) y,
     inner ℝ v w = φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y v) ⬝ᵥ
@@ -79,8 +84,8 @@ theorem IsEuclidean.inner_eq (hφ : φ.IsEuclidean) {y : M} (hy : y ∈ φ.toCha
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **In a Morse chart in which the metric is Euclidean, the negative gradient is the linear field
-of the chart**, `z ↦ (-wᵢ zᵢ)ᵢ`. -/
+/-- *In a Morse chart in which the metric is Euclidean, the negative gradient is the linear field
+of the chart*, $`z \mapsto (-w_i z_i)_i`. -/
 theorem IsEuclidean.neg_mgradient_eq_field (hφ : φ.IsEuclidean) {y : M}
     (hy : y ∈ φ.toChart.source) : -mgradient 𝓘(ℝ, E) f y = φ.field y := by
   have h : -φ.field y = mgradient 𝓘(ℝ, E) f y := eq_mgradient_iff.2 fun v ↦ by
@@ -101,8 +106,8 @@ end MorseChart
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **The negative gradient is an adapted pseudo-gradient** for a smooth function `f` and a smooth
-metric that is Euclidean in a Morse chart at each critical point of `f`. -/
+/-- *The negative gradient is an adapted pseudo-gradient* for a smooth function {lean}`f` and a
+smooth metric that is Euclidean in a Morse chart at each critical point of {lean}`f`. -/
 theorem isAdaptedPseudoGradient_neg_mgradient
     [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)

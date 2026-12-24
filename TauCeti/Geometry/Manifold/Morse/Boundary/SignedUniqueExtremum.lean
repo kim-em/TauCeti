@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedAugmentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse boundary at a unique maximum and a unique minimum
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, `X` a
-Morse–Smale pseudo-gradient adapted to `f`, and `𝔬 : TauCeti.MorseOrientation f X` a choice of
-orientations of the unstable manifolds. This file is the integral counterpart of
-`TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum`, which treats the mod-two boundary. The
-declarations below are in the namespace `TauCeti.IsAdaptedPseudoGradient`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, $`X` a
+Morse–Smale pseudo-gradient adapted to $`f`, and $`\mathfrak{o}` a choice of orientations of the
+unstable manifolds, a term of {name}`TauCeti.MorseOrientation` for $`f` and $`X`.
+This file is the integral counterpart of
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.UniqueExtremum`, which treats the mod-two
+boundary. The declarations below are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`.
 
-* **A unique maximum on an oriented manifold is an integral cycle.** If `M` is orientable and `f`
-  has a single critical point `p` of index `n`, then every coefficient of the integral Morse
-  boundary of `p` vanishes
-  (`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`). For an orientation
-  of `M`, the fundamental chain of the integral Morse complex is a cycle
-  (`IsMorseSmale.signedMorseBoundary_signedMorseFundamentalChain`),
-  and here it is `±p`. Geometrically, the two trajectories into a critical point of index `n - 1`
-  both come from `p`, and the orientation of `M` makes them cancel.
-* **A unique minimum is never reached**: the dual statement, that the integral Morse boundary of a
-  critical point of index `1` vanishes when `f` has a single critical point of index `0`, needs no
-  orientation of `M`
-  (`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero`).
+* *A unique maximum on an oriented manifold is an integral cycle.* If $`M` is orientable and $`f`
+  has a single critical point $`p` of index $`n`, then every coefficient of the integral Morse
+  boundary of $`p` vanishes
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank)}`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`).
+  For an orientation of $`M`, the fundamental chain of the integral Morse complex is a cycle
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_signedMorseFundamentalChain)}`IsMorseSmale.signedMorseBoundary_signedMorseFundamentalChain`),
+  and here it is $`\pm p`. Geometrically, the two trajectories into a critical point of index
+  $`n - 1` both come from $`p`, and the orientation of $`M` makes them cancel.
+* *A unique minimum is never reached*: the dual statement, that the integral Morse boundary of a
+  critical point of index $`1` vanishes when $`f` has a single critical point of index $`0`, needs
+  no orientation of $`M`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero)}`IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_zero`).
 
 The orientability hypothesis cannot be dropped from the first statement. On the real projective
 plane, the moment function has a single maximum, a single saddle and a single minimum, and the two
 trajectories from the maximum to the saddle carry the same sign, so that the integral boundary of
 the maximum is twice the saddle, up to sign, while its mod-two boundary vanishes.
 
-On a surface every coefficient of the Morse boundary joins a critical point of index `2` to one of
-index `1`, or a critical point of index `1` to one of index `0`. So the integral Morse boundary of a
-Morse–Smale pair on a compact orientable surface vanishes as soon as `f` has at most one critical
-point of index `2` and at most one of index `0`
-(`IsMorseSmale.signedMorseBoundary_eq_zero_of_finrank_eq_two`),
-with coefficients in any ring and whatever the orientations `𝔬`. The standard Morse function on the
-torus is such a function
-(`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd`): its
-integral Morse complex is free on one generator in degrees `0` and `2` and two in degree `1`,
-with zero differential, and its homology is the integral homology `ℤ, ℤ², ℤ` of the torus.
+On a surface every coefficient of the Morse boundary joins a critical point of index $`2` to one of
+index $`1`, or a critical point of index $`1` to one of index $`0`. So the integral Morse boundary
+of a Morse–Smale pair on a compact orientable surface vanishes as soon as $`f` has at most one
+critical point of index $`2` and at most one of index $`0`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_zero_of_finrank_eq_two)}`IsMorseSmale.signedMorseBoundary_eq_zero_of_finrank_eq_two`),
+with coefficients in any ring and whatever the orientations $`\mathfrak{o}`. The standard Morse
+function on the torus is such a function
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Sphere.Prod.Boundary")}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_sphereHeight_comp_fst_add_comp_snd`):
+its integral Morse complex is free on one generator in degrees $`0` and $`2` and two in degree $`1`,
+with zero differential, and its homology is the integral homology
+$`\mathbb{Z}, \mathbb{Z}^2, \mathbb{Z}` of the torus.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`: on an orientable manifold, every
-  coefficient of the integral boundary of the only critical point of index `n` vanishes.
-* `signedMorseBoundary_single_eq_zero_of_unique_index_finrank`: on an orientable manifold, the
-  only critical point of index `n` is an integral cycle, with coefficients in any ring.
-* `signedMorseBoundary_eq_zero_of_finrank_eq_two`: on a compact orientable surface, the integral
-  Morse boundary vanishes when `f` has at most one critical point of index `2` and at most one of
-  index `0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank)}`signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank`:
+  on an orientable manifold, every coefficient of the integral boundary of the only critical point
+  of index $`n` vanishes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_single_eq_zero_of_unique_index_finrank)}`signedMorseBoundary_single_eq_zero_of_unique_index_finrank`:
+  on an orientable manifold, the only critical point of index $`n` is an integral cycle, with
+  coefficients in any ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_eq_zero_of_finrank_eq_two)}`signedMorseBoundary_eq_zero_of_finrank_eq_two`:
+  on a compact orientable surface, the integral Morse boundary vanishes when $`f` has at most one
+  critical point of index $`2` and at most one of index $`0`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations, and the integral Morse complex of the
   torus).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex, and its computation for the torus and the real projective plane).
 -/
 
@@ -85,10 +92,10 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
   (𝔬 : MorseOrientation f X)
 include h hf
 
-/-- **At a unique maximum of an oriented manifold, the integral boundary vanishes.** Under the
-Morse–Smale condition, if `M` is orientable and `p` is the only critical point of index
-`n = dim M`, then every coefficient of the integral Morse boundary of `p` vanishes, whatever the
-orientations of the unstable manifolds. -/
+/-- *At a unique maximum of an oriented manifold, the integral boundary vanishes.* Under the
+Morse–Smale condition, if {lean}`M` is orientable and {lean}`p` is the only critical point of index
+$`n = \dim M`, then every coefficient of the integral Morse boundary of {lean}`p` vanishes, whatever
+the orientations of the unstable manifolds. -/
 theorem signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank [Orientable 𝓘(ℝ, E) M]
     {p : criticalPoints 𝓘(ℝ, E) f} (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E)
     (huniq : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 →
@@ -103,10 +110,10 @@ theorem signedMorseBoundaryCoeff_eq_zero_of_unique_index_finrank [Orientable �
   · refine mul_eq_zero_of_left (fundamentalSign_of_morseIndex_ne fun hp'n ↦ hp' ?_) _
     exact Subtype.ext (huniq p' (mem_criticalPoints_iff_mfderiv_eq_zero.1 p'.property) hp'n)
 
-/-- **On an oriented manifold, a unique maximum is an integral cycle.** Under the Morse–Smale
-condition, if `M` is orientable and `f` has at most one critical point of index `n = dim M`, then
-the integral Morse boundary of that critical point vanishes, with coefficients in any ring and
-whatever the orientations of the unstable manifolds. -/
+/-- *On an oriented manifold, a unique maximum is an integral cycle.* Under the Morse–Smale
+condition, if {lean}`M` is orientable and {lean}`f` has at most one critical point of index
+$`n = \dim M`, then the integral Morse boundary of that critical point vanishes, with coefficients
+in any ring and whatever the orientations of the unstable manifolds. -/
 theorem signedMorseBoundary_single_eq_zero_of_unique_index_finrank [Orientable 𝓘(ℝ, E) M]
     {R : Type*} [Ring R] {p : criticalPoints 𝓘(ℝ, E) f}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E)
@@ -119,10 +126,11 @@ theorem signedMorseBoundary_single_eq_zero_of_unique_index_finrank [Orientable �
       (fun y hy hyn ↦ hmax ⟨hy, hyn⟩ ⟨mem_criticalPoints_iff_mfderiv_eq_zero.1 p.property, hp⟩),
     Int.cast_zero, mul_zero]
 
-/-- **On an orientable surface with one maximum and one minimum, the integral Morse boundary
-vanishes.** Under the Morse–Smale condition, on a compact orientable surface, if `f` has at most
-one critical point of index `2` and at most one of index `0`, then the integral Morse boundary is
-zero, with coefficients in any ring and whatever the orientations of the unstable manifolds. -/
+/-- *On an orientable surface with one maximum and one minimum, the integral Morse boundary
+vanishes.* Under the Morse–Smale condition, on a compact orientable surface, if {lean}`f` has at
+most one critical point of index $`2` and at most one of index $`0`, then the integral Morse
+boundary is zero, with coefficients in any ring and whatever the orientations of the unstable
+manifolds. -/
 theorem signedMorseBoundary_eq_zero_of_finrank_eq_two [Orientable 𝓘(ℝ, E) M]
     (hE : finrank ℝ E = 2)
     (hmax : {x : M | mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 ∧

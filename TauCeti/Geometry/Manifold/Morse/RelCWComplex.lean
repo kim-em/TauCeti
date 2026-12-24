@@ -10,55 +10,64 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Geometry.Manifold.Morse.Cell.Attachment
 public import TauCeti.Geometry.Manifold.Morse.Cell.Map
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.CellMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cells of a critical level form a relative CW complex
 
-Milnor's cell attachment theorem (`TauCeti.IsMorse.exists_sublevel_union_cells_deformation`) says
-that, for small `ε > 0`, the sublevel `M_{c+ε} = {f ≤ c + ε}` of a Morse function strong
-deformation retracts onto the lower sublevel `M_{c-ε} = {f ≤ c - ε}` together with one disc at
-each critical point of the level `c`: in a normalized Morse chart `φ` of index `λ`, in which
-`f = c - Σ_{j < λ} yⱼ² + Σ_{j ≥ λ} yⱼ²`, the disc is `{‖y‖² ≤ ε, yⱼ = 0 for j ≥ λ}`. This file
-shows that these discs are the cells of a relative CW complex over `M_{c-ε}`, so that `M_{c+ε}` has
-the homotopy type of `M_{c-ε}` with one `λ`-cell attached at each critical point of index `λ`.
+Milnor's cell attachment theorem ({name}`TauCeti.IsMorse.exists_sublevel_union_cells_deformation`)
+says that, for small $`\varepsilon > 0`, the sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}` of a Morse function strong deformation retracts
+onto the lower sublevel $`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` together with one disc at
+each critical point of the level $`c`: in a normalized Morse chart $`\varphi` of index $`\lambda`,
+in which $`f = c - \Sigma_{j < \lambda} y_j^2 + \Sigma_{j \ge \lambda} y_j^2`, the disc is
+$`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge \lambda\}`. This file shows that these
+discs are the cells of a relative CW complex over $`M_{c-\varepsilon}`, so that $`M_{c+\varepsilon}`
+has the homotopy type of $`M_{c-\varepsilon}` with one $`\lambda`-cell attached at each critical
+point of index $`\lambda`.
 
-The characteristic map of the cell of a chart `φ` is `OpenPartialHomeomorph.morseCellMap`: on the
-Euclidean unit disc of `ℝ^λ` it sends `w` to the point of chart coordinates `(√ε • w, 0)`, with `w`
-in the first `λ` coordinates. On the boundary sphere `f = c - ε`, so the attaching map lands in
-`M_{c-ε}`, while `f > c - ε` on the open disc, which is therefore disjoint from `M_{c-ε}`. Mathlib's
-classical `Topology.RelCWComplex` takes characteristic maps on the closed unit ball of the sup
-norm, which is carried onto the Euclidean disc by the radial homeomorphism
-`ContinuousLinearEquiv.unitBallHomeomorph`; read back on the Euclidean disc `𝔻 λ` through
-`TauCeti.cellDiskHom`, the characteristic map is again `OpenPartialHomeomorph.morseCellMap`
-(`TauCeti.coe_cellDiskHom_morseRelCWComplex`).
+The characteristic map of the cell of a chart $`\varphi` is
+{name}`OpenPartialHomeomorph.morseCellMap`: on the Euclidean unit disc of $`\mathbb{R}^\lambda` it
+sends $`w` to the point of chart coordinates $`(\sqrt{\varepsilon} \cdot w, 0)`, with $`w` in the
+first $`\lambda` coordinates. On the boundary sphere $`f = c - \varepsilon`, so the attaching map
+lands in $`M_{c-\varepsilon}`, while $`f > c - \varepsilon` on the open disc, which is therefore
+disjoint from $`M_{c-\varepsilon}`. Mathlib's classical {name}`Topology.RelCWComplex` takes
+characteristic maps on the closed unit ball of the sup norm, which is carried onto the Euclidean
+disc by the radial homeomorphism {name}`ContinuousLinearEquiv.unitBallHomeomorph`; read back on the
+Euclidean disc $`\mathbb{D}(\lambda)` through {name}`TauCeti.cellDiskHom`, the characteristic map is
+again {name}`OpenPartialHomeomorph.morseCellMap`
+({forward}`TauCeti.coe_cellDiskHom_morseRelCWComplex`).
 
-The construction is purely topological: it uses only charts `φ i` that are open partial
-homeomorphisms to `ℝⁿ` with pairwise disjoint sources, the normal form of a continuous `f` in
-them, and the containment of the closed negative-coordinate disc
-`{‖y‖ ≤ √ε, yⱼ = 0 for j ≥ k i}` in their targets.
+The construction is purely topological: it uses only charts $`\varphi i` that are open partial
+homeomorphisms to $`\mathbb{R}^n` with pairwise disjoint sources, the normal form of a continuous
+$`f` in them, and the containment of the closed negative-coordinate disc
+$`\{\|y\| \le \sqrt{\varepsilon},\ y_j = 0 \text{ for } j \ge k(i)\}` in their targets.
 
 ## Main definitions
 
-* `TauCeti.morseRelCWComplex`: the finite relative CW complex `M_{c-ε} ∪ ⋃ cells` over
-  `M_{c-ε}`, with one `k i`-cell for each chart `φ i`.
+* {forward}`TauCeti.morseRelCWComplex`: the finite relative CW complex
+  $`M_{c-\varepsilon} \cup \bigcup \text{cells}` over $`M_{c-\varepsilon}`, with one $`k(i)`-cell
+  for each chart $`\varphi i`.
 
 ## Main results
 
-* `TauCeti.finite_morseRelCWComplex`: the relative CW complex `TauCeti.morseRelCWComplex` is
-  finite.
-* `TauCeti.cellFrontier_morseRelCWComplex_subset`: each of its cells is attached along the base
-  `M_{c-ε}`.
-* `TauCeti.map_morseRelCWComplex_zero`: the centre of the cell of a chart `φ i` is the centre
-  `(φ i)⁻¹ 0` of the chart, the critical point for a normalized Morse chart.
-* `TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`: **Milnor's cell attachment theorem
-  in CW form.** Across a value `c` of a Morse function with a compact band around it, the
-  sublevel `M_{c+ε}` strong deformation retracts onto a finite CW complex relative to `M_{c-ε}`
-  whose `m`-cells correspond to the critical points of index `m` on the level `c`, each centred at
-  its critical point and attached along `M_{c-ε}`.
+* {forward}`TauCeti.finite_morseRelCWComplex`: the relative CW complex
+  {forward}`TauCeti.morseRelCWComplex` is finite.
+* {forward}`TauCeti.cellFrontier_morseRelCWComplex_subset`: each of its cells is attached along the
+  base $`M_{c-\varepsilon}`.
+* {forward}`TauCeti.map_morseRelCWComplex_zero`: the centre of the cell of a chart $`\varphi i` is
+  the centre $`(\varphi i)^{-1} 0` of the chart, the critical point for a normalized Morse chart.
+* {forward}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`: *Milnor's cell attachment
+  theorem in CW form.* Across a value $`c` of a Morse function with a compact band around it, the
+  sublevel $`M_{c+\varepsilon}` strong deformation retracts onto a finite CW complex relative to
+  $`M_{c-\varepsilon}` whose $`m`-cells correspond to the critical points of index $`m` on the level
+  $`c`, each centred at its critical point and attached along $`M_{c-\varepsilon}`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -117,9 +126,10 @@ private theorem unitBallHomeomorph_inv_smul_take_apply_morseCellMap (hε : 0 < �
     Homeomorph.apply_symm_apply]
 
 variable (φ) in
-/-- The characteristic map of the cell of `φ` on the closed unit ball of the sup norm on `ℝᵐ`, the
-domain of characteristic maps of a classical CW complex: `OpenPartialHomeomorph.morseCellMap`
-precomposed with the radial homeomorphism onto the Euclidean disc. -/
+/-- The characteristic map of the cell of {lean}`φ` on the closed unit ball of the sup norm on
+$`\mathbb{R}^m`, the domain of characteristic maps of a classical CW complex:
+{name}`OpenPartialHomeomorph.morseCellMap` precomposed with the radial homeomorphism onto the
+Euclidean disc. -/
 private def morseCellPartialEquiv (hε : 0 < ε) (hm : m ≤ n) : PartialEquiv (Fin m → ℝ) M where
   toFun x := φ.morseCellMap hm ε ((EuclideanSpace.equiv (Fin m) ℝ).unitBallHomeomorph.symm x)
   invFun y :=
@@ -176,9 +186,9 @@ private theorem image_morseCellPartialEquiv_ball_subset_source (hε : 0 < ε) (h
   ((image_mono ball_subset_closedBall).trans
     (image_morseCellPartialEquiv_closedBall hdisc hε hm).subset).trans inter_subset_left
 
-/-- Where `f` has the normal form `c - Σ_{j < m} yⱼ² + Σ_{j ≥ m} yⱼ²` in the chart, the
-characteristic map of the cell of `φ` sends the boundary sphere of the sup-norm ball to the level
-`f = c - ε`, in the lower sublevel. -/
+/-- Where {lean}`f` has the normal form $`c - \Sigma_{j < m} y_j^2 + \Sigma_{j \ge m} y_j^2` in the
+chart, the characteristic map of the cell of {lean}`φ` sends the boundary sphere of the sup-norm
+ball to the level $`f = c - \varepsilon`, in the lower sublevel. -/
 private theorem mapsTo_morseCellPartialEquiv_sphere {f : M → ℝ} {c : ℝ}
     (hf : ∀ y ∈ φ.source, f y = c + ∑ j, (if j.val < m then -1 else 1) * φ y j ^ 2) (hε : 0 < ε)
     (hm : m ≤ n) : MapsTo (morseCellPartialEquiv φ hdisc hε hm) (sphere 0 1) {x | f x ≤ c - ε} := by
@@ -194,14 +204,16 @@ section RelCWComplex
 
 variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type u} [Finite ι] {f : M → ℝ} {c ε : ℝ}
 
-/-- **The cells of a critical level form a relative CW complex.** Let `φ i` be charts of `M` into
-`ℝⁿ` with pairwise disjoint sources, each containing the closed negative-coordinate disc
-`{‖y‖ ≤ √ε, yⱼ = 0 for j ≥ k i}` in its target, in which a continuous `f` has the normal form
-`c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. Then the lower sublevel `{f ≤ c - ε}` with the discs
-`{‖y‖² ≤ ε, yⱼ = 0 for j ≥ k i}` of the charts attached is a finite CW complex relative to
-`{f ≤ c - ε}`, with one `k i`-cell for each `i` (`TauCeti.morseRelCWComplexCellEquiv`), whose
-characteristic map is
-`OpenPartialHomeomorph.morseCellMap` (`TauCeti.coe_map_morseRelCWComplex`). -/
+/-- *The cells of a critical level form a relative CW complex.* Let $`\varphi i` be charts of
+{lean}`M` into $`\mathbb{R}^n` with pairwise disjoint sources, each containing the closed
+negative-coordinate disc $`\{\|y\| \le \sqrt{\varepsilon},\ y_j = 0 \text{ for } j \ge k(i)\}` in
+its target, in which a continuous {lean}`f` has the normal form
+$`c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Then the lower sublevel
+$`\{f \le c - \varepsilon\}` with the discs
+$`\{\|y\|^2 \le \varepsilon,\ y_j = 0 \text{ for } j \ge k(i)\}` of the charts attached is a finite
+CW complex relative to $`\{f \le c - \varepsilon\}`, with one $`k(i)`-cell for each $`i`
+({forward}`TauCeti.morseRelCWComplexCellEquiv`), whose characteristic map is
+{name}`OpenPartialHomeomorph.morseCellMap` ({forward}`TauCeti.coe_map_morseRelCWComplex`). -/
 @[instance_reducible]
 def morseRelCWComplex (hfc : Continuous f)
     (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
@@ -259,13 +271,14 @@ variable (hfc : Continuous f) (φ : ι → OpenPartialHomeomorph M (EuclideanSpa
       (φ i).target)
   (hf : ∀ i, ∀ y ∈ (φ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ i y j ^ 2)
 
-/-- The `m`-cells of `TauCeti.morseRelCWComplex` are the charts `φ i` with `k i = m`. -/
+/-- The {lean}`m`-cells of {name}`TauCeti.morseRelCWComplex` are the charts $`\varphi i` with
+$`k(i) = m`. -/
 def morseRelCWComplexCellEquiv (m : ℕ) :
     @cell M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m ≃ {i // k i = m} :=
   Equiv.refl _
 
-/-- `TauCeti.morseRelCWComplex` is a finite relative CW complex: its cells have dimension at most
-`n` and there are finitely many charts. -/
+/-- {name}`TauCeti.morseRelCWComplex` is a finite relative CW complex: its cells have dimension at
+most {lean}`n` and there are finitely many charts. -/
 instance finite_morseRelCWComplex :
     @RelCWComplex.Finite M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) :=
   let := morseRelCWComplex hfc φ hφ k hk hε hdisc hf
@@ -274,9 +287,9 @@ instance finite_morseRelCWComplex :
         ⟨fun i : {i // k i = m} ↦ by have := hk i.val; have := i.property; omega⟩⟩
     finite_cell := fun m ↦ inferInstanceAs (Finite {i // k i = m}) }
 
-/-- The characteristic map of the `m`-cell of `TauCeti.morseRelCWComplex` at the chart `φ i` is
-`OpenPartialHomeomorph.morseCellMap` precomposed with the radial homeomorphism from the closed
-unit ball of the sup norm onto the Euclidean disc. -/
+/-- The characteristic map of the {lean}`m`-cell of {name}`TauCeti.morseRelCWComplex` at the chart
+$`\varphi i` is {name}`OpenPartialHomeomorph.morseCellMap` precomposed with the radial homeomorphism
+from the closed unit ball of the sup norm onto the Euclidean disc. -/
 @[simp]
 theorem coe_map_morseRelCWComplex (m : ℕ)
     (j : @cell M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m) :
@@ -287,10 +300,10 @@ theorem coe_map_morseRelCWComplex (m : ℕ)
         (EuclideanSpace.equiv (Fin m) ℝ).unitBallHomeomorph.symm :=
   (rfl)
 
-/-- Read on the Euclidean disc `𝔻 m` through `TauCeti.cellDiskHom`, the characteristic map of the
-`m`-cell of `TauCeti.morseRelCWComplex` at the chart `φ i` is
-`OpenPartialHomeomorph.morseCellMap`: it sends `w` to the point of chart coordinates
-`(√ε • w, 0)`. -/
+/-- Read on the Euclidean disc $`\mathbb{D} m` through {name}`TauCeti.cellDiskHom`, the
+characteristic map of the {lean}`m`-cell of {name}`TauCeti.morseRelCWComplex` at the chart
+$`\varphi i` is {name}`OpenPartialHomeomorph.morseCellMap`: it sends $`w` to the point of chart
+coordinates $`(\sqrt{\varepsilon} \cdot w, 0)`. -/
 theorem coe_cellDiskHom_morseRelCWComplex [T2Space M] (m : ℕ)
     (j : @cell M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m) (z : TopCat.disk.{u} m) :
     (@cellDiskHom M _ _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m j z : M) =
@@ -302,8 +315,8 @@ theorem coe_cellDiskHom_morseRelCWComplex [T2Space M] (m : ℕ)
   rw [coe_cellDiskHom_apply, coe_map_morseRelCWComplex, comp_apply,
     coe_diskHomeomorphClosedBall_apply, Homeomorph.symm_apply_apply]
 
-/-- The centre of the cell of the chart `φ i` in `TauCeti.morseRelCWComplex` is the centre
-`(φ i)⁻¹ 0` of the chart. -/
+/-- The centre of the cell of the chart $`\varphi i` in {name}`TauCeti.morseRelCWComplex` is the
+centre $`(\varphi i)^{-1} 0` of the chart. -/
 theorem map_morseRelCWComplex_zero (m : ℕ)
     (j : @cell M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m) :
     @map M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m j 0 =
@@ -313,8 +326,9 @@ theorem map_morseRelCWComplex_zero (m : ℕ)
       rw [ContinuousLinearEquiv.unitBallHomeomorph_apply, map_zero, gaugeRescale_zero])
   rw [coe_map_morseRelCWComplex, comp_apply, h0, OpenPartialHomeomorph.morseCellMap_zero]
 
-/-- Every cell of `TauCeti.morseRelCWComplex` is attached along the base: the boundary sphere of
-each cell lies on the level `f = c - ε`, in the lower sublevel `{f ≤ c - ε}`. -/
+/-- Every cell of {name}`TauCeti.morseRelCWComplex` is attached along the base: the boundary sphere
+of each cell lies on the level $`f = c - \varepsilon`, in the lower sublevel
+$`\{f \le c - \varepsilon\}`. -/
 theorem cellFrontier_morseRelCWComplex_subset (m : ℕ)
     (j : @cell M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m) :
     @cellFrontier M _ _ _ (morseRelCWComplex hfc φ hφ k hk hε hdisc hf) m j ⊆
@@ -331,12 +345,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {c δ : ℝ}
 
-/-- **Milnor's cell attachment theorem in CW form.** Let `f` be a Morse function and `c` a value
-with a compact band `f⁻¹[c - δ, c + δ]`. Then for some `0 < ε ≤ δ` the sublevel `{f ≤ c + ε}`
-strong deformation retracts onto a finite CW complex `C ⊆ {f ≤ c + ε}` relative to the lower
-sublevel `{f ≤ c - ε}`, whose `m`-cells correspond to the critical points of index `m` on the level
-`c`, the centre of each cell being its critical point. The complex is `TauCeti.morseRelCWComplex`
-built from normalized Morse charts at these critical points. -/
+/-- *Milnor's cell attachment theorem in CW form.* Let {lean}`f` be a Morse function and {lean}`c` a
+value with a compact band $`f^{-1}[c - \delta, c + \delta]`. Then for some
+$`0 < \varepsilon \le \delta` the sublevel $`\{f \le c + \varepsilon\}` strong deformation retracts
+onto a finite CW complex $`C \subseteq \{f \le c + \varepsilon\}` relative to the lower sublevel
+$`\{f \le c - \varepsilon\}`, whose $`m`-cells correspond to the critical points of index $`m` on
+the level {lean}`c`, the centre of each cell being its critical point. The complex is
+{name}`TauCeti.morseRelCWComplex` built from normalized Morse charts at these critical points. -/
 theorem IsMorse.exists_relCWComplex_sublevel_deformation (hf : IsMorse I f) (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε ≤ δ ∧ ∃ (C : Set M) (_ : RelCWComplex C {x | f x ≤ c - ε})

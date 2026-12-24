@@ -10,78 +10,93 @@ public import TauCeti.Geometry.Manifold.Morse.Cell.Map
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 public import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.Category.TopCat.Pushout
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The handle-to-cell comparison across a critical level
 
-Let `f` be a continuous function on `M` and let `φ i` be finitely many charts with values in
-`ℝⁿ`, with pairwise disjoint sources, in which `f` has the normal form
+Let $`f` be a continuous function on $`M` and let $`\varphi i` be finitely many charts with values
+in $`\mathbb{R}^n`, with pairwise disjoint sources, in which $`f` has the normal form
 
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`,
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`,
 
-and whose targets contain the closed negative-coordinate disc of radius `√ε`. Each chart carries the
-characteristic map `χᵢ : (D^{k i}, ∂D^{k i}) → (M_{c+ε}, M_{c-ε})`, `w ↦ φ i⁻¹(√ε • (w, 0))`, of its
-cell, and its attaching map `αᵢ : ∂D^{k i} → M_{c-ε}`
-(`OpenPartialHomeomorph.morseCharacteristicMap` and `OpenPartialHomeomorph.morseAttachingMap`),
-where `M_a = {f ≤ a}`.
+and whose targets contain the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`. Each
+chart carries the characteristic map
+$`\chi_i : (D^{k i}, \partial D^{k i}) \to (M_{c+\varepsilon}, M_{c-\varepsilon})`,
+$`w \mapsto \varphi i^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`, of its cell, and its attaching map
+$`\alpha_i : \partial D^{k i} \to M_{c-\varepsilon}`
+({name}`OpenPartialHomeomorph.morseCharacteristicMap` and
+{name}`OpenPartialHomeomorph.morseAttachingMap`), where $`M_a = \{f \le a\}`.
 
-This file forms the space `M_{c-ε} ∪_α ⨆ᵢ D^{k i}` obtained by attaching one disc along each `αᵢ`,
-as a pushout in `TopCat` (`TauCeti.morseCellAttachment`), and the comparison map
+This file forms the space $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}` obtained by attaching
+one disc along each $`\alpha_i`, as a pushout in {name}`TopCat`
+({forward}`TauCeti.morseCellAttachment`), and the comparison map
 
-`Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}`
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}`
 
 induced on the pushout by the inclusion of the lower sublevel and the characteristic maps
-(`TauCeti.morseCellComparison`). When `M` is Hausdorff, `f` is continuous, `ε > 0` and the
-charts have pairwise disjoint sources, `Φ` is a closed embedding: it is injective because the open
-discs are carried into the disjoint chart sources and off the lower sublevel, and closed because
-the lower sublevel is closed and the discs are compact. Its image is the lower sublevel together
-with the cells `{‖φ i x‖² ≤ ε, (φ i x)ⱼ = 0 for j ≥ k i}`.
+({forward}`TauCeti.morseCellComparison`). When $`M` is Hausdorff, $`f` is continuous,
+$`\varepsilon > 0` and the charts have pairwise disjoint sources, $`\Phi` is a closed embedding: it
+is injective because the open discs are carried into the disjoint chart sources and off the lower
+sublevel, and closed because the lower sublevel is closed and the discs are compact. Its image is
+the lower sublevel together with the cells
+$`\{\lVert (\varphi i)(x) \rVert^2 \le \varepsilon,\ ((\varphi i)(x))_j = 0 \text{ for } j \ge k i\}`.
 
-Milnor's cell attachment theorem (`TauCeti.exists_sublevel_union_cells_deformation`) strong
-deformation retracts `M_{c+ε}` onto exactly this image when `f` is smooth, the charts are smooth
-and their targets contain the closed ball of radius `√(2ε)`, and the band `f⁻¹[c - ε, c + ε]` is
-compact with its critical points in the charts. Transported along `Φ`, this gives a map
-`g : M_{c+ε} → M_{c-ε} ∪_α ⨆ᵢ D^{k i}` with `g ∘ Φ = id` and a homotopy from `Φ ∘ g` to the
-identity fixing the image of `Φ`, in particular the whole lower sublevel. So `Φ` is a homotopy
-equivalence relative to `M_{c-ε}`; this is the form of the attachment in which a sublevel of a
-Morse function is built from the previous one by attaching cells. The charts may have any indices,
-including `0` (a disc attached along the empty sphere) and `n`, and several critical points on one
-level are handled simultaneously.
+Milnor's cell attachment theorem ({name}`TauCeti.exists_sublevel_union_cells_deformation`) strong
+deformation retracts $`M_{c+\varepsilon}` onto exactly this image when $`f` is smooth, the charts
+are smooth and their targets contain the closed ball of radius $`\sqrt{2\varepsilon}`, and the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact with its critical points in the charts.
+Transported along $`\Phi`, this gives a map
+$`g : M_{c+\varepsilon} \to M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}` with
+$`g \circ \Phi = id` and a homotopy from $`\Phi \circ g` to the identity fixing the image of
+$`\Phi`, in particular the whole lower sublevel. So $`\Phi` is a homotopy equivalence relative to
+$`M_{c-\varepsilon}`; this is the form of the attachment in which a sublevel of a Morse function is
+built from the previous one by attaching cells. The charts may have any indices, including $`0` (a
+disc attached along the empty sphere) and $`n`, and several critical points on one level are handled
+simultaneously.
 
 ## Main definitions
 
-* `TauCeti.morseCellAttachment`: the space `M_{c-ε} ∪_α ⨆ᵢ D^{k i}`.
-* `TauCeti.morseCellAttachmentIncl`, `TauCeti.morseCellAttachmentCell`: its inclusion of the lower
-  sublevel and the characteristic maps of its cells.
-* `TauCeti.morseCellAttachmentDesc`: the map out of `TauCeti.morseCellAttachment` induced by
-  compatible maps on the lower sublevel and on the discs.
-* `TauCeti.morseCellAttachmentProdDesc`: the map `I × (M_{c-ε} ∪_α ⨆ᵢ D^{k i}) → Y` induced by
-  compatible maps on `I × M_{c-ε}` and on the cylinders `I × D^{k i}`.
-* `TauCeti.morseCellAttachmentHomotopyRel`: a map `I × (M_{c-ε} ∪_α ⨆ᵢ D^{k i}) → Y` constant
-  in time on a set of the lower sublevel, as a homotopy relative to that set.
-* `TauCeti.morseCellComparison`: the comparison map `M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}`.
-* `TauCeti.morseCellAttachmentIso`: when the attaching maps of two chart families agree strictly
-  up to homeomorphisms `h i` of the discs, the homeomorphism between their cell attachments which
-  is the identity on the lower sublevel and `h i` on the cells.
+* {forward}`TauCeti.morseCellAttachment`: the space
+  $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}`.
+* {forward}`TauCeti.morseCellAttachmentIncl`, {forward}`TauCeti.morseCellAttachmentCell`: its
+  inclusion of the lower sublevel and the characteristic maps of its cells.
+* {forward}`TauCeti.morseCellAttachmentDesc`: the map out of {forward}`TauCeti.morseCellAttachment`
+  induced by compatible maps on the lower sublevel and on the discs.
+* {forward}`TauCeti.morseCellAttachmentProdDesc`: the map
+  $`I \times (M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}) \to Y` induced by compatible maps
+  on $`I \times M_{c-\varepsilon}` and on the cylinders $`I \times D^{k i}`.
+* {forward}`TauCeti.morseCellAttachmentHomotopyRel`: a map
+  $`I \times (M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}) \to Y` constant in time on a set of
+  the lower sublevel, as a homotopy relative to that set.
+* {forward}`TauCeti.morseCellComparison`: the comparison map
+  $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}`.
+* {forward}`TauCeti.morseCellAttachmentIso`: when the attaching maps of two chart families agree
+  strictly up to homeomorphisms $`h i` of the discs, the homeomorphism between their cell
+  attachments which is the identity on the lower sublevel and $`h i` on the cells.
 
 ## Main results
 
-* `TauCeti.isPushout_morseCellAttachment`: the pushout square defining the attachment.
-* `TauCeti.isClosedEmbedding_morseCellComparison`: the comparison map is a closed embedding.
-* `TauCeti.range_morseCellComparison`: its image is the lower sublevel together with the cells.
-* `TauCeti.morseCellAttachmentIso_hom_comp_morseCellComparison`: when the characteristic maps
-  are also strictly related, `χ₁ i = χ₀ i ∘ h i`, the strict reattachment homeomorphism
-  intertwines the comparison maps.
-* `TauCeti.exists_morseCellAttachment_deformation`: the comparison map is the inclusion of a
-  strong deformation retract of `M_{c+ε}`.
-* `TauCeti.IsMorse.exists_morseCellAttachment_deformation`: the same for a Morse function at any
-  value `c` with a compact band (the cells are indexed by the critical points on the level), with
-  the normalized Morse charts and the width `ε` supplied by
-  `TauCeti.IsMorse.exists_admissible_morseCharts`.
+* {forward}`TauCeti.isPushout_morseCellAttachment`: the pushout square defining the attachment.
+* {forward}`TauCeti.isClosedEmbedding_morseCellComparison`: the comparison map is a closed
+  embedding.
+* {forward}`TauCeti.range_morseCellComparison`: its image is the lower sublevel together with the
+  cells.
+* {forward}`TauCeti.morseCellAttachmentIso_hom_comp_morseCellComparison`: when the characteristic
+  maps are also strictly related, $`\chi_1 i = \chi_0 i \circ h i`, the strict reattachment
+  homeomorphism intertwines the comparison maps.
+* {forward}`TauCeti.exists_morseCellAttachment_deformation`: the comparison map is the inclusion of
+  a strong deformation retract of $`M_{c+\varepsilon}`.
+* {forward}`TauCeti.IsMorse.exists_morseCellAttachment_deformation`: the same for a Morse function
+  at any value $`c` with a compact band (the cells are indexed by the critical points on the level),
+  with the normalized Morse charts and the width $`\varepsilon` supplied by
+  {name}`TauCeti.IsMorse.exists_admissible_morseCharts`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
 -/
 
@@ -100,12 +115,13 @@ section Attachment
 
 variable {M : Type u} [TopologicalSpace M] {n : ℕ} {ι : Type u} {f : M → ℝ} {c ε : ℝ}
 
-/-- The space `M_{c-ε} ∪_α ⨆ᵢ D^{k i}` obtained from the lower sublevel `M_{c-ε} = {f ≤ c - ε}`
-by attaching one `k i`-disc along the attaching map
-`OpenPartialHomeomorph.morseAttachingMap (φ i)` of each chart `φ i`, in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²` and whose target contains the closed negative-coordinate
-disc of radius `√ε`. It is the pushout in `TopCat` of the coproduct of the attaching maps and of the
-boundary inclusions `∂D^{k i} → D^{k i}` (`TauCeti.isPushout_morseCellAttachment`). -/
+/-- The space $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}` obtained from the lower sublevel
+$`M_{c-\varepsilon} = \{f \le c - \varepsilon\}` by attaching one $`k i`-disc along the attaching
+map {name}`OpenPartialHomeomorph.morseAttachingMap` of each chart $`\varphi i`, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2` and whose target contains the closed
+negative-coordinate disc of radius $`\sqrt{\varepsilon}`. It is the pushout in {name}`TopCat` of the
+coproduct of the attaching maps and of the boundary inclusions $`\partial D^{k i} \to D^{k i}`
+({forward}`TauCeti.isPushout_morseCellAttachment`). -/
 def morseCellAttachment (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
@@ -114,7 +130,8 @@ def morseCellAttachment (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ
   pushout (Sigma.desc fun i ↦ (φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i))
     (Limits.Sigma.map fun i ↦ TopCat.diskBoundaryInclusion.{u} (k i))
 
-/-- The inclusion of the lower sublevel `M_{c-ε}` into `TauCeti.morseCellAttachment`. -/
+/-- The inclusion of the lower sublevel $`M_{c-\varepsilon}` into
+{name}`TauCeti.morseCellAttachment`. -/
 def morseCellAttachmentIncl (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
@@ -122,8 +139,8 @@ def morseCellAttachmentIncl (φ : ι → OpenPartialHomeomorph M (EuclideanSpace
     TopCat.of {x | f x ≤ c - ε} ⟶ morseCellAttachment φ k hk hε hdisc hf :=
   pushout.inl _ _
 
-/-- The characteristic map `D^{k i} → TauCeti.morseCellAttachment` of the cell attached along the
-attaching map of the chart `φ i`. -/
+/-- The characteristic map $`D^{k i}` → {name}`TauCeti.morseCellAttachment` of the cell attached
+along the attaching map of the chart {lean}`φ i`. -/
 def morseCellAttachmentCell (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
@@ -136,9 +153,9 @@ variable (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (k :
   (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
   (hf : ∀ i, ∀ y ∈ (φ i).source, f y = c + ∑ j, (if j.val < k i then -1 else 1) * φ i y j ^ 2)
 
-/-- `TauCeti.morseCellAttachment` is the pushout of the coproduct of the attaching maps along the
-coproduct of the boundary inclusions `∂D^{k i} → D^{k i}`, with the inclusion of the lower sublevel
-and the characteristic maps of the cells as its legs. -/
+/-- {name}`TauCeti.morseCellAttachment` is the pushout of the coproduct of the attaching maps along
+the coproduct of the boundary inclusions $`\partial D^{k i} \to D^{k i}`, with the inclusion of the
+lower sublevel and the characteristic maps of the cells as its legs. -/
 theorem isPushout_morseCellAttachment (hε : 0 ≤ ε) :
     IsPushout (Sigma.desc fun i ↦ (φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i))
       (Limits.Sigma.map fun i ↦ TopCat.diskBoundaryInclusion.{u} (k i))
@@ -150,8 +167,8 @@ theorem isPushout_morseCellAttachment (hε : 0 ≤ ε) :
   rw [h]
   exact IsPushout.of_hasPushout _ _
 
-/-- In `TauCeti.morseCellAttachment`, the characteristic map of a cell restricts on the boundary
-sphere to the attaching map followed by the inclusion of the lower sublevel. -/
+/-- In {name}`TauCeti.morseCellAttachment`, the characteristic map of a cell restricts on the
+boundary sphere to the attaching map followed by the inclusion of the lower sublevel. -/
 @[reassoc]
 theorem morseAttachingMap_comp_morseCellAttachmentIncl (hε : 0 ≤ ε) (i : ι) :
     (φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i) ≫
@@ -160,8 +177,8 @@ theorem morseAttachingMap_comp_morseCellAttachmentIncl (hε : 0 ≤ ε) (i : ι)
   simpa using Sigma.ι (fun i ↦ TopCat.diskBoundary.{u} (k i)) i ≫=
     (isPushout_morseCellAttachment φ k hk hdisc hf hε).w
 
-/-- The pointwise form of `TauCeti.morseAttachingMap_comp_morseCellAttachmentIncl`: the attaching
-point of `θ` is the boundary point `θ` of the cell. -/
+/-- The pointwise form of {name}`TauCeti.morseAttachingMap_comp_morseCellAttachmentIncl`: the
+attaching point of {lean}`θ` is the boundary point {lean}`θ` of the cell. -/
 @[simp]
 theorem morseCellAttachmentIncl_morseAttachingMap (hε : 0 ≤ ε) (i : ι)
     (θ : TopCat.diskBoundary.{u} (k i)) :
@@ -172,7 +189,7 @@ theorem morseCellAttachmentIncl_morseAttachingMap (hε : 0 ≤ ε) (i : ι)
     morseAttachingMap_comp_morseCellAttachmentIncl]
 
 /-- A map on the lower sublevel and maps on the discs which agree on the boundary spheres induce a
-map out of `TauCeti.morseCellAttachment`. -/
+map out of {name}`TauCeti.morseCellAttachment`. -/
 def morseCellAttachmentDesc (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
@@ -185,7 +202,7 @@ def morseCellAttachmentDesc (φ : ι → OpenPartialHomeomorph M (EuclideanSpace
   (isPushout_morseCellAttachment φ k hk hdisc hf hε).desc g (Sigma.desc G)
     (Sigma.hom_ext _ _ fun i ↦ by simpa using h i)
 
-/-- The map out of `TauCeti.morseCellAttachment` restricts to the prescribed map on the lower
+/-- The map out of {name}`TauCeti.morseCellAttachment` restricts to the prescribed map on the lower
 sublevel. -/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentIncl_desc (hε : 0 ≤ ε) {Z : TopCat.{u}}
@@ -196,7 +213,8 @@ theorem morseCellAttachmentIncl_desc (hε : 0 ≤ ε) {Z : TopCat.{u}}
       morseCellAttachmentDesc φ k hk hε hdisc hf g G h = g :=
   IsPushout.inl_desc _ _ _ _
 
-/-- The map out of `TauCeti.morseCellAttachment` restricts to the prescribed map on each disc. -/
+/-- The map out of {name}`TauCeti.morseCellAttachment` restricts to the prescribed map on each disc.
+-/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentCell_desc (hε : 0 ≤ ε) {Z : TopCat.{u}}
     (g : TopCat.of {x | f x ≤ c - ε} ⟶ Z) (G : ∀ i, TopCat.disk.{u} (k i) ⟶ Z)
@@ -207,8 +225,8 @@ theorem morseCellAttachmentCell_desc (hε : 0 ≤ ε) {Z : TopCat.{u}}
   rw [morseCellAttachmentDesc, ← Sigma.ι_comp_desc (morseCellAttachmentCell φ k hk hε hdisc hf) i,
     Category.assoc, IsPushout.inr_desc, Sigma.ι_comp_desc]
 
-/-- Maps out of `TauCeti.morseCellAttachment` are determined by their restrictions to the lower
-sublevel and to the cells. -/
+/-- Maps out of {name}`TauCeti.morseCellAttachment` are determined by their restrictions to the
+lower sublevel and to the cells. -/
 theorem morseCellAttachment_hom_ext {Z : TopCat.{u}} (hε : 0 ≤ ε)
     {g g' : morseCellAttachment φ k hk hε hdisc hf ⟶ Z}
     (h₀ : morseCellAttachmentIncl φ k hk hε hdisc hf ≫ g =
@@ -219,8 +237,8 @@ theorem morseCellAttachment_hom_ext {Z : TopCat.{u}} (hε : 0 ≤ ε)
   (isPushout_morseCellAttachment φ k hk hdisc hf hε).hom_ext h₀ (Sigma.hom_ext _ _ fun i ↦ by
     simpa using h i)
 
-/-- Continuous maps out of `TauCeti.morseCellAttachment` agree when they agree on the lower sublevel
-and on every cell: the pointwise form of `TauCeti.morseCellAttachment_hom_ext`. -/
+/-- Continuous maps out of {name}`TauCeti.morseCellAttachment` agree when they agree on the lower
+sublevel and on every cell: the pointwise form of {name}`TauCeti.morseCellAttachment_hom_ext`. -/
 theorem morseCellAttachment_continuousMap_ext (hε : 0 ≤ ε) {Y : Type u} [TopologicalSpace Y]
     {F G : C(morseCellAttachment φ k hk hε hdisc hf, Y)}
     (h₀ : ∀ x, F (morseCellAttachmentIncl φ k hk hε hdisc hf x) =
@@ -232,7 +250,7 @@ theorem morseCellAttachment_continuousMap_ext (hε : 0 ≤ ε) {Y : Type u} [Top
     (g := TopCat.ofHom F) (g' := TopCat.ofHom G) (by ext x; exact h₀ x) fun i ↦ by
       ext w; exact h i w)
 
-/-- Every point of `TauCeti.morseCellAttachment` lies in the lower sublevel or in a cell. -/
+/-- Every point of {name}`TauCeti.morseCellAttachment` lies in the lower sublevel or in a cell. -/
 theorem range_morseCellAttachmentIncl_union_iUnion_range_morseCellAttachmentCell (hε : 0 ≤ ε) :
     range (morseCellAttachmentIncl φ k hk hε hdisc hf) ∪
         ⋃ i, range (morseCellAttachmentCell φ k hk hε hdisc hf i) = univ := by
@@ -249,25 +267,27 @@ variable (hε : 0 ≤ ε) {Y : Type u} [TopologicalSpace Y] (L : C(I × {x | f x
   (hC : ∀ i t s, C i (t, TopCat.diskBoundaryInclusion (k i) s) =
     L (t, (φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i) s))
 
-/-- The map `I × (M_{c-ε} ∪_α ⨆ᵢ D^{k i}) → Y` glued from a map `L : I × M_{c-ε} → Y` and maps
-`C i : I × D^{k i} → Y` that agree with `L` along the attaching maps: the form of
-`TauCeti.morseCellAttachmentDesc` for homotopies out of `TauCeti.morseCellAttachment`, given by
-`CategoryTheory.IsPushout.cylinderDesc`. -/
+/-- The map $`I \times (M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}) \to Y` glued from a map
+$`L : I \times M_{c-\varepsilon} \to Y` and maps $`C i : I \times D^{k i} \to Y` that agree with
+{lean}`L` along the attaching maps: the form of {name}`TauCeti.morseCellAttachmentDesc` for
+homotopies out of {name}`TauCeti.morseCellAttachment`, given by
+{name}`CategoryTheory.IsPushout.cylinderDesc`. -/
 def morseCellAttachmentProdDesc : C(I × morseCellAttachment φ k hk hε hdisc hf, Y) :=
   (isPushout_morseCellAttachment φ k hk hdisc hf hε).cylinderDesc L (TopCat.sigmaCylinderDesc C)
     fun t b ↦ by
       obtain ⟨i, s, rfl⟩ := TopCat.exists_sigma_ι_eq _ b
       simpa [Sigma.ι_map_apply] using (hC i t s).symm
 
-/-- On the lower sublevel, the map glued by `TauCeti.morseCellAttachmentProdDesc` is `L`. -/
+/-- On the lower sublevel, the map glued by {name}`TauCeti.morseCellAttachmentProdDesc` is
+{lean}`L`. -/
 @[simp]
 theorem morseCellAttachmentProdDesc_morseCellAttachmentIncl (t : I) (x : {x | f x ≤ c - ε}) :
     morseCellAttachmentProdDesc φ k hk hdisc hf hε L C hC
         (t, morseCellAttachmentIncl φ k hk hε hdisc hf x) = L (t, x) :=
   (isPushout_morseCellAttachment φ k hk hdisc hf hε).cylinderDesc_inl L _ _ t x
 
-/-- On the cell of the chart `φ i`, the map glued by `TauCeti.morseCellAttachmentProdDesc` is
-`C i`. -/
+/-- On the cell of the chart {lean}`φ i`, the map glued by
+{name}`TauCeti.morseCellAttachmentProdDesc` is {lean}`C i`. -/
 @[simp]
 theorem morseCellAttachmentProdDesc_morseCellAttachmentCell (t : I) (i : ι)
     (w : TopCat.disk.{u} (k i)) :
@@ -278,9 +298,10 @@ theorem morseCellAttachmentProdDesc_morseCellAttachmentCell (t : I) (i : ι)
   exact ((isPushout_morseCellAttachment φ k hk hdisc hf hε).cylinderDesc_inr L _ _ t _).trans
     (TopCat.sigmaCylinderDesc_ι C t i w)
 
-/-- A homotopy out of `TauCeti.morseCellAttachment`, given as a continuous map on
-`I × (M_{c-ε} ∪_α ⨆ᵢ D^{k i})` which is constant in time at the points of a set `S` of the lower
-sublevel: a homotopy from its time `0` slice to its time `1` slice relative to `S`. -/
+/-- A homotopy out of {name}`TauCeti.morseCellAttachment`, given as a continuous map on
+$`I \times (M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i})` which is constant in time at the
+points of a set {lean}`S` of the lower sublevel: a homotopy from its time $`0` slice to its time
+$`1` slice relative to {lean}`S`. -/
 def morseCellAttachmentHomotopyRel (H : C(I × morseCellAttachment φ k hk hε hdisc hf, Y))
     (S : Set {x | f x ≤ c - ε})
     (hS : ∀ t, ∀ x ∈ S, H (t, morseCellAttachmentIncl φ k hk hε hdisc hf x) =
@@ -294,7 +315,7 @@ def morseCellAttachmentHomotopyRel (H : C(I × morseCellAttachment φ k hk hε h
     rintro t _ ⟨x, hx, rfl⟩
     exact hS t x hx
 
-/-- The underlying map of `TauCeti.morseCellAttachmentHomotopyRel` is the given map. -/
+/-- The underlying map of {name}`TauCeti.morseCellAttachmentHomotopyRel` is the given map. -/
 @[simp]
 theorem coe_morseCellAttachmentHomotopyRel (H : C(I × morseCellAttachment φ k hk hε hdisc hf, Y))
     (S : Set {x | f x ≤ c - ε})
@@ -305,14 +326,15 @@ theorem coe_morseCellAttachmentHomotopyRel (H : C(I × morseCellAttachment φ k 
 
 end ProdDesc
 
-/-- **Strict reattachment.** Let `φ₀` and `φ₁` be two families of normal-form charts at the same
-level, and let `h i` be homeomorphisms of the discs `D^{k i}` restricting to homeomorphisms
-`g i` of their boundary spheres. If the attaching maps agree up to these reparametrizations,
-`α₁ i = α₀ i ∘ g i`, then the map which is the identity on the lower sublevel `M_{c-ε}` and `h i`
-on the `i`-th disc is a homeomorphism
-`M_{c-ε} ∪_{α₁} ⨆ᵢ D^{k i} ≅ M_{c-ε} ∪_{α₀} ⨆ᵢ D^{k i}` relative to `M_{c-ε}`
-(`TauCeti.morseCellAttachmentIncl_comp_morseCellAttachmentIso_hom`). For an orthogonal `h i`, take
-`LinearIsometryEquiv.diskIso` and `LinearIsometryEquiv.diskBoundaryIso`. -/
+/-- *Strict reattachment.* Let {lean}`φ₀` and {lean}`φ₁` be two families of normal-form charts at
+the same level, and let $`h i` be homeomorphisms of the discs $`D^{k i}` restricting to
+homeomorphisms $`g i` of their boundary spheres. If the attaching maps agree up to these
+reparametrizations, $`\alpha_1 i = \alpha_0 i \circ g i`, then the map which is the identity on the
+lower sublevel $`M_{c-\varepsilon}` and $`h i` on the $`i`-th disc is a homeomorphism
+$`M_{c-\varepsilon} \cup_{\alpha_1} \bigsqcup_i D^{k i} \cong M_{c-\varepsilon} \cup_{\alpha_0} \bigsqcup_i D^{k i}`
+relative to $`M_{c-\varepsilon}`
+({forward}`TauCeti.morseCellAttachmentIncl_comp_morseCellAttachmentIso_hom`). For an orthogonal
+$`h i`, take {name}`LinearIsometryEquiv.diskIso` and {name}`LinearIsometryEquiv.diskBoundaryIso`. -/
 def morseCellAttachmentIso (φ₀ φ₁ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc₀ : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ₀ i).target)
@@ -369,7 +391,7 @@ theorem morseCellAttachmentIncl_comp_morseCellAttachmentIso_hom (hε : 0 ≤ ε)
       morseCellAttachmentIncl φ₀ k hk hε hdisc₀ hf₀ :=
   by simp [morseCellAttachmentIso]
 
-/-- The strict reattachment homeomorphism is `h i` on the `i`-th cell. -/
+/-- The strict reattachment homeomorphism is {lean}`h i` on the {lean}`i`-th cell. -/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentCell_comp_morseCellAttachmentIso_hom (hε : 0 ≤ ε)
     (hα : ∀ i, (φ₁ i).morseAttachingMap (hk i) hε (hdisc₁ i) (hf₁ i) =
@@ -390,7 +412,8 @@ theorem morseCellAttachmentIncl_comp_morseCellAttachmentIso_inv (hε : 0 ≤ ε)
       morseCellAttachmentIncl φ₁ k hk hε hdisc₁ hf₁ :=
   by simp [morseCellAttachmentIso]
 
-/-- The inverse of the strict reattachment homeomorphism is `(h i)⁻¹` on the `i`-th cell. -/
+/-- The inverse of the strict reattachment homeomorphism is $`(h i)^{-1}` on the {lean}`i`-th cell.
+-/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentCell_comp_morseCellAttachmentIso_inv (hε : 0 ≤ ε)
     (hα : ∀ i, (φ₁ i).morseAttachingMap (hk i) hε (hdisc₁ i) (hf₁ i) =
@@ -411,8 +434,8 @@ theorem morseCellAttachmentIso_hom_morseCellAttachmentIncl (hε : 0 ≤ ε)
       morseCellAttachmentIncl φ₀ k hk hε hdisc₀ hf₀ x := by
   rw [← ConcreteCategory.comp_apply, morseCellAttachmentIncl_comp_morseCellAttachmentIso_hom]
 
-/-- The strict reattachment homeomorphism sends the point `w` of the disc of `i` to the point
-`h i w` of the disc of `i`. -/
+/-- The strict reattachment homeomorphism sends the point {lean}`w` of the disc of {lean}`i` to the
+point $`(h i)(w)` of the disc of {lean}`i`. -/
 @[simp]
 theorem morseCellAttachmentIso_hom_morseCellAttachmentCell (hε : 0 ≤ ε)
     (hα : ∀ i, (φ₁ i).morseAttachingMap (hk i) hε (hdisc₁ i) (hf₁ i) =
@@ -426,10 +449,11 @@ theorem morseCellAttachmentIso_hom_morseCellAttachmentCell (hε : 0 ≤ ε)
 
 end Iso
 
-/-- The comparison map `M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` from `TauCeti.morseCellAttachment` to
-the sublevel `M_{c+ε} = {f ≤ c + ε}`, induced on the pushout by the inclusion of the lower sublevel
-`M_{c-ε}` and by the characteristic maps `OpenPartialHomeomorph.morseCharacteristicMap` of the
-cells. -/
+/-- The comparison map $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}`
+from {name}`TauCeti.morseCellAttachment` to the sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}`, induced on the pushout by the inclusion of the
+lower sublevel $`M_{c-\varepsilon}` and by the characteristic maps
+{name}`OpenPartialHomeomorph.morseCharacteristicMap` of the cells. -/
 def morseCellComparison (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n)))
     (k : ι → ℕ) (hk : ∀ i, k i ≤ n) (hε : 0 ≤ ε)
     (hdisc : ∀ i, closedBall 0 √ε ∩ {y | ∀ j : Fin n, k i ≤ j.val → y j = 0} ⊆ (φ i).target)
@@ -440,14 +464,16 @@ def morseCellComparison (φ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ
     (fun i ↦ (φ i).morseCharacteristicMap (hk i) hε (hdisc i) (hf i)) fun i ↦
       OpenPartialHomeomorph.morseAttachingMap_comp_sublevelInclusion (hdisc i) (hf i) (hk i) hε
 
-/-- On the lower sublevel, the comparison map is the inclusion `M_{c-ε} → M_{c+ε}`. -/
+/-- On the lower sublevel, the comparison map is the inclusion
+$`M_{c-\varepsilon} \to M_{c+\varepsilon}`. -/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentIncl_comp_morseCellComparison (hε : 0 ≤ ε) :
     morseCellAttachmentIncl φ k hk hε hdisc hf ≫ morseCellComparison φ k hk hε hdisc hf =
       TopCat.ofHom (sublevelInclusion f (c - ε) (c + ε) (by linarith)) :=
   morseCellAttachmentIncl_desc _ _ _ _ _ _ _ _ _
 
-/-- On the cell of the chart `φ i`, the comparison map is the characteristic map of the cell. -/
+/-- On the cell of the chart {lean}`φ i`, the comparison map is the characteristic map of the cell.
+-/
 @[reassoc (attr := simp)]
 theorem morseCellAttachmentCell_comp_morseCellComparison (hε : 0 ≤ ε) (i : ι) :
     morseCellAttachmentCell φ k hk hε hdisc hf i ≫ morseCellComparison φ k hk hε hdisc hf =
@@ -461,7 +487,7 @@ theorem coe_morseCellComparison_morseCellAttachmentIncl (hε : 0 ≤ ε) (x : {x
   rw [← ConcreteCategory.comp_apply, morseCellAttachmentIncl_comp_morseCellComparison]
   exact coe_sublevelInclusion_apply f _ x
 
-/-- The comparison map sends a point of the lower sublevel to that point of `M_{c+ε}`. -/
+/-- The comparison map sends a point of the lower sublevel to that point of $`M_{c+\varepsilon}`. -/
 @[simp]
 theorem morseCellComparison_morseCellAttachmentIncl (hε : 0 ≤ ε) (x : {x | f x ≤ c - ε}) :
     morseCellComparison φ k hk hε hdisc hf (morseCellAttachmentIncl φ k hk hε hdisc hf x) =
@@ -469,8 +495,8 @@ theorem morseCellComparison_morseCellAttachmentIncl (hε : 0 ≤ ε) (x : {x | f
   Subtype.ext ((coe_morseCellComparison_morseCellAttachmentIncl φ k hk hdisc hf hε x).trans
     (coe_sublevelInclusion_apply f _ x).symm)
 
-/-- The comparison map sends the point `w` of the cell of the chart `φ i` to
-`φ i⁻¹(√ε • (w, 0))`. -/
+/-- The comparison map sends the point {lean}`w` of the cell of the chart {lean}`φ i` to
+$`\varphi i^{-1}(\sqrt{\varepsilon} \cdot (w, 0))`. -/
 @[simp]
 theorem coe_morseCellComparison_morseCellAttachmentCell (hε : 0 ≤ ε) (i : ι)
     (w : TopCat.disk.{u} (k i)) :
@@ -480,8 +506,8 @@ theorem coe_morseCellComparison_morseCellAttachmentCell (hε : 0 ≤ ε) (i : ι
     OpenPartialHomeomorph.coe_morseCharacteristicMap_apply]
 
 variable {φ k hk hdisc hf} in
-/-- A left inverse `g` of the comparison map sends a point `x` of `M_{c+ε}` that lies in the lower
-sublevel `M_{c-ε}` to that point of the attachment. -/
+/-- A left inverse {lean}`g` of the comparison map sends a point {lean}`x` of $`M_{c+\varepsilon}`
+that lies in the lower sublevel $`M_{c-\varepsilon}` to that point of the attachment. -/
 theorem apply_eq_morseCellAttachmentIncl_of_leftInverse {hε : 0 ≤ ε}
     {g : {x | f x ≤ c + ε} → morseCellAttachment φ k hk hε hdisc hf}
     (hg : LeftInverse g (morseCellComparison φ k hk hε hdisc hf)) (x : {x | f x ≤ c + ε})
@@ -491,8 +517,9 @@ theorem apply_eq_morseCellAttachmentIncl_of_leftInverse {hε : 0 ≤ ε}
   exact congrArg g (Subtype.ext (coe_sublevelInclusion_apply f _ ⟨x, hx⟩).symm)
 
 variable {φ k hk hdisc hf} in
-/-- A left inverse `g` of the comparison map sends the point `φ i⁻¹(√ε • (w, 0))` of `M_{c+ε}` to
-the point `w` of the cell of the chart `φ i`. -/
+/-- A left inverse {lean}`g` of the comparison map sends the point
+$`\varphi i^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of $`M_{c+\varepsilon}` to the point {lean}`w` of
+the cell of the chart {lean}`φ i`. -/
 theorem apply_eq_morseCellAttachmentCell_of_leftInverse {hε : 0 ≤ ε}
     {g : {x | f x ≤ c + ε} → morseCellAttachment φ k hk hε hdisc hf}
     (hg : LeftInverse g (morseCellComparison φ k hk hε hdisc hf)) (i : ι)
@@ -517,8 +544,9 @@ variable (φ₀ φ₁ : ι → OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 
   (hg : ∀ i, (g i).hom ≫ TopCat.diskBoundaryInclusion (k i) =
     TopCat.diskBoundaryInclusion (k i) ≫ (h i).hom)
 
-/-- If the characteristic maps are strictly related, `χ₁ i = χ₀ i ∘ h i`, then the strict
-reattachment homeomorphism intertwines the handle-to-cell comparisons: `Φ₀ ∘ (id ⊔ h) = Φ₁`. -/
+/-- If the characteristic maps are strictly related, $`\chi_1 i = \chi_0 i \circ h i`, then the
+strict reattachment homeomorphism intertwines the handle-to-cell comparisons:
+$`\Phi_0 \circ (id \sqcup h) = \Phi_1`. -/
 theorem morseCellAttachmentIso_hom_comp_morseCellComparison (hε : 0 ≤ ε)
     (hα : ∀ i, (φ₁ i).morseAttachingMap (hk i) hε (hdisc₁ i) (hf₁ i) =
       (g i).hom ≫ (φ₀ i).morseAttachingMap (hk i) hε (hdisc₀ i) (hf₀ i))
@@ -531,8 +559,10 @@ theorem morseCellAttachmentIso_hom_comp_morseCellComparison (hε : 0 ≤ ε)
 
 end Iso
 
-/-- The image of the comparison map is the lower sublevel `M_{c-ε}` together with the cells
-`{‖φ i x‖² ≤ ε, (φ i x)ⱼ = 0 for j ≥ k i}` of the charts. -/
+/-- The image of the comparison map is the lower sublevel $`M_{c-\varepsilon}` together with the
+cells
+$`\{\lVert (\varphi i)(x) \rVert^2 \le \varepsilon,\ ((\varphi i)(x))_j = 0 \text{ for } j \ge k i\}`
+of the charts. -/
 theorem range_morseCellComparison (hε : 0 < ε) :
     range (morseCellComparison φ k hk hε.le hdisc hf) =
       {x : ↥{x | f x ≤ c + ε} | (x : M) ∈ {x | f x ≤ c - ε} ∪
@@ -586,9 +616,9 @@ theorem morseCellComparison_injective (hφ : Pairwise (Disjoint on fun i ↦ (φ
     (morseCellAttachmentIncl_comp_morseCellComparison φ k hk hdisc hf hε.le)
     (ι_comp_morseCellComparison φ k hk hdisc hf hε.le)
 
-/-- **The handle-to-cell comparison is a closed embedding.** For a continuous `f` on a Hausdorff
-space, the comparison map `M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` of finitely many normal-form charts
-with disjoint sources is a closed embedding. -/
+/-- *The handle-to-cell comparison is a closed embedding.* For a continuous {lean}`f` on a Hausdorff
+space, the comparison map $`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}`
+of finitely many normal-form charts with disjoint sources is a closed embedding. -/
 theorem isClosedEmbedding_morseCellComparison [T2Space M] [Finite ι] (hfc : Continuous f)
     (hφ : Pairwise (Disjoint on fun i ↦ (φ i).source)) (hε : 0 < ε) :
     IsClosedEmbedding (morseCellComparison φ k hk hε.le hdisc hf) :=
@@ -611,14 +641,15 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {n : ℕ} {ι : Type u} {f : M → ℝ} {c ε : ℝ}
 
-/-- **The handle-to-cell comparison is a homotopy equivalence relative to the lower sublevel.**
-Let `f` be smooth and let `ψ i` be finitely many charts with pairwise disjoint sources, whose
-targets contain the closed ball of radius `√(2ε)` about `0`, in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. If the band `f⁻¹[c - ε, c + ε]` is compact and its
-critical points lie in the charts, then the comparison map
-`Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` has a left inverse `g` such that `Φ ∘ g` is homotopic to
-the identity of `M_{c+ε}` relative to the image of `Φ`, which contains the lower sublevel
-`M_{c-ε}`. -/
+/-- *The handle-to-cell comparison is a homotopy equivalence relative to the lower sublevel.* Let
+{lean}`f` be smooth and let $`\psi i` be finitely many charts with pairwise disjoint sources, whose
+targets contain the closed ball of radius $`\sqrt{2\varepsilon}` about $`0`, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. If the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the charts,
+then the comparison map
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}` has a left inverse
+$`g` such that $`\Phi \circ g` is homotopic to the identity of $`M_{c+\varepsilon}` relative to the
+image of $`\Phi`, which contains the lower sublevel $`M_{c-\varepsilon}`. -/
 theorem exists_morseCellAttachment_deformation [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ) (hk : ∀ i, k i ≤ n)
@@ -675,13 +706,14 @@ theorem exists_morseCellAttachment_deformation [Finite ι] (hfs : ContMDiff I �
     rw [hcomp, hrange]
     exact ⟨G.symm⟩
 
-/-- **Milnor's cell attachment theorem, in pushout form.** Let `f` be a Morse function and `c` a
-value with a compact band `f⁻¹[c - δ, c + δ]`. Then for some `0 < ε ≤ δ` there are normalized Morse
-charts `ψ p` at the critical points `p` on the level `c`, with pairwise disjoint sources, such that
-the comparison map `Φ : M_{c-ε} ∪_α ⨆ₚ D^{λ p} → M_{c+ε}` from the lower sublevel with one cell of
-dimension the Morse index `λ p` attached at each `p` has a left inverse `g`, and `Φ ∘ g` is
-homotopic to the identity of `M_{c+ε}` relative to the image of `Φ`, which contains the lower
-sublevel `M_{c-ε}`. -/
+/-- *Milnor's cell attachment theorem, in pushout form.* Let {lean}`f` be a Morse function and
+{lean}`c` a value with a compact band $`f^{-1}[c - \delta, c + \delta]`. Then for some
+$`0 < \varepsilon \le \delta` there are normalized Morse charts $`\psi p` at the critical points
+$`p` on the level {lean}`c`, with pairwise disjoint sources, such that the comparison map
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_p D^{\lambda p} \to M_{c+\varepsilon}` from the
+lower sublevel with one cell of dimension the Morse index $`\lambda p` attached at each $`p` has a
+left inverse $`g`, and $`\Phi \circ g` is homotopic to the identity of $`M_{c+\varepsilon}` relative
+to the image of $`\Phi`, which contains the lower sublevel $`M_{c-\varepsilon}`. -/
 theorem IsMorse.exists_morseCellAttachment_deformation (hf : IsMorse I f) {δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧

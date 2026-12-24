@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the levels on which broken trajectories are recorded
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X`. The compactified space of trajectories from `p` to `r` is realized as the
-records of broken trajectories on a family of levels `c`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`): the families of their points on
-these levels. This file shows that the realization does not depend on the levels, as long as they
-are dense between `f r` and `f p` and avoid the critical values.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X`. The compactified space of trajectories from $`p` to $`r` is realized as the
+records of broken trajectories on a family of levels $`c`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`): the families of their points
+on these levels. This file shows that the realization does not depend on the levels, as long as they
+are dense between $`f(r)` and $`f(p)` and avoid the critical values.
 
-A record `w` on the levels `c` determines the point of its broken trajectory on every level `a`
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), continuously in `w` and `a`. Reading these
-points on the levels of another family `c'` gives a record on `c'` of the same broken trajectory
-(`IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseBrokenTrajectoryRecords`), which is
-unbroken when `w` is (`IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseTrajectoryRecords`)
+A record $`w` on the levels $`c` determines the point of its broken trajectory on every level $`a`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint`), continuously in $`w` and $`a`. Reading
+these points on the levels of another family $`c'` gives a record on $`c'` of the same broken
+trajectory
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseBrokenTrajectoryRecords)}`IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseBrokenTrajectoryRecords`),
+which is unbroken when $`w` is
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseTrajectoryRecords)}`IsAdaptedPseudoGradient.morseLevelPoint_comp_mem_morseTrajectoryRecords`)
 and has the same points on every level
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_morseLevelPoint_comp`). Reading back on `c`
-recovers `w`, so this is a homeomorphism between the two spaces of records
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsHomeomorph`). It preserves the
-points on all levels, hence the Moore paths of the broken trajectories
-(`IsAdaptedPseudoGradient.morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph`), and the unbroken
-trajectories.
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_morseLevelPoint_comp`). Reading back on
+$`c` recovers $`w`, so this is a homeomorphism between the two spaces of records
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsHomeomorph`). It preserves
+the points on all levels, hence the Moore paths of the broken trajectories
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph)}`IsAdaptedPseudoGradient.morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph`),
+and the unbroken trajectories.
 
 On the trajectory spaces between critical points
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), the change of levels
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph`) preserves the boundary
-(`morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`) and commutes
-with the composition maps (`morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp`,
-both in the namespace `TauCeti.IsAdaptedPseudoGradient`):
-the change of levels is an isomorphism of the families of compactified trajectory spaces with
-their faces, and twisting chain systems are carried along it.
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), the change of levels
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph`) preserves the
+boundary
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff)}`morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`)
+and commutes with the composition maps
+({forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp)}`morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp`,
+both in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`): the change of levels is an
+isomorphism of the families of compactified trajectory spaces with their faces, and twisting chain
+systems are carried along it.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsHomeomorph`: the records of broken
-  trajectories on two families of levels are homeomorphic.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph`: so are the trajectory
-  spaces between two critical points.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsHomeomorph`: the records of
+  broken trajectories on two families of levels are homeomorphic.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph`: so are the
+  trajectory spaces between two critical points.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph`,
-  `morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph`: the change of levels keeps the points of
-  a broken trajectory on all levels, and its Moore path.
-* `morseBrokenTrajectoryRecordsHomeomorph_mem_morseTrajectoryRecords_iff`: it keeps the unbroken
-  trajectories.
-* `morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`: on the
-  trajectory spaces it keeps the boundary.
-* `morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp`: it commutes with the
-  composition maps.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph)}`morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph)}`morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph`:
+  the change of levels keeps the points of a broken trajectory on all levels, and its Moore path.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecordsHomeomorph_mem_morseTrajectoryRecords_iff)}`morseBrokenTrajectoryRecordsHomeomorph_mem_morseTrajectoryRecords_iff`:
+  it keeps the unbroken trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff)}`morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`:
+  on the trajectory spaces it keeps the boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp)}`morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp`:
+  it commutes with the composition maps.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 6.
@@ -91,8 +98,8 @@ section Records
 
 variable {hX} {p r : M} {c : ι → ℝ} {c' : ι' → ℝ} {w : ι → M}
 
-/-- On levels strictly between `f r` and `f p` that avoid the critical values, the points of a
-recorded broken trajectory lie on its components. -/
+/-- On levels strictly between {lean}`f r` and {lean}`f p` that avoid the critical values, the
+points of a recorded broken trajectory lie on its components. -/
 private theorem morseLevelPoint_comp_chain (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hc' : ∀ i', c' i' ∈ Ioo (f r) (f p))
     (hreg' : ∀ i' (q : criticalPoints 𝓘(ℝ, E) f), c' i' ≠ f q) {k : ℕ} {x : Fin (k + 1) → M}
@@ -113,9 +120,10 @@ private theorem morseLevelPoint_comp_chain (hf : IsMorse 𝓘(ℝ, E) f)
     exact absurd hf' (hreg' i' ⟨x l, mem_criticalPoints_iff_mfderiv_eq_zero.2 (hxc l)⟩).symm
   · exact h
 
-/-- **Reading a recorded broken trajectory on other levels.** If `w` records a broken trajectory
-from `p` to `r` on levels dense between `f r` and `f p`, its points on levels `c'` strictly between
-`f r` and `f p` that avoid the critical values record the same broken trajectory on `c'`. -/
+/-- *Reading a recorded broken trajectory on other levels.* If {lean}`w` records a broken trajectory
+from {lean}`p` to {lean}`r` on levels dense between {lean}`f r` and {lean}`f p`, its points on
+levels {lean}`c'` strictly between {lean}`f r` and {lean}`f p` that avoid the critical values record
+the same broken trajectory on {lean}`c'`. -/
 theorem morseLevelPoint_comp_mem_morseBrokenTrajectoryRecords (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c)
     (hc' : ∀ i', c' i' ∈ Ioo (f r) (f p))
@@ -125,7 +133,7 @@ theorem morseLevelPoint_comp_mem_morseBrokenTrajectoryRecords (hf : IsMorse 𝓘
   exact hX.mem_morseBrokenTrajectoryRecords.2 ⟨k, x, z, hx0, hxk, hxc, hxne, hz,
     morseLevelPoint_comp_chain hf hdense hc' hreg' hx0 hxk hxc hxne hz hrec⟩
 
-/-- **Reading a recorded unbroken trajectory on other levels** gives a record of the same unbroken
+/-- *Reading a recorded unbroken trajectory on other levels* gives a record of the same unbroken
 trajectory. -/
 theorem morseLevelPoint_comp_mem_morseTrajectoryRecords (hf : IsMorse 𝓘(ℝ, E) f)
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hpr : p ≠ r)
@@ -142,9 +150,9 @@ theorem morseLevelPoint_comp_mem_morseTrajectoryRecords (hf : IsMorse 𝓘(ℝ, 
   obtain ⟨h, j, t, ht⟩ := hchain i'
   exact ⟨h, t, by simpa using ht⟩
 
-/-- **Reading a record on other levels keeps the points on all levels.** For records on levels
-dense between `f r` and `f p`, the record on `c'` of the broken trajectory recorded by `w` has the
-same point as `w` on every level. -/
+/-- *Reading a record on other levels keeps the points on all levels.* For records on levels dense
+between {lean}`f r` and {lean}`f p`, the record on {lean}`c'` of the broken trajectory recorded by
+{lean}`w` has the same point as {lean}`w` on every level. -/
 theorem morseLevelPoint_morseLevelPoint_comp (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hdense' : Ioo (f r) (f p) ⊆ closure (range c'))
     (hw : w ∈ hX.morseBrokenTrajectoryRecords p r c) (hc' : ∀ i', c' i' ∈ Ioo (f r) (f p))
@@ -163,10 +171,11 @@ theorem morseLevelPoint_morseLevelPoint_comp (hf : IsMorse 𝓘(ℝ, E) f)
   exact hX.morseLevelPoint_apply_level hf hdense' hw' i'
 
 variable (hX) in
-/-- **Changing the levels of the records of broken trajectories.** For two families of levels `c`
-and `c'` strictly between `f r` and `f p`, both dense there and avoiding the critical values,
-reading the points of a broken trajectory on the levels of `c'` is a homeomorphism from its records
-on `c` to its records on `c'`. Its inverse reads the points on the levels of `c`. -/
+/-- *Changing the levels of the records of broken trajectories.* For two families of levels
+{lean}`c` and {lean}`c'` strictly between {lean}`f r` and {lean}`f p`, both dense there and avoiding
+the critical values, reading the points of a broken trajectory on the levels of {lean}`c'` is a
+homeomorphism from its records on {lean}`c` to its records on {lean}`c'`. Its inverse reads the
+points on the levels of {lean}`c`. -/
 noncomputable def morseBrokenTrajectoryRecordsHomeomorph (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hdense' : Ioo (f r) (f p) ⊆ closure (range c'))
     (hc : ∀ i, c i ∈ Ioo (f r) (f p)) (hreg : ∀ i (q : criticalPoints 𝓘(ℝ, E) f), c i ≠ f q)
@@ -210,7 +219,7 @@ theorem morseBrokenTrajectoryRecordsHomeomorph_symm :
       hX.morseBrokenTrajectoryRecordsHomeomorph hf hdense' hdense hc' hreg' hc hreg :=
   (rfl)
 
-/-- **A change of levels keeps the points of a broken trajectory on all levels.** -/
+/-- *A change of levels keeps the points of a broken trajectory on all levels.* -/
 theorem morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph
     (w : hX.morseBrokenTrajectoryRecords p r c) :
     hX.morseLevelPoint p r c'
@@ -218,7 +227,7 @@ theorem morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph
       hX.morseLevelPoint p r c w :=
   morseLevelPoint_morseLevelPoint_comp hf hdense hdense' w.property hc' hreg'
 
-/-- **A change of levels keeps the Moore path of a broken trajectory.** -/
+/-- *A change of levels keeps the Moore path of a broken trajectory.* -/
 @[simp]
 theorem morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph
     (w : hX.morseBrokenTrajectoryRecords p r c) :
@@ -229,7 +238,7 @@ theorem morseLevelPath_morseBrokenTrajectoryRecordsHomeomorph
     rw [morseLevelPath_apply, morseLevelPath_apply,
       morseLevelPoint_morseBrokenTrajectoryRecordsHomeomorph]
 
-/-- **A change of levels keeps the unbroken trajectories**, between distinct critical points. -/
+/-- *A change of levels keeps the unbroken trajectories*, between distinct critical points. -/
 theorem morseBrokenTrajectoryRecordsHomeomorph_mem_morseTrajectoryRecords_iff
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hpr : p ≠ r)
     (w : hX.morseBrokenTrajectoryRecords p r c) :
@@ -255,7 +264,7 @@ variable {c : ι → ℝ} {c' : ι' → ℝ} (hf : IsMorse 𝓘(ℝ, E) f)
   (hc' : ∀ i' (x : criticalPoints 𝓘(ℝ, E) f), c' i' ≠ f x)
 
 /-- The change of levels of the records of broken trajectories between two critical points, on the
-levels of `c` and of `c'` between their values. -/
+levels of {lean}`c` and of {lean}`c'` between their values. -/
 private noncomputable abbrev recordsHomeomorph (x y : criticalPoints 𝓘(ℝ, E) f) :
     hX.morseBrokenTrajectoryRecords x y ((c ⁻¹' Ioo (f y) (f x)).domRestrict c) ≃ₜ
       hX.morseBrokenTrajectoryRecords x y ((c' ⁻¹' Ioo (f y) (f x)).domRestrict c') :=
@@ -270,10 +279,11 @@ private theorem recordsHomeomorph_symm (x y : criticalPoints 𝓘(ℝ, E) f) :
       hX.recordsHomeomorph hf hdense' hdense hc' hc x y :=
   (rfl)
 
-/-- **Changing the levels of the trajectory spaces.** For two families of levels `c` and `c'`,
-dense between any two critical values and avoiding the critical values, reading the points of a
-broken trajectory on the levels of `c'` is a homeomorphism from the trajectory space from `x` to
-`y` on the levels of `c` to the one on the levels of `c'`. -/
+/-- *Changing the levels of the trajectory spaces.* For two families of levels {lean}`c` and
+{lean}`c'`, dense between any two critical values and avoiding the critical values, reading the
+points of a broken trajectory on the levels of {lean}`c'` is a homeomorphism from the trajectory
+space from {lean}`x` to {lean}`y` on the levels of {lean}`c` to the one on the levels of {lean}`c'`.
+-/
 noncomputable def morseBrokenTrajectorySpaceHomeomorph (x y : criticalPoints 𝓘(ℝ, E) f) :
     hX.morseBrokenTrajectorySpace c x y ≃ₜ hX.morseBrokenTrajectorySpace c' x y where
   toFun w := ⟨hX.recordsHomeomorph hf hdense hdense' hc hc' x y
@@ -319,7 +329,7 @@ theorem coe_morseBrokenTrajectorySpaceHomeomorph_apply (w : hX.morseBrokenTrajec
         (c' ⁻¹' Ioo (f y) (f x)).domRestrict c' :=
   (rfl)
 
-/-- **The change of levels of the trajectory spaces keeps the Moore paths** of the broken
+/-- *The change of levels of the trajectory spaces keeps the Moore paths* of the broken
 trajectories. -/
 @[simp]
 theorem morseLevelPath_morseBrokenTrajectorySpaceHomeomorph
@@ -339,7 +349,7 @@ theorem morseBrokenTrajectorySpaceHomeomorph_symm :
       hX.morseBrokenTrajectorySpaceHomeomorph hf hdense' hdense hc' hc x y :=
   (rfl)
 
-/-- **The change of levels keeps the boundary of the trajectory spaces**: a broken trajectory is
+/-- *The change of levels keeps the boundary of the trajectory spaces*: a broken trajectory is
 unbroken on the new levels exactly when it is on the old ones. -/
 theorem morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff
     (w : hX.morseBrokenTrajectorySpace c x y) :
@@ -358,7 +368,7 @@ theorem morseBrokenTrajectorySpaceHomeomorph_mem_morseBrokenTrajectorySpaceBound
     (mem_morseBrokenTrajectorySpace.1 w.property).1
     (inclusion (morseBrokenTrajectorySpace_subset _ _) w)
 
-/-- **The change of levels commutes with the composition maps of the trajectory spaces**: the
+/-- *The change of levels commutes with the composition maps of the trajectory spaces*: the
 record on the new levels of a concatenation of broken trajectories is the concatenation of their
 records on the new levels. -/
 theorem morseBrokenTrajectorySpaceHomeomorph_morseBrokenTrajectorySpaceComp

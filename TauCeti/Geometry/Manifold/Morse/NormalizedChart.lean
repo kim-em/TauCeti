@@ -13,55 +13,59 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 public import TauCeti.Geometry.Manifold.Morse.Lemma
 public import TauCeti.Geometry.Manifold.Morse.ModelTransport
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized Morse charts
 
-A `TauCeti.MorseChart` writes a function near a nondegenerate critical point as
-`f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²` with unordered weights `wᵢ = ±1`. This file reorders
-the coordinates so that the negative weights come first, divides by `√2`, and takes Euclidean
-coordinates. The result is a partial diffeomorphism `ψ` onto an open subset of
-`EuclideanSpace ℝ (Fin m)`, `m = dim M`, centred at the critical point, in which
+A {name}`TauCeti.MorseChart` writes a function near a nondegenerate critical point as
+$`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2` with unordered weights $`w_i = \pm1`. This file
+reorders the coordinates so that the negative weights come first, divides by $`\sqrt{2}`, and takes
+Euclidean coordinates. The result is a partial diffeomorphism $`\psi` onto an open subset of
+{forward_lean}`EuclideanSpace ℝ (Fin m)`, $`m = \dim M`, centred at the critical point, in which
 
-`f y = f x - Σ_{i < λ} (ψ y)ᵢ² + Σ_{i ≥ λ} (ψ y)ᵢ²`
+$`f(y) = f(x) - \sum_{i < \lambda} \psi(y)_i^2 + \sum_{i \ge \lambda} \psi(y)_i^2`
 
-on the whole source, where `λ` is the manifold Morse index. Through the boundaryless model
+on the whole source, where $`\lambda` is the manifold Morse index. Through the boundaryless model
 transport this holds for every boundaryless model, not only for self-modelled manifolds. This is
 the coordinate form in which handles are attached to sublevel sets.
 
-As a first application, a nondegenerate critical point of index `0` is a strict local minimum,
-and one of index `dim M` is a strict local maximum. For every other index, there are curves
-through the critical point, smooth near the parameter `0`, along which `f` takes values below and
+As a first application, a nondegenerate critical point of index $`0` is a strict local minimum,
+and one of index $`\dim M` is a strict local maximum. For every other index, there are curves
+through the critical point, smooth near the parameter $`0`, along which $`f` takes values below and
 above the critical value; in dimension two this is the index-one saddle model
-`f = f x - u² + v²`.
+$`f = f x - u^2 + v^2`.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.normalizedCoord`: the reordered, rescaled Euclidean coordinates of a Morse
-  chart, with `TauCeti.MorseChart.inner_normalizedCoord`: their Euclidean inner product is half
-  the dot product of the chart coordinates.
-* `TauCeti.MorseChart.normalizedChart`: a Morse chart as a partial diffeomorphism into Euclidean
-  space, with `TauCeti.MorseChart.eq_quadratic_normalizedChart` its sum-of-squares equation and
-  `TauCeti.MorseChart.abs_sub_le_norm_normalizedChart_sq` the resulting bound
-  `|f y - f x| ≤ ‖ψ y‖²`.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`: the normalized
-  Morse lemma on a manifold with an arbitrary boundaryless model.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart_subset`: a
+* {forward}`TauCeti.MorseChart.normalizedCoord`: the reordered, rescaled Euclidean coordinates of a
+  Morse chart, with {forward}`TauCeti.MorseChart.inner_normalizedCoord`: their Euclidean inner
+  product is half the dot product of the chart coordinates.
+* {forward}`TauCeti.MorseChart.normalizedChart`: a Morse chart as a partial diffeomorphism into
+  Euclidean space, with {forward}`TauCeti.MorseChart.eq_quadratic_normalizedChart` its
+  sum-of-squares equation and {forward}`TauCeti.MorseChart.abs_sub_le_norm_normalizedChart_sq` the
+  resulting bound $`|f(y) - f(x)| \le \|\psi(y)\|^2`.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart`: the
+  normalized Morse lemma on a manifold with an arbitrary boundaryless model.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart_subset`: a
   normalized Morse chart with source inside a prescribed neighbourhood of the critical point.
-* `TauCeti.exists_pairwise_disjoint_normalized_morseCharts`: normalized Morse charts with pairwise
-  disjoint sources at finitely many nondegenerate critical points of a Hausdorff manifold.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_saddle_chart_of_finrank_eq_two`: the
+* {forward}`TauCeti.exists_pairwise_disjoint_normalized_morseCharts`: normalized Morse charts with
+  pairwise disjoint sources at finitely many nondegenerate critical points of a Hausdorff manifold.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_saddle_chart_of_finrank_eq_two`: the
   index-one normal form in dimension two.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.exists_saddle_curves`: curves through a critical
-  point of index strictly between `0` and `dim M`, smooth near it, along which the function is
-  below and above its critical value.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_zero` and
-  `TauCeti.IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_finrank`:
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_saddle_curves`: curves through a
+  critical point of index strictly between $`0` and $`\dim M`, smooth near it, along which the
+  function is below and above its critical value.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_zero`
+  and
+  {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_finrank`:
   strict local extrema at critical points of extreme index.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 2.2.
 -/
 
@@ -79,8 +83,8 @@ namespace MorseChart
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {f : M → ℝ} {x : M}
   (φ : MorseChart E f x)
 
-/-- Sorting the coordinates of a Morse chart by weight puts the `λ` negative weights first,
-where `λ` is the Morse index. -/
+/-- Sorting the coordinates of a Morse chart by weight puts the $`\lambda` negative weights first,
+where $`\lambda` is the Morse index. -/
 theorem weight_sort_apply (i : Fin (Module.finrank ℝ E)) :
     φ.weight (Tuple.sort φ.weight i) =
       if i.val < manifoldMorseIndex 𝓘(ℝ, E) f x then -1 else 1 := by
@@ -100,23 +104,23 @@ theorem weight_sort_apply (i : Fin (Module.finrank ℝ E)) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- The normalized linear coordinates of a Morse chart: the coordinates `L` of the chart, sorted
-so that the negative weights come first, divided by `√2`, and read in Euclidean space. -/
+/-- The normalized linear coordinates of a Morse chart: the coordinates $`L` of the chart, sorted
+so that the negative weights come first, divided by $`\sqrt{2}`, and read in Euclidean space. -/
 noncomputable def normalizedCoord : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
   (φ.coord.trans ((LinearEquiv.funCongrLeft ℝ ℝ (Tuple.sort φ.weight)).trans
     ((LinearEquiv.smulOfNeZero ℝ _ (√2)⁻¹ (by positivity)).trans
       (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm.toLinearEquiv)))
     |>.toContinuousLinearEquiv
 
-/-- The `i`-th normalized coordinate is the `σ i`-th chart coordinate divided by `√2`, where `σ`
-sorts the weights increasingly. -/
+/-- The {lean}`i`-th normalized coordinate is the $`\sigma i`-th chart coordinate divided by
+$`\sqrt{2}`, where $`\sigma` sorts the weights increasingly. -/
 @[simp]
 theorem normalizedCoord_apply (v : E) (i : Fin (Module.finrank ℝ E)) :
     φ.normalizedCoord v i = (√2)⁻¹ * φ.coord v (Tuple.sort φ.weight i) := by
   simp [normalizedCoord, LinearEquiv.funCongrLeft_apply]
 
-/-- In normalized coordinates the quadratic form `(1/2) Σᵢ wᵢ (L v)ᵢ²` of a Morse chart is the
-signed sum of squares of its Morse index. -/
+/-- In normalized coordinates the quadratic form $`(1/2) \Sigma_i w_i (L v)_i^2` of a Morse chart is
+the signed sum of squares of its Morse index. -/
 theorem sum_ite_mul_normalizedCoord_sq (v : E) :
     ∑ i, (if i.val < manifoldMorseIndex 𝓘(ℝ, E) f x then -1 else 1) *
         φ.normalizedCoord v i ^ 2 =
@@ -140,8 +144,8 @@ theorem inner_normalizedCoord (a b : E) :
   ring
 
 /-- A Morse chart in normalized coordinates, as a partial diffeomorphism onto an open subset of
-Euclidean space. In these coordinates `f` is `f x` plus the signed sum of squares of its Morse
-index (`TauCeti.MorseChart.eq_quadratic_normalizedChart`). -/
+Euclidean space. In these coordinates {lean}`f` is {lean}`f x` plus the signed sum of squares of its
+Morse index ({forward}`TauCeti.MorseChart.eq_quadratic_normalizedChart`). -/
 noncomputable def normalizedChart :
     PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) M
       (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ∞ where
@@ -182,23 +186,23 @@ theorem normalizedChart_symm_apply (v : EuclideanSpace ℝ (Fin (Module.finrank 
 theorem normalizedChart_apply_self : φ.normalizedChart x = 0 := by
   simp
 
-/-- The critical point is the only point of the source with normalized coordinates `0`. -/
+/-- The critical point is the only point of the source with normalized coordinates $`0`. -/
 theorem normalizedChart_eq_zero_iff {y : M} (hy : y ∈ φ.toChart.source) :
     φ.normalizedChart y = 0 ↔ y = x := by
   rw [normalizedChart_apply, map_eq_zero_iff _ φ.normalizedCoord.injective,
     φ.toChart_eq_zero_iff hy]
 
-/-- **The normalized Morse lemma.** On the whole source of a Morse chart,
-`f y = f x - Σ_{i < λ} (ψ y)ᵢ² + Σ_{i ≥ λ} (ψ y)ᵢ²` in the normalized chart `ψ`, where `λ` is the
-Morse index. -/
+/-- *The normalized Morse lemma.* On the whole source of a Morse chart,
+$`f(y) = f(x) - \sum_{i < \lambda} \psi(y)_i^2 + \sum_{i \ge \lambda} \psi(y)_i^2` in the normalized
+chart $`\psi`, where $`\lambda` is the Morse index. -/
 theorem eq_quadratic_normalizedChart {y : M} (hy : y ∈ φ.toChart.source) :
     f y = f x + ∑ i, (if i.val < manifoldMorseIndex 𝓘(ℝ, E) f x then -1 else 1) *
       φ.normalizedChart y i ^ 2 := by
   rw [normalizedChart_apply, sum_ite_mul_normalizedCoord_sq, φ.eq_quadratic y hy]
 
-/-- On the source of a Morse chart, `f` differs from its critical value by at most the squared
-norm of the normalized coordinates: `|f y - f x| ≤ ‖ψ y‖²`, with equality on the coordinate axes
-of `ψ`. -/
+/-- On the source of a Morse chart, {lean}`f` differs from its critical value by at most the squared
+norm of the normalized coordinates: $`|f(y) - f(x)| \le \|\psi(y)\|^2`, with equality on the
+coordinate axes of $`\psi`. -/
 theorem abs_sub_le_norm_normalizedChart_sq {y : M} (hy : y ∈ φ.toChart.source) :
     |f y - f x| ≤ ‖φ.normalizedChart y‖ ^ 2 := by
   rw [φ.eq_quadratic_normalizedChart hy, add_sub_cancel_left, EuclideanSpace.real_norm_sq_eq]
@@ -211,14 +215,14 @@ variable [FiniteDimensional ℝ E] {H M : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] {f : M → ℝ} {x : M}
 
-/-- **The normalized Morse lemma on a manifold.** At a nondegenerate critical point `x` of a
-function `f` which is smooth near `x`, on a manifold with a boundaryless model, there is a partial
-diffeomorphism `ψ` onto an open subset of `EuclideanSpace ℝ (Fin m)`, `m = dim M`, with
-`ψ x = 0` and
+/-- *The normalized Morse lemma on a manifold.* At a nondegenerate critical point {lean}`x` of a
+function {lean}`f` which is smooth near {lean}`x`, on a manifold with a boundaryless model, there is
+a partial diffeomorphism $`\psi` onto an open subset of {forward_lean}`EuclideanSpace ℝ (Fin m)`,
+$`m = \dim M`, with $`\psi x = 0` and
 
-`f y = f x - Σ_{i < λ} (ψ y)ᵢ² + Σ_{i ≥ λ} (ψ y)ᵢ²`
+$`f(y) = f(x) - \sum_{i < \lambda} \psi(y)_i^2 + \sum_{i \ge \lambda} \psi(y)_i^2`
 
-on its whole source, where `λ` is the manifold Morse index of `f` at `x`. -/
+on its whole source, where $`\lambda` is the manifold Morse index of {lean}`f` at {lean}`x`. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint I f x) :
@@ -253,14 +257,14 @@ theorem IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart
     rw [BoundarylessModel.manifoldMorseIndex_eq, hx', ← hcoe] at hq
     simpa only [comp_apply, Homeomorph.symm_apply_apply, hx'] using hq
 
-/-- **The normalized Morse lemma in a prescribed neighbourhood.** At a nondegenerate critical
-point `x` of a function `f` which is smooth near `x`, every neighbourhood `U` of `x` contains the
-source of a normalized Morse chart: a partial diffeomorphism `ψ` onto an open subset of
-`EuclideanSpace ℝ (Fin m)`, `m = dim M`, with `ψ x = 0` and
+/-- *The normalized Morse lemma in a prescribed neighbourhood.* At a nondegenerate critical point
+{lean}`x` of a function {lean}`f` which is smooth near {lean}`x`, every neighbourhood {lean}`U` of
+{lean}`x` contains the source of a normalized Morse chart: a partial diffeomorphism $`\psi` onto an
+open subset of {forward_lean}`EuclideanSpace ℝ (Fin m)`, $`m = \dim M`, with $`\psi x = 0` and
 
-`f y = f x - Σ_{i < λ} (ψ y)ᵢ² + Σ_{i ≥ λ} (ψ y)ᵢ²`
+$`f(y) = f(x) - \sum_{i < \lambda} \psi(y)_i^2 + \sum_{i \ge \lambda} \psi(y)_i^2`
 
-on its whole source, where `λ` is the manifold Morse index of `f` at `x`. -/
+on its whole source, where $`\lambda` is the manifold Morse index of {lean}`f` at {lean}`x`. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart_subset
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint I f x) {U : Set M} (hU : U ∈ 𝓝 x) :
@@ -276,10 +280,10 @@ theorem IsManifoldNondegenerateCriticalPoint.exists_normalized_morseChart_subset
   · simp only [PartialDiffeomorph.restrOpen_source] at hy
     simpa using hψ y hy.1
 
-/-- **Disjoint normalized Morse charts.** At finitely many nondegenerate critical points of a
+/-- *Disjoint normalized Morse charts.* At finitely many nondegenerate critical points of a
 function on a Hausdorff manifold, smooth near each of them, there are normalized Morse charts with
 pairwise disjoint sources, each inside a prescribed neighbourhood of its centre. The charts are
-indexed by the points of the finite set `S`. -/
+indexed by the points of the finite set {lean}`S`. -/
 theorem exists_pairwise_disjoint_normalized_morseCharts [T2Space M] {S : Set M} (hS : S.Finite)
     (hf : ∀ x ∈ S, ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : ∀ x ∈ S, IsManifoldNondegenerateCriticalPoint I f x) {U : M → Set M}
@@ -300,9 +304,9 @@ theorem exists_pairwise_disjoint_normalized_morseCharts [T2Space M] {S : Set M} 
     ((hψ p).2.1.trans inter_subset_right) ((hψ q).2.1.trans inter_subset_right)
 
 omit [FiniteDimensional ℝ E] in
-/-- **The two-dimensional saddle normal form.** At a nondegenerate critical point of index one
-on a two-dimensional manifold, there are smooth Euclidean coordinates `(u, v)` centred at the
-point in which `f = f x - u² + v²` on the whole chart source. -/
+/-- *The two-dimensional saddle normal form.* At a nondegenerate critical point of index one
+on a two-dimensional manifold, there are smooth Euclidean coordinates $`(u, v)` centred at the
+point in which $`f = f x - u^2 + v^2` on the whole chart source. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_saddle_chart_of_finrank_eq_two
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint I f x) (hdim : Module.finrank ℝ E = 2)
@@ -322,10 +326,10 @@ theorem IsManifoldNondegenerateCriticalPoint.exists_saddle_chart_of_finrank_eq_t
   ring
 
 omit [FiniteDimensional ℝ E] in
-/-- At a nondegenerate critical point whose Morse index is neither `0` nor `dim M`, there are two
-curves through the critical point, smooth near the parameter `0`, along which the function is
+/-- At a nondegenerate critical point whose Morse index is neither $`0` nor $`\dim M`, there are two
+curves through the critical point, smooth near the parameter $`0`, along which the function is
 strictly below, respectively strictly above, its critical value at every sufficiently small nonzero
-parameter. The curves are defined on all of `ℝ`. -/
+parameter. The curves are defined on all of $`\mathbb{R}`. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_saddle_curves
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint I f x) (hpos : 0 < manifoldMorseIndex I f x)
@@ -356,7 +360,7 @@ theorem IsManifoldNondegenerateCriticalPoint.exists_saddle_curves
     simp [i1, EuclideanSpace.single, PiLp.single_apply, hle]
     nlinarith [sq_pos_of_ne_zero ht0]
 
-/-- At a nondegenerate critical point of Morse index `0` of a function smooth near it, on a
+/-- At a nondegenerate critical point of Morse index $`0` of a function smooth near it, on a
 manifold with a boundaryless model, the function has a strict local minimum. -/
 theorem IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_zero
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)
@@ -375,7 +379,7 @@ theorem IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex
   simp only [Nat.not_lt_zero, ite_false, one_mul]
   exact Finset.sum_pos' (fun j _ ↦ sq_nonneg _) ⟨i, Finset.mem_univ _, by positivity⟩
 
-/-- At a nondegenerate critical point of Morse index `dim M` of a function smooth near it, on a
+/-- At a nondegenerate critical point of Morse index $`\dim M` of a function smooth near it, on a
 manifold with a boundaryless model, the function has a strict local maximum. -/
 theorem IsManifoldNondegenerateCriticalPoint.eventually_lt_of_manifoldMorseIndex_eq_finrank
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ) ∞ f y)

@@ -10,60 +10,67 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Dynamics.Flow.Lyapunov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation near the broken ends of a Morse–Smale pair, read through crossing times
 
-Let `X₀` and `X₁` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a
-compact manifold, forming a Morse–Smale pair, with orientation data `𝔬₀` and `𝔬₁`, and `p`, `r`
-critical points with `ind p = ind r + 1`. The intersection `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is
-one-dimensional, oriented at each point by
-`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`, and its compactification, built from
-records in `M × M × M` (`TauCeti.IsAdaptedPseudoGradient.pairRecord`), has the records of the
-configurations broken at the source and at the target as endpoints. This file turns the sign
-criteria of `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction` into orders along `S` near
-these endpoints, through the times at which the orbits cross the levels of the records.
+Let $`X_0` and $`X_1` be Morse–Smale pseudo-gradients adapted to Morse functions $`f_0` and $`f_1`
+on a compact manifold, forming a Morse–Smale pair, with orientation data $`\mathfrak{o}_0` and
+$`\mathfrak{o}_1`, and $`p`, $`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`. The intersection
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)` is one-dimensional, oriented at each point by
+{name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`, and its compactification, built
+from records in $`M \times M \times M` ({name}`TauCeti.IsAdaptedPseudoGradient.pairRecord`), has the
+records of the configurations broken at the source and at the target as endpoints. This file turns
+the sign criteria of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction` into orders
+along $`S` near these endpoints, through the times at which the orbits cross the levels of the
+records.
 
-* **At the source.** Near the record of a configuration `(a, z, y)` broken at the source, the
-  middle components `w` of the records lie below the level `c₀` of the record, and their
-  `X₀`-orbits cross it at times `σ(w) → -∞`
-  (`IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet`). At such `w`, some positive vector
-  of the tangent line of `S` is one along which `ε f₀ ∘ Φ_{σ(w)}` increases, `ε` being the sign of
-  the configuration. Since `f₀ ∘ Φ_{σ(w)}` exceeds its value `c₀` at `w` exactly at the points
-  crossing the level later than `w` (`Flow.lt_levelCrossingTime_iff`,
-  `Flow.levelCrossingTime_lt_iff`), near `w` the function `ε σ` orders `S` as any function
-  increasing along the orientation does
-  (`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet`).
-* **At the target.** Near the record of a configuration broken at the target, the
-  `X₁`-orbits cross the level `c₁` at times `τ(w) → ∞`
-  (`IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet`), and `ε τ` orders `S` near `w` as
-  the orientation does
-  (`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet`).
+* *At the source.* Near the record of a configuration $`(a, z, y)` broken at the source, the middle
+  components $`w` of the records lie below the level $`c_0` of the record, and their $`X_0`-orbits
+  cross it at times $`\sigma(w) \to -\infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet)}`IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet`).
+  At such $`w`, some positive vector of the tangent line of $`S` is one along which
+  $`\varepsilon f_0 \circ \Phi_{\sigma(w)}` increases, $`\varepsilon` being the sign of the
+  configuration. Since $`f_0 \circ \Phi_{\sigma(w)}` exceeds its value $`c_0` at $`w` exactly at the
+  points crossing the level later than $`w` ({name}`Flow.lt_levelCrossingTime_iff`,
+  {name}`Flow.levelCrossingTime_lt_iff`), near $`w` the function $`\varepsilon \sigma` orders $`S`
+  as any function increasing along the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet)}`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet`).
+* *At the target.* Near the record of a configuration broken at the target, the $`X_1`-orbits cross
+  the level $`c_1` at times $`\tau(w) \to \infty`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet)}`IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet`),
+  and $`\varepsilon \tau` orders $`S` near $`w` as the orientation does
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet)}`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet`).
 
 The positive tangent vectors come from vectors of the kernels of the comparison maps converging to
 the limiting kernel, of which the orientation is computed in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken` and
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.TargetBroken`, through
-`TauCeti.eventually_exists_basis_orientation_eq_and_pos`. The oriented count of the endpoints,
-from these orders, is in `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SourceBroken` and
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.TargetBroken`, through
+{name}`TauCeti.eventually_exists_basis_orientation_eq_and_pos`. The oriented count of the endpoints,
+from these orders, is in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet`,
-  `IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet`: the crossing times tend to `∓∞` at
-  the records of broken configurations.
-* `IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet`,
-  `IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet`: near these
-  records, the signed crossing time orders the intersection as its orientation does.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet)}`IsMorseSmalePair.tendsto_of_mem_morseSourceBrokenPairSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet)}`IsMorseSmalePair.tendsto_of_mem_morseTargetBrokenPairSet`:
+  the crossing times tend to $`\mp\infty` at the records of broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet)}`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet)}`IsMorseSmalePair.eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet`:
+  near these records, the signed crossing time orders the intersection as its orientation does.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the moduli spaces at their broken ends)
   and §4.1 (continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6.
 -/
 
@@ -98,11 +105,11 @@ variable (h : IsMorseSmalePair hX₀ hX₁) (h₀ : hX₀.IsMorseSmale) (h₁ : 
   (hc₁ : f₁ r < c₁) (hgap₁ : ∀ x ∈ criticalPoints 𝓘(ℝ, E) f₁, f₁ r < f₁ x → c₁ < f₁ x)
 
 include hc₀ hgap₀ in
-/-- **Crossing times near a configuration broken at the source.** At the records `w` of points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` tending to the record of a configuration `(a, z, y)` broken at the
-source, the middle component `w.2.1` lies below the level `c₀`, its `X₀`-orbit crosses `c₀` at a
-time `σ → -∞`, and the crossing point tends to the point `a₁` of the trajectory through `z` on the
-level `c₀`. -/
+/-- *Crossing times near a configuration broken at the source.* At the records $`w` of points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` tending to the record of a configuration $`(a, z, y)` broken at
+the source, the middle component $`\operatorname{pr}_2(w)` lies below the level {lean}`c₀`, its
+{lean}`X₀`-orbit crosses {lean}`c₀` at a time $`\sigma \to -\infty`, and the crossing point tends to
+the point $`a_1` of the trajectory through $`z` on the level {lean}`c₀`. -/
 theorem tendsto_of_mem_morseSourceBrokenPairSet {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ hX₀.morseSourceBrokenPairSet hX₁ p r) :
     Tendsto (fun w : M × M × M ↦ Flow.levelCrossingTime hX₀.flow f₀ c₀ w.2.1)
@@ -145,11 +152,12 @@ theorem tendsto_of_mem_morseSourceBrokenPairSet {x : criticalPoints 𝓘(ℝ, E)
   simpa only [Flow.map_neg_apply_map] using hw
 
 include h h₀ hf₀ hind hc₀ hgap₀ in
-/-- **The orientation near a configuration broken at the source, read through the crossing time.**
-Let `x = (a, z, y)` be a configuration broken at the source. At the records `w` of points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` near its record, the orbit of `w.2.1` crosses the level `c₀` at a time
-`σ`, and some positive vector of the kernel of the comparison map at `w.2.1` is one along which
-`ε f₀ ∘ Φ_σ` increases, `ε` being the sign of the configuration. -/
+/-- *The orientation near a configuration broken at the source, read through the crossing time.* Let
+$`x = (a, z, y)` be a configuration broken at the source. At the records $`w` of points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` near its record, the orbit of $`\operatorname{pr}_2(w)` crosses
+the level {lean}`c₀` at a time $`\sigma`, and some positive vector of the kernel of the comparison
+map at $`\operatorname{pr}_2(w)` is one along which $`\varepsilon f_0 \circ \Phi_{\sigma}`
+increases, $`\varepsilon` being the sign of the configuration. -/
 private theorem eventually_exists_basis_of_mem_morseSourceBrokenPairSet
     {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M} (hx : x ∈ hX₀.morseSourceBrokenPairSet hX₁ p r) :
     ∀ᶠ w in 𝓝[hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)]
@@ -210,11 +218,11 @@ private theorem eventually_exists_basis_of_mem_morseSourceBrokenPairSet
   simpa only [← Int.cast_mul, hε, neg_neg] using this
 
 include hc₁ hgap₁ in
-/-- **Crossing times near a configuration broken at the target.** At the records `w` of points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` tending to the record of a configuration `(b, y, z)` broken at the
-target, the middle component `w.2.1` lies above the level `c₁`, its `X₁`-orbit crosses `c₁` at a
-time `τ → ∞`, and the crossing point tends to the point `a₂` of the trajectory through `z` on the
-level `c₁`. -/
+/-- *Crossing times near a configuration broken at the target.* At the records $`w` of points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` tending to the record of a configuration $`(b, y, z)` broken at
+the target, the middle component $`\operatorname{pr}_2(w)` lies above the level {lean}`c₁`, its
+{lean}`X₁`-orbit crosses {lean}`c₁` at a time $`\tau \to \infty`, and the crossing point tends to
+the point $`a_2` of the trajectory through $`z` on the level {lean}`c₁`. -/
 theorem tendsto_of_mem_morseTargetBrokenPairSet {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ hX₀.morseTargetBrokenPairSet hX₁ p r) :
     Tendsto (fun w : M × M × M ↦ Flow.levelCrossingTime hX₁.flow f₁ c₁ w.2.1)
@@ -257,11 +265,12 @@ theorem tendsto_of_mem_morseTargetBrokenPairSet {x : criticalPoints 𝓘(ℝ, E)
     hw hz₀, hz₀, hev.mono fun _ h ↦ h.1⟩
 
 include h h₁ hf₀ hf₁ hind hc₁ hgap₁ in
-/-- **The orientation near a configuration broken at the target, read through the crossing time.**
-Let `x = (b, y, z)` be a configuration broken at the target. At the records `w` of points of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(r)` near its record, the `X₁`-orbit of `w.2.1` crosses the level `c₁` at a
-time `τ`, and some positive vector of the kernel of the comparison map at `w.2.1` is one along which
-`ε f₁ ∘ Ψ_τ` increases, `ε` being the sign of the configuration. -/
+/-- *The orientation near a configuration broken at the target, read through the crossing time.* Let
+$`x = (b, y, z)` be a configuration broken at the target. At the records $`w` of points of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` near its record, the {lean}`X₁`-orbit of $`\operatorname{pr}_2(w)`
+crosses the level {lean}`c₁` at a time $`\tau`, and some positive vector of the kernel of the
+comparison map at $`\operatorname{pr}_2(w)` is one along which $`\varepsilon f_1 \circ \Psi_{\tau}`
+increases, $`\varepsilon` being the sign of the configuration. -/
 private theorem eventually_exists_basis_of_mem_morseTargetBrokenPairSet
     {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M} (hx : x ∈ hX₀.morseTargetBrokenPairSet hX₁ p r) :
     ∀ᶠ w in 𝓝[hX₀.pairRecord hX₁ c₀ c₁ '' (hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet r)]
@@ -315,12 +324,13 @@ private theorem eventually_exists_basis_of_mem_morseTargetBrokenPairSet
         (𝔬₁.orientation r) e₀ hw (hev.mono fun _ h ↦ h.1) hT hz₀ hv
   simpa only [← Int.cast_mul, hε] using this
 
-/-- **The crossing time orders the intersection near a point.** Let `g` be increasing along the
-orientation of `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)`, `z` a point of `S`, and `σ` the time at which the
-orbits of a pseudo-gradient `Y` adapted to `f` cross a level `c`. If near `z` in `S` these orbits
-cross `c` with `f` strictly decreasing along them, and `ε f ∘ Ψ_{σ z}` increases along a positive
-vector of the tangent line of `S` at `z`, `ε = ± 1`, then near `z` the function `ε σ` orders `S`
-as `g z` does. -/
+/-- *The crossing time orders the intersection near a point.* Let {lean}`g` be increasing along the
+orientation of $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)`, {lean}`z` a point of $`S`, and $`\sigma` the
+time at which the orbits of a pseudo-gradient {lean}`Y` adapted to {lean}`f` cross a level
+{lean}`c`. If near {lean}`z` in $`S` these orbits cross {lean}`c` with {lean}`f` strictly decreasing
+along them, and $`\varepsilon f \circ \Psi_{\sigma z}` increases along a positive vector of the
+tangent line of $`S` at {lean}`z`, $`\varepsilon = \pm 1`, then near {lean}`z` the function
+$`\varepsilon \sigma` orders $`S` as {lean}`g z` does. -/
 private theorem eventually_mul_levelCrossingTime_lt_iff {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart r)
       hf₀ (𝔬₀.orientation p) (𝔬₁.orientation r) (hind.trans (add_comm _ _)) g)
@@ -356,11 +366,12 @@ private theorem eventually_mul_levelCrossingTime_lt_iff {g : M → M → ℝ}
   exact ⟨Flow.lt_levelCrossingTime_iff hanti' hcross', Flow.levelCrossingTime_lt_iff hanti' hcross'⟩
 
 include h h₀ hf₀ hind hc₀ hgap₀ in
-/-- **Near a configuration broken at the source, the crossing time orders the arcs.** Let
-`g z` be functions increasing along the orientation of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` at each of its
-points `z`. At the records `w` near the record of a configuration broken at the source, of sign `ε`,
-the function `ε σ`, `σ` the time at which the `X₀`-orbit crosses the level `c₀`, orders the
-intersection near `w.2.1` as `g w.2.1` does. -/
+/-- *Near a configuration broken at the source, the crossing time orders the arcs.* Let $`g(z)` be
+functions increasing along the orientation of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` at each of its
+points $`z`. At the records $`w` near the record of a configuration broken at the source, of sign
+$`\varepsilon`, the function $`\varepsilon \sigma`, $`\sigma` the time at which the {lean}`X₀`-orbit
+crosses the level {lean}`c₀`, orders the intersection near $`\operatorname{pr}_2(w)` as
+$`g(\operatorname{pr}_2(w))` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart r)
       hf₀ (𝔬₀.orientation p) (𝔬₁.orientation r) (hind.trans (add_comm _ _)) g)
@@ -389,11 +400,12 @@ theorem eventually_eventually_mul_lt_iff_of_mem_morseSourceBrokenPairSet {g : M 
   exact hX₀.strictAnti_flow_and_exists_flow_eq_of_mem_unstableSet hyS.1 hc₀ hyc
 
 include h h₁ hf₀ hf₁ hind hc₁ hgap₁ in
-/-- **Near a configuration broken at the target, the crossing time orders the arcs.** Let `g z` be
-functions increasing along the orientation of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` at each of its points
-`z`. At the records `w` near the record of a configuration broken at the target, of sign `ε`, the
-function `ε τ`, `τ` the time at which the `X₁`-orbit crosses the level `c₁`, orders the
-intersection near `w.2.1` as `g w.2.1` does. -/
+/-- *Near a configuration broken at the target, the crossing time orders the arcs.* Let $`g(z)` be
+functions increasing along the orientation of $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` at each of its
+points $`z`. At the records $`w` near the record of a configuration broken at the target, of sign
+$`\varepsilon`, the function $`\varepsilon \tau`, $`\tau` the time at which the {lean}`X₁`-orbit
+crosses the level {lean}`c₁`, orders the intersection near $`\operatorname{pr}_2(w)` as
+$`g(\operatorname{pr}_2(w))` does. -/
 theorem eventually_eventually_mul_lt_iff_of_mem_morseTargetBrokenPairSet {g : M → M → ℝ}
     (hg : h.IsIncreasingAlongOrientation (𝔬₀.coord_mfderiv_chart p) (𝔬₁.coord_mfderiv_chart r)
       hf₀ (𝔬₀.orientation p) (𝔬₁.orientation r) (hind.trans (add_comm _ _)) g)

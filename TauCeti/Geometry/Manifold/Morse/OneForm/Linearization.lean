@@ -9,11 +9,13 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Linearization
 public import TauCeti.Geometry.Manifold.Morse.OneForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization
 
+set_option doc.verso true
+
 /-!
 # Regular zeros of closed one-forms
 
 A zero of a locally exact real one-form is regular as a bundle section exactly when
-it is a nondegenerate critical point of a `C²` local primitive. The derivative of the
+it is a nondegenerate critical point of a $`C^2` local primitive. The derivative of the
 coordinate covector field is the Hessian of that primitive; the source and the cotangent
 fibre have equal finite dimension, so surjectivity is equivalent to invertibility.
 
@@ -21,12 +23,12 @@ Consequently a smooth closed one-form is Morse if and only if its intrinsic sect
 linearization is surjective at each zero. This is the regular-zero formulation of
 transversality to the zero section, with no Morse--Smale or periodic-orbit condition.
 One-forms use the existing alternating cotangent fibres; linear functionals and
-alternating maps of one vector are identified by `ContinuousAlternatingMap.ofSubsingletonLIE`.
+alternating maps of one vector are identified by {name}`ContinuousAlternatingMap.ofSubsingletonLIE`.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 6 (transversality).
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 6 (transversality).
 -/
 
 public section
@@ -42,7 +44,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α : RoughForm I M ℝ 1} {f : M → ℝ} {U : Set M} {x : M}
 
 /-- At a zero of a locally exact one-form, its section linearization is surjective exactly
-when the Hessian of a `C²` local primitive is surjective. This comparison needs no finite
+when the Hessian of a $`C^2` local primitive is surjective. This comparison needs no finite
 dimensionality assumption. -/
 theorem IsPrimitiveOn.surjective_sectionLinearization_iff_surjective_criticalHessian
     (hf : IsPrimitiveOn α f U) (hxU : x ∈ U) (hf₂ : ContMDiffAt I 𝓘(ℝ) 2 f x)
@@ -70,7 +72,7 @@ theorem IsPrimitiveOn.surjective_sectionLinearization_iff_surjective_criticalHes
     Surjective A) criticalHessian_def)
 
 /-- At a zero of a locally exact one-form, its intrinsic section linearization is surjective
-if and only if the zero is a nondegenerate critical point of a `C²` local primitive. -/
+if and only if the zero is a nondegenerate critical point of a $`C^2` local primitive. -/
 theorem IsPrimitiveOn.surjective_sectionLinearization_iff [FiniteDimensional ℝ E]
     (hf : IsPrimitiveOn α f U) (hxU : x ∈ U) (hf₂ : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hx : α x = 0) :

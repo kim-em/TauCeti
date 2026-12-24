@@ -12,70 +12,76 @@ public import TauCeti.Analysis.InnerProductSpace.Polar.Det
 public import TauCeti.Analysis.Normed.Module.NegativeSubspace
 public import TauCeti.Topology.Algebra.OrthogonalGroup
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitions between split Morse charts
 
 Two partial diffeomorphisms centred at the same point and expressing the same function as
-`f(x) - ‖u‖² + ‖v‖²` have a transition whose derivative at zero preserves that quadratic form.
-Its negative-to-negative block is therefore invertible in finite dimension. This supplies the
-linear map to which one applies polar decomposition when comparing the negative disks of
-different Morse charts. No assertion about overlap of the whole negative disks is needed:
-the coordinate equations are used only on an open neighbourhood of their common centre.
+$`f(x) - \|u\|^2 + \|v\|^2` have a transition whose derivative at zero preserves that quadratic
+form. Its negative-to-negative block is therefore invertible in finite dimension. This supplies the
+linear map to which one applies polar decomposition when comparing the negative disks of different
+Morse charts. No assertion about overlap of the whole negative disks is needed: the coordinate
+equations are used only on an open neighbourhood of their common centre.
 
-With `h` the polar factor of that block, the small negative disk `u ↦ ψ₁⁻¹(u, 0)` of the second
-chart is homotopic to the disk `u ↦ ψ₀⁻¹(h u, 0)` of the first chart, by a homotopy along which
-`f` stays at or below `f(x) - ‖u‖²` over each point `u`
-(`PartialDiffeomorph.exists_negative_disk_homotopy_polarFactor`). In particular the boundary
-sphere of radius `δ` stays in the sublevel `{f ≤ f(x) - δ²}` throughout. This is the comparison
-of characteristic maps of Morse cells near the critical point, before the outer annuli of the
-cells are taken into account.
+With $`h` the polar factor of that block, the small negative disk $`u \mapsto \psi_1^{-1}(u, 0)` of
+the second chart is homotopic to the disk $`u \mapsto \psi_0^{-1}(h u, 0)` of the first chart, by a
+homotopy along which $`f` stays at or below $`f(x) - \|u\|^2` over each point $`u`
+({forward}`PartialDiffeomorph.exists_negative_disk_homotopy_polarFactor`). In particular the
+boundary sphere of radius $`\delta` stays in the sublevel $`\{f \le f(x) - \delta^2\}` throughout.
+This is the comparison of characteristic maps of Morse cells near the critical point, before the
+outer annuli of the cells are taken into account.
 
 The product target can be obtained from normalized Euclidean Morse coordinates by splitting
-negative and positive coordinates with `EuclideanSpace.sumComplEquivProd`.
+negative and positive coordinates with {name}`EuclideanSpace.sumComplEquivProd`.
 
-Read in the coordinates of the first chart, the negative space `E × 0` of the second chart is
-carried by this derivative `A` strictly inside the negative cone `‖v‖ < ‖u‖`, so it is a maximal
-negative subspace: the graph of a unique operator `E → F` of norm less than one. Its orientation,
-given by the frame `A ∘ inl`, can therefore be transported through the space of negative
-subspaces to the negative space `E × 0` of the first chart, and compared with that chart's own
-orientation. The result is read off from the polar factor `h = A_uu (A_uuᵀ A_uu)^{-1/2}` of the
-negative block `A_uu`, the orthogonal map comparing the negative discs of the two charts: the
-orientations agree exactly when `det h = 1`
-(`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_one_iff`).
+Read in the coordinates of the first chart, the negative space $`E \times 0` of the second chart is
+carried by this derivative $`A` strictly inside the negative cone $`\|v\| < \|u\|`, so it is a
+maximal negative subspace: the graph of a unique operator $`E \to F` of norm less than one. Its
+orientation, given by the frame $`A \circ \operatorname{inl}`, can therefore be transported through
+the space of negative subspaces to the negative space $`E \times 0` of the first chart, and compared
+with that chart's own orientation. The result is read off from the polar factor
+$`h = A_{uu} (A_{uu}^T A_{uu})^{-1/2}` of the negative block $`A_{uu}`, the orthogonal map comparing
+the negative discs of the two charts: the orientations agree exactly when $`\det h = 1`
+({forward}`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_one_iff`).
 
-For three charts the polar factors are not multiplicative, `h₀₂ ≠ h₀₁ h₁₂` in general, since the
-negative block of the composite transition also involves the off-diagonal blocks. Their
+For three charts the polar factors are not multiplicative, $`h_{02} \ne h_{01} h_{12}` in general,
+since the negative block of the composite transition also involves the off-diagonal blocks. Their
 determinants are: orientation transport through negative subspaces is multiplicative
-(`ContinuousLinearMap.sign_det_fst_comp_comp_of_norm_snd_lt`), so
-`det h₀₂ = det h₀₁ * det h₁₂`
-(`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_mul`). Hence, for Euclidean
-negative coordinates, `h₀₁ h₁₂` and `h₀₂` lie in the same component of the orthogonal group and are
-joined by a path of orthogonal maps
-(`PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`).
+({name}`ContinuousLinearMap.sign_det_fst_comp_comp_of_norm_snd_lt`), so
+$`\det h_{02} = \det h_{01} \cdot \det h_{12}`
+({forward}`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_mul`). Hence, for
+Euclidean negative coordinates, $`h_{01} h_{12}` and $`h_{02}` lie in the same component of the
+orthogonal group and are joined by a path of orthogonal maps
+({forward}`PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`).
 
 ## Main results
 
-* `OpenPartialHomeomorph.norm_sq_sub_apply_of_hasFDerivAt`,
-  `PartialDiffeomorph.norm_sq_sub_fderiv_transition`: the derivative of the transition preserves
-  `‖u‖² - ‖v‖²`.
-* `PartialDiffeomorph.isInvertible_fst_fderiv_transition_inl`: its negative block is invertible.
-* `PartialDiffeomorph.existsUnique_range_fderiv_transition_inl_eq_graph`: the negative space of
-  the second chart is the graph of a unique strict contraction in the coordinates of the first.
-* `PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_one_iff`: the polar factor of
-  the negative block has determinant one exactly when the charts induce the same orientation on
-  their negative spaces, compared through the space of negative subspaces.
-* `PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_mul`: for three charts,
-  `det h₀₂ = det h₀₁ * det h₁₂`.
-* `PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`: for three charts
-  with Euclidean negative coordinates, `h₀₁ h₁₂` is joined to `h₀₂` by a path of orthogonal maps.
-* `PartialDiffeomorph.exists_negative_disk_homotopy_polarFactor`: the small negative disk
-  `u ↦ ψ₁⁻¹(u, 0)` is homotopic to `u ↦ ψ₀⁻¹(h u, 0)`, staying in a given neighbourhood of `x`
-  with `f ≤ f(x) - ‖u‖²` over each point `u`.
+* {forward}`OpenPartialHomeomorph.norm_sq_sub_apply_of_hasFDerivAt`,
+  {forward}`PartialDiffeomorph.norm_sq_sub_fderiv_transition`: the derivative of the transition
+  preserves $`\|u\|^2 - \|v\|^2`.
+* {forward}`PartialDiffeomorph.isInvertible_fst_fderiv_transition_inl`: its negative block is
+  invertible.
+* {forward}`PartialDiffeomorph.existsUnique_range_fderiv_transition_inl_eq_graph`: the negative
+  space of the second chart is the graph of a unique strict contraction in the coordinates of the
+  first.
+* {forward}`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_one_iff`: the polar
+  factor of the negative block has determinant one exactly when the charts induce the same
+  orientation on their negative spaces, compared through the space of negative subspaces.
+* {forward}`PartialDiffeomorph.det_polarFactor_fst_fderiv_transition_inl_eq_mul`: for three charts,
+  $`\det h_{02} = \det h_{01} \cdot \det h_{12}`.
+* {forward}`PartialDiffeomorph.exists_path_linearIsometryEquiv_of_polarFactor_transition`: for three
+  charts with Euclidean negative coordinates, $`h_{01} h_{12}` is joined to $`h_{02}` by a path of
+  orthogonal maps.
+* {forward}`PartialDiffeomorph.exists_negative_disk_homotopy_polarFactor`: the small negative disk
+  $`u \mapsto \psi_1^{-1}(u, 0)` is homotopic to $`u \mapsto \psi_0^{-1}(h u, 0)`, staying in a
+  given neighbourhood of $`x` with $`f \le f(x) - \|u\|^2` over each point $`u`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §§2–3.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §§2–3.
 -/
 
 public section
@@ -95,8 +101,8 @@ variable {M E F : Type*} [TopologicalSpace M]
 include hf₀ hf₁ h₀ h₁ hp
 
 omit [InnerProductSpace ℝ E] [InnerProductSpace ℝ F] in
-/-- Near the origin, both normal forms apply, so the transition `ψ₀ ∘ ψ₁⁻¹` between two Morse
-charts with a common centre preserves `‖u‖² - ‖v‖²`. -/
+/-- Near the origin, both normal forms apply, so the transition $`\psi_0 \circ \psi_1^{-1}` between
+two Morse charts with a common centre preserves $`\|u\|^2 - \|v\|^2`. -/
 private theorem eventually_norm_sq_sub_comp_symm :
     ∀ᶠ y in 𝓝 (0 : E × F),
       ‖(ψ₀ (ψ₁.symm y)).1‖ ^ 2 - ‖(ψ₀ (ψ₁.symm y)).2‖ ^ 2 = ‖y.1‖ ^ 2 - ‖y.2‖ ^ 2 := by
@@ -109,9 +115,10 @@ private theorem eventually_norm_sq_sub_comp_symm :
   rw [ψ₁.right_inv hy₁] at e₁
   linarith
 
-/-- **The derivative of the transition between two Morse charts preserves `Q`.** If `ψ₀` and `ψ₁`
-have a common centre, `f = c - ‖u‖² + ‖v‖²` in both, and the transition `ψ₀ ∘ ψ₁⁻¹` has derivative
-`D` at the origin, then `D` preserves `‖u‖² - ‖v‖²`. Only a neighbourhood of the centre is used. -/
+/-- *The derivative of the transition between two Morse charts preserves $`Q`.* If {lean}`ψ₀` and
+{lean}`ψ₁` have a common centre, $`f = c - \|u\|^2 + \|v\|^2` in both, and the transition
+$`\psi_0 \circ \psi_1^{-1}` has derivative {lean}`D` at the origin, then {lean}`D` preserves
+$`\|u\|^2 - \|v\|^2`. Only a neighbourhood of the centre is used. -/
 theorem norm_sq_sub_apply_of_hasFDerivAt {D : E × F →L[ℝ] E × F}
     (hT : HasFDerivAt (fun z ↦ ψ₀ (ψ₁.symm z)) D 0) (z : E × F) :
     ‖(D z).1‖ ^ 2 - ‖(D z).2‖ ^ 2 = ‖z.1‖ ^ 2 - ‖z.2‖ ^ 2 := by
@@ -172,12 +179,14 @@ theorem isInvertible_fst_fderiv_transition_inl [FiniteDimensional ℝ E] :
   obtain ⟨-, -, -, hreg, hzero, hQ⟩ := ψ₀.split_transition_data ψ₁ hn hx₀ hx₁ hψ₀ hψ₁ hf₀ hf₁
   exact hreg.isInvertible_fst_fderiv_inl hzero hQ
 
-/-- **The small negative disks of two split Morse charts are homotopic** (Milnor, *Morse
-Theory*, §3). Let `h` be the polar factor of the negative-to-negative block of the derivative at
-`0` of the transition `ψ₀ ∘ ψ₁⁻¹`. For every neighbourhood `W` of the common centre `x` there are
-`δ > 0` and a homotopy `G` from the negative disk `u ↦ ψ₁⁻¹(u, 0)`, `‖u‖ ≤ δ`, of `ψ₁` to the
-disk `u ↦ ψ₀⁻¹(h u, 0)` of `ψ₀`, staying in `W`, with `f (G (t, u)) ≤ f x - ‖u‖²` throughout.
-In particular the boundary sphere `‖u‖ = δ` stays in the sublevel `{f ≤ f x - δ²}`. -/
+/-- *The small negative disks of two split Morse charts are homotopic* (Milnor, *Morse Theory*, §3).
+Let $`h` be the polar factor of the negative-to-negative block of the derivative at $`0` of the
+transition $`\psi_0 \circ \psi_1^{-1}`. For every neighbourhood {lean}`W` of the common centre
+{lean}`x` there are $`\delta > 0` and a homotopy $`G` from the negative disk
+$`u \mapsto \psi_1^{-1}(u, 0)`, $`\|u\| \le \delta`, of {lean}`ψ₁` to the disk
+$`u \mapsto \psi_0^{-1}(h u, 0)` of {lean}`ψ₀`, staying in {lean}`W`, with
+$`f(G(t, u)) \le f(x) - \|u\|^2` throughout. In particular the boundary sphere $`\|u\| = \delta`
+stays in the sublevel $`\{f \le f(x) - \delta^2\}`. -/
 theorem exists_negative_disk_homotopy_polarFactor [CompleteSpace E] {W : Set M} (hW : W ∈ 𝓝 x) :
     ∃ δ > 0, ∃ G : C(unitInterval × Metric.closedBall (0 : E) δ, M),
       (∀ u, G (0, u) = ψ₁.symm ((u : E), 0)) ∧
@@ -220,7 +229,8 @@ theorem exists_negative_disk_homotopy_polarFactor [CompleteSpace E] {W : Set M} 
     linarith [(hH p).2]
 
 /-- The derivative of a transition between split Morse charts carries the negative space
-`E × 0` of the second chart strictly inside the negative cone `‖v‖ < ‖u‖` of the first. -/
+$`E \times 0` of the second chart strictly inside the negative cone $`\|v\| < \|u\|` of the first.
+-/
 theorem norm_snd_fderiv_transition_lt {u : E} (hu : u ≠ 0) :
     ‖(fderiv ℝ (fun w ↦ ψ₀ (ψ₁.symm w)) 0 (u, 0)).2‖ <
       ‖(fderiv ℝ (fun w ↦ ψ₀ (ψ₁.symm w)) 0 (u, 0)).1‖ := by
@@ -231,9 +241,10 @@ theorem norm_snd_fderiv_transition_lt {u : E} (hu : u ≠ 0) :
     simpa using ψ₀.norm_sq_sub_fderiv_transition ψ₁ hn hx₀ hx₁ hψ₀ hψ₁ hf₀ hf₁ (v, 0)
   simpa using ContinuousLinearMap.norm_snd_lt_norm_fst_of_norm_sq_sub _ hL hu
 
-/-- **The negative space of one Morse chart in the coordinates of another.** The derivative of
-the transition carries the negative space `E × 0` of the second chart onto the graph of a unique
-operator `E →L[ℝ] F` of norm less than one: a maximal negative subspace for the first chart. -/
+/-- *The negative space of one Morse chart in the coordinates of another.* The derivative of the
+transition carries the negative space $`E \times 0` of the second chart onto the graph of a unique
+operator {lean}`E →L[ℝ] F` of norm less than one: a maximal negative subspace for the first chart.
+-/
 theorem existsUnique_range_fderiv_transition_inl_eq_graph [FiniteDimensional ℝ E] :
     ∃! A : E →L[ℝ] F, ‖A‖ < 1 ∧
       LinearMap.range ((fderiv ℝ (fun w ↦ ψ₀ (ψ₁.symm w)) 0).comp
@@ -246,15 +257,16 @@ theorem existsUnique_range_fderiv_transition_inl_eq_graph [FiniteDimensional ℝ
   refine LinearMap.finrank_range_of_inj fun u v huv ↦ L.injective_fst_comp_of_norm_snd_lt hneg ?_
   simpa using congrArg Prod.fst huv
 
-/-- **Orientation comparison of Morse charts.** Let `h` be the polar factor of the negative block
-`A_uu = fst ∘ A ∘ inl` of the derivative `A` of the transition between two split Morse charts:
-the orthogonal map `A_uu (A_uuᵀ A_uu)^{-1/2}` comparing their negative discs. The second chart
-orients its negative space by the frame `A ∘ inl`. Then `det h = 1` exactly when this frame can
-be moved, through frames whose nonzero values stay in the negative cone, to a frame `inl ∘ B` of
-the negative space `E × 0` of the first chart with `det B > 0`: the two charts induce the same
-orientation on their negative spaces. The sign of `det B` does not depend on the chosen family
-(`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`); the straight-line contraction of
-graph coordinates gives one, with `B = A_uu`. -/
+/-- *Orientation comparison of Morse charts.* Let $`h` be the polar factor of the negative block
+$`A_{uu} = \operatorname{fst} \circ A \circ \operatorname{inl}` of the derivative $`A` of the
+transition between two split Morse charts: the orthogonal map $`A_{uu} (A_{uu}^T A_{uu})^{-1/2}`
+comparing their negative discs. The second chart orients its negative space by the frame
+$`A \circ \operatorname{inl}`. Then $`\det h = 1` exactly when this frame can be moved, through
+frames whose nonzero values stay in the negative cone, to a frame $`\operatorname{inl} \circ B` of
+the negative space $`E \times 0` of the first chart with $`\det B > 0`: the two charts induce the
+same orientation on their negative spaces. The sign of $`\det B` does not depend on the chosen
+family ({name}`ContinuousLinearMap.det_fst_comp_pos_iff_of_norm_snd_lt`); the straight-line
+contraction of graph coordinates gives one, with $`B = A_{uu}`. -/
 theorem det_polarFactor_fst_fderiv_transition_inl_eq_one_iff [FiniteDimensional ℝ E] :
     ((ContinuousLinearMap.fst ℝ E F).comp ((fderiv ℝ (fun w ↦ ψ₀ (ψ₁.symm w)) 0).comp
       (ContinuousLinearMap.inl ℝ E F))).polarFactor.det = 1 ↔
@@ -273,10 +285,11 @@ variable (ψ₂ : PartialDiffeomorph I 𝓘(ℝ, E × F) M (E × F) n) (hx₂ : 
 
 include hx₂ hψ₂ hf₂
 
-/-- **Orientation comparisons of three Morse charts multiply.** For split Morse charts `ψ₀`,
-`ψ₁`, `ψ₂` centred at the same point, write `h_ij` for the polar factor of the negative block of
-the derivative at the origin of the transition `ψ_i ∘ ψ_j⁻¹`. Then
-`det h₀₂ = det h₀₁ * det h₁₂`. The polar factors themselves need not satisfy `h₀₂ = h₀₁ h₁₂`. -/
+/-- *Orientation comparisons of three Morse charts multiply.* For split Morse charts {lean}`ψ₀`,
+{lean}`ψ₁`, {lean}`ψ₂` centred at the same point, write $`h_{ij}` for the polar factor of the
+negative block of the derivative at the origin of the transition $`\psi_i \circ \psi_j^{-1}`. Then
+$`\det h_{02} = \det h_{01} \cdot \det h_{12}`. The polar factors themselves need not satisfy
+$`h_{02} = h_{01} h_{12}`. -/
 theorem det_polarFactor_fst_fderiv_transition_inl_eq_mul [FiniteDimensional ℝ E] :
     ((ContinuousLinearMap.fst ℝ E F).comp ((fderiv ℝ (fun w ↦ ψ₀ (ψ₂.symm w)) 0).comp
       (ContinuousLinearMap.inl ℝ E F))).polarFactor.det =
@@ -312,11 +325,12 @@ variable {V H M F ι : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Topolo
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Fintype ι] {n : ℕ∞ω}
   {f : M → ℝ} {x : M}
 
-/-- **The polar factors of three Morse charts agree up to a path.** Let `ψ₀`, `ψ₁`, `ψ₂` be split
-Morse charts centred at the same point, with Euclidean negative coordinates, and let `h_ij` be
-the polar factor of the negative block of the derivative at the origin of the transition
-`ψ_i ∘ ψ_j⁻¹`, a linear isometry. Then `h₀₁ ∘ h₁₂` and `h₀₂` are joined by a path of linear
-isometries, continuous in the operator-norm topology, although they need not be equal. -/
+/-- *The polar factors of three Morse charts agree up to a path.* Let {lean}`ψ₀`, {lean}`ψ₁`,
+{lean}`ψ₂` be split Morse charts centred at the same point, with Euclidean negative coordinates, and
+let $`h_{ij}` be the polar factor of the negative block of the derivative at the origin of the
+transition $`\psi_i \circ \psi_j^{-1}`, a linear isometry. Then $`h_{01} \circ h_{12}` and
+{lean}`h₀₂` are joined by a path of linear isometries, continuous in the operator-norm topology,
+although they need not be equal. -/
 theorem exists_path_linearIsometryEquiv_of_polarFactor_transition
     (ψ₀ ψ₁ ψ₂ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ ι × F) M (EuclideanSpace ℝ ι × F) n)
     (hn : 1 ≤ n) (hx₀ : x ∈ ψ₀.source) (hx₁ : x ∈ ψ₁.source) (hx₂ : x ∈ ψ₂.source)

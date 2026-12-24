@@ -11,39 +11,43 @@ public import TauCeti.Geometry.Manifold.Morse.Index
 -- Private: used only inside proofs.
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cerf's normal form of a birth–death point on a manifold
 
-Let `f t : M → ℝ` be a one-parameter family of functions on a boundaryless finite-dimensional
-manifold `M` with only birth–death degeneracies at `(t, x)`
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn`), and let `x` be a degenerate critical point of
-`f t`. Cerf's normal form says that near `(t, x)` there are coordinates `(s, y, z)` on `ℝ × M`,
-keeping the parameter `s`, in which
+Let $`f t : M \to \mathbb{R}` be a one-parameter family of functions on a boundaryless
+finite-dimensional manifold $`M` with only birth–death degeneracies at $`(t, x)`
+({name}`TauCeti.HasManifoldBirthDeathCriticalPointsOn`), and let $`x` be a degenerate critical point
+of $`f(t)`. Cerf's normal form says that near $`(t, x)` there are coordinates $`(s, y, z)` on
+$`\mathbb{R} \times M`, keeping the parameter $`s`, in which
 
-`f s = y³ / 3 - σ(s) y + c(s) - Σ_{i < λ} zᵢ² + Σ_{i ≥ λ} zᵢ²`,
+$`f(s) = y^3 / 3 - \sigma(s) y + c(s) - \sum_{i < \lambda} z_i^2 + \sum_{i \ge \lambda} z_i^2`,
 
-where `λ` is the Morse index of `f t` at `x`, `σ(t) = 0` and `σ'(t) ≠ 0`
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`). Since the
-model has the two critical points `(-√σ, 0)` and `(√σ, 0)`, of indices `λ + 1` and `λ`, when
-`σ > 0` and none when `σ < 0`, a pair of critical points of adjacent indices is born at `x` as `s`
-increases through `t` when `σ'(t) > 0`, and dies there when `σ'(t) < 0`.
+where $`\lambda` is the Morse index of $`f(t)` at $`x`, $`\sigma(t) = 0` and $`\sigma'(t) \ne 0`
+({forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`). Since
+the model has the two critical points $`(-\sqrt{\sigma}, 0)` and $`(\sqrt{\sigma}, 0)`, of indices
+$`\lambda + 1` and $`\lambda`, when $`\sigma > 0` and none when $`\sigma < 0`, a pair of critical
+points of adjacent indices is born at $`x` as $`s` increases through $`t` when $`\sigma'(t) > 0`,
+and dies there when $`\sigma'(t) < 0`.
 
-The chart is the Euclidean normal-form chart `TauCeti.exists_birthDeathPotential_chart` of the
-family read in the preferred extended chart at `x`, composed with the product chart of `ℝ × M` at
-`(t, x)`. In that chart `(t, x)` is a birth–death point in the Euclidean sense
-(`TauCeti.HasBirthDeathCriticalPointsOn.exists_ker_eq_span_singleton_and_mul_ne_zero`).
+The chart is the Euclidean normal-form chart {name}`TauCeti.exists_birthDeathPotential_chart` of the
+family read in the preferred extended chart at $`x`, composed with the product chart of
+$`\mathbb{R} \times M` at $`(t, x)`. In that chart $`(t, x)` is a birth–death point in the Euclidean
+sense ({name}`TauCeti.HasBirthDeathCriticalPointsOn.exists_ker_eq_span_singleton_and_mul_ne_zero`).
 
 ## Main results
 
-* `TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`: Cerf's normal
-  form chart at a degenerate critical point of a family with only birth–death degeneracies on a
-  manifold.
+* {forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart`: Cerf's
+  normal form chart at a degenerate critical point of a family with only birth–death degeneracies on
+  a manifold.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 -/
 
 public section
@@ -57,11 +61,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace M] [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {f : ℝ → M → ℝ} {t : ℝ} {x : M}
 
-/-- **Lifting a normal-form chart to `ℝ × M`.** Let `Ψ₀` be a chart of `ℝ × E` around
-`(t, φ x)`, where `φ` is the preferred extended chart at `x`, preserving the parameter in both
-directions and of class `C^n` with `C^n` inverse, in which the family `(s, y) ↦ f s (φ⁻¹ y)` is
-`y³ / 3 - σ(s) y + c(s) + Q z`. Composed with the chart `(s, w) ↦ (s, φ w)` of `ℝ × M`, it is a
-chart of `ℝ × M` with the same properties, in which `f` itself has this normal form. -/
+/-- *Lifting a normal-form chart to $`\mathbb{R} \times M`.* Let {lean}`Ψ₀` be a chart of
+$`\mathbb{R} \times E` around $`(t, \varphi x)`, where $`\varphi` is the preferred extended chart at
+{lean}`x`, preserving the parameter in both directions and of class $`C^n` with $`C^n` inverse, in
+which the family $`(s, y) \mapsto f(s)(\varphi^{-1}(y))` is $`y^3 / 3 - \sigma(s) y + c(s) + Q z`.
+Composed with the chart $`(s, w) \mapsto (s, \varphi w)` of $`\mathbb{R} \times M`, it is a chart of
+$`\mathbb{R} \times M` with the same properties, in which {lean}`f` itself has this normal form. -/
 private theorem exists_birthDeathPotential_chart_of_extChartAt {n : WithTop ℕ∞} [IsManifold I n M]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {σ c : ℝ → ℝ} {Q : G → ℝ}
     (Ψ₀ : OpenPartialHomeomorph (ℝ × E) (ℝ × ℝ × G)) (h0 : (t, extChartAt I x x) ∈ Ψ₀.source)
@@ -113,19 +118,20 @@ private theorem exists_birthDeathPotential_chart_of_extChartAt {n : WithTop ℕ�
     rw [OpenPartialHomeomorph.coe_trans, comp_apply, hCapp]
     rwa [φ.left_inv (by simpa [φ] using hp.1.2)] at hnf
 
-/-- **Cerf's normal form of a birth–death point on a manifold.** Let `f t : M → ℝ` be a
-one-parameter family of functions on a boundaryless finite-dimensional `C^{k + 1}` manifold `M`,
-jointly of class `C^{2k + 15}` at `(t, x)`, with only birth–death degeneracies at `(t, x)`, and let
-`x` be a degenerate critical point of `f t`.
+/-- *Cerf's normal form of a birth–death point on a manifold.* Let {lean}`f t : M → ℝ` be a
+one-parameter family of functions on a boundaryless finite-dimensional $`C^{k + 1}` manifold
+{lean}`M`, jointly of class $`C^{2k + 15}` at $`(t, x)`, with only birth–death degeneracies at
+$`(t, x)`, and let {lean}`x` be a degenerate critical point of {lean}`f t`.
 
-Then there are a chart `Ψ` of `ℝ × M` around `(t, x)` preserving the parameter in both directions,
-of class `C^{k + 1}` with `C^{k + 1}` inverse and sending `(t, x)` to `(t, 0, 0)`, and functions
-`σ`, `c` of class `C^{k + 1}` with `σ(t) = 0` and `σ'(t) ≠ 0`, in which, writing
-`Ψ (s, w) = (s, y, z)` with `z` in `ℝ^{dim M - 1}`,
+Then there are a chart $`\Psi` of $`\mathbb{R} \times M` around $`(t, x)` preserving the parameter
+in both directions, of class $`C^{k + 1}` with $`C^{k + 1}` inverse and sending $`(t, x)` to
+$`(t, 0, 0)`, and functions $`\sigma`, $`c` of class $`C^{k + 1}` with $`\sigma(t) = 0` and
+$`\sigma'(t) \ne 0`, in which, writing $`\Psi (s, w) = (s, y, z)` with $`z` in
+$`\mathbb{R}^{\dim M - 1}`,
 
-`f s w = y³ / 3 - σ(s) y + c(s) - Σ_{i < λ} zᵢ² + Σ_{i ≥ λ} zᵢ²`,
+$`f(s)(w) = y^3 / 3 - \sigma(s) y + c(s) - \sum_{i < \lambda} z_i^2 + \sum_{i \ge \lambda} z_i^2`,
 
-where `λ` is the Morse index of `f t` at `x`. -/
+where $`\lambda` is the Morse index of {lean}`f t` at {lean}`x`. -/
 theorem HasManifoldBirthDeathCriticalPointsOn.exists_birthDeathPotential_chart
     [FiniteDimensional ℝ E] {k : ℕ} [IsManifold I (k + 1 : ℕ) M]
     (h : HasManifoldBirthDeathCriticalPointsOn I f {(t, x)})

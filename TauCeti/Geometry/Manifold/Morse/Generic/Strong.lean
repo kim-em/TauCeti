@@ -14,52 +14,57 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.CompactExhaustion
 import TauCeti.Geometry.Manifold.Exhaustion
 import TauCeti.Topology.Maps.Proper.Basic
 import TauCeti.Topology.Maps.Proper.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse approximation in the strong Whitney topology
 
-On a boundaryless finite-dimensional Hausdorff sigma-compact manifold `M`, every smooth function
-`f : M → ℝ` is a limit of Morse functions in the strong Whitney topology
-(`TauCeti.dense_setOf_isMorse_manifoldStrongWhitney`). More precisely, for every strong `C^k`
-neighbourhood `c.ball f` of `f` and every continuous positive tolerance `ε`, there is a Morse
-function `g ∈ c.ball f` with `|g - f| < ε` everywhere; if `f` is already Morse on a closed set
-`C`, then `g` can be chosen equal to `f` near `C`
-(`ContMDiffMap.exists_isMorse_mem_ball_sub_compl`). Being Morse on `C` already makes `f` Morse on
-an open neighbourhood of `C` (`TauCeti.IsMorseOn.exists_isOpen_superset`). With `ε = 1` the
-approximation keeps a proper function proper, with no separate sigma-compactness hypothesis needed
-because a proper map into `ℝ` already makes `M` sigma-compact
-(`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`), and so every boundaryless finite-dimensional
-Hausdorff sigma-compact manifold carries a proper Morse function bounded below
-(`TauCeti.exists_isMorse_isProperMap_bddBelow`).
+On a boundaryless finite-dimensional Hausdorff sigma-compact manifold $`M`, every smooth function
+$`f : M \to \mathbb{R}` is a limit of Morse functions in the strong Whitney topology
+({forward}`TauCeti.dense_setOf_isMorse_manifoldStrongWhitney`). More precisely, for every strong
+$`C^k` neighbourhood $`\operatorname{ball}_c(f)` of $`f` and every continuous positive tolerance
+$`\varepsilon`, there is a Morse function $`g \in \operatorname{ball}_c(f)` with
+$`|g - f| < \varepsilon` everywhere; if $`f` is already Morse on a closed set $`C`, then $`g` can be
+chosen equal to $`f` near $`C` ({forward}`ContMDiffMap.exists_isMorse_mem_ball_sub_compl`). Being
+Morse on $`C` already makes $`f` Morse on an open neighbourhood of $`C`
+({name}`TauCeti.IsMorseOn.exists_isOpen_superset`). With $`\varepsilon = 1` the approximation keeps
+a proper function proper, with no separate sigma-compactness hypothesis needed because a proper map
+into $`\mathbb{R}` already makes $`M` sigma-compact
+({forward}`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`), and so every boundaryless
+finite-dimensional Hausdorff sigma-compact manifold carries a proper Morse function bounded below
+({forward}`TauCeti.exists_isMorse_isProperMap_bddBelow`).
 
 The proof runs the relative compact approximation
-`ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` along a compact exhaustion
-`L 0 = ∅ ⊆ L 1 ⊆ ⋯` of `M`. At stage `r` the current function, already Morse on `L r`, is made
-Morse on `L (r + 1)` by a compactly supported perturbation inside `interior (L (r + 2)) \ L (r - 1)`
-and away from `C`. Each point lies in only finitely many of these supports, so the perturbations
-stabilize near every point and their limit is smooth and Morse. The perturbation at stage `r`
-is chosen within the fraction `2⁻⁽ʳ⁺¹⁾` of the prescribed tolerances on the finitely many members
-of the strong control meeting `L (r + 2)`, and within `2⁻⁽ʳ⁺¹⁾ ε` on `L (r + 2)`, so the
-accumulated perturbation stays inside the prescribed neighbourhood. Since the supports are locally
-finite, no convergence of infinitely many perturbations or Baire category argument is needed.
+{name}`ContMDiffMap.exists_isMorseOn_hasCompactSupport_sub_compl` along a compact exhaustion
+$`L 0 = \emptyset \subseteq L 1 \subseteq \cdots` of $`M`. At stage $`r` the current function,
+already Morse on $`L(r)`, is made Morse on $`L(r + 1)` by a compactly supported perturbation inside
+$`\operatorname{interior}(L(r + 2)) \setminus L(r - 1)` and away from $`C`. Each point lies in only
+finitely many of these supports, so the perturbations stabilize near every point and their limit is
+smooth and Morse. The perturbation at stage $`r` is chosen within the fraction $`2^{-(r+1)}` of the
+prescribed tolerances on the finitely many members of the strong control meeting $`L(r + 2)`, and
+within $`2^{-(r+1)} \varepsilon` on $`L(r + 2)`, so the accumulated perturbation stays inside the
+prescribed neighbourhood. Since the supports are locally finite, no convergence of infinitely many
+perturbations or Baire category argument is needed.
 
 ## Main results
 
-* `ContMDiffMap.exists_isMorse_mem_ball_sub_compl`: relative Morse approximation in a strong
-  `C^k` neighbourhood with a global `C⁰` tolerance.
-* `TauCeti.dense_setOf_isMorse_manifoldStrongWhitney`: **Morse functions are dense** in the strong
-  Whitney topology.
-* `ContMDiffMap.exists_isMorse_isProperMap_mem_ball`: relative proper Morse approximation within
-  `C⁰` distance `1`.
-* `TauCeti.exists_isMorse_isProperMap_bddBelow`: every such manifold carries a proper Morse
+* {forward}`ContMDiffMap.exists_isMorse_mem_ball_sub_compl`: relative Morse approximation in a
+  strong $`C^k` neighbourhood with a global $`C^0` tolerance.
+* {forward}`TauCeti.dense_setOf_isMorse_manifoldStrongWhitney`: *Morse functions are dense* in the
+  strong Whitney topology.
+* {forward}`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`: relative proper Morse approximation
+  within $`C^0` distance $`1`.
+* {forward}`TauCeti.exists_isMorse_isProperMap_bddBelow`: every such manifold carries a proper Morse
   function which is bounded below.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 2, §1, for the strong topology, and Chapter 6, §1, where Morse functions are shown to
   be dense in it.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §6, Corollary 6.8, for the existence of a Morse function with compact sublevels.
 -/
 
@@ -77,10 +82,11 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
 
-/-- One stage of the strong Morse approximation. A function `φ` which is Morse on `K₀` and agrees
-with `f` near `C`, where `f` is Morse on `C`, is made Morse on a compact
-set `K₁` by a perturbation in a prescribed neighbourhood of `φ`. The perturbation is supported
-away from `C`, in an open set `W` containing the part of `K₁` outside `interior K₀`. -/
+/-- One stage of the strong Morse approximation. A function {lean}`φ` which is Morse on {lean}`K₀`
+and agrees with {lean}`f` near {lean}`C`, where {lean}`f` is Morse on {lean}`C`, is made Morse on a
+compact set {lean}`K₁` by a perturbation in a prescribed neighbourhood of {lean}`φ`. The
+perturbation is supported away from {lean}`C`, in an open set {lean}`W` containing the part of
+{lean}`K₁` outside {lean}`interior K₀`. -/
 private theorem exists_isMorseOn_tsupport_sub_inter_compl (f φ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
     {C : Set M} (hC : IsClosed C) (hfC : IsMorseOn I f C)
     (hφC : tsupport (fun x ↦ φ x - f x) ⊆ Cᶜ) {K₀ K₁ W : Set M} (hφ : IsMorseOn I φ K₀)
@@ -109,11 +115,12 @@ private theorem exists_isMorseOn_tsupport_sub_inter_compl (f φ : C^∞⟮I, M; 
   rw [compl_union, compl_compl, inter_comm]
 
 open ContMDiffMap in
-/-- One stage of the strong Morse approximation along a compact exhaustion `L`. The function `φ`,
-Morse on `L r` and equal to `f` near `C`, is made Morse on `L (r + 1)` by a perturbation supported
-in `interior (L (r + 2)) \ L (r - 1)` away from `C`, small in the seminorms `p i` for the finitely
-many `i` with `A i` meeting `L (r + 2)` (the bound is `t i * w r`), and small on `L (r + 2)` (the
-bound is `ε x * w r`). -/
+/-- One stage of the strong Morse approximation along a compact exhaustion {lean}`L`. The function
+{lean}`φ`, Morse on {lean}`L r` and equal to {lean}`f` near {name}`C`, is made Morse on
+{lean}`L (r + 1)` by a perturbation supported in {lean}`interior (L (r + 2)) \ L (r - 1)` away from
+{name}`C`, small in the seminorms $`p(i)` for the finitely many $`i` with $`A(i)` meeting
+{lean}`L (r + 2)` (the bound is $`t(i) \cdot w(r)`), and small on {lean}`L (r + 2)` (the bound is
+$`\varepsilon(x) \cdot w(r)`). -/
 private theorem exists_isMorseOn_stage (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {C : Set M} (hC : IsClosed C)
     (hfC : IsMorseOn I f C) {ι : Type*} (A : ι → Set M)
     (p : ι → Seminorm ℝ C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {t : ι → ℝ} (ht : ∀ i, 0 < t i)
@@ -143,10 +150,12 @@ private theorem exists_isMorseOn_stage (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {C 
   exact ⟨ψ, hψ𝒰, hψ, hψs⟩
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- Iterating a stage. If every function `φ`, Morse on `L r` and equal to `f` near `C`, admits a
-stage `ψ` (related to `φ` by `Q r`) which is Morse on `L (r + 1)` and differs from `φ` by a
-perturbation supported in `interior (L (r + 2)) \ L (r - 1)` away from `C`, then there is a
-sequence `F` starting at `f` all of whose stages are of this kind. -/
+/-- Iterating a stage. If every function $`\varphi`, Morse on $`L(r)` and equal to {lean}`f` near
+{lean}`C`, admits a stage $`\psi` (related to $`\varphi` by $`Q(r)`) which is Morse on $`L(r + 1)`
+and differs from $`\varphi` by a perturbation supported in
+$`\operatorname{interior}(L(r + 2)) \setminus L(r - 1)` away from {lean}`C`, then there is a
+sequence $`F` starting at {lean}`f` all of whose stages are of this kind.
+-/
 private theorem exists_stages_of_step (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {C : Set M} (L : CompactExhaustion M)
     (hL0 : L 0 = ∅) (Q : ℕ → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯ → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯ → Prop)
     (step : ∀ (r : ℕ) (φ : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯), IsMorseOn I φ (L r) →
@@ -181,7 +190,7 @@ private theorem exists_stages_of_step (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {C :
     fun r ↦ hF r ▸ hnext_supp r _ (hFinv r).1 (hFinv r).2⟩
 
 omit [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-/-- The limit `g` of the stages is Morse and agrees with `f` near `C`. -/
+/-- The limit {lean}`g` of the stages is Morse and agrees with {lean}`f` near {lean}`C`. -/
 private theorem isMorse_tsupport_of_stages (L : CompactExhaustion M) {C : Set M}
     (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) (F : ℕ → C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) (g : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
     (hgF : ∀ N, EqOn g (F (N + 1)) (L N))
@@ -206,10 +215,10 @@ section SigmaCompact
 
 variable [SigmaCompactSpace M]
 
-/-- The strong Morse approximation, for an abstract family of seminorms `p i` with compact
-supports `A i`, locally finite in the sense that only finitely many meet each compact set. The
-function `g` is within `t i` of `f` for `p i`, within `ε` of `f` pointwise, Morse, and equal to
-`f` near `C`. -/
+/-- The strong Morse approximation, for an abstract family of seminorms $`p(i)` with compact
+supports $`A(i)`, locally finite in the sense that only finitely many meet each compact set. The
+function $`g` is within $`t(i)` of {lean}`f` for $`p(i)`, within {lean}`ε` of {lean}`f` pointwise,
+Morse, and equal to {lean}`f` near {lean}`C`. -/
 private theorem exists_isMorse_of_seminorms (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {C : Set M}
     (hC : IsClosed C) (hfC : IsMorseOn I f C) {ι : Type*}
     (A : ι → Set M) (p : ι → Seminorm ℝ C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {t : ι → ℝ} (ht : ∀ i, 0 < t i)
@@ -248,10 +257,11 @@ private theorem exists_isMorse_of_seminorms (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯
       fun r ↦ (hFQ r).2, hgs⟩
 
 open ContMDiffMap in
-/-- **Relative Morse approximation in the strong Whitney topology.** Every strong `C^k`
-neighbourhood `c.ball f` of a smooth function `f` contains a Morse function `g` which is within a
-prescribed continuous positive tolerance `ε` of `f` everywhere. If `f` is Morse on a closed set
-`C`, then `g` can be chosen to agree with `f` on a neighbourhood of `C`. -/
+/-- *Relative Morse approximation in the strong Whitney topology.* Every strong $`C^k` neighbourhood
+{lean}`c.ball f` of a smooth function {lean}`f` contains a Morse function $`g` which is within a
+prescribed continuous positive tolerance {lean}`ε` of {lean}`f` everywhere. If {lean}`f` is Morse on
+a closed set {name}`C`, then $`g` can be chosen to agree with {lean}`f` on a neighbourhood of
+{name}`C`. -/
 theorem _root_.ContMDiffMap.exists_isMorse_mem_ball_sub_compl (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
     (c : StrongCkControl I M ∞) {ε : M → ℝ} (hε : Continuous ε) (hε₀ : ∀ x, 0 < ε x)
     {C : Set M} (hC : IsClosed C) (hfC : IsMorseOn I f C) :
@@ -274,7 +284,7 @@ theorem _root_.ContMDiffMap.exists_isMorse_mem_ball_sub_compl (f : C^∞⟮I, M;
   exact ⟨g, StrongCkControl.mem_ball.mpr hgp, hgm, hgε, hgs⟩
 
 open scoped TauCeti.ManifoldStrongWhitney in
-/-- **Morse functions are dense in the strong Whitney topology** on the smooth functions of a
+/-- *Morse functions are dense in the strong Whitney topology* on the smooth functions of a
 boundaryless finite-dimensional Hausdorff sigma-compact manifold. -/
 theorem dense_setOf_isMorse_manifoldStrongWhitney :
     Dense {f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯ | IsMorse I f} := by
@@ -287,10 +297,10 @@ theorem dense_setOf_isMorse_manifoldStrongWhitney :
 
 end SigmaCompact
 
-/-- **Proper Morse approximation.** A proper smooth function `f`, already Morse on a closed set
-`C`, is approximated in every strong `C^k` neighbourhood by
-proper Morse functions within distance `1` of `f` and agreeing with `f` near `C`. In particular a
-lower bound for `f` gives one for the approximation. -/
+/-- *Proper Morse approximation.* A proper smooth function {lean}`f`, already Morse on a closed set
+{lean}`C`, is approximated in every strong $`C^k` neighbourhood by proper Morse functions within
+distance $`1` of {lean}`f` and agreeing with {lean}`f` near {lean}`C`. In particular a lower bound
+for {lean}`f` gives one for the approximation. -/
 theorem _root_.ContMDiffMap.exists_isMorse_isProperMap_mem_ball (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯)
     (c : ContMDiffMap.StrongCkControl I M ∞) (hf : IsProperMap f)
     {C : Set M} (hC : IsClosed C) (hfC : IsMorseOn I f C) :
@@ -303,7 +313,7 @@ theorem _root_.ContMDiffMap.exists_isMorse_isProperMap_mem_ball (f : C^∞⟮I, 
   rw [Real.dist_eq, abs_sub_comm]
   exact (hgf x).le
 
-/-- **Existence of proper Morse functions.** A boundaryless finite-dimensional Hausdorff
+/-- *Existence of proper Morse functions.* A boundaryless finite-dimensional Hausdorff
 sigma-compact manifold carries a proper Morse function which is bounded below. -/
 theorem exists_isMorse_isProperMap_bddBelow [SigmaCompactSpace M] :
     ∃ g : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯, IsMorse I g ∧ IsProperMap g ∧ BddBelow (range g) := by

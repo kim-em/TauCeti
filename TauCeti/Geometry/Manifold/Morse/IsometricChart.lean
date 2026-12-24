@@ -11,64 +11,71 @@ public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.EuclideanMetric
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometric Morse charts
 
-A Morse–Bott chart `φ` of a function `f` at a point `x` (`TauCeti.MorseBottChart`) consists of a
-chart `ψ` of the manifold `M`, centred at `x`, and linear coordinates `L` in which
-`f = f x + ∑ᵢ wᵢ (L ψ)ᵢ² / 2` with weights `wᵢ ∈ {-1, 0, 1}`; in a Morse chart
-(`TauCeti.MorseChart`) all weights are `±1`. Given linear coordinates `L : E ≃L[ℝ] ℝⁿ` on the
-model space, valued in Euclidean space `ℝⁿ = EuclideanSpace ℝ (Fin n)`, `n = dim M`, the inverse
-chart, read in these coordinates, is a map
+A Morse–Bott chart $`\varphi` of a function $`f` at a point $`x` ({name}`TauCeti.MorseBottChart`)
+consists of a chart $`\psi` of the manifold $`M`, centred at $`x`, and linear coordinates $`L` in
+which $`f = f(x) + \sum_i w_i (L \psi)_i^2 / 2` with weights $`w_i \in \{-1, 0, 1\}`; in a Morse
+chart ({name}`TauCeti.MorseChart`) all weights are $`\pm1`. Given linear coordinates $`L`, a
+continuous $`\mathbb{R}`-linear equivalence from $`E` to $`\mathbb{R}^n` on the model space, valued
+in Euclidean space
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(n))`, $`n = \dim M`,
+the inverse chart, read in these coordinates, is a map
 
-`TauCeti.MorseBottChart.euclideanChart φ L : U → M`, `y ↦ ψ⁻¹ (L⁻¹ y)`,
+$`\operatorname{euclideanChart}(\varphi, L) : U \to M`, $`y \mapsto \psi^{-1}(L^{-1}(y))`,
 
-from the open subset `U = L (ψ (source))` of `ℝⁿ`
-(`TauCeti.MorseBottChart.euclideanChartDomain`). It is an open embedding onto the source of the
-chart (`TauCeti.MorseBottChart.isOpenEmbedding_euclideanChart`,
-`TauCeti.MorseBottChart.range_euclideanChart`) and sends `0` to `x`. It is a local Riemannian
-isometry from `U`, with the Euclidean metric of `ℝⁿ`, to `M` exactly when the metric of `M` is the
-Euclidean inner product of the coordinates `L ∘ dψ`
-(`TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`).
+from the open subset $`U = L(\psi(\operatorname{source}))` of $`\mathbb{R}^n`
+({forward}`TauCeti.MorseBottChart.euclideanChartDomain`). It is an open embedding onto the source of
+the chart ({forward}`TauCeti.MorseBottChart.isOpenEmbedding_euclideanChart`,
+{forward}`TauCeti.MorseBottChart.range_euclideanChart`) and sends $`0` to $`x`. It is a local
+Riemannian isometry from $`U`, with the Euclidean metric of $`\mathbb{R}^n`, to $`M` exactly when
+the metric of $`M` is the Euclidean inner product of the coordinates $`L \circ d\psi`
+({forward}`TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`).
 
-In the coordinates `L` of the Morse–Bott chart, read in `ℝⁿ`
-(`TauCeti.MorseBottChart.euclideanCoord`), `f` is the diagonal quadratic model
-`f x + ∑ᵢ wᵢ yᵢ² / 2` (`TauCeti.MorseBottChart.eq_quadratic_euclideanChart`). When `φ` is a Morse
-chart and the metric of `M` is Euclidean in it (`TauCeti.MorseChart.IsEuclidean`), as for the
-standard metrics built in `TauCeti.Geometry.Manifold.Morse.PseudoGradient.EuclideanMetric`, the
-Euclidean chart in these coordinates is a local Riemannian isometry; and conversely
-(`TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`). These are the charts in which
-Witten's localization of the Witten Laplacian compares it, near each critical point, with the
-harmonic oscillator of the quadratic model on Euclidean space.
+In the coordinates $`L` of the Morse–Bott chart, read in $`\mathbb{R}^n`
+({forward}`TauCeti.MorseBottChart.euclideanCoord`), $`f` is the diagonal quadratic model
+$`f(x) + \sum_i w_i y_i^2 / 2` ({forward}`TauCeti.MorseBottChart.eq_quadratic_euclideanChart`). When
+$`\varphi` is a Morse chart and the metric of $`M` is Euclidean in it
+({name}`TauCeti.MorseChart.IsEuclidean`), as for the standard metrics built in
+{module}`TauCeti.Geometry.Manifold.Morse.PseudoGradient.EuclideanMetric`, the Euclidean chart in
+these coordinates is a local Riemannian isometry; and conversely
+({forward}`TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`). These are the charts
+in which Witten's localization of the Witten Laplacian compares it, near each critical point, with
+the harmonic oscillator of the quadratic model on Euclidean space.
 
 ## Main definitions
 
-* `TauCeti.MorseBottChart.euclideanCoord`: the coordinates of a Morse–Bott chart, valued in `ℝⁿ`.
-* `TauCeti.MorseBottChart.euclideanChartDomain`: the open set of `ℝⁿ` covered by the chart, in
-  given linear coordinates.
-* `TauCeti.MorseBottChart.euclideanChart`: the inverse chart, read on that open set.
+* {forward}`TauCeti.MorseBottChart.euclideanCoord`: the coordinates of a Morse–Bott chart, valued in
+  $`\mathbb{R}^n`.
+* {forward}`TauCeti.MorseBottChart.euclideanChartDomain`: the open set of $`\mathbb{R}^n` covered by
+  the chart, in given linear coordinates.
+* {forward}`TauCeti.MorseBottChart.euclideanChart`: the inverse chart, read on that open set.
 
 ## Main results
 
-* `TauCeti.MorseBottChart.isOpenEmbedding_euclideanChart`: it is an open embedding onto the
+* {forward}`TauCeti.MorseBottChart.isOpenEmbedding_euclideanChart`: it is an open embedding onto the
   source.
-* `TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`: it is a
-  local Riemannian isometry exactly when the metric is Euclidean in its coordinates.
-* `TauCeti.MorseBottChart.eq_quadratic_euclideanChart`: `f` is the diagonal quadratic model in the
-  Euclidean coordinates of the chart.
-* `TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`: the Euclidean chart in these
-  coordinates is a local Riemannian isometry exactly when the metric is Euclidean in the Morse
+* {forward}`TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`: it
+  is a local Riemannian isometry exactly when the metric is Euclidean in its coordinates.
+* {forward}`TauCeti.MorseBottChart.eq_quadratic_euclideanChart`: $`f` is the diagonal quadratic
+  model in the Euclidean coordinates of the chart.
+* {forward}`TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`: the Euclidean chart in
+  these coordinates is a local Riemannian isometry exactly when the metric is Euclidean in the Morse
   chart.
-* `IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`: the
-  critical points in a compact set of a function with nondegenerate critical points carry
+* {forward}`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`:
+  the critical points in a compact set of a function with nondegenerate critical points carry
   isometric Morse charts, with images of pairwise disjoint closures, for some smooth metric.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692,
   Section 2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities, in coordinates near each critical point
   in which the metric is Euclidean).
 -/
@@ -90,7 +97,8 @@ namespace MorseBottChart
 
 variable (φ : MorseBottChart E f x)
 
-/-- The coordinates `z ↦ L z` of a Morse–Bott chart, valued in Euclidean space `ℝⁿ`, `n = dim E`. -/
+/-- The coordinates $`z \mapsto L z` of a Morse–Bott chart, valued in Euclidean space
+$`\mathbb{R}^n`, $`n = \dim E`. -/
 def euclideanCoord : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
   φ.coordL.trans (EuclideanSpace.equiv (Fin (Module.finrank ℝ E)) ℝ).symm
 
@@ -105,7 +113,8 @@ theorem euclideanCoord_symm_apply (y : EuclideanSpace ℝ (Fin (Module.finrank �
     φ.euclideanCoord.symm y = φ.coord.symm y.ofLp := by
   simp [euclideanCoord, EuclideanSpace.equiv, PiLp.coe_continuousLinearEquiv]
 
-/-- The Euclidean coordinates of the inverse coordinates of `v` are `v`, read in `ℝⁿ`. -/
+/-- The Euclidean coordinates of the inverse coordinates of {lean}`v` are {lean}`v`, read in
+$`\mathbb{R}^n`. -/
 @[simp]
 theorem euclideanCoord_coord_symm (v : Fin (Module.finrank ℝ E) → ℝ) :
     φ.euclideanCoord (φ.coord.symm v) = WithLp.toLp 2 v := by
@@ -114,14 +123,16 @@ theorem euclideanCoord_coord_symm (v : Fin (Module.finrank ℝ E) → ℝ) :
 
 variable (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
 
-/-- The **domain of the Euclidean chart** in linear coordinates `L : E ≃L[ℝ] ℝⁿ`: the open subset
-`L (ψ (source))` of `ℝⁿ` formed by the coordinates `L ∘ ψ` of the points of the chart `ψ`. -/
+/-- The *domain of the Euclidean chart* in linear coordinates $`L`, a continuous
+$`\mathbb{R}`-linear equivalence from $`E` to $`\mathbb{R}^n`: the open subset
+$`L(\psi(\operatorname{source}))` of $`\mathbb{R}^n` formed by the coordinates $`L \circ \psi` of
+the points of the chart $`\psi`. -/
 def euclideanChartDomain : Opens (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
   ⟨(φ.toChart.transHomeomorph L.toHomeomorph).symm.source,
     (φ.toChart.transHomeomorph L.toHomeomorph).symm.open_source⟩
 
-/-- A point of `ℝⁿ` lies in the domain of the Euclidean chart exactly when its inverse coordinates
-lie in the target of the chart. -/
+/-- A point of $`\mathbb{R}^n` lies in the domain of the Euclidean chart exactly when its inverse
+coordinates lie in the target of the chart. -/
 @[simp]
 theorem mem_euclideanChartDomain {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))} :
     y ∈ φ.euclideanChartDomain L ↔ L.symm y ∈ φ.toChart.target := by
@@ -132,15 +143,19 @@ theorem zero_mem_euclideanChartDomain : (0 : EuclideanSpace ℝ _) ∈ φ.euclid
   rw [mem_euclideanChartDomain, map_zero, ← φ.apply_self]
   exact φ.toChart.map_source φ.mem_source
 
-/-- The **Euclidean chart** of a Morse–Bott chart in linear coordinates `L : E ≃L[ℝ] ℝⁿ`: the
-inverse of the chart `ψ`, read in the coordinates `L` on the open subset
-`TauCeti.MorseBottChart.euclideanChartDomain` of `ℝⁿ`. It is a local Riemannian isometry exactly
-when the metric is the Euclidean inner product of the coordinates `L ∘ dψ`
-(`TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`). For a
-Morse chart, `L` is typically the Euclidean coordinates `TauCeti.MorseBottChart.euclideanCoord`,
-in which `f` is the diagonal quadratic model with weights `±1`
-(`TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`), or the normalized
-coordinates `TauCeti.MorseChart.normalizedCoord`, in which it has weights `±2`. -/
+/-- The *Euclidean chart* of a Morse–Bott chart in linear coordinates $`L`, a continuous
+$`\mathbb{R}`-linear equivalence from $`E` to $`\mathbb{R}^n`: the inverse of the chart $`\psi`,
+read in the coordinates {lean}`L` on the open subset
+{name}`TauCeti.MorseBottChart.euclideanChartDomain` of $`\mathbb{R}^n`. It is a local Riemannian
+isometry exactly when the metric is the Euclidean inner product of the coordinates $`L \circ d\psi`
+({forward}`TauCeti.MorseBottChart.isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq`).
+For a Morse chart, {lean}`L` is typically the Euclidean coordinates
+{name}`TauCeti.MorseBottChart.euclideanCoord`, in which {lean}`f` is the diagonal quadratic model
+with weights $`\pm1` ({forward}`TauCeti.MorseChart.isLocalRiemannianIsometry_euclideanChart_iff`),
+or the normalized coordinates
+{name (scope := "TauCeti.Geometry.Manifold.Morse.NormalizedChart")}`TauCeti.MorseChart.normalizedCoord`,
+in which it has weights $`\pm2`.
+-/
 def euclideanChart : φ.euclideanChartDomain L → M :=
   (φ.toChart.transHomeomorph L.toHomeomorph).symm.source.domRestrict
     (φ.toChart.transHomeomorph L.toHomeomorph).symm
@@ -179,8 +194,8 @@ theorem range_euclideanChart : range (φ.euclideanChart L) = φ.toChart.source :
   (range_domRestrict _ _).trans
     (φ.toChart.transHomeomorph L.toHomeomorph).symm.image_source_eq_target
 
-/-- **The quadratic model in the Euclidean chart**: in the Euclidean coordinates,
-`f (φ y) = f x + ∑ᵢ wᵢ yᵢ² / 2`. -/
+/-- *The quadratic model in the Euclidean chart*: in the Euclidean coordinates,
+$`f(\varphi(y)) = f(x) + \sum_i w_i y_i^2 / 2`. -/
 theorem eq_quadratic_euclideanChart (y : φ.euclideanChartDomain φ.euclideanCoord) :
     f (φ.euclideanChart φ.euclideanCoord y) =
       f x + diagonalQuadratic φ.weight (y : EuclideanSpace ℝ _).ofLp := by
@@ -191,7 +206,8 @@ theorem eq_quadratic_euclideanChart (y : φ.euclideanChartDomain φ.euclideanCoo
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- **The Euclidean chart is an open embedding** of the open subset `U` of `ℝⁿ` into `M`. -/
+/-- *The Euclidean chart is an open embedding* of the open subset $`U` of $`\mathbb{R}^n` into
+{lean}`M`. -/
 theorem isOpenEmbedding_euclideanChart : IsOpenEmbedding (φ.euclideanChart L) :=
   (φ.toChart.transHomeomorph L.toHomeomorph).symm.isOpenEmbedding_restrict
 
@@ -226,7 +242,7 @@ theorem mfderiv_euclideanChart (y : φ.euclideanChartDomain L) :
   exact φ.mfderiv_euclideanChart_apply L y v
 
 /-- The differential of the chart inverts that of the Euclidean chart, read in the coordinates
-`L`. -/
+{lean}`L`. -/
 theorem apply_mfderiv_toChart_mfderiv_euclideanChart (y : φ.euclideanChartDomain L)
     (v : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) y) :
     L (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart (φ.euclideanChart L y)
@@ -247,7 +263,7 @@ theorem isInvertible_mfderiv_euclideanChart (y : φ.euclideanChartDomain L) :
     ((φ.mem_euclideanChartDomain L).1 y.property)).comp ⟨L.symm, rfl⟩
 
 /-- The differential of the Euclidean chart inverts that of the chart, read in the coordinates
-`L`. -/
+{lean}`L`. -/
 theorem mfderiv_euclideanChart_apply_mfderiv_toChart (y : φ.euclideanChartDomain L)
     (u : TangentSpace 𝓘(ℝ, E) (φ.euclideanChart L y)) :
     mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, E) (φ.euclideanChart L) y
@@ -263,10 +279,10 @@ theorem mfderiv_euclideanChart_apply_mfderiv_toChart (y : φ.euclideanChartDomai
   rw [he, ← φ.toChart_euclideanChart L y]
   exact h
 
-/-- **The Euclidean chart is a local Riemannian isometry exactly when the metric is Euclidean in
-the coordinates.** The Euclidean chart of `φ` in linear coordinates `L` preserves the inner
-products of tangent vectors exactly when, on the source of the chart `ψ`, the metric of `M` is the
-Euclidean inner product of `L ∘ dψ`. -/
+/-- *The Euclidean chart is a local Riemannian isometry exactly when the metric is Euclidean in the
+coordinates.* The Euclidean chart of {lean}`φ` in linear coordinates {lean}`L` preserves the inner
+products of tangent vectors exactly when, on the source of the chart $`\psi`, the metric of
+{lean}`M` is the Euclidean inner product of $`L \circ d\psi`. -/
 theorem isLocalRiemannianIsometry_euclideanChart_iff_forall_inner_eq
     [RiemannianBundle (fun z : M ↦ TangentSpace 𝓘(ℝ, E) z)] :
     IsLocalRiemannianIsometry 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, E)
@@ -302,8 +318,8 @@ namespace MorseChart
 
 variable (φ : MorseChart E f x) [RiemannianBundle (fun z : M ↦ TangentSpace 𝓘(ℝ, E) z)]
 
-/-- **The Euclidean chart is a local Riemannian isometry exactly when the metric is Euclidean in
-the Morse chart.** -/
+/-- *The Euclidean chart is a local Riemannian isometry exactly when the metric is Euclidean in
+the Morse chart.* -/
 theorem isLocalRiemannianIsometry_euclideanChart_iff :
     IsLocalRiemannianIsometry 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, E)
       (φ.euclideanChart φ.euclideanCoord) ↔ φ.IsEuclidean := by
@@ -313,10 +329,10 @@ theorem isLocalRiemannianIsometry_euclideanChart_iff :
   exact Iff.of_eq (congrArg (inner ℝ u w = ·) (congrArg₂ (· ⬝ᵥ ·)
     (φ.ofLp_euclideanCoord _) (φ.ofLp_euclideanCoord _)))
 
-/-- **The Euclidean chart of a Euclidean Morse chart is a local Riemannian isometry.** If the
-metric of `M` is the dot product of the coordinates of the Morse chart on its source, then the
-inverse chart, read on the open subset of `ℝⁿ` swept out by the coordinates, preserves the inner
-products of tangent vectors. -/
+/-- *The Euclidean chart of a Euclidean Morse chart is a local Riemannian isometry.* If the metric
+of {lean}`M` is the dot product of the coordinates of the Morse chart on its source, then the
+inverse chart, read on the open subset of $`\mathbb{R}^n` swept out by the coordinates, preserves
+the inner products of tangent vectors. -/
 theorem IsEuclidean.isLocalRiemannianIsometry_euclideanChart {φ : MorseChart E f x}
     (hφ : φ.IsEuclidean) :
     IsLocalRiemannianIsometry 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) 𝓘(ℝ, E)
@@ -328,14 +344,15 @@ end MorseChart
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] {f : M → ℝ}
 
-/-- **Isometric Morse charts at the critical points in a compact set.** Let `K` be a compact
-subset of a Hausdorff σ-compact manifold and let `f` be smooth, with nondegenerate critical points
-in `K`. Then there are a smooth Riemannian metric and Morse charts `φ c` at the critical points `c`
-in `K`, whose images have pairwise disjoint closures, such that every Euclidean chart
-`(φ c).euclideanChart (φ c).euclideanCoord` in the Euclidean coordinates, from an open subset of
-`ℝⁿ` onto the source of `φ c`, is a local Riemannian isometry for this metric. In it `f` is the
-diagonal quadratic model
-(`TauCeti.MorseBottChart.eq_quadratic_euclideanChart`). -/
+/-- *Isometric Morse charts at the critical points in a compact set.* Let {lean}`K` be a compact
+subset of a Hausdorff σ-compact manifold and let {lean}`f` be smooth, with nondegenerate critical
+points in {lean}`K`. Then there are a smooth Riemannian metric and Morse charts $`\varphi c` at the
+critical points $`c` in {lean}`K`, whose images have pairwise disjoint closures, such that every
+Euclidean chart
+$`\operatorname{euclideanChart}(\varphi c, \operatorname{euclideanCoord}(\varphi c))` in the
+Euclidean coordinates, from an open subset of $`\mathbb{R}^n` onto the source of $`\varphi c`, is a
+local Riemannian isometry for this metric. In it {lean}`f` is the diagonal quadratic model
+({name}`TauCeti.MorseBottChart.eq_quadratic_euclideanChart`). -/
 theorem _root_.IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart
     [T2Space M] [SigmaCompactSpace M] {K : Set M} (hK : IsCompact K)
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)

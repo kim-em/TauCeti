@@ -16,44 +16,49 @@ public import TauCeti.Geometry.Manifold.Morse.RelCWComplex
 
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points of index one and the fundamental group
 
-Let `f` be a Morse function on a boundaryless manifold `M`, and write `M_b = {f ≤ b}`. Crossing a
-critical level attaches to the lower sublevel one cell for each critical point of the level, of
-dimension its Morse index (`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`), and cells of
-dimension other than one create no loops
-(`TauCeti.subsingleton_fundamentalGroup_of_isEmpty_cell_one`). Across a compact band without
-critical points the sublevels are homotopy equivalent (`TauCeti.exists_sublevelHomotopyEquiv`).
-So critical points of index one are the only ones through which loops can appear:
+Let $`f` be a Morse function on a boundaryless manifold $`M`, and write $`M_b = \{f \le b\}`.
+Crossing a critical level attaches to the lower sublevel one cell for each critical point of the
+level, of dimension its Morse index
+({name}`TauCeti.IsMorse.exists_relCWComplex_sublevel_deformation`), and cells of dimension other
+than one create no loops ({name}`TauCeti.subsingleton_fundamentalGroup_of_isEmpty_cell_one`). Across
+a compact band without critical points the sublevels are homotopy equivalent
+({name}`TauCeti.exists_sublevelHomotopyEquiv`). So critical points of index one are the only ones
+through which loops can appear:
 
-* if `f⁻¹[a, b]` is a compact band between regular values containing no critical point of index
-  one, and every loop in `M_a` is nullhomotopic, then so is every loop in `M_b`
-  (`TauCeti.IsMorse.subsingleton_fundamentalGroup_sublevel_of_subsingleton`);
-* if the regular sublevel `M_b` is compact and contains no critical point of index one, every loop
-  in `M_b` is nullhomotopic
-  (`TauCeti.IsMorse.subsingleton_fundamentalGroup_sublevel_of_manifoldMorseIndex_ne_one`);
-* if `f` is proper and bounded below and has no critical point of index one, every loop in `M` is
-  nullhomotopic (`TauCeti.IsMorse.subsingleton_fundamentalGroup_of_manifoldMorseIndex_ne_one`),
-  since a loop has compact image, which lies in a regular sublevel. In particular a connected
-  such `M` is simply connected
-  (`TauCeti.IsMorse.simplyConnectedSpace_of_manifoldMorseIndex_ne_one`).
+* if $`f^{-1}[a, b]` is a compact band between regular values containing no critical point of index
+  one, and every loop in $`M_a` is nullhomotopic, then so is every loop in $`M_b`
+  ({forward}`TauCeti.IsMorse.subsingleton_fundamentalGroup_sublevel_of_subsingleton`);
+* if the regular sublevel $`M_b` is compact and contains no critical point of index one, every loop
+  in $`M_b` is nullhomotopic
+  ({forward}`TauCeti.IsMorse.subsingleton_fundamentalGroup_sublevel_of_manifoldMorseIndex_ne_one`);
+* if $`f` is proper and bounded below and has no critical point of index one, every loop in $`M` is
+  nullhomotopic
+  ({forward}`TauCeti.IsMorse.subsingleton_fundamentalGroup_of_manifoldMorseIndex_ne_one`), since a
+  loop has compact image, which lies in a regular sublevel. In particular a connected such $`M` is
+  simply connected ({forward}`TauCeti.IsMorse.simplyConnectedSpace_of_manifoldMorseIndex_ne_one`).
 
 Conversely, a proper Morse function bounded below on a manifold with a nontrivial fundamental group
-has a critical point of index one (`TauCeti.IsMorse.exists_manifoldMorseIndex_eq_one`), so its
-count `c₁` of critical points of index one is nonzero (`TauCeti.IsMorse.criticalCount_one_ne_zero`).
-This is an obstruction to perfection that homology does not see: on a compact manifold with a
-nontrivial fundamental group whose first Betti number over a division ring `k` vanishes, such as
-`ℝℙⁿ` for `n ≥ 2` over `ℚ`, the weak Morse inequality `b₁ ≤ c₁` is strict
-(`TauCeti.IsMorse.finrank_singularHomology_one_lt_toNat_criticalCount`). Hence no Morse function
-on such a manifold has exactly `bⱼ` critical points of index `j` in every degree `j`.
+has a critical point of index one ({forward}`TauCeti.IsMorse.exists_manifoldMorseIndex_eq_one`), so
+its count $`c_1` of critical points of index one is nonzero
+({forward}`TauCeti.IsMorse.criticalCount_one_ne_zero`). This is an obstruction to perfection that
+homology does not see: on a compact manifold with a nontrivial fundamental group whose first Betti
+number over a division ring $`k` vanishes, such as $`\mathbb{RP}^n` for $`n \ge 2` over
+$`\mathbb{Q}`, the weak Morse inequality $`b_1 \le c_1` is strict
+({forward}`TauCeti.IsMorse.finrank_singularHomology_one_lt_toNat_criticalCount`). Hence no Morse
+function on such a manifold has exactly $`b_j` critical points of index $`j` in every degree $`j`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorems 3.1, 3.2 and 3.5.
-* R. Bott, *Lectures on Morse theory, old and new*, Bull. Amer. Math. Soc. (N.S.) 7 (1982),
+* R. Bott, _Lectures on Morse theory, old and new_, Bull. Amer. Math. Soc. (N.S.) 7 (1982),
   331–358, §1.
 -/
 
@@ -72,10 +77,10 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b : ℝ}
 
-/-- **Crossing a band without critical points of index one creates no loops.** Let `f` be a Morse
-function and `a ≤ b` regular values of `f` with compact band `f⁻¹[a, b]`, and suppose no critical
-point in the band has Morse index one. If every loop in the sublevel `{f ≤ a}` is nullhomotopic,
-then so is every loop in the sublevel `{f ≤ b}`. -/
+/-- *Crossing a band without critical points of index one creates no loops.* Let {lean}`f` be a
+Morse function and $`a \le b` regular values of {lean}`f` with compact band $`f^{-1}[a, b]`, and
+suppose no critical point in the band has Morse index one. If every loop in the sublevel
+$`\{f \le a\}` is nullhomotopic, then so is every loop in the sublevel $`\{f \le b\}`. -/
 theorem IsMorse.subsingleton_fundamentalGroup_sublevel_of_subsingleton (hf : IsMorse I f)
     (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -110,10 +115,10 @@ theorem IsMorse.subsingleton_fundamentalGroup_sublevel_of_subsingleton (hf : IsM
     have := hCsub (e.symm y)
     exact e.symm.subsingleton_fundamentalGroup y
 
-/-- **A compact regular sublevel without critical points of index one has no loops.** Let `f` be a
-Morse function and `b` a regular value of `f` with compact sublevel `{f ≤ b}`, and suppose no
-critical point in this sublevel has Morse index one. Then every loop in `{f ≤ b}` is
-nullhomotopic. -/
+/-- *A compact regular sublevel without critical points of index one has no loops.* Let {lean}`f` be
+a Morse function and {lean}`b` a regular value of {lean}`f` with compact sublevel $`\{f \le b\}`,
+and suppose no critical point in this sublevel has Morse index one. Then every loop in
+$`\{f \le b\}` is nullhomotopic. -/
 theorem IsMorse.subsingleton_fundamentalGroup_sublevel_of_manifoldMorseIndex_ne_one
     (hf : IsMorse I f) (hcompact : IsCompact {x | f x ≤ b}) (hb : IsRegularValue I 𝓘(ℝ) f b)
     (hd : ∀ p ∈ criticalPoints I f, f p ≤ b → manifoldMorseIndex I f p ≠ 1)
@@ -127,9 +132,9 @@ theorem IsMorse.subsingleton_fundamentalGroup_sublevel_of_manifoldMorseIndex_ne_
     (isRegularValue_iff_notMem_image_criticalPoints.2 fun ⟨p, _, hp⟩ ↦ (ha p).ne' hp) hb
     (fun p hp ↦ hd p hp.1 hp.2.2) (fun y ↦ ((ha y).not_ge y.property).elim) x
 
-/-- **A proper Morse function without critical points of index one leaves no loops.** Let `f` be a
-proper Morse function, bounded below, with no critical point of Morse index one. Then every loop
-in `M` is nullhomotopic. -/
+/-- *A proper Morse function without critical points of index one leaves no loops.* Let {lean}`f` be
+a proper Morse function, bounded below, with no critical point of Morse index one. Then every loop
+in {lean}`M` is nullhomotopic. -/
 theorem IsMorse.subsingleton_fundamentalGroup_of_manifoldMorseIndex_ne_one (hf : IsMorse I f)
     (hp : IsProperMap f) (hbdd : BddBelow (range f))
     (hd : ∀ p ∈ criticalPoints I f, manifoldMorseIndex I f p ≠ 1) (x : M) :
@@ -145,7 +150,7 @@ theorem IsMorse.subsingleton_fundamentalGroup_of_manifoldMorseIndex_ne_one (hf :
     (hKj ▸ K.isCompact j) (hreg j) (fun p hp _ ↦ hd p hp) ⟨x, hx⟩
   exact Path.homotopic_refl_of_forall_mem_of_subsingleton (x := ⟨x, hx⟩) γ hmem
 
-/-- **A proper Morse function without critical points of index one forces simple connectivity.**
+/-- *A proper Morse function without critical points of index one forces simple connectivity.*
 A connected manifold carrying a proper Morse function, bounded below, with no critical point of
 Morse index one is simply connected. -/
 theorem IsMorse.simplyConnectedSpace_of_manifoldMorseIndex_ne_one [ConnectedSpace M]
@@ -159,7 +164,7 @@ theorem IsMorse.simplyConnectedSpace_of_manifoldMorseIndex_ne_one [ConnectedSpac
     (Classical.arbitrary M)
   exact simplyConnectedSpace_of_subsingleton_fundamentalGroup (Classical.arbitrary M)
 
-/-- **A nontrivial fundamental group forces a critical point of index one.** A proper Morse
+/-- *A nontrivial fundamental group forces a critical point of index one.* A proper Morse
 function, bounded below, on a manifold whose fundamental group is nontrivial at some basepoint has
 a critical point of Morse index one. -/
 theorem IsMorse.exists_manifoldMorseIndex_eq_one (hf : IsMorse I f) (hp : IsProperMap f)
@@ -169,7 +174,7 @@ theorem IsMorse.exists_manifoldMorseIndex_eq_one (hf : IsMorse I f) (hp : IsProp
   have := hf.subsingleton_fundamentalGroup_of_manifoldMorseIndex_ne_one hp hbdd h x
   exact false_of_nontrivial_of_subsingleton (FundamentalGroup M x)
 
-/-- **A nontrivial fundamental group forces critical points of index one.** A proper Morse
+/-- *A nontrivial fundamental group forces critical points of index one.* A proper Morse
 function, bounded below, on a manifold whose fundamental group is nontrivial at some basepoint has
 a nonzero number of critical points of Morse index one. -/
 theorem IsMorse.criticalCount_one_ne_zero (hf : IsMorse I f) (hp : IsProperMap f)
@@ -179,12 +184,13 @@ theorem IsMorse.criticalCount_one_ne_zero (hf : IsMorse I f) (hp : IsProperMap f
   rw [criticalCount_def, Ne, encard_eq_zero]
   exact ne_empty_iff_nonempty.2 ⟨p, hp, hp₁⟩
 
-/-- **The fundamental group obstructs perfection.** Let `f` be a Morse function on a compact
-manifold whose fundamental group is nontrivial at some basepoint, and let `k` be a division ring
-over which the first Betti number `b₁ = dim_k H₁(M; k)` vanishes. Then the weak Morse inequality
-`b₁ ≤ c₁` is strict: `f` has more critical points of index one than `b₁`, so it does not have
-exactly `bⱼ` critical points of index `j` in every degree. This is the compact case of
-`TauCeti.IsMorse.criticalCount_one_ne_zero`, read against the vanishing first Betti number. -/
+/-- *The fundamental group obstructs perfection.* Let {lean}`f` be a Morse function on a compact
+manifold whose fundamental group is nontrivial at some basepoint, and let {lean}`k` be a division
+ring over which the first Betti number $`b_1 = \dim_k H_1(M; k)` vanishes. Then the weak Morse
+inequality $`b_1 \le c_1` is strict: {lean}`f` has more critical points of index one than $`b_1`, so
+it does not have exactly $`b_j` critical points of index $`j` in every degree. This is the compact
+case of {name}`TauCeti.IsMorse.criticalCount_one_ne_zero`, read against the vanishing first Betti
+number. -/
 theorem IsMorse.finrank_singularHomology_one_lt_toNat_criticalCount [CompactSpace M]
     (hf : IsMorse I f) (x : M) [Nontrivial (FundamentalGroup M x)] (k : Type u) [DivisionRing k]
     (hb : Module.finrank k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{u} k) 1).obj

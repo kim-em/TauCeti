@@ -9,54 +9,59 @@ public import TauCeti.Analysis.InnerProductSpace.Hemisphere
 public import TauCeti.Geometry.Manifold.Morse.Sphere.PseudoGradient
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory space of the height function on the sphere
 
-Let `v` be a unit vector in an `(n + 1)`-dimensional real inner product space `E` and `X` any
-pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere `Sⁿ`. Its only
-critical points are the north pole `v` and the south pole `-v`, of heights `1` and `-1`. Record the
-broken trajectories from `v` to `-v` on the levels of a family `c`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`). This file identifies this
-compactified space of trajectories, for every `X` and every family `c` having some level strictly
-between `-1` and `1`.
+Let $`v` be a unit vector in an $`(n + 1)`-dimensional real inner product space $`E` and $`X` any
+pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on the unit sphere
+$`S^n`. Its only critical points are the north pole $`v` and the south pole $`-v`, of heights $`1`
+and $`-1`. Record the broken trajectories from $`v` to $`-v` on the levels of a family $`c`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`). This file identifies this
+compactified space of trajectories, for every $`X` and every family $`c` having some level strictly
+between $`-1` and $`1`.
 
-* No critical value lies strictly between `-1` and `1`, so every broken trajectory from `v` to `-v`
-  is unbroken, and the trajectory space has empty boundary; the same holds for every pair of
+* No critical value lies strictly between $`-1` and $`1`, so every broken trajectory from $`v` to
+  $`-v` is unbroken, and the trajectory space has empty boundary; the same holds for every pair of
   critical points
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`).
-* Every point of height `a ∈ (-1, 1)` flows out of the north pole and into the south pole
-  (`IsAdaptedPseudoGradient.unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq` in
-  `TauCeti`), so a trajectory is determined by its point on the parallel `{h = a}`.
-* The parallel `{h = a}` is a copy of the unit sphere of `(ℝ ∙ v)ᗮ`, through the latitude map
-  `u ↦ √(1 - a²) • u + a • v` (`TauCeti.latitudeHomeomorphParallel`).
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`).
+* Every point of height $`a \in (-1, 1)` flows out of the north pole and into the south pole
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq)}`IsAdaptedPseudoGradient.unstableSet_inter_stableSet_inter_setOf_sphereHeight_eq`
+  in TauCeti), so a trajectory is determined by its point on the parallel $`\{h = a\}`.
+* The parallel $`\{h = a\}` is a copy of the unit sphere of $`(\mathbb{R} \cdot v)^\perp`, through
+  the latitude map $`u \mapsto \sqrt{1 - a^2} \cdot u + a \cdot v`
+  ({name}`TauCeti.latitudeHomeomorphParallel`).
 
-Hence, whenever some level `c i₀` lies strictly between `-1` and `1`, the trajectory space from the
-north pole to the south pole is homeomorphic to the unit sphere `Sⁿ⁻¹` of `(ℝ ∙ v)ᗮ`
-(`IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight` in
-`TauCeti`), a closed manifold of dimension `ind v - ind (-v) - 1 = n - 1`: a trajectory is the
-meridian through a point of the equator. On the circle `S¹` it is two points, the two
-half-circles; on `S²` it is a circle. This is the trajectory-space input of the DG Morse complex
-of the height function, whose Barraud–Cornea cocycle evaluates chains on this space into the Moore
-loops of `Sⁿ`.
+Hence, whenever some level $`c i_0` lies strictly between $`-1` and $`1`, the trajectory space from
+the north pole to the south pole is homeomorphic to the unit sphere $`S^{n-1}` of
+$`(\mathbb{R} \cdot v)^\perp`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight)}`IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`
+in TauCeti), a closed manifold of dimension
+$`\operatorname{ind}(v) - \operatorname{ind}(-v) - 1 = n - 1`: a trajectory is the meridian through
+a point of the equator. On the circle $`S^1` it is two points, the two half-circles; on $`S^2` it is
+a circle. This is the trajectory-space input of the DG Morse complex of the height function, whose
+Barraud–Cornea cocycle evaluates chains on this space into the Moore loops of $`S^n`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`: the
-  trajectory space between any two critical points, such as the north and the south pole, has
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`:
+  the trajectory space between any two critical points, such as the north and the south pole, has
   empty boundary.
-* `IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty` in
-  `TauCeti`: in particular, the trajectory space from the north to the south pole has empty
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty)}`IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty`
+  in TauCeti: in particular, the trajectory space from the north to the south pole has empty
   boundary.
-* `TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`: given
-  a level `c i₀` strictly between `-1` and `1`, it is homeomorphic to the unit sphere of `(ℝ ∙ v)ᗮ`,
-  through the point of each trajectory on that level.
-* `TauCeti.IsAdaptedPseudoGradient.compactSpace_morseBrokenTrajectorySpace_sphereHeight`: hence it
-  is compact.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`:
+  given a level $`c i_0` strictly between $`-1` and $`1`, it is homeomorphic to the unit sphere of
+  $`(\mathbb{R} \cdot v)^\perp`, through the point of each trajectory on that level.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.compactSpace_morseBrokenTrajectorySpace_sphereHeight`:
+  hence it is compact.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 (the compactified spaces
@@ -89,9 +94,10 @@ private theorem sphereHeight_notMem_Ioo_of_mfderiv_eq_zero {x : sphere (0 : E) 1
     not_not]
   exact (mfderiv_sphereHeight_eq_zero_iff v x).1 hx
 
-/-- **The trajectory spaces of the height function have empty boundary.** No critical value of the
-height function lies strictly between `-1` and `1`, so every broken trajectory between two
-critical points `x` and `y`, such as the north pole `v` and the south pole `-v`, is unbroken. -/
+/-- *The trajectory spaces of the height function have empty boundary.* No critical value of the
+height function lies strictly between $`-1` and $`1`, so every broken trajectory between two
+critical points {lean}`x` and {lean}`y`, such as the north pole {lean}`v` and the south pole $`-v`,
+is unbroken. -/
 theorem morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty {x y : sphere (0 : E) 1}
     (hx : mfderiv (𝓡 n) 𝓘(ℝ) (sphereHeight v) x = 0)
     (hy : mfderiv (𝓡 n) 𝓘(ℝ) (sphereHeight v) y = 0) :
@@ -108,12 +114,12 @@ theorem morseBrokenTrajectorySpaceBoundary_sphereHeight_self_neg_eq_empty :
     hX.morseBrokenTrajectorySpaceBoundary c v (-v) = ∅ :=
   hX.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty c (by simp) (by simp)
 
-/-- **The trajectory space of the height function is a sphere.** For every adapted pseudo-gradient
-`X` and every level `c i₀` of the family strictly between the heights `-1` and `1` of the poles,
-the space of broken trajectories from the north pole `v` to the south pole `-v` is homeomorphic to
-the unit sphere of `(ℝ ∙ v)ᗮ`, a sphere of dimension `n - 1`: a broken trajectory corresponds to
-the point `u` of the equator such that it crosses the level `c i₀` at the latitude
-`√(1 - (c i₀)²) • u + c i₀ • v`. -/
+/-- *The trajectory space of the height function is a sphere.* For every adapted pseudo-gradient
+{lean}`X` and every level {lean}`c i₀` of the family strictly between the heights $`-1` and $`1` of
+the poles, the space of broken trajectories from the north pole {lean}`v` to the south pole $`-v` is
+homeomorphic to the unit sphere of {lean}`(ℝ ∙ (v : E))ᗮ`, a sphere of dimension $`n - 1`: a broken
+trajectory corresponds to the point $`u` of the equator such that it crosses the level {lean}`c i₀`
+at the latitude $`\sqrt{1 - c(i_0)^2} \cdot u + c(i_0) \cdot v`. -/
 theorem exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight
     (i₀ : c ⁻¹' Ioo (sphereHeight v (-v)) (sphereHeight v v)) :
     ∃ Φ : hX.morseBrokenTrajectorySpace c v (-v) ≃ₜ sphere (0 : (ℝ ∙ (v : E))ᗮ) 1,
@@ -137,7 +143,7 @@ theorem exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight
     Homeomorph.apply_symm_apply, Homeomorph.trans_apply, Homeomorph.setCongr_apply]
   exact hΦ w
 
-/-- **The trajectory space of the height function is compact**: as soon as some level of the
+/-- *The trajectory space of the height function is compact*: as soon as some level of the
 family lies strictly between the heights of the poles, it is a sphere. -/
 theorem compactSpace_morseBrokenTrajectorySpace_sphereHeight
     (hc : (c ⁻¹' Ioo (sphereHeight v (-v)) (sphereHeight v v)).Nonempty) :

@@ -16,70 +16,81 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ModelWithCorners.Perfect
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Perturbation
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting critical points
 
-Critical points of a real function `f : M → ℝ` are counted, in total (`TauCeti.totalCriticalCount`)
-and by Morse index (`TauCeti.criticalCount`), with values in `ℕ∞`: an infinite critical set has
-count `⊤`, never a junk natural number.
+Critical points of a real function $`f : M \to \mathbb{R}` are counted, in total
+({forward}`TauCeti.totalCriticalCount`) and by Morse index ({forward}`TauCeti.criticalCount`), with
+values in {lean}`ℕ∞`: an infinite critical set has count {lean}`(⊤ : ℕ∞)`, never a junk natural
+number.
 
 The counts of a Morse function on a compact manifold are finite, the counts by index add up to the
-total count, and replacing `f` by `-f` exchanges the indices `j` and `dim M - j`. These counts are
-the coefficients of the Morse polynomial in the Morse inequalities.
+total count, and replacing $`f` by $`-f` exchanges the indices $`j` and $`\dim M - j`. These counts
+are the coefficients of the Morse polynomial in the Morse inequalities.
 
-The total critical count is additive over a finite partition of `M` into open sets, such as its
-connected components, and over a disjoint union `M ⊕ M'`. On a compact boundaryless manifold with at
-least two points a continuous function has at least two critical points, a maximum and a minimum;
-on a compact boundaryless manifold of positive dimension every component carries at least two
-critical points of a continuous function, so a continuous function with fewer than four critical
+The total critical count is additive over a finite partition of $`M` into open sets, such as its
+connected components, and over a disjoint union $`M \oplus M'`. On a compact boundaryless manifold
+with at least two points a continuous function has at least two critical points, a maximum and a
+minimum; on a compact boundaryless manifold of positive dimension every component carries at least
+two critical points of a continuous function, so a continuous function with fewer than four critical
 points lives on a preconnected manifold. In dimension zero every point is critical, so the count is
-the number of points: `1` on a point and `0` on the empty manifold. Every point is a critical point
-of a constant function, so on a nonempty manifold of positive dimension a constant function has
-count `⊤`.
+the number of points: $`1` on a point and $`0` on the empty manifold. Every point is a critical
+point of a constant function, so on a nonempty manifold of positive dimension a constant function
+has count {lean}`(⊤ : ℕ∞)`.
 
 ## Main declarations
 
-* `TauCeti.criticalCount` and `TauCeti.totalCriticalCount`: the extended counts of critical points,
-  with `TauCeti.criticalCount_eq_zero_iff`, `TauCeti.criticalCount_eq_zero_of_odd`,
-  `TauCeti.natCard_sep_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount`,
-  `TauCeti.natCard_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount`,
-  `TauCeti.sum_criticalCount_eq_totalCriticalCount`, `TauCeti.IsMorse.totalCriticalCount_ne_top`,
-  `TauCeti.two_le_totalCriticalCount`, `TauCeti.IsMorse.criticalCount_neg` and
-  `TauCeti.criticalCount_const_smul_of_pos`.
-* `TauCeti.totalCriticalCount_comp_subtypeVal` and `TauCeti.totalCriticalCount_sumElim`: critical
-  counts on an open submanifold and on a disjoint union `M ⊕ M'`.
-* `TauCeti.totalCriticalCount_of_isEmpty`, `TauCeti.totalCriticalCount_of_subsingleton`,
-  `TauCeti.totalCriticalCount_const` and `TauCeti.totalCriticalCount_const_eq_top`: the count on
-  the empty manifold, in dimension zero and for a constant function, which is `⊤` on a nonempty
-  manifold of positive dimension.
-* `TauCeti.totalCriticalCount_eq_finsum_connectedComponents`: the total count is the sum of the
-  counts in the connected components, when there are finitely many.
-* `TauCeti.totalCriticalCount_eq_sum` and `TauCeti.totalCriticalCount_eq_sum_connectedComponents`:
-  additivity of the total count over finite open partitions and over connected components.
-* `TauCeti.two_mul_card_connectedComponents_le_totalCriticalCount` and
-  `TauCeti.preconnectedSpace_of_totalCriticalCount_lt_four`: on a compact boundaryless manifold of
-  positive dimension each component carries at least two critical points of a continuous function,
-  so fewer than four critical points force the manifold to be preconnected.
-* `TauCeti.exists_isMinOn_isMaxOn_of_totalCriticalCount_eq_two`: a continuous function on a compact
-  boundaryless manifold with exactly two critical points is constant or has them as its minimum and
-  maximum.
-* `TauCeti.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum`,
-  `TauCeti.toNat_totalCriticalCount_modEq_sum_range_neg_one_pow_mul_toNat_criticalCount` and
-  `TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_neg`: the signed count
-  `∑ᵢ (-1)ⁱ cᵢ` is the sum of `(-1)^λ` over the critical points, it has the parity of the number
-  of critical points, and the signed counts of `f` and `-f` differ by the factor `(-1)ᵐ`.
-* `TauCeti.criticalCount_zero_ne_zero` and `TauCeti.IsMorse.criticalCount_finrank_ne_zero`: on a
-  nonempty compact boundaryless manifold the minimum is a critical point of index `0` and, for a
-  Morse function, the maximum is one of index the dimension.
-* `TauCeti.manifoldMorseIndex_eq_zero_of_unique_index_zero`: the only critical point of index `0`
-  has index `0`, since a point of minimum is a critical point of index `0`.
-* `TauCeti.eq_of_manifoldMorseIndex_eq_zero_of_forall_lt`: a critical point whose index is
-  smaller than that of every other critical point is the only critical point of index `0`.
+* {forward}`TauCeti.criticalCount` and {forward}`TauCeti.totalCriticalCount`: the extended counts of
+  critical points, with {forward}`TauCeti.criticalCount_eq_zero_iff`,
+  {forward}`TauCeti.criticalCount_eq_zero_of_odd`,
+  {forward}`TauCeti.natCard_sep_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount`,
+  {forward}`TauCeti.natCard_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount`,
+  {forward}`TauCeti.sum_criticalCount_eq_totalCriticalCount`,
+  {forward}`TauCeti.IsMorse.totalCriticalCount_ne_top`,
+  {forward}`TauCeti.two_le_totalCriticalCount`, {forward}`TauCeti.IsMorse.criticalCount_neg` and
+  {forward}`TauCeti.criticalCount_const_smul_of_pos`.
+* {forward}`TauCeti.totalCriticalCount_comp_subtypeVal` and
+  {forward}`TauCeti.totalCriticalCount_sumElim`: critical counts on an open submanifold and on a
+  disjoint union $`M \oplus M'`.
+* {forward}`TauCeti.totalCriticalCount_of_isEmpty`,
+  {forward}`TauCeti.totalCriticalCount_of_subsingleton`, {forward}`TauCeti.totalCriticalCount_const`
+  and {forward}`TauCeti.totalCriticalCount_const_eq_top`: the count on the empty manifold, in
+  dimension zero and for a constant function, which is {lean}`(⊤ : ℕ∞)` on a nonempty manifold of
+  positive dimension.
+* {forward}`TauCeti.totalCriticalCount_eq_finsum_connectedComponents`: the total count is the sum of
+  the counts in the connected components, when there are finitely many.
+* {forward}`TauCeti.totalCriticalCount_eq_sum` and
+  {forward}`TauCeti.totalCriticalCount_eq_sum_connectedComponents`: additivity of the total count
+  over finite open partitions and over connected components.
+* {forward}`TauCeti.two_mul_card_connectedComponents_le_totalCriticalCount` and
+  {forward}`TauCeti.preconnectedSpace_of_totalCriticalCount_lt_four`: on a compact boundaryless
+  manifold of positive dimension each component carries at least two critical points of a continuous
+  function, so fewer than four critical points force the manifold to be preconnected.
+* {forward}`TauCeti.exists_isMinOn_isMaxOn_of_totalCriticalCount_eq_two`: a continuous function on a
+  compact boundaryless manifold with exactly two critical points is constant or has them as its
+  minimum and maximum.
+* {forward}`TauCeti.sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum`,
+  {forward}`TauCeti.toNat_totalCriticalCount_modEq_sum_range_neg_one_pow_mul_toNat_criticalCount`
+  and {forward}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_neg`: the signed count
+  $`\sum_i (-1)^i c_i` is the sum of $`(-1)^\lambda` over the critical points, it has the parity of
+  the number of critical points, and the signed counts of $`f` and $`-f` differ by the factor
+  $`(-1)^m`.
+* {forward}`TauCeti.criticalCount_zero_ne_zero` and
+  {forward}`TauCeti.IsMorse.criticalCount_finrank_ne_zero`: on a nonempty compact boundaryless
+  manifold the minimum is a critical point of index $`0` and, for a Morse function, the maximum is
+  one of index the dimension.
+* {forward}`TauCeti.manifoldMorseIndex_eq_zero_of_unique_index_zero`: the only critical point of
+  index $`0` has index $`0`, since a point of minimum is a critical point of index $`0`.
+* {forward}`TauCeti.eq_of_manifoldMorseIndex_eq_zero_of_forall_lt`: a critical point whose index is
+  smaller than that of every other critical point is the only critical point of index $`0`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963, §2.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963, §2.
 -/
 
 public section
@@ -94,29 +105,31 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ}
 
 variable (I) in
-/-- The number of critical points of `f`, in `ℕ∞`; it is `⊤` when there are infinitely many. -/
+/-- The number of critical points of {lean}`f`, in {lean}`ℕ∞`; it is {lean}`(⊤ : ℕ∞)` when there are
+infinitely many. -/
 noncomputable def totalCriticalCount (f : M → ℝ) : ℕ∞ := (criticalPoints I f).encard
 
 variable (I) in
-/-- The number of critical points of `f` of Morse index `j`, in `ℕ∞`; it is `⊤` when there are
-infinitely many. -/
+/-- The number of critical points of {lean}`f` of Morse index {lean}`j`, in {lean}`ℕ∞`; it is
+{lean}`(⊤ : ℕ∞)` when there are infinitely many. -/
 noncomputable def criticalCount (f : M → ℝ) (j : ℕ) : ℕ∞ :=
   {x ∈ criticalPoints I f | manifoldMorseIndex I f x = j}.encard
 
 /-- The total critical count is the extended cardinality of the critical set. -/
 theorem totalCriticalCount_def : totalCriticalCount I f = (criticalPoints I f).encard := (rfl)
 
-/-- The critical count in index `j` is the extended cardinality of the critical points of index
-`j`. -/
+/-- The critical count in index {lean}`j` is the extended cardinality of the critical points of
+index {lean}`j`. -/
 theorem criticalCount_def (j : ℕ) :
     criticalCount I f j = {x ∈ criticalPoints I f | manifoldMorseIndex I f x = j}.encard := (rfl)
 
-/-- The critical count in index `j` vanishes exactly when no critical point has index `j`. -/
+/-- The critical count in index {lean}`j` vanishes exactly when no critical point has index
+{lean}`j`. -/
 theorem criticalCount_eq_zero_iff (j : ℕ) :
     criticalCount I f j = 0 ↔ ∀ x ∈ criticalPoints I f, manifoldMorseIndex I f x ≠ j := by
   simp [criticalCount_def, encard_eq_zero, eq_empty_iff_forall_notMem]
 
-/-- If every critical point has even index, then no critical point has odd index `j`. -/
+/-- If every critical point has even index, then no critical point has odd index {lean}`j`. -/
 theorem criticalCount_eq_zero_of_odd
     (heven : ∀ x ∈ criticalPoints I f, Even (manifoldMorseIndex I f x)) {j : ℕ} (hj : Odd j) :
     criticalCount I f j = 0 :=
@@ -126,14 +139,14 @@ theorem criticalCount_eq_zero_of_odd
 theorem criticalCount_le_totalCriticalCount (j : ℕ) :
     criticalCount I f j ≤ totalCriticalCount I f := encard_le_encard (sep_subset _ _)
 
-/-- The number of critical points of index `j` is the cardinality of the set of critical points
-of index `j`; both are `0` when there are infinitely many. -/
+/-- The number of critical points of index {lean}`j` is the cardinality of the set of critical
+points of index {lean}`j`; both are $`0` when there are infinitely many. -/
 theorem natCard_sep_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount (j : ℕ) :
     Nat.card {x ∈ criticalPoints I f | manifoldMorseIndex I f x = j} =
       (criticalCount I f j).toNat := by rw [Nat.card_coe_set_eq, ncard_def, criticalCount_def]
 
-/-- The number of critical points of index `j` is the cardinality of the type of critical points
-of index `j`; both are `0` when there are infinitely many. -/
+/-- The number of critical points of index {lean}`j` is the cardinality of the type of critical
+points of index {lean}`j`; both are $`0` when there are infinitely many. -/
 @[simp]
 theorem natCard_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount (j : ℕ) :
     Nat.card {p : criticalPoints I f // manifoldMorseIndex I f p = j} =
@@ -148,7 +161,7 @@ theorem totalCriticalCount_of_isEmpty [IsEmpty M] : totalCriticalCount I f = 0 :
   rw [totalCriticalCount_def, eq_empty_of_isEmpty (criticalPoints I f), encard_empty]
 
 /-- On a manifold modelled on a zero-dimensional space every point is critical, so the number of
-critical points of any function is the number of points; on a single point it is `1`. -/
+critical points of any function is the number of points; on a single point it is $`1`. -/
 theorem totalCriticalCount_of_subsingleton [Subsingleton E] :
     totalCriticalCount I f = ENat.card M := by
   rw [totalCriticalCount_def, criticalPoints_eq_univ_of_subsingleton, encard_univ]
@@ -157,8 +170,8 @@ theorem totalCriticalCount_of_subsingleton [Subsingleton E] :
 theorem totalCriticalCount_const (c : ℝ) : totalCriticalCount I (fun _ : M ↦ c) = ENat.card M := by
   rw [totalCriticalCount_def, criticalPoints_const, encard_univ]
 
-/-- **A constant function has infinitely many critical points** on a nonempty manifold of positive
-dimension, such as the circle: its critical count is `⊤`, not a junk natural number. -/
+/-- *A constant function has infinitely many critical points* on a nonempty manifold of positive
+dimension, such as the circle: its critical count is {lean}`(⊤ : ℕ∞)`, not a junk natural number. -/
 theorem totalCriticalCount_const_eq_top [Nontrivial E] [Nonempty M] (c : ℝ) :
     totalCriticalCount I (fun _ : M ↦ c) = ⊤ := by
   -- `M` is a `T1` space without isolated points, so every neighbourhood of a point is infinite.
@@ -169,13 +182,13 @@ theorem totalCriticalCount_const_eq_top [Nontrivial E] [Nonempty M] (c : ℝ) :
   rw [totalCriticalCount_def, criticalPoints_const, encard_eq_top_iff]
   exact infinite_of_mem_nhds x univ_mem
 
-/-- On a manifold modelled on a zero-dimensional space every point is critical of index `0`, so
-the number of critical points of index `0` is the number of points, possibly `⊤`. -/
+/-- On a manifold modelled on a zero-dimensional space every point is critical of index $`0`, so
+the number of critical points of index $`0` is the number of points, possibly {lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem criticalCount_zero_of_subsingleton [Subsingleton E] :
     criticalCount I f 0 = ENat.card M := by simp [criticalCount_def, encard_univ]
 
-/-- On a manifold modelled on a zero-dimensional space every Morse index is `0`, so there are no
+/-- On a manifold modelled on a zero-dimensional space every Morse index is $`0`, so there are no
 critical points of positive index. -/
 theorem criticalCount_eq_zero_of_subsingleton [Subsingleton E] {j : ℕ} (hj : j ≠ 0) :
     criticalCount I f j = 0 := by simp [criticalCount_def, hj.symm]
@@ -198,16 +211,16 @@ theorem criticalCount_const_smul_of_pos {c : ℝ} (hc : 0 < c) (j : ℕ) :
     criticalCount I (c • f) j = criticalCount I f j := by
   simp only [criticalCount_def, criticalPoints_const_smul hc.ne', manifoldMorseIndex_smul_of_pos hc]
 
-/-- The number of critical points of the restriction of `f` to an open submanifold `U` is the
-number of critical points of `f` in `U`. -/
+/-- The number of critical points of the restriction of {lean}`f` to an open submanifold {lean}`U`
+is the number of critical points of {lean}`f` in {lean}`U`. -/
 @[simp]
 theorem totalCriticalCount_comp_subtypeVal {U : Opens M} :
     totalCriticalCount I (f ∘ Subtype.val : U → ℝ) = (criticalPoints I f ∩ U).encard := by
   rw [totalCriticalCount_def, criticalPoints_comp_subtypeVal,
     ← Subtype.val_injective.encard_image, image_preimage_eq_inter_range, Subtype.range_val]
 
-/-- **The critical count of a disjoint union** `M ⊕ M'` is the sum of the critical counts of the
-restrictions of the function to `M` and to `M'`. -/
+/-- *The critical count of a disjoint union* $`M \oplus M'` is the sum of the critical counts of the
+restrictions of the function to {lean}`M` and to {lean}`M'`. -/
 @[simp]
 theorem totalCriticalCount_sumElim {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
     {g : M' → ℝ} :
@@ -216,9 +229,9 @@ theorem totalCriticalCount_sumElim {M' : Type*} [TopologicalSpace M'] [ChartedSp
   rw [encard_union_eq disjoint_image_inl_image_inr, Sum.inl_injective.encard_image,
     Sum.inr_injective.encard_image]
 
-/-- **The critical count is additive over components.** If `M` has finitely many connected
-components, the number of critical points of `f` is the sum over the components of the numbers of
-critical points of `f` in each. -/
+/-- *The critical count is additive over components.* If {lean}`M` has finitely many connected
+components, the number of critical points of {lean}`f` is the sum over the components of the numbers
+of critical points of {lean}`f` in each. -/
 theorem totalCriticalCount_eq_finsum_connectedComponents [Finite (ConnectedComponents M)] :
     totalCriticalCount I f = ∑ᶠ C : ConnectedComponents M,
       (criticalPoints I f ∩ ConnectedComponents.mk ⁻¹' {C}).encard := by
@@ -228,10 +241,10 @@ theorem totalCriticalCount_eq_finsum_connectedComponents [Finite (ConnectedCompo
   rw [totalCriticalCount_def, ← encard_iUnion_of_finite hd, ← inter_iUnion, ← preimage_iUnion,
     iUnion_of_singleton, preimage_univ, inter_univ]
 
-/-- **Additivity of the critical count.** If finitely many pairwise disjoint open subsets `U i`
-cover `M`, for instance the connected components of a compact manifold, then the number of
-critical points of `f` is the sum of the numbers of critical points of its restrictions to the
-`U i`. -/
+/-- *Additivity of the critical count.* If finitely many pairwise disjoint open subsets $`U(i)`
+cover {lean}`M`, for instance the connected components of a compact manifold, then the number of
+critical points of {lean}`f` is the sum of the numbers of critical points of its restrictions to the
+$`U(i)`. -/
 theorem totalCriticalCount_eq_sum {ι : Type*} [Fintype ι] (U : ι → Opens M)
     (hd : Pairwise (Disjoint on U)) (hU : ⨆ i, U i = ⊤) :
     totalCriticalCount I f = ∑ i, totalCriticalCount I (f ∘ (Subtype.val : U i → M)) := by
@@ -241,10 +254,10 @@ theorem totalCriticalCount_eq_sum {ι : Type*} [Fintype ι] (U : ι → Opens M)
     ← encard_iUnion_of_finite hd', ← inter_iUnion, ← Opens.coe_iSup, hU, Opens.coe_top,
     inter_univ, totalCriticalCount_def]
 
-/-- **The component sum formula for critical points.** If `M` is locally connected with finitely
+/-- *The component sum formula for critical points.* If {lean}`M` is locally connected with finitely
 many connected components, for instance compact and boundaryless, then the number of critical
-points of `f` is the sum over the components `C` of the numbers of critical points of the
-restrictions of `f` to `C`, each component carrying its structure as an open submanifold. -/
+points of {lean}`f` is the sum over the components $`C` of the numbers of critical points of the
+restrictions of {lean}`f` to $`C`, each component carrying its structure as an open submanifold. -/
 theorem totalCriticalCount_eq_sum_connectedComponents [LocallyConnectedSpace M]
     [Fintype (ConnectedComponents M)] :
     totalCriticalCount I f =
@@ -317,8 +330,9 @@ theorem preconnectedSpace_of_totalCriticalCount_lt_four [I.Boundaryless] [Compac
     ConnectedComponents.coe_eq_coe'.1 (Subsingleton.elim _ _)
 
 /-- A continuous function on a compact boundaryless manifold with exactly two critical points
-attains its minimum at one of them, `x₀`, and its maximum at the other, `x₁`. Either
-`f x₀ < f x₁`, or `f` is constant, every point is critical, and `M` consists of `x₀` and `x₁`. -/
+attains its minimum at one of them, $`x_0`, and its maximum at the other, $`x_1`. Either
+$`f x_0 < f x_1`, or {lean}`f` is constant, every point is critical, and {lean}`M` consists of
+$`x_0` and $`x_1`. -/
 theorem exists_isMinOn_isMaxOn_of_totalCriticalCount_eq_two [I.Boundaryless] [CompactSpace M]
     (hf : Continuous f) (h2 : totalCriticalCount I f = 2) :
     ∃ x₀ x₁ : M, IsMinOn f univ x₀ ∧ IsMaxOn f univ x₁ ∧ x₀ ≠ x₁ ∧
@@ -353,8 +367,8 @@ theorem criticalCount_eq_zero_of_finrank_lt {j : ℕ} (hj : Module.finrank ℝ E
   rintro x ⟨-, rfl⟩
   exact (manifoldMorseIndex_le_finrank.trans_lt hj).false
 
-/-- The numbers of critical points of the indices `0, …, dim M` add up to the number of critical
-points. -/
+/-- The numbers of critical points of the indices $`0, \ldots, \dim M` add up to the number of
+critical points. -/
 theorem sum_criticalCount_eq_totalCriticalCount :
     ∑ j ∈ Finset.range (Module.finrank ℝ E + 1), criticalCount I f j = totalCriticalCount I f := by
   have hU : criticalPoints I f = ⋃ j : Fin (Module.finrank ℝ E + 1),
@@ -370,9 +384,9 @@ theorem sum_criticalCount_eq_totalCriticalCount :
     ← Fin.sum_univ_eq_sum_range]
   rfl
 
-/-- The signed count `∑ᵢ (-1)ⁱ cᵢ` of the critical points of `f`, by index, is the sum of `(-1)^λ`
-over the critical points, `λ` being the Morse index, when the critical set is finite.
-Here `n` is any bound for the dimension of `M`. -/
+/-- The signed count $`\sum_i (-1)^i c_i` of the critical points of {lean}`f`, by index, is the sum
+of $`(-1)^\lambda` over the critical points, $`\lambda` being the Morse index, when the critical set
+is finite. Here {lean}`n` is any bound for the dimension of {lean}`M`. -/
 theorem sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum (h : (criticalPoints I f).Finite)
     {n : ℕ} (hn : Module.finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (criticalCount I f i).toNat =
@@ -387,8 +401,8 @@ theorem sum_range_neg_one_pow_mul_toNat_criticalCount_eq_sum (h : (criticalPoint
   rw [criticalCount_def, hi, encard_coe_eq_coe_finsetCard]
   simp [mul_comm]
 
-/-- Terms of index above the dimension of `M` do not contribute to a signed count
-`∑ᵢ (-1)ⁱ cᵢ` of critical points, so it may be truncated at `dim M`. -/
+/-- Terms of index above the dimension of {lean}`M` do not contribute to a signed count
+$`\sum_i (-1)^i c_i` of critical points, so it may be truncated at $`\dim M`. -/
 theorem sum_range_neg_one_pow_mul_toNat_criticalCount_of_finrank_le {n : ℕ}
     (hn : Module.finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (criticalCount I f i).toNat =
@@ -396,9 +410,9 @@ theorem sum_range_neg_one_pow_mul_toNat_criticalCount_of_finrank_le {n : ℕ}
   refine (Finset.sum_subset (Finset.range_subset_range.2 (by omega)) fun i _ hi' ↦ ?_).symm
   rw [criticalCount_eq_zero_of_finrank_lt (by simp_all), ENat.toNat_zero, Nat.cast_zero, mul_zero]
 
-/-- **Parity of the critical count.** If `f` has finitely many critical points, their number is
-congruent modulo `2` to the signed count `∑ᵢ (-1)ⁱ cᵢ`, for any bound `n` of the dimension of
-`M`. -/
+/-- *Parity of the critical count.* If {lean}`f` has finitely many critical points, their number is
+congruent modulo $`2` to the signed count $`\sum_i (-1)^i c_i`, for any bound {lean}`n` of the
+dimension of {lean}`M`. -/
 theorem toNat_totalCriticalCount_modEq_sum_range_neg_one_pow_mul_toNat_criticalCount
     (h : (criticalPoints I f).Finite) {n : ℕ} (hn : Module.finrank ℝ E ≤ n) :
     ((totalCriticalCount I f).toNat : ℤ) ≡
@@ -411,16 +425,17 @@ theorem toNat_totalCriticalCount_modEq_sum_range_neg_one_pow_mul_toNat_criticalC
   exact (by simpa using ((show (-1 : ℤ) ≡ 1 [ZMOD 2] by decide).pow (manifoldMorseIndex I f x)) :
     (-1 : ℤ) ^ manifoldMorseIndex I f x ≡ 1 [ZMOD 2]).symm
 
-/-- **Duality of critical counts.** Replacing a Morse function by its negation exchanges the
-numbers of critical points of index `j` and `dim M - j`. -/
+/-- *Duality of critical counts.* Replacing a Morse function by its negation exchanges the
+numbers of critical points of index {lean}`j` and $`\dim M - j`. -/
 theorem IsMorse.criticalCount_neg (hf : IsMorse I f) {j : ℕ} (hj : j ≤ Module.finrank ℝ E) :
     criticalCount I (-f) j = criticalCount I f (Module.finrank ℝ E - j) := by
   rw [criticalCount_def, criticalCount_def, criticalPoints_neg,
     sep_ext_iff.2 fun x hx ↦ hf.manifoldMorseIndex_neg_eq_iff hx (Nat.add_sub_of_le hj)]
 
-/-- **Signed counts of `f` and `-f`.** For a Morse function `f` on a manifold of dimension `m`, the
-signed counts `∑ᵢ (-1)ⁱ cᵢ` of the critical points of `-f` and of `f` differ by the factor `(-1)ᵐ`,
-since the critical points of index `i` of `-f` are those of index `m - i` of `f`. -/
+/-- *Signed counts of {lean}`f` and $`-f`.* For a Morse function {lean}`f` on a manifold of
+dimension $`m`, the signed counts $`\sum_i (-1)^i c_i` of the critical points of $`-f` and of
+{lean}`f` differ by the factor $`(-1)^m`, since the critical points of index $`i` of $`-f` are those
+of index $`m - i` of {lean}`f`. -/
 theorem IsMorse.sum_range_neg_one_pow_mul_toNat_criticalCount_neg (hf : IsMorse I f) {n : ℕ}
     (hn : Module.finrank ℝ E ≤ n) :
     ∑ i ∈ Finset.range (n + 1), (-1 : ℤ) ^ i * (criticalCount I (-f) i).toNat =
@@ -455,8 +470,8 @@ section Extreme
 
 variable [I.Boundaryless] [CompactSpace M] [Nonempty M]
 
-/-- A `C²` function on a nonempty compact boundaryless manifold has a critical point of index `0`,
-at a point of minimum. -/
+/-- A $`C^2` function on a nonempty compact boundaryless manifold has a critical point of index
+$`0`, at a point of minimum. -/
 theorem criticalCount_zero_ne_zero (hf : ContMDiff I 𝓘(ℝ) 2 f) : criticalCount I f 0 ≠ 0 := by
   obtain ⟨x, -, hx⟩ := isCompact_univ.exists_isMinOn univ_nonempty hf.continuous.continuousOn
   have hmin : IsLocalMin f x := hx.isLocalMin Filter.univ_mem
@@ -467,9 +482,9 @@ theorem criticalCount_zero_ne_zero (hf : ContMDiff I 𝓘(ℝ) 2 f) : criticalCo
         BoundarylessManifold.isInteriorPoint hmin⟩
 
 omit [Nonempty M] in
-/-- **The only critical point of index zero has index zero.** A `C²` function on a compact
-boundaryless manifold has a critical point of index `0`, at a point of minimum. So if every
-critical point of index `0` is `m`, then `m` is a critical point of index `0`. -/
+/-- *The only critical point of index zero has index zero.* A $`C^2` function on a compact
+boundaryless manifold has a critical point of index $`0`, at a point of minimum. So if every
+critical point of index $`0` is {lean}`m`, then {lean}`m` is a critical point of index $`0`. -/
 theorem manifoldMorseIndex_eq_zero_of_unique_index_zero (hf : ContMDiff I 𝓘(ℝ) 2 f) {m : M}
     (huniq : ∀ y, mfderiv I 𝓘(ℝ) f y = 0 → manifoldMorseIndex I f y = 0 → y = m) :
     manifoldMorseIndex I f m = 0 := by
@@ -480,9 +495,9 @@ theorem manifoldMorseIndex_eq_zero_of_unique_index_zero (hf : ContMDiff I 𝓘(�
   rwa [← huniq x (mem_criticalPoints_iff_mfderiv_eq_zero.1 hxc) hx0]
 
 omit [I.Boundaryless] [CompactSpace M] [Nonempty M] in
-/-- If the Morse index of a critical point `q` is smaller than that of every other critical point,
-then every critical point of index `0` is `q`. This produces the hypothesis of
-`manifoldMorseIndex_eq_zero_of_unique_index_zero`. -/
+/-- If the Morse index of a critical point {lean}`q` is smaller than that of every other critical
+point, then every critical point of index $`0` is {lean}`q`. This produces the hypothesis of
+{name}`manifoldMorseIndex_eq_zero_of_unique_index_zero`. -/
 theorem eq_of_manifoldMorseIndex_eq_zero_of_forall_lt {q : criticalPoints I f}
     (hq : ∀ x, x ≠ q → manifoldMorseIndex I f q < manifoldMorseIndex I f x)
     (y : M) (hy : mfderiv I 𝓘(ℝ) f y = 0) (hy0 : manifoldMorseIndex I f y = 0) :

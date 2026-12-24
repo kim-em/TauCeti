@@ -10,87 +10,98 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Frame
 public import TauCeti.LinearAlgebra.Orientation.Breaking
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Crossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps of a Morse–Smale pair near a configuration broken at the target
 
-Let `X₀` and `X₁` be pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-manifold, linear in Morse charts `φp` of `f₀` at a critical point `p` and `φb`, `φr` of `f₁` at
-critical points `b`, `r`. At a point `w` of `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` the comparison map
-`C_{pr}(w) : Vp → Vr` (`TauCeti.IsAdaptedPseudoGradient.pairComparison`) reads the unstable frame of
-`W^u_{X₀}(p)` through the normal coordinates of `W^s_{X₁}(r)`. Its kernel is the tangent space of
-the intersection, which `TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation` orients.
+Let $`X_0` and $`X_1` be pseudo-gradients adapted to Morse functions $`f_0` and $`f_1` on a compact
+manifold, linear in Morse charts $`\varphi_p` of $`f_0` at a critical point $`p` and $`\varphi_b`,
+$`\varphi_r` of $`f_1` at critical points $`b`, $`r`. At a point $`w` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` the comparison map $`C_{pr}(w) : V_p \to V_r`
+({name}`TauCeti.IsAdaptedPseudoGradient.pairComparison`) reads the unstable frame of $`W^u_{X_0}(p)`
+through the normal coordinates of $`W^s_{X_1}(r)`. Its kernel is the tangent space of the
+intersection, which {name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation` orients.
 
-When `ind p = ind r + 1` the intersection is one-dimensional, and its arcs break at the target:
-they accumulate on configurations `(y₀, z₀)` of a point `y₀` of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)`, for a
-critical point `b` of `f₁` of index `ind p`, and a trajectory of `X₁` from `b` to `r` through `z₀`
-(`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`). Comparing the orientation of the
-arcs with the sign of such a configuration
-(`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign`) is what the integral continuation chain
-map identity `∂₁ ∘ Φ = Φ ∘ ∂₀` needs (`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation`
-reduces it to such signed counts). This file computes the orientation of the arcs near such a
-configuration, through the limit of their comparison maps.
+When $`\operatorname{ind}(p) = \operatorname{ind}(r) + 1` the intersection is one-dimensional, and
+its arcs break at the target: they accumulate on configurations $`(y_0, z_0)` of a point $`y_0` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)`, for a critical point $`b` of $`f_1` of index
+$`\operatorname{ind}(p)`, and a trajectory of $`X_1` from $`b` to $`r` through $`z_0`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation")}`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`).
+Comparing the orientation of the arcs with the sign of such a configuration
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation")}`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign`)
+is what the integral continuation chain map identity
+$`\partial_1 \circ \Phi = \Phi \circ \partial_0` needs
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation` reduces it to such
+signed counts). This file computes the orientation of the arcs near such a configuration, through
+the limit of their comparison maps.
 
-* **The comparison maps converge.** Let `wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` tend to `y₀`, with times
-  `Tₙ → ∞` such that `Ψ_{Tₙ} wₙ → z₀` for the flow `Ψ` of `X₁`. Then
+* *The comparison maps converge.* Let $`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` tend to $`y_0`, with
+  times $`T_n \to \infty` such that $`\Psi_{T_n} w_n \to z_0` for the flow $`\Psi` of $`X_1`. Then
 
-  `C_{pr}(wₙ) → B₂ ∘ A`,
+  $`C_{pr}(w_n) \to B_2 \circ A`,
 
-  where `A = C_{pb}(y₀) : Vp → Vb` is the comparison map of the point `y₀` and
-  `B = (B₁, B₂) = C_{br}(z₀) : Vb → ℝ × Vr` that of the trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`)
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_targetBroken`). The unstable frame of
-  `W^u_{X₀}(p)` converges at `y₀`, and the normal coordinates of `W^s_{X₁}(r)` near `y₀` converge to
-  those of `W^s_{X₁}(b)` followed by `B₂` on the unstable directions of `b`: this is the dual
-  λ-lemma for normal coordinates
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`), applied to the passage
-  of the orbits of `X₁` near `b`.
-* **The orientation of the limiting kernel.** When `ind p = ind b` and `ind b = ind r + 1`, under
-  the Morse–Smale conditions `A` and `B` are isomorphisms
-  (`TauCeti.IsAdaptedPseudoGradient.bijective_pairComparison`,
-  `TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), so `B₂ ∘ A` is onto with
-  kernel the line `A⁻¹ (B⁻¹ (ℝ × 0))`, spanned by the vector `g` with `B (A g) = (1, 0)`: the
-  vector `F_b (A g)` of the unstable frame of `b` at `z₀` increases `f₁` and has vanishing normal
-  coordinates for `W^s_{X₁}(r)`, so it is tangent to the trajectory through `z₀`, a positive
-  multiple of `-X₁ z₀`. Orient this kernel from `op` and `or` as the intersections are oriented,
-  subspace first. Then a vector `v` of the kernel is positive exactly when
-  `ε(y₀) ε(z₀) df₁ (F_b (A v)) > 0`, where `ε(y₀)` is the sign of the point and `ε(z₀)` that of the
-  trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`):
-  the limiting kernel is oriented by `ε(y₀) ε(z₀) g`. The linear algebra is
-  `Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`.
-* **The orientation of the arcs.** The orientations of the kernels of convergent surjections, read
-  on vectors converging to a basis of the limiting kernel, are eventually that of the limit
-  (`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points `wₙ`,
-  a vector of `Vp` close to `v` spanning the tangent line of the intersection, read through the
-  unstable frame, is positive for its orientation exactly when `ε(y₀) ε(z₀) df₁ (F_b (A v)) > 0`
-  (`TauCeti.IsAdaptedPseudoGradient.eventually_pairIntersectionOrientation_eq_iff_of_targetBroken`).
+  where $`A = C_{pb}(y_0) : V_p \to V_b` is the comparison map of the point $`y_0` and
+  $`B = (B_1, B_2) = C_{br}(z_0) : V_b \to \mathbb{R} \times V_r` that of the trajectory
+  ({name}`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`)
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_targetBroken`). The unstable
+  frame of $`W^u_{X_0}(p)` converges at $`y_0`, and the normal coordinates of $`W^s_{X_1}(r)` near
+  $`y_0` converge to those of $`W^s_{X_1}(b)` followed by $`B_2` on the unstable directions of $`b`:
+  this is the dual λ-lemma for normal coordinates
+  ({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`), applied to the
+  passage of the orbits of $`X_1` near $`b`.
+* *The orientation of the limiting kernel.* When $`\operatorname{ind}(p) = \operatorname{ind}(b)`
+  and $`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, under the Morse–Smale conditions $`A`
+  and $`B` are isomorphisms ({name}`TauCeti.IsAdaptedPseudoGradient.bijective_pairComparison`,
+  {name}`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), so $`B_2 \circ A` is onto
+  with kernel the line $`A^{-1} (B^{-1} (\mathbb{R} \times 0))`, spanned by the vector $`g` with
+  $`B(A(g)) = (1, 0)`: the vector $`F_b(A(g))` of the unstable frame of $`b` at $`z_0` increases
+  $`f_1` and has vanishing normal coordinates for $`W^s_{X_1}(r)`, so it is tangent to the
+  trajectory through $`z_0`, a positive multiple of $`-X_1 z_0`. Orient this kernel from
+  $`\operatorname{op}` and {name}`or` as the intersections are oriented, subspace first. Then a
+  vector $`v` of the kernel is positive exactly when
+  $`\varepsilon(y_0) \varepsilon(z_0) \, df_1(F_b(A(v))) > 0`, where $`\varepsilon(y_0)` is the sign
+  of the point and $`\varepsilon(z_0)` that of the trajectory
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`):
+  the limiting kernel is oriented by $`\varepsilon(y_0) \varepsilon(z_0) g`. The linear algebra is
+  {name}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`.
+* *The orientation of the arcs.* The orientations of the kernels of convergent surjections, read on
+  vectors converging to a basis of the limiting kernel, are eventually that of the limit
+  ({name}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points
+  $`w_n`, a vector of $`V_p` close to $`v` spanning the tangent line of the intersection, read
+  through the unstable frame, is positive for its orientation exactly when
+  $`\varepsilon(y_0) \varepsilon(z_0) \, df_1(F_b(A(v))) > 0`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_pairIntersectionOrientation_eq_iff_of_targetBroken`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_pairComparison_of_targetBroken`: the comparison maps near a configuration broken at the
-  target tend to `snd ∘ C_{br}(z₀) ∘ C_{pb}(y₀)`.
-* `tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken`: the λ-lemma on frames
-  there: rescaled by `e^{-T}`, the derivatives of `g ∘ Ψ_T` along the unstable frame of
-  `W^u_{X₀}(p)` tend to `dg_{z₀} ∘ F_b(z₀) ∘ C_{pb}(y₀)`.
-* `surjective_snd_comp_trajectoryComparison_comp_pairComparison`: for `ind p = ind b = ind r + 1`
-  this limit is onto, so its kernel is a line
-  (`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective`).
-* `basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`: the orientation of that kernel is
-  given by the product of the signs of the point and of the trajectory.
-* `eventually_pairIntersectionOrientation_eq_iff_of_targetBroken`: so is the orientation of the
-  one-dimensional intersection near the configuration.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_targetBroken)}`tendsto_pairComparison_of_targetBroken`:
+  the comparison maps near a configuration broken at the target tend to
+  $`\operatorname{snd} \circ C_{br}(z_0) \circ C_{pb}(y_0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken)}`tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken`:
+  the λ-lemma on frames there: rescaled by $`e^{-T}`, the derivatives of $`g \circ \Psi_T` along the
+  unstable frame of $`W^u_{X_0}(p)` tend to $`dg_{z_0} \circ F_b(z_0) \circ C_{pb}(y_0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.surjective_snd_comp_trajectoryComparison_comp_pairComparison)}`surjective_snd_comp_trajectoryComparison_comp_pairComparison`:
+  for $`\operatorname{ind}(p) = \operatorname{ind}(b) = \operatorname{ind}(r) + 1` this limit is
+  onto, so its kernel is a line ({name}`TauCeti.IsAdaptedPseudoGradient.finrank_ker_of_surjective`).
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken)}`basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken`:
+  the orientation of that kernel is given by the product of the signs of the point and of the
+  trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_pairIntersectionOrientation_eq_iff_of_targetBroken)}`eventually_pairIntersectionOrientation_eq_iff_of_targetBroken`:
+  so is the orientation of the one-dimensional intersection near the configuration.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the spaces of trajectories and of their
   broken ends) and §4.1 (continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6 (orientations, and invariance of Morse homology by continuation).
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma).
 -/
 
@@ -125,13 +136,14 @@ include hφp hφb hφr
 /-! ### The limit of the comparison maps -/
 
 omit hφr in
-/-- **The orbits near a configuration broken at the target cross the chart of `b` linearly.** Let
-`y₀` be a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and `z₀` a point of `W^u_{X₁}(b)`. Let
-`wₙ ∈ W^u_{X₀}(p)` tend to `y₀`, with `Ψ_{Tₙ} wₙ → z₀` for the flow `Ψ` of `X₁`. There are a time
-`a` of linear forward flow of `y₀` and a time `c` of linear backward flow of `z₀` in `φb` such that
-the unstable frame of `W^u_{X₀}(p)` at `wₙ`, read through `φb ∘ Ψ_a`, converges to the one at `y₀`,
-and eventually the orbit of `wₙ` crosses the chart of `b` along the linear flow between the times
-`a` and `Tₙ - c`. These are the hypotheses of the λ-lemmas near `b`. -/
+/-- *The orbits near a configuration broken at the target cross the chart of {lean}`b` linearly.*
+Let {lean}`y₀` be a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and {lean}`z₀` a point of
+$`W^u_{X_1}(b)`. Let $`w_n \in W^u_{X_0}(p)` tend to {lean}`y₀`, with $`\Psi_{T_n} w_n \to z_0` for
+the flow $`\Psi` of {lean}`X₁`. There are a time $`a` of linear forward flow of {lean}`y₀` and a
+time $`c` of linear backward flow of {lean}`z₀` in {lean}`φb` such that the unstable frame of
+$`W^u_{X_0}(p)` at $`w_n`, read through $`\varphi_b \circ \Psi_a`, converges to the one at
+{lean}`y₀`, and eventually the orbit of $`w_n` crosses the chart of {lean}`b` along the linear flow
+between the times $`a` and $`T_n - c`. These are the hypotheses of the λ-lemmas near {lean}`b`. -/
 private theorem exists_linearTimes_of_targetBroken (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {y₀ z₀ : M}
     (hy₀ : y₀ ∈ hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet b) (hz₀ : z₀ ∈ hX₁.flow.unstableSet b)
@@ -153,15 +165,17 @@ private theorem exists_linearTimes_of_targetBroken (hf₀ : IsMorse 𝓘(ℝ, E)
     ((hX₁.mem_linearForwardTimes φb).1 ha).1 hw hwu,
     eventually_forall_linearFlow_mem_target_of_broken hφb hf₁ hy₀.2 ha hz₀ hc hw hz⟩
 
-/-- **Comparison maps of a pair near a configuration broken at the target.** Let `y₀` be a point
-of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and `z₀` a point of `W^u_{X₁}(b) ∩ W^s_{X₁}(r)`, on a trajectory of
-`X₁` from `b` to `r`. Let `wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` tend to `y₀`, and `Tₙ → ∞` with
-`Ψ_{Tₙ} wₙ → z₀` for the flow `Ψ` of `X₁`. Then the comparison maps `C_{pr}(wₙ)` tend to
+/-- *Comparison maps of a pair near a configuration broken at the target.* Let {lean}`y₀` be a point
+of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and {lean}`z₀` a point of $`W^u_{X_1}(b) \cap W^s_{X_1}(r)`, on
+a trajectory of {lean}`X₁` from {lean}`b` to {lean}`r`. Let
+$`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` tend to {lean}`y₀`, and $`T_n \to \infty` with
+$`\Psi_{T_n} w_n \to z_0` for the flow $`\Psi` of {lean}`X₁`. Then the comparison maps
+$`C_{pr}(w_n)` tend to
 
-`snd ∘ C_{br}(z₀) ∘ C_{pb}(y₀)`,
+$`\operatorname{snd} \circ C_{br}(z_0) \circ C_{pb}(y_0)`,
 
-the normal coordinates of `W^s_{X₁}(r)` along the unstable frame of `W^u_{X₁}(b)` at `z₀`, after
-the comparison map of the point `y₀`. -/
+the normal coordinates of $`W^s_{X_1}(r)` along the unstable frame of $`W^u_{X_1}(b)` at {lean}`z₀`,
+after the comparison map of the point {lean}`y₀`. -/
 theorem tendsto_pairComparison_of_targetBroken (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {y₀ z₀ : M}
     (hy₀ : y₀ ∈ hX₀.flow.unstableSet p ∩ hX₁.flow.stableSet b)
@@ -190,16 +204,17 @@ theorem tendsto_pairComparison_of_targetBroken (hf₀ : IsMorse 𝓘(ℝ, E) f�
   rw [ContinuousLinearMap.comp_apply, pairComparison_apply]
 
 omit hφr in
-/-- **Derivatives along the unstable frame near a configuration broken at the target (the
-λ-lemma on frames).** Let `y₀` be a point of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and `z₀` a point of
-`W^u_{X₁}(b)`. Let `wₙ ∈ W^u_{X₀}(p)` tend to `y₀`, and `Tₙ → ∞` with `Ψ_{Tₙ} wₙ → z₀` for the
-flow `Ψ` of `X₁`. Then for every function `g` which is `C¹` at `z₀`, the derivatives of
-`g ∘ Ψ_{Tₙ}` at `wₙ` along the unstable frame of `W^u_{X₀}(p)`, rescaled by `e^{-Tₙ}`, tend to
+/-- *Derivatives along the unstable frame near a configuration broken at the target (the λ-lemma on
+frames).* Let {lean}`y₀` be a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and {lean}`z₀` a point of
+$`W^u_{X_1}(b)`. Let $`w_n \in W^u_{X_0}(p)` tend to {lean}`y₀`, and $`T_n \to \infty` with
+$`\Psi_{T_n} w_n \to z_0` for the flow $`\Psi` of {lean}`X₁`. Then for every function {lean}`g`
+which is $`C^1` at {lean}`z₀`, the derivatives of $`g \circ \Psi_{T_n}` at $`w_n` along the unstable
+frame of $`W^u_{X_0}(p)`, rescaled by $`e^{-T_n}`, tend to
 
-`dg_{z₀} ∘ F_b(z₀) ∘ C_{pb}(y₀)`,
+$`dg_{z_0} \circ F_b(z_0) \circ C_{pb}(y_0)`,
 
-the derivative of `g` along the unstable frame of `W^u_{X₁}(b)` at `z₀`, after the comparison map
-of the point `y₀`. -/
+the derivative of {lean}`g` along the unstable frame of $`W^u_{X_1}(b)` at {lean}`z₀`, after the
+comparison map of the point {lean}`y₀`. -/
 theorem tendsto_exp_smul_mvfderiv_comp_flow_comp_unstableFrame_of_targetBroken
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : M → F} {y₀ z₀ : M}
@@ -226,10 +241,11 @@ section Orientation
 
 variable {y₀ z₀ : M}
 
-/-- **The limit at a configuration broken at the target is onto.** For a Morse–Smale `X₁` forming
-a Morse–Smale pair with `X₀`, and `ind p = ind b = ind r + 1`, at points `y₀` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and `z₀` of a trajectory of `X₁` from `b` to `r`, the map
-`snd ∘ C_{br}(z₀) ∘ C_{pb}(y₀)` is onto. -/
+/-- *The limit at a configuration broken at the target is onto.* For a Morse–Smale {lean}`X₁`
+forming a Morse–Smale pair with {lean}`X₀`, and
+$`\operatorname{ind}(p) = \operatorname{ind}(b) = \operatorname{ind}(r) + 1`, at points {lean}`y₀`
+of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and {lean}`z₀` of a trajectory of {lean}`X₁` from {lean}`b` to
+{lean}`r`, the map $`\operatorname{snd} \circ C_{br}(z_0) \circ C_{pb}(y_0)` is onto. -/
 theorem surjective_snd_comp_trajectoryComparison_comp_pairComparison (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)
@@ -241,16 +257,20 @@ theorem surjective_snd_comp_trajectoryComparison_comp_pairComparison (h₁ : hX�
   Prod.snd_surjective.comp ((bijective_trajectoryComparison hφb hφr h₁ hf₁ hbr hz₀).2.comp
     (bijective_pairComparison hφp hφb h hf₀ hpb hy₀).2)
 
-/-- **The orientation at a configuration broken at the target.** Let `X₁` be Morse–Smale, forming
-a Morse–Smale pair with `X₀`, and `p`, `b`, `r` critical points with `ind p = ind b` and
-`ind b = ind r + 1`, with orientations `op`, `ob`, `or` of their unstable manifolds. Let `y₀` be a
-point of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and `z₀` a point of a trajectory of `X₁` from `b` to `r`.
-Orient the kernel of the limit `G = snd ∘ C_{br}(z₀) ∘ C_{pb}(y₀)` of the comparison maps
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_targetBroken`) from `op` and `or`,
-subspace first, as `TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation` orients the
-intersections. Then a vector `v` spanning this kernel is positive exactly when
-`ε(y₀) ε(z₀) df₁ (F_b (C_{pb}(y₀) v)) > 0`, where `ε(y₀)` is the sign of the point, `ε(z₀)` the
-sign of the trajectory, and `F_b` the unstable frame of `W^u_{X₁}(b)` at `z₀`. -/
+/-- *The orientation at a configuration broken at the target.* Let {lean}`X₁` be Morse–Smale,
+forming a Morse–Smale pair with {lean}`X₀`, and {lean}`p`, {lean}`b`, {lean}`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, with orientations {lean}`op`, {lean}`ob`,
+{name}`or` of their unstable manifolds. Let {lean}`y₀` be a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and {lean}`z₀` a point of a trajectory of {lean}`X₁` from
+{lean}`b` to {lean}`r`. Orient the kernel of the limit
+$`G = \operatorname{snd} \circ C_{br}(z_0) \circ C_{pb}(y_0)` of the comparison maps
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_pairComparison_of_targetBroken`) from {lean}`op` and
+{name}`or`, subspace first, as {name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`
+orients the intersections. Then a vector $`v` spanning this kernel is positive exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) df_1 (F_b (C_{pb}(y_0) v)) > 0`, where $`\varepsilon(y_0)` is
+the sign of the point, $`\varepsilon(z_0)` the sign of the trajectory, and $`F_b` the unstable frame
+of $`W^u_{X_1}(b)` at {lean}`z₀`. -/
 theorem basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)
@@ -293,17 +313,21 @@ theorem basis_orientation_eq_shortExactLeft_ker_iff_of_targetBroken (h₁ : hX�
     hC, hu₁, hu₂]
   simp
 
-/-- **The orientation of the intersection near a configuration broken at the target.** Let `X₁` be
-Morse–Smale, forming a Morse–Smale pair with `X₀`, and `p`, `b`, `r` critical points with
-`ind p = ind b` and `ind b = ind r + 1`, so that `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is one-dimensional,
-oriented by `TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`. Let `y₀` be a point of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)`, `z₀` a point of a trajectory of `X₁` from `b` to `r`, and
-`wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` points tending to `y₀` with `Ψ_{Tₙ} wₙ → z₀` for times `Tₙ → ∞`
-and the flow `Ψ` of `X₁`. Let `vₙ ∈ Vp` tend to a vector `v₀` spanning the kernel of the limit
-`snd ∘ C_{br}(z₀) ∘ C_{pb}(y₀)`. Then eventually, whenever `vₙ` spans the tangent line of the
-intersection at `wₙ`, read through the unstable frame, it is positive for the orientation of the
-intersection exactly when `ε(y₀) ε(z₀) df₁ (F_b (C_{pb}(y₀) v₀)) > 0`, where `ε(y₀)` is the sign of
-the point, `ε(z₀)` that of the trajectory and `F_b` the unstable frame of `W^u_{X₁}(b)` at `z₀`. -/
+/-- *The orientation of the intersection near a configuration broken at the target.* Let {lean}`X₁`
+be Morse–Smale, forming a Morse–Smale pair with {lean}`X₀`, and {lean}`p`, {lean}`b`, {lean}`r`
+critical points with $`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, so that $`W^u_{X_0}(p) \cap W^s_{X_1}(r)` is
+one-dimensional, oriented by {name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`.
+Let {lean}`y₀` be a point of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)`, {lean}`z₀` a point of a trajectory
+of {lean}`X₁` from {lean}`b` to {lean}`r`, and $`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` points
+tending to {lean}`y₀` with $`\Psi_{T_n} w_n \to z_0` for times $`T_n \to \infty` and the flow
+$`\Psi` of {lean}`X₁`. Let $`v_n \in V_p` tend to a vector $`v_0` spanning the kernel of the limit
+$`\operatorname{snd} \circ C_{br}(z_0) \circ C_{pb}(y_0)`. Then eventually, whenever $`v_n` spans
+the tangent line of the intersection at $`w_n`, read through the unstable frame, it is positive for
+the orientation of the intersection exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) df_1 (F_b (C_{pb}(y_0) v_0)) > 0`, where $`\varepsilon(y_0)` is
+the sign of the point, $`\varepsilon(z_0)` that of the trajectory and $`F_b` the unstable frame of
+$`W^u_{X_1}(b)` at {lean}`z₀`. -/
 theorem eventually_pairIntersectionOrientation_eq_iff_of_targetBroken (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)

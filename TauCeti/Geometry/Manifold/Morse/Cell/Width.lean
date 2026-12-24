@@ -12,70 +12,82 @@ import TauCeti.AlgebraicTopology.Disk.Reattachment
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Topology.UnitInterval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the width of Morse attaching maps and cell attachments
 
-For one normalized Morse chart, the attaching maps at widths `0 ≤ ε₀ ≤ ε₁` are
-homotopic after including the lower sublevel `{f ≤ c - ε₁}` in `{f ≤ c - ε₀}`.
-The homotopy is the actual negative-coordinate annulus between the two spheres.
-Only the larger negative-coordinate disc needs to lie in the chart.
+For one normalized Morse chart, the attaching maps at widths
+$`0 \le \varepsilon_0 \le \varepsilon_1` are homotopic after including the lower sublevel
+$`\{f \le c - \varepsilon_1\}` in $`\{f \le c - \varepsilon_0\}`. The homotopy is the actual
+negative-coordinate annulus between the two spheres. Only the larger negative-coordinate disc needs
+to lie in the chart.
 
-If `r` retracts `{f ≤ c - ε₀}` onto `{f ≤ c - ε₁}`, postcomposing this annulus
-with `r` compares the larger attaching map with `r` composed with the smaller
-one. For a smooth function on a boundaryless manifold, a compact critical-free
-band supplies such a retraction and a homotopy fixing the lower sublevel.
-These comparisons let one change the width before comparing two different
-charts; they never require a chart to contain the other chart's larger disc.
+If $`r` retracts $`\{f \le c - \varepsilon_0\}` onto $`\{f \le c - \varepsilon_1\}`, postcomposing
+this annulus with $`r` compares the larger attaching map with $`r` composed with the smaller one.
+For a smooth function on a boundaryless manifold, a compact critical-free band supplies such a
+retraction and a homotopy fixing the lower sublevel. These comparisons let one change the width
+before comparing two different charts; they never require a chart to contain the other chart's
+larger disc.
 
 ## The handle-to-cell comparison at an admissible width
 
-Let `f` be a smooth function and let `ψ i` be finitely many charts with pairwise disjoint sources,
-in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`. Write `M_a = {f ≤ a}`. The width `ε > 0` is
-*admissible* when the band `f⁻¹[c - ε, c + ε]` is compact with its critical points in the charts,
-and the target of each chart contains the closed negative-coordinate disc of radius `√ε`, so that
-the characteristic maps `w ↦ ψ i⁻¹(√ε • (w, 0))` of the cells are defined. The comparison map
-`Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` from the cell attachment (`TauCeti.morseCellAttachment`,
-`TauCeti.morseCellComparison`) is then a homotopy equivalence relative to the lower sublevel
-`M_{c-ε}` (`TauCeti.exists_morseCellAttachment_homotopyEquiv`).
+Let $`f` be a smooth function and let $`\psi i` be finitely many charts with pairwise disjoint
+sources, in which $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`. Write
+$`M_a = \{f \le a\}`. The width $`\varepsilon > 0` is _admissible_ when the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact with its critical points in the charts, and
+the target of each chart contains the closed negative-coordinate disc of radius
+$`\sqrt{\varepsilon}`, so that the characteristic maps
+$`w \mapsto \psi i^{-1}(\sqrt{\varepsilon} \cdot (w, 0))` of the cells are defined. The comparison
+map $`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}` from the cell
+attachment ({name}`TauCeti.morseCellAttachment`, {name}`TauCeti.morseCellComparison`) is then a
+homotopy equivalence relative to the lower sublevel $`M_{c-\varepsilon}`
+({forward}`TauCeti.exists_morseCellAttachment_homotopyEquiv`).
 
-Milnor's cell attachment theorem `TauCeti.exists_morseCellAttachment_deformation` gives more, a
-strong deformation retraction of `M_{c+ε}` onto the image of `Φ`, but it needs the closed ball of
-radius `√(2ε)` in each target: its modified function lowers `f` on ellipsoids reaching the
-negative coordinates of norm `√(2ε)`. Such a ball need not fit in any normal-form chart: if a
-critical point on the level has positive index, the image of the ball contains points where
-`f = c - 2ε`, which do not exist when `f > c - 2ε` everywhere. Admissibility is preserved
-under shrinking `ε`, so the proof applies Milnor's theorem at a smaller width `εd²`, `0 < d < 1`,
-for which the balls fit, and compares the two attachments.
+Milnor's cell attachment theorem {name}`TauCeti.exists_morseCellAttachment_deformation` gives more,
+a strong deformation retraction of $`M_{c+\varepsilon}` onto the image of $`\Phi`, but it needs the
+closed ball of radius $`\sqrt{2\varepsilon}` in each target: its modified function lowers $`f` on
+ellipsoids reaching the negative coordinates of norm $`\sqrt{2\varepsilon}`. Such a ball need not
+fit in any normal-form chart: if a critical point on the level has positive index, the image of the
+ball contains points where $`f = c - 2\varepsilon`, which do not exist when $`f > c - 2\varepsilon`
+everywhere. Admissibility is preserved under shrinking $`\varepsilon`, so the proof applies Milnor's
+theorem at a smaller width $`\varepsilon d^2`, $`0 < d < 1`, for which the balls fit, and compares
+the two attachments.
 
-* Retractions `R` of `M_{c+ε}` onto `M_{c+εd²}` and `r` of `M_{c-εd²}` onto `M_{c-ε}` across the
-  two critical-free bands come from `TauCeti.exists_sublevelDeformation`.
-* The width-change map `W : M_{c-εd²} ∪_{α'} ⨆ᵢ D^{k i} → M_{c-ε} ∪_α ⨆ᵢ D^{k i}` is `r` on the
-  lower sublevel. On the `i`-th cell it scales the ball `‖x‖ ≤ 1/2` onto the cell at width `ε` and
-  sends the annulus `1/2 ≤ ‖x‖ ≤ 1` to `r` of the negative-coordinate annulus between the radii
-  `√ε` and `d√ε`, glued by `TauCeti.TopCat.discGlue`.
-* The homotopy inverse is `g₀ = W ∘ g ∘ R`, for the left inverse `g` of the comparison map at width
-  `εd²`. It is the identity on `M_{c-ε}`. On a cell, `g₀ ∘ Φ` traverses the annulus out and back;
-  shrinking this excursion onto the boundary sphere and then unscaling the inner ball gives
-  `g₀ ∘ Φ ≃ id`. A homotopy from `r` to the identity, applied to the annuli, followed by a
-  straight-line homotopy of radial profiles, gives `Φ ∘ W ≃ Φ'`, whence
-  `Φ ∘ g₀ ≃ Φ' ∘ g ∘ R ≃ R ≃ id`.
+* Retractions $`R` of $`M_{c+\varepsilon}` onto $`M_{c+\varepsilon d^2}` and $`r` of
+  $`M_{c-\varepsilon d^2}` onto $`M_{c-\varepsilon}` across the two critical-free bands come from
+  {name}`TauCeti.exists_sublevelDeformation`.
+* The width-change map
+  $`W : M_{c-\varepsilon d^2} \cup_{\alpha'} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}`
+  is $`r` on the lower sublevel. On the $`i`-th cell it scales the ball $`\|x\| \le 1/2` onto the
+  cell at width $`\varepsilon` and sends the annulus $`1/2 \le \|x\| \le 1` to $`r` of the
+  negative-coordinate annulus between the radii $`\sqrt{\varepsilon}` and $`d\sqrt{\varepsilon}`,
+  glued by {name}`TauCeti.TopCat.discGlue`.
+* The homotopy inverse is $`g_0 = W \circ g \circ R`, for the left inverse $`g` of the comparison
+  map at width $`\varepsilon d^2`. It is the identity on $`M_{c-\varepsilon}`. On a cell,
+  $`g_0 \circ \Phi` traverses the annulus out and back; shrinking this excursion onto the boundary
+  sphere and then unscaling the inner ball gives $`g_0 \circ \Phi \simeq id`. A homotopy from $`r`
+  to the identity, applied to the annuli, followed by a straight-line homotopy of radial profiles,
+  gives $`\Phi \circ W \simeq \Phi'`, whence
+  $`\Phi \circ g_0 \simeq \Phi' \circ g \circ R \simeq R \simeq id`.
 
 The homotopy inverse is what Milnor's comparison of the cells attached by two families of charts
-(`TauCeti.exists_homotopicRel_morseCellReattachment_comp`) needs, so that comparison holds at
-every admissible width.
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Reattachment")}`TauCeti.exists_homotopicRel_morseCellReattachment_comp`)
+needs, so that comparison holds at every admissible width.
 
 ## Main results
 
-* `TauCeti.exists_morseAttachingMap_change_width`: a retraction across a compact critical-free band
-  compares the attaching maps of one chart at two widths.
-* `TauCeti.exists_morseCellAttachment_homotopyEquiv`: at an admissible width, the comparison map
-  has a homotopy inverse which is the identity on the lower sublevel, with both composites
-  homotopic to the identities relative to the lower sublevel.
+* {forward}`TauCeti.exists_morseAttachingMap_change_width`: a retraction across a compact
+  critical-free band compares the attaching maps of one chart at two widths.
+* {forward}`TauCeti.exists_morseCellAttachment_homotopyEquiv`: at an admissible width, the
+  comparison map has a homotopy inverse which is the identity on the lower sublevel, with both
+  composites homotopic to the identities relative to the lower sublevel.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2, Remark 3.3 and Lemma 3.6.
 -/
 
@@ -164,7 +176,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- A compact critical-free band gives an actual strong deformation retraction
 which compares a chart's attaching maps at two ordered widths. The homotopy of
-attaching maps is in `{f ≤ c - ε₁}`, and the sublevel deformation fixes that entire
+attaching maps is in $`\{f \le c - \varepsilon_1\}`, and the sublevel deformation fixes that entire
 sublevel pointwise. Width zero and index zero are allowed. -/
 public theorem exists_morseAttachingMap_change_width (hf : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (ψ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))) (hk : k ≤ n)
@@ -191,14 +203,15 @@ open Function CategoryTheory
 
 /-! ## Radial maps on the model disc
 
-Once the homotopy from `r` to the identity has undone the retraction on the outer annulus,
-the profile describes `Φ ∘ W` in cell coordinates. For the opposite composite `g₀ ∘ Φ`, the
-parameter `stageParam` contracts a trip along the annulus and back before applying `r`.
+Once the homotopy from $`r` to the identity has undone the retraction on the outer annulus, the
+profile describes $`\Phi \circ W` in cell coordinates. For the opposite composite $`g_0 \circ \Phi`,
+the parameter {forward}`TauCeti.stageParam` contracts a trip along the annulus and back before
+applying $`r`.
 -/
 
 section RadialMaps
 
-/-- On the seam `‖x‖ = 1/2`, the two pieces of `TauCeti.profileMap` agree. -/
+/-- On the seam $`\|x\| = 1/2`, the two pieces of {name}`TauCeti.profileMap` agree. -/
 private theorem profileOuter_zero {m : ℕ} {d : ℝ} (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) (p : PUnit.{u + 1})
     (θ : TopCat.diskBoundary.{u} m) :
     (⟨fun q : PUnit.{u + 1} × (I × TopCat.diskBoundary.{u} m) ↦
@@ -212,9 +225,9 @@ private theorem profileOuter_zero {m : ℕ} {d : ℝ} (hd₀ : 0 ≤ d) (hd₁ :
   rw [TopCat.coe_annulusPoint, Icc.coe_one, mul_one, add_sub_cancel, one_smul,
     TopCat.coe_diskBoundaryInclusion_apply_down]
 
-/-- The radial profile on a cell after deforming `Φ ∘ W` to undo the retraction `r`.
-It scales the ball `‖x‖ ≤ 1/2` by `2` onto the disc and sends the point of the outer annulus
-with coordinates `(s, θ)` to `(d + (1 - d)(1 - s)) θ`. -/
+/-- The radial profile on a cell after deforming $`\Phi \circ W` to undo the retraction $`r`.
+It scales the ball $`\|x\| \le 1/2` by $`2` onto the disc and sends the point of the outer annulus
+with coordinates $`(s, \theta)` to $`(d + (1 - d)(1 - s)) \theta`. -/
 private def profileMap (m : ℕ) {d : ℝ} (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) :
     C(TopCat.disk.{u} m, TopCat.disk.{u} m) :=
   (TopCat.discGlue (by norm_num : (0 : ℝ) < 2⁻¹)
@@ -237,8 +250,9 @@ private theorem profileMap_of_le_norm (m : ℕ) {d : ℝ} (hd₀ : 0 ≤ d) (hd�
         (TopCat.annulusDir (by norm_num) ⟨x, hx⟩) :=
   TopCat.discGlue_apply_of_le_norm _ _ _ _ _ hx
 
-/-- The straight-line homotopy (`ContinuousMap.Homotopy.affine`) from `TauCeti.profileMap` to the
-scaling `x ↦ d x` of the disc, which stays in the disc by convexity. -/
+/-- The straight-line homotopy ({name}`ContinuousMap.Homotopy.affine`) from
+{name}`TauCeti.profileMap` to the scaling $`x \mapsto d x` of the disc, which stays in the disc by
+convexity. -/
 private def profileHomotopy (m : ℕ) {d : ℝ} (hd₀ : 0 ≤ d) (hd₁ : d ≤ 1) :
     C(I × TopCat.disk.{u} m, TopCat.disk.{u} m) :=
   ⟨fun q ↦ ULift.up ⟨ContinuousMap.Homotopy.affine
@@ -255,10 +269,10 @@ private theorem coe_profileHomotopy_down (m : ℕ) {d : ℝ} (hd₀ : 0 ≤ d) (
   rw [mul_smul]
   exact AffineMap.lineMap_apply_module _ _ _
 
-/-- The radial parameter of the annulus point before applying `r` in the first stage of
-`g₀ ∘ Φ ≃ id`. For `0 < d < 1` and radius `ρ = d/2 + (1 - d/2) s`, time `t` interpolates
-linearly from the initial parameter to `1`. The initial parameter is `2 - 2ρ/d` for
-`d/2 ≤ ρ ≤ d` and `(ρ - d)/(1 - d)` for `d ≤ ρ ≤ 1`. -/
+/-- The radial parameter of the annulus point before applying $`r` in the first stage of
+$`g_0 \circ \Phi \simeq id`. For $`0 < d < 1` and radius $`\rho = d/2 + (1 - d/2) s`, time $`t`
+interpolates linearly from the initial parameter to $`1`. The initial parameter is $`2 - 2\rho/d`
+for $`d/2 \le \rho \le d` and $`(\rho - d)/(1 - d)` for $`d \le \rho \le 1`. -/
 private def stageParam (d : ℝ) : C(I × I, I) :=
   ⟨fun q ↦ projIcc 0 1 zero_le_one ((1 - q.1) * max (2 - 2 * (d / 2 + (1 - d / 2) * q.2) / d)
       ((d / 2 + (1 - d / 2) * q.2 - d) / (1 - d)) + q.1),
@@ -296,8 +310,8 @@ variable (hd₀ : 0 < (d : ℝ))
 
 include hd₀
 
-/-- At time `0`, the radial parameter of the first stage at the point `w` of norm `d/2 ≤ ρ ≤ d`
-is `2 - 2ρ/d`. -/
+/-- At time $`0`, the radial parameter of the first stage at the point {lean}`w` of norm
+$`d/2 \le \rho \le d` is $`2 - 2\rho/d`. -/
 private theorem coe_stageParam_zero_of_le {m : ℕ} {w : TopCat.disk.{u} m}
     (hw : (d : ℝ) / 2 ≤ ‖w.down.val‖) (hw' : ‖w.down.val‖ ≤ d) :
     (stageParam d (0, TopCat.annulusParam ((d : ℝ) / 2) w) : ℝ) =
@@ -344,7 +358,8 @@ private theorem negativeDisc_mul_sq_subset (i : ι) :
       (φ i).target :=
   closedBall_sqrt_inter_subset_of_le (mul_coe_pow_mem_Icc d hε 2).2 (hdisc i)
 
-/-- The annulus point with radial parameter `0` is the attaching point at width `εd²`. -/
+/-- The annulus point with radial parameter $`0` is the attaching point at width $`\varepsilon d^2`.
+-/
 private theorem morseAnnulusMap_zero (i : ι) (θ : TopCat.diskBoundary.{u} (k i)) :
     (φ i).morseAnnulusMap (hk i) hε (hdisc i) (hf i) d (0, θ) =
       (φ i).morseAttachingMap (hk i) (mul_coe_pow_mem_Icc d hε 2).1
@@ -353,15 +368,16 @@ private theorem morseAnnulusMap_zero (i : ι) (θ : TopCat.diskBoundary.{u} (k i
   rw [(φ i).coe_morseAnnulusMap_zero, OpenPartialHomeomorph.morseCellMap_smul _ d.property.1]
   exact ((φ i).coe_morseAttachingMap_apply _ _ _ _ θ).symm
 
-/-- The point of the negative-coordinate annulus with radial parameter `s` is the point of the cell
-at width `ε` with coordinates `(d + (1 - d) s) θ`. -/
+/-- The point of the negative-coordinate annulus with radial parameter {lean}`s` is the point of the
+cell at width {lean}`ε` with coordinates $`(d + (1 - d) s) \theta`. -/
 private theorem coe_morseAnnulusMap_eq (i : ι) (s : I) (θ : TopCat.diskBoundary.{u} (k i)) :
     ((φ i).morseAnnulusMap (hk i) hε (hdisc i) (hf i) d (s, θ) : M) =
       (φ i).morseCellMap (hk i) ε (((d : ℝ) + (1 - d) * s) • (θ.down : EuclideanSpace ℝ _)) := by
   rw [(φ i).coe_morseAnnulusMap_apply, TopCat.coe_annulusPoint]
 
 include hε hdisc hf in
-/-- A point `w` of the `i`-th cell with `d ≤ ‖w‖` lies in the lower sublevel `M_{c-εd²}`. -/
+/-- A point {lean}`w` of the {lean}`i`-th cell with $`d \le \|w\|` lies in the lower sublevel
+$`M_{c-\varepsilon d^2}`. -/
 private theorem apply_morseCellMap_le_sub_mul_sq (i : ι) {w : TopCat.disk.{u} (k i)}
     (hw : (d : ℝ) ≤ ‖w.down.val‖) :
     f ((φ i).morseCellMap (hk i) ε w.down) ≤ c - ε * (d : ℝ) ^ 2 := by
@@ -371,17 +387,19 @@ private theorem apply_morseCellMap_le_sub_mul_sq (i : ι) {w : TopCat.disk.{u} (
 
 variable (r : C({x | f x ≤ c - ε * (d : ℝ) ^ 2}, {x | f x ≤ c - ε}))
 
-/-- The inner piece of the disc map of `widthChangeMap`: the point `x` of the ball of radius `1/2`
-goes to the point `2x` of the `i`-th cell of the attachment at width `ε`. -/
+/-- The inner piece of the disc map of {forward}`TauCeti.widthChangeMap`: the point $`x` of the ball
+of radius $`1/2` goes to the point $`2x` of the {lean}`i`-th cell of the attachment at width
+{lean}`ε`. -/
 private def widthChangeInner (i : ι) :
     C(PUnit.{u + 1} × closedBall (0 : EuclideanSpace ℝ (Fin (k i))) 2⁻¹,
       morseCellAttachment φ k hk hε hdisc hf) :=
   ((morseCellAttachmentCell φ k hk hε hdisc hf i).hom.comp
     (TopCat.ballScale (k i) (by norm_num : (0 : ℝ) < 2⁻¹))).comp ContinuousMap.snd
 
-/-- The outer piece of the disc map of `widthChangeMap`: the point with annulus coordinates
-`(s, θ)` goes to the retraction `r` of the point of the negative-coordinate annulus of radius
-`d + (1 - d)(1 - s)`, in the lower sublevel of the attachment at width `ε`. -/
+/-- The outer piece of the disc map of {forward}`TauCeti.widthChangeMap`: the point with annulus
+coordinates $`(s, \theta)` goes to the retraction {lean}`r` of the point of the negative-coordinate
+annulus of radius $`d + (1 - d)(1 - s)`, in the lower sublevel of the attachment at width {lean}`ε`.
+-/
 private def widthChangeOuter (i : ι) :
     C(PUnit.{u + 1} × (I × TopCat.diskBoundary.{u} (k i)),
       morseCellAttachment φ k hk hε hdisc hf) :=
@@ -395,8 +413,8 @@ section Seam
 
 include hr
 
-/-- The retraction `r` fixes the outer sphere of the annulus, the boundary of the cell
-at width `ε`. -/
+/-- The retraction {lean}`r` fixes the outer sphere of the annulus, the boundary of the cell
+at width {lean}`ε`. -/
 private theorem retraction_morseAnnulusMap_one (i : ι) (θ : TopCat.diskBoundary.{u} (k i)) :
     r ((φ i).morseAnnulusMap (hk i) hε (hdisc i) (hf i) d (1, θ)) =
       (φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i) θ := by
@@ -404,8 +422,8 @@ private theorem retraction_morseAnnulusMap_one (i : ι) (θ : TopCat.diskBoundar
   exact Subtype.ext
     ((hr _ (h ▸ ((φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i) θ).property)).trans h)
 
-/-- On the seam `‖x‖ = 1/2` the two pieces of the disc map of `widthChangeMap` agree: both are the
-boundary point `θ` of the `i`-th cell, which `r` fixes. -/
+/-- On the seam $`\|x\| = 1/2` the two pieces of the disc map of {forward}`TauCeti.widthChangeMap`
+agree: both are the boundary point {lean}`θ` of the {lean}`i`-th cell, which {lean}`r` fixes. -/
 private theorem widthChangeOuter_zero (i : ι) (p : PUnit.{u + 1})
     (θ : TopCat.diskBoundary.{u} (k i)) :
     widthChangeOuter φ k hk hε hdisc hf d r i (p, 0, θ) =
@@ -420,10 +438,10 @@ private theorem widthChangeOuter_zero (i : ι) (p : PUnit.{u + 1})
 
 end Seam
 
-/-- The disc map of `widthChangeMap` on the `i`-th cell: the point `x` goes to the point `2x` of
-the `i`-th cell of the attachment at width `ε` when `‖x‖ ≤ 1/2`, and otherwise to the retraction
-`r` of the point of the negative-coordinate annulus of radius `d + (1 - d)(2 - 2‖x‖)` in the
-direction of `x`. -/
+/-- The disc map of {forward}`TauCeti.widthChangeMap` on the {lean}`i`-th cell: the point $`x` goes
+to the point $`2x` of the {lean}`i`-th cell of the attachment at width {lean}`ε` when
+$`\|x\| \le 1/2`, and otherwise to the retraction {lean}`r` of the point of the negative-coordinate
+annulus of radius $`d + (1 - d)(2 - 2\|x\|)` in the direction of $`x`. -/
 private def widthChangeCellMap (i : ι) :
     C(TopCat.disk.{u} (k i), morseCellAttachment φ k hk hε hdisc hf) :=
   (TopCat.discGlue (by norm_num : (0 : ℝ) < 2⁻¹) (widthChangeInner φ k hk hε hdisc hf i)
@@ -447,8 +465,8 @@ private theorem widthChangeCellMap_of_le_norm (i : ι) {x : TopCat.disk.{u} (k i
           (σ (TopCat.annulusParam 2⁻¹ x), TopCat.annulusDir (by norm_num) ⟨x, hx⟩))) :=
   TopCat.discGlue_apply_of_le_norm _ _ _ _ _ hx
 
-/-- On the boundary sphere, the disc map of `widthChangeMap` is `r` composed with the attaching
-map at width `εd²`. -/
+/-- On the boundary sphere, the disc map of {forward}`TauCeti.widthChangeMap` is {lean}`r` composed
+with the attaching map at width $`\varepsilon d^2`. -/
 private theorem widthChangeCellMap_diskBoundaryInclusion (i : ι)
     (θ : TopCat.diskBoundary.{u} (k i)) :
     widthChangeCellMap φ k hk hε hdisc hf d r hr i (TopCat.diskBoundaryInclusion (k i) θ) =
@@ -460,9 +478,11 @@ private theorem widthChangeCellMap_diskBoundaryInclusion (i : ι)
     TopCat.annulusParam_of_norm_eq_one (by norm_num) (TopCat.norm_diskBoundaryInclusion θ),
     TopCat.annulusDir_diskBoundaryInclusion, symm_one, morseAnnulusMap_zero]
 
-/-- **The width-change map** `M_{c-εd²} ∪_{α'} ⨆ᵢ D^{k i} → M_{c-ε} ∪_α ⨆ᵢ D^{k i}` from the
-attachment at width `εd²` to the attachment at width `ε` of the same charts. It is the retraction
-`r` on the lower sublevel `M_{c-εd²}`, and `TauCeti.widthChangeCellMap` on the `i`-th cell. -/
+/-- *The width-change map*
+$`M_{c-\varepsilon d^2} \cup_{\alpha'} \bigsqcup_i D^{k i} \to M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}`
+from the attachment at width $`\varepsilon d^2` to the attachment at width {lean}`ε` of the same
+charts. It is the retraction {lean}`r` on the lower sublevel $`M_{c-\varepsilon d^2}`, and
+{name}`TauCeti.widthChangeCellMap` on the $`i`-th cell. -/
 private def widthChangeMap :
     morseCellAttachment φ k hk (mul_coe_pow_mem_Icc d hε 2).1
         (negativeDisc_mul_sq_subset φ k hε hdisc d) hf ⟶
@@ -501,9 +521,11 @@ variable (R : C({x | f x ≤ c + ε}, {x | f x ≤ c + ε * (d : ℝ) ^ 2}))
   (hg : LeftInverse g (morseCellComparison φ k hk (mul_coe_pow_mem_Icc d hε 2).1
     (negativeDisc_mul_sq_subset φ k hε hdisc d) hf))
 
-/-- The candidate homotopy inverse `g₀ = W ∘ g ∘ R : M_{c+ε} → M_{c-ε} ∪_α ⨆ᵢ D^{k i}` of the
-comparison map at width `ε`, from a retraction `R` of `M_{c+ε}` onto `M_{c+εd²}`, a left inverse
-`g` of the comparison map at width `εd²`, and the width-change map `W`. -/
+/-- The candidate homotopy inverse
+$`g_0 = W \circ g \circ R : M_{c+\varepsilon} \to M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i}`
+of the comparison map at width {lean}`ε`, from a retraction {lean}`R` of $`M_{c+\varepsilon}` onto
+$`M_{c+\varepsilon d^2}`, a left inverse {lean}`g` of the comparison map at width
+$`\varepsilon d^2`, and the width-change map $`W`. -/
 private def widthChangeInverse :
     C({x | f x ≤ c + ε}, morseCellAttachment φ k hk hε hdisc hf) :=
   (widthChangeMap φ k hk hε hdisc hf d r hr).hom.comp (g.comp R)
@@ -512,7 +534,7 @@ section InverseValues
 
 include hR hg
 
-/-- `g₀` is the identity on the lower sublevel. -/
+/-- $`g_0` is the identity on the lower sublevel. -/
 private theorem widthChangeInverse_sublevelInclusion (x : {x | f x ≤ c - ε}) :
     widthChangeInverse φ k hk hε hdisc hf d r hr R g
         (sublevelInclusion f (c - ε) (c + ε) (by linarith) x) =
@@ -527,8 +549,8 @@ private theorem widthChangeInverse_sublevelInclusion (x : {x | f x ≤ c - ε}) 
   congr 1
   exact Subtype.ext (hr _ x.property)
 
-/-- On the image of a point `w` of the `i`-th cell with `‖w‖ ≤ d`, `g₀` is the width-change disc
-map at `d⁻¹ w`. -/
+/-- On the image of a point {lean}`w` of the {lean}`i`-th cell with $`\|w\| \le d`, $`g_0` is the
+width-change disc map at $`d^{-1} w`. -/
 private theorem widthChangeInverse_morseCellAttachmentCell_of_norm_le (hd : 0 < (d : ℝ))
     (i : ι) {w : TopCat.disk.{u} (k i)}
     (hw : ‖w.down.val‖ ≤ d) :
@@ -552,8 +574,8 @@ private theorem widthChangeInverse_morseCellAttachmentCell_of_norm_le (hd : 0 < 
     apply_eq_morseCellAttachmentCell_of_leftInverse hg i y ⟨_, hle⟩ rfl]
   exact widthChangeMap_morseCellAttachmentCell φ k hk hε hdisc hf d r hr i y
 
-/-- On the image of a point `w` of the `i`-th cell with `d ≤ ‖w‖`, `g₀` is the retraction `r` of
-that point, which lies in the lower sublevel `M_{c-εd²}`. -/
+/-- On the image of a point {lean}`w` of the {lean}`i`-th cell with $`d \le \|w\|`, $`g_0` is the
+retraction {lean}`r` of that point, which lies in the lower sublevel $`M_{c-\varepsilon d^2}`. -/
 private theorem widthChangeInverse_morseCellAttachmentCell_of_le_norm
     (i : ι) {w : TopCat.disk.{u} (k i)}
     (hw : (d : ℝ) ≤ ‖w.down.val‖) :
@@ -582,7 +604,7 @@ section LeftHomotopy
 variable (hd₀ : 0 < (d : ℝ))
 
 include hr in
-/-- On the seam `‖w‖ = d/2`, the two pieces of the first stage agree. -/
+/-- On the seam $`\|w\| = d/2`, the two pieces of the first stage agree. -/
 private theorem stageOneOuter_zero (i : ι) (t : I) (θ : TopCat.diskBoundary.{u} (k i)) :
     ((morseCellAttachmentIncl φ k hk hε hdisc hf).hom.comp (r.comp
       (((φ i).morseAnnulusMap (hk i) hε (hdisc i) (hf i) d).comp
@@ -597,9 +619,10 @@ private theorem stageOneOuter_zero (i : ι) (t : I) (θ : TopCat.diskBoundary.{u
   exact (morseCellAttachmentIncl_morseAttachingMap φ k hk hdisc hf hε i θ).trans
     (congrArg _ (TopCat.ballScale_smul_diskBoundary _ θ).symm)
 
-/-- The first stage of the homotopy `g₀ ∘ Φ ≃ id` on the `i`-th cell. The ball `‖w‖ ≤ d/2` is
-scaled onto the cell, and the annulus `d/2 ≤ ‖w‖ ≤ 1` goes to the retraction `r` of the
-negative-coordinate annulus of the cell, at the radial parameter `TauCeti.stageParam`. -/
+/-- The first stage of the homotopy $`g_0 \circ \Phi \simeq id` on the {lean}`i`-th cell. The ball
+$`\|w\| \le d/2` is scaled onto the cell, and the annulus $`d/2 \le \|w\| \le 1` goes to the
+retraction {lean}`r` of the negative-coordinate annulus of the cell, at the radial parameter
+{name}`TauCeti.stageParam`. -/
 private def stageOneMap (i : ι) :
     C(I × TopCat.disk.{u} (k i), morseCellAttachment φ k hk hε hdisc hf) :=
   TopCat.discGlue (half_pos hd₀) (((morseCellAttachmentCell φ k hk hε hdisc hf i).hom.comp
@@ -648,8 +671,8 @@ private theorem stageOneMap_diskBoundaryInclusion (i : ι) (t : I)
     retraction_morseAnnulusMap_one φ k hk hε hdisc hf d r hr]
   rfl
 
-/-- The second stage of the homotopy `g₀ ∘ Φ ≃ id` on the `i`-th cell: the clamp map followed by the
-characteristic map of the cell. -/
+/-- The second stage of the homotopy $`g_0 \circ \Phi \simeq id` on the {lean}`i`-th cell: the clamp
+map followed by the characteristic map of the cell. -/
 private def stageTwoMap (i : ι) :
     C(I × TopCat.disk.{u} (k i), morseCellAttachment φ k hk hε hdisc hf) :=
   (morseCellAttachmentCell φ k hk hε hdisc hf i).hom.comp
@@ -664,7 +687,7 @@ private theorem stageTwoMap_diskBoundaryInclusion (i : ι) (t : I)
   exact (morseCellAttachmentIncl_morseAttachingMap φ k hk hdisc hf hε i θ).symm
 
 include hR hg in
-/-- At time `0` the first stage is `g₀ ∘ Φ` on the `i`-th cell. -/
+/-- At time $`0` the first stage is $`g_0 \circ \Phi` on the {lean}`i`-th cell. -/
 private theorem stageOneMap_zero (i : ι) (w : TopCat.disk.{u} (k i)) :
     stageOneMap φ k hk hε hdisc hf d r hr hd₀ i (0, w) =
       widthChangeInverse φ k hk hε hdisc hf d r hr R g
@@ -724,8 +747,8 @@ private theorem stageOneMap_one (i : ι) (w : TopCat.disk.{u} (k i)) :
       morseCellAttachmentIncl_morseAttachingMap, stageTwoMap, ContinuousMap.comp_apply,
       TopCat.clampMap_zero, TopCat.diskBoundaryInclusion_annulusDir]
 
-/-- The first stage of the homotopy `g₀ ∘ Φ ≃ id`, glued from `TauCeti.stageOneMap` on the cells
-and the identity on the lower sublevel. -/
+/-- The first stage of the homotopy $`g_0 \circ \Phi \simeq id`, glued from
+{name}`TauCeti.stageOneMap` on the cells and the identity on the lower sublevel. -/
 private def stageOneHomotopy :
     C(I × morseCellAttachment φ k hk hε hdisc hf, morseCellAttachment φ k hk hε hdisc hf) :=
   morseCellAttachmentProdDesc φ k hk hdisc hf hε
@@ -733,8 +756,8 @@ private def stageOneHomotopy :
     (stageOneMap φ k hk hε hdisc hf d r hr hd₀)
     (stageOneMap_diskBoundaryInclusion φ k hk hε hdisc hf d r hr hd₀)
 
-/-- The second stage of the homotopy `g₀ ∘ Φ ≃ id`, glued from `TauCeti.stageTwoMap` on the cells
-and the identity on the lower sublevel. -/
+/-- The second stage of the homotopy $`g_0 \circ \Phi \simeq id`, glued from
+{name}`TauCeti.stageTwoMap` on the cells and the identity on the lower sublevel. -/
 private def stageTwoHomotopy :
     C(I × morseCellAttachment φ k hk hε hdisc hf, morseCellAttachment φ k hk hε hdisc hf) :=
   morseCellAttachmentProdDesc φ k hk hdisc hf hε
@@ -771,7 +794,7 @@ private theorem stageTwoHomotopy_morseCellAttachmentCell (t : I) (i : ι)
   morseCellAttachmentProdDesc_morseCellAttachmentCell ..
 
 include hR hg in
-/-- The first stage starts at `g₀ ∘ Φ`. -/
+/-- The first stage starts at $`g_0 \circ \Phi`. -/
 private theorem stageOneHomotopy_zero :
     (stageOneHomotopy φ k hk hε hdisc hf d r hr hd₀).curry 0 =
       (widthChangeInverse φ k hk hε hdisc hf d r hr R g).comp
@@ -805,11 +828,12 @@ private theorem stageTwoHomotopy_one :
     rfl
 
 include hR hg hd₀ in
-/-- **`g₀` is a left homotopy inverse of the comparison map at width `ε`.** The composite
-`g₀ ∘ Φ` of the comparison map `Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` with
-`g₀ = W ∘ g ∘ R` is homotopic to the identity relative to the lower sublevel, first by the first
-stage, which shrinks the annulus `d/2 ≤ ‖w‖ ≤ 1` of each cell onto the boundary sphere inside
-the lower sublevel, then by the second stage, which unscales the inner ball. -/
+/-- *$`g_0` is a left homotopy inverse of the comparison map at width {lean}`ε`.* The composite
+$`g_0 \circ \Phi` of the comparison map
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}` with
+$`g_0 = W \circ g \circ R` is homotopic to the identity relative to the lower sublevel, first by the
+first stage, which shrinks the annulus $`d/2 \le \|w\| \le 1` of each cell onto the boundary sphere
+inside the lower sublevel, then by the second stage, which unscales the inner ball. -/
 private theorem homotopicRel_widthChangeInverse_comp_morseCellComparison :
     ((widthChangeInverse φ k hk hε hdisc hf d r hr R g).comp
         (morseCellComparison φ k hk hε hdisc hf).hom).HomotopicRel (ContinuousMap.id _)
@@ -847,7 +871,8 @@ variable (F : C(I × {x | f x ≤ c - ε * (d : ℝ) ^ 2}, {x | f x ≤ c - ε *
   (hFS : ∀ t (x : {x | f x ≤ c - ε * (d : ℝ) ^ 2}), f x ≤ c - ε → (F (t, x) : M) = x)
 
 include hFS in
-/-- On the seam `‖x‖ = 1/2`, the two pieces of the first stage of `Φ ∘ W ≃ Φ'` agree. -/
+/-- On the seam $`\|x\| = 1/2`, the two pieces of the first stage of $`\Phi \circ W \simeq \Phi'`
+agree. -/
 private theorem stageAOuter_zero (i : ι) (t : I) (θ : TopCat.diskBoundary.{u} (k i)) :
     ((smallLowerInclusion (f := f) (c := c) hε d).comp (F.comp
       ⟨fun q : I × (I × TopCat.diskBoundary.{u} (k i)) ↦
@@ -863,9 +888,10 @@ private theorem stageAOuter_zero (i : ι) (t : I) (θ : TopCat.diskBoundary.{u} 
   rw [hFS _ _ (h ▸ ((φ i).morseAttachingMap (hk i) hε (hdisc i) (hf i) θ).property), h,
     OpenPartialHomeomorph.coe_morseCharacteristicMap_diskBoundaryInclusion]
 
-/-- The first stage of the homotopy `Φ ∘ W ≃ Φ'` on the `i`-th cell of the attachment at width
-`εd²`: the characteristic map at width `ε` of `2x` on the ball `‖x‖ ≤ 1/2`, and the homotopy `F`
-from `r` to the identity applied to the negative-coordinate annulus on its complement. -/
+/-- The first stage of the homotopy $`\Phi \circ W \simeq \Phi'` on the {lean}`i`-th cell of the
+attachment at width $`\varepsilon d^2`: the characteristic map at width {lean}`ε` of $`2x` on the
+ball $`\|x\| \le 1/2`, and the homotopy {lean}`F` from $`r` to the identity applied to the
+negative-coordinate annulus on its complement. -/
 private def stageAMap (i : ι) : C(I × TopCat.disk.{u} (k i), {x | f x ≤ c + ε}) :=
   TopCat.discGlue (by norm_num : (0 : ℝ) < 2⁻¹)
     ((((φ i).morseCharacteristicMap (hk i) hε (hdisc i) (hf i)).hom.comp
@@ -904,8 +930,9 @@ private theorem stageAMap_diskBoundaryInclusion (i : ι) (t : I)
     TopCat.annulusDir_diskBoundaryInclusion, symm_one, morseAnnulusMap_zero]
   rfl
 
-/-- The second stage of the homotopy `Φ ∘ W ≃ Φ'` on the `i`-th cell: the characteristic map at
-width `ε` of the straight-line homotopy from `TauCeti.profileMap` to `x ↦ d x`. -/
+/-- The second stage of the homotopy $`\Phi \circ W \simeq \Phi'` on the {lean}`i`-th cell: the
+characteristic map at width {lean}`ε` of the straight-line homotopy from {name}`TauCeti.profileMap`
+to $`x \mapsto d x`. -/
 private def stageBMap (i : ι) : C(I × TopCat.disk.{u} (k i), {x | f x ≤ c + ε}) :=
   ((φ i).morseCharacteristicMap (hk i) hε (hdisc i) (hf i)).hom.comp
     (profileHomotopy (k i) d.property.1 d.property.2)
@@ -933,7 +960,7 @@ private theorem stageBMap_diskBoundaryInclusion (i : ι) (t : I)
   module
 
 include hF₀ in
-/-- At time `0` the first stage is `Φ ∘ W` on the `i`-th cell. -/
+/-- At time $`0` the first stage is $`\Phi \circ W` on the {lean}`i`-th cell. -/
 private theorem stageAMap_zero (i : ι) (x : TopCat.disk.{u} (k i)) :
     stageAMap φ k hk hε hdisc hf d F hFS i (0, x) =
       morseCellComparison φ k hk hε hdisc hf
@@ -960,7 +987,7 @@ private theorem stageAMap_one (i : ι) (x : TopCat.disk.{u} (k i)) :
   · rw [stageAMap_of_le_norm (hx := hx), profileMap_of_le_norm (hx := hx),
       coe_sublevelInclusion_apply, hF₁, (φ i).coe_morseAnnulusMap_apply]
 
-/-- At time `1` the second stage is the comparison map at width `εd²`. -/
+/-- At time $`1` the second stage is the comparison map at width $`\varepsilon d^2`. -/
 private theorem stageBMap_one (i : ι) (x : TopCat.disk.{u} (k i)) :
     stageBMap φ k hk hε hdisc hf d i (1, x) =
       smallUpperInclusion (f := f) (c := c) hε d
@@ -974,8 +1001,10 @@ private theorem stageBMap_one (i : ι) (x : TopCat.disk.{u} (k i)) :
     OpenPartialHomeomorph.morseCellMap_smul _ d.property.1, coe_sublevelInclusion_apply,
     coe_morseCellComparison_morseCellAttachmentCell]
 
-/-- The first stage of the homotopy `Φ ∘ W ≃ Φ'`, glued from `TauCeti.stageAMap` on the cells and
-the homotopy `F` on the lower sublevel `M_{c-εd²}`. -/
+/-- The first stage of the homotopy $`\Phi \circ W \simeq \Phi'`, glued from
+{name}`TauCeti.stageAMap` on the cells and the homotopy {lean}`F` on the lower sublevel
+$`M_{c-\varepsilon d^2}`.
+-/
 private def stageAHomotopy :
     C(I × morseCellAttachment φ k hk (mul_coe_pow_mem_Icc d hε 2).1
       (negativeDisc_mul_sq_subset φ k hε hdisc d) hf, {x | f x ≤ c + ε}) :=
@@ -985,8 +1014,9 @@ private def stageAHomotopy :
     (stageAMap φ k hk hε hdisc hf d F hFS)
     (stageAMap_diskBoundaryInclusion φ k hk hε hdisc hf d F hFS)
 
-/-- The second stage of the homotopy `Φ ∘ W ≃ Φ'`, glued from `TauCeti.stageBMap` on the cells and
-the inclusion on the lower sublevel `M_{c-εd²}`. -/
+/-- The second stage of the homotopy $`\Phi \circ W \simeq \Phi'`, glued from
+{name}`TauCeti.stageBMap` on the cells and the inclusion on the lower sublevel
+$`M_{c-\varepsilon d^2}`. -/
 private def stageBHomotopy :
     C(I × morseCellAttachment φ k hk (mul_coe_pow_mem_Icc d hε 2).1
       (negativeDisc_mul_sq_subset φ k hε hdisc d) hf, {x | f x ≤ c + ε}) :=
@@ -1027,7 +1057,7 @@ private theorem stageBHomotopy_morseCellAttachmentCell (t : I) (i : ι)
   morseCellAttachmentProdDesc_morseCellAttachmentCell ..
 
 include hF₀ in
-/-- The first stage starts at `Φ ∘ W`. -/
+/-- The first stage starts at $`\Phi \circ W`. -/
 private theorem stageAHomotopy_zero :
     (stageAHomotopy φ k hk hε hdisc hf d F hFS).curry 0 =
       (morseCellComparison φ k hk hε hdisc hf).hom.comp
@@ -1056,7 +1086,7 @@ private theorem stageAHomotopy_one :
       stageAHomotopy_morseCellAttachmentCell, stageBHomotopy_morseCellAttachmentCell,
       stageAMap_one (hF₁ := hF₁)]
 
-/-- The second stage ends at the comparison map at width `εd²`. -/
+/-- The second stage ends at the comparison map at width $`\varepsilon d^2`. -/
 private theorem stageBHomotopy_one :
     (stageBHomotopy φ k hk hε hdisc hf d).curry 1 =
       (smallUpperInclusion (f := f) (c := c) hε d).comp
@@ -1074,11 +1104,12 @@ private theorem stageBHomotopy_one :
 
 include hF₀ hF₁ hFS
 
-/-- **The comparison map at width `ε` after the width-change map is the comparison map at width
-`εd²`, up to homotopy.** The composite `Φ ∘ W` is homotopic to `Φ'`, followed by the inclusion of
-`M_{c+εd²}` into `M_{c+ε}`, relative to the points of the lower sublevel `M_{c-ε}`: first by the
-homotopy `F` from `r` to the identity, applied to the lower sublevel and to the annuli of the
-cells, then by a straight-line homotopy of the radial profiles of the cells. -/
+/-- *The comparison map at width {lean}`ε` after the width-change map is the comparison map at width
+$`\varepsilon d^2`, up to homotopy.* The composite $`\Phi \circ W` is homotopic to $`\Phi'`,
+followed by the inclusion of $`M_{c+\varepsilon d^2}` into $`M_{c+\varepsilon}`, relative to the
+points of the lower sublevel $`M_{c-\varepsilon}`: first by the homotopy {lean}`F` from {lean}`r` to
+the identity, applied to the lower sublevel and to the annuli of the cells, then by a straight-line
+homotopy of the radial profiles of the cells. -/
 private theorem homotopicRel_morseCellComparison_comp_widthChangeMap :
     ((morseCellComparison φ k hk hε hdisc hf).hom.comp
         (widthChangeMap φ k hk hε hdisc hf d r hr).hom).HomotopicRel
@@ -1103,11 +1134,12 @@ private theorem homotopicRel_morseCellComparison_comp_widthChangeMap :
     rfl (stageBHomotopy_one φ k hk hε hdisc hf d))⟩
 
 include hg in
-/-- **`g₀` is a right homotopy inverse of the comparison map at width `ε`.** Given a homotopy from
-`Φ' ∘ g` to the identity relative to the image of the comparison map `Φ'` at width `εd²`, and a
-homotopy from `R` to the identity relative to `M_{c+εd²}`, the composite `Φ ∘ g₀` is homotopic to
-the identity of `M_{c+ε}` relative to the lower sublevel `M_{c-ε}`:
-`Φ ∘ W ∘ g ∘ R ≃ Φ' ∘ g ∘ R ≃ R ≃ id`. -/
+/-- *$`g_0` is a right homotopy inverse of the comparison map at width {lean}`ε`.* Given a homotopy
+from $`\Phi' \circ g` to the identity relative to the image of the comparison map $`\Phi'` at width
+$`\varepsilon d^2`, and a homotopy from {lean}`R` to the identity relative to
+$`M_{c+\varepsilon d^2}`, the composite $`\Phi \circ g_0` is homotopic to the identity of
+$`M_{c+\varepsilon}` relative to the lower sublevel $`M_{c-\varepsilon}`:
+$`\Phi \circ W \circ g \circ R \simeq \Phi' \circ g \circ R \simeq R \simeq id`. -/
 private theorem homotopicRel_morseCellComparison_comp_widthChangeInverse
     (hgΦ : ((morseCellComparison φ k hk (mul_coe_pow_mem_Icc d hε 2).1
       (negativeDisc_mul_sq_subset φ k hε hdisc d) hf).hom.comp g).HomotopicRel
@@ -1163,19 +1195,21 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {Iₘ : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [Iₘ.Boundaryless] [IsManifold Iₘ ∞ M] [T2Space M] {n : ℕ} {ι : Type u} {f : M → ℝ} {c ε : ℝ}
 
-/-- **The handle-to-cell comparison is a homotopy equivalence relative to the lower sublevel, at
-every admissible width.** Let `f` be smooth and let `ψ i` be finitely many charts with pairwise
-disjoint sources, in which `f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²`, and whose targets contain
-the closed negative-coordinate disc of radius `√ε`. If the band `f⁻¹[c - ε, c + ε]` is compact and
-its critical points lie in the charts, then the comparison map
-`Φ : M_{c-ε} ∪_α ⨆ᵢ D^{k i} → M_{c+ε}` has a homotopy inverse `g` which is the identity on the
-lower sublevel `M_{c-ε}`, with `g ∘ Φ` and `Φ ∘ g` homotopic to the identities relative to
-`M_{c-ε}`.
+/-- *The handle-to-cell comparison is a homotopy equivalence relative to the lower sublevel, at
+every admissible width.* Let {lean}`f` be smooth and let $`\psi i` be finitely many charts with
+pairwise disjoint sources, in which $`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2`,
+and whose targets contain the closed negative-coordinate disc of radius $`\sqrt{\varepsilon}`. If
+the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the
+charts, then the comparison map
+$`\Phi : M_{c-\varepsilon} \cup_\alpha \bigsqcup_i D^{k i} \to M_{c+\varepsilon}` has a homotopy
+inverse $`g` which is the identity on the lower sublevel $`M_{c-\varepsilon}`, with $`g \circ \Phi`
+and $`\Phi \circ g` homotopic to the identities relative to $`M_{c-\varepsilon}`.
 
-Unlike `TauCeti.exists_morseCellAttachment_deformation`, the charts need not contain the closed
-ball of radius `√(2ε)`, which no chart does when a critical point on the level has positive index
-and `f > c - 2ε` everywhere. In exchange, the conclusion is a homotopy equivalence relative to
-`M_{c-ε}`, not a strong deformation retraction of `M_{c+ε}` onto the image of `Φ`. -/
+Unlike {name}`TauCeti.exists_morseCellAttachment_deformation`, the charts need not contain the
+closed ball of radius $`\sqrt{2\varepsilon}`, which no chart does when a critical point on the level
+has positive index and $`f > c - 2\varepsilon` everywhere. In exchange, the conclusion is a homotopy
+equivalence relative to $`M_{c-\varepsilon}`, not a strong deformation retraction of
+$`M_{c+\varepsilon}` onto the image of $`\Phi`. -/
 public theorem exists_morseCellAttachment_homotopyEquiv [Finite ι] (hfs : ContMDiff Iₘ 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph Iₘ 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ) (hk : ∀ i, k i ≤ n)

@@ -11,10 +11,12 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 
+set_option doc.verso true
+
 /-!
 # Local gradient estimates at critical points
 
-Near a critical point of a `C²` function, the Riemannian gradient is bounded above by a
+Near a critical point of a $`C^2` function, the Riemannian gradient is bounded above by a
 constant times coordinate displacement. Nondegeneracy gives the reverse bound. For a metric
 space whose distance is the Riemannian distance, these become two-sided gradient/distance
 estimates. Only continuity of the Riemannian metric is required, not its differentiability,
@@ -26,12 +28,12 @@ bounds complement the energy/gradient inequality and permit conversion between s
 norm and proximity to an isolated nondegenerate critical point.
 
 The proofs reuse the coordinate derivative estimates in
-`TauCeti.Analysis.Calculus.Morse.Basic` and the local chart/length comparison in
-`TauCeti.Geometry.Manifold.Riemannian.MetricBridge`.
+{module}`TauCeti.Analysis.Calculus.Morse.Basic` and the local chart/length comparison in
+{module}`TauCeti.Geometry.Manifold.Riemannian.MetricBridge`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer, 2014, Chapters 1–2.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer, 2014, Chapters 1–2.
 -/
 
 public section
@@ -52,7 +54,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {f : M → ℝ} {p : M}
 
-/-- Near a critical point of a `C²` function, the gradient is bounded above by a multiple of
+/-- Near a critical point of a $`C^2` function, the gradient is bounded above by a multiple of
 coordinate displacement, for any continuous Riemannian metric. Nondegeneracy is not needed. -/
 theorem _root_.ContMDiffAt.exists_norm_mgradient_le_mul_norm_extChartAt_sub
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f p) (hp : mvfderiv I f p = 0) :
@@ -105,7 +107,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] {f : M → ℝ} {p : M}
 
-/-- Near a critical point of a `C²` function on a Riemannian metric space, the gradient norm is
+/-- Near a critical point of a $`C^2` function on a Riemannian metric space, the gradient norm is
 at most a constant times the distance to that point. The critical point may be degenerate. -/
 theorem _root_.ContMDiffAt.exists_norm_mgradient_le_mul_dist
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f p) (hp : mvfderiv I f p = 0) :

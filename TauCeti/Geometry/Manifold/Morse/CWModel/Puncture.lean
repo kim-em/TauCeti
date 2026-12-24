@@ -16,50 +16,57 @@ import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Puncture
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.LinearEquiv
 import TauCeti.Geometry.Manifold.Morse.CWModel.Proper
 import TauCeti.Geometry.Manifold.Morse.Generic.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite CW type of a compact smooth manifold with finitely many points removed
 
-Deleting a finite set `S` from a compact boundaryless smooth manifold `M` leaves an open manifold
-`M \ S` of finite CW type (`Set.Finite.finiteCWType_compl_of_isManifold`). No connectedness,
-dimension, or triangulation hypothesis is needed. Together with the finite CW type of `M` itself
-(`TauCeti.FiniteCWType.of_isManifold`) and the Mayer--Vietoris puncture formula
-(`TauCeti.eulerChar_compl_of_finite`), this computes the cellular Euler characteristic
-`χ(M \ S) = χ(M) - (-1) ^ dim M · #S` (`Set.Finite.eulerChar_compl_of_isManifold`).
+Deleting a finite set $`S` from a compact boundaryless smooth manifold $`M` leaves an open manifold
+$`M \setminus S` of finite CW type ({forward}`Set.Finite.finiteCWType_compl_of_isManifold`). No
+connectedness, dimension, or triangulation hypothesis is needed. Together with the finite CW type of
+$`M` itself ({name}`TauCeti.FiniteCWType.of_isManifold`) and the Mayer--Vietoris puncture formula
+({name}`TauCeti.eulerChar_compl_of_finite`), this computes the cellular Euler characteristic
+$`\chi(M \setminus S) = \chi(M) - (-1)^{\dim M} \cdot \#S`
+({forward}`Set.Finite.eulerChar_compl_of_isManifold`).
 
 ## Proof outline
 
 First equip the model space with a Euclidean inner product via
-`ModelWithCorners.transContinuousLinearEquiv`. Choose pairwise disjoint open neighbourhoods `W p`
-of the points `p ∈ S` and smooth bump functions `b p` supported in `W p`. Multiplying `b p` by
-`(b p).rIn ^ 2 * (‖extChartAt I p · - extChartAt I p p‖ ^ 2)⁻¹` produces a nonnegative function on
-`M` that is smooth away from `p`, tends to `+∞` at `p`, and has nonzero derivative wherever its
-value exceeds `1` (where `b p` is locally `1` and the coordinate expression is radial reciprocal
-squared norm).
+{name}`ModelWithCorners.transContinuousLinearEquiv`. Choose pairwise disjoint open neighbourhoods
+$`W(p)` of the points $`p \in S` and smooth bump functions $`b(p)` supported in $`W(p)`. Multiplying
+$`b(p)` by
+$`\operatorname{rIn}(b(p))^2 \cdot (\|\operatorname{extChartAt}(I, p)(\cdot) - \operatorname{extChartAt}(I, p)(p)\|^2)^{-1}`
+produces a nonnegative function on $`M` that is smooth away from $`p`, tends to $`+\infty` at $`p`,
+and has nonzero derivative wherever its value exceeds $`1` (where $`b(p)` is locally $`1` and the
+coordinate expression is radial reciprocal squared norm).
 
-Summing these poles over `p ∈ S` and restricting to `U = Sᶜ` gives a smooth nonnegative function
-`F₀ : C^∞(U, ℝ)` whose sublevels `{F₀ ≤ B}` are closed away from `S` in compact `M`, hence compact
-in `U` (so `F₀` is proper), and which has no critical points on `{1 < F₀}`. Relative proper Morse
-approximation (`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`) perturbs `F₀` within `C⁰`
-distance `1` while keeping it unchanged near `{2 ≤ F₀}`, producing a globally Morse proper
-bounded-below function `g` on `U` whose critical points all lie inside the compact sublevel
-`{F₀ ≤ 2}`, hence finitely many; the proper Morse CW model
-(`TauCeti.IsMorse.finiteCWType_of_isProperMap`) concludes.
+Summing these poles over $`p \in S` and restricting to $`U = S^c` gives a smooth nonnegative
+function $`F_0 : C^{\infty}(U, \mathbb{R})` whose sublevels $`\{F_0 \le B\}` are closed away from
+$`S` in compact $`M`, hence compact in $`U` (so $`F_0` is proper), and which has no critical points
+on $`\{1 < F_0\}`. Relative proper Morse approximation
+({name}`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`) perturbs $`F_0` within $`C^0` distance
+$`1` while keeping it unchanged near $`\{2 \le F_0\}`, producing a globally Morse proper
+bounded-below function $`g` on $`U` whose critical points all lie inside the compact sublevel
+$`\{F_0 \le 2\}`, hence finitely many; the proper Morse CW model
+({name}`TauCeti.IsMorse.finiteCWType_of_isProperMap`) concludes.
 
 ## Main results
 
-* `Set.Finite.finiteCWType_compl_of_isManifold`: the complement of a finite set in a compact
-  boundaryless smooth manifold has finite CW type.
-* `Set.Finite.eulerChar_compl_of_isManifold`: `χ(M \ S) = χ(M) - (-1) ^ dim M · #S` for a finite
-  subset `S` of a compact boundaryless smooth manifold `M`.
+* {forward}`Set.Finite.finiteCWType_compl_of_isManifold`: the complement of a finite set in a
+  compact boundaryless smooth manifold has finite CW type.
+* {forward}`Set.Finite.eulerChar_compl_of_isManifold`:
+  $`\chi(M \setminus S) = \chi(M) - (-1)^{\dim M} \cdot \#S` for a finite subset $`S` of a compact
+  boundaryless smooth manifold $`M`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.5.
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 6, Section 1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2.
 -/
 
 public section
@@ -80,8 +87,9 @@ variable {V : Type v} {H : Type w} {M : Type u} [NormedAddCommGroup V] [InnerPro
   [FiniteDimensional ℝ V] [TopologicalSpace H] {I : ModelWithCorners ℝ V H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- Local reciprocal-squared-norm pole at `c`, cut off by a smooth bump function `b` at `c` and
-normalised by `b.rIn ^ 2` so that `b` is identically `1` wherever the pole exceeds `1`. -/
+/-- Local reciprocal-squared-norm pole at {lean}`c`, cut off by a smooth bump function {lean}`b` at
+{lean}`c` and normalised by {lean}`b.rIn ^ 2` so that {lean}`b` is identically $`1` wherever the
+pole exceeds $`1`. -/
 private def puncturePole {c : M} (b : SmoothBumpFunction I c) (x : M) : ℝ :=
   b x * (b.rIn ^ 2 * (‖extChartAt I c x - extChartAt I c c‖ ^ 2)⁻¹)
 
@@ -109,8 +117,9 @@ private lemma contMDiffAt_puncturePole [IsManifold I ∞ M] [T2Space M] {c x : M
   · exact contMDiffAt_const.congr_of_eventuallyEq
       (notMem_tsupport_iff_eventuallyEq.1 fun h ↦ hx (tsupport_puncturePole_subset b h))
 
-/-- Wherever `puncturePole b x > 1`, the point `x` lies inside the inner radius `b.rIn` of `b`, so
-in the extended chart at `c` the pole agrees locally with `z ↦ b.rIn ^ 2 * (‖z - e c‖ ^ 2)⁻¹`. -/
+/-- Wherever {lean}`puncturePole b x > 1`, the point {lean}`x` lies inside the inner radius
+{lean}`b.rIn` of {lean}`b`, so in the extended chart at {lean}`c` the pole agrees locally with
+$`z \mapsto \operatorname{rIn}(b)^2 \cdot (\|z - e(c)\|^2)^{-1}`. -/
 private lemma eventuallyEq_puncturePole_comp_extChartAt_symm [I.Boundaryless] {c x : M}
     (b : SmoothBumpFunction I c) (h1 : 1 < puncturePole b x) :
     x ∈ (extChartAt I c).source ∧ extChartAt I c x - extChartAt I c c ≠ 0 ∧
@@ -145,7 +154,7 @@ private lemma eventuallyEq_puncturePole_comp_extChartAt_symm [I.Boundaryless] {c
   have hbz1 : b ((extChartAt I c).symm z) = 1 := hbz
   rw [Function.comp_apply, puncturePole, hbz1, (extChartAt I c).right_inv hzt, one_mul]
 
-/-- `puncturePole b` has no critical points where its value exceeds `1`. -/
+/-- {lean}`puncturePole b` has no critical points where its value exceeds $`1`. -/
 private lemma notMem_criticalPoints_puncturePole [I.Boundaryless] [IsManifold I ∞ M] {c x : M}
     (b : SmoothBumpFunction I c) (h1 : 1 < puncturePole b x) :
     x ∉ criticalPoints I (puncturePole b) := by
@@ -172,7 +181,7 @@ private lemma notMem_criticalPoints_puncturePole [I.Boundaryless] [IsManifold I 
       (by positivity)
   exact hneg.ne heval
 
-/-- `puncturePole b` blows up to `+∞` on punctured neighbourhoods of `c`. -/
+/-- {lean}`puncturePole b` blows up to $`+\infty` on punctured neighbourhoods of {lean}`c`. -/
 private lemma tendsto_puncturePole_nhdsNE {c : M} (b : SmoothBumpFunction I c) :
     Tendsto (puncturePole b) (𝓝[≠] c) atTop := by
   have hcont : ContinuousAt (fun x ↦ ‖extChartAt I c x - extChartAt I c c‖ ^ 2) c := by
@@ -193,7 +202,7 @@ private lemma tendsto_puncturePole_nhdsNE {c : M} (b : SmoothBumpFunction I c) :
   filter_upwards [nhdsWithin_le_nhds b.eventuallyEq_one] with x hbx
   simp [puncturePole, hbx]
 
-/-- Sum of isolated puncture poles over a finite set `S`. -/
+/-- Sum of isolated puncture poles over a finite set {lean}`S`. -/
 private def punctureSum {S : Set M} [Fintype S] (b : ∀ p : S, SmoothBumpFunction I (p : M))
     (x : M) : ℝ :=
   ∑ p : S, puncturePole (b p) x
@@ -307,9 +316,9 @@ variable {E : Type v} {H : Type w} {M : Type u} [NormedAddCommGroup E] [NormedSp
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   [T2Space M] [CompactSpace M] {S : Set M}
 
-/-- **Complements of finite sets in compact smooth manifolds have finite CW type.** Let `M` be a
-compact Hausdorff smooth manifold modelled on a boundaryless real model `I`, and let `S ⊆ M` be
-finite. Then `M \ S` has finite CW type. -/
+/-- *Complements of finite sets in compact smooth manifolds have finite CW type.* Let {lean}`M` be a
+compact Hausdorff smooth manifold modelled on a boundaryless real model {lean}`I`, and let
+$`S \subseteq M` be finite. Then $`M \setminus S` has finite CW type. -/
 theorem finiteCWType_compl_of_isManifold (hS : S.Finite) (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ M] : FiniteCWType ↥Sᶜ := by
   rcases isEmpty_or_nonempty M with _ | _
@@ -319,9 +328,9 @@ theorem finiteCWType_compl_of_isManifold (hS : S.Finite) (I : ModelWithCorners �
       ContinuousLinearEquiv.ofFinrankEq finrank_euclideanSpace_fin.symm
     exact TauCeti.finiteCWType_compl_of_innerProductSpace (I.transContinuousLinearEquiv e) hS
 
-/-- **The Euler characteristic of a punctured compact smooth manifold.** Let `M` be a compact
-Hausdorff smooth manifold modelled on a boundaryless real model `I` over `E`, and let `S ⊆ M` be
-finite. Then `χ(M \ S) = χ(M) - (-1) ^ dim E · #S`. -/
+/-- *The Euler characteristic of a punctured compact smooth manifold.* Let {lean}`M` be a compact
+Hausdorff smooth manifold modelled on a boundaryless real model {lean}`I` over {lean}`E`, and let
+$`S \subseteq M` be finite. Then $`\chi(M \setminus S) = \chi(M) - (-1)^{\dim E} \cdot \#S`. -/
 theorem eulerChar_compl_of_isManifold (hS : S.Finite) (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ M] :
     @eulerChar ↥Sᶜ _ (hS.finiteCWType_compl_of_isManifold I) =

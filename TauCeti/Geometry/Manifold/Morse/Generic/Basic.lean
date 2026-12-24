@@ -11,63 +11,69 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Covector
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 public import TauCeti.Geometry.Manifold.Morse.Persistence
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Smoothing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse functions are dense
 
-On a boundaryless finite-dimensional Hausdorff manifold `M`, every `C^n` function, `2 ≤ n ≤ ∞`, can
-be approximated, in the weak Whitney topology on `C^n⟮I, M; 𝓘(ℝ), ℝ⟯`, by `C^n` functions all of
-whose critical points in a prescribed compact set `K` are nondegenerate. On a compact manifold
-these functions form an open dense set, by the openness theorem
-`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`, and hence a
-residual one. Since the smooth functions are dense in the `C^n` functions
-(`ContMDiffMap.dense_setOf_contMDiff`), the smooth Morse functions in the sense of
-`TauCeti.IsMorse` are dense in the `C^n` functions on a compact manifold, for every `n`
-(`TauCeti.dense_setOf_isMorse`); among the smooth functions, together with
-`TauCeti.isOpen_setOf_isMorse`, they form an open dense set, and in particular every compact
+On a boundaryless finite-dimensional Hausdorff manifold $`M`, every $`C^n` function,
+$`2 \le n \le \infty`, can be approximated, in the weak Whitney topology on
+$`C^n\langle I, M; \mathcal{I}(\mathbb{R}), \mathbb{R}\rangle`, by $`C^n` functions all of whose
+critical points in a prescribed compact set $`K` are nondegenerate. On a compact manifold these
+functions form an open dense set, by the openness theorem
+{name}`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`, and
+hence a residual one. Since the smooth functions are dense in the $`C^n` functions
+({name}`ContMDiffMap.dense_setOf_contMDiff`), the smooth Morse functions in the sense of
+{name}`TauCeti.IsMorse` are dense in the $`C^n` functions on a compact manifold, for every $`n`
+({forward}`TauCeti.dense_setOf_isMorse`); among the smooth functions, together with
+{name}`TauCeti.isOpen_setOf_isMorse`, they form an open dense set, and in particular every compact
 manifold carries a Morse function. On a compact manifold the weak Whitney topology is also the
 strong one, so this is the compact case of the Morse approximation theorem. The finite-order
-nondegeneracy statement, phrased with `TauCeti.IsManifoldNondegenerateCriticalPoint`, is the one
-used for genericity in Banach spaces of `C^k` functions. The bound `n ≥ 2` is needed for the
+nondegeneracy statement, phrased with {name}`TauCeti.IsManifoldNondegenerateCriticalPoint`, is the
+one used for genericity in Banach spaces of $`C^k` functions. The bound $`n \ge 2` is needed for the
 openness, and the manifold is smooth, so that bump functions and charts are available at every
 order.
 
-The proof is the classical one. Near a point `c`, choose a smooth bump function `β` at `c` and
-perturb a `C^n` function `g` to `y ↦ g y - a (β y • φ y)`, where `φ` is the extended chart at `c`
-and `a` is a continuous linear functional. On the open set `W` where `β = 1` inside the chart
-source, this is `g - a ∘ φ`, so in coordinates it is a linear perturbation of `g ∘ φ.symm`, and
-for a dense set of `a` it has only nondegenerate critical points there
-(`TauCeti.dense_setOfPred_hasNondegenerateCriticalPointsOn_sub`, which needs only `C²`). The
-perturbation is jointly `C^n` in `a` and `y`, hence continuous in `a` for the weak Whitney topology
-(`ContMDiff.continuous_manifoldWeakWhitney`), so small `a` keep it in any prescribed neighbourhood
-of `g`, and, by the openness of nondegeneracy on compact sets
-(`TauCeti.eventually_forall_isManifoldNondegenerateCriticalPoint`), keep its critical points
-nondegenerate on the compact set where those of `g` already were. Covering `K` by finitely many
-such `W` and perturbing one chart at a time gives a function whose critical points in all of `K`
+The proof is the classical one. Near a point $`c`, choose a smooth bump function $`\beta` at $`c`
+and perturb a $`C^n` function $`g` to $`y \mapsto g(y) - a(\beta(y) \cdot \varphi(y))`, where
+$`\varphi` is the extended chart at $`c` and $`a` is a continuous linear functional. On the open set
+$`W` where $`\beta = 1` inside the chart source, this is $`g - a \circ \varphi`, so in coordinates
+it is a linear perturbation of $`g \circ \varphi^{-1}`, and for a dense set of $`a` it has only
+nondegenerate critical points there
+({name}`TauCeti.dense_setOfPred_hasNondegenerateCriticalPointsOn_sub`, which needs only $`C^2`). The
+perturbation is jointly $`C^n` in $`a` and $`y`, hence continuous in $`a` for the weak Whitney
+topology ({name}`ContMDiff.continuous_manifoldWeakWhitney`), so small $`a` keep it in any prescribed
+neighbourhood of $`g`, and, by the openness of nondegeneracy on compact sets
+({name}`TauCeti.eventually_forall_isManifoldNondegenerateCriticalPoint`), keep its critical points
+nondegenerate on the compact set where those of $`g` already were. Covering $`K` by finitely many
+such $`W` and perturbing one chart at a time gives a function whose critical points in all of $`K`
 are nondegenerate.
 
 ## Main results
 
-* `ContMDiffMap.exists_forall_isManifoldNondegenerateCriticalPoint_hasCompactSupport_sub`: make the
-  critical points of a `C^n` function in a compact set nondegenerate by a compactly supported
-  perturbation inside a prescribed open set, keeping this property on an already treated compact
-  set; `ContMDiffMap.exists_isMorseOn_union_hasCompactSupport_sub` is its smooth form.
-* `TauCeti.dense_setOf_forall_isManifoldNondegenerateCriticalPoint`: for a compact set `K`, the
-  `C^n` functions with only nondegenerate critical points in `K` are dense in the weak Whitney
-  topology, and `TauCeti.dense_setOf_isMorseOn` is its smooth form.
-* `TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`: on a compact
-  manifold, the `C^n` functions with only nondegenerate critical points are dense.
-* `TauCeti.dense_setOf_isMorse`: on a compact manifold, **Morse functions are dense**, in the
-  `C^n` functions for every `n`, since the smooth functions are
-  (`ContMDiffMap.dense_setOf_contMDiff`).
-* `TauCeti.exists_isMorse`: a compact manifold carries a Morse function.
+* {forward}`ContMDiffMap.exists_forall_isManifoldNondegenerateCriticalPoint_hasCompactSupport_sub`:
+  make the critical points of a $`C^n` function in a compact set nondegenerate by a compactly
+  supported perturbation inside a prescribed open set, keeping this property on an already treated
+  compact set; {forward}`ContMDiffMap.exists_isMorseOn_union_hasCompactSupport_sub` is its smooth
+  form.
+* {forward}`TauCeti.dense_setOf_forall_isManifoldNondegenerateCriticalPoint`: for a compact set
+  $`K`, the $`C^n` functions with only nondegenerate critical points in $`K` are dense in the weak
+  Whitney topology, and {forward}`TauCeti.dense_setOf_isMorseOn` is its smooth form.
+* {forward}`TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`: on
+  a compact manifold, the $`C^n` functions with only nondegenerate critical points are dense.
+* {forward}`TauCeti.dense_setOf_isMorse`: on a compact manifold, *Morse functions are dense*, in the
+  $`C^n` functions for every $`n`, since the smooth functions are
+  ({name}`ContMDiffMap.dense_setOf_contMDiff`).
+* {forward}`TauCeti.exists_isMorse`: a compact manifold carries a Morse function.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Springer, 1976, Chapter 6, §1, where Morse
+* M. Hirsch, _Differential Topology_, GTM 33, Springer, 1976, Chapter 6, §1, where Morse
   functions are shown to form a dense open set by local linear perturbations.
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §7.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §7.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §6, for the existence of Morse functions by embedding the manifold in Euclidean space.
 -/
 
@@ -88,8 +94,9 @@ open scoped TauCeti.ManifoldWeakWhitney
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] {n : ℕ∞} [IsManifold I n M]
 
-/-- A `C^n` function perturbed by the linear functional `a` in the coordinates of the chart at
-`c`, cut off by the bump function `β`: the function `y ↦ g y - a (β y • extChartAt I c y)`. -/
+/-- A $`C^n` function perturbed by the linear functional {lean}`a` in the coordinates of the chart
+at {lean}`c`, cut off by the bump function {lean}`β`: the function
+{lean}`fun y ↦ g y - a (β y • extChartAt I c y)`. -/
 private noncomputable def bumpPerturbation {c : M} (β : SmoothBumpFunction I c)
     (g : C^n⟮I, M; 𝓘(ℝ), ℝ⟯) (a : E →L[ℝ] ℝ) : C^n⟮I, M; 𝓘(ℝ), ℝ⟯ :=
   g - β.bumpCovector a
@@ -186,11 +193,11 @@ private theorem exists_isOpen_forall_exists_isManifoldNondegenerateCriticalPoint
   exact (hasNondegenerateCriticalPointsOn_iff.1 haU hxU (by rwa [(hloc hxU).fderiv_eq])
     ).congr_of_eventuallyEq (hloc hxU)
 
-/-- For `n ≥ 2`, a `C^n` function can be perturbed, by an arbitrarily small weak Whitney
-perturbation with compact support inside any open neighbourhood `U` of a compact set `K`, to have
-only nondegenerate critical points in `K`. The perturbed function keeps this property on a
-specified compact set `A` on which the original function already had it. In particular it is
-unchanged on a neighbourhood of every point outside `U`. -/
+/-- For $`n \ge 2`, a $`C^n` function can be perturbed, by an arbitrarily small weak Whitney
+perturbation with compact support inside any open neighbourhood {lean}`U` of a compact set
+{lean}`K`, to have only nondegenerate critical points in {lean}`K`. The perturbed function keeps
+this property on a specified compact set {lean}`A` on which the original function already had it. In
+particular it is unchanged on a neighbourhood of every point outside {lean}`U`. -/
 theorem _root_.ContMDiffMap.exists_forall_isManifoldNondegenerateCriticalPoint_hasCompactSupport_sub
     (hn : 2 ≤ n) (f : C^n⟮I, M; 𝓘(ℝ), ℝ⟯) {K U A : Set M} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hA : IsCompact A)
@@ -228,10 +235,10 @@ theorem _root_.ContMDiffMap.exists_forall_isManifoldNondegenerateCriticalPoint_h
     · rw [hsub]
       exact (tsupport_add _ _).trans (union_subset hg's hgs)
 
-/-- A smooth function can be made Morse on a compact set `K` by an arbitrarily small weak
-Whitney perturbation with compact support inside any open neighbourhood `U` of `K`. The
-perturbed function remains Morse on a specified compact set `A` on which it already was Morse.
-In particular it is unchanged on a neighbourhood of every point outside `U`. -/
+/-- A smooth function can be made Morse on a compact set {lean}`K` by an arbitrarily small weak
+Whitney perturbation with compact support inside any open neighbourhood {lean}`U` of {lean}`K`. The
+perturbed function remains Morse on a specified compact set {lean}`A` on which it already was Morse.
+In particular it is unchanged on a neighbourhood of every point outside {lean}`U`. -/
 theorem _root_.ContMDiffMap.exists_isMorseOn_union_hasCompactSupport_sub
     (f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯) {K U A : Set M} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hA : IsCompact A) (hfA : IsMorseOn I f A)
@@ -243,9 +250,9 @@ theorem _root_.ContMDiffMap.exists_isMorseOn_union_hasCompactSupport_sub
       hKU hA (isMorseOn_iff_criticalPoints.1 hfA).2 h𝒰
   exact ⟨g, hg, isMorseOn_iff_criticalPoints.2 ⟨g.contMDiff.contMDiffOn, hgm⟩, hgc, hgs⟩
 
-/-- **Nondegenerate critical points on a compact set are dense.** For a compact set `K` of a
-boundaryless finite-dimensional Hausdorff manifold and `n ≥ 2`, every `C^n` function is a limit,
-in the weak Whitney topology, of `C^n` functions all of whose critical points in `K` are
+/-- *Nondegenerate critical points on a compact set are dense.* For a compact set {lean}`K` of a
+boundaryless finite-dimensional Hausdorff manifold and $`n \ge 2`, every $`C^n` function is a limit,
+in the weak Whitney topology, of $`C^n` functions all of whose critical points in {lean}`K` are
 nondegenerate. -/
 theorem dense_setOf_forall_isManifoldNondegenerateCriticalPoint (hn : 2 ≤ n) {K : Set M}
     (hK : IsCompact K) :
@@ -257,19 +264,20 @@ theorem dense_setOf_forall_isManifoldNondegenerateCriticalPoint (hn : 2 ≤ n) {
       (subset_univ _) isCompact_empty (by simp) (h𝒰.mem_nhds hf)
   exact ⟨g, hg, by simpa using hgm⟩
 
-/-- **Functions with only nondegenerate critical points are dense** in the `C^n` functions,
-`n ≥ 2`, on a compact boundaryless finite-dimensional Hausdorff manifold, for the weak Whitney
-topology. With `TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`
-they form an open dense set, hence a residual one (`residual_of_dense_open`). -/
+/-- *Functions with only nondegenerate critical points are dense* in the $`C^n` functions,
+$`n \ge 2`, on a compact boundaryless finite-dimensional Hausdorff manifold, for the weak Whitney
+topology. With
+{name}`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint` they
+form an open dense set, hence a residual one ({name}`residual_of_dense_open`). -/
 theorem dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint
     [CompactSpace M] (hn : 2 ≤ n) :
     Dense {f : C^n⟮I, M; 𝓘(ℝ), ℝ⟯ |
       ∀ x ∈ criticalPoints I f, IsManifoldNondegenerateCriticalPoint I f x} := by
   simpa using dense_setOf_forall_isManifoldNondegenerateCriticalPoint (I := I) hn isCompact_univ
 
-/-- **Morse functions on a compact set are dense.** For a compact set `K` of a boundaryless
+/-- *Morse functions on a compact set are dense.* For a compact set {lean}`K` of a boundaryless
 finite-dimensional Hausdorff manifold, every smooth function is a limit, in the weak Whitney
-topology, of smooth functions which are Morse on `K`. -/
+topology, of smooth functions which are Morse on {lean}`K`. -/
 theorem dense_setOf_isMorseOn {K : Set M} (hK : IsCompact K) :
     Dense {f : C^∞⟮I, M; 𝓘(ℝ), ℝ⟯ | IsMorseOn I f K} := by
   convert dense_setOf_forall_isManifoldNondegenerateCriticalPoint (I := I) (n := ⊤) le_top hK
@@ -278,8 +286,8 @@ theorem dense_setOf_isMorseOn {K : Set M} (hK : IsCompact K) :
   exact isMorseOn_iff_criticalPoints.trans (and_iff_right f.contMDiff.contMDiffOn)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Morse functions are dense** in the `C^n` functions, for every `n`, on a compact boundaryless
-finite-dimensional Hausdorff manifold, for the weak Whitney topology. -/
+/-- *Morse functions are dense* in the $`C^n` functions, for every {lean}`n`, on a compact
+boundaryless finite-dimensional Hausdorff manifold, for the weak Whitney topology. -/
 theorem dense_setOf_isMorse [CompactSpace M] :
     Dense {f : C^n⟮I, M; 𝓘(ℝ), ℝ⟯ | IsMorse I f} := by
   rcases isEmpty_or_nonempty M with hM | hM
@@ -300,7 +308,7 @@ theorem dense_setOf_isMorse [CompactSpace M] :
 
 end WeakWhitney
 
-/-- **Every compact manifold carries a Morse function**: a compact boundaryless
+/-- *Every compact manifold carries a Morse function*: a compact boundaryless
 finite-dimensional Hausdorff manifold has a smooth function all of whose critical points are
 nondegenerate. -/
 theorem exists_isMorse [IsManifold I ∞ M] [T2Space M] [CompactSpace M] :

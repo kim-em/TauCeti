@@ -10,38 +10,45 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
 import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory records, traced paths and the middle-level slice
 
 The trajectories of an adapted pseudo-gradient appear in two models: as records of broken
-trajectories on levels (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), with their
-Moore paths parametrized by the values of `f` (`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`),
-and as points of the middle-level slice (`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`),
-with the paths they trace (`Flow.connectingPath`). This file compares the two.
+trajectories on levels ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`), with
+their Moore paths parametrized by the values of $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLevelPath`), and as points of the middle-level slice
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`), with the paths they trace
+({name}`Flow.connectingPath`). This file compares the two.
 
-* **Moore paths of records trace the trajectories.** The Moore path of the record of a trajectory
-  is a reparametrization, by the clamped drop of `f`, of the path traced by the trajectory, so the
-  two are homotopic (`IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath`).
-* **Trajectory spaces of index difference one.** Under the Morse–Smale condition, for
-  `ind x = ind y + 1` reading off the point of a record on the middle level is a bijection from the
-  trajectory space from `x` to `y` onto the middle-level slice
-  (`IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`); its inverse
-  records the level points (`TauCeti.IsAdaptedPseudoGradient.levelPoint`) of a trajectory.
+* *Moore paths of records trace the trajectories.* The Moore path of the record of a trajectory is a
+  reparametrization, by the clamped drop of $`f`, of the path traced by the trajectory, so the two
+  are homotopic
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath)}`IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath`).
+* *Trajectory spaces of index difference one.* Under the Morse–Smale condition, for
+  $`\operatorname{ind}(x) = \operatorname{ind}(y) + 1` reading off the point of a record on the
+  middle level is a bijection from the trajectory space from $`x` to $`y` onto the middle-level
+  slice
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice)}`IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`);
+  its inverse records the level points ({name}`TauCeti.IsAdaptedPseudoGradient.levelPoint`) of a
+  trajectory.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`: the
+* {forward}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`: the
   bijection from a trajectory space of index difference one onto the middle-level slice.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `homotopic_toPath_morseLevelPath`: the Moore path of the record of a trajectory is homotopic to
-  the path traced by the trajectory.
-* `IsMorseSmale.exists_flow_morseBrokenTrajectorySpaceEquivSlice`: a record of index difference
-  one records the trajectory through its point on the middle level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homotopic_toPath_morseLevelPath)}`homotopic_toPath_morseLevelPath`:
+  the Moore path of the record of a trajectory is homotopic to the path traced by the trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_flow_morseBrokenTrajectorySpaceEquivSlice)}`IsMorseSmale.exists_flow_morseBrokenTrajectorySpaceEquivSlice`:
+  a record of index difference one records the trajectory through its point on the middle level.
 -/
 
 public section
@@ -60,10 +67,10 @@ namespace IsAdaptedPseudoGradient
 
 variable {hX : IsAdaptedPseudoGradient f X} {p r y : M} {c : ι → ℝ} {w : ι → M}
 
-/-- **The Moore path of the record of a trajectory traces the trajectory.** Let `w` record, on
-levels dense between `f r` and `f p`, the trajectory through `y` from the critical point `p` to the
-critical point `r ≠ p`. Then its Moore path, read on the unit interval, is homotopic to the path
-traced by the trajectory (`Flow.connectingPath`). -/
+/-- *The Moore path of the record of a trajectory traces the trajectory.* Let {lean}`w` record, on
+levels dense between {lean}`f r` and {lean}`f p`, the trajectory through {lean}`y` from the critical
+point {lean}`p` to the critical point $`r \ne p`. Then its Moore path, read on the unit interval, is
+homotopic to the path traced by the trajectory ({name}`Flow.connectingPath`). -/
 theorem homotopic_toPath_morseLevelPath (hf : IsMorse 𝓘(ℝ, E) f)
     (hdense : Ioo (f r) (f p) ⊆ closure (range c)) (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0)
     (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0) (hpr : p ≠ r)
@@ -147,13 +154,15 @@ private theorem morseLevelPoint_mid_spec (w : hX.morseBrokenTrajectorySpace c x 
   exact ⟨s - Flow.levelCrossingTime hX.flow f ((f x + f y) / 2) z, by
     rw [levelPoint_def, ← Flow.map_add, sub_add_cancel, hs]⟩
 
-/-- **The trajectories of index difference one are their points on the middle level.** Under the
-Morse–Smale condition, for critical points `x` and `y` with `ind x = ind y + 1` and levels of `c`
-dense between `f y` and `f x`, reading off the point on the middle level `(f x + f y) / 2` is a
-bijection from the trajectory space from `x` to `y` onto the middle-level slice of trajectories
-from `x` to `y` (`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`), on which the Morse
-boundary is defined. Its inverse records the level points
-(`TauCeti.IsAdaptedPseudoGradient.levelPoint`) of the trajectory through a point of the slice. -/
+/-- *The trajectories of index difference one are their points on the middle level.* Under the
+Morse–Smale condition, for critical points {lean}`x` and {lean}`y` with
+$`\operatorname{ind}(x) = \operatorname{ind}(y) + 1` and levels of {lean}`c` dense between
+{lean}`f y` and {lean}`f x`, reading off the point on the middle level {lean}`(f x + f y) / 2` is a
+bijection from the trajectory space from {lean}`x` to {lean}`y` onto the middle-level slice of
+trajectories from {lean}`x` to {lean}`y`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectorySlice`), on which the Morse boundary is
+defined. Its inverse records the level points ({name}`TauCeti.IsAdaptedPseudoGradient.levelPoint`)
+of the trajectory through a point of the slice. -/
 noncomputable def morseBrokenTrajectorySpaceEquivSlice :
     hX.morseBrokenTrajectorySpace c x y ≃ hX.morseTrajectorySlice x y where
   toFun w := ⟨_, (morseLevelPoint_mid_spec h hf hdense hind w).1⟩

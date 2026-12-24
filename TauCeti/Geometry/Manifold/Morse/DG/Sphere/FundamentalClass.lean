@@ -8,60 +8,68 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.Cell
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Sphere
 import TauCeti.Geometry.Manifold.Morse.Sphere.Sweep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain systems of the fundamental classes on the sphere
 
-Let `X` be a pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere
-`Sⁿ`, `n = m + 2`, with its maximum at the north pole `p = v` and its minimum at the south pole
-`q = -v`. No trajectory of the height function breaks, so every trajectory space `L(x, y)` is a
-closed manifold of dimension `ind x - ind y - 1`, and `L(p, q) ≅ Sⁿ⁻¹`. A fundamental class of
-the sphere `Sⁿ⁻¹` (`TauCeti.exists_isFundamentalClass_sphere`), carried along this homeomorphism,
-is a fundamental class of `L(p, q)` relative to its (empty) boundary, with coefficients in any ring
-`k`, `ℤ` included (`TauCeti.IsAdaptedPseudoGradient.`
-`exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight`).
-So with coefficients in any commutative ring every `L(x, y)` with `ind y < ind x` has a
-fundamental class relative to its boundary, and some twisting chain system represents these
-classes
-(`TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_isFundamentalClassRel_sphereHeight`).
+Let $`X` be a pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on
+the unit sphere $`S^n`, $`n = m + 2`, with its maximum at the north pole $`p = v` and its minimum at
+the south pole $`q = -v`. No trajectory of the height function breaks, so every trajectory space
+$`L(x, y)` is a closed manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 1`,
+and $`L(p, q) \cong S^{n-1}`. A fundamental class of the sphere $`S^{n-1}`
+({name}`TauCeti.exists_isFundamentalClass_sphere`), carried along this homeomorphism, is a
+fundamental class of $`L(p, q)` relative to its (empty) boundary, with coefficients in any ring
+$`k`, $`\mathbb{Z}` included (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight)}`exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight`).
+So with coefficients in any commutative ring every $`L(x, y)` with
+$`\operatorname{ind}(y) < \operatorname{ind}(x)` has a fundamental class relative to its boundary,
+and some twisting chain system represents these classes
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_isFundamentalClassRel_sphereHeight`).
 
-The theorems on the DG Morse complex of the sphere take a twisting chain system `S` together with a
-class `μ` of `L(p, q)`, represented by the chain of `S` from the north to the south pole and
-generating the local homology of `L(p, q)` at some trajectory `t`: the fibration theorem
-(`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`), its form
-with the cell chain system of the sphere, the computation of the DG Morse homology with
+The theorems on the DG Morse complex of the sphere take a twisting chain system $`S` together with a
+class $`\mu` of $`L(p, q)`, represented by the chain of $`S` from the north to the south pole and
+generating the local homology of $`L(p, q)` at some trajectory $`t`: the fibration theorem
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`),
+its form with the cell chain system of the sphere, the computation of the DG Morse homology with
 coefficients in the loop chains, the characterization of the classes living over the fundamental
 class and the comparison of the index spectral sequence with the Serre spectral sequence. The
 fundamental classes provide these data
-(`TauCeti.IsAdaptedPseudoGradient.exists_isRepresentingChain_and_span_eq_top_sphereHeight`): the
-trajectory space `L(p, q)` is not empty, since every point off the poles lies on a trajectory from
-the north to the south pole
-(`TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`), and a
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_isRepresentingChain_and_span_eq_top_sphereHeight`):
+the trajectory space $`L(p, q)` is not empty, since every point off the poles lies on a trajectory
+from the north to the south pole
+({name}`TauCeti.IsAdaptedPseudoGradient.nonempty_morseBrokenTrajectorySpace_sphereHeight`), and a
 fundamental class generates the local homology at each of its points.
 
 So, with coefficients in any commutative ring, the fibration theorem for the height function of the
 sphere holds for a twisting chain system chosen on the trajectory spaces themselves, with no
-hypothesis on chains:
-for every map `θ` homotopic to the identity sending the poles to the base point, some twisting
-chain system makes the Morse fibration comparison `C_*(F'_b) ⊗ ⟨Crit⟩ → C_*(Z')` a
-quasi-isomorphism for every map `p' : Z → Sⁿ` (`TauCeti.IsAdaptedPseudoGradient.`
-`exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight`), the proof
-choosing a chain system that represents the fundamental classes. Such a map `θ` exists by
-`Set.Finite.exists_homotopicRel_id_apply_eq`.
+hypothesis on chains: for every map $`\theta` homotopic to the identity sending the poles to the
+base point, some twisting chain system makes the Morse fibration comparison
+$`C_*(F'_b) \otimes \langle \operatorname{Crit} \rangle \to C_*(Z')` a quasi-isomorphism for every
+map $`p' : Z \to S^n` (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
+{forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight)}`exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight`),
+the proof choosing a chain system that represents the fundamental classes. Such a map $`\theta`
+exists by
+{name (scope := "TauCeti.Geometry.Manifold.CollapsePoints")}`Set.Finite.exists_homotopicRel_id_apply_eq`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight`: the trajectory space
-  `L(v, -v) ≅ Sⁿ⁻¹` has a fundamental class relative to its boundary, over every ring.
-* `exists_isRepresenting_isFundamentalClassRel_sphereHeight`: some twisting chain system
-  represents fundamental classes of the trajectory spaces, over every commutative ring.
-* `exists_isRepresentingChain_and_span_eq_top_sphereHeight`: the chain from the north to the south
-  pole of such a chain system represents a class generating the local homology of `L(p, q)` at a
-  trajectory, the hypothesis of the theorems on the DG Morse complex of the sphere.
-* `exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight`: the
-  fibration theorem for the height function of the sphere, with a twisting chain system on the
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight)}`exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight`:
+  the trajectory space $`L(v, -v) \cong S^{n-1}` has a fundamental class relative to its boundary,
+  over every ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_isFundamentalClassRel_sphereHeight)}`exists_isRepresenting_isFundamentalClassRel_sphereHeight`:
+  some twisting chain system represents fundamental classes of the trajectory spaces, over every
+  commutative ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresentingChain_and_span_eq_top_sphereHeight)}`exists_isRepresentingChain_and_span_eq_top_sphereHeight`:
+  the chain from the north to the south pole of such a chain system represents a class generating
+  the local homology of $`L(p, q)` at a trajectory, the hypothesis of the theorems on the DG Morse
+  complex of the sphere.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight)}`exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight`:
+  the fibration theorem for the height function of the sphere, with a twisting chain system on the
   trajectory spaces and no hypothesis on chains, over every commutative ring.
 
 ## References
@@ -72,7 +80,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient`:
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4 (the path-loop fibration of the
   sphere).
-* A. Hatcher, *Algebraic Topology*, Section 3.3 (fundamental classes).
+* A. Hatcher, _Algebraic Topology_, Section 3.3 (fundamental classes).
 -/
 
 public section
@@ -88,8 +96,8 @@ namespace IsAdaptedPseudoGradient
 
 /-! ### The hypotheses of the theorems on the DG Morse complex of the sphere -/
 
-/-- A representing chain of a fundamental class relative to `A` represents a fundamental class
-relative to any set equal to `A`, in any degree equal to its own. -/
+/-- A representing chain of a fundamental class relative to {lean}`A` represents a fundamental class
+relative to any set equal to {lean}`A`, in any degree equal to its own. -/
 private theorem exists_isRepresentingChain_isFundamentalClassRel_of_eq {k : Type} [CommRing k]
     {Y : TopCat.{0}} {A A' : Set Y} (hA : A = A') {d d' : ℕ} (hd : d = d')
     {a : normalizedCubicalChainAlgebra Y k}
@@ -109,13 +117,13 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℕ}
   {X : (x : sphere (0 : E) 1) → TangentSpace (𝓡 (m + 2)) x}
   (hX : IsAdaptedPseudoGradient (sphereHeight v) X) {κ : Type} {c : κ → ℝ}
 
-/-- **The trajectory space of the sphere has a fundamental class over every ring.** For a
-pseudo-gradient adapted to the height function on `Sⁿ`, `n = m + 2`, and a family `c` of levels
-dense between the heights of the poles, the space `L(v, -v)` of trajectories from the north to
-the south pole is homeomorphic to the sphere `Sⁿ⁻¹`
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`),
-so with coefficients in any ring `k`, `ℤ` included, it has a fundamental class relative to its
-(empty) boundary. -/
+/-- *The trajectory space of the sphere has a fundamental class over every ring.* For a
+pseudo-gradient adapted to the height function on $`S^n`, $`n = m + 2`, and a family {lean}`c` of
+levels dense between the heights of the poles, the space $`L(v, -v)` of trajectories from the north
+to the south pole is homeomorphic to the sphere $`S^{n-1}`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`),
+so with coefficients in any ring {lean}`k`, $`\mathbb{Z}` included, it has a fundamental class
+relative to its (empty) boundary. -/
 theorem exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight (k : Type) [Ring k]
     (hdense : Ioo (sphereHeight v (-v)) (sphereHeight v v) ⊆ closure (range c)) :
     ∃ ν : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c v (-v)))
@@ -132,11 +140,12 @@ theorem exists_isFundamentalClassRel_morseBrokenTrajectorySpace_sphereHeight (k 
     (Submodule.finrank_orthogonal_span_singleton (n := m + 2) (ne_zero_of_mem_unit_sphere v)) k
   exact (hμ.map_homeomorph Φ.symm).exists_isFundamentalClassRel
 
-/-- **Representing chain systems of the fundamental classes on the sphere, over every ring.** For
-every pseudo-gradient adapted to the height function on `Sⁿ`, `n = m + 2`, and coefficients in any
-commutative ring `k`, `ℤ` included, every trajectory space `L(x, y)` with `ind y < ind x` has a
-fundamental class `μ x y` relative to its (empty) boundary, and some twisting chain system
-represents these classes. The only such trajectory space is `L(v, -v) ≅ Sⁿ⁻¹`. -/
+/-- *Representing chain systems of the fundamental classes on the sphere, over every ring.* For
+every pseudo-gradient adapted to the height function on $`S^n`, $`n = m + 2`, and coefficients in
+any commutative ring {lean}`k`, $`\mathbb{Z}` included, every trajectory space $`L(x, y)` with
+$`\operatorname{ind}(y) < \operatorname{ind}(x)` has a fundamental class $`\mu x y` relative to its
+(empty) boundary, and some twisting chain system represents these classes. The only such trajectory
+space is $`L(v, -v) \cong S^{n-1}`. -/
 theorem exists_isRepresenting_isFundamentalClassRel_sphereHeight
     (hc : ∀ i (x : criticalPoints (𝓡 (m + 2)) (sphereHeight v)), c i ≠ sphereHeight v x)
     (hdense : ∀ x y : criticalPoints (𝓡 (m + 2)) (sphereHeight v),
@@ -206,22 +215,22 @@ private theorem manifoldMorseIndex_lt_sphereHeight :
   omega
 
 omit [Fintype (criticalPoints (𝓡 (m + 2)) (sphereHeight v))] hdense in
-/-- The trajectory space `L(p, q)` from the north to the south pole has dimension `m + 1`. -/
+/-- The trajectory space $`L(p, q)` from the north to the south pole has dimension $`m + 1`. -/
 private theorem toNat_manifoldMorseIndex_sub_sphereHeight :
     ((manifoldMorseIndex (𝓡 (m + 2)) (sphereHeight v) p : ℤ) -
       manifoldMorseIndex (𝓡 (m + 2)) (sphereHeight v) q - 1).toNat = m + 1 := by
   simp only [hp, hq, manifoldMorseIndex_sphereHeight_self, manifoldMorseIndex_sphereHeight_neg]
   omega
 
-/-- **The data of a fundamental class of `L(p, q)`.** Let `S` be a twisting chain system on the
-trajectory spaces of the height function on `Sⁿ`, `n = m + 2`, representing classes `μ` with
-`μ p q` a fundamental class of `L(p, q)` relative to its (empty) boundary. Then the chain of `S`
-from the north to the south pole represents a class of `H_{m+1}(L(p, q), L(p, q) ∖ L°(p, q))`, the
-homology relative to the complement of the unbroken trajectories, which generates the local
-homology of `L(p, q)` at some unbroken trajectory `t`. These are the hypotheses on `S` of the
-theorems on the DG Morse complex of the sphere, such as the fibration theorem
-(`TauCeti.IsAdaptedPseudoGradient.`
-`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`). -/
+/-- *The data of a fundamental class of $`L(p, q)`.* Let {lean}`S` be a twisting chain system on the
+trajectory spaces of the height function on $`S^n`, $`n = m + 2`, representing classes {lean}`μ`
+with {lean}`μ p q` a fundamental class of $`L(p, q)` relative to its (empty) boundary. Then the
+chain of {lean}`S` from the north to the south pole represents a class of
+$`H_{m+1}(L(p, q), L(p, q) \setminus L^\circ(p, q))`, the homology relative to the complement of the
+unbroken trajectories, which generates the local homology of $`L(p, q)` at some unbroken trajectory
+$`t`. These are the hypotheses on {lean}`S` of the theorems on the DG Morse complex of the sphere,
+such as the fibration theorem (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
+{name}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_sphereHeight`). -/
 theorem exists_isRepresentingChain_and_span_eq_top_sphereHeight
     {S : TwistingChainSystem
       (M := fun x y : criticalPoints (𝓡 (m + 2)) (sphereHeight v) ↦
@@ -267,15 +276,17 @@ theorem exists_isRepresentingChain_and_span_eq_top_sphereHeight
     exact mem_univ w
   exact ⟨μ', hμ'S, ⟨w, hw⟩, (isFundamentalClassRel_compl_range_iff μ').1 hμ' ⟨w, hw⟩⟩
 
-/-- **The fibration theorem for the height function of the sphere, with no hypothesis on chains**
-(Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, for `B = Sⁿ`, `n = m + 2`). Let `p` and `q`
-be the north and south poles, as critical points, `θ` a map homotopic to the identity sending them
-to the pole `b = spherePolePoint h` of the two-cell decomposition, and `k` any commutative ring,
-`ℤ` included. Then some twisting chain system `S` on the trajectory spaces, with the cell chain
-system `TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem` over it, makes the Morse
-fibration comparison `C_*(F'_b) ⊗ ⟨Crit⟩ → C_*(Z')` a quasi-isomorphism for every map
-`p' : Z → Sⁿ` and every CW structure on the sphere: every relative cycle `(u, w)`, with `D u = 0`
-and `Ψ u = ∂ w`, is a relative boundary `(D u', Ψ u' + ∂ w')`. -/
+/-- *The fibration theorem for the height function of the sphere, with no hypothesis on chains*
+(Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, for $`B = S^n`, $`n = m + 2`). Let {lean}`p`
+and {lean}`q` be the north and south poles, as critical points, {lean}`θ` a map homotopic to the
+identity sending them to the pole $`b = \operatorname{spherePolePoint}(h)` of the two-cell
+decomposition, and {lean}`k` any commutative ring, $`\mathbb{Z}` included. Then some twisting chain
+system $`S` on the trajectory spaces, with the cell chain system
+{name}`TauCeti.IsAdaptedPseudoGradient.sphereHeightCellChainSystem` over it, makes the Morse
+fibration comparison $`C_*(F'_b) \otimes \langle \operatorname{Crit} \rangle \to C_*(Z')` a
+quasi-isomorphism for every map $`p' : Z \to S^n` and every CW structure on the sphere: every
+relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. -/
 theorem exists_twistingChainSystem_forall_exists_coefficientDifferential_eq_sphereHeight
     [Countable κ]
     {θ : C(sphere (0 : EuclideanSpace ℝ ι) 1, sphere (0 : EuclideanSpace ℝ ι) 1)}

@@ -8,24 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points under scaling and small perturbations
 
-This file records how the critical set of a real function `f` on a manifold changes when `f` is
-scaled, or perturbed by a small multiple `ε • g` of another function.
+This file records how the critical set of a real function $`f` on a manifold changes when $`f` is
+scaled, or perturbed by a small multiple $`\varepsilon \cdot g` of another function.
 
 * Scaling by a nonzero constant does not change the critical set
-  (`TauCeti.criticalPoints_const_smul`).
-* **Regular points are stable under `C¹`-small perturbations.** On a boundaryless manifold, if
-  `f` and `g` are `C¹` near a compact set `K` which contains no critical point of `f`, then `K`
-  contains no critical point of `f + ε • g` for all `ε` near `0`
-  (`IsCompact.eventually_disjoint_criticalPoints_add_smul`). In the chart at a regular point `x`
-  of `f`, the derivative of `f + ε • g` is `df + ε • dg`, which is jointly continuous in `ε` and
-  the point and nonzero at `(0, x)` (`TauCeti.eventually_notMem_criticalPoints_add_smul`); the
-  compactness of `K` makes the smallness of `ε` uniform.
+  ({forward}`TauCeti.criticalPoints_const_smul`).
+* *Regular points are stable under $`C^1`-small perturbations.* On a boundaryless manifold, if $`f`
+  and $`g` are $`C^1` near a compact set $`K` which contains no critical point of $`f`, then $`K`
+  contains no critical point of $`f + \varepsilon \cdot g` for all $`\varepsilon` near $`0`
+  ({forward}`IsCompact.eventually_disjoint_criticalPoints_add_smul`). In the chart at a regular
+  point $`x` of $`f`, the derivative of $`f + \varepsilon \cdot g` is $`df + \varepsilon \cdot dg`,
+  which is jointly continuous in $`\varepsilon` and the point and nonzero at $`(0, x)`
+  ({forward}`TauCeti.eventually_notMem_criticalPoints_add_smul`); the compactness of $`K` makes the
+  smallness of $`\varepsilon` uniform.
 
-The stability statement is what controls a perturbation away from the critical set of `f`: when
+The stability statement is what controls a perturbation away from the critical set of $`f`: when
 a Morse–Bott function is perturbed into a Morse function by small multiples of Morse functions
 on its critical submanifolds, no new critical point appears away from these submanifolds.
 -/
@@ -50,9 +54,10 @@ theorem criticalPoints_const_smul {c : ℝ} (hc : c ≠ 0) :
 
 variable [I.Boundaryless] [IsManifold I 1 M]
 
-/-- **A regular point stays regular under small perturbations.** On a boundaryless manifold, if
-`x` is not a critical point of `f`, and `f` and `g` are `C¹` at `x`, then for every pair `(ε, y)`
-near `(0, x)` the point `y` is not a critical point of `f + ε • g`. -/
+/-- *A regular point stays regular under small perturbations.* On a boundaryless manifold, if
+{lean}`x` is not a critical point of {lean}`f`, and {lean}`f` and {lean}`g` are $`C^1` at {lean}`x`,
+then for every pair $`(\varepsilon, y)` near $`(0, x)` the point $`y` is not a critical point of
+$`f + \varepsilon \cdot g`. -/
 theorem eventually_notMem_criticalPoints_add_smul {x : M} (hf : ContMDiffAt I 𝓘(ℝ) 1 f x)
     (hg : ContMDiffAt I 𝓘(ℝ) 1 g x) (hx : x ∉ criticalPoints I f) :
     ∀ᶠ p : ℝ × M in 𝓝 (0, x), p.2 ∉ criticalPoints I (f + p.1 • g) := by
@@ -87,9 +92,10 @@ theorem eventually_notMem_criticalPoints_add_smul {x : M} (hf : ContMDiffAt I �
     Pi.add_comp, Pi.smul_comp, fderiv_add hFy (hGy.const_smul ε), fderiv_const_smul hGy]
   exact hy
 
-/-- **Regular points on a compact set stay regular under small perturbations.** On a boundaryless
-manifold, if `f` and `g` are `C¹` at every point of a compact set `K` which contains no critical
-point of `f`, then for every `ε` near `0` the set `K` contains no critical point of `f + ε • g`. -/
+/-- *Regular points on a compact set stay regular under small perturbations.* On a boundaryless
+manifold, if {lean}`f` and {lean}`g` are $`C^1` at every point of a compact set {lean}`K` which
+contains no critical point of {lean}`f`, then for every $`\varepsilon` near $`0` the set {lean}`K`
+contains no critical point of $`f + \varepsilon \cdot g`. -/
 theorem _root_.IsCompact.eventually_disjoint_criticalPoints_add_smul {K : Set M}
     (hK : IsCompact K) (hf : ∀ x ∈ K, ContMDiffAt I 𝓘(ℝ) 1 f x)
     (hg : ∀ x ∈ K, ContMDiffAt I 𝓘(ℝ) 1 g x) (hfK : Disjoint K (criticalPoints I f)) :

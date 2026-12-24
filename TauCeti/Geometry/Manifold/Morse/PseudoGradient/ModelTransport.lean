@@ -8,31 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.Morse.ModelTransport
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Existence
 import TauCeti.Geometry.Manifold.Diffeomorph.Tangent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted pseudo-gradients under boundaryless model transport
 
 The native adapted-pseudo-gradient theory is stated for manifolds whose charts take values in
 their model vector space. This file transfers vector fields on an arbitrary boundaryless model to
-the canonical self-modelled copy `BoundarylessModel I M`. The pushforward and pullback fields are
-inverse, smoothness is preserved, and evaluation by the differential of a real function is
-unchanged.
+the canonical self-modelled copy {forward_lean (ns := TauCeti)}`BoundarylessModel I M`. The
+pushforward and pullback fields are inverse, smoothness is preserved, and evaluation by the
+differential of a real function is unchanged.
 
-This gives `BoundarylessModel.IsAdaptedPseudoGradient`, the intrinsic version of the native
-predicate for an arbitrary boundaryless model. Its defining comparison is exposed without
-installing a second atlas on `M`. In particular, a Morse function on a compact arbitrary-model
-manifold has an adapted pseudo-gradient field.
+This gives
+{forward (full := TauCeti.BoundarylessModel.IsAdaptedPseudoGradient)}`BoundarylessModel.IsAdaptedPseudoGradient`,
+the intrinsic version of the native predicate for an arbitrary boundaryless model. Its defining
+comparison is exposed without installing a second atlas on $`M`. In particular, a Morse function on
+a compact arbitrary-model manifold has an adapted pseudo-gradient field.
 
 ## Main declarations
 
-* `TauCeti.BoundarylessModel.transportVectorField`: push a vector field to the self-modelled copy.
-* `TauCeti.BoundarylessModel.contMDiff_transportVectorField_iff`: smoothness is invariant under
-  transport.
-* `TauCeti.BoundarylessModel.mvfderiv_transportVectorField`: transport preserves differential
-  evaluation.
-* `TauCeti.BoundarylessModel.IsAdaptedPseudoGradient`: adapted pseudo-gradients on an arbitrary
-  boundaryless model.
-* `TauCeti.BoundarylessModel.IsMorse.exists_isAdaptedPseudoGradient`: existence on compact
+* {forward}`TauCeti.BoundarylessModel.transportVectorField`: push a vector field to the
+  self-modelled copy.
+* {forward}`TauCeti.BoundarylessModel.contMDiff_transportVectorField_iff`: smoothness is invariant
+  under transport.
+* {forward}`TauCeti.BoundarylessModel.mvfderiv_transportVectorField`: transport preserves
+  differential evaluation.
+* {forward}`TauCeti.BoundarylessModel.IsAdaptedPseudoGradient`: adapted pseudo-gradients on an
+  arbitrary boundaryless model.
+* {forward}`TauCeti.BoundarylessModel.IsMorse.exists_isAdaptedPseudoGradient`: existence on compact
   arbitrary-model manifolds.
 -/
 
@@ -55,8 +60,8 @@ noncomputable def transportVectorField (X : (x : M) → TangentSpace I x) :
   fun x ↦ mfderiv I 𝓘(ℝ, E) (diffeomorph I (M := M) ∞)
     ((homeomorph I M).symm x) (X ((homeomorph I M).symm x))
 
-/-- The transported vector field at the image of `x` is the differential of the model-change
-diffeomorphism applied to the original field at `x`. -/
+/-- The transported vector field at the image of {lean}`x` is the differential of the model-change
+diffeomorphism applied to the original field at {lean}`x`. -/
 theorem transportVectorField_apply (X : (x : M) → TangentSpace I x) (x : M) :
     transportVectorField I X (homeomorph I M x) =
       mfderiv I 𝓘(ℝ, E) (diffeomorph I (M := M) ∞) x (X x) := by

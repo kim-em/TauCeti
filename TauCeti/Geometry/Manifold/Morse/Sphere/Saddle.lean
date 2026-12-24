@@ -10,47 +10,54 @@ public import TauCeti.Geometry.Manifold.Morse.Sphere.Restriction
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Morse function on the sphere with a saddle
 
-Let `u` and `v` be orthogonal unit vectors of a real inner product space of dimension `n + 1`,
-write `hᵤ` and `hᵥ` for the height functions of the unit sphere `Sⁿ` in their directions
-(`TauCeti.sphereHeight`), and let `0 < t < 2`. The function
+Let $`u` and $`v` be orthogonal unit vectors of a real inner product space of dimension $`n + 1`,
+write $`h_u` and $`h_v` for the height functions of the unit sphere $`S^n` in their directions
+({name}`TauCeti.sphereHeight`), and let $`0 < t < 2`. The function
 
-`f = hᵤ² + t hᵥ`
+$`f = h_u^2 + t h_v`
 
-is a Morse function on `Sⁿ` (`TauCeti.isMorse_sphereHeight_sq_add_smul_sphereHeight`) with exactly
-four critical points (`TauCeti.criticalPoints_sphereHeight_sq_add_smul_sphereHeight`):
+is a Morse function on $`S^n` ({forward}`TauCeti.isMorse_sphereHeight_sq_add_smul_sphereHeight`)
+with exactly four critical points
+({forward}`TauCeti.criticalPoints_sphereHeight_sq_add_smul_sphereHeight`):
 
-* the south pole `-v`, the minimum, of index `0`;
-* the north pole `v`, of index `n - 1`, a saddle when `n ≥ 2`: along `u` the square `hᵤ²` wins
-  over the tilt `t hᵥ`, since `t < 2`, and in the other directions the height `hᵥ` decreases;
-* the two maxima `±√(1 - t² / 4) u + (t / 2) v`, of index `n`, the points with `hᵥ = t / 2` and
-  `hᵤ² = 1 - t² / 4`.
+* the south pole $`-v`, the minimum, of index $`0`;
+* the north pole $`v`, of index $`n - 1`, a saddle when $`n \ge 2`: along $`u` the square $`h_u^2`
+  wins over the tilt $`t h_v`, since $`t < 2`, and in the other directions the height $`h_v`
+  decreases;
+* the two maxima $`\pm\sqrt{1 - t^2 / 4} u + (t / 2) v`, of index $`n`, the points with
+  $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4`.
 
-Replacing `v` and `t` by `-v` and `-t` does not change `f`, so for `-2 < t < 0` the same holds
-with the roles of the poles exchanged. So for `0 < |t| < 2` and `n ≥ 2` the numbers of critical
-points of `f` of index `0`, `n - 1` and `n` are `1`, `1` and `2`
-(`TauCeti.criticalCount_sphereHeight_sq_add_smul_sphereHeight`), and `-f` has two minima, one
-critical point of index `1` and one maximum
-(`TauCeti.criticalCount_neg_sphereHeight_sq_add_smul_sphereHeight`). On `S²` the critical counts of
-`f` in indices `0, 1, 2` are `(1, 1, 2)` and those of `-f` are `(2, 1, 1)`: the counts of a single
-Morse function need not be symmetric under `j ↦ dim M - j`, although those of `f` and `-f` are
-exchanged by it (`TauCeti.IsMorse.criticalCount_neg`). Both alternating sums are `2`, the Euler
-characteristic of `S²`.
+Replacing $`v` and $`t` by $`-v` and $`-t` does not change $`f`, so for $`-2 < t < 0` the same holds
+with the roles of the poles exchanged. So for $`0 < |t| < 2` and $`n \ge 2` the numbers of critical
+points of $`f` of index $`0`, $`n - 1` and $`n` are $`1`, $`1` and $`2`
+({forward}`TauCeti.criticalCount_sphereHeight_sq_add_smul_sphereHeight`), and $`-f` has two minima,
+one critical point of index $`1` and one maximum
+({forward}`TauCeti.criticalCount_neg_sphereHeight_sq_add_smul_sphereHeight`). On $`S^2` the critical
+counts of $`f` in indices $`0, 1, 2` are $`(1, 1, 2)` and those of $`-f` are $`(2, 1, 1)`: the
+counts of a single Morse function need not be symmetric under $`j \mapsto \dim M - j`, although
+those of $`f` and $`-f` are exchanged by it ({name}`TauCeti.IsMorse.criticalCount_neg`). Both
+alternating sums are $`2`, the Euler characteristic of $`S^2`.
 
 The Morse data are computed by Lagrange multipliers
-(`TauCeti.mem_criticalPoints_comp_coe_sphere_iff_mem_span` and
-`TauCeti.criticalHessian_comp_coe_sphere_apply`). The gradient of
-`F(x) = ⟪x, u⟫² + t ⟪x, v⟫` on the ambient space is `2 ⟪x, u⟫ u + t v`, so a point `p` of the
-sphere is critical exactly when this is a multiple `μ p` of `p`; then either `⟪p, u⟫ = 0` and
-`p = ±v`, or `μ = 2`. The critical Hessian at `p` is `2 ⟪a, u⟫ ⟪b, u⟫ - μ ⟪a, b⟫` on the
-tangent hyperplane `pᗮ`, with `μ = -t` at `-v`, `μ = t` at `v` and `μ = 2` at the two maxima.
+({name}`TauCeti.mem_criticalPoints_comp_coe_sphere_iff_mem_span` and
+{name}`TauCeti.criticalHessian_comp_coe_sphere_apply`). The gradient of
+$`F(x) = \langle x, u\rangle^2 + t \langle x, v\rangle` on the ambient space is
+$`2 \langle x, u\rangle u + t v`, so a point $`p` of the sphere is critical exactly when this is a
+multiple $`\mu p` of $`p`; then either $`\langle p, u\rangle = 0` and $`p = \pm v`, or $`\mu = 2`.
+The critical Hessian at $`p` is
+$`2 \langle a, u\rangle \langle b, u\rangle - \mu \langle a, b\rangle` on the tangent hyperplane
+$`p^\perp`, with $`\mu = -t` at $`-v`, $`\mu = t` at $`v` and $`\mu = 2` at the two maxima.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §§2 and 6.
 -/
 
@@ -68,8 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-! ### The ambient function and its derivatives -/
 
-/-- The function `x ↦ ⟪x, u⟫² + t ⟪x, v⟫` on the ambient space, whose restriction to the sphere is
-`hᵤ² + t hᵥ`. -/
+/-- The function $`x \mapsto \langle x, u\rangle^2 + t \langle x, v\rangle` on the ambient space,
+whose restriction to the sphere is $`h_u^2 + t h_v`. -/
 private def ambient (u v : sphere (0 : E) 1) (t : ℝ) (x : E) : ℝ :=
   ⟪x, (u : E)⟫ ^ 2 + t * ⟪x, (v : E)⟫
 
@@ -116,8 +123,8 @@ private theorem fderiv_fderiv_ambient (x a b : E) :
 /-! ### The critical points -/
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- At a point with `hᵥ = t / 2` and `hᵤ² = 1 - t² / 4` the ambient gradient `2 ⟪p, u⟫ u + t v` is
-`2 p`. -/
+/-- At a point with $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4` the ambient gradient
+$`2 \langle p, u\rangle u + t v` is {lean}`(2 : ℝ) • (p : E)`. -/
 private theorem mem_span_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0)
     (h1 : sphereHeight v p = t / 2) (h2 : sphereHeight u p ^ 2 = 1 - t ^ 2 / 4) :
     (2 * ⟪(p : E), (u : E)⟫) • (u : E) + t • (v : E) ∈ ℝ ∙ (p : E) := by
@@ -129,7 +136,8 @@ private theorem mem_span_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0)
   congr 2
   ring
 
-/-- A point with `hᵥ = t / 2` and `hᵤ² = 1 - t² / 4` is a critical point of `hᵤ² + t hᵥ`. -/
+/-- A point with $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4` is a critical point of $`h_u^2 + t h_v`.
+-/
 private theorem mem_criticalPoints_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0)
     (h1 : sphereHeight v p = t / 2) (h2 : sphereHeight u p ^ 2 = 1 - t ^ 2 / 4) :
     p ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) := by
@@ -137,9 +145,9 @@ private theorem mem_criticalPoints_of_sphereHeight_eq (huv : ⟪(u : E), (v : E)
     mem_criticalPoints_comp_coe_sphere_iff_mem_span (hasFDerivAt_ambient (p : E))]
   exact mem_span_of_sphereHeight_eq huv h1 h2
 
-/-- **The critical points of `hᵤ² + t hᵥ`.** For orthogonal unit vectors `u`, `v` and `t ≠ 0`, the
-critical points of `hᵤ² + t hᵥ` on the sphere are the poles `±v` and the points with `hᵥ = t / 2`
-and `hᵤ² = 1 - t² / 4`. -/
+/-- *The critical points of $`h_u^2 + t h_v`.* For orthogonal unit vectors {lean}`u`, {lean}`v` and
+$`t \ne 0`, the critical points of $`h_u^2 + t h_v` on the sphere are the poles $`\pm v` and the
+points with $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4`. -/
 theorem mem_criticalPoints_sphereHeight_sq_add_smul_sphereHeight_iff
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht : t ≠ 0) :
     p ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) ↔
@@ -180,8 +188,9 @@ theorem mem_criticalPoints_sphereHeight_sq_add_smul_sphereHeight_iff
       simp [huv, real_inner_comm, inner_neg_left]
     · exact mem_span_of_sphereHeight_eq huv h1 h2
 
-/-- **The critical set of `hᵤ² + t hᵥ`.** For orthogonal unit vectors `u`, `v` and `t ≠ 0`, the
-critical points are the poles `±v` and the points with `hᵥ = t / 2` and `hᵤ² = 1 - t² / 4`. -/
+/-- *The critical set of $`h_u^2 + t h_v`.* For orthogonal unit vectors {lean}`u`, {lean}`v` and
+$`t \ne 0`, the critical points are the poles $`\pm v` and the points with $`h_v = t / 2` and
+$`h_u^2 = 1 - t^2 / 4`. -/
 theorem criticalPoints_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)⟫ = 0)
     (ht : t ≠ 0) :
     criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) =
@@ -197,9 +206,10 @@ private theorem contMDiff_sphereHeight_sq_add_smul_sphereHeight :
   rw [sphereHeight_sq_add_smul_sphereHeight_eq]
   exact contDiff_ambient.contMDiff.comp contMDiff_coe_sphere
 
-/-- **The critical Hessian of `hᵤ² + t hᵥ`.** At a critical point `p`, with `ι` the differential of
-the inclusion of the sphere, the critical Hessian is
-`2 ⟪ι a, u⟫ ⟪ι b, u⟫ - μ ⟪ι a, ι b⟫`, where `μ = 2 hᵤ(p)² + t hᵥ(p)` is the Lagrange multiplier. -/
+/-- *The critical Hessian of $`h_u^2 + t h_v`.* At a critical point {lean}`p`, with $`\iota` the
+differential of the inclusion of the sphere, the critical Hessian is
+$`2 \langle \iota a, u\rangle \langle \iota b, u\rangle - \mu \langle \iota a, \iota b\rangle`,
+where $`\mu = 2 h_u(p)^2 + t h_v(p)` is the Lagrange multiplier. -/
 theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_apply
     (hp : p ∈ criticalPoints (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v))
     (a b : TangentSpace (𝓡 n) p) :
@@ -216,7 +226,8 @@ theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_apply
     sphereHeight_apply, real_inner_comm (p : E) (u : E), real_inner_comm (p : E) (v : E)]
   ring
 
-/-- At the north pole the critical Hessian is `2 ⟪ι a, u⟫ ⟪ι b, u⟫ - t ⟪ι a, ι b⟫`. -/
+/-- At the north pole the critical Hessian is
+$`2 \langle \iota a, u\rangle \langle \iota b, u\rangle - t \langle \iota a, \iota b\rangle`. -/
 private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht : t ≠ 0) (a b : TangentSpace (𝓡 n) v) :
     criticalHessian (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) v a b =
@@ -229,8 +240,8 @@ private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_self
     sphereHeight_eq_zero_of_inner_eq_zero huv, sphereHeight_self]
   ring
 
-/-- **The north pole of `hᵤ² + t hᵥ`.** For `t ≠ 0, 2`, the north pole `v` is a nondegenerate
-critical point. -/
+/-- *The north pole of $`h_u^2 + t h_v`.* For $`t \ne 0, 2`, the north pole {lean}`v` is a
+nondegenerate critical point. -/
 theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeight_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : t ≠ 0) (ht₂ : t ≠ 2) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) v := by
@@ -255,9 +266,9 @@ theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeig
     exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 ((mul_eq_zero.1 this).resolve_left ht₀))
   exact injective_mvfderiv_subtypeVal_sphere v (hx.trans (map_zero _).symm)
 
-/-- **The saddle of `hᵤ² + t hᵥ`.** For `0 < t < 2`, the north pole `v` has Morse index `n - 1`, so
-it is a saddle when `n ≥ 2`: the critical Hessian is positive along the tangent vector `u` and
-negative definite on the tangent vectors orthogonal to `u`. -/
+/-- *The saddle of $`h_u^2 + t h_v`.* For $`0 < t < 2`, the north pole {lean}`v` has Morse index
+$`n - 1`, so it is a saddle when $`n \ge 2`: the critical Hessian is positive along the tangent
+vector {lean}`u` and negative definite on the tangent vectors orthogonal to {lean}`u`. -/
 theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : 0 < t) (ht₂ : t < 2) :
     manifoldMorseIndex (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) v = n - 1 := by
@@ -304,8 +315,8 @@ theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_self
   rw [hfin] at hker
   omega
 
-/-- The south pole is a critical point with Hessian `2 ⟪ι a, u⟫² + t ‖ι a‖²`, positive definite for
-`0 < t`. -/
+/-- The south pole is a critical point with Hessian
+$`2 \langle \iota a, u\rangle^2 + t \|\iota a\|^2`, positive definite for $`0 < t`. -/
 private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg_self_pos
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht : 0 < t) {a : TangentSpace (𝓡 n) (-v)} (ha : a ≠ 0) :
     0 < criticalHessian (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) (-v) a a := by
@@ -320,13 +331,13 @@ private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg_self_p
     mul_self_nonneg ⟪mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) (-v) a, (u : E)⟫]
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- Replacing `v` and `t` by `-v` and `-t` does not change `hᵤ² + t hᵥ`. -/
+/-- Replacing {lean}`v` and {lean}`t` by $`-v` and $`-t` does not change $`h_u^2 + t h_v`. -/
 private theorem sphereHeight_sq_add_neg_smul_sphereHeight_neg :
     sphereHeight u ^ 2 + (-t) • sphereHeight (-v) = sphereHeight u ^ 2 + t • sphereHeight v := by
   rw [sphereHeight_neg, neg_smul_neg]
 
-/-- **The south pole of `hᵤ² + t hᵥ`.** For orthogonal unit vectors `u`, `v` and `t ≠ 0, -2`, the
-south pole `-v` is a nondegenerate critical point. -/
+/-- *The south pole of $`h_u^2 + t h_v`.* For orthogonal unit vectors {lean}`u`, {lean}`v` and
+$`t \ne 0, -2`, the south pole $`-v` is a nondegenerate critical point. -/
 theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeight_neg_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht₀ : t ≠ 0) (ht₂ : t ≠ -2) :
     IsManifoldNondegenerateCriticalPoint (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) (-v) := by
@@ -335,7 +346,7 @@ theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeig
     (neg_ne_zero.2 ht₀) fun h ↦ ht₂ (by linarith)
   rwa [sphereHeight_sq_add_neg_smul_sphereHeight_neg] at h
 
-/-- **The minimum of `hᵤ² + t hᵥ`.** For `0 < t`, the south pole `-v` has Morse index `0`. -/
+/-- *The minimum of $`h_u^2 + t h_v`.* For $`0 < t`, the south pole $`-v` has Morse index $`0`. -/
 theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_neg_self
     (huv : ⟪(u : E), (v : E)⟫ = 0) (ht : 0 < t) :
     manifoldMorseIndex (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) (-v) = 0 :=
@@ -343,9 +354,9 @@ theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_neg_self
     ht.ne' (by linarith)).manifoldMorseIndex_eq_zero_iff.2 fun _ ha ↦
       criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg_self_pos huv ht ha
 
-/-- At a point with `hᵥ = t / 2` and `hᵤ² = 1 - t² / 4`, where `t² ≠ 4`, the critical Hessian is
-negative definite: it is `2 ⟪ι a, u⟫² - 2 ‖ι a‖²`, and `ι a` is orthogonal to `p`, which has a
-nonzero component along `u`. -/
+/-- At a point with $`h_v = t / 2` and $`h_u^2 = 1 - t^2 / 4`, where $`t^2 \ne 4`, the critical
+Hessian is negative definite: it is $`2 \langle \iota a, u\rangle^2 - 2 \|\iota a\|^2`, and
+$`\iota a` is orthogonal to {lean}`p`, which has a nonzero component along {lean}`u`. -/
 private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg
     (huv : ⟪(u : E), (v : E)⟫ = 0) (h1 : sphereHeight v p = t / 2)
     (h2 : sphereHeight u p ^ 2 = 1 - t ^ 2 / 4) (ht : t ^ 2 ≠ 4) {a : TangentSpace (𝓡 n) p}
@@ -373,8 +384,8 @@ private theorem criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg
       (hx.trans (by rw [hxu, zero_smul]))
   nlinarith [pow_pos (norm_pos_iff.2 hy0) 2]
 
-/-- **The maxima of `hᵤ² + t hᵥ`.** For `t² ≠ 4`, a point with `hᵥ = t / 2` and
-`hᵤ² = 1 - t² / 4` is a nondegenerate critical point. -/
+/-- *The maxima of $`h_u^2 + t h_v`.* For $`t^2 \ne 4`, a point with $`h_v = t / 2` and
+$`h_u^2 = 1 - t^2 / 4` is a nondegenerate critical point. -/
 theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeight_of_eq
     (huv : ⟪(u : E), (v : E)⟫ = 0) (h1 : sphereHeight v p = t / 2)
     (h2 : sphereHeight u p ^ 2 = 1 - t ^ 2 / 4) (ht : t ^ 2 ≠ 4) :
@@ -384,8 +395,8 @@ theorem isManifoldNondegenerateCriticalPoint_sphereHeight_sq_add_smul_sphereHeig
     (mem_criticalPoints_of_sphereHeight_eq huv h1 h2) fun a h ↦ by_contra fun ha ↦
       (criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg huv h1 h2 ht ha).ne (h a)
 
-/-- **The maxima of `hᵤ² + t hᵥ`.** For `t² ≠ 4`, a point with `hᵥ = t / 2` and
-`hᵤ² = 1 - t² / 4` has Morse index `n`. -/
+/-- *The maxima of $`h_u^2 + t h_v`.* For $`t^2 \ne 4`, a point with $`h_v = t / 2` and
+$`h_u^2 = 1 - t^2 / 4` has Morse index {lean}`n`. -/
 theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_of_eq
     (huv : ⟪(u : E), (v : E)⟫ = 0) (h1 : sphereHeight v p = t / 2)
     (h2 : sphereHeight u p ^ 2 = 1 - t ^ 2 / 4) (ht : t ^ 2 ≠ 4) :
@@ -394,8 +405,8 @@ theorem manifoldMorseIndex_sphereHeight_sq_add_smul_sphereHeight_of_eq
     criticalHessian_sphereHeight_sq_add_smul_sphereHeight_neg huv h1 h2 ht ha,
     finrank_euclideanSpace_fin]
 
-/-- **`hᵤ² + t hᵥ` is a Morse function** on the sphere, for orthogonal unit vectors `u`, `v` and
-`t ≠ 0, ±2`. -/
+/-- *$`h_u^2 + t h_v` is a Morse function* on the sphere, for orthogonal unit vectors {lean}`u`,
+{lean}`v` and $`t \ne 0, \pm2`. -/
 theorem isMorse_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)⟫ = 0)
     (ht₀ : t ≠ 0) (ht₂ : t ^ 2 ≠ 4) :
     IsMorse (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) := by
@@ -413,8 +424,8 @@ theorem isMorse_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)
 /-! ### The critical counts -/
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- For `t² < 4` there are exactly two points of the sphere with `hᵥ = t / 2` and
-`hᵤ² = 1 - t² / 4`, namely `±√(1 - t² / 4) u + (t / 2) v`. -/
+/-- For $`t^2 < 4` there are exactly two points of the sphere with $`h_v = t / 2` and
+$`h_u^2 = 1 - t^2 / 4`, namely $`\pm\sqrt{1 - t^2 / 4} u + (t / 2) v`. -/
 private theorem encard_setOf_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0) (ht : t ^ 2 < 4) :
     {x : sphere (0 : E) 1 | sphereHeight v x = t / 2 ∧ sphereHeight u x ^ 2 = 1 - t ^ 2 / 4}.encard
       = 2 := by
@@ -453,9 +464,9 @@ private theorem encard_setOf_sphereHeight_eq (huv : ⟪(u : E), (v : E)⟫ = 0) 
   · rintro (rfl | rfl) <;>
       simp [P, sphereHeight_apply, inner_add_left, inner_smul_left, huv, hvu, hs]
 
-/-- **The critical counts of `hᵤ² + t hᵥ`.** For orthogonal unit vectors `u`, `v`,
-`0 < |t| < 2` and `n ≥ 2`, the function `hᵤ² + t hᵥ` on `Sⁿ` has one critical point of index `0`,
-one of index `n - 1` and two of index `n`. -/
+/-- *The critical counts of $`h_u^2 + t h_v`.* For orthogonal unit vectors {lean}`u`, {lean}`v`,
+$`0 < |t| < 2` and $`n \ge 2`, the function $`h_u^2 + t h_v` on $`S^n` has one critical point of
+index $`0`, one of index $`n - 1` and two of index {lean}`n`. -/
 theorem criticalCount_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)⟫ = 0)
     (hn : 2 ≤ n) (ht : t ≠ 0) (ht₂ : t ^ 2 < 4) (j : ℕ) :
     criticalCount (𝓡 n) (sphereHeight u ^ 2 + t • sphereHeight v) j =
@@ -506,10 +517,10 @@ theorem criticalCount_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (
   · simp only [not_or] at hj'
     simp [hj, hj'.1, hj'.2]
 
-/-- **Two minima, a saddle and a maximum.** For orthogonal unit vectors `u`, `v`, `0 < |t| < 2`
-and `n ≥ 2`, the function `-(hᵤ² + t hᵥ)` on `Sⁿ` has two critical points of index `0`, one of
-index `1` and one of index `n`. On `S²` its critical counts are `(2, 1, 1)`, while those of
-`hᵤ² + t hᵥ` are `(1, 1, 2)`. -/
+/-- *Two minima, a saddle and a maximum.* For orthogonal unit vectors {lean}`u`, {lean}`v`,
+$`0 < |t| < 2` and $`n \ge 2`, the function $`-(h_u^2 + t h_v)` on $`S^n` has two critical points of
+index $`0`, one of index $`1` and one of index {lean}`n`. On $`S^2` its critical counts are
+$`(2, 1, 1)`, while those of $`h_u^2 + t h_v` are $`(1, 1, 2)`. -/
 theorem criticalCount_neg_sphereHeight_sq_add_smul_sphereHeight (huv : ⟪(u : E), (v : E)⟫ = 0)
     (hn : 2 ≤ n) (ht₀ : t ≠ 0) (ht₂ : t ^ 2 < 4) (j : ℕ) :
     criticalCount (𝓡 n) (-(sphereHeight u ^ 2 + t • sphereHeight v)) j =

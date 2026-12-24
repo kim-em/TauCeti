@@ -9,64 +9,69 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import Mathlib.Data.Set.Card
 import TauCeti.Topology.Instances.Real.SeparatingGrid
 import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points in compact bands and critical-band cuts
 
-Above and below a regular value, the critical points of a `C¹` function in a compact band stay a
-positive distance away in value, so a band starting or ending at a regular value begins or ends
-with a collar free of critical points. For a Morse function, a compact band around a value `c` has
-no other critical values sufficiently close to `c`, and a compact band between regular values holds
+Above and below a regular value, the critical points of a $`C^1` function in a compact band stay a
+positive distance away in value, so a band starting or ending at a regular value begins or ends with
+a collar free of critical points. For a Morse function, a compact band around a value $`c` has no
+other critical values sufficiently close to $`c`, and a compact band between regular values holds
 finitely many critical levels, along which properties of the band can be proved one level at a time
-(`TauCeti.IsMorse.band_induction`). The same induction runs over the critical values of any
+({forward}`TauCeti.IsMorse.band_induction`). The same induction runs over the critical values of any
 continuous function whose compact band holds finitely many of them, as for a Morse–Bott function,
-whose critical set may be infinite (`TauCeti.band_induction_of_finite_image_criticalPoints`).
+whose critical set may be infinite
+({forward}`TauCeti.band_induction_of_finite_image_criticalPoints`).
 
 On a compact manifold the values of a continuous function with finitely many critical values — in
 particular a Morse function — can be cut at regular values into bands containing at most one
-critical value each: by a strictly increasing `ℤ`-indexed sequence of regular values, starting below
-and ending above all values of `f`, into critical bands, and by finitely many monotone regular
-values. Negating a Morse function reflects a compact band `[a, b]` between regular values to
-`[-b, -a]` and complements Morse indices within the band.
+critical value each: by a strictly increasing $`\mathbb{Z}`-indexed sequence of regular values,
+starting below and ending above all values of $`f`, into critical bands, and by finitely many
+monotone regular values. Negating a Morse function reflects a compact band $`[a, b]` between regular
+values to $`[-b, -a]` and complements Morse indices within the band.
 
 ## Main declarations
 
-* `TauCeti.criticalPoints_inter_preimage_Ico_eq_Icc` and
-  `TauCeti.criticalPoints_inter_preimage_Ioc_eq_Icc`: a regular endpoint carries no critical point,
-  so half-open and closed bands hold the same critical points.
-* `TauCeti.IsMorse.setOf_neg_band_eq`: the critical points of index `i` of `-f` with values in
-  `(-b, -a]` are those of `f` with values in `[a, b)` and complementary index `dim M - i`.
-* `TauCeti.IsMorse.neg_band`: if `f` is Morse, `f ⁻¹' [a, b]` is compact and `a`, `b` are regular
-  values of `f`, then `-f` is Morse, `(-f) ⁻¹' [-b, -a]` is compact and `-b`, `-a` are regular
-  values of `-f`.
-* `TauCeti.exists_mem_Ioc_forall_notMem_criticalPoints` and
-  `TauCeti.exists_mem_Ioc_isCompact_forall_mfderiv_ne_zero`: a compact band starting at a regular
-  value begins with a compact collar free of critical points.
-* `TauCeti.exists_mem_Ico_forall_notMem_criticalPoints` and
-  `TauCeti.exists_mem_Ico_isCompact_forall_mfderiv_ne_zero`: a compact band ending at a regular
-  value ends with a compact collar free of critical points.
-* `TauCeti.IsMorse.exists_criticalPoints_inter_preimage_Icc_subset`: in a compact band around `c`,
-  a Morse function has no critical values close to `c` other than `c` itself.
-* `TauCeti.IsMorse.band_induction`: a property of compact bands between regular values follows from
-  its validity across bands without critical points, across single critical levels, and along
-  triples of levels.
-* `TauCeti.IsCriticalBand` and `TauCeti.IsCriticalBandCut`: compact bands with at most one critical
-  value, strictly inside, and sequences of values cutting `f` into such bands, which are strictly
-  increasing (`TauCeti.IsCriticalBandCut.strictMono`), with
-  `TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints` and
-  `TauCeti.IsMorse.exists_isCriticalBandCut`: on a compact manifold a critical-band cut exists for
-  a function with finitely many critical values, such as a Morse function, starting below and ending
-  above all values of `f`. Conversely, any such cut gives compactness of the manifold
-  (`TauCeti.IsCriticalBandCut.compactSpace_of_bounds`).
-* `TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`: the same cut indexed by
-  `ℕ`, at regular values.
-* `TauCeti.band_induction_of_finite_image_criticalPoints`: a property of a compact band between
-  regular values holding finitely many critical values follows from its validity across bands
-  without critical points, across critical bands, and along triples of levels.
+* {forward}`TauCeti.criticalPoints_inter_preimage_Ico_eq_Icc` and
+  {forward}`TauCeti.criticalPoints_inter_preimage_Ioc_eq_Icc`: a regular endpoint carries no
+  critical point, so half-open and closed bands hold the same critical points.
+* {forward}`TauCeti.IsMorse.setOf_neg_band_eq`: the critical points of index $`i` of $`-f` with
+  values in $`(-b, -a]` are those of $`f` with values in $`[a, b)` and complementary index
+  $`\dim M - i`.
+* {forward}`TauCeti.IsMorse.neg_band`: if $`f` is Morse, $`f^{-1}[a, b]` is compact and $`a`, $`b`
+  are regular values of $`f`, then $`-f` is Morse, $`(-f)^{-1}[-b, -a]` is compact and $`-b`, $`-a`
+  are regular values of $`-f`.
+* {forward}`TauCeti.exists_mem_Ioc_forall_notMem_criticalPoints` and
+  {forward}`TauCeti.exists_mem_Ioc_isCompact_forall_mfderiv_ne_zero`: a compact band starting at a
+  regular value begins with a compact collar free of critical points.
+* {forward}`TauCeti.exists_mem_Ico_forall_notMem_criticalPoints` and
+  {forward}`TauCeti.exists_mem_Ico_isCompact_forall_mfderiv_ne_zero`: a compact band ending at a
+  regular value ends with a compact collar free of critical points.
+* {forward}`TauCeti.IsMorse.exists_criticalPoints_inter_preimage_Icc_subset`: in a compact band
+  around $`c`, a Morse function has no critical values close to $`c` other than $`c` itself.
+* {forward}`TauCeti.IsMorse.band_induction`: a property of compact bands between regular values
+  follows from its validity across bands without critical points, across single critical levels, and
+  along triples of levels.
+* {forward}`TauCeti.IsCriticalBand` and {forward}`TauCeti.IsCriticalBandCut`: compact bands with at
+  most one critical value, strictly inside, and sequences of values cutting $`f` into such bands,
+  which are strictly increasing ({forward}`TauCeti.IsCriticalBandCut.strictMono`), with
+  {forward}`TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints` and
+  {forward}`TauCeti.IsMorse.exists_isCriticalBandCut`: on a compact manifold a critical-band cut
+  exists for a function with finitely many critical values, such as a Morse function, starting below
+  and ending above all values of $`f`. Conversely, any such cut gives compactness of the manifold
+  ({forward}`TauCeti.IsCriticalBandCut.compactSpace_of_bounds`).
+* {forward}`TauCeti.exists_monotone_isCriticalBand_of_finite_image_criticalPoints`: the same cut
+  indexed by $`\mathbb{N}`, at regular values.
+* {forward}`TauCeti.band_induction_of_finite_image_criticalPoints`: a property of a compact band
+  between regular values holding finitely many critical values follows from its validity across
+  bands without critical points, across critical bands, and along triples of levels.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963, §2.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963, §2.
 -/
 
 public section
@@ -79,24 +84,24 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ}
 
-/-- No critical point has a regular value `b`, so the critical points with values in `[a, b)` are
-those with values in `[a, b]`. -/
+/-- No critical point has a regular value {lean}`b`, so the critical points with values in $`[a, b)`
+are those with values in $`[a, b]`. -/
 theorem criticalPoints_inter_preimage_Ico_eq_Icc {a b : ℝ} (hb : IsRegularValue I 𝓘(ℝ) f b) :
     criticalPoints I f ∩ f ⁻¹' Ico a b = criticalPoints I f ∩ f ⁻¹' Icc a b := by
   rw [← Icc_sdiff_right, preimage_sdiff, inter_sdiff_distrib_left, sdiff_eq_left, disjoint_left]
   rintro x - ⟨hx, rfl⟩
   exact isRegularValue_iff_notMem_image_criticalPoints.1 hb ⟨x, hx, rfl⟩
 
-/-- No critical point has a regular value `a`, so the critical points with values in `(a, b]` are
-those with values in `[a, b]`. -/
+/-- No critical point has a regular value {lean}`a`, so the critical points with values in $`(a, b]`
+are those with values in $`[a, b]`. -/
 theorem criticalPoints_inter_preimage_Ioc_eq_Icc {a b : ℝ} (ha : IsRegularValue I 𝓘(ℝ) f a) :
     criticalPoints I f ∩ f ⁻¹' Ioc a b = criticalPoints I f ∩ f ⁻¹' Icc a b := by
   rw [← Icc_sdiff_left, preimage_sdiff, inter_sdiff_distrib_left, sdiff_eq_left, disjoint_left]
   rintro x - ⟨hx, rfl⟩
   exact isRegularValue_iff_notMem_image_criticalPoints.1 ha ⟨x, hx, rfl⟩
 
-/-- The critical points of index `i` of `-f` with values in `(-b, -a]` are the critical points of
-`f` with values in `[a, b)` and complementary index `dim M - i`. -/
+/-- The critical points of index {lean}`i` of $`-f` with values in $`(-b, -a]` are the critical
+points of {lean}`f` with values in $`[a, b)` and complementary index $`\dim M - i`. -/
 theorem IsMorse.setOf_neg_band_eq (hf : IsMorse I f) (a b : ℝ) (i : ℕ) :
     {x ∈ criticalPoints I (-f) ∩ (-f) ⁻¹' Ioc (-b) (-a) | manifoldMorseIndex I (-f) x = i} =
       {x ∈ criticalPoints I f ∩ f ⁻¹' Ico a b |
@@ -109,9 +114,10 @@ theorem IsMorse.setOf_neg_band_eq (hf : IsMorse I f) (a b : ℝ) (i : ℕ) :
       hx).manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank
     exact ⟨⟨hx, h₂, h₁⟩, by omega⟩
 
-/-- If `f` is a Morse function on all of `M` whose band `f ⁻¹' [a, b]` is compact and whose
-endpoints `a` and `b` are regular values, then `-f` is a Morse function on all of `M` whose band
-`(-f) ⁻¹' [-b, -a]` is compact and whose endpoints `-b` and `-a` are regular values. -/
+/-- If {lean}`f` is a Morse function on all of {lean}`M` whose band $`f^{-1}[a, b]` is compact and
+whose endpoints {lean}`a` and {lean}`b` are regular values, then $`-f` is a Morse function on all of
+{lean}`M` whose band $`(-f)^{-1}[-b, -a]` is compact and whose endpoints $`-b` and $`-a` are regular
+values. -/
 theorem IsMorse.neg_band (hf : IsMorse I f) {a b : ℝ}
     (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a)
     (hb : IsRegularValue I 𝓘(ℝ) f b) :
@@ -126,9 +132,9 @@ section IsManifold
 
 variable [IsManifold I 1 M]
 
-/-- **A regular value has a collar without critical points above it.** If `f` is `C¹`, `a < b`,
-the band `f⁻¹[a, b]` is compact and `a` is a regular value of `f`, then for some `a' ∈ (a, b]` the
-band `f⁻¹[a, a']` contains no critical point of `f`. -/
+/-- *A regular value has a collar without critical points above it.* If {lean}`f` is $`C^1`,
+$`a < b`, the band $`f^{-1}[a, b]` is compact and {lean}`a` is a regular value of {lean}`f`, then
+for some $`a' \in (a, b]` the band $`f^{-1}[a, a']` contains no critical point of {lean}`f`. -/
 theorem exists_mem_Ioc_forall_notMem_criticalPoints (hf : ContMDiff I 𝓘(ℝ) 1 f) {a b : ℝ}
     (hab : a < b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a) :
     ∃ a' ∈ Ioc a b, ∀ x ∈ criticalPoints I f, f x ∉ Icc a a' := by
@@ -144,10 +150,11 @@ theorem exists_mem_Ioc_forall_notMem_criticalPoints (hf : ContMDiff I 𝓘(ℝ) 
   have hpx := isMinOn_iff.1 hpmin x ⟨hx, hxa.1, by linarith [hxa.2, hpab.2]⟩
   linarith [hxa.2]
 
-/-- **A regular value has a compact collar without critical points above it.** If `f` is `C¹`,
-`a < b`, the band `f⁻¹[a, b]` is compact and `a` is a regular value of `f`, then for some
-`a' ∈ (a, b]` the band `f⁻¹[a, a']` is compact and `f` has nonzero derivative on it. This is the
-form of `TauCeti.exists_mem_Ioc_forall_notMem_criticalPoints` consumed by the gradient-like flow. -/
+/-- *A regular value has a compact collar without critical points above it.* If {lean}`f` is $`C^1`,
+$`a < b`, the band $`f^{-1}[a, b]` is compact and {lean}`a` is a regular value of {lean}`f`, then
+for some $`a' \in (a, b]` the band $`f^{-1}[a, a']` is compact and {lean}`f` has nonzero derivative
+on it. This is the form of {name}`TauCeti.exists_mem_Ioc_forall_notMem_criticalPoints` consumed by
+the gradient-like flow. -/
 theorem exists_mem_Ioc_isCompact_forall_mfderiv_ne_zero (hf : ContMDiff I 𝓘(ℝ) 1 f) {a b : ℝ}
     (hab : a < b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (ha : IsRegularValue I 𝓘(ℝ) f a) :
     ∃ a' ∈ Ioc a b, IsCompact (f ⁻¹' Icc a a') ∧
@@ -157,9 +164,9 @@ theorem exists_mem_Ioc_isCompact_forall_mfderiv_ne_zero (hf : ContMDiff I 𝓘(�
     (preimage_mono (Icc_subset_Icc_right ha'.2)), fun x hxa hxb h0 ↦
       h x (mem_criticalPoints_iff_mfderiv_eq_zero.2 h0) ⟨hxa, hxb⟩⟩
 
-/-- **A regular value has a collar without critical points below it.** If `f` is `C¹`, `a < b`,
-the band `f⁻¹[a, b]` is compact and `b` is a regular value of `f`, then for some `b' ∈ [a, b)` the
-band `f⁻¹[b', b]` contains no critical point of `f`. -/
+/-- *A regular value has a collar without critical points below it.* If {lean}`f` is $`C^1`,
+$`a < b`, the band $`f^{-1}[a, b]` is compact and {lean}`b` is a regular value of {lean}`f`, then
+for some $`b' \in [a, b)` the band $`f^{-1}[b', b]` contains no critical point of {lean}`f`. -/
 theorem exists_mem_Ico_forall_notMem_criticalPoints (hf : ContMDiff I 𝓘(ℝ) 1 f) {a b : ℝ}
     (hab : a < b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (hb : IsRegularValue I 𝓘(ℝ) f b) :
     ∃ b' ∈ Ico a b, ∀ x ∈ criticalPoints I f, f x ∉ Icc b' b := by
@@ -170,9 +177,10 @@ theorem exists_mem_Ico_forall_notMem_criticalPoints (hf : ContMDiff I 𝓘(ℝ) 
   refine ⟨-a', ⟨le_neg.2 ha'₂, neg_lt.2 ha'₁⟩, fun x hx hxb ↦ h x (by rwa [criticalPoints_neg]) ?_⟩
   exact ⟨neg_le_neg hxb.2, neg_le.2 hxb.1⟩
 
-/-- **A regular value has a compact collar without critical points below it.** If `f` is `C¹`,
-`a < b`, the band `f⁻¹[a, b]` is compact and `b` is a regular value of `f`, then for some
-`b' ∈ [a, b)` the band `f⁻¹[b', b]` is compact and `f` has nonzero derivative on it. -/
+/-- *A regular value has a compact collar without critical points below it.* If {lean}`f` is $`C^1`,
+$`a < b`, the band $`f^{-1}[a, b]` is compact and {lean}`b` is a regular value of {lean}`f`, then
+for some $`b' \in [a, b)` the band $`f^{-1}[b', b]` is compact and {lean}`f` has nonzero derivative
+on it. -/
 theorem exists_mem_Ico_isCompact_forall_mfderiv_ne_zero (hf : ContMDiff I 𝓘(ℝ) 1 f) {a b : ℝ}
     (hab : a < b) (hcompact : IsCompact (f ⁻¹' Icc a b)) (hb : IsRegularValue I 𝓘(ℝ) f b) :
     ∃ b' ∈ Ico a b, IsCompact (f ⁻¹' Icc b' b) ∧
@@ -182,9 +190,9 @@ theorem exists_mem_Ico_isCompact_forall_mfderiv_ne_zero (hf : ContMDiff I 𝓘(�
     (preimage_mono (Icc_subset_Icc_left hb'.1)), fun x hxa hxb h0 ↦
       h x (mem_criticalPoints_iff_mfderiv_eq_zero.2 h0) ⟨hxa, hxb⟩⟩
 
-/-- **Critical values are isolated in a compact band.** If the band `f⁻¹[c - δ, c + δ]` of a Morse
-function is compact, then for some `0 < ε ≤ δ` the only critical points in the band
-`f⁻¹[c - ε, c + ε]` are those on the level `f⁻¹(c)`. -/
+/-- *Critical values are isolated in a compact band.* If the band $`f^{-1}[c - \delta, c + \delta]`
+of a Morse function is compact, then for some $`0 < \varepsilon \le \delta` the only critical points
+in the band $`f^{-1}[c - \varepsilon, c + \varepsilon]` are those on the level $`f^{-1}(c)`. -/
 theorem IsMorse.exists_criticalPoints_inter_preimage_Icc_subset (hf : IsMorse I f) {c δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε ≤ δ ∧ criticalPoints I f ∩ f ⁻¹' Icc (c - ε) (c + ε) ⊆ f ⁻¹' {c} := by
@@ -208,20 +216,22 @@ end IsManifold
 /-! ### Critical-band cuts -/
 
 variable (I) in
-/-- The band `f⁻¹[s, t]` is a **critical band** of `f` when it is compact and contains at most one
-critical value of `f`, which lies strictly between `s` and `t` (so in particular `s < t`). -/
+/-- The band $`f^{-1}[s, t]` is a *critical band* of {lean}`f` when it is compact and contains at
+most one critical value of {lean}`f`, which lies strictly between {lean}`s` and {lean}`t` (so in
+particular $`s < t`). -/
 structure IsCriticalBand (f : M → ℝ) (s t : ℝ) : Prop where
   /-- The band is compact. -/
   isCompact : IsCompact (f ⁻¹' Icc s t)
-  /-- The band contains at most one critical value, lying strictly between `s` and `t`. -/
+  /-- The band contains at most one critical value, lying strictly between {lean}`s` and {lean}`t`.
+-/
   exists_mem_Ioo_forall_eq : ∃ c ∈ Ioo s t, ∀ x ∈ criticalPoints I f, f x ∈ Icc s t → f x = c
 
 variable (I) in
-/-- A **critical-band cut** of `f` is a sequence of values `a : ℤ → ℝ` such that each band
-`f⁻¹[a q, a (q + 1)]` is a critical band of `f`: it is compact and contains at most one critical
-value, lying strictly between `a q` and `a (q + 1)`. Such a sequence is strictly increasing
-(`TauCeti.IsCriticalBandCut.strictMono`), and the sublevels `q ↦ {f ≤ a q}` form the
-critical-band filtration of `M`. -/
+/-- A *critical-band cut* of {lean}`f` is a sequence of values $`a : \mathbb{Z} \to \mathbb{R}` such
+that each band $`f^{-1}[a q, a (q + 1)]` is a critical band of {lean}`f`: it is compact and contains
+at most one critical value, lying strictly between $`a(q)` and $`a(q + 1)`. Such a sequence is
+strictly increasing ({forward}`TauCeti.IsCriticalBandCut.strictMono`), and the sublevels
+$`q \mapsto \{f \le a(q)\}` form the critical-band filtration of {lean}`M`. -/
 structure IsCriticalBandCut (f : M → ℝ) (a : ℤ → ℝ) : Prop where
   /-- Each band between consecutive cut values is a critical band. -/
   isCriticalBand (q : ℤ) : IsCriticalBand I f (a q) (a (q + 1))
@@ -256,8 +266,8 @@ theorem IsCriticalBandCut.strictMono {a : ℤ → ℝ} (h : IsCriticalBandCut I 
 theorem IsCriticalBandCut.monotone {a : ℤ → ℝ} (h : IsCriticalBandCut I f a) : Monotone a :=
   h.strictMono.monotone
 
-/-- If one cut value lies below every value of `f` and another bounds `f` above, then the
-intervening compact bands cover the manifold. -/
+/-- If one cut value lies below every value of {lean}`f` and another bounds {lean}`f` above, then
+the intervening compact bands cover the manifold. -/
 theorem IsCriticalBandCut.compactSpace_of_bounds {a : ℤ → ℝ} (ha : IsCriticalBandCut I f a)
     {q₀ q₁ : ℤ} (hq₀ : ∀ x, a q₀ < f x) (hq₁ : ∀ x, f x ≤ a q₁) : CompactSpace M := by
   have hsub : ∀ q, q₀ ≤ q → IsCompact (f ⁻¹' Iic (a q)) := by
@@ -271,14 +281,14 @@ theorem IsCriticalBandCut.compactSpace_of_bounds {a : ℤ → ℝ} (ha : IsCriti
     eq_univ_of_forall fun x ↦ (hq₁ x).trans (ha.monotone (le_max_right ..))
   exact isCompact_univ_iff.mp (htop ▸ hsub _ (le_max_left ..))
 
-/-- **Induction over the critical values of a compact band.** Let `f` be continuous, and let
-`a ≤ b` be regular values of `f` such that the band `f⁻¹[a, b]` is compact and holds only finitely
-many critical values. A property of bands holds for `f⁻¹[a, b]` if it holds across compact bands
-without critical points, across critical bands (`TauCeti.IsCriticalBand`), and along triples of
-levels.
+/-- *Induction over the critical values of a compact band.* Let {lean}`f` be continuous, and let
+$`a \le b` be regular values of {lean}`f` such that the band $`f^{-1}[a, b]` is compact and holds
+only finitely many critical values. A property of bands holds for $`f^{-1}[a, b]` if it holds across
+compact bands without critical points, across critical bands ({name}`TauCeti.IsCriticalBand`), and
+along triples of levels.
 
-The critical set may be infinite, as for a Morse–Bott function; `TauCeti.IsMorse.band_induction`
-is derived from it. -/
+The critical set may be infinite, as for a Morse–Bott function;
+{forward}`TauCeti.IsMorse.band_induction` is derived from it. -/
 theorem band_induction_of_finite_image_criticalPoints (hf : Continuous f)
     {P : ∀ s t : ℝ, s ≤ t → Prop} {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -344,16 +354,17 @@ theorem band_induction_of_finite_image_criticalPoints (hf : Continuous f)
   have hup : P m b (by linarith) := ih _ hlt m (by linarith) _ rfl hm
   exact htrans a' m b _ _ (hcompact' haa' le_rfl) hlow hup
 
-/-- **Induction over the critical levels of a compact band.** Let `f` be a Morse function and
-`a ≤ b` regular values of `f` with compact band `f⁻¹[a, b]`. A property `P s t` of intervals holds
-for `[a, b]` if it holds across every compact band `f⁻¹[s, t]` without critical points, across
-some `[c - ε, c + ε]` inside any compact band `f⁻¹[c - δ, c + δ]` around a critical value
-`c ∈ (a, b)`, and passes from `[s, m]` and `[m, t]` to `[s, t]` when `f⁻¹[s, t]` is compact.
+/-- *Induction over the critical levels of a compact band.* Let {lean}`f` be a Morse function and
+$`a \le b` regular values of {lean}`f` with compact band $`f^{-1}[a, b]`. A property $`P(s, t)` of
+intervals holds for $`[a, b]` if it holds across every compact band $`f^{-1}[s, t]` without critical
+points, across some $`[c - \varepsilon, c + \varepsilon]` inside any compact band
+$`f^{-1}[c - \delta, c + \delta]` around a critical value $`c \in (a, b)`, and passes from $`[s, m]`
+and $`[m, t]` to $`[s, t]` when $`f^{-1}[s, t]` is compact.
 
-This is `TauCeti.band_induction_of_finite_image_criticalPoints` for the property of subbands of
-`[a, b]`: a critical band around `c` splits into `[c - ε, c + ε]` and two bands without critical
-points. This is the induction along which Milnor's cell attachments across single critical levels
-assemble into statements about a whole band. -/
+This is {name}`TauCeti.band_induction_of_finite_image_criticalPoints` for the property of subbands
+of $`[a, b]`: a critical band around $`c` splits into $`[c - \varepsilon, c + \varepsilon]` and two
+bands without critical points. This is the induction along which Milnor's cell attachments across
+single critical levels assemble into statements about a whole band. -/
 theorem IsMorse.band_induction [IsManifold I 1 M] (hf : IsMorse I f) {P : ∀ s t : ℝ, s ≤ t → Prop}
     {a b : ℝ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -402,28 +413,30 @@ variable {F G M' : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topologica
   {J : ModelWithCorners ℝ F G} [TopologicalSpace M'] [ChartedSpace G M'] {n : WithTop ℕ∞}
   {f' : M' → ℝ}
 
-/-- **Critical bands under a diffeomorphism.** If `σ : M → M'` is a `C^n` diffeomorphism with
-`1 ≤ n` and `f'⁻¹[s, t]` is a critical band of `f'`, then `(f' ∘ σ)⁻¹[s, t] = σ⁻¹(f'⁻¹[s, t])` is a
-critical band of `f' ∘ σ`, with the same critical value: `σ` is a homeomorphism matching the
-critical points of `f' ∘ σ` with those of `f'`. -/
+/-- *Critical bands under a diffeomorphism.* If $`\sigma : M \to M'` is a $`C^n` diffeomorphism with
+$`1 \le n` and $`f'^{-1}[s, t]` is a critical band of {lean}`f'`, then
+$`(f' \circ \sigma)^{-1}[s, t] = \sigma^{-1}(f'^{-1}[s, t])` is a critical band of
+$`f' \circ \sigma`, with the same critical value: {lean}`σ` is a homeomorphism matching the critical
+points of $`f' \circ \sigma` with those of {lean}`f'`. -/
 theorem IsCriticalBand.comp_diffeomorph (σ : M ≃ₘ^n⟮I, J⟯ M') (hn : 1 ≤ n) {s t : ℝ}
     (h : IsCriticalBand J f' s t) : IsCriticalBand I (f' ∘ σ) s t := by
   obtain ⟨c, hc, hcrit⟩ := h.exists_mem_Ioo_forall_eq
   exact ⟨σ.toHomeomorph.isCompact_preimage.2 h.isCompact, c, hc, fun x hx hfx ↦
     hcrit (σ x) (((σ.isLocalDiffeomorph x).mem_criticalPoints_comp_iff hn).1 hx) hfx⟩
 
-/-- **Critical-band cuts under a diffeomorphism.** If `σ : M → M'` is a `C^n` diffeomorphism with
-`1 ≤ n`, every critical-band cut of `f'` is a critical-band cut of `f' ∘ σ`. -/
+/-- *Critical-band cuts under a diffeomorphism.* If $`\sigma : M \to M'` is a $`C^n` diffeomorphism
+with $`1 \le n`, every critical-band cut of {lean}`f'` is a critical-band cut of $`f' \circ \sigma`.
+-/
 theorem IsCriticalBandCut.comp_diffeomorph {a : ℤ → ℝ} (σ : M ≃ₘ^n⟮I, J⟯ M') (hn : 1 ≤ n)
     (h : IsCriticalBandCut J f' a) : IsCriticalBandCut I (f' ∘ σ) a :=
   ⟨fun q ↦ (h.isCriticalBand q).comp_diffeomorph σ hn⟩
 
 end Diffeomorph
 
-/-- **Critical-band cuts exist on compact manifolds with finitely many critical values.** A
-continuous function `f` on a compact manifold with finitely many critical values has a
-critical-band cut `a : ℤ → ℝ` which starts below and ends above all values of `f`, so that the
-filtration `q ↦ {f ≤ a q}` is finite. -/
+/-- *Critical-band cuts exist on compact manifolds with finitely many critical values.* A continuous
+function {lean}`f` on a compact manifold with finitely many critical values has a critical-band cut
+$`a : \mathbb{Z} \to \mathbb{R}` which starts below and ends above all values of {lean}`f`, so that
+the filtration $`q \mapsto \{f \le a(q)\}` is finite. -/
 theorem exists_isCriticalBandCut_of_finite_image_criticalPoints [CompactSpace M]
     (hf : Continuous f) (hfin : (f '' criticalPoints I f).Finite) :
     ∃ a : ℤ → ℝ, IsCriticalBandCut I f a ∧ (∃ q₀, ∀ x, a q₀ < f x) ∧ ∃ q₁, ∀ x, f x ≤ a q₁ := by
@@ -447,11 +460,12 @@ theorem exists_isCriticalBandCut_of_finite_image_criticalPoints [CompactSpace M]
     exact ⟨(a q + a (q + 1)) / 2, ⟨by linarith, by linarith⟩,
       fun y hy hfy ↦ absurd hfy (hx y hy)⟩
 
-/-- **Critical-band cuts indexed by `ℕ`.** A continuous function `f` with finitely many critical
-values on a compact manifold can be cut at regular values `s 0 ≤ s 1 ≤ ⋯ ≤ s (N + 1)`, with
-`s 0 < f ≤ s (N + 1)`, such that each band `f⁻¹[s j, s (j + 1)]` is a critical band. This is the
-form of a critical-band cut (`TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints`)
-taken by the Morse–Bott inequalities. -/
+/-- *Critical-band cuts indexed by $`\mathbb{N}`.* A continuous function {lean}`f` with finitely
+many critical values on a compact manifold can be cut at regular values
+$`s 0 \le s 1 \le \cdots \le s (N + 1)`, with $`s 0 < f \le s (N + 1)`, such that each band
+$`f^{-1}[s j, s (j + 1)]` is a critical band. This is the form of a critical-band cut
+({name}`TauCeti.exists_isCriticalBandCut_of_finite_image_criticalPoints`) taken by the Morse–Bott
+inequalities. -/
 theorem exists_monotone_isCriticalBand_of_finite_image_criticalPoints [CompactSpace M]
     (hf : Continuous f) (hfin : (f '' criticalPoints I f).Finite) :
     ∃ (s : ℕ → ℝ) (N : ℕ), Monotone s ∧ (∀ x, s 0 < f x) ∧ (∀ x, f x ≤ s (N + 1)) ∧
@@ -464,9 +478,10 @@ theorem exists_monotone_isCriticalBand_of_finite_image_criticalPoints [CompactSp
     fun x ↦ by simpa using hq₀ x, fun x ↦ (hq₁ x).trans (ha.monotone (by lia)), hband,
     fun j ↦ (hband j).isRegularValue_left⟩
 
-/-- **Critical-band cuts exist for Morse functions on compact manifolds.** A Morse function `f` on
-a compact manifold has a critical-band cut `a : ℤ → ℝ` which starts below and ends above all values
-of `f`, so that the filtration `q ↦ {f ≤ a q}` is finite. -/
+/-- *Critical-band cuts exist for Morse functions on compact manifolds.* A Morse function {lean}`f`
+on a compact manifold has a critical-band cut $`a : \mathbb{Z} \to \mathbb{R}` which starts below
+and ends above all values of {lean}`f`, so that the filtration $`q \mapsto \{f \le a(q)\}` is
+finite. -/
 theorem IsMorse.exists_isCriticalBandCut [IsManifold I 1 M] [CompactSpace M] (hf : IsMorse I f) :
     ∃ a : ℤ → ℝ, IsCriticalBandCut I f a ∧ (∃ q₀, ∀ x, a q₀ < f x) ∧ ∃ q₁, ∀ x, f x ≤ a q₁ :=
   exists_isCriticalBandCut_of_finite_image_criticalPoints hf.contMDiff.continuous

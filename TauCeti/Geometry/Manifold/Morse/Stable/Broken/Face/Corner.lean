@@ -10,62 +10,73 @@ import TauCeti.Geometry.Manifold.Boundary.Collar.Arc
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 import TauCeti.Topology.OpenPartialHomeomorph.TwoArcs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The corners of the boundary in index difference three
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
-levels `c i` that avoid the critical values and are dense between any two of them. For critical
-points with `ind x = ind y + 3`, the compactified trajectory space `L(x, y)`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is two-dimensional, and its
-boundary `∂L(x, y)` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) is a
-one-dimensional manifold away from finitely many corners, the trajectories broken twice
-(`IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceFaceInterior`,
-`IsMorseSmale.finite_compl_morseBrokenTrajectorySpaceFaceInterior`). This file shows that the
-corners are interior points of this one-dimensional manifold, so that the whole boundary is a
-topological manifold of dimension `ind x - ind y - 2`, in every index difference up to three
-(`IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and record broken trajectories on countably many
+levels $`c(i)` that avoid the critical values and are dense between any two of them. For critical
+points with $`\operatorname{ind}(x) = \operatorname{ind}(y) + 3`, the compactified trajectory space
+$`L(x, y)` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is two-dimensional,
+and its boundary $`\partial L(x, y)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) is a one-dimensional
+manifold away from finitely many corners, the trajectories broken twice
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceFaceInterior)}`IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceFaceInterior`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finite_compl_morseBrokenTrajectorySpaceFaceInterior)}`IsMorseSmale.finite_compl_morseBrokenTrajectorySpaceFaceInterior`).
+This file shows that the corners are interior points of this one-dimensional manifold, so that the
+whole boundary is a topological manifold of dimension
+$`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`, in every index difference up to three
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary`).
 
-A corner `w` breaks first at a critical point `z₁` with `ind z₁ = ind x - 1`, and its second
-component breaks at `z₂` with `ind z₂ = ind y + 1`:
-`w = a ⋆ (r ⋆ b) = (a ⋆ r) ⋆ b` for rigid trajectories `a`, `r` and `b`. So `w` lies on two faces:
-the face `L(x, z₁) × L(z₁, y)` of `z₁`, as the pair of the rigid `a` and the endpoint `r ⋆ b` of the
-one-dimensional `L(z₁, y)`, and the face `L(x, z₂) × L(z₂, y)` of `z₂`, as the pair of the endpoint
-`a ⋆ r` of `L(x, z₂)` and the rigid `b`. Since the first break of a broken trajectory is unique
-(`TauCeti.IsAdaptedPseudoGradient.eq_of_morseBrokenTrajectorySpaceComp_eq`), no other face contains
-`w` (`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_morseBrokenTrajectorySpaceComp_eq`). The collars
-of the boundaries of the index-two spaces `L(z₁, y)` and `L(x, z₂)`
-(`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`) give an arc in each of these two
-faces, starting at `w` (`TauCeti.exists_arc_of_isCollared`):
+A corner $`w` breaks first at a critical point $`z_1` with
+$`\operatorname{ind}(z_1) = \operatorname{ind}(x) - 1`, and its second component breaks at $`z_2`
+with $`\operatorname{ind}(z_2) = \operatorname{ind}(y) + 1`:
+$`w = a \star (r \star b) = (a \star r) \star b` for rigid trajectories $`a`, $`r` and $`b`. So $`w`
+lies on two faces: the face $`L(x, z_1) \times L(z_1, y)` of $`z_1`, as the pair of the rigid $`a`
+and the endpoint $`r \star b` of the one-dimensional $`L(z_1, y)`, and the face
+$`L(x, z_2) \times L(z_2, y)` of $`z_2`, as the pair of the endpoint $`a \star r` of $`L(x, z_2)`
+and the rigid $`b`. Since the first break of a broken trajectory is unique
+({name}`TauCeti.IsAdaptedPseudoGradient.eq_of_morseBrokenTrajectorySpaceComp_eq`), no other face
+contains $`w`
+({name}`TauCeti.IsAdaptedPseudoGradient.eq_or_eq_of_morseBrokenTrajectorySpaceComp_eq`). The collars
+of the boundaries of the index-two spaces $`L(z_1, y)` and $`L(x, z_2)`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary)}`IsMorseSmale.isCollared_morseBrokenTrajectorySpaceBoundary`)
+give an arc in each of these two faces, starting at $`w` ({name}`TauCeti.exists_arc_of_isCollared`):
 
-* `s ↦ a ⋆ κ₁(r ⋆ b, s)`, along which the second factor leaves the boundary of `L(z₁, y)`;
-* `s ↦ κ₂(a ⋆ r, s) ⋆ b`, along which the first factor leaves the boundary of `L(x, z₂)`.
+* $`s \mapsto a \star \kappa_1(r \star b, s)`, along which the second factor leaves the boundary of
+  $`L(z_1, y)`;
+* $`s \mapsto \kappa_2(a \star r, s) \star b`, along which the first factor leaves the boundary of
+  $`L(x, z_2)`.
 
-Away from `w` the two arcs consist of trajectories broken exactly once, at `z₁` and at `z₂`
-respectively, so they meet only at `w`, and their pieces of depth in `(0, 1/2)` are open in the
+Away from $`w` the two arcs consist of trajectories broken exactly once, at $`z_1` and at $`z_2`
+respectively, so they meet only at $`w`, and their pieces of depth in $`(0, 1/2)` are open in the
 boundary, as images of open sets under concatenation of unbroken trajectories
-(`IsMorseSmale.isOpenEmbedding_morseBrokenTrajectorySpaceComp_compl_prod_compl`). Together they
-contain a neighbourhood of `w` in `∂L(x, y)`: outside a closed set avoiding `w`, made of the faces
-of the other critical points and of the parts of the two faces away from `(a, r ⋆ b)` and from
-`(a ⋆ r, b)`, every boundary point lies on one of the arcs
-(`IsMorseSmale.exists_isOpen_forall_mem_image_corner`). So running along the second arc
-backwards and then along the first is a chart of `∂L(x, y)` at `w`
-(`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isOpenEmbedding_morseBrokenTrajectorySpaceComp_compl_prod_compl)}`IsMorseSmale.isOpenEmbedding_morseBrokenTrajectorySpaceComp_compl_prod_compl`).
+Together they contain a neighbourhood of $`w` in $`\partial L(x, y)`: outside a closed set avoiding
+$`w`, made of the faces of the other critical points and of the parts of the two faces away from
+$`(a, r \star b)` and from $`(a \star r, b)`, every boundary point lies on one of the arcs
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOpen_forall_mem_image_corner)}`IsMorseSmale.exists_isOpen_forall_mem_image_corner`).
+So running along the second arc backwards and then along the first is a chart of $`\partial L(x, y)`
+at $`w` ({name}`TauCeti.exists_openPartialHomeomorph_real_mem_source_of_arcs`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_morseBrokenTrajectorySpaceComp_eq_of_eq_add_three`: in index difference three, a
-  trajectory broken more than once is `a ⋆ (r ⋆ b)` for rigid trajectories `a`, `r` and `b`.
-* `nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary`: in index difference at most three,
-  the boundary of a compactified trajectory space is a topological manifold of dimension
-  `ind x - ind y - 2`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_morseBrokenTrajectorySpaceComp_eq_of_eq_add_three)}`exists_morseBrokenTrajectorySpaceComp_eq_of_eq_add_three`:
+  in index difference three, a trajectory broken more than once is $`a \star (r \star b)` for rigid
+  trajectories $`a`, $`r` and $`b`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary)}`nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary`:
+  in index difference at most three, the boundary of a compactified trajectory space is a
+  topological manifold of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. (2) 166 (2007), 657–722, Appendix A.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 5 (Theorem 5.2.1, the
@@ -97,9 +108,9 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (hf : IsMorse 
 /-! ### The two faces through a corner -/
 
 include h hf hc in
-/-- **In index difference three, a trajectory broken more than once breaks twice.** It is
-`a ⋆ (r ⋆ b)` for rigid trajectories `a`, `r` and `b` through critical points `z₁` and `z₂` of the
-intermediate indices. -/
+/-- *In index difference three, a trajectory broken more than once breaks twice.* It is
+$`a \star (r \star b)` for rigid trajectories $`a`, $`r` and $`b` through critical points $`z_1` and
+$`z_2` of the intermediate indices. -/
 theorem exists_morseBrokenTrajectorySpaceComp_eq_of_eq_add_three
     {x y : criticalPoints 𝓘(ℝ, E) f}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f y + 3)
@@ -125,12 +136,14 @@ theorem exists_morseBrokenTrajectorySpaceComp_eq_of_eq_add_three
 /-! ### The arcs at a corner -/
 
 include h hf hc hdense in
-/-- **The arc of a corner in the face of its first break.** Let `ind x = ind z + 1` and
-`ind z = ind y + 2`, `a` a rigid trajectory from `x` to `z` and `u` a boundary point of the
-one-dimensional `L(z, y)`. Moving the second factor of `a ⋆ u` into `L(z, y)` along the collar of
-its boundary is an arc `α` in `∂L(x, y)`, injective on `[0, 1/2]`, made of trajectories broken
-exactly once at positive depth, with open image of `(0, 1/2)`, and containing all the points
-`a ⋆ u'` with `u'` in some neighbourhood of `u`. -/
+/-- *The arc of a corner in the face of its first break.* Let
+$`\operatorname{ind}(x) = \operatorname{ind}(z) + 1` and
+$`\operatorname{ind}(z) = \operatorname{ind}(y) + 2`, {lean}`a` a rigid trajectory from {lean}`x` to
+{lean}`z` and {lean}`u` a boundary point of the one-dimensional $`L(z, y)`. Moving the second factor
+of $`a \star u` into $`L(z, y)` along the collar of its boundary is an arc $`\alpha` in
+$`\partial L(x, y)`, injective on $`[0, 1/2]`, made of trajectories broken exactly once at positive
+depth, with open image of $`(0, 1/2)`, and containing all the points $`a \star u'` with $`u'` in
+some neighbourhood of {lean}`u`. -/
 private theorem exists_arc_left [Countable ι] {x z y : criticalPoints 𝓘(ℝ, E) f}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z + 1)
     (hzy : manifoldMorseIndex 𝓘(ℝ, E) f z = manifoldMorseIndex 𝓘(ℝ, E) f y + 2)
@@ -164,10 +177,11 @@ private theorem exists_arc_left [Countable ι] {x z y : criticalPoints 𝓘(ℝ,
   exact Subtype.ext hqp ▸ hq
 
 include h hf hc hdense in
-/-- **The arc of a corner in the face of its last break**, the mirror image of `exists_arc_left`:
-for `ind x = ind z + 2` and `ind z = ind y + 1`, a boundary point `v` of the one-dimensional
-`L(x, z)` and a rigid trajectory `b` from `z` to `y`, moving the first factor of `v ⋆ b` into
-`L(x, z)` along the collar of its boundary. -/
+/-- *The arc of a corner in the face of its last break*, the mirror image of
+{name}`exists_arc_left`: for $`\operatorname{ind}(x) = \operatorname{ind}(z) + 2` and
+$`\operatorname{ind}(z) = \operatorname{ind}(y) + 1`, a boundary point {lean}`v` of the
+one-dimensional $`L(x, z)` and a rigid trajectory {lean}`b` from {lean}`z` to {lean}`y`, moving the
+first factor of $`v \star b` into $`L(x, z)` along the collar of its boundary. -/
 private theorem exists_arc_right [Countable ι] {x z y : criticalPoints 𝓘(ℝ, E) f}
     (hxz : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z + 2)
     (hzy : manifoldMorseIndex 𝓘(ℝ, E) f z = manifoldMorseIndex 𝓘(ℝ, E) f y + 1)
@@ -201,12 +215,12 @@ private theorem exists_arc_right [Countable ι] {x z y : criticalPoints 𝓘(ℝ
   exact Subtype.ext hqp ▸ hq
 
 include h hf hc hdense in
-/-- **Near a corner the boundary lies in the two faces through it.** For a corner
-`w = a ⋆ (r ⋆ b)` of index difference three and neighbourhoods `O₁` of `r ⋆ b` in `L(z₁, y)` and
-`O₂` of `a ⋆ r` in `L(x, z₂)`, the boundary points `a ⋆ u'` with `u' ∈ O₁` and `v' ⋆ b` with
-`v' ∈ O₂` form a neighbourhood of `w` in `∂L(x, y)`
-(`IsMorseSmale.exists_isOpen_forall_mem_image_corner` for the open points `{a}` and `{b}` of the
-finite spaces `L(x, z₁)` and `L(z₂, y)`). -/
+/-- *Near a corner the boundary lies in the two faces through it.* For a corner
+$`w = a \star (r \star b)` of index difference three and neighbourhoods {lean}`O₁` of $`r \star b`
+in $`L(z_1, y)` and {lean}`O₂` of $`a \star r` in $`L(x, z_2)`, the boundary points $`a \star u'`
+with $`u' \in O_1` and $`v' \star b` with $`v' \in O_2` form a neighbourhood of {lean}`w` in
+$`\partial L(x, y)` ({name}`IsMorseSmale.exists_isOpen_forall_mem_image_corner` for the open points
+$`\{a\}` and $`\{b\}` of the finite spaces $`L(x, z_1)` and $`L(z_2, y)`). -/
 private theorem mem_nhds_of_corner [Countable ι] {x z₁ z₂ y : criticalPoints 𝓘(ℝ, E) f}
     (hxz₁ : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f z₁ + 1)
     (hz₂y : manifoldMorseIndex 𝓘(ℝ, E) f z₂ = manifoldMorseIndex 𝓘(ℝ, E) f y + 1)
@@ -236,9 +250,9 @@ private theorem mem_nhds_of_corner [Countable ι] {x z₁ z₂ y : criticalPoint
 /-! ### The chart at a corner -/
 
 include h hf hc hdense in
-/-- **The boundary is a one-dimensional manifold at a corner.** In index difference three, a
-boundary point of `L(x, y)` broken more than once lies in the source of an open partial
-homeomorphism from `∂L(x, y)` to `ℝ`: the arcs of the two faces through it form a chart. -/
+/-- *The boundary is a one-dimensional manifold at a corner.* In index difference three, a boundary
+point of $`L(x, y)` broken more than once lies in the source of an open partial homeomorphism from
+$`\partial L(x, y)` to $`\mathbb{R}`: the arcs of the two faces through it form a chart. -/
 private theorem exists_openPartialHomeomorph_real_mem_source [Countable ι]
     {x y : criticalPoints 𝓘(ℝ, E) f}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f x = manifoldMorseIndex 𝓘(ℝ, E) f y + 3)
@@ -273,13 +287,15 @@ private theorem exists_openPartialHomeomorph_real_mem_source [Countable ι]
 /-! ### The boundary is a manifold -/
 
 include h hf hc hdense in
-/-- **In index difference at most three, the boundary of a trajectory space is a manifold of
-dimension `ind x - ind y - 2`.** For countably many levels, dense between the critical values and
-none of which is a critical value, if `ind x ≤ ind y + 3` then the boundary `∂L(x, y)` of the
-compactified trajectory space is a topological manifold modelled on `ℝᵈ`, `d + ind y + 2 = ind x`.
-In index difference two it is a finite set of points; in index difference three it is a
-one-dimensional manifold, also at the trajectories broken twice, where two faces meet. When
-`ind x ≤ ind y + 1` it is empty, and every `d` serves. -/
+/-- *In index difference at most three, the boundary of a trajectory space is a manifold of
+dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2`.* For countably many levels, dense
+between the critical values and none of which is a critical value, if
+$`\operatorname{ind}(x) \le \operatorname{ind}(y) + 3` then the boundary $`\partial L(x, y)` of the
+compactified trajectory space is a topological manifold modelled on $`\mathbb{R}^d`,
+$`d + \operatorname{ind}(y) + 2 = \operatorname{ind}(x)`. In index difference two it is a finite set
+of points; in index difference three it is a one-dimensional manifold, also at the trajectories
+broken twice, where two faces meet. When $`\operatorname{ind}(x) \le \operatorname{ind}(y) + 1` it
+is empty, and every {lean}`d` serves. -/
 theorem nonempty_chartedSpace_morseBrokenTrajectorySpaceBoundary [Countable ι]
     {x y : criticalPoints 𝓘(ℝ, E) f} {d : ℕ}
     (hxy : manifoldMorseIndex 𝓘(ℝ, E) f x ≤ manifoldMorseIndex 𝓘(ℝ, E) f y + 3)

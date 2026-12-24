@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Passage
 import TauCeti.Algebra.Order.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits near a broken trajectory cross a Morse box once
 
-Let `x` be a critical point of a Morse function `f` on a compact boundaryless manifold, and `X` a
-pseudo-gradient adapted to `f`, linear in a Morse chart `φ` at `x`. In the split coordinates
-`(u, v)` of `φ` (contracting and expanding), the flow of `X` on the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` is the
-split hyperbolic flow, and the model passage map `TauCeti.splitPassage` sends a point of the
-entrance face `‖u‖ = ε` off the stable plane to the point where its orbit leaves the box. This file
-shows that the passage map describes the actual crossing of trajectories near a broken one.
+Let $`x` be a critical point of a Morse function $`f` on a compact boundaryless manifold, and $`X` a
+pseudo-gradient adapted to $`f`, linear in a Morse chart $`\varphi` at $`x`. In the split
+coordinates $`(u, v)` of $`\varphi` (contracting and expanding), the flow of $`X` on the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` is the split hyperbolic flow, and the model passage
+map {name}`TauCeti.splitPassage` sends a point of the entrance face $`\|u\| = \varepsilon` off the
+stable plane to the point where its orbit leaves the box. This file shows that the passage map
+describes the actual crossing of trajectories near a broken one.
 
-In the Morse chart `f = f x + (Σᵢ uᵢ² - Σⱼ vⱼ²) / 2`. Hence `f` exceeds `f x` on the entrance face
-near the stable plane `v = 0` and is below `f x` on the exit face near the unstable plane `u = 0`
-(`TauCeti.MorseChart.lt_apply_of_norm_fst_eq` and `TauCeti.MorseChart.apply_lt_of_norm_snd_eq`).
-Since `f` strictly decreases along non-stationary orbits, an orbit that enters the box near the
-stable plane, and so leaves it near the unstable plane, cannot enter it there again: an orbit meets
-the part of the entrance face near the stable plane at most once. So if a point `w₁` near the
-entrance face and a point `w₂` of its orbit near the exit face both pass close to `x`, the passage
-map sends the model entrance point of `w₁` to the model exit point of `w₂`. This is the step that
-identifies, near a broken trajectory, the trajectories of `X` with the pairs of the model gluing
-theorem `TauCeti.exists_homeomorph_closure_splitGluingPairs`.
+In the Morse chart $`f = f x + (\Sigma_i u_i^2 - \Sigma_j v_j^2) / 2`. Hence $`f` exceeds $`f(x)` on
+the entrance face near the stable plane $`v = 0` and is below $`f(x)` on the exit face near the
+unstable plane $`u = 0` ({name}`TauCeti.MorseChart.lt_apply_of_norm_fst_eq` and
+{name}`TauCeti.MorseChart.apply_lt_of_norm_snd_eq`). Since $`f` strictly decreases along
+non-stationary orbits, an orbit that enters the box near the stable plane, and so leaves it near the
+unstable plane, cannot enter it there again: an orbit meets the part of the entrance face near the
+stable plane at most once. So if a point $`w_1` near the entrance face and a point $`w_2` of its
+orbit near the exit face both pass close to $`x`, the passage map sends the model entrance point of
+$`w_1` to the model exit point of $`w_2`. This is the step that identifies, near a broken
+trajectory, the trajectories of $`X` with the pairs of the model gluing theorem
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Gluing.Compactification")}`TauCeti.exists_homeomorph_closure_splitGluingPairs`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.eq_of_flow_eq_of_norm_fst_eq`: an orbit meets the entrance face
-  near the stable plane at most once.
-* `TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime`: the passage map
-  sends the model entrance point of a trajectory near a broken one to its model exit point.
-* `TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime_of_lt_div`: the
-  same, with one bound `‖u‖ ‖v‖ / ε < ε / (n + 1)` for the closeness of the model orbits to `x`.
-* `TauCeti.IsAdaptedPseudoGradient.forall_norm_splitQuadraticFlow_le_of_flow_eq`: an orbit from
-  a point with small contracting coordinate to a point with small expanding coordinate of a Morse
-  box stays in the box.
-* `TauCeti.IsAdaptedPseudoGradient.splitCoord_eq_splitQuadraticFlow_of_flow_eq`: an orbit of
-  length `T ≥ 0` between two points of a small cube of a Morse box is, in split coordinates, an
-  orbit of the split hyperbolic flow.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.eq_of_flow_eq_of_norm_fst_eq`: an orbit meets the
+  entrance face near the stable plane at most once.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime`: the
+  passage map sends the model entrance point of a trajectory near a broken one to its model exit
+  point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime_of_lt_div`:
+  the same, with one bound $`\|u\| \|v\| / \varepsilon < \varepsilon / (n + 1)` for the closeness of
+  the model orbits to $`x`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.forall_norm_splitQuadraticFlow_le_of_flow_eq`: an orbit
+  from a point with small contracting coordinate to a point with small expanding coordinate of a
+  Morse box stays in the box.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.splitCoord_eq_splitQuadraticFlow_of_flow_eq`: an orbit
+  of length $`T \ge 0` between two points of a small cube of a Morse box is, in split coordinates,
+  an orbit of the split hyperbolic flow.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories, using a pseudo-gradient that is linear near the
   critical points).
 -/
@@ -68,7 +75,8 @@ variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace
 
 /-- An orbit through the entrance face of a Morse box near the stable plane does not meet the
 entrance face near the stable plane again at a positive time: while it stays in the box its
-contracting coordinate has norm less than `ε`, and once it has left the box `f` is below `f x`. -/
+contracting coordinate has norm less than {lean}`ε`, and once it has left the box {lean}`f` is below
+{lean}`f x`. -/
 private theorem flow_ne_of_norm_fst_eq (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -128,9 +136,9 @@ private theorem flow_ne_of_norm_fst_eq (hX : IsAdaptedPseudoGradient f X)
     linarith
 
 /-- An orbit leaving a Morse box near the unstable plane does not reach the entrance face near the
-stable plane: while it is the model orbit its contracting coordinate stays below `ε`, and once it
-has left through the exit face, where `f < f x`, it cannot reach the entrance face, where
-`f > f x`. -/
+stable plane: while it is the model orbit its contracting coordinate stays below {lean}`ε`, and once
+it has left through the exit face, where $`f < f(x)`, it cannot reach the entrance face, where
+$`f > f(x)`. -/
 private theorem flow_ne_of_norm_fst_lt (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -175,11 +183,12 @@ private theorem flow_ne_of_norm_fst_lt (hX : IsAdaptedPseudoGradient f X)
       exact MorseChart.lt_apply_of_norm_fst_eq (hmem e hef.le hes) hef hen
     linarith [hX.antitone_flow (φ.toChart.symm (φ.coord.symm (φ.splitCoord.symm z))) hτt.le]
 
-/-- **An orbit meets the entrance face of a Morse box near the stable plane at most once.** Let
-`X` be linear in the Morse chart `φ` at `x`, whose coordinate cube of radius `ε` lies in the
-chart. Two points `z`, `z'` of the entrance face `‖u‖ = ε, ‖v‖ ≤ ε` whose expanding coordinates
-are small enough that `f` exceeds `f x` there, and which lie on one orbit along which `f` strictly
-decreases, are equal. The points may lie on the stable plane `v = 0`. -/
+/-- *An orbit meets the entrance face of a Morse box near the stable plane at most once.* Let
+{lean}`X` be linear in the Morse chart {lean}`φ` at {lean}`x`, whose coordinate cube of radius
+{lean}`ε` lies in the chart. Two points {lean}`z`, {lean}`z'` of the entrance face
+$`\|u\| = \varepsilon, \|v\| \le \varepsilon` whose expanding coordinates are small enough that
+{lean}`f` exceeds {lean}`f x` there, and which lie on one orbit along which {lean}`f` strictly
+decreases, are equal. The points may lie on the stable plane $`v = 0`. -/
 theorem eq_of_flow_eq_of_norm_fst_eq (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -210,12 +219,13 @@ theorem eq_of_flow_eq_of_norm_fst_eq (hX : IsAdaptedPseudoGradient f X)
   · exact absurd ht (flow_ne_of_norm_fst_eq hX φ hφ hε hz hzs hz' hz's hzn hzn' hanti ht₀)
 
 
-/-- **A trajectory near a broken one crosses the Morse box once.** Let `X` be linear in the Morse
-chart `φ` at `x`, whose coordinate cube of radius `2 ε` lies in the chart. Let `w₁` be a point near
-the entrance face, off the stable set of the model, and `w₂` a point of its orbit near the exit
-face, off the unstable set of the model, such that both model orbits pass close to `x`. Then the
-model entrance point of `w₁` lies on the entrance face off the stable set, and the passage map
-sends it to the model exit point of `w₂`. -/
+/-- *A trajectory near a broken one crosses the Morse box once.* Let {lean}`X` be linear in the
+Morse chart {lean}`φ` at {lean}`x`, whose coordinate cube of radius $`2 \varepsilon` lies in the
+chart. Let {lean}`w₁` be a point near the entrance face, off the stable set of the model, and
+{lean}`w₂` a point of its orbit near the exit face, off the unstable set of the model, such that
+both model orbits pass close to {lean}`x`. Then the model entrance point of {lean}`w₁` lies on the
+entrance face off the stable set, and the passage map sends it to the model exit point of
+{lean}`w₂`. -/
 theorem splitPassage_splitEntryTime_eq_splitExitTime (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -294,11 +304,11 @@ theorem splitPassage_splitEntryTime_eq_splitExitTime (hX : IsAdaptedPseudoGradie
       (by rwa [norm_snd_splitPassage_symm hQ, hQfst]) hantiE horb
   exact ⟨hE, by rw [hEz, (splitPassage ε).right_inv hQ]⟩
 
-/-- **A trajectory near a broken one crosses the Morse box once**, with one bound for the closeness
-of its model orbits to `x`: the form of
-`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime` in which the
-products `‖u‖ ‖v‖ / ε` of the split coordinates of `w₁` and `w₂` are below `ε / (n + 1)`, where
-`n` is the dimension. -/
+/-- *A trajectory near a broken one crosses the Morse box once*, with one bound for the closeness of
+its model orbits to {lean}`x`: the form of
+{name}`TauCeti.IsAdaptedPseudoGradient.splitPassage_splitEntryTime_eq_splitExitTime` in which the
+products $`\|u\| \|v\| / \varepsilon` of the split coordinates of {lean}`w₁` and {lean}`w₂` are
+below $`\varepsilon / (n + 1)`, where $`n` is the dimension. -/
 theorem splitPassage_splitEntryTime_eq_splitExitTime_of_lt_div (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -335,16 +345,17 @@ theorem splitPassage_splitEntryTime_eq_splitExitTime_of_lt_div (hX : IsAdaptedPs
   exact hX.splitPassage_splitEntryTime_eq_splitExitTime φ hφ hε hε₂ hw₁ hw₁f hw₁f' hw₁s hw₁s' hw₂
     hw₂s hw₂s' hw₂f hw₂f' hκ₁' hn₁ hκ₂' hn₂ hanti ht
 
-/-- **An orbit between the two halves of a Morse box stays in the box.** Let `X` be linear in the
-Morse chart `φ` at `x`, whose coordinate cube of radius `ε` lies in the chart. Let `z` be split
-coordinates with small contracting coordinate and `e` split coordinates with small expanding
-coordinate, in the sense that `n ‖z.fst‖² < ε²` and `n ‖e.snd‖² < ε²` for `n = dim E`, so that
-`f < f x` where the model orbit of `z` meets the exit face and `f > f x` where the model orbit of
-`e` meets the entrance face. If the flow carries the point with coordinates `z` to the point with
-coordinates `e` in a time `T ≥ 0`, then the split hyperbolic orbit of `z` stays in the box
-`‖u‖ ≤ ε, ‖v‖ ≤ ε` up to time `T`. Otherwise the orbit would leave the box through the exit face,
-where `f < f x`, and later reach the entrance face, where `f > f x`, while `f` does not increase
-along the flow. -/
+/-- *An orbit between the two halves of a Morse box stays in the box.* Let {lean}`X` be linear in
+the Morse chart {lean}`φ` at {lean}`x`, whose coordinate cube of radius {lean}`ε` lies in the chart.
+Let {lean}`z` be split coordinates with small contracting coordinate and {lean}`e` split coordinates
+with small expanding coordinate, in the sense that $`n \cdot` {lean}`‖z.fst‖ ^ 2 < ε ^ 2` and
+$`n \cdot` {lean}`‖e.snd‖ ^ 2 < ε ^ 2` for $`n = \dim E`, so that $`f < f(x)` where the model orbit
+of {lean}`z` meets the exit face and $`f > f(x)` where the model orbit of {lean}`e` meets the
+entrance face. If the flow carries the point with coordinates {lean}`z` to the point with
+coordinates {lean}`e` in a time $`T \ge 0`, then the split hyperbolic orbit of {lean}`z` stays in
+the box $`\|u\| \le \varepsilon, \|v\| \le \varepsilon` up to time {lean}`T`. Otherwise the orbit
+would leave the box through the exit face, where $`f < f(x)`, and later reach the entrance face,
+where $`f > f(x)`, while {lean}`f` does not increase along the flow. -/
 theorem forall_norm_splitQuadraticFlow_le_of_flow_eq (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -400,11 +411,12 @@ theorem forall_norm_splitQuadraticFlow_le_of_flow_eq (hX : IsAdaptedPseudoGradie
     (norm_fst_splitQuadraticFlow_splitEntryTime hε he0) ((hsnde _ hν0).trans hes)
     (lt_of_le_of_lt (by gcongr; exact hsnde _ hν0) hen) (by linarith) hX₂
 
-/-- **A glued orbit read in the Morse box.** Let `X` be linear in the Morse chart `φ` at `x`, whose
-coordinate cube of radius `ε` lies in the chart, and let `r ≤ ε` with `n r² < ε²`, `n = dim E`.
-If the flow carries a point `P` of the cube of radius `r` in a time `T ≥ 0` to a point `Q` of that
-cube, then in the split coordinates `Φ` the orbit is that of the split hyperbolic flow:
-`Φ Q = φ_T (Φ P)`. -/
+/-- *A glued orbit read in the Morse box.* Let {lean}`X` be linear in the Morse chart {lean}`φ` at
+{lean}`x`, whose coordinate cube of radius {lean}`ε` lies in the chart, and let $`r \le \varepsilon`
+with $`n r^2 < \varepsilon^2`, $`n = \dim E`. If the flow carries a point {lean}`P` of the cube of
+radius {lean}`r` in a time $`T \ge 0` to a point {lean}`Q` of that cube, then in the split
+coordinates $`\Phi` the orbit is that of the split hyperbolic flow: $`\Phi(Q) = \varphi_T(\Phi(P))`.
+-/
 theorem splitCoord_eq_splitQuadraticFlow_of_flow_eq (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =

@@ -11,43 +11,48 @@ public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.Morse.Bott.Chart.StableSubspace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard metrics at the saddle of the plane
 
 Near a critical point, the metrics used to glue Morse trajectories are the Euclidean metrics of
-normalized Morse coordinates `f = f(p) - |v⁻|² + |v⁺|²`
-(`TauCeti.MorseChart.IsNormalizedEuclidean`), whose negative gradient flow is
-`(v⁻, v⁺) ↦ (e^{2t} v⁻, e^{-2t} v⁺)`, with rates `±2`. Wehrheim's half-quadratic convention
-`f = f(p) + (1/2) Σᵢ wᵢ zᵢ²` instead has the linear flow `z ↦ (e^{-wᵢ T} zᵢ)ᵢ` of the Morse chart,
-with rates `±1`, and the two are related by `T = 2t`. This file checks these conventions on the
-saddle `f (x, y) = -x² + y²` of the Euclidean plane `EuclideanSpace ℝ (Fin 2)`.
+normalized Morse coordinates $`f = f(p) - |v^-|^2 + |v^+|^2`
+({name}`TauCeti.MorseChart.IsNormalizedEuclidean`), whose negative gradient flow is
+$`(v^-, v^+) \mapsto (e^{2t} v^-, e^{-2t} v^+)`, with rates $`\pm2`. Wehrheim's half-quadratic
+convention $`f = f(p) + (1/2) \Sigma_i w_i z_i^2` instead has the linear flow
+$`z \mapsto (e^{-w_i T} z_i)_i` of the Morse chart, with rates $`\pm1`, and the two are related by
+$`T = 2t`. This file checks these conventions on the saddle $`f (x, y) = -x^2 + y^2` of the
+Euclidean plane {lean}`EuclideanSpace ℝ (Fin 2)`.
 
-* **The standard metric is normalized.** In the Morse chart `z = √2 v`
-  (`TauCeti.MorseChart.euclideanSaddle`) the saddle is `(1/2) (-z₀² + z₁²)`, its normalized
-  coordinates are `v` itself, and the standard metric of the plane is Euclidean in them
-  (`TauCeti.MorseChart.isNormalizedEuclidean_euclideanSaddle`). Its negative gradient is
-  `(2x, -2y)` (`TauCeti.gradient_neg_sq_add_sq`), and its flow is the normalized linear flow
-  (`TauCeti.maximalIntegralCurve_neg_mgradient_neg_sq_add_sq`), which at time `log 2 / 2` sends
-  `(x, y)` to `(2x, y/2)` (`TauCeti.normalizedLinearFlow_one_log_two_div_two`).
-* **The half-quadratic time.** The linear flow of the Morse chart reaches the same point
-  `(2x, y/2)` at time `T = log 2` (`TauCeti.MorseChart.linearFlow_log_two_euclideanSaddle`), as
-  `e^{-T} = 1/2 = e^{-2t}`.
-* **The metric `2 (dx² + dy²)` is not normalized.** For the metric `2 (dx² + dy²)`
-  (`TauCeti.twiceStandardMetric`), the half-quadratic metric of the chart `z = √2 v`, the
-  negative gradient of the saddle is `(x, -y)`, with rates `±1`
-  (`TauCeti.mgradient_neg_sq_add_sq_twiceStandardMetric`). So along the `y`-axis
-  `‖grad f‖² = 2 y² < 4 |f|`, whereas every metric that is Euclidean in normalized coordinates
-  satisfies `4 |f - f(p)| ≤ ‖grad f‖²`
-  (`TauCeti.MorseChart.IsNormalizedEuclidean.four_mul_abs_sub_le_norm_mgradient_sq`). Hence no
+* *The standard metric is normalized.* In the Morse chart $`z = \sqrt{2} v`
+  ({forward}`TauCeti.MorseChart.euclideanSaddle`) the saddle is $`(1/2) (-z_0^2 + z_1^2)`, its
+  normalized coordinates are $`v` itself, and the standard metric of the plane is Euclidean in them
+  ({forward}`TauCeti.MorseChart.isNormalizedEuclidean_euclideanSaddle`). Its negative gradient is
+  $`(2x, -2y)` ({forward}`TauCeti.gradient_neg_sq_add_sq`), and its flow is the normalized linear
+  flow ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_neg_sq_add_sq`), which at time
+  $`\log 2 / 2` sends $`(x, y)` to $`(2x, y/2)`
+  ({forward}`TauCeti.normalizedLinearFlow_one_log_two_div_two`).
+* *The half-quadratic time.* The linear flow of the Morse chart reaches the same point $`(2x, y/2)`
+  at time $`T = \log 2` ({forward}`TauCeti.MorseChart.linearFlow_log_two_euclideanSaddle`), as
+  $`e^{-T} = 1/2 = e^{-2t}`.
+* *The metric $`2 (dx^2 + dy^2)` is not normalized.* For the metric $`2 (dx^2 + dy^2)`
+  ({forward}`TauCeti.twiceStandardMetric`), the half-quadratic metric of the chart
+  $`z = \sqrt{2} v`, the negative gradient of the saddle is $`(x, -y)`, with rates $`\pm1`
+  ({forward}`TauCeti.mgradient_neg_sq_add_sq_twiceStandardMetric`). So along the $`y`-axis
+  $`\|\operatorname{grad} f\|^2 = 2 y^2 < 4 |f|`, whereas every metric that is Euclidean in
+  normalized coordinates satisfies $`4 |f - f(p)| \le \|\operatorname{grad} f\|^2`
+  ({name}`TauCeti.MorseChart.IsNormalizedEuclidean.four_mul_abs_sub_le_norm_mgradient_sq`). Hence no
   Morse chart at the origin makes this metric normalized Euclidean
-  (`TauCeti.not_exists_isNormalizedEuclidean_neg_sq_add_sq_twiceStandardMetric`), although the
-  critical point and its index are the same.
+  ({forward}`TauCeti.not_exists_isNormalizedEuclidean_neg_sq_add_sq_twiceStandardMetric`), although
+  the critical point and its index are the same.
 
 ## References
 
 * K. Wehrheim, *Smooth structures on Morse trajectory spaces, featuring finite ends and associative
-  gluing*, Geom. Topol. Monogr. **18** (2012), [arXiv:1205.0713](https://arxiv.org/abs/1205.0713),
+  gluing*, Geom. Topol. Monogr. *18* (2012), [arXiv:1205.0713](https://arxiv.org/abs/1205.0713),
   Definition 1.1 and Theorem 2.6(iv) (the half-quadratic convention).
 -/
 
@@ -62,7 +67,7 @@ namespace TauCeti
 
 section Standard
 
-/-- The saddle `-x² + y²` of the Euclidean plane has gradient `(-2x, 2y)` at `(x, y)`. -/
+/-- The saddle $`-x^2 + y^2` of the Euclidean plane has gradient $`(-2x, 2y)` at $`(x, y)`. -/
 theorem hasGradientAt_neg_sq_add_sq (v : EuclideanSpace ℝ (Fin 2)) :
     HasGradientAt (fun v : EuclideanSpace ℝ (Fin 2) ↦ -v 0 ^ 2 + v 1 ^ 2)
       !₂[-(2 * v 0), 2 * v 1] v := by
@@ -74,16 +79,16 @@ theorem hasGradientAt_neg_sq_add_sq (v : EuclideanSpace ℝ (Fin 2)) :
   simp [PiLp.inner_apply, Fin.sum_univ_two]
   ring
 
-/-- **The gradient of the saddle** `-x² + y²` of the Euclidean plane is `(-2x, 2y)`, so its
-negative gradient is `(2x, -2y)`. -/
+/-- *The gradient of the saddle* $`-x^2 + y^2` of the Euclidean plane is $`(-2x, 2y)`, so its
+negative gradient is $`(2x, -2y)`. -/
 theorem gradient_neg_sq_add_sq (v : EuclideanSpace ℝ (Fin 2)) :
     gradient (fun v : EuclideanSpace ℝ (Fin 2) ↦ -v 0 ^ 2 + v 1 ^ 2) v =
       !₂[-(2 * v 0), 2 * v 1] :=
   (hasGradientAt_neg_sq_add_sq v).gradient
 
-/-- **The flow of the standard metric at the saddle is the normalized linear flow**: the
-trajectory of `-grad (-x² + y²)` through `v` is `t ↦ (e^{2t} x, e^{-2t} y)`, with rates `±2`,
-defined for all time. -/
+/-- *The flow of the standard metric at the saddle is the normalized linear flow*: the trajectory of
+$`-\operatorname{grad}(-x^2 + y^2)` through {lean}`v` is $`t \mapsto (e^{2t} x, e^{-2t} y)`, with
+rates $`\pm2`, defined for all time. -/
 theorem maximalIntegralCurve_neg_mgradient_neg_sq_add_sq (v : EuclideanSpace ℝ (Fin 2))
     (t : ℝ) :
     maximalIntegralCurve
@@ -103,7 +108,8 @@ theorem maximalIntegralCurve_neg_mgradient_neg_sq_add_sq (v : EuclideanSpace ℝ
       fin_cases i <;> simp))
     ⟨by linarith [neg_abs_le t], by linarith [le_abs_self t]⟩
 
-/-- At time `log 2 / 2` the normalized linear flow of index `1` sends `(x, y)` to `(2x, y/2)`. -/
+/-- At time $`\log 2 / 2` the normalized linear flow of index $`1` sends $`(x, y)` to $`(2x, y/2)`.
+-/
 theorem normalizedLinearFlow_one_log_two_div_two (v : EuclideanSpace ℝ (Fin 2)) :
     normalizedLinearFlow 1 (Real.log 2 / 2) v = !₂[2 * v 0, v 1 / 2] := by
   ext i
@@ -111,11 +117,12 @@ theorem normalizedLinearFlow_one_log_two_div_two (v : EuclideanSpace ℝ (Fin 2)
 
 end Standard
 
-/-! ### The Morse chart `z = √2 v` -/
+/-! ### The Morse chart $`z = \sqrt{2} v` -/
 
 namespace MorseChart
 
-/-- The coordinates `z = √2 v` of the plane, indexed by `Fin (finrank ℝ E)`. -/
+/-- The coordinates $`z = \sqrt{2} v` of the plane, indexed by
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{R}}(E))`. -/
 private noncomputable def euclideanSaddleCoord :
     EuclideanSpace ℝ (Fin 2) ≃ₗ[ℝ] (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2))) → ℝ) :=
   ((EuclideanSpace.equiv (Fin 2) ℝ).toLinearEquiv.trans
@@ -127,12 +134,12 @@ private theorem euclideanSaddleCoord_apply (v : EuclideanSpace ℝ (Fin 2))
     euclideanSaddleCoord v i = √2 * v (finCongr finrank_euclideanSpace_fin i) := by
   simp [euclideanSaddleCoord, LinearEquiv.funCongrLeft_apply]
 
-/-- The weights `(-1, 1)` of the saddle. -/
+/-- The weights $`(-1, 1)` of the saddle. -/
 private noncomputable def euclideanSaddleWeight
     (i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))) : ℝ :=
   if i.val = 0 then -1 else 1
 
-/-- The Morse–Bott chart `z = √2 v` of the saddle. -/
+/-- The Morse–Bott chart $`z = \sqrt{2} v` of the saddle. -/
 private noncomputable def euclideanSaddleBott :
     MorseBottChart (EuclideanSpace ℝ (Fin 2))
       (fun v : EuclideanSpace ℝ (Fin 2) ↦ -v 0 ^ 2 + v 1 ^ 2) 0 where
@@ -154,9 +161,9 @@ private noncomputable def euclideanSaddleBott :
     simp [mul_pow, Real.sq_sqrt]
     ring
 
-/-- **The Morse chart `z = √2 v` of the saddle** `-x² + y²` of the Euclidean plane at the origin:
-its chart is the identity, its weights are `(-1, 1)` and its coordinates are `√2` times those of the
-plane, so that `-x² + y² = (1/2) (-z₀² + z₁²)`. -/
+/-- *The Morse chart $`z = \sqrt{2} v` of the saddle* $`-x^2 + y^2` of the Euclidean plane at the
+origin: its chart is the identity, its weights are $`(-1, 1)` and its coordinates are $`\sqrt{2}`
+times those of the plane, so that $`-x^2 + y^2 = (1/2) (-z_0^2 + z_1^2)`. -/
 noncomputable def euclideanSaddle :
     MorseChart (EuclideanSpace ℝ (Fin 2))
       (fun v : EuclideanSpace ℝ (Fin 2) ↦ -v 0 ^ 2 + v 1 ^ 2) 0 where
@@ -167,26 +174,26 @@ noncomputable def euclideanSaddle :
     split_ifs <;> simp
   ncard_weight_neg := euclideanSaddleBott.manifoldMorseIndex_eq_ncard_weight_neg.symm
 
-/-- The chart of `MorseChart.euclideanSaddle` is the identity of the plane. -/
+/-- The chart of {name}`MorseChart.euclideanSaddle` is the identity of the plane. -/
 @[simp]
 theorem euclideanSaddle_toChart : euclideanSaddle.toChart = OpenPartialHomeomorph.refl _ :=
   (rfl)
 
-/-- The coordinates of `MorseChart.euclideanSaddle` are `z = √2 v`. -/
+/-- The coordinates of {name}`MorseChart.euclideanSaddle` are $`z = \sqrt{2} v`. -/
 @[simp]
 theorem euclideanSaddle_coord_apply (v : EuclideanSpace ℝ (Fin 2))
     (i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))) :
     euclideanSaddle.coord v i = √2 * v (finCongr finrank_euclideanSpace_fin i) :=
   euclideanSaddleCoord_apply v i
 
-/-- The weights of `MorseChart.euclideanSaddle` are `(-1, 1)`. -/
+/-- The weights of {name}`MorseChart.euclideanSaddle` are $`(-1, 1)`. -/
 @[simp]
 theorem euclideanSaddle_weight (i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))) :
     euclideanSaddle.weight i = if i.val = 0 then -1 else 1 :=
   (rfl)
 
-/-- **The standard metric of the plane is Euclidean in the normalized coordinates** of the Morse
-chart `z = √2 v` of the saddle, which are the coordinates `v` of the plane. -/
+/-- *The standard metric of the plane is Euclidean in the normalized coordinates* of the Morse
+chart $`z = \sqrt{2} v` of the saddle, which are the coordinates {lean}`v` of the plane. -/
 theorem isNormalizedEuclidean_euclideanSaddle : euclideanSaddle.IsNormalizedEuclidean := by
   -- The computation in the plane: `⟪a, b⟫ = (1/2) (√2 a ⬝ √2 b)`.
   have key (a b : EuclideanSpace ℝ (Fin 2)) : inner ℝ a b =
@@ -205,9 +212,9 @@ theorem isNormalizedEuclidean_euclideanSaddle : euclideanSaddle.IsNormalizedEucl
   -- The tangent vectors of the plane are its vectors, and its chart differential is the identity.
   exact key _ _
 
-/-- **The half-quadratic time is `T = log 2`**: the linear flow `z ↦ (e^T z₀, e^{-T} z₁)` of the
-Morse chart `z = √2 v` reaches at time `log 2` the point `(2x, y/2)`, which the normalized linear
-flow reaches at time `log 2 / 2`. -/
+/-- *The half-quadratic time is $`T = \log 2`*: the linear flow $`z \mapsto (e^T z_0, e^{-T} z_1)`
+of the Morse chart $`z = \sqrt{2} v` reaches at time $`\log 2` the point $`(2x, y/2)`, which the
+normalized linear flow reaches at time $`\log 2 / 2`. -/
 theorem linearFlow_log_two_euclideanSaddle (v : EuclideanSpace ℝ (Fin 2)) :
     euclideanSaddle.coord.symm
         (euclideanSaddle.linearFlow (Real.log 2) (euclideanSaddle.coord v)) =
@@ -223,21 +230,21 @@ theorem linearFlow_log_two_euclideanSaddle (v : EuclideanSpace ℝ (Fin 2)) :
 
 end MorseChart
 
-/-! ### The metric `2 (dx² + dy²)` -/
+/-! ### The metric $`2 (dx^2 + dy^2)` -/
 
 section Twice
 
 open WithMetric
 
-/-- The metric `2 (dx² + dy²)` on the Euclidean plane: the standard metric rescaled by the
-constant `2`. It is the Euclidean metric of the coordinates `z = √2 v` of the Morse chart
-`TauCeti.MorseChart.euclideanSaddle`, the metric of the half-quadratic convention. -/
+/-- The metric $`2 (dx^2 + dy^2)` on the Euclidean plane: the standard metric rescaled by the
+constant $`2`. It is the Euclidean metric of the coordinates $`z = \sqrt{2} v` of the Morse chart
+{name}`TauCeti.MorseChart.euclideanSaddle`, the metric of the half-quadratic convention. -/
 noncomputable def twiceStandardMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ω (EuclideanSpace ℝ (Fin 2))
       (fun x : EuclideanSpace ℝ (Fin 2) ↦ TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) x) :=
   (riemannianMetricVectorSpace _).rescale (fun _ ↦ 2) contMDiff_const fun _ ↦ two_pos
 
-/-- The inner products of `twiceStandardMetric` are twice the standard ones. -/
+/-- The inner products of {name}`twiceStandardMetric` are twice the standard ones. -/
 @[simp]
 theorem twiceStandardMetric_inner (x : EuclideanSpace ℝ (Fin 2))
     (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) x) :
@@ -245,7 +252,7 @@ theorem twiceStandardMetric_inner (x : EuclideanSpace ℝ (Fin 2))
   rw [twiceStandardMetric, ContMDiffRiemannianMetric.rescale_inner,
     riemannianMetricVectorSpace_inner, Manifold.inner_tangentSpace_vectorSpace]
 
-/-- The inner product of two tangent vectors of the plane carrying `2 (dx² + dy²)` is twice their
+/-- The inner product of two tangent vectors of the plane carrying $`2 (dx^2 + dy^2)` is twice their
 Euclidean inner product. -/
 theorem inner_withMetric_twiceStandardMetric (y : WithMetric twiceStandardMetric)
     (v w : TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) y) :
@@ -256,8 +263,8 @@ theorem inner_withMetric_twiceStandardMetric (y : WithMetric twiceStandardMetric
   -- accepts the lemma where `rw` cannot match it.
   exact twiceStandardMetric_inner y.ofWithMetric v w
 
-/-- **For the metric `2 (dx² + dy²)` the saddle has rates `±1`**: the gradient of `-x² + y²` at
-`(x, y)` is `(-x, y)`, half its Euclidean gradient, so its negative gradient is `(x, -y)`. -/
+/-- *For the metric $`2 (dx^2 + dy^2)` the saddle has rates $`\pm1`*: the gradient of $`-x^2 + y^2`
+at $`(x, y)` is $`(-x, y)`, half its Euclidean gradient, so its negative gradient is $`(x, -y)`. -/
 theorem mgradient_neg_sq_add_sq_twiceStandardMetric (y : WithMetric twiceStandardMetric) :
     mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         (fun y : WithMetric twiceStandardMetric ↦ -y.ofWithMetric 0 ^ 2 + y.ofWithMetric 1 ^ 2)
@@ -276,8 +283,8 @@ theorem mgradient_neg_sq_add_sq_twiceStandardMetric (y : WithMetric twiceStandar
   simp [Fin.sum_univ_two]
   ring
 
-/-- For the metric `2 (dx² + dy²)`, the gradient of `-x² + y²` at `(x, y)` has squared length
-`2 (x² + y²)`. -/
+/-- For the metric $`2 (dx^2 + dy^2)`, the gradient of $`-x^2 + y^2` at $`(x, y)` has squared length
+$`2 (x^2 + y^2)`. -/
 theorem norm_mgradient_neg_sq_add_sq_twiceStandardMetric_sq (y : WithMetric twiceStandardMetric) :
     ‖mgradient 𝓘(ℝ, EuclideanSpace ℝ (Fin 2))
         (fun y : WithMetric twiceStandardMetric ↦ -y.ofWithMetric 0 ^ 2 + y.ofWithMetric 1 ^ 2)
@@ -287,10 +294,10 @@ theorem norm_mgradient_neg_sq_add_sq_twiceStandardMetric_sq (y : WithMetric twic
     mgradient_neg_sq_add_sq_twiceStandardMetric, PiLp.inner_apply]
   simp [Fin.sum_univ_two]
 
-/-- **The metric `2 (dx² + dy²)` is not normalized at the saddle.** No Morse chart of `-x² + y²` at
-the origin makes the metric `2 (dx² + dy²)` Euclidean in its normalized coordinates: along the
-`y`-axis the gradient is too short, `‖grad f‖² = 2 y² < 4 |f|`, violating
-`TauCeti.MorseChart.IsNormalizedEuclidean.four_mul_abs_sub_le_norm_mgradient_sq`. -/
+/-- *The metric $`2 (dx^2 + dy^2)` is not normalized at the saddle.* No Morse chart of $`-x^2 + y^2`
+at the origin makes the metric $`2 (dx^2 + dy^2)` Euclidean in its normalized coordinates: along the
+$`y`-axis the gradient is too short, $`\|\operatorname{grad} f\|^2 = 2 y^2 < 4 |f|`, violating
+{name}`TauCeti.MorseChart.IsNormalizedEuclidean.four_mul_abs_sub_le_norm_mgradient_sq`. -/
 theorem not_exists_isNormalizedEuclidean_neg_sq_add_sq_twiceStandardMetric :
     ¬∃ φ : MorseChart (EuclideanSpace ℝ (Fin 2))
         (fun y : WithMetric twiceStandardMetric ↦ -y.ofWithMetric 0 ^ 2 + y.ofWithMetric 1 ^ 2)

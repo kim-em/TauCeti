@@ -9,53 +9,59 @@ public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Gradient
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics that are Euclidean in Morse charts
 
-A Morse chart `ψ` at a critical point of `f`, with linear coordinates `L`, carries the Euclidean
-metric `(v, w) ↦ L (dψ v) ⬝ L (dψ w)` of its coordinates (`TauCeti.MorseChart.euclideanForm`). It
-is a smooth field of positive definite symmetric bilinear forms on the source of the chart.
+A Morse chart $`\psi` at a critical point of $`f`, with linear coordinates $`L`, carries the
+Euclidean metric $`(v, w) \mapsto L(d\psi(v)) \cdot L(d\psi(w))` of its coordinates
+({forward}`TauCeti.MorseChart.euclideanForm`). It is a smooth field of positive definite symmetric
+bilinear forms on the source of the chart.
 
-A smooth function whose critical points in a compact set `K` are nondegenerate has Morse charts at
-the critical points in `K`, whose sources have pairwise disjoint closures, and a smooth Riemannian
+A smooth function whose critical points in a compact set $`K` are nondegenerate has Morse charts at
+the critical points in $`K`, whose sources have pairwise disjoint closures, and a smooth Riemannian
 metric which is the Euclidean metric of each of these charts on its whole source
-(`IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`). The Morse charts are
-first chosen on pairwise disjoint closed neighbourhoods of the finitely many critical points in `K`
-(`IsCompact.exists_morseChart_closed_nhds`), and the metric is obtained by extending their
+({forward}`IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`). The Morse charts are
+first chosen on pairwise disjoint closed neighbourhoods of the finitely many critical points in $`K`
+({name}`IsCompact.exists_morseChart_closed_nhds`), and the metric is obtained by extending their
 Euclidean metrics with a partition of unity
-(`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`); it is then Euclidean in the
-restrictions of the Morse charts to the interiors of these neighbourhoods.
+({name}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`); it is then Euclidean
+in the restrictions of the Morse charts to the interiors of these neighbourhoods.
 
-For such a metric the negative gradient of `f` reads `z ↦ (-wᵢ zᵢ)ᵢ` in each of these charts
-(`TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`). So every Morse function on a compact
-manifold has a smooth metric whose negative gradient is a pseudo-gradient adapted to the function
-(`TauCeti.IsMorse.exists_contMDiffRiemannianMetric_isAdaptedPseudoGradient_neg_mgradient`): the
-results on the flows of adapted pseudo-gradients apply to its negative gradient flow, which is
+For such a metric the negative gradient of $`f` reads $`z \mapsto (-w_i z_i)_i` in each of these
+charts ({name}`TauCeti.MorseChart.IsEuclidean.neg_mgradient_eq_field`). So every Morse function on a
+compact manifold has a smooth metric whose negative gradient is a pseudo-gradient adapted to the
+function
+({forward}`TauCeti.IsMorse.exists_contMDiffRiemannianMetric_isAdaptedPseudoGradient_neg_mgradient`):
+the results on the flows of adapted pseudo-gradients apply to its negative gradient flow, which is
 linear near the critical points. These are the background metrics, standard near the critical
 points, on which the trajectory spaces of Morse homology are built.
 
 ## Main declarations
 
-* `TauCeti.MorseChart.euclideanForm`: the Euclidean metric of a Morse chart, with
-  `TauCeti.MorseChart.contMDiffOn_euclideanForm`, `TauCeti.MorseChart.euclideanForm_comm` and
-  `TauCeti.MorseChart.euclideanForm_self_pos`, and its comparison with Euclidean metrics in
-  `TauCeti.MorseChart.isEuclidean_iff_euclideanForm`. A field which is linear in the chart is the
-  negative gradient of `f` for this metric
-  (`TauCeti.MorseChart.euclideanForm_apply_left_eq_neg_mvfderiv`).
-* `IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`: a metric which is Euclidean
-  in Morse charts, with sources of pairwise disjoint closures, at the critical points in a compact
-  set; `IsCompact.exists_contMDiffRiemannianMetric_inner_eq_smul_euclideanForm` gives a prescribed
-  positive multiple of the Euclidean metric instead.
-* `TauCeti.IsMorse.exists_contMDiffRiemannianMetric_isAdaptedPseudoGradient_neg_mgradient`: on a
-  compact manifold, a metric whose negative gradient is an adapted pseudo-gradient.
+* {forward}`TauCeti.MorseChart.euclideanForm`: the Euclidean metric of a Morse chart, with
+  {forward}`TauCeti.MorseChart.contMDiffOn_euclideanForm`,
+  {forward}`TauCeti.MorseChart.euclideanForm_comm` and
+  {forward}`TauCeti.MorseChart.euclideanForm_self_pos`, and its comparison with Euclidean metrics in
+  {forward}`TauCeti.MorseChart.isEuclidean_iff_euclideanForm`. A field which is linear in the chart
+  is the negative gradient of $`f` for this metric
+  ({forward}`TauCeti.MorseChart.euclideanForm_apply_left_eq_neg_mvfderiv`).
+* {forward}`IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`: a metric which is
+  Euclidean in Morse charts, with sources of pairwise disjoint closures, at the critical points in a
+  compact set; {forward}`IsCompact.exists_contMDiffRiemannianMetric_inner_eq_smul_euclideanForm`
+  gives a prescribed positive multiple of the Euclidean metric instead.
+* {forward}`TauCeti.IsMorse.exists_contMDiffRiemannianMetric_isAdaptedPseudoGradient_neg_mgradient`:
+  on a compact manifold, a metric whose negative gradient is an adapted pseudo-gradient.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Sections 2.1 and 2.2.
 * K. Wehrheim, *Smooth structures on Morse trajectory spaces, featuring finite ends and associative
-  gluing*, Geom. Topol. Monogr. **18** (2012), [arXiv:1205.0713](https://arxiv.org/abs/1205.0713),
+  gluing*, Geom. Topol. Monogr. *18* (2012), [arXiv:1205.0713](https://arxiv.org/abs/1205.0713),
   Section 1 (Morse–Smale pairs whose metric is Euclidean in Morse coordinates near the critical
   points).
 -/
@@ -86,14 +92,15 @@ private noncomputable def coordDot : E →L[ℝ] E →L[ℝ] ℝ :=
 private theorem coordDot_apply (a b : E) : φ.coordDot a b = φ.coord a ⬝ᵥ φ.coord b := by
   simp [coordDot, dotProduct]
 
-/-- The **Euclidean metric of a Morse chart** `ψ` with linear coordinates `L`: at a point `y`, the
-bilinear form `(v, w) ↦ L (dψ v) ⬝ L (dψ w)` on the tangent space. -/
+/-- The *Euclidean metric of a Morse chart* $`\psi` with linear coordinates $`L`: at a point
+{lean}`y`, the bilinear form $`(v, w) \mapsto L(d\psi(v)) \cdot L(d\psi(w))` on the tangent space.
+-/
 noncomputable def euclideanForm (y : M) :
     TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ :=
   (ContinuousLinearMap.precomp ℝ (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y)).comp
     (φ.coordDot.comp (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y))
 
-/-- The Euclidean metric of a Morse chart is the dot product of the coordinates `L (dψ v)`. -/
+/-- The Euclidean metric of a Morse chart is the dot product of the coordinates $`L(d\psi(v))`. -/
 @[simp]
 theorem euclideanForm_apply (y : M) (v w : TangentSpace 𝓘(ℝ, E) y) :
     φ.euclideanForm y v w = φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y v) ⬝ᵥ
@@ -131,7 +138,7 @@ theorem euclideanForm_self_pos {y : M} (hy : y ∈ φ.toChart.source)
   exact lt_of_le_of_ne (Finset.sum_nonneg fun i _ ↦ mul_self_nonneg _)
     (Ne.symm (dotProduct_self_eq_zero.not.2 hne))
 
-/-- **The Euclidean metric of a Morse chart is smooth** on the source of the chart, as a section
+/-- *The Euclidean metric of a Morse chart is smooth* on the source of the chart, as a section
 of the bundle of bilinear forms on the tangent spaces. -/
 theorem contMDiffOn_euclideanForm [IsManifold 𝓘(ℝ, E) ∞ M] :
     ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -146,9 +153,9 @@ theorem contMDiffOn_euclideanForm [IsManifold 𝓘(ℝ, E) ∞ M] :
   exact (contMDiffAt_bilinearForm_pullback
     (contMDiff_const_bilinearForm φ.coordDot (φ.toChart y)) hψ).contMDiffWithinAt
 
-/-- **A linear field is the Euclidean negative gradient**: on the source of a Morse chart in which
-a field `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`, the Euclidean metric of the chart has
-`g (X, ·) = -df`. -/
+/-- *A linear field is the Euclidean negative gradient*: on the source of a Morse chart in which a
+field {lean}`X` is the linear field $`z \mapsto (-w_i z_i)_i`, the Euclidean metric of the chart has
+$`g (X, \cdot) = -df`. -/
 theorem euclideanForm_apply_left_eq_neg_mvfderiv {X : (y : M) → TangentSpace 𝓘(ℝ, E) y}
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -170,14 +177,15 @@ end MorseChart
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **A metric which is a multiple of the Euclidean metric in Morse charts.** Let `K` be a compact
-subset of a Hausdorff σ-compact manifold, let `f` be smooth, and let `a > 0`. If every critical
-point of `f` in `K` is nondegenerate, then there are Morse charts `φ c` at the critical points `c`
-in `K`, whose sources have pairwise disjoint closures, and a smooth Riemannian metric which is `a`
-times the Euclidean metric of `φ c` on the whole source of `φ c`.
+/-- *A metric which is a multiple of the Euclidean metric in Morse charts.* Let {lean}`K` be a
+compact subset of a Hausdorff σ-compact manifold, let {lean}`f` be smooth, and let $`a > 0`. If
+every critical point of {lean}`f` in {lean}`K` is nondegenerate, then there are Morse charts
+$`\varphi c` at the critical points $`c` in {lean}`K`, whose sources have pairwise disjoint
+closures, and a smooth Riemannian metric which is {lean}`a` times the Euclidean metric of
+$`\varphi c` on the whole source of $`\varphi c`.
 
-No condition is imposed on the metric away from these charts, nor on the critical points of `f`
-outside `K`. -/
+No condition is imposed on the metric away from these charts, nor on the critical points of
+{lean}`f` outside {lean}`K`. -/
 theorem _root_.IsCompact.exists_contMDiffRiemannianMetric_inner_eq_smul_euclideanForm [T2Space M]
     [SigmaCompactSpace M] {K : Set M} (hK : IsCompact K) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hnd : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 →
@@ -214,14 +222,14 @@ theorem _root_.IsCompact.exists_contMDiffRiemannianMetric_inner_eq_smul_euclidea
     simp only [hψ]
     exact closure_minimal (inter_subset_right.trans interior_subset) (hAc _)
 
-/-- **A metric which is Euclidean in Morse charts.** Let `K` be a compact subset of a Hausdorff
-σ-compact manifold and let `f` be smooth. If every critical point of `f` in `K` is nondegenerate,
-then there are Morse charts `φ c` at the critical points `c` in `K`, whose sources have pairwise
-disjoint closures, and a smooth Riemannian metric which is the Euclidean metric of `φ c` on the
-whole source of `φ c`.
+/-- *A metric which is Euclidean in Morse charts.* Let {lean}`K` be a compact subset of a Hausdorff
+σ-compact manifold and let {lean}`f` be smooth. If every critical point of {lean}`f` in {lean}`K` is
+nondegenerate, then there are Morse charts $`\varphi c` at the critical points $`c` in {lean}`K`,
+whose sources have pairwise disjoint closures, and a smooth Riemannian metric which is the Euclidean
+metric of $`\varphi c` on the whole source of $`\varphi c`.
 
-No condition is imposed on the metric away from these charts, nor on the critical points of `f`
-outside `K`. -/
+No condition is imposed on the metric away from these charts, nor on the critical points of
+{lean}`f` outside {lean}`K`. -/
 theorem _root_.IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm [T2Space M]
     [SigmaCompactSpace M] {K : Set M} (hK : IsCompact K) (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hnd : ∀ x ∈ K, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x = 0 →
@@ -233,7 +241,7 @@ theorem _root_.IsCompact.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm
   simpa only [one_smul] using hK.exists_contMDiffRiemannianMetric_inner_eq_smul_euclideanForm hf hnd
     one_pos
 
-/-- **The negative gradient of a Morse function is an adapted pseudo-gradient for some metric.**
+/-- *The negative gradient of a Morse function is an adapted pseudo-gradient for some metric.*
 Every Morse function on a compact manifold has a smooth Riemannian metric whose negative gradient
 is a pseudo-gradient field adapted to the function. -/
 theorem IsMorse.exists_contMDiffRiemannianMetric_isAdaptedPseudoGradient_neg_mgradient

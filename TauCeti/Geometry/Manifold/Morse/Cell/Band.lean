@@ -13,51 +13,56 @@ public import TauCeti.Geometry.Manifold.Morse.Cell.Homology
 public import TauCeti.Geometry.Manifold.Morse.Deformation.Homology
 public import TauCeti.Geometry.Manifold.Morse.Exhaustion
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homology of a Morse function with bounded indices
 
-Let `f` be a Morse function on a boundaryless manifold `M`, and write `M_b = {f ≤ b}`. Crossing a
-single critical level attaches one cell for each critical point of the level, of dimension its
-index (`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`),
-while across a compact band without critical points the relative homology of `(M_b, M_a)` vanishes
-(`TauCeti.isZero_singularHomology_sublevelPair_of_mfderiv_ne_zero`).
-This file assembles these steps along finitely many critical levels, and then along an exhaustion.
+Let $`f` be a Morse function on a boundaryless manifold $`M`, and write $`M_b = \{f \le b\}`.
+Crossing a single critical level attaches one cell for each critical point of the level, of
+dimension its index
+({name}`TauCeti.IsMorse.exists_isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`),
+while across a compact band without critical points the relative homology of $`(M_b, M_a)` vanishes
+({name}`TauCeti.isZero_singularHomology_sublevelPair_of_mfderiv_ne_zero`). This file assembles these
+steps along finitely many critical levels, and then along an exhaustion.
 
-* If `a` and `b` are regular values, the band `f⁻¹[a, b]` is compact, and no critical point in it
-  has index `n`, then `Hₙ(M_b, M_a)` vanishes
-  (`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_ne`). The band
-  contains only finitely many critical values, and the relative homology of `(M_b, M_a)` is
-  assembled from the pieces between them by the long exact sequence of a triple, along the
-  induction over critical levels `TauCeti.IsMorse.band_induction`. In particular, if every
-  critical point in the band has index at most `d`, then `Hₙ(M_b, M_a)` vanishes for `n > d`
-  (`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`), and if every
-  critical point in the band has index at least `d`, then it vanishes for `n < d`
-  (`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex`).
-* If `b` is a regular value with compact sublevel `M_b`, and every critical point in `M_b` has
-  index at most `d`, then `Hₙ(M_b)` vanishes for `n > d`
-  (`TauCeti.IsMorse.isZero_singularHomology_sublevel_of_manifoldMorseIndex_le`).
-* If `M` is compact and all critical points of `f` have index at most `d`, then `Hₙ(M)` vanishes
-  for `n > d`, with coefficients in any abelian category with coproducts
-  (`TauCeti.IsMorse.isZero_singularHomology_of_compactSpace_of_manifoldMorseIndex_le`). Here `M`
-  is itself a band over the empty sublevel, so no exactness of sequential colimits is needed.
-* If `f` is proper and bounded below and all its critical points have index at most `d`, then
-  `Hₙ(M)` vanishes for `n > d`, with coefficients in an abelian category in which colimits of
-  sequences are exact (`TauCeti.IsMorse.isZero_singularHomology_of_manifoldMorseIndex_le`). Every
-  singular simplex lies in some regular sublevel, so the homology of `M` is the colimit of the
-  homology of the sublevels of a regular exhaustion
-  (`TauCeti.IsMorse.exists_regular_sublevel_isColimit_singularHomology`).
+* If $`a` and $`b` are regular values, the band $`f^{-1}[a, b]` is compact, and no critical point in
+  it has index $`n`, then $`H_n(M_b, M_a)` vanishes
+  ({forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_ne`). The
+  band contains only finitely many critical values, and the relative homology of $`(M_b, M_a)` is
+  assembled from the pieces between them by the long exact sequence of a triple, along the induction
+  over critical levels {name}`TauCeti.IsMorse.band_induction`. In particular, if every critical
+  point in the band has index at most $`d`, then $`H_n(M_b, M_a)` vanishes for $`n > d`
+  ({forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le`), and if
+  every critical point in the band has index at least $`d`, then it vanishes for $`n < d`
+  ({forward}`TauCeti.IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex`).
+* If $`b` is a regular value with compact sublevel $`M_b`, and every critical point in $`M_b` has
+  index at most $`d`, then $`H_n(M_b)` vanishes for $`n > d`
+  ({forward}`TauCeti.IsMorse.isZero_singularHomology_sublevel_of_manifoldMorseIndex_le`).
+* If $`M` is compact and all critical points of $`f` have index at most $`d`, then $`H_n(M)`
+  vanishes for $`n > d`, with coefficients in any abelian category with coproducts
+  ({forward}`TauCeti.IsMorse.isZero_singularHomology_of_compactSpace_of_manifoldMorseIndex_le`).
+  Here $`M` is itself a band over the empty sublevel, so no exactness of sequential colimits is
+  needed.
+* If $`f` is proper and bounded below and all its critical points have index at most $`d`, then
+  $`H_n(M)` vanishes for $`n > d`, with coefficients in an abelian category in which colimits of
+  sequences are exact ({forward}`TauCeti.IsMorse.isZero_singularHomology_of_manifoldMorseIndex_le`).
+  Every singular simplex lies in some regular sublevel, so the homology of $`M` is the colimit of
+  the homology of the sublevels of a regular exhaustion
+  ({forward}`TauCeti.IsMorse.exists_regular_sublevel_isColimit_singularHomology`).
 
-The last statement is the homological shadow of the CW model of `M` with one cell of dimension
-`λ` for each critical point of index `λ`: a CW complex of dimension at most `d` has no homology
-above degree `d`. It is the form in which index bounds, such as those for strongly
-`q`-pseudoconvex functions on complex manifolds, bound the homology of a manifold.
+The last statement is the homological shadow of the CW model of $`M` with one cell of dimension
+$`\lambda` for each critical point of index $`\lambda`: a CW complex of dimension at most $`d` has
+no homology above degree $`d`. It is the form in which index bounds, such as those for strongly
+$`q`-pseudoconvex functions on complex manifolds, bound the homology of a manifold.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorems 3.1, 3.2 and 3.5.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.1, Proposition 2.6, and Section 2.2, Lemma 2.34.
 -/
 
@@ -80,11 +85,11 @@ section
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ}
   {a b : ℝ} {C : Type v} [Category.{w} C]
 
-/-- **A compact band with no critical point of index `n` has no relative homology in degree `n`.**
-Let `f` be a Morse function, let `a ≤ b` be regular values of `f` with compact band `f⁻¹[a, b]`,
-and suppose no critical point in the band has Morse index `n`. Then the relative singular homology
-`Hₙ({f ≤ b}, {f ≤ a}; R)` vanishes for every coefficient object `R` of an abelian category with
-coproducts. -/
+/-- *A compact band with no critical point of index {lean}`n` has no relative homology in degree
+{lean}`n`.* Let {lean}`f` be a Morse function, let $`a \le b` be regular values of {lean}`f` with
+compact band $`f^{-1}[a, b]`, and suppose no critical point in the band has Morse index {lean}`n`.
+Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\}; R)` vanishes for every
+coefficient object {lean}`R` of an abelian category with coproducts. -/
 theorem IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_ne [HasCoproducts.{u} C]
     [Abelian C] (hf : IsMorse I f) (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b) {n : ℕ}
@@ -108,11 +113,12 @@ theorem IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_ne [H
     fun _ _ _ hsm hmt _ h₁ h₂ ↦ (TopTriple.ofInclusions (X := TopCat.of M) (sublevel_mono f hsm)
       (sublevel_mono f hmt)).isZero_singularHomology_totalPair R n h₁ h₂
 
-/-- **A compact band whose critical points have index at most `d` has no relative homology above
-degree `d`.** Let `f` be a Morse function, let `a ≤ b` be regular values of `f` with compact band
-`f⁻¹[a, b]`, and suppose every critical point in the band has Morse index at most `d`. Then the
-relative singular homology `Hₙ({f ≤ b}, {f ≤ a}; R)` vanishes for every `n > d` and every
-coefficient object `R` of an abelian category with coproducts. -/
+/-- *A compact band whose critical points have index at most {lean}`d` has no relative homology
+above degree {lean}`d`.* Let {lean}`f` be a Morse function, let $`a \le b` be regular values of
+{lean}`f` with compact band $`f^{-1}[a, b]`, and suppose every critical point in the band has Morse
+index at most {lean}`d`. Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\}; R)`
+vanishes for every $`n > d` and every coefficient object {lean}`R` of an abelian category with
+coproducts. -/
 theorem IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le [HasCoproducts.{u} C]
     [Abelian C] (hf : IsMorse I f) {d : ℕ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -121,11 +127,12 @@ theorem IsMorse.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_le [H
   hf.isZero_singularHomology_sublevelPair_of_manifoldMorseIndex_ne hab hcompact ha hb
     (fun p hp ↦ ((hd p hp).trans_lt hn).ne) R
 
-/-- **A compact band whose critical points have index at least `d` has no relative homology below
-degree `d`.** Let `f` be a Morse function, let `a ≤ b` be regular values of `f` with compact band
-`f⁻¹[a, b]`, and suppose every critical point in the band has Morse index at least `d`. Then the
-relative singular homology `Hₙ({f ≤ b}, {f ≤ a}; R)` vanishes for every `n < d` and every
-coefficient object `R` of an abelian category with coproducts. -/
+/-- *A compact band whose critical points have index at least {lean}`d` has no relative homology
+below degree {lean}`d`.* Let {lean}`f` be a Morse function, let $`a \le b` be regular values of
+{lean}`f` with compact band $`f^{-1}[a, b]`, and suppose every critical point in the band has Morse
+index at least {lean}`d`. Then the relative singular homology $`H_n(\{f \le b\}, \{f \le a\}; R)`
+vanishes for every $`n < d` and every coefficient object {lean}`R` of an abelian category with
+coproducts. -/
 theorem IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex [HasCoproducts.{u} C]
     [Abelian C] (hf : IsMorse I f) {d : ℕ} (hab : a ≤ b) (hcompact : IsCompact (f ⁻¹' Icc a b))
     (ha : IsRegularValue I 𝓘(ℝ) f a) (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -137,9 +144,9 @@ theorem IsMorse.isZero_singularHomology_sublevelPair_of_le_manifoldMorseIndex [H
 end
 
 variable {f : M → ℝ} {b : ℝ} in
-/-- **A compact sublevel is a band over the empty sublevel.** If `f` is continuous and the sublevel
-`{f ≤ b}` is compact, then some regular value `a ≤ b` lies below every value of `f`, so that the
-sublevel `{f ≤ a}` is empty and the band `f⁻¹[a, b]` is compact. -/
+/-- *A compact sublevel is a band over the empty sublevel.* If {lean}`f` is continuous and the
+sublevel $`\{f \le b\}` is compact, then some regular value $`a \le b` lies below every value of
+{lean}`f`, so that the sublevel $`\{f \le a\}` is empty and the band $`f^{-1}[a, b]` is compact. -/
 theorem exists_isEmpty_sublevelPair_of_isCompact_sublevel (hf : Continuous f)
     (hcompact : IsCompact {x | f x ≤ b}) :
     ∃ (a : ℝ) (hab : a ≤ b), IsEmpty (sublevelPair f hab).snd ∧
@@ -155,11 +162,11 @@ section
 variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {b : ℝ}
   {C : Type v} [Category.{w} C]
 
-/-- **A compact regular sublevel whose critical points have index at most `d` has no homology
-above degree `d`.** Let `f` be a Morse function, let `b` be a regular value of `f` with compact
-sublevel `{f ≤ b}`, and suppose every critical point in this sublevel has Morse index at most `d`.
-Then the singular homology `Hₙ({f ≤ b}; R)` vanishes for every `n > d` and every coefficient object
-`R` of an abelian category with coproducts. -/
+/-- *A compact regular sublevel whose critical points have index at most {lean}`d` has no homology
+above degree {lean}`d`.* Let {lean}`f` be a Morse function, let {lean}`b` be a regular value of
+{lean}`f` with compact sublevel $`\{f \le b\}`, and suppose every critical point in this sublevel
+has Morse index at most {lean}`d`. Then the singular homology $`H_n(\{f \le b\}; R)` vanishes for
+every $`n > d` and every coefficient object {lean}`R` of an abelian category with coproducts. -/
 theorem IsMorse.isZero_singularHomology_sublevel_of_manifoldMorseIndex_le [HasCoproducts.{u} C]
     [Abelian C] (hf : IsMorse I f) {d : ℕ} (hcompact : IsCompact {x | f x ≤ b})
     (hb : IsRegularValue I 𝓘(ℝ) f b)
@@ -180,10 +187,10 @@ theorem IsMorse.isZero_singularHomology_sublevel_of_manifoldMorseIndex_le [HasCo
   have hπ : IsIso ((sublevelPair f hab).singularHomologyπ R n) := inferInstance
   exact hzero.of_iso (@asIso _ _ _ _ _ hπ)
 
-/-- **Homology of a compact manifold vanishes above the largest index.** If every critical point
-of a Morse function on a compact boundaryless manifold `M` has index at most `d`, then the singular
-homology `Hₙ(M; R)` vanishes for every `n > d` and every coefficient object `R` of an abelian
-category with coproducts. -/
+/-- *Homology of a compact manifold vanishes above the largest index.* If every critical point of a
+Morse function on a compact boundaryless manifold {lean}`M` has index at most {lean}`d`, then the
+singular homology $`H_n(M; R)` vanishes for every $`n > d` and every coefficient object {lean}`R` of
+an abelian category with coproducts. -/
 theorem IsMorse.isZero_singularHomology_of_compactSpace_of_manifoldMorseIndex_le [CompactSpace M]
     [HasCoproducts.{u} C] [Abelian C] (hf : IsMorse I f) {d : ℕ}
     (hd : ∀ p ∈ criticalPoints I f, manifoldMorseIndex I f p ≤ d) (R : C) {n : ℕ} (hn : d < n) :
@@ -204,11 +211,12 @@ theorem IsMorse.isZero_singularHomology_of_compactSpace_of_manifoldMorseIndex_le
 end
 
 variable [IsManifold I ∞ M] {f : M → ℝ} in
-/-- **Homology along a regular sublevel exhaustion.** A proper Morse function `f`, bounded below,
-has increasing regular values `a 0 ≤ a 1 ≤ ⋯` with compact sublevels `{f ≤ a j}` along which
-singular homology is continuous: for every coefficient object `R` of an abelian category with
-coproducts in which colimits of sequences are exact, `Hₙ(M; R)` is the colimit of the
-`Hₙ({f ≤ a j}; R)` along the inclusions of the cocone `TauCeti.sublevelCocone f`. -/
+/-- *Homology along a regular sublevel exhaustion.* A proper Morse function {lean}`f`, bounded
+below, has increasing regular values $`a 0 \le a 1 \le \cdots` with compact sublevels
+$`\{f \le a(j)\}` along which singular homology is continuous: for every coefficient object $`R` of
+an abelian category with coproducts in which colimits of sequences are exact, $`H_n(M; R)` is the
+colimit of the $`H_n(\{f \le a(j)\}; R)` along the inclusions of the cocone
+{lean}`TauCeti.sublevelCocone f`. -/
 theorem IsMorse.exists_regular_sublevel_isColimit_singularHomology (hf : IsMorse I f)
     (hp : IsProperMap f) (hbdd : BddBelow (range f)) :
     ∃ (a : ℕ → ℝ) (ha : Monotone a), (∀ j, IsRegularValue I 𝓘(ℝ) f (a j)) ∧
@@ -228,11 +236,11 @@ theorem IsMorse.exists_regular_sublevel_isColimit_singularHomology (hf : IsMorse
 
 variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {C : Type v}
   [Category.{w} C] in
-/-- **A manifold with a proper Morse function whose indices are at most `d` has no homology above
-degree `d`.** Let `f` be a proper Morse function, bounded below, all of whose critical points have
-Morse index at most `d`. Then the singular homology `Hₙ(M; R)` vanishes for every `n > d` and every
-coefficient object `R` of an abelian category with coproducts in which colimits of sequences are
-exact, such as a category of modules. -/
+/-- *A manifold with a proper Morse function whose indices are at most {lean}`d` has no homology
+above degree {lean}`d`.* Let {lean}`f` be a proper Morse function, bounded below, all of whose
+critical points have Morse index at most {lean}`d`. Then the singular homology $`H_n(M; R)` vanishes
+for every $`n > d` and every coefficient object {lean}`R` of an abelian category with coproducts in
+which colimits of sequences are exact, such as a category of modules. -/
 theorem IsMorse.isZero_singularHomology_of_manifoldMorseIndex_le [HasCoproducts.{u} C] [Abelian C]
     [HasColimitsOfShape ℕ C] [HasExactColimitsOfShape ℕ C] (hf : IsMorse I f)
     (hp : IsProperMap f) (hbdd : BddBelow (range f)) {d : ℕ}

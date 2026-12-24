@@ -14,73 +14,81 @@ import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Topology.Closure
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse boundary squares to zero
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `𝔬 : TauCeti.MorseOrientation f X` orientations of the unstable
-manifolds. This file proves that the integral Morse boundary
-`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` squares to zero, with coefficients in every
-ring (`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`\mathfrak{o}` orientations of the unstable manifolds
+(a {name}`TauCeti.MorseOrientation` for $`f` and $`X`). This file proves that the integral Morse
+boundary {name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary` squares to zero,
+with coefficients in every ring
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary)}`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary`).
 
-By `IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff` this amounts to showing
-that, between critical points `p` and `r`, the signs of the broken index-two trajectories
-(`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign`) sum to zero
-(`IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero`). When `ind p = ind r + 2`, record the
-trajectories from `p` to `r` by their points on two levels `c₁ > c₂` separating the intermediate
-critical values, as in `TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The closure of the
-unbroken pairs is a compact space locally modelled on the half-line, whose endpoints are the broken
-pairs (`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`).
+By
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff)}`IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff`
+this amounts to showing that, between critical points $`p` and $`r`, the signs of the broken
+index-two trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.brokenTrajectorySign`) sum to zero
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero)}`IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero`).
+When $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, record the trajectories from $`p` to $`r`
+by their points on two levels $`c_1 > c_2` separating the intermediate critical values, as in
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`. The closure of the unbroken pairs is a
+compact space locally modelled on the half-line, whose endpoints are the broken pairs
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Differential`).
 
-* **The compactified space is oriented.** The unbroken pairs are a copy of the level slice
-  `W^u(p) ∩ W^s(r) ∩ {f = c₁}`, oriented by local coordinates
-  (`IsMorseSmale.exists_isOrientingCoordinates`); pulled back to the pairs, these coordinates are
-  completed at each broken pair by a coordinate read off the leaving coordinate `h` of
-  `TauCeti.Geometry.Manifold.Morse.Boundary.Broken.LeavingCoordinate`. Near a broken pair of sign
-  `ε`, the function `ε h` orders the arcs as their orientation does, and `h` is positive on the
-  arcs and vanishes at the broken pair, so that `ε log h → -ε ∞` there and
-  `TauCeti.exists_orientingCoordinate_of_tendsto_atBot` applies: the coordinate has a local
-  minimum at a broken pair of sign `1` and a local maximum at a broken pair of sign `-1`
-  (`IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs`).
-* **The oriented count.** A compact oriented space locally modelled on the half-line has as many
+* *The compactified space is oriented.* The unbroken pairs are a copy of the level slice
+  $`W^u(p) \cap W^s(r) \cap \{f = c_1\}`, oriented by local coordinates
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOrientingCoordinates)}`IsMorseSmale.exists_isOrientingCoordinates`);
+  pulled back to the pairs, these coordinates are completed at each broken pair by a coordinate read
+  off the leaving coordinate $`h` of
+  {module}`TauCeti.Geometry.Manifold.Morse.Boundary.Broken.LeavingCoordinate`. Near a broken pair of
+  sign $`\varepsilon`, the function $`\varepsilon h` orders the arcs as their orientation does, and
+  $`h` is positive on the arcs and vanishes at the broken pair, so that
+  $`\varepsilon \log h \to -\varepsilon \infty` there and
+  {name}`TauCeti.exists_orientingCoordinate_of_tendsto_atBot` applies: the coordinate has a local
+  minimum at a broken pair of sign $`1` and a local maximum at a broken pair of sign $`-1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs)}`IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs`).
+* *The oriented count.* A compact oriented space locally modelled on the half-line has as many
   endpoints where its orientation points out as where it points in
-  (`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`).
-  So the broken trajectories of sign `-1` are as many as those of sign `1`
-  (`ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one` in the
-  namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`).
+  ({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`).
+  So the broken trajectories of sign $`-1` are as many as those of sign $`1`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one)}`ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one`
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`).
 
 The count holds within each class of a locally constant labelling of the compactified space
-(`IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`), since the
-oriented count holds on each of its fibres. Labelling by the homotopy classes of the paths of the
-trajectories gives `∂² = 0` with local coefficients, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Differential`.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant)}`IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`),
+since the oriented count holds on each of its fibres. Labelling by the homotopy classes of the paths
+of the trajectories gives $`\partial^2 = 0` with local coefficients, in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Differential`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`: for two separating levels,
-  the signs of the broken index-two trajectories in each class of a locally constant labelling of
-  the compactified space sum to zero.
-* `exists_isOrientingCoordinates_closure_morseTrajectoryPairs`: the compactified space of
-  index-two trajectories is oriented by coordinates with a local minimum at the broken pairs of
-  sign `1` and a local maximum at those of sign `-1`.
-* `ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one`:
-  the broken index-two trajectories of sign `-1` are as many as those of sign `1`.
-* `finsum_mem_brokenTrajectorySign_eq_zero`: the signs of the broken index-two trajectories between
-  two critical points sum to zero.
-* `signedMorseBoundary_comp_signedMorseBoundary`: the integral Morse boundary squares to zero, with
-  coefficients in every ring.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant)}`finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant`:
+  for two separating levels, the signs of the broken index-two trajectories in each class of a
+  locally constant labelling of the compactified space sum to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs)}`exists_isOrientingCoordinates_closure_morseTrajectoryPairs`:
+  the compactified space of index-two trajectories is oriented by coordinates with a local minimum
+  at the broken pairs of sign $`1` and a local maximum at those of sign $`-1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one)}`ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one`:
+  the broken index-two trajectories of sign $`-1` are as many as those of sign $`1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.finsum_mem_brokenTrajectorySign_eq_zero)}`finsum_mem_brokenTrajectorySign_eq_zero`:
+  the signs of the broken index-two trajectories between two critical points sum to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseBoundary_comp_signedMorseBoundary)}`signedMorseBoundary_comp_signedMorseBoundary`:
+  the integral Morse boundary squares to zero, with coefficients in every ring.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the compactified spaces of index-two
-  trajectories and the proof of `∂² = 0` over `ℤ`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  trajectories and the proof of $`\partial^2 = 0` over $`\mathbb{Z}`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold have signs adding up to zero).
 -/
 
@@ -112,7 +120,7 @@ variable {p r : criticalPoints 𝓘(ℝ, E) f}
 include h hf hind hr₂ h₂₁ h₁p hgap
 
 /-- A pair of the compactified space of index-two trajectories is unbroken exactly when its first
-point lies on a trajectory from `p` to `r`. -/
+point lies on a trajectory from {lean}`p` to {lean}`r`. -/
 private theorem mem_morseTrajectoryPairs_iff {w : M × M}
     (hw : w ∈ closure (hX.morseTrajectoryPairs p r c₁ c₂)) :
     w ∈ hX.morseTrajectoryPairs p r c₁ c₂ ↔
@@ -147,11 +155,13 @@ private theorem isOpen_setOf_fst_mem :
   exact (mem_morseTrajectoryPairs_iff h hf hind hr₂ h₂₁ h₁p hgap w.property).symm
 
 omit hr₂ h₁p hgap in
-/-- **The leaving coordinate at a broken pair.** Let `G z` be functions increasing along the
-orientation of the level slice `S = W^u(p) ∩ W^s(r) ∩ {f = c₁}` at each of its points `z`, and `x`
-the pair recording a broken trajectory `c` of sign `ε`. Some function `h₀`, a leaving coordinate
-at `x`, tends to `0` at `x`, and at the unbroken pairs `v` near `x` it is positive and continuous at
-`v.1`, and `ε h₀` orders `S` near `v.1` as `G v.1` does. -/
+/-- *The leaving coordinate at a broken pair.* Let $`G(z)` be functions increasing along the
+orientation of the level slice $`S = W^u(p) \cap W^s(r) \cap \{f = c_1\}` at each of its points
+$`z`, and {lean}`x` the pair recording a broken trajectory {lean}`c` of sign $`\varepsilon`. Some
+function $`h_0`, a leaving coordinate at {lean}`x`, tends to $`0` at {lean}`x`, and at the unbroken
+pairs $`v` near {lean}`x` it is positive and continuous at the first point of $`v`, and
+$`\varepsilon h_0` orders $`S` near the first point of $`v` as $`G` applied to the first point of
+$`v` does. -/
 private theorem exists_leavingCoordinate {G : M → M → ℝ}
     (hG : ∀ z ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r ∩ {y | f y = c₁},
       MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (G z) z ∧
@@ -220,11 +230,13 @@ private theorem exists_leavingCoordinate {G : M → M → ℝ}
   exact ⟨hpos, hcont hsrc, hv⟩
 
 omit hr₂ h₁p hgap in
-/-- **A function tending to `-∞` at a broken pair.** Let `G z` be functions increasing along the
-orientation of the level slice `S = W^u(p) ∩ W^s(r) ∩ {f = c₁}` at each of its points `z`, and `x`
-the pair recording a broken trajectory `c` of sign `ε`. Some function `κ`, the logarithm of a
-leaving coordinate, tends to `-∞` along the unbroken pairs `v` tending to `x`, and near `x` it is
-continuous at `v.1` and `ε κ` orders `S` near `v.1` as `G v.1` does. -/
+/-- *A function tending to $`-\infty` at a broken pair.* Let $`G(z)` be functions increasing along
+the orientation of the level slice $`S = W^u(p) \cap W^s(r) \cap \{f = c_1\}` at each of its points
+$`z`, and {lean}`x` the pair recording a broken trajectory {lean}`c` of sign $`\varepsilon`. Some
+function $`\kappa`, the logarithm of a leaving coordinate, tends to $`-\infty` along the unbroken
+pairs $`v` tending to {lean}`x`, and near {lean}`x` it is continuous at the first point of $`v` and
+$`\varepsilon \kappa` orders $`S` near the first point of $`v` as $`G` applied to the first point of
+$`v` does. -/
 private theorem exists_tendsto_atBot_and_eventually_mul_lt_iff {G : M → M → ℝ}
     (hG : ∀ z ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r ∩ {y | f y = c₁},
       MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (G z) z ∧
@@ -269,12 +281,13 @@ private theorem tendsto_val_nhdsNE (x : closure (hX.morseTrajectoryPairs p r c�
   rw [← nhdsWithin_inter']
   exact nhdsWithin_mono _ fun w hw ↦ hw.1.resolve_left hw.2
 
-/-- **A coordinate at a broken end.** Let `G z` be functions increasing along the orientation of
-the level slice `S = W^u(p) ∩ W^s(r) ∩ {f = c₁}` at each of its points `z`, whose pullbacks to the
-unbroken pairs are coordinates near each of them. At the pair `x` recording a broken trajectory `c`,
-some coordinate `ψ`, continuous and injective near `x`, orders the compactified space near every
-other nearby pair `z` as `G z.1` does, and has a local minimum at `x` if the sign of `c` is `1` and
-a local maximum if it is `-1`. -/
+/-- *A coordinate at a broken end.* Let $`G(z)` be functions increasing along the orientation of the
+level slice $`S = W^u(p) \cap W^s(r) \cap \{f = c_1\}` at each of its points $`z`, whose pullbacks
+to the unbroken pairs are coordinates near each of them. At the pair {lean}`x` recording a broken
+trajectory {lean}`c`, some coordinate $`\psi`, continuous and injective near {lean}`x`, orders the
+compactified space near every other nearby pair $`z` as $`G` applied to the first point of $`z`
+does, and has a local minimum at {lean}`x` if the sign of {lean}`c` is $`1` and a local maximum if
+it is $`-1`. -/
 private theorem exists_coordinate_of_mem_morseBrokenTrajectorySet {G : M → M → ℝ}
     (hG : ∀ z ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet r ∩ {y | f y = c₁},
       MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ) (G z) z ∧
@@ -336,11 +349,11 @@ private theorem exists_coordinate_of_mem_morseBrokenTrajectorySet {G : M → M �
   exact ⟨V, ψ, hVo, hxV, hψc, hψi, hψ, fun h' ↦ hmin (by simp [h']),
     fun h' ↦ hmax (by simp [h'])⟩
 
-/-- **The compactified space of index-two trajectories is oriented.** The closure of the unbroken
-pairs is oriented by coordinates (`TauCeti.IsOrientingCoordinates`) extending the orientation of
-the level slice `W^u(p) ∩ W^s(r) ∩ {f = c₁}` given by `𝔬`. At the pair recording a broken
-trajectory, the coordinate has a local minimum when the sign of the broken trajectory is `1` and a
-local maximum when it is `-1`. -/
+/-- *The compactified space of index-two trajectories is oriented.* The closure of the unbroken
+pairs is oriented by coordinates ({name}`TauCeti.IsOrientingCoordinates`) extending the orientation
+of the level slice $`W^u(p) \cap W^s(r) \cap \{f = c_1\}` given by {lean}`𝔬`. At the pair recording
+a broken trajectory, the coordinate has a local minimum when the sign of the broken trajectory is
+$`1` and a local maximum when it is $`-1`. -/
 theorem exists_isOrientingCoordinates_closure_morseTrajectoryPairs :
     ∃ (U : closure (hX.morseTrajectoryPairs p r c₁ c₂) →
         Set (closure (hX.morseTrajectoryPairs p r c₁ c₂)))
@@ -414,12 +427,12 @@ private theorem ncard_setOf_notMem_and_eq_ncard_sep
   exact ncard_sep_eq Subtype.val_injective (hX.injOn_levelPoint_morseBrokenTrajectorySet p r c₁ c₂)
     hB hiff
 
-/-- **The oriented count on two levels, in each class of a locally constant labelling.** Let `g`
-be a locally constant function on the compactified space of index-two trajectories, and `ℓ` a
-labelling of the broken trajectories that `g` reads off at the pairs recording them. Within each
-class of `ℓ`, the broken index-two trajectories of sign `-1`, recorded by pairs where the
-orientation of the compactified space points out, are as many as those of sign `1`, where it points
-in. -/
+/-- *The oriented count on two levels, in each class of a locally constant labelling.* Let {lean}`g`
+be a locally constant function on the compactified space of index-two trajectories, and {lean}`ℓ` a
+labelling of the broken trajectories that {lean}`g` reads off at the pairs recording them. Within
+each class of {lean}`ℓ`, the broken index-two trajectories of sign $`-1`, recorded by pairs where
+the orientation of the compactified space points out, are as many as those of sign $`1`, where it
+points in. -/
 private theorem ncard_sep_brokenTrajectorySign_and_eq_of_levels {α : Type*}
     {g : closure (hX.morseTrajectoryPairs p r c₁ c₂) → α} (hg : IsLocallyConstant g)
     {ℓ : criticalPoints 𝓘(ℝ, E) f × M × M → α}
@@ -470,9 +483,9 @@ private theorem ncard_sep_brokenTrajectorySign_and_eq_of_levels {α : Type*}
     · exact iff_of_false ((hexact x hx).not.2 (not_not.2 (hmin h'))) (by rw [h']; decide)
     · exact iff_of_true (hmax h') h'
 
-/-- **The oriented count on two levels.** The broken index-two trajectories of sign `-1`, recorded
+/-- *The oriented count on two levels.* The broken index-two trajectories of sign $`-1`, recorded
 by pairs where the orientation of the compactified space points out, are as many as those of
-sign `1`, where it points in. -/
+sign $`1`, where it points in. -/
 private theorem
     ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one_of_levels :
     {c ∈ hX.morseBrokenTrajectorySet p r | hX.brokenTrajectorySign 𝔬 p r c = -1}.ncard =
@@ -480,15 +493,16 @@ private theorem
   simpa using ncard_sep_brokenTrajectorySign_and_eq_of_levels h hf 𝔬 hind hr₂ h₂₁ h₁p hgap
     (g := fun _ ↦ ()) (IsLocallyConstant.const ()) (ℓ := fun _ ↦ ()) (fun _ _ _ _ ↦ rfl) ()
 
-/-- **Broken index-two trajectories cancel with signs in each class of a locally constant
-labelling.** Let `ind p = ind r + 2`, and let the levels `f r < c₂ < c₁ < f p` separate every
-critical value strictly between `f r` and `f p` from `f r` and `f p`. Let `g` be a locally constant
-function on the compactified space of trajectories from `p` to `r` recorded on these levels, the
-closure of `TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`, and `ℓ` a labelling of the broken
-trajectories that `g` reads off at the pairs recording them. Then the signs of the broken
-trajectories with any given label sum to zero. With a constant labelling this is
-`finsum_mem_brokenTrajectorySign_eq_zero`; labelling a broken trajectory by the homotopy class of
-its path gives `∂² = 0` with local coefficients. -/
+/-- *Broken index-two trajectories cancel with signs in each class of a locally constant labelling.*
+Let $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and let the levels
+$`f r < c_2 < c_1 < f p` separate every critical value strictly between {lean}`f r` and {lean}`f p`
+from {lean}`f r` and {lean}`f p`. Let {lean}`g` be a locally constant function on the compactified
+space of trajectories from {lean}`p` to {lean}`r` recorded on these levels, the closure of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryPairs`, and {lean}`ℓ` a labelling of the
+broken trajectories that {lean}`g` reads off at the pairs recording them. Then the signs of the
+broken trajectories with any given label sum to zero. With a constant labelling this is
+{forward}`finsum_mem_brokenTrajectorySign_eq_zero`; labelling a broken trajectory by the homotopy
+class of its path gives $`\partial^2 = 0` with local coefficients. -/
 theorem finsum_mem_sep_brokenTrajectorySign_eq_zero_of_isLocallyConstant {α : Type*}
     {g : closure (hX.morseTrajectoryPairs p r c₁ c₂) → α} (hg : IsLocallyConstant g)
     {ℓ : criticalPoints 𝓘(ℝ, E) f × M × M → α}
@@ -513,13 +527,14 @@ end Ends
 
 include h hf
 
-/-- **Broken index-two trajectories cancel with signs.** Let `X` be a Morse–Smale pseudo-gradient
-adapted to a Morse function on a compact boundaryless manifold, with orientation data `𝔬`. Between
-any two critical points `p` and `r`, the broken index-two trajectories of sign `-1` are as many as
-those of sign `1`. When `ind p = ind r + 2` they are the endpoints of the compactified space of
-trajectories from `p` to `r`, oriented by `𝔬`; the sign of a broken trajectory says whether the
-orientation points into this space or out of it there, and the two kinds of endpoints are equally
-many. -/
+/-- *Broken index-two trajectories cancel with signs.* Let {lean}`X` be a Morse–Smale
+pseudo-gradient adapted to a Morse function on a compact boundaryless manifold, with orientation
+data {lean}`𝔬`. Between any two critical points {lean}`p` and {lean}`r`, the broken index-two
+trajectories of sign $`-1` are as many as those of sign $`1`. When
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 2` they are the endpoints of the compactified
+space of trajectories from {lean}`p` to {lean}`r`, oriented by {lean}`𝔬`; the sign of a broken
+trajectory says whether the orientation points into this space or out of it there, and the two kinds
+of endpoints are equally many. -/
 theorem ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one
     (p r : criticalPoints 𝓘(ℝ, E) f) :
     {c ∈ hX.morseBrokenTrajectorySet p r | hX.brokenTrajectorySign 𝔬 p r c = -1}.ncard =
@@ -536,7 +551,7 @@ theorem ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectoryS
     ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one_of_levels
       h hf 𝔬 (by omega) hr₂ h₂₁ h₁p hgap
 
-/-- **The signs of the broken index-two trajectories sum to zero.** Between any two critical points
+/-- *The signs of the broken index-two trajectories sum to zero.* Between any two critical points
 of a Morse function with a Morse–Smale adapted pseudo-gradient, the signs of the broken index-two
 trajectories, for any orientations of the unstable manifolds, sum to zero. -/
 theorem finsum_mem_brokenTrajectorySign_eq_zero (p r : criticalPoints 𝓘(ℝ, E) f) :
@@ -546,15 +561,15 @@ theorem finsum_mem_brokenTrajectorySign_eq_zero (p r : criticalPoints 𝓘(ℝ, 
     h.ncard_sep_brokenTrajectorySign_eq_neg_one_eq_ncard_sep_brokenTrajectorySign_eq_one hf 𝔬 p r,
     sub_self]
 
-/-- **The integral Morse boundary squares to zero.** For a Morse function on a compact
-boundaryless manifold, a Morse–Smale adapted pseudo-gradient and any orientations of the unstable
-manifolds, the Morse boundary with coefficients in any ring `R` satisfies `∂ ∘ ∂ = 0`. -/
+/-- *The integral Morse boundary squares to zero.* For a Morse function on a compact boundaryless
+manifold, a Morse–Smale adapted pseudo-gradient and any orientations of the unstable manifolds, the
+Morse boundary with coefficients in any ring {lean}`R` satisfies $`\partial \circ \partial = 0`. -/
 theorem signedMorseBoundary_comp_signedMorseBoundary {R : Type*} [Ring R] :
     hX.signedMorseBoundary 𝔬 hf R ∘ₗ hX.signedMorseBoundary 𝔬 hf R = 0 :=
   (h.signedMorseBoundary_comp_signedMorseBoundary_eq_zero_iff hf).2 fun p r ↦ by
     rw [h.finsum_mem_brokenTrajectorySign_eq_zero hf 𝔬 p r, Int.cast_zero]
 
-/-- **The integral Morse boundary squares to zero**, applied to a chain. -/
+/-- *The integral Morse boundary squares to zero*, applied to a chain. -/
 @[simp]
 theorem signedMorseBoundary_signedMorseBoundary {R : Type*} [Ring R]
     (c : criticalPoints 𝓘(ℝ, E) f →₀ R) :

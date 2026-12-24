@@ -8,57 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Projectivization
 public import TauCeti.Geometry.Manifold.Morse.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moment Morse function on the sphere-quotient model of `CPⁿ`
+# The moment Morse function on the sphere-quotient model of $`CP^n`
 
-Complex projective space has two models in Tau Ceti: the quotient `TauCeti.ComplexProjectiveSpace n`
-of the unit sphere of `ℂⁿ⁺¹` by the circle, which carries the Fubini–Study form, and the
-projectivization `ℙ ℂ (Fin (n + 1) → ℂ)`, which carries the moment function
-`TauCeti.projectiveMomentFunction ℂ w`, `[z] ↦ (∑ⱼ wⱼ ‖zⱼ‖²) / ∑ⱼ ‖zⱼ‖²`. The homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between them, sending the class of a
-unit vector to the line it spans, is a smooth local diffeomorphism of the underlying real
-manifolds (`TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`). This
-file pulls the Morse theory of the moment function back along it, so that it is available on the
-model that carries the symplectic form.
+Complex projective space has two models in Tau Ceti: the quotient
+{forward_lean}`TauCeti.ComplexProjectiveSpace n` of the unit sphere of $`\mathbb{C}^{n+1}` by the
+circle, which carries the Fubini–Study form, and the projectivization
+$`\mathbb{P}(\operatorname{Fin}(n + 1) \to \mathbb{C})`, which carries the moment function
+{forward_lean}`TauCeti.projectiveMomentFunction ℂ w`,
+$`[z] \mapsto \left(\sum_j w_j \|z_j\|^2\right) / \sum_j \|z_j\|^2`. The homeomorphism
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between them, sending the class of
+a unit vector to the line it spans, is a smooth local diffeomorphism of the underlying real
+manifolds ({name}`TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`).
+This file pulls the Morse theory of the moment function back along it, so that it is available on
+the model that carries the symplectic form.
 
-The pulled-back function is `TauCeti.ComplexProjectiveSpace.momentFunction w`, which sends the class
-of a unit vector `z` to `∑ⱼ wⱼ ‖zⱼ‖²` (`TauCeti.ComplexProjectiveSpace.momentFunction_mk`). For
-pairwise distinct weights `w` it is a Morse function
-(`TauCeti.ComplexProjectiveSpace.isMorse_momentFunction`) whose critical points are exactly the
-`n + 1` classes `[eₖ]` of the unit coordinate vectors
-(`TauCeti.ComplexProjectiveSpace.criticalPoints_momentFunction`,
-`TauCeti.ComplexProjectiveSpace.totalCriticalCount_momentFunction`). Its Morse index at a critical
-point is that of the moment function of the projectivization at the corresponding line
-(`TauCeti.ComplexProjectiveSpace.manifoldMorseIndex_momentFunction`), twice the number of weights
-below `w k` at `[eₖ]`
-(`TauCeti.ComplexProjectiveSpace.manifoldMorseIndex_momentFunction_mk_single`), so it has one
-critical point of each even index `0, 2, …, 2n` and none of odd index
-(`TauCeti.ComplexProjectiveSpace.criticalCount_momentFunction_eq_ite`). These indices are
+The pulled-back function is {forward_lean}`TauCeti.ComplexProjectiveSpace.momentFunction w`, which
+sends the class of a unit vector $`z` to $`\sum_j w_j \|z_j\|^2`
+({forward}`TauCeti.ComplexProjectiveSpace.momentFunction_mk`). For pairwise distinct weights $`w` it
+is a Morse function ({forward}`TauCeti.ComplexProjectiveSpace.isMorse_momentFunction`) whose
+critical points are exactly the $`n + 1` classes $`[e_k]` of the unit coordinate vectors
+({forward}`TauCeti.ComplexProjectiveSpace.criticalPoints_momentFunction`,
+{forward}`TauCeti.ComplexProjectiveSpace.totalCriticalCount_momentFunction`). Its Morse index at a
+critical point is that of the moment function of the projectivization at the corresponding line
+({forward}`TauCeti.ComplexProjectiveSpace.manifoldMorseIndex_momentFunction`), twice the number of
+weights below $`w(k)` at $`[e_k]`
+({forward}`TauCeti.ComplexProjectiveSpace.manifoldMorseIndex_momentFunction_mk_single`), so it has
+one critical point of each even index $`0, 2, \ldots, 2n` and none of odd index
+({forward}`TauCeti.ComplexProjectiveSpace.criticalCount_momentFunction_eq_ite`). These indices are
 all even, so the function is a perfect Morse function for every division ring of coefficients
-(`TauCeti.ComplexProjectiveSpace.isPerfectMorse_momentFunction`), and the Betti numbers of `CPⁿ`
-with coefficients in any division ring add up to its number `n + 1` of critical points
-(`TauCeti.ComplexProjectiveSpace.sum_bettiNumber`).
+({forward}`TauCeti.ComplexProjectiveSpace.isPerfectMorse_momentFunction`), and the Betti numbers of
+$`CP^n` with coefficients in any division ring add up to its number $`n + 1` of critical points
+({forward}`TauCeti.ComplexProjectiveSpace.sum_bettiNumber`).
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.momentFunction`: the moment function with weights `w` on the
-  sphere-quotient model of `CPⁿ`.
+* {forward}`TauCeti.ComplexProjectiveSpace.momentFunction`: the moment function with weights $`w` on
+  the sphere-quotient model of $`CP^n`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.isMorse_momentFunction`: for distinct weights it is a Morse
+* {forward}`TauCeti.ComplexProjectiveSpace.isMorse_momentFunction`: for distinct weights it is a
+  Morse function.
+* {forward}`TauCeti.ComplexProjectiveSpace.criticalPoints_momentFunction`: its critical points are
+  the classes $`[e_k]`.
+* {forward}`TauCeti.ComplexProjectiveSpace.criticalCount_momentFunction_eq_ite`: it has one critical
+  point of each even index up to $`2n`, and none of any other index.
+* {forward}`TauCeti.ComplexProjectiveSpace.isPerfectMorse_momentFunction`: it is a perfect Morse
   function.
-* `TauCeti.ComplexProjectiveSpace.criticalPoints_momentFunction`: its critical points are the
-  classes `[eₖ]`.
-* `TauCeti.ComplexProjectiveSpace.criticalCount_momentFunction_eq_ite`: it has one critical point
-  of each even index up to `2n`, and none of any other index.
-* `TauCeti.ComplexProjectiveSpace.isPerfectMorse_momentFunction`: it is a perfect Morse function.
-* `TauCeti.ComplexProjectiveSpace.sum_bettiNumber`: the Betti numbers of `CPⁿ` add up to `n + 1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.sum_bettiNumber`: the Betti numbers of $`CP^n` add up to
+  $`n + 1`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §4 (the example of `ℂℙⁿ`).
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §4 (the example of
+  $`\mathbb{C}\mathrm{P}^n`).
 -/
 
 public section
@@ -70,10 +78,12 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ} {w : Fin (n + 1) → ℝ}
 
-/-- The **moment function** with weights `w` on complex projective space `CPⁿ`, in its
-sphere-quotient model: the moment function `TauCeti.projectiveMomentFunction ℂ w` of the
-projectivization, read through `homeomorphProjectivization`. It sends the class of a unit vector `z`
-to `∑ j, w j * ‖z j‖ ^ 2` (`TauCeti.ComplexProjectiveSpace.momentFunction_mk`). -/
+/-- The *moment function* with weights {lean}`w` on complex projective space $`CP^n`, in its
+sphere-quotient model: the moment function {lean}`TauCeti.projectiveMomentFunction ℂ w` of the
+projectivization, read through {name}`homeomorphProjectivization`. It sends the class of a unit
+vector $`z` to $`\sum_j w(j) \|z(j)\|^2`
+({forward}`TauCeti.ComplexProjectiveSpace.momentFunction_mk`).
+-/
 noncomputable def momentFunction (w : Fin (n + 1) → ℝ) : ComplexProjectiveSpace n → ℝ :=
   projectiveMomentFunction ℂ w ∘ homeomorphProjectivization n
 
@@ -81,7 +91,7 @@ theorem momentFunction_def (w : Fin (n + 1) → ℝ) :
     momentFunction w = projectiveMomentFunction ℂ w ∘ homeomorphProjectivization n :=
   (rfl)
 
-/-- The moment function sends the class of a unit vector `z` to `∑ j, w j * ‖z j‖ ^ 2`. -/
+/-- The moment function sends the class of a unit vector {lean}`z` to $`\sum_j w(j) \|z(j)\|^2`. -/
 @[simp]
 theorem momentFunction_mk (w : Fin (n + 1) → ℝ)
     (z : Metric.sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
@@ -91,28 +101,28 @@ theorem momentFunction_mk (w : Fin (n + 1) → ℝ)
   rw [momentFunction_def, comp_apply, homeomorphProjectivization_mk, projectiveMomentFunction_mk]
   simp [hz]
 
-/-- The moment function on `CPⁿ` is smooth. -/
+/-- The moment function on $`CP^n` is smooth. -/
 theorem contMDiff_momentFunction (w : Fin (n + 1) → ℝ) {r : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ) r (momentFunction w) :=
   (contMDiff_projectiveMomentFunction w).comp
     (isLocalDiffeomorph_homeomorphProjectivization n r).contMDiff
 
-/-- **The moment function on `CPⁿ` is a Morse function** for pairwise distinct weights. -/
+/-- *The moment function on $`CP^n` is a Morse function* for pairwise distinct weights. -/
 theorem isMorse_momentFunction (hw : Injective w) :
     IsMorse 𝓘(ℝ, Fin n → ℂ) (momentFunction w) :=
   (isMorse_projectiveMomentFunction hw).comp_isLocalDiffeomorph
     (isLocalDiffeomorph_homeomorphProjectivization n ∞)
 
-/-- A point of `CPⁿ` is a critical point of the moment function exactly when the corresponding line
-is a critical point of the moment function of the projectivization. -/
+/-- A point of $`CP^n` is a critical point of the moment function exactly when the corresponding
+line is a critical point of the moment function of the projectivization. -/
 theorem criticalPoints_momentFunction_eq_preimage (w : Fin (n + 1) → ℝ) :
     criticalPoints 𝓘(ℝ, Fin n → ℂ) (momentFunction w) =
       homeomorphProjectivization n ⁻¹' criticalPoints 𝓘(ℝ, Fin n → ℂ)
         (projectiveMomentFunction ℂ w) :=
   (isLocalDiffeomorph_homeomorphProjectivization n ∞).criticalPoints_comp (by simp)
 
-/-- **The critical points of the moment function on `CPⁿ`.** For pairwise distinct weights, they
-are exactly the `n + 1` classes `[eₖ]` of the unit coordinate vectors. -/
+/-- *The critical points of the moment function on $`CP^n`.* For pairwise distinct weights, they
+are exactly the $`n + 1` classes $`[e_k]` of the unit coordinate vectors. -/
 theorem criticalPoints_momentFunction (hw : Injective w) :
     criticalPoints 𝓘(ℝ, Fin n → ℂ) (momentFunction w) =
       range fun k : Fin (n + 1) ↦ mk n ⟨EuclideanSpace.single k 1, by simp⟩ := by
@@ -123,7 +133,7 @@ theorem criticalPoints_momentFunction (hw : Injective w) :
   · simp [homeomorphProjectivization_mk, hk]
   · simp [← hk, homeomorphProjectivization_mk]
 
-/-- For pairwise distinct weights, the moment function on `CPⁿ` has exactly `n + 1` critical
+/-- For pairwise distinct weights, the moment function on $`CP^n` has exactly $`n + 1` critical
 points. -/
 theorem totalCriticalCount_momentFunction (hw : Injective w) :
     totalCriticalCount 𝓘(ℝ, Fin n → ℂ) (momentFunction w) = n + 1 := by
@@ -131,8 +141,8 @@ theorem totalCriticalCount_momentFunction (hw : Injective w) :
     encard_preimage_of_bijective (homeomorphProjectivization n).bijective,
     ← totalCriticalCount_def, totalCriticalCount_projectiveMomentFunction hw]
 
-/-- **The Morse indices of the moment function on `CPⁿ`.** At a critical point `x`, the Morse
-index of the moment function on `CPⁿ` is that of the moment function of the projectivization at
+/-- *The Morse indices of the moment function on $`CP^n`.* At a critical point {lean}`x`, the Morse
+index of the moment function on $`CP^n` is that of the moment function of the projectivization at
 the corresponding line. -/
 theorem manifoldMorseIndex_momentFunction {x : ComplexProjectiveSpace n}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → ℂ) (momentFunction w)) :
@@ -143,7 +153,7 @@ theorem manifoldMorseIndex_momentFunction {x : ComplexProjectiveSpace n}
   exact (isLocalDiffeomorph_homeomorphProjectivization n ∞ x).manifoldMorseIndex_comp (by simp)
     (contMDiff_projectiveMomentFunction w).contMDiffAt hx
 
-/-- **The critical counts of the moment function on `CPⁿ`** are those of the moment function of the
+/-- *The critical counts of the moment function on $`CP^n`* are those of the moment function of the
 projectivization: the homeomorphism between the two models matches their critical points and
 preserves the Morse index. -/
 theorem criticalCount_momentFunction (w : Fin (n + 1) → ℝ) (j : ℕ) :
@@ -152,15 +162,15 @@ theorem criticalCount_momentFunction (w : Fin (n + 1) → ℝ) (j : ℕ) :
   (isLocalDiffeomorph_homeomorphProjectivization n ∞).criticalCount_comp
     (homeomorphProjectivization n).bijective (by simp) (contMDiff_projectiveMomentFunction w) j
 
-/-- **The critical counts of the moment function on `CPⁿ`.** For pairwise distinct weights, the
-moment function on `CPⁿ` has one critical point of each even index `0, 2, …, 2n` and none of any
-other index. -/
+/-- *The critical counts of the moment function on $`CP^n`.* For pairwise distinct weights, the
+moment function on $`CP^n` has one critical point of each even index $`0, 2, \ldots, 2n` and none of
+any other index. -/
 theorem criticalCount_momentFunction_eq_ite (hw : Injective w) (j : ℕ) :
     criticalCount 𝓘(ℝ, Fin n → ℂ) (momentFunction w) j = if Even j ∧ j ≤ 2 * n then 1 else 0 := by
   rw [criticalCount_momentFunction, criticalCount_projectiveMomentFunction_complex hw]
 
-/-- **The Morse index of the moment function on `CPⁿ` at `[eₖ]`** is twice the number of weights
-below `w k`. -/
+/-- *The Morse index of the moment function on $`CP^n` at $`[e_k]`* is twice the number of weights
+below {lean}`w k`. -/
 theorem manifoldMorseIndex_momentFunction_mk_single (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     manifoldMorseIndex 𝓘(ℝ, Fin n → ℂ) (momentFunction w)
       (mk n ⟨EuclideanSpace.single k 1, by simp⟩) = 2 * {i | w i < w k}.ncard := by
@@ -172,9 +182,9 @@ theorem manifoldMorseIndex_momentFunction_mk_single (w : Fin (n + 1) → ℝ) (k
       exact mk_single_mem_criticalPoints_projectiveMomentFunction w k), h,
     manifoldMorseIndex_projectiveMomentFunction, Complex.finrank_real_complex]
 
-/-- **The moment function on `CPⁿ` is perfect.** For pairwise distinct weights, the moment function
-on `CPⁿ` is a perfect Morse function for every division ring of coefficients: its Morse indices are
-all even. -/
+/-- *The moment function on $`CP^n` is perfect.* For pairwise distinct weights, the moment function
+on $`CP^n` is a perfect Morse function for every division ring of coefficients: its Morse indices
+are all even. -/
 theorem isPerfectMorse_momentFunction (hw : Injective w) (k : Type) [DivisionRing k] :
     IsPerfectMorse 𝓘(ℝ, Fin n → ℂ) k (momentFunction w) := by
   refine (isMorse_momentFunction hw).isPerfectMorse_of_forall_ne_add_one fun x hx y hy ↦ ?_
@@ -183,8 +193,8 @@ theorem isPerfectMorse_momentFunction (hw : Injective w) (k : Type) [DivisionRin
   exact manifoldMorseIndex_projectiveMomentFunction_complex_ne_add_one hw _ hx _ hy
 
 variable (n) in
-/-- **The total Betti number of `CPⁿ`.** With coefficients in any division ring, the Betti numbers
-of complex projective space `CPⁿ`, of real dimension `2n`, add up to `n + 1`. -/
+/-- *The total Betti number of $`CP^n`.* With coefficients in any division ring, the Betti numbers
+of complex projective space $`CP^n`, of real dimension $`2n`, add up to $`n + 1`. -/
 theorem sum_bettiNumber (k : Type) [DivisionRing k] :
     ∑ j ∈ Finset.range (2 * n + 1), bettiNumber k (ComplexProjectiveSpace n) j = n + 1 := by
   have hw : Injective fun i : Fin (n + 1) ↦ ((i : ℕ) : ℝ) :=

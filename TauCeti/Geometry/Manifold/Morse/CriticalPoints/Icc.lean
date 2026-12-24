@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points on an interval
 
-The inclusion of an interval `[a, b]` into `ℝ`, seen as a function on the manifold with boundary
-`[a, b]`, has derivative `1` everywhere, so it has no critical point, the two endpoints included.
+The inclusion of an interval $`[a, b]` into $`\mathbb{R}`, seen as a function on the manifold with
+boundary $`[a, b]`, has derivative $`1` everywhere, so it has no critical point, the two endpoints
+included.
 
 ## Main declarations
 
-* `TauCeti.criticalPoints_subtypeVal_Icc`: the inclusion of an interval has no critical point.
+* {forward}`TauCeti.criticalPoints_subtypeVal_Icc`: the inclusion of an interval has no critical
+  point.
 -/
 
 public section
@@ -26,8 +31,8 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- The inclusion of an interval `[a, b]` into `ℝ` has no critical point, the two endpoints
-included. -/
+/-- The inclusion of an interval $`[a, b]` into $`\mathbb{R}` has no critical point, the two
+endpoints included. -/
 @[simp]
 theorem criticalPoints_subtypeVal_Icc {a b : ℝ} [Fact (a < b)] :
     criticalPoints (𝓡∂ 1) (Subtype.val : Icc a b → ℝ) = ∅ := by

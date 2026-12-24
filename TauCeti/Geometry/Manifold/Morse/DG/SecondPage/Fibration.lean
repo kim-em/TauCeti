@@ -7,61 +7,68 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.FiberHomology
 public import TauCeti.Geometry.Manifold.Morse.DG.SecondPage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the DG Morse complex with coefficients in the chains on a fibre
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, with an adapted
-pseudo-gradient `X` satisfying the Morse–Smale condition, and let `S` be a twisting chain system on
-the spaces of broken trajectories that gives each trajectory between critical points of consecutive
-index its sign. Its Barraud–Cornea cocycle is evaluated into the chains on the Moore loops of a
-space `B` at `y₀`, through a map `θ : M → B` sending every critical point to `y₀`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, with an adapted
+pseudo-gradient $`X` satisfying the Morse–Smale condition, and let $`S` be a twisting chain system
+on the spaces of broken trajectories that gives each trajectory between critical points of
+consecutive index its sign. Its Barraud–Cornea cocycle is evaluated into the chains on the Moore
+loops of a space $`B` at $`y_0`, through a map $`\theta : M \to B` sending every critical point to
+$`y_0`.
 
-For a Hurewicz fibration `p : Z → B`, given by a lifting function `Λ`, the coefficients of the
-fibration theorem of Barraud, Damian, Humilière and Oancea are the DG local system
-`C_*(F')` of `p` at `y₀` (`TauCeti.fibrationLocalSystem`), the chains on the fibre of its
-Moore-path replacement. The second page of the index spectral sequence of the DG Morse complex
-with these coefficients is Morse homology with coefficients in the homology of `C_*(F')`
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIso`), and this
-homology is the homology of the fibre `p⁻¹(y₀)`, with the fundamental group acting by fibre
-transport (`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`). Together they identify the
-second page with Morse homology with coefficients in the local system of fibre homology
-`b ↦ H_n(p⁻¹(b))` (`TauCeti.fiberLocalSystem`):
+For a Hurewicz fibration $`p : Z \to B`, given by a lifting function $`\Lambda`, the coefficients of
+the fibration theorem of Barraud, Damian, Humilière and Oancea are the DG local system $`C_*(F')` of
+$`p` at $`y_0` ({name}`TauCeti.fibrationLocalSystem`), the chains on the fibre of its Moore-path
+replacement. The second page of the index spectral sequence of the DG Morse complex with these
+coefficients is Morse homology with coefficients in the homology of $`C_*(F')`
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIso`), and
+this homology is the homology of the fibre $`p^{-1}(y_0)`, with the fundamental group acting by
+fibre transport ({name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`). Together they
+identify the second page with Morse homology with coefficients in the local system of fibre homology
+$`b \mapsto H_n(p^{-1}(b))` ({name}`TauCeti.fiberLocalSystem`):
 
-`E²_{p,q} ≅ H_p(M; θ^* H_q(F))`
+$`E^2_{p,q} \cong H_p(M; \theta^* H_q(F))`
 
-in the homological grading of the source (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-`IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem`).
-In Mathlib's numbering the second page is page `3`, and its object at `(a, b)` is `E²_{p,q}` for
-`p = b + 1` and `q = n`, where `a + 2 * b + 1 = -n`.
+in the homological grading of the source (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem)}`IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem`).
+In Mathlib's numbering the second page is page $`3`, and its object at $`(a, b)` is $`E^2_{p,q}` for
+$`p = b + 1` and $`q = n`, where $`a + 2 \cdot b + 1 = -n`.
 
-When the fibration is over `M` itself and `θ` is homotopic to the identity, as for the collapse of
-a tree through the critical points followed by a homotopy inverse, the pullback disappears:
+When the fibration is over $`M` itself and $`\theta` is homotopic to the identity, as for the
+collapse of a tree through the critical points followed by a homotopy inverse, the pullback
+disappears:
 
-`E²_{p,q} ≅ H_p(M; H_q(F))`
+$`E^2_{p,q} \cong H_p(M; H_q(F))`
 
-(`IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy`, in the same
-namespace).
-This is the Morse side of the identification of the second page in the fibration theorem. On the
-singular side the second page of the Serre spectral sequence of `p` is the singular homology
-`H_p(M; H_q(F))`, whose local system is identified with `TauCeti.fiberLocalSystem` by
-`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`; in Tau Ceti this identification of the
-second page is made in every row and column for a Serre fibration whose base contains a CW complex
-`C` containing the path component of the base point
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`), and for the row `q = 0` over
-a relative CW complex (`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`).
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy)}`IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy`,
+in the same namespace). This is the Morse side of the identification of the second page in the
+fibration theorem. On the singular side the second page of the Serre spectral sequence of $`p` is
+the singular homology $`H_p(M; H_q(F))`, whose local system is identified with
+{name}`TauCeti.fiberLocalSystem` by
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem")}`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`;
+in Tau Ceti this identification of the second page is made in every row and column for a Serre
+fibration whose base contains a CW complex $`C` containing the path component of the base point
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.FiberHomology")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`),
+and for the row $`q = 0` over a relative CW complex
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.SecondPage")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`).
 The comparison of Morse homology with local coefficients and singular homology with local
 coefficients, and of the two spectral sequences from their second pages on, is not made here.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem`: the second page of the index spectral
-  sequence of the DG Morse complex with coefficients in `C_*(F')` is Morse homology with
-  coefficients in `θ^* H_q(F)`.
-* `dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy`: the same with coefficients in
-  `H_q(F)` itself, for a fibration over `M` and `θ` homotopic to the identity.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem)}`dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem`:
+  the second page of the index spectral sequence of the DG Morse complex with coefficients in
+  $`C_*(F')` is Morse homology with coefficients in $`\theta^* H_q(F)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy)}`dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy`:
+  the same with coefficients in $`H_q(F)` itself, for a fibration over $`M` and $`\theta` homotopic
+  to the identity.
 
 ## References
 
@@ -106,13 +113,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
         (h.morseBrokenTrajectorySpaceEquivSlice hf (hdense x y) hxy w))
 
 include h hS in
-/-- **The second page of the DG Morse complex with coefficients in the chains on a fibre.** For a
-Hurewicz fibration `p : Z → B` with lifting function `Λ`, the object at `(a, b)` of the second page
-(page `3` in Mathlib's numbering) of the index spectral sequence of the DG Morse complex with
-coefficients in the DG local system `C_*(F')` of `p` at `y₀` is the Morse homology in degree
-`b + 1` with coefficients in the pullback along `θ` of the local system `H_n(p⁻¹(-))` of fibre
-homology, where `a + 2 * b + 1 = -n`. In the homological grading of the source, with `p = b + 1`
-and `q = n`, this is `E²_{p,q} ≅ H_p(M; θ^* H_q(F))`. -/
+/-- *The second page of the DG Morse complex with coefficients in the chains on a fibre.* For a
+Hurewicz fibration $`p : Z \to B` with lifting function {lean}`Λ`, the object at $`(a, b)` of the
+second page (page $`3` in Mathlib's numbering) of the index spectral sequence of the DG Morse
+complex with coefficients in the DG local system $`C_*(F')` of {lean}`p` at {lean}`y₀` is the Morse
+homology in degree $`b + 1` with coefficients in the pullback along {lean}`θ` of the local system
+$`H_n(p^{-1}(-))` of fibre homology, where $`a + 2 \cdot b + 1 = -n`. In the homological grading of
+the source, with $`p = b + 1` and $`q = n`, this is $`E^2_{p,q} \cong H_p(M; \theta^* H_q(F))`. -/
 noncomputable def dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem {a b : ℤ} {n : ℕ}
     (hab : a + 2 * b + 1 = -(n : ℤ)) :
     (((hX.barraudCorneaCocycle hf hdense hθ hc S).indexSpectralSequence
@@ -126,8 +133,9 @@ noncomputable def dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem {a b : �
 
 include h hS in
 /-- The second-page isomorphism with coefficients in the chains on a fibre is
-`dgMorseSpectralSequenceSecondPageXIso` for the identification of the fibre homology at `y₀` with
-the homology of `C_*(F')`, `TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`. -/
+{name}`dgMorseSpectralSequenceSecondPageXIso` for the identification of the fibre homology at
+{lean}`y₀` with the homology of $`C_*(F')`,
+{name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`. -/
 theorem dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem_eq {a b : ℤ} {n : ℕ}
     (hab : a + 2 * b + 1 = -(n : ℤ)) :
     dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystem h hf Λ hdense hθ hc S 𝔬 hS hab =
@@ -165,14 +173,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (H : θ.Homotopy (ContinuousMap.id M))
 
 include h hS in
-/-- **The second page of the fibration theorem on the Morse side.** For a Hurewicz fibration
-`p : Z → M` over the manifold itself, with lifting function `Λ`, and a map `θ : M → M` homotopic to
-the identity, as the collapse of a tree through the critical points followed by a homotopy inverse
-is, the object at `(a, b)` of the second page of the index spectral sequence of the DG Morse complex
-with coefficients in the DG local system `C_*(F')` of `p` at `y₀` is the Morse homology of `M` in
-degree `b + 1` with coefficients in the local system `H_n(p⁻¹(-))` of fibre homology, where
-`a + 2 * b + 1 = -n`. In the homological grading of the source, `E²_{p,q} ≅ H_p(M; H_q(F))`, the
-Morse form of the second page `H_p(M; H_q(F))` of the Serre spectral sequence of `p`. -/
+/-- *The second page of the fibration theorem on the Morse side.* For a Hurewicz fibration
+$`p : Z \to M` over the manifold itself, with lifting function {lean}`Λ`, and a map
+$`\theta : M \to M` homotopic to the identity, as the collapse of a tree through the critical points
+followed by a homotopy inverse is, the object at $`(a, b)` of the second page of the index spectral
+sequence of the DG Morse complex with coefficients in the DG local system $`C_*(F')` of {lean}`p` at
+{lean}`y₀` is the Morse homology of {lean}`M` in degree $`b + 1` with coefficients in the local
+system $`H_n(p^{-1}(-))` of fibre homology, where $`a + 2 \cdot b + 1 = -n`. In the homological
+grading of the source, $`E^2_{p,q} \cong H_p(M; H_q(F))`, the Morse form of the second page
+$`H_p(M; H_q(F))` of the Serre spectral sequence of {lean}`p`. -/
 noncomputable def dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy {a b : ℤ}
     {n : ℕ} (hab : a + 2 * b + 1 = -(n : ℤ)) :
     (((hX.barraudCorneaCocycle hf hdense hθ hc S).indexSpectralSequence
@@ -184,9 +193,10 @@ noncomputable def dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotop
     (fiberLocalSystemCohomologyRepresentationEquivOfEq R Λ y₀ n hab)
 
 include h hS in
-/-- The second-page isomorphism for a fibration over `M` and `θ` homotopic to the identity is
-`dgMorseSpectralSequenceSecondPageXIsoOfHomotopy` for the identification of the fibre homology at
-`y₀` with the homology of `C_*(F')`, `TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`. -/
+/-- The second-page isomorphism for a fibration over {lean}`M` and {lean}`θ` homotopic to the
+identity is {name}`dgMorseSpectralSequenceSecondPageXIsoOfHomotopy` for the identification of the
+fibre homology at {lean}`y₀` with the homology of $`C_*(F')`,
+{name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`. -/
 theorem dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy_eq {a b : ℤ} {n : ℕ}
     (hab : a + 2 * b + 1 = -(n : ℤ)) :
     dgMorseSpectralSequenceSecondPageXIsoFiberLocalSystemOfHomotopy h hf Λ hdense hθ hc S 𝔬 hS H

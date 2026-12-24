@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spaces of broken trajectories of the reversed pseudo-gradient
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` and `X` a pseudo-gradient
-adapted to `f`, so that `-X` is a pseudo-gradient adapted to `-f`
-(`TauCeti.IsAdaptedPseudoGradient.neg`), whose flow is the flow of `X` run backwards
-(`TauCeti.IsAdaptedPseudoGradient.neg_flow`). A broken trajectory of `X` from `x` to `y`, read
-backwards, is a broken trajectory of `-X` from `y` to `x`: the chain of critical points is
-reversed, and so is the order of its components. Its points on the levels `c i` of `f` are its
-points on the levels `-c i` of `-f`. So the records of broken trajectories of `X` from `x` to `y`
-on the levels `c` are the records of broken trajectories of `-X` from `y` to `x` on the levels `-c`
-(`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectoryRecords_neg`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+adapted to $`f`, so that $`-X` is a pseudo-gradient adapted to $`-f`
+({name}`TauCeti.IsAdaptedPseudoGradient.neg`), whose flow is the flow of $`X` run backwards
+({name}`TauCeti.IsAdaptedPseudoGradient.neg_flow`). A broken trajectory of $`X` from $`x` to $`y`,
+read backwards, is a broken trajectory of $`-X` from $`y` to $`x`: the chain of critical points is
+reversed, and so is the order of its components. Its points on the levels $`c(i)` of $`f` are its
+points on the levels $`-c(i)` of $`-f`. So the records of broken trajectories of $`X` from $`x` to
+$`y` on the levels $`c` are the records of broken trajectories of $`-X` from $`y` to $`x` on the
+levels $`-c` ({forward}`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectoryRecords_neg`).
 
-On the trajectory spaces (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) the two
-families of levels are indexed by the same set of indices, the levels of `c` strictly between
-`f y` and `f x`, which are the levels of `-c` strictly between `-f x` and `-f y`. This gives a
-homeomorphism from the trajectory space of `X` from `x` to `y` onto the trajectory space of `-X`
-from `y` to `x` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`) that
-does not move the recorded points. It reverses concatenation: concatenating at `z` a broken
-trajectory `a` from `x` to `z` with a broken trajectory `b` from `z` to `y` and reading the result
-backwards is concatenating at `z` the reversal of `b` with the reversal of `a`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_concat`). On levels dense
-between `f y` and `f x`, the point of the backward reading on a level `a` of `-f` is the point of
-the broken trajectory on the level `-a` of `f`
-(`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_morseBrokenTrajectorySpaceNegHomeomorph`), so the
-backward reading runs along the reversed Moore path
-(`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
+On the trajectory spaces ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) the
+two families of levels are indexed by the same set of indices, the levels of $`c` strictly between
+$`f(y)` and $`f(x)`, which are the levels of $`-c` strictly between $`-f(x)` and $`-f(y)`. This
+gives a homeomorphism from the trajectory space of $`X` from $`x` to $`y` onto the trajectory space
+of $`-X` from $`y` to $`x`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`) that does not
+move the recorded points. It reverses concatenation: concatenating at $`z` a broken trajectory $`a`
+from $`x` to $`z` with a broken trajectory $`b` from $`z` to $`y` and reading the result backwards
+is concatenating at $`z` the reversal of $`b` with the reversal of $`a`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_concat`). On
+levels dense between $`f(y)` and $`f(x)`, the point of the backward reading on a level $`a` of $`-f`
+is the point of the broken trajectory on the level $`-a` of $`f`
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseLevelPoint_morseBrokenTrajectorySpaceNegHomeomorph`),
+so the backward reading runs along the reversed Moore path
+({forward}`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`).
 
-The trajectories of `X` arriving at a critical point `r` are the trajectories of `-X` leaving `r`.
-This is how a stable manifold of `X` and its compactification are read off from the unstable
-manifold of `-X` and its Latour cell, and how the composition maps of these cells are compared
-with those of the trajectory spaces of `X`.
+The trajectories of $`X` arriving at a critical point $`r` are the trajectories of $`-X` leaving
+$`r`. This is how a stable manifold of $`X` and its compactification are read off from the unstable
+manifold of $`-X` and its Latour cell, and how the composition maps of these cells are compared with
+those of the trajectory spaces of $`X`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectoryRecords_neg`: the records of `-X` from
-  `r` to `p` on the levels `-c` are the records of `X` from `p` to `r` on the levels `c`.
-* `TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectorySpace_neg_iff`: reindexed records lie
-  in a trajectory space of `-X` exactly when they lie in the reversed trajectory space of `X`.
-* `TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_neg`: likewise for the records of
-  unbroken trajectories.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`: the trajectory space
-  of `X` from `x` to `y` is homeomorphic to the trajectory space of `-X` from `y` to `x`.
-* `morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectoryRecords_neg`: the records of
+  $`-X` from $`r` to $`p` on the levels $`-c` are the records of $`X` from $`p` to $`r` on the
+  levels $`c`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectorySpace_neg_iff`: reindexed
+  records lie in a trajectory space of $`-X` exactly when they lie in the reversed trajectory space
+  of $`X`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_neg`: likewise for the
+  records of unbroken trajectories.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`: the trajectory
+  space of $`X` from $`x` to $`y` is homeomorphic to the trajectory space of $`-X` from $`y` to
+  $`x`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff)}`morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff`:
   this homeomorphism preserves the boundaries, the broken trajectories that are not unbroken.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_concat`,
-  `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`: this
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_concat`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph_comp`: this
   homeomorphism reverses concatenation and the composition maps.
-* `TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`:
+* {forward}`TauCeti.IsAdaptedPseudoGradient.symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph`:
   read backwards, a broken trajectory runs along the reversal of its Moore path.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the trajectories of `-f`).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §3, Exercise 5 (the trajectories of $`-f`).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (spaces of broken trajectories).
 -/
 
@@ -74,8 +81,9 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- If no level `c i` is the value of `f` at a critical point, no level `-c i` is the value of
-`-f` at a critical point of `-f`, as these are the critical points of `f` (`criticalPoints_neg`). -/
+/-- If no level {lean}`c i` is the value of {lean}`f` at a critical point, no level {lean}`-c i` is
+the value of $`-f` at a critical point of $`-f`, as these are the critical points of {lean}`f`
+({name}`criticalPoints_neg`). -/
 theorem neg_apply_ne_of_forall_criticalPoints_ne {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] {f : M → ℝ} {ι : Type*} {c : ι → ℝ}
@@ -83,10 +91,11 @@ theorem neg_apply_ne_of_forall_criticalPoints_ne {E H M : Type*} [NormedAddCommG
     (-c) i ≠ (-f) x :=
   neg_injective.ne (hc i ⟨x, by simpa using x.property⟩)
 
-/-- If the levels `c` are dense between the values of `f` at any two critical points, the levels
-`-c` are dense between the values of `-f` at a critical point `x` of `f` and at any critical point
-of `-f`, as these are the critical points of `f` (`criticalPoints_neg`). This is the density
-hypothesis of the Latour paths of `-f` leaving `x`. -/
+/-- If the levels {lean}`c` are dense between the values of {lean}`f` at any two critical points,
+the levels $`-c` are dense between the values of $`-f` at a critical point {lean}`x` of {lean}`f`
+and at any critical point of $`-f`, as these are the critical points of {lean}`f`
+({name}`criticalPoints_neg`). This is the density hypothesis of the Latour paths of $`-f` leaving
+{lean}`x`. -/
 theorem Ioo_neg_apply_subset_closure_range_neg {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] {f : M → ℝ} {ι : Type*} {c : ι → ℝ}
@@ -108,9 +117,10 @@ variable (hX : IsAdaptedPseudoGradient f X)
 
 section Records
 
-/-- Reading a broken trajectory backwards: if the flow of `Y` is the flow of `X` run backwards and
-`g = -f`, a record of a broken trajectory of `X` from `p` to `r` on the levels `c` is a record of a
-broken trajectory of `Y` from `r` to `p` on the levels `-c`. -/
+/-- Reading a broken trajectory backwards: if the flow of {lean}`Y` is the flow of {lean}`X` run
+backwards and $`g = -f`, a record of a broken trajectory of {lean}`X` from {lean}`p` to {lean}`r` on
+the levels {lean}`c` is a record of a broken trajectory of {lean}`Y` from {lean}`r` to {lean}`p` on
+the levels $`-c`. -/
 private theorem mem_morseBrokenTrajectoryRecords_of_reverse {g : M → ℝ}
     {Y : (x : M) → TangentSpace 𝓘(ℝ, E) x} (hY : IsAdaptedPseudoGradient g Y)
     (hflow : hY.flow = hX.flow.reverse) (hg : g = -f) {p r : M} {c : ι → ℝ} {w : ι → M}
@@ -127,9 +137,10 @@ private theorem mem_morseBrokenTrajectoryRecords_of_reverse {g : M → ℝ}
   · obtain ⟨hfi, j, t, ht⟩ := hrec i
     exact ⟨by simp [hfi], Fin.rev j, -t, by simp [hflow, ht]⟩
 
-/-- **The records of the reversed pseudo-gradient.** For a Morse function `f`, the records of
-broken trajectories of `-X` from `r` to `p` on the levels `-c` of `-f` are the records of broken
-trajectories of `X` from `p` to `r` on the levels `c` of `f`. -/
+/-- *The records of the reversed pseudo-gradient.* For a Morse function {lean}`f`, the records of
+broken trajectories of $`-X` from {lean}`r` to {lean}`p` on the levels $`-c` of $`-f` are the
+records of broken trajectories of {lean}`X` from {lean}`p` to {lean}`r` on the levels {lean}`c` of
+{lean}`f`. -/
 theorem mem_morseBrokenTrajectoryRecords_neg (hf : IsMorse 𝓘(ℝ, E) f) {p r : M} {c : ι → ℝ}
     {w : ι → M} :
     w ∈ (hX.neg hf).morseBrokenTrajectoryRecords r p (-c) ↔
@@ -139,10 +150,11 @@ theorem mem_morseBrokenTrajectoryRecords_neg (hf : IsMorse 𝓘(ℝ, E) f) {p r 
   simpa using (hX.neg hf).mem_morseBrokenTrajectoryRecords_of_reverse hX
     (by rw [hX.neg_flow hf, Flow.reverse_reverse]) (neg_neg f).symm hw
 
-/-- **The records of unbroken trajectories of the reversed pseudo-gradient.** For a Morse function
-`f`, the records of trajectories of `-X` from `r` to `p` on the levels `-c` of `-f` are the records
-of trajectories of `X` from `p` to `r` on the levels `c` of `f`: reversing the flow exchanges the
-unstable and stable manifolds, and the orbits are the same. -/
+/-- *The records of unbroken trajectories of the reversed pseudo-gradient.* For a Morse function
+{lean}`f`, the records of trajectories of $`-X` from {lean}`r` to {lean}`p` on the levels $`-c` of
+$`-f` are the records of trajectories of {lean}`X` from {lean}`p` to {lean}`r` on the levels
+{lean}`c` of {lean}`f`: reversing the flow exchanges the unstable and stable manifolds, and the
+orbits are the same. -/
 theorem mem_morseTrajectoryRecords_neg (hf : IsMorse 𝓘(ℝ, E) f) {p r : M} {c : ι → ℝ}
     {w : ι → M} :
     w ∈ (hX.neg hf).morseTrajectoryRecords r p (-c) ↔ w ∈ hX.morseTrajectoryRecords p r c := by
@@ -161,11 +173,12 @@ section Spaces
 variable (hf : IsMorse 𝓘(ℝ, E) f) (c : ι → ℝ)
 
 variable {c} in
-/-- **Membership in the trajectory spaces of the reversed pseudo-gradient.** For a Morse function
-`f`, records `w` on the levels of `c` strictly between `f y` and `f x`, reindexed along the equality
-of these levels with the levels of `-c` strictly between `-f x` and `-f y`
-(`TauCeti.neg_preimage_Ioo_neg_neg`), lie in the trajectory space of `-X` from `y` to `x` exactly
-when `w` lies in the trajectory space of `X` from `x` to `y`. -/
+/-- *Membership in the trajectory spaces of the reversed pseudo-gradient.* For a Morse function
+{lean}`f`, records {lean}`w` on the levels of {lean}`c` strictly between {lean}`f y` and
+{lean}`f x`, reindexed along the equality of these levels with the levels of $`-c` strictly between
+{lean}`-f x` and {lean}`-f y` ({name}`TauCeti.neg_preimage_Ioo_neg_neg`), lie in the trajectory
+space of $`-X` from {lean}`y` to {lean}`x` exactly when {lean}`w` lies in the trajectory space of
+{lean}`X` from {lean}`x` to {lean}`y`. -/
 theorem mem_morseBrokenTrajectorySpace_neg_iff {x y : M} {w : c ⁻¹' Ioo (f y) (f x) → M} :
     w ∘ Set.equivOfEq (neg_preimage_Ioo_neg_neg c (f y) (f x)) ∈
         (hX.neg hf).morseBrokenTrajectorySpace (-c) y x ↔
@@ -180,11 +193,11 @@ theorem mem_morseBrokenTrajectorySpace_neg_iff {x y : M} {w : c ⁻¹' Ioo (f y)
     ← comp_mem_morseBrokenTrajectoryRecords_comp_iff (σ := Set.equivOfEq h) (Equiv.surjective _),
     hlev, ← hX.mem_morseBrokenTrajectoryRecords_neg hf, neg_neg]
 
-/-- **The trajectory spaces of the reversed pseudo-gradient.** For a Morse function `f`, the space
-of broken trajectories of `X` from `x` to `y` on the levels of `c` is homeomorphic to the space of
-broken trajectories of `-X` from `y` to `x` on the levels of `-c`: a broken trajectory read
-backwards has the same points on the same levels
-(`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectorySpace_neg_iff`). -/
+/-- *The trajectory spaces of the reversed pseudo-gradient.* For a Morse function {lean}`f`, the
+space of broken trajectories of {lean}`X` from {lean}`x` to {lean}`y` on the levels of {lean}`c` is
+homeomorphic to the space of broken trajectories of $`-X` from {lean}`y` to {lean}`x` on the levels
+of $`-c`: a broken trajectory read backwards has the same points on the same levels
+({name}`TauCeti.IsAdaptedPseudoGradient.mem_morseBrokenTrajectorySpace_neg_iff`). -/
 noncomputable def morseBrokenTrajectorySpaceNegHomeomorph (x y : M) :
     hX.morseBrokenTrajectorySpace c x y ≃ₜ (hX.neg hf).morseBrokenTrajectorySpace (-c) y x :=
   -- The levels of `-c` between `-f x` and `-f y` are the levels of `c` between `f y` and `f x`.
@@ -193,9 +206,10 @@ noncomputable def morseBrokenTrajectorySpaceNegHomeomorph (x y : M) :
     rw [Homeomorph.piCongrLeft_symm_apply]
     exact (hX.mem_morseBrokenTrajectorySpace_neg_iff hf).symm
 
-/-- The homeomorphism `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`
-does not move the recorded points: it only reindexes them along the equality of the two sets of
-levels (`TauCeti.neg_preimage_Ioo_neg_neg`). -/
+/-- The homeomorphism
+{name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph` does not move the
+recorded points: it only reindexes them along the equality of the two sets of levels
+({name}`TauCeti.neg_preimage_Ioo_neg_neg`). -/
 @[simp]
 theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_apply {x y : M}
     (w : hX.morseBrokenTrajectorySpace c x y) :
@@ -203,8 +217,8 @@ theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_apply {x y : M}
       (w : c ⁻¹' Ioo (f y) (f x) → M) ∘ Set.equivOfEq (neg_preimage_Ioo_neg_neg c (f y) (f x)) :=
   (rfl)
 
-/-- The inverse of `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph` does
-not move the recorded points either. -/
+/-- The inverse of {name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceNegHomeomorph`
+does not move the recorded points either. -/
 @[simp]
 theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_symm_apply {x y : M}
     (w : (hX.neg hf).morseBrokenTrajectorySpace (-c) y x) :
@@ -214,9 +228,9 @@ theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_symm_apply {x y : M}
   (rfl)
 
 variable {c} in
-/-- A broken trajectory of `X` read backwards twice, a broken trajectory of `-(-X)` on the levels
-`-(-c)`, has the same records as the trajectory, indexed along the equality of the two sets of
-levels, `(-(-c)) ⁻¹' Ioo ((-(-f)) y) ((-(-f)) x) = c ⁻¹' Ioo (f y) (f x)`. -/
+/-- A broken trajectory of {lean}`X` read backwards twice, a broken trajectory of $`-(-X)` on the
+levels $`-(-c)`, has the same records as the trajectory, indexed along the equality of the two sets
+of levels, {lean}`(-(-c)) ⁻¹' Ioo ((-(-f)) y) ((-(-f)) x) = c ⁻¹' Ioo (f y) (f x)`. -/
 theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_morseBrokenTrajectorySpaceNegHomeomorph
     {x y : M} (w : hX.morseBrokenTrajectorySpace c x y) :
     ((hX.neg hf).morseBrokenTrajectorySpaceNegHomeomorph hf.neg (-c) y x
@@ -229,9 +243,10 @@ theorem coe_morseBrokenTrajectorySpaceNegHomeomorph_morseBrokenTrajectorySpaceNe
   -- stated index set, not the index, so the two sides agree definitionally.
   rfl
 
-/-- **Reading backwards preserves the boundary.** A broken trajectory of `X` from `x` to `y` is
-unbroken exactly when its backward reading, a broken trajectory of `-X` from `y` to `x`, is
-unbroken (`TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_neg`). -/
+/-- *Reading backwards preserves the boundary.* A broken trajectory of {lean}`X` from {lean}`x` to
+{lean}`y` is unbroken exactly when its backward reading, a broken trajectory of $`-X` from {lean}`y`
+to {lean}`x`, is unbroken ({name}`TauCeti.IsAdaptedPseudoGradient.mem_morseTrajectoryRecords_neg`).
+-/
 theorem morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBoundary_iff
     {x y : M} {w : hX.morseBrokenTrajectorySpace c x y} :
     hX.morseBrokenTrajectorySpaceNegHomeomorph hf c x y w ∈
@@ -251,10 +266,10 @@ theorem morseBrokenTrajectorySpaceNegHomeomorph_mem_morseBrokenTrajectorySpaceBo
 
 variable {c} {x z y : M}
 
-/-- **Reading backwards reverses concatenation.** Concatenating at `z` a broken trajectory of `X`
-from `x` to `z` with one from `z` to `y` and reading the result backwards is concatenating at `z`
-the backward readings, a broken trajectory of `-X` from `y` to `z` followed by one from `z` to
-`x`. -/
+/-- *Reading backwards reverses concatenation.* Concatenating at {lean}`z` a broken trajectory of
+{lean}`X` from {lean}`x` to {lean}`z` with one from {lean}`z` to {lean}`y` and reading the result
+backwards is concatenating at {lean}`z` the backward readings, a broken trajectory of $`-X` from
+{lean}`y` to {lean}`z` followed by one from {lean}`z` to {lean}`x`. -/
 theorem morseBrokenTrajectorySpaceNegHomeomorph_concat (hz : ∀ i, c i ≠ f z)
     (w : hX.morseBrokenTrajectorySpace c x z × hX.morseBrokenTrajectorySpace c z y) :
     hX.morseBrokenTrajectorySpaceNegHomeomorph hf c x y (hX.morseBrokenTrajectorySpaceConcat hz w) =
@@ -267,12 +282,13 @@ theorem morseBrokenTrajectorySpaceNegHomeomorph_concat (hz : ∀ i, c i ≠ f z)
   rcases (hz i).lt_or_gt with h | h <;>
     simp [concatLevelRecords_of_lt, concatLevelRecords_of_gt, h]
 
-/-- **Reading backwards reverses the composition maps.** For levels `c` avoiding the critical
-values, reading backwards the composite at `y` of broken trajectories of `X` from `x` to `y` and
-from `y` to `z` is the composite at `y` of their backward readings, broken trajectories of `-X`
-from `z` to `y` and from `y` to `x`. The critical points of `-f` are those of `f`
-(`TauCeti.criticalPoints_neg`), so the levels `-c` avoid the critical values of `-f`
-(`TauCeti.neg_apply_ne_of_forall_criticalPoints_ne`). -/
+/-- *Reading backwards reverses the composition maps.* For levels {lean}`c` avoiding the critical
+values, reading backwards the composite at {lean}`y` of broken trajectories of {lean}`X` from
+{lean}`x` to {lean}`y` and from {lean}`y` to {lean}`z` is the composite at {lean}`y` of their
+backward readings, broken trajectories of $`-X` from {lean}`z` to {lean}`y` and from {lean}`y` to
+{lean}`x`. The critical points of $`-f` are those of {lean}`f` ({name}`TauCeti.criticalPoints_neg`),
+so the levels $`-c` avoid the critical values of $`-f`
+({name}`TauCeti.neg_apply_ne_of_forall_criticalPoints_ne`). -/
 theorem morseBrokenTrajectorySpaceNegHomeomorph_comp
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ, E) f), c i ≠ f x) (x y z : criticalPoints 𝓘(ℝ, E) f)
     (w : hX.morseBrokenTrajectorySpace c x y × hX.morseBrokenTrajectorySpace c y z) :
@@ -295,10 +311,11 @@ theorem morseBrokenTrajectorySpaceNegHomeomorph_comp
   -- `Set.equivOfEq` does not change the underlying point. The remaining arguments are proofs.
   rfl
 
-/-- **The points of a broken trajectory read backwards.** For records on levels dense between `f y`
-and `f x`, the point on the level `a` of the backward reading of a broken trajectory of `X` from `x`
-to `y`, a broken trajectory of `-X` from `y` to `x` on the levels `-c`, is the point of the broken
-trajectory of `X` on the level `-a`. -/
+/-- *The points of a broken trajectory read backwards.* For records on levels dense between
+{lean}`f y` and {lean}`f x`, the point on the level {lean}`a` of the backward reading of a broken
+trajectory of {lean}`X` from {lean}`x` to {lean}`y`, a broken trajectory of $`-X` from {lean}`y` to
+{lean}`x` on the levels $`-c`, is the point of the broken trajectory of {lean}`X` on the level
+$`-a`. -/
 theorem morseLevelPoint_morseBrokenTrajectorySpaceNegHomeomorph
     (hdense : Ioo (f y) (f x) ⊆ closure (range c)) (w : hX.morseBrokenTrajectorySpace c x y)
     (a : ℝ) :
@@ -348,10 +365,10 @@ theorem morseLevelPoint_morseBrokenTrajectorySpaceNegHomeomorph
   simp only [neg_neg] at h
   exact h
 
-/-- **A broken trajectory read backwards runs along the reversed Moore path.** For records on
-levels dense between `f y` and `f x`, the Moore path of the backward reading of a broken trajectory
-of `X` from `x` to `y`, parametrized by the values of `-f`, is the reversal of its Moore path,
-parametrized by the values of `f`. -/
+/-- *A broken trajectory read backwards runs along the reversed Moore path.* For records on levels
+dense between {lean}`f y` and {lean}`f x`, the Moore path of the backward reading of a broken
+trajectory of {lean}`X` from {lean}`x` to {lean}`y`, parametrized by the values of $`-f`, is the
+reversal of its Moore path, parametrized by the values of {lean}`f`. -/
 theorem symm_morseLevelPath_morseBrokenTrajectorySpaceNegHomeomorph
     (hdense : Ioo (f y) (f x) ⊆ closure (range c)) (w : hX.morseBrokenTrajectorySpace c x y) :
     ((hX.neg hf).morseLevelPath hf.neg (subset_closure_range_domRestrict_preimage isOpen_Ioo

@@ -7,83 +7,94 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.PoincareDuality
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morse cochains with values in `L^∨` and the dual of the Morse complex
+# Morse cochains with values in $`L^\vee` and the dual of the Morse complex
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f` with orientation data `𝔬` for its unstable manifolds, and `L` a
-local coefficient system of modules over a commutative ring `R` on `M`. Two cochain models of
-Morse cohomology with coefficients built from `L` are on record:
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f` with orientation data $`\mathfrak{o}` for its unstable manifolds,
+and $`L` a local coefficient system of modules over a commutative ring $`R` on $`M`. Two cochain
+models of Morse cohomology with coefficients built from $`L` are on record:
 
-* the **dual complex** `Hom_R(C_*(f; L), R)` (`CochainComplex.linearDual` of
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), whose term of degree `i` is
-  the module of linear forms on the Morse chains of index `i` with coefficients in `L`, and whose
-  differential is `α ↦ (-1) ^ (i + 1) α ∘ ∂`;
-* the **direct cochains** with values in the dual system `L^∨`
-  (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex` of
-  `TauCeti.LocalCoefficientSystem.dual`), whose term of degree `i` is the module of families `a`
-  with `a q ∈ L(q)^∨`, supported on the critical points of index `i`, and whose differential is the
-  coboundary built from the transports of `L^∨` along the reversed trajectories.
+* the *dual complex* $`\operatorname{Hom}_R(C_*(f; L), R)` ({name}`CochainComplex.linearDual` of
+  {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplex`), whose term of degree
+  $`i` is the module of linear forms on the Morse chains of index $`i` with coefficients in $`L`,
+  and whose differential is $`\alpha \mapsto (-1)^{i + 1} \alpha \circ \partial`;
+* the *direct cochains* with values in the dual system $`L^\vee`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainComplex` of
+  {name}`TauCeti.LocalCoefficientSystem.dual`), whose term of degree $`i` is the module of families
+  $`a` with $`a(q) \in L(q)^\vee`, supported on the critical points of index $`i`, and whose
+  differential is the coboundary built from the transports of $`L^\vee` along the reversed
+  trajectories.
 
 This file identifies the two. The construction is purely about transposition, and needs no
-finiteness, projectivity or reflexivity of the fibres of `L`. It rests on the transposition facts of
-`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`: for the pairing
-`⟨a, x⟩ = ∑_q a q (x q)` of a cochain `a` with values in `L^∨` with a chain `x` with coefficients in
-`L` (`TauCeti.twistedMorseDualPairing`), the coboundary is adjoint to the boundary,
-`⟨δ a, x⟩ = ⟨a, ∂ x⟩` (`twistedMorseDualPairing_twistedMorseCoboundary`), so `δ² = 0`
-with values in `L^∨`, in all universes
-(`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual`).
+finiteness, projectivity or reflexivity of the fibres of $`L`. It rests on the transposition facts
+of {module}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain`: for the pairing
+$`\langle a, x\rangle = \sum_q a(q)(x(q))` of a cochain $`a` with values in $`L^\vee` with a chain
+$`x` with coefficients in $`L` ({name}`TauCeti.twistedMorseDualPairing`), the coboundary is adjoint
+to the boundary, $`\langle\delta a, x\rangle = \langle a, \partial x\rangle`
+({name (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseDualPairing_twistedMorseCoboundary)}`twistedMorseDualPairing_twistedMorseCoboundary`),
+so $`\delta^2 = 0` with values in $`L^\vee`, in all universes
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual)}`IsMorseSmale.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual`).
 
-* **Forms as cochains.** A form `α` on the chains of index `i` gives the cochain whose value at a
-  critical point `q` is the restriction of `α` to the fibre `L(q)`
-  (`IsMorseSmale.twistedMorseDualRestriction`), multiplied by the sign
-  `(-1) ^ ((ind q + 1).choose 2)` (`IsMorseSmale.twistedMorseDualToCochain`). It is supported on
-  the critical points of index `i`, every such cochain arises from exactly one form, and the sign
-  absorbs the sign `(-1) ^ (i + 1)` of the dual differential: the coboundary of the cochain of `α`
-  is the cochain of `(-1) ^ (i + 1) α ∘ ∂`
-  (`IsMorseSmale.twistedMorseCoboundary_twistedMorseDualToCochain`).
-* **The isomorphism of complexes.** So the dual of the Morse complex with coefficients in `L` is
-  isomorphic to the Morse cochain complex with values in `L^∨`
-  (`IsMorseSmale.twistedMorseComplexLinearDualIso`), and their cohomologies agree. Here the
-  coefficient ring lives in the maximum of the universes of `M` and the fibres of `L`, since
-  the dual complex is formed among modules in the universe of the chains.
-* **Compatibility with Poincaré duality.** Both complexes are identified with the Morse complex of
-  `-f`, with coefficients in a local system `N` whose fibres at the critical points are identified
-  with the dual fibres of `L`: the dual complex by
-  `TauCeti.IsAdaptedPseudoGradient.twistedMorseLinearDualHom`, the direct cochains by
-  `TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainNegHom`. The sign of the cochain of a form
-  cancels the sign of the second identification, so the isomorphism of complexes intertwines them
-  (`IsMorseSmale.twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom`). Hence
-  the two Poincaré duality isomorphisms
-  `TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology` and
-  `TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology` agree under the
-  identification of cohomology
-  (`IsMorseSmale.twistedMorseCohomologyEquivNegHomology_eq_trans`).
+* *Forms as cochains.* A form $`\alpha` on the chains of index $`i` gives the cochain whose value at
+  a critical point $`q` is the restriction of $`\alpha` to the fibre $`L(q)`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseDualRestriction)}`IsMorseSmale.twistedMorseDualRestriction`),
+  multiplied by the sign $`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseDualToCochain)}`IsMorseSmale.twistedMorseDualToCochain`).
+  It is supported on the critical points of index $`i`, every such cochain arises from exactly one
+  form, and the sign absorbs the sign $`(-1)^{i + 1}` of the dual differential: the coboundary of
+  the cochain of $`\alpha` is the cochain of $`(-1)^{i + 1} \alpha \circ \partial`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_twistedMorseDualToCochain)}`IsMorseSmale.twistedMorseCoboundary_twistedMorseDualToCochain`).
+* *The isomorphism of complexes.* So the dual of the Morse complex with coefficients in $`L` is
+  isomorphic to the Morse cochain complex with values in $`L^\vee`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso)}`IsMorseSmale.twistedMorseComplexLinearDualIso`),
+  and their cohomologies agree. Here the coefficient ring lives in the maximum of the universes of
+  $`M` and the fibres of $`L`, since the dual complex is formed among modules in the universe of the
+  chains.
+* *Compatibility with Poincaré duality.* Both complexes are identified with the Morse complex of
+  $`-f`, with coefficients in a local system $`N` whose fibres at the critical points are identified
+  with the dual fibres of $`L`: the dual complex by
+  {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseLinearDualHom`, the direct cochains by
+  {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainNegHom`. The sign of the cochain of a
+  form cancels the sign of the second identification, so the isomorphism of complexes intertwines
+  them
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom)}`IsMorseSmale.twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom`).
+  Hence the two Poincaré duality isomorphisms
+  {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology` and
+  {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology` agree under
+  the identification of cohomology
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCohomologyEquivNegHomology_eq_trans)}`IsMorseSmale.twistedMorseCohomologyEquivNegHomology_eq_trans`).
 
-The direct cochains with values in `L` itself are not covered here: identifying them with the dual
-of the Morse complex with coefficients in `L^∨` needs `L` to be identified with `L^∨∨`, which holds
-exactly when the fibres of `L` at the critical points are reflexive
-(`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.DoubleDual`).
+The direct cochains with values in $`L` itself are not covered here: identifying them with the dual
+of the Morse complex with coefficients in $`L^\vee` needs $`L` to be identified with
+$`L^{\vee\vee}`, which holds exactly when the fibres of $`L` at the critical points are reflexive
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.DoubleDual`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `twistedMorseDualToCochain`: a form on the chains of index `i` read as a cochain with values in
-  `L^∨`.
-* `twistedMorseCoboundary_twistedMorseDualToCochain`: it carries the dual differential to the
-  coboundary.
-* `twistedMorseComplexLinearDualIso`: the dual of the Morse complex with coefficients in `L` is the
-  Morse cochain complex with values in `L^∨`.
-* `twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom` and
-  `twistedMorseCohomologyEquivNegHomology_eq_trans`: compatibility with Poincaré duality.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseDualToCochain)}`twistedMorseDualToCochain`:
+  a form on the chains of index $`i` read as a cochain with values in $`L^\vee`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCoboundary_twistedMorseDualToCochain)}`twistedMorseCoboundary_twistedMorseDualToCochain`:
+  it carries the dual differential to the coboundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso)}`twistedMorseComplexLinearDualIso`:
+  the dual of the Morse complex with coefficients in $`L` is the Morse cochain complex with values
+  in $`L^\vee`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom)}`twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.twistedMorseCohomologyEquivNegHomology_eq_trans)}`twistedMorseCohomologyEquivNegHomology_eq_trans`:
+  compatibility with Poincaré duality.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3 (Morse cohomology as the homology of the dual complex).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (cohomology with local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (cohomology with local
   coefficients).
 -/
 
@@ -105,7 +116,7 @@ namespace IsAdaptedPseudoGradient
 
 namespace IsMorseSmale
 
-/-! ### Forms on the Morse chains as cochains with values in `L^∨` -/
+/-! ### Forms on the Morse chains as cochains with values in $`L^\vee` -/
 
 section Comparison
 
@@ -113,8 +124,8 @@ variable {R : Type u} [CommRing R] {hX : IsAdaptedPseudoGradient f X}
   (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrientation f X)
   {L : LocalCoefficientSystem.{u, uM, w} R (TopCat.of M)}
 
-/-- The coboundary of the restrictions of a form `α` on the chains of index `i` is the family of
-restrictions of `α ∘ ∂`, a form on the chains of index `i + 1`. -/
+/-- The coboundary of the restrictions of a form {lean}`α` on the chains of index {lean}`i` is the
+family of restrictions of $`\alpha \circ \partial`, a form on the chains of index $`i + 1`. -/
 private theorem twistedMorseCoboundary_twistedMorseDualRestriction (i : ℤ)
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) :
     hX.twistedMorseCoboundary 𝔬 L.dual hf (h.twistedMorseDualRestriction hf 𝔬 L i α) =
@@ -127,12 +138,12 @@ private theorem twistedMorseCoboundary_twistedMorseDualRestriction (i : ℤ)
     h.twistedMorseComplex_d_twistedMorseComplexOfChains (by ring)]
 
 variable (L) in
-/-- **A form on the Morse chains of index `i` read as a cochain with values in `L^∨`.** The value at
-a critical point `q` of the cochain of a form `α` on the term of degree `-i` of the Morse complex of
-`f` with coefficients in `L`, the chains supported on the critical points of index `i`, is the
-restriction `v ↦ α v` of `α` to the fibre of `L` at `q`
-(`IsMorseSmale.twistedMorseDualRestriction`), multiplied by the sign
-`(-1) ^ ((ind q + 1).choose 2)`. It vanishes unless `q` has index `i`. -/
+/-- *A form on the Morse chains of index {lean}`i` read as a cochain with values in $`L^\vee`.* The
+value at a critical point $`q` of the cochain of a form $`\alpha` on the term of degree $`-i` of the
+Morse complex of {lean}`f` with coefficients in {lean}`L`, the chains supported on the critical
+points of index {lean}`i`, is the restriction $`v \mapsto \alpha v` of $`\alpha` to the fibre of
+{lean}`L` at $`q` ({name}`IsMorseSmale.twistedMorseDualRestriction`), multiplied by the sign
+$`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}`. It vanishes unless $`q` has index {lean}`i`. -/
 noncomputable def twistedMorseDualToCochain (i : ℤ) :
     Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i)) →ₗ[R]
       ((q : criticalPoints 𝓘(ℝ, E) f) → Dual R (L.obj (FundamentalGroupoid.mk (q : M)))) :=
@@ -140,7 +151,7 @@ noncomputable def twistedMorseDualToCochain (i : ℤ) :
     (LinearMap.proj q ∘ₗ h.twistedMorseDualRestriction hf 𝔬 L i)
 
 /-- The cochain of a form is the family of its restrictions with the signs
-`(-1) ^ ((ind q + 1).choose 2)`. -/
+$`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}`. -/
 private theorem twistedMorseDualToCochain_apply_eq (i : ℤ)
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) (q : criticalPoints 𝓘(ℝ, E) f) :
     h.twistedMorseDualToCochain hf 𝔬 L i α q =
@@ -148,9 +159,10 @@ private theorem twistedMorseDualToCochain_apply_eq (i : ℤ)
         h.twistedMorseDualRestriction hf 𝔬 L i α q :=
   rfl
 
-/-- The value at `q` of the cochain of a form `α` on the chains of index `i`, evaluated at an
-element `v` of the fibre of `L` at `q`, is `α` evaluated at `v` read as a chain supported at `q`,
-multiplied by the sign `(-1) ^ ((ind q + 1).choose 2)`. -/
+/-- The value at {lean}`q` of the cochain of a form {lean}`α` on the chains of index {lean}`i`,
+evaluated at an element {lean}`v` of the fibre of {lean}`L` at {lean}`q`, is {lean}`α` evaluated at
+{lean}`v` read as a chain supported at {lean}`q`, multiplied by the sign
+$`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}`. -/
 @[simp]
 theorem twistedMorseDualToCochain_apply_apply [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] (i : ℤ)
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) (q : criticalPoints 𝓘(ℝ, E) f)
@@ -161,8 +173,8 @@ theorem twistedMorseDualToCochain_apply_apply [DecidableEq (criticalPoints 𝓘(
   rw [twistedMorseDualToCochain_apply_eq, LinearMap.smul_apply,
     twistedMorseDualRestriction_apply_apply]
 
-/-- The cochain of a form on the chains of index `i` vanishes at every critical point whose index
-is not `i`. -/
+/-- The cochain of a form on the chains of index {lean}`i` vanishes at every critical point whose
+index is not {lean}`i`. -/
 theorem twistedMorseDualToCochain_apply_eq_zero {i : ℤ}
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) {q : criticalPoints 𝓘(ℝ, E) f}
     (hq : (manifoldMorseIndex 𝓘(ℝ, E) f q : ℤ) ≠ i) :
@@ -170,14 +182,15 @@ theorem twistedMorseDualToCochain_apply_eq_zero {i : ℤ}
   rw [twistedMorseDualToCochain_apply_eq, twistedMorseDualRestriction_apply_eq_zero α hq,
     smul_zero]
 
-/-- **The cochain of a form on the chains of index `i` has degree `i`.** -/
+/-- *The cochain of a form on the chains of index {lean}`i` has degree {lean}`i`.* -/
 theorem twistedMorseDualToCochain_mem (i : ℤ)
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) :
     h.twistedMorseDualToCochain hf 𝔬 L i α ∈ twistedMorseCochainGrading f L.dual i :=
   mem_twistedMorseCochainGrading_iff.2 fun _ hq ↦
     h.twistedMorseDualToCochain_apply_eq_zero hf 𝔬 α hq
 
-/-- Reading forms on the chains of index `i` as cochains with values in `L^∨` is injective. -/
+/-- Reading forms on the chains of index {lean}`i` as cochains with values in $`L^\vee` is
+injective. -/
 theorem twistedMorseDualToCochain_injective (i : ℤ) :
     Function.Injective (h.twistedMorseDualToCochain hf 𝔬 L i) := by
   intro α β hαβ
@@ -187,8 +200,8 @@ theorem twistedMorseDualToCochain_injective (i : ℤ) :
     (congrFun hαβ q)
   simpa only [twistedMorseDualToCochain_apply_eq, neg_one_pow_smul_neg_one_pow_smul] using this
 
-/-- **Every cochain of degree `i` with values in `L^∨` comes from a form on the chains of index
-`i`.** -/
+/-- *Every cochain of degree {lean}`i` with values in $`L^\vee` comes from a form on the chains of
+index {lean}`i`.* -/
 theorem exists_twistedMorseDualToCochain_eq {i : ℤ}
     {a : (q : criticalPoints 𝓘(ℝ, E) f) → Dual R (L.obj (FundamentalGroupoid.mk (q : M)))}
     (ha : a ∈ twistedMorseCochainGrading f L.dual i) :
@@ -205,16 +218,17 @@ theorem exists_twistedMorseDualToCochain_eq {i : ℤ}
     simp only [twistedMorseDualToCochain_apply_eq, hα, neg_one_pow_smul_neg_one_pow_smul]⟩
 
 variable (hX) in
-/-- The coboundary with values in `L^∨`, read on families of dual forms. -/
+/-- The coboundary with values in $`L^\vee`, read on families of dual forms. -/
 private noncomputable def dualCoboundary
     (a : (q : criticalPoints 𝓘(ℝ, E) f) → Dual R (L.obj (FundamentalGroupoid.mk (q : M)))) :
     (q : criticalPoints 𝓘(ℝ, E) f) → Dual R (L.obj (FundamentalGroupoid.mk (q : M))) :=
   hX.twistedMorseCoboundary 𝔬 L.dual hf a
 
-/-- **The cochain of a form carries the dual differential to the coboundary.** For a form `α` on
-the chains of index `i`, the coboundary with values in `L^∨` of the cochain of `α` is the cochain of
-the form `(-1) ^ (i + 1) α ∘ ∂` on the chains of index `i + 1`, the differential of `α` in the dual
-`Hom_R(C_*(f; L), R)` of the Morse complex. -/
+/-- *The cochain of a form carries the dual differential to the coboundary.* For a form {lean}`α` on
+the chains of index {lean}`i`, the coboundary with values in $`L^\vee` of the cochain of {lean}`α`
+is the cochain of the form $`(-1)^{i + 1} \alpha \circ \partial` on the chains of index $`i + 1`,
+the differential of {lean}`α` in the dual $`\operatorname{Hom}_R(C_*(f; L), R)` of the Morse
+complex. -/
 theorem twistedMorseCoboundary_twistedMorseDualToCochain (i : ℤ)
     (α : Dual R ((h.twistedMorseComplex hf 𝔬 L).X (-i))) :
     hX.twistedMorseCoboundary 𝔬 L.dual hf (h.twistedMorseDualToCochain hf 𝔬 L i α) =
@@ -258,8 +272,8 @@ variable {R : Type (max uM w)} [CommRing R] {hX : IsAdaptedPseudoGradient f X}
   (h : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) (𝔬 : MorseOrientation f X)
   (L : LocalCoefficientSystem.{max uM w, uM, w} R (TopCat.of M))
 
-/-- Forms on the chains of index `i`, the term of degree `i` of the dual complex, are the cochains
-of degree `i` with values in `L^∨`. -/
+/-- Forms on the chains of index {lean}`i`, the term of degree {lean}`i` of the dual complex, are
+the cochains of degree {lean}`i` with values in $`L^\vee`. -/
 private noncomputable def linearDualXEquiv (i : ℤ) :
     (CochainComplex.linearDual R (h.twistedMorseComplex hf 𝔬 L)).X i ≃ₗ[R]
       (hX.twistedMorseCochainComplex 𝔬 L.dual hf
@@ -284,14 +298,15 @@ private theorem twistedMorseCochainComplexXEquiv_linearDualXEquiv (i : ℤ)
   -- The value of `LinearEquiv.ofBijective` of the corestriction is the cochain of the form.
   rfl
 
-/-- **The dual of the Morse complex with coefficients in `L` is the Morse cochain complex with
-values in `L^∨`.** Under the Morse–Smale condition, the dual `Hom_R(C_*(f; L), R)` of the Morse
-complex of `f` with coefficients in a local system `L` is isomorphic to the Morse cochain complex of
-`f` with values in the dual local system `L^∨`. In degree `i` it sends a form `α` on the chains of
-index `i` to the family of its restrictions to the fibres of `L` at the critical points of index
-`i`, with the signs `(-1) ^ ((i + 1).choose 2)`
-(`IsMorseSmale.twistedMorseCochainComplexXEquiv_twistedMorseComplexLinearDualIso_hom_f`). No
-finiteness, projectivity or reflexivity of the fibres of `L` is needed. -/
+/-- *The dual of the Morse complex with coefficients in {lean}`L` is the Morse cochain complex with
+values in $`L^\vee`.* Under the Morse–Smale condition, the dual
+$`\operatorname{Hom}_R(C_*(f; L), R)` of the Morse complex of {lean}`f` with coefficients in a local
+system {lean}`L` is isomorphic to the Morse cochain complex of {lean}`f` with values in the dual
+local system $`L^\vee`. In degree $`i` it sends a form $`\alpha` on the chains of index $`i` to the
+family of its restrictions to the fibres of {lean}`L` at the critical points of index $`i`, with the
+signs {forward_lean}`(-1) ^ ((i + 1).choose 2)`
+({forward}`IsMorseSmale.twistedMorseCochainComplexXEquiv_twistedMorseComplexLinearDualIso_hom_f`).
+No finiteness, projectivity or reflexivity of the fibres of {lean}`L` is needed. -/
 noncomputable def twistedMorseComplexLinearDualIso :
     CochainComplex.linearDual R (h.twistedMorseComplex hf 𝔬 L) ≅
       hX.twistedMorseCochainComplex 𝔬 L.dual hf
@@ -323,8 +338,9 @@ noncomputable def twistedMorseComplexLinearDualIso :
     -- of modules is the composite of their values.
     exact key α
 
-/-- In degree `i`, the isomorphism `twistedMorseComplexLinearDualIso` sends a form `α` on the chains
-of index `i` to its cochain `IsMorseSmale.twistedMorseDualToCochain`. -/
+/-- In degree {lean}`i`, the isomorphism {name}`twistedMorseComplexLinearDualIso` sends a form
+{lean}`α` on the chains of index {lean}`i` to its cochain
+{name}`IsMorseSmale.twistedMorseDualToCochain`. -/
 @[simp]
 theorem twistedMorseCochainComplexXEquiv_twistedMorseComplexLinearDualIso_hom_f (i : ℤ)
     (α : (CochainComplex.linearDual R (h.twistedMorseComplex hf 𝔬 L)).X i) :
@@ -341,9 +357,9 @@ theorem twistedMorseCochainComplexXEquiv_twistedMorseComplexLinearDualIso_hom_f 
   -- The component of `isoOfComponents` in degree `i` is `linearDualXEquiv` by definition.
   h.twistedMorseCochainComplexXEquiv_linearDualXEquiv hf 𝔬 L i α
 
-/-- In degree `i`, the inverse of the isomorphism `twistedMorseComplexLinearDualIso` sends a cochain
-`a` of degree `i` with values in `L^∨` to the form on the chains of index `i` whose cochain
-`IsMorseSmale.twistedMorseDualToCochain` is `a`. -/
+/-- In degree {lean}`i`, the inverse of the isomorphism {name}`twistedMorseComplexLinearDualIso`
+sends a cochain {lean}`a` of degree {lean}`i` with values in $`L^\vee` to the form on the chains of
+index {lean}`i` whose cochain {name}`IsMorseSmale.twistedMorseDualToCochain` is {lean}`a`. -/
 @[simp]
 theorem twistedMorseDualToCochain_twistedMorseComplexLinearDualIso_inv_f (i : ℤ)
     (a : (hX.twistedMorseCochainComplex 𝔬 L.dual hf
@@ -378,13 +394,14 @@ variable {S : Type u} [CommRing S] {hX : IsAdaptedPseudoGradient f X}
   (e : ∀ q : criticalPoints 𝓘(ℝ, E) (-f),
     N.obj (FundamentalGroupoid.mk (q : M)) ≃ₗ[S] Dual S (L.obj (FundamentalGroupoid.mk (q : M))))
 
-/-- **A transposed boundary of `-f` is a coboundary with values in `L^∨`.** If, under
-identifications `e` of the fibres of `N` at the critical points with the dual fibres of `L`, the
-boundary of `-f` with coefficients in `N` is the transpose of the boundary of `f` with coefficients
-in `L` up to the sign `(-1) ^ ind_f p` (the hypothesis of
-`TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology`), then under the same
-identifications it is the coboundary of `f` with values in `L^∨` up to the same sign (the hypothesis
-of `TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology`). -/
+/-- *A transposed boundary of $`-f` is a coboundary with values in $`L^\vee`.* If, under
+identifications {lean}`e` of the fibres of {lean}`N` at the critical points with the dual fibres of
+{lean}`L`, the boundary of $`-f` with coefficients in {lean}`N` is the transpose of the boundary of
+{lean}`f` with coefficients in {lean}`L` up to the sign $`(-1)^{\operatorname{ind}_f(p)}` (the
+hypothesis of {name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology`), then
+under the same identifications it is the coboundary of {lean}`f` with values in $`L^\vee` up to the
+same sign (the hypothesis of
+{name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology`). -/
 theorem apply_twistedMorseBoundary_neg_eq_twistedMorseCoboundaryMap_dual
     (htr : ∀ c p, e p ((hX.neg hf).twistedMorseBoundary 𝔬' N hf.neg c p) =
       ((-1) ^ manifoldMorseIndex 𝓘(ℝ, E) f p : ℤ) •
@@ -415,12 +432,12 @@ variable {S : Type (max uM w)} [CommRing S] {hX : IsAdaptedPseudoGradient f X}
   (e : ∀ q : criticalPoints 𝓘(ℝ, E) (-f),
     N.obj (FundamentalGroupoid.mk (q : M)) ≃ₗ[S] Dual S (L.obj (FundamentalGroupoid.mk (q : M))))
 
-/-- **The isomorphism of complexes is compatible with the identifications with `-f`.** Reading a
-form on the chains of `f` of index `i` as a chain of `-f` with coefficients in `N`
-(`TauCeti.IsAdaptedPseudoGradient.twistedMorseLinearDualHom`) is the same as reading it first as a
-cochain with values in `L^∨` (`IsMorseSmale.twistedMorseComplexLinearDualIso`), then as a chain of
-`-f` (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainNegHom`): the two signs
-`(-1) ^ ((ind q + 1).choose 2)` cancel. -/
+/-- *The isomorphism of complexes is compatible with the identifications with $`-f`.* Reading a form
+on the chains of {lean}`f` of index {lean}`i` as a chain of $`-f` with coefficients in {lean}`N`
+({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseLinearDualHom`) is the same as reading it first
+as a cochain with values in $`L^\vee` ({name}`IsMorseSmale.twistedMorseComplexLinearDualIso`), then
+as a chain of $`-f` ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainNegHom`): the two
+signs $`(-1)^{\binom{\operatorname{ind}(q) + 1}{2}}` cancel. -/
 theorem twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom (i j : ℤ) :
     (hMS.twistedMorseComplexLinearDualIso hf 𝔬 L).hom.f i ≫
         twistedMorseCochainNegHom (L := L.dual) 𝔬' hf e
@@ -448,14 +465,15 @@ theorem twistedMorseComplexLinearDualIso_hom_f_comp_twistedMorseCochainNegHom (i
         (hMS.twistedMorseCoboundary_comp_twistedMorseCoboundary_dual 𝔬 hf) hMS hij,
       twistedMorseLinearDualHom_eq_zero.{uE, uM, w, uM} hf e hMS hij, Limits.comp_zero]
 
-/-- **The two Poincaré dualities agree.** If, under identifications `e` of the fibres of `N` at the
-critical points with the dual fibres of `L`, the boundary of `-f` with coefficients in `N` is the
-signed transpose of the boundary of `f` with coefficients in `L`, then for `i + k = n` the Poincaré
-duality of the dual complex `Hom_R(C_*(f; L), R)`
-(`TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology`) is the identification of
-its cohomology with that of the Morse cochain complex with values in `L^∨`
-(`IsMorseSmale.twistedMorseComplexLinearDualIso`), followed by the Poincaré duality of these
-cochains (`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology`). -/
+/-- *The two Poincaré dualities agree.* If, under identifications {lean}`e` of the fibres of
+{lean}`N` at the critical points with the dual fibres of {lean}`L`, the boundary of $`-f` with
+coefficients in {lean}`N` is the signed transpose of the boundary of {lean}`f` with coefficients in
+{lean}`L`, then for $`i + k = n` the Poincaré duality of the dual complex
+$`\operatorname{Hom}_R(C_*(f; L), R)`
+({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCohomologyEquivNegHomology`) is the
+identification of its cohomology with that of the Morse cochain complex with values in $`L^\vee`
+({name}`IsMorseSmale.twistedMorseComplexLinearDualIso`), followed by the Poincaré duality of these
+cochains ({name}`TauCeti.IsAdaptedPseudoGradient.twistedMorseCochainCohomologyEquivNegHomology`). -/
 theorem twistedMorseCohomologyEquivNegHomology_eq_trans
     (htr : ∀ c p, e p ((hX.neg hf).twistedMorseBoundary 𝔬' N hf.neg c p) =
       ((-1) ^ manifoldMorseIndex 𝓘(ℝ, E) f p : ℤ) •

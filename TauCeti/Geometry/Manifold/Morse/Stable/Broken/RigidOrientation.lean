@@ -9,57 +9,66 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.ZeroD
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Integral
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral fundamental classes of the spaces of rigid trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, and `𝔬 : TauCeti.MorseOrientation f X` orientations
-of the unstable manifolds. For critical points `x` and `y` with `ind x = ind y + 1`, record the
-broken trajectories on levels `c` dense between `f y` and `f x`. The space `L(x, y)` of broken
-trajectories (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is the finite discrete
-set of rigid trajectories, none of them broken, and each carries a sign `ε(u) = ±1` for `𝔬`
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign`, read on the middle-level slice through
-`IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`). These signs are the orientation of the
-zero-dimensional manifold of unbroken trajectories that Barraud, Damian, Humilière and Oancea
-use in index difference one (§5.2): the homological orientation whose local orientation at `u`
-is `ε(u)` times the class of the point
-(`IsMorseSmale.rigidTrajectoryOrientation`, `IsMorseSmale.coe_rigidTrajectoryOrientation_apply`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, and `𝔬 : TauCeti.MorseOrientation f X` orientations of
+the unstable manifolds. For critical points $`x` and $`y` with
+$`\operatorname{ind}(x) = \operatorname{ind}(y) + 1`, record the broken trajectories on levels $`c`
+dense between $`f(y)` and $`f(x)`. The space $`L(x, y)` of broken trajectories
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is the finite discrete set of
+rigid trajectories, none of them broken, and each carries a sign $`\varepsilon(u) = \pm1` for
+$`\mathfrak{o}` ({name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign`, read on the middle-level
+slice through
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice)}`IsMorseSmale.morseBrokenTrajectorySpaceEquivSlice`).
+These signs are the orientation of the zero-dimensional manifold of unbroken trajectories that
+Barraud, Damian, Humilière and Oancea use in index difference one (§5.2): the homological
+orientation whose local orientation at $`u` is $`\varepsilon(u)` times the class of the point
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation)}`IsMorseSmale.rigidTrajectoryOrientation`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.coe_rigidTrajectoryOrientation_apply)}`IsMorseSmale.coe_rigidTrajectoryOrientation_apply`).
 
-Its relative fundamental class is the integral fundamental class of `L(x, y)`, the class that an
-integral representing chain system of the trajectory spaces represents in index difference one.
-A `0`-chain represents it, in normalized cubical homology, exactly when it is the signed sum of
-the rigid trajectories, with coefficient `ε(u)` at every trajectory `u`
-(`IsMorseSmale.isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff`).
-So the `0`-chains in index difference one of a twisting chain system representing these classes
-are the signed counts of rigid trajectories, which is the hypothesis under which the
-Barraud–Cornea cocycle acts in degree zero as the integral Morse boundary
-(`IsMorseSmale.classicalAction_barraudCorneaCocycle_m_eq_twistedMorseBoundaryMap`, in
-`TauCeti.Geometry.Manifold.Morse.DG.Classical`). The analogue modulo two, where every sign is
-`1`, is `IsMorseSmale.zeroEquiv_chain_apply_eq_one_of_isRepresenting`.
+Its relative fundamental class is the integral fundamental class of $`L(x, y)`, the class that an
+integral representing chain system of the trajectory spaces represents in index difference one. A
+$`0`-chain represents it, in normalized cubical homology, exactly when it is the signed sum of the
+rigid trajectories, with coefficient $`\varepsilon(u)` at every trajectory $`u`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff)}`IsMorseSmale.isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff`).
+So the $`0`-chains in index difference one of a twisting chain system representing these classes are
+the signed counts of rigid trajectories, which is the hypothesis under which the Barraud–Cornea
+cocycle acts in degree zero as the integral Morse boundary
+({name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Classical")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.classicalAction_barraudCorneaCocycle_m_eq_twistedMorseBoundaryMap`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Classical`). The analogue modulo two, where
+every sign is $`1`, is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.zeroEquiv_chain_apply_eq_one_of_isRepresenting`.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `rigidTrajectoryOrientation`: the orientation of the unbroken trajectories in index difference
-  one by the signs of the trajectories.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation)}`rigidTrajectoryOrientation`:
+  the orientation of the unbroken trajectories in index difference one by the signs of the
+  trajectories.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `coe_rigidTrajectoryOrientation_apply`: its local orientation at a trajectory `u` is `ε(u)`
-  times the class of `u`.
-* `isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff`: a `0`-chain
-  represents its relative fundamental class exactly when it gives every rigid trajectory its sign.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.coe_rigidTrajectoryOrientation_apply)}`coe_rigidTrajectoryOrientation_apply`:
+  its local orientation at a trajectory $`u` is $`\varepsilon(u)` times the class of $`u`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff)}`isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff`:
+  a $`0`-chain represents its relative fundamental class exactly when it gives every rigid
+  trajectory its sign.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §5.2 (the orientations of the
   trajectory spaces, relation (5.11), and Proposition 5.2.6).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3.
 -/
 
@@ -83,11 +92,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [ChartedSpace F ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ] (hF : finrank ℝ F = 0)
 
-/-- **The orientation of the rigid trajectories by their signs.** For critical points `x` and `y`
-with `ind x = ind y + 1`, the unbroken trajectories from `x` to `y`, a space modelled on the
-zero-dimensional space `F`, are oriented by giving the trajectory `u` the local orientation
-`ε(u)` times the class of `u`, where `ε(u) = ±1` is the sign of `u` for the orientations `𝔬` of
-the unstable manifolds. -/
+/-- *The orientation of the rigid trajectories by their signs.* For critical points {lean}`x` and
+{lean}`y` with $`\operatorname{ind}(x) = \operatorname{ind}(y) + 1`, the unbroken trajectories from
+{lean}`x` to {lean}`y`, a space modelled on the zero-dimensional space {lean}`F`, are oriented by
+giving the trajectory $`u` the local orientation $`\varepsilon(u)` times the class of $`u`, where
+$`\varepsilon(u) = \pm1` is the sign of $`u` for the orientations {lean}`𝔬` of the unstable
+manifolds. -/
 def rigidTrajectoryOrientation :
     HomologicalOrientation ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ F 0 :=
   HomologicalOrientation.ofUnits hF fun u ↦ (Int.isUnit_iff.2 <|
@@ -96,8 +106,8 @@ def rigidTrajectoryOrientation :
       (hX.morseTrajectorySlice_subset x y
         (h.morseBrokenTrajectorySpaceEquivSlice hf hdense hxy u.val).property)).unit
 
-/-- The local orientation of the rigid trajectory space at a trajectory `u` is the sign of `u`
-times the class of `u`. -/
+/-- The local orientation of the rigid trajectory space at a trajectory {lean}`u` is the sign of
+{lean}`u` times the class of {lean}`u`. -/
 @[simp]
 theorem coe_rigidTrajectoryOrientation_apply (u : ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ) :
     (h.rigidTrajectoryOrientation hf hdense 𝔬 hxy hF u).val =
@@ -106,14 +116,15 @@ theorem coe_rigidTrajectoryOrientation_apply (u : ↥(hX.morseBrokenTrajectorySp
         localHomologyPointClass (ModuleCat.of ℤ (ULift.{0} ℤ)) {u} u 1 := by
   rw [rigidTrajectoryOrientation, HomologicalOrientation.coe_ofUnits_apply, IsUnit.unit_spec]
 
-/-- **The fundamental chain of the rigid trajectories is their signed sum.** Under the
-Morse–Smale condition, let `x` and `y` be critical points with `ind x = ind y + 1`, so that the
-trajectory space `L(x, y)` is the finite discrete set of rigid trajectories, none of them broken.
-A `0`-chain of `L(x, y)` represents the fundamental class of `L(x, y)` relative to its boundary
-for the orientation by the signs of the trajectories, in normalized cubical homology, exactly when
-it gives every trajectory `u` its sign `ε(u)` for the orientations `𝔬` of the unstable manifolds.
-This is the integral form of the fundamental chains of the spaces of index difference one in
-Barraud, Damian, Humilière and Oancea's representing chain systems. -/
+/-- *The fundamental chain of the rigid trajectories is their signed sum.* Under the Morse–Smale
+condition, let {lean}`x` and {lean}`y` be critical points with
+$`\operatorname{ind}(x) = \operatorname{ind}(y) + 1`, so that the trajectory space $`L(x, y)` is the
+finite discrete set of rigid trajectories, none of them broken. A $`0`-chain of $`L(x, y)`
+represents the fundamental class of $`L(x, y)` relative to its boundary for the orientation by the
+signs of the trajectories, in normalized cubical homology, exactly when it gives every trajectory
+$`u` its sign $`\varepsilon(u)` for the orientations {lean}`𝔬` of the unstable manifolds. This is
+the integral form of the fundamental chains of the spaces of index difference one in Barraud,
+Damian, Humilière and Oancea's representing chain systems. -/
 theorem isCubicalRepresentative_cubicalFundamentalClassRel_rigidTrajectoryOrientation_iff
     (a : NormalizedCubicalChain (TopCat.of (hX.morseBrokenTrajectorySpace c x y)) ℤ 0) :
     -- The rigid trajectory space is finite, hence compact.

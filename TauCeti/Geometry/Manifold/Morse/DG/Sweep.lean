@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Sweep
 public import TauCeti.Geometry.Manifold.Morse.DG.BarraudCornea
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sweep of the evaluated trajectories
 
-Let `X` be an adapted pseudo-gradient of a Morse function `f` on a compact manifold `M`, and
-evaluate its trajectories into the Moore loops of a space `Y` at `y₀` through a map `θ : M → Y`
-sending every critical point to `y₀` (`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`). The
-evaluated trajectories from `x` to `y`, read as Moore paths from `y₀`, have a sweep
-(`TauCeti.MoorePathFrom.sweep`), a map `I × L(x, y) → Y` sending both ends of the interval to `y₀`.
-This file computes it: at `(t, w)` it is `θ` of the point of the Moore path of `w`, parametrized
-by the values of `f`, at the fraction `t` of its duration.
+Let $`X` be an adapted pseudo-gradient of a Morse function $`f` on a compact manifold $`M`, and
+evaluate its trajectories into the Moore loops of a space $`Y` at $`y_0` through a map
+$`\theta : M \to Y` sending every critical point to $`y_0`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseLoopEvaluation`). The evaluated trajectories from $`x`
+to $`y`, read as Moore paths from $`y_0`, have a sweep ({name}`TauCeti.MoorePathFrom.sweep`), a map
+$`I \times L(x, y) \to Y` sending both ends of the interval to $`y_0`. This file computes it: at
+$`(t, w)` it is $`\theta` of the point of the Moore path of $`w`, parametrized by the values of
+$`f`, at the fraction $`t` of its duration.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.sweep_toMoorePathFrom_comp_morseLoopEvaluation_apply`: the sweep
-  of the evaluated trajectories.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.sweep_toMoorePathFrom_comp_morseLoopEvaluation_apply`:
+  the sweep of the evaluated trajectories.
 -/
 
 public section
@@ -47,9 +51,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Y : Type u} [TopologicalSpace Y] {y₀ : Y} {θ : C(M, Y)}
   (hθ : ∀ x : criticalPoints 𝓘(ℝ, E) f, θ x = y₀)
 
-/-- **The sweep of the evaluated trajectories.** At `(t, w)`, the sweep of the Moore loops of the
-trajectories from `x` to `y` is `θ` of the point of the Moore path of `w`, parametrized by the
-values of `f`, at the fraction `t` of its duration. -/
+/-- *The sweep of the evaluated trajectories.* At $`(t, w)`, the sweep of the Moore loops of the
+trajectories from {lean}`x` to {lean}`y` is {lean}`θ` of the point of the Moore path of {lean}`w`,
+parametrized by the values of {lean}`f`, at the fraction {lean}`t` of its duration. -/
 theorem sweep_toMoorePathFrom_comp_morseLoopEvaluation_apply (x y : criticalPoints 𝓘(ℝ, E) f)
     (t : ULift.{u} (I^(Fin 1)))
     (w : hX.morseBrokenTrajectorySpace c x y) :

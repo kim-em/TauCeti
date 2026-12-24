@@ -8,41 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Unbroken
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Boundary
 public import TauCeti.Geometry.Manifold.Morse.Sphere.TrajectorySpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representing chain systems of the height function on the sphere
 
-For every pseudo-gradient adapted to the height function `sphereHeight v` on the unit sphere `Sⁿ`,
-every trajectory space has empty boundary
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`), and
-the one from the north pole `v` to the south pole `-v` is a sphere `Sⁿ⁻¹`
-(`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`). So
-the results of `TauCeti.Geometry.Manifold.Morse.DG.Unbroken` on Morse functions without broken
-trajectories apply in every dimension: representing chain systems exist
-(`exists_isRepresenting_sphereHeight`), with coefficients in a commutative ring whose only unit
-is `1` also for the fundamental classes of the trajectory spaces
-(`exists_isRepresenting_of_subsingleton_units_sphereHeight`), their DG Morse complexes do not
-depend on the choice (`nonempty_dgMorseComplex_iso_sphereHeight`), and the chain of every
-twisting chain system is a cycle (`cubicalChainDifferential_chain_sphereHeight_eq_zero`): on
-`L(v, -v)` it is an `(n - 1)`-cycle of `Sⁿ⁻¹`. Its push-forward to the Moore loops of `Sⁿ`, the
-entry of the Barraud–Cornea cocycle from the north pole to the south pole, is then an
-`(n - 1)`-cycle of loops, along which the DG Morse differential attaches the north pole to the
-south pole. Brown's model of the sphere (`TauCeti.sphereCellCocycle`) attaches its top cell along
-the attaching cycle `TauCeti.sphereAttachingCycle` instead, and the class of the evaluated cycle
-in `Hₙ₋₁(ΩSⁿ)` is what relates the two.
+For every pseudo-gradient adapted to the height function $`\operatorname{sphereHeight}(v)` on the
+unit sphere $`S^n`, every trajectory space has empty boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty`),
+and the one from the north pole $`v` to the south pole $`-v` is a sphere $`S^{n-1}`
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_homeomorph_morseBrokenTrajectorySpace_sphereHeight`).
+So the results of {module}`TauCeti.Geometry.Manifold.Morse.DG.Unbroken` on Morse functions without
+broken trajectories apply in every dimension: representing chain systems exist
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_sphereHeight)}`exists_isRepresenting_sphereHeight`),
+with coefficients in a commutative ring whose only unit is $`1` also for the fundamental classes of
+the trajectory spaces
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_of_subsingleton_units_sphereHeight)}`exists_isRepresenting_of_subsingleton_units_sphereHeight`),
+their DG Morse complexes do not depend on the choice
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_dgMorseComplex_iso_sphereHeight)}`nonempty_dgMorseComplex_iso_sphereHeight`),
+and the chain of every twisting chain system is a cycle
+({forward (full := TauCeti.IsAdaptedPseudoGradient.cubicalChainDifferential_chain_sphereHeight_eq_zero)}`cubicalChainDifferential_chain_sphereHeight_eq_zero`):
+on $`L(v, -v)` it is an $`(n - 1)`-cycle of $`S^{n-1}`. Its push-forward to the Moore loops of
+$`S^n`, the entry of the Barraud–Cornea cocycle from the north pole to the south pole, is then an
+$`(n - 1)`-cycle of loops, along which the DG Morse differential attaches the north pole to the
+south pole. Brown's model of the sphere
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution")}`TauCeti.sphereCellCocycle`)
+attaches its top cell along the attaching cycle
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Basic")}`TauCeti.sphereAttachingCycle`
+instead, and the class of the evaluated cycle in $`H_{n-1}(\Omega S^n)` is what relates the two.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `exists_isRepresenting_sphereHeight`: representing chain systems exist in every dimension.
-* `exists_isRepresenting_of_subsingleton_units_sphereHeight`: the fundamental classes of the
-  trajectory spaces are represented by a twisting chain system, in every dimension, when `1` is
-  the only unit.
-* `nonempty_homotopy_sphereHeight`: representing chain systems of the same classes are homotopic.
-* `nonempty_dgMorseComplex_iso_sphereHeight`: and their DG Morse complexes are isomorphic.
-* `cubicalChainDifferential_chain_sphereHeight_eq_zero`: the chains of every twisting chain system
-  are cycles.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_sphereHeight)}`exists_isRepresenting_sphereHeight`:
+  representing chain systems exist in every dimension.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_isRepresenting_of_subsingleton_units_sphereHeight)}`exists_isRepresenting_of_subsingleton_units_sphereHeight`:
+  the fundamental classes of the trajectory spaces are represented by a twisting chain system, in
+  every dimension, when $`1` is the only unit.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_homotopy_sphereHeight)}`nonempty_homotopy_sphereHeight`:
+  representing chain systems of the same classes are homotopic.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_dgMorseComplex_iso_sphereHeight)}`nonempty_dgMorseComplex_iso_sphereHeight`:
+  and their DG Morse complexes are isomorphic.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.cubicalChainDifferential_chain_sphereHeight_eq_zero)}`cubicalChainDifferential_chain_sphereHeight_eq_zero`:
+  the chains of every twisting chain system are cycles.
 
 ## References
 
@@ -81,7 +92,7 @@ include hc hdense
 omit hc hdense [Fintype (criticalPoints (𝓡 n) (sphereHeight v))] in
 /-- Every trajectory space of the height function on the sphere has empty boundary, in the form
 of the hypothesis of
-`exists_isRepresenting_of_forall_morseBrokenTrajectorySpaceBoundary_eq_empty`. -/
+{name}`exists_isRepresenting_of_forall_morseBrokenTrajectorySpaceBoundary_eq_empty`. -/
 private theorem forall_morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty
     (x y : criticalPoints (𝓡 n) (sphereHeight v)) :
     hX.morseBrokenTrajectorySpaceBoundary c x y = ∅ :=
@@ -89,10 +100,11 @@ private theorem forall_morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty
     (mem_criticalPoints_iff_mfderiv_eq_zero.1 x.property)
     (mem_criticalPoints_iff_mfderiv_eq_zero.1 y.property)
 
-/-- **Representing chain systems of the height function on the sphere exist** in every dimension:
-for every pseudo-gradient adapted to the height function on `Sⁿ`, every family of classes of
-`H_{ind x - ind y - 1}(L(x, y), ∂L(x, y); k)`, such as a fundamental class of the trajectory space
-`L(v, -v) ≅ Sⁿ⁻¹`, is represented by a twisting chain system. -/
+/-- *Representing chain systems of the height function on the sphere exist* in every dimension: for
+every pseudo-gradient adapted to the height function on $`S^n`, every family of classes of
+$`H_{\operatorname{ind}(x) - \operatorname{ind}(y) - 1}(L(x, y), \partial L(x, y); k)`, such as a
+fundamental class of the trajectory space $`L(v, -v) \cong S^{n-1}`, is represented by a twisting
+chain system. -/
 theorem exists_isRepresenting_sphereHeight
     (μ : ∀ x y : criticalPoints (𝓡 n) (sphereHeight v),
       ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c x y))
@@ -113,7 +125,7 @@ theorem exists_isRepresenting_sphereHeight
   exists_isRepresenting_of_forall_morseBrokenTrajectorySpaceBoundary_eq_empty hc hdense
     (fun x y _ ↦ forall_morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty hX x y) μ
 
-/-- **Representing chain systems of the height function on the sphere are unique up to homotopy**
+/-- *Representing chain systems of the height function on the sphere are unique up to homotopy*
 in every dimension: two twisting chain systems on its trajectory spaces representing the same
 classes are joined by a homotopy of twisting chain systems. -/
 theorem nonempty_homotopy_sphereHeight
@@ -142,8 +154,8 @@ theorem nonempty_homotopy_sphereHeight
   nonempty_homotopy_of_forall_morseBrokenTrajectorySpaceBoundary_eq_empty hc hdense
     (fun x y _ ↦ forall_morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty hX x y) hS hS'
 
-/-- **The DG Morse complex of the height function on the sphere does not depend on the
-representing chain system**, in every dimension: two twisting chain systems representing the same
+/-- *The DG Morse complex of the height function on the sphere does not depend on the
+representing chain system*, in every dimension: two twisting chain systems representing the same
 classes give isomorphic DG Morse complexes, with coefficients in any DG local system. -/
 theorem nonempty_dgMorseComplex_iso_sphereHeight
     {μ : ∀ x y : criticalPoints (𝓡 n) (sphereHeight v),
@@ -175,11 +187,11 @@ theorem nonempty_dgMorseComplex_iso_sphereHeight
     (fun x y _ ↦ forall_morseBrokenTrajectorySpaceBoundary_sphereHeight_eq_empty hX x y)
     (isMorseSmale_sphereHeight hX) (isMorse_sphereHeight v) hS hS' hθ 𝓕
 
-/-- **The chains of a twisting chain system of the height function on the sphere are cycles.** No
-trajectory of the height function breaks, so the twisting equation reads `∂ s x y = 0`. On the
-trajectory space `L(v, -v) ≅ Sⁿ⁻¹` from the north pole to the south pole the chain is an
-`(n - 1)`-cycle; a representing chain system takes there a cycle representing a given class of
-`Hₙ₋₁(L(v, -v))`. -/
+/-- *The chains of a twisting chain system of the height function on the sphere are cycles.* No
+trajectory of the height function breaks, so the twisting equation reads $`\partial s x y = 0`. On
+the trajectory space $`L(v, -v) \cong S^{n-1}` from the north pole to the south pole the chain is an
+$`(n - 1)`-cycle; a representing chain system takes there a cycle representing a given class of
+$`H_{n-1}(L(v, -v))`. -/
 theorem cubicalChainDifferential_chain_sphereHeight_eq_zero {R : Type*} [CommRing R]
     (S : TwistingChainSystem
       (M := fun x y : criticalPoints (𝓡 n) (sphereHeight v) ↦
@@ -210,11 +222,11 @@ variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fintype (criticalPoints (𝓡 n) (sphereHeight v))] (k : Type) [CommRing k] [Subsingleton kˣ]
 include hdense
 
-/-- **Representing chain systems of the fundamental classes on the sphere.** For every
-pseudo-gradient adapted to the height function on `Sⁿ`, and coefficients in a commutative ring
-`k` whose only unit is `1`, such as `ZMod 2`, every trajectory space `L(x, y)` with
-`ind y < ind x` has its fundamental class `μ x y` relative to the boundary, and some twisting
-chain system represents these classes, in every dimension. -/
+/-- *Representing chain systems of the fundamental classes on the sphere.* For every pseudo-gradient
+adapted to the height function on $`S^n`, and coefficients in a commutative ring {lean}`k` whose
+only unit is $`1`, such as {lean}`ZMod 2`, every trajectory space $`L(x, y)` with
+$`\operatorname{ind}(y) < \operatorname{ind}(x)` has its fundamental class $`\mu x y` relative to
+the boundary, and some twisting chain system represents these classes, in every dimension. -/
 theorem exists_isRepresenting_of_subsingleton_units_sphereHeight :
     ∃ μ : ∀ x y : criticalPoints (𝓡 n) (sphereHeight v),
         ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c x y))

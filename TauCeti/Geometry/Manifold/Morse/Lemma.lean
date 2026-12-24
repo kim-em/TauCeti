@@ -13,66 +13,71 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Analysis.Calculus.Morse.LocalNormalForm
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Morse lemma on a smooth manifold
 
-At a nondegenerate critical point `x` of a smooth function `f` on a boundaryless smooth manifold
-modelled on a finite-dimensional real normed space `E`, there is a chart of the maximal atlas,
-centred at `x`, in which `f` is a nondegenerate quadratic form: after a linear change of
-coordinates `L : E ≃ (Fin n → ℝ)`,
+At a nondegenerate critical point $`x` of a smooth function $`f` on a boundaryless smooth manifold
+modelled on a finite-dimensional real normed space $`E`, there is a chart of the maximal atlas,
+centred at $`x`, in which $`f` is a nondegenerate quadratic form: after a linear change of
+coordinates $`L : E \simeq (\operatorname{Fin}(n) \to \mathbb{R})`,
 
-`f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²`, with every `wᵢ = ±1`,
+$`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2`, with every $`w_i = \pm1`,
 
-and the number of negative weights is the manifold Morse index of `f` at `x`. Such a chart is
-recorded as a `TauCeti.MorseChart`. It is a Morse–Bott chart (`TauCeti.MorseBottChart`) all of
-whose weights are nonzero, so the chart calculus of Morse–Bott charts (the quadratic normal form
-`TauCeti.MorseBottChart.quadratic`, its derivative, and the smoothness of `f` on the chart) applies
-to it. A Morse chart puts the function in quadratic form; it is
-used to choose an adapted pseudo-gradient field that is linear near the critical point, whose
-stable and unstable manifolds are then studied.
+and the number of negative weights is the manifold Morse index of $`f` at $`x`. Such a chart is
+recorded as a {forward}`TauCeti.MorseChart`. It is a Morse–Bott chart
+({name}`TauCeti.MorseBottChart`) all of whose weights are nonzero, so the chart calculus of
+Morse–Bott charts (the quadratic normal form {name}`TauCeti.MorseBottChart.quadratic`, its
+derivative, and the smoothness of $`f` on the chart) applies to it. A Morse chart puts the function
+in quadratic form; it is used to choose an adapted pseudo-gradient field that is linear near the
+critical point, whose stable and unstable manifolds are then studied.
 
 ## Main declarations
 
-* `TauCeti.MorseChart`: a chart centred at a critical point in which the function is a diagonal
-  nondegenerate quadratic form.
-* `TauCeti.MorseChart.ext`: a Morse chart is determined by its chart, coordinates and weights.
-* `TauCeti.MorseChart.restr`: the restriction of a Morse chart to an open neighbourhood of its
-  centre.
-* `TauCeti.MorseChart.splitCoord`: the coordinates of a Morse chart, split by the sign of the
-  weight.
-* `TauCeti.MorseChart.splitCoordL`: the split coordinates as a continuous linear equivalence of
-  the model.
-* `TauCeti.MorseChart.continuousAt_splitCoord_coord_toChart` and
-  `TauCeti.MorseChart.continuousAt_toChart_symm_coord_symm_splitCoord_symm`: the split coordinates
-  of the points of the chart, and the points of the chart with given split coordinates, depend
-  continuously on each other.
-* `TauCeti.MorseChart.max_norm_fst_norm_snd_splitCoord`: the sup norm of the coordinates is the
-  larger of the norms of the two factors of the split coordinates.
-* `TauCeti.MorseChart.norm_fst_splitCoord_eq_norm_of_snd_eq_zero`,
-  `TauCeti.MorseChart.norm_snd_splitCoord_eq_norm_of_fst_eq_zero`: on a coordinate plane, the sup
-  norm of the coordinates is the norm of the other factor of the split coordinates.
-* `TauCeti.MorseChart.apply_toChart_symm_coord_symm_splitCoord_symm`: the Morse normal form in
-  split coordinates.
-* `TauCeti.MorseChart.lt_apply_of_norm_fst_eq`, `TauCeti.MorseChart.apply_lt_of_norm_snd_eq`: `f`
-  is above `f x` where the contracting split coordinate dominates and below `f x` where the
-  expanding one dominates.
-* `TauCeti.MorseChart.finrank_snd_splitCoord` and
-  `TauCeti.MorseChart.finrank_fst_splitCoord_add_manifoldMorseIndex`: the expanding factor of the
-  split coordinates has dimension the Morse index, and the contracting factor the complementary
-  dimension.
-* `TauCeti.MorseChart.toMorseBottChart_restr` and `TauCeti.MorseChart.toMorseBottChart_neg`: the
-  underlying Morse–Bott chart of a restricted or negated Morse chart.
-* `TauCeti.MorseChart.neg`: a Morse chart for `f` is a Morse chart for `-f`, with the opposite
+* {forward}`TauCeti.MorseChart`: a chart centred at a critical point in which the function is a
+  diagonal nondegenerate quadratic form.
+* {forward}`TauCeti.MorseChart.ext`: a Morse chart is determined by its chart, coordinates and
   weights.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.nonempty_morseChart`: the Morse lemma on a
+* {forward}`TauCeti.MorseChart.restr`: the restriction of a Morse chart to an open neighbourhood of
+  its centre.
+* {forward}`TauCeti.MorseChart.splitCoord`: the coordinates of a Morse chart, split by the sign of
+  the weight.
+* {forward}`TauCeti.MorseChart.splitCoordL`: the split coordinates as a continuous linear
+  equivalence of the model.
+* {forward}`TauCeti.MorseChart.continuousAt_splitCoord_coord_toChart` and
+  {forward}`TauCeti.MorseChart.continuousAt_toChart_symm_coord_symm_splitCoord_symm`: the split
+  coordinates of the points of the chart, and the points of the chart with given split coordinates,
+  depend continuously on each other.
+* {forward}`TauCeti.MorseChart.max_norm_fst_norm_snd_splitCoord`: the sup norm of the coordinates is
+  the larger of the norms of the two factors of the split coordinates.
+* {forward}`TauCeti.MorseChart.norm_fst_splitCoord_eq_norm_of_snd_eq_zero`,
+  {forward}`TauCeti.MorseChart.norm_snd_splitCoord_eq_norm_of_fst_eq_zero`: on a coordinate plane,
+  the sup norm of the coordinates is the norm of the other factor of the split coordinates.
+* {forward}`TauCeti.MorseChart.apply_toChart_symm_coord_symm_splitCoord_symm`: the Morse normal form
+  in split coordinates.
+* {forward}`TauCeti.MorseChart.lt_apply_of_norm_fst_eq`,
+  {forward}`TauCeti.MorseChart.apply_lt_of_norm_snd_eq`: $`f` is above $`f(x)` where the contracting
+  split coordinate dominates and below $`f(x)` where the expanding one dominates.
+* {forward}`TauCeti.MorseChart.finrank_snd_splitCoord` and
+  {forward}`TauCeti.MorseChart.finrank_fst_splitCoord_add_manifoldMorseIndex`: the expanding factor
+  of the split coordinates has dimension the Morse index, and the contracting factor the
+  complementary dimension.
+* {forward}`TauCeti.MorseChart.toMorseBottChart_restr` and
+  {forward}`TauCeti.MorseChart.toMorseBottChart_neg`: the underlying Morse–Bott chart of a
+  restricted or negated Morse chart.
+* {forward}`TauCeti.MorseChart.neg`: a Morse chart for $`f` is a Morse chart for $`-f`, with the
+  opposite weights.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.nonempty_morseChart`: the Morse lemma on a
   manifold, for a function smooth near the critical point.
-* `TauCeti.IsMorse.nonempty_morseChart`: every critical point of a Morse function has a Morse
-  chart.
+* {forward}`TauCeti.IsMorse.nonempty_morseChart`: every critical point of a Morse function has a
+  Morse chart.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Theorem 1.3.1.
 -/
 
@@ -88,10 +93,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : M → ℝ} {x : M}
 
 variable (E) in
-/-- A **Morse chart** for `f` at `x`: a chart of the maximal atlas, centred at `x`, together with
-a linear change of coordinates `L : E ≃ (Fin n → ℝ)` and weights `wᵢ = ±1`, such that on the source
-of the chart `f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²`. The number of negative weights is the manifold
-Morse index of `f` at `x`. It is a Morse–Bott chart all of whose weights are nonzero. -/
+/-- A *Morse chart* for {lean}`f` at {lean}`x`: a chart of the maximal atlas, centred at {lean}`x`,
+together with a linear change of coordinates $`L : E \simeq (\operatorname{Fin}(n) \to \mathbb{R})`
+and weights $`w_i = \pm1`, such that on the source of the chart
+$`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2`. The number of negative weights is the manifold
+Morse index of {lean}`f` at {lean}`x`. It is a Morse–Bott chart all of whose weights are nonzero. -/
 structure MorseChart (f : M → ℝ) (x : M) extends MorseBottChart E f x where
   weight_eq_neg_one_or_eq_one : ∀ i, weight i = -1 ∨ weight i = 1
   weight_eq_neg_one_or_eq_zero_or_eq_one i := (weight_eq_neg_one_or_eq_one i).imp_right .inr
@@ -99,7 +105,7 @@ structure MorseChart (f : M → ℝ) (x : M) extends MorseBottChart E f x where
 
 namespace MorseChart
 
-/-- **Extensionality of Morse charts**: two Morse charts at the same point with the same chart,
+/-- *Extensionality of Morse charts*: two Morse charts at the same point with the same chart,
 coordinates and weights are equal, their other fields being propositions. -/
 @[ext]
 theorem ext {φ ψ : MorseChart E f x} (h₁ : φ.toChart = ψ.toChart) (h₂ : φ.coord = ψ.coord)
@@ -111,8 +117,8 @@ theorem ext {φ ψ : MorseChart E f x} (h₁ : φ.toChart = ψ.toChart) (h₂ : 
   cases h₃
   rfl
 
-/-- The restriction of a Morse chart to an open neighbourhood `s` of its centre: the chart is
-restricted to `s`, and the coordinates and weights are unchanged. -/
+/-- The restriction of a Morse chart to an open neighbourhood {lean}`s` of its centre: the chart is
+restricted to {lean}`s`, and the coordinates and weights are unchanged. -/
 noncomputable def restr (φ : MorseChart E f x) {s : Set M} (hs : IsOpen s) (hx : x ∈ s) :
     MorseChart E f x where
   toMorseBottChart := φ.toMorseBottChart.restr hs hx
@@ -151,16 +157,16 @@ theorem restr_source : (φ.restr hs hx).toChart.source = φ.toChart.source ∩ s
 theorem weight_ne_zero (i : Fin (Module.finrank ℝ E)) : φ.weight i ≠ 0 := by
   rcases φ.weight_eq_neg_one_or_eq_one i with hi | hi <;> norm_num [hi]
 
-/-- A coordinate of a Morse chart has weight different from `1` exactly when it has negative
+/-- A coordinate of a Morse chart has weight different from $`1` exactly when it has negative
 weight. -/
 theorem weight_ne_one_iff (i : Fin (Module.finrank ℝ E)) : ¬φ.weight i = 1 ↔ φ.weight i < 0 := by
   rcases φ.weight_eq_neg_one_or_eq_one i with hi | hi <;> norm_num [hi]
 
-/-- A coordinate of a Morse chart has weight `1` exactly when it has positive weight. -/
+/-- A coordinate of a Morse chart has weight $`1` exactly when it has positive weight. -/
 theorem weight_eq_one_iff (i : Fin (Module.finrank ℝ E)) : φ.weight i = 1 ↔ 0 < φ.weight i := by
   rcases φ.weight_eq_neg_one_or_eq_one i with hi | hi <;> norm_num [hi]
 
-/-- Every weight of a Morse chart at a point of Morse index `0` is `1`. -/
+/-- Every weight of a Morse chart at a point of Morse index $`0` is $`1`. -/
 theorem weight_eq_one_of_manifoldMorseIndex_eq_zero (h : manifoldMorseIndex 𝓘(ℝ, E) f x = 0)
     (i : Fin (Module.finrank ℝ E)) : φ.weight i = 1 := by
   have hempty : {i | φ.weight i < 0} = ∅ :=
@@ -168,8 +174,8 @@ theorem weight_eq_one_of_manifoldMorseIndex_eq_zero (h : manifoldMorseIndex 𝓘
   by_contra hi
   exact (Set.eq_empty_iff_forall_notMem.1 hempty) i ((φ.weight_ne_one_iff i).1 hi)
 
-/-- The **split coordinates** of a Morse chart: the pair formed by the coordinates of positive
-weight and the remaining coordinates, of weight `-1`. Each factor carries the sup norm. -/
+/-- The *split coordinates* of a Morse chart: the pair formed by the coordinates of positive
+weight and the remaining coordinates, of weight $`-1`. Each factor carries the sup norm. -/
 noncomputable def splitCoord :
     (Fin (Module.finrank ℝ E) → ℝ) ≃ₗ[ℝ]
       WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ)) :=
@@ -197,8 +203,8 @@ theorem splitCoord_symm_apply
   simp [splitCoord]
 
 /-- The sup norm of the coordinates of a Morse chart is the larger of the norms of the two factors
-of the split coordinates. So the coordinate cube `‖z‖ ≤ ε` is the box `‖u‖ ≤ ε, ‖v‖ ≤ ε` of the
-split model. -/
+of the split coordinates. So the coordinate cube $`\|z\| \le \varepsilon` is the box
+$`\|u\| \le \varepsilon, \|v\| \le \varepsilon` of the split model. -/
 theorem max_norm_fst_norm_snd_splitCoord (z : Fin (Module.finrank ℝ E) → ℝ) :
     max ‖(φ.splitCoord z).fst‖ ‖(φ.splitCoord z).snd‖ = ‖z‖ := by
   refine le_antisymm (max_le ?_ ?_) ?_
@@ -211,13 +217,13 @@ theorem max_norm_fst_norm_snd_splitCoord (z : Fin (Module.finrank ℝ E) → ℝ
     · exact le_max_of_le_left (by simpa using norm_le_pi_norm (φ.splitCoord z).fst ⟨i, hi⟩)
     · exact le_max_of_le_right (by simpa using norm_le_pi_norm (φ.splitCoord z).snd ⟨i, hi⟩)
 
-/-- On the stable plane `v = 0` of the split coordinates of a Morse chart, the sup norm of the
+/-- On the stable plane $`v = 0` of the split coordinates of a Morse chart, the sup norm of the
 coordinates is the norm of the contracting factor. -/
 theorem norm_fst_splitCoord_eq_norm_of_snd_eq_zero {z : Fin (Module.finrank ℝ E) → ℝ}
     (hz : (φ.splitCoord z).snd = 0) : ‖(φ.splitCoord z).fst‖ = ‖z‖ := by
   rw [← φ.max_norm_fst_norm_snd_splitCoord, hz, norm_zero, max_eq_left (norm_nonneg _)]
 
-/-- On the unstable plane `u = 0` of the split coordinates of a Morse chart, the sup norm of the
+/-- On the unstable plane $`u = 0` of the split coordinates of a Morse chart, the sup norm of the
 coordinates is the norm of the expanding factor. -/
 theorem norm_snd_splitCoord_eq_norm_of_fst_eq_zero {z : Fin (Module.finrank ℝ E) → ℝ}
     (hz : (φ.splitCoord z).fst = 0) : ‖(φ.splitCoord z).snd‖ = ‖z‖ := by
@@ -244,8 +250,8 @@ theorem finrank_fst_splitCoord_add_manifoldMorseIndex :
 
 section SplitBox
 
-/-- **The Morse normal form in split coordinates.** At the point with split coordinates `(u, v)`,
-`f = f x + (Σᵢ uᵢ² - Σⱼ vⱼ²) / 2`. -/
+/-- *The Morse normal form in split coordinates.* At the point with split coordinates $`(u, v)`,
+$`f = f x + (\Sigma_i u_i^2 - \Sigma_j v_j^2) / 2`. -/
 theorem apply_toChart_symm_coord_symm_splitCoord_symm
     {z : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ))}
     (hz : φ.coord.symm (φ.splitCoord.symm z) ∈ φ.toChart.target) :
@@ -300,8 +306,8 @@ theorem splitCoord_coord_toChart_toChart_symm_coord_symm_splitCoord_symm
       z := by
   rw [φ.toChart.right_inv hz, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
 
-/-- **Above the critical value on the entrance face.** At a point of the chart whose contracting
-split coordinate has norm `ε` and whose expanding one is small, `f` exceeds `f x`. -/
+/-- *Above the critical value on the entrance face.* At a point of the chart whose contracting split
+coordinate has norm {lean}`ε` and whose expanding one is small, {lean}`f` exceeds {lean}`f x`. -/
 theorem lt_apply_of_norm_fst_eq {ε : ℝ}
     {z : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ))}
     (hz : φ.coord.symm (φ.splitCoord.symm z) ∈ φ.toChart.target) (hfst : ‖z.fst‖ = ε)
@@ -322,8 +328,9 @@ theorem lt_apply_of_norm_fst_eq {ε : ℝ}
   rw [hfst] at h₁
   nlinarith [mul_le_mul_of_nonneg_right hcard (sq_nonneg ‖z.snd‖)]
 
-/-- **Below the critical value on the exit face.** At a point of the chart whose expanding split
-coordinate has norm `ε` and whose contracting one is small, `f` is less than `f x`. -/
+/-- *Below the critical value on the exit face.* At a point of the chart whose expanding split
+coordinate has norm {lean}`ε` and whose contracting one is small, {lean}`f` is less than
+{lean}`f x`. -/
 theorem apply_lt_of_norm_snd_eq {ε : ℝ}
     {z : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ))}
     (hz : φ.coord.symm (φ.splitCoord.symm z) ∈ φ.toChart.target) (hsnd : ‖z.snd‖ = ε)
@@ -346,8 +353,8 @@ theorem apply_lt_of_norm_snd_eq {ε : ℝ}
 
 end SplitBox
 
-/-- A Morse chart for `f` at a nondegenerate critical point is a Morse chart for `-f`, with the
-opposite weights. -/
+/-- A Morse chart for {lean}`f` at a nondegenerate critical point is a Morse chart for $`-f`, with
+the opposite weights. -/
 noncomputable def neg (h : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x) :
     MorseChart E (-f) x where
   toMorseBottChart := φ.toMorseBottChart.neg
@@ -412,8 +419,8 @@ theorem continuousAt_splitCoord_coord_toChart {y : M} (hy : y ∈ φ.toChart.sou
   (φ.splitCoordL.continuous.continuousAt.comp (φ.toChart.continuousAt hy)).congr
     (.of_forall fun _ ↦ φ.splitCoordL_apply _)
 
-/-- Reading split coordinates back on `M` through a Morse chart is continuous at the coordinates of
-points of the chart. -/
+/-- Reading split coordinates back on {lean}`M` through a Morse chart is continuous at the
+coordinates of points of the chart. -/
 theorem continuousAt_toChart_symm_coord_symm_splitCoord_symm
     {z : WithLp 2 (({i // φ.weight i = 1} → ℝ) × ({i // ¬φ.weight i = 1} → ℝ))}
     (hz : φ.coord.symm (φ.splitCoord.symm z) ∈ φ.toChart.target) :
@@ -426,16 +433,16 @@ end MorseChart
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **The Morse lemma on a manifold.** At a nondegenerate critical point `x` of a function `f`
-that is smooth at every point of a neighbourhood of `x`, on a manifold modelled on a
-finite-dimensional real normed space `E`, there is a Morse chart: a chart `ψ` of the maximal atlas,
-centred at `x`, and a linear change of coordinates `L : E ≃ (Fin n → ℝ)` such that on the source
-of `ψ`
+/-- *The Morse lemma on a manifold.* At a nondegenerate critical point {lean}`x` of a function
+{lean}`f` that is smooth at every point of a neighbourhood of {lean}`x`, on a manifold modelled on a
+finite-dimensional real normed space {lean}`E`, there is a Morse chart: a chart $`\psi` of the
+maximal atlas, centred at {lean}`x`, and a linear change of coordinates
+$`L : E \simeq (\operatorname{Fin}(n) \to \mathbb{R})` such that on the source of $`\psi`
 
-`f y = f x + (1/2) Σᵢ wᵢ (L (ψ y))ᵢ²`,
+$`f y = f x + (1/2) \Sigma_i w_i (L (\psi y))_i^2`,
 
-where every weight `wᵢ` is `-1` or `1` and the number of negative weights is the manifold Morse
-index of `f` at `x`. -/
+where every weight $`w_i` is $`-1` or $`1` and the number of negative weights is the manifold Morse
+index of {lean}`f` at {lean}`x`. -/
 theorem IsManifoldNondegenerateCriticalPoint.nonempty_morseChart
     (hf : ∀ᶠ y in 𝓝 x, ContMDiffAt 𝓘(ℝ, E) 𝓘(ℝ) ∞ f y)
     (h : IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, E) f x) : Nonempty (MorseChart E f x) := by

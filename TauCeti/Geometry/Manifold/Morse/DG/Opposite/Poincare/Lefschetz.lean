@@ -7,77 +7,87 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite.Poincare.Duality
 public import TauCeti.Geometry.Manifold.Morse.DG.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain-level Poincaré–Lefschetz duality for sublevels in DG Morse homology
 
-Let `f` be a Morse function on a compact boundaryless manifold `M` of dimension `n`, `X` a
-pseudo-gradient adapted to `f`, `S` a twisting chain system on the trajectory spaces of `X`, graded
-by the Morse index of `f`, and `b` a real number. For a regular value `b`, the sublevel
-`W = {f ≤ b}` and the superlevel `W' = {f ≥ b}` are compact manifolds with common boundary
-`f⁻¹(b)`, and Lefschetz duality reads `H_k(W, ∂W) ≅ H^{n-k}(W)` and `H_k(W') ≅ H^{n-k}(W', ∂W')`.
-This file proves both at chain level, with coefficients in a DG local system `𝓕`, and assembles
-them with Poincaré duality into an isomorphism of the short exact sequences of the pairs.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M` of dimension $`n`, $`X` a
+pseudo-gradient adapted to $`f`, $`S` a twisting chain system on the trajectory spaces of $`X`,
+graded by the Morse index of $`f`, and $`b` a real number. For a regular value $`b`, the sublevel
+$`W = \{f \le b\}` and the superlevel $`W' = \{f \ge b\}` are compact manifolds with common boundary
+$`f^{-1}(b)`, and Lefschetz duality reads $`H_k(W, \partial W) \cong H^{n-k}(W)` and
+$`H_k(W') \cong H^{n-k}(W', \partial W')`. This file proves both at chain level, with coefficients
+in a DG local system $`\mathcal{F}`, and assembles them with Poincaré duality into an isomorphism of
+the short exact sequences of the pairs.
 
-**The cochain side.** The critical points of `f` above `b` span the strict superlevel DG Morse
-cochain complex (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`), the
-cochains of `M` relative to `W`, and those at or below `b` the sublevel DG Morse cochain complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`), the cochains of `W`; they form a
-short exact sequence
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`).
+*The cochain side.* The critical points of $`f` above $`b` span the strict superlevel DG Morse
+cochain complex ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainComplex`), the
+cochains of $`M` relative to $`W`, and those at or below $`b` the sublevel DG Morse cochain complex
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseSublevelCochainComplex`), the cochains of $`W`; they
+form a short exact sequence
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSuperlevelCochainShortComplex_shortExact`).
 
-**The chain side.** For `-f` and the backward reading `negMorseTwistingChainSystem S` of `S`, the
-critical points with `-f < -b`, that is `f > b`, span the strict sublevel DG Morse complex of `-f`
-at `-b` (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`), whose trajectories lie in
-`W'`, and those with `-b ≤ -f`, that is `f ≤ b`, span its superlevel complex
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`), the DG Morse complex of `W` relative
-to its boundary for the function `-f`.
+*The chain side.* For $`-f` and the backward reading
+$`\operatorname{negMorseTwistingChainSystem}(S)` of $`S`, the critical points with $`-f < -b`, that
+is $`f > b`, span the strict sublevel DG Morse complex of $`-f` at $`-b`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelComplex`), whose trajectories lie in
+$`W'`, and those with $`-b \le -f`, that is $`f \le b`, span its superlevel complex
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelComplex`), the DG Morse complex of $`W`
+relative to its boundary for the function $`-f`.
 
-**Duality.** Chain-level Poincaré duality
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies the DG Morse complex of
-`-f` with the DG Morse cochain complex of `f` shifted by `n`, through the identity of the
-coefficients times `(-1)^(n k)` in degree `k`. It matches the generators, so it restricts to every
-set of critical points to which both the Barraud–Cornea cocycle of `-f` and the cochain cocycle of
-`f` can be restricted (`TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzIso`), again
-as the identity of the coefficients times `(-1)^(n k)` in degree `k`
-(`twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`), with its form on homology
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzHomologyIso`) identifying `H_{-k}`
-of the complex of `-f` with `H^{n+k}` of the cochain complex of `f`. On the two sides of `b` this
-gives
+*Duality.* Chain-level Poincaré duality
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies the DG Morse complex
+of $`-f` with the DG Morse cochain complex of $`f` shifted by $`n`, through the identity of the
+coefficients times $`(-1)^{n k}` in degree $`k`. It matches the generators, so it restricts to every
+set of critical points to which both the Barraud–Cornea cocycle of $`-f` and the cochain cocycle of
+$`f` can be restricted
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzIso`), again as the
+identity of the coefficients times $`(-1)^{n k}` in degree $`k`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply)}`twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`), with its form on homology
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzHomologyIso`) identifying
+$`H_{-k}` of the complex of $`-f` with $`H^{n+k}` of the cochain complex of $`f`. On the two sides
+of $`b` this gives
 
-* `C_*(-f; 𝓕)|_{f > b} ≅ C^{n - *}(f; 𝓕)|_{f > b}`
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelPoincareLefschetzIso`), the chain-level
-  form of `H_k(W') ≅ H^{n-k}(W', ∂W')`;
-* `C_*(-f; 𝓕)|_{f ≤ b} ≅ C^{n - *}(f; 𝓕)|_{f ≤ b}`
-  (`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelPoincareLefschetzIso`), the chain-level form of
-  `H_k(W, ∂W) ≅ H^{n-k}(W)`.
+* $`C_*(-f; \mathcal{F})|_{f > b} \cong C^{n - *}(f; \mathcal{F})|_{f > b}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelPoincareLefschetzIso`), the
+  chain-level form of $`H_k(W') \cong H^{n-k}(W', \partial W')`;
+* $`C_*(-f; \mathcal{F})|_{f \le b} \cong C^{n - *}(f; \mathcal{F})|_{f \le b}`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelPoincareLefschetzIso`), the
+  chain-level form of $`H_k(W, \partial W) \cong H^{n-k}(W)`.
 
 Together with Poincaré duality they form an isomorphism between the short exact sequence of the
-strict sublevel of `-f` at `-b` and the shifted short exact sequence of the strict superlevel
-cochains of `f` at `b`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexPoincareLefschetzIso`). Through
-`HomologicalComplex.HomologySequence.δ_naturality`, such an isomorphism makes the duality
-isomorphisms commute with the connecting maps of the two homology long exact sequences.
+strict sublevel of $`-f` at $`-b` and the shifted short exact sequence of the strict superlevel
+cochains of $`f` at $`b`
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexPoincareLefschetzIso`).
+Through {name}`HomologicalComplex.HomologySequence.δ_naturality`, such an isomorphism makes the
+duality isomorphisms commute with the connecting maps of the two homology long exact sequences.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `dgMorseRestrictPoincareLefschetzIso`: the restriction of chain-level Poincaré duality to a set
-  of critical points, with its form on homology `dgMorseRestrictPoincareLefschetzHomologyIso`.
-* `dgMorseStrictSublevelPoincareLefschetzIso`, `dgMorseSuperlevelPoincareLefschetzIso`: the
-  restrictions to the two sides of `b`.
-* `dgMorseStrictSublevelShortComplexPoincareLefschetzIso`: duality as an isomorphism of short
-  exact sequences.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzIso)}`dgMorseRestrictPoincareLefschetzIso`:
+  the restriction of chain-level Poincaré duality to a set of critical points, with its form on
+  homology
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseRestrictPoincareLefschetzHomologyIso)}`dgMorseRestrictPoincareLefschetzHomologyIso`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelPoincareLefschetzIso)}`dgMorseStrictSublevelPoincareLefschetzIso`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseSuperlevelPoincareLefschetzIso)}`dgMorseSuperlevelPoincareLefschetzIso`:
+  the restrictions to the two sides of $`b`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelShortComplexPoincareLefschetzIso)}`dgMorseStrictSublevelShortComplexPoincareLefschetzIso`:
+  duality as an isomorphism of short exact sequences.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `dgMorseStrictSublevelPoincareLefschetzIso_hom_comp_f`,
-  `dgMorsePoincareDualityIso_hom_comp_g`: the duality isomorphisms commute with the inclusions and
-  the projections of the two pair sequences.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseStrictSublevelPoincareLefschetzIso_hom_comp_f)}`dgMorseStrictSublevelPoincareLefschetzIso_hom_comp_f`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso_hom_comp_g)}`dgMorsePoincareDualityIso_hom_comp_g`:
+  the duality isomorphisms commute with the inclusions and the projections of the two pair
+  sequences.
 
 ## References
 
@@ -115,10 +125,10 @@ variable (hX : IsAdaptedPseudoGradient f X) {c : ι → ℝ} (hf : IsMorse 𝓘(
 
 section Restrict
 
-/-- On a set of critical points of `-f` that both cocycles can be restricted to, the restriction of
-the Barraud–Cornea cocycle of `negMorseTwistingChainSystem S`, graded by the Morse index of `-f`,
-is the restriction of that of `negTwistingChainSystem S`, graded by `-ind`, regraded by the
-dimension. -/
+/-- On a set of critical points of $`-f` that both cocycles can be restricted to, the restriction of
+the Barraud–Cornea cocycle of $`\operatorname{negMorseTwistingChainSystem}(S)`, graded by the Morse
+index of $`-f`, is the restriction of that of $`\operatorname{negTwistingChainSystem}(S)`, graded by
+$`-\operatorname{ind}`, regraded by the dimension. -/
 private theorem restrict_barraudCorneaCocycle_negMorseTwistingChainSystem
     (s : Set (criticalPoints 𝓘(ℝ, E) (-f))) [DecidablePred (· ∈ s)] {h₁ h₂} :
     ((hX.neg hf).barraudCorneaCocycle hf.neg
@@ -162,14 +172,15 @@ variable (t : Set (criticalPoints 𝓘(ℝ, E) (-f))) [DecidablePred (· ∈ t)]
     (hX.barraudCorneaCochainCocycle hf hdense hθ hc S).m x y *
       (hX.barraudCorneaCochainCocycle hf hdense hθ hc S).m y z = 0)
 
-/-- **Poincaré–Lefschetz duality on a set of critical points.** Let `t` be a set of critical points
-of `-f` and `s` the same points read as critical points of `f`, such that the Barraud–Cornea
-cocycle of the backward reading `negMorseTwistingChainSystem S` can be restricted to `t` and the
-Barraud–Cornea cochain cocycle of `S` to `s`. Chain-level Poincaré duality
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) restricts to an isomorphism from the
-twisted complex of the first restriction to that of the second, shifted by the dimension `n` of
-`M`. In degree `k` it is the identity of the coefficients times `(-1)^(n k)`
-(`twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply`). -/
+/-- *Poincaré–Lefschetz duality on a set of critical points.* Let {lean}`t` be a set of critical
+points of $`-f` and {lean}`s` the same points read as critical points of {lean}`f`, such that the
+Barraud–Cornea cocycle of the backward reading $`\operatorname{negMorseTwistingChainSystem}(S)` can
+be restricted to {lean}`t` and the Barraud–Cornea cochain cocycle of {lean}`S` to {lean}`s`.
+Chain-level Poincaré duality ({name}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`)
+restricts to an isomorphism from the twisted complex of the first restriction to that of the second,
+shifted by the dimension $`n` of {lean}`M`. In degree $`k` it is the identity of the coefficients
+times $`(-1)^{n k}`
+({forward}`twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply`). -/
 noncomputable def dgMorseRestrictPoincareLefschetzIso (𝓕 : DGLocalSystem Y y₀ R) :
     TwistingCocycle.twistedCochainComplex
         (((hX.neg hf).barraudCorneaCocycle hf.neg
@@ -203,9 +214,9 @@ noncomputable def dgMorseRestrictPoincareLefschetzIso (𝓕 : DGLocalSystem Y y�
   · simp only [TwistingCocycle.restrict_m, barraudCorneaCochainCocycle_def, TwistingCocycle.map_m,
       Equiv.subtypeEquiv_apply, hX.barraudCorneaCocycle_negTwistingChainSystem_m hf hdense hθ hc S]
 
-/-- **The components of Poincaré–Lefschetz duality on a set of critical points.** In degree `k`,
-`dgMorseRestrictPoincareLefschetzIso` sends a family `g` on the points of `t` to the family
-`(-1)^(n k) • g` on the same points, those of `s`, in degree `k + n`. -/
+/-- *The components of Poincaré–Lefschetz duality on a set of critical points.* In degree {lean}`k`,
+{name}`dgMorseRestrictPoincareLefschetzIso` sends a family {lean}`g` on the points of {lean}`t` to
+the family $`(-1)^{n k} \cdot g` on the same points, those of {lean}`s`, in degree $`k + n`. -/
 theorem twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : (TwistingCocycle.twistedCochainComplex
@@ -237,9 +248,10 @@ theorem twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_ap
       (hX.restrict_barraudCorneaCocycle_negMorseTwistingChainSystem hf hdense hθ hc S _)
       𝓕.isDGRightModule k g)
 
-/-- **The inverse components of Poincaré–Lefschetz duality on a set of critical points.** In
-degree `k`, the inverse of `dgMorseRestrictPoincareLefschetzIso` sends a family `g` on the points
-of `s`, in degree `k + n`, to the family `(-1)^(n k) • g` on the same points, those of `t`. -/
+/-- *The inverse components of Poincaré–Lefschetz duality on a set of critical points.* In degree
+{lean}`k`, the inverse of {name}`dgMorseRestrictPoincareLefschetzIso` sends a family {lean}`g` on
+the points of {lean}`s`, in degree $`k + n`, to the family $`(-1)^{n k} \cdot g` on the same points,
+those of {lean}`t`. -/
 theorem twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_inv_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((TwistingCocycle.twistedCochainComplex
@@ -262,10 +274,11 @@ theorem twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_inv_f_ap
     (TwistingCocycle.twistedCochainComplexXEquiv_twistedCochainComplexIsoOfEquiv_inv_f_apply
       _ _ _ _ _ _)
 
-/-- **Poincaré–Lefschetz duality on a set of critical points, on homology.** The homology in
-degree `k` of the twisted complex of the restriction to `t` of the Barraud–Cornea cocycle of
-`negMorseTwistingChainSystem S` is the cohomology in degree `n + k` of the twisted complex of the
-restriction to `s` of the Barraud–Cornea cochain cocycle of `S`, for `n` the dimension of `M`. -/
+/-- *Poincaré–Lefschetz duality on a set of critical points, on homology.* The homology in degree
+{lean}`k` of the twisted complex of the restriction to {lean}`t` of the Barraud–Cornea cocycle of
+$`\operatorname{negMorseTwistingChainSystem}(S)` is the cohomology in degree $`n + k` of the twisted
+complex of the restriction to {lean}`s` of the Barraud–Cornea cochain cocycle of {lean}`S`, for $`n`
+the dimension of {lean}`M`. -/
 noncomputable def dgMorseRestrictPoincareLefschetzHomologyIso (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
     (TwistingCocycle.twistedCochainComplex
         (((hX.neg hf).barraudCorneaCocycle hf.neg
@@ -284,9 +297,9 @@ noncomputable def dgMorseRestrictPoincareLefschetzHomologyIso (𝓕 : DGLocalSys
     ((HomologicalComplex.homologyFunctor (ModuleCat R) (ComplexShape.up ℤ) 0).shiftIso
       (Module.finrank ℝ E : ℤ) k _ rfl).app _
 
-/-- `dgMorseRestrictPoincareLefschetzHomologyIso` sends the class of a cycle in degree `k` to the
-class of its image under `dgMorseRestrictPoincareLefschetzIso`, read as a cycle in degree `n + k`
-(`CochainComplex.shiftCyclesIso`). -/
+/-- {name}`dgMorseRestrictPoincareLefschetzHomologyIso` sends the class of a cycle in degree
+{lean}`k` to the class of its image under {name}`dgMorseRestrictPoincareLefschetzIso`, read as a
+cycle in degree $`n + k` ({name}`CochainComplex.shiftCyclesIso`). -/
 @[reassoc (attr := simp)]
 theorem homologyπ_dgMorseRestrictPoincareLefschetzHomologyIso_hom
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
@@ -311,13 +324,14 @@ section Sublevel
 
 variable (b : ℝ)
 
-/-- **Poincaré–Lefschetz duality above `b`.** The strict sublevel DG Morse complex of `-f` at
-`-b`, of the backward reading `negMorseTwistingChainSystem S`, on the critical points with
-`f > b`, is isomorphic to the strict superlevel DG Morse cochain complex of `f` at `b`, shifted by
-the dimension `n` of `M`. For a regular value `b` this is the chain-level form of
-`H_k({f ≥ b}) ≅ H^{n-k}({f ≥ b}, f⁻¹(b))`. It is `dgMorseRestrictPoincareLefschetzIso` on these
-points; in degree `k` it is the identity of the coefficients times `(-1)^(n k)`
-(`twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_hom_f_apply`). -/
+/-- *Poincaré–Lefschetz duality above {lean}`b`.* The strict sublevel DG Morse complex of $`-f` at
+$`-b`, of the backward reading $`\operatorname{negMorseTwistingChainSystem}(S)`, on the critical
+points with $`f > b`, is isomorphic to the strict superlevel DG Morse cochain complex of {lean}`f`
+at {lean}`b`, shifted by the dimension $`n` of {lean}`M`. For a regular value {lean}`b` this is the
+chain-level form of $`H_k(\{f \ge b\}) \cong H^{n-k}(\{f \ge b\}, f^{-1}(b))`. It is
+{name}`dgMorseRestrictPoincareLefschetzIso` on these points; in degree $`k` it is the identity of
+the coefficients times $`(-1)^{n k}`
+({forward}`twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_hom_f_apply`). -/
 noncomputable def dgMorseStrictSublevelPoincareLefschetzIso (𝓕 : DGLocalSystem Y y₀ R) :
     (hX.neg hf).dgMorseStrictSublevelComplex hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense
@@ -331,10 +345,10 @@ noncomputable def dgMorseStrictSublevelPoincareLefschetzIso (𝓕 : DGLocalSyste
   hX.dgMorseRestrictPoincareLefschetzIso hf hdense hθ hc S {x | (-f) x < -b} {x | b < f x}
     (fun _ ↦ neg_lt_neg_iff) _ _ 𝓕
 
-/-- **The components of Poincaré–Lefschetz duality above `b`.** In degree `k`,
-`dgMorseStrictSublevelPoincareLefschetzIso` sends a family `g` on the critical points of `-f`
-below `-b` to the family `(-1)^(n k) • g` on the same points, the critical points of `f` above
-`b`, in degree `k + n` of the strict superlevel DG Morse cochain complex. -/
+/-- *The components of Poincaré–Lefschetz duality above {lean}`b`.* In degree {lean}`k`,
+{name}`dgMorseStrictSublevelPoincareLefschetzIso` sends a family {lean}`g` on the critical points of
+$`-f` below $`-b` to the family $`(-1)^{n k} \cdot g` on the same points, the critical points of
+{lean}`f` above {lean}`b`, in degree $`k + n` of the strict superlevel DG Morse cochain complex. -/
 theorem twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_hom_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.neg hf).dgMorseStrictSublevelComplex hf.neg
@@ -354,10 +368,10 @@ theorem twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_ho
   hX.twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply hf hdense hθ hc
     S _ _ _ _ _ 𝓕 k g
 
-/-- **The inverse components of Poincaré–Lefschetz duality above `b`.** In degree `k`, the inverse
-of `dgMorseStrictSublevelPoincareLefschetzIso` sends a family `g` on the critical points of `f`
-above `b`, in degree `k + n` of the strict superlevel DG Morse cochain complex, to the family
-`(-1)^(n k) • g` on the critical points of `-f` below `-b`. -/
+/-- *The inverse components of Poincaré–Lefschetz duality above {lean}`b`.* In degree {lean}`k`, the
+inverse of {name}`dgMorseStrictSublevelPoincareLefschetzIso` sends a family {lean}`g` on the
+critical points of {lean}`f` above {lean}`b`, in degree $`k + n` of the strict superlevel DG Morse
+cochain complex, to the family $`(-1)^{n k} \cdot g` on the critical points of $`-f` below $`-b`. -/
 theorem twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_inv_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.dgMorseStrictSuperlevelCochainComplex hf hdense hθ hc S b 𝓕)⟦(Module.finrank ℝ E :
@@ -372,13 +386,14 @@ theorem twistedCochainComplexXEquiv_dgMorseStrictSublevelPoincareLefschetzIso_in
   hX.twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_inv_f_apply hf hdense hθ hc
     S _ _ _ _ _ 𝓕 k g
 
-/-- **Poincaré–Lefschetz duality below `b`.** The superlevel DG Morse complex of `-f` at `-b`, of
-the backward reading `negMorseTwistingChainSystem S`, on the critical points with `f ≤ b`, is
-isomorphic to the sublevel DG Morse cochain complex of `f` at `b`, shifted by the dimension `n` of
-`M`. For a regular value `b` this is the chain-level form of
-`H_k({f ≤ b}, f⁻¹(b)) ≅ H^{n-k}({f ≤ b})`. It is `dgMorseRestrictPoincareLefschetzIso` on these
-points; in degree `k` it is the identity of the coefficients times `(-1)^(n k)`
-(`twistedCochainComplexXEquiv_dgMorseSuperlevelPoincareLefschetzIso_hom_f_apply`). -/
+/-- *Poincaré–Lefschetz duality below {lean}`b`.* The superlevel DG Morse complex of $`-f` at $`-b`,
+of the backward reading $`\operatorname{negMorseTwistingChainSystem}(S)`, on the critical points
+with $`f \le b`, is isomorphic to the sublevel DG Morse cochain complex of {lean}`f` at {lean}`b`,
+shifted by the dimension $`n` of {lean}`M`. For a regular value {lean}`b` this is the chain-level
+form of $`H_k(\{f \le b\}, f^{-1}(b)) \cong H^{n-k}(\{f \le b\})`. It is
+{name}`dgMorseRestrictPoincareLefschetzIso` on these points; in degree $`k` it is the identity of
+the coefficients times $`(-1)^{n k}`
+({forward}`twistedCochainComplexXEquiv_dgMorseSuperlevelPoincareLefschetzIso_hom_f_apply`). -/
 noncomputable def dgMorseSuperlevelPoincareLefschetzIso (𝓕 : DGLocalSystem Y y₀ R) :
     (hX.neg hf).dgMorseSuperlevelComplex hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense
@@ -391,10 +406,10 @@ noncomputable def dgMorseSuperlevelPoincareLefschetzIso (𝓕 : DGLocalSystem Y 
   hX.dgMorseRestrictPoincareLefschetzIso hf hdense hθ hc S {x | -b ≤ (-f) x} {x | f x ≤ b}
     (fun _ ↦ neg_le_neg_iff) _ _ 𝓕
 
-/-- **The components of Poincaré–Lefschetz duality below `b`.** In degree `k`,
-`dgMorseSuperlevelPoincareLefschetzIso` sends a family `g` on the critical points of `-f` at or
-above `-b` to the family `(-1)^(n k) • g` on the same points, the critical points of `f` at or
-below `b`, in degree `k + n` of the sublevel DG Morse cochain complex. -/
+/-- *The components of Poincaré–Lefschetz duality below {lean}`b`.* In degree {lean}`k`,
+{name}`dgMorseSuperlevelPoincareLefschetzIso` sends a family {lean}`g` on the critical points of
+$`-f` at or above $`-b` to the family $`(-1)^{n k} \cdot g` on the same points, the critical points
+of {lean}`f` at or below {lean}`b`, in degree $`k + n` of the sublevel DG Morse cochain complex. -/
 theorem twistedCochainComplexXEquiv_dgMorseSuperlevelPoincareLefschetzIso_hom_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.neg hf).dgMorseSuperlevelComplex hf.neg
@@ -414,10 +429,10 @@ theorem twistedCochainComplexXEquiv_dgMorseSuperlevelPoincareLefschetzIso_hom_f_
   hX.twistedCochainComplexXEquiv_dgMorseRestrictPoincareLefschetzIso_hom_f_apply hf hdense hθ hc
     S _ _ _ _ _ 𝓕 k g
 
-/-- **The inverse components of Poincaré–Lefschetz duality below `b`.** In degree `k`, the inverse
-of `dgMorseSuperlevelPoincareLefschetzIso` sends a family `g` on the critical points of `f` at or
-below `b`, in degree `k + n` of the sublevel DG Morse cochain complex, to the family
-`(-1)^(n k) • g` on the critical points of `-f` at or above `-b`. -/
+/-- *The inverse components of Poincaré–Lefschetz duality below {lean}`b`.* In degree {lean}`k`, the
+inverse of {name}`dgMorseSuperlevelPoincareLefschetzIso` sends a family {lean}`g` on the critical
+points of {lean}`f` at or below {lean}`b`, in degree $`k + n` of the sublevel DG Morse cochain
+complex, to the family $`(-1)^{n k} \cdot g` on the critical points of $`-f` at or above $`-b`. -/
 theorem twistedCochainComplexXEquiv_dgMorseSuperlevelPoincareLefschetzIso_inv_f_apply
     (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ)
     (g : ((hX.dgMorseSublevelCochainComplex hf hdense hθ hc S b 𝓕)⟦(Module.finrank ℝ E :
@@ -437,10 +452,11 @@ section ShortComplex
 variable [DecidableEq (criticalPoints 𝓘(ℝ, E) f)] [DecidableEq (criticalPoints 𝓘(ℝ, E) (-f))]
   (𝓕 : DGLocalSystem Y y₀ R)
 
-/-- **Poincaré–Lefschetz duality commutes with the inclusions.** Poincaré–Lefschetz duality above
-`b` and Poincaré duality commute with the inclusion of the strict sublevel DG Morse complex of `-f`
-at `-b` into the DG Morse complex of `-f`, and with the shifted inclusion of the strict superlevel
-DG Morse cochain complex of `f` at `b` into the DG Morse cochain complex of `f`. -/
+/-- *Poincaré–Lefschetz duality commutes with the inclusions.* Poincaré–Lefschetz duality above
+{lean}`b` and Poincaré duality commute with the inclusion of the strict sublevel DG Morse complex of
+$`-f` at $`-b` into the DG Morse complex of $`-f`, and with the shifted inclusion of the strict
+superlevel DG Morse cochain complex of {lean}`f` at {lean}`b` into the DG Morse cochain complex of
+{lean}`f`. -/
 @[reassoc]
 theorem dgMorseStrictSublevelPoincareLefschetzIso_hom_comp_f :
     (hX.dgMorseStrictSublevelPoincareLefschetzIso hf hdense hθ hc S b 𝓕).hom ≫
@@ -491,10 +507,10 @@ theorem dgMorseStrictSublevelPoincareLefschetzIso_hom_comp_f :
         {x : criticalPoints 𝓘(ℝ, E) (-f) | (-f) x < -b} := fun h ↦ hy (neg_lt_neg_iff.1 h)
     simp only [hy, hy', ↓reduceDIte, smul_zero]
 
-/-- **Poincaré–Lefschetz duality commutes with the projections.** Poincaré duality and
-Poincaré–Lefschetz duality below `b` commute with the projection of the DG Morse complex of `-f`
-onto its superlevel complex at `-b`, and with the shifted projection of the DG Morse cochain complex
-of `f` onto its sublevel cochain complex at `b`. -/
+/-- *Poincaré–Lefschetz duality commutes with the projections.* Poincaré duality and
+Poincaré–Lefschetz duality below {lean}`b` commute with the projection of the DG Morse complex of
+$`-f` onto its superlevel complex at $`-b`, and with the shifted projection of the DG Morse cochain
+complex of {lean}`f` onto its sublevel cochain complex at {lean}`b`. -/
 @[reassoc]
 theorem dgMorsePoincareDualityIso_hom_comp_g :
     (hX.dgMorsePoincareDualityIso hf hdense hθ hc S 𝓕).hom ≫
@@ -537,13 +553,13 @@ theorem dgMorsePoincareDualityIso_hom_comp_g :
     (twistedCochainComplexXEquiv _ _ 𝓕.isDGRightModule k g : criticalPoints 𝓘(ℝ, E) (-f) → 𝓕) ·)
     h.symm
 
-/-- **Poincaré–Lefschetz duality of the pair sequences.** Chain-level Poincaré duality and its
-restrictions to the two sides of `b` form an isomorphism from the short exact sequence of the
-strict sublevel of `-f` at `-b`,
-`0 → C_*(-f; 𝓕)|_{f > b} → C_*(-f; 𝓕) → C_*(-f; 𝓕)|_{f ≤ b} → 0`, to the short exact sequence of
-the strict superlevel cochains of `f` at `b`,
-`0 → C^*(f; 𝓕)|_{f > b} → C^*(f; 𝓕) → C^*(f; 𝓕)|_{f ≤ b} → 0`, shifted by the dimension `n` of
-`M`. -/
+/-- *Poincaré–Lefschetz duality of the pair sequences.* Chain-level Poincaré duality and its
+restrictions to the two sides of {lean}`b` form an isomorphism from the short exact sequence of the
+strict sublevel of $`-f` at $`-b`,
+$`0 \to C_*(-f; \mathcal{F})|_{f > b} \to C_*(-f; \mathcal{F}) \to C_*(-f; \mathcal{F})|_{f \le b} \to 0`,
+to the short exact sequence of the strict superlevel cochains of {lean}`f` at {lean}`b`,
+$`0 \to C^*(f; \mathcal{F})|_{f > b} \to C^*(f; \mathcal{F}) \to C^*(f; \mathcal{F})|_{f \le b} \to 0`,
+shifted by the dimension $`n` of {lean}`M`. -/
 noncomputable def dgMorseStrictSublevelShortComplexPoincareLefschetzIso :
     (hX.neg hf).dgMorseStrictSublevelShortComplex hf.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense

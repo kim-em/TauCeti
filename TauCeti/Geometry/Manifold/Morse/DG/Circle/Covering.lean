@@ -8,89 +8,97 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Transport
 public import TauCeti.Geometry.Manifold.Morse.DG.Circle.Classical
 public import TauCeti.Geometry.Manifold.Morse.DG.Circle.Signed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG Morse homology of the circle with coefficients in the fibre chains of a covering
 
-Let `X` be a pseudo-gradient adapted to the height function `circleCos` of the circle
-`S¹ = ℝ ⧸ 2πℤ`, with its maximum at `0` and its minimum at `π`, let `S` be a twisting chain system
-on its trajectory spaces, and let `θ` be a map from the circle to a space `Y` sending both critical
-points to `y₀`. For a map `p : E → Y`, the coefficients of the fibration theorem of Barraud, Damian,
-Humilière and Oancea are the chains `C_*(F')` on the fibre over `y₀` of the Moore-path replacement
-of `p` (`TauCeti.fibrationLocalSystem`). This file computes the DG Morse homology `H_*(S¹; C_*(F'))`
-of the cosine when `p` is a covering map.
+Let $`X` be a pseudo-gradient adapted to the height function
+{forward_lean (ns := TauCeti.IsAdaptedPseudoGradient)}`circleCos` of the circle
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, with its maximum at $`0` and its minimum at $`\pi`, let $`S`
+be a twisting chain system on its trajectory spaces, and let $`\theta` be a map from the circle to a
+space $`Y` sending both critical points to $`y_0`. For a map $`p : E \to Y`, the coefficients of the
+fibration theorem of Barraud, Damian, Humilière and Oancea are the chains $`C_*(F')` on the fibre
+over $`y_0` of the Moore-path replacement of $`p` ({name}`TauCeti.fibrationLocalSystem`). This file
+computes the DG Morse homology $`H_*(S^1; C_*(F'))` of the cosine when $`p` is a covering map.
 
 A covering map has a transitive Moore lifting function, and transport along it is a
-quasi-isomorphism from `C_*(F')` onto the chains `C_*(F)` on the fibre `F = p⁻¹(y₀)` itself
-(`TauCeti.isQuasiIso_transportLocalSystemHom`), which is the free module `R[F]` in degree zero with
-`π₁(Y, y₀)` acting by the linear extension of the monodromy
-(`IsCoveringMap.representation_comp_liftingLocalSystemEquiv`). Since the Barraud–Cornea cocycle
-is semi-free, transport induces an isomorphism of DG Morse homology, and the computation of the
-DG Morse homology of the circle with coefficients concentrated in degree zero applies. Write `t`
-for the image under `θ` of the class of the loop once around the circle and `σ` for the monodromy
-permutation of `t⁻¹` on `F`. When `S` gives the two trajectories from the maximum (of index `1`)
-to the minimum (of index `0`) opposite unit coefficients `r` and `-r`:
+quasi-isomorphism from $`C_*(F')` onto the chains $`C_*(F)` on the fibre $`F = p^{-1}(y_0)` itself
+({name}`TauCeti.isQuasiIso_transportLocalSystemHom`), which is the free module $`R[F]` in degree
+zero with $`\pi_1(Y, y_0)` acting by the linear extension of the monodromy
+({name}`IsCoveringMap.representation_comp_liftingLocalSystemEquiv`). Since the Barraud–Cornea
+cocycle is semi-free, transport induces an isomorphism of DG Morse homology, and the computation of
+the DG Morse homology of the circle with coefficients concentrated in degree zero applies. Write
+$`t` for the image under $`\theta` of the class of the loop once around the circle and $`\sigma` for
+the monodromy permutation of $`t^{-1}` on $`F`. When $`S` gives the two trajectories from the
+maximum (of index $`1`) to the minimum (of index $`0`) opposite unit coefficients $`r` and $`-r`:
 
-* `H₀(S¹; C_*(F'))` is the module of coinvariants `R[F] ⧸ range (σ - 1)`
-  (`TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyZeroLinearEquiv`);
-* `H₁(S¹; C_*(F'))`, the homology in cohomological degree `-1`, is the module of invariants
-  `ker (σ - 1)` (`TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyNegOneLinearEquiv`);
+* $`H_0(S^1; C_*(F'))` is the module of coinvariants $`R[F] / \operatorname{range}(\sigma - 1)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyZeroLinearEquiv`);
+* $`H_1(S^1; C_*(F'))`, the homology in cohomological degree $`-1`, is the module of invariants
+  $`\ker (\sigma - 1)`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyNegOneLinearEquiv`);
 * the homology vanishes in all other degrees, for every twisting chain system
-  (`isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap`).
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap)}`isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap`).
 
-So `H_*(S¹; C_*(F'))` is the homology of the circle with local coefficients in the permutation
-module of the monodromy. Classically this is the homology of the total space `E`, as the fibration
+So $`H_*(S^1; C_*(F'))` is the homology of the circle with local coefficients in the permutation
+module of the monodromy. Classically this is the homology of the total space $`E`, as the fibration
 theorem predicts. That identification is not made here in general; for the double cover below
-the result is `R` in degrees `0` and `-1`, the homology of the circle.
+the result is $`R` in degrees $`0` and $`-1`, the homology of the circle.
 
-**The double cover.** For the double cover `x ↦ 2 • x` of `ℝ ⧸ ℤ` (`TauCeti.addCircleDoubleCover`),
-whose fibre over `0` has two points exchanged by the generator, and `θ` carrying the loop once
-around `S¹` to the generator, the DG Morse homology with coefficients in `C_*(F')` is `R` in
-degrees `0` and `-1`
-(`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover`):
-the homology of the total space `S¹` of the cover, as the fibration theorem
-`H_*(B; C_*(F')) ≅ H_*(E)` predicts, and not `R²` in each degree, the homology of `S¹ ⊔ S¹` that
-the trivial action would give. The hypotheses hold for the collapse of the upper half-circle
-(`TauCeti.circleCosArcCollapseUnit`) and for every integral representing chain system of the
-cosine, which gives each trajectory its sign for a choice of orientations
-(`TauCeti.IsAdaptedPseudoGradient.exists_zeroEquiv_chain_circleCos_eq`); such systems exist
-(`TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_circleCos`). For them the computation
-holds with no further hypothesis
-(`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign`).
+*The double cover.* For the double cover $`x \mapsto 2 \cdot x` of $`\mathbb{R} / \mathbb{Z}`
+({name}`TauCeti.addCircleDoubleCover`), whose fibre over $`0` has two points exchanged by the
+generator, and $`\theta` carrying the loop once around $`S^1` to the generator, the DG Morse
+homology with coefficients in $`C_*(F')` is $`R` in degrees $`0` and $`-1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover)}`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover`):
+the homology of the total space $`S^1` of the cover, as the fibration theorem
+$`H_*(B; C_*(F')) \cong H_*(E)` predicts, and not $`R^2` in each degree, the homology of
+$`S^1 \sqcup S^1` that the trivial action would give. The hypotheses hold for the collapse of the
+upper half-circle ({name}`TauCeti.circleCosArcCollapseUnit`) and for every integral representing
+chain system of the cosine, which gives each trajectory its sign for a choice of orientations
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_zeroEquiv_chain_circleCos_eq`); such systems exist
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_circleCos`). For them the
+computation holds with no further hypothesis
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign)}`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign`).
 
-The lemmas named without namespace above are in the namespace `TauCeti.IsAdaptedPseudoGradient`.
+The lemmas named without namespace above are in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `circleCosCoveringHomologyZeroLinearEquiv`: for a covering map, `H₀(S¹; C_*(F'))` is the
-  module of coinvariants of the monodromy.
-* `circleCosCoveringHomologyNegOneLinearEquiv`: for a covering map, the homology of degree `-1`
-  is the module of invariants of the monodromy.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyZeroLinearEquiv)}`circleCosCoveringHomologyZeroLinearEquiv`:
+  for a covering map, $`H_0(S^1; C_*(F'))` is the module of coinvariants of the monodromy.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyNegOneLinearEquiv)}`circleCosCoveringHomologyNegOneLinearEquiv`:
+  for a covering map, the homology of degree $`-1` is the module of invariants of the monodromy.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap`: for a covering map, the
-  homology vanishes outside degrees `0` and `-1`.
-* `coe_circleCosCoveringHomologyNegOneLinearEquiv_homologyπ`: the degree `-1` equivalence reads
-  off the value of a cycle at the maximum, transported onto the fibre of the covering.
-* `circleCosCoveringHomologyZeroLinearEquiv_homologyπ`: the degree `0` equivalence sends a cycle
-  to the class of `r⁻¹ g v`, where `v` is its value at the minimum transported onto the fibre of
-  the covering and `g` is the class of the loop traced by `θ` along the upper half-circle.
-* `nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover`: for the double cover of
-  the circle, the homology is `R` in degrees `0` and `-1`.
-* `nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign`: the
-  same for the collapse of the upper half-circle and every integral representing chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap)}`isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap`:
+  for a covering map, the homology vanishes outside degrees $`0` and $`-1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.coe_circleCosCoveringHomologyNegOneLinearEquiv_homologyπ)}`coe_circleCosCoveringHomologyNegOneLinearEquiv_homologyπ`:
+  the degree $`-1` equivalence reads off the value of a cycle at the maximum, transported onto the
+  fibre of the covering.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.circleCosCoveringHomologyZeroLinearEquiv_homologyπ)}`circleCosCoveringHomologyZeroLinearEquiv_homologyπ`:
+  the degree $`0` equivalence sends a cycle to the class of $`r^{-1} g v`, where $`v` is its value
+  at the minimum transported onto the fibre of the covering and $`g` is the class of the loop traced
+  by $`\theta` along the upper half-circle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover)}`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover`:
+  for the double cover of the circle, the homology is $`R` in degrees $`0` and $`-1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign)}`nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign`:
+  the same for the collapse of the upper half-circle and every integral representing chain system.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 7 (Theorem 7.2.1, the
   fibration theorem).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the monodromy action
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the monodromy action
   on the fibre of a covering) and Section 3.H (homology with local coefficients).
 -/
 
@@ -125,7 +133,7 @@ variable {Y : TopCat.{u}} {θ : C(AddCircle (2 * π), Y)} {y₀ : Y}
   (hmax : ind circleCosMaxCrit = 1) (hmin : ind circleCosMinCrit = 0)
 
 /-- Transport along the lifting function of a covering map identifies the DG Morse homology of the
-cosine with coefficients in the chains `C_*(F')` on the fibre of the Moore-path replacement with
+cosine with coefficients in the chains $`C_*(F')` on the fibre of the Moore-path replacement with
 that with coefficients in the chains on the fibre of the covering. -/
 private noncomputable def homologyTransportIso (n : ℤ) :
     letI := (hp.isTransitive hp.mooreLiftingFunction).mulAction y₀
@@ -146,7 +154,8 @@ private noncomputable def homologyTransportIso (n : ℤ) :
     ((hX.barraudCorneaCocycle isMorse_circleCos hdense hθ hc S).twistedCochainComplexMap _ _
       (transportLocalSystemHom (R := R) (hp.isTransitive hp.mooreLiftingFunction) y₀)) n
 
-/-- `homologyTransportIso` sends the class of a cycle to the class of the transported cycle. -/
+/-- {name}`homologyTransportIso` sends the class of a cycle to the class of the transported cycle.
+-/
 private theorem homologyTransportIso_hom_homologyπ (n : ℤ)
     (z : ((hX.barraudCorneaCocycle isMorse_circleCos hdense hθ hc S).twistedCochainComplex
       (fibrationLocalSystem R p y₀).differential
@@ -171,11 +180,11 @@ private theorem homologyTransportIso_hom_homologyπ (n : ℤ)
     HomologicalComplex.homologyπ_naturality, ConcreteCategory.comp_apply]
 
 include hp hmax hmin in
-/-- **The DG Morse homology of the circle with coefficients in the fibre chains of a covering
-vanishes outside degrees `0` and `-1`.** For a covering map `p : E → Y`, transport identifies the
-chains `C_*(F')` on the fibre of the Moore-path replacement with the chains on the fibre of `p`,
-which are concentrated in degree zero, so the DG Morse complex of the cosine, graded with the
-maximum in index `1` and the minimum in index `0`, has no homology in other degrees. -/
+/-- *The DG Morse homology of the circle with coefficients in the fibre chains of a covering
+vanishes outside degrees $`0` and $`-1`.* For a covering map $`p : E \to Y`, transport identifies
+the chains $`C_*(F')` on the fibre of the Moore-path replacement with the chains on the fibre of
+{lean}`p`, which are concentrated in degree zero, so the DG Morse complex of the cosine, graded with
+the maximum in index $`1` and the minimum in index $`0`, has no homology in other degrees. -/
 theorem isZero_circleCos_homology_fibrationLocalSystem_of_isCoveringMap {n : ℤ} (h₀ : n ≠ 0)
     (h₁ : n ≠ -1) :
     Limits.IsZero
@@ -197,13 +206,14 @@ variable {r : R}
     (hX.circleCosTrajectory c (-1)) = -r)
   (hr : IsUnit r)
 
-/-- **The DG Morse homology of the circle with coefficients in the fibre chains of a covering is
-the module of coinvariants of the monodromy in degree `0`.** Let `p : E → Y` be a covering map and
-let `S` give the two trajectories from the maximum to the minimum opposite unit coefficients `r`
-and `-r`. Then the homology of degree `0` of the DG Morse complex of the cosine with coefficients
-in the chains `C_*(F')` on the fibre of the Moore-path replacement of `p` is
-`R[F] ⧸ range (σ - 1)`, where `F = p⁻¹(y₀)` and `σ` is the monodromy permutation of `t⁻¹`, for
-`t` the image under `θ` of the class of the loop once around the circle. -/
+/-- *The DG Morse homology of the circle with coefficients in the fibre chains of a covering is the
+module of coinvariants of the monodromy in degree $`0`.* Let $`p : E \to Y` be a covering map and
+let {lean}`S` give the two trajectories from the maximum to the minimum opposite unit coefficients
+{lean}`r` and $`-r`. Then the homology of degree $`0` of the DG Morse complex of the cosine with
+coefficients in the chains $`C_*(F')` on the fibre of the Moore-path replacement of {lean}`p` is
+$`R[F] / \operatorname{range}(\sigma - 1)`, where $`F = p^{-1}(y_0)` and $`\sigma` is the monodromy
+permutation of $`t^{-1}`, for $`t` the image under {lean}`θ` of the class of the loop once around
+the circle. -/
 noncomputable def circleCosCoveringHomologyZeroLinearEquiv :
     ((hX.barraudCorneaCocycle isMorse_circleCos hdense hθ hc S).twistedCochainComplex
         (fibrationLocalSystem R p y₀).differential
@@ -223,13 +233,14 @@ noncomputable def circleCosCoveringHomologyZeroLinearEquiv :
     Submodule.Quotient.equiv _ _ (hp.liftingLocalSystemEquiv R hp.mooreLiftingFunction y₀).symm
       (hp.map_range_representation_sub_one_liftingLocalSystemEquiv _ _ _)
 
-/-- **The DG Morse homology of the circle with coefficients in the fibre chains of a covering is
-the module of invariants of the monodromy in degree `-1`.** Let `p : E → Y` be a covering map and
-let `S` give the two trajectories from the maximum to the minimum opposite unit coefficients `r`
-and `-r`. Then the homology of degree `-1` of the DG Morse complex of the cosine with coefficients
-in the chains `C_*(F')` on the fibre of the Moore-path replacement of `p` is `ker (σ - 1)`, where
-`σ` is the monodromy permutation of `t⁻¹` on `R[F]`, `F = p⁻¹(y₀)`, for `t` the image under `θ`
-of the class of the loop once around the circle. -/
+/-- *The DG Morse homology of the circle with coefficients in the fibre chains of a covering is the
+module of invariants of the monodromy in degree $`-1`.* Let $`p : E \to Y` be a covering map and let
+{lean}`S` give the two trajectories from the maximum to the minimum opposite unit coefficients
+{lean}`r` and $`-r`. Then the homology of degree $`-1` of the DG Morse complex of the cosine with
+coefficients in the chains $`C_*(F')` on the fibre of the Moore-path replacement of {lean}`p` is
+$`\ker (\sigma - 1)`, where $`\sigma` is the monodromy permutation of $`t^{-1}` on $`R[F]`,
+$`F = p^{-1}(y_0)`, for $`t` the image under {lean}`θ` of the class of the loop once around the
+circle. -/
 noncomputable def circleCosCoveringHomologyNegOneLinearEquiv :
     ((hX.barraudCorneaCocycle isMorse_circleCos hdense hθ hc S).twistedCochainComplex
         (fibrationLocalSystem R p y₀).differential
@@ -249,10 +260,10 @@ noncomputable def circleCosCoveringHomologyNegOneLinearEquiv :
     LinearEquiv.ofSubmodules (hp.liftingLocalSystemEquiv R hp.mooreLiftingFunction y₀).symm _ _
       (hp.map_ker_representation_sub_one_liftingLocalSystemEquiv _ _ _)
 
-/-- The equivalence `circleCosCoveringHomologyZeroLinearEquiv` sends the class of a cycle to the
-class of `r⁻¹ g v`, read in the basis of points of the fibre, where `v` is the value of the cycle
-at the minimum transported onto the fibre of the covering and `g` is the class of the loop traced
-by `θ` along the upper half-circle. -/
+/-- The equivalence {name}`circleCosCoveringHomologyZeroLinearEquiv` sends the class of a cycle to
+the class of $`r^{-1} g v`, read in the basis of points of the fibre, where $`v` is the value of the
+cycle at the minimum transported onto the fibre of the covering and $`g` is the class of the loop
+traced by {lean}`θ` along the upper half-circle. -/
 @[simp]
 theorem circleCosCoveringHomologyZeroLinearEquiv_homologyπ
     (z : ((hX.barraudCorneaCocycle isMorse_circleCos hdense hθ hc S).twistedCochainComplex
@@ -286,8 +297,8 @@ theorem circleCosCoveringHomologyZeroLinearEquiv_homologyπ
     Function.comp_apply, Submodule.Quotient.equiv_apply, Submodule.mapQ_apply,
     LinearEquiv.coe_toLinearMap]
 
-/-- The equivalence `circleCosCoveringHomologyNegOneLinearEquiv` sends the class of a cycle to its
-value at the maximum, transported onto the fibre of the covering and read in the basis of points
+/-- The equivalence {name}`circleCosCoveringHomologyNegOneLinearEquiv` sends the class of a cycle to
+its value at the maximum, transported onto the fibre of the covering and read in the basis of points
 of the fibre. -/
 @[simp]
 theorem coe_circleCosCoveringHomologyNegOneLinearEquiv_homologyπ
@@ -335,15 +346,17 @@ variable {R : Type} [CommRing R] {ind : criticalPoints 𝓘(ℝ) circleCos → �
     (hX.circleCosTrajectory c (-1)) = -r)
 
 include hS₁ hS₂ in
-/-- **The DG Morse homology of the circle with coefficients in the fibre chains of its double
-cover is the homology of the circle.** Let `θ` send both critical points of the cosine to
-`0 ∈ ℝ ⧸ ℤ` and carry the class of the loop once around `S¹ = ℝ ⧸ 2πℤ` to the generator
-`[t ↦ t]` of `π₁(ℝ ⧸ ℤ)`, and let `S` give the two trajectories from the maximum (of index `1`) to
-the minimum (of index `0`) opposite unit coefficients `r` and `-r`. With coefficients in the DG
-local system `C_*(F')` of the double cover `x ↦ 2 • x` of `ℝ ⧸ ℤ`, the chains on the fibre of its
-Moore-path replacement, the DG Morse complex of the cosine has homology `R` in degrees `0` and
-`-1`: through the grading bridge `C^{-q} = C_q`, the homology of the total space `S¹` of the
-cover, as the fibration theorem `H_*(B; C_*(F')) ≅ H_*(E)` predicts. -/
+/-- *The DG Morse homology of the circle with coefficients in the fibre chains of its double cover
+is the homology of the circle.* Let {lean}`θ` send both critical points of the cosine to
+$`0 \in \mathbb{R} / \mathbb{Z}` and carry the class of the loop once around
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}` to the generator $`[t \mapsto t]` of
+$`\pi_1(\mathbb{R} / \mathbb{Z})`, and let {lean}`S` give the two trajectories from the maximum (of
+index $`1`) to the minimum (of index $`0`) opposite unit coefficients {lean}`r` and $`-r`. With
+coefficients in the DG local system $`C_*(F')` of the double cover $`x \mapsto 2 \cdot x` of
+$`\mathbb{R} / \mathbb{Z}`, the chains on the fibre of its Moore-path replacement, the DG Morse
+complex of the cosine has homology {lean}`R` in degrees $`0` and $`-1`: through the grading bridge
+$`C^{-q} = C_q`, the homology of the total space $`S^1` of the cover, as the fibration theorem
+$`H_*(B; C_*(F')) \cong H_*(E)` predicts. -/
 theorem nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover
     (hmax : ind circleCosMaxCrit = 1) (hmin : ind circleCosMinCrit = 0) (hr : IsUnit r)
     (ht : FundamentalGroup.mapOfEq θ (hθ circleCosMaxCrit)
@@ -374,16 +387,17 @@ section Representing
 
 variable {R : Type} [CommRing R]
 
-/-- **The DG Morse homology of the circle with coefficients in the fibre chains of its double
-cover, for the representing chain systems.** Let `θ` be the collapse of the upper half-circle onto
-`ℝ ⧸ ℤ`, and let `S` be a twisting chain system on the trajectory spaces of the cosine, graded by
-the Morse index, giving each trajectory between critical points of consecutive index its sign for
-orientations `𝔬` of the unstable manifolds; such systems exist
-(`TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_circleCos`).
-With coefficients in the chains `C_*(F')` on the fibre of the Moore-path replacement of the double
-cover `x ↦ 2 • x` of `ℝ ⧸ ℤ`, the DG Morse complex of the cosine has homology `R` in degrees `0` and
-`-1`: through the grading bridge `C^{-q} = C_q`, the homology of the total space `S¹` of the
-cover, as the fibration theorem `H_*(B; C_*(F')) ≅ H_*(E)` predicts. -/
+/-- *The DG Morse homology of the circle with coefficients in the fibre chains of its double cover,
+for the representing chain systems.* Let $`\theta` be the collapse of the upper half-circle onto
+$`\mathbb{R} / \mathbb{Z}`, and let {lean}`S` be a twisting chain system on the trajectory spaces of
+the cosine, graded by the Morse index, giving each trajectory between critical points of consecutive
+index its sign for orientations {lean}`𝔬` of the unstable manifolds; such systems exist
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_twistingChainSystem_circleCos`). With coefficients in
+the chains $`C_*(F')` on the fibre of the Moore-path replacement of the double cover
+$`x \mapsto 2 \cdot x` of $`\mathbb{R} / \mathbb{Z}`, the DG Morse complex of the cosine has
+homology {lean}`R` in degrees $`0` and $`-1`: through the grading bridge $`C^{-q} = C_q`, the
+homology of the total space $`S^1` of the cover, as the fibration theorem
+$`H_*(B; C_*(F')) \cong H_*(E)` predicts. -/
 theorem nonempty_circleCos_homology_fibrationLocalSystem_addCircleDoubleCover_of_trajectorySign
     (hc : ∀ i (x : criticalPoints 𝓘(ℝ) circleCos), c i ≠ circleCos x)
     (𝔬 : MorseOrientation circleCos X)

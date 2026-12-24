@@ -11,41 +11,46 @@ public import TauCeti.Geometry.Manifold.Morse.Generic.Universal.Linearization
 public import TauCeti.Geometry.Manifold.Morse.Linearization
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Parametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal differential
 
-On a manifold `M` without boundary, the **universal differential** is the section
-`S(x, f) = df_x` of the cotangent bundle along the projection `M × C^k(M, ℝ) → M`
-(`TauCeti.universalDifferential`). Its zeros are the pairs `(x, f)` with `x` a critical point of
-`f`, and a function is a regular parameter of `S` exactly when its critical points are
+On a manifold $`M` without boundary, the *universal differential* is the section $`S(x, f) = df_x`
+of the cotangent bundle along the projection $`M \times C^k(M, \mathbb{R}) \to M`
+({forward}`TauCeti.universalDifferential`). Its zeros are the pairs $`(x, f)` with $`x` a critical
+point of $`f`, and a function is a regular parameter of $`S` exactly when its critical points are
 nondegenerate. Genericity of such functions is then an instance of parametric transversality for
-Fredholm sections (`TauCeti.isMeagre_setOf_not_isRegularSectionParameter`). This file establishes
-the regularity, linearization and transversality of `S` that this application uses; the
-application itself is `TauCeti.mem_residual_setOf_isRegularSectionParameter_universalDifferential`.
+Fredholm sections ({name}`TauCeti.isMeagre_setOf_not_isRegularSectionParameter`). This file
+establishes the regularity, linearization and transversality of $`S` that this application uses; the
+application itself is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Universal.Residual")}`TauCeti.mem_residual_setOf_isRegularSectionParameter_universalDifferential`.
 
-* The differential `df` of a single function, read as a section of the cotangent bundle, has
+* The differential $`df` of a single function, read as a section of the cotangent bundle, has
   intrinsic linearization the critical Hessian, which is onto exactly at nondegenerate critical
-  points; this is `TauCeti.Geometry.Manifold.Morse.Linearization`.
-* For the norm of a finite chart atlas on the `C^k` functions
-  (`ContMDiffMap.finiteAtlasNormedAddCommGroup`), `S` is `C^m` whenever `m + 1 ≤ k`
-  (`TauCeti.contMDiff_universalDifferential`). This rests on the joint regularity of evaluation,
-  `ContMDiffMap.contMDiff_eval_finiteAtlas`.
-* For `k ≥ 2`, the intrinsic linearization of `S` at `(x, f)` is
-  `(v, h) ↦ Hess_x f (v) + dh_x` (`TauCeti.sectionLinearization_universalDifferential_apply`),
-  the linear map of `TauCeti.surjective_criticalHessian_coprod_mvfderivCLM`. It is onto, already
-  on the function directions (`TauCeti.surjective_sectionLinearization_universalDifferential`), so
-  `S` is transverse to the zero section.
-* On a manifold modelled on `E`, the regular parameters of `S` are the `C^n` functions all of whose
-  critical points are nondegenerate
-  (`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
+  points; this is {module}`TauCeti.Geometry.Manifold.Morse.Linearization`.
+* For the norm of a finite chart atlas on the $`C^k` functions
+  ({name}`ContMDiffMap.finiteAtlasNormedAddCommGroup`), $`S` is $`C^m` whenever $`m + 1 \le k`
+  ({forward}`TauCeti.contMDiff_universalDifferential`). This rests on the joint regularity of
+  evaluation, {name}`ContMDiffMap.contMDiff_eval_finiteAtlas`.
+* For $`k \ge 2`, the intrinsic linearization of $`S` at $`(x, f)` is
+  $`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x`
+  ({forward}`TauCeti.sectionLinearization_universalDifferential_apply`), the linear map of
+  {name}`TauCeti.surjective_criticalHessian_coprod_mvfderivCLM`. It is onto, already on the function
+  directions ({forward}`TauCeti.surjective_sectionLinearization_universalDifferential`), so $`S` is
+  transverse to the zero section.
+* On a manifold modelled on $`E`, the regular parameters of $`S` are the $`C^n` functions all of
+  whose critical points are nondegenerate
+  ({forward}`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
   §1 (genericity of Morse functions).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix A.3 (universal sections and their regular parameters).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix A.3 (universal sections and their regular parameters).
 -/
 
 public section
@@ -61,21 +66,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 section Universal
 
 variable (I) in
-/-- The **universal differential** `S(x, f) = df_x`. It is the section of the cotangent bundle of
-`M` along the projection `M × C^n(M, ℝ) → M` which records the differentials of all `C^n`
-functions at once. Its zeros are the pairs `(x, f)` with `x` a critical point of `f`. -/
+/-- The *universal differential* $`S(x, f) = df_x`. It is the section of the cotangent bundle of
+{lean}`M` along the projection $`M \times C^n(M, \mathbb{R}) \to M` which records the differentials
+of all $`C^n` functions at once. Its zeros are the pairs $`(x, f)` with $`x` a critical point of
+$`f`. -/
 noncomputable def universalDifferential {n : WithTop ℕ∞} (z : M × C^n⟮I, M; 𝓘(ℝ), ℝ⟯) :
     TangentSpace I z.1 →L[ℝ] ℝ :=
   mvfderiv I z.2 z.1
 
-/-- The universal differential at `(x, f)` is the differential of `f` at `x`. -/
+/-- The universal differential at $`(x, f)` is the differential of $`f` at $`x`. -/
 @[simp]
 theorem universalDifferential_apply {n : WithTop ℕ∞} (z : M × C^n⟮I, M; 𝓘(ℝ), ℝ⟯) :
     universalDifferential I z = mvfderiv I z.2 z.1 :=
   (rfl)
 
-/-- The zeros of the universal differential are the pairs `(x, f)` with `x` a critical point
-of `f`. -/
+/-- The zeros of the universal differential are the pairs $`(x, f)` with $`x` a critical point
+of $`f`. -/
 theorem universalDifferential_eq_zero_iff {n : WithTop ℕ∞} {z : M × C^n⟮I, M; 𝓘(ℝ), ℝ⟯} :
     universalDifferential I z = 0 ↔ z.1 ∈ criticalPoints I z.2 :=
   mem_criticalPoints.symm
@@ -93,10 +99,10 @@ section FiniteRegularity
 variable [IsManifold I k M] [IsManifold I 1 M]
 
 include hK in
-/-- **The universal differential is `C^(k - 1)`.** Give the `C^k` functions on `M` the norm of a
-finite chart atlas whose compact pieces have relative interiors covering `M`. Then the universal
-differential `(x, f) ↦ df_x` is a `C^m` map from `M × C^k(M, ℝ)` to the cotangent bundle for every
-`m` with `m + 1 ≤ k`. -/
+/-- *The universal differential is $`C^{k - 1}`.* Give the $`C^k` functions on {lean}`M` the norm of
+a finite chart atlas whose compact pieces have relative interiors covering {lean}`M`. Then the
+universal differential $`(x, f) \mapsto df_x` is a $`C^m` map from $`M \times C^k(M, \mathbb{R})` to
+the cotangent bundle for every {lean}`m` with $`m + 1 \le k`. -/
 theorem contMDiff_universalDifferential {m : WithTop ℕ∞} (hm : m + 1 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK
@@ -112,9 +118,9 @@ theorem contMDiff_universalDifferential {m : WithTop ℕ∞} (hm : m + 1 ≤ k) 
   exact h.comp (contMDiff_snd.prodMk contMDiff_fst)
 
 include hK in
-/-- For `k ≥ 2`, the coordinates of the universal differential in the trivialization of the
-cotangent bundle at `x` are differentiable at every point `z = (x, f)`, since the universal
-differential is then `C¹`. -/
+/-- For $`k \ge 2`, the coordinates of the universal differential in the trivialization of the
+cotangent bundle at $`x` are differentiable at every point $`z = (x, f)`, since the universal
+differential is then $`C^1`. -/
 theorem mdifferentiableAt_trivializationAt_universalDifferential (hk : 2 ≤ k)
     (z : M × C^k⟮I, M; 𝓘(ℝ), ℝ⟯) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
@@ -128,10 +134,10 @@ theorem mdifferentiableAt_trivializationAt_universalDifferential (hk : 2 ≤ k)
     (by exact_mod_cast hk) z)).2).mdifferentiableAt one_ne_zero
 
 include hK in
-/-- **The linearization of the universal differential.** For `k ≥ 2`, at every point `(x, f)` of
-`M × C^k(M, ℝ)`, the intrinsic linearization of the universal differential sends `(v, h)` to
-`Hess_x f (v) + dh_x`: the critical Hessian of `f` in the direction of the point, and the
-differential of `h` in the direction of the function. -/
+/-- *The linearization of the universal differential.* For $`k \ge 2`, at every point $`(x, f)` of
+$`M \times C^k(M, \mathbb{R})`, the intrinsic linearization of the universal differential sends
+$`(v, h)` to $`\operatorname{Hess}_x f(v) + dh_x`: the critical Hessian of $`f` in the direction of
+the point, and the differential of $`h` in the direction of the function. -/
 theorem sectionLinearization_universalDifferential_apply (hk : 2 ≤ k)
     (z : M × C^k⟮I, M; 𝓘(ℝ), ℝ⟯) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
@@ -180,12 +186,12 @@ end FiniteRegularity
 
 omit [LocallyCompactSpace E] in
 include hK in
-/-- **The universal differential is transverse to the zero section.** On a smooth Hausdorff
-manifold and for `k ≥ 2`, its intrinsic linearization is surjective at every point of
-`M × C^k(M, ℝ)`, already on the function directions: every covector at `x` is the differential of a
-`C^k` function supported near `x`. Its target is finite-dimensional,
-so its kernel is automatically complemented
-(`ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range`). -/
+/-- *The universal differential is transverse to the zero section.* On a smooth Hausdorff manifold
+and for $`k \ge 2`, its intrinsic linearization is surjective at every point of
+$`M \times C^k(M, \mathbb{R})`, already on the function directions: every covector at $`x` is the
+differential of a $`C^k` function supported near $`x`. Its target is finite-dimensional, so its
+kernel is automatically complemented
+({name}`ContinuousLinearMap.ker_closedComplemented_of_finiteDimensional_range`). -/
 theorem surjective_sectionLinearization_universalDifferential [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] [T2Space M] (hk : 2 ≤ k)
     (z : M × C^k⟮I, M; 𝓘(ℝ), ℝ⟯) :
@@ -210,10 +216,10 @@ section Regular
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 2 M]
 
-/-- **The regular parameters of the universal differential are the Morse functions.** On a
-manifold modelled on `E`, a `C^n` function, `n ≥ 2`, is a regular parameter of the universal
-differential, in the sense of parametric transversality, exactly when all of its critical points
-are nondegenerate. -/
+/-- *The regular parameters of the universal differential are the Morse functions.* On a manifold
+modelled on {lean}`E`, a $`C^n` function, $`n \ge 2`, is a regular parameter of the universal
+differential, in the sense of parametric transversality, exactly when all of its critical points are
+nondegenerate. -/
 theorem isRegularSectionParameter_universalDifferential_iff {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (f : C^n⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯) :
     IsRegularSectionParameter (F := E →L[ℝ] ℝ)

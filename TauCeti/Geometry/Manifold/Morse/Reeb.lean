@@ -12,36 +12,41 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Real.SmallRadius
 import TauCeti.Geometry.Manifold.Morse.Deformation
 import TauCeti.Geometry.Manifold.Morse.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reeb's sphere theorem
 
-**Reeb's theorem** (Milnor, *Morse Theory*, Theorem 4.1): if a compact manifold `M` of dimension
-`n` carries a Morse function with exactly two critical points, then `M` is homeomorphic to the
-sphere `Sⁿ`. The conclusion is a homeomorphism, not a diffeomorphism: Milnor's exotic `7`-spheres
+*Reeb's theorem* (Milnor, _Morse Theory_, Theorem 4.1): if a compact manifold $`M` of dimension
+$`n` carries a Morse function with exactly two critical points, then $`M` is homeomorphic to the
+sphere $`S^n`. The conclusion is a homeomorphism, not a diffeomorphism: Milnor's exotic $`7`-spheres
 carry such functions.
 
-The two critical points are the global minimum `x₀` and the global maximum `x₁` of `f`. Following
-Milnor, for small `r > 0` the sublevel `{f ≤ f x₀ + r²}` and the superlevel `{f ≥ f x₁ - r²}` are
-closed discs, by the Morse lemma at the nondegenerate extrema
-(`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_sublevel_homeomorph_closedBall`), and the
-band between them contains no critical point, so the sublevel `{f ≤ f x₁ - r²}` is homeomorphic to
-the small disc `{f ≤ f x₀ + r²}` by a homeomorphism carrying boundary level onto boundary level
-(`TauCeti.exists_sublevelHomeomorph`). So `M` is the union of two closed discs meeting along their
-boundary spheres, which is a sphere (`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`).
+The two critical points are the global minimum $`x_0` and the global maximum $`x_1` of $`f`.
+Following Milnor, for small $`r > 0` the sublevel $`\{f \le f(x_0) + r^2\}` and the superlevel
+$`\{f \ge f(x_1) - r^2\}` are closed discs, by the Morse lemma at the nondegenerate extrema
+({name}`TauCeti.IsManifoldNondegenerateCriticalPoint.exists_sublevel_homeomorph_closedBall`), and
+the band between them contains no critical point, so the sublevel $`\{f \le f(x_1) - r^2\}` is
+homeomorphic to the small disc $`\{f \le f(x_0) + r^2\}` by a homeomorphism carrying boundary level
+onto boundary level ({name}`TauCeti.exists_sublevelHomeomorph`). So $`M` is the union of two closed
+discs meeting along their boundary spheres, which is a sphere
+({name}`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`).
 
-If `f x₀ = f x₁` the function is constant, every point is a critical point, so `M` has exactly
+If $`f x_0 = f x_1` the function is constant, every point is a critical point, so $`M` has exactly
 two points, and a nondegenerate critical point that is both a local minimum and a local maximum
-forces `n = 0`. Then `M` is the two-point sphere `S⁰`; no connectedness or dimension hypothesis is
-needed.
+forces $`n = 0`. Then $`M` is the two-point sphere $`S^0`; no connectedness or dimension hypothesis
+is needed.
 
 ## Main results
 
-* `TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`: **Reeb's theorem**.
+* {forward}`TauCeti.IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two`: *Reeb's
+  theorem*.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 4.1.
 * G. Reeb, *Sur les points singuliers d'une forme de Pfaff complètement intégrable ou d'une
   fonction numérique*, C. R. Acad. Sci. Paris 222 (1946), 847–849.
@@ -59,7 +64,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
   {f : M → ℝ}
 
-/-- Reeb's theorem when the minimum and the maximum differ: `M` is the union of a small disc
+/-- Reeb's theorem when the minimum and the maximum differ: {lean}`M` is the union of a small disc
 around the maximum and the sublevel below it, which the descending flow identifies with a small
 disc around the minimum. -/
 private theorem IsMorse.nonempty_homeomorph_sphere_of_lt (hf : IsMorse I f) {x₀ x₁ : M}
@@ -123,9 +128,9 @@ private theorem IsMorse.nonempty_homeomorph_sphere_of_lt (hf : IsMorse I f) {x�
     rw [hx, hneg]
     simpa only [eB, Homeomorph.trans_apply] using (hS' (e₁ x)).symm
 
-/-- **Reeb's theorem** (Milnor, *Morse Theory*, Theorem 4.1). A compact boundaryless manifold
-modelled on a real vector space of dimension `n` which carries a Morse function with exactly two
-critical points is homeomorphic to the sphere `Sⁿ`. -/
+/-- *Reeb's theorem* (Milnor, _Morse Theory_, Theorem 4.1). A compact boundaryless manifold
+modelled on a real vector space of dimension $`n` which carries a Morse function with exactly two
+critical points is homeomorphic to the sphere $`S^n`. -/
 theorem IsMorse.nonempty_homeomorph_sphere_of_totalCriticalCount_eq_two (hf : IsMorse I f)
     (h2 : totalCriticalCount I f = 2) :
     Nonempty (M ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (finrank ℝ E + 1))) 1) := by

@@ -14,76 +14,89 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.LinearAlgebra.Dimension.Pi
 import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sublevels of the moment function on projective space
 
-Let `f` be the moment function `[v] ↦ (∑ i, w i * ‖v i‖ ^ 2) / ∑ i, ‖v i‖ ^ 2` on the projective
-space `ℙ 𝕜 (Fin (n + 1) → 𝕜)`, `𝕜 = ℝ` or `ℂ` (`TauCeti.projectiveMomentFunction`). This file
-identifies each of its sublevels `{f ≤ c}` up to homotopy: it deformation retracts onto the linear
-subspace `ℙ(V_c)` of the lines in `V_c`, the span of the coordinate vectors `eᵢ` of weight
-`w i ≤ c` (`Pi.spanSubset 𝕜 {i | w i ≤ c}`). So, if exactly `m + 1` weights are at most `c`, the
-sublevel is homotopy equivalent to `ℙᵐ = ℙ 𝕜 (Fin (m + 1) → 𝕜)`, embedded linearly onto `ℙ(V_c)`
-(`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction`). With the standard weights
-`w i = i` and `m ≤ c < m + 1` this is the inclusion `ℙᵐ ⊆ ℙⁿ` of the first `m + 1` coordinates
-(`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast`).
+Let $`f` be the moment function
+$`[v] \mapsto \left(\sum_i w(i) \, \|v(i)\|^2\right) / \sum_i \|v(i)\|^2` on the projective space
+$`\mathbb{P}_{\mathbb{k}}(\operatorname{Fin}(n + 1) \to \mathbb{k})`, $`\mathbb{k} = \mathbb{R}` or
+$`\mathbb{C}` ({name}`TauCeti.projectiveMomentFunction`). This file identifies each of its sublevels
+$`\{f \le c\}` up to homotopy: it deformation retracts onto the linear subspace $`\mathbb{P}(V_c)`
+of the lines in $`V_c`, the span of the coordinate vectors $`e_i` of weight $`w i \le c`
+({name}`Pi.spanSubset` 𝕜 $`\{i \mid w(i) \le c\}`). So, if exactly $`m + 1` weights are at most
+$`c`, the sublevel is homotopy equivalent to
+$`\mathbb{P}^m = \mathbb{P}_{\mathbb{k}}(\operatorname{Fin}(m + 1) \to \mathbb{k})`, embedded
+linearly onto $`\mathbb{P}(V_c)`
+({forward}`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction`). With the standard
+weights $`w(i) = i` and $`m \le c < m + 1` this is the inclusion
+$`\mathbb{P}^m \subseteq \mathbb{P}^n` of the first $`m + 1` coordinates
+({forward}`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast`).
 
-The sublevels of a Morse function change, up to homotopy, only when a critical value is crossed,
-and then by attaching one cell for each critical point on the level. For pairwise distinct weights
-the critical points are the coordinate points `[eₖ]`, of value `w k`, and for standard weights over
-`ℂ` the cell attached
-at `[eₘ]` has dimension `2m`. Up to homotopy, the sublevels between consecutive critical values
-are the linear subspaces `ℂℙᵐ`, the skeleta of the standard cell structure of `ℂℙⁿ` with one cell in
-each even dimension; over `ℝ` they are the skeleta `ℝℙᵐ` of the standard cell structure of `ℝℙⁿ`.
-Through the homeomorphisms of the sphere-quotient models `ℂℙⁿ` and `ℝℙⁿ`, which carry these CW
-structures, with the projectivizations, the sublevel `{f ≤ c}` with `m ≤ c < m + 1` deformation
-retracts onto the image of the `2m`-skeleton of `ℂℙⁿ`, respectively the `m`-skeleton of `ℝℙⁿ`, and
-the homeomorphism restricts to a homotopy equivalence from that skeleton onto the sublevel. On
-`ℂℙⁿ` the Betti numbers of the sublevels grow by one, in degree `2m`, as the critical value `m` is
-crossed.
+The sublevels of a Morse function change, up to homotopy, only when a critical value is crossed, and
+then by attaching one cell for each critical point on the level. For pairwise distinct weights the
+critical points are the coordinate points $`[e_k]`, of value $`w(k)`, and for standard weights over
+$`\mathbb{C}` the cell attached at $`[e_m]` has dimension $`2m`. Up to homotopy, the sublevels
+between consecutive critical values are the linear subspaces $`\mathbb{C}\mathbb{P}^m`, the skeleta
+of the standard cell structure of $`\mathbb{C}\mathbb{P}^n` with one cell in each even dimension;
+over $`\mathbb{R}` they are the skeleta $`\mathbb{R}\mathbb{P}^m` of the standard cell structure of
+$`\mathbb{R}\mathbb{P}^n`. Through the homeomorphisms of the sphere-quotient models
+$`\mathbb{C}\mathbb{P}^n` and $`\mathbb{R}\mathbb{P}^n`, which carry these CW structures, with the
+projectivizations, the sublevel $`\{f \le c\}` with $`m \le c < m + 1` deformation retracts onto the
+image of the $`2m`-skeleton of $`\mathbb{C}\mathbb{P}^n`, respectively the $`m`-skeleton of
+$`\mathbb{R}\mathbb{P}^n`, and the homeomorphism restricts to a homotopy equivalence from that
+skeleton onto the sublevel. On $`\mathbb{C}\mathbb{P}^n` the Betti numbers of the sublevels grow by
+one, in degree $`2m`, as the critical value $`m` is crossed.
 
-The deformation scales the coordinates of weight greater than `c` to zero: at time `t ∈ [0, 1]` it
-sends `[v]` to `[G_t v]`, where `G_t` multiplies these coordinates by `1 - t` and fixes the
-others. In terms of the quadratic form `Q(v) = ∑ i, (w i - c) * ‖v i‖ ^ 2`, the sublevel is
-`{[v] | Q(v) ≤ 0}` (`TauCeti.projectiveMomentFunction_mk_le_iff`). Scaling down the coordinates
-with `w i > c` only decreases `Q`, so the deformation stays in the sublevel. A point of the sublevel
-has a nonzero coordinate of weight at most `c`, so `G_t v` never vanishes, and at time `1` the line
-lies in `V_c`. The lines of `V_c` are fixed throughout
-(`TauCeti.exists_sublevel_deformation_projectiveMomentFunction`).
+The deformation scales the coordinates of weight greater than $`c` to zero: at time $`t \in [0, 1]`
+it sends $`[v]` to $`[G_t v]`, where $`G_t` multiplies these coordinates by $`1 - t` and fixes the
+others. In terms of the quadratic form $`Q(v) = \sum_i (w(i) - c) \, \|v(i)\|^2`, the sublevel is
+$`\{[v] \mid Q(v) \le 0\}` ({forward}`TauCeti.projectiveMomentFunction_mk_le_iff`). Scaling down the
+coordinates with $`w(i) > c` only decreases $`Q`, so the deformation stays in the sublevel. A point
+of the sublevel has a nonzero coordinate of weight at most $`c`, so $`G_t v` never vanishes, and at
+time $`1` the line lies in $`V_c`. The lines of $`V_c` are fixed throughout
+({forward}`TauCeti.exists_sublevel_deformation_projectiveMomentFunction`).
 
 ## Main results
 
-* `TauCeti.projectiveMomentFunction_mk_le_iff`: `f [v] ≤ c` exactly when
-  `∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0`.
-* `TauCeti.projectiveMomentFunction_le_of_mem_projectivization`: the lines of `V_c` lie in the
-  sublevel `{f ≤ c}`.
-* `TauCeti.exists_sublevel_deformation_projectiveMomentFunction`: the sublevel `{f ≤ c}` strong
-  deformation retracts onto `ℙ(V_c)`.
-* `TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction`: if exactly `m + 1` weights are
-  at most `c`, every linear embedding `ℙᵐ → ℙ(V_c)` is a homotopy equivalence onto `{f ≤ c}`.
-* `TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast`: for the standard
-  weights and `m ≤ c < m + 1`, the inclusion of the first `m + 1` coordinates is a homotopy
-  equivalence from `ℙᵐ` onto `{f ≤ c}`.
-* `TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_complex`,
-  `TauCeti.exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_complex`: for
-  the standard weights and `m ≤ c < m + 1`, the sublevel `{f ≤ c}` on `ℂℙⁿ` deformation retracts
-  onto the image of the `2m`-skeleton of the standard CW structure, which is homotopy equivalent
-  to it.
-* `TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`: the skeleton
-  `skeletonLT k` of `ℂℙⁿ` lies in the sublevel `{f ≤ c}` when every `j` with `2j < k` has `j ≤ c`.
-* `TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_real`,
-  `TauCeti.exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_real`: the
-  same on `ℝℙⁿ`, with the `m`-skeleton.
-* `TauCeti.bettiNumber_sublevel_projectiveMomentFunction_complex`: on `ℂℙⁿ`, if exactly `m + 1`
-  weights are at most `c`, the sublevel `{f ≤ c}` has the Betti numbers of `ℂℙᵐ`;
-  `TauCeti.bettiNumber_sublevel_projectiveMomentFunction_natCast_complex` is the case of the
-  standard weights and `m ≤ c < m + 1`.
+* {forward}`TauCeti.projectiveMomentFunction_mk_le_iff`: $`f [v] \le c` exactly when
+  $`\sum_i (w(i) - c) \, \|v(i)\|^2 \le 0`.
+* {forward}`TauCeti.projectiveMomentFunction_le_of_mem_projectivization`: the lines of $`V_c` lie in
+  the sublevel $`\{f \le c\}`.
+* {forward}`TauCeti.exists_sublevel_deformation_projectiveMomentFunction`: the sublevel
+  $`\{f \le c\}` strong deformation retracts onto $`\mathbb{P}(V_c)`.
+* {forward}`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction`: if exactly $`m + 1`
+  weights are at most $`c`, every linear embedding $`\mathbb{P}^m \to \mathbb{P}(V_c)` is a homotopy
+  equivalence onto $`\{f \le c\}`.
+* {forward}`TauCeti.exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast`: for the
+  standard weights and $`m \le c < m + 1`, the inclusion of the first $`m + 1` coordinates is a
+  homotopy equivalence from $`\mathbb{P}^m` onto $`\{f \le c\}`.
+* {forward}`TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_complex`,
+  {forward}`TauCeti.exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_complex`:
+  for the standard weights and $`m \le c < m + 1`, the sublevel $`\{f \le c\}` on
+  $`\mathbb{C}\mathbb{P}^n` deformation retracts onto the image of the $`2m`-skeleton of the
+  standard CW structure, which is homotopy equivalent to it.
+* {forward}`TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`: the
+  skeleton $`\operatorname{skeletonLT}(k)` of $`\mathbb{C}\mathbb{P}^n` lies in the sublevel
+  $`\{f \le c\}` when every $`j` with $`2j < k` has $`j \le c`.
+* {forward}`TauCeti.exists_sublevel_deformation_projectiveMomentFunction_natCast_real`,
+  {forward}`TauCeti.exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_real`:
+  the same on $`\mathbb{R}\mathbb{P}^n`, with the $`m`-skeleton.
+* {forward}`TauCeti.bettiNumber_sublevel_projectiveMomentFunction_complex`: on
+  $`\mathbb{C}\mathbb{P}^n`, if exactly $`m + 1` weights are at most $`c`, the sublevel
+  $`\{f \le c\}` has the Betti numbers of $`\mathbb{C}\mathbb{P}^m`;
+  {forward}`TauCeti.bettiNumber_sublevel_projectiveMomentFunction_natCast_complex` is the case of
+  the standard weights and $`m \le c < m + 1`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §4 (the example of `ℂℙⁿ`).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Example 0.6 (the cell
-  structures of `ℝℙⁿ` and `ℂℙⁿ`).
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §4 (the example of
+  $`\mathbb{C}\mathbb{P}^n`).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Example 0.6 (the cell
+  structures of $`\mathbb{R}\mathbb{P}^n` and $`\mathbb{C}\mathbb{P}^n`).
 -/
 
 public section
@@ -97,16 +110,17 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} {w : Fin (n + 1) → ℝ} {c : ℝ}
 
-/-- **The sublevels of the moment function as a quadratic condition.** A line `[v]` lies in the
-sublevel `{f ≤ c}` of the moment function exactly when `∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0`. -/
+/-- *The sublevels of the moment function as a quadratic condition.* A line $`[v]` lies in the
+sublevel $`\{f \le c\}` of the moment function exactly when {lean}`∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0`.
+-/
 theorem projectiveMomentFunction_mk_le_iff {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     projectiveMomentFunction 𝕜 w (mk 𝕜 v hv) ≤ c ↔ ∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0 := by
   rw [projectiveMomentFunction_mk, div_le_iff₀ (sum_norm_sq_pos hv), ← sub_nonpos, Finset.mul_sum,
     ← Finset.sum_sub_distrib]
   simp_rw [sub_mul]
 
-/-- **The lines of `V_c` lie in the sublevel.** Every line spanned by a vector whose coordinates of
-weight greater than `c` vanish lies in the sublevel `{f ≤ c}` of the moment function. -/
+/-- *The lines of $`V_c` lie in the sublevel.* Every line spanned by a vector whose coordinates of
+weight greater than {lean}`c` vanish lies in the sublevel $`\{f \le c\}` of the moment function. -/
 theorem projectiveMomentFunction_le_of_mem_projectivization {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ (Pi.spanSubset 𝕜 {i | w i ≤ c}).projectivization) :
     projectiveMomentFunction 𝕜 w x ≤ c := by
@@ -121,8 +135,8 @@ theorem projectiveMomentFunction_le_of_mem_projectivization {x : ℙ 𝕜 (Fin (
 /-! ### The scaling deformation -/
 
 variable (𝕜 w c) in
-/-- The linear map `G_t` multiplying the coordinates of weight greater than `c` by `1 - t` and
-fixing the others. -/
+/-- The linear map $`G_t` multiplying the coordinates of weight greater than {lean}`c` by $`1 - t`
+and fixing the others. -/
 private def sublevelScaling (t : ℝ) : (Fin (n + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜 :=
   LinearMap.pi fun i ↦ ((if c < w i then 1 - t else 1 : ℝ) : 𝕜) • LinearMap.proj i
 
@@ -144,7 +158,7 @@ private theorem sublevelScaling_zero (v : Fin (n + 1) → 𝕜) : sublevelScalin
   ext i
   simp [sublevelScaling_apply]
 
-/-- `G_t` fixes the vectors whose coordinates of weight greater than `c` vanish. -/
+/-- $`G_t` fixes the vectors whose coordinates of weight greater than {lean}`c` vanish. -/
 private theorem sublevelScaling_of_mem (t : ℝ) {v : Fin (n + 1) → 𝕜}
     (hv : v ∈ Pi.spanSubset 𝕜 {i | w i ≤ c}) : sublevelScaling 𝕜 w c t v = v := by
   rw [Pi.mem_spanSubset_iff] at hv
@@ -153,7 +167,7 @@ private theorem sublevelScaling_of_mem (t : ℝ) {v : Fin (n + 1) → 𝕜}
   · simp [sublevelScaling_apply, hv i (not_le.2 hi)]
   · simp [sublevelScaling_apply, hi]
 
-/-- `G_1` maps every vector into `V_c`. -/
+/-- $`G_1` maps every vector into $`V_c`. -/
 private theorem sublevelScaling_one_mem (v : Fin (n + 1) → 𝕜) :
     sublevelScaling 𝕜 w c 1 v ∈ Pi.spanSubset 𝕜 {i | w i ≤ c} := by
   rw [Pi.mem_spanSubset_iff]
@@ -161,8 +175,8 @@ private theorem sublevelScaling_one_mem (v : Fin (n + 1) → 𝕜) :
   simp only [mem_ofPred_eq, not_le] at hi
   simp [sublevelScaling_apply, hi]
 
-/-- Scaling down the coordinates of weight greater than `c` decreases the quadratic form
-`∑ i, (w i - c) * ‖v i‖ ^ 2`. -/
+/-- Scaling down the coordinates of weight greater than {lean}`c` decreases the quadratic form
+{lean}`∑ i, (w i - c) * ‖v i‖ ^ 2`. -/
 private theorem sum_mul_norm_sublevelScaling_sq_le {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     (v : Fin (n + 1) → 𝕜) :
     ∑ i, (w i - c) * ‖sublevelScaling 𝕜 w c t v i‖ ^ 2 ≤ ∑ i, (w i - c) * ‖v i‖ ^ 2 := by
@@ -175,8 +189,9 @@ private theorem sum_mul_norm_sublevelScaling_sq_le {t : ℝ} (ht : t ∈ Icc (0 
     nlinarith
   · simp [hi]
 
-/-- On the sublevel, `G_t` never vanishes: a nonzero vector with `∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0`
-has a nonzero coordinate of weight at most `c`, which `G_t` fixes. -/
+/-- On the sublevel, $`G_t` never vanishes: a nonzero vector with
+{lean}`∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0` has a nonzero coordinate of weight at most {lean}`c`, which
+$`G_t` fixes. -/
 private theorem sublevelScaling_ne_zero (t : ℝ) {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0)
     (hle : ∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0) : sublevelScaling 𝕜 w c t v ≠ 0 := by
   intro h
@@ -190,13 +205,15 @@ private theorem sublevelScaling_ne_zero (t : ℝ) {v : Fin (n + 1) → 𝕜} (hv
   · simp [hlow i hi]
   · exact mul_nonneg (sub_pos.2 (not_le.1 hi)).le (by positivity)
 
-/-- `G_t` preserves the sublevel `{f ≤ c}`, in homogeneous coordinates. -/
+/-- $`G_t` preserves the sublevel $`\{f \le c\}`, in homogeneous coordinates. -/
 private theorem sum_mul_norm_sublevelScaling_sq_nonpos {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
     {v : Fin (n + 1) → 𝕜} (hle : ∑ i, (w i - c) * ‖v i‖ ^ 2 ≤ 0) :
     ∑ i, (w i - c) * ‖sublevelScaling 𝕜 w c t v i‖ ^ 2 ≤ 0 :=
   (sum_mul_norm_sublevelScaling_sq_le ht v).trans hle
 
-/-- The sublevel `{f ≤ c}` lies in the domain of the map `[v] ↦ [G_t v]` for `t ∈ [0, 1]`. -/
+/-- The sublevel $`\{f \le c\}` lies in the domain of the map $`[v] \mapsto [G_t v]` for
+$`t \in [0, 1]`.
+-/
 private theorem mem_linearProjectionDomain_sublevelScaling (t : ℝ)
     {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} (hx : projectiveMomentFunction 𝕜 w x ≤ c) :
     x ∈ linearProjectionDomain (sublevelScaling 𝕜 w c t) := by
@@ -204,12 +221,14 @@ private theorem mem_linearProjectionDomain_sublevelScaling (t : ℝ)
   rw [mk_mem_linearProjectionDomain_iff]
   exact sublevelScaling_ne_zero t hv ((projectiveMomentFunction_mk_le_iff hv).1 hx)
 
-/-- The deformation `(t, [v]) ↦ [G_t v]` of the sublevel `{f ≤ c}`, read in projective space. -/
+/-- The deformation $`(t, [v]) \mapsto [G_t v]` of the sublevel $`\{f \le c\}`, read in projective
+space.
+-/
 private def sublevelDeformation (p : I × {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) |
     projectiveMomentFunction 𝕜 w x ≤ c}) : ℙ 𝕜 (Fin (n + 1) → 𝕜) :=
   linearProjection (sublevelScaling 𝕜 w c p.1) (p.2 : ℙ 𝕜 (Fin (n + 1) → 𝕜))
 
-/-- In homogeneous coordinates the deformation is `[v] ↦ [G_t v]`. -/
+/-- In homogeneous coordinates the deformation is $`[v] \mapsto [G_t v]`. -/
 private theorem sublevelDeformation_mk (t : I) {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0)
     (hx : projectiveMomentFunction 𝕜 w (mk 𝕜 v hv) ≤ c) :
     sublevelDeformation (t, ⟨mk 𝕜 v hv, hx⟩) =
@@ -217,7 +236,7 @@ private theorem sublevelDeformation_mk (t : I) {v : Fin (n + 1) → 𝕜} (hv : 
         (sublevelScaling_ne_zero t hv ((projectiveMomentFunction_mk_le_iff hv).1 hx)) :=
   linearProjection_mk _ hv _
 
-/-- Writes a point of the sublevel `{f ≤ c}` through its representative. -/
+/-- Writes a point of the sublevel $`\{f \le c\}` through its representative. -/
 private theorem exists_eq_mk_of_mem_sublevel
     (x : {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) | projectiveMomentFunction 𝕜 w x ≤ c}) :
     ∃ (v : Fin (n + 1) → 𝕜) (hv : v ≠ 0) (hx : projectiveMomentFunction 𝕜 w (mk 𝕜 v hv) ≤ c),
@@ -265,8 +284,8 @@ private theorem sublevelDeformation_of_mem (t : I) (x : {x : ℙ 𝕜 (Fin (n + 
   simp only [sublevelScaling_of_mem _ hx]
 
 variable (𝕜 w c) in
-/-- The inclusion of the lines of `V_c` into the sublevel `{f ≤ c}`, a homotopy equivalence
-because `[v] ↦ [G_t v]` deformation retracts the sublevel onto these lines. -/
+/-- The inclusion of the lines of $`V_c` into the sublevel $`\{f \le c\}`, a homotopy equivalence
+because $`[v] \mapsto [G_t v]` deformation retracts the sublevel onto these lines. -/
 private def sublevelHomotopyEquiv :
     ((Pi.spanSubset 𝕜 {i | w i ≤ c}).projectivization : Set (ℙ 𝕜 (Fin (n + 1) → 𝕜))) ≃ₕ
       {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) | projectiveMomentFunction 𝕜 w x ≤ c} :=
@@ -284,10 +303,10 @@ private theorem coe_sublevelHomotopyEquiv_apply
 /-! ### The sublevels up to homotopy -/
 
 variable (𝕜 w c) in
-/-- **The sublevels of the moment function deformation retract onto linear subspaces.** The
-sublevel `{f ≤ c}` of the moment function with weights `w` strong deformation retracts onto the
-lines of `V_c`, the span of the coordinate vectors `eᵢ` of weight `w i ≤ c`: there is a
-retraction `r` onto these lines and a homotopy from the identity to `r` fixing them. -/
+/-- *The sublevels of the moment function deformation retract onto linear subspaces.* The sublevel
+$`\{f \le c\}` of the moment function with weights {lean}`w` strong deformation retracts onto the
+lines of $`V_c`, the span of the coordinate vectors $`e_i` of weight $`w i \le c`: there is a
+retraction $`r` onto these lines and a homotopy from the identity to $`r` fixing them. -/
 theorem exists_sublevel_deformation_projectiveMomentFunction :
     ∃ r : C({x : ℙ 𝕜 (Fin (n + 1) → 𝕜) | projectiveMomentFunction 𝕜 w x ≤ c},
       {x : {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) | projectiveMomentFunction 𝕜 w x ≤ c} |
@@ -304,10 +323,11 @@ theorem exists_sublevel_deformation_projectiveMomentFunction :
     (fun x ↦ Subtype.ext (sublevelDeformation_zero x)) (fun x ↦ sublevelDeformation_one_mem x)
     fun t x hx ↦ Subtype.ext (sublevelDeformation_of_mem t x hx)
 
-/-- **The sublevels of the moment function are projective spaces up to homotopy.** If exactly
-`m + 1` weights are at most `c`, and `L` is an injective linear map from `𝕜ᵐ⁺¹` into the span of
-the coordinate vectors `eᵢ` of weight `w i ≤ c`, then the induced map `[u] ↦ [L u]` is a homotopy
-equivalence from `ℙᵐ` onto the sublevel `{f ≤ c}` of the moment function with weights `w`. -/
+/-- *The sublevels of the moment function are projective spaces up to homotopy.* If exactly $`m + 1`
+weights are at most {lean}`c`, and {lean}`L` is an injective linear map from $`\mathbb{k}^{m+1}`
+into the span of the coordinate vectors $`e_i` of weight $`w i \le c`, then the induced map
+$`[u] \mapsto [L u]` is a homotopy equivalence from $`\mathbb{P}^m` onto the sublevel $`\{f \le c\}`
+of the moment function with weights {lean}`w`. -/
 theorem exists_homotopyEquiv_sublevel_projectiveMomentFunction {m : ℕ}
     (L : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜) (hL : Injective L)
     (hLw : ∀ u i, c < w i → L u i = 0) (hm : {i | w i ≤ c}.ncard = m + 1) :
@@ -328,8 +348,8 @@ theorem exists_homotopyEquiv_sublevel_projectiveMomentFunction {m : ℕ}
     Homeomorph.coe_toHomotopyEquiv]
   simp [eL, Homeomorph.setCongr]
 
-/-- For the standard weights `w i = i` and `m ≤ c < m + 1`, the coordinates of weight at most `c`
-are those before `m + 1`. -/
+/-- For the standard weights $`w(i) = i` and $`m \le c < m + 1`, the coordinates of weight at most
+{lean}`c` are those before $`m + 1`. -/
 private theorem setOf_natCast_le_eq_setOf_lt {m : ℕ} (hmc : m ≤ c) (hcm : c < m + 1) :
     {i : Fin (n + 1) | ((i : ℕ) : ℝ) ≤ c} = {i : Fin (n + 1) | (i : ℕ) < m + 1} := by
   ext i
@@ -339,24 +359,26 @@ private theorem setOf_natCast_le_eq_setOf_lt {m : ℕ} (hmc : m ≤ c) (hcm : c 
   · intro h
     exact (Nat.cast_le.2 (Nat.lt_succ_iff.1 h)).trans hmc
 
-/-- For the standard weights `w i = i` and `m ≤ c < m + 1`, the coordinates of weight at most `c`
-are exactly the first `m + 1`. -/
+/-- For the standard weights $`w(i) = i` and $`m \le c < m + 1`, the coordinates of weight at most
+{lean}`c` are exactly the first $`m + 1`. -/
 private theorem setOf_natCast_le_eq_range {m : ℕ} (hmn : m ≤ n) (hmc : m ≤ c) (hcm : c < m + 1) :
     {i : Fin (n + 1) | ((i : ℕ) : ℝ) ≤ c} = range (Fin.castLE (Nat.succ_le_succ hmn)) := by
   rw [setOf_natCast_le_eq_setOf_lt hmc hcm, Fin.range_castLE]
 
-/-- For the standard weights `w i = i` and `m ≤ c < m + 1`, exactly `m + 1` weights are at most
-`c`. -/
+/-- For the standard weights $`w(i) = i` and $`m \le c < m + 1`, exactly $`m + 1` weights are at
+most {lean}`c`. -/
 private theorem ncard_setOf_natCast_le {m : ℕ} (hmn : m ≤ n) (hmc : m ≤ c) (hcm : c < m + 1) :
     {i : Fin (n + 1) | ((i : ℕ) : ℝ) ≤ c}.ncard = m + 1 := by
   rw [setOf_natCast_le_eq_range hmn hmc hcm, ncard_range_of_injective (Fin.castLE_injective _),
     Nat.card_eq_fintype_card, Fintype.card_fin]
 
-/-- **The sublevels of the moment function with the standard weights.** With the weights
-`w i = i` and `m ≤ c < m + 1`, the inclusion `ℙᵐ ⊆ ℙⁿ` of the lines in the span of the first
-`m + 1` coordinate vectors is a homotopy equivalence onto the sublevel `{f ≤ c}`. For `𝕜 = ℂ`,
-this `ℂℙᵐ ⊆ ℂℙⁿ` is the `2m`-skeleton of the standard cell structure of `ℂℙⁿ`, which has one cell
-in each even dimension `0, 2, …, 2n`. -/
+/-- *The sublevels of the moment function with the standard weights.* With the weights $`w(i) = i`
+and $`m \le c < m + 1`, the inclusion $`\mathbb{P}^m \subseteq \mathbb{P}^n` of the lines in the
+span of the first $`m + 1` coordinate vectors is a homotopy equivalence onto the sublevel
+$`\{f \le c\}`. For $`\mathbb{k} = \mathbb{C}`, this
+$`\mathbb{C}\mathbb{P}^m \subseteq \mathbb{C}\mathbb{P}^n` is the $`2m`-skeleton of the standard
+cell structure of $`\mathbb{C}\mathbb{P}^n`, which has one cell in each even dimension
+$`0, 2, \ldots, 2n`. -/
 theorem exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast {m : ℕ} (hmn : m ≤ n)
     (hmc : m ≤ c) (hcm : c < m + 1) :
     ∃ e : ℙ 𝕜 (Fin (m + 1) → 𝕜) ≃ₕ {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) |
@@ -381,9 +403,10 @@ theorem exists_homotopyEquiv_sublevel_projectiveMomentFunction_natCast {m : ℕ}
     (ncard_setOf_natCast_le hmn hmc hcm)
   exact ⟨e, fun v hv ↦ by rw [he, map_mk]; exact mk_eq_mk_of_eq (congrFun hLapply v)⟩
 
-/-- **The Betti numbers of the sublevels of the moment function on `ℂℙⁿ`.** If exactly `m + 1`
-weights are at most `c`, the sublevel `{f ≤ c}` has, with coefficients in any division ring, Betti
-number `1` in each even degree `j ≤ 2m` and `0` otherwise: it is homotopy equivalent to `ℂℙᵐ`. -/
+/-- *The Betti numbers of the sublevels of the moment function on $`\mathbb{C}\mathbb{P}^n`.* If
+exactly $`m + 1` weights are at most {lean}`c`, the sublevel $`\{f \le c\}` has, with coefficients
+in any division ring, Betti number $`1` in each even degree $`j \le 2m` and $`0` otherwise: it is
+homotopy equivalent to $`\mathbb{C}\mathbb{P}^m`. -/
 theorem bettiNumber_sublevel_projectiveMomentFunction_complex (k : Type) [DivisionRing k] {m : ℕ}
     (hm : {i | w i ≤ c}.ncard = m + 1) (j : ℕ) :
     bettiNumber k {x : ℙ ℂ (Fin (n + 1) → ℂ) | projectiveMomentFunction ℂ w x ≤ c} j =
@@ -396,11 +419,11 @@ theorem bettiNumber_sublevel_projectiveMomentFunction_complex (k : Type) [Divisi
     (fun u i hi ↦ Pi.mem_spanSubset_iff.1 (L u).property i (not_le.2 hi)) hm
   rw [← e.bettiNumber_eq, bettiNumber_projectivization_complex]
 
-/-- **The Betti numbers of the sublevels of the moment function on `ℂℙⁿ`, standard weights.** With
-the weights `w i = i` and `m ≤ c < m + 1`, the sublevel `{f ≤ c}` has, with coefficients in any
-division ring, Betti number `1` in each even degree `j ≤ 2m` and `0` otherwise. Crossing the
-critical value `m`, of the critical point `[eₘ]` of index `2m`, thus adds one class in degree
-`2m`. -/
+/-- *The Betti numbers of the sublevels of the moment function on $`\mathbb{C}\mathbb{P}^n`,
+standard weights.* With the weights $`w(i) = i` and $`m \le c < m + 1`, the sublevel $`\{f \le c\}`
+has, with coefficients in any division ring, Betti number $`1` in each even degree $`j \le 2m` and
+$`0` otherwise. Crossing the critical value {lean}`m`, of the critical point $`[e_m]` of index
+$`2m`, thus adds one class in degree $`2m`. -/
 theorem bettiNumber_sublevel_projectiveMomentFunction_natCast_complex (k : Type) [DivisionRing k]
     {m : ℕ} (hmn : m ≤ n) (hmc : m ≤ c) (hcm : c < m + 1) (j : ℕ) :
     bettiNumber k {x : ℙ ℂ (Fin (n + 1) → ℂ) |
@@ -414,8 +437,9 @@ section Skeleton
 
 open Topology Topology.RelCWComplex
 
-/-- A subset `S` of a space `X` that a homeomorphism `h : X ≃ₜ ℙ 𝕜 (Fin (n + 1) → 𝕜)` carries onto
-the lines of `V_c` is homotopy equivalent to the sublevel `{f ≤ c}` through `h`. -/
+/-- A subset {lean}`S` of a space {lean}`X` that a homeomorphism
+{lean}`h : X ≃ₜ ℙ 𝕜 (Fin (n + 1) → 𝕜)` carries onto the lines of $`V_c` is homotopy equivalent to
+the sublevel $`\{f \le c\}` through {lean}`h`. -/
 private theorem exists_homotopyEquiv_sublevel_of_image_eq {X : Type*} [TopologicalSpace X]
     (h : X ≃ₜ ℙ 𝕜 (Fin (n + 1) → 𝕜)) {S : Set X}
     (hS : h '' S = (Pi.spanSubset 𝕜 {i | w i ≤ c}).projectivization) :
@@ -428,9 +452,9 @@ private theorem exists_homotopyEquiv_sublevel_of_image_eq {X : Type*} [Topologic
   simp only [Homeomorph.setCongr, Homeomorph.trans_apply, Homeomorph.homeomorph_mk_coe,
     Set.equivOfEq_apply, Homeomorph.image_apply_coe]
 
-/-- With the standard weights `w i = i` and `m ≤ c < m + 1`, the homeomorphism
-`ℂℙⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` carries the `2m`-skeleton of the standard CW structure onto the
-lines of `V_c`. -/
+/-- With the standard weights $`w(i) = i` and $`m \le c < m + 1`, the homeomorphism
+$`\mathbb{C}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C})`
+carries the $`2m`-skeleton of the standard CW structure onto the lines of $`V_c`. -/
 private theorem image_skeletonLT_eq_projectivization_complex {m : ℕ} (hmc : m ≤ c)
     (hcm : c < m + 1) :
     letI := ComplexProjectiveSpace.cwComplex n
@@ -445,10 +469,11 @@ private theorem image_skeletonLT_eq_projectivization_complex {m : ℕ} (hmc : m 
   rw [ComplexProjectiveSpace.image_homeomorphProjectivization_skeletonLT_cwComplex, h,
     setOf_natCast_le_eq_setOf_lt hmc hcm]
 
-/-- **The skeleta of `ℂℙⁿ` lie in sublevels of the moment function.** If every `j` with `2j < k`
-satisfies `j ≤ c`, the moment function `f` with the standard weights is at most `c` on the image in
-`ℙ ℂ (Fin (n + 1) → ℂ)` of the skeleton `skeletonLT k` of the standard CW structure: that image is
-the set of lines spanned by the coordinate vectors `eⱼ` with `2j < k`. -/
+/-- *The skeleta of $`\mathbb{C}\mathbb{P}^n` lie in sublevels of the moment function.* If every
+$`j` with $`2j < k` satisfies $`j \le c`, the moment function $`f` with the standard weights is at
+most {lean}`c` on the image in {lean}`ℙ ℂ (Fin (n + 1) → ℂ)` of the skeleton
+$`\operatorname{skeletonLT}(k)` of the standard CW structure: that image is the set of lines spanned
+by the coordinate vectors $`e_j` with $`2j < k`. -/
 theorem projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT {k : ℕ}
     (hc : ∀ j : ℕ, 2 * j < k → (j : ℝ) ≤ c) {x : ComplexProjectiveSpace n}
     (hx : letI := ComplexProjectiveSpace.cwComplex n
@@ -464,9 +489,9 @@ theorem projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT
   rw [Submodule.mem_projectivization_iff_submodule_le]
   exact hx'.trans (Submodule.span_mono (image_mono fun j hj ↦ hc j hj))
 
-/-- With the standard weights `w i = i` and `m ≤ c < m + 1`, the homeomorphism
-`ℝℙⁿ ≃ₜ ℙ ℝ (Fin (n + 1) → ℝ)` carries the `m`-skeleton of the standard CW structure onto the
-lines of `V_c`. -/
+/-- With the standard weights $`w(i) = i` and $`m \le c < m + 1`, the homeomorphism
+$`\mathbb{R}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{R}}(\operatorname{Fin}(n + 1) \to \mathbb{R})`
+carries the {lean}`m`-skeleton of the standard CW structure onto the lines of $`V_c`. -/
 private theorem image_skeletonLT_eq_projectivization_real {m : ℕ} (hmc : m ≤ c)
     (hcm : c < m + 1) :
     letI := RealProjectiveSpace.cwComplex n
@@ -477,11 +502,12 @@ private theorem image_skeletonLT_eq_projectivization_real {m : ℕ} (hmc : m ≤
   rw [RealProjectiveSpace.image_homeomorphProjectivization_skeletonLT_cwComplex,
     setOf_natCast_le_eq_setOf_lt hmc hcm]
 
-/-- **The sublevels of the moment function on `ℂℙⁿ` deformation retract onto the skeleta.** With
-the weights `w i = i` and `m ≤ c < m + 1`, the sublevel `{f ≤ c}` strong deformation retracts onto
-the image of the `2m`-skeleton `ℂℙᵐ` of the standard CW structure on `ℂℙⁿ` under the homeomorphism
-`ℂℙⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)`: there is a retraction `r` onto this image and a homotopy from the
-identity to `r` fixing it. -/
+/-- *The sublevels of the moment function on $`\mathbb{C}\mathbb{P}^n` deformation retract onto the
+skeleta.* With the weights $`w(i) = i` and $`m \le c < m + 1`, the sublevel $`\{f \le c\}` strong
+deformation retracts onto the image of the $`2m`-skeleton $`\mathbb{C}\mathbb{P}^m` of the standard
+CW structure on $`\mathbb{C}\mathbb{P}^n` under the homeomorphism
+$`\mathbb{C}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C})`:
+there is a retraction $`r` onto this image and a homotopy from the identity to $`r` fixing it. -/
 theorem exists_sublevel_deformation_projectiveMomentFunction_natCast_complex {m : ℕ}
     (hmc : m ≤ c) (hcm : c < m + 1) :
     letI := ComplexProjectiveSpace.cwComplex n
@@ -506,12 +532,13 @@ theorem exists_sublevel_deformation_projectiveMomentFunction_natCast_complex {m 
   rw [image_skeletonLT_eq_projectivization_complex hmc hcm]
   exact exists_sublevel_deformation_projectiveMomentFunction ℂ _ c
 
-/-- **The sublevels of the moment function on `ℂℙⁿ` are the skeleta up to homotopy.** With the
-weights `w i = i` and `m ≤ c < m + 1`, the homeomorphism `ℂℙⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` restricts
-to a homotopy equivalence from the `2m`-skeleton `ℂℙᵐ` of the standard CW structure on `ℂℙⁿ` onto
-the sublevel `{f ≤ c}`. So crossing the critical value `m`, of the critical point `[eₘ]` of index
-`2m`, passes from the `(2m - 2)`-skeleton to the `2m`-skeleton, which has one more cell, of
-dimension `2m`. -/
+/-- *The sublevels of the moment function on $`\mathbb{C}\mathbb{P}^n` are the skeleta up to
+homotopy.* With the weights $`w(i) = i` and $`m \le c < m + 1`, the homeomorphism
+$`\mathbb{C}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C})`
+restricts to a homotopy equivalence from the $`2m`-skeleton $`\mathbb{C}\mathbb{P}^m` of the
+standard CW structure on $`\mathbb{C}\mathbb{P}^n` onto the sublevel $`\{f \le c\}`. So crossing the
+critical value {lean}`m`, of the critical point $`[e_m]` of index $`2m`, passes from the
+$`(2m - 2)`-skeleton to the $`2m`-skeleton, which has one more cell, of dimension $`2m`. -/
 theorem exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_complex
     {m : ℕ} (hmc : m ≤ c) (hcm : c < m + 1) :
     letI := ComplexProjectiveSpace.cwComplex n
@@ -522,11 +549,12 @@ theorem exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCas
   letI := ComplexProjectiveSpace.cwComplex n
   exists_homotopyEquiv_sublevel_of_image_eq _ (image_skeletonLT_eq_projectivization_complex hmc hcm)
 
-/-- **The sublevels of the moment function on `ℝℙⁿ` deformation retract onto the skeleta.** With
-the weights `w i = i` and `m ≤ c < m + 1`, the sublevel `{f ≤ c}` strong deformation retracts onto
-the image of the `m`-skeleton `ℝℙᵐ` of the standard CW structure on `ℝℙⁿ` under the homeomorphism
-`ℝℙⁿ ≃ₜ ℙ ℝ (Fin (n + 1) → ℝ)`: there is a retraction `r` onto this image and a homotopy from the
-identity to `r` fixing it. -/
+/-- *The sublevels of the moment function on $`\mathbb{R}\mathbb{P}^n` deformation retract onto the
+skeleta.* With the weights $`w(i) = i` and $`m \le c < m + 1`, the sublevel $`\{f \le c\}` strong
+deformation retracts onto the image of the {lean}`m`-skeleton $`\mathbb{R}\mathbb{P}^m` of the
+standard CW structure on $`\mathbb{R}\mathbb{P}^n` under the homeomorphism
+$`\mathbb{R}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{R}}(\operatorname{Fin}(n + 1) \to \mathbb{R})`:
+there is a retraction $`r` onto this image and a homotopy from the identity to $`r` fixing it. -/
 theorem exists_sublevel_deformation_projectiveMomentFunction_natCast_real {m : ℕ}
     (hmc : m ≤ c) (hcm : c < m + 1) :
     letI := RealProjectiveSpace.cwComplex n
@@ -551,12 +579,13 @@ theorem exists_sublevel_deformation_projectiveMomentFunction_natCast_real {m : �
   rw [image_skeletonLT_eq_projectivization_real hmc hcm]
   exact exists_sublevel_deformation_projectiveMomentFunction ℝ _ c
 
-/-- **The sublevels of the moment function on `ℝℙⁿ` are the skeleta up to homotopy.** With the
-weights `w i = i` and `m ≤ c < m + 1`, the homeomorphism `ℝℙⁿ ≃ₜ ℙ ℝ (Fin (n + 1) → ℝ)` restricts
-to a homotopy equivalence from the `m`-skeleton `ℝℙᵐ` of the standard CW structure on `ℝℙⁿ` onto
-the sublevel `{f ≤ c}`. So crossing the critical value `m`, of the critical point `[eₘ]` of index
-`m`, passes from the `(m - 1)`-skeleton to the `m`-skeleton, which has one more cell, of
-dimension `m`. -/
+/-- *The sublevels of the moment function on $`\mathbb{R}\mathbb{P}^n` are the skeleta up to
+homotopy.* With the weights $`w(i) = i` and $`m \le c < m + 1`, the homeomorphism
+$`\mathbb{R}\mathbb{P}^n \simeq_{\mathrm{t}} \mathbb{P}_{\mathbb{R}}(\operatorname{Fin}(n + 1) \to \mathbb{R})`
+restricts to a homotopy equivalence from the {lean}`m`-skeleton $`\mathbb{R}\mathbb{P}^m` of the
+standard CW structure on $`\mathbb{R}\mathbb{P}^n` onto the sublevel $`\{f \le c\}`. So crossing the
+critical value {lean}`m`, of the critical point $`[e_m]` of index {lean}`m`, passes from the
+$`(m - 1)`-skeleton to the {lean}`m`-skeleton, which has one more cell, of dimension {lean}`m`. -/
 theorem exists_homotopyEquiv_skeletonLT_sublevel_projectiveMomentFunction_natCast_real
     {m : ℕ} (hmc : m ≤ c) (hcm : c < m + 1) :
     letI := RealProjectiveSpace.cwComplex n

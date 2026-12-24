@@ -12,34 +12,39 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 public import TauCeti.Geometry.Manifold.VectorField.ModelChart
 public import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper real function without critical points is a product projection
 
-Let `h` be a smooth proper function `M → ℝ` without critical points on a boundaryless
-finite-dimensional manifold `M`. Then `M` is homeomorphic to `h⁻¹(c) × ℝ` for every `c`, by a
-homeomorphism whose second component is `h`
-(`TauCeti.exists_homeomorph_prod_of_isProperMap`). This is the one-dimensional case of
+Let $`h` be a smooth proper function $`M \to \mathbb{R}` without critical points on a boundaryless
+finite-dimensional manifold $`M`. Then $`M` is homeomorphic to $`h^{-1}(c) \times \mathbb{R}` for
+every $`c`, by a homeomorphism whose second component is $`h`
+({forward}`TauCeti.exists_homeomorph_prod_of_isProperMap`). This is the one-dimensional case of
 Ehresmann's fibration theorem.
 
-The proof follows the lines of a vector field `X` with `dh(X) = -1`. Such fields exist near every
-point, by a chart, and the condition `dh(X) = -1` is convex, so a smooth partition of unity glues
-them into a global one (`exists_contMDiffSection_forall_mem_convex_of_local`); `M` is σ-compact
-since `h` is proper. Along `X` the function `h` changes at unit rate, so `X` is complete because
-`h` is proper (`TauCeti.isCompleteVectorField_of_isProperMap_of_abs_mvfderiv_le`), and its flow
-`φ` satisfies `h (φ t x) = h x - t`. The homeomorphism is `x ↦ (φ (h x - c) x, h x)`, with inverse
-`(y, t) ↦ φ (c - t) y`, using `Flow.timeSliceHomeomorph` for the reversed flow.
+The proof follows the lines of a vector field $`X` with $`\operatorname{dh}(X) = -1`. Such fields
+exist near every point, by a chart, and the condition $`\operatorname{dh}(X) = -1` is convex, so a
+smooth partition of unity glues them into a global one
+({name}`exists_contMDiffSection_forall_mem_convex_of_local`); $`M` is σ-compact since $`h` is
+proper. Along $`X` the function $`h` changes at unit rate, so $`X` is complete because $`h` is
+proper ({name}`TauCeti.isCompleteVectorField_of_isProperMap_of_abs_mvfderiv_le`), and its flow
+$`\varphi` satisfies $`h(\varphi(t, x)) = h(x) - t`. The homeomorphism is
+$`x \mapsto (\varphi(h(x) - c, x), h(x))`, with inverse $`(y, t) \mapsto \varphi (c - t) y`, using
+{name}`Flow.timeSliceHomeomorph` for the reversed flow.
 
 ## Main results
 
-* `TauCeti.exists_homeomorph_prod_of_isProperMap`: `M ≃ₜ h⁻¹(c) × ℝ`, with second component `h`
-  and the identity on `h⁻¹(c)`.
+* {forward}`TauCeti.exists_homeomorph_prod_of_isProperMap`: $`M` is homeomorphic to
+  $`h^{-1}(c) \times \mathbb{R}`, with second component $`h` and the identity on $`h^{-1}(c)`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1.
-* C. Ehresmann, *Les connexions infinitésimales dans un espace fibré différentiable*, Colloque de
+* C. Ehresmann, _Les connexions infinitésimales dans un espace fibré différentiable_, Colloque de
   topologie (espaces fibrés), Bruxelles, 1950, 29–55.
 -/
 
@@ -89,10 +94,10 @@ private theorem exists_homeomorph_prod_of_isProperMap_model {M : Type*} [Topolog
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **A proper real function without critical points is a product projection.** If `h` is a
-smooth proper function without critical points on a boundaryless finite-dimensional manifold `M`,
-then for every `c`, `M` is homeomorphic to `h⁻¹(c) × ℝ` by a homeomorphism whose second component
-is `h` and which is the identity on `h⁻¹(c)`. -/
+/-- *A proper real function without critical points is a product projection.* If {lean}`h` is a
+smooth proper function without critical points on a boundaryless finite-dimensional manifold
+{lean}`M`, then for every {lean}`c`, {lean}`M` is homeomorphic to $`h^{-1}(c) \times \mathbb{R}` by
+a homeomorphism whose second component is {lean}`h` and which is the identity on $`h^{-1}(c)`. -/
 theorem exists_homeomorph_prod_of_isProperMap {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) ∞ h)
     (hp : IsProperMap h) (hreg : ∀ x, mfderiv I 𝓘(ℝ) h x ≠ 0) (c : ℝ) :
     ∃ e : M ≃ₜ h ⁻¹' {c} × ℝ, (∀ x, (e x).2 = h x) ∧ ∀ x, h x = c → ((e x).1 : M) = x := by

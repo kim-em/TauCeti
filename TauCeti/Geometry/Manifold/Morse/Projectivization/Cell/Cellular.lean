@@ -9,60 +9,70 @@ public import TauCeti.AlgebraicTopology.Cellular.ComplexProjective.Basic
 public import TauCeti.AlgebraicTopology.Cellular.Homology
 public import TauCeti.Geometry.Manifold.Morse.Projectivization.Cell.Homotopy
 public import TauCeti.Geometry.Manifold.Morse.Projectivization.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cellular chains of `ℂℙⁿ` are the Morse relative homology of the moment function
+# The cellular chains of $`\mathbb{CP}^n` are the Morse relative homology of the moment function
 
-Let `f [z] = (∑ j, j * ‖z j‖ ^ 2) / ∑ j, ‖z j‖ ^ 2` be the moment function with the standard
-weights on `ℂℙⁿ = ℙ ℂ (Fin (n + 1) → ℂ)`, and let `X = ComplexProjectiveSpace n` carry the
-standard CW structure `TauCeti.ComplexProjectiveSpace.cwComplex`, with one cell in each even
-dimension. This file compares the cellular chain group `H_{2m}(X^{2m}, X^{2m-1})` of that CW
-structure with the relative homology `H_{2m}({f ≤ m + ε}, {f ≤ m - ε})` of the sublevel pair of
-`f` across its critical level `m`, which Morse theory computes from the cell attached at `[eₘ]`.
+Let $`f([z]) = \frac{\sum_j j \, \|z_j\|^2}{\sum_j \|z_j\|^2}` be the moment function with the
+standard weights on
+$`\mathbb{CP}^n = \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})`, and let
+{forward_lean (ns := TauCeti)}`X = ComplexProjectiveSpace n` carry the standard CW structure
+{name}`TauCeti.ComplexProjectiveSpace.cwComplex`, with one cell in each even dimension. This file
+compares the cellular chain group $`H_{2m}(X^{2m}, X^{2m-1})` of that CW structure with the relative
+homology $`H_{2m}(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\})` of the sublevel pair of
+$`f` across its critical level $`m`, which Morse theory computes from the cell attached at $`[e_m]`.
 
-**The skeletal pair lies in the sublevel pair.** Read in `ℙ ℂ (Fin (n + 1) → ℂ)` through
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, the skeleton `skeletonLT k` is the
-set of lines in the span of the coordinate vectors `eⱼ` with `2j < k`
-(`TauCeti.ComplexProjectiveSpace.image_homeomorphProjectivization_skeletonLT_cwComplex`), and on
-such a line `f` is at most the largest of these weights `j`
-(`TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`). So the
-`2m`-skeleton lies in `{f ≤ m}` and the `(2m - 1)`-skeleton in `{f ≤ m - 1}`, and for
-`0 ≤ ε ≤ 1` the homeomorphism is a map of pairs from the skeletal pair `(X^{2m}, X^{2m-1})` to the
-sublevel pair (`TauCeti.projectiveMomentSkeletonPairMap`).
+*The skeletal pair lies in the sublevel pair.* Read in
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 1) \to \mathbb{C})` through
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, the skeleton
+$`\operatorname{skeletonLT}(k)` is the set of lines in the span of the coordinate vectors $`e_j`
+with $`2j < k`
+({name}`TauCeti.ComplexProjectiveSpace.image_homeomorphProjectivization_skeletonLT_cwComplex`), and
+on such a line $`f` is at most the largest of these weights $`j`
+({name}`TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`). So the
+$`2m`-skeleton lies in $`\{f \le m\}` and the $`(2m - 1)`-skeleton in $`\{f \le m - 1\}`, and for
+$`0 \le \varepsilon \le 1` the homeomorphism is a map of pairs from the skeletal pair
+$`(X^{2m}, X^{2m-1})` to the sublevel pair ({forward}`TauCeti.projectiveMomentSkeletonPairMap`).
 
-**It induces isomorphisms on relative homology.** The characteristic map of the standard `2m`-cell,
-as a map of pairs `(D^{2m}, S^{2m-1}) → ({f ≤ m + ε}, {f ≤ m - ε})`
-(`TauCeti.projectiveMomentCellPairMap`), factors through this map: it is the characteristic map
-`TauCeti.characteristicPairMap` of the unique `2m`-cell of `X`, read on the Euclidean disc through
-a homeomorphism of pairs, followed by the inclusion of the skeletal pair. For `0 < ε < 1/2`
-`TauCeti.projectiveMomentCellPairMap` induces an isomorphism on `H_{2m}`, since it is homotopic to
-the Morse characteristic map of the chart at `[eₘ]`
-(`TauCeti.isIso_singularHomologyMap_projectiveMomentCellPairMap`); so does the characteristic map
-of the CW structure
-(`TauCeti.isIso_singularHomologyMap_characteristicPairMap`). Hence so does the inclusion of the
-skeletal pair. In the other degrees both relative homologies vanish: the skeletal pair has its
-only cells in dimension `2m` (`TauCeti.isZero_singularHomology_skeletonPair_of_ne`), and the
-sublevel pair has the single critical point `[eₘ]` of index `2m` in its band
-(`TauCeti.isZero_singularHomology_sublevelPair_projectiveMomentFunction_of_ne`). So the inclusion
-induces isomorphisms `Hₖ(X^{2m}, X^{2m-1}; R) ≅ Hₖ({f ≤ m + ε}, {f ≤ m - ε}; R)` in every degree
-(`TauCeti.isIso_singularHomologyMap_projectiveMomentSkeletonPairMap`); in degree `2m` it identifies
-the cellular chain group of the CW structure with the Morse relative homology of the critical level.
-Being induced by a map of pairs of spaces, this identification involves no choice of generators of
-the two groups.
+*It induces isomorphisms on relative homology.* The characteristic map of the standard $`2m`-cell,
+as a map of pairs $`(D^{2m}, S^{2m-1}) \to (\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\})`
+({name}`TauCeti.projectiveMomentCellPairMap`), factors through this map: it is the characteristic
+map {name}`TauCeti.characteristicPairMap` of the unique $`2m`-cell of $`X`, read on the Euclidean
+disc through a homeomorphism of pairs, followed by the inclusion of the skeletal pair. For
+$`0 < \varepsilon < 1/2` {name}`TauCeti.projectiveMomentCellPairMap` induces an isomorphism on
+$`H_{2m}`, since it is homotopic to the Morse characteristic map of the chart at $`[e_m]`
+({name}`TauCeti.isIso_singularHomologyMap_projectiveMomentCellPairMap`); so does the characteristic
+map of the CW structure ({name}`TauCeti.isIso_singularHomologyMap_characteristicPairMap`). Hence so
+does the inclusion of the skeletal pair. In the other degrees both relative homologies vanish: the
+skeletal pair has its only cells in dimension $`2m`
+({name}`TauCeti.isZero_singularHomology_skeletonPair_of_ne`), and the sublevel pair has the single
+critical point $`[e_m]` of index $`2m` in its band
+({name}`TauCeti.isZero_singularHomology_sublevelPair_projectiveMomentFunction_of_ne`). So the
+inclusion induces isomorphisms
+$`H_k(X^{2m}, X^{2m-1}; R) \cong H_k(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\}; R)` in
+every degree ({forward}`TauCeti.isIso_singularHomologyMap_projectiveMomentSkeletonPairMap`); in
+degree $`2m` it identifies the cellular chain group of the CW structure with the Morse relative
+homology of the critical level. Being induced by a map of pairs of spaces, this identification
+involves no choice of generators of the two groups.
 
 ## Main results
 
-* `TauCeti.projectiveMomentSkeletonPairMap`: the skeletal pair `(X^{2m}, X^{2m-1})` maps into the
-  sublevel pair `({f ≤ m + ε}, {f ≤ m - ε})` for `0 ≤ ε ≤ 1`.
-* `TauCeti.isIso_singularHomologyMap_projectiveMomentSkeletonPairMap`: for `0 < ε < 1/2` this map
-  induces isomorphisms on relative singular homology in every degree.
+* {forward}`TauCeti.projectiveMomentSkeletonPairMap`: the skeletal pair $`(X^{2m}, X^{2m-1})` maps
+  into the sublevel pair $`(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\})` for
+  $`0 \le \varepsilon \le 1`.
+* {forward}`TauCeti.isIso_singularHomologyMap_projectiveMomentSkeletonPairMap`: for
+  $`0 < \varepsilon < 1/2` this map induces isomorphisms on relative singular homology in every
+  degree.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  Theorem 3.2, Remark 3.3 and the example of `ℂℙⁿ` in §4.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Example 0.6 (the cell structure of `ℂℙⁿ`) and Section 2.2 (cellular homology).
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  Theorem 3.2, Remark 3.3 and the example of $`\mathbb{CP}^n` in §4.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Example 0.6 (the cell structure of $`\mathbb{CP}^n`) and Section 2.2 (cellular homology).
 -/
 
 public section
@@ -79,12 +89,13 @@ attribute [local instance] ComplexProjectiveSpace.cwComplex Abelian.hasFiniteBip
 
 variable {n : ℕ}
 
-/-- **The skeletal pair of `ℂℙⁿ` in the sublevel pair.** For `0 ≤ ε ≤ 1`, the homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` as a map of pairs from the skeletal pair
-`(X^{2m}, X^{2m-1})` of the standard CW structure on `ℂℙⁿ` to the sublevel pair
-`({f ≤ m + ε}, {f ≤ m - ε})` of the moment function with the standard weights: the `2m`-skeleton
-lies in `{f ≤ m}` and the `(2m - 1)`-skeleton in `{f ≤ m - 1}`
-(`TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`). -/
+/-- *The skeletal pair of $`\mathbb{CP}^n` in the sublevel pair.* For $`0 \le \varepsilon \le 1`,
+the homeomorphism {name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` as a map of
+pairs from the skeletal pair $`(X^{2m}, X^{2m-1})` of the standard CW structure on $`\mathbb{CP}^n`
+to the sublevel pair $`(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\})` of the moment
+function with the standard weights: the $`2m`-skeleton lies in $`\{f \le m\}` and the
+$`(2m - 1)`-skeleton in $`\{f \le m - 1\}`
+({name}`TauCeti.projectiveMomentFunction_homeomorphProjectivization_le_of_mem_skeletonLT`). -/
 def projectiveMomentSkeletonPairMap (m : Fin (n + 1)) {ε : ℝ} (hε : 0 ≤ ε) (hε₁ : ε ≤ 1) :
     skeletonPair (univ : Set (ComplexProjectiveSpace n)) (2 * m) ⟶
       sublevelPair (projectiveMomentFunction ℂ fun i : Fin (n + 1) ↦ ((i : ℕ) : ℝ))
@@ -104,8 +115,8 @@ def projectiveMomentSkeletonPairMap (m : Fin (n + 1)) {ε : ℝ} (hε : 0 ≤ ε
         have : (j : ℝ) + 1 ≤ (m : ℕ) := by exact_mod_cast this
         linarith) hx
 
-/-- On the ambient spaces, `TauCeti.projectiveMomentSkeletonPairMap` is the homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. -/
+/-- On the ambient spaces, {name}`TauCeti.projectiveMomentSkeletonPairMap` is the homeomorphism
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. -/
 theorem coe_projectiveMomentSkeletonPairMap_fst_apply (m : Fin (n + 1)) {ε : ℝ} (hε : 0 ≤ ε)
     (hε₁ : ε ≤ 1)
     (x : skeletonLT (univ : Set (ComplexProjectiveSpace n)) ((2 * m + 1 : ℕ) : ℕ∞)) :
@@ -116,9 +127,10 @@ theorem coe_projectiveMomentSkeletonPairMap_fst_apply (m : Fin (n + 1)) {ε : �
 
 /-! ### The standard cell factors through the skeletal pair -/
 
-/-- The closed Euclidean disc `D^{2m}`, read in the interleaved real coordinates of `ℂᵐ` and then
-through the radial homeomorphism `(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, as
-the domain of the characteristic map of the unique `2m`-cell of `ℂℙⁿ`. -/
+/-- The closed Euclidean disc $`D^{2m}`, read in the interleaved real coordinates of $`\mathbb{C}^m`
+and then through the radial homeomorphism
+{lean}`(TauCeti.complexEuclideanRealCoords _).unitBallHomeomorph`, as the domain of the
+characteristic map of the unique $`2m`-cell of $`\mathbb{CP}^n`. -/
 private def cellDiskHomeomorph (m : Fin (n + 1)) :
     TopCat.disk.{0} (2 * m) ≃ₜ
       Σ _ : cell (univ : Set (ComplexProjectiveSpace n)) (2 * m),
@@ -144,8 +156,8 @@ private def cellDiskHomeomorph (m : Fin (n + 1)) :
         (ComplexProjectiveSpace n)) (2 * m) ↦ closedBall (0 : Fin (2 * m) → ℝ) 1)
       continuous_invFun := continuous_sigma fun _ ↦ continuous_id }
 
-/-- The disc coordinate of `cellDiskHomeomorph m w` is the radial rescaling of the real
-coordinates of the point `w` of `ℂᵐ`. -/
+/-- The disc coordinate of {lean}`cellDiskHomeomorph m w` is the radial rescaling of the real
+coordinates of the point {lean}`w` of $`\mathbb{C}^m`. -/
 private theorem coe_cellDiskHomeomorph_snd (m : Fin (n + 1)) (w : TopCat.disk.{0} (2 * m)) :
     ((cellDiskHomeomorph m w).2 : Fin (2 * m) → ℝ) =
       (complexEuclideanRealCoords rfl).unitBallHomeomorph
@@ -157,7 +169,8 @@ private theorem coe_cellDiskHomeomorph_snd (m : Fin (n + 1)) (w : TopCat.disk.{0
   -- not match. The later proofs use this lemma instead of unfolding.
   (rfl)
 
-/-- The homeomorphism `cellDiskHomeomorph` carries the boundary sphere onto the boundary spheres. -/
+/-- The homeomorphism {name}`cellDiskHomeomorph` carries the boundary sphere onto the boundary
+spheres. -/
 private theorem mem_range_diskBoundaryInclusion_iff_cellDiskHomeomorph (m : Fin (n + 1))
     (w : TopCat.disk.{0} (2 * m)) :
     w ∈ range (diskBoundaryPair.{0} (2 * m)).map ↔
@@ -167,8 +180,8 @@ private theorem mem_range_diskBoundaryInclusion_iff_cellDiskHomeomorph (m : Fin 
     coe_cellDiskHomeomorph_snd, ContinuousLinearEquiv.norm_unitBallHomeomorph_eq_one_iff,
     LinearIsometryEquiv.norm_map]
 
-/-- The disc pair `(D^{2m}, S^{2m-1})` is isomorphic, through `cellDiskHomeomorph`, to the domain
-pair of the characteristic map of the unique `2m`-cell of `ℂℙⁿ`. -/
+/-- The disc pair $`(D^{2m}, S^{2m-1})` is isomorphic, through {name}`cellDiskHomeomorph`, to the
+domain pair of the characteristic map of the unique $`2m`-cell of $`\mathbb{CP}^n`. -/
 private def cellDiskPairIso (m : Fin (n + 1)) :
     diskBoundaryPair.{0} (2 * m) ≅
       sigmaDiskPair (cell (univ : Set (ComplexProjectiveSpace n)) (2 * m)) (2 * m) :=
@@ -186,9 +199,9 @@ private theorem cellDiskPairIso_hom_fst_apply (m : Fin (n + 1)) (w : TopCat.disk
   erw [TopPair.ofSubsetMap_fst_apply]
   rw [TopCat.ofHom_apply, Homeomorph.coe_toContinuousMap]
 
-/-- The characteristic map `TauCeti.projectiveMomentCellPairMap` of the standard `2m`-cell is the
-characteristic map of the unique `2m`-cell of the CW structure, read on the disc through
-`cellDiskPairIso`, followed by the inclusion of the skeletal pair into the sublevel pair. -/
+/-- The characteristic map {name}`TauCeti.projectiveMomentCellPairMap` of the standard $`2m`-cell is
+the characteristic map of the unique $`2m`-cell of the CW structure, read on the disc through
+{name}`cellDiskPairIso`, followed by the inclusion of the skeletal pair into the sublevel pair. -/
 private theorem projectiveMomentCellPairMap_eq_comp (m : Fin (n + 1)) {ε : ℝ} (hε : 0 ≤ ε)
     (hε₁ : ε ≤ 1) :
     projectiveMomentCellPairMap m hε hε₁ = (cellDiskPairIso m).hom ≫
@@ -206,14 +219,16 @@ private theorem projectiveMomentCellPairMap_eq_comp (m : Fin (n + 1)) {ε : ℝ}
 
 /-! ### Relative homology -/
 
-/-- **The cellular chains of `ℂℙⁿ` are the Morse relative homology of the moment function.** For
-the moment function `f` with the standard weights on `ℂℙⁿ` and `0 < ε < 1/2`, the inclusion
-`TauCeti.projectiveMomentSkeletonPairMap` of the skeletal pair `(X^{2m}, X^{2m-1})` of the standard
-CW structure into the sublevel pair `({f ≤ m + ε}, {f ≤ m - ε})` induces isomorphisms
-`Hₖ(X^{2m}, X^{2m-1}; R) ≅ Hₖ({f ≤ m + ε}, {f ≤ m - ε}; R)` on relative singular homology in every
-degree `k`, with coefficients in any abelian category with coproducts. In degree `2m` the source is
-the cellular chain group `TauCeti.cellularChainGroup`, so the relative homology of the sublevel
-pair across the level `m` is the cellular chain group of the `2m`-cell. -/
+/-- *The cellular chains of $`\mathbb{CP}^n` are the Morse relative homology of the moment
+function.* For the moment function $`f` with the standard weights on $`\mathbb{CP}^n` and
+$`0 < \varepsilon < 1/2`, the inclusion {name}`TauCeti.projectiveMomentSkeletonPairMap` of the
+skeletal pair $`(X^{2m}, X^{2m-1})` of the standard CW structure into the sublevel pair
+$`(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\})` induces isomorphisms
+$`H_k(X^{2m}, X^{2m-1}; R) \cong H_k(\{f \le m + \varepsilon\}, \{f \le m - \varepsilon\}; R)` on
+relative singular homology in every degree {lean}`k`, with coefficients in any abelian category with
+coproducts. In degree $`2m` the source is the cellular chain group
+{name}`TauCeti.cellularChainGroup`, so the relative homology of the sublevel pair across the level
+{lean}`m` is the cellular chain group of the $`2m`-cell. -/
 theorem isIso_singularHomologyMap_projectiveMomentSkeletonPairMap (m : Fin (n + 1)) {ε : ℝ}
     (hε : 0 < ε) (hε₁ : 2 * ε < 1) {A : Type v} [Category.{w} A] [Abelian A]
     [HasCoproducts.{0} A] (R : A) (k : ℕ) :

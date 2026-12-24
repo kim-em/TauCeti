@@ -15,71 +15,79 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.VectorField.ModelChart
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deformation of sublevels
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M`, and let
-`a ≤ b` be such that the band `f⁻¹[a, b]` is compact and contains no critical point of `f`. Then
-the sublevel `M_b = {f ≤ b}` deformation retracts onto `M_a = {f ≤ a}`, by a homotopy fixing
-`M_a` pointwise (`TauCeti.exists_sublevelDeformation`); in particular the inclusion of `M_a` into
-`M_b` is a homotopy equivalence (`TauCeti.exists_sublevelHomotopyEquiv`). The manifold itself need
-not be compact, nor σ-compact.
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M`, and let
+$`a \le b` be such that the band $`f^{-1}[a, b]` is compact and contains no critical point of $`f`.
+Then the sublevel $`M_b = \{f \le b\}` deformation retracts onto $`M_a = \{f \le a\}`, by a homotopy
+fixing $`M_a` pointwise ({forward}`TauCeti.exists_sublevelDeformation`); in particular the inclusion
+of $`M_a` into $`M_b` is a homotopy equivalence ({forward}`TauCeti.exists_sublevelHomotopyEquiv`).
+The manifold itself need not be compact, nor σ-compact.
 
-Since `M_a` is a strong deformation retract of `M_b`, any two retractions of `M_b` onto `M_a` are
-homotopic relative to `M_a` (`TauCeti.homotopicRel_sublevel_retraction`). So the retraction is
-determined up to such homotopy by `f`, `a` and `b` alone, whatever vector field or metric produced
-it. In particular, for `a ≤ a' ≤ b' ≤ b`, the retraction of `M_b` restricted to `M_{b'}` is
-homotopic relative to `M_a` to the composite of the retractions of `M_{b'}` onto `M_{a'}` and of
-`M_{a'}` onto `M_a` (`TauCeti.homotopicRel_sublevel_retraction_comp_sublevelInclusion`).
+Since $`M_a` is a strong deformation retract of $`M_b`, any two retractions of $`M_b` onto $`M_a`
+are homotopic relative to $`M_a` ({forward}`TauCeti.homotopicRel_sublevel_retraction`). So the
+retraction is determined up to such homotopy by $`f`, $`a` and $`b` alone, whatever vector field or
+metric produced it. In particular, for $`a \le a' \le b' \le b`, the retraction of $`M_b` restricted
+to $`M_{b'}` is homotopic relative to $`M_a` to the composite of the retractions of $`M_{b'}` onto
+$`M_{a'}` and of $`M_{a'}` onto $`M_a`
+({forward}`TauCeti.homotopicRel_sublevel_retraction_comp_sublevelInclusion`).
 
-Following Milnor, the deformation is the flow of a vector field `X` with `df(X) = -1` on the band,
-along which `f` decreases at unit speed. Since `df(X) ≤ 0` everywhere, the time-`(b - a)` map of
-this flow is a diffeomorphism of `M` carrying `M_b` onto `M_a` and the level `f⁻¹(b)` onto
-`f⁻¹(a)` (`TauCeti.exists_diffeomorph_sublevel`); in particular `M_b` is homeomorphic to `M_a`
-(`TauCeti.exists_sublevelHomeomorph`).
+Following Milnor, the deformation is the flow of a vector field $`X` with
+$`\operatorname{df}(X) = -1` on the band, along which $`f` decreases at unit speed. Since
+$`df(X) \le 0` everywhere, the time-$`(b - a)` map of this flow is a diffeomorphism of $`M` carrying
+$`M_b` onto $`M_a` and the level $`f^{-1}(b)` onto $`f^{-1}(a)`
+({forward}`TauCeti.exists_diffeomorph_sublevel`); in particular $`M_b` is homeomorphic to $`M_a`
+({forward}`TauCeti.exists_sublevelHomeomorph`).
 
-Following each point of the band down its flow line to the level `a` shows that the band itself is
-a product: `f⁻¹[a, b]` is homeomorphic to `f⁻¹(a) × [a, b]` by a homeomorphism preserving the value
-of `f` and fixing the level `f⁻¹(a)` (`TauCeti.exists_bandHomeomorph`).
+Following each point of the band down its flow line to the level $`a` shows that the band itself is
+a product: $`f^{-1}[a, b]` is homeomorphic to $`f^{-1}(a) \times [a, b]` by a homeomorphism
+preserving the value of $`f` and fixing the level $`f^{-1}(a)`
+({forward}`TauCeti.exists_bandHomeomorph`).
 
-Running such a flow for a longer time deforms the whole manifold, through maps along which `f`
-never increases, so that `M_b` ends in the open sublevel `{f < a}`
-(`TauCeti.exists_ambientSublevelDeformation`). Across a critical level `c` the same flow, built
-away from a compact neighbourhood of the critical points, deforms `{f ≤ c + ε}` into
-`{f < c - ε} ∪ U` for any open `U` containing the critical points of a compact band around `c`
-(`TauCeti.exists_criticalLevelDeformation`). These critical points may be degenerate, and need
-not be finite in number. Such ambient deformations are the steps of the Lusternik–Schnirelmann
-bound on the number of critical points of a smooth function.
+Running such a flow for a longer time deforms the whole manifold, through maps along which $`f`
+never increases, so that $`M_b` ends in the open sublevel $`\{f < a\}`
+({forward}`TauCeti.exists_ambientSublevelDeformation`). Across a critical level $`c` the same flow,
+built away from a compact neighbourhood of the critical points, deforms $`\{f \le c + \varepsilon\}`
+into $`\{f < c - \varepsilon\} \cup U` for any open $`U` containing the critical points of a compact
+band around $`c` ({forward}`TauCeti.exists_criticalLevelDeformation`). These critical points may be
+degenerate, and need not be finite in number. Such ambient deformations are the steps of the
+Lusternik–Schnirelmann bound on the number of critical points of a smooth function.
 
 ## Main declarations
 
-* `TauCeti.exists_flow_apply_eq_sub_of_isCompact`: a smooth flow along which `f` never
-  increases, lowering `f` at unit speed near a compact set without critical points.
-* `TauCeti.exists_flow_apply_eq_sub`: such a flow lowering `f` at unit speed through a compact band
-  without critical points.
-* `TauCeti.exists_sublevelDeformation` and `TauCeti.exists_sublevelHomotopyEquiv`: the deformation
-  retraction of `M_b` onto `M_a` and the resulting homotopy equivalence.
-* `TauCeti.homotopicRel_sublevel_retraction` and
-  `TauCeti.homotopicRel_sublevel_retraction_comp_sublevelInclusion`: retractions of `M_b` onto
-  `M_a` are unique up to homotopy relative to `M_a`, and so commute with restriction to smaller
-  bands.
-* `TauCeti.exists_diffeomorph_sublevel` and `TauCeti.exists_sublevelHomeomorph`: a diffeomorphism
-  of `M` carrying `M_b` onto `M_a` and `f⁻¹(b)` onto `f⁻¹(a)`, and the resulting homeomorphism
-  `M_b ≃ₜ M_a`.
-* `TauCeti.exists_bandHomeomorph`: the product structure `f⁻¹[a, b] ≃ₜ f⁻¹(a) × [a, b]` of the
-  band.
-* `TauCeti.exists_ambientSublevelDeformation`: a deformation of `M` carrying `M_b` into `{f < a}`.
-* `TauCeti.exists_criticalLevelDeformation`: a deformation of `M` carrying `{f ≤ c + ε}` into
-  `{f < c - ε} ∪ U`, for arbitrary, possibly degenerate, critical points in `U`.
+* {forward}`TauCeti.exists_flow_apply_eq_sub_of_isCompact`: a smooth flow along which $`f` never
+  increases, lowering $`f` at unit speed near a compact set without critical points.
+* {forward}`TauCeti.exists_flow_apply_eq_sub`: such a flow lowering $`f` at unit speed through a
+  compact band without critical points.
+* {forward}`TauCeti.exists_sublevelDeformation` and {forward}`TauCeti.exists_sublevelHomotopyEquiv`:
+  the deformation retraction of $`M_b` onto $`M_a` and the resulting homotopy equivalence.
+* {forward}`TauCeti.homotopicRel_sublevel_retraction` and
+  {forward}`TauCeti.homotopicRel_sublevel_retraction_comp_sublevelInclusion`: retractions of $`M_b`
+  onto $`M_a` are unique up to homotopy relative to $`M_a`, and so commute with restriction to
+  smaller bands.
+* {forward}`TauCeti.exists_diffeomorph_sublevel` and {forward}`TauCeti.exists_sublevelHomeomorph`: a
+  diffeomorphism of $`M` carrying $`M_b` onto $`M_a` and $`f^{-1}(b)` onto $`f^{-1}(a)`, and the
+  resulting homeomorphism $`M_b \simeq_t M_a`.
+* {forward}`TauCeti.exists_bandHomeomorph`: the product structure
+  $`f^{-1}[a, b] \simeq_t f^{-1}(a) \times [a, b]` of the band.
+* {forward}`TauCeti.exists_ambientSublevelDeformation`: a deformation of $`M` carrying $`M_b` into
+  $`\{f < a\}`.
+* {forward}`TauCeti.exists_criticalLevelDeformation`: a deformation of $`M` carrying
+  $`\{f \le c + \varepsilon\}` into $`\{f < c - \varepsilon\} \cup U`, for arbitrary, possibly
+  degenerate, critical points in $`U`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1.
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965,
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965,
   Theorem 3.4.
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, American Mathematical Society, 2003, Chapter 1.
 -/
 
@@ -97,11 +105,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [I.Boundaryless]
   [IsManifold I ∞ M] {f : M → ℝ} {a b : ℝ}
 
-/-- **A descending flow lowering `f` at unit speed near a compact set of regular points.** If `f`
-is smooth and the compact set `K` contains no critical point of `f`, there is a flow `φ` on `M`,
-jointly smooth in time and space, along which `f` never increases, and an open neighbourhood `U`
-of `K` such that `f` decreases at unit speed along every orbit segment lying in `U`: if
-`φ s x ∈ U` for all `s ∈ [r, t]`, then `f (φ t x) = f (φ r x) - (t - r)`. -/
+/-- *A descending flow lowering {lean}`f` at unit speed near a compact set of regular points.* If
+{lean}`f` is smooth and the compact set {lean}`K` contains no critical point of {lean}`f`, there is
+a flow $`\varphi` on {lean}`M`, jointly smooth in time and space, along which {lean}`f` never
+increases, and an open neighbourhood $`U` of {lean}`K` such that {lean}`f` decreases at unit speed
+along every orbit segment lying in $`U`: if $`\varphi s x \in U` for all $`s \in [r, t]`, then
+$`f(\varphi(t, x)) = f(\varphi(r, x)) - (t - r)`. -/
 theorem exists_flow_apply_eq_sub_of_isCompact (hf : ContMDiff I 𝓘(ℝ) ∞ f) {K : Set M}
     (hK : IsCompact K) (hreg : ∀ x ∈ K, mfderiv I 𝓘(ℝ) f x ≠ 0) :
     ∃ φ : Flow ℝ M, ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M ↦ φ p.1 p.2) ∧
@@ -158,11 +167,11 @@ theorem exists_flow_apply_eq_sub_of_isCompact (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (fun s hs ↦ (hd s hs).continuousAt.continuousWithinAt) (by fun_prop) (by simp)
     t ⟨hrt, le_rfl⟩
 
-/-- **A unit-speed descending flow across a band without critical points.** If `f` is smooth and
-the band `f⁻¹[a, b]` is compact and contains no critical point of `f`, there is a flow `φ` on `M`,
-jointly smooth in time and space, along which `f` never increases, strictly decreases from every
-point of the band, and decreases at unit speed through the band: if `f x ≤ b`, `t ≥ 0` and
-`f x - t ≥ a`, then `f (φ t x) = f x - t`. -/
+/-- *A unit-speed descending flow across a band without critical points.* If {lean}`f` is smooth and
+the band $`f^{-1}[a, b]` is compact and contains no critical point of {lean}`f`, there is a flow
+$`\varphi` on {lean}`M`, jointly smooth in time and space, along which {lean}`f` never increases,
+strictly decreases from every point of the band, and decreases at unit speed through the band: if
+$`f x \le b`, $`t \ge 0` and $`f x - t \ge a`, then $`f(\varphi(t, x)) = f(x) - t`. -/
 theorem exists_flow_apply_eq_sub (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -203,11 +212,11 @@ theorem exists_flow_apply_eq_sub (hf : ContMDiff I 𝓘(ℝ) ∞ f)
   simp only [S, mem_ofPred_eq]
   linarith
 
-/-- **Deformation of sublevels across a band without critical points** (Milnor, Theorem 3.1). If
-`f` is smooth, `a ≤ b`, and the band `f⁻¹[a, b]` is compact and contains no critical point of `f`,
-then the sublevel `{f ≤ a}` is a strong deformation retract of `{f ≤ b}`: there is a retraction
-`r` of `{f ≤ b}` onto `{f ≤ a}` and a homotopy from the inclusion of `r` to the identity fixing
-`{f ≤ a}` pointwise. -/
+/-- *Deformation of sublevels across a band without critical points* (Milnor, Theorem 3.1). If
+{lean}`f` is smooth, $`a \le b`, and the band $`f^{-1}[a, b]` is compact and contains no critical
+point of {lean}`f`, then the sublevel $`\{f \le a\}` is a strong deformation retract of
+$`\{f \le b\}`: there is a retraction $`r` of $`\{f \le b\}` onto $`\{f \le a\}` and a homotopy from
+the inclusion of $`r` to the identity fixing $`\{f \le a\}` pointwise. -/
 theorem exists_sublevelDeformation (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -221,9 +230,9 @@ theorem exists_sublevelDeformation (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a �
     exists_sublevelDeformation_of_apply_eq_sub hf.continuous hab φ φ.cont' φ.map_zero_apply hφ
   exact ⟨r, hr, hH⟩
 
-/-- **The sublevels on either side of a band without critical points are homotopy equivalent.**
-Under the hypotheses of `TauCeti.exists_sublevelDeformation`, the inclusion of `{f ≤ a}` into
-`{f ≤ b}` is a homotopy equivalence. -/
+/-- *The sublevels on either side of a band without critical points are homotopy equivalent.* Under
+the hypotheses of {name}`TauCeti.exists_sublevelDeformation`, the inclusion of $`\{f \le a\}` into
+$`\{f \le b\}` is a homotopy equivalence. -/
 theorem exists_sublevelHomotopyEquiv (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -234,10 +243,11 @@ theorem exists_sublevelHomotopyEquiv (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a
   exact ⟨.ofDeformationRetraction (.inclusion _) r hr (ContinuousMap.HomotopicRel.homotopic ⟨F⟩),
     fun _ ↦ by simp⟩
 
-/-- **Retractions across a band without critical points are unique up to homotopy.** Under the
-hypotheses of `TauCeti.exists_sublevelDeformation`, any two retractions of `{f ≤ b}` onto
-`{f ≤ a}` are homotopic relative to `{f ≤ a}`. In particular, the deformation retraction does not
-depend, up to such a homotopy, on the descending vector field or the metric used to build it. -/
+/-- *Retractions across a band without critical points are unique up to homotopy.* Under the
+hypotheses of {name}`TauCeti.exists_sublevelDeformation`, any two retractions of $`\{f \le b\}` onto
+$`\{f \le a\}` are homotopic relative to $`\{f \le a\}`. In particular, the deformation retraction
+does not depend, up to such a homotopy, on the descending vector field or the metric used to build
+it. -/
 theorem homotopicRel_sublevel_retraction (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0)
@@ -249,11 +259,12 @@ theorem homotopicRel_sublevel_retraction (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab
   exact (ContinuousMap.HomotopicRel.of_leftInverse h₀ hr).symm.trans
     (ContinuousMap.HomotopicRel.of_leftInverse h₀ hr')
 
-/-- **Retractions across nested bands commute up to homotopy.** Let `a ≤ a' ≤ b' ≤ b`, with the
-band `f⁻¹[a, b']` compact and free of critical points. Restricting a retraction of `{f ≤ b}` onto
-`{f ≤ a}` to `{f ≤ b'}` gives, up to homotopy relative to `{f ≤ a}`, the composite of a retraction
-of `{f ≤ b'}` onto `{f ≤ a'}` with a retraction of `{f ≤ a'}` onto `{f ≤ a}`. Nothing is assumed
-about the band `f⁻¹[b', b]`. -/
+/-- *Retractions across nested bands commute up to homotopy.* Let $`a \le a' \le b' \le b`, with the
+band $`f^{-1}[a, b']` compact and free of critical points. Restricting a retraction of
+$`\{f \le b\}` onto $`\{f \le a\}` to $`\{f \le b'\}` gives, up to homotopy relative to
+$`\{f \le a\}`, the composite of a retraction of $`\{f \le b'\}` onto $`\{f \le a'\}` with a
+retraction of $`\{f \le a'\}` onto $`\{f \le a\}`. Nothing is assumed about the band
+$`f^{-1}[b', b]`. -/
 theorem homotopicRel_sublevel_retraction_comp_sublevelInclusion (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {a' b' : ℝ} (haa' : a ≤ a') (ha'b' : a' ≤ b') (hb'b : b' ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b'))
@@ -270,10 +281,10 @@ theorem homotopicRel_sublevel_retraction_comp_sublevelInclusion (hf : ContMDiff 
   · simp only [ContinuousMap.comp_apply, sublevelInclusion_sublevelInclusion, hr]
   · rw [ContinuousMap.comp_apply, ← sublevelInclusion_sublevelInclusion f haa' ha'b', hr₁, hr₂]
 
-/-- **Sublevels on either side of a band without critical points are diffeomorphic**
-(Milnor, Theorem 3.1). If `f` is smooth, `a ≤ b`, and the band `f⁻¹[a, b]` is compact and contains
-no critical point of `f`, then there is a diffeomorphism `Φ` of `M` carrying the sublevel
-`{f ≤ b}` onto `{f ≤ a}` and the level `f⁻¹(b)` onto `f⁻¹(a)`. -/
+/-- *Sublevels on either side of a band without critical points are diffeomorphic* (Milnor, Theorem
+3.1). If {lean}`f` is smooth, $`a \le b`, and the band $`f^{-1}[a, b]` is compact and contains no
+critical point of {lean}`f`, then there is a diffeomorphism $`\Phi` of {lean}`M` carrying the
+sublevel $`\{f \le b\}` onto $`\{f \le a\}` and the level $`f^{-1}(b)` onto $`f^{-1}(a)`. -/
 theorem exists_diffeomorph_sublevel (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -287,9 +298,9 @@ theorem exists_diffeomorph_sublevel (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a 
     ⟨φ.apply_le_iff_of_apply_eq_sub hf.continuous hab hanti' hφ x,
       φ.apply_eq_iff_of_apply_eq_sub hf.continuous hab hanti' hφ hφa x⟩⟩
 
-/-- **Sublevels on either side of a band without critical points are homeomorphic**
-(Milnor, Theorem 3.1). Under the hypotheses of `TauCeti.exists_diffeomorph_sublevel`, there is a
-homeomorphism from `{f ≤ b}` to `{f ≤ a}` carrying the level `f⁻¹(b)` onto `f⁻¹(a)`. -/
+/-- *Sublevels on either side of a band without critical points are homeomorphic* (Milnor, Theorem
+3.1). Under the hypotheses of {name}`TauCeti.exists_diffeomorph_sublevel`, there is a homeomorphism
+from $`\{f \le b\}` to $`\{f \le a\}` carrying the level $`f^{-1}(b)` onto $`f^{-1}(a)`. -/
 theorem exists_sublevelHomeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -297,11 +308,12 @@ theorem exists_sublevelHomeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hab : a �
   obtain ⟨Φ, hΦ⟩ := exists_diffeomorph_sublevel hf hab hcompact hreg
   exact ⟨Φ.toHomeomorph.sets (ext fun x ↦ (hΦ x).1.symm), fun x ↦ (hΦ x).2⟩
 
-/-- **A band without critical points is a product** (Milnor, *Lectures on the h-cobordism
-theorem*, Theorem 3.4). If `f` is smooth and the band `f⁻¹[a, b]` is compact and contains no
-critical point of `f`, then there is a homeomorphism `e : f⁻¹[a, b] ≃ₜ f⁻¹(a) × [a, b]` whose
-second component is the value of `f` and which is the identity on the level `f⁻¹(a)`. In particular
-each level `f⁻¹(s)`, `a ≤ s ≤ b`, is carried onto `f⁻¹(a) × {s}`. -/
+/-- *A band without critical points is a product* (Milnor, *Lectures on the h-cobordism theorem*,
+Theorem 3.4). If {lean}`f` is smooth and the band $`f^{-1}[a, b]` is compact and contains no
+critical point of {lean}`f`, then there is a homeomorphism
+$`e : f^{-1}[a, b] \simeq_t f^{-1}(a) \times [a, b]` whose second component is the value of
+{lean}`f` and which is the identity on the level $`f^{-1}(a)`. In particular each level
+$`f^{-1}(s)`, $`a \le s \le b`, is carried onto $`f^{-1}(a) \times \{s\}`. -/
 theorem exists_bandHomeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -321,11 +333,11 @@ theorem exists_bandHomeomorph (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     φ.coe_bandHomeomorph_apply_snd hf.continuous hanti' hφ hφa,
     fun _ hx ↦ φ.coe_bandHomeomorph_apply_fst_of_apply_eq hf.continuous hanti' hφ hφa hx⟩
 
-/-- **Deformation into an open lower sublevel across a band without critical points.** If `f` is
-smooth and the band `f⁻¹[a, b]` is compact and contains no critical point of `f`, there is a
-deformation `Φ` of the whole manifold `M`, starting at the identity, along which `f` never
-increases and whose endpoint carries the closed sublevel `{f ≤ b}` into the open sublevel
-`{f < a}`. -/
+/-- *Deformation into an open lower sublevel across a band without critical points.* If {lean}`f` is
+smooth and the band $`f^{-1}[a, b]` is compact and contains no critical point of {lean}`f`, there is
+a deformation $`\Phi` of the whole manifold {lean}`M`, starting at the identity, along which
+{lean}`f` never increases and whose endpoint carries the closed sublevel $`\{f \le b\}` into the
+open sublevel $`\{f < a\}`. -/
 theorem exists_ambientSublevelDeformation (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hreg : ∀ x, a ≤ f x → f x ≤ b → mfderiv I 𝓘(ℝ) f x ≠ 0) :
@@ -349,15 +361,17 @@ theorem exists_ambientSublevelDeformation (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (by linarith [le_max_left (b - a) 0])
   rwa [← Flow.map_add, sub_add_cancel, hs] at h
 
-/-- **Deformation near a critical level.** Let `f` be smooth, let the band `f⁻¹[c - δ, c + δ]`,
-`δ > 0`, be compact, and let `U` be an open set containing every critical point of `f` in this
-band. Then for some `0 < ε < δ` there is a deformation `Φ` of the whole manifold `M`, starting at
-the identity, along which `f` never increases and whose endpoint carries the sublevel
-`{f ≤ c + ε}` into `{f < c - ε} ∪ U`.
+/-- *Deformation near a critical level.* Let {lean}`f` be smooth, let the band
+$`f^{-1}[c - \delta, c + \delta]`, $`\delta > 0`, be compact, and let {lean}`U` be an open set
+containing every critical point of {lean}`f` in this band. Then for some $`0 < \varepsilon < \delta`
+there is a deformation $`\Phi` of the whole manifold {lean}`M`, starting at the identity, along
+which {lean}`f` never increases and whose endpoint carries the sublevel $`\{f \le c + \varepsilon\}`
+into $`\{f < c - \varepsilon\} \cup U`.
 
 No nondegeneracy, finiteness or isolation of the critical points is assumed. When the critical
-points of the band all lie on the level `c`, this is the deformation across a critical level used
-to bound the Lusternik–Schnirelmann category of `M` by the number of critical points of `f`. -/
+points of the band all lie on the level {lean}`c`, this is the deformation across a critical level
+used to bound the Lusternik–Schnirelmann category of {lean}`M` by the number of critical points of
+{lean}`f`. -/
 theorem exists_criticalLevelDeformation (hf : ContMDiff I 𝓘(ℝ) ∞ f) {c δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) {U : Set M} (hU : IsOpen U)
     (hcrit : ∀ x, c - δ ≤ f x → f x ≤ c + δ → mfderiv I 𝓘(ℝ) f x = 0 → x ∈ U) :

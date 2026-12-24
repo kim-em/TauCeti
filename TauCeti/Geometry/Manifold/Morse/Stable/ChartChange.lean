@@ -7,67 +7,76 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Frame
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the Morse chart of the unstable frame and the normal coordinates
 
-Let `X` be a pseudo-gradient adapted to `f` on a compact manifold, and `φ`, `φ'` two Morse charts at
-the same critical point `x` in both of which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. Write `V` and
-`V'` for their spaces of coordinates of negative weight. Each chart gives an unstable frame
-`hX.unstableFrame φ y : V → T_y M` of `W^u(x)` and normal coordinates
-`hX.stableNormal φ y : T_y M → V` of `W^s(x)`
-(`TauCeti.Geometry.Manifold.Morse.Stable.Frame`). This file shows that the two charts give the same
-frames and normal coordinates up to one fixed linear isomorphism `V → V'`, the **change of negative
-coordinates** `φ.negativeChange φ'`: a vector with coordinates `c` of negative weight and `0` of
-positive weight in `φ` is carried by the derivative at `0` of the transition map `φ' ∘ φ⁻¹`, and
-`φ.negativeChange φ' c` are the coordinates of negative weight of the result in `φ'`. This map is
-defined for any two Morse charts at `x`, and it is an isomorphism because the derivative of the
-transition map preserves the Hessian of `f`.
+Let $`X` be a pseudo-gradient adapted to $`f` on a compact manifold, and $`\varphi`, $`\varphi'` two
+Morse charts at the same critical point $`x` in both of which $`X` is the linear field
+$`z \mapsto (-w_i z_i)_i`. Write $`V` and $`V'` for their spaces of coordinates of negative weight.
+Each chart gives an unstable frame $`\operatorname{unstableFrame}_{hX}(\varphi, y) : V \to T_y M` of
+$`W^u(x)` and normal coordinates $`\operatorname{stableNormal}_{hX}(\varphi, y) : T_y M \to V` of
+$`W^s(x)` ({module}`TauCeti.Geometry.Manifold.Morse.Stable.Frame`). This file shows that the two
+charts give the same frames and normal coordinates up to one fixed linear isomorphism $`V \to V'`,
+the *change of negative coordinates* {forward}`TauCeti.MorseChart.negativeChange` of φ and φ': a
+vector with coordinates $`c` of negative weight and $`0` of positive weight in $`\varphi` is carried
+by the derivative at $`0` of the transition map $`\varphi' \circ \varphi^{-1}`, and
+$`\operatorname{negativeChange}(\varphi, \varphi', c)` are the coordinates of negative weight of the
+result in $`\varphi'`. This map is defined for any two Morse charts at $`x`, and it is an
+isomorphism because the derivative of the transition map preserves the Hessian of $`f`.
 
-* `hX.unstableFrame φ' y (φ.negativeChange φ' c) = hX.unstableFrame φ y c` for `y ∈ W^u(x)`;
-* `φ.negativeChange φ' (hX.stableNormal φ y v) = hX.stableNormal φ' y v` for `y ∈ W^s(x)`.
+* $`\operatorname{unstableFrame}_{hX}(\varphi', y, \operatorname{negativeChange}(\varphi, \varphi', c)) = \operatorname{unstableFrame}_{hX}(\varphi, y, c)`
+  for $`y \in W^u(x)`;
+* $`\operatorname{negativeChange}(\varphi, \varphi', \operatorname{stableNormal}_{hX}(\varphi, y, v)) = \operatorname{stableNormal}_{hX}(\varphi', y, v)`
+  for $`y \in W^s(x)`.
 
-So an orientation of `V` and its image under `φ.negativeChange φ'` orient the tangent spaces of
-`W^u(x)` and the normal spaces of `W^s(x)` in the same way at every point: the orientations
-built from Morse charts depend only on the orientation of the tangent space of `W^u(x)` at `x`
-which the chart induces. For three Morse charts in which `X` is linear, the changes of negative
-coordinates compose. The signs of the trajectories counted by the integral Morse differential are
-therefore independent of the choice of the Morse charts
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySign_map_negativeChange`).
+So an orientation of $`V` and its image under {forward}`TauCeti.MorseChart.negativeChange` of φ and
+φ' orient the tangent spaces of $`W^u(x)` and the normal spaces of $`W^s(x)` in the same way at
+every point: the orientations built from Morse charts depend only on the orientation of the tangent
+space of $`W^u(x)` at $`x` which the chart induces. For three Morse charts in which $`X` is linear,
+the changes of negative coordinates compose. The signs of the trajectories counted by the integral
+Morse differential are therefore independent of the choice of the Morse charts
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Sign")}`TauCeti.IsAdaptedPseudoGradient.trajectorySign_map_negativeChange`).
 
-Near `x`, where the flow is linear in both charts, the frame of `φ` is the inverse of the derivative
-of `φ` on the vectors of negative weight, and similarly for `φ'`. There, comparing the two frames
-or the two normal coordinates is reading the derivative of the transition map `φ' ∘ φ⁻¹` at the
-image of the point, on the vectors of negative weight. Along the flow both frames, and both normal
-coordinates, are rescaled by the same factors (`TauCeti.IsAdaptedPseudoGradient.unstableFrame_flow`
-and `TauCeti.IsAdaptedPseudoGradient.stableNormal_mfderiv_flow`), so for every point of `W^u(x)`,
-respectively `W^s(x)`, the comparison at the points of its backward, respectively forward, orbit is
-the same for all large times. These points converge to `x`, and the derivative of the transition
-map is continuous, so this comparison is the one at `x`, which is `φ.negativeChange φ'`.
+Near $`x`, where the flow is linear in both charts, the frame of $`\varphi` is the inverse of the
+derivative of $`\varphi` on the vectors of negative weight, and similarly for $`\varphi'`. There,
+comparing the two frames or the two normal coordinates is reading the derivative of the transition
+map $`\varphi' \circ \varphi^{-1}` at the image of the point, on the vectors of negative weight.
+Along the flow both frames, and both normal coordinates, are rescaled by the same factors
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableFrame_flow` and
+{name}`TauCeti.IsAdaptedPseudoGradient.stableNormal_mfderiv_flow`), so for every point of $`W^u(x)`,
+respectively $`W^s(x)`, the comparison at the points of its backward, respectively forward, orbit is
+the same for all large times. These points converge to $`x`, and the derivative of the transition
+map is continuous, so this comparison is the one at $`x`, which is
+{forward}`TauCeti.MorseChart.negativeChange` of φ and φ'.
 
 ## Main definitions
 
-* `TauCeti.MorseChart.negativeChange`: the change of negative coordinates between two Morse charts
-  at the same point, a linear isomorphism.
+* {forward}`TauCeti.MorseChart.negativeChange`: the change of negative coordinates between two Morse
+  charts at the same point, a linear isomorphism.
 
 ## Main results
 
-* `TauCeti.MorseChart.negativeChange_apply_of_eq`: between equal Morse charts, the change of
-  negative coordinates keeps each coordinate.
+* {forward}`TauCeti.MorseChart.negativeChange_apply_of_eq`: between equal Morse charts, the change
+  of negative coordinates keeps each coordinate.
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `unstableFrame_negativeChange`: the unstable frames of two Morse charts differ by the change of
-  negative coordinates.
-* `negativeChange_stableNormal`: so do the normal coordinates of the stable manifold.
-* `negativeChange_trans_negativeChange`: for three Morse charts in which `X` is linear, the changes
-  of negative coordinates compose.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.unstableFrame_negativeChange)}`unstableFrame_negativeChange`:
+  the unstable frames of two Morse charts differ by the change of negative coordinates.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.negativeChange_stableNormal)}`negativeChange_stableNormal`:
+  so do the normal coordinates of the stable manifold.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.negativeChange_trans_negativeChange)}`negativeChange_trans_negativeChange`:
+  for three Morse charts in which $`X` is linear, the changes of negative coordinates compose.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations of the unstable manifolds and the Morse complex with integer
   coefficients).
 -/
@@ -87,9 +96,10 @@ namespace MorseChart
 
 variable (φ φ' : MorseChart E f x)
 
-/-- The change of negative coordinates read at the image of a point `z` instead of at `0`: the
-coordinates of negative weight in `φ'` of the image of a vector of negative weight in `φ` under the
-derivative of the transition map `φ' ∘ φ⁻¹` at `φ z`. -/
+/-- The change of negative coordinates read at the image of a point {lean}`z` instead of at $`0`:
+the coordinates of negative weight in {lean}`φ'` of the image of a vector of negative weight in
+{lean}`φ` under the derivative of the transition map $`\varphi' \circ \varphi^{-1}` at $`\varphi z`.
+-/
 private noncomputable def negativeChangeAt (z : M) :
     ({i // φ.weight i < 0} → ℝ) →L[ℝ] ({i // φ'.weight i < 0} → ℝ) :=
   (LinearMap.toContinuousLinearMap φ'.negativeCoord).comp
@@ -102,15 +112,16 @@ private theorem negativeChangeAt_apply (z : M) (c : {i // φ.weight i < 0} → �
   (rfl)
 
 omit [FiniteDimensional ℝ E] in
-/-- The centre `0` of `φ` lies in the source of the transition map `φ' ∘ φ⁻¹`. -/
+/-- The centre $`0` of {lean}`φ` lies in the source of the transition map
+$`\varphi' \circ \varphi^{-1}`. -/
 private theorem zero_mem_transition_source :
     (0 : E) ∈ (φ.toChart.symm.trans φ'.toChart).source := by
   rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
   exact ⟨by simpa using φ.toChart.map_source φ.mem_source, by simp⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Near `0`, the transition map `φ' ∘ φ⁻¹` carries the quadratic normal form of `φ'` to that
-of `φ`: both read `f` in the charts. -/
+/-- Near $`0`, the transition map $`\varphi' \circ \varphi^{-1}` carries the quadratic normal form
+of {lean}`φ'` to that of {lean}`φ`: both read {lean}`f` in the charts. -/
 private theorem quadratic_comp_transition :
     φ'.quadratic ∘ (φ.toChart.symm.trans φ'.toChart) =ᶠ[𝓝 0] φ.quadratic := by
   filter_upwards [(φ.toChart.symm.trans φ'.toChart).open_source.mem_nhds
@@ -123,8 +134,8 @@ private theorem quadratic_comp_transition :
   linarith
 
 omit [FiniteDimensional ℝ E] in
-/-- The derivative at `0` of the transition map `φ' ∘ φ⁻¹` preserves the Hessian of the quadratic
-normal forms: `Σᵢ w'ᵢ (L' (D v))ᵢ² = Σᵢ wᵢ (L v)ᵢ²`. -/
+/-- The derivative at $`0` of the transition map $`\varphi' \circ \varphi^{-1}` preserves the
+Hessian of the quadratic normal forms: $`\Sigma_i w'_i (L' (D v))_i^2 = \Sigma_i w_i (L v)_i^2`. -/
 private theorem sum_weight_mul_coord_fderiv_transition_sq (v : E) :
     ∑ i, φ'.weight i * φ'.coord (fderiv ℝ (φ.toChart.symm.trans φ'.toChart) 0 v) i ^ 2 =
       ∑ i, φ.weight i * φ.coord v i ^ 2 := by
@@ -144,8 +155,8 @@ private theorem sum_weight_mul_coord_fderiv_transition_sq (v : E) :
     hessianQuadraticForm_quadratic] using h
 
 /-- The change of negative coordinates is injective, hence bijective: a nonzero vector of negative
-weight in `φ` is negative for the Hessian, so its image cannot have vanishing coordinates of
-negative weight in `φ'`. -/
+weight in {lean}`φ` is negative for the Hessian, so its image cannot have vanishing coordinates of
+negative weight in {lean}`φ'`. -/
 private theorem bijective_negativeChangeAt : Bijective (φ.negativeChangeAt φ' x) := by
   have hinj : Injective (φ.negativeChangeAt φ' x) := by
     refine (injective_iff_map_eq_zero _).2 fun c hc ↦ ?_
@@ -178,13 +189,14 @@ private theorem bijective_negativeChangeAt : Bijective (φ.negativeChangeAt φ' 
     (f := (φ.negativeChangeAt φ' x).toLinearMap) ?_).1 hinj⟩
   rw [φ.finrank_negativeWeight_fun, φ'.finrank_negativeWeight_fun]
 
-/-- The **change of negative coordinates** from the Morse chart `φ` to the Morse chart `φ'` at the
-same point `x`: the vector with coordinates `c` of negative weight and `0` of positive weight in
-`φ` is carried by the derivative at `0` of the transition map `φ' ∘ φ⁻¹`, and
-`φ.negativeChange φ' c` are the coordinates of negative weight of the result in `φ'`
-(`TauCeti.MorseChart.negativeChange_apply`). It is an isomorphism, since the derivative of the
-transition map preserves the Hessian of `f`, which is negative definite on the vectors of negative
-weight of either chart. -/
+/-- The *change of negative coordinates* from the Morse chart {lean}`φ` to the Morse chart
+{lean}`φ'` at the same point {lean}`x`: the vector with coordinates $`c` of negative weight and $`0`
+of positive weight in {lean}`φ` is carried by the derivative at $`0` of the transition map
+$`\varphi' \circ \varphi^{-1}`, and $`\operatorname{negativeChange}(\varphi, \varphi', c)` are the
+coordinates of negative weight of the result in {lean}`φ'`
+({forward}`TauCeti.MorseChart.negativeChange_apply`). It is an isomorphism, since the derivative of
+the transition map preserves the Hessian of {lean}`f`, which is negative definite on the vectors of
+negative weight of either chart. -/
 noncomputable def negativeChange :
     ({i // φ.weight i < 0} → ℝ) ≃ₗ[ℝ] ({i // φ'.weight i < 0} → ℝ) :=
   LinearEquiv.ofBijective (φ.negativeChangeAt φ' x).toLinearMap (φ.bijective_negativeChangeAt φ')
@@ -214,8 +226,8 @@ theorem negativeChange_self : φ.negativeChange φ = LinearEquiv.refl ℝ _ := b
   rw [negativeChange_apply, h, ContinuousLinearMap.id_apply, negativeCoord_negativeExtend,
     LinearEquiv.refl_apply]
 
-/-- **The change of negative coordinates between equal Morse charts** reads each coordinate of
-negative weight at the same index. Unlike `TauCeti.MorseChart.negativeChange_self`, the two
+/-- *The change of negative coordinates between equal Morse charts* reads each coordinate of
+negative weight at the same index. Unlike {name}`TauCeti.MorseChart.negativeChange_self`, the two
 charts need only be equal, not syntactically the same, so that their coordinates of negative
 weight may form different (but equal) types. -/
 theorem negativeChange_apply_of_eq {φ₁ φ₂ : MorseChart E f x} (h : φ₁ = φ₂)
@@ -225,8 +237,8 @@ theorem negativeChange_apply_of_eq {φ₁ φ₂ : MorseChart E f x} (h : φ₁ =
   simp
 
 omit [FiniteDimensional ℝ E] in
-/-- On the source of `φ`, the derivative of `φ'` is the derivative of the transition map
-`φ' ∘ φ⁻¹` after the derivative of `φ`. -/
+/-- On the source of {lean}`φ`, the derivative of {lean}`φ'` is the derivative of the transition map
+$`\varphi' \circ \varphi^{-1}` after the derivative of {lean}`φ`. -/
 private theorem mfderiv_eq_fderiv_comp {z : M} (hz : z ∈ φ.toChart.source)
     (v : TangentSpace 𝓘(ℝ, E) z) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ'.toChart z v =
@@ -236,7 +248,7 @@ private theorem mfderiv_eq_fderiv_comp {z : M} (hz : z ∈ φ.toChart.source)
     (h := φ.toChart.symm.trans φ'.toChart) (fun w hw ↦ by simp [φ.toChart.left_inv hw]) hz]
   rfl
 
-/-- The change of negative coordinates read at `z` is continuous at the centre. -/
+/-- The change of negative coordinates read at $`z` is continuous at the centre. -/
 private theorem tendsto_negativeChangeAt :
     Tendsto (φ.negativeChangeAt φ') (𝓝 x) (𝓝 (φ.negativeChangeAt φ' x)) := by
   set τ := φ.toChart.symm.trans φ'.toChart
@@ -264,24 +276,24 @@ variable {hX : IsAdaptedPseudoGradient f X} {φ φ' : MorseChart E f x}
 /-! ### The unstable frame -/
 
 include hφ in
-/-- At a point whose backward orbit stays in the linear part of `φ` from the time `0` on, the
-derivative of `φ` sends the unstable frame on `c` to the vector with coordinates `c` of negative
-weight and `0` of positive weight. -/
+/-- At a point whose backward orbit stays in the linear part of {lean}`φ` from the time $`0` on, the
+derivative of {lean}`φ` sends the unstable frame on {lean}`c` to the vector with coordinates
+{lean}`c` of negative weight and $`0` of positive weight. -/
 private theorem mfderiv_unstableFrame_of_zero_mem {z : M}
     (hz : 0 ∈ hX.linearBackwardTimes φ z) (c : {i // φ.weight i < 0} → ℝ) :
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart z (hX.unstableFrame φ z c) = φ.negativeExtend c := by
   have h := hX.mfderiv_unstableFrame hφ hz c
   rwa [neg_zero, Flow.map_zero, comp_id, Real.exp_zero, one_smul] at h
 
-/-- A point whose backward orbit stays in the linear part of `φ` from the time `0` on lies in the
-source of `φ`. -/
+/-- A point whose backward orbit stays in the linear part of {lean}`φ` from the time $`0` on lies in
+the source of {lean}`φ`. -/
 private theorem mem_source_of_zero_mem_linearBackwardTimes {z : M}
     (hz : 0 ∈ hX.linearBackwardTimes φ z) : z ∈ φ.toChart.source := by
   simpa using ((hX.mem_linearBackwardTimes φ).1 hz).1
 
 include hφ hφ' in
-/-- Near `x`, where the backward flow is linear in both charts, the unstable frames of `φ` and
-`φ'` differ by the change of negative coordinates read at the point. -/
+/-- Near {lean}`x`, where the backward flow is linear in both charts, the unstable frames of
+{lean}`φ` and {lean}`φ'` differ by the change of negative coordinates read at the point. -/
 private theorem unstableFrame_negativeChangeAt (hf : IsMorse 𝓘(ℝ, E) f) {z : M}
     (hz : z ∈ hX.flow.unstableSet x) (h₀ : 0 ∈ hX.linearBackwardTimes φ z)
     (h₀' : 0 ∈ hX.linearBackwardTimes φ' z) (c : {i // φ.weight i < 0} → ℝ) :
@@ -297,8 +309,9 @@ private theorem unstableFrame_negativeChangeAt (hf : IsMorse 𝓘(ℝ, E) f) {z 
   rw [hc, hc']
 
 include hφ hφ' in
-/-- **The unstable frames of two Morse charts.** At every point `y` of `W^u(x)`, the unstable frame
-of `φ'` on the change of negative coordinates of `c` is the unstable frame of `φ` on `c`. -/
+/-- *The unstable frames of two Morse charts.* At every point {lean}`y` of $`W^u(x)`, the unstable
+frame of {lean}`φ'` on the change of negative coordinates of {lean}`c` is the unstable frame of
+{lean}`φ` on {lean}`c`. -/
 theorem unstableFrame_negativeChange (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.unstableSet x) (c : {i // φ.weight i < 0} → ℝ) :
     hX.unstableFrame φ' y (φ.negativeChange φ' c) = hX.unstableFrame φ y c := by
@@ -334,16 +347,16 @@ theorem unstableFrame_negativeChange (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
 /-! ### The normal coordinates of the stable manifold -/
 
 include hφ in
-/-- At a point whose forward orbit stays in the linear part of `φ` from the time `0` on, the normal
-coordinates are the coordinates of negative weight of the derivative of `φ`. -/
+/-- At a point whose forward orbit stays in the linear part of {lean}`φ` from the time $`0` on, the
+normal coordinates are the coordinates of negative weight of the derivative of {lean}`φ`. -/
 private theorem stableNormal_eq_negativeCoord {z : M} (hz : 0 ∈ hX.linearForwardTimes φ z)
     (v : TangentSpace 𝓘(ℝ, E) z) :
     hX.stableNormal φ z v = φ.negativeCoord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart z v) := by
   rw [hX.stableNormal_apply hφ hz v, Flow.map_zero, comp_id, neg_zero, Real.exp_zero, one_smul]
 
 include hφ hφ' in
-/-- Near `x`, where the forward flow is linear in both charts, the normal coordinates of `φ` and
-`φ'` differ by the change of negative coordinates read at the point. -/
+/-- Near {lean}`x`, where the forward flow is linear in both charts, the normal coordinates of
+{lean}`φ` and {lean}`φ'` differ by the change of negative coordinates read at the point. -/
 private theorem negativeChangeAt_stableNormal {z : M} (hz : z ∈ hX.flow.stableSet x)
     (h₀ : 0 ∈ hX.linearForwardTimes φ z) (h₀' : 0 ∈ hX.linearForwardTimes φ' z)
     (v : TangentSpace 𝓘(ℝ, E) z) :
@@ -364,8 +377,8 @@ private theorem negativeChangeAt_stableNormal {z : M} (hz : z ∈ hX.flow.stable
     hv₀, MorseChart.negativeChangeAt_apply]
 
 include hφ hφ' in
-/-- **The normal coordinates of two Morse charts.** At every point `y` of `W^s(x)`, the change of
-negative coordinates carries the normal coordinates of `φ` to those of `φ'`. -/
+/-- *The normal coordinates of two Morse charts.* At every point {lean}`y` of $`W^s(x)`, the change
+of negative coordinates carries the normal coordinates of {lean}`φ` to those of {lean}`φ'`. -/
 theorem negativeChange_stableNormal {y : M} (hy : y ∈ hX.flow.stableSet x)
     (v : TangentSpace 𝓘(ℝ, E) y) :
     φ.negativeChange φ' (hX.stableNormal φ y v) = hX.stableNormal φ' y v := by
@@ -396,9 +409,9 @@ theorem negativeChange_stableNormal {y : M} (hy : y ∈ hX.flow.stableSet x)
 
 variable (hX) in
 include hX hφ hφ' in
-/-- **The changes of negative coordinates compose** for three Morse charts at a critical point in
-which the pseudo-gradient is linear: both sides carry the unstable frame of `φ''` at `x` to that
-of `φ`. -/
+/-- *The changes of negative coordinates compose* for three Morse charts at a critical point in
+which the pseudo-gradient is linear: both sides carry the unstable frame of {lean}`φ''` at {lean}`x`
+to that of {lean}`φ`. -/
 theorem negativeChange_trans_negativeChange (hf : IsMorse 𝓘(ℝ, E) f) {φ'' : MorseChart E f x}
     (hφ'' : ∀ y ∈ φ''.toChart.source, φ''.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ''.toChart y (X y)) =
       fun i ↦ -(φ''.weight i * φ''.coord (φ''.toChart y) i)) :

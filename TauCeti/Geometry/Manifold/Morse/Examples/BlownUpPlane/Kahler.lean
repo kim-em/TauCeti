@@ -9,62 +9,73 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Kahler
 public import TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Manifold
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kähler form of the blown-up plane
 
-The plane blown up at `[0 : 1 : 0]` is the incidence surface
+The plane blown up at $`[0 : 1 : 0]` is the incidence surface
 
-`B = {([z₀ : z₁ : z₂], [w₀ : w₁]) | z₀ w₁ = z₂ w₀} ⊆ ℂP² × ℂP¹`
+$`B = \{([z_0 : z_1 : z_2], [w_0 : w_1]) \mid z_0 w_1 = z_2 w_0\} \subseteq \mathbb{C}P^2 \times \mathbb{C}P^1`
 
-(`TauCeti.projectiveBlownUpPlane`), a compact complex surface embedded in `ℂP² × ℂP¹`. For a real
-parameter `ε`, the product `ℂP² × ℂP¹` carries the closed two-form
+({name}`TauCeti.projectiveBlownUpPlane`), a compact complex surface embedded in
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`. For a real parameter $`\varepsilon`, the product
+$`\mathbb{C}P^2 \times \mathbb{C}P^1` carries the closed two-form
 
-`Ω_ε = 2π (pr₁^* ω_FS + ε pr₂^* ω_FS)`
+$`\Omega_{\varepsilon} = 2\pi (\operatorname{pr}_1^* \omega_{\mathrm{FS}} + \varepsilon \operatorname{pr}_2^* \omega_{\mathrm{FS}})`
 
-(`TauCeti.projectiveBlownUpPlaneAmbientForm ε`), built from the Fubini–Study forms `ω_FS` of the
-two factors, normalized to have area one on a projective line
-(`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`). This file shows that for
-`0 < ε` its restriction to `B` (`TauCeti.projectiveBlownUpPlaneKahlerForm ε`) is a Kähler form for
-the complex structure of `B` (`TauCeti.isKahler_projectiveBlownUpPlaneKahlerForm`), and in
-particular a symplectic form (`TauCeti.isSymplectic_projectiveBlownUpPlaneKahlerForm`).
+({forward_lean}`TauCeti.projectiveBlownUpPlaneAmbientForm ε`), built from the Fubini–Study forms
+$`\omega_{\mathrm{FS}}` of the two factors, normalized to have area one on a projective line
+({name}`TauCeti.ComplexProjectiveSpace.projectivizationFubiniStudyForm`). This file shows that for
+$`0 < \varepsilon` its restriction to $`B`
+({forward_lean}`TauCeti.projectiveBlownUpPlaneKahlerForm ε`) is a Kähler form for the complex
+structure of $`B` ({forward}`TauCeti.isKahler_projectiveBlownUpPlaneKahlerForm`), and in particular
+a symplectic form ({forward}`TauCeti.isSymplectic_projectiveBlownUpPlaneKahlerForm`).
 
-The proof is the positivity of the product form on the complex submanifold `B`. For `0 < ε`, the
-form `Ω_ε` is a positive combination of Kähler forms on the factors, so it is closed and
-compatible with the product complex structure of `ℂP² × ℂP¹`
-(`TauCeti.compatible_projectiveBlownUpPlaneAmbientForm`). The inclusion of `B` is holomorphic
-with injective real derivative, since `B` is an embedded complex submanifold, so the restriction
-of `Ω_ε` is closed and compatible with the complex structure of `B`
-(`TauCeti.SmoothTwoForm.Compatible.mpullback`).
+The proof is the positivity of the product form on the complex submanifold $`B`. For
+$`0 < \varepsilon`, the form $`\Omega_{\varepsilon}` is a positive combination of Kähler forms on
+the factors, so it is closed and compatible with the product complex structure of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`
+({forward}`TauCeti.compatible_projectiveBlownUpPlaneAmbientForm`). The inclusion of $`B` is
+holomorphic with injective real derivative, since $`B` is an embedded complex submanifold, so the
+restriction of $`\Omega_{\varepsilon}` is closed and compatible with the complex structure of $`B`
+({name}`TauCeti.SmoothTwoForm.Compatible.mpullback`).
 
-The hypothesis `0 < ε` cannot be dropped. For `ε = 0` the restricted form vanishes on the tangent
-lines of the exceptional sphere `E = {[0 : 1 : 0]} × ℂP¹`, which the projection to `ℂP²`
-collapses to a point; for `ε < 0` it is negative on them.
+The hypothesis $`0 < \varepsilon` cannot be dropped. For $`\varepsilon = 0` the restricted form
+vanishes on the tangent lines of the exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{C}P^1`,
+which the projection to $`\mathbb{C}P^2` collapses to a point; for $`\varepsilon < 0` it is negative
+on them.
 
-The factor `2π` and the weight `ε` are the normalization under which the circle-invariant height
-`TauCeti.projectiveBlownUpPlaneHeight ε` of
-`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse` is the moment map of the circle
-action
-`t • ([z₀ : z₁ : z₂], [w₀ : w₁]) = ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} w₀ : e^{-it} w₁])`
-(`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`); that is proved in
-`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MomentMap`, and the statements here concern
-only the Kähler property of the form.
+The factor $`2\pi` and the weight $`\varepsilon` are the normalization under which the
+circle-invariant height
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse")}`TauCeti.projectiveBlownUpPlaneHeight`
+at ε of {module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse` is the moment
+map of the circle action
+$`t \cdot ([z_0 : z_1 : z_2], [w_0 : w_1]) = ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`
+({name}`TauCeti.projectiveBlownUpPlaneCircleDiffeomorph`); that is proved in
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MomentMap`, and the
+statements here concern only the Kähler property of the form.
 
 ## Main declarations
 
-* `TauCeti.projectiveBlownUpPlaneAmbientForm`: the form `Ω_ε` on `ℂP² × ℂP¹`.
-* `TauCeti.compatible_projectiveBlownUpPlaneAmbientForm`: for `0 < ε` it is compatible with the
-  product complex structure.
-* `TauCeti.isPseudoholomorphic_subtypeVal_projectiveBlownUpPlane`: the inclusion of `B` is
+* {forward}`TauCeti.projectiveBlownUpPlaneAmbientForm`: the form $`\Omega_{\varepsilon}` on
+  $`\mathbb{C}P^2 \times \mathbb{C}P^1`.
+* {forward}`TauCeti.compatible_projectiveBlownUpPlaneAmbientForm`: for $`0 < \varepsilon` it is
+  compatible with the product complex structure.
+* {forward}`TauCeti.isPseudoholomorphic_subtypeVal_projectiveBlownUpPlane`: the inclusion of $`B` is
   pseudoholomorphic for the product complex structure.
-* `TauCeti.projectiveBlownUpPlaneKahlerForm`: the restriction of `Ω_ε` to the blown-up plane.
-* `TauCeti.isKahler_projectiveBlownUpPlaneKahlerForm`: for `0 < ε` the restriction is Kähler.
+* {forward}`TauCeti.projectiveBlownUpPlaneKahlerForm`: the restriction of $`\Omega_{\varepsilon}` to
+  the blown-up plane.
+* {forward}`TauCeti.isKahler_projectiveBlownUpPlaneKahlerForm`: for $`0 < \varepsilon` the
+  restriction is Kähler.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 7.1 (the Kähler forms of complex blow-ups).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 3.1 (complex submanifolds of Kähler manifolds are Kähler).
 -/
 
@@ -81,22 +92,26 @@ open ComplexProjectiveSpace SmoothAlmostComplexStructure
 
 variable {ε : ℝ}
 
-/-- The form `Ω_ε = 2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` on `ℂP² × ℂP¹`, built from the Fubini–Study
-forms of the two factors, which have area one on a projective line. -/
+/-- The form
+$`\Omega_{\varepsilon} = 2\pi (\operatorname{pr}_1^* \omega_{\mathrm{FS}} + \varepsilon \operatorname{pr}_2^* \omega_{\mathrm{FS}})`
+on $`\mathbb{C}P^2 \times \mathbb{C}P^1`, built from the Fubini–Study forms of the two factors,
+which have area one on a projective line. -/
 def projectiveBlownUpPlaneAmbientForm (ε : ℝ) :
     SmoothTwoForm (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ))
       (ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ)) :=
   (2 * Real.pi) • (projectivizationFubiniStudyForm 2).prod (ε • projectivizationFubiniStudyForm 1)
 
-/-- The form `Ω_ε` is `2π` times the product of `ω_FS` and `ε ω_FS`. -/
+/-- The form $`\Omega_{\varepsilon}` is $`2\pi` times the product of $`\omega_{\mathrm{FS}}` and
+$`\varepsilon \omega_{\mathrm{FS}}`. -/
 theorem projectiveBlownUpPlaneAmbientForm_def (ε : ℝ) :
     projectiveBlownUpPlaneAmbientForm ε =
       (2 * Real.pi) •
         (projectivizationFubiniStudyForm 2).prod (ε • projectivizationFubiniStudyForm 1) :=
   (rfl)
 
-/-- The form `Ω_ε` evaluates on two tangent vectors of `ℂP² × ℂP¹` as `2π` times the sum of the
-Fubini–Study form on their `ℂP²` components and `ε` times the Fubini–Study form on their `ℂP¹`
+/-- The form $`\Omega_{\varepsilon}` evaluates on two tangent vectors of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1` as $`2\pi` times the sum of the Fubini–Study form on their
+$`\mathbb{C}P^2` components and {lean}`ε` times the Fubini–Study form on their $`\mathbb{C}P^1`
 components. -/
 theorem eval₂_projectiveBlownUpPlaneAmbientForm (p : ℙ ℂ (Fin 3 → ℂ) × ℙ ℂ (Fin 2 → ℂ))
     (v w : TangentSpace (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) p) :
@@ -109,14 +124,15 @@ theorem eval₂_projectiveBlownUpPlaneAmbientForm (p : ℙ ℂ (Fin 3 → ℂ) �
   rw [projectiveBlownUpPlaneAmbientForm, SmoothForm.eval₂_smul, SmoothTwoForm.eval₂_prod,
     SmoothForm.eval₂_smul, smul_eq_mul, smul_eq_mul]
 
-/-- The form `Ω_ε` on `ℂP² × ℂP¹` is closed. -/
+/-- The form $`\Omega_{\varepsilon}` on $`\mathbb{C}P^2 \times \mathbb{C}P^1` is closed. -/
 theorem isClosed_projectiveBlownUpPlaneAmbientForm (ε : ℝ) :
     (projectiveBlownUpPlaneAmbientForm ε).IsClosed :=
   (SmoothTwoForm.isClosed_prod (isKahler_projectivizationFubiniStudyForm 2).isClosed
     ((isKahler_projectivizationFubiniStudyForm 1).isClosed.smul ε)).smul _
 
-/-- **The form `Ω_ε` is compatible with the complex structure of `ℂP² × ℂP¹`** for `0 < ε`: it is
-a positive combination of the Kähler forms of the two factors. -/
+/-- *The form $`\Omega_{\varepsilon}` is compatible with the complex structure of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`* for $`0 < \varepsilon`: it is a positive combination of the
+Kähler forms of the two factors. -/
 theorem compatible_projectiveBlownUpPlaneAmbientForm (hε : 0 < ε) :
     (projectiveBlownUpPlaneAmbientForm ε).Compatible
       ((ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ))).prod
@@ -125,16 +141,18 @@ theorem compatible_projectiveBlownUpPlaneAmbientForm (hε : 0 < ε) :
     ((isKahler_projectivizationFubiniStudyForm 1).compatible.smul hε)).smul
       (mul_pos two_pos Real.pi_pos)
 
-/-- **The Kähler form of the blown-up plane**: the restriction of the form
-`Ω_ε = 2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` of `ℂP² × ℂP¹` to the blown-up plane
-`B ⊆ ℂP² × ℂP¹`, along its inclusion. -/
+/-- *The Kähler form of the blown-up plane*: the restriction of the form
+$`\Omega_{\varepsilon} = 2\pi (\operatorname{pr}_1^* \omega_{\mathrm{FS}} + \varepsilon \operatorname{pr}_2^* \omega_{\mathrm{FS}})`
+of $`\mathbb{C}P^2 \times \mathbb{C}P^1` to the blown-up plane
+$`B \subseteq \mathbb{C}P^2 \times \mathbb{C}P^1`, along its inclusion. -/
 def projectiveBlownUpPlaneKahlerForm (ε : ℝ) :
     SmoothTwoForm 𝓘(ℝ, ℂ × ℂ) projectiveBlownUpPlane :=
   SmoothForm.mpullback Subtype.val
     (isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane_real ∞).contMDiff
     (projectiveBlownUpPlaneAmbientForm ε)
 
-/-- The Kähler form of the blown-up plane is the pullback of `Ω_ε` along the inclusion. -/
+/-- The Kähler form of the blown-up plane is the pullback of $`\Omega_{\varepsilon}` along the
+inclusion. -/
 theorem projectiveBlownUpPlaneKahlerForm_def (ε : ℝ) :
     projectiveBlownUpPlaneKahlerForm ε =
       SmoothForm.mpullback Subtype.val
@@ -142,8 +160,8 @@ theorem projectiveBlownUpPlaneKahlerForm_def (ε : ℝ) :
         (projectiveBlownUpPlaneAmbientForm ε) :=
   (rfl)
 
-/-- The Kähler form of the blown-up plane evaluates as `Ω_ε` on the images of tangent vectors in
-`ℂP² × ℂP¹`. -/
+/-- The Kähler form of the blown-up plane evaluates as $`\Omega_{\varepsilon}` on the images of
+tangent vectors in $`\mathbb{C}P^2 \times \mathbb{C}P^1`. -/
 theorem eval₂_projectiveBlownUpPlaneKahlerForm (x : projectiveBlownUpPlane)
     (v w : TangentSpace 𝓘(ℝ, ℂ × ℂ) x) :
     (projectiveBlownUpPlaneKahlerForm ε).eval₂ x v w =
@@ -152,8 +170,9 @@ theorem eval₂_projectiveBlownUpPlaneKahlerForm (x : projectiveBlownUpPlane)
         (mfderiv 𝓘(ℝ, ℂ × ℂ) (𝓘(ℝ, Fin 2 → ℂ).prod 𝓘(ℝ, Fin 1 → ℂ)) Subtype.val x w) :=
   SmoothForm.eval₂_mpullback _ _ _ x v w
 
-/-- The inclusion of the blown-up plane into `ℂP² × ℂP¹` is pseudoholomorphic for the complex
-structure of `B` and the product complex structure: its two components are holomorphic. -/
+/-- The inclusion of the blown-up plane into $`\mathbb{C}P^2 \times \mathbb{C}P^1` is
+pseudoholomorphic for the complex structure of $`B` and the product complex structure: its two
+components are holomorphic. -/
 theorem isPseudoholomorphic_subtypeVal_projectiveBlownUpPlane :
     IsPseudoholomorphic (ofComplexManifold (ℂ × ℂ) projectiveBlownUpPlane)
       ((ofComplexManifold (Fin 2 → ℂ) (ℙ ℂ (Fin 3 → ℂ))).prod
@@ -165,10 +184,12 @@ theorem isPseudoholomorphic_subtypeVal_projectiveBlownUpPlane :
       (by simp)), isPseudoholomorphic_ofComplexManifold_iff.2
       ((contMDiff_snd.comp hval).mdifferentiable (by simp))⟩
 
-/-- **The blown-up plane is Kähler.** For `0 < ε`, the restriction to the blown-up plane
-`B ⊆ ℂP² × ℂP¹` of the form `Ω_ε = 2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` is a Kähler form for the
-complex structure of `B`: it is closed, and positive on the complex lines of `B` because `Ω_ε` is
-positive on the complex lines of `ℂP² × ℂP¹`. -/
+/-- *The blown-up plane is Kähler.* For $`0 < \varepsilon`, the restriction to the blown-up plane
+$`B \subseteq \mathbb{C}P^2 \times \mathbb{C}P^1` of the form
+$`\Omega_{\varepsilon} = 2\pi (\operatorname{pr}_1^* \omega_{\mathrm{FS}} + \varepsilon \operatorname{pr}_2^* \omega_{\mathrm{FS}})`
+is a Kähler form for the complex structure of $`B`: it is closed, and positive on the complex lines
+of $`B` because $`\Omega_{\varepsilon}` is positive on the complex lines of
+$`\mathbb{C}P^2 \times \mathbb{C}P^1`. -/
 theorem isKahler_projectiveBlownUpPlaneKahlerForm (hε : 0 < ε) :
     (projectiveBlownUpPlaneKahlerForm ε).IsKahler
       (ofComplexManifold (ℂ × ℂ) projectiveBlownUpPlane) :=
@@ -179,8 +200,9 @@ theorem isKahler_projectiveBlownUpPlaneKahlerForm (hε : 0 < ε) :
         ((isSmoothEmbedding_subtypeVal_projectiveBlownUpPlane_real ∞).isImmersion.mfderiv_injective
           (by simp))⟩
 
-/-- **The blown-up plane is symplectic.** For `0 < ε`, the restriction of
-`Ω_ε = 2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` to the blown-up plane is a symplectic form. -/
+/-- *The blown-up plane is symplectic.* For $`0 < \varepsilon`, the restriction of
+$`\Omega_{\varepsilon} = 2\pi (\operatorname{pr}_1^* \omega_{\mathrm{FS}} + \varepsilon \operatorname{pr}_2^* \omega_{\mathrm{FS}})`
+to the blown-up plane is a symplectic form. -/
 theorem isSymplectic_projectiveBlownUpPlaneKahlerForm (hε : 0 < ε) :
     (projectiveBlownUpPlaneKahlerForm ε).IsSymplectic :=
   (isKahler_projectiveBlownUpPlaneKahlerForm hε).isSymplectic

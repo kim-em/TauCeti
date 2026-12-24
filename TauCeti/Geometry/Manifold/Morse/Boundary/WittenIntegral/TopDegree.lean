@@ -12,68 +12,81 @@ import TauCeti.Geometry.Manifold.DeRham.Integration.Bijective
 import TauCeti.Geometry.Manifold.DeRham.Integration.Surjective
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Morse.Stable.Disc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten integration map in top degree
 
-Helffer and Sjöstrand compare Witten's deformation `d_t = e^{-t f} d e^{t f}` of the de Rham complex
-with the Morse cochain complex through the integration map `I_t(ω)(p) = ∫_{W^u(p)} e^{t f} ω`,
-which integrates a form of degree `ind p` against the weight `e^{t f}` over the unstable manifold of
-the critical point `p`. Degrees zero and one are
-`TauCeti.Geometry.Manifold.Morse.Boundary.WittenIntegral`. This file constructs the map in the top
-degree `n = dim M`, on a compact manifold `M` with an orientation `oM`.
+Helffer and Sjöstrand compare Witten's deformation $`d_t = e^{-t f} d e^{t f}` of the de Rham
+complex with the Morse cochain complex through the integration map
+$`I_t(\omega)(p) = \int_{W^u(p)} e^{t f} \omega`, which integrates a form of degree
+$`\operatorname{ind}(p)` against the weight $`e^{t f}` over the unstable manifold of the critical
+point $`p`. Degrees zero and one are
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.WittenIntegral`. This file constructs the
+map in the top degree $`n = \dim M`, on a compact manifold $`M` with an orientation $`oM`.
 
-**The map.** Let `X` be an adapted pseudo-gradient of a Morse function `f` and `𝔬` orientation data
-of its unstable manifolds. At a critical point `p` of index `n` the unstable manifold `W^u(p)` is an
-open subset of `M`, which `𝔬` orients; the fundamental sign `ε_p = ±1`
-(`TauCeti.IsAdaptedPseudoGradient.fundamentalSign`) compares this orientation with `oM`. The
-integration map sends an `n`-form `ω` to the integral Morse cochain of index `n` whose value at `p`
-is `ε_p ∫_M 1_{W^u(p)} e^{t f} ω` (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop`). Since
-`𝔬` and `ε_p oM` orient `W^u(p)` in the same way at each of its points
-(`TauCeti.IsAdaptedPseudoGradient.map_unstableFrame_eq_orientationAt_iff`), this is the integral of
-`e^{t f} ω` over `W^u(p)` oriented by `𝔬`. Reversing `oM` reverses both `ε_p` and the integral, so
-it does not change the map (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_neg`).
+*The map.* Let $`X` be an adapted pseudo-gradient of a Morse function $`f` and $`\mathfrak{o}`
+orientation data of its unstable manifolds. At a critical point $`p` of index $`n` the unstable
+manifold $`W^u(p)` is an open subset of $`M`, which $`\mathfrak{o}` orients; the fundamental sign
+$`\varepsilon_p = \pm1` ({name}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign`) compares this
+orientation with $`oM`. The integration map sends an $`n`-form $`\omega` to the integral Morse
+cochain of index $`n` whose value at $`p` is $`\varepsilon_p \int_M 1_{W^u(p)} e^{t f} \omega`
+({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop`). Since $`\mathfrak{o}` and
+$`\varepsilon_p \, oM` orient $`W^u(p)` in the same way at each of its points
+({name}`TauCeti.IsAdaptedPseudoGradient.map_unstableFrame_eq_orientationAt_iff`), this is the
+integral of $`e^{t f} \omega` over $`W^u(p)` oriented by $`\mathfrak{o}`. Reversing $`oM` reverses
+both $`\varepsilon_p` and the integral, so it does not change the map
+({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_neg`).
 
-**The fundamental cycle.** Every point of `M` flows backwards to a critical point, so `M` is the
-disjoint union of the unstable manifolds. Those of the critical points of index `k < n` are images
-of smooth embeddings of `k`-dimensional discs, hence null
-(`TauCeti.IsAdaptedPseudoGradient.isNullSet_unstableSet`). So the unstable manifolds of the critical
-points of index `n` cover `M` up to a null set, and the integrals over them add up to the integral
-over `M`. Weighted by the fundamental signs, that is, evaluated on the fundamental chain `[M]` of
-the integral Morse complex (`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`),
+*The fundamental cycle.* Every point of $`M` flows backwards to a critical point, so $`M` is the
+disjoint union of the unstable manifolds. Those of the critical points of index $`k < n` are images
+of smooth embeddings of $`k`-dimensional discs, hence null
+({name}`TauCeti.IsAdaptedPseudoGradient.isNullSet_unstableSet`). So the unstable manifolds of the
+critical points of index $`n` cover $`M` up to a null set, and the integrals over them add up to the
+integral over $`M`. Weighted by the fundamental signs, that is, evaluated on the fundamental chain
+$`[M]` of the integral Morse complex
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseFundamentalChain`),
 
-`I_t(ω)([M]) = ∫_M e^{t f} ω`
+$`I_t(\omega)([M]) = \int_M e^{t f} \omega`
 
-(`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain`). By
-Stokes' theorem the right-hand side vanishes when `e^{t f} ω` is exact, that is, when `ω` is
-`d_t`-exact (`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`); on a connected
-manifold this characterizes the `d_t`-exact top forms, since there top-degree de Rham cohomology is
-detected by integration. So `ω ↦ I_t(ω)([M])` induces an injective map from the top cohomology of
-`d_t` to `ℝ`, for every `t`. This is the pairing of the top-degree comparison with the
-fundamental cycle; the cochain identity of `I_t` with the Morse coboundary into the top degree,
-which needs Stokes' theorem on the compactified unstable manifolds of index `n`, is not proved here.
+({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain`).
+By Stokes' theorem the right-hand side vanishes when $`e^{t f} \omega` is exact, that is, when
+$`\omega` is $`d_t`-exact
+({name}`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`); on a connected manifold
+this characterizes the $`d_t`-exact top forms, since there top-degree de Rham cohomology is detected
+by integration. So $`\omega \mapsto I_t(\omega)([M])` induces an injective map from the top
+cohomology of $`d_t` to $`\mathbb{R}`, for every $`t`. This is the pairing of the top-degree
+comparison with the fundamental cycle; the cochain identity of $`I_t` with the Morse coboundary into
+the top degree, which needs Stokes' theorem on the compactified unstable manifolds of index $`n`, is
+not proved here.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop`: the Witten integration map on top forms.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop`: the Witten integration map on top
+  forms.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `wittenIntegralTop_single`: the value of the integration map at a critical point of top index.
-* `wittenIntegralTop_neg`: reversing the orientation of `M` does not change the integration map.
-* `wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain`: `I_t(ω)([M]) = ∫_M e^{t f} ω`.
-* `wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff`: on a connected
-  manifold, `I_t(ω)([M]) = 0` exactly when `e^{t f} ω` is exact.
-* `wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_surjective`: on a nonempty
-  manifold, `ω ↦ I_t(ω)([M])` is onto `ℝ`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_single)}`wittenIntegralTop_single`:
+  the value of the integration map at a critical point of top index.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_neg)}`wittenIntegralTop_neg`:
+  reversing the orientation of $`M` does not change the integration map.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain)}`wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain`:
+  $`I_t(\omega)([M]) = \int_M e^{t f} \omega`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff)}`wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff`:
+  on a connected manifold, $`I_t(\omega)([M]) = 0` exactly when $`e^{t f} \omega` is exact.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_surjective)}`wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_surjective`:
+  on a nonempty manifold, $`\omega \mapsto I_t(\omega)([M])` is onto $`\mathbb{R}`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the
   comparison of the Witten complex with the Morse complex by integration over the unstable
   manifolds).
 -/
@@ -97,9 +110,9 @@ section NullSet
 
 variable {f : M → ℝ} (hX : IsAdaptedPseudoGradient f X)
 
-/-- Off the unstable manifolds of the critical points of index less than `dim M`, a point lies on
-the unstable manifold of exactly one critical point of index `dim M`: the restrictions of a form to
-these unstable manifolds add up to the form there. -/
+/-- Off the unstable manifolds of the critical points of index less than $`\dim M`, a point lies on
+the unstable manifold of exactly one critical point of index $`\dim M`: the restrictions of a form
+to these unstable manifolds add up to the form there. -/
 private theorem sum_indicator_unstableSet_apply
     [Fintype {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E}]
     {k : ℕ} (η : RoughForm 𝓘(ℝ, E) M ℝ k) {y : M}
@@ -139,13 +152,14 @@ private theorem integrableTopForm_indicator_unstableSet
     (mem_criticalPoints_iff_mfderiv_eq_zero.1 p.val.property) p.property).isChartMeasurable
 
 include hf in
-/-- **The Witten integration map in top degree.** For an adapted pseudo-gradient of a Morse
-function `f`, orientation data `𝔬` of its unstable manifolds, an orientation `oM` of `M` and
-`t : ℝ`, the linear map sending a top form `ω` to the integral Morse cochain of index `n = dim M`
-whose value at a critical point `p` of index `n` is `ε_p ∫_M 1_{W^u(p)} e^{t f} ω`, where `ε_p` is
-the fundamental sign of `p` (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_single`). This is
-the integral of `e^{t f} ω` over the open subset `W^u(p)` of `M`, oriented by `𝔬`; reversing `oM`
-does not change it (`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_neg`). -/
+/-- *The Witten integration map in top degree.* For an adapted pseudo-gradient of a Morse function
+{lean}`f`, orientation data {lean}`𝔬` of its unstable manifolds, an orientation {lean}`oM` of
+{lean}`M` and $`t : \mathbb{R}`, the linear map sending a top form $`\omega` to the integral Morse
+cochain of index $`n = \dim M` whose value at a critical point $`p` of index $`n` is
+$`\varepsilon_p \int_M 1_{W^u(p)} e^{t f} \omega`, where $`\varepsilon_p` is the fundamental sign of
+$`p` ({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_single`). This is the integral of
+$`e^{t f} \omega` over the open subset $`W^u(p)` of {lean}`M`, oriented by {lean}`𝔬`; reversing
+{lean}`oM` does not change it ({forward}`TauCeti.IsAdaptedPseudoGradient.wittenIntegralTop_neg`). -/
 def wittenIntegralTop (t : ℝ) :
     SmoothForm 𝓘(ℝ, E) M ℝ (finrank ℝ E) →ₗ[ℝ]
       (({p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E} →₀ ℤ) →ₗ[ℤ]
@@ -168,8 +182,8 @@ def wittenIntegralTop (t : ℝ) :
     rw [Pi.smul_apply, RingHom.id_apply, map_smul, Submodule.coe_smul, RoughForm.indicator_smul,
       integralTopForm_smul, smul_eq_mul, mul_left_comm]
 
-/-- The value of the Witten integration map in top degree at a critical point `p` of top index:
-the fundamental sign of `p` times the integral of `e^{t f} φ` over `W^u(p)`. -/
+/-- The value of the Witten integration map in top degree at a critical point {lean}`p` of top
+index: the fundamental sign of {lean}`p` times the integral of $`e^{t f} \varphi` over $`W^u(p)`. -/
 @[simp]
 theorem wittenIntegralTop_single (t : ℝ) (φ : SmoothForm 𝓘(ℝ, E) M ℝ (finrank ℝ E))
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = finrank ℝ E}) (n : ℤ) :
@@ -178,19 +192,19 @@ theorem wittenIntegralTop_single (t : ℝ) (φ : SmoothForm 𝓘(ℝ, E) M ℝ (
         (RoughForm.indicator (hX.flow.unstableSet p.val.val) (expSMulEquiv _ f t φ).val)) := by
   simp [wittenIntegralTop, Finsupp.llift_apply, zsmul_eq_mul]
 
-/-- **Reversing the orientation of `M` does not change the Witten integration map in top
-degree**, since it reverses both the fundamental signs and the integrals. -/
+/-- *Reversing the orientation of {lean}`M` does not change the Witten integration map in top
+degree*, since it reverses both the fundamental signs and the integrals. -/
 @[simp]
 theorem wittenIntegralTop_neg (t : ℝ) :
     hX.wittenIntegralTop 𝔬 (-oM) hf t = hX.wittenIntegralTop 𝔬 oM hf t :=
   LinearMap.ext fun φ ↦ Finsupp.lhom_ext fun p n ↦ by
     simp [integralTopForm_neg]
 
-/-- **The Witten integral on the fundamental chain is the integral over `M`.** Evaluated on the
-fundamental chain `[M]`, the sum of the critical points of index `dim M` weighted by their
-fundamental signs, the Witten integration map in top degree gives `∫_M e^{t f} φ`: the unstable
-manifolds of the critical points of top index cover `M` up to the null unstable manifolds of the
-critical points of smaller index. -/
+/-- *The Witten integral on the fundamental chain is the integral over {lean}`M`.* Evaluated on the
+fundamental chain $`[M]`, the sum of the critical points of index $`\dim M` weighted by their
+fundamental signs, the Witten integration map in top degree gives $`\int_M e^{t f} \varphi`: the
+unstable manifolds of the critical points of top index cover {lean}`M` up to the null unstable
+manifolds of the critical points of smaller index. -/
 theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain (t : ℝ)
     (φ : SmoothForm 𝓘(ℝ, E) M ℝ (finrank ℝ E)) :
     hX.wittenIntegralTop 𝔬 oM hf t φ ((hX.signedMorseFundamentalChain 𝔬 oM hf ℤ).subtypeDomain
@@ -232,8 +246,9 @@ theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain (t : ℝ)
   rw [Finset.sum_apply]
   exact sum_indicator_unstableSet_apply hX _ hyN
 
-/-- **Stokes' theorem for the Witten integral on the fundamental chain.** If `e^{t f} φ` is exact,
-that is, if `φ` is `d_t`-exact, the Witten integral of `φ` vanishes on the fundamental chain. -/
+/-- *Stokes' theorem for the Witten integral on the fundamental chain.* If $`e^{t f} \varphi` is
+exact, that is, if {lean}`φ` is $`d_t`-exact, the Witten integral of {lean}`φ` vanishes on the
+fundamental chain. -/
 theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero {t : ℝ}
     {φ : SmoothForm 𝓘(ℝ, E) M ℝ (finrank ℝ E)}
     (hφ : expSMulEquiv _ f t φ ∈ exactForms 𝓘(ℝ, E) M (finrank ℝ E)) :
@@ -242,10 +257,10 @@ theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero {t :
   rw [wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain]
   exact integralTopForm_eq_zero_of_mem_exactForms oM hφ
 
-/-- **The Witten integral on the fundamental chain detects `d_t`-exactness in top degree.** On a
-connected manifold, the Witten integral of a top form `φ` vanishes on the fundamental chain exactly
-when `e^{t f} φ` is exact, that is, when `φ` is `d_t`-exact
-(`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`). -/
+/-- *The Witten integral on the fundamental chain detects $`d_t`-exactness in top degree.* On a
+connected manifold, the Witten integral of a top form {lean}`φ` vanishes on the fundamental chain
+exactly when $`e^{t f} \varphi` is exact, that is, when {lean}`φ` is $`d_t`-exact
+({name}`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`). -/
 theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff
     [PreconnectedSpace M] {t : ℝ} {φ : SmoothForm 𝓘(ℝ, E) M ℝ (finrank ℝ E)} :
     hX.wittenIntegralTop 𝔬 oM hf t φ ((hX.signedMorseFundamentalChain 𝔬 oM hf ℤ).subtypeDomain
@@ -254,12 +269,12 @@ theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff
   rw [wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain,
     mem_exactForms_iff_integralTopForm_eq_zero oM]
 
-/-- **The Witten integral on the fundamental chain takes every value.** On a nonempty manifold,
-every real number is the Witten integral of some top form on the fundamental chain: `e^{-t f}`
-times a top form of integral one gives `1`. Together with the exactness criterion
-`wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff` above, the map
-`φ ↦ I_t(φ)([M])` induces an isomorphism from the top cohomology of `d_t` onto `ℝ` on a connected
-manifold. -/
+/-- *The Witten integral on the fundamental chain takes every value.* On a nonempty manifold, every
+real number is the Witten integral of some top form on the fundamental chain: $`e^{-t f}` times a
+top form of integral one gives $`1`. Together with the exactness criterion
+{name}`wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_eq_zero_iff` above, the map
+$`\varphi \mapsto I_t(\varphi)([M])` induces an isomorphism from the top cohomology of $`d_t` onto
+$`\mathbb{R}` on a connected manifold. -/
 theorem wittenIntegralTop_subtypeDomain_signedMorseFundamentalChain_surjective [Nonempty M]
     (t : ℝ) :
     Surjective fun φ ↦ hX.wittenIntegralTop 𝔬 oM hf t φ

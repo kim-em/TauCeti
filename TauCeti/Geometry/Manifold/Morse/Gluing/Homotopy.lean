@@ -17,66 +17,81 @@ import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Prod
 import TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod
 import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Geometry.Manifold.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing the broken configurations of a Morse–Smale homotopy
 
-Let `f₀` be a Morse function on a compact boundaryless manifold `M`, `f₁` one on `M'`, `X₀` and
-`X₁` Morse–Smale pseudo-gradients adapted to them, and `Ψ : ℝ → M → M'` a smooth family of maps,
-read on the parameters `0 ≤ λ ≤ 1` as a homotopy from `Ψ 0` to `Ψ 1`. Suppose that the homotopy is
-Morse–Smale (`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`) and that its two ends
-are Morse–Smale maps (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The parametrized
+Let $`f_0` be a Morse function on a compact boundaryless manifold $`M`, $`f_1` one on $`M'`, $`X_0`
+and $`X_1` Morse–Smale pseudo-gradients adapted to them, and $`\Psi : \mathbb{R} \to M \to M'` a
+smooth family of maps, read on the parameters $`0 \le \lambda \le 1` as a homotopy from $`\Psi 0` to
+$`\Psi 1`. Suppose that the homotopy is Morse–Smale
+({name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`) and that its two ends are
+Morse–Smale maps ({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`). The parametrized
 intersections
 
-`{(λ, y) | 0 < λ < 1, y ∈ W^u_{X₀}(p), Ψ λ y ∈ W^s_{X₁}(r)}`
+$`\{(\lambda, y) \mid 0 < \lambda < 1,\ y \in W^u_{X_0}(p),\ \Psi(\lambda, y) \in W^s_{X_1}(r)\}`
 
-are the moduli spaces behind the chain homotopy between the continuation maps along `Ψ 0` and
-`Ψ 1`. A limit of their points may break at the source, along trajectories of `X₀` leaving `p`, or
-at the target, along trajectories of `X₁` arriving at `r`, and its parameter may reach an end
-`λ = 0` or `λ = 1`. This file proves the converse, the gluing step: every configuration made of a
-parameter `λ₀ ∈ [0, 1]`, a chain of trajectories of `X₀` from `p`, a point `y` with
-`Ψ λ₀ y` on the stable manifold of the end of a chain of trajectories of `X₁` to `r`, is a limit of
-points of the parametrized intersection from `p` to `r`, whose orbits pass near all the components
-of the chains
-(`IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`
-and its sequential form `IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). There is no condition on the Morse indices.
+are the moduli spaces behind the chain homotopy between the continuation maps along $`\Psi 0` and
+$`\Psi 1`. A limit of their points may break at the source, along trajectories of $`X_0` leaving
+$`p`, or at the target, along trajectories of $`X_1` arriving at $`r`, and its parameter may reach
+an end $`\lambda = 0` or $`\lambda = 1`. This file proves the converse, the gluing step: every
+configuration made of a parameter $`\lambda_0 \in [0, 1]`, a chain of trajectories of $`X_0` from
+$`p`, a point $`y` with $`\Psi(\lambda_0, y)` on the stable manifold of the end of a chain of
+trajectories of $`X_1` to $`r`, is a limit of points of the parametrized intersection from $`p` to
+$`r`, whose orbits pass near all the components of the chains
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem)}`IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`
+and its sequential form
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken)}`IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). There is no condition on the Morse
+indices.
 
 The proof reduces to the gluing along a single Morse–Smale map
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`)
-by trading the parameter for a point of the circle. On the circle `S¹ = ℝ ⧸ 2πℤ` take the height
-function `cos`, with its maximum at `0` and its minimum at `π`, and a pseudo-gradient `Y` adapted to
-it, Morse–Smale since the circle is one-dimensional. Its unstable manifold of `0` is the circle
-minus `π` (`TauCeti.IsAdaptedPseudoGradient.unstableSet_circleCos_zero`). For `ε = ±1` the map
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.exists_mem_unstableSet_inter_preimage_stableSet_forall_flow_mem`)
+by trading the parameter for a point of the circle. On the circle
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}` take the height function $`\cos`, with its maximum at $`0` and
+its minimum at $`\pi`, and a pseudo-gradient $`Y` adapted to it, Morse–Smale since the circle is
+one-dimensional. Its unstable manifold of $`0` is the circle minus $`\pi`
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableSet_circleCos_zero`). For $`\varepsilon = \pm1` the
+map
 
-`φ_ε : S¹ × M → M'`,  `(θ, y) ↦ Ψ ((1 + ε cos θ) / 2) y`
+$`\varphi_{\varepsilon} : S^1 \times M \to M'`,
+$`(\theta, y) \mapsto \Psi ((1 + \varepsilon \cos \theta) / 2) y`
 
-is Morse–Smale for the product field `(Y, X₀)`. Away from `0` and `π` the parameter
-`(1 + ε cos θ) / 2` lies in `(0, 1)` and has nonzero derivative, so the transversality of `Ψ` in
-the direction of the parameter is that of `φ_ε` in the direction of the circle; at `0` and `π` the
-parameter is `0` or `1` and the tangent space of the unstable manifold of `(0, a)` or `(π, a)`
-contains `T_y W^u_{X₀}(a)`, along which `φ_ε` is the end `Ψ 0` or `Ψ 1`.
+is Morse–Smale for the product field $`(Y, X_0)`. Away from $`0` and $`\pi` the parameter
+$`(1 + \varepsilon \cos \theta) / 2` lies in $`(0, 1)` and has nonzero derivative, so the
+transversality of $`\Psi` in the direction of the parameter is that of $`\varphi_{\varepsilon}` in
+the direction of the circle; at $`0` and $`\pi` the parameter is $`0` or $`1` and the tangent space
+of the unstable manifold of $`(0, a)` or $`(\pi, a)` contains $`T_y W^u_{X_0}(a)`, along which
+$`\varphi_{\varepsilon}` is the end $`\Psi 0` or $`\Psi 1`.
 
-* A configuration with parameter `λ₀ ∈ (0, 1)` is read at `θ₀ = arccos (2 λ₀ - 1)`, with the chains
-  of `X₀` placed over the maximum `0` of the circle.
-* A configuration at an end, `λ₀ = 0` or `λ₀ = 1`, is read at the minimum `θ₀ = π` for the sign `ε`
-  with `(1 + ε cos π) / 2 = λ₀`. Its chain of `X₀` is preceded by a trajectory of `Y` from `0` to
-  `π`, so that the glued points lie over the unstable manifold of `0`, away from `π`, and so have
-  parameters in `(0, 1)`.
+* A configuration with parameter $`\lambda_0 \in (0, 1)` is read at
+  $`\theta_0 = \arccos(2 \lambda_0 - 1)`, with the chains of $`X_0` placed over the maximum $`0` of
+  the circle.
+* A configuration at an end, $`\lambda_0 = 0` or $`\lambda_0 = 1`, is read at the minimum
+  $`\theta_0 = \pi` for the sign $`\varepsilon` with $`(1 + \varepsilon \cos \pi) / 2 = \lambda_0`.
+  Its chain of $`X_0` is preceded by a trajectory of $`Y` from $`0` to $`\pi`, so that the glued
+  points lie over the unstable manifold of $`0`, away from $`\pi`, and so have parameters in
+  $`(0, 1)`.
 
 These give the density of the unbroken configurations in the spaces of continuation trajectories
-along a homotopy (`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized.Dense`), the
-spaces of a parametrized chain system, whose parametrized cocycle is the chain homotopy between
-the continuation maps of DG Morse complexes along `Ψ 0` and along `Ψ 1`.
+along a homotopy
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Parametrized.Dense`), the
+spaces of a parametrized chain system, whose parametrized cocycle is the chain homotopy between the
+continuation maps of DG Morse complexes along $`\Psi 0` and along $`\Psi 1`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`:
 
-* `exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`: a configuration
-  broken any number of times at the source and at the target, at any parameter in `[0, 1]`, is a
-  limit of points of the parametrized intersection whose orbits pass near all its components.
-* `exists_seq_tendsto_broken`: its sequential form.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem)}`exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`:
+  a configuration broken any number of times at the source and at the target, at any parameter in
+  $`[0, 1]`, is a limit of points of the parametrized intersection whose orbits pass near all its
+  components.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap.exists_seq_tendsto_broken)}`exists_seq_tendsto_broken`:
+  its sequential form.
 
 ## References
 
@@ -85,7 +100,7 @@ In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmaleMap`:
   of continuation trajectories and the chain homotopies between continuation maps).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4.2 (homotopies of continuations).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 3 (gluing of broken trajectories) and Chapter 6 (invariance of Morse homology by
   continuation).
 -/
@@ -110,14 +125,14 @@ attribute [local instance] isManifold_chartedSpaceProd
 
 local instance morseGluingHomotopyTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The parameter `(1 + ε cos θ) / 2` read at a point `θ` of the circle. -/
+/-- The parameter $`(1 + \varepsilon \cos \theta) / 2` read at a point {lean}`θ` of the circle. -/
 private noncomputable def circleParam (ε : ℝ) (θ : AddCircle (2 * π)) : ℝ :=
   (1 + ε * circleCos θ) / 2
 
 private theorem contMDiff_circleParam (ε : ℝ) : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (circleParam ε) :=
   (show ContDiff ℝ ∞ fun x : ℝ ↦ (1 + ε * x) / 2 by fun_prop).contMDiff.comp contMDiff_circleCos
 
-/-- The differential of the parameter is `ε / 2` times that of the cosine. -/
+/-- The differential of the parameter is $`\varepsilon / 2` times that of the cosine. -/
 private theorem hasMFDerivAt_circleParam (ε : ℝ) (θ : AddCircle (2 * π)) :
     HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) (circleParam ε) θ
       (((1 : ℝ →L[ℝ] ℝ).smulRight (ε / 2)).comp (mfderiv 𝓘(ℝ) 𝓘(ℝ) circleCos θ)) := by
@@ -126,8 +141,8 @@ private theorem hasMFDerivAt_circleParam (ε : ℝ) (θ : AddCircle (2 * π)) :
   exact hA.hasFDerivAt.hasMFDerivAt.comp θ
     ((contMDiff_circleCos (n := 1)).mdifferentiableAt one_ne_zero).hasMFDerivAt
 
-/-- Where the differential of the cosine is nonzero, the differential `u ↦ d cos (u) * ε / 2` of the
-parameter is onto for `ε ≠ 0`. -/
+/-- Where the differential of the cosine is nonzero, the differential
+$`u \mapsto d \cos (u) \cdot \varepsilon / 2` of the parameter is onto for $`\varepsilon \ne 0`. -/
 private theorem surjective_mfderiv_circleParam {ε : ℝ} (hε : ε ≠ 0) {θ : AddCircle (2 * π)}
     (hcrit : mfderiv 𝓘(ℝ) 𝓘(ℝ) circleCos θ ≠ 0) :
     Function.Surjective
@@ -142,7 +157,7 @@ private theorem surjective_mfderiv_circleParam {ε : ℝ} (hε : ε ≠ 0) {θ :
   change dh 1 * (ε / 2) = 0 at h01
   exact mul_ne_zero hd1 (div_ne_zero hε two_ne_zero) h01
 
-/-- Away from `0` and `π`, the parameter lies in `(0, 1)`. -/
+/-- Away from $`0` and $`\pi`, the parameter lies in $`(0, 1)`. -/
 private theorem circleParam_mem_Ioo {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {θ : AddCircle (2 * π)}
     (h0 : θ ≠ 0) (hπ : θ ≠ (π : ℝ)) : circleParam ε θ ∈ Ioo 0 1 := by
   have h₁ : circleCos θ < 1 := (circleCos_le_one θ).lt_of_ne fun h ↦ h0 (circleCos_eq_one_iff.1 h)
@@ -162,8 +177,9 @@ variable {f₀ : M → ℝ} {f₁ : M' → ℝ} {X₀ : (x : M) → TangentSpace
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M]
   [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M'] [CompactSpace M'] [T2Space M'] in
-/-- The differential of `(θ, y) ↦ Ψ ((1 + ε cos θ) / 2) y` on a tangent vector `(u, v)` is that of
-`(λ, y) ↦ Ψ λ y` on `(d cos (u) • ε / 2, v)`. -/
+/-- The differential of $`(\theta, y) \mapsto \Psi ((1 + \varepsilon \cos \theta) / 2) y` on a
+tangent vector $`(u, v)` is that of $`(\lambda, y) \mapsto \Psi(\lambda, y)` on
+$`(d \cos (u) \cdot \varepsilon / 2, v)`. -/
 private theorem mfderiv_circleParam_apply
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') ∞ (uncurry Ψ)) (ε : ℝ)
     (θ : AddCircle (2 * π)) (y : M) (u : ℝ) (v : E) :
@@ -191,10 +207,10 @@ private theorem mfderiv_circleParam_apply
   -- rewrite across the `TangentSpace` wrappers.
   rfl
 
-/-- **A Morse–Smale homotopy read over the circle is a Morse–Smale map.** For `ε = ±1`, the map
-`(θ, y) ↦ Ψ ((1 + ε cos θ) / 2) y` from `S¹ × M` is Morse–Smale for the product of a
-pseudo-gradient adapted to the height function of the circle with `X₀`, when `Ψ` is a Morse–Smale
-homotopy whose ends are Morse–Smale maps. -/
+/-- *A Morse–Smale homotopy read over the circle is a Morse–Smale map.* For $`\varepsilon = \pm1`,
+the map $`(\theta, y) \mapsto \Psi ((1 + \varepsilon \cos \theta) / 2) y` from $`S^1 \times M` is
+Morse–Smale for the product of a pseudo-gradient adapted to the height function of the circle with
+{lean}`X₀`, when {lean}`Ψ` is a Morse–Smale homotopy whose ends are Morse–Smale maps. -/
 private theorem isMorseSmaleMap_circleParam (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ)
     (h0 : IsMorseSmaleMap hX₀ hX₁ (Ψ 0)) (h1 : IsMorseSmaleMap hX₀ hX₁ (Ψ 1))
     (hΨ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') ∞ (uncurry Ψ))
@@ -246,7 +262,7 @@ private theorem isMorseSmaleMap_circleParam (h : IsParametrizedMorseSmaleMap hX�
       (Submodule.mem_prod.1 hrv).2, congrArg (fun t ↦ D (t, v)) hu⟩
 
 /-- A configuration read over the circle, with its point of the circle on the unstable manifold of
-the maximum and off it, has a parameter in `(0, 1)`. -/
+the maximum and off it, has a parameter in $`(0, 1)`. -/
 private theorem mem_Ioo_prod_of_mem_circle (hY : IsAdaptedPseudoGradient circleCos Y) {ε : ℝ}
     (hε : ε = 1 ∨ ε = -1) {p : M} {r : M'} {θ : AddCircle (2 * π)} {w : M} (hθ0 : θ ≠ 0)
     (hw : (θ, w) ∈ (hY.prod hX₀).flow.unstableSet (0, p) ∩
@@ -288,8 +304,8 @@ variable (h : IsParametrizedMorseSmaleMap hX₀ hX₁ Ψ) (h0 : IsMorseSmaleMap 
   (hN' : ∀ j, N' j ∈ 𝓝 (z' j)) {U : Set (ℝ × M)}
 include h h0 h1 h₀ h₁ hf₀ hf₁ hΨ hxne hz hxne' hz' hN hN'
 
-/-- The gluing along a homotopy at a parameter `t ∈ (0, 1)`, read over the circle at the angle
-`arccos (2 t - 1)`, with the chains of `X₀` over the maximum of the circle. -/
+/-- The gluing along a homotopy at a parameter $`t \in (0, 1)`, read over the circle at the angle
+$`\arccos(2 t - 1)`, with the chains of {lean}`X₀` over the maximum of the circle. -/
 private theorem exists_of_mem_Ioo (hY : IsAdaptedPseudoGradient circleCos Y)
     (hYs : hY.IsMorseSmale) {t : ℝ} (ht : t ∈ Ioo 0 1)
     (hy : y ∈ hX₀.flow.unstableSet (x (Fin.last k)) ∩ Ψ t ⁻¹' hX₁.flow.stableSet (x' (Fin.last l)))
@@ -331,9 +347,9 @@ private theorem exists_of_mem_Ioo (hY : IsAdaptedPseudoGradient circleCos Y)
   rw [hY.flow_prod_apply hX₀] at hsj
   exact hsj.2
 
-/-- The gluing along a homotopy at an end `t = (1 + ε cos π) / 2` of the homotopy, read over the
-circle at its minimum `π`, with a trajectory from the maximum of the circle to its minimum
-prepended to the chain of `X₀`. -/
+/-- The gluing along a homotopy at an end $`t = (1 + \varepsilon \cos \pi) / 2` of the homotopy,
+read over the circle at its minimum $`\pi`, with a trajectory from the maximum of the circle to its
+minimum prepended to the chain of {lean}`X₀`. -/
 private theorem exists_of_end (hY : IsAdaptedPseudoGradient circleCos Y)
     (hYs : hY.IsMorseSmale) {ε : ℝ} (hε : ε = 1 ∨ ε = -1)
     (hy : y ∈ hX₀.flow.unstableSet (x (Fin.last k)) ∩
@@ -379,17 +395,19 @@ private theorem exists_of_end (hY : IsAdaptedPseudoGradient circleCos Y)
   rw [Fin.cons_succ, hY.flow_prod_apply hX₀] at hsj
   exact hsj.2
 
-/-- **Gluing along a Morse–Smale homotopy.** Let `X₀` and `X₁` be Morse–Smale pseudo-gradients
-adapted to Morse functions, and `Ψ : ℝ → M → M'` a smooth family which is a Morse–Smale homotopy
-whose ends `Ψ 0` and `Ψ 1` are Morse–Smale maps. Let `x 0, …, x k` be a chain of critical points of
-`f₀` joined by trajectories of `X₀` through points `z j`, from `x j` to `x (j + 1)`, and
-`x' 0, …, x' l` a chain of critical points of `f₁` joined by trajectories of `X₁` through points
-`z' j`, from `x' (j + 1)` to `x' j`, consecutive points of each chain distinct. Let `t ∈ [0, 1]`
-and `y ∈ W^u_{X₀}(x k)` with `Ψ t y ∈ W^s_{X₁}(x' l)`. For all neighbourhoods `U` of `(t, y)`,
-`N j` of the `z j` and `N' j` of the `z' j`, some pair `(λ, w)` of the parametrized intersection
-from `x 0` to `x' 0`, with `0 < λ < 1`, lies in `U`, the `X₀`-orbit of `w` passes through every
-`N j`, and the `X₁`-orbit of `Ψ λ w` through every `N' j`. There is no condition on the Morse
-indices, and `t` may be an end of the homotopy. -/
+/-- *Gluing along a Morse–Smale homotopy.* Let {lean}`X₀` and {lean}`X₁` be Morse–Smale
+pseudo-gradients adapted to Morse functions, and $`\Psi : \mathbb{R} \to M \to M'` a smooth family
+which is a Morse–Smale homotopy whose ends {lean}`Ψ 0` and {lean}`Ψ 1` are Morse–Smale maps. Let
+$`x 0, \ldots, x k` be a chain of critical points of {lean}`f₀` joined by trajectories of {lean}`X₀`
+through points $`z(j)`, from $`x(j)` to $`x(j + 1)`, and $`x' 0, \ldots, x' l` a chain of critical
+points of {lean}`f₁` joined by trajectories of {lean}`X₁` through points $`z'(j)`, from $`x'(j + 1)`
+to $`x'(j)`, consecutive points of each chain distinct. Let $`t \in [0, 1]` and
+$`y \in W^u_{X_0}(x k)` with $`\Psi t y \in W^s_{X_1}(x' l)`. For all neighbourhoods {lean}`U` of
+$`(t, y)`, $`N(j)` of the $`z(j)` and $`N'(j)` of the $`z'(j)`, some pair $`(\lambda, w)` of the
+parametrized intersection from {lean}`x 0` to {lean}`x' 0`, with $`0 < \lambda < 1`, lies in
+{lean}`U`, the {lean}`X₀`-orbit of $`w` passes through every $`N(j)`, and the {lean}`X₁`-orbit of
+$`\Psi(\lambda, w)` through every $`N'(j)`. There is no condition on the Morse indices, and
+{lean}`t` may be an end of the homotopy. -/
 theorem exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem {t : ℝ}
     (ht : t ∈ Icc 0 1)
     (hy : y ∈ hX₀.flow.unstableSet (x (Fin.last k)) ∩ Ψ t ⁻¹' hX₁.flow.stableSet (x' (Fin.last l)))
@@ -414,12 +432,12 @@ theorem exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem
   exact h.exists_of_mem_Ioo h0 h1 h₀ h₁ hf₀ hf₁ hΨ hxne hz hxne' hz' hN hN' hY hYs ⟨ht₀, ht₁⟩ hy hU
 
 omit hN hN' in
-/-- **Gluing along a Morse–Smale homotopy, sequentially.** Under the hypotheses of
-`IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`,
-there are pairs `q n = (λ n, w n)` of the parametrized intersection from `x 0` to `x' 0`, with
-`0 < λ n < 1`, tending to `(t, y)`, and times `s j n` and `s' j n`, such that
-`flow_{X₀} (s j n) (w n)` tends to `z j` and `flow_{X₁} (s' j n) (Ψ (λ n) (w n))` tends to `z' j`
-for each `j`. -/
+/-- *Gluing along a Morse–Smale homotopy, sequentially.* Under the hypotheses of
+{name}`IsParametrizedMorseSmaleMap.exists_mem_Ioo_prod_unstableSet_inter_preimage_stableSet_forall_flow_mem`,
+there are pairs $`q(n) = (\lambda(n), w(n))` of the parametrized intersection from {lean}`x 0` to
+{lean}`x' 0`, with $`0 < \lambda(n) < 1`, tending to $`(t, y)`, and times $`s(j, n)` and
+$`s'(j, n)`, such that $`\operatorname{flow}_{X_0}(s(j, n), w(n))` tends to $`z(j)` and
+$`\operatorname{flow}_{X_1}(s'(j, n), \Psi(\lambda(n), w(n)))` tends to $`z'(j)` for each $`j`. -/
 theorem exists_seq_tendsto_broken {t : ℝ} (ht : t ∈ Icc 0 1)
     (hy : y ∈ hX₀.flow.unstableSet (x (Fin.last k)) ∩
       Ψ t ⁻¹' hX₁.flow.stableSet (x' (Fin.last l))) :

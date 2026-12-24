@@ -10,96 +10,111 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Frame
 public import TauCeti.LinearAlgebra.Orientation.Breaking
 import TauCeti.Analysis.Normed.Module.Orientation
 import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Crossing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison maps of a family of pairs near a configuration broken at the target
 
-Let `X₀` and `X₁` be pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-manifold, linear in Morse charts `φp` of `f₀` at a critical point `p` and `φb`, `φr` of `f₁` at
-critical points `b`, `r`, and let `Φ : ℝ → M → M` be a family of maps with `(λ, y) ↦ Φ λ y` of
-class `C¹`. At a point `z = (λ, y)` with `y ∈ W^u_{X₀}(p)` and `Φ λ y ∈ W^s_{X₁}(r)`, the
-comparison map `C_{pr}(z) : ℝ × Vp → Vr`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`) reads a parameter velocity and the
-unstable frame of `W^u_{X₀}(p)` through the derivative of the family and the normal coordinates of
-`W^s_{X₁}(r)`. Its kernel is the tangent space of the parametrized intersection, which
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation` orients.
+Let $`X_0` and $`X_1` be pseudo-gradients adapted to Morse functions $`f_0` and $`f_1` on a compact
+manifold, linear in Morse charts $`\varphi_p` of $`f_0` at a critical point $`p` and $`\varphi_b`,
+$`\varphi_r` of $`f_1` at critical points $`b`, $`r`, and let $`\Phi : \mathbb{R} \to M \to M` be a
+family of maps with $`(\lambda, y) \mapsto \Phi(\lambda, y)` of class $`C^1`. At a point
+$`z = (\lambda, y)` with $`y \in W^u_{X_0}(p)` and $`\Phi(\lambda, y) \in W^s_{X_1}(r)`, the
+comparison map $`C_{pr}(z) : \mathbb{R} \times V_p \to V_r`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairComparison`) reads a parameter velocity and
+the unstable frame of $`W^u_{X_0}(p)` through the derivative of the family and the normal
+coordinates of $`W^s_{X_1}(r)`. Its kernel is the tangent space of the parametrized intersection,
+which {name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation` orients.
 
-When `ind p = ind r` the parametrized intersection is one-dimensional, and its arcs break at the
-target: they accumulate on configurations `(z₀, x₀)` of a point `z₀` of the rigid parametrized
-intersection from `p` to a critical point `b` of `f₁` with `ind b = ind p + 1`, and a trajectory
-of `X₁` from `b` to `r` through `x₀`. For the transition maps of a family of continuations these
-are the configurations counted by `∂₁ ∘ K` in the digon identity, with the signs
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` of the point and
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of the trajectory. This file computes the
+When $`\operatorname{ind}(p) = \operatorname{ind}(r)` the parametrized intersection is
+one-dimensional, and its arcs break at the target: they accumulate on configurations $`(z_0, x_0)`
+of a point $`z_0` of the rigid parametrized intersection from $`p` to a critical point $`b` of
+$`f_1` with $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1`, and a trajectory of $`X_1` from
+$`b` to $`r` through $`x_0`. For the transition maps of a family of continuations these are the
+configurations counted by $`\partial_1 \circ K` in the digon identity, with the signs
+{name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSign` of the point and
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of the trajectory. This file computes the
 orientation of the arcs near such a configuration, through the limit of their comparison maps.
 
-* **The comparison maps converge.** Let `wₙ` be points of the parametrized intersection from `p` to
-  `r` tending to `z₀`, with times `Tₙ → ∞` such that `Ψ_{Tₙ} (Φ wₙ) → x₀` for the flow `Ψ` of
-  `X₁`. Then
+* *The comparison maps converge.* Let $`w_n` be points of the parametrized intersection from $`p` to
+  $`r` tending to $`z_0`, with times $`T_n \to \infty` such that $`\Psi_{T_n} (\Phi w_n) \to x_0`
+  for the flow $`\Psi` of $`X_1`. Then
 
-  `C_{pr}(wₙ) → B₂ ∘ A`,
+  $`C_{pr}(w_n) \to B_2 \circ A`,
 
-  where `A = C_{pb}(z₀) : ℝ × Vp → Vb` is the comparison map of the point `z₀` and
-  `B = (B₁, B₂) = C_{br}(x₀) : Vb → ℝ × Vr` that of the trajectory
-  (`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`)
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_parametrizedPairComparison_of_targetBroken`). The
-  derivatives of the family on the parameter direction and the unstable frame converge at `z₀`
-  (`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`), and
-  the normal coordinates of `W^s_{X₁}(r)` near `Φ z₀` converge to those of `W^s_{X₁}(b)` followed by
-  `B₂` on the unstable directions of `b`: this is the dual λ-lemma for normal coordinates
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`), applied to the passage
-  of the orbits of `X₁` near `b`.
-* **Derivatives along the frames.** The same passage near `b` stretches the derivatives of a
-  function `g ∘ Ψ_{Tₙ} ∘ Φ` at `wₙ`, on the parameter velocity and the unstable frame, by `e^{Tₙ}`:
-  rescaled by `e^{-Tₙ}` they tend to `dg_{x₀} ∘ F_b(x₀) ∘ A`, by the λ-lemma on frames
-  (`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`). This reads the
-  orientation of the arcs through the flow of `X₁`
-  (`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.Direction`).
-* **The orientation of the limiting kernel.** When `ind b = ind p + 1` and `ind b = ind r + 1`,
-  under the Morse–Smale conditions `A` and `B` are isomorphisms
-  (`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`,
-  `TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), so `B₂ ∘ A` is onto with
-  kernel the line `A⁻¹ (B⁻¹ (ℝ × 0))`, spanned by the vector `g` with `B (A g) = (1, 0)`: the vector
-  `F_b (A g)` of the unstable frame of `b` at `x₀` increases `f₁` and has vanishing normal
-  coordinates for `W^s_{X₁}(r)`, so it is tangent to the trajectory through `x₀`. Orient this
-  kernel from `[ℝ][op]` and `or` as the parametrized intersections are oriented, subspace first.
-  Then a vector `v` of the kernel is positive exactly when `ε(z₀) ε(x₀) df₁ (F_b (A v)) > 0`,
-  where `ε(z₀)` is the sign of the point and `ε(x₀)` that of the trajectory
-  (`basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`). The linear algebra is
-  `Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`, applied to `B ∘ A`.
-* **The orientation of the arcs.** The orientations of the kernels of convergent surjections, read
-  on vectors converging to a basis of the limiting kernel, are eventually that of the limit
-  (`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points `wₙ`,
-  a vector of `ℝ × Vp` close to `v` spanning the tangent line of the parametrized intersection is
-  positive for its orientation exactly when `ε(z₀) ε(x₀) df₁ (F_b (A v)) > 0`
-  (`eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`).
+  where $`A = C_{pb}(z_0) : \mathbb{R} \times V_p \to V_b` is the comparison map of the point $`z_0`
+  and $`B = (B_1, B_2) = C_{br}(x_0) : V_b \to \mathbb{R} \times V_r` that of the trajectory
+  ({name}`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`)
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_parametrizedPairComparison_of_targetBroken`).
+  The derivatives of the family on the parameter direction and the unstable frame converge at $`z_0`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_mvfderiv_comp_prodMap_unstableFrame`),
+  and the normal coordinates of $`W^s_{X_1}(r)` near $`\Phi z_0` converge to those of
+  $`W^s_{X_1}(b)` followed by $`B_2` on the unstable directions of $`b`: this is the dual λ-lemma
+  for normal coordinates
+  ({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_stableNormal_comp_of_broken`), applied to the
+  passage of the orbits of $`X_1` near $`b`.
+* *Derivatives along the frames.* The same passage near $`b` stretches the derivatives of a function
+  $`g \circ \Psi_{T_n} \circ \Phi` at $`w_n`, on the parameter velocity and the unstable frame, by
+  $`e^{T_n}`: rescaled by $`e^{-T_n}` they tend to $`dg_{x_0} \circ F_b(x_0) \circ A`, by the
+  λ-lemma on frames
+  ({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp`). This reads the
+  orientation of the arcs through the flow of $`X_1`
+  ({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.Direction`).
+* *The orientation of the limiting kernel.* When
+  $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1` and
+  $`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, under the Morse–Smale conditions $`A` and
+  $`B` are isomorphisms
+  ({name}`TauCeti.IsAdaptedPseudoGradient.bijective_parametrizedPairComparison`,
+  {name}`TauCeti.IsAdaptedPseudoGradient.bijective_trajectoryComparison`), so $`B_2 \circ A` is onto
+  with kernel the line $`A^{-1} (B^{-1} (\mathbb{R} \times 0))`, spanned by the vector $`g` with
+  $`B(A(g)) = (1, 0)`: the vector $`F_b(A(g))` of the unstable frame of $`b` at $`x_0` increases
+  $`f_1` and has vanishing normal coordinates for $`W^s_{X_1}(r)`, so it is tangent to the
+  trajectory through $`x_0`. Orient this kernel from $`[\mathbb{R}][op]` and {name}`or` as the
+  parametrized intersections are oriented, subspace first. Then a vector $`v` of the kernel is
+  positive exactly when $`\varepsilon(z_0) \varepsilon(x_0) df_1(F_b(A(v))) > 0`, where
+  $`\varepsilon(z_0)` is the sign of the point and $`\varepsilon(x_0)` that of the trajectory
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken)}`basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The linear algebra is
+  {name}`Orientation.basis_orientation_eq_shortExactLeft_ker_snd_comp_iff`, applied to $`B \circ A`.
+* *The orientation of the arcs.* The orientations of the kernels of convergent surjections, read on
+  vectors converging to a basis of the limiting kernel, are eventually that of the limit
+  ({name}`Orientation.eventually_orientation_eq_shortExactLeft_iff_of_tendsto`). So at the points
+  $`w_n`, a vector of $`\mathbb{R} \times V_p` close to $`v` spanning the tangent line of the
+  parametrized intersection is positive for its orientation exactly when
+  $`\varepsilon(z_0) \varepsilon(x_0) df_1(F_b(A(v))) > 0`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken)}`eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `tendsto_parametrizedPairComparison_of_targetBroken`: the comparison maps near a configuration
-  broken at the target tend to `snd ∘ C_{br}(x₀) ∘ C_{pb}(z₀)`.
-* `tendsto_exp_smul_mvfderiv_comp_flow_comp_prodMap_unstableFrame_of_targetBroken`: the λ-lemma on
-  frames near `b`: rescaled by `e^{-Tₙ}`, the derivatives of `g ∘ Ψ_{Tₙ} ∘ Φ` on the parameter
-  velocity and the unstable frame tend to `dg_{x₀} ∘ F_b(x₀) ∘ C_{pb}(z₀)`.
-* `surjective_snd_comp_trajectoryComparison_comp_parametrizedPairComparison`: for
-  `ind b = ind p + 1 = ind r + 1` this limit is onto, so its kernel is a line.
-* `basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken`: the orientation of
-  that kernel is given by the product of the signs of the point and of the trajectory.
-* `eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken`: so is the
-  orientation of the one-dimensional parametrized intersection near the configuration.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_parametrizedPairComparison_of_targetBroken)}`tendsto_parametrizedPairComparison_of_targetBroken`:
+  the comparison maps near a configuration broken at the target tend to
+  $`\operatorname{snd} \circ C_{br}(x_0) \circ C_{pb}(z_0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.tendsto_exp_smul_mvfderiv_comp_flow_comp_prodMap_unstableFrame_of_targetBroken)}`tendsto_exp_smul_mvfderiv_comp_flow_comp_prodMap_unstableFrame_of_targetBroken`:
+  the λ-lemma on frames near $`b`: rescaled by $`e^{-T_n}`, the derivatives of
+  $`g \circ \Psi_{T_n} \circ \Phi` on the parameter velocity and the unstable frame tend to
+  $`dg_{x_0} \circ F_b(x_0) \circ C_{pb}(z_0)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.surjective_snd_comp_trajectoryComparison_comp_parametrizedPairComparison)}`surjective_snd_comp_trajectoryComparison_comp_parametrizedPairComparison`:
+  for $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1 = \operatorname{ind}(r) + 1` this limit is
+  onto, so its kernel is a line.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken)}`basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken`:
+  the orientation of that kernel is given by the product of the signs of the point and of the
+  trajectory.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken)}`eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken`:
+  so is the orientation of the one-dimensional parametrized intersection near the configuration.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the spaces of trajectories and of their
   broken ends) and §4.2 (homotopic continuations give chain homotopic continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6 (orientations, and invariance of Morse homology by continuation).
-* J. Palis and W. de Melo, *Geometric Theory of Dynamical Systems*, Springer, 1982, Chapter 2,
+* J. Palis and W. de Melo, _Geometric Theory of Dynamical Systems_, Springer, 1982, Chapter 2,
   §7 (the λ-lemma).
 -/
 
@@ -134,15 +149,17 @@ include hφp hφb hφr
 /-! ### The limit of the comparison maps -/
 
 omit hφr in
-/-- **The orbits near a configuration broken at the target of a family cross the chart of `b`
-linearly.** Let `z₀` be a pair with `z₀.2 ∈ W^u_{X₀}(p)` and `Φ z₀ ∈ W^s_{X₁}(b)`, and `x₀` a point
-of `W^u_{X₁}(b)`. Let `wₙ` be pairs with `wₙ.2 ∈ W^u_{X₀}(p)` tending to `z₀`, with
-`Ψ_{Tₙ} (Φ wₙ) → x₀` for the flow `Ψ` of `X₁`. There are a time `a` of linear forward flow of
-`Φ z₀` and a time `c` of linear backward flow of `x₀` in `φb` such that the derivative of the family
-on the parameter velocity and the unstable frame of `W^u_{X₀}(p)` at `wₙ`, read through
-`φb ∘ Ψ_a`, converges to the one at `z₀`, and eventually the orbit of `Φ wₙ` crosses the chart of
-`b` along the linear flow between the times `a` and `Tₙ - c`. These are the hypotheses of the
-λ-lemmas near `b`. -/
+/-- *The orbits near a configuration broken at the target of a family cross the chart of {lean}`b`
+linearly.* Let {lean}`z₀` be a pair with $`\operatorname{snd}(z_0) \in W^u_{X_0}(p)` and
+$`\Phi z_0 \in W^s_{X_1}(b)`, and {lean}`x₀` a point of $`W^u_{X_1}(b)`. Let $`w_n` be pairs with
+$`\operatorname{snd}(w_n) \in W^u_{X_0}(p)` tending to {lean}`z₀`, with
+$`\Psi_{T_n} (\Phi w_n) \to x_0` for the flow $`\Psi` of {lean}`X₁`. There are a time $`a` of linear
+forward flow of $`\Phi z_0` and a time $`c` of linear backward flow of {lean}`x₀` in {lean}`φb` such
+that the derivative of the family on the parameter velocity and the unstable frame of
+$`W^u_{X_0}(p)` at $`w_n`, read through $`\varphi_b \circ \Psi_a`, converges to the one at
+{lean}`z₀`, and eventually the orbit of $`\Phi w_n` crosses the chart of {lean}`b` along the linear
+flow between the times $`a` and $`T_n - c`. These are the hypotheses of the λ-lemmas near {lean}`b`.
+-/
 private theorem exists_linearTimes_of_parametrizedTargetBroken (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     {z₀ : ℝ × M} {x₀ : M}
@@ -186,16 +203,18 @@ private theorem exists_linearTimes_of_parametrizedTargetBroken (hf₀ : IsMorse 
   exact ⟨a, ha, c, hc, hL.congr' ((hw.eventually hchain).mono fun n hn ↦ hn.symm),
     eventually_forall_linearFlow_mem_target_of_broken hφb hf₁ hz₀.2 ha hx₀ hc hy hx⟩
 
-/-- **Comparison maps of a family of pairs near a configuration broken at the target.** Let `z₀`
-be a pair with `z₀.2 ∈ W^u_{X₀}(p)` and `Φ z₀ ∈ W^s_{X₁}(b)`, and `x₀` a point of
-`W^u_{X₁}(b) ∩ W^s_{X₁}(r)`, on a trajectory of `X₁` from `b` to `r`. Let `wₙ` be pairs with
-`wₙ.2 ∈ W^u_{X₀}(p)` and `Φ wₙ ∈ W^s_{X₁}(r)` tending to `z₀`, and `Tₙ → ∞` with
-`Ψ_{Tₙ} (Φ wₙ) → x₀` for the flow `Ψ` of `X₁`. Then the comparison maps `C_{pr}(wₙ)` tend to
+/-- *Comparison maps of a family of pairs near a configuration broken at the target.* Let {lean}`z₀`
+be a pair with $`\operatorname{snd}(z_0) \in W^u_{X_0}(p)` and $`\Phi z_0 \in W^s_{X_1}(b)`, and
+{lean}`x₀` a point of $`W^u_{X_1}(b) \cap W^s_{X_1}(r)`, on a trajectory of {lean}`X₁` from
+{lean}`b` to {lean}`r`. Let $`w_n` be pairs with $`\operatorname{snd}(w_n) \in W^u_{X_0}(p)` and
+$`\Phi w_n \in W^s_{X_1}(r)` tending to {lean}`z₀`, and $`T_n \to \infty` with
+$`\Psi_{T_n} (\Phi w_n) \to x_0` for the flow $`\Psi` of {lean}`X₁`. Then the comparison maps
+$`C_{pr}(w_n)` tend to
 
-`snd ∘ C_{br}(x₀) ∘ C_{pb}(z₀)`,
+$`\operatorname{snd} \circ C_{br}(x_0) \circ C_{pb}(z_0)`,
 
-the normal coordinates of `W^s_{X₁}(r)` along the unstable frame of `W^u_{X₁}(b)` at `x₀`, after
-the comparison map of the point `z₀`. -/
+the normal coordinates of $`W^s_{X_1}(r)` along the unstable frame of $`W^u_{X_1}(b)` at {lean}`x₀`,
+after the comparison map of the point {lean}`z₀`. -/
 theorem tendsto_parametrizedPairComparison_of_targetBroken (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ))
     {z₀ : ℝ × M} {x₀ : M}
@@ -231,17 +250,19 @@ theorem tendsto_parametrizedPairComparison_of_targetBroken (hf₀ : IsMorse 𝓘
   rfl
 
 omit hφr in
-/-- **Derivatives along the unstable frame near a configuration broken at the target of a family
-(the λ-lemma on frames).** Let `z₀` be a pair with `z₀.2 ∈ W^u_{X₀}(p)` and `Φ z₀ ∈ W^s_{X₁}(b)`,
-and `x₀` a point of `W^u_{X₁}(b)`. Let `wₙ` be pairs with `wₙ.2 ∈ W^u_{X₀}(p)` tending to `z₀`, and
-`Tₙ → ∞` with `Ψ_{Tₙ} (Φ wₙ) → x₀` for the flow `Ψ` of `X₁`. Then for every function `g` which is
-`C¹` at `x₀`, the derivatives of `(λ, y) ↦ g (Ψ_{Tₙ} (Φ λ y))` at `wₙ` on the parameter velocity and
-the unstable frame of `W^u_{X₀}(p)`, rescaled by `e^{-Tₙ}`, tend to
+/-- *Derivatives along the unstable frame near a configuration broken at the target of a family (the
+λ-lemma on frames).* Let {lean}`z₀` be a pair with $`\operatorname{snd}(z_0) \in W^u_{X_0}(p)` and
+$`\Phi z_0 \in W^s_{X_1}(b)`, and {lean}`x₀` a point of $`W^u_{X_1}(b)`. Let $`w_n` be pairs with
+$`\operatorname{snd}(w_n) \in W^u_{X_0}(p)` tending to {lean}`z₀`, and $`T_n \to \infty` with
+$`\Psi_{T_n} (\Phi w_n) \to x_0` for the flow $`\Psi` of {lean}`X₁`. Then for every function
+{lean}`g` which is $`C^1` at {lean}`x₀`, the derivatives of
+$`(\lambda, y) \mapsto g(\Psi_{T_n}(\Phi(\lambda, y)))` at $`w_n` on the parameter velocity and the
+unstable frame of $`W^u_{X_0}(p)`, rescaled by $`e^{-T_n}`, tend to
 
-`dg_{x₀} ∘ F_b(x₀) ∘ C_{pb}(z₀)`,
+$`dg_{x_0} \circ F_b(x_0) \circ C_{pb}(z_0)`,
 
-the derivative of `g` along the unstable frame of `W^u_{X₁}(b)` at `x₀`, after the comparison map
-of the point `z₀`. -/
+the derivative of {lean}`g` along the unstable frame of $`W^u_{X_1}(b)` at {lean}`x₀`, after the
+comparison map of the point {lean}`z₀`. -/
 theorem tendsto_exp_smul_mvfderiv_comp_flow_comp_prodMap_unstableFrame_of_targetBroken
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hΦ : ContMDiff (𝓘(ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) 1 (uncurry Φ)) {F : Type*}
@@ -286,10 +307,12 @@ section Orientation
 
 variable {z₀ : ℝ × M} {x₀ : M}
 
-/-- **The limit at a configuration broken at the target of a family is onto.** For a Morse–Smale
-`X₁` and a Morse–Smale family, and `ind b = ind p + 1 = ind r + 1`, at points `z₀` of the
-parametrized intersection from `p` to `b` and `x₀` of a trajectory of `X₁` from `b` to `r`, the
-map `snd ∘ C_{br}(x₀) ∘ C_{pb}(z₀)` is onto. -/
+/-- *The limit at a configuration broken at the target of a family is onto.* For a Morse–Smale
+{lean}`X₁` and a Morse–Smale family, and
+$`\operatorname{ind}(b) = \operatorname{ind}(p) + 1 = \operatorname{ind}(r) + 1`, at points
+{lean}`z₀` of the parametrized intersection from {lean}`p` to {lean}`b` and {lean}`x₀` of a
+trajectory of {lean}`X₁` from {lean}`b` to {lean}`r`, the map
+$`\operatorname{snd} \circ C_{br}(x_0) \circ C_{pb}(z_0)` is onto. -/
 theorem surjective_snd_comp_trajectoryComparison_comp_parametrizedPairComparison
     (h₁ : hX₁.IsMorseSmale) (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -301,18 +324,21 @@ theorem surjective_snd_comp_trajectoryComparison_comp_parametrizedPairComparison
   Prod.snd_surjective.comp ((bijective_trajectoryComparison hφb hφr h₁ hf₁ hbr hx₀).2.comp
     (surjective_parametrizedPairComparison hφp hφb h hf₀ hz₀))
 
-/-- **The orientation at a configuration broken at the target of a family.** Let `X₁` be
-Morse–Smale, the family Morse–Smale, and `p`, `b`, `r` critical points with `ind b = ind p + 1` and
-`ind b = ind r + 1`, with orientations `op`, `ob`, `or` of their unstable manifolds. Let `z₀` be a
-point of the rigid parametrized intersection from `p` to `b` and `x₀` a point of a trajectory of
-`X₁` from `b` to `r`. Orient the kernel of the limit `G = snd ∘ C_{br}(x₀) ∘ C_{pb}(z₀)` of the
-comparison maps
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_parametrizedPairComparison_of_targetBroken`) from
-`[ℝ][op]` and `or`, subspace first, as
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation` orients the parametrized
-intersections. Then a vector `v` spanning this kernel is positive exactly when
-`ε(z₀) ε(x₀) df₁ (F_b (C_{pb}(z₀) v)) > 0`, where `ε(z₀)` is the sign of the point, `ε(x₀)` the
-sign of the trajectory, and `F_b` the unstable frame of `W^u_{X₁}(b)` at `x₀`. -/
+/-- *The orientation at a configuration broken at the target of a family.* Let {lean}`X₁` be
+Morse–Smale, the family Morse–Smale, and {lean}`p`, {lean}`b`, {lean}`r` critical points with
+$`\operatorname{ind}(b) = \operatorname{ind}(p) + 1` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, with orientations {lean}`op`, {lean}`ob`,
+{name}`or` of their unstable manifolds. Let {lean}`z₀` be a point of the rigid parametrized
+intersection from {lean}`p` to {lean}`b` and {lean}`x₀` a point of a trajectory of {lean}`X₁` from
+{lean}`b` to {lean}`r`. Orient the kernel of the limit
+$`G = \operatorname{snd} \circ C_{br}(x_0) \circ C_{pb}(z_0)` of the comparison maps
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_parametrizedPairComparison_of_targetBroken`) from
+$`[\mathbb{R}][op]` and {name}`or`, subspace first, as
+{name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation` orients the
+parametrized intersections. Then a vector $`v` spanning this kernel is positive exactly when
+$`\varepsilon(z_0) \varepsilon(x_0) df_1 (F_b (C_{pb}(z_0) v)) > 0`, where $`\varepsilon(z_0)` is
+the sign of the point, $`\varepsilon(x_0)` the sign of the trajectory, and $`F_b` the unstable frame
+of $`W^u_{X_1}(b)` at {lean}`x₀`. -/
 theorem basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken
     (h₁ : hX₁.IsMorseSmale) (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -362,19 +388,22 @@ theorem basis_orientation_eq_shortExactLeft_ker_iff_of_parametrizedTargetBroken
     hC, hu₁, hu₂]
   simp
 
-/-- **The orientation of the parametrized intersection near a configuration broken at the
-target.** Let `X₁` be Morse–Smale, the family Morse–Smale, and `p`, `b`, `r` critical points with
-`ind b = ind p + 1` and `ind b = ind r + 1`, so that the parametrized intersection from `p` to `r`
-is one-dimensional, oriented by
-`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`. Let `z₀` be a point of
-the rigid parametrized intersection from `p` to `b`, `x₀` a point of a trajectory of `X₁` from `b`
-to `r`, and `wₙ` pairs with `wₙ.2 ∈ W^u_{X₀}(p)` and `Φ wₙ ∈ W^s_{X₁}(r)` tending to `z₀`, with
-`Ψ_{Tₙ} (Φ wₙ) → x₀` for times `Tₙ → ∞` and the flow `Ψ` of `X₁`. Let `vₙ ∈ ℝ × Vp` tend to a
-vector `v₀` spanning the kernel of the limit `snd ∘ C_{br}(x₀) ∘ C_{pb}(z₀)`. Then eventually,
-whenever `vₙ` spans the tangent line of the parametrized intersection at `wₙ`, it is positive for
-its orientation exactly when `ε(z₀) ε(x₀) df₁ (F_b (C_{pb}(z₀) v₀)) > 0`, where `ε(z₀)` is the sign
-of the point, `ε(x₀)` that of the trajectory and `F_b` the unstable frame of `W^u_{X₁}(b)` at
-`x₀`. -/
+/-- *The orientation of the parametrized intersection near a configuration broken at the target.*
+Let {lean}`X₁` be Morse–Smale, the family Morse–Smale, and {lean}`p`, {lean}`b`, {lean}`r` critical
+points with $`\operatorname{ind}(b) = \operatorname{ind}(p) + 1` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, so that the parametrized intersection from
+{lean}`p` to {lean}`r` is one-dimensional, oriented by
+{name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairIntersectionOrientation`. Let {lean}`z₀` be a
+point of the rigid parametrized intersection from {lean}`p` to {lean}`b`, {lean}`x₀` a point of a
+trajectory of {lean}`X₁` from {lean}`b` to {lean}`r`, and $`w_n` pairs with
+$`\operatorname{snd}(w_n) \in W^u_{X_0}(p)` and $`\Phi w_n \in W^s_{X_1}(r)` tending to {lean}`z₀`,
+with $`\Psi_{T_n} (\Phi w_n) \to x_0` for times $`T_n \to \infty` and the flow $`\Psi` of
+{lean}`X₁`. Let $`v_n \in \mathbb{R} \times V_p` tend to a vector $`v_0` spanning the kernel of the
+limit $`\operatorname{snd} \circ C_{br}(x_0) \circ C_{pb}(z_0)`. Then eventually, whenever $`v_n`
+spans the tangent line of the parametrized intersection at $`w_n`, it is positive for its
+orientation exactly when $`\varepsilon(z_0) \varepsilon(x_0) df_1 (F_b (C_{pb}(z_0) v_0)) > 0`,
+where $`\varepsilon(z_0)` is the sign of the point, $`\varepsilon(x_0)` that of the trajectory and
+$`F_b` the unstable frame of $`W^u_{X_1}(b)` at {lean}`x₀`. -/
 theorem eventually_parametrizedPairIntersectionOrientation_eq_iff_of_targetBroken
     (h₁ : hX₁.IsMorseSmale) (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)

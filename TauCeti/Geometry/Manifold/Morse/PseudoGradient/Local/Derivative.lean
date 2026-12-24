@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the flow of an adapted pseudo-gradient in a Morse chart
 
-Let `X` be a pseudo-gradient adapted to `f`, and `φ` a Morse chart at a critical point in which
-`X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`. While the linear orbit `t ↦ (e^{-wᵢ t} zᵢ)ᵢ` of the
-coordinates `z` of a point stays in the chart, the flow of `X` is this linear flow
-(`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`). This file
-differentiates that statement: the derivative of the time-`s` map of the flow, read in the chart
-at both ends, is the diagonal map `v ↦ (e^{-wᵢ s} vᵢ)ᵢ` in the coordinates of `φ`
-(`TauCeti.IsAdaptedPseudoGradient.coord_mfderiv_toChart_comp_flow`).
+Let $`X` be a pseudo-gradient adapted to $`f`, and $`\varphi` a Morse chart at a critical point in
+which $`X` is the linear field $`z \mapsto (-w_i z_i)_i`. While the linear orbit
+$`t \mapsto (e^{-w_i t} z_i)_i` of the coordinates $`z` of a point stays in the chart, the flow of
+$`X` is this linear flow
+({name}`TauCeti.IsAdaptedPseudoGradient.flow_toChart_symm_of_forall_mem_uIcc`). This file
+differentiates that statement: the derivative of the time-$`s` map of the flow, read in the chart at
+both ends, is the diagonal map $`v \mapsto (e^{-w_i s} v_i)_i` in the coordinates of $`\varphi`
+({forward}`TauCeti.IsAdaptedPseudoGradient.coord_mfderiv_toChart_comp_flow`).
 
-Since all weights are `±1`, the diagonal map multiplies every coordinate of negative weight by the
-same factor `e^{s}` and every coordinate of positive weight by `e^{-s}`. This is what makes
+Since all weights are $`\pm1`, the diagonal map multiplies every coordinate of negative weight by
+the same factor $`e^s` and every coordinate of positive weight by $`e^{-s}`. This is what makes
 orientations of the coordinate subspaces of a Morse chart transportable along the flow: a positive
 multiple of the identity preserves every orientation.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.coord_mfderiv_toChart_comp_flow`: in a Morse chart in which `X`
-  is linear, the derivative of the flow is the linear flow of the coordinates of tangent vectors.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.coord_mfderiv_toChart_comp_flow`: in a Morse chart in
+  which $`X` is linear, the derivative of the flow is the linear flow of the coordinates of tangent
+  vectors.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -71,11 +76,11 @@ end MorseChart
 
 namespace IsAdaptedPseudoGradient
 
-/-- **The derivative of the flow in a Morse chart.** Let `X` be the linear field
-`z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ`, and let `z` be a point of the chart whose linear orbit
-stays in the chart for all times between `0` and `s`. Then the derivative at `z` of the time-`s`
-map of the flow, followed by the chart, sends a tangent vector with coordinates `v` to the vector
-with coordinates `(e^{-wᵢ s} vᵢ)ᵢ`. -/
+/-- *The derivative of the flow in a Morse chart.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and let {lean}`z` be a point of the chart
+whose linear orbit stays in the chart for all times between $`0` and {lean}`s`. Then the derivative
+at {lean}`z` of the time-{lean}`s` map of the flow, followed by the chart, sends a tangent vector
+with coordinates {lean}`v` to the vector with coordinates $`(e^{-w_i s} v_i)_i`. -/
 theorem coord_mfderiv_toChart_comp_flow (hX : IsAdaptedPseudoGradient f X)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =

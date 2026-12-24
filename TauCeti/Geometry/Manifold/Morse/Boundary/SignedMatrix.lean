@@ -9,51 +9,64 @@ public import Mathlib.Algebra.Homology.Embedding.ExtendHomology
 public import TauCeti.Algebra.Homology.ModuleCat.GradedMatrix
 public import TauCeti.Data.Int.Interval
 public import TauCeti.Geometry.Manifold.Morse.Boundary.SignedChainComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Morse complex as the complex of a graded matrix
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `𝔬` orientations of the unstable manifolds. The **signed
-Morse matrix** (`TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`) is the square matrix on the
-critical points whose entry at `(p, q)` is the coefficient of `q` in the integral Morse boundary of
-`p`, read in a ring `R`: the signed count of the trajectories from `p` to `q` when
-`ind p = ind q + 1`, and `0` otherwise. Read by rows, as in `TauCeti.gradedMatrixComplex`, it is the
-Morse boundary, so it lowers the Morse index by one and squares to zero
-(`signedMorseMatrix_mul_self`).
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`\mathfrak{o}` orientations of the unstable manifolds. The
+*signed Morse matrix* ({forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`) is the square
+matrix on the critical points whose entry at $`(p, q)` is the coefficient of $`q` in the integral
+Morse boundary of $`p`, read in a ring $`R`: the signed count of the trajectories from $`p` to $`q`
+when $`\operatorname{ind}(p) = \operatorname{ind}(q) + 1`, and $`0` otherwise. Read by rows, as in
+{name}`TauCeti.gradedMatrixComplex`, it is the Morse boundary, so it lowers the Morse index by one
+and squares to zero
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseMatrix_mul_self)}`signedMorseMatrix_mul_self`).
 
-Placing each critical point `p` in the cochain degree `c - ind p`, for an integer `c`, the matrix is
-therefore the differential of a cochain complex of free modules on the critical points. This
-complex is the integral Morse chain complex `signedMorseComplex` read along `j ↦ c - j`
-(`gradedMatrixComplexIsoSignedMorseComplex`), each critical point going to itself. Its cohomology
-in degree `c - j` is the integral Morse homology in degree `j`
-(`gradedMatrixHomologyIsoSignedMorseHomology`), so the total rank of its cohomology over the
-degrees `[c - dim M, c]` is the total rank of the Morse homology
-(`sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix`).
+Placing each critical point $`p` in the cochain degree $`c - \operatorname{ind}(p)`, for an integer
+$`c`, the matrix is therefore the differential of a cochain complex of free modules on the critical
+points. This complex is the integral Morse chain complex
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex)}`signedMorseComplex`
+read along $`j \mapsto c - j`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixComplexIsoSignedMorseComplex)}`gradedMatrixComplexIsoSignedMorseComplex`),
+each critical point going to itself. Its cohomology in degree $`c - j` is the integral Morse
+homology in degree $`j`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixHomologyIsoSignedMorseHomology)}`gradedMatrixHomologyIsoSignedMorseHomology`),
+so the total rank of its cohomology over the degrees $`[c - \dim M, c]` is the total rank of the
+Morse homology
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix)}`sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix`).
 
 This is the form in which the Floer chain-rank and PSS comparisons, stated for an abstract Morse
 complex given by a graded matrix, consume the Morse complex of an actual Morse–Smale pair.
 
 The declarations cited without a prefix are in the namespace
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`.
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`: the matrix of the integral Morse boundary.
-* `gradedMatrixComplexIsoSignedMorseComplex`: the complex of the signed Morse matrix in the degrees
-  `c - ind` is the integral Morse complex read along `j ↦ c - j`.
-* `gradedMatrixHomologyIsoSignedMorseHomology`: its cohomology in degree `c - j` is the integral
-  Morse homology in degree `j`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.signedMorseMatrix`: the matrix of the integral Morse
+  boundary.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixComplexIsoSignedMorseComplex)}`gradedMatrixComplexIsoSignedMorseComplex`:
+  the complex of the signed Morse matrix in the degrees $`c - \operatorname{ind}` is the integral
+  Morse complex read along $`j \mapsto c - j`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.gradedMatrixHomologyIsoSignedMorseHomology)}`gradedMatrixHomologyIsoSignedMorseHomology`:
+  its cohomology in degree $`c - j` is the integral Morse homology in degree $`j`.
 
 ## Main results
 
-* `signedMorseMatrix_mul_self`: the signed Morse matrix squares to zero.
-* `signedMorseComplex_d_basisSingleOne_repr`: the signed Morse matrix is the matrix of the
-  differential of the integral Morse complex on the bases of critical points.
-* `homologyπ_gradedMatrixHomologyIsoSignedMorseHomology_hom`: the isomorphism in homology sends the
-  class of a cocycle to the class of its image in the Morse complex.
-* `sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix`: the total rank of the cohomology of
-  the graded matrix complex is that of Morse homology.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseMatrix_mul_self)}`signedMorseMatrix_mul_self`:
+  the signed Morse matrix squares to zero.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.signedMorseComplex_d_basisSingleOne_repr)}`signedMorseComplex_d_basisSingleOne_repr`:
+  the signed Morse matrix is the matrix of the differential of the integral Morse complex on the
+  bases of critical points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyπ_gradedMatrixHomologyIsoSignedMorseHomology_hom)}`homologyπ_gradedMatrixHomologyIsoSignedMorseHomology_hom`:
+  the isomorphism in homology sends the class of a cocycle to the class of its image in the Morse
+  complex.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix)}`sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix`:
+  the total rank of the cohomology of the graded matrix complex is that of Morse homology.
 -/
 
 public section
@@ -74,9 +87,9 @@ section Matrix
 
 variable (hX : IsAdaptedPseudoGradient f X) (𝔬 : MorseOrientation f X) (R : Type*) [Ring R]
 
-/-- **The signed Morse matrix.** The square matrix on the critical points of `f` whose entry at
-`(p, q)` is the coefficient `signedMorseBoundaryCoeff` of `q` in the integral Morse boundary of `p`,
-read in `R`. Read by rows, it is the integral Morse boundary. -/
+/-- *The signed Morse matrix.* The square matrix on the critical points of {lean}`f` whose entry at
+$`(p, q)` is the coefficient {name}`signedMorseBoundaryCoeff` of $`q` in the integral Morse boundary
+of $`p`, read in {lean}`R`. Read by rows, it is the integral Morse boundary. -/
 noncomputable def signedMorseMatrix :
     Matrix (criticalPoints 𝓘(ℝ, E) f) (criticalPoints 𝓘(ℝ, E) f) R :=
   Matrix.of fun p q ↦ (hX.signedMorseBoundaryCoeff 𝔬 p q : R)
@@ -88,8 +101,8 @@ theorem signedMorseMatrix_apply (p q : criticalPoints 𝓘(ℝ, E) f) :
     hX.signedMorseMatrix 𝔬 R p q = (hX.signedMorseBoundaryCoeff 𝔬 p q : R) :=
   (rfl)
 
-/-- The signed Morse matrix over `R'` is the image of the signed Morse matrix over `R` under any
-ring homomorphism `R → R'`, its entries being integers. -/
+/-- The signed Morse matrix over {lean}`R'` is the image of the signed Morse matrix over {lean}`R`
+under any ring homomorphism $`R \to R'`, its entries being integers. -/
 @[simp]
 theorem map_signedMorseMatrix {R' : Type*} [Ring R'] (φ : R →+* R') :
     (hX.signedMorseMatrix 𝔬 R).map φ = hX.signedMorseMatrix 𝔬 R' := by
@@ -102,7 +115,7 @@ theorem morseIndex_eq_add_one_of_signedMorseMatrix_ne_zero {p q : criticalPoints
     manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1 :=
   hX.morseIndex_eq_add_one_of_signedMorseBoundaryCoeff_ne_zero (𝔬 := 𝔬) fun h0 ↦ hpq (by simp [h0])
 
-/-- The signed Morse matrix raises the cochain degree `c - ind` by one. -/
+/-- The signed Morse matrix raises the cochain degree $`c - \operatorname{ind}` by one. -/
 theorem signedMorseMatrix_degree (c : ℤ) (p q : criticalPoints 𝓘(ℝ, E) f)
     (hpq : hX.signedMorseMatrix 𝔬 R p q ≠ 0) :
     c - (manifoldMorseIndex 𝓘(ℝ, E) f q : ℤ) =
@@ -118,7 +131,7 @@ variable {hX : IsAdaptedPseudoGradient f X} (h : hX.IsMorseSmale) (𝔬 : MorseO
   (hf : IsMorse 𝓘(ℝ, E) f) [Fintype (criticalPoints 𝓘(ℝ, E) f)]
 
 include h hf in
-/-- **The signed Morse matrix squares to zero**, since the integral Morse boundary does. -/
+/-- *The signed Morse matrix squares to zero*, since the integral Morse boundary does. -/
 theorem signedMorseMatrix_mul_self (R : Type*) [Ring R] :
     hX.signedMorseMatrix 𝔬 R * hX.signedMorseMatrix 𝔬 R = 0 := by
   ext p q
@@ -133,9 +146,9 @@ section Complex
 variable {R : Type*} [CommRing R] (c : ℤ)
 
 omit [Fintype (criticalPoints 𝓘(ℝ, E) f)] in
-/-- **The signed Morse matrix is the matrix of the integral Morse differential.** On the bases of
-critical points, the coordinate at `q` of the differential of the integral Morse complex applied to
-`p` is the entry of the signed Morse matrix at `(p, q)`. -/
+/-- *The signed Morse matrix is the matrix of the integral Morse differential.* On the bases of
+critical points, the coordinate at {lean}`q` of the differential of the integral Morse complex
+applied to {lean}`p` is the entry of the signed Morse matrix at $`(p, q)`. -/
 theorem signedMorseComplex_d_basisSingleOne_repr (n : ℕ)
     (p : {p : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f p = n + 1})
     (q : {q : criticalPoints 𝓘(ℝ, E) f // manifoldMorseIndex 𝓘(ℝ, E) f q = n}) :
@@ -149,10 +162,10 @@ theorem signedMorseComplex_d_basisSingleOne_repr (n : ℕ)
   -- `ModuleCat.of`.
   rfl
 
-/-- **The integral Morse complex as a graded matrix complex.** With each critical point `p` placed
-in the cochain degree `c - ind p`, the complex of the signed Morse matrix is the integral Morse
-chain complex read along `j ↦ c - j`. The isomorphism sends each critical point to itself
-(`extendXIso_hom_gradedMatrixComplexIsoSignedMorseComplex_hom_f_basis`). -/
+/-- *The integral Morse complex as a graded matrix complex.* With each critical point $`p` placed in
+the cochain degree $`c - \operatorname{ind}(p)`, the complex of the signed Morse matrix is the
+integral Morse chain complex read along $`j \mapsto c - j`. The isomorphism sends each critical
+point to itself ({forward}`extendXIso_hom_gradedMatrixComplexIsoSignedMorseComplex_hom_f_basis`). -/
 noncomputable def gradedMatrixComplexIsoSignedMorseComplex :
     gradedMatrixComplex
         (fun p : criticalPoints 𝓘(ℝ, E) f ↦ c - manifoldMorseIndex 𝓘(ℝ, E) f p)
@@ -163,9 +176,9 @@ noncomputable def gradedMatrixComplexIsoSignedMorseComplex :
     (fun p : criticalPoints 𝓘(ℝ, E) f ↦ manifoldMorseIndex 𝓘(ℝ, E) f p) _ _ _
     (fun _ ↦ Finsupp.basisSingleOne) (h.signedMorseComplex_d_basisSingleOne_repr 𝔬 hf)
 
-/-- The isomorphism `gradedMatrixComplexIsoSignedMorseComplex` sends each critical point `p` of
-Morse index `n`, a generator in degree `a = c - n`, to the critical point `p` of the integral Morse
-complex in degree `n`. -/
+/-- The isomorphism {name}`gradedMatrixComplexIsoSignedMorseComplex` sends each critical point
+{lean}`p` of Morse index {lean}`n`, a generator in degree $`a = c - n`, to the critical point
+{lean}`p` of the integral Morse complex in degree {lean}`n`. -/
 @[simp]
 theorem extendXIso_hom_gradedMatrixComplexIsoSignedMorseComplex_hom_f_basis {n : ℕ} {a : ℤ}
     (ha : (ComplexShape.embeddingUpIntLE c).f n = a)
@@ -179,9 +192,10 @@ theorem extendXIso_hom_gradedMatrixComplexIsoSignedMorseComplex_hom_f_basis {n :
   exact (extendXIso_hom_gradedMatrixComplexIsoExtendOfBasis_hom_f_basis _ _ _ _ _ _ _ ha p).trans
     (congrFun Finsupp.coe_basisSingleOne _)
 
-/-- **The cohomology of the signed Morse matrix complex is integral Morse homology.** With each
-critical point `p` placed in the cochain degree `c - ind p`, the cohomology of the complex of the
-signed Morse matrix in degree `c - j` is the integral Morse homology in degree `j`. -/
+/-- *The cohomology of the signed Morse matrix complex is integral Morse homology.* With each
+critical point $`p` placed in the cochain degree $`c - \operatorname{ind}(p)`, the cohomology of the
+complex of the signed Morse matrix in degree $`c - j` is the integral Morse homology in degree
+{lean}`j`. -/
 noncomputable def gradedMatrixHomologyIsoSignedMorseHomology (j : ℕ) :
     (gradedMatrixComplex
         (fun p : criticalPoints 𝓘(ℝ, E) f ↦ c - manifoldMorseIndex 𝓘(ℝ, E) f p)
@@ -191,9 +205,9 @@ noncomputable def gradedMatrixHomologyIsoSignedMorseHomology (j : ℕ) :
   HomologicalComplex.homologyMapIso (h.gradedMatrixComplexIsoSignedMorseComplex 𝔬 hf c) (c - j) ≪≫
     (h.signedMorseComplex 𝔬 hf R).extendHomologyIso (ComplexShape.embeddingUpIntLE c) rfl
 
-/-- The isomorphism `gradedMatrixHomologyIsoSignedMorseHomology` sends the class of a cocycle of the
-signed Morse matrix complex in degree `c - j` to the class of its image in the integral Morse
-complex under `gradedMatrixComplexIsoSignedMorseComplex`. -/
+/-- The isomorphism {name}`gradedMatrixHomologyIsoSignedMorseHomology` sends the class of a cocycle
+of the signed Morse matrix complex in degree $`c - j` to the class of its image in the integral
+Morse complex under {name}`gradedMatrixComplexIsoSignedMorseComplex`. -/
 @[reassoc (attr := simp)]
 theorem homologyπ_gradedMatrixHomologyIsoSignedMorseHomology_hom (j : ℕ) :
     (gradedMatrixComplex
@@ -207,9 +221,9 @@ theorem homologyπ_gradedMatrixHomologyIsoSignedMorseHomology_hom (j : ℕ) :
           (h.signedMorseComplex 𝔬 hf R).homologyπ j := by
   simp [gradedMatrixHomologyIsoSignedMorseHomology]
 
-/-- **Total rank.** The ranks of the cohomology of the signed Morse matrix complex, in the cochain
-degrees `c - ind`, summed over the degrees `[c - dim M, c]`, add up to the total rank of the
-integral Morse homology. -/
+/-- *Total rank.* The ranks of the cohomology of the signed Morse matrix complex, in the cochain
+degrees $`c - \operatorname{ind}`, summed over the degrees $`[c - \dim M, c]`, add up to the total
+rank of the integral Morse homology. -/
 theorem sum_finrank_homology_gradedMatrixComplex_signedMorseMatrix :
     ∑ a ∈ Finset.Icc (c - Module.finrank ℝ E) c, Module.finrank R
         ((gradedMatrixComplex

@@ -18,113 +18,129 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Data.Set.Card
 import TauCeti.Geometry.Manifold.Morse.Diffeomorph
 import TauCeti.LinearAlgebra.Dimension.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment functions on projective space
 
-On the projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)` over `𝕜 = ℝ` or `ℂ`, with weights
-`w : Fin (n + 1) → ℝ`, the **moment function** sends the line through `v` to the weighted average
+On the projective space $`\mathbb{P}_{\mathbb{k}}(\operatorname{Fin}(n + 1) \to \mathbb{k})` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, with weights
+$`w : \operatorname{Fin}(n + 1) \to \mathbb{R}`, the *moment function* sends the line through $`v`
+to the weighted average
 
-`(∑ i, w i * ‖v i‖ ^ 2) / ∑ i, ‖v i‖ ^ 2`.
+$`\left(\sum_i w(i) \|v(i)\|^2\right) / \sum_i \|v(i)\|^2`.
 
-Over `ℂ` with the weights `w i = i` it is the standard Morse function on `ℂℙⁿ`, a moment map of
-the circle action `t • [z₀ : ⋯ : zₙ] = [z₀ : t z₁ : ⋯ : tⁿ zₙ]` up to an affine change of the
+Over $`\mathbb{C}` with the weights $`w(i) = i` it is the standard Morse function on
+$`\mathbb{CP}^n`, a moment map of the circle action
+$`t \cdot [z_0 : \cdots : z_n] = [z_0 : t z_1 : \cdots : t^n z_n]` up to an affine change of the
 values. This file proves that for pairwise distinct weights it is a Morse function for the
-underlying real smooth structure of projective space. Its critical points are the `n + 1`
-coordinate points `[eₖ]`. The Morse index at `[eₖ]` is the real dimension of `𝕜` times the number
-of weights below `w k`. On `ℂℙⁿ` with the standard weights, `[eₖ]` therefore has index `2 * k`,
-so the critical points have the distinct even indices `0, 2, …, 2 * n`. On `ℝℙⁿ` there is one
-critical point of each index `0, …, n`.
+underlying real smooth structure of projective space. Its critical points are the $`n + 1`
+coordinate points $`[e_k]`. The Morse index at $`[e_k]` is the real dimension of $`\mathbb{k}` times
+the number of weights below $`w(k)`. On $`\mathbb{CP}^n` with the standard weights, $`[e_k]`
+therefore has index $`2 \cdot k`, so the critical points have the distinct even indices
+$`0, 2, \ldots, 2 \cdot n`. On $`\mathbb{RP}^n` there is one critical point of each index
+$`0, \ldots, n`.
 
 For arbitrary weights, the critical points are the lines spanned by eigenvectors of the diagonal
-form with weights `w`, the point `[eₖ]` is nondegenerate exactly when the weight `w k` is simple,
-and the moment function is Morse exactly when the weights are pairwise distinct.
+form with weights $`w`, the point $`[e_k]` is nondegenerate exactly when the weight $`w(k)` is
+simple, and the moment function is Morse exactly when the weights are pairwise distinct.
 
-The computation takes place in the standard affine chart at `k`, centred at `[eₖ]`. There the
-moment function is the chart model `(w k + ∑ j, ν j * ‖z j‖ ^ 2) / (1 + ∑ j, ‖z j‖ ^ 2)` with
-`ν = w ∘ k.succAbove` (`TauCeti.ProjectiveMomentChart.model`). Multiplying out the denominator
-shows that its differential at `z` vanishes exactly when `(ν j - r) z j = 0` for every `j`, where
-`r` is the value at `z`. This happens exactly when every nonzero `z j` has `ν j = w k`, which
-forces `z = 0` when no `ν j` equals `w k`. The second derivative at the origin is
-`2 ∑ j, (ν j - w k) ⟪v j, v' j⟫`. Each coordinate of `𝕜` contributes a `dim_ℝ 𝕜`-dimensional
-block of the same sign to its inertia. More generally, at any critical point `z` of the model,
-`1 + ∑ j, ‖z j‖ ^ 2` times its second derivative is `2 ∑ j, (ν j - w k) ⟪v j, v' j⟫`, whose
-kernel consists of the vectors supported on the coordinates `j` with `ν j = w k`. So at every
-critical point the Hessian is a positive multiple of the one at the origin, which gives the Morse
-index at an arbitrary critical point, and the kernel of the critical Hessian has real dimension
-`dim_ℝ 𝕜` times the number of other coordinates of the same weight. For repeated weights this
-makes the moment function Morse–Bott.
+The computation takes place in the standard affine chart at $`k`, centred at $`[e_k]`. There the
+moment function is the chart model
+$`\left(w(k) + \sum_j \nu(j) \|z(j)\|^2\right) / \left(1 + \sum_j \|z(j)\|^2\right)` with
+$`\nu = w \circ \operatorname{succAbove}(k)` ({forward}`TauCeti.ProjectiveMomentChart.model`).
+Multiplying out the denominator shows that its differential at $`z` vanishes exactly when
+$`(\nu j - r) z j = 0` for every $`j`, where $`r` is the value at $`z`. This happens exactly when
+every nonzero $`z(j)` has $`\nu j = w k`, which forces $`z = 0` when no $`\nu j` equals $`w(k)`. The
+second derivative at the origin is $`2 \sum_j (\nu(j) - w(k)) \langle v(j), v'(j) \rangle`. Each
+coordinate of $`\mathbb{k}` contributes a $`\dim_{\mathbb{R}} \mathbb{k}`-dimensional block of the
+same sign to its inertia. More generally, at any critical point $`z` of the model,
+$`1 + \sum_j \|z(j)\|^2` times its second derivative is
+$`2 \sum_j (\nu(j) - w(k)) \langle v(j), v'(j) \rangle`, whose kernel consists of the vectors
+supported on the coordinates $`j` with $`\nu j = w k`. So at every critical point the Hessian is a
+positive multiple of the one at the origin, which gives the Morse index at an arbitrary critical
+point, and the kernel of the critical Hessian has real dimension $`\dim_{\mathbb{R}} \mathbb{k}`
+times the number of other coordinates of the same weight. For repeated weights this makes the moment
+function Morse–Bott.
 
 ## Main declarations
 
-* `TauCeti.projectiveMomentFunction`: the moment function with weights `w`.
-* `TauCeti.contMDiff_projectiveMomentFunction`: it is smooth.
-* `TauCeti.projectiveMomentFunction_smul`: it is invariant under the sign changes of the
+* {forward}`TauCeti.projectiveMomentFunction`: the moment function with weights $`w`.
+* {forward}`TauCeti.contMDiff_projectiveMomentFunction`: it is smooth.
+* {forward}`TauCeti.projectiveMomentFunction_smul`: it is invariant under the sign changes of the
   homogeneous coordinates.
-* `TauCeti.mk_mem_criticalPoints_projectiveMomentFunction_iff`: for arbitrary weights its critical
-  points are the eigenlines of the diagonal form.
-* `TauCeti.mk_mem_criticalPoints_projectiveMomentFunction_and_eq_iff`: the critical points of
-  value `c` are the lines in the weight space of `c`.
-* `TauCeti.image_criticalPoints_projectiveMomentFunction`: the critical values are the weights.
-* `TauCeti.criticalPoints_projectiveMomentFunction`: for distinct weights its critical points are
-  the coordinate points `[eₖ]`.
-* `TauCeti.continuous_projectiveMomentFunction`: it is continuous.
-* `TauCeti.exists_apply_eq_mk_single_of_mfderiv_projectiveMomentFunction_comp_eq_zero`,
-  `TauCeti.manifoldMorseIndex_projectiveMomentFunction_comp_of_apply_eq_mk_single` and
-  `TauCeti.mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero`: for distinct weights and a
-  diffeomorphism `σ`, the critical points of `f ∘ σ` are the `σ⁻¹ [eₖ]`, with the indices of `f` at
-  `[eₖ]`.
-* `TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_singleton`: for distinct weights,
-  `[eₖ]` is the only critical point on the level `w k`.
-* `TauCeti.range_map_eq_criticalPoints_inter_preimage_projectiveMomentFunction`: the projective
-  subspace of the weight space of `c` is the set of critical points of value `c`.
-* `TauCeti.ProjectiveMomentChart.one_add_sum_mul_fderiv_fderiv_model_apply` and
-  `TauCeti.ProjectiveMomentChart.fderiv_fderiv_model_apply_eq_zero_iff`: the Hessian of the chart
-  model at an arbitrary critical point, and its kernel.
-* `affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction`:
-  in the affine chart at `k`, every nonzero coordinate of a critical point carries the weight
-  `w k`.
-* `TauCeti.one_add_sum_mul_criticalHessian_projectiveMomentFunction_apply` and
-  `TauCeti.mem_ker_criticalHessian_projectiveMomentFunction_iff`: the critical Hessian of the
-  moment function at a critical point, and its kernel, read in an affine chart.
-* `TauCeti.finrank_ker_criticalHessian_projectiveMomentFunction`: the kernel of the critical
-  Hessian at a critical point `x` of the moment function `f` has real dimension
-  `dim_ℝ 𝕜 * (#{i | w i = f x} - 1)`.
-* `TauCeti.isMorse_projectiveMomentFunction`: for distinct weights it is a Morse function.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_projectiveMomentFunction_iff` and
-  `TauCeti.isMorse_projectiveMomentFunction_iff`: `[eₖ]` is nondegenerate exactly when `w k` is a
-  simple weight, and the function is Morse exactly when the weights are distinct.
-* `TauCeti.manifoldMorseIndex_projectiveMomentFunction_of_mem_criticalPoints` and
-  `TauCeti.manifoldMorseIndex_projectiveMomentFunction`: the Morse index of the moment function
-  `f` at a critical point `x` is `dim_ℝ 𝕜 * #{i | w i < f x}`, and at `[eₖ]` it is
-  `dim_ℝ 𝕜 * #{i | w i < w k}`, which is `dim_ℝ 𝕜 * k` for increasing weights
-  (`TauCeti.manifoldMorseIndex_projectiveMomentFunction_of_strictMono`).
-* `TauCeti.projectiveMomentFunctionCriticalPointsEquiv`: for distinct weights, the critical
-  points of index `j` are the `[eₖ]` with `dim_ℝ 𝕜 * #{i | w i < w k} = j`.
-* `TauCeti.totalCriticalCount_projectiveMomentFunction` and
-  `TauCeti.criticalCount_projectiveMomentFunction`: the critical counts.
-* `TauCeti.criticalCount_projectiveMomentFunction_mul` and
-  `TauCeti.criticalCount_projectiveMomentFunction_eq_zero`: for distinct weights there is exactly
-  one critical point of each index `dim_ℝ 𝕜 * j` with `j ≤ n`, and none of any other index.
-* `TauCeti.criticalCount_projectiveMomentFunction_real`: on `ℝℙⁿ` with distinct weights there is
-  one critical point of each index `j ≤ n`.
-* `TauCeti.subsingleton_setOf_manifoldMorseIndex_projectiveMomentFunction_real`: in particular, no
-  two of them have the same index.
-* `TauCeti.le_projectiveMomentFunction` and `TauCeti.projectiveMomentFunction_le`: its values lie
-  between the smallest and the largest weight.
-* `TauCeti.lt_projectiveMomentFunction_of_notMem_affineOpen`: outside the affine open `v k ≠ 0`,
-  its values are greater than any strict lower bound of the other weights.
-* `TauCeti.contractibleSpace_sublevel_projectiveMomentFunction`: if `w k ≤ c` and every other weight
-  is greater than `c`, the sublevel `{f ≤ c}` is contractible.
-* `TauCeti.manifoldMorseIndex_projectiveMomentFunction_natCast_complex`: on `ℂℙⁿ` with the
-  standard weights, `[eₖ]` has index `2 * k`.
-* `TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv`: with the standard weights, the
-  critical points of index `j` are the `[eₖ]` with `dim_ℝ 𝕜 * k = j`.
+* {forward}`TauCeti.mk_mem_criticalPoints_projectiveMomentFunction_iff`: for arbitrary weights its
+  critical points are the eigenlines of the diagonal form.
+* {forward}`TauCeti.mk_mem_criticalPoints_projectiveMomentFunction_and_eq_iff`: the critical points
+  of value $`c` are the lines in the weight space of $`c`.
+* {forward}`TauCeti.image_criticalPoints_projectiveMomentFunction`: the critical values are the
+  weights.
+* {forward}`TauCeti.criticalPoints_projectiveMomentFunction`: for distinct weights its critical
+  points are the coordinate points $`[e_k]`.
+* {forward}`TauCeti.continuous_projectiveMomentFunction`: it is continuous.
+* {forward}`TauCeti.exists_apply_eq_mk_single_of_mfderiv_projectiveMomentFunction_comp_eq_zero`,
+  {forward}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_comp_of_apply_eq_mk_single` and
+  {forward}`TauCeti.mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero`: for distinct
+  weights and a diffeomorphism $`\sigma`, the critical points of $`f \circ \sigma` are the
+  $`\sigma^{-1} [e_k]`, with the indices of $`f` at $`[e_k]`.
+* {forward}`TauCeti.criticalPoints_projectiveMomentFunction_inter_preimage_singleton`: for distinct
+  weights, $`[e_k]` is the only critical point on the level $`w(k)`.
+* {forward}`TauCeti.range_map_eq_criticalPoints_inter_preimage_projectiveMomentFunction`: the
+  projective subspace of the weight space of $`c` is the set of critical points of value $`c`.
+* {forward}`TauCeti.ProjectiveMomentChart.one_add_sum_mul_fderiv_fderiv_model_apply` and
+  {forward}`TauCeti.ProjectiveMomentChart.fderiv_fderiv_model_apply_eq_zero_iff`: the Hessian of the
+  chart model at an arbitrary critical point, and its kernel.
+* {forward (full := TauCeti.affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction)}`affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction`:
+  in the affine chart at $`k`, every nonzero coordinate of a critical point carries the weight
+  $`w(k)`.
+* {forward}`TauCeti.one_add_sum_mul_criticalHessian_projectiveMomentFunction_apply` and
+  {forward}`TauCeti.mem_ker_criticalHessian_projectiveMomentFunction_iff`: the critical Hessian of
+  the moment function at a critical point, and its kernel, read in an affine chart.
+* {forward}`TauCeti.finrank_ker_criticalHessian_projectiveMomentFunction`: the kernel of the
+  critical Hessian at a critical point $`x` of the moment function $`f` has real dimension
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot (\#\{i \mid w(i) = f(x)\} - 1)`.
+* {forward}`TauCeti.isMorse_projectiveMomentFunction`: for distinct weights it is a Morse function.
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_projectiveMomentFunction_iff` and
+  {forward}`TauCeti.isMorse_projectiveMomentFunction_iff`: $`[e_k]` is nondegenerate exactly when
+  $`w(k)` is a simple weight, and the function is Morse exactly when the weights are distinct.
+* {forward}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_of_mem_criticalPoints` and
+  {forward}`TauCeti.manifoldMorseIndex_projectiveMomentFunction`: the Morse index of the moment
+  function $`f` at a critical point $`x` is
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot \#\{i \mid w(i) < f(x)\}`, and at $`[e_k]` it is
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot \#\{i \mid w(i) < w(k)\}`, which is
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot k` for increasing weights
+  ({forward}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_of_strictMono`).
+* {forward}`TauCeti.projectiveMomentFunctionCriticalPointsEquiv`: for distinct weights, the critical
+  points of index $`j` are the $`[e_k]` with
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot \#\{i \mid w(i) < w(k)\} = j`.
+* {forward}`TauCeti.totalCriticalCount_projectiveMomentFunction` and
+  {forward}`TauCeti.criticalCount_projectiveMomentFunction`: the critical counts.
+* {forward}`TauCeti.criticalCount_projectiveMomentFunction_mul` and
+  {forward}`TauCeti.criticalCount_projectiveMomentFunction_eq_zero`: for distinct weights there is
+  exactly one critical point of each index $`\dim_{\mathbb{R}} \mathbb{k} \cdot j` with $`j \le n`,
+  and none of any other index.
+* {forward}`TauCeti.criticalCount_projectiveMomentFunction_real`: on $`\mathbb{RP}^n` with distinct
+  weights there is one critical point of each index $`j \le n`.
+* {forward}`TauCeti.subsingleton_setOf_manifoldMorseIndex_projectiveMomentFunction_real`: in
+  particular, no two of them have the same index.
+* {forward}`TauCeti.le_projectiveMomentFunction` and {forward}`TauCeti.projectiveMomentFunction_le`:
+  its values lie between the smallest and the largest weight.
+* {forward}`TauCeti.lt_projectiveMomentFunction_of_notMem_affineOpen`: outside the affine open
+  $`v k \ne 0`, its values are greater than any strict lower bound of the other weights.
+* {forward}`TauCeti.contractibleSpace_sublevel_projectiveMomentFunction`: if $`w k \le c` and every
+  other weight is greater than $`c`, the sublevel $`\{f \le c\}` is contractible.
+* {forward}`TauCeti.manifoldMorseIndex_projectiveMomentFunction_natCast_complex`: on
+  $`\mathbb{CP}^n` with the standard weights, $`[e_k]` has index $`2 \cdot k`.
+* {forward}`TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv`: with the standard weights,
+  the critical points of index $`j` are the $`[e_k]` with
+  $`\dim_{\mathbb{R}} \mathbb{k} \cdot k = j`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §4 (the example of `ℂℙⁿ`).
-* R. Bott, *Lectures on Morse theory, old and new*, Bull. Amer. Math. Soc. 7 (1982), §1.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §4 (the example of $`\mathbb{CP}^n`).
+* R. Bott, _Lectures on Morse theory, old and new_, Bull. Amer. Math. Soc. 7 (1982), §1.
 -/
 
 public section
@@ -142,12 +158,12 @@ namespace ProjectiveMomentChart
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- The weighted sum of squared norms `z ↦ ∑ j, c j * ‖z j‖ ^ 2`. -/
+/-- The weighted sum of squared norms {lean}`fun z : Fin n → 𝕜 ↦ ∑ j, c j * ‖z j‖ ^ 2`. -/
 private def weightedNormSq (c : Fin n → ℝ) (z : Fin n → 𝕜) : ℝ :=
   ∑ j, c j * ‖z j‖ ^ 2
 
 variable (𝕜) in
-/-- The weighted real inner product `(z, w) ↦ ∑ j, c j * ⟪z j, w j⟫`. -/
+/-- The weighted real inner product $`(z, w) \mapsto \sum_j c(j) \langle z(j), w(j) \rangle`. -/
 private def weightedInner (c : Fin n → ℝ) : (Fin n → 𝕜) →L[ℝ] (Fin n → 𝕜) →L[ℝ] ℝ :=
   ∑ j, c j • (innerSL ℝ : 𝕜 →L[ℝ] 𝕜 →L[ℝ] ℝ).bilinearComp (ContinuousLinearMap.proj j)
     (ContinuousLinearMap.proj j)
@@ -197,9 +213,11 @@ private theorem weightedInner_single (c : Fin n → ℝ) (z : Fin n → 𝕜) (j
   simp
 
 variable (𝕜) in
-/-- The **chart model** of the moment function, `(a + ∑ j, ν j * ‖z j‖ ^ 2) / (1 + ∑ j, ‖z j‖ ^ 2)`.
-In the affine chart at the coordinate `k`, the moment function with weights `w` is this model with
-`a = w k` and `ν = w ∘ k.succAbove` (`TauCeti.projectiveMomentFunction_comp_affineChart_symm`). -/
+/-- The *chart model* of the moment function,
+{lean}`(a + ∑ j, ν j * ‖z j‖ ^ 2) / (1 + ∑ j, ‖z j‖ ^ 2)`. In the affine chart at the coordinate
+$`k`, the moment function with weights $`w` is this model with $`a = w(k)` and $`\nu` equal to $`w`
+composed with {name}`Fin.succAbove` $`k`
+({forward}`TauCeti.projectiveMomentFunction_comp_affineChart_symm`). -/
 def model (a : ℝ) (ν : Fin n → ℝ) (z : Fin n → 𝕜) : ℝ :=
   (a + weightedNormSq ν z) / (1 + weightedNormSq 1 z)
 
@@ -226,7 +244,8 @@ theorem contDiff_model (a : ℝ) (ν : Fin n → ℝ) {r : ℕ∞ω} : ContDiff 
   (contDiff_const.add (contDiff_weightedNormSq ν)).div
     (contDiff_const.add (contDiff_weightedNormSq 1)) fun z ↦ (one_add_weightedNormSq_one_pos z).ne'
 
-/-- Clearing the denominator of the model: the derivative of `N = (1 + ∑ ‖z j‖ ^ 2) * model`. -/
+/-- Clearing the denominator of the model: the derivative of
+$`N = (1 + \sum \|z(j)\|^2) \cdot \operatorname{model}`. -/
 private theorem two_smul_weightedInner_eq (a : ℝ) (ν : Fin n → ℝ) (z : Fin n → 𝕜) :
     2 • weightedInner 𝕜 ν z = (1 + weightedNormSq 1 z) • fderiv ℝ (model 𝕜 a ν) z +
       model 𝕜 a ν z • (2 • weightedInner 𝕜 1 z) := by
@@ -244,8 +263,8 @@ theorem fderiv_model_zero (a : ℝ) (ν : Fin n → ℝ) : fderiv ℝ (model �
   simp only [map_zero, smul_zero, add_zero] at h
   exact (smul_eq_zero.mp h.symm).resolve_left (one_add_weightedNormSq_one_pos 0).ne'
 
-/-- If every nonzero coordinate `z j` carries the weight `ν j = a`, then the weighted sum of
-squares with weights `ν` is `a` times the plain sum of squares. -/
+/-- If every nonzero coordinate $`z(j)` carries the weight $`\nu j = a`, then the weighted sum of
+squares with weights {lean}`ν` is {lean}`a` times the plain sum of squares. -/
 private theorem weightedInner_eq_smul_of_forall {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) : weightedInner 𝕜 ν z = a • weightedInner 𝕜 1 z := by
   ext u
@@ -253,8 +272,8 @@ private theorem weightedInner_eq_smul_of_forall {a : ℝ} {ν : Fin n → ℝ} {
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rcases hz j with h0 | h0 <;> simp [h0]
 
-/-- **The value of the chart model at an eigenvector.** If every nonzero coordinate `z j` carries
-the weight `ν j = a`, the model takes the value `a` at `z`. -/
+/-- *The value of the chart model at an eigenvector.* If every nonzero coordinate $`z(j)` carries
+the weight $`\nu j = a`, the model takes the value {lean}`a` at {lean}`z`. -/
 theorem model_eq_of_forall {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) : model 𝕜 a ν z = a := by
   have hnorm : weightedNormSq ν z = a * weightedNormSq 1 z := by
@@ -264,8 +283,8 @@ theorem model_eq_of_forall {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
   rw [one_add_weightedNormSq_one_mul_model, hnorm]
   ring
 
-/-- **The critical points of the chart model.** The differential of the model vanishes at `z`
-exactly when every nonzero coordinate `z j` carries the weight `ν j = a`. -/
+/-- *The critical points of the chart model.* The differential of the model vanishes at {lean}`z`
+exactly when every nonzero coordinate $`z(j)` carries the weight $`\nu j = a`. -/
 theorem fderiv_model_eq_zero_iff_forall {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜} :
     fderiv ℝ (model 𝕜 a ν) z = 0 ↔ ∀ j, z j = 0 ∨ ν j = a := by
   have h := two_smul_weightedInner_eq (𝕜 := 𝕜) a ν z
@@ -292,15 +311,16 @@ theorem fderiv_model_eq_zero_iff_forall {a : ℝ} {ν : Fin n → ℝ} {z : Fin 
     exact (smul_eq_zero.mp (add_eq_right.mp h.symm)).resolve_left
       (one_add_weightedNormSq_one_pos z).ne'
 
-/-- If no weight `ν j` equals `a`, the origin is the only critical point of the chart model. -/
+/-- If no weight $`\nu j` equals {lean}`a`, the origin is the only critical point of the chart
+model. -/
 theorem fderiv_model_eq_zero_iff {a : ℝ} {ν : Fin n → ℝ} (hν : ∀ j, ν j ≠ a) {z : Fin n → 𝕜} :
     fderiv ℝ (model 𝕜 a ν) z = 0 ↔ z = 0 := by
   rw [fderiv_model_eq_zero_iff_forall]
   exact ⟨fun h ↦ funext fun j ↦ (h j).resolve_right (hν j), by rintro rfl j; exact Or.inl rfl⟩
 
-/-- Clearing the denominator of the model at a critical point `z`: `(1 + ∑ ‖z j‖ ^ 2)` times the
-second derivative of the model at `z` is twice the weighted inner product with the weights
-`ν j - a`. -/
+/-- Clearing the denominator of the model at a critical point {lean}`z`: $`(1 + \sum \|z(j)\|^2)`
+times the second derivative of the model at {lean}`z` is twice the weighted inner product with the
+weights $`\nu j - a`. -/
 private theorem one_add_weightedNormSq_one_mul_fderiv_fderiv_model {a : ℝ} {ν : Fin n → ℝ}
     {z : Fin n → 𝕜} (hz : ∀ j, z j = 0 ∨ ν j = a) (v w : Fin n → 𝕜) :
     (1 + weightedNormSq 1 z) * fderiv ℝ (fderiv ℝ (model 𝕜 a ν)) z v w =
@@ -325,7 +345,7 @@ private theorem one_add_weightedNormSq_one_mul_fderiv_fderiv_model {a : ℝ} {ν
   linarith
 
 /-- The second derivative of the chart model at the origin is twice the weighted inner product with
-the weights `ν j - a`. -/
+the weights $`\nu j - a`. -/
 private theorem fderiv_fderiv_model_zero (a : ℝ) (ν : Fin n → ℝ) :
     fderiv ℝ (fderiv ℝ (model 𝕜 a ν)) 0 = 2 • weightedInner 𝕜 (fun j ↦ ν j - a) := by
   ext v w
@@ -333,9 +353,10 @@ private theorem fderiv_fderiv_model_zero (a : ℝ) (ν : Fin n → ℝ) :
     one_add_weightedNormSq_one_mul_fderiv_fderiv_model (a := a) (ν := ν) (z := (0 : Fin n → 𝕜))
       (fun _ ↦ Or.inl rfl) v w
 
-/-- **The Hessian of the chart model at a critical point.** If every nonzero coordinate `z j`
-carries the weight `ν j = a`, then `1 + ∑ j, ‖z j‖ ^ 2` times the second derivative of the model at
-`z` is the bilinear form `(v, w) ↦ 2 * ∑ j, (ν j - a) * ⟪v j, w j⟫`. -/
+/-- *The Hessian of the chart model at a critical point.* If every nonzero coordinate $`z(j)`
+carries the weight $`\nu j = a`, then {lean}`1 + ∑ j, ‖z j‖ ^ 2` times the second derivative of the
+model at {lean}`z` is the bilinear form
+{lean}`fun v w : Fin n → 𝕜 ↦ 2 * ∑ j, (ν j - a) * ⟪v j, w j⟫`. -/
 theorem one_add_sum_mul_fderiv_fderiv_model_apply {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) (v w : Fin n → 𝕜) :
     (1 + ∑ j, ‖z j‖ ^ 2) * fderiv ℝ (fderiv ℝ (model 𝕜 a ν)) z v w =
@@ -343,9 +364,10 @@ theorem one_add_sum_mul_fderiv_fderiv_model_apply {a : ℝ} {ν : Fin n → ℝ}
   simpa [weightedNormSq, weightedInner_apply] using
     one_add_weightedNormSq_one_mul_fderiv_fderiv_model hz v w
 
-/-- **The kernel of the Hessian of the chart model at a critical point.** If every nonzero
-coordinate `z j` carries the weight `ν j = a`, a vector `v` lies in the kernel of the second
-derivative of the model at `z` exactly when its coordinates `v j` of weight `ν j ≠ a` vanish. -/
+/-- *The kernel of the Hessian of the chart model at a critical point.* If every nonzero coordinate
+$`z(j)` carries the weight $`\nu j = a`, a vector {lean}`v` lies in the kernel of the second
+derivative of the model at {lean}`z` exactly when its coordinates $`v(j)` of weight $`\nu j \ne a`
+vanish. -/
 theorem fderiv_fderiv_model_apply_eq_zero_iff {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) (v : Fin n → 𝕜) :
     fderiv ℝ (fderiv ℝ (model 𝕜 a ν)) z v = 0 ↔ ∀ j, ν j ≠ a → v j = 0 := by
@@ -364,10 +386,10 @@ theorem fderiv_fderiv_model_apply_eq_zero_iff {a : ℝ} {ν : Fin n → ℝ} {z 
     rw [hsum, mul_zero] at h
     exact (mul_eq_zero.mp h).resolve_left hpos.ne'
 
-/-- **The dimension of the kernel of the Hessian of the chart model at a critical point.** If
-every nonzero coordinate `z j` carries the weight `ν j = a`, the kernel of the second derivative
-of the model at `z` has real dimension `dim_ℝ 𝕜` times the number of weights `ν j` equal to `a`:
-it consists of the vectors supported on these coordinates. -/
+/-- *The dimension of the kernel of the Hessian of the chart model at a critical point.* If every
+nonzero coordinate $`z(j)` carries the weight $`\nu j = a`, the kernel of the second derivative of
+the model at {lean}`z` has real dimension $`\dim_{\mathbb{R}} \mathbb{k}` times the number of
+weights $`\nu j` equal to {lean}`a`: it consists of the vectors supported on these coordinates. -/
 theorem finrank_ker_fderiv_fderiv_model {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) :
     Module.finrank ℝ (fderiv ℝ (fderiv ℝ (model 𝕜 a ν)) z).ker =
@@ -382,14 +404,14 @@ theorem finrank_ker_fderiv_fderiv_model {a : ℝ} {ν : Fin n → ℝ} {z : Fin 
     ← Module.finrank_mul_finrank ℝ 𝕜, Pi.dim_spanSubset]
 
 /-- The Hessian quadratic form of the chart model at the origin is
-`v ↦ 2 * ∑ j, (ν j - a) * ‖v j‖ ^ 2`. -/
+{lean}`fun v : Fin n → 𝕜 ↦ 2 * ∑ j, (ν j - a) * ‖v j‖ ^ 2`. -/
 theorem hessianQuadraticForm_model_zero (a : ℝ) (ν : Fin n → ℝ) (v : Fin n → 𝕜) :
     hessianQuadraticForm (model 𝕜 a ν) 0 v = 2 * ∑ j, (ν j - a) * ‖v j‖ ^ 2 := by
   rw [hessianQuadraticForm_apply, fderiv_fderiv_model_zero, smul_apply, smul_apply,
     weightedInner_self, nsmul_eq_mul, Nat.cast_ofNat, weightedNormSq]
 
-/-- If no weight `ν j` equals `a`, the origin is a nondegenerate critical point of the chart
-model. -/
+/-- If no weight $`\nu j` equals {lean}`a`, the origin is a nondegenerate critical point of the
+chart model. -/
 theorem isNondegenerateCriticalPoint_model_zero {a : ℝ} {ν : Fin n → ℝ} (hν : ∀ j, ν j ≠ a) :
     IsNondegenerateCriticalPoint (model 𝕜 a ν) 0 := by
   rw [isNondegenerateCriticalPoint_iff_separatingLeft]
@@ -399,8 +421,8 @@ theorem isNondegenerateCriticalPoint_model_zero {a : ℝ} {ν : Fin n → ℝ} (
     weightedInner_single, real_inner_self_eq_norm_sq, nsmul_eq_mul] at hj
   simpa [sub_ne_zero.mpr (hν j)] using hj
 
-/-- The origin is a nondegenerate critical point of the chart model exactly when no weight `ν j`
-equals `a`. -/
+/-- The origin is a nondegenerate critical point of the chart model exactly when no weight $`\nu j`
+equals {lean}`a`. -/
 theorem isNondegenerateCriticalPoint_model_zero_iff {a : ℝ} {ν : Fin n → ℝ} :
     IsNondegenerateCriticalPoint (model 𝕜 a ν) 0 ↔ ∀ j, ν j ≠ a := by
   refine ⟨fun h j hj ↦ ?_, isNondegenerateCriticalPoint_model_zero⟩
@@ -412,8 +434,8 @@ theorem isNondegenerateCriticalPoint_model_zero_iff {a : ℝ} {ν : Fin n → �
     weightedInner_apply, Finset.sum_eq_single j (fun i _ hi ↦ by simp [hi]) (by simp)]
   simp [hj]
 
-/-- The Morse index of the chart model at the origin is the real dimension of `𝕜` times the
-number of weights `ν j` below `a`. -/
+/-- The Morse index of the chart model at the origin is the real dimension of {lean}`𝕜` times the
+number of weights $`\nu j` below {lean}`a`. -/
 theorem morseIndex_model_zero (a : ℝ) (ν : Fin n → ℝ) :
     morseIndex (model 𝕜 a ν) 0 = Module.finrank ℝ 𝕜 * {j | ν j < a}.ncard := by
   set d := Module.finrank ℝ 𝕜
@@ -442,10 +464,10 @@ theorem morseIndex_model_zero (a : ℝ) (ν : Fin n → ℝ) :
     constructor <;> intro h <;> linarith
   rw [hset, Set.ncard_prod, Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fin, mul_comm]
 
-/-- **The Morse index of the chart model at a critical point.** If every nonzero coordinate `z j`
-carries the weight `ν j = a`, the Morse index of the chart model at `z` is the real dimension of
-`𝕜` times the number of weights `ν j` below `a`: its Hessian at `z` is a positive multiple of the
-Hessian at the origin. -/
+/-- *The Morse index of the chart model at a critical point.* If every nonzero coordinate $`z(j)`
+carries the weight $`\nu j = a`, the Morse index of the chart model at {lean}`z` is the real
+dimension of {lean}`𝕜` times the number of weights $`\nu j` below {lean}`a`: its Hessian at
+{lean}`z` is a positive multiple of the Hessian at the origin. -/
 theorem morseIndex_model {a : ℝ} {ν : Fin n → ℝ} {z : Fin n → 𝕜}
     (hz : ∀ j, z j = 0 ∨ ν j = a) :
     morseIndex (model 𝕜 a ν) z = Module.finrank ℝ 𝕜 * {j | ν j < a}.ncard := by
@@ -477,9 +499,10 @@ private theorem momentQuotient_smul (w : Fin (n + 1) → ℝ) {t : 𝕜} (ht : t
   exact mul_div_mul_left _ _ (by positivity)
 
 variable (𝕜) in
-/-- The **moment function** with weights `w` on the projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)`,
-sending the line through `v` to `(∑ i, w i * ‖v i‖ ^ 2) / ∑ i, ‖v i‖ ^ 2`. Over `ℂ` with integer
-weights it is, up to an affine change of the values, the moment map of the circle acting on `ℂℙⁿ`
+/-- The *moment function* with weights {lean}`w` on the projective space
+{lean}`ℙ 𝕜 (Fin (n + 1) → 𝕜)`, sending the line through $`v` to
+$`\left(\sum_i w(i) \|v(i)\|^2\right) / \sum_i \|v(i)\|^2`. Over $`\mathbb{C}` with integer weights
+it is, up to an affine change of the values, the moment map of the circle acting on $`\mathbb{CP}^n`
 with these weights. -/
 def projectiveMomentFunction (w : Fin (n + 1) → ℝ) : ℙ 𝕜 (Fin (n + 1) → 𝕜) → ℝ :=
   Projectivization.lift
@@ -503,7 +526,7 @@ theorem projectiveMomentFunction_smul (w : Fin (n + 1) → ℝ) (ε : Fin (n + 1
   induction x using ind with | h v hv =>
   simp only [smul_mk, projectiveMomentFunction_mk, Pi.smul_apply', norm_units_zsmul]
 
-/-- The moment function is at least any lower bound `c` of the weights. In particular it is
+/-- The moment function is at least any lower bound {lean}`c` of the weights. In particular it is
 nonnegative when the weights are. -/
 theorem le_projectiveMomentFunction {w : Fin (n + 1) → ℝ} {c : ℝ} (hw : ∀ i, c ≤ w i)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) : c ≤ projectiveMomentFunction 𝕜 w x := by
@@ -511,15 +534,15 @@ theorem le_projectiveMomentFunction {w : Fin (n + 1) → ℝ} {c : ℝ} (hw : �
   rw [projectiveMomentFunction_mk, le_div_iff₀ (sum_norm_sq_pos hv), Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hw i) (by positivity)
 
-/-- The moment function is at most any upper bound `c` of the weights. -/
+/-- The moment function is at most any upper bound {lean}`c` of the weights. -/
 theorem projectiveMomentFunction_le {w : Fin (n + 1) → ℝ} {c : ℝ} (hw : ∀ i, w i ≤ c)
     (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) : projectiveMomentFunction 𝕜 w x ≤ c := by
   induction x using ind with | h v hv =>
   rw [projectiveMomentFunction_mk, div_le_iff₀ (sum_norm_sq_pos hv), Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hw i) (by positivity)
 
-/-- Outside the affine open `v k ≠ 0`, the moment function is greater than any strict lower bound
-`c` of the weights other than `w k`. -/
+/-- Outside the affine open $`v k \ne 0`, the moment function is greater than any strict lower bound
+{lean}`c` of the weights other than {lean}`w k`. -/
 theorem lt_projectiveMomentFunction_of_notMem_affineOpen {w : Fin (n + 1) → ℝ} {k : Fin (n + 1)}
     {c : ℝ} (hw : ∀ i, i ≠ k → c < w i) {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} (hx : x ∉ affineOpen k) :
     c < projectiveMomentFunction 𝕜 w x := by
@@ -536,21 +559,22 @@ theorem lt_projectiveMomentFunction_of_notMem_affineOpen {w : Fin (n + 1) → �
   · simp [hx]
   · exact mul_le_mul_of_nonneg_right (hw j hj).le (by positivity)
 
-/-- In the affine chart at the coordinate `k`, the moment function with weights `w` is the chart
-model with `a = w k` and `ν = w ∘ k.succAbove`. -/
+/-- In the affine chart at the coordinate {lean}`k`, the moment function with weights {lean}`w` is
+the chart model with $`a = w(k)` and $`\nu` equal to $`w` composed with {name}`Fin.succAbove` $`k`.
+-/
 theorem projectiveMomentFunction_comp_affineChart_symm (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     projectiveMomentFunction 𝕜 w ∘ (affineChart k).symm = model 𝕜 (w k) (w ∘ k.succAbove) := by
   ext z
   simp [model_apply, Fin.sum_univ_succAbove _ k]
 
-/-- The moment function takes the value `w k` at the coordinate point `[eₖ]`. -/
+/-- The moment function takes the value {lean}`w k` at the coordinate point $`[e_k]`. -/
 theorem projectiveMomentFunction_mk_single (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     projectiveMomentFunction 𝕜 w (mk 𝕜 (Pi.single k 1) (by simp)) = w k := by
   rw [← affineChart_symm_zero, ← comp_apply (f := projectiveMomentFunction 𝕜 w),
     projectiveMomentFunction_comp_affineChart_symm, model_zero]
 
-/-- **Contractible sublevels.** If `w k ≤ c` and every other weight is greater than `c`, the
-sublevel `{f ≤ c}` of the moment function with weights `w` is contractible. -/
+/-- *Contractible sublevels.* If {lean}`w k ≤ c` and every other weight is greater than {lean}`c`,
+the sublevel $`\{f \le c\}` of the moment function with weights {lean}`w` is contractible. -/
 theorem contractibleSpace_sublevel_projectiveMomentFunction {w : Fin (n + 1) → ℝ}
     {k : Fin (n + 1)} {c : ℝ} (hwk : w k ≤ c) (hw : ∀ i, i ≠ k → c < w i) :
     ContractibleSpace {x : ℙ 𝕜 (Fin (n + 1) → 𝕜) | projectiveMomentFunction 𝕜 w x ≤ c} := by
@@ -592,8 +616,9 @@ theorem contractibleSpace_sublevel_projectiveMomentFunction {w : Fin (n + 1) →
   have := hstar.contractibleSpace hne
   exact (e.homeomorphOfImageSubsetSource hsub himage).contractibleSpace
 
-/-- In the extended affine chart at the coordinate `k`, for the real model, the moment function
-with weights `w` is the chart model with `a = w k` and `ν = w ∘ k.succAbove`. -/
+/-- In the extended affine chart at the coordinate {lean}`k`, for the real model, the moment
+function with weights {lean}`w` is the chart model with $`a = w(k)` and $`\nu` equal to $`w`
+composed with {name}`Fin.succAbove` $`k`. -/
 theorem projectiveMomentFunction_comp_extend_symm (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     projectiveMomentFunction 𝕜 w ∘ ((affineOpenPartialHomeomorph k).extend 𝓘(ℝ, Fin n → 𝕜)).symm =
       model 𝕜 (w k) (w ∘ k.succAbove) := by
@@ -622,7 +647,7 @@ private theorem mk_single_mem_source (k : Fin (n + 1)) :
     mk 𝕜 (Pi.single k 1) (by simp) ∈ (affineOpenPartialHomeomorph (K := 𝕜) k).source := by
   simp
 
-/-- Every coordinate point `[eₖ]` is a critical point of the moment function. -/
+/-- Every coordinate point $`[e_k]` is a critical point of the moment function. -/
 theorem mk_single_mem_criticalPoints_projectiveMomentFunction (w : Fin (n + 1) → ℝ)
     (k : Fin (n + 1)) :
     mk 𝕜 (Pi.single k 1) (by simp) ∈
@@ -633,8 +658,8 @@ theorem mk_single_mem_criticalPoints_projectiveMomentFunction (w : Fin (n + 1) �
     projectiveMomentFunction_comp_extend_symm, affineOpenPartialHomeomorph_extend_mk_single]
   exact fderiv_model_zero _ _
 
-/-- If the weight `w k` is simple, the only critical point of the moment function in the affine
-open where the `k`-th coordinate is nonzero is the coordinate point `[eₖ]`. -/
+/-- If the weight {lean}`w k` is simple, the only critical point of the moment function in the
+affine open where the {lean}`k`-th coordinate is nonzero is the coordinate point $`[e_k]`. -/
 theorem mem_criticalPoints_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ} {k : Fin (n + 1)}
     (hk : ∀ i, i ≠ k → w i ≠ w k) {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)} (hx : x ∈ affineOpen k) :
     x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) ↔
@@ -652,9 +677,10 @@ theorem mem_criticalPoints_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ
   · rintro rfl
     exact affineChart_mk_single k
 
-/-- **The critical points of the moment function are its eigenlines.** For arbitrary weights, the
-line through `v` is a critical point exactly when `v` is an eigenvector of the diagonal form with
-weights `w`: every nonzero coordinate `v j` carries the weight `w j` equal to the value at `[v]`. -/
+/-- *The critical points of the moment function are its eigenlines.* For arbitrary weights, the line
+through {lean}`v` is a critical point exactly when {lean}`v` is an eigenvector of the diagonal form
+with weights {lean}`w`: every nonzero coordinate $`v(j)` carries the weight $`w(j)` equal to the
+value at $`[v]`. -/
 theorem mk_mem_criticalPoints_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ}
     {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     mk 𝕜 v hv ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) ↔
@@ -685,9 +711,9 @@ theorem mk_mem_criticalPoints_projectiveMomentFunction_iff {w : Fin (n + 1) → 
     rw [← hf] at h
     exact (h j).imp_left (hz j).2
 
-/-- **The critical points of a given value.** The line through `v` is a critical point of the
-moment function with value `c` exactly when `v` lies in the weight space of `c`: its coordinates
-`v i` of weight `w i ≠ c` vanish. -/
+/-- *The critical points of a given value.* The line through {lean}`v` is a critical point of the
+moment function with value {lean}`c` exactly when {lean}`v` lies in the weight space of {lean}`c`:
+its coordinates $`v(i)` of weight $`w i \ne c` vanish. -/
 theorem mk_mem_criticalPoints_projectiveMomentFunction_and_eq_iff {w : Fin (n + 1) → ℝ} {c : ℝ}
     {v : Fin (n + 1) → 𝕜} (hv : v ≠ 0) :
     mk 𝕜 v hv ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) ∧
@@ -708,8 +734,8 @@ theorem mk_mem_criticalPoints_projectiveMomentFunction_and_eq_iff {w : Fin (n + 
   · exact Or.inr hi
   · exact Or.inl (h i hi)
 
-/-- At a critical point in the affine open where the `k`-th homogeneous coordinate is nonzero, the
-moment function takes the value `w k`. -/
+/-- At a critical point in the affine open where the {lean}`k`-th homogeneous coordinate is nonzero,
+the moment function takes the value {lean}`w k`. -/
 theorem projectiveMomentFunction_eq_of_mem_criticalPoints {w : Fin (n + 1) → ℝ} {k : Fin (n + 1)}
     {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w))
@@ -726,7 +752,7 @@ theorem projectiveMomentFunction_mem_range_of_mem_criticalPoints {w : Fin (n + 1
   obtain ⟨k, hk⟩ := exists_mem_affineOpen x
   exact ⟨k, (projectiveMomentFunction_eq_of_mem_criticalPoints hx hk).symm⟩
 
-/-- **The critical values of the moment function** are exactly the weights. -/
+/-- *The critical values of the moment function* are exactly the weights. -/
 @[simp]
 theorem image_criticalPoints_projectiveMomentFunction (w : Fin (n + 1) → ℝ) :
     projectiveMomentFunction 𝕜 w '' criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) =
@@ -738,8 +764,8 @@ theorem image_criticalPoints_projectiveMomentFunction (w : Fin (n + 1) → ℝ) 
   exact ⟨_, mk_single_mem_criticalPoints_projectiveMomentFunction w k,
     projectiveMomentFunction_mk_single w k⟩
 
-/-- **The critical points of the moment function.** For pairwise distinct weights, the critical
-points of the moment function are exactly the `n + 1` coordinate points `[eₖ]`. -/
+/-- *The critical points of the moment function.* For pairwise distinct weights, the critical
+points of the moment function are exactly the $`n + 1` coordinate points $`[e_k]`. -/
 theorem criticalPoints_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : Injective w) :
     criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) =
       range fun k ↦ mk 𝕜 (Pi.single k 1 : Fin (n + 1) → 𝕜) (by simp) := by
@@ -752,7 +778,7 @@ theorem criticalPoints_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : 
   · rintro ⟨k', rfl⟩
     rw [(mk_single_mem_affineOpen_iff k' k).mp hk]
 
-/-- The differential of the moment function vanishes at every coordinate point `[eₖ]`. -/
+/-- The differential of the moment function vanishes at every coordinate point $`[e_k]`. -/
 theorem mfderiv_projectiveMomentFunction_mk_single_eq_zero {w : Fin (n + 1) → ℝ}
     (k : Fin (n + 1)) :
     mfderiv 𝓘(ℝ, Fin n → 𝕜) 𝓘(ℝ) (projectiveMomentFunction 𝕜 w)
@@ -761,7 +787,7 @@ theorem mfderiv_projectiveMomentFunction_mk_single_eq_zero {w : Fin (n + 1) → 
     (mk_single_mem_criticalPoints_projectiveMomentFunction w k)
 
 /-- For pairwise distinct weights, every point where the differential of the moment function
-vanishes is a coordinate point `[eₖ]`. -/
+vanishes is a coordinate point $`[e_k]`. -/
 theorem exists_eq_mk_single_of_mfderiv_projectiveMomentFunction_eq_zero {w : Fin (n + 1) → ℝ}
     (hw : Injective w) {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : mfderiv 𝓘(ℝ, Fin n → 𝕜) 𝓘(ℝ) (projectiveMomentFunction 𝕜 w) x = 0) :
@@ -775,8 +801,9 @@ section Diffeomorph
 
 variable (σ : ℙ 𝕜 (Fin (n + 1) → 𝕜) ≃ₘ^∞⟮𝓘(ℝ, Fin n → 𝕜), 𝓘(ℝ, Fin n → 𝕜)⟯ ℙ 𝕜 (Fin (n + 1) → 𝕜))
 
-/-- For pairwise distinct weights and a diffeomorphism `σ` of `ℙ 𝕜 (𝕜ⁿ⁺¹)`, every critical point
-`z` of `f ∘ σ` is sent by `σ` to a coordinate point `[eₖ]`. -/
+/-- For pairwise distinct weights and a diffeomorphism {lean}`σ` of
+$`\mathbb{P} \mathbb{k} (\mathbb{k}^{n+1})`, every critical point {lean}`z` of $`f \circ \sigma` is
+sent by {lean}`σ` to a coordinate point $`[e_k]`. -/
 theorem exists_apply_eq_mk_single_of_mfderiv_projectiveMomentFunction_comp_eq_zero
     {w : Fin (n + 1) → ℝ} (hw : Injective w) {z : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hz : mfderiv 𝓘(ℝ, Fin n → 𝕜) 𝓘(ℝ) (projectiveMomentFunction 𝕜 w ∘ σ) z = 0) :
@@ -786,8 +813,9 @@ theorem exists_apply_eq_mk_single_of_mfderiv_projectiveMomentFunction_comp_eq_ze
       (criticalPointsEquivOfComp (f' := projectiveMomentFunction 𝕜 w) (σ := σ) rfl
         ⟨z, mem_criticalPoints_iff_mfderiv_eq_zero.2 hz⟩).property)
 
-/-- For a diffeomorphism `σ` of `ℙ 𝕜 (𝕜ⁿ⁺¹)`, the Morse index of `f ∘ σ` at a point sent by `σ` to
-the coordinate point `[eₖ]` is the Morse index of `f` at `[eₖ]`. -/
+/-- For a diffeomorphism {lean}`σ` of $`\mathbb{P} \mathbb{k} (\mathbb{k}^{n+1})`, the Morse index
+of $`f \circ \sigma` at a point sent by {lean}`σ` to the coordinate point $`[e_k]` is the Morse
+index of $`f` at $`[e_k]`. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_comp_of_apply_eq_mk_single
     {w : Fin (n + 1) → ℝ} {z : ℙ 𝕜 (Fin (n + 1) → 𝕜)} {k : Fin (n + 1)}
     (hz : σ z = mk 𝕜 (Pi.single k 1 : Fin (n + 1) → 𝕜) (by simp)) :
@@ -799,8 +827,8 @@ theorem manifoldMorseIndex_projectiveMomentFunction_comp_of_apply_eq_mk_single
     (contMDiff_projectiveMomentFunction w).contMDiffAt
     (mk_single_mem_criticalPoints_projectiveMomentFunction w k)
 
-/-- For a diffeomorphism `σ` of `ℙ 𝕜 (𝕜ⁿ⁺¹)`, the preimage `σ⁻¹ [eₖ]` of a coordinate point is a
-critical point of `f ∘ σ`. -/
+/-- For a diffeomorphism {lean}`σ` of $`\mathbb{P} \mathbb{k} (\mathbb{k}^{n+1})`, the preimage
+$`\sigma^{-1} [e_k]` of a coordinate point is a critical point of $`f \circ \sigma`. -/
 theorem mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero {w : Fin (n + 1) → ℝ}
     (k : Fin (n + 1)) :
     mfderiv 𝓘(ℝ, Fin n → 𝕜) 𝓘(ℝ) (projectiveMomentFunction 𝕜 w ∘ σ)
@@ -811,8 +839,8 @@ theorem mfderiv_projectiveMomentFunction_comp_symm_mk_single_eq_zero {w : Fin (n
 
 end Diffeomorph
 
-/-- For pairwise distinct weights, the coordinate point `[eₖ]` is the only critical point of the
-moment function on the level `w k`. -/
+/-- For pairwise distinct weights, the coordinate point $`[e_k]` is the only critical point of the
+moment function on the level {lean}`w k`. -/
 theorem criticalPoints_projectiveMomentFunction_inter_preimage_singleton {w : Fin (n + 1) → ℝ}
     (hw : Injective w) (k : Fin (n + 1)) :
     criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) ∩
@@ -827,10 +855,11 @@ theorem criticalPoints_projectiveMomentFunction_inter_preimage_singleton {w : Fi
   · rintro rfl
     exact ⟨⟨k, rfl⟩, projectiveMomentFunction_mk_single w k⟩
 
-/-- **The projective subspace of a weight space is a critical set.** Let `L` be an injective linear
-map from `𝕜ᵐ⁺¹` into the weight space of `c`, the vectors whose coordinates of weight `w i ≠ c`
-vanish, and suppose that exactly `m + 1` coordinates have weight `c`. Then the induced map
-`ℙᵐ → ℙⁿ` is onto the critical points of the moment function of value `c`. -/
+/-- *The projective subspace of a weight space is a critical set.* Let {lean}`L` be an injective
+linear map from $`\mathbb{k}^{m+1}` into the weight space of {lean}`c`, the vectors whose
+coordinates of weight $`w i \ne c` vanish, and suppose that exactly $`m + 1` coordinates have weight
+{lean}`c`. Then the induced map $`\mathbb{P}^m \to \mathbb{P}^n` is onto the critical points of the
+moment function of value {lean}`c`. -/
 theorem range_map_eq_criticalPoints_inter_preimage_projectiveMomentFunction {m : ℕ}
     {w : Fin (n + 1) → ℝ} {c : ℝ} (L : (Fin (m + 1) → 𝕜) →ₗ[𝕜] Fin (n + 1) → 𝕜)
     (hL : Injective L) (hLw : ∀ u i, w i ≠ c → L u i = 0) (hm : {i | w i = c}.ncard = m + 1) :
@@ -856,7 +885,7 @@ theorem range_map_eq_criticalPoints_inter_preimage_projectiveMomentFunction {m :
     obtain ⟨u, rfl⟩ : v ∈ LinearMap.range L := hrange ▸ Pi.mem_spanSubset_iff.2 h
     exact ⟨mk 𝕜 u fun hu ↦ hv (by rw [hu, map_zero]), map_mk _ _ _ _⟩
 
-/-- At a coordinate point `[eₖ]` whose weight `w k` is simple, the moment function has a
+/-- At a coordinate point $`[e_k]` whose weight {lean}`w k` is simple, the moment function has a
 nondegenerate critical point. -/
 theorem isManifoldNondegenerateCriticalPoint_projectiveMomentFunction {w : Fin (n + 1) → ℝ}
     {k : Fin (n + 1)} (hk : ∀ i, i ≠ k → w i ≠ w k) :
@@ -867,8 +896,8 @@ theorem isManifoldNondegenerateCriticalPoint_projectiveMomentFunction {w : Fin (
     projectiveMomentFunction_comp_extend_symm, affineOpenPartialHomeomorph_extend_mk_single]
   exact isNondegenerateCriticalPoint_model_zero fun j ↦ hk _ (Fin.succAbove_ne k j)
 
-/-- The coordinate point `[eₖ]` is a nondegenerate critical point of the moment function exactly
-when the weight `w k` is simple. -/
+/-- The coordinate point $`[e_k]` is a nondegenerate critical point of the moment function exactly
+when the weight {lean}`w k` is simple. -/
 theorem isManifoldNondegenerateCriticalPoint_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ}
     {k : Fin (n + 1)} :
     IsManifoldNondegenerateCriticalPoint 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w)
@@ -880,8 +909,8 @@ theorem isManifoldNondegenerateCriticalPoint_projectiveMomentFunction_iff {w : F
     isNondegenerateCriticalPoint_model_zero_iff]
   simp [Fin.forall_iff_succAbove k, Fin.succAbove_ne]
 
-/-- A critical point of the moment function in the affine chart at `k` is a critical point of the
-chart model: every nonzero chart coordinate carries the weight `w k`. -/
+/-- A critical point of the moment function in the affine chart at {lean}`k` is a critical point of
+the chart model: every nonzero chart coordinate carries the weight {lean}`w k`. -/
 theorem affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction
     {w : Fin (n + 1) → ℝ} {k : Fin (n + 1)} {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w))
@@ -894,10 +923,12 @@ theorem affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_proj
       (affineOpenPartialHomeomorph_mem_maximalAtlas k) (by simpa using hk)]
   exact mem_criticalPoints.1 hx
 
-/-- **The critical Hessian of the moment function in an affine chart.** Let `x` be a critical
-point in the affine open where the `k`-th homogeneous coordinate is nonzero, with chart coordinates
-`z`, and let `D` be the derivative of the chart at `x`. Then `1 + ∑ j, ‖z j‖ ^ 2` times the
-critical Hessian at `x` is `(v, v') ↦ 2 * ∑ j, (w (k.succAbove j) - w k) * ⟪D v j, D v' j⟫`. -/
+/-- *The critical Hessian of the moment function in an affine chart.* Let {lean}`x` be a critical
+point in the affine open where the {lean}`k`-th homogeneous coordinate is nonzero, with chart
+coordinates $`z`, and let $`D` be the derivative of the chart at {lean}`x`. Then
+$`1 + \sum_j \|z(j)\|^2` times the critical Hessian at {lean}`x` is
+$`(v, v') \mapsto 2 \sum_j (w(\operatorname{succAbove}(k, j)) - w(k)) \langle (D v)(j), (D v')(j) \rangle`.
+-/
 theorem one_add_sum_mul_criticalHessian_projectiveMomentFunction_apply {w : Fin (n + 1) → ℝ}
     {k : Fin (n + 1)} {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w))
@@ -916,11 +947,11 @@ theorem one_add_sum_mul_criticalHessian_projectiveMomentFunction_apply {w : Fin 
     (affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction
       hx hk) _ _
 
-/-- **The kernel of the critical Hessian of the moment function in an affine chart.** Let `x` be a
-critical point in the affine open where the `k`-th homogeneous coordinate is nonzero, and let `D`
-be the derivative of the chart at `x`. A tangent vector `v` lies in the kernel of the critical
-Hessian at `x` exactly when the chart coordinates `D v j` of weight `w (k.succAbove j) ≠ w k`
-vanish. -/
+/-- *The kernel of the critical Hessian of the moment function in an affine chart.* Let {lean}`x` be
+a critical point in the affine open where the {lean}`k`-th homogeneous coordinate is nonzero, and
+let $`D` be the derivative of the chart at {lean}`x`. A tangent vector {lean}`v` lies in the kernel
+of the critical Hessian at {lean}`x` exactly when the chart coordinates $`(D v)(j)` of weight
+$`w(\operatorname{succAbove}(k, j)) \ne w(k)` vanish. -/
 theorem mem_ker_criticalHessian_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ}
     {k : Fin (n + 1)} {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w))
@@ -938,9 +969,10 @@ theorem mem_ker_criticalHessian_projectiveMomentFunction_iff {w : Fin (n + 1) �
     (affineOpenPartialHomeomorph_extend_eq_zero_or_of_mem_criticalPoints_projectiveMomentFunction
       hx hk) _
 
-/-- **The kernel of the critical Hessian of the moment function.** At a critical point `x`, the
-kernel of the critical Hessian has real dimension `dim_ℝ 𝕜` times the number of coordinates whose
-weight is the value at `x`, less one. It is computed in the affine chart at a nonzero coordinate. -/
+/-- *The kernel of the critical Hessian of the moment function.* At a critical point {lean}`x`, the
+kernel of the critical Hessian has real dimension $`\dim_{\mathbb{R}} \mathbb{k}` times the number
+of coordinates whose weight is the value at {lean}`x`, less one. It is computed in the affine chart
+at a nonzero coordinate. -/
 theorem finrank_ker_criticalHessian_projectiveMomentFunction {w : Fin (n + 1) → ℝ}
     {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w)) :
@@ -958,9 +990,9 @@ theorem finrank_ker_criticalHessian_projectiveMomentFunction {w : Fin (n + 1) �
   exact congrArg _ ((ncard_preimage_succAbove k {i | w i = w k}).trans
     (ncard_sdiff_singleton_of_mem (s := {i | w i = w k}) rfl))
 
-/-- **The Morse index of the moment function at a critical point.** At a critical point `x`, the
-Morse index of the moment function is the real dimension of `𝕜` times the number of weights below
-the value at `x`. Over `ℂ` this is twice that number. -/
+/-- *The Morse index of the moment function at a critical point.* At a critical point {lean}`x`, the
+Morse index of the moment function is the real dimension of {lean}`𝕜` times the number of weights
+below the value at {lean}`x`. Over $`\mathbb{C}` this is twice that number. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_of_mem_criticalPoints
     {w : Fin (n + 1) → ℝ} {x : ℙ 𝕜 (Fin (n + 1) → 𝕜)}
     (hx : x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w)) :
@@ -979,17 +1011,17 @@ theorem manifoldMorseIndex_projectiveMomentFunction_of_mem_criticalPoints
   exact congrArg _ ((ncard_preimage_succAbove k {i | w i < w k}).trans
     (congrArg ncard (sdiff_singleton_eq_self (lt_irrefl (w k)))))
 
-/-- **The Morse index of the moment function.** At the coordinate point `[eₖ]` the Morse index of
-the moment function is the real dimension of `𝕜` times the number of weights below `w k`. Over `ℂ`
-this is twice that number. -/
+/-- *The Morse index of the moment function.* At the coordinate point $`[e_k]` the Morse index of
+the moment function is the real dimension of {lean}`𝕜` times the number of weights below
+{lean}`w k`. Over $`\mathbb{C}` this is twice that number. -/
 theorem manifoldMorseIndex_projectiveMomentFunction (w : Fin (n + 1) → ℝ) (k : Fin (n + 1)) :
     manifoldMorseIndex 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w)
       (mk 𝕜 (Pi.single k 1) (by simp)) = Module.finrank ℝ 𝕜 * {i | w i < w k}.ncard := by
   rw [manifoldMorseIndex_projectiveMomentFunction_of_mem_criticalPoints
     (mk_single_mem_criticalPoints_projectiveMomentFunction w k), projectiveMomentFunction_mk_single]
 
-/-- For increasing weights, the coordinate point `[eₖ]` has Morse index the real dimension of `𝕜`
-times `k`. -/
+/-- For increasing weights, the coordinate point $`[e_k]` has Morse index the real dimension of
+{lean}`𝕜` times {lean}`k`. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_of_strictMono {w : Fin (n + 1) → ℝ}
     (hw : StrictMono w) (k : Fin (n + 1)) :
     manifoldMorseIndex 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w)
@@ -1005,7 +1037,7 @@ theorem isMorse_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : Injecti
   obtain ⟨k, rfl⟩ := hx
   exact isManifoldNondegenerateCriticalPoint_projectiveMomentFunction fun i hi ↦ hw.ne hi
 
-/-- **The moment function is Morse exactly when the weights are pairwise distinct.** -/
+/-- *The moment function is Morse exactly when the weights are pairwise distinct.* -/
 theorem isMorse_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ} :
     IsMorse 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) ↔ Injective w := by
   refine ⟨fun h i k hik ↦ ?_, isMorse_projectiveMomentFunction⟩
@@ -1014,17 +1046,17 @@ theorem isMorse_projectiveMomentFunction_iff {w : Fin (n + 1) → ℝ} :
     (h.isManifoldNondegenerateCriticalPoint_of_mem_criticalPoints
       (mk_single_mem_criticalPoints_projectiveMomentFunction w k)) i hne hik
 
-/-- For pairwise distinct weights the moment function has exactly `n + 1` critical points. -/
+/-- For pairwise distinct weights the moment function has exactly $`n + 1` critical points. -/
 theorem totalCriticalCount_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : Injective w) :
     totalCriticalCount 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) = n + 1 := by
   rw [totalCriticalCount_def, criticalPoints_projectiveMomentFunction hw,
     mk_single_injective.encard_range, ENat.card_eq_coe_fintype_card, Fintype.card_fin]
   norm_cast
 
-/-- **The critical points of the moment function by index.** For pairwise distinct weights, the
-critical points of index `j` of the moment function are the coordinate points `[eₖ]` with `j`
-equal to the real dimension of `𝕜` times the number of weights below `w k`; this equivalence
-sends `k` to `[eₖ]`. -/
+/-- *The critical points of the moment function by index.* For pairwise distinct weights, the
+critical points of index {lean}`j` of the moment function are the coordinate points $`[e_k]` with
+{lean}`j` equal to the real dimension of {lean}`𝕜` times the number of weights below $`w(k)`; this
+equivalence sends $`k` to $`[e_k]`. -/
 def projectiveMomentFunctionCriticalPointsEquiv {w : Fin (n + 1) → ℝ} (hw : Injective w)
     (j : ℕ) :
     {k : Fin (n + 1) // Module.finrank ℝ 𝕜 * {i | w i < w k}.ncard = j} ≃
@@ -1047,8 +1079,8 @@ def projectiveMomentFunctionCriticalPointsEquiv {w : Fin (n + 1) → ℝ} (hw : 
         rw [← manifoldMorseIndex_projectiveMomentFunction w k, hk]
         exact x.property.2⟩)
 
-/-- The equivalence `TauCeti.projectiveMomentFunctionCriticalPointsEquiv` sends `k` to the
-coordinate point `[eₖ]`. -/
+/-- The equivalence {name}`TauCeti.projectiveMomentFunctionCriticalPointsEquiv` sends {lean}`k` to
+the coordinate point $`[e_k]`. -/
 @[simp]
 theorem coe_projectiveMomentFunctionCriticalPointsEquiv_apply {w : Fin (n + 1) → ℝ}
     (hw : Injective w) (j : ℕ)
@@ -1057,9 +1089,9 @@ theorem coe_projectiveMomentFunctionCriticalPointsEquiv_apply {w : Fin (n + 1) �
       mk 𝕜 (Pi.single k.val 1) (by simp) := by
   simp [projectiveMomentFunctionCriticalPointsEquiv]
 
-/-- For pairwise distinct weights, the number of critical points of index `j` of the moment
-function is the number of coordinates `k` with `j` equal to the real dimension of `𝕜` times the
-number of weights below `w k`. -/
+/-- For pairwise distinct weights, the number of critical points of index {lean}`j` of the moment
+function is the number of coordinates $`k` with {lean}`j` equal to the real dimension of {lean}`𝕜`
+times the number of weights below $`w(k)`. -/
 theorem criticalCount_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : Injective w) (j : ℕ) :
     criticalCount 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) j =
       {k | Module.finrank ℝ 𝕜 * {i | w i < w k}.ncard = j}.encard := by
@@ -1067,8 +1099,9 @@ theorem criticalCount_projectiveMomentFunction {w : Fin (n + 1) → ℝ} (hw : I
   exact (encard_congr (s := {k | Module.finrank ℝ 𝕜 * {i | w i < w k}.ncard = j})
     (projectiveMomentFunctionCriticalPointsEquiv hw j)).symm
 
-/-- **Critical counts by index.** For pairwise distinct weights the moment function has exactly
-one critical point of index `dim_ℝ 𝕜 * j` for each `j ≤ n`, and none for larger `j`. -/
+/-- *Critical counts by index.* For pairwise distinct weights the moment function has exactly one
+critical point of index $`\dim_{\mathbb{R}} \mathbb{k} \cdot j` for each $`j \le n`, and none for
+larger {lean}`j`. -/
 theorem criticalCount_projectiveMomentFunction_mul {w : Fin (n + 1) → ℝ} (hw : Injective w)
     (j : ℕ) :
     criticalCount 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) (Module.finrank ℝ 𝕜 * j) =
@@ -1077,7 +1110,7 @@ theorem criticalCount_projectiveMomentFunction_mul {w : Fin (n + 1) → ℝ} (hw
     encard_setOf_ncard_setOf_lt_eq hw, Nat.card_eq_fintype_card, Fintype.card_fin, Nat.lt_succ_iff]
 
 /-- For pairwise distinct weights the moment function has no critical point whose index is not of
-the form `dim_ℝ 𝕜 * j` with `j ≤ n`. -/
+the form $`\dim_{\mathbb{R}} \mathbb{k} \cdot j` with $`j \le n`. -/
 theorem criticalCount_projectiveMomentFunction_eq_zero {w : Fin (n + 1) → ℝ} (hw : Injective w)
     {m : ℕ} (hm : ∀ j ≤ n, Module.finrank ℝ 𝕜 * j ≠ m) :
     criticalCount 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 w) m = 0 := by
@@ -1085,8 +1118,8 @@ theorem criticalCount_projectiveMomentFunction_eq_zero {w : Fin (n + 1) → ℝ}
   refine fun k hk ↦ hm _ (Nat.lt_succ_iff.1 ?_) hk
   simpa using ncard_lt_card (s := {i | w i < w k}) fun h ↦ lt_irrefl (w k) (h.symm ▸ mem_univ k :)
 
-/-- **One critical point of each index on `ℝℙⁿ`.** For pairwise distinct weights the moment
-function on real projective space has exactly one critical point of each index `j ≤ n`, and none
+/-- *One critical point of each index on $`\mathbb{RP}^n`.* For pairwise distinct weights the moment
+function on real projective space has exactly one critical point of each index $`j \le n`, and none
 of larger index. -/
 theorem criticalCount_projectiveMomentFunction_real {w : Fin (n + 1) → ℝ} (hw : Injective w)
     (j : ℕ) :
@@ -1094,8 +1127,8 @@ theorem criticalCount_projectiveMomentFunction_real {w : Fin (n + 1) → ℝ} (h
   simp only [criticalCount_projectiveMomentFunction hw, Module.finrank_self, one_mul,
     encard_setOf_ncard_setOf_lt_eq hw, Nat.card_eq_fintype_card, Fintype.card_fin, Nat.lt_succ_iff]
 
-/-- For distinct weights, the moment function on `ℝℙⁿ` has exactly one critical point of each index
-`k ≤ n`. -/
+/-- For distinct weights, the moment function on $`\mathbb{RP}^n` has exactly one critical point of
+each index $`k \le n`. -/
 theorem exists_forall_eq_projectiveMomentFunction_real {w : Fin (n + 1) → ℝ}
     (hw : Injective w) {k : ℕ} (hk : k ≤ n) :
     ∃ p : {p : criticalPoints 𝓘(ℝ, Fin n → ℝ) (projectiveMomentFunction ℝ w) //
@@ -1104,9 +1137,9 @@ theorem exists_forall_eq_projectiveMomentFunction_real {w : Fin (n + 1) → ℝ}
     rw [natCard_criticalPoints_manifoldMorseIndex_eq_toNat_criticalCount,
       criticalCount_projectiveMomentFunction_real hw, ite_eq_left hk, ENat.toNat_one]
 
-/-- **One critical point of each even index on `ℂℙⁿ`.** For pairwise distinct weights the moment
-function on complex projective space has exactly one critical point of each even index `m ≤ 2n`,
-and none of odd index or of index above `2n`. -/
+/-- *One critical point of each even index on $`\mathbb{CP}^n`.* For pairwise distinct weights the
+moment function on complex projective space has exactly one critical point of each even index
+$`m \le 2n`, and none of odd index or of index above $`2n`. -/
 theorem criticalCount_projectiveMomentFunction_complex {w : Fin (n + 1) → ℝ} (hw : Injective w)
     (m : ℕ) :
     criticalCount 𝓘(ℝ, Fin n → ℂ) (projectiveMomentFunction ℂ w) m =
@@ -1119,9 +1152,9 @@ theorem criticalCount_projectiveMomentFunction_complex {w : Fin (n + 1) → ℝ}
     rw [Complex.finrank_real_complex] at hjm
     exact ⟨⟨j, by lia⟩, by lia⟩
 
-/-- **The Morse indices on `ℂℙⁿ` are lacunary.** For pairwise distinct weights, no two critical
-points of the moment function on complex projective space have Morse indices differing by one:
-the indices are all even. -/
+/-- *The Morse indices on $`\mathbb{CP}^n` are lacunary.* For pairwise distinct weights, no two
+critical points of the moment function on complex projective space have Morse indices differing by
+one: the indices are all even. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_complex_ne_add_one {w : Fin (n + 1) → ℝ}
     (hw : Injective w) :
     ∀ x ∈ criticalPoints 𝓘(ℝ, Fin n → ℂ) (projectiveMomentFunction ℂ w),
@@ -1134,8 +1167,8 @@ theorem manifoldMorseIndex_projectiveMomentFunction_complex_ne_add_one {w : Fin 
     Complex.finrank_real_complex]
   omega
 
-/-- For pairwise distinct weights, at most one critical point of the moment function on `ℝℙⁿ` has
-a given index. -/
+/-- For pairwise distinct weights, at most one critical point of the moment function on
+$`\mathbb{RP}^n` has a given index. -/
 theorem subsingleton_setOf_manifoldMorseIndex_projectiveMomentFunction_real
     {w : Fin (n + 1) → ℝ} (hw : Injective w) (j : ℕ) :
     {x | mfderiv 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ) (projectiveMomentFunction ℝ w) x = 0 ∧
@@ -1149,27 +1182,27 @@ theorem subsingleton_setOf_manifoldMorseIndex_projectiveMomentFunction_real
 
 /-! ### The standard weights -/
 
-/-- The standard weights `w i = i` are increasing. -/
+/-- The standard weights $`w(i) = i` are increasing. -/
 private theorem strictMono_natCast_val : StrictMono fun i : Fin (n + 1) ↦ ((i : ℕ) : ℝ) :=
   Nat.strictMono_cast.comp Fin.val_strictMono
 
-/-- With the standard weights `w i = i`, the coordinate point `[eₖ]` has Morse index the real
-dimension of `𝕜` times `k`. -/
+/-- With the standard weights $`w(i) = i`, the coordinate point $`[e_k]` has Morse index the real
+dimension of {lean}`𝕜` times {lean}`k`. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_natCast (k : Fin (n + 1)) :
     manifoldMorseIndex 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 fun i ↦ ((i : ℕ) : ℝ))
       (mk 𝕜 (Pi.single k 1) (by simp)) = Module.finrank ℝ 𝕜 * k :=
   manifoldMorseIndex_projectiveMomentFunction_of_strictMono strictMono_natCast_val k
 
-/-- With the standard weights `w i = i` the moment function is a Morse function. -/
+/-- With the standard weights $`w(i) = i` the moment function is a Morse function. -/
 theorem isMorse_projectiveMomentFunction_natCast :
     IsMorse 𝓘(ℝ, Fin n → 𝕜) (projectiveMomentFunction 𝕜 fun i : Fin (n + 1) ↦ ((i : ℕ) : ℝ)) :=
   isMorse_projectiveMomentFunction strictMono_natCast_val.injective
 
 variable (𝕜 n) in
-/-- **The critical points of the moment function with the standard weights, by index.** With the
-standard weights `w i = i`, the critical points of index `j` of the moment function are the
-coordinate points `[eₖ]` with `j` equal to the real dimension of `𝕜` times `k`; this equivalence
-sends `k` to `[eₖ]`. -/
+/-- *The critical points of the moment function with the standard weights, by index.* With the
+standard weights $`w(i) = i`, the critical points of index {lean}`j` of the moment function are the
+coordinate points $`[e_k]` with {lean}`j` equal to the real dimension of {lean}`𝕜` times $`k`; this
+equivalence sends $`k` to $`[e_k]`. -/
 def projectiveMomentFunctionNatCastCriticalPointsEquiv (j : ℕ) :
     {k : Fin (n + 1) // Module.finrank ℝ 𝕜 * k = j} ≃
       ↥{x ∈ criticalPoints 𝓘(ℝ, Fin n → 𝕜)
@@ -1180,8 +1213,8 @@ def projectiveMomentFunctionNatCastCriticalPointsEquiv (j : ℕ) :
     rw [ncard_setOf_lt_of_strictMono strictMono_natCast_val]).trans
       (projectiveMomentFunctionCriticalPointsEquiv strictMono_natCast_val.injective j)
 
-/-- The equivalence `TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv` sends `k` to the
-coordinate point `[eₖ]`. -/
+/-- The equivalence {name}`TauCeti.projectiveMomentFunctionNatCastCriticalPointsEquiv` sends
+{lean}`k` to the coordinate point $`[e_k]`. -/
 @[simp]
 theorem coe_projectiveMomentFunctionNatCastCriticalPointsEquiv_apply (j : ℕ)
     (k : {k : Fin (n + 1) // Module.finrank ℝ 𝕜 * k = j}) :
@@ -1189,10 +1222,10 @@ theorem coe_projectiveMomentFunctionNatCastCriticalPointsEquiv_apply (j : ℕ)
       mk 𝕜 (Pi.single k.val 1) (by simp) := by
   simp [projectiveMomentFunctionNatCastCriticalPointsEquiv]
 
-/-- **The Morse index on complex projective space.** For the moment function
-`[z] ↦ (∑ j, j * ‖z j‖ ^ 2) / ∑ j, ‖z j‖ ^ 2` on `ℂℙⁿ`, the coordinate point `[eₖ]` has Morse
-index `2 * k`. These points are all its critical points
-(`TauCeti.criticalPoints_projectiveMomentFunction`), and they are nondegenerate. -/
+/-- *The Morse index on complex projective space.* For the moment function
+$`[z] \mapsto \left(\sum_j j \|z(j)\|^2\right) / \sum_j \|z(j)\|^2` on $`\mathbb{CP}^n`, the
+coordinate point $`[e_k]` has Morse index $`2 \cdot k`. These points are all its critical points
+({name}`TauCeti.criticalPoints_projectiveMomentFunction`), and they are nondegenerate. -/
 theorem manifoldMorseIndex_projectiveMomentFunction_natCast_complex (k : Fin (n + 1)) :
     manifoldMorseIndex 𝓘(ℝ, Fin n → ℂ) (projectiveMomentFunction ℂ fun i ↦ ((i : ℕ) : ℝ))
       (mk ℂ (Pi.single k 1) (by simp)) = 2 * k := by

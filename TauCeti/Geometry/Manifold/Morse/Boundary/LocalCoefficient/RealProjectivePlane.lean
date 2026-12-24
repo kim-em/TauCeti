@@ -11,113 +11,121 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient
 public import TauCeti.Geometry.Manifold.Morse.Boundary.LocalCoefficient.Cochain
 public import TauCeti.Geometry.Manifold.Morse.Boundary.RealProjectivePlane
 import TauCeti.Algebra.Homology.ModuleCat.HomologyOfDEqZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Morse boundary of `ℝℙ²` with coefficients in its double cover
+# The Morse boundary of $`\mathbb{RP}^2` with coefficients in its double cover
 
 The unit sphere double covers the projectivization
-(`TauCeti.RealProjectiveSpace.sphereProjectivizationCover`). Its permutation local system
-(`IsCoveringMap.permutationLocalSystem`) has as fibre over a line `x` the free module on the two
-unit vectors spanning it, and transport along a path sends a unit vector to the end point of its
-lift. Monodromy commutes with the antipode `t` of the fibres
-(`TauCeti.RealProjectiveSpace.monodromy_fiberNeg`), so `t` commutes with transport. Negating a
-coordinate of the unit vectors (`TauCeti.RealProjectiveSpace.sphereReflection`) lifts the
-reflection `σ_b` of the projectivization negating the `b`-th homogeneous coordinate; it fixes the
-unit vectors on the other coordinate lines and negates those on the `b`-th one.
+({name}`TauCeti.RealProjectiveSpace.sphereProjectivizationCover`). Its permutation local system
+({name}`IsCoveringMap.permutationLocalSystem`) has as fibre over a line $`x` the free module on the
+two unit vectors spanning it, and transport along a path sends a unit vector to the end point of its
+lift. Monodromy commutes with the antipode $`t` of the fibres
+({name}`TauCeti.RealProjectiveSpace.monodromy_fiberNeg`), so $`t` commutes with transport. Negating
+a coordinate of the unit vectors ({name}`TauCeti.RealProjectiveSpace.sphereReflection`) lifts the
+reflection $`\sigma_b` of the projectivization negating the $`b`-th homogeneous coordinate; it fixes
+the unit vectors on the other coordinate lines and negates those on the $`b`-th one.
 
-This file computes the Morse boundary of the moment function `f` on `ℝℙ² = ℙ ℝ (Fin 3 → ℝ)`,
-with minimum, saddle and maximum at coordinate points, with coefficients in this local system.
-For the component from `p` to `q` of index one less, assume the pseudo-gradient commutes with
-the reflection `σ` negating the coordinate of either endpoint. Thus the two trajectories are `y`
-and `σ y` (`exists_morseTrajectorySlice_eq_pair_projectiveMomentFunction_real`; this and the results
-below are in the namespace `TauCeti.IsAdaptedPseudoGradient`).
-The trajectory through `σ y` is the image of the one through `y`. The lift of `σ` negates the
-fibre at one endpoint and fixes the other. Since transport commutes with the antipode, the two
-lifts from a point `e` over `p` end at antipodal points `m(e)` and `t m(e)` over `q`
-(`monodromy_trajectoryPathClass_smul`, which holds on any `ℙ(ℝⁿ⁺¹)`). With the signs of the two
-trajectories, read off the integral Morse boundary
-(`exists_twistedMorseBoundaryMap_single_projectiveMomentFunction_real`):
+This file computes the Morse boundary of the moment function $`f` on $`\mathbb{RP}^2` =
+{lean}`Projectivization ℝ (Fin 3 → ℝ)`, with minimum, saddle and maximum at coordinate points, with
+coefficients in this local system. For the component from $`p` to $`q` of index one less, assume the
+pseudo-gradient commutes with the reflection $`\sigma` negating the coordinate of either endpoint.
+Thus the two trajectories are $`y` and $`\sigma y`
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_morseTrajectorySlice_eq_pair_projectiveMomentFunction_real)}`exists_morseTrajectorySlice_eq_pair_projectiveMomentFunction_real`;
+this and the results below are in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). The
+trajectory through $`\sigma y` is the image of the one through $`y`. The lift of $`\sigma` negates
+the fibre at one endpoint and fixes the other. Since transport commutes with the antipode, the two
+lifts from a point $`e` over $`p` end at antipodal points $`m(e)` and $`t\, m(e)` over $`q`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.monodromy_trajectoryPathClass_smul)}`monodromy_trajectoryPathClass_smul`,
+which holds on any $`\mathbb{P}(\mathbb{R}^{n+1})`). With the signs of the two trajectories, read
+off the integral Morse boundary
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistedMorseBoundaryMap_single_projectiveMomentFunction_real)}`exists_twistedMorseBoundaryMap_single_projectiveMomentFunction_real`):
 
 * from the maximum to the saddle, assuming the saddle reflection, the signs agree and we get
-  `e ↦ ±([m(e)] + [t m(e)])`, that is `±(1 + t)` after transport
-  (`exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`);
-* from the saddle to the minimum the signs are opposite, and it is `e ↦ ±([m(e)] - [t m(e)])`,
-  that is `±(1 - t)`
-  (`exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`).
+  $`e \mapsto \pm([m(e)] + [t m(e)])`, that is $`\pm(1 + t)` after transport
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real)}`exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`);
+* from the saddle to the minimum the signs are opposite, and it is
+  $`e \mapsto \pm([m(e)] - [t m(e)])`, that is $`\pm(1 - t)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real)}`exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`).
 
-This is the cellular differential `∂e₂ = (1 + t)e₁` of the example in §2.4 of Barraud, Damian,
-Humilière and Oancea on the double cover `S² → ℝℙ²`, with the fibre `C₀(F) = ℤ[ℤ/2]` of two points
-swapped by `t`. With the integral boundary, where `t` acts trivially, the two components are `±2`
-and `0` (`signedMorseBoundary_single_eq_two_or_eq_neg_two_projectiveMomentFunction_real`,
-`signedMorseBoundary_single_eq_zero_projectiveMomentFunction_real`).
+This is the cellular differential $`\partial e_2 = (1 + t)e_1` of the example in §2.4 of Barraud,
+Damian, Humilière and Oancea on the double cover $`S^2 \to \mathbb{RP}^2`, with the fibre
+$`C_0(F) = \mathbb{Z}[\mathbb{Z}/2]` of two points swapped by $`t`. With the integral boundary,
+where $`t` acts trivially, the two components are $`\pm2` and $`0`
+({name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_single_eq_two_or_eq_neg_two_projectiveMomentFunction_real)}`signedMorseBoundary_single_eq_two_or_eq_neg_two_projectiveMomentFunction_real`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary_single_eq_zero_projectiveMomentFunction_real)}`signedMorseBoundary_single_eq_zero_projectiveMomentFunction_real`).
 
-**The homology.** The saddle reflection suffices for all degrees. For `H₀` the minimum
-reflection also suffices. Each fibre is free on a unit vector `e` and its antipode `t e`. The
-kernel of `±(1 + t)` is spanned by `[e] - [t e]`, its image is the chains invariant under `t`,
-which are the kernel of `±(1 - t)`, and the image of `±(1 - t)` is the kernel of the augmentation
+*The homology.* The saddle reflection suffices for all degrees. For $`H_0` the minimum reflection
+also suffices. Each fibre is free on a unit vector $`e` and its antipode $`t e`. The kernel of
+$`\pm(1 + t)` is spanned by $`[e] - [t e]`, its image is the chains invariant under $`t`, which are
+the kernel of $`\pm(1 - t)`, and the image of $`\pm(1 - t)` is the kernel of the augmentation
 summing the coefficients. So the Morse complex with coefficients in the double cover has homology
-`R` in cohomological degree `-2`, `0` in degree `-1` and `R` in degree `0`, over any ring `R`
-(`nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover`,
-`isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover`,
-`nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover`): through the
-grading `C^{-n} = C_n`, the homology of the total space `S²` of the cover.
+$`R` in cohomological degree $`-2`, $`0` in degree $`-1` and $`R` in degree $`0`, over any ring $`R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover)}`nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover)}`isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover)}`nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover`):
+through the grading $`C^{-n} = C_n`, the homology of the total space $`S^2` of the cover.
 
-**The twist by the orientation system.** `ℝℙ²` is not orientable, and in the example the twist by
-its orientation local system `o(Tℝℙ²)` changes the differential out of the top cell to `1 - t`, so
-that the top class becomes `(1 + t)e₂`. The Morse complex of `-f` with coefficients in
-`L^∨ ⊗ o(Tℝℙ²)`, for `L` the permutation local system with coefficients in a commutative ring `S`
-and `L^∨` its dual, is up to signs the dual of the Morse complex of `f` with coefficients in `L`
-(`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual`), with no
-orientation of `ℝℙ²` chosen. The fibre of `L^∨` over a line is the module of linear forms on the
-free module on its two unit vectors, and the antipode `t` acts on it by precomposition. Read the
-fibre of `L^∨ ⊗ o(Tℝℙ²)` at each critical point as that of `L^∨`, through the orientation of the
-tangent space given by orientation data of `f` and `-f`
-(`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`). The maximum of `-f` is
-the minimum of `f`, and:
+*The twist by the orientation system.* $`\mathbb{RP}^2` is not orientable, and in the example the
+twist by its orientation local system $`o(T\mathbb{RP}^2)` changes the differential out of the top
+cell to $`1 - t`, so that the top class becomes $`(1 + t)e_2`. The Morse complex of $`-f` with
+coefficients in $`L^\vee \otimes o(T\mathbb{RP}^2)`, for $`L` the permutation local system with
+coefficients in a commutative ring $`S` and $`L^\vee` its dual, is up to signs the dual of the Morse
+complex of $`f` with coefficients in $`L`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual)}`IsMorseSmale.tensorSignLocalSystemFiberEquiv_twistedMorseBoundaryMap_neg_dual`),
+with no orientation of $`\mathbb{RP}^2` chosen. The fibre of $`L^\vee` over a line is the module of
+linear forms on the free module on its two unit vectors, and the antipode $`t` acts on it by
+precomposition. Read the fibre of $`L^\vee \otimes o(T\mathbb{RP}^2)` at each critical point as that
+of $`L^\vee`, through the orientation of the tangent space given by orientation data of $`f` and
+$`-f` ({name}`TauCeti.VectorBundleOrientationCover.tensorSignLocalSystemFiberEquiv`). The maximum of
+$`-f` is the minimum of $`f`, and:
 
-* from the maximum of `-f` to its saddle, the component of the boundary sends a form `φ` to the
-  form `[e] ↦ ±(φ [m(e)] - φ [t m(e)])`, that is `±(1 - t)`
-  (`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real`);
-* from the saddle of `-f` to its minimum, it sends `φ` to the form
-  `[e] ↦ ±(φ [m(e)] + φ [t m(e)])`, that is `±(1 + t)`
-  (`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real`).
+* from the maximum of $`-f` to its saddle, the component of the boundary sends a form $`\varphi` to
+  the form $`[e] \mapsto \pm(\varphi [m(e)] - \varphi [t m(e)])`, that is $`\pm(1 - t)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real)}`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real`);
+* from the saddle of $`-f` to its minimum, it sends $`\varphi` to the form
+  $`[e] \mapsto \pm(\varphi [m(e)] + \varphi [t m(e)])`, that is $`\pm(1 + t)`
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real)}`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real`).
 
 So the twist exchanges the two differentials of the untwisted complex. The component out of the
-maximum of `-f` vanishes on a form exactly when the form takes the same value at the two unit
+maximum of $`-f` vanishes on a form exactly when the form takes the same value at the two unit
 vectors of each line
-(`twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real`).
-The form summing the coefficients, which takes the value `1` at both unit vectors, is such a form
-(`twistedMorseBoundaryMap_neg_dual_linearCombination_eq_zero_projectiveMomentFunction_real`):
-it is the class `(1 + t)e₂` of the example, with value `(1, 1)` on the two points of the fibre.
+({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real)}`twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real`).
+The form summing the coefficients, which takes the value $`1` at both unit vectors, is such a form
+({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_neg_dual_linearCombination_eq_zero_projectiveMomentFunction_real)}`twistedMorseBoundaryMap_neg_dual_linearCombination_eq_zero_projectiveMomentFunction_real`):
+it is the class $`(1 + t)e_2` of the example, with value $`(1, 1)` on the two points of the fibre.
 
 ## Main results
 
-All in the namespace `TauCeti.IsAdaptedPseudoGradient`.
+All in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`.
 
-* `monodromy_trajectoryPathClass_smul`: on `ℙ(ℝⁿ⁺¹)`, two trajectories from `[e_a]` to `[e_b]`
-  exchanged by either endpoint reflection lift to antipodal end points.
-* `exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`,
-  `exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`:
-  the Morse boundary of `ℝℙ²` with coefficients in its double cover is `±(1 + t)` from the
-  maximum and `±(1 - t)` from the saddle.
-* `exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real`,
-  `exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real`:
-  twisted by the orientation system, the Morse boundary of `-f` with coefficients in the dual of
-  the double cover is `±(1 - t)` from its maximum and `±(1 + t)` from its saddle.
-* `nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover`,
-  `isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover`,
-  `nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover`: the Morse
-  homology of `ℝℙ²` with coefficients in its double cover is `R`, `0`, `R` in degrees `2`, `1`,
-  `0`.
-* `twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real`:
-  the twisted component out of the maximum of `-f` vanishes exactly on the forms invariant under
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.monodromy_trajectoryPathClass_smul)}`monodromy_trajectoryPathClass_smul`:
+  on $`\mathbb{P}(\mathbb{R}^{n+1})`, two trajectories from $`[e_a]` to $`[e_b]` exchanged by either
+  endpoint reflection lift to antipodal end points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real)}`exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real)}`exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`:
+  the Morse boundary of $`\mathbb{RP}^2` with coefficients in its double cover is $`\pm(1 + t)` from
+  the maximum and $`\pm(1 - t)` from the saddle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real)}`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real)}`exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real`:
+  twisted by the orientation system, the Morse boundary of $`-f` with coefficients in the dual of
+  the double cover is $`\pm(1 - t)` from its maximum and $`\pm(1 + t)` from its saddle.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover)}`nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover)}`isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover)}`nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover`:
+  the Morse homology of $`\mathbb{RP}^2` with coefficients in its double cover is $`R`, $`0`, $`R`
+  in degrees $`2`, $`1`, $`0`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real)}`twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real`:
+  the twisted component out of the maximum of $`-f` vanishes exactly on the forms invariant under
   the antipode.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §3.H (local coefficients).
 -/
 
 public section
@@ -131,11 +139,11 @@ namespace IsAdaptedPseudoGradient
 
 open RealProjectiveSpace
 
-/-- **Reflected trajectories lift to antipodal endpoints.** Suppose a pseudo-gradient on
-`ℙ(ℝⁿ⁺¹)` commutes with the reflection negating the coordinate of either endpoint of a trajectory
-from `[e_a]` to `[e_b]`, `a ≠ b`. The reflection lifts to the sphere, fixing one endpoint fibre
-and negating the other. Thus the original and reflected trajectories lifted from the same point
-over `[e_a]` end at antipodal points over `[e_b]`. -/
+/-- *Reflected trajectories lift to antipodal endpoints.* Suppose a pseudo-gradient on
+$`\mathbb{P}(\mathbb{R}^{n+1})` commutes with the reflection negating the coordinate of either
+endpoint of a trajectory from $`[e_a]` to $`[e_b]`, $`a \ne b`. The reflection lifts to the sphere,
+fixing one endpoint fibre and negating the other. Thus the original and reflected trajectories
+lifted from the same point over $`[e_a]` end at antipodal points over $`[e_b]`. -/
 theorem monodromy_trajectoryPathClass_smul {n : ℕ} {f : ℙ ℝ (Fin (n + 1) → ℝ) → ℝ}
     {X : (x : ℙ ℝ (Fin (n + 1) → ℝ)) → TangentSpace 𝓘(ℝ, Fin n → ℝ) x}
     (hX : IsAdaptedPseudoGradient f X) {a b c : Fin (n + 1)} (hab : a ≠ b) (hcab : c = a ∨ c = b)
@@ -208,15 +216,16 @@ theorem monodromy_trajectoryPathClass_smul {n : ℕ} {f : ℙ ℝ (Fin (n + 1) �
 variable {w : Fin 3 → ℝ} {X : (x : ℙ ℝ (Fin 3 → ℝ)) → TangentSpace 𝓘(ℝ, Fin 2 → ℝ) x}
   (hX : IsAdaptedPseudoGradient (projectiveMomentFunction ℝ w) X)
 
-/-- **Each component of the Morse boundary of `ℝℙ²` with coefficients in its double cover.**
-Suppose the pseudo-gradient commutes with the reflection `σ` at `p` or `q`.
-Between critical points `p`, `q` of the moment function whose indices differ by one, the two
-trajectories are then `y` and `σ y`. Transport along `y` in the permutation local system
-of the double cover `S² → ℝℙ²` sends a point `e` of the fibre
-over `p` to the end point `m(e)` of its lift, and along `σ y` to its antipode `t m(e)`. So the
-component of the boundary sends the basis vector `[e]` to `ε(y) [m(e)] + ε(σ y) [t m(e)]`, a
-combination of the two basis vectors of the fibre over `q`, where `ε` are the signs of the
-trajectories, whose sum is the integral boundary coefficient. -/
+/-- *Each component of the Morse boundary of $`\mathbb{RP}^2` with coefficients in its double
+cover.* Suppose the pseudo-gradient commutes with the reflection $`\sigma` at {lean}`p` or
+{lean}`q`. Between critical points {lean}`p`, {lean}`q` of the moment function whose indices differ
+by one, the two trajectories are then $`y` and $`\sigma y`. Transport along $`y` in the permutation
+local system of the double cover $`S^2 \to \mathbb{RP}^2` sends a point $`e` of the fibre over
+{lean}`p` to the end point $`m(e)` of its lift, and along $`\sigma y` to its antipode $`t\, m(e)`.
+So the component of the boundary sends the basis vector $`[e]` to
+$`\varepsilon(y) [m(e)] + \varepsilon(\sigma y) [t m(e)]`, a combination of the two basis vectors of
+the fibre over {lean}`q`, where $`\varepsilon` are the signs of the trajectories, whose sum is the
+integral boundary coefficient. -/
 theorem exists_twistedMorseBoundaryMap_single_projectiveMomentFunction_real
     (hf : IsMorse 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w))
     (𝔬 : MorseOrientation (projectiveMomentFunction ℝ w) X) (R : Type*) [Ring R]
@@ -296,12 +305,12 @@ variable (hX₁ : ∀ b : Fin 3, manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (pr
         X ((Pi.mulSingle b (-1) : Fin 3 → ℤˣ) • x)))
 
 include hX₁ in
-/-- **The differential from the maximum of `ℝℙ²` with coefficients in its double cover is
-`±(1 + t)`.** If the field commutes with the saddle reflection, the two trajectories from the
-maximum `p` to the saddle `q` carry the same sign, so the component of the Morse boundary with
-coefficients in the permutation local system of `S² → ℝℙ²` sends the basis vector `[e]` of a point
-`e` of the fibre over `p` to `±([m(e)] + [t m(e)])`: the sum of the basis vectors of the two
-points `m(e)` and `t m(e)` of the fibre over the saddle. -/
+/-- *The differential from the maximum of $`\mathbb{RP}^2` with coefficients in its double cover is
+$`\pm(1 + t)`.* If the field commutes with the saddle reflection, the two trajectories from the
+maximum {lean}`p` to the saddle {lean}`q` carry the same sign, so the component of the Morse
+boundary with coefficients in the permutation local system of $`S^2 \to \mathbb{RP}^2` sends the
+basis vector $`[e]` of a point $`e` of the fibre over {lean}`p` to $`\pm([m(e)] + [t m(e)])`: the
+sum of the basis vectors of the two points $`m(e)` and $`t\, m(e)` of the fibre over the saddle. -/
 theorem exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real
     (hf : IsMorse 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w))
     (𝔬 : MorseOrientation (projectiveMomentFunction ℝ w) X) (R : Type*) [Ring R]
@@ -326,13 +335,13 @@ theorem exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction
   exact ⟨y, s, hs, fun e r ↦ by rw [h, hss, smul_add]⟩
 
 include hX₀₁ in
-/-- **The differential from the saddle of `ℝℙ²` with coefficients in its double cover is
-`±(1 - t)`.** Suppose the field commutes with the minimum or saddle reflection.
-The two trajectories from the saddle `p` to the minimum `q` carry opposite signs, so
-the component of the Morse boundary with coefficients in the permutation local system of
-`S² → ℝℙ²` sends the basis vector `[e]` of a point `e` of the fibre over `p` to
-`±([m(e)] - [t m(e)])`: the difference of the basis vectors of the two points `m(e)` and `t m(e)`
-of the fibre over the minimum. -/
+/-- *The differential from the saddle of $`\mathbb{RP}^2` with coefficients in its double cover is
+$`\pm(1 - t)`.* Suppose the field commutes with the minimum or saddle reflection. The two
+trajectories from the saddle {lean}`p` to the minimum {lean}`q` carry opposite signs, so the
+component of the Morse boundary with coefficients in the permutation local system of
+$`S^2 \to \mathbb{RP}^2` sends the basis vector $`[e]` of a point $`e` of the fibre over {lean}`p`
+to $`\pm([m(e)] - [t m(e)])`: the difference of the basis vectors of the two points $`m(e)` and
+$`t\, m(e)` of the fibre over the minimum. -/
 theorem exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real
     (hf : IsMorse 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w))
     (𝔬 : MorseOrientation (projectiveMomentFunction ℝ w) X) (R : Type*) [Ring R]
@@ -363,8 +372,9 @@ theorem exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction
   exact ⟨y, s, hs, fun e r ↦ by rw [h, hss, smul_sub, neg_smul, sub_eq_add_neg]⟩
 
 /-- Evaluating an integer multiple of a dual map at a vector that the map sends to a multiple of
-`u`. The fibres of the dual system below are the dual modules only after unfolding the permutation
-system, so this computation is stated for abstract modules and applied by unification. -/
+{lean}`u`. The fibres of the dual system below are the dual modules only after unfolding the
+permutation system, so this computation is stated for abstract modules and applied by unification.
+-/
 private lemma eval_zsmul_dualMap_of_eq_zsmul {S M N : Type} [CommRing S] [AddCommGroup M]
     [Module S M] [AddCommGroup N] [Module S N] (z s : ℤ) (A : M →ₗ[S] N) (φ : Module.Dual S N)
     {a : M} {u : N} (hA : A a = s • u) :
@@ -383,16 +393,18 @@ variable (hf : IsMorse 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w)
   (S : Type) [CommRing S]
 
 include hX₀₁ in
-/-- **The differential from the maximum of `-f` on `ℝℙ²`, twisted by the orientation system, is
-`±(1 - t)`.** Let `p`, `q` be the saddle and minimum of the moment function `f`, so that `q`
-is the maximum of `-f`. Suppose the field commutes with the reflection at `p` or `q`. Read the
-fibres of `L^∨ ⊗ o(Tℝℙ²)`, for `L` the permutation local system of the double cover `S² → ℝℙ²`,
-as those of `L^∨` through the orientations of `p` and `q` given by `𝔬` and `o'`. Then the
-component from `q` to `p` of the Morse boundary of `-f` with these coefficients sends a form `φ`
-to the form taking the value `±(φ [m(e)] - φ [t m(e)])` on the basis vector `[e]`, where `m(e)`
-is the end point of the lift of a trajectory from `p` to `q` starting at `e` and `t` is the
-antipode. Without the twist, the component out of the maximum of `f` is `±(1 + t)`
-(`exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`). -/
+/-- *The differential from the maximum of $`-f` on $`\mathbb{RP}^2`, twisted by the orientation
+system, is $`\pm(1 - t)`.* Let {lean}`p`, {lean}`q` be the saddle and minimum of the moment function
+$`f`, so that {lean}`q` is the maximum of $`-f`. Suppose the field commutes with the reflection at
+{lean}`p` or {lean}`q`. Read the fibres of $`L^\vee \otimes o(T\mathbb{RP}^2)`, for $`L` the
+permutation local system of the double cover $`S^2 \to \mathbb{RP}^2`, as those of $`L^\vee` through
+the orientations of {lean}`p` and {lean}`q` given by {lean}`𝔬` and {lean}`o'`. Then the component
+from {lean}`q` to {lean}`p` of the Morse boundary of $`-f` with these coefficients sends a form
+$`\varphi` to the form taking the value $`\pm(\varphi [m(e)] - \varphi [t m(e)])` on the basis
+vector $`[e]`, where $`m(e)` is the end point of the lift of a trajectory from {lean}`p` to
+{lean}`q` starting at $`e` and $`t` is the antipode. Without the twist, the component out of the
+maximum of $`f` is $`\pm(1 + t)`
+({name}`exists_twistedMorseBoundaryMap_single_of_eq_two_projectiveMomentFunction_real`). -/
 theorem exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentFunction_real
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (-projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 1)
@@ -445,14 +457,15 @@ theorem exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_one_projectiveMomentF
       (congrArg _ (map_sub _ _ _))
 
 include hX₁ in
-/-- **The differential from the saddle of `-f` on `ℝℙ²`, twisted by the orientation system, is
-`±(1 + t)`.** Let `p`, `q` be the maximum and the saddle of the moment function `f`, so that `p`
-is the minimum of `-f`. Suppose the field commutes with the reflection at `q`. Read the fibres
-of `L^∨ ⊗ o(Tℝℙ²)` as those of `L^∨` through the orientations of `p` and `q` given by `𝔬` and
-`o'`. Then the component from `q` to `p` of the Morse
-boundary of `-f` sends a form `φ` to the form taking the value `±(φ [m(e)] + φ [t m(e)])` on the
-basis vector `[e]`. Without the twist, the component out of the saddle of `f` is `±(1 - t)`
-(`exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`). -/
+/-- *The differential from the saddle of $`-f` on $`\mathbb{RP}^2`, twisted by the orientation
+system, is $`\pm(1 + t)`.* Let {lean}`p`, {lean}`q` be the maximum and the saddle of the moment
+function $`f`, so that {lean}`p` is the minimum of $`-f`. Suppose the field commutes with the
+reflection at {lean}`q`. Read the fibres of $`L^\vee \otimes o(T\mathbb{RP}^2)` as those of
+$`L^\vee` through the orientations of {lean}`p` and {lean}`q` given by {lean}`𝔬` and {lean}`o'`.
+Then the component from {lean}`q` to {lean}`p` of the Morse boundary of $`-f` sends a form
+$`\varphi` to the form taking the value $`\pm(\varphi [m(e)] + \varphi [t m(e)])` on the basis
+vector $`[e]`. Without the twist, the component out of the saddle of $`f` is $`\pm(1 - t)`
+({name}`exists_twistedMorseBoundaryMap_single_of_eq_one_projectiveMomentFunction_real`). -/
 theorem exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentFunction_real
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (-projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 2)
@@ -505,12 +518,13 @@ theorem exists_eval_twistedMorseBoundaryMap_neg_dual_of_eq_two_projectiveMomentF
       (congrArg _ (map_add _ _ _))
 
 include hX₀₁ in
-/-- **The forms killed by the twisted differential from the maximum of `-f`.** With `p`, `q` the
-saddle and the minimum of the moment function `f`, suppose the field commutes with the reflection
-at `p` or `q`. The component from `q` to `p` of the Morse
-boundary of `-f` with coefficients in `L^∨ ⊗ o(Tℝℙ²)`, read through the orientations given by `𝔬`
-and `o'`, vanishes on a chain `c` exactly when the form read off `c` takes the same value on the
-basis vectors of the two unit vectors `x` and `t x` of each line. -/
+/-- *The forms killed by the twisted differential from the maximum of $`-f`.* With {lean}`p`,
+{lean}`q` the saddle and the minimum of the moment function $`f`, suppose the field commutes with
+the reflection at {lean}`p` or {lean}`q`. The component from {lean}`q` to {lean}`p` of the Morse
+boundary of $`-f` with coefficients in $`L^\vee \otimes o(T\mathbb{RP}^2)`, read through the
+orientations given by {lean}`𝔬` and {lean}`o'`, vanishes on a chain {lean}`c` exactly when the form
+read off {lean}`c` takes the same value on the basis vectors of the two unit vectors $`x` and $`t x`
+of each line. -/
 theorem twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_real
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (-projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 1)
@@ -566,11 +580,12 @@ theorem twistedMorseBoundaryMap_neg_dual_eq_zero_iff_projectiveMomentFunction_re
     exact (map_zero (Module.Dual.eval S _ (Finsupp.single e r))).symm
 
 include hX₀₁ in
-/-- **The class `(1 + t)e₂` of the twisted complex.** With `p`, `q` the saddle and the minimum of
-the moment function `f`, suppose the field commutes with the reflection at `p` or `q`.
-The twisted differential of `-f` from `q` to `p`, with coefficients in
-`L^∨ ⊗ o(Tℝℙ²)` read through the orientations given by `𝔬` and `o'`, vanishes on the form summing
-the coefficients, which takes the value `1` at both unit vectors over `q`. -/
+/-- *The class $`(1 + t)e_2` of the twisted complex.* With {lean}`p`, {lean}`q` the saddle and the
+minimum of the moment function $`f`, suppose the field commutes with the reflection at {lean}`p` or
+{lean}`q`. The twisted differential of $`-f` from {lean}`q` to {lean}`p`, with coefficients in
+$`L^\vee \otimes o(T\mathbb{RP}^2)` read through the orientations given by {lean}`𝔬` and {lean}`o'`,
+vanishes on the form summing the coefficients, which takes the value $`1` at both unit vectors over
+{lean}`q`. -/
 theorem twistedMorseBoundaryMap_neg_dual_linearCombination_eq_zero_projectiveMomentFunction_real
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (-projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 1)
@@ -616,10 +631,11 @@ end OrientationTwist
 
 section Homology
 
-/-- A linear map between the chains on two fibres of the double cover that sends each `[e]` to
-`s ([m(e)] + ε [t m(e)])`, for a map `m` of the fibres commuting with the antipode `t` and an `ε`
-with `ε² = 1`, sends a chain `v` to `s (c [m(e)] + ε c [t m(e)])`, where `c = v(e) + ε v(t e)`,
-for any point `e` of the fibre. -/
+/-- A linear map between the chains on two fibres of the double cover that sends each $`[e]` to
+$`s ([m(e)] + \varepsilon [t m(e)])`, for a map $`m` of the fibres commuting with the antipode $`t`
+and an {lean}`ε` with $`\varepsilon^2 = 1`, sends a chain {lean}`v` to
+$`s (c [m(e)] + \varepsilon c [t m(e)])`, where $`c = v(e) + \varepsilon v(t e)`, for any point
+{lean}`e` of the fibre. -/
 private theorem apply_eq_smul_single_add_single_fiberNeg {R : Type*} [Ring R]
     {x y : ℙ ℝ (Fin 3 → ℝ)}
     (A : (sphereProjectivizationCover 2 ⁻¹' {x} →₀ R) →ₗ[R]
@@ -640,10 +656,10 @@ variable (hf : IsMorse 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w)
   (𝔬 : MorseOrientation (projectiveMomentFunction ℝ w) X) (R : Type*) [Ring R]
 
 include hX₁ hf in
-/-- Assume the field commutes with the saddle reflection.
-From the maximum to the saddle, the component of the Morse boundary with coefficients in the
-double cover sends a chain `v` on the fibre over the maximum to `±c ([m(e)] + [t m(e)])`, for any
-point `e` of that fibre, where `c = v(e) + v(t e)` and `m` is a map of the fibres. -/
+/-- Assume the field commutes with the saddle reflection. From the maximum to the saddle, the
+component of the Morse boundary with coefficients in the double cover sends a chain $`v` on the
+fibre over the maximum to $`\pm c ([m(e)] + [t m(e)])`, for any point $`e` of that fibre, where
+$`c = v(e) + v(t e)` and $`m` is a map of the fibres. -/
 private theorem exists_twistedMorseBoundaryMap_eq_add_of_eq_two
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 2)
@@ -681,10 +697,10 @@ private theorem exists_twistedMorseBoundaryMap_eq_add_of_eq_two
     exact h e r
 
 include hX₀₁ hf in
-/-- Assume the field commutes with the minimum or saddle reflection.
-From the saddle to the minimum, the component of the Morse boundary with coefficients in the
-double cover sends a chain `v` on the fibre over the saddle to `±c ([m(e)] - [t m(e)])`, for any
-point `e` of that fibre, where `c = v(e) - v(t e)` and `m` is a map of the fibres. -/
+/-- Assume the field commutes with the minimum or saddle reflection. From the saddle to the minimum,
+the component of the Morse boundary with coefficients in the double cover sends a chain $`v` on the
+fibre over the saddle to $`\pm c ([m(e)] - [t m(e)])`, for any point $`e` of that fibre, where
+$`c = v(e) - v(t e)` and $`m` is a map of the fibres. -/
 private theorem exists_twistedMorseBoundaryMap_eq_sub_of_eq_one
     {p q : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w)}
     (hp : manifoldMorseIndex 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w) p = 1)
@@ -722,8 +738,9 @@ private theorem exists_twistedMorseBoundaryMap_eq_sub_of_eq_one
       ← sub_eq_add_neg]
     exact h e r
 
-/-- The only critical point of index `-n` of the moment function, for `-2 ≤ n ≤ 0`, with the
-hypotheses of `IsMorseSmale.twistedMorseComplexXEquivFiber` in cohomological degree `n`. -/
+/-- The only critical point of index $`-n` of the moment function, for $`-2 \le n \le 0`, with the
+hypotheses of {name}`IsMorseSmale.twistedMorseComplexXEquivFiber` in cohomological degree {lean}`n`.
+-/
 private theorem exists_morseIndex_eq_neg_and_forall_eq (hw : Function.Injective w) {n : ℤ}
     (hn₀ : -2 ≤ n) (hn₁ : n ≤ 0) :
     ∃ p : criticalPoints 𝓘(ℝ, Fin 2 → ℝ) (projectiveMomentFunction ℝ w),
@@ -742,12 +759,12 @@ private theorem nonempty_fiber (x : ℙ ℝ (Fin 3 → ℝ)) :
   ⟨⟨v, hv⟩⟩
 
 include hX₁ in
-/-- **The Morse homology of `ℝℙ²` with coefficients in its double cover is `R` in degree `2`.**
-Suppose the adapted pseudo-gradient commutes with the saddle reflection.
-The Morse complex with coefficients in the permutation local system of the
-double cover `S² → ℝℙ²` has homology `R` in cohomological degree `-2`, over any ring `R`: the
-differential out of the maximum is `±(1 + t)`, whose kernel is spanned by `[e] - [t e]`. This is
-the homology `H₂(S²) = R` of the total space of the cover. -/
+/-- *The Morse homology of $`\mathbb{RP}^2` with coefficients in its double cover is {lean}`R` in
+degree $`2`.* Suppose the adapted pseudo-gradient commutes with the saddle reflection. The Morse
+complex with coefficients in the permutation local system of the double cover
+$`S^2 \to \mathbb{RP}^2` has homology {lean}`R` in cohomological degree $`-2`, over any ring
+{lean}`R`: the differential out of the maximum is $`\pm(1 + t)`, whose kernel is spanned by
+$`[e] - [t e]`. This is the homology $`H_2(S^2) = R` of the total space of the cover. -/
 theorem nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjectivizationCover :
     Nonempty (((hX.isMorseSmale_projectiveMomentFunction_real
       (isMorse_projectiveMomentFunction_iff.1 hf)).twistedMorseComplex hf 𝔬
@@ -789,13 +806,13 @@ theorem nonempty_linearEquiv_homology_neg_two_twistedMorseComplex_sphereProjecti
     · simp [ne_fiberNeg e]
 
 include hX₁ in
-/-- **The Morse homology of `ℝℙ²` with coefficients in its double cover vanishes in degree `1`.**
-Suppose the adapted pseudo-gradient commutes with the saddle reflection.
-The Morse complex with coefficients in the permutation local system of the
-double cover `S² → ℝℙ²` has no homology in cohomological degree `-1`, over any ring `R`: the
-image `±(1 + t)` of the differential out of the maximum is the kernel of the differential
-`±(1 - t)` out of the saddle, the chains invariant under the antipode. This is the homology
-`H₁(S²) = 0` of the total space of the cover. -/
+/-- *The Morse homology of $`\mathbb{RP}^2` with coefficients in its double cover vanishes in degree
+$`1`.* Suppose the adapted pseudo-gradient commutes with the saddle reflection. The Morse complex
+with coefficients in the permutation local system of the double cover $`S^2 \to \mathbb{RP}^2` has
+no homology in cohomological degree $`-1`, over any ring {lean}`R`: the image $`\pm(1 + t)` of the
+differential out of the maximum is the kernel of the differential $`\pm(1 - t)` out of the saddle,
+the chains invariant under the antipode. This is the homology $`H_1(S^2) = 0` of the total space of
+the cover. -/
 theorem isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover :
     Limits.IsZero (((hX.isMorseSmale_projectiveMomentFunction_real
       (isMorse_projectiveMomentFunction_iff.1 hf)).twistedMorseComplex hf 𝔬
@@ -837,12 +854,13 @@ theorem isZero_homology_neg_one_twistedMorseComplex_sphereProjectivizationCover 
     rcases hs with rfl | rfl <;> simp [ne_fiberNeg e, hvu]
 
 include hX₀₁ in
-/-- **The Morse homology of `ℝℙ²` with coefficients in its double cover is `R` in degree `0`.**
-Suppose the adapted pseudo-gradient commutes with the minimum or saddle reflection.
-The Morse complex with coefficients in the permutation local system of the
-double cover `S² → ℝℙ²` has homology `R` in cohomological degree `0`, over any ring `R`: the image
-of the differential `±(1 - t)` into the minimum is the kernel of the augmentation summing the
-coefficients. This is the homology `H₀(S²) = R` of the total space of the cover. -/
+/-- *The Morse homology of $`\mathbb{RP}^2` with coefficients in its double cover is {lean}`R` in
+degree $`0`.* Suppose the adapted pseudo-gradient commutes with the minimum or saddle reflection.
+The Morse complex with coefficients in the permutation local system of the double cover
+$`S^2 \to \mathbb{RP}^2` has homology {lean}`R` in cohomological degree $`0`, over any ring
+{lean}`R`: the image of the differential $`\pm(1 - t)` into the minimum is the kernel of the
+augmentation summing the coefficients. This is the homology $`H_0(S^2) = R` of the total space of
+the cover. -/
 theorem nonempty_linearEquiv_homology_zero_twistedMorseComplex_sphereProjectivizationCover :
     Nonempty (((hX.isMorseSmale_projectiveMomentFunction_real
       (isMorse_projectiveMomentFunction_iff.1 hf)).twistedMorseComplex hf 𝔬

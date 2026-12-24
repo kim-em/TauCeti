@@ -9,82 +9,94 @@ public import TauCeti.Analysis.Calculus.Morse.NormSq
 public import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle-invariant height on the plane blown up at a point, in charts
 
-The blow-up of `ℂP²` at `[0 : 1 : 0]` is the incidence surface
+The blow-up of $`\mathbb{CP}^2` at $`[0 : 1 : 0]` is the incidence surface
 
-`B = {([z₀ : z₁ : z₂], [a : b]) | z₀ b = z₂ a} ⊆ ℂP² × ℂP¹`.
+$`B = \{([z_0 : z_1 : z_2], [a : b]) \mid z_0 b = z_2 a\} \subseteq \mathbb{CP}^2 \times \mathbb{CP}^1`.
 
-Its projection to `ℂP²` is an isomorphism away from `[0 : 1 : 0]`, over which it has the
-exceptional sphere `E = {[0 : 1 : 0]} × ℂP¹`. The circle acts on `B` by
+Its projection to $`\mathbb{CP}^2` is an isomorphism away from $`[0 : 1 : 0]`, over which it has the
+exceptional sphere $`E = \{[0 : 1 : 0]\} \times \mathbb{CP}^1`. The circle acts on $`B` by
 
-`t • ([z₀ : z₁ : z₂], [a : b]) = ([e^{it} z₀ : z₁ : e^{-it} z₂], [e^{it} a : e^{-it} b])`,
+$`t \cdot ([z_0 : z_1 : z_2], [a : b]) = ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} a : e^{-it} b])`,
 
-and, for a real parameter `ε`, the function
+and, for a real parameter $`\varepsilon`, the function
 
-`f = -(|z₀|² - |z₂|²) / (|z₀|² + |z₁|² + |z₂|²) - ε (|a|² - |b|²) / (|a|² + |b|²)`
+$`f = -\frac{|z_0|^2 - |z_2|^2}{|z_0|^2 + |z_1|^2 + |z_2|^2} - \varepsilon \frac{|a|^2 - |b|^2}{|a|^2 + |b|^2}`
 
-is invariant. It is the moment map of this action for the restriction to `B` of the form
-`2π (pr₁^* ω_FS + ε pr₂^* ω_FS)` of `ℂP² × ℂP¹`, which is Kähler for `0 < ε`; that identification
-is made in `TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MomentMap` and plays no role
-below.
+is invariant. It is the moment map of this action for the restriction to $`B` of the form
+$`2\pi (\operatorname{pr}_1^* \omega_{FS} + \varepsilon \operatorname{pr}_2^* \omega_{FS})` of
+$`\mathbb{CP}^2 \times \mathbb{CP}^1`, which is Kähler for $`0 < \varepsilon`; that identification
+is made in {module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.MomentMap` and
+plays no role below.
 
-This file works in homogeneous coordinates: `B` is the set `TauCeti.blownUpPlane` of pairs of
-nonzero vectors `(z, w) ∈ ℂ³ × ℂ²` with `z₀ w₁ = z₂ w₀`, which is invariant under independent
-rescaling of `z` and `w` (`TauCeti.smul_mem_blownUpPlane_iff`), and `f` is
-`TauCeti.blownUpPlaneHeight ε`, which is invariant under the same rescalings
-(`TauCeti.blownUpPlaneHeight_smul`) and under the circle action
-(`TauCeti.blownUpPlaneHeight_circleAction`).
+This file works in homogeneous coordinates: $`B` is the set {forward}`TauCeti.blownUpPlane` of pairs
+of nonzero vectors $`(z, w) \in \mathbb{C}^3 \times \mathbb{C}^2` with $`z_0 w_1 = z_2 w_0`, which
+is invariant under independent rescaling of $`z` and $`w`
+({forward}`TauCeti.smul_mem_blownUpPlane_iff`), and $`f` is
+{forward_lean}`TauCeti.blownUpPlaneHeight ε`, which is invariant under the same rescalings
+({forward}`TauCeti.blownUpPlaneHeight_smul`) and under the circle action
+({forward}`TauCeti.blownUpPlaneHeight_circleAction`).
 
-The fixed points of the action are the two poles `([0 : 1 : 0], [1 : 0])` and
-`([0 : 1 : 0], [0 : 1])` of `E` and the points `([1 : 0 : 0], [1 : 0])` and
-`([0 : 0 : 1], [0 : 1])`. Around each one, `B` has an affine chart by `ℂ × ℂ`:
+The fixed points of the action are the two poles $`([0 : 1 : 0], [1 : 0])` and
+$`([0 : 1 : 0], [0 : 1])` of $`E` and the points $`([1 : 0 : 0], [1 : 0])` and
+$`([0 : 0 : 1], [0 : 1])`. Around each one, $`B` has an affine chart by
+$`\mathbb{C} \times \mathbb{C}`:
 
-* `(u, v) ↦ ([u : 1 : u v], [1 : v])` at the lower pole of `E`
-  (`TauCeti.blownUpPlaneLowerPoleChart`), where `E` is `u = 0`;
-* `(s, w) ↦ ([s w : 1 : w], [s : 1])` at the upper pole of `E`
-  (`TauCeti.blownUpPlaneUpperPoleChart`), where `E` is `w = 0`;
-* `(x, y) ↦ ([1 : x : y], [1 : y])` at `([1 : 0 : 0], [1 : 0])` (`TauCeti.blownUpPlaneMinChart`);
-* `(x, y) ↦ ([x : y : 1], [x : 1])` at `([0 : 0 : 1], [0 : 1])` (`TauCeti.blownUpPlaneMaxChart`).
+* $`(u, v) \mapsto ([u : 1 : u v], [1 : v])` at the lower pole of $`E`
+  ({forward}`TauCeti.blownUpPlaneLowerPoleChart`), where $`E` is $`u = 0`;
+* $`(s, w) \mapsto ([s w : 1 : w], [s : 1])` at the upper pole of $`E`
+  ({forward}`TauCeti.blownUpPlaneUpperPoleChart`), where $`E` is $`w = 0`;
+* $`(x, y) \mapsto ([1 : x : y], [1 : y])` at $`([1 : 0 : 0], [1 : 0])`
+  ({forward}`TauCeti.blownUpPlaneMinChart`);
+* $`(x, y) \mapsto ([x : y : 1], [x : 1])` at $`([0 : 0 : 1], [0 : 1])`
+  ({forward}`TauCeti.blownUpPlaneMaxChart`).
 
-Each chart lands in `B`, and every point of `B` in the corresponding affine open set is a rescaling
-of a chart point (for instance `TauCeti.exists_eq_smul_blownUpPlaneLowerPoleChart`). In the pole
-charts the circle acts linearly with weights `(1, -2)` and `(2, -1)`
-(`TauCeti.blownUpPlaneCircleAction_lowerPoleChart`,
-`TauCeti.blownUpPlaneCircleAction_upperPoleChart`): along `E` the weight is `∓2`, normal to it
-`±1`.
+Each chart lands in $`B`, and every point of $`B` in the corresponding affine open set is a
+rescaling of a chart point (for instance
+{forward}`TauCeti.exists_eq_smul_blownUpPlaneLowerPoleChart`). In the pole charts the circle acts
+linearly with weights $`(1, -2)` and $`(2, -1)`
+({forward}`TauCeti.blownUpPlaneCircleAction_lowerPoleChart`,
+{forward}`TauCeti.blownUpPlaneCircleAction_upperPoleChart`): along $`E` the weight is $`\mp2`,
+normal to it $`\pm1`.
 
-In each chart `f` is a function `g (‖p.1‖ ², ‖p.2‖ ²)` of the two squared moduli, so its Hessian at
-the origin is read off from the partial derivatives of `g`
-(`TauCeti.hessianQuadraticForm_comp_norm_sq_prod_zero`). This gives the critical values and
+In each chart $`f` is a function $`g(\|p_1\|^2, \|p_2\|^2)` of the two squared moduli, so its
+Hessian at the origin is read off from the partial derivatives of $`g`
+({name}`TauCeti.hessianQuadraticForm_comp_norm_sq_prod_zero`). This gives the critical values and
 Hessians
 
-| fixed point | value | Hessian at `0` | Morse index |
+```table
+| fixed point | value | Hessian at $`0` | Morse index |
 |---|---|---|---|
-| lower pole | `-ε` | `-2 ‖v₁‖² + 4 ε ‖v₂‖²` | `2` for `0 ≤ ε` |
-| upper pole | `ε` | `-4 ε ‖v₁‖² + 2 ‖v₂‖²` | `2` for `0 < ε` |
-| `([1 : 0 : 0], [1 : 0])` | `-1 - ε` | `2 ‖v₁‖² + 4 (1 + ε) ‖v₂‖²` | `0` for `-1 ≤ ε` |
-| `([0 : 0 : 1], [0 : 1])` | `1 + ε` | `-4 (1 + ε) ‖v₁‖² - 2 ‖v₂‖²` | `4` for `-1 < ε` |
+| lower pole | $`-\varepsilon` | `-2 ‖v₁‖² + 4 ε ‖v₂‖²` | $`2` for $`0 \le \varepsilon` |
+| upper pole | $`\varepsilon` | `-4 ε ‖v₁‖² + 2 ‖v₂‖²` | $`2` for $`0 < \varepsilon` |
+| $`([1 : 0 : 0], [1 : 0])` | $`-1 - \varepsilon` | `2 ‖v₁‖² + 4 (1 + ε) ‖v₂‖²` | $`0` for $`-1 \le \varepsilon` |
+| $`([0 : 0 : 1], [0 : 1])` | $`1 + \varepsilon` | `-4 (1 + ε) ‖v₁‖² - 2 ‖v₂‖²` | $`4` for $`-1 < \varepsilon` |
+```
 
-and the critical points are nondegenerate when `ε ≠ 0`, respectively `ε ≠ -1`. In particular for
-`0 < ε` both poles of the exceptional sphere are nondegenerate critical points of the same index
-`2`, with values `-ε < ε`. These are the local inputs of the classical observation that this
-invariant height admits no invariant Morse–Smale metric. The circle does not fix `E` pointwise; it
-acts on `E` with weight `∓2`. But `E` is fixed pointwise by the subgroup of order two (`t = π`),
-and is a connected component of that subgroup's fixed set. So the gradient of an invariant
-function for an invariant metric is tangent to `E`, and the gradient lines inside `E` join two
-critical points of equal index. The fixed points of the action and the fixed set of the subgroup
-of order two are described in `TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.FixedPoints`;
-that argument itself is not formalized.
+and the critical points are nondegenerate when $`\varepsilon \ne 0`, respectively
+$`\varepsilon \ne -1`. In particular for $`0 < \varepsilon` both poles of the exceptional sphere are
+nondegenerate critical points of the same index $`2`, with values $`-\varepsilon < \varepsilon`.
+These are the local inputs of the classical observation that this invariant height admits no
+invariant Morse–Smale metric. The circle does not fix $`E` pointwise; it acts on $`E` with weight
+$`\mp2`. But $`E` is fixed pointwise by the subgroup of order two ($`t = \pi`), and is a connected
+component of that subgroup's fixed set. So the gradient of an invariant function for an invariant
+metric is tangent to $`E`, and the gradient lines inside $`E` join two critical points of equal
+index. The fixed points of the action and the fixed set of the subgroup of order two are described
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.FixedPoints`; that
+argument itself is not formalized.
 
-For `0 < ε` the centre is moreover the only critical point in each chart
-(`TauCeti.fderiv_blownUpPlaneHeight_comp_lowerPoleChart_eq_zero_iff` and its analogues): in each
-chart one partial derivative of `g` never vanishes, and the other does not vanish once the
-corresponding coordinate is zero. Since the four charts cover `B`, the height is a Morse function
-on `B` with exactly these four critical points
-(`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse`).
+For $`0 < \varepsilon` the centre is moreover the only critical point in each chart
+({forward}`TauCeti.fderiv_blownUpPlaneHeight_comp_lowerPoleChart_eq_zero_iff` and its analogues): in
+each chart one partial derivative of $`g` never vanishes, and the other does not vanish once the
+corresponding coordinate is zero. Since the four charts cover $`B`, the height is a Morse function
+on $`B` with exactly these four critical points
+({module -checked}`TauCeti.Geometry.Manifold.Morse.Examples.BlownUpPlane.Morse`).
 -/
 
 public section
@@ -93,11 +105,12 @@ open Complex
 
 namespace TauCeti
 
-/-! ### The incidence surface, the height and the circle action -/
+/-! ## The incidence surface, the height and the circle action -/
 
-/-- The plane blown up at `[0 : 1 : 0]`, in homogeneous coordinates: the pairs `(z, w)` of nonzero
-vectors of `ℂ³` and `ℂ²` with `z₀ w₁ = z₂ w₀`, that is `([z₀ : z₁ : z₂], [w₀ : w₁])` lies on the
-incidence surface in `ℂP² × ℂP¹`. -/
+/-- The plane blown up at $`[0 : 1 : 0]`, in homogeneous coordinates: the pairs $`(z, w)` of nonzero
+vectors of $`\mathbb{C}^3` and $`\mathbb{C}^2` with $`z_0 w_1 = z_2 w_0`, that is
+$`([z_0 : z_1 : z_2], [w_0 : w_1])` lies on the incidence surface in
+$`\mathbb{CP}^2 \times \mathbb{CP}^1`. -/
 def blownUpPlane : Set ((Fin 3 → ℂ) × (Fin 2 → ℂ)) :=
   {p | p.1 ≠ 0 ∧ p.2 ≠ 0 ∧ p.1 0 * p.2 1 = p.1 2 * p.2 0}
 
@@ -117,7 +130,8 @@ theorem smul_mem_blownUpPlane_iff {c d : ℂ} (hc : c ≠ 0) (hd : d ≠ 0) {z :
     mul_right_inj' (mul_ne_zero hc hd)]
 
 /-- The circle-invariant height on the blown-up plane in homogeneous coordinates,
-`-(|z₀|² - |z₂|²) / (|z₀|² + |z₁|² + |z₂|²) - ε (|w₀|² - |w₁|²) / (|w₀|² + |w₁|²)`. -/
+$`-\frac{|z_0|^2 - |z_2|^2}{|z_0|^2 + |z_1|^2 + |z_2|^2} - \varepsilon \frac{|w_0|^2 - |w_1|^2}{|w_0|^2 + |w_1|^2}`.
+-/
 noncomputable def blownUpPlaneHeight (ε : ℝ) (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) : ℝ :=
   -(‖p.1 0‖ ^ 2 - ‖p.1 2‖ ^ 2) / (‖p.1 0‖ ^ 2 + ‖p.1 1‖ ^ 2 + ‖p.1 2‖ ^ 2) -
     ε * (‖p.2 0‖ ^ 2 - ‖p.2 1‖ ^ 2) / (‖p.2 0‖ ^ 2 + ‖p.2 1‖ ^ 2)
@@ -140,8 +154,9 @@ theorem blownUpPlaneHeight_smul {c d : ℂ} (hc : c ≠ 0) (hd : d ≠ 0) (z : F
   · convert mul_div_mul_left _ _ (pow_ne_zero 2 (norm_ne_zero_iff.2 hc)) using 2 <;> ring
   · convert mul_div_mul_left _ _ (pow_ne_zero 2 (norm_ne_zero_iff.2 hd)) using 2 <;> ring
 
-/-- The circle action `([z₀ : z₁ : z₂], [w₀ : w₁]) ↦ ([e^{it} z₀ : z₁ : e^{-it} z₂],
-[e^{it} w₀ : e^{-it} w₁])` on homogeneous coordinates of the blown-up plane. -/
+/-- The circle action
+$`([z_0 : z_1 : z_2], [w_0 : w_1]) \mapsto ([e^{it} z_0 : z_1 : e^{-it} z_2], [e^{it} w_0 : e^{-it} w_1])`
+on homogeneous coordinates of the blown-up plane. -/
 noncomputable def blownUpPlaneCircleAction (t : ℝ) (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) :
     (Fin 3 → ℂ) × (Fin 2 → ℂ) :=
   (![exp (t * I) * p.1 0, p.1 1, exp (-(t * I)) * p.1 2],
@@ -162,7 +177,7 @@ theorem blownUpPlaneCircleAction_zero (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) :
     blownUpPlaneCircleAction 0 p = p := by
   refine Prod.ext ?_ ?_ <;> funext i <;> fin_cases i <;> simp [blownUpPlaneCircleAction]
 
-/-- The circle action is an action of the additive group `ℝ`. -/
+/-- The circle action is an action of the additive group $`\mathbb{R}`. -/
 theorem blownUpPlaneCircleAction_add (s t : ℝ) (p : (Fin 3 → ℂ) × (Fin 2 → ℂ)) :
     blownUpPlaneCircleAction (s + t) p =
       blownUpPlaneCircleAction s (blownUpPlaneCircleAction t p) := by
@@ -204,25 +219,25 @@ theorem blownUpPlaneHeight_circleAction (t : ℝ) (p : (Fin 3 → ℂ) × (Fin 2
 
 /-! ### The four affine charts around the fixed points -/
 
-/-- The chart `(u, v) ↦ ([u : 1 : u v], [1 : v])` of the blown-up plane around the lower pole
-`([0 : 1 : 0], [1 : 0])` of the exceptional sphere, which is `u = 0` in this chart. -/
+/-- The chart $`(u, v) \mapsto ([u : 1 : u v], [1 : v])` of the blown-up plane around the lower pole
+$`([0 : 1 : 0], [1 : 0])` of the exceptional sphere, which is $`u = 0` in this chart. -/
 def blownUpPlaneLowerPoleChart (q : ℂ × ℂ) : (Fin 3 → ℂ) × (Fin 2 → ℂ) :=
   (![q.1, 1, q.1 * q.2], ![1, q.2])
 
-/-- The chart `(s, w) ↦ ([s w : 1 : w], [s : 1])` of the blown-up plane around the upper pole
-`([0 : 1 : 0], [0 : 1])` of the exceptional sphere, which is `w = 0` in this chart. -/
+/-- The chart $`(s, w) \mapsto ([s w : 1 : w], [s : 1])` of the blown-up plane around the upper pole
+$`([0 : 1 : 0], [0 : 1])` of the exceptional sphere, which is $`w = 0` in this chart. -/
 def blownUpPlaneUpperPoleChart (q : ℂ × ℂ) : (Fin 3 → ℂ) × (Fin 2 → ℂ) :=
   (![q.1 * q.2, 1, q.2], ![q.1, 1])
 
-/-- The chart `(x, y) ↦ ([1 : x : y], [1 : y])` of the blown-up plane around the fixed point
-`([1 : 0 : 0], [1 : 0])`. The name refers to the case `-1 < ε`, where the height has Morse
-index `0` there (`TauCeti.morseIndex_blownUpPlaneHeight_comp_minChart`). -/
+/-- The chart $`(x, y) \mapsto ([1 : x : y], [1 : y])` of the blown-up plane around the fixed point
+$`([1 : 0 : 0], [1 : 0])`. The name refers to the case $`-1 < \varepsilon`, where the height has
+Morse index $`0` there ({forward}`TauCeti.morseIndex_blownUpPlaneHeight_comp_minChart`). -/
 def blownUpPlaneMinChart (q : ℂ × ℂ) : (Fin 3 → ℂ) × (Fin 2 → ℂ) :=
   (![1, q.1, q.2], ![1, q.2])
 
-/-- The chart `(x, y) ↦ ([x : y : 1], [x : 1])` of the blown-up plane around the fixed point
-`([0 : 0 : 1], [0 : 1])`. The name refers to the case `-1 < ε`, where the height has Morse
-index `4` there (`TauCeti.morseIndex_blownUpPlaneHeight_comp_maxChart`). -/
+/-- The chart $`(x, y) \mapsto ([x : y : 1], [x : 1])` of the blown-up plane around the fixed point
+$`([0 : 0 : 1], [0 : 1])`. The name refers to the case $`-1 < \varepsilon`, where the height has
+Morse index $`4` there ({forward}`TauCeti.morseIndex_blownUpPlaneHeight_comp_maxChart`). -/
 def blownUpPlaneMaxChart (q : ℂ × ℂ) : (Fin 3 → ℂ) × (Fin 2 → ℂ) :=
   (![q.1, q.2, 1], ![q.1, 1])
 
@@ -286,8 +301,8 @@ theorem blownUpPlaneMaxChart_mem_blownUpPlane (q : ℂ × ℂ) :
   ⟨fun h ↦ one_ne_zero (congrFun h 2), fun h ↦ one_ne_zero (congrFun h 1), by
     simp [blownUpPlaneMaxChart, mul_comm]⟩
 
-/-- Every point of the blown-up plane with `z₁ ≠ 0` and `w₀ ≠ 0` is a rescaling of a point of the
-lower pole chart. -/
+/-- Every point of the blown-up plane with $`z_1 \ne 0` and $`w_0 \ne 0` is a rescaling of a point
+of the lower pole chart. -/
 theorem exists_eq_smul_blownUpPlaneLowerPoleChart {p : (Fin 3 → ℂ) × (Fin 2 → ℂ)}
     (hp : p ∈ blownUpPlane) (h₁ : p.1 1 ≠ 0) (h₂ : p.2 0 ≠ 0) :
     ∃ q : ℂ × ℂ, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
@@ -305,8 +320,8 @@ theorem exists_eq_smul_blownUpPlaneLowerPoleChart {p : (Fin 3 → ℂ) × (Fin 2
   · simp
     field_simp
 
-/-- Every point of the blown-up plane with `z₁ ≠ 0` and `w₁ ≠ 0` is a rescaling of a point of the
-upper pole chart. -/
+/-- Every point of the blown-up plane with $`z_1 \ne 0` and $`w_1 \ne 0` is a rescaling of a point
+of the upper pole chart. -/
 theorem exists_eq_smul_blownUpPlaneUpperPoleChart {p : (Fin 3 → ℂ) × (Fin 2 → ℂ)}
     (hp : p ∈ blownUpPlane) (h₁ : p.1 1 ≠ 0) (h₂ : p.2 1 ≠ 0) :
     ∃ q : ℂ × ℂ, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
@@ -324,8 +339,8 @@ theorem exists_eq_smul_blownUpPlaneUpperPoleChart {p : (Fin 3 → ℂ) × (Fin 2
     field_simp
   · simp
 
-/-- Every point of the blown-up plane with `z₀ ≠ 0` and `w₀ ≠ 0` is a rescaling of a point of the
-chart around `([1 : 0 : 0], [1 : 0])`. -/
+/-- Every point of the blown-up plane with $`z_0 \ne 0` and $`w_0 \ne 0` is a rescaling of a point
+of the chart around $`([1 : 0 : 0], [1 : 0])`. -/
 theorem exists_eq_smul_blownUpPlaneMinChart {p : (Fin 3 → ℂ) × (Fin 2 → ℂ)}
     (hp : p ∈ blownUpPlane) (h₁ : p.1 0 ≠ 0) (h₂ : p.2 0 ≠ 0) :
     ∃ q : ℂ × ℂ, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
@@ -343,8 +358,8 @@ theorem exists_eq_smul_blownUpPlaneMinChart {p : (Fin 3 → ℂ) × (Fin 2 → �
     field_simp
     linear_combination hp.2.2
 
-/-- Every point of the blown-up plane with `z₂ ≠ 0` and `w₁ ≠ 0` is a rescaling of a point of the
-chart around `([0 : 0 : 1], [0 : 1])`. -/
+/-- Every point of the blown-up plane with $`z_2 \ne 0` and $`w_1 \ne 0` is a rescaling of a point
+of the chart around $`([0 : 0 : 1], [0 : 1])`. -/
 theorem exists_eq_smul_blownUpPlaneMaxChart {p : (Fin 3 → ℂ) × (Fin 2 → ℂ)}
     (hp : p ∈ blownUpPlane) (h₁ : p.1 2 ≠ 0) (h₂ : p.2 1 ≠ 0) :
     ∃ q : ℂ × ℂ, ∃ c d : ℂ, c ≠ 0 ∧ d ≠ 0 ∧
@@ -362,9 +377,9 @@ theorem exists_eq_smul_blownUpPlaneMaxChart {p : (Fin 3 → ℂ) × (Fin 2 → �
     linear_combination -hp.2.2
   · simp
 
-/-- In the lower pole chart the circle acts linearly with weights `1` normal to the exceptional
-sphere and `-2` along it: up to rescaling of the `ℂ²` coordinate vector by `e^{it}`, the point
-`(u, v)` moves to `(e^{it} u, e^{-2it} v)`. -/
+/-- In the lower pole chart the circle acts linearly with weights $`1` normal to the exceptional
+sphere and $`-2` along it: up to rescaling of the $`\mathbb{C}^2` coordinate vector by $`e^{it}`,
+the point $`(u, v)` moves to $`(e^{it} u, e^{-2it} v)`. -/
 theorem blownUpPlaneCircleAction_lowerPoleChart (t : ℝ) (q : ℂ × ℂ) :
     blownUpPlaneCircleAction t (blownUpPlaneLowerPoleChart q) =
       ((blownUpPlaneLowerPoleChart (exp (t * I) * q.1, exp (-(2 * t * I)) * q.2)).1,
@@ -383,9 +398,9 @@ theorem blownUpPlaneCircleAction_lowerPoleChart (t : ℝ) (q : ℂ × ℂ) :
   · simp [he]
     ring
 
-/-- In the upper pole chart the circle acts linearly with weights `2` along the exceptional
-sphere and `-1` normal to it: up to rescaling of the `ℂ²` coordinate vector by `e^{-it}`, the point
-`(s, w)` moves to `(e^{2it} s, e^{-it} w)`. -/
+/-- In the upper pole chart the circle acts linearly with weights $`2` along the exceptional sphere
+and $`-1` normal to it: up to rescaling of the $`\mathbb{C}^2` coordinate vector by $`e^{-it}`, the
+point $`(s, w)` moves to $`(e^{2it} s, e^{-it} w)`. -/
 theorem blownUpPlaneCircleAction_upperPoleChart (t : ℝ) (q : ℂ × ℂ) :
     blownUpPlaneCircleAction t (blownUpPlaneUpperPoleChart q) =
       ((blownUpPlaneUpperPoleChart (exp (2 * t * I) * q.1, exp (-(t * I)) * q.2)).1,
@@ -437,7 +452,7 @@ theorem blownUpPlaneHeight_minChart (q : ℂ × ℂ) :
       -(1 - ‖q.2‖ ^ 2) / (1 + ‖q.1‖ ^ 2 + ‖q.2‖ ^ 2) - ε * (1 - ‖q.2‖ ^ 2) / (1 + ‖q.2‖ ^ 2) := by
   simp [blownUpPlaneHeight_def]
 
-/-- The height in the chart around `([1 : 0 : 0], [1 : 0])`, as a function of the two chart
+/-- The height in the chart around $`([1 : 0 : 0], [1 : 0])`, as a function of the two chart
 coordinates. -/
 theorem blownUpPlaneHeight_comp_minChart :
     blownUpPlaneHeight ε ∘ blownUpPlaneMinChart = fun q ↦
@@ -449,32 +464,32 @@ theorem blownUpPlaneHeight_maxChart (q : ℂ × ℂ) :
       -(‖q.1‖ ^ 2 - 1) / (‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 + 1) - ε * (‖q.1‖ ^ 2 - 1) / (‖q.1‖ ^ 2 + 1) := by
   simp [blownUpPlaneHeight_def]
 
-/-- The height in the chart around `([0 : 0 : 1], [0 : 1])`, as a function of the two chart
+/-- The height in the chart around $`([0 : 0 : 1], [0 : 1])`, as a function of the two chart
 coordinates. -/
 theorem blownUpPlaneHeight_comp_maxChart :
     blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart = fun q ↦
       -(‖q.1‖ ^ 2 - 1) / (‖q.1‖ ^ 2 + ‖q.2‖ ^ 2 + 1) - ε * (‖q.1‖ ^ 2 - 1) / (‖q.1‖ ^ 2 + 1) :=
   funext blownUpPlaneHeight_maxChart
 
-/-- The height at the lower pole of the exceptional sphere is `-ε`. -/
+/-- The height at the lower pole of the exceptional sphere is $`-\varepsilon`. -/
 @[simp]
 theorem blownUpPlaneHeight_lowerPoleChart_zero :
     blownUpPlaneHeight ε (blownUpPlaneLowerPoleChart 0) = -ε := by
   simp [blownUpPlaneHeight_lowerPoleChart]
 
-/-- The height at the upper pole of the exceptional sphere is `ε`. -/
+/-- The height at the upper pole of the exceptional sphere is {lean}`ε`. -/
 @[simp]
 theorem blownUpPlaneHeight_upperPoleChart_zero :
     blownUpPlaneHeight ε (blownUpPlaneUpperPoleChart 0) = ε := by
   simp [blownUpPlaneHeight_upperPoleChart]
 
-/-- The height at `([1 : 0 : 0], [1 : 0])` is `-1 - ε`. -/
+/-- The height at $`([1 : 0 : 0], [1 : 0])` is $`-1 - \varepsilon`. -/
 @[simp]
 theorem blownUpPlaneHeight_minChart_zero :
     blownUpPlaneHeight ε (blownUpPlaneMinChart 0) = -1 - ε := by
   simp [blownUpPlaneHeight_minChart]
 
-/-- The height at `([0 : 0 : 1], [0 : 1])` is `1 + ε`. -/
+/-- The height at $`([0 : 0 : 1], [0 : 1])` is $`1 + \varepsilon`. -/
 @[simp]
 theorem blownUpPlaneHeight_maxChart_zero :
     blownUpPlaneHeight ε (blownUpPlaneMaxChart 0) = 1 + ε := by
@@ -502,8 +517,8 @@ private theorem contDiffAt_maxProfile :
       ε * (x.1 - 1) / (x.1 + 1)) 0 := by
   fun_prop (disch := simp)
 
-/-! The partial derivatives of the profiles at a point `(a, b)` of squared moduli, `0 ≤ a` and
-`0 ≤ b`, and at the origin. -/
+/-! The partial derivatives of the profiles at a point $`(a, b)` of squared moduli, $`0 \le a` and
+$`0 \le b`, and at the origin. -/
 
 section Profile
 
@@ -654,7 +669,7 @@ private theorem hasDerivAt_maxProfile_snd_zero :
 /-! ### Hessians, nondegeneracy and Morse indices at the fixed points -/
 
 /-- The Hessian of the height at the lower pole of the exceptional sphere, in the lower pole
-chart, is `-2 ‖v₁‖² + 4 ε ‖v₂‖²`. -/
+chart, is $`-2 \|v_1\|^2 + 4 \varepsilon \|v_2\|^2`. -/
 theorem hessianQuadraticForm_blownUpPlaneHeight_comp_lowerPoleChart (v : ℂ × ℂ) :
     hessianQuadraticForm (blownUpPlaneHeight ε ∘ blownUpPlaneLowerPoleChart) 0 v =
       -2 * ‖v.1‖ ^ 2 + 4 * ε * ‖v.2‖ ^ 2 := by
@@ -662,8 +677,8 @@ theorem hessianQuadraticForm_blownUpPlaneHeight_comp_lowerPoleChart (v : ℂ × 
     contDiffAt_lowerProfile hasDerivAt_lowerProfile_fst_zero hasDerivAt_lowerProfile_snd_zero]
   ring
 
-/-- For `ε ≠ 0`, the lower pole of the exceptional sphere is a nondegenerate critical point of
-the height. -/
+/-- For $`\varepsilon \ne 0`, the lower pole of the exceptional sphere is a nondegenerate critical
+point of the height. -/
 theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_lowerPoleChart (hε : ε ≠ 0) :
     IsNondegenerateCriticalPoint (blownUpPlaneHeight ε ∘ blownUpPlaneLowerPoleChart) 0 := by
   rw [blownUpPlaneHeight_comp_lowerPoleChart]
@@ -671,8 +686,8 @@ theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_lowerPoleChart (hε
     hasDerivAt_lowerProfile_fst_zero hasDerivAt_lowerProfile_snd_zero (by norm_num)
     (by simpa using hε)
 
-/-- For `0 ≤ ε`, the height has Morse index `2` at the lower pole of the exceptional sphere: it
-decreases normal to the sphere. -/
+/-- For $`0 \le \varepsilon`, the height has Morse index $`2` at the lower pole of the exceptional
+sphere: it decreases normal to the sphere. -/
 theorem morseIndex_blownUpPlaneHeight_comp_lowerPoleChart (hε : 0 ≤ ε) :
     morseIndex (blownUpPlaneHeight ε ∘ blownUpPlaneLowerPoleChart) 0 = 2 := by
   rw [blownUpPlaneHeight_comp_lowerPoleChart, morseIndex_comp_norm_sq_prod_zero
@@ -680,7 +695,7 @@ theorem morseIndex_blownUpPlaneHeight_comp_lowerPoleChart (hε : 0 ≤ ε) :
   simp [hε, Complex.finrank_real_complex]
 
 /-- The Hessian of the height at the upper pole of the exceptional sphere, in the upper pole
-chart, is `-4 ε ‖v₁‖² + 2 ‖v₂‖²`. -/
+chart, is $`-4 \varepsilon \|v_1\|^2 + 2 \|v_2\|^2`. -/
 theorem hessianQuadraticForm_blownUpPlaneHeight_comp_upperPoleChart (v : ℂ × ℂ) :
     hessianQuadraticForm (blownUpPlaneHeight ε ∘ blownUpPlaneUpperPoleChart) 0 v =
       -4 * ε * ‖v.1‖ ^ 2 + 2 * ‖v.2‖ ^ 2 := by
@@ -688,8 +703,8 @@ theorem hessianQuadraticForm_blownUpPlaneHeight_comp_upperPoleChart (v : ℂ × 
     contDiffAt_upperProfile hasDerivAt_upperProfile_fst_zero hasDerivAt_upperProfile_snd_zero]
   ring
 
-/-- For `ε ≠ 0`, the upper pole of the exceptional sphere is a nondegenerate critical point of
-the height. -/
+/-- For $`\varepsilon \ne 0`, the upper pole of the exceptional sphere is a nondegenerate critical
+point of the height. -/
 theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_upperPoleChart (hε : ε ≠ 0) :
     IsNondegenerateCriticalPoint (blownUpPlaneHeight ε ∘ blownUpPlaneUpperPoleChart) 0 := by
   rw [blownUpPlaneHeight_comp_upperPoleChart]
@@ -697,15 +712,16 @@ theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_upperPoleChart (hε
     hasDerivAt_upperProfile_fst_zero hasDerivAt_upperProfile_snd_zero (by simpa using hε)
     one_ne_zero
 
-/-- For `0 < ε`, the height has Morse index `2` at the upper pole of the exceptional sphere: it
-decreases along the sphere. -/
+/-- For $`0 < \varepsilon`, the height has Morse index $`2` at the upper pole of the exceptional
+sphere: it decreases along the sphere. -/
 theorem morseIndex_blownUpPlaneHeight_comp_upperPoleChart (hε : 0 < ε) :
     morseIndex (blownUpPlaneHeight ε ∘ blownUpPlaneUpperPoleChart) 0 = 2 := by
   rw [blownUpPlaneHeight_comp_upperPoleChart, morseIndex_comp_norm_sq_prod_zero
     contDiffAt_upperProfile hasDerivAt_upperProfile_fst_zero hasDerivAt_upperProfile_snd_zero]
   simp [hε, Complex.finrank_real_complex]
 
-/-- The Hessian of the height at `([1 : 0 : 0], [1 : 0])` is `2 ‖v₁‖² + 4 (1 + ε) ‖v₂‖²`. -/
+/-- The Hessian of the height at $`([1 : 0 : 0], [1 : 0])` is
+$`2 \|v_1\|^2 + 4 (1 + \varepsilon) \|v_2\|^2`. -/
 theorem hessianQuadraticForm_blownUpPlaneHeight_comp_minChart (v : ℂ × ℂ) :
     hessianQuadraticForm (blownUpPlaneHeight ε ∘ blownUpPlaneMinChart) 0 v =
       2 * ‖v.1‖ ^ 2 + 4 * (1 + ε) * ‖v.2‖ ^ 2 := by
@@ -713,8 +729,8 @@ theorem hessianQuadraticForm_blownUpPlaneHeight_comp_minChart (v : ℂ × ℂ) :
     contDiffAt_minProfile hasDerivAt_minProfile_fst_zero hasDerivAt_minProfile_snd_zero]
   ring
 
-/-- For `ε ≠ -1`, the point `([1 : 0 : 0], [1 : 0])` is a nondegenerate critical point of the
-height. -/
+/-- For $`\varepsilon \ne -1`, the point $`([1 : 0 : 0], [1 : 0])` is a nondegenerate critical point
+of the height. -/
 theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_minChart (hε : ε ≠ -1) :
     IsNondegenerateCriticalPoint (blownUpPlaneHeight ε ∘ blownUpPlaneMinChart) 0 := by
   rw [blownUpPlaneHeight_comp_minChart]
@@ -722,7 +738,7 @@ theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_minChart (hε : ε 
     hasDerivAt_minProfile_fst_zero hasDerivAt_minProfile_snd_zero one_ne_zero fun h ↦ hε ?_
   linarith
 
-/-- For `-1 ≤ ε`, the height has Morse index `0` at `([1 : 0 : 0], [1 : 0])`. -/
+/-- For $`-1 \le \varepsilon`, the height has Morse index $`0` at $`([1 : 0 : 0], [1 : 0])`. -/
 theorem morseIndex_blownUpPlaneHeight_comp_minChart (hε : -1 ≤ ε) :
     morseIndex (blownUpPlaneHeight ε ∘ blownUpPlaneMinChart) 0 = 0 := by
   rw [blownUpPlaneHeight_comp_minChart, morseIndex_comp_norm_sq_prod_zero
@@ -730,7 +746,8 @@ theorem morseIndex_blownUpPlaneHeight_comp_minChart (hε : -1 ≤ ε) :
   have : ¬ 2 + 2 * ε < 0 := by linarith
   simp [this]
 
-/-- The Hessian of the height at `([0 : 0 : 1], [0 : 1])` is `-4 (1 + ε) ‖v₁‖² - 2 ‖v₂‖²`. -/
+/-- The Hessian of the height at $`([0 : 0 : 1], [0 : 1])` is
+$`-4 (1 + \varepsilon) \|v_1\|^2 - 2 \|v_2\|^2`. -/
 theorem hessianQuadraticForm_blownUpPlaneHeight_comp_maxChart (v : ℂ × ℂ) :
     hessianQuadraticForm (blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart) 0 v =
       -4 * (1 + ε) * ‖v.1‖ ^ 2 - 2 * ‖v.2‖ ^ 2 := by
@@ -738,8 +755,8 @@ theorem hessianQuadraticForm_blownUpPlaneHeight_comp_maxChart (v : ℂ × ℂ) :
     contDiffAt_maxProfile hasDerivAt_maxProfile_fst_zero hasDerivAt_maxProfile_snd_zero]
   ring
 
-/-- For `ε ≠ -1`, the point `([0 : 0 : 1], [0 : 1])` is a nondegenerate critical point of the
-height. -/
+/-- For $`\varepsilon \ne -1`, the point $`([0 : 0 : 1], [0 : 1])` is a nondegenerate critical point
+of the height. -/
 theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_maxChart (hε : ε ≠ -1) :
     IsNondegenerateCriticalPoint (blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart) 0 := by
   rw [blownUpPlaneHeight_comp_maxChart]
@@ -747,7 +764,7 @@ theorem isNondegenerateCriticalPoint_blownUpPlaneHeight_comp_maxChart (hε : ε 
     hasDerivAt_maxProfile_fst_zero hasDerivAt_maxProfile_snd_zero (fun h ↦ hε ?_) (by norm_num)
   linarith
 
-/-- For `-1 < ε`, the height has Morse index `4` at `([0 : 0 : 1], [0 : 1])`. -/
+/-- For $`-1 < \varepsilon`, the height has Morse index $`4` at $`([0 : 0 : 1], [0 : 1])`. -/
 theorem morseIndex_blownUpPlaneHeight_comp_maxChart (hε : -1 < ε) :
     morseIndex (blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart) 0 = 4 := by
   rw [blownUpPlaneHeight_comp_maxChart, morseIndex_comp_norm_sq_prod_zero
@@ -757,34 +774,35 @@ theorem morseIndex_blownUpPlaneHeight_comp_maxChart (hε : -1 < ε) :
 
 /-! ### Critical points in the charts -/
 
-/-- The centre of the lower pole chart is a critical point of the height, for every `ε`. -/
+/-- The centre of the lower pole chart is a critical point of the height, for every {lean}`ε`. -/
 theorem fderiv_blownUpPlaneHeight_comp_lowerPoleChart_zero :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneLowerPoleChart) 0 = 0 := by
   rw [blownUpPlaneHeight_comp_lowerPoleChart]
   exact fderiv_comp_norm_sq_prod_zero (contDiffAt_lowerProfile.differentiableAt two_ne_zero)
 
-/-- The centre of the upper pole chart is a critical point of the height, for every `ε`. -/
+/-- The centre of the upper pole chart is a critical point of the height, for every {lean}`ε`. -/
 theorem fderiv_blownUpPlaneHeight_comp_upperPoleChart_zero :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneUpperPoleChart) 0 = 0 := by
   rw [blownUpPlaneHeight_comp_upperPoleChart]
   exact fderiv_comp_norm_sq_prod_zero (contDiffAt_upperProfile.differentiableAt two_ne_zero)
 
-/-- The centre of the chart around `([1 : 0 : 0], [1 : 0])` is a critical point of the height, for
-every `ε`. -/
+/-- The centre of the chart around $`([1 : 0 : 0], [1 : 0])` is a critical point of the height, for
+every {lean}`ε`. -/
 theorem fderiv_blownUpPlaneHeight_comp_minChart_zero :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneMinChart) 0 = 0 := by
   rw [blownUpPlaneHeight_comp_minChart]
   exact fderiv_comp_norm_sq_prod_zero (contDiffAt_minProfile.differentiableAt two_ne_zero)
 
-/-- The centre of the chart around `([0 : 0 : 1], [0 : 1])` is a critical point of the height, for
-every `ε`. -/
+/-- The centre of the chart around $`([0 : 0 : 1], [0 : 1])` is a critical point of the height, for
+every {lean}`ε`. -/
 theorem fderiv_blownUpPlaneHeight_comp_maxChart_zero :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart) 0 = 0 := by
   rw [blownUpPlaneHeight_comp_maxChart]
   exact fderiv_comp_norm_sq_prod_zero (contDiffAt_maxProfile.differentiableAt two_ne_zero)
 
-/-- For `0 < ε`, the only critical point of the height in the lower pole chart is its centre: the
-height increases along the exceptional sphere `v`, and at `v = 0` it decreases normal to it. -/
+/-- For $`0 < \varepsilon`, the only critical point of the height in the lower pole chart is its
+centre: the height increases along the exceptional sphere $`v`, and at $`v = 0` it decreases normal
+to it. -/
 theorem fderiv_blownUpPlaneHeight_comp_lowerPoleChart_eq_zero_iff (hε : 0 < ε) (q : ℂ × ℂ) :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneLowerPoleChart) q = 0 ↔ q = 0 := by
   have ha : (0 : ℝ) ≤ ‖q.1‖ ^ 2 := by positivity
@@ -799,8 +817,9 @@ theorem fderiv_blownUpPlaneHeight_comp_lowerPoleChart_eq_zero_iff (hε : 0 < ε)
   rw [h, norm_zero]
   exact div_ne_zero (by norm_num) (by positivity)
 
-/-- For `0 < ε`, the only critical point of the height in the upper pole chart is its centre: the
-height decreases along the exceptional sphere `s`, and at `s = 0` it increases normal to it. -/
+/-- For $`0 < \varepsilon`, the only critical point of the height in the upper pole chart is its
+centre: the height decreases along the exceptional sphere $`s`, and at $`s = 0` it increases normal
+to it. -/
 theorem fderiv_blownUpPlaneHeight_comp_upperPoleChart_eq_zero_iff (hε : 0 < ε) (q : ℂ × ℂ) :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneUpperPoleChart) q = 0 ↔ q = 0 := by
   have ha : (0 : ℝ) ≤ ‖q.1‖ ^ 2 := by positivity
@@ -815,8 +834,8 @@ theorem fderiv_blownUpPlaneHeight_comp_upperPoleChart_eq_zero_iff (hε : 0 < ε)
   rw [h, norm_zero]
   exact div_ne_zero (by norm_num) (by positivity)
 
-/-- For `0 < ε`, the only critical point of the height in the chart around
-`([1 : 0 : 0], [1 : 0])` is its centre. -/
+/-- For $`0 < \varepsilon`, the only critical point of the height in the chart around
+$`([1 : 0 : 0], [1 : 0])` is its centre. -/
 theorem fderiv_blownUpPlaneHeight_comp_minChart_eq_zero_iff (hε : 0 < ε) (q : ℂ × ℂ) :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneMinChart) q = 0 ↔ q = 0 := by
   have ha : (0 : ℝ) ≤ ‖q.1‖ ^ 2 := by positivity
@@ -831,8 +850,8 @@ theorem fderiv_blownUpPlaneHeight_comp_minChart_eq_zero_iff (hε : 0 < ε) (q : 
   rw [h, norm_zero]
   exact div_ne_zero (by norm_num) (by positivity)
 
-/-- For `0 < ε`, the only critical point of the height in the chart around
-`([0 : 0 : 1], [0 : 1])` is its centre. -/
+/-- For $`0 < \varepsilon`, the only critical point of the height in the chart around
+$`([0 : 0 : 1], [0 : 1])` is its centre. -/
 theorem fderiv_blownUpPlaneHeight_comp_maxChart_eq_zero_iff (hε : 0 < ε) (q : ℂ × ℂ) :
     fderiv ℝ (blownUpPlaneHeight ε ∘ blownUpPlaneMaxChart) q = 0 ↔ q = 0 := by
   have ha : (0 : ℝ) ≤ ‖q.1‖ ^ 2 := by positivity

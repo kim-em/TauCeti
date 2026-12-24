@@ -9,40 +9,46 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 public import TauCeti.Geometry.Manifold.Morse.Deformation
 public import TauCeti.Topology.Homotopy.Extension.Pushout
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving an attachment across regular collars
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M`, and write
-`M_t = {f ≤ t}`. Suppose that some space `D` is attached to `M_s` along a closed cofibration
-`A → D` and an attaching map `α : A → M_s`, and that the result is homotopy equivalent to a larger
-sublevel `M_t`, by a homotopy equivalence which is the inclusion on `M_s`. If `a ≤ s` and `t ≤ b`
-and the collars `f⁻¹[a, s]` and `f⁻¹[t, b]` are compact and contain no critical point of `f`, then
-`M_b` is homotopy equivalent to `D` attached to `M_a` along `r ∘ α`, for a retraction `r` of
-`M_s` onto `M_a`, by a homotopy equivalence which is the inclusion on `M_a`
-(`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`).
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M`, and write
+$`M_t = \{f \le t\}`. Suppose that some space $`D` is attached to $`M_s` along a closed cofibration
+$`A \to D` and an attaching map $`\alpha : A \to M_s`, and that the result is homotopy equivalent to
+a larger sublevel $`M_t`, by a homotopy equivalence which is the inclusion on $`M_s`. If $`a \le s`
+and $`t \le b` and the collars $`f^{-1}[a, s]` and $`f^{-1}[t, b]` are compact and contain no
+critical point of $`f`, then $`M_b` is homotopy equivalent to $`D` attached to $`M_a` along
+$`r \circ \alpha`, for a retraction $`r` of $`M_s` onto $`M_a`, by a homotopy equivalence which is
+the inclusion on $`M_a` ({forward}`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`).
 
-This is the common last step of the attachment theorems of Morse and Morse–Bott theory, which
-attach cells or disc bundles along a narrow band around a critical level and then widen the band to
-arbitrary regular levels (`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`, and
-`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle` in the
-namespace `TauCeti.SmoothEmbedding`).
-The inclusion `M_t → M_b` is a homotopy equivalence (`TauCeti.exists_sublevelHomotopyEquiv`); the
-retraction `r` is a homotopy equivalence with homotopy inverse the inclusion
-(`TauCeti.exists_sublevelDeformation`), and attaching along a cofibration is homotopy invariant
-under a change of base (`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`).
+This is the common last step of the attachment theorems of Morse and Morse–Bott theory, which attach
+cells or disc bundles along a narrow band around a critical level and then widen the band to
+arbitrary regular levels
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.Adjunction")}`TauCeti.IsMorse.exists_homotopyEquiv_sigmaDiskAdjunctionSpace`,
+and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Adjunction") (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle)}`IsNondegenerateCriticalSubmanifold.exists_homotopyEquiv_pushout_negativeDiscBundle`
+in the namespace
+{name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Basic")}`TauCeti.SmoothEmbedding`). The
+inclusion $`M_t \to M_b` is a homotopy equivalence ({name}`TauCeti.exists_sublevelHomotopyEquiv`);
+the retraction $`r` is a homotopy equivalence with homotopy inverse the inclusion
+({name}`TauCeti.exists_sublevelDeformation`), and attaching along a cofibration is homotopy
+invariant under a change of base ({name}`ContinuousMap.HomotopyEquiv.exists_homotopyEquiv_pushout`).
 
 ## Main results
 
-* `TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`: an attachment to `M_s`
-  homotopy equivalent to `M_t` moves to an attachment to `M_a` homotopy equivalent to `M_b` across
-  regular collars `f⁻¹[a, s]` and `f⁻¹[t, b]`.
-* `TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction_of_isCompact_preimage_Icc`: the
-  same, for a compact band `f⁻¹[a, b]` whose critical values all lie in `(s, t)`.
+* {forward}`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction`: an attachment to $`M_s`
+  homotopy equivalent to $`M_t` moves to an attachment to $`M_a` homotopy equivalent to $`M_b`
+  across regular collars $`f^{-1}[a, s]` and $`f^{-1}[t, b]`.
+* {forward}`TauCeti.exists_homotopyEquiv_pushout_comp_sublevelRetraction_of_isCompact_preimage_Icc`:
+  the same, for a compact band $`f^{-1}[a, b]` whose critical values all lie in $`(s, t)`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1 and Remark 3.3.
 -/
 
@@ -61,12 +67,13 @@ variable {E H : Type*} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E]
   [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b s t : ℝ}
 
-/-- **Moving an attachment across regular collars.** Let `j : A → D` be an embedding whose image
-has the homotopy extension property, and `α : A → M_s` an attaching map, and suppose that
-`M_s ∪_α D` is homotopy equivalent to `M_t` by a homotopy equivalence which is the inclusion on
-`M_s`. If `a ≤ s` and `t ≤ b` and the collars `f⁻¹[a, s]` and `f⁻¹[t, b]` are compact and contain
-no critical point of `f`, there is a retraction `r` of `M_s` onto `M_a` such that `M_a ∪_{r ∘ α} D`
-is homotopy equivalent to `M_b` by a homotopy equivalence which is the inclusion on `M_a`. -/
+/-- *Moving an attachment across regular collars.* Let $`j : A \to D` be an embedding whose image
+has the homotopy extension property, and $`\alpha : A \to M_s` an attaching map, and suppose that
+$`M_s \cup_\alpha D` is homotopy equivalent to $`M_t` by a homotopy equivalence which is the
+inclusion on $`M_s`. If $`a \le s` and $`t \le b` and the collars $`f^{-1}[a, s]` and
+$`f^{-1}[t, b]` are compact and contain no critical point of {lean}`f`, there is a retraction $`r`
+of $`M_s` onto $`M_a` such that $`M_a \cup_{r \circ \alpha} D` is homotopy equivalent to $`M_b` by a
+homotopy equivalence which is the inclusion on $`M_a`. -/
 theorem exists_homotopyEquiv_pushout_comp_sublevelRetraction (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (has : a ≤ s) (hcas : IsCompact (f ⁻¹' Icc a s))
     (hregas : ∀ x, a ≤ f x → f x ≤ s → mfderiv I 𝓘(ℝ) f x ≠ 0) (htb : t ≤ b)
@@ -102,13 +109,13 @@ theorem exists_homotopyEquiv_pushout_comp_sublevelRetraction (hf : ContMDiff I �
     he]
   simp [er]
 
-/-- **Moving an attachment across the regular collars of a compact band.** Let `j : A → D` be an
-embedding whose image has the homotopy extension property, and `α : A → M_s` an attaching map, and
-suppose that `M_s ∪_α D` is homotopy equivalent to `M_t` by a homotopy equivalence which is the
-inclusion on `M_s`. If `a ≤ s ≤ t ≤ b`, the band `f⁻¹[a, b]` is compact and every critical point
-of `f` in it has value in `(s, t)`, there is a retraction `r` of `M_s` onto `M_a` such that
-`M_a ∪_{r ∘ α} D` is homotopy equivalent to `M_b` by a homotopy equivalence which is the inclusion
-on `M_a`. -/
+/-- *Moving an attachment across the regular collars of a compact band.* Let $`j : A \to D` be an
+embedding whose image has the homotopy extension property, and $`\alpha : A \to M_s` an attaching
+map, and suppose that $`M_s \cup_\alpha D` is homotopy equivalent to $`M_t` by a homotopy
+equivalence which is the inclusion on $`M_s`. If $`a \le s \le t \le b`, the band $`f^{-1}[a, b]` is
+compact and every critical point of {lean}`f` in it has value in $`(s, t)`, there is a retraction
+$`r` of $`M_s` onto $`M_a` such that $`M_a \cup_{r \circ \alpha} D` is homotopy equivalent to $`M_b`
+by a homotopy equivalence which is the inclusion on $`M_a`. -/
 theorem exists_homotopyEquiv_pushout_comp_sublevelRetraction_of_isCompact_preimage_Icc
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (has : a ≤ s) (hst : s ≤ t) (htb : t ≤ b)
     (hcompact : IsCompact (f ⁻¹' Icc a b))

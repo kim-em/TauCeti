@@ -7,31 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Flow
 import TauCeti.Dynamics.Flow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-gradients in dimension zero
 
-Let `M` be a manifold modelled on a zero-dimensional space `E`, that is, a discrete set of points.
-Every function on `M` is a Morse function whose critical points are all the points of `M`
-(`TauCeti.isMorse_of_subsingleton`, `TauCeti.criticalPoints_eq_univ_of_subsingleton`). This file
-describes the pseudo-gradients of these functions and their flows, the finite point model on which
-Morse homology and the Morse cup product are computed in dimension zero.
+Let $`M` be a manifold modelled on a zero-dimensional space $`E`, that is, a discrete set of points.
+Every function on $`M` is a Morse function whose critical points are all the points of $`M`
+({name}`TauCeti.isMorse_of_subsingleton`, {name}`TauCeti.criticalPoints_eq_univ_of_subsingleton`).
+This file describes the pseudo-gradients of these functions and their flows, the finite point model
+on which Morse homology and the Morse cup product are computed in dimension zero.
 
-Every vector field on `M` is a pseudo-gradient adapted to every function
-(`TauCeti.isAdaptedPseudoGradient_of_subsingleton`): the tangent spaces are zero, so the conditions
-on the derivative of the function and on the field in a Morse chart hold trivially. When `M` is
-compact, the flow of a pseudo-gradient is the identity, since every flow on a discrete space is
-(`Flow.eq_id_of_discreteTopology`), so the stable and the unstable manifold of a point are the point
-itself.
+Every vector field on $`M` is a pseudo-gradient adapted to every function
+({forward}`TauCeti.isAdaptedPseudoGradient_of_subsingleton`): the tangent spaces are zero, so the
+conditions on the derivative of the function and on the field in a Morse chart hold trivially. When
+$`M` is compact, the flow of a pseudo-gradient is the identity, since every flow on a discrete space
+is ({name}`Flow.eq_id_of_discreteTopology`), so the stable and the unstable manifold of a point are
+the point itself.
 
 ## Main declarations
 
-* `TauCeti.isAdaptedPseudoGradient_of_subsingleton`: in dimension zero every vector field is a
-  pseudo-gradient adapted to every function.
-* `TauCeti.IsAdaptedPseudoGradient.flow_eq_id_of_subsingleton`: the flow is the identity.
-* `TauCeti.IsAdaptedPseudoGradient.stableSet_flow_of_subsingleton`,
-  `TauCeti.IsAdaptedPseudoGradient.unstableSet_flow_of_subsingleton`: the stable and unstable
-  manifolds are points.
+* {forward}`TauCeti.isAdaptedPseudoGradient_of_subsingleton`: in dimension zero every vector field
+  is a pseudo-gradient adapted to every function.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.flow_eq_id_of_subsingleton`: the flow is the identity.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.stableSet_flow_of_subsingleton`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.unstableSet_flow_of_subsingleton`: the stable and
+  unstable manifolds are points.
 -/
 
 public section
@@ -43,10 +46,11 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **In dimension zero every vector field is an adapted pseudo-gradient.** On a manifold modelled
-on a zero-dimensional space, every vector field `X` is a pseudo-gradient adapted to every function
-`f`: the manifold is discrete, so `X` is smooth, every point is a critical point of the Morse
-function `f`, and in a Morse chart both sides of the linearity condition live in the zero space. -/
+/-- *In dimension zero every vector field is an adapted pseudo-gradient.* On a manifold modelled on
+a zero-dimensional space, every vector field {lean}`X` is a pseudo-gradient adapted to every
+function {lean}`f`: the manifold is discrete, so {lean}`X` is smooth, every point is a critical
+point of the Morse function {lean}`f`, and in a Morse chart both sides of the linearity condition
+live in the zero space. -/
 theorem isAdaptedPseudoGradient_of_subsingleton [Subsingleton E] (f : M → ℝ)
     (X : (x : M) → TangentSpace 𝓘(ℝ, E) x) : IsAdaptedPseudoGradient f X where
   contMDiff :=
@@ -69,7 +73,7 @@ section Flow
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **In dimension zero the flow of a pseudo-gradient is the identity**: the manifold is
+/-- *In dimension zero the flow of a pseudo-gradient is the identity*: the manifold is
 discrete. -/
 theorem flow_eq_id_of_subsingleton : hX.flow = Flow.id ℝ M :=
   have : DiscreteTopology M := ChartedSpace.discreteTopology E M

@@ -9,69 +9,77 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Count
 public import TauCeti.Topology.Homotopy.LusternikSchnirelmann.CupLength
 import TauCeti.Geometry.Manifold.LocallyContractible
 import TauCeti.Geometry.Manifold.Morse.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lusternik–Schnirelmann bound on critical points
 
-A smooth function `f` on a compact boundaryless manifold `M` has at least as many critical points
-as the unnormalized Lusternik–Schnirelmann category of `M`:
-`lsCategoryCount M univ ≤ totalCriticalCount I f`
-(`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`). No nondegeneracy is assumed. Points are
-counted, not critical values, and an infinite critical set has count `⊤`. For nonempty `M`, whose
-normalized category is `cat M = lsCategoryCount M univ - 1`, this says that `f` has at least
-`cat M + 1` critical points. When `f` has finitely many critical points, `M` therefore has a
-categorical cover by exactly that many open sets
-(`TauCeti.nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq`).
+A smooth function $`f` on a compact boundaryless manifold $`M` has at least as many critical points
+as the unnormalized Lusternik–Schnirelmann category of $`M`:
+$`\operatorname{lsCategoryCount}(M, \mathrm{univ}) \le \operatorname{totalCriticalCount}(I, f)`
+({forward}`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`). No nondegeneracy is assumed. Points
+are counted, not critical values, and an infinite critical set has count {lean}`(⊤ : ℕ∞)`. For
+nonempty $`M`, whose normalized category is
+$`\operatorname{cat}(M) = \operatorname{lsCategoryCount}(M, \mathrm{univ}) - 1`, this says that $`f`
+has at least $`\operatorname{cat}(M) + 1` critical points. When $`f` has finitely many critical
+points, $`M` therefore has a categorical cover by exactly that many open sets
+({forward}`TauCeti.nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq`).
 
-The bound is proved on the sublevels `{f ≤ t}`, by induction over the critical values
-(`TauCeti.lsCategoryCount_sublevel_le_encard`). Across a compact band without critical points the
-count of the sublevel does not grow (`TauCeti.lsCategoryCount_sublevel_le_of_band`): a deformation
-of `M` along a descending flow carries the upper sublevel into the lower one. Across a critical
-level `c` the deformation of `TauCeti.exists_criticalLevelDeformation` carries `{f ≤ c + ε}` into
-`{f < c - ε} ∪ U`, for any open `U` containing the critical points of a band around `c`. Since a
-manifold is locally contractible, `U` can be taken to be a union of one categorical open set per
-critical point, so the count grows by at most the number of critical points in the band
-(`TauCeti.exists_lsCategoryCount_sublevel_le_add`).
+The bound is proved on the sublevels $`\{f \le t\}`, by induction over the critical values
+({forward}`TauCeti.lsCategoryCount_sublevel_le_encard`). Across a compact band without critical
+points the count of the sublevel does not grow
+({forward}`TauCeti.lsCategoryCount_sublevel_le_of_band`): a deformation of $`M` along a descending
+flow carries the upper sublevel into the lower one. Across a critical level $`c` the deformation of
+{name}`TauCeti.exists_criticalLevelDeformation` carries $`\{f \le c + \varepsilon\}` into
+$`\{f < c - \varepsilon\} \cup U`, for any open $`U` containing the critical points of a band around
+$`c`. Since a manifold is locally contractible, $`U` can be taken to be a union of one categorical
+open set per critical point, so the count grows by at most the number of critical points in the band
+({forward}`TauCeti.exists_lsCategoryCount_sublevel_le_add`).
 
-The bound also holds one compact open part at a time: the count of a compact open subset `C`, such
-as a connected component of a compact manifold, is at most the number of critical points of `f` in
-`C` (`TauCeti.lsCategoryCount_univ_le_encard_criticalPoints_inter`), since `C` is itself a compact
-boundaryless manifold on which the critical points of the restriction of `f` are those of `f`. A
-compact manifold has finitely many components. Their Lusternik–Schnirelmann counts add up to the
-count of `M` (`TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents`) and their numbers of
-critical points add up to that of `f`
-(`TauCeti.totalCriticalCount_eq_finsum_connectedComponents`), so summing these bounds over the
-components recovers the bound for `M`. In dimension zero the bound is an equality, both sides
-being the number of points of `M`
-(`TauCeti.lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton`).
+The bound also holds one compact open part at a time: the count of a compact open subset $`C`, such
+as a connected component of a compact manifold, is at most the number of critical points of $`f` in
+$`C` ({forward}`TauCeti.lsCategoryCount_univ_le_encard_criticalPoints_inter`), since $`C` is itself
+a compact boundaryless manifold on which the critical points of the restriction of $`f` are those of
+$`f`. A compact manifold has finitely many components. Their Lusternik–Schnirelmann counts add up to
+the count of $`M` ({name}`TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents`) and their
+numbers of critical points add up to that of $`f`
+({name}`TauCeti.totalCriticalCount_eq_finsum_connectedComponents`), so summing these bounds over the
+components recovers the bound for $`M`. In dimension zero the bound is an equality, both sides being
+the number of points of $`M`
+({forward}`TauCeti.lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton`).
 
 Combined with the cup-length lower bound for the Lusternik–Schnirelmann category, on a nonempty
-compact manifold every smooth function has at least `lsCupLength M R + 1` critical points, for any
-commutative ring `R` (`TauCeti.lsCupLength_add_one_le_totalCriticalCount`).
+compact manifold every smooth function has at least $`\operatorname{lsCupLength}(M, R) + 1` critical
+points, for any commutative ring $`R`
+({forward}`TauCeti.lsCupLength_add_one_le_totalCriticalCount`).
 
 ## Main declarations
 
-* `TauCeti.lsCategoryCount_sublevel_le_of_band`: the count of `{f ≤ b}` is at most that of
-  `{f ≤ a}` when `f⁻¹[a, b]` is compact and has no critical points.
-* `TauCeti.exists_lsCategoryCount_sublevel_le_add`: the count of `{f ≤ c + ε}` exceeds that of
-  `{f ≤ c - ε}` by at most the number of critical points in a compact band around `c`.
-* `TauCeti.lsCategoryCount_sublevel_le_encard`: the count of `{f ≤ t}` is at most the number of
-  critical points in `{f ≤ t}`.
-* `TauCeti.lsCategoryCount_univ_le_totalCriticalCount`: the Lusternik–Schnirelmann theorem on a
-  compact manifold.
-* `TauCeti.nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq`: a categorical cover of `M`
-  by as many open sets as `f` has critical points.
-* `TauCeti.lsCategoryCount_univ_le_encard_criticalPoints_inter`: the same bound for a compact open
-  part of `M`, such as a connected component of a compact manifold.
-* `TauCeti.lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton`: equality in dimension
-  zero.
-* `TauCeti.lsCupLength_add_one_le_totalCriticalCount`: the cup-length bound on critical points.
+* {forward}`TauCeti.lsCategoryCount_sublevel_le_of_band`: the count of $`\{f \le b\}` is at most
+  that of $`\{f \le a\}` when $`f^{-1}[a, b]` is compact and has no critical points.
+* {forward}`TauCeti.exists_lsCategoryCount_sublevel_le_add`: the count of
+  $`\{f \le c + \varepsilon\}` exceeds that of $`\{f \le c - \varepsilon\}` by at most the number of
+  critical points in a compact band around $`c`.
+* {forward}`TauCeti.lsCategoryCount_sublevel_le_encard`: the count of $`\{f \le t\}` is at most the
+  number of critical points in $`\{f \le t\}`.
+* {forward}`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`: the Lusternik–Schnirelmann theorem
+  on a compact manifold.
+* {forward}`TauCeti.nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq`: a categorical cover
+  of $`M` by as many open sets as $`f` has critical points.
+* {forward}`TauCeti.lsCategoryCount_univ_le_encard_criticalPoints_inter`: the same bound for a
+  compact open part of $`M`, such as a connected component of a compact manifold.
+* {forward}`TauCeti.lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton`: equality in
+  dimension zero.
+* {forward}`TauCeti.lsCupLength_add_one_le_totalCriticalCount`: the cup-length bound on critical
+  points.
 
 ## References
 
-* L. Lusternik and L. Schnirelmann, *Méthodes topologiques dans les problèmes variationnels*,
+* L. Lusternik and L. Schnirelmann, _Méthodes topologiques dans les problèmes variationnels_,
   Hermann, Paris, 1934.
-* O. Cornea, G. Lupton, J. Oprea and D. Tanré, *Lusternik–Schnirelmann Category*, Mathematical
+* O. Cornea, G. Lupton, J. Oprea and D. Tanré, _Lusternik–Schnirelmann Category_, Mathematical
   Surveys and Monographs 103, American Mathematical Society, 2003, Chapter 1.
 -/
 
@@ -87,8 +95,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ}
 
-/-- If `f` has finitely many critical points in `{f ≤ b}` and `c < b`, then for some `δ > 0` with
-`c + δ ≤ b` every critical point of `f` in the band `f⁻¹[c - δ, c + δ]` lies on the level `c`. -/
+/-- If {lean}`f` has finitely many critical points in $`\{f \le b\}` and $`c < b`, then for some
+$`\delta > 0` with $`c + \delta \le b` every critical point of {lean}`f` in the band
+$`f^{-1}[c - \delta, c + \delta]` lies on the level {lean}`c`. -/
 private theorem exists_pos_criticalPoints_inter_band_subset {b c : ℝ} (hcb : c < b)
     (hfin : (criticalPoints I f ∩ {x | f x ≤ b}).Finite) :
     ∃ δ > 0, c + δ ≤ b ∧ criticalPoints I f ∩ f ⁻¹' Icc (c - δ) (c + δ) ⊆ f ⁻¹' {c} := by
@@ -105,10 +114,10 @@ private theorem exists_pos_criticalPoints_inter_band_subset {b c : ℝ} (hcb : c
   rw [Metric.mem_ball, Real.dist_eq, abs_sub_lt_iff]
   constructor <;> linarith
 
-/-- **The Lusternik–Schnirelmann count in dimension zero.** On a manifold modelled on a
-zero-dimensional space `E` every point is critical and every subset is open, so the
-Lusternik–Schnirelmann count of `M` equals the number of critical points of any function `f`: both
-are the number of points of `M`, possibly `⊤`. -/
+/-- *The Lusternik–Schnirelmann count in dimension zero.* On a manifold modelled on a
+zero-dimensional space {lean}`E` every point is critical and every subset is open, so the
+Lusternik–Schnirelmann count of {lean}`M` equals the number of critical points of any function
+{lean}`f`: both are the number of points of {lean}`M`, possibly {lean}`(⊤ : ℕ∞)`. -/
 theorem lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton [Subsingleton E] :
     lsCategoryCount M univ = totalCriticalCount I f := by
   have : Subsingleton H := I.injective.subsingleton
@@ -117,9 +126,9 @@ theorem lsCategoryCount_univ_eq_totalCriticalCount_of_subsingleton [Subsingleton
 
 variable [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [IsManifold I ∞ M]
 
-/-- **No growth across a band without critical points.** If `f` is smooth and the band
-`f⁻¹[a, b]` is compact and contains no critical point of `f`, then the Lusternik–Schnirelmann count
-of the sublevel `{f ≤ b}` is at most that of `{f ≤ a}`. -/
+/-- *No growth across a band without critical points.* If {lean}`f` is smooth and the band
+$`f^{-1}[a, b]` is compact and contains no critical point of {lean}`f`, then the
+Lusternik–Schnirelmann count of the sublevel $`\{f \le b\}` is at most that of $`\{f \le a\}`. -/
 theorem lsCategoryCount_sublevel_le_of_band (hf : ContMDiff I 𝓘(ℝ) ∞ f) {a b : ℝ}
     (hcompact : IsCompact (f ⁻¹' Icc a b))
     (hcrit : ∀ x, a ≤ f x → f x ≤ b → x ∉ criticalPoints I f) :
@@ -128,10 +137,11 @@ theorem lsCategoryCount_sublevel_le_of_band (hf : ContMDiff I 𝓘(ℝ) ∞ f) {
     mt mem_criticalPoints_iff_mfderiv_eq_zero.mpr (hcrit x ha hb)
   exact lsCategoryCount_le_of_deformation Φ h0 fun x hx ↦ (h1 x hx).le
 
-/-- **Crossing a critical level.** If `f` is smooth and the band `f⁻¹[c - δ, c + δ]`, `δ > 0`, is
-compact, then for some `0 < ε < δ` the Lusternik–Schnirelmann count of `{f ≤ c + ε}` exceeds that
-of `{f ≤ c - ε}` by at most the number of critical points of `f` in the band. The critical points
-may be degenerate. -/
+/-- *Crossing a critical level.* If {lean}`f` is smooth and the band
+$`f^{-1}[c - \delta, c + \delta]`, $`\delta > 0`, is compact, then for some
+$`0 < \varepsilon < \delta` the Lusternik–Schnirelmann count of $`\{f \le c + \varepsilon\}` exceeds
+that of $`\{f \le c - \varepsilon\}` by at most the number of critical points of {lean}`f` in the
+band. The critical points may be degenerate. -/
 theorem exists_lsCategoryCount_sublevel_le_add (hf : ContMDiff I 𝓘(ℝ) ∞ f) {c δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε < δ ∧ lsCategoryCount M {x | f x ≤ c + ε} ≤
@@ -150,10 +160,10 @@ theorem exists_lsCategoryCount_sublevel_le_add (hf : ContMDiff I 𝓘(ℝ) ∞ f
     _ ≤ lsCategoryCount M {x | f x < c - ε} + lsCategoryCount M U := lsCategoryCount_union_le
     _ ≤ _ := add_le_add (lsCategoryCount_mono fun x (hx : f x < c - ε) ↦ hx.le) hU
 
-/-- **The Lusternik–Schnirelmann bound on sublevels.** Let `f` be smooth and `t < b`, and suppose
-that the sublevel `{f ≤ b}` is compact and contains only finitely many critical points of `f`. Then
-the Lusternik–Schnirelmann count of `{f ≤ t}` is at most the number of critical points of `f` in
-`{f ≤ t}`. The critical points may be degenerate. -/
+/-- *The Lusternik–Schnirelmann bound on sublevels.* Let {lean}`f` be smooth and $`t < b`, and
+suppose that the sublevel $`\{f \le b\}` is compact and contains only finitely many critical points
+of {lean}`f`. Then the Lusternik–Schnirelmann count of $`\{f \le t\}` is at most the number of
+critical points of {lean}`f` in $`\{f \le t\}`. The critical points may be degenerate. -/
 theorem lsCategoryCount_sublevel_le_encard (hf : ContMDiff I 𝓘(ℝ) ∞ f) {t b : ℝ} (htb : t < b)
     (hb : IsCompact {x | f x ≤ b}) (hfin : (criticalPoints I f ∩ {x | f x ≤ b}).Finite) :
     lsCategoryCount M {x | f x ≤ t} ≤ (criticalPoints I f ∩ {x | f x ≤ t}).encard := by
@@ -214,10 +224,10 @@ theorem lsCategoryCount_sublevel_le_encard (hf : ContMDiff I 𝓘(ℝ) ∞ f) {t
       hstep
     _ ≤ _ := (add_le_add hbelow le_rfl).trans hcount
 
-/-- **The Lusternik–Schnirelmann theorem.** On a compact boundaryless manifold `M`, the
-Lusternik–Schnirelmann count of `M` is at most the number of critical points of any smooth
-function on `M`. The critical points may be degenerate; if there are infinitely many, their count
-is `⊤`. -/
+/-- *The Lusternik–Schnirelmann theorem.* On a compact boundaryless manifold {lean}`M`, the
+Lusternik–Schnirelmann count of {lean}`M` is at most the number of critical points of any smooth
+function on {lean}`M`. The critical points may be degenerate; if there are infinitely many, their
+count is {lean}`(⊤ : ℕ∞)`. -/
 theorem lsCategoryCount_univ_le_totalCriticalCount [CompactSpace M]
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) : lsCategoryCount M univ ≤ totalCriticalCount I f := by
   cases (criticalPoints I f).finite_or_infinite with
@@ -228,10 +238,10 @@ theorem lsCategoryCount_univ_le_totalCriticalCount [CompactSpace M]
     simpa [hu, totalCriticalCount_def] using lsCategoryCount_sublevel_le_encard hf (lt_add_one t)
       (isClosed_le hf.continuous continuous_const).isCompact (hfin.subset inter_subset_left)
 
-/-- **A categorical cover by as many open sets as critical points.** If a smooth function `f` on a
-compact boundaryless manifold `M` has exactly `n` critical points, then `M` is covered by `n` open
-sets each of whose inclusions into `M` is nullhomotopic. The critical points may be degenerate,
-and `M` may be empty, in which case `n = 0`. -/
+/-- *A categorical cover by as many open sets as critical points.* If a smooth function {lean}`f` on
+a compact boundaryless manifold {lean}`M` has exactly {lean}`n` critical points, then {lean}`M` is
+covered by {lean}`n` open sets each of whose inclusions into {lean}`M` is nullhomotopic. The
+critical points may be degenerate, and {lean}`M` may be empty, in which case $`n = 0`. -/
 theorem nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq [CompactSpace M]
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) {n : ℕ} (hn : totalCriticalCount I f = n) :
     Nonempty (LSCategoricalCover M univ n) := by
@@ -242,16 +252,17 @@ theorem nonempty_lsCategoricalCover_univ_of_totalCriticalCount_eq [CompactSpace 
   | inr _ =>
     exact nonempty_lsCategoricalCover_iff.mpr (hn ▸ lsCategoryCount_univ_le_totalCriticalCount hf)
 
-/-- **The Lusternik–Schnirelmann bound on a compact open part.** If `C` is a compact open subset
-of a boundaryless manifold `M`, for instance a connected component of a compact manifold, then the
-Lusternik–Schnirelmann count of `C`, as a space in its own right, is at most the number of critical
-points in `C` of a function `f` that is smooth on `C`. The critical points may be degenerate; if
-there are infinitely many in `C`, their count is `⊤`.
+/-- *The Lusternik–Schnirelmann bound on a compact open part.* If {lean}`C` is a compact open subset
+of a boundaryless manifold {lean}`M`, for instance a connected component of a compact manifold, then
+the Lusternik–Schnirelmann count of {lean}`C`, as a space in its own right, is at most the number of
+critical points in {lean}`C` of a function {lean}`f` that is smooth on {lean}`C`. The critical
+points may be degenerate; if there are infinitely many in {lean}`C`, their count is
+{lean}`(⊤ : ℕ∞)`.
 
-Summed over the finitely many components of a compact manifold `M`, using
-`TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents` and
-`TauCeti.totalCriticalCount_eq_finsum_connectedComponents`, these bounds recover
-`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`. -/
+Summed over the finitely many components of a compact manifold {lean}`M`, using
+{name}`TauCeti.lsCategoryCount_univ_eq_finsum_connectedComponents` and
+{name}`TauCeti.totalCriticalCount_eq_finsum_connectedComponents`, these bounds recover
+{name}`TauCeti.lsCategoryCount_univ_le_totalCriticalCount`. -/
 theorem lsCategoryCount_univ_le_encard_criticalPoints_inter {C : Set M}
     (hf : ContMDiffOn I 𝓘(ℝ) ∞ f C) (hCo : IsOpen C) (hCc : IsCompact C) :
     lsCategoryCount C univ ≤ (criticalPoints I f ∩ C).encard := by
@@ -263,10 +274,10 @@ theorem lsCategoryCount_univ_le_encard_criticalPoints_inter {C : Set M}
   -- The open submanifold `U` has carrier `C` by construction, so `↥U` is the subtype `↥C`.
   exact h
 
-/-- **The cup-length bound on critical points.** On a nonempty compact boundaryless manifold `M`,
-every smooth function has at least `lsCupLength M R + 1` critical points, for every commutative
-ring `R` in the universe of `M`. The critical points may be degenerate; if there are infinitely
-many, their count is `⊤`. -/
+/-- *The cup-length bound on critical points.* On a nonempty compact boundaryless manifold
+{lean}`M`, every smooth function has at least {lean}`lsCupLength M R + 1` critical points, for every
+commutative ring {lean}`R` in the universe of {lean}`M`. The critical points may be degenerate; if
+there are infinitely many, their count is {lean}`(⊤ : ℕ∞)`. -/
 theorem lsCupLength_add_one_le_totalCriticalCount [CompactSpace M] [Nonempty M] (R : Type _)
     [CommRing R] (hf : ContMDiff I 𝓘(ℝ) ∞ f) : lsCupLength M R + 1 ≤ totalCriticalCount I f :=
   lsCupLength_add_one_le_lsCategoryCount_univ.trans (lsCategoryCount_univ_le_totalCriticalCount hf)

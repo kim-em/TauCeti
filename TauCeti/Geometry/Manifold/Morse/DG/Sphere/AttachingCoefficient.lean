@@ -8,50 +8,57 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Suspension
 public import TauCeti.Geometry.Manifold.Morse.DG.Sphere.PathLoop
 public import TauCeti.Geometry.Manifold.Morse.Sphere.Sweep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Barraud–Cornea entry of the sphere is a unit multiple of the attaching cycle
 
-Let `X` be a pseudo-gradient adapted to the height function on the unit sphere `Sⁿ`, `n = m + 2`,
-with north pole `p` and south pole `q`, and let `S` be a twisting chain system on its trajectory
-spaces. The Barraud–Cornea cocycle of `S`, evaluated into the Moore loops at the pole `b` of the CW
-structure through a map `θ : Sⁿ → Sⁿ` sending both critical points to `b`, has a single entry, an
-`(n - 1)`-cycle of the loops. It is homologous to `a x` for some scalar `a` and the attaching cycle
-`x` of the top cell
-(`TauCeti.IsAdaptedPseudoGradient.exists_smul_sphereAttachingChain_add_eq_barraudCorneaCocycle_m`).
-This file proves that `a` is a unit as soon as `θ` is homotopic to the identity and the chain of `S`
-on the trajectory space `L(p, q) ≅ Sⁿ⁻¹` represents a class generating its local homology at some
-trajectory, as a fundamental class does
-(`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`). So the DG Morse
-homology of the sphere with coefficients in the chains on its Moore loops, the DG local system of
-the path fibration, is the homology of a point, with no hypothesis on the coefficient
-(`isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic` and
-`dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`).
+Let $`X` be a pseudo-gradient adapted to the height function on the unit sphere $`S^n`,
+$`n = m + 2`, with north pole $`p` and south pole $`q`, and let $`S` be a twisting chain system on
+its trajectory spaces. The Barraud–Cornea cocycle of $`S`, evaluated into the Moore loops at the
+pole $`b` of the CW structure through a map $`\theta : S^n \to S^n` sending both critical points to
+$`b`, has a single entry, an $`(n - 1)`-cycle of the loops. It is homologous to $`a x` for some
+scalar $`a` and the attaching cycle $`x` of the top cell
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_smul_sphereAttachingChain_add_eq_barraudCorneaCocycle_m`).
+This file proves that $`a` is a unit as soon as $`\theta` is homotopic to the identity and the chain
+of $`S` on the trajectory space $`L(p, q) \cong S^{n-1}` represents a class generating its local
+homology at some trajectory, as a fundamental class does
+({forward}`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`). So the DG
+Morse homology of the sphere with coefficients in the chains on its Moore loops, the DG local system
+of the path fibration, is the homology of a point, with no hypothesis on the coefficient
+({forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic)}`isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic)}`dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`).
 
-The coefficient `a` is read off by the homology suspension `H_{n-1}(Ω_b Sⁿ) ⟶ Hₙ(Sⁿ, {b})`: the
-class of the entry is `a [x]` exactly when minus the sweep of its loops represents `a [χ]`, for the
-characteristic cube `χ` of the top cell
-(`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`). The loops
-of the entry are the trajectories, parametrized by the height and mapped by `θ`, so their sweep is
-the sweep `(t, w) ↦ w(t)` of the trajectories followed by `θ`, chain by chain
-(`TauCeti.IsAdaptedPseudoGradient.map_endpoint_cone_map_eq_cast_map_crossProduct`). The sweep of a
-fundamental class generates `Hₙ(Sⁿ, {p, q})`
-(`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`), and `θ`,
-homotopic to the identity, carries generators of `Hₙ(Sⁿ, {p, q})` to generators of `Hₙ(Sⁿ, {b})`
-(`TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`). So `a [χ]` generates
-`Hₙ(Sⁿ, {b}) ≅ k`, and `a` is a unit.
+The coefficient $`a` is read off by the homology suspension
+$`H_{n-1}(\Omega_b S^n) \to H_n(S^n, \{b\})`: the class of the entry is $`a [x]` exactly when minus
+the sweep of its loops represents $`a [\chi]`, for the characteristic cube $`\chi` of the top cell
+({name}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`). The
+loops of the entry are the trajectories, parametrized by the height and mapped by $`\theta`, so
+their sweep is the sweep $`(t, w) \mapsto w(t)` of the trajectories followed by $`\theta`, chain by
+chain ({forward}`TauCeti.IsAdaptedPseudoGradient.map_endpoint_cone_map_eq_cast_map_crossProduct`).
+The sweep of a fundamental class generates $`H_n(S^n, \{p, q\})`
+({name}`TauCeti.IsAdaptedPseudoGradient.span_homologyMap_sphereHeightCubeSweep_poles_eq_top`), and
+$`\theta`, homotopic to the identity, carries generators of $`H_n(S^n, \{p, q\})` to generators of
+$`H_n(S^n, \{b\})` ({name}`TauCeti.span_homologyMap_ofSubsetMap_eq_top_of_homotopic`). So
+$`a [\chi]` generates $`H_n(S^n, \{b\}) \cong k`, and $`a` is a unit.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.map_endpoint_cone_map_eq_cast_map_crossProduct`: the sweep of
-  the loops of an evaluated chain of trajectories is the sweep of the trajectories followed by `θ`.
-* `TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`: the coefficient
-  of the Barraud–Cornea entry on the attaching cycle is a unit.
-* `isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic` and
-  `dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`, in the namespace
-  `TauCeti.IsAdaptedPseudoGradient`: the DG Morse homology of the sphere with coefficients in the
-  chains on its Moore loops is `k` in degree `0` and vanishes in every other degree.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.map_endpoint_cone_map_eq_cast_map_crossProduct`: the
+  sweep of the loops of an evaluated chain of trajectories is the sweep of the trajectories followed
+  by $`\theta`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`: the
+  coefficient of the Barraud–Cornea entry on the attaching cycle is a unit.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic)}`isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic)}`dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`,
+  in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`: the DG Morse homology of the sphere with
+  coefficients in the chains on its Moore loops is $`k` in degree $`0` and vanishes in every other
+  degree.
 
 ## References
 
@@ -60,7 +67,7 @@ homotopic to the identity, carries generators of `Hₙ(Sⁿ, {p, q})` to generat
   sphere).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 5 and 7.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter IV.
 -/
 
@@ -84,12 +91,12 @@ variable {ι : Type} [Fintype ι] {m : ℕ}
   (hdense : Ioo (sphereHeight v (-v)) (sphereHeight v v) ⊆ closure (range c))
   {Y : Type} [TopologicalSpace Y] (θ : C(sphere (0 : EuclideanSpace ℝ ι) 1, Y))
 
-/-- **The sweep of the loops of an evaluated cube of trajectories.** Let `e` send each trajectory
-`w` from the north to the south pole to a Moore path from `y₀` whose path is the trajectory,
-parametrized by the height, mapped by `θ`. For a cube `s` of trajectories, the end points of the
-cone on `e ∘ s` along the truncation of Moore paths form the cube `(t, d) ↦ θ (s d (t))`: the
-sweep of the trajectories followed by `θ`, read on the cross product of the identity path with
-`s`. -/
+/-- *The sweep of the loops of an evaluated cube of trajectories.* Let {lean}`e` send each
+trajectory $`w` from the north to the south pole to a Moore path from {lean}`y₀` whose path is the
+trajectory, parametrized by the height, mapped by {lean}`θ`. For a cube {lean}`s` of trajectories,
+the end points of the cone on $`e \circ s` along the truncation of Moore paths form the cube
+$`(t, d) \mapsto \theta (s d (t))`: the sweep of the trajectories followed by {lean}`θ`, read on the
+cross product of the identity path with {lean}`s`. -/
 theorem endpoint_comp_cone_comp_eq_cast_comp_crossProduct {y₀ : Y} {r : ℕ}
     (e : C(hX.morseBrokenTrajectorySpace c v (-v), MoorePathFrom Y y₀))
     (he : ∀ w, (e w).toMoorePath = (hX.morseLevelPath (isMorse_sphereHeight v)
@@ -116,11 +123,11 @@ theorem endpoint_comp_cone_comp_eq_cast_comp_crossProduct {y₀ : Y} {r : ℕ}
   rw [h₁, h₂, sphereHeightSweep_eq_morseLevelPath_apply, MoorePath.length_map]
   exact MoorePath.map_apply θ _ _
 
-/-- **The sweep of the loops of an evaluated chain of trajectories**, the chain form of
-`TauCeti.IsAdaptedPseudoGradient.endpoint_comp_cone_comp_eq_cast_comp_crossProduct`: for a chain
-`s` of trajectories, the end points of the cone on `e_♯ s` along the truncation of Moore paths are
-the push-forward along the sweep followed by `θ` of the cross product of the identity path with
-`s`. -/
+/-- *The sweep of the loops of an evaluated chain of trajectories*, the chain form of
+{name}`TauCeti.IsAdaptedPseudoGradient.endpoint_comp_cone_comp_eq_cast_comp_crossProduct`: for a
+chain {lean}`s` of trajectories, the end points of the cone on $`e_\sharp(s)` along the truncation
+of Moore paths are the push-forward along the sweep followed by {lean}`θ` of the cross product of
+the identity path with {lean}`s`. -/
 theorem map_endpoint_cone_map_eq_cast_map_crossProduct {y₀ : Y} {r : ℕ} (k : Type) [CommRing k]
     (e : C(hX.morseBrokenTrajectorySpace c v (-v), MoorePathFrom Y y₀))
     (he : ∀ w, (e w).toMoorePath = (hX.morseLevelPath (isMorse_sphereHeight v)
@@ -170,9 +177,9 @@ variable (h : Fintype.card ι = m + 3)
     (hX.morseBrokenTrajectorySpaceComp hc) k)
 
 include hp hq in
-/-- If the entry of the Barraud–Cornea cocycle of the sphere, the push-forward of a chain `s` of
-trajectories to the Moore loops, is `a x + d y` for the attaching cycle `x`, then the push-forward
-of `s` is a cycle `z` with class `a [x]`. -/
+/-- If the entry of the Barraud–Cornea cocycle of the sphere, the push-forward of a chain {lean}`s`
+of trajectories to the Moore loops, is $`a x + d y` for the attaching cycle $`x`, then the
+push-forward of {lean}`s` is a cycle $`z` with class $`a [x]`. -/
 private theorem exists_homologyπ_eq_smul_of_barraudCorneaCocycle_m_eq_smul_add
     {s : NormalizedCubicalChain (hX.morseBrokenTrajectorySpace c p q) k (m + 1)}
     (hs : cubicalChainLof _ k (m + 1) s = S.chain p q) {a : k}
@@ -231,13 +238,14 @@ private theorem exists_homologyπ_eq_smul_of_barraudCorneaCocycle_m_eq_smul_add
   exact hza
 
 include hp hq in
-/-- **The coefficient of the Barraud–Cornea entry of the sphere on the attaching cycle is a
-unit.** Let `p` and `q` be the north and south poles of the height function on `Sⁿ`, `n = m + 2`,
-as critical points, and `θ` a map homotopic to the identity and sending them to the pole `b` of the
-CW structure. Suppose that the chain of `S` on the trajectory space `L(p, q) ≅ Sⁿ⁻¹` represents a
-class `μ` generating the local homology of `L(p, q)` at some trajectory `w`, as a fundamental class
-does. If the entry of the Barraud–Cornea cocycle at `(p, q)` is `a x + d y` for the attaching cycle
-`x` of the top cell (`TauCeti.sphereAttachingChain`), then `a` is a unit. -/
+/-- *The coefficient of the Barraud–Cornea entry of the sphere on the attaching cycle is a unit.*
+Let {lean}`p` and {lean}`q` be the north and south poles of the height function on $`S^n`,
+$`n = m + 2`, as critical points, and {lean}`θ` a map homotopic to the identity and sending them to
+the pole $`b` of the CW structure. Suppose that the chain of {lean}`S` on the trajectory space
+$`L(p, q) \cong S^{n-1}` represents a class {lean}`μ` generating the local homology of $`L(p, q)` at
+some trajectory {lean}`w`, as a fundamental class does. If the entry of the Barraud–Cornea cocycle
+at $`(p, q)` is $`a x + d y` for the attaching cycle $`x` of the top cell
+({name}`TauCeti.sphereAttachingChain`), then {lean}`a` is a unit. -/
 theorem isUnit_of_barraudCorneaCocycle_m_eq_smul_add
     (hθh : θ.Homotopic (ContinuousMap.id _))
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c p q))
@@ -321,12 +329,12 @@ local notation "𝓛" => DGRightModuleCat.of (IsDGAlgebra.isDGRightModule
   (loopChain_isDGAlgebra (sphere (0 : EuclideanSpace ℝ ι) 1) (spherePolePoint h) k))
 
 include hp hq in
-/-- **The DG Morse homology of the sphere with coefficients in the chains on its Moore loops
-vanishes outside degree `0`**, for every map `θ` homotopic to the identity sending the poles to the
-pole `b` and every twisting chain system representing a fundamental class of the trajectory space
-`L(p, q)` in the sense of
-`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`. With
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`,
+/-- *The DG Morse homology of the sphere with coefficients in the chains on its Moore loops vanishes
+outside degree $`0`*, for every map {lean}`θ` homotopic to the identity sending the poles to the
+pole $`b` and every twisting chain system representing a fundamental class of the trajectory space
+$`L(p, q)` in the sense of
+{name}`TauCeti.IsAdaptedPseudoGradient.isUnit_of_barraudCorneaCocycle_m_eq_smul_add`. With
+{forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`,
 it is the homology of the contractible total space of the path fibration. -/
 theorem isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic
     (hθh : θ.Homotopic (ContinuousMap.id _))
@@ -347,13 +355,13 @@ theorem isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic
     hy.symm hj
 
 include hp hq in
-/-- **The DG Morse homology of the sphere with coefficients in the chains on its Moore loops is `k`
-in degree `0`**, under the hypotheses of
-`isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic`: the equivalence
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeight` for the
+/-- *The DG Morse homology of the sphere with coefficients in the chains on its Moore loops is
+{lean}`k` in degree $`0`*, under the hypotheses of
+{name}`isZero_dgMorseComplex_loopChain_homology_sphereHeight_of_homotopic`: the equivalence
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeight` for the
 coefficient of the Barraud–Cornea entry on the attaching cycle, which is a unit. It sends the class
 of a cycle to the augmentation of its coefficient of the south pole
-(`dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic_homologyπ`). -/
+({forward}`dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic_homologyπ`). -/
 def dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic
     (hθh : θ.Homotopic (ContinuousMap.id _))
     {μ : ((TopPair.ofSubset (X := TopCat.of (hX.morseBrokenTrajectorySpace c p q))
@@ -374,9 +382,9 @@ def dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic
 
 include hp hq in
 /-- The equivalence
-`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`
-sends the class of a cycle `z` to the augmentation of the coefficient of the south pole of its
-vector, read through `TauCeti.twistedCochainComplexXEquiv`. -/
+{name}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic`
+sends the class of a cycle {lean}`z` to the augmentation of the coefficient of the south pole of its
+vector, read through {name}`TauCeti.twistedCochainComplexXEquiv`. -/
 @[simp]
 theorem dgMorseComplexLoopChainHomologyZeroEquivSphereHeightOfHomotopic_homologyπ
     (hθh : θ.Homotopic (ContinuousMap.id _))

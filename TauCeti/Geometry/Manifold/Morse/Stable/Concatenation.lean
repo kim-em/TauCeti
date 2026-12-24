@@ -7,69 +7,78 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Stable.Stratum
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation of broken trajectories
 
-Let `f` be a smooth function on a compact boundaryless manifold `M` and `X` a pseudo-gradient
-field adapted to `f`. Fix a family `c : ι → ℝ` of levels of `f`. The trajectories from `p` to `r`
-are recorded on the levels of `c` strictly between `f r` and `f p`, as families of points
-`w : c ⁻¹' (f r, f p) → M` (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`), and so are
-the broken trajectories (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). When `f`
-is a Morse function, `X` satisfies the Morse–Smale condition, `c` is a countable family of regular
-values and `p ≠ r`, the records of broken trajectories form the compactified space of trajectories
-`𝓜(p, r)`, the closure of the records of unbroken ones
+Let $`f` be a smooth function on a compact boundaryless manifold $`M` and $`X` a pseudo-gradient
+field adapted to $`f`. Fix a family $`c : \iota \to \mathbb{R}` of levels of $`f`. The trajectories
+from $`p` to $`r` are recorded on the levels of $`c` strictly between `f r` and `f p`, as families
+of points `w : c ⁻¹' (f r, f p) → M`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryRecords`), and so are the broken trajectories
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords`). When $`f` is a Morse
+function, $`X` satisfies the Morse–Smale condition, $`c` is a countable family of regular values and
+$`p \ne r`, the records of broken trajectories form the compactified space of trajectories
+$`\mathcal{M}(p, r)`, the closure of the records of unbroken ones
 (`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.closure_morseTrajectoryRecords`).
 
-This file equips these spaces with their composition maps. A record `w₁` from `p` to `q` and a
-record `w₂` from `q` to `r` are **concatenated** at `q` (`TauCeti.concatLevelRecords`): on a level
-above `f q` the concatenation is `w₁`, on a level below `f q` it is `w₂`. A single family `c` of
-levels serves all pairs of points, so that the levels on the two sides of `f q` are the levels from
-`p` to `r`. Concatenation needs that no level of `c` is the level of `q`, as when `q` is a critical
-point and the levels are regular values. Then:
+This file equips these spaces with their composition maps. A record $`w_1` from $`p` to $`q` and a
+record $`w_2` from $`q` to $`r` are *concatenated* at $`q` ({forward}`TauCeti.concatLevelRecords`):
+on a level above `f q` the concatenation is $`w_1`, on a level below `f q` it is $`w_2`. A single
+family $`c` of levels serves all pairs of points, so that the levels on the two sides of `f q` are
+the levels from $`p` to $`r`. Concatenation needs that no level of $`c` is the level of $`q`, as
+when $`q` is a critical point and the levels are regular values. Then:
 
-* concatenation is continuous (`TauCeti.continuous_concatLevelRecords`), strictly associative
-  (`TauCeti.concatLevelRecords_assoc`), and the records from `p` to `p`, on no level, are units for
-  it (`TauCeti.concatLevelRecords_self_left`, `TauCeti.concatLevelRecords_self_right`);
-* it sends broken trajectories from `p` to `q` and from `q` to `r` to a broken trajectory from `p`
-  to `r` (`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_mem`), through the two chains of
-  critical points put end to end (`TauCeti.IsAdaptedPseudoGradient.chain_concatLevelRecords`);
-* every broken trajectory from `p` to `r ≠ p` is either unbroken or the concatenation at its first
-  breaking point `q` of an unbroken trajectory from `p` to `q` and a broken trajectory from `q` to
-  `r` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`);
-* if `c` has a level strictly between `f q` and `f p`, no concatenation at `q ≠ r` is unbroken
-  (`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`).
+* concatenation is continuous ({forward}`TauCeti.continuous_concatLevelRecords`), strictly
+  associative ({forward}`TauCeti.concatLevelRecords_assoc`), and the records from $`p` to $`p`, on
+  no level, are units for it ({forward}`TauCeti.concatLevelRecords_self_left`,
+  {forward}`TauCeti.concatLevelRecords_self_right`);
+* it sends broken trajectories from $`p` to $`q` and from $`q` to $`r` to a broken trajectory from
+  $`p` to $`r` ({forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_mem`), through the two
+  chains of critical points put end to end
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.chain_concatLevelRecords`);
+* every broken trajectory from $`p` to $`r \ne p` is either unbroken or the concatenation at its
+  first breaking point $`q` of an unbroken trajectory from $`p` to $`q` and a broken trajectory from
+  $`q` to $`r` ({forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`);
+* if $`c` has a level strictly between `f q` and `f p`, no concatenation at $`q \ne r` is unbroken
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`).
 
-So when `c` has a level between any two critical values, the broken trajectories from `p` to
-`r ≠ p` that are not unbroken are exactly the union, over the critical points `q ≠ p, r`, of the
-images of the concatenation maps `𝓜(p, q) × 𝓜(q, r) → 𝓜(p, r)`. Bundled as continuous maps
-between the spaces of broken trajectories (`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`),
-associative as well (`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat_assoc`), these are the
-maps from which the composition maps of the compactified trajectory spaces of Barraud and Cornea
-are built, on which twisting chain systems (`TauCeti.TwistingChainSystem`) live.
+So when $`c` has a level between any two critical values, the broken trajectories from $`p` to
+$`r \ne p` that are not unbroken are exactly the union, over the critical points $`q \ne p, r`, of
+the images of the concatenation maps
+$`\mathcal{M}(p, q) \times \mathcal{M}(q, r) \to \mathcal{M}(p, r)`. Bundled as continuous maps
+between the spaces of broken trajectories
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`), associative as well
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat_assoc`), these are the maps from which
+the composition maps of the compactified trajectory spaces of Barraud and Cornea are built, on which
+twisting chain systems (`TauCeti.TwistingChainSystem`) live.
 
 ## Main definitions
 
-* `TauCeti.concatLevelRecords`: the concatenation of records at a point `q`.
-* `TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`: the concatenation of broken trajectories at
-  a point `q`, as a continuous map.
+* {forward}`TauCeti.concatLevelRecords`: the concatenation of records at a point $`q`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat`: the concatenation of broken
+  trajectories at a point $`q`, as a continuous map.
 
 ## Main results
 
-* `TauCeti.continuous_concatLevelRecords`: concatenation is continuous.
-* `TauCeti.concatLevelRecords_assoc`: concatenation is associative.
-* `TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_mem`: the concatenation of broken
+* {forward}`TauCeti.continuous_concatLevelRecords`: concatenation is continuous.
+* {forward}`TauCeti.concatLevelRecords_assoc`: concatenation is associative.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_mem`: the concatenation of broken
   trajectories is a broken trajectory.
-* `TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat_assoc`: concatenation of broken trajectories
-  is associative.
-* `TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`: a broken trajectory is
-  unbroken or a concatenation at its first breaking point.
-* `TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`: if `q ≠ r`
-  and `c` has a level strictly between `f q` and `f p`, concatenations at `q` are not unbroken.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseRecordsConcat_assoc`: concatenation of broken
+  trajectories is associative.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectoryRecords_eq_union`: a broken
+  trajectory is unbroken or a concatenation at its first breaking point.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.concatLevelRecords_notMem_morseTrajectoryRecords`: if
+  $`q \ne r` and $`c` has a level strictly between `f q` and `f p`, concatenations at $`q` are not
+  unbroken.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, Section 2 and Appendix A.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2 (the compactified spaces of flow lines and their boundary
@@ -90,9 +99,10 @@ section Concat
 variable {M : Type*} {f : M → ℝ} {ι : Type*} {p q r : M} {c : ι → ℝ}
 
 variable (c) in
-/-- **Concatenation of records.** Records `w₁` on the levels of `c` between `f q` and `f p` and
-`w₂` on those between `f r` and `f q`, none of which is the level of `q`, give the record on the
-levels between `f r` and `f p` that is `w₁` above the level of `q` and `w₂` below it. -/
+/-- *Concatenation of records.* Records {lean}`w₁` on the levels of {lean}`c` between {lean}`f q`
+and {lean}`f p` and {lean}`w₂` on those between {lean}`f r` and {lean}`f q`, none of which is the
+level of {lean}`q`, give the record on the levels between {lean}`f r` and {lean}`f p` that is
+{lean}`w₁` above the level of {lean}`q` and {lean}`w₂` below it. -/
 noncomputable def concatLevelRecords (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻¹' Ioo (f q) (f p) → M)
     (w₂ : c ⁻¹' Ioo (f r) (f q) → M) (i : c ⁻¹' Ioo (f r) (f p)) : M :=
   if h : f q < c i then w₁ ⟨i, h, i.property.2⟩
@@ -100,19 +110,19 @@ noncomputable def concatLevelRecords (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻¹' 
 
 variable (hq : ∀ i, c i ≠ f q) (w₁ : c ⁻¹' Ioo (f q) (f p) → M) (w₂ : c ⁻¹' Ioo (f r) (f q) → M)
 
-/-- Above the level of `q`, a concatenation of records is the first record. -/
+/-- Above the level of {lean}`q`, a concatenation of records is the first record. -/
 theorem concatLevelRecords_of_lt {i : c ⁻¹' Ioo (f r) (f p)} (h : f q < c i) :
     concatLevelRecords c hq w₁ w₂ i = w₁ ⟨i, h, i.property.2⟩ := by
   simp only [concatLevelRecords, h, ↓reduceDIte]
 
-/-- Below the level of `q`, a concatenation of records is the second record. -/
+/-- Below the level of {lean}`q`, a concatenation of records is the second record. -/
 theorem concatLevelRecords_of_gt {i : c ⁻¹' Ioo (f r) (f p)} (h : c i < f q) :
     concatLevelRecords c hq w₁ w₂ i = w₂ ⟨i, i.property.1, h⟩ := by
   simp only [concatLevelRecords, h.not_gt, ↓reduceDIte]
 
-/-- **The values of a concatenation of records are those of the two records.** If every value of
-`w₁` and every value of `w₂` satisfies `P` at its level, so does every value of their
-concatenation. -/
+/-- *The values of a concatenation of records are those of the two records.* If every value of
+{lean}`w₁` and every value of {lean}`w₂` satisfies {lean}`P` at its level, so does every value of
+their concatenation. -/
 theorem concatLevelRecords_induction {P : ι → M → Prop}
     (h₁ : ∀ i : c ⁻¹' Ioo (f q) (f p), P i (w₁ i)) (h₂ : ∀ i : c ⁻¹' Ioo (f r) (f q), P i (w₂ i))
     (i : c ⁻¹' Ioo (f r) (f p)) : P i (concatLevelRecords c hq w₁ w₂ i) := by
@@ -122,22 +132,23 @@ theorem concatLevelRecords_induction {P : ι → M → Prop}
   · rw [concatLevelRecords_of_gt hq w₁ w₂ (lt_of_le_of_ne (not_lt.1 h) (hq i))]
     exact h₂ ⟨i, i.property.1, lt_of_le_of_ne (not_lt.1 h) (hq i)⟩
 
-/-- **Concatenation at the source is trivial.** No level lies strictly between `f p` and itself, so
-concatenating at `p` returns the second record. -/
+/-- *Concatenation at the source is trivial.* No level lies strictly between {lean}`f p` and itself,
+so concatenating at {lean}`p` returns the second record. -/
 @[simp]
 theorem concatLevelRecords_self_left (hp : ∀ i, c i ≠ f p) (w₁ : c ⁻¹' Ioo (f p) (f p) → M)
     (w₂ : c ⁻¹' Ioo (f r) (f p) → M) : concatLevelRecords c hp w₁ w₂ = w₂ :=
   funext fun i ↦ concatLevelRecords_of_gt hp w₁ w₂ i.property.2
 
-/-- **Concatenation at the target is trivial.** No level lies strictly between `f r` and itself, so
-concatenating at `r` returns the first record. -/
+/-- *Concatenation at the target is trivial.* No level lies strictly between {lean}`f r` and itself,
+so concatenating at {lean}`r` returns the first record. -/
 @[simp]
 theorem concatLevelRecords_self_right (hr : ∀ i, c i ≠ f r) (w₁ : c ⁻¹' Ioo (f r) (f p) → M)
     (w₂ : c ⁻¹' Ioo (f r) (f r) → M) : concatLevelRecords c hr w₁ w₂ = w₁ :=
   funext fun i ↦ concatLevelRecords_of_lt hr w₁ w₂ i.property.1
 
-/-- **Concatenation of records is associative.** If `f s ≤ f q` and no level of `c` is the level
-of `q` or of `s`, concatenating at `q` and then at `s` is concatenating at `s` and then at `q`. -/
+/-- *Concatenation of records is associative.* If {lean}`f s ≤ f q` and no level of {lean}`c` is the
+level of {lean}`q` or of {lean}`s`, concatenating at {lean}`q` and then at {lean}`s` is
+concatenating at {lean}`s` and then at {lean}`q`. -/
 theorem concatLevelRecords_assoc {s : M} (hs : ∀ i, c i ≠ f s) (hsq : f s ≤ f q)
     (a : c ⁻¹' Ioo (f q) (f p) → M) (b : c ⁻¹' Ioo (f s) (f q) → M)
     (d : c ⁻¹' Ioo (f r) (f s) → M) :
@@ -181,10 +192,11 @@ variable {p q r : M} {c : ι → ℝ} (hq : ∀ i, c i ≠ f q) {w₁ : c ⁻¹'
   {w₂ : c ⁻¹' Ioo (f r) (f q) → M}
 
 variable {hX} in
-/-- **The concatenation of records lies on the glued broken trajectory.** If the points of `w₁`
-lie on the orbits of the points `z₁ j` and those of `w₂` on the orbits of the points `z₂ j`, the
-points of their concatenation lie on the orbits of the points `Fin.append z₁ z₂ j`, the
-trajectories of the two broken trajectories put end to end. -/
+/-- *The concatenation of records lies on the glued broken trajectory.* If the points of {lean}`w₁`
+lie on the orbits of the points $`z_1 j` and those of {lean}`w₂` on the orbits of the points
+$`z_2 j`, the points of their concatenation lie on the orbits of the points
+{forward_lean}`Fin.append z₁ z₂ j`, the trajectories of the two broken trajectories put end to end.
+-/
 theorem exists_flow_append_eq_concatLevelRecords {k₁ k₂ : ℕ} {z₁ : Fin k₁ → M} {z₂ : Fin k₂ → M}
     (h₁ : ∀ i, ∃ j t, hX.flow t (z₁ j) = w₁ i) (h₂ : ∀ i, ∃ j t, hX.flow t (z₂ j) = w₂ i)
     (i : c ⁻¹' Ioo (f r) (f p)) :
@@ -194,11 +206,12 @@ theorem exists_flow_append_eq_concatLevelRecords {k₁ k₂ : ℕ} {z₁ : Fin k
     (fun i ↦ (h₂ i).elim fun j h ↦ ⟨Fin.natAdd k₁ j, by rwa [Fin.append_right]⟩) i
 
 variable {hX} in
-/-- **Two chains of critical points joined by trajectories, put end to end, form such a chain.** If
-the chain `x₁` is joined by the orbits of the points `z₁ j`, the chain `x₂` by the orbits of the
-points `z₂ j`, and `x₁` ends where `x₂` starts, then the chain `Fin.append (Fin.init x₁) x₂` starts
-at `x₁ 0`, consists of critical points, has distinct neighbours, and is joined by the orbits of the
-points `Fin.append z₁ z₂ j`. -/
+/-- *Two chains of critical points joined by trajectories, put end to end, form such a chain.* If
+the chain {lean}`x₁` is joined by the orbits of the points $`z_1 j`, the chain {lean}`x₂` by the
+orbits of the points $`z_2 j`, and {lean}`x₁` ends where {lean}`x₂` starts, then the chain
+{lean}`Fin.append (Fin.init x₁) x₂` starts at {lean}`x₁ 0`, consists of critical points, has
+distinct neighbours, and is joined by the orbits of the points {forward_lean}`Fin.append z₁ z₂ j`.
+-/
 theorem chain_append {k₁ : ℕ} {x₁ : Fin (k₁ + 1) → M} {z₁ : Fin k₁ → M} {k₂ : ℕ}
     {x₂ : Fin (k₂ + 1) → M} {z₂ : Fin k₂ → M} (h₁₂ : x₁ (Fin.last k₁) = x₂ 0)
     (hxc₁ : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x₁ j) = 0)
@@ -225,12 +238,12 @@ theorem chain_append {k₁ : ℕ} {x₁ : Fin (k₁ + 1) → M} {z₁ : Fin k₁
   · exact h ▸ hxc₂ l₂
 
 variable {hX} in
-/-- **The glued chain of two broken trajectories records their concatenation.** If `w₁` is
-recorded along the chain `x₁` of critical points from `p` to `q`, joined by the orbits of the
-points `z₁ j`, and `w₂` along the chain `x₂` from `q` to `r`, joined by the orbits of the points
-`z₂ j`, then the concatenation of `w₁` and `w₂` is recorded along the chain
-`Fin.append (Fin.init x₁) x₂` from `p` to `r`, joined by the orbits of the points
-`Fin.append z₁ z₂`. -/
+/-- *The glued chain of two broken trajectories records their concatenation.* If {lean}`w₁` is
+recorded along the chain {lean}`x₁` of critical points from {lean}`p` to {lean}`q`, joined by the
+orbits of the points $`z_1 j`, and {lean}`w₂` along the chain {lean}`x₂` from {lean}`q` to
+{lean}`r`, joined by the orbits of the points $`z_2 j`, then the concatenation of {lean}`w₁` and
+{lean}`w₂` is recorded along the chain {lean}`Fin.append (Fin.init x₁) x₂` from {lean}`p` to
+{lean}`r`, joined by the orbits of the points {lean}`Fin.append z₁ z₂`. -/
 theorem chain_concatLevelRecords {k₁ : ℕ} {x₁ : Fin (k₁ + 1) → M} {z₁ : Fin k₁ → M}
     (hx0₁ : x₁ 0 = p) (hxk₁ : x₁ (Fin.last k₁) = q)
     (hxc₁ : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x₁ j) = 0)
@@ -264,7 +277,7 @@ variable (hw₁ : w₁ ∈ hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f
   (hw₂ : w₂ ∈ hX.morseBrokenTrajectoryRecords q r ((c ⁻¹' Ioo (f r) (f q)).domRestrict c))
 include hw₁ hw₂
 
-/-- **The concatenation of records of broken trajectories records a broken trajectory**, through
+/-- *The concatenation of records of broken trajectories records a broken trajectory*, through
 the two chains of critical points put end to end. -/
 theorem concatLevelRecords_mem :
     concatLevelRecords c hq w₁ w₂ ∈
@@ -276,9 +289,10 @@ theorem concatLevelRecords_mem :
   exact hX.mem_morseBrokenTrajectoryRecords.2 ⟨k₁ + k₂, (Fin.append (Fin.init x₁) x₂ :), _,
     chain_concatLevelRecords hq hx0₁ hxk₁ hxc₁ hxne₁ hz₁ hrec₁ hx0₂ hxk₂ hxc₂ hxne₂ hz₂ hrec₂⟩
 
-/-- **Concatenations are not unbroken.** If `q ≠ r` and some level of `c` lies strictly between
-`f q` and `f p`, the concatenation at `q` of records of broken trajectories from `p` to `q` and
-from `q` to `r` is not the record of an unbroken trajectory from `p` to `r`. -/
+/-- *Concatenations are not unbroken.* If $`q \ne r` and some level of {lean}`c` lies strictly
+between {lean}`f q` and {lean}`f p`, the concatenation at {lean}`q` of records of broken
+trajectories from {lean}`p` to {lean}`q` and from {lean}`q` to {lean}`r` is not the record of an
+unbroken trajectory from {lean}`p` to {lean}`r`. -/
 theorem concatLevelRecords_notMem_morseTrajectoryRecords (hqr : q ≠ r) {i₀ : ι}
     (hi₀ : c i₀ ∈ Ioo (f q) (f p)) :
     concatLevelRecords c hq w₁ w₂ ∉
@@ -296,9 +310,10 @@ section ConcatMap
 
 variable {p q r : M} {c : ι → ℝ}
 
-/-- **Concatenation of records of broken trajectories**, as a continuous map from pairs of records
-of broken trajectories from `p` to `q` and from `q` to `r` to records of broken trajectories from
-`p` to `r`, on the levels of `c` between the levels of the ends. -/
+/-- *Concatenation of records of broken trajectories*, as a continuous map from pairs of records of
+broken trajectories from {lean}`p` to {lean}`q` and from {lean}`q` to {lean}`r` to records of broken
+trajectories from {lean}`p` to {lean}`r`, on the levels of {lean}`c` between the levels of the ends.
+-/
 noncomputable def morseRecordsConcat (hq : ∀ i, c i ≠ f q) :
     C(hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c) ×
         hX.morseBrokenTrajectoryRecords q r ((c ⁻¹' Ioo (f r) (f q)).domRestrict c),
@@ -316,8 +331,9 @@ theorem coe_morseRecordsConcat (hq : ∀ i, c i ≠ f q)
     (hX.morseRecordsConcat hq w : _ → M) = concatLevelRecords c hq w.1.val w.2.val :=
   (rfl)
 
-/-- **Concatenation of broken trajectories is associative.** If no level of `c` is the level of
-`q` or of `s`, concatenating at `q` and then at `s` is concatenating at `s` and then at `q`. -/
+/-- *Concatenation of broken trajectories is associative.* If no level of {lean}`c` is the level of
+{lean}`q` or of {lean}`s`, concatenating at {lean}`q` and then at {lean}`s` is concatenating at
+{lean}`s` and then at {lean}`q`. -/
 theorem morseRecordsConcat_assoc {s : M} (hq : ∀ i, c i ≠ f q) (hs : ∀ i, c i ≠ f s)
     (a : hX.morseBrokenTrajectoryRecords p q ((c ⁻¹' Ioo (f q) (f p)).domRestrict c))
     (b : hX.morseBrokenTrajectoryRecords q s ((c ⁻¹' Ioo (f s) (f q)).domRestrict c))
@@ -335,11 +351,11 @@ section Split
 
 variable {p r : M} {c : ι → ℝ}
 
-/-- **Splitting a broken trajectory at its first breaking point.** Let no level of `c` be a
-critical value of `f`. A broken trajectory from `p` to `r` with at least two components, through
-the chain `x 0 = p, x 1, …, x (k + 2) = r`, is the concatenation at `q = x 1` of the unbroken
-trajectory from `p` to `q` formed by its first component and the broken trajectory from `q` to `r`
-formed by the others. -/
+/-- *Splitting a broken trajectory at its first breaking point.* Let no level of {lean}`c` be a
+critical value of {lean}`f`. A broken trajectory from {lean}`p` to {lean}`r` with at least two
+components, through the chain $`x 0 = p, x 1, \ldots, x (k + 2) = r`, is the concatenation at
+`q = x 1` of the unbroken trajectory from {lean}`p` to $`q` formed by its first component and the
+broken trajectory from $`q` to {lean}`r` formed by the others. -/
 private theorem mem_iUnion_image2_concatLevelRecords_of_chain {k : ℕ} {x : Fin (k + 2 + 1) → M}
     {z : Fin (k + 2) → M} {w : c ⁻¹' Ioo (f r) (f p) → M} (hx0 : x 0 = p)
     (hxk : x (Fin.last (k + 2)) = r) (hxc : ∀ j, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f (x j) = 0)
@@ -370,11 +386,12 @@ private theorem mem_iUnion_image2_concatLevelRecords_of_chain {k : ℕ} {x : Fin
     · rw [concatLevelRecords_of_gt _ _ _ h]
     · rw [concatLevelRecords_of_lt _ _ _ h]
 
-/-- **A broken trajectory is unbroken, or a concatenation at its first breaking point.** Let no
-level of `c` be a critical value of `f`. A broken trajectory from `p` to `r ≠ p`, recorded on the
-levels of `c` strictly between `f r` and `f p`, is either an unbroken trajectory, or the
-concatenation at a critical point `q ≠ p, r` of an unbroken trajectory from `p` to `q` and a broken
-trajectory from `q` to `r`; conversely all of these are broken trajectories from `p` to `r`. -/
+/-- *A broken trajectory is unbroken, or a concatenation at its first breaking point.* Let no level
+of {lean}`c` be a critical value of {lean}`f`. A broken trajectory from {lean}`p` to $`r \ne p`,
+recorded on the levels of {lean}`c` strictly between {lean}`f r` and {lean}`f p`, is either an
+unbroken trajectory, or the concatenation at a critical point $`q \ne p, r` of an unbroken
+trajectory from {lean}`p` to $`q` and a broken trajectory from $`q` to {lean}`r`; conversely all of
+these are broken trajectories from {lean}`p` to {lean}`r`. -/
 theorem morseBrokenTrajectoryRecords_eq_union (hpr : p ≠ r)
     (hp : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f p = 0) (hr : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f r = 0)
     (hc : ∀ y, mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y = 0 → ∀ i, c i ≠ f y) :

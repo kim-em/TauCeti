@@ -7,84 +7,99 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Sign
 import TauCeti.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The signed pair map commutes with the integral Morse boundaries when broken configurations cancel
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them, such that the pair `(X₀, X₁)` is Morse–Smale
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and choose orientations
-`𝔬₀ : TauCeti.MorseOrientation f₀ X₀` and `𝔬₁ : TauCeti.MorseOrientation f₁ X₁` of the unstable
-manifolds. The signed pair map `Φ = TauCeti.IsAdaptedPseudoGradient.signedPairMap` counts the
-points of the rigid intersections `W^u_{X₀}(p) ∩ W^s_{X₁}(q)` with signs; for the pair transported
-by the transition diffeomorphism of a transverse continuation, these intersections are the
-continuation trajectories
-(`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`).
-For `Φ` to induce a map on integral Morse homology it must commute with the integral Morse
-boundaries `∂₀` and `∂₁` (`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`). This file proves
-the algebraic half of that statement.
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them, such that the pair $`(X_0, X_1)` is Morse–Smale
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair`), and choose orientations
+$`\mathfrak{o}_0 : \operatorname{MorseOrientation}(f_0, X_0)` and
+$`\mathfrak{o}_1 : \operatorname{MorseOrientation}(f_1, X_1)` of the unstable manifolds. The signed
+pair map $`\Phi` = {name}`TauCeti.IsAdaptedPseudoGradient.signedPairMap` counts the points of the
+rigid intersections $`W^u_{X_0}(p) \cap W^s_{X_1}(q)` with signs; for the pair transported by the
+transition diffeomorphism of a transverse continuation, these intersections are the continuation
+trajectories
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Transverse")}`TauCeti.IsContinuationField.eventually_morseContinuationSlice_eq_preimage_mpullback`).
+For $`\Phi` to induce a map on integral Morse homology it must commute with the integral Morse
+boundaries $`\partial_0` and $`\partial_1`
+({name}`TauCeti.IsAdaptedPseudoGradient.signedMorseBoundary`). This file proves the algebraic half
+of that statement.
 
-For a critical point `p` of `f₀` and a critical point `r` of `f₁` with `ind p = ind r + 1`, the
-one-dimensional intersection `W^u_{X₀}(p) ∩ W^s_{X₁}(r)` breaks in two ways
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.closure_unstableSet_inter_stableSet_subset`):
+For a critical point $`p` of $`f_0` and a critical point $`r` of $`f_1` with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`, the one-dimensional intersection
+$`W^u_{X_0}(p) \cap W^s_{X_1}(r)` breaks in two ways
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.closure_unstableSet_inter_stableSet_subset`):
 
-* at the source (`TauCeti.IsAdaptedPseudoGradient.morseSourceBrokenPairSet`): a trajectory of `X₀`
-  from `p` to a critical point `a` of `f₀` of index `ind r`, recorded by its point `z` on the middle
-  level, followed by a point `y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`;
-* at the target (`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`): a point `y` of
-  `W^u_{X₀}(p) ∩ W^s_{X₁}(b)` for a critical point `b` of `f₁` of index `ind p`, followed by a
-  trajectory of `X₁` from `b` to `r`, recorded by its point `z` on the middle level.
+* at the source ({forward}`TauCeti.IsAdaptedPseudoGradient.morseSourceBrokenPairSet`): a trajectory
+  of $`X_0` from $`p` to a critical point $`a` of $`f_0` of index $`\operatorname{ind}(r)`, recorded
+  by its point $`z` on the middle level, followed by a point $`y` of
+  $`W^u_{X_0}(a) \cap W^s_{X_1}(r)`;
+* at the target ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet`): a point $`y`
+  of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)` for a critical point $`b` of $`f_1` of index
+  $`\operatorname{ind}(p)`, followed by a trajectory of $`X_1` from $`b` to $`r`, recorded by its
+  point $`z` on the middle level.
 
-The **sign** of such a broken configuration
-(`TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign`,
-`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign`) is the product of the sign
-`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of its trajectory and the sign
-`TauCeti.IsAdaptedPseudoGradient.pairSign` of its intersection point. For the map with coefficients
-in any ring `R`, the `r`-coefficient of `Φ (∂₀ p)` is the sum of the signs of the configurations
-broken at the source
-(`IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply`), and that of `∂₁ (Φ p)` is
-the sum of the signs of the configurations broken at the target
-(`IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply`). So `Φ` commutes with the
-boundaries exactly when, between any two critical points, the two signed counts agree in `R`
-(`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`); the agreement of the integer
-counts gives a chain map over every ring at once. The geometric half, that the broken
-configurations are the ends of the compactified one-dimensional intersections and that the
-orientations of these arcs make the two signed counts agree, is
-`IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`, in
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
+The *sign* of such a broken configuration
+({forward}`TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign`) is the product of the sign
+{name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign` of its trajectory and the sign
+{name}`TauCeti.IsAdaptedPseudoGradient.pairSign` of its intersection point. For the map with
+coefficients in any ring $`R`, the $`r`-coefficient of $`\Phi(\partial_0(p))` is the sum of the
+signs of the configurations broken at the source
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply)}`IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply`),
+and that of $`\partial_1(\Phi(p))` is the sum of the signs of the configurations broken at the
+target
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply)}`IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply`).
+So $`\Phi` commutes with the boundaries exactly when, between any two critical points, the two
+signed counts agree in $`R`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`);
+the agreement of the integer counts gives a chain map over every ring at once. The geometric half,
+that the broken configurations are the ends of the compactified one-dimensional intersections and
+that the orientations of these arcs make the two signed counts agree, is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.finsum_mem_targetBrokenPairSign_eq_finsum_mem_sourceBrokenPairSign`,
+in {module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`.
 
 The sign of a broken configuration does not depend on the orientation chosen at its intermediate
 critical point: reversing orientations changes it only through its two ends
-(`TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign_reverse`,
-`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign_reverse`). Every broken configuration has sign
-`±1`, so modulo two the signed counts are the numbers of broken configurations
-(`IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign`,
-`IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign`).
+({forward}`TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign_reverse`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign_reverse`). Every broken configuration
+has sign $`\pm1`, so modulo two the signed counts are the numbers of broken configurations
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign)}`IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign)}`IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign`).
 
 ## Main declarations
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseSourceBrokenPairSet`, `morseTargetBrokenPairSet`: the configurations broken at the source
-  and at the target.
-* `sourceBrokenPairSign`, `targetBrokenPairSign`: their signs.
-* `sourceBrokenPairSign_reverse`, `targetBrokenPairSign_reverse`: the change of the signs under
-  reversal of orientations.
-* `IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply`,
-  `IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply`: the coefficients of `Φ ∘ ∂₀`
-  and `∂₁ ∘ Φ` are the signed counts of the broken configurations.
-* `IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`: `∂₁ ∘ Φ = Φ ∘ ∂₀` exactly when
-  these signed counts agree.
-* `IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign`,
-  `IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign`: modulo two, the signed counts are
-  the numbers of broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseSourceBrokenPairSet)}`morseSourceBrokenPairSet`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTargetBrokenPairSet)}`morseTargetBrokenPairSet`:
+  the configurations broken at the source and at the target.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign)}`sourceBrokenPairSign`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign)}`targetBrokenPairSign`:
+  their signs.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.sourceBrokenPairSign_reverse)}`sourceBrokenPairSign_reverse`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.targetBrokenPairSign_reverse)}`targetBrokenPairSign_reverse`:
+  the change of the signs under reversal of orientations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply)}`IsMorseSmalePair.signedPairMap_signedMorseBoundary_single_apply`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply)}`IsMorseSmalePair.signedMorseBoundary_signedPairMap_single_apply`:
+  the coefficients of $`\Phi \circ \partial_0` and $`\partial_1 \circ \Phi` are the signed counts of
+  the broken configurations.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff)}`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`:
+  $`\partial_1 \circ \Phi = \Phi \circ \partial_0` exactly when these signed counts agree.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign)}`IsMorseSmalePair.intCast_finsum_mem_sourceBrokenPairSign`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign)}`IsMorseSmalePair.intCast_finsum_mem_targetBrokenPairSign`:
+  modulo two, the signed counts are the numbers of broken configurations.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
-  pseudoholomorphic curves)*, 2002, §4.1 (the continuation map over `ℤ` is a chain map, by counting
-  the ends of the one-dimensional moduli spaces of continuation trajectories with signs).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  pseudoholomorphic curves)*, 2002, §4.1 (the continuation map over $`\mathbb{Z}` is a chain map, by
+  counting the ends of the one-dimensional moduli spaces of continuation trajectories with signs).
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
 -/
 
@@ -108,10 +123,10 @@ section BrokenSets
 
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
 
-/-- The configurations from `p` to `r` broken at the source: triples `(a, z, y)` of a critical
-point `a` of `f₀` whose Morse index lies one below that of `p` and equals that of `r`, a point `z`
-on the middle-level slice of the trajectories of `X₀` from `p` to `a`, and a point `y` of
-`W^u_{X₀}(a) ∩ W^s_{X₁}(r)`. -/
+/-- The configurations from {lean}`p` to {lean}`r` broken at the source: triples $`(a, z, y)` of a
+critical point $`a` of {lean}`f₀` whose Morse index lies one below that of {lean}`p` and equals that
+of {lean}`r`, a point $`z` on the middle-level slice of the trajectories of {lean}`X₀` from
+{lean}`p` to $`a`, and a point $`y` of $`W^u_{X_0}(a) \cap W^s_{X_1}(r)`. -/
 def morseSourceBrokenPairSet (p r : M) : Set (criticalPoints 𝓘(ℝ, E) f₀ × M × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ r ∧
@@ -128,10 +143,10 @@ theorem mem_morseSourceBrokenPairSet {p r : M} {x : criticalPoints 𝓘(ℝ, E) 
             x.2.2 ∈ hX₀.flow.unstableSet x.1 ∩ hX₁.flow.stableSet r :=
   Iff.rfl
 
-/-- The configurations from `p` to `r` broken at the target: triples `(b, y, z)` of a critical
-point `b` of `f₁` whose Morse index equals that of `p` and lies one above that of `r`, a point `y`
-of `W^u_{X₀}(p) ∩ W^s_{X₁}(b)`, and a point `z` on the middle-level slice of the trajectories of
-`X₁` from `b` to `r`. -/
+/-- The configurations from {lean}`p` to {lean}`r` broken at the target: triples $`(b, y, z)` of a
+critical point $`b` of {lean}`f₁` whose Morse index equals that of {lean}`p` and lies one above that
+of {lean}`r`, a point $`y` of $`W^u_{X_0}(p) \cap W^s_{X_1}(b)`, and a point $`z` on the
+middle-level slice of the trajectories of {lean}`X₁` from $`b` to {lean}`r`. -/
 def morseTargetBrokenPairSet (p r : M) : Set (criticalPoints 𝓘(ℝ, E) f₁ × M × M) :=
   {x | manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ x.1 ∧
     manifoldMorseIndex 𝓘(ℝ, E) f₁ x.1 = manifoldMorseIndex 𝓘(ℝ, E) f₁ r + 1 ∧
@@ -157,10 +172,11 @@ section Signs
 variable (hX₀ : IsAdaptedPseudoGradient f₀ X₀) (hX₁ : IsAdaptedPseudoGradient f₁ X₁)
   (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
 
-/-- The **sign of a configuration broken at the source** `x = (a, z, y)` from `p` to `r`, for the
-orientations `𝔬₀` and `𝔬₁`: the product of the sign of the trajectory of `X₀` from `p` to `a`
-through `z` and the sign of the point `y` of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, when `ind p = ind a + 1`
-and `ind a = ind r`, and `0` otherwise. -/
+/-- The *sign of a configuration broken at the source* $`x = (a, z, y)` from {lean}`p` to {lean}`r`,
+for the orientations {lean}`𝔬₀` and {lean}`𝔬₁`: the product of the sign of the trajectory of
+{lean}`X₀` from {lean}`p` to $`a` through $`z` and the sign of the point $`y` of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, when $`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(r)`, and $`0` otherwise. -/
 noncomputable def sourceBrokenPairSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E) f₁) (x : criticalPoints 𝓘(ℝ, E) f₀ × M × M) : ℤ :=
   if h : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ x.1 + 1 ∧
@@ -171,10 +187,11 @@ noncomputable def sourceBrokenPairSign (p : criticalPoints 𝓘(ℝ, E) f₀)
         x.2.2
   else 0
 
-/-- The **sign of a configuration broken at the target** `x = (b, y, z)` from `p` to `r`, for the
-orientations `𝔬₀` and `𝔬₁`: the product of the sign of the point `y` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and the sign of the trajectory of `X₁` from `b` to `r` through `z`,
-when `ind p = ind b` and `ind b = ind r + 1`, and `0` otherwise. -/
+/-- The *sign of a configuration broken at the target* $`x = (b, y, z)` from {lean}`p` to {lean}`r`,
+for the orientations {lean}`𝔬₀` and {lean}`𝔬₁`: the product of the sign of the point $`y` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and the sign of the trajectory of {lean}`X₁` from $`b` to
+{lean}`r` through $`z`, when $`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`, and $`0` otherwise. -/
 noncomputable def targetBrokenPairSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E) f₁) (x : criticalPoints 𝓘(ℝ, E) f₁ × M × M) : ℤ :=
   if h : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ x.1 ∧
@@ -229,11 +246,11 @@ theorem targetBrokenPairSign_of_not_morseIndex_eq {x : criticalPoints 𝓘(ℝ, 
     hX₀.targetBrokenPairSign hX₁ 𝔬₀ 𝔬₁ p r x = 0 :=
   dite_eq_right h
 
-/-- **Reversing orientations changes the signs of the configurations broken at the source at their
-ends only.** Reversing the orientations of `𝔬₀` at the critical points of `S₀` and those of `𝔬₁`
-at the critical points of `S₁` multiplies the sign of a configuration broken at the source from
-`p` to `r` by `-1` for `p ∈ S₀` and by `-1` for `r ∈ S₁`; the reversal at the intermediate
-critical point reverses both factors and cancels. -/
+/-- *Reversing orientations changes the signs of the configurations broken at the source at their
+ends only.* Reversing the orientations of {lean}`𝔬₀` at the critical points of {lean}`S₀` and those
+of {lean}`𝔬₁` at the critical points of {lean}`S₁` multiplies the sign of a configuration broken at
+the source from {lean}`p` to {lean}`r` by $`-1` for $`p \in S_0` and by $`-1` for $`r \in S_1`; the
+reversal at the intermediate critical point reverses both factors and cancels. -/
 theorem sourceBrokenPairSign_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁)
@@ -250,11 +267,11 @@ theorem sourceBrokenPairSign_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f�
       simp [hp, ha, hr, MorseOrientation.reverse_chart]
   · simp [sourceBrokenPairSign_of_not_morseIndex_eq h]
 
-/-- **Reversing orientations changes the signs of the configurations broken at the target at their
-ends only.** Reversing the orientations of `𝔬₀` at the critical points of `S₀` and those of `𝔬₁`
-at the critical points of `S₁` multiplies the sign of a configuration broken at the target from
-`p` to `r` by `-1` for `p ∈ S₀` and by `-1` for `r ∈ S₁`; the reversal at the intermediate
-critical point reverses both factors and cancels. -/
+/-- *Reversing orientations changes the signs of the configurations broken at the target at their
+ends only.* Reversing the orientations of {lean}`𝔬₀` at the critical points of {lean}`S₀` and those
+of {lean}`𝔬₁` at the critical points of {lean}`S₁` multiplies the sign of a configuration broken at
+the target from {lean}`p` to {lean}`r` by $`-1` for $`p \in S_0` and by $`-1` for $`r \in S_1`; the
+reversal at the intermediate critical point reverses both factors and cancels. -/
 theorem targetBrokenPairSign_reverse (S₀ : Set (criticalPoints 𝓘(ℝ, E) f₀))
     [DecidablePred (· ∈ S₀)] (S₁ : Set (criticalPoints 𝓘(ℝ, E) f₁)) [DecidablePred (· ∈ S₁)]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁)
@@ -285,7 +302,7 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
 
 include h h₀ h₁ hf₀ hf₁
 
-/-- **Finitely many configurations broken at the source.** -/
+/-- *Finitely many configurations broken at the source.* -/
 theorem finite_morseSourceBrokenPairSet (p r : M) :
     (hX₀.morseSourceBrokenPairSet hX₁ p r).Finite := by
   have := hf₀.finite_criticalPoints.to_subtype
@@ -295,7 +312,7 @@ theorem finite_morseSourceBrokenPairSet (p r : M) :
     (fun _ ↦ h₀.finite_morseTrajectorySlice hf₀)
     fun _ hind ↦ h.finite_unstableSet_inter_stableSet h₀ h₁ hf₀ hf₁ (le_of_eq hind)
 
-/-- **Finitely many configurations broken at the target.** -/
+/-- *Finitely many configurations broken at the target.* -/
 theorem finite_morseTargetBrokenPairSet (p r : M) :
     (hX₀.morseTargetBrokenPairSet hX₁ p r).Finite := by
   have := hf₁.finite_criticalPoints.to_subtype
@@ -306,7 +323,7 @@ theorem finite_morseTargetBrokenPairSet (p r : M) :
     fun _ ↦ h₁.finite_morseTrajectorySlice hf₁
 
 omit h₁ hf₁ in
-/-- **Every configuration broken at the source has sign `±1`.** -/
+/-- *Every configuration broken at the source has sign $`\pm1`.* -/
 theorem sourceBrokenPairSign_eq_one_or_eq_neg_one {x : criticalPoints 𝓘(ℝ, E) f₀ × M × M}
     (hx : x ∈ hX₀.morseSourceBrokenPairSet hX₁ p r) :
     hX₀.sourceBrokenPairSign hX₁ 𝔬₀ 𝔬₁ p r x = 1 ∨
@@ -323,7 +340,7 @@ theorem sourceBrokenPairSign_eq_one_or_eq_neg_one {x : criticalPoints 𝓘(ℝ, 
     simp [h₁, h₂]
 
 omit h₀ in
-/-- **Every configuration broken at the target has sign `±1`.** -/
+/-- *Every configuration broken at the target has sign $`\pm1`.* -/
 theorem targetBrokenPairSign_eq_one_or_eq_neg_one {x : criticalPoints 𝓘(ℝ, E) f₁ × M × M}
     (hx : x ∈ hX₀.morseTargetBrokenPairSet hX₁ p r) :
     hX₀.targetBrokenPairSign hX₁ 𝔬₀ 𝔬₁ p r x = 1 ∨
@@ -339,10 +356,10 @@ theorem targetBrokenPairSign_eq_one_or_eq_neg_one {x : criticalPoints 𝓘(ℝ, 
       (hpq := hbr) ⟨hz.1, hz.2.1⟩ with h₃ | h₃ <;>
     simp [h₂, h₃]
 
-/-- **`Φ ∘ ∂₀` counts configurations broken at the source with signs.** For the maps with
-coefficients in a ring `R`, the `r`-coefficient of the signed pair map applied to the Morse boundary
-of a critical point `p` of `f₀` is the sum of the signs of the configurations from `p` to `r` broken
-at the source. -/
+/-- *$`\Phi \circ \partial_0` counts configurations broken at the source with signs.* For the maps
+with coefficients in a ring {lean}`R`, the {lean}`r`-coefficient of the signed pair map applied to
+the Morse boundary of a critical point {lean}`p` of {lean}`f₀` is the sum of the signs of the
+configurations from {lean}`p` to {lean}`r` broken at the source. -/
 theorem signedPairMap_signedMorseBoundary_single_apply {R : Type*} [Ring R]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁) :
     hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R (hX₀.signedMorseBoundary 𝔬₀ hf₀ R (Finsupp.single p 1)) r =
@@ -374,10 +391,10 @@ theorem signedPairMap_signedMorseBoundary_single_apply {R : Type*} [Ring R]
   · rw [signedPairCoeff_of_morseIndex_eq har, signedPairCount_def]
     exact finsum_mem_congr rfl fun _ _ ↦ by rw [dite_eq_left har]
 
-/-- **`∂₁ ∘ Φ` counts configurations broken at the target with signs.** For the maps with
-coefficients in a ring `R`, the `r`-coefficient of the Morse boundary of the signed pair map applied
-to a critical point `p` of `f₀` is the sum of the signs of the configurations from `p` to `r`
-broken at the target. -/
+/-- *$`\partial_1 \circ \Phi` counts configurations broken at the target with signs.* For the maps
+with coefficients in a ring {lean}`R`, the {lean}`r`-coefficient of the Morse boundary of the signed
+pair map applied to a critical point {lean}`p` of {lean}`f₀` is the sum of the signs of the
+configurations from {lean}`p` to {lean}`r` broken at the target. -/
 theorem signedMorseBoundary_signedPairMap_single_apply {R : Type*} [Ring R]
     (p : criticalPoints 𝓘(ℝ, E) f₀) (r : criticalPoints 𝓘(ℝ, E) f₁) :
     hX₁.signedMorseBoundary 𝔬₁ hf₁ R (hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R (Finsupp.single p 1)) r =
@@ -410,12 +427,12 @@ theorem signedMorseBoundary_signedPairMap_single_apply {R : Type*} [Ring R]
     exact finsum_mem_congr rfl fun _ _ ↦ by rw [dite_eq_left hpb]
   · exact signedMorseBoundaryCoeff_eq_finsum_mem hbr
 
-/-- **The signed pair map is a chain map exactly when broken configurations cancel.** The signed
-pair map with coefficients in a ring `R` commutes with the Morse boundaries, `∂₁ ∘ Φ = Φ ∘ ∂₀`,
-exactly when, between any critical point `p` of `f₀` and any critical point `r` of `f₁`, the signs
-of the configurations broken at the source and of those broken at the target have the same sum in
-`R`. In particular, if these integer sums agree, then the signed pair map is a chain map over every
-ring. -/
+/-- *The signed pair map is a chain map exactly when broken configurations cancel.* The signed pair
+map with coefficients in a ring {lean}`R` commutes with the Morse boundaries,
+$`\partial_1 \circ \Phi = \Phi \circ \partial_0`, exactly when, between any critical point $`p` of
+{lean}`f₀` and any critical point $`r` of {lean}`f₁`, the signs of the configurations broken at the
+source and of those broken at the target have the same sum in {lean}`R`. In particular, if these
+integer sums agree, then the signed pair map is a chain map over every ring. -/
 theorem signedMorseBoundary_comp_signedPairMap_eq_iff {R : Type*} [Ring R] :
     hX₁.signedMorseBoundary 𝔬₁ hf₁ R ∘ₗ hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R =
         hX₀.signedPairMap hX₁ 𝔬₀ 𝔬₁ hf₁ R ∘ₗ hX₀.signedMorseBoundary 𝔬₀ hf₀ R ↔
@@ -435,8 +452,8 @@ theorem signedMorseBoundary_comp_signedPairMap_eq_iff {R : Type*} [Ring R] :
     rw [LinearMap.comp_apply, LinearMap.comp_apply, ← Finsupp.smul_single_one, map_smul,
       map_smul, map_smul, map_smul, smul_apply, smul_apply, h0]
 
-/-- **The signed count of the configurations broken at the source reduces to their number modulo
-two.** -/
+/-- *The signed count of the configurations broken at the source reduces to their number modulo
+two.* -/
 theorem intCast_finsum_mem_sourceBrokenPairSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E) f₁) :
     ((∑ᶠ x ∈ hX₀.morseSourceBrokenPairSet hX₁ p r,
@@ -446,8 +463,8 @@ theorem intCast_finsum_mem_sourceBrokenPairSign (p : criticalPoints 𝓘(ℝ, E)
     (h.finite_morseSourceBrokenPairSet h₀ h₁ hf₀ hf₁ p r) fun _ hx ↦
       h.sourceBrokenPairSign_eq_one_or_eq_neg_one h₀ hf₀ hx
 
-/-- **The signed count of the configurations broken at the target reduces to their number modulo
-two.** -/
+/-- *The signed count of the configurations broken at the target reduces to their number modulo
+two.* -/
 theorem intCast_finsum_mem_targetBrokenPairSign (p : criticalPoints 𝓘(ℝ, E) f₀)
     (r : criticalPoints 𝓘(ℝ, E) f₁) :
     ((∑ᶠ x ∈ hX₀.morseTargetBrokenPairSet hX₁ p r,

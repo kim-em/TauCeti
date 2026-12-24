@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform exponential convergence on compact parts of stable sets
 
-Let `X` be a pseudo-gradient field adapted to a function `f` on a compact boundaryless manifold,
-and `φ` a Morse chart at a critical point `x` in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`.
-Every orbit in the stable set `W^s(x)` converges to `x`, and once it is in a small coordinate cube
-of `φ` its coordinates are `e^{-t}` times their entrance value. This file shows that the
-convergence is uniform, at the same exponential rate, on each compact subset `K` of `W^s(x)`:
-there are `T` and `C` such that for every `y ∈ K` and every `t ≥ T` the point `flow t y` lies in
-the chart, its coordinates of negative weight vanish and its coordinates have size at most
-`C e^{-t}`. Consequently `f (flow t y) - f x ≤ C' e^{-2t}`, and `flow t y → x` uniformly in
-`y ∈ K`, which we state as convergence along the filter `atTop ×ˢ 𝓟 K`. The reversed field `-X`
-gives the same statements for compact subsets of unstable sets as `t → -∞`.
+Let $`X` be a pseudo-gradient field adapted to a function $`f` on a compact boundaryless manifold,
+and $`\varphi` a Morse chart at a critical point $`x` in which $`X` is the linear field
+$`z \mapsto (-w_i z_i)_i`. Every orbit in the stable set $`W^s(x)` converges to $`x`, and once it is
+in a small coordinate cube of $`\varphi` its coordinates are $`e^{-t}` times their entrance value.
+This file shows that the convergence is uniform, at the same exponential rate, on each compact
+subset $`K` of $`W^s(x)`: there are $`T` and $`C` such that for every $`y \in K` and every
+$`t \ge T` the point $`\operatorname{flow}(t, y)` lies in the chart, its coordinates of negative
+weight vanish and its coordinates have size at most $`C e^{-t}`. Consequently
+$`f(\operatorname{flow}(t, y)) - f(x) \le C'(e)^{-2t}`, and $`\operatorname{flow}(t, y) \to x`
+uniformly in $`y \in K`, which we state as convergence along the filter
+$`\operatorname{atTop} \times^s \mathcal{P}(K)`. The reversed field $`-X` gives the same statements
+for compact subsets of unstable sets as $`t \to -\infty`.
 
 These estimates control families of trajectories near their ends: all the trajectories
 through a compact family enter a fixed Morse box at a common time and then follow the linear
 flow, as the compactness and gluing arguments for spaces of trajectories require.
 
-The proof is local-to-global. In the chart, the set `V` of points of a small cube is open, and
-on `V ∩ W^s(x)` the flow is the linear contraction
-(`TauCeti.IsAdaptedPseudoGradient.exists_forall_coord_flow_eq_exp_smul`), so `V ∩ W^s(x)` is
-forward invariant. Each orbit from `K` enters `V` at some integer time `n`, and so does every
-orbit from the open set `(flow n)⁻¹' V`. Finitely many of these open sets cover `K`, which bounds
-the entrance times uniformly.
+The proof is local-to-global. In the chart, the set $`V` of points of a small cube is open, and on
+$`V \cap W^s(x)` the flow is the linear contraction
+({name}`TauCeti.IsAdaptedPseudoGradient.exists_forall_coord_flow_eq_exp_smul`), so $`V \cap W^s(x)`
+is forward invariant. Each orbit from $`K` enters $`V` at some integer time $`n`, and so does every
+orbit from the open set $`\operatorname{flow}(n)^{-1}(V)`. Finitely many of these open sets cover
+$`K`, which bounds the entrance times uniformly.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_forall_norm_coord_flow_le_mul_exp`: the coordinates of
-  `flow t y` decay like `C e^{-t}` uniformly for `y` in a compact subset of `W^s(x)`.
-* `TauCeti.IsAdaptedPseudoGradient.exists_forall_sub_le_mul_exp`: the energy `f (flow t y) - f x`
-  decays like `C e^{-2t}`, uniformly on such a compact set.
-* `TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`: the orbits from a compact
-  subset of `W^s(x)` converge to `x` uniformly.
-* `TauCeti.IsAdaptedPseudoGradient.exists_forall_norm_coord_flow_le_mul_exp_of_unstableSet`,
-  `TauCeti.IsAdaptedPseudoGradient.exists_forall_sub_le_mul_exp_of_unstableSet` and
-  `TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atBot_prod_principal`: the same in backward time
-  for compact subsets of `W^u(x)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_norm_coord_flow_le_mul_exp`: the
+  coordinates of $`\operatorname{flow}(t, y)` decay like $`C e^{-t}` uniformly for $`y` in a compact
+  subset of $`W^s(x)`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_sub_le_mul_exp`: the energy
+  $`f(\operatorname{flow}(t, y)) - f(x)` decays like $`C e^{-2t}`, uniformly on such a compact set.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atTop_prod_principal`: the orbits from a
+  compact subset of $`W^s(x)` converge to $`x` uniformly.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_norm_coord_flow_le_mul_exp_of_unstableSet`,
+  {forward}`TauCeti.IsAdaptedPseudoGradient.exists_forall_sub_le_mul_exp_of_unstableSet` and
+  {forward}`TauCeti.IsAdaptedPseudoGradient.tendsto_flow_atBot_prod_principal`: the same in backward
+  time for compact subsets of $`W^u(x)`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 and Chapter 3 (pseudo-gradients that are linear near the critical points, and the
   compactness of spaces of trajectories).
 -/
@@ -69,10 +75,11 @@ namespace IsAdaptedPseudoGradient
 variable (hX : IsAdaptedPseudoGradient f X)
 include hX
 
-/-- **Uniform exponential decay in a Morse chart.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ`
-in the Morse chart `φ`, and `K` a compact subset of the stable set `W^s(x)`. There are `T` and `C`
-such that for every `y ∈ K` and `t ≥ T`, the point `flow t y` lies in the chart, its coordinates of
-negative weight vanish, and its coordinates have size at most `C e^{-t}`. -/
+/-- *Uniform exponential decay in a Morse chart.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and {lean}`K` a compact subset of the stable
+set $`W^s(x)`. There are $`T` and $`C` such that for every $`y \in K` and $`t \ge T`, the point
+$`\operatorname{flow}(t, y)` lies in the chart, its coordinates of negative weight vanish, and its
+coordinates have size at most $`C e^{-t}`. -/
 theorem exists_forall_norm_coord_flow_le_mul_exp (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -117,9 +124,10 @@ theorem exists_forall_norm_coord_flow_le_mul_exp (φ : MorseChart E f x)
           rw [neg_sub, sub_eq_add_neg, Real.exp_add]; ring
       _ ≤ δ * Real.exp N * Real.exp (-t) := by gcongr
 
-/-- **Uniform exponential decay of the energy.** Let `X` be the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in
-the Morse chart `φ`, and `K` a compact subset of the stable set `W^s(x)`. There are `T` and `C`
-such that `f (flow t y) - f x ≤ C e^{-2t}` for every `y ∈ K` and `t ≥ T`. -/
+/-- *Uniform exponential decay of the energy.* Let {lean}`X` be the linear field
+$`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ`, and {lean}`K` a compact subset of the stable
+set $`W^s(x)`. There are $`T` and $`C` such that
+$`f(\operatorname{flow}(t, y)) - f(x) \le C(e)^{-2t}` for every $`y \in K` and $`t \ge T`. -/
 theorem exists_forall_sub_le_mul_exp (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -145,9 +153,10 @@ theorem exists_forall_sub_le_mul_exp (φ : MorseChart E f x)
   rw [hexp] at hsum
   linarith
 
-/-- **Uniform convergence on compact parts of a stable set.** The orbits of the flow of an
-adapted pseudo-gradient from a compact subset `K` of the stable set `W^s(x)` converge to `x`
-uniformly on `K`: `flow t y → x` as `t → ∞`, uniformly in `y ∈ K`. -/
+/-- *Uniform convergence on compact parts of a stable set.* The orbits of the flow of an adapted
+pseudo-gradient from a compact subset {lean}`K` of the stable set $`W^s(x)` converge to {lean}`x`
+uniformly on {lean}`K`: $`\operatorname{flow}(t, y) \to x` as $`t \to \infty`, uniformly in
+$`y \in K`. -/
 theorem tendsto_flow_atTop_prod_principal {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ hX.flow.stableSet x) :
     Tendsto (fun p : ℝ × M ↦ hX.flow p.1 p.2) (atTop ×ˢ 𝓟 K) (𝓝 x) := by
@@ -170,11 +179,12 @@ theorem tendsto_flow_atTop_prod_principal {K : Set M}
   have h := hball (mem_ball_zero_iff.2 (hle.trans_lt hp.1.2))
   rwa [mem_preimage, φ.toChart_symm_coord_symm_coord hmem] at h
 
-/-- **Uniform exponential decay in a Morse chart, backward in time.** Let `f` be a Morse function,
-`X` the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ` at the critical point `x`, and `K` a
-compact subset of the unstable set `W^u(x)`. There are `T` and `C` such that for every `y ∈ K` and
-`t ≤ T`, the point `flow t y` lies in the chart, its coordinates of positive weight vanish, and its
-coordinates have size at most `C e^{t}`. -/
+/-- *Uniform exponential decay in a Morse chart, backward in time.* Let {lean}`f` be a Morse
+function, {lean}`X` the linear field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ` at the
+critical point {lean}`x`, and {lean}`K` a compact subset of the unstable set $`W^u(x)`. There are
+$`T` and $`C` such that for every $`y \in K` and $`t \le T`, the point $`\operatorname{flow}(t, y)`
+lies in the chart, its coordinates of positive weight vanish, and its coordinates have size at most
+$`C e^t`. -/
 theorem exists_forall_norm_coord_flow_le_mul_exp_of_unstableSet (hf : IsMorse 𝓘(ℝ, E) f)
     (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
@@ -194,10 +204,11 @@ theorem exists_forall_norm_coord_flow_le_mul_exp_of_unstableSet (hf : IsMorse �
   simpa only [hX.neg_flow hf, Flow.reverse_apply, neg_neg, MorseChart.neg_toChart,
     MorseChart.neg_coord, MorseChart.neg_weight, Pi.neg_apply, Left.neg_neg_iff] using h
 
-/-- **Uniform exponential decay of the energy, backward in time.** Let `f` be a Morse function,
-`X` the linear field `z ↦ (-wᵢ zᵢ)ᵢ` in the Morse chart `φ` at the critical point `x`, and `K` a
-compact subset of the unstable set `W^u(x)`. There are `T` and `C` such that
-`f x - f (flow t y) ≤ C e^{2t}` for every `y ∈ K` and `t ≤ T`. -/
+/-- *Uniform exponential decay of the energy, backward in time.* Let {lean}`f` be a Morse function,
+{lean}`X` the linear field $`z \mapsto (-w_i z_i)_i` in the Morse chart {lean}`φ` at the critical
+point {lean}`x`, and {lean}`K` a compact subset of the unstable set $`W^u(x)`. There are $`T` and
+$`C` such that $`f(x) - f(\operatorname{flow}(t, y)) \le C(e)^{2t}` for every $`y \in K` and
+$`t \le T`. -/
 theorem exists_forall_sub_le_mul_exp_of_unstableSet (hf : IsMorse 𝓘(ℝ, E) f) (φ : MorseChart E f x)
     (hφ : ∀ y ∈ φ.toChart.source, φ.coord (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ.toChart y (X y)) =
       fun i ↦ -(φ.weight i * φ.coord (φ.toChart y) i))
@@ -214,9 +225,9 @@ theorem exists_forall_sub_le_mul_exp_of_unstableSet (hf : IsMorse 𝓘(ℝ, E) f
   simp only [hX.neg_flow hf, Flow.reverse_apply, neg_neg, Pi.neg_apply] at h
   linarith
 
-/-- **Uniform convergence on compact parts of an unstable set.** For a Morse function `f`, the
-orbits of the flow of an adapted pseudo-gradient from a compact subset `K` of the unstable set
-`W^u(x)` converge to `x` uniformly on `K` as `t → -∞`. -/
+/-- *Uniform convergence on compact parts of an unstable set.* For a Morse function {lean}`f`, the
+orbits of the flow of an adapted pseudo-gradient from a compact subset {lean}`K` of the unstable set
+$`W^u(x)` converge to {lean}`x` uniformly on {lean}`K` as $`t \to -\infty`. -/
 theorem tendsto_flow_atBot_prod_principal (hf : IsMorse 𝓘(ℝ, E) f) {K : Set M}
     (hK : IsCompact K) (hKu : K ⊆ hX.flow.unstableSet x) :
     Tendsto (fun p : ℝ × M ↦ hX.flow p.1 p.2) (atBot ×ˢ 𝓟 K) (𝓝 x) := by

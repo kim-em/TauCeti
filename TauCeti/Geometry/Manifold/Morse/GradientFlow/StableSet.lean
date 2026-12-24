@@ -11,30 +11,35 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Gradient
 import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.IntegralCurve.Prod
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable sets of negative gradient flows under isometries and products
 
-Let `f` be a `C²` function on a Hausdorff boundaryless manifold with a `C¹` Riemannian metric. The
-stable set of a set `C` for the negative gradient flow of `f` (`TauCeti.negGradientStableSet`) is
-the set of points whose trajectory of `-grad f` exists for all positive time and converges to a
-point of `C`. It depends on the metric through the gradient, and this file records how it behaves
-under the two operations that preserve all the data involved.
+Let $`f` be a $`C^2` function on a Hausdorff boundaryless manifold with a $`C^1` Riemannian metric.
+The stable set of a set $`C` for the negative gradient flow of $`f`
+({name}`TauCeti.negGradientStableSet`) is the set of points whose trajectory of
+$`-\operatorname{grad}(f)` exists for all positive time and converges to a point of $`C`. It depends
+on the metric through the gradient, and this file records how it behaves under the two operations
+that preserve all the data involved.
 
-* **Isometries.** A Riemannian isometry `Φ : M → N` carries the gradient of `f ∘ Φ` to the gradient
-  of `f`, so it conjugates the two negative gradient flows: it carries maximal trajectories to
-  maximal trajectories, `Φ (γ_{f ∘ Φ, x} t) = γ_{f, Φ x} t`
-  (`TauCeti.RiemannianIsometry.apply_maximalIntegralCurve_neg_mgradient_comp`), with the same
-  maximal intervals (`TauCeti.RiemannianIsometry.maximalIntegralCurveInterval_neg_mgradient_comp`).
-  Hence the stable set of `Φ⁻¹(C)` for `f ∘ Φ` is the preimage of the stable set of `C` for `f`
-  (`TauCeti.negGradientStableSet_comp_riemannianIsometry`).
-* **Products.** For the product metric on `M × N`, the gradient of `f(x) + g(y)` is the pair of
-  gradients, so the negative gradient flow of `f(x) + g(y)` is the product of the two flows, run
-  with the same time (`TauCeti.maximalIntegralCurve_neg_mgradient_comp_fst_add_comp_snd`), on the
-  intersection of their maximal intervals
-  (`TauCeti.maximalIntegralCurveInterval_neg_mgradient_comp_fst_add_comp_snd`). Hence the stable
-  set of `C × D` is the product of the stable sets of `C` and of `D`
-  (`TauCeti.negGradientStableSet_comp_fst_add_comp_snd`).
+* *Isometries.* A Riemannian isometry $`\Phi : M \to N` carries the gradient of $`f \circ \Phi` to
+  the gradient of $`f`, so it conjugates the two negative gradient flows: it carries maximal
+  trajectories to maximal trajectories, $`\Phi (\gamma_{f \circ \Phi, x} t) = \gamma_{f, \Phi x} t`
+  ({forward}`TauCeti.RiemannianIsometry.apply_maximalIntegralCurve_neg_mgradient_comp`), with the
+  same maximal intervals
+  ({forward}`TauCeti.RiemannianIsometry.maximalIntegralCurveInterval_neg_mgradient_comp`). Hence the
+  stable set of $`\Phi^{-1}(C)` for $`f \circ \Phi` is the preimage of the stable set of $`C` for
+  $`f` ({forward}`TauCeti.negGradientStableSet_comp_riemannianIsometry`).
+* *Products.* For the product metric on $`M \times N`, the gradient of $`f(x) + g(y)` is the pair of
+  gradients, so the negative gradient flow of $`f(x) + g(y)` is the product of the two flows, run
+  with the same time ({forward}`TauCeti.maximalIntegralCurve_neg_mgradient_comp_fst_add_comp_snd`),
+  on the intersection of their maximal intervals
+  ({forward}`TauCeti.maximalIntegralCurveInterval_neg_mgradient_comp_fst_add_comp_snd`). Hence the
+  stable set of $`C \times D` is the product of the stable sets of $`C` and of $`D`
+  ({forward}`TauCeti.negGradientStableSet_comp_fst_add_comp_snd`).
 
 For the norm square of a moment map of a Hamiltonian torus action, these are the naturality of its
 stable strata under equivariant symplectic isometries and their compatibility with products of
@@ -43,9 +48,9 @@ trajectories that leave every compact set as well.
 
 ## References
 
-* E. Lerman, *Gradient flow of the norm squared of a moment map*, Enseign. Math. (2) 51 (2005),
+* E. Lerman, _Gradient flow of the norm squared of a moment map_, Enseign. Math. (2) 51 (2005),
   117–127, arXiv:math/0410568 (the stable strata of the norm square of a moment map).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 9.13 (naturality of flows).
 -/
 
@@ -71,9 +76,9 @@ namespace RiemannianIsometry
 
 variable [IsManifold I 1 M] (Φ : RiemannianIsometry I J M N) {f : N → ℝ}
 
-/-- **A Riemannian isometry preserves maximal intervals of negative gradient trajectories.** The
-maximal trajectory of `-grad f` through `Φ x` is defined exactly when that of `-grad (f ∘ Φ)`
-through `x` is. -/
+/-- *A Riemannian isometry preserves maximal intervals of negative gradient trajectories.* The
+maximal trajectory of $`-\operatorname{grad}(f)` through {lean}`Φ x` is defined exactly when that of
+$`-\operatorname{grad}(f \circ \Phi)` through {lean}`x` is. -/
 theorem maximalIntegralCurveInterval_neg_mgradient_comp [IsManifold J 1 N]
     (hf : MDifferentiable J 𝓘(ℝ) f) (x : M) :
     maximalIntegralCurveInterval (-mgradient I (f ∘ Φ)) x =
@@ -84,10 +89,11 @@ theorem maximalIntegralCurveInterval_neg_mgradient_comp [IsManifold J 1 N]
 variable [T2Space N] [IsManifold J 2 N] [BoundarylessManifold J N]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **A Riemannian isometry carries negative gradient trajectories to negative gradient
-trajectories.** For a `C²` function `f` and a `C¹` metric, `Φ` maps the maximal trajectory of
-`-grad (f ∘ Φ)` through `x` onto the maximal trajectory of `-grad f` through `Φ x`, at every time.
-Outside the maximal interval both sides take the junk value `Φ x`. -/
+/-- *A Riemannian isometry carries negative gradient trajectories to negative gradient
+trajectories.* For a $`C^2` function {lean}`f` and a $`C^1` metric, {lean}`Φ` maps the maximal
+trajectory of $`-\operatorname{grad}(f \circ \Phi)` through {lean}`x` onto the maximal trajectory of
+$`-\operatorname{grad}(f)` through {lean}`Φ x`, at every time. Outside the maximal interval both
+sides take the junk value {lean}`Φ x`. -/
 theorem apply_maximalIntegralCurve_neg_mgradient_comp (hf : ContMDiff J 𝓘(ℝ) 2 f) (x : M)
     (t : ℝ) :
     Φ (maximalIntegralCurve (-mgradient I (f ∘ Φ)) x t) =
@@ -105,10 +111,10 @@ section Isometry
 variable [IsManifold I 1 M] [T2Space N] [IsManifold J 2 N] [BoundarylessManifold J N]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **Naturality of stable sets under isometries.** For a Riemannian isometry `Φ : M → N` and a
-`C²` function `f` on `N`, a point `x` lies in the stable set of `Φ⁻¹(C)` for the negative gradient
-flow of `f ∘ Φ` exactly when `Φ x` lies in the stable set of `C` for the negative gradient flow of
-`f`: `Φ` conjugates the two flows. -/
+/-- *Naturality of stable sets under isometries.* For a Riemannian isometry $`\Phi : M \to N` and a
+$`C^2` function {lean}`f` on {lean}`N`, a point $`x` lies in the stable set of $`\Phi^{-1}(C)` for
+the negative gradient flow of $`f \circ \Phi` exactly when $`\Phi x` lies in the stable set of
+{lean}`C` for the negative gradient flow of {lean}`f`: {lean}`Φ` conjugates the two flows. -/
 theorem negGradientStableSet_comp_riemannianIsometry
     (Φ : RiemannianIsometry I J M N) {f : N → ℝ} (hf : ContMDiff J 𝓘(ℝ) 2 f) (C : Set N) :
     negGradientStableSet I (f ∘ Φ) (Φ ⁻¹' C) = Φ ⁻¹' negGradientStableSet J f C := by
@@ -132,9 +138,9 @@ section Prod
 
 variable {f : M → ℝ} {g : N → ℝ}
 
-/-- **The maximal interval of a separated sum.** In the product metric, the maximal negative
-gradient trajectory of `f ∘ Prod.fst + g ∘ Prod.snd` through `(x, y)` is defined exactly where
-those of `f` through `x` and of `g` through `y` both are. -/
+/-- *The maximal interval of a separated sum.* In the product metric, the maximal negative gradient
+trajectory of {lean}`f ∘ Prod.fst + g ∘ Prod.snd` through $`(x, y)` is defined exactly where those
+of {lean}`f` through {lean}`x` and of {lean}`g` through {lean}`y` both are. -/
 theorem maximalIntegralCurveInterval_neg_mgradient_comp_fst_add_comp_snd [IsManifold I 1 M]
     [IsManifold J 1 N] (hf : MDifferentiable I 𝓘(ℝ) f) (hg : MDifferentiable J 𝓘(ℝ) g) (x : M)
     (y : N) :
@@ -149,10 +155,11 @@ variable [T2Space M] [IsManifold I 2 M] [BoundarylessManifold I M]
   [T2Space N] [IsManifold J 2 N] [BoundarylessManifold J N]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]
 
-/-- **The negative gradient flow of a separated sum is the product of the flows.** For `C²`
-functions `f` and `g` and `C¹` metrics, at every time where it is defined, the maximal negative
-gradient trajectory of `f ∘ Prod.fst + g ∘ Prod.snd` through `(x, y)`, in the product metric, is
-the pair of the maximal negative gradient trajectories of `f` through `x` and of `g` through `y`. -/
+/-- *The negative gradient flow of a separated sum is the product of the flows.* For $`C^2`
+functions {lean}`f` and {lean}`g` and $`C^1` metrics, at every time where it is defined, the maximal
+negative gradient trajectory of {lean}`f ∘ Prod.fst + g ∘ Prod.snd` through $`(x, y)`, in the
+product metric, is the pair of the maximal negative gradient trajectories of {lean}`f` through
+{lean}`x` and of {lean}`g` through {lean}`y`. -/
 theorem maximalIntegralCurve_neg_mgradient_comp_fst_add_comp_snd (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff J 𝓘(ℝ) 2 g) {x : M} {y : N} {t : ℝ}
     (ht : t ∈ maximalIntegralCurveInterval (-mgradient I f) x ∩
@@ -165,10 +172,10 @@ theorem maximalIntegralCurve_neg_mgradient_comp_fst_add_comp_snd (hf : ContMDiff
     maximalIntegralCurve_prodVectorField (contMDiff_neg_mgradient_one hf)
       (contMDiff_neg_mgradient_one hg) ht]
 
-/-- **The stable set of a product is the product of the stable sets.** For `C²` functions `f` and
-`g` and `C¹` metrics, the stable set of `C ×ˢ D` for the negative gradient flow of
-`f ∘ Prod.fst + g ∘ Prod.snd`, in the product metric, is the product of the stable set of `C` for
-`f` and the stable set of `D` for `g`. -/
+/-- *The stable set of a product is the product of the stable sets.* For $`C^2` functions {lean}`f`
+and {lean}`g` and $`C^1` metrics, the stable set of {lean}`C ×ˢ D` for the negative gradient flow of
+{lean}`f ∘ Prod.fst + g ∘ Prod.snd`, in the product metric, is the product of the stable set of
+{lean}`C` for {lean}`f` and the stable set of {lean}`D` for {lean}`g`. -/
 theorem negGradientStableSet_comp_fst_add_comp_snd (hf : ContMDiff I 𝓘(ℝ) 2 f)
     (hg : ContMDiff J 𝓘(ℝ) 2 g) (C : Set M) (D : Set N) :
     negGradientStableSet (I.prod J) (f ∘ Prod.fst + g ∘ Prod.snd) (C ×ˢ D) =

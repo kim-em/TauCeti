@@ -11,51 +11,55 @@ public import TauCeti.Geometry.Manifold.Morse.CriticalPoints
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families with only birth–death degeneracies on a manifold
 
 Cerf's theorem says that a generic one-parameter family of functions has, besides nondegenerate
 critical points, only birth–death points: critical points at which the derivative of the
-parametrized differential is onto and the third derivative does not vanish along the kernel of
-the Hessian. On a finite-dimensional real normed space this is
-`TauCeti.HasBirthDeathCriticalPointsOn`. This file states the condition for a family
-`f : ℝ → M → ℝ` of functions on a manifold and proves that it does not depend on the chart in
-which it is read.
+parametrized differential is onto and the third derivative does not vanish along the kernel of the
+Hessian. On a finite-dimensional real normed space this is
+{name}`TauCeti.HasBirthDeathCriticalPointsOn`. This file states the condition for a family
+$`f : \mathbb{R} \to M \to \mathbb{R}` of functions on a manifold and proves that it does not depend
+on the chart in which it is read.
 
-A family **has only birth–death degeneracies** on a set `s ⊆ ℝ × M`
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn I f s`) when, for every `(t, x) ∈ s`, the family
-`(t, y) ↦ f t (φ⁻¹ y)` read in the preferred extended chart `φ` at `x` has only birth–death
-degeneracies at `(t, φ x)`. The transition between two charts does not depend on the parameter,
-so the invariance of the Euclidean condition under such changes of coordinates
-(`TauCeti.hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq`) shows that, on a
-boundaryless finite-dimensional manifold and for a jointly `C³` family, the condition may be read
-in any chart of the `C³` maximal atlas whose source contains `x`
-(`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas`), and on any
-part of `ℝ × M` lying over the source of a single chart
-(`TauCeti.hasManifoldBirthDeathCriticalPointsOn_iff_of_mem_maximalAtlas`). This is the form in
-which a perturbation made in one chart is checked, chart by chart, when the Euclidean genericity
-statements of `TauCeti.Analysis.Calculus.Morse.Cerf.Persistence` are transferred to a compact
-manifold.
+A family *has only birth–death degeneracies* on a set $`s \subseteq \mathbb{R} \times M`
+({forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn` applied to $`I`, $`f` and $`s`) when, for
+every $`(t, x) \in s`, the family $`(t, y) \mapsto f(t, \varphi^{-1}(y))` read in the preferred
+extended chart $`\varphi` at $`x` has only birth–death degeneracies at $`(t, \varphi x)`. The
+transition between two charts does not depend on the parameter, so the invariance of the Euclidean
+condition under such changes of coordinates
+({name}`TauCeti.hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq`) shows that, on a
+boundaryless finite-dimensional manifold and for a jointly $`C^3` family, the condition may be read
+in any chart of the $`C^3` maximal atlas whose source contains $`x`
+({forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas`), and on
+any part of $`\mathbb{R} \times M` lying over the source of a single chart
+({forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_iff_of_mem_maximalAtlas`). This is the form
+in which a perturbation made in one chart is checked, chart by chart, when the Euclidean genericity
+statements of {module}`TauCeti.Analysis.Calculus.Morse.Cerf.Persistence` are transferred to a
+compact manifold.
 
 ## Main declarations
 
-* `TauCeti.HasManifoldBirthDeathCriticalPointsOn`: every critical point of the family in a set is
-  nondegenerate or a birth–death point.
-* `TauCeti.HasManifoldBirthDeathCriticalPointsOn.congr_of_eventuallyEq`: the condition only
+* {forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn`: every critical point of the family in a
+  set is nondegenerate or a birth–death point.
+* {forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.congr_of_eventuallyEq`: the condition only
   depends on the family near the points of the set.
-* `TauCeti.hasManifoldBirthDeathCriticalPointsOn_modelSpace_iff`: on a normed space it is the
-  Euclidean condition.
-* `TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas` and
-  `TauCeti.hasManifoldBirthDeathCriticalPointsOn_iff_of_mem_maximalAtlas`: the condition may be
-  read in any chart.
-* `TauCeti.hasManifoldBirthDeathCriticalPointsOn_of_isManifoldNondegenerateCriticalPoint`:
+* {forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_modelSpace_iff`: on a normed space it is
+  the Euclidean condition.
+* {forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas` and
+  {forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_iff_of_mem_maximalAtlas`: the condition
+  may be read in any chart.
+* {forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_of_isManifoldNondegenerateCriticalPoint`:
   nondegenerate critical points satisfy it.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -72,18 +76,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {s s' : Set (ℝ × M)} {t : ℝ} {x : M}
 
 variable (I) in
-/-- A one-parameter family `f t : M → ℝ` of functions on a manifold **has only birth–death
-degeneracies** on a set `s ⊆ ℝ × M` when, for every `(t, x) ∈ s`, the family read in the preferred
-extended chart at `x` has only birth–death degeneracies (`TauCeti.HasBirthDeathCriticalPointsOn`)
-at the image of `(t, x)`. As with `TauCeti.IsManifoldNondegenerateCriticalPoint`, the definition
-carries no smoothness or boundary hypotheses; for a jointly `C³` family on a boundaryless
-finite-dimensional manifold it does not depend on the chart
-(`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas`). -/
+/-- A one-parameter family $`f t : M \to \mathbb{R}` of functions on a manifold *has only
+birth–death degeneracies* on a set $`s \subseteq \mathbb{R} \times M` when, for every
+$`(t, x) \in s`, the family read in the preferred extended chart at $`x` has only birth–death
+degeneracies ({name}`TauCeti.HasBirthDeathCriticalPointsOn`) at the image of $`(t, x)`. As with
+{name}`TauCeti.IsManifoldNondegenerateCriticalPoint`, the definition carries no smoothness or
+boundary hypotheses; for a jointly $`C^3` family on a boundaryless finite-dimensional manifold it
+does not depend on the chart
+({forward}`TauCeti.hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas`). -/
 def HasManifoldBirthDeathCriticalPointsOn (f : ℝ → M → ℝ) (s : Set (ℝ × M)) : Prop :=
   ∀ z ∈ s, HasBirthDeathCriticalPointsOn (fun t y ↦ f t ((extChartAt I z.2).symm y))
     {(z.1, extChartAt I z.2 z.2)}
 
-/-- The introduction and elimination rule for `HasManifoldBirthDeathCriticalPointsOn`. -/
+/-- The introduction and elimination rule for {name}`HasManifoldBirthDeathCriticalPointsOn`. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_iff :
     HasManifoldBirthDeathCriticalPointsOn I f s ↔
       ∀ z ∈ s, HasBirthDeathCriticalPointsOn (fun t y ↦ f t ((extChartAt I z.2).symm y))
@@ -110,8 +115,8 @@ theorem hasManifoldBirthDeathCriticalPointsOn_union :
       HasManifoldBirthDeathCriticalPointsOn I f s ∧ HasManifoldBirthDeathCriticalPointsOn I f s' :=
   forall_mem_union
 
-/-- **Locality.** Having only birth–death degeneracies on `s` depends only on the family near the
-points of `s`. -/
+/-- *Locality.* Having only birth–death degeneracies on {lean}`s` depends only on the family near
+the points of {lean}`s`. -/
 theorem HasManifoldBirthDeathCriticalPointsOn.congr_of_eventuallyEq {g : ℝ → M → ℝ}
     (h : HasManifoldBirthDeathCriticalPointsOn I f s)
     (hfg : ∀ z ∈ s, uncurry f =ᶠ[𝓝 z] uncurry g) :
@@ -126,9 +131,9 @@ theorem HasManifoldBirthDeathCriticalPointsOn.congr_of_eventuallyEq {g : ℝ →
     continuousAt_fst.prodMk ((continuousAt_extChartAt_symm z.2).comp_of_eq continuousAt_snd rfl)
   exact (hfg z hz).comp_tendsto (hcont.tendsto.mono_right (by rw [extChartAt_to_inv]))
 
-/-- **On a normed space, the condition is the Euclidean one.** For a family of functions on `E`,
-read with the identity chart, having only birth–death degeneracies on `s` in the manifold sense is
-`TauCeti.HasBirthDeathCriticalPointsOn`. -/
+/-- *On a normed space, the condition is the Euclidean one.* For a family of functions on {lean}`E`,
+read with the identity chart, having only birth–death degeneracies on {lean}`s` in the manifold
+sense is {name}`TauCeti.HasBirthDeathCriticalPointsOn`. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_modelSpace_iff {f : ℝ → E → ℝ}
     {s : Set (ℝ × E)} :
     HasManifoldBirthDeathCriticalPointsOn 𝓘(ℝ, E) f s ↔ HasBirthDeathCriticalPointsOn f s := by
@@ -142,9 +147,10 @@ section Chart
 
 variable [I.Boundaryless] {e : OpenPartialHomeomorph M H}
 
-/-- **Nondegenerate critical points are birth–death admissible.** On a boundaryless manifold, if
-at every point `(t, x) ∈ s` at which `x` is a critical point of `f t` the family is jointly `C²`
-and the critical point is nondegenerate, then `f` has only birth–death degeneracies on `s`. -/
+/-- *Nondegenerate critical points are birth–death admissible.* On a boundaryless manifold, if at
+every point $`(t, x) \in s` at which $`x` is a critical point of $`f(t)` the family is jointly
+$`C^2` and the critical point is nondegenerate, then {lean}`f` has only birth–death degeneracies on
+{lean}`s`. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_of_isManifoldNondegenerateCriticalPoint
     [IsManifold I 2 M]
     (hf : ∀ z ∈ s, z.2 ∈ criticalPoints I (f z.1) →
@@ -168,11 +174,11 @@ theorem hasManifoldBirthDeathCriticalPointsOn_of_isManifoldNondegenerateCritical
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The birth–death condition may be read in any chart.** On a boundaryless finite-dimensional
-manifold, let `f` be jointly `C³` at `(t, x)` and `e` a chart of the `C³` maximal atlas whose
-source contains `x`. Then `f` has only birth–death degeneracies at `(t, x)` exactly when the family
-`(t, y) ↦ f t (e⁻¹ y)` read in the extended chart `e` has only birth–death degeneracies at
-`(t, e x)`. -/
+/-- *The birth–death condition may be read in any chart.* On a boundaryless finite-dimensional
+manifold, let {lean}`f` be jointly $`C^3` at $`(t, x)` and {lean}`e` a chart of the $`C^3` maximal
+atlas whose source contains {lean}`x`. Then {lean}`f` has only birth–death degeneracies at $`(t, x)`
+exactly when the family $`(t, y) \mapsto f(t, e^{-1}(y))` read in the extended chart {lean}`e` has
+only birth–death degeneracies at {lean}`(t, e x)`. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas I 3 M) (hx : x ∈ e.source)
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) (t, x)) :
@@ -199,11 +205,12 @@ theorem hasManifoldBirthDeathCriticalPointsOn_singleton_iff_of_mem_maximalAtlas
   exact hasBirthDeathCriticalPointsOn_singleton_iff_of_eventuallyEq
     (g := fun s y ↦ f s ((e.extend I).symm y)) hfg hg hφ3 hφinv
 
-/-- **The birth–death condition over the source of a chart.** On a boundaryless finite-dimensional
-manifold, let `e` be a chart of the `C³` maximal atlas, and `s` a set of points of `ℝ × M` lying
-over the source of `e` at which `f` is jointly `C³`. Then `f` has only birth–death degeneracies on
-`s` exactly when the family `(t, y) ↦ f t (e⁻¹ y)` read in the extended chart `e` has only
-birth–death degeneracies on the image of `s` under `(t, x) ↦ (t, e x)`. -/
+/-- *The birth–death condition over the source of a chart.* On a boundaryless finite-dimensional
+manifold, let {lean}`e` be a chart of the $`C^3` maximal atlas, and {lean}`s` a set of points of
+$`\mathbb{R} \times M` lying over the source of {lean}`e` at which {lean}`f` is jointly $`C^3`. Then
+{lean}`f` has only birth–death degeneracies on {lean}`s` exactly when the family
+$`(t, y) \mapsto f(t, e^{-1}(y))` read in the extended chart {lean}`e` has only birth–death
+degeneracies on the image of {lean}`s` under $`(t, x) \mapsto (t, e x)`. -/
 theorem hasManifoldBirthDeathCriticalPointsOn_iff_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas I 3 M) (hs : ∀ z ∈ s, z.2 ∈ e.source)
     (hf : ∀ z ∈ s, ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) z) :

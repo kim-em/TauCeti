@@ -12,80 +12,97 @@ import TauCeti.Dynamics.Flow.Lyapunov
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.OrientingCoordinates
 import TauCeti.Geometry.Manifold.Morse.Stable.Breaking
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of a Morse–Smale pair near its broken ends follows the crossing time
 
-Let `X₀` and `X₁` be pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-manifold, forming a Morse–Smale pair, and `p`, `r` critical points with `ind p = ind r + 1`. The
-intersection `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)` is one-dimensional and oriented at each of its points
-by `TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`. Its arcs end at configurations
+Let $`X_0` and $`X_1` be pseudo-gradients adapted to Morse functions $`f_0` and $`f_1` on a compact
+manifold, forming a Morse–Smale pair, and $`p`, $`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 1`. The intersection
+$`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)` is one-dimensional and oriented at each of its points by
+{name}`TauCeti.IsAdaptedPseudoGradient.pairIntersectionOrientation`. Its arcs end at configurations
 broken at the source or at the target, and the integral continuation chain map identity
-`∂₁ ∘ Φ = Φ ∘ ∂₀` (`IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`) needs to know,
-at each such configuration, whether the orientation of the arc points towards it or away from it.
-This file reads that direction off the time at which the nearby points cross a fixed level.
+$`\partial_1 \circ \Phi = \Phi \circ \partial_0`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Commutation")}`TauCeti.IsMorseSmalePair.signedMorseBoundary_comp_signedPairMap_eq_iff`)
+needs to know, at each such configuration, whether the orientation of the arc points towards it or
+away from it. This file reads that direction off the time at which the nearby points cross a fixed
+level.
 
-A function `g` increasing along the orientation at a point `w` of `S`, such as an orienting
-coordinate (`IsMorseSmalePair.exists_isOrientingCoordinates`), orders the points of `S` near `w`
-along the orientation. The results below compare this order with the order of the crossing times.
+A function $`g` increasing along the orientation at a point $`w` of $`S`, such as an orienting
+coordinate
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.exists_isOrientingCoordinates)}`IsMorseSmalePair.exists_isOrientingCoordinates`),
+orders the points of $`S` near $`w` along the orientation. The results below compare this order with
+the order of the crossing times.
 
-**At the source.** Near a configuration broken at the source, through a point `y₀` of a trajectory
-of `X₀` from `p` to a critical point `a` and a point `z₀` of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, let `τ` be
-the time at which the `X₀`-orbit of a point meets the level `f₀ y₀`
-(`Flow.levelCrossingTime`). If the points `w` of `S` tend to `z₀` with `Φ_{τ w} w → y₀`, then
-eventually, near `w`, a point `x` of `S` lies above `w` for `g` exactly when
-`ε(y₀) ε(z₀) (τ x - τ w) > 0`, where `ε(y₀)` is the sign of the trajectory and `ε(z₀)` that of the
-point (`IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken`).
-So the orientation points towards later crossing times when `ε(y₀) ε(z₀) = 1`, and towards earlier
-ones when `ε(y₀) ε(z₀) = -1`. The crossing times tend to `-∞` at the configuration
-(`TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`), so later
+*At the source.* Near a configuration broken at the source, through a point $`y_0` of a trajectory
+of $`X_0` from $`p` to a critical point $`a` and a point $`z_0` of
+$`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, let $`\tau` be the time at which the $`X_0`-orbit of a point
+meets the level $`f_0 y_0` ({name}`Flow.levelCrossingTime`). If the points $`w` of $`S` tend to
+$`z_0` with $`\Phi_{\tau w} w \to y_0`, then eventually, near $`w`, a point $`x` of $`S` lies above
+$`w` for $`g` exactly when $`\varepsilon(y_0) \varepsilon(z_0) (\tau x - \tau w) > 0`, where
+$`\varepsilon(y_0)` is the sign of the trajectory and $`\varepsilon(z_0)` that of the point
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken)}`IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken`).
+So the orientation points towards later crossing times when
+$`\varepsilon(y_0) \varepsilon(z_0) = 1`, and towards earlier ones when
+$`\varepsilon(y_0) \varepsilon(z_0) = -1`. The crossing times tend to $`-\infty` at the
+configuration
+({name}`TauCeti.IsAdaptedPseudoGradient.tendsto_atTop_of_tendsto_flow_of_mem_stableSet`), so later
 crossing times lie away from it.
 
-**At the target.** Near a configuration broken at the target, through a point `y₀` of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)` and a point `z₀` of a trajectory of `X₁` from a critical point `b` to
-`r`, let `σ` be the time at which the `X₁`-orbit of a point meets the level `f₁ z₀`. If the points
-`w` of `S` tend to `y₀` with `Ψ_{σ w} w → z₀`, then eventually, near `w`, a point `x` of `S` lies
-above `w` for `g` exactly when `ε(y₀) ε(z₀) (σ x - σ w) > 0`, where `ε(y₀)` is the sign of the point
-and `ε(z₀)` that of the trajectory
-(`IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken`). Here
-the crossing times tend to `+∞` at the configuration, so later crossing times lie towards it.
+*At the target.* Near a configuration broken at the target, through a point $`y_0` of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)` and a point $`z_0` of a trajectory of $`X_1` from a critical point
+$`b` to $`r`, let $`\sigma` be the time at which the $`X_1`-orbit of a point meets the level
+$`f_1 z_0`. If the points $`w` of $`S` tend to $`y_0` with $`\Psi_{\sigma w} w \to z_0`, then
+eventually, near $`w`, a point $`x` of $`S` lies above $`w` for $`g` exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) (\sigma x - \sigma w) > 0`, where $`\varepsilon(y_0)` is the
+sign of the point and $`\varepsilon(z_0)` that of the trajectory
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken)}`IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken`).
+Here the crossing times tend to $`+\infty` at the configuration, so later crossing times lie towards
+it.
 
 Reading off, from these orders, which ends of the compactified intersection are outgoing and which
 are incoming, as the oriented count of the endpoints of a compact one-manifold
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`)
 requires, is not done here.
 
-These come from the sign criteria of `TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction`,
-which say that near the configuration the derivative of `f₀ ∘ Φ_{-T}` (respectively `f₁ ∘ Ψ_T`)
-along a positively oriented tangent vector of `S` has the sign `ε(y₀) ε(z₀)`. Vectors of the
-tangent lines of `S` converging to a vector of the limiting kernel exist because the comparison
-maps converge to a surjection
-(`ContinuousLinearMap.exists_tendsto_mem_ker_of_surjective`).
-Two functions with positive derivatives along the same tangent vector order `S` alike near the
-point (`IsMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`), which gives the order statements
-for `f₀ ∘ Φ_{-T}` and `f₁ ∘ Ψ_T` (`eventually_lt_iff_mul_sub_pos_of_sourceBroken`,
-`eventually_lt_iff_mul_sub_pos_of_targetBroken`). Since `f₀` decreases along the orbits of `X₀`, a
-point lies above the level at a time exactly when that time is before its crossing time
-(`Flow.sign_apply_flow_sub_eq_sign_levelCrossingTime_sub`), which turns them into the crossing-time
-statements.
+These come from the sign criteria of
+{module}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Direction`, which say that near the
+configuration the derivative of $`f_0 \circ \Phi_{-T}` (respectively $`f_1 \circ \Psi_T`) along a
+positively oriented tangent vector of $`S` has the sign $`\varepsilon(y_0) \varepsilon(z_0)`.
+Vectors of the tangent lines of $`S` converging to a vector of the limiting kernel exist because the
+comparison maps converge to a surjection
+({name}`ContinuousLinearMap.exists_tendsto_mem_ker_of_surjective`). Two functions with positive
+derivatives along the same tangent vector order $`S` alike near the point
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos)}`IsMorseSmalePair.eventually_lt_iff_lt_of_mvfderiv_pos`),
+which gives the order statements for $`f_0 \circ \Phi_{-T}` and $`f_1 \circ \Psi_T`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_sub_pos_of_sourceBroken)}`eventually_lt_iff_mul_sub_pos_of_sourceBroken`,
+{forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_sub_pos_of_targetBroken)}`eventually_lt_iff_mul_sub_pos_of_targetBroken`).
+Since $`f_0` decreases along the orbits of $`X_0`, a point lies above the level at a time exactly
+when that time is before its crossing time
+({name}`Flow.sign_apply_flow_sub_eq_sign_levelCrossingTime_sub`), which turns them into the
+crossing-time statements.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `eventually_lt_iff_mul_sub_pos_of_sourceBroken`,
-  `eventually_lt_iff_mul_sub_pos_of_targetBroken`: near a broken configuration, the orientation
-  orders the intersection like `ε(y₀) ε(z₀)` times the function read through the flow.
-* `eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken`,
-  `eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken`: it orders it like
-  `ε(y₀) ε(z₀)` times the crossing time of a level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_sub_pos_of_sourceBroken)}`eventually_lt_iff_mul_sub_pos_of_sourceBroken`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_sub_pos_of_targetBroken)}`eventually_lt_iff_mul_sub_pos_of_targetBroken`:
+  near a broken configuration, the orientation orders the intersection like
+  $`\varepsilon(y_0) \varepsilon(z_0)` times the function read through the flow.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken)}`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken)}`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken`:
+  it orders it like $`\varepsilon(y_0) \varepsilon(z_0)` times the crossing time of a level.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (the orientation of the ends of the moduli spaces) and
   §4.1 (continuation maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapters 4 and 6 (orientations, and invariance of Morse homology by continuation).
 -/
 
@@ -118,11 +135,12 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφr
 
-/-- **From the sign of a derivative along the orientation to the order.** Let `z` be a point of a
-one-dimensional intersection `S = W^u_{X₀}(p) ∩ W^s_{X₁}(r)` and `u` a nonzero vector of the
-kernel of the comparison map at `z`. Suppose that, for each of the vectors `u` and `-u`, it spans a
-positively oriented basis of the kernel exactly when `ε dh(F_p ·)` is positive on it. Then near
-`z`, a function `g` increasing along the orientation orders `S` like `ε h`. -/
+/-- *From the sign of a derivative along the orientation to the order.* Let {lean}`z` be a point of
+a one-dimensional intersection $`S = W^u_{X_0}(p) \cap W^s_{X_1}(r)` and {lean}`u` a nonzero vector
+of the kernel of the comparison map at {lean}`z`. Suppose that, for each of the vectors {lean}`u`
+and $`-u`, it spans a positively oriented basis of the kernel exactly when
+$`\varepsilon dh(F_p \cdot)` is positive on it. Then near {lean}`z`, a function {lean}`g` increasing
+along the orientation orders $`S` like $`\varepsilon h`. -/
 private theorem eventually_lt_iff_mul_sub_pos_of_orientation_iff
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p)))
@@ -195,15 +213,19 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφa hφr
 
-/-- **Near a configuration broken at the source, the orientation orders the intersection like `f₀`
-read through the flow.** Let `X₀` be Morse–Smale, forming a Morse–Smale pair with `X₁`, and `p`,
-`a`, `r` critical points with `ind p = ind a + 1` and `ind a = ind r`. Let `y₀` be a point of a
-trajectory of `X₀` from `p` to `a`, `z₀` a point of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, and
-`wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` points tending to `z₀` with `Φ_{-Tₙ} wₙ → y₀` for times `Tₙ → ∞`
-and the flow `Φ` of `X₀`. Then eventually, for every function `g` differentiable at `wₙ` and
-increasing along the orientation of the intersection there, a point `x` of the intersection near
-`wₙ` lies above `wₙ` for `g` exactly when `ε(y₀) ε(z₀) (f₀ (Φ_{-Tₙ} x) - f₀ (Φ_{-Tₙ} wₙ)) > 0`,
-where `ε(y₀)` is the sign of the trajectory and `ε(z₀)` that of the point. -/
+/-- *Near a configuration broken at the source, the orientation orders the intersection like
+{lean}`f₀` read through the flow.* Let {lean}`X₀` be Morse–Smale, forming a Morse–Smale pair with
+{lean}`X₁`, and {lean}`p`, {lean}`a`, {lean}`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(r)`. Let {lean}`y₀` be a point of a trajectory of
+{lean}`X₀` from {lean}`p` to {lean}`a`, {lean}`z₀` a point of $`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, and
+$`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` points tending to {lean}`z₀` with
+$`\Phi_{-T_n} w_n \to y_0` for times $`T_n \to \infty` and the flow $`\Phi` of {lean}`X₀`. Then
+eventually, for every function $`g` differentiable at $`w_n` and increasing along the orientation of
+the intersection there, a point $`x` of the intersection near $`w_n` lies above $`w_n` for $`g`
+exactly when $`\varepsilon(y_0) \varepsilon(z_0) (f_0 (\Phi_{-T_n} x) - f_0 (\Phi_{-T_n} w_n)) > 0`,
+where $`\varepsilon(y_0)` is the sign of the trajectory and $`\varepsilon(z_0)` that of the point.
+-/
 theorem eventually_lt_iff_mul_sub_pos_of_sourceBroken (h₀ : hX₀.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -246,16 +268,19 @@ theorem eventually_lt_iff_mul_sub_pos_of_sourceBroken (h₀ : hX₀.IsMorseSmale
   exact eventually_lt_iff_mul_sub_pos_of_orientation_iff hφp hφr h hf₀ op or (by omega) hwn hker
     hne hg hh h₁ h₂ hgpos
 
-/-- **Near a configuration broken at the source, the orientation orders the intersection like the
-crossing time.** Let `X₀` be Morse–Smale, forming a Morse–Smale pair with `X₁`, and `p`, `a`, `r`
-critical points with `ind p = ind a + 1` and `ind a = ind r`. Let `y₀` be a point of a trajectory
-of `X₀` from `p` to `a`, `z₀` a point of `W^u_{X₀}(a) ∩ W^s_{X₁}(r)`, and `τ` the time at which the
-orbit of a point under the flow `Φ` of `X₀` meets the level `f₀ y₀` (`Flow.levelCrossingTime`).
-Let `wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` be points tending to `z₀` with `Φ_{τ wₙ} wₙ → y₀`. Then
-eventually, for every function `g` differentiable at `wₙ` and increasing along the orientation of
-the intersection there, a point `x` of the intersection near `wₙ` lies above `wₙ` for `g` exactly
-when `ε(y₀) ε(z₀) (τ x - τ wₙ) > 0`, where `ε(y₀)` is the sign of the trajectory and `ε(z₀)` that of
-the point. -/
+/-- *Near a configuration broken at the source, the orientation orders the intersection like the
+crossing time.* Let {lean}`X₀` be Morse–Smale, forming a Morse–Smale pair with {lean}`X₁`, and
+{lean}`p`, {lean}`a`, {lean}`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(a) + 1` and
+$`\operatorname{ind}(a) = \operatorname{ind}(r)`. Let {lean}`y₀` be a point of a trajectory of
+{lean}`X₀` from {lean}`p` to {lean}`a`, {lean}`z₀` a point of $`W^u_{X_0}(a) \cap W^s_{X_1}(r)`, and
+$`\tau` the time at which the orbit of a point under the flow $`\Phi` of {lean}`X₀` meets the level
+{lean}`f₀ y₀` ({name}`Flow.levelCrossingTime`). Let $`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` be
+points tending to {lean}`z₀` with $`\Phi_{\tau w_n} w_n \to y_0`. Then eventually, for every
+function $`g` differentiable at $`w_n` and increasing along the orientation of the intersection
+there, a point $`x` of the intersection near $`w_n` lies above $`w_n` for $`g` exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) (\tau x - \tau w_n) > 0`, where $`\varepsilon(y_0)` is the sign
+of the trajectory and $`\varepsilon(z_0)` that of the point. -/
 theorem eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_sourceBroken (h₀ : hX₀.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀)
     (hpa : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₀ a + 1)
@@ -331,15 +356,19 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φr.weight i * φr.coord (φr.toChart y) i))
 include hφp hφb hφr
 
-/-- **Near a configuration broken at the target, the orientation orders the intersection like `f₁`
-read through the flow.** Let `X₁` be Morse–Smale, forming a Morse–Smale pair with `X₀`, and `p`,
-`b`, `r` critical points with `ind p = ind b` and `ind b = ind r + 1`. Let `y₀` be a point of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)`, `z₀` a point of a trajectory of `X₁` from `b` to `r`, and
-`wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` points tending to `y₀` with `Ψ_{Tₙ} wₙ → z₀` for times `Tₙ → ∞`
-and the flow `Ψ` of `X₁`. Then eventually, for every function `g` differentiable at `wₙ` and
-increasing along the orientation of the intersection there, a point `x` of the intersection near
-`wₙ` lies above `wₙ` for `g` exactly when `ε(y₀) ε(z₀) (f₁ (Ψ_{Tₙ} x) - f₁ (Ψ_{Tₙ} wₙ)) > 0`, where
-`ε(y₀)` is the sign of the point and `ε(z₀)` that of the trajectory. -/
+/-- *Near a configuration broken at the target, the orientation orders the intersection like
+{lean}`f₁` read through the flow.* Let {lean}`X₁` be Morse–Smale, forming a Morse–Smale pair with
+{lean}`X₀`, and {lean}`p`, {lean}`b`, {lean}`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`. Let {lean}`y₀` be a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)`, {lean}`z₀` a point of a trajectory of {lean}`X₁` from {lean}`b`
+to {lean}`r`, and $`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` points tending to {lean}`y₀` with
+$`\Psi_{T_n} w_n \to z_0` for times $`T_n \to \infty` and the flow $`\Psi` of {lean}`X₁`. Then
+eventually, for every function $`g` differentiable at $`w_n` and increasing along the orientation of
+the intersection there, a point $`x` of the intersection near $`w_n` lies above $`w_n` for $`g`
+exactly when $`\varepsilon(y_0) \varepsilon(z_0) (f_1 (\Psi_{T_n} x) - f_1 (\Psi_{T_n} w_n)) > 0`,
+where $`\varepsilon(y_0)` is the sign of the point and $`\varepsilon(z_0)` that of the trajectory.
+-/
 theorem eventually_lt_iff_mul_sub_pos_of_targetBroken (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)
@@ -382,16 +411,20 @@ theorem eventually_lt_iff_mul_sub_pos_of_targetBroken (h₁ : hX₁.IsMorseSmale
   exact eventually_lt_iff_mul_sub_pos_of_orientation_iff hφp hφr h hf₀ op or (by omega) hwn hker
     hne hg hh h₁ h₂ hgpos
 
-/-- **Near a configuration broken at the target, the orientation orders the intersection like the
-crossing time.** Let `X₁` be Morse–Smale, forming a Morse–Smale pair with `X₀`, and `p`, `b`, `r`
-critical points with `ind p = ind b` and `ind b = ind r + 1`. Let `y₀` be a point of
-`W^u_{X₀}(p) ∩ W^s_{X₁}(b)`, `z₀` a point of a trajectory of `X₁` from `b` to `r`, and `σ` the time
-at which the orbit of a point under the flow `Ψ` of `X₁` meets the level `f₁ z₀`
-(`Flow.levelCrossingTime`). Let `wₙ ∈ W^u_{X₀}(p) ∩ W^s_{X₁}(r)` be points tending to `y₀` with
-`Ψ_{σ wₙ} wₙ → z₀`. Then eventually, for every function `g` differentiable at `wₙ` and increasing
-along the orientation of the intersection there, a point `x` of the intersection near `wₙ` lies
-above `wₙ` for `g` exactly when `ε(y₀) ε(z₀) (σ x - σ wₙ) > 0`, where `ε(y₀)` is the sign of the
-point and `ε(z₀)` that of the trajectory. -/
+/-- *Near a configuration broken at the target, the orientation orders the intersection like the
+crossing time.* Let {lean}`X₁` be Morse–Smale, forming a Morse–Smale pair with {lean}`X₀`, and
+{lean}`p`, {lean}`b`, {lean}`r` critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(b)` and
+$`\operatorname{ind}(b) = \operatorname{ind}(r) + 1`. Let {lean}`y₀` be a point of
+$`W^u_{X_0}(p) \cap W^s_{X_1}(b)`, {lean}`z₀` a point of a trajectory of {lean}`X₁` from {lean}`b`
+to {lean}`r`, and $`\sigma` the time at which the orbit of a point under the flow $`\Psi` of
+{lean}`X₁` meets the level {lean}`f₁ z₀` ({name}`Flow.levelCrossingTime`). Let
+$`w_n \in W^u_{X_0}(p) \cap W^s_{X_1}(r)` be points tending to {lean}`y₀` with
+$`\Psi_{\sigma w_n} w_n \to z_0`. Then eventually, for every function $`g` differentiable at $`w_n`
+and increasing along the orientation of the intersection there, a point $`x` of the intersection
+near $`w_n` lies above $`w_n` for $`g` exactly when
+$`\varepsilon(y_0) \varepsilon(z_0) (\sigma x - \sigma w_n) > 0`, where $`\varepsilon(y_0)` is the
+sign of the point and $`\varepsilon(z_0)` that of the trajectory. -/
 theorem eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_targetBroken (h₁ : hX₁.IsMorseSmale)
     (h : IsMorseSmalePair hX₀ hX₁) (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
     (hpb : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = manifoldMorseIndex 𝓘(ℝ, E) f₁ b)

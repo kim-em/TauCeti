@@ -13,48 +13,55 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.WithGradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted pseudo-gradients are negative gradients
 
-Let `f` be a smooth function on a boundaryless σ-compact Hausdorff manifold `M`, modelled on a
-finite-dimensional real space, and let `X` be a pseudo-gradient adapted to `f`
-(`TauCeti.IsAdaptedPseudoGradient`). Then `X` is the negative gradient of `f` for some smooth
-Riemannian metric `g` on `M`
-(`TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_neg_mgradient_eq`):
-`g (X, ·) = -df`, that is `X = -grad_g f`. This is a converse of
-`TauCeti.isAdaptedPseudoGradient_neg_mgradient`: results about negative gradient flows of smooth
-metrics apply to the flow of every adapted pseudo-gradient. Moreover `g` can be prescribed
-to be the Euclidean metric of the coordinates of given Morse charts, in which `X` is linear, on
+Let $`f` be a smooth function on a boundaryless σ-compact Hausdorff manifold $`M`, modelled on a
+finite-dimensional real space, and let $`X` be a pseudo-gradient adapted to $`f`
+({name}`TauCeti.IsAdaptedPseudoGradient`). Then $`X` is the negative gradient of $`f` for some
+smooth Riemannian metric $`g` on $`M`
+({forward}`TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_neg_mgradient_eq`):
+$`g (X, \cdot) = -df`, that is $`X = -\operatorname{grad}_g f`. This is a converse of
+{name}`TauCeti.isAdaptedPseudoGradient_neg_mgradient`: results about negative gradient flows of
+smooth metrics apply to the flow of every adapted pseudo-gradient. Moreover $`g` can be prescribed
+to be the Euclidean metric of the coordinates of given Morse charts, in which $`X` is linear, on
 given pairwise disjoint closed sets inside them, forming a locally finite family, for instance on
-closed balls around the critical points (`exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`).
+closed balls around the critical points
+({forward (full := TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm)}`exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`).
 
 The metric is glued from local metrics by a partition of unity, by
-`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`. The fibrewise
-condition `g (X, ·) = -df` is affine in `g`, so it survives convex combinations together with
-symmetry and positivity. Two kinds of local metrics satisfy it.
+{name}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`. The
+fibrewise condition $`g (X, \cdot) = -df` is affine in $`g`, so it survives convex combinations
+together with symmetry and positivity. Two kinds of local metrics satisfy it.
 
-* On the source of a Morse chart in which `X` is the linear field `z ↦ (-wᵢ zᵢ)ᵢ`, the Euclidean
-  metric of the coordinates (`TauCeti.MorseChart.euclideanForm`): there
-  `f = f x + (1/2) Σᵢ wᵢ zᵢ²`, so `X` is the Euclidean negative gradient of `f`
-  (`TauCeti.MorseChart.euclideanForm_apply_left_eq_neg_mvfderiv`). This covers the critical points.
-* Where `df (X) < 0`, any metric `g₀` modified so that `X` becomes the gradient of `α = -df`, by
-  `g (w, z) = g₀ (P w, P z) + α w * α z / α X` with `P w = w - (α w / α X) • X`
-  (`ContinuousLinearMap.withGradient`). This covers the regular points.
+* On the source of a Morse chart in which $`X` is the linear field $`z \mapsto (-w_i z_i)_i`, the
+  Euclidean metric of the coordinates ({name}`TauCeti.MorseChart.euclideanForm`): there
+  $`f = f x + (1/2) \Sigma_i w_i z_i^2`, so $`X` is the Euclidean negative gradient of $`f`
+  ({name}`TauCeti.MorseChart.euclideanForm_apply_left_eq_neg_mvfderiv`). This covers the critical
+  points.
+* Where $`\operatorname{df}(X) < 0`, any metric $`g_0` modified so that $`X` becomes the gradient of
+  $`\alpha = -df`, by $`g(w, z) = g_0(P(w), P(z)) + \alpha(w) \cdot \alpha(z) / \alpha(X)` with
+  $`P w = w - (\alpha w / \alpha X) \cdot X` ({name}`ContinuousLinearMap.withGradient`). This covers
+  the regular points.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`: a
-  smooth metric with `g (X, ·) = -df` which is the Euclidean metric of given Morse charts on given
-  closed sets.
-* `TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_neg_mgradient_eq`: **every
-  adapted pseudo-gradient is a negative gradient**, `X = -grad_g f` for a smooth metric `g`.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_inner_eq_euclideanForm`:
+  a smooth metric with $`g (X, \cdot) = -df` which is the Euclidean metric of given Morse charts on
+  given closed sets.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_contMDiffRiemannianMetric_neg_mgradient_eq`:
+  *every adapted pseudo-gradient is a negative gradient*, $`X = -\operatorname{grad}_g f` for a
+  smooth metric $`g`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.2 (pseudo-gradient fields and gradient fields).
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965, §3
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965, §3
   (gradient-like vector fields are gradients for suitable metrics).
 -/
 
@@ -73,14 +80,14 @@ namespace IsAdaptedPseudoGradient
 
 variable [IsManifold 𝓘(ℝ, E) ∞ M] {ι : Type*} {p : ι → M}
 
-/-- The condition `s (X y, ·) = -df_y` on a bilinear form `s` on `T_y M`. -/
+/-- The condition $`s(X(y), \cdot) = -df_y` on a bilinear form $`s` on $`T_y M`. -/
 private def metricCondition (X : (x : M) → TangentSpace 𝓘(ℝ, E) x) (f : M → ℝ) (y : M) :
     Set (TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ) :=
   {s | ∀ w, s (X y) w = -mvfderiv 𝓘(ℝ, E) f y w}
 
-/-- A smooth local metric satisfying the condition near `y₀`: a field of symmetric positive definite
-bilinear forms which is `C^∞` on a neighbourhood `U` of `y₀` and satisfies `metricCondition` at
-every point of `U`. -/
+/-- A smooth local metric satisfying the condition near {lean}`y₀`: a field of symmetric positive
+definite bilinear forms which is $`C^{\infty}` on a neighbourhood $`U` of {lean}`y₀` and satisfies
+{name}`metricCondition` at every point of $`U`. -/
 private def HasLocalMetric (X : (x : M) → TangentSpace 𝓘(ℝ, E) x) (f : M → ℝ) (y₀ : M) : Prop :=
   ∃ U ∈ 𝓝 y₀, ∃ s : (y : M) → TangentSpace 𝓘(ℝ, E) y →L[ℝ] TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ,
     ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -91,8 +98,8 @@ private def HasLocalMetric (X : (x : M) → TangentSpace 𝓘(ℝ, E) x) (f : M 
       s y ∈ metricCondition X f y
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a critical point, the Euclidean metric of a Morse chart in which `X` is linear is a local
-metric satisfying the condition. -/
+/-- Near a critical point, the Euclidean metric of a Morse chart in which {lean}`X` is linear is a
+local metric satisfying the condition. -/
 private theorem exists_nhds_of_mfderiv_eq_zero (hX : IsAdaptedPseudoGradient f X)
     {y₀ : M} (hcrit : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f y₀ = 0) :
     HasLocalMetric X f y₀ := by
@@ -103,8 +110,8 @@ private theorem exists_nhds_of_mfderiv_eq_zero (hX : IsAdaptedPseudoGradient f X
         ψ.euclideanForm_apply_left_eq_neg_mvfderiv hψ hy⟩⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a regular point, a smooth metric `g₀` modified so that `X` becomes the gradient of `-df` is
-a local metric satisfying the condition. -/
+/-- Near a regular point, a smooth metric {lean}`g₀` modified so that {lean}`X` becomes the gradient
+of $`-df` is a local metric satisfying the condition. -/
 private theorem exists_nhds_of_mfderiv_ne_zero (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hX : IsAdaptedPseudoGradient f X)
     (g₀ : ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x))
@@ -125,11 +132,12 @@ private theorem exists_nhds_of_mfderiv_ne_zero (hf : ContMDiff 𝓘(ℝ, E) 𝓘
     fun w ↦ ?_⟩
   rw [ContinuousLinearMap.withGradient_apply_left_self hpos.ne', neg_apply]
 
-/-- **Every adapted pseudo-gradient is a negative gradient, for a metric prescribed near the
-critical points.** Let `f` be smooth and `X` a pseudo-gradient adapted to `f`. Let `A i` be a
-locally finite family of pairwise disjoint closed sets, each contained in the source of a Morse
-chart `φ i` in which `X` is the linear field. Then there is a smooth Riemannian metric `g` with
-`g (X, ·) = -df`, which on each `A i` is the Euclidean metric of the coordinates of `φ i`. -/
+/-- *Every adapted pseudo-gradient is a negative gradient, for a metric prescribed near the critical
+points.* Let {lean}`f` be smooth and {lean}`X` a pseudo-gradient adapted to {lean}`f`. Let $`A_i` be
+a locally finite family of pairwise disjoint closed sets, each contained in the source of a Morse
+chart $`\varphi i` in which {lean}`X` is the linear field. Then there is a smooth Riemannian metric
+$`g` with $`g (X, \cdot) = -df`, which on each $`A_i` is the Euclidean metric of the coordinates of
+$`\varphi i`. -/
 theorem exists_contMDiffRiemannianMetric_inner_eq_euclideanForm [T2Space M] [SigmaCompactSpace M]
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hX : IsAdaptedPseudoGradient f X)
     (φ : ∀ i, MorseChart E f (p i))
@@ -159,9 +167,9 @@ theorem exists_contMDiffRiemannianMetric_inner_eq_euclideanForm [T2Space M] [Sig
       · exact exists_nhds_of_mfderiv_ne_zero hf hX g₀ hcrit
   exact ⟨g, fun y ↦ hg y, hgA⟩
 
-/-- **Every adapted pseudo-gradient is a negative gradient**: for a smooth function `f` on a
-σ-compact Hausdorff manifold and a pseudo-gradient `X` adapted to `f`, there is a smooth
-Riemannian metric for which `X = -grad f`. -/
+/-- *Every adapted pseudo-gradient is a negative gradient*: for a smooth function {lean}`f` on a
+σ-compact Hausdorff manifold and a pseudo-gradient {lean}`X` adapted to {lean}`f`, there is a smooth
+Riemannian metric for which $`X = -\operatorname{grad}(f)`. -/
 theorem exists_contMDiffRiemannianMetric_neg_mgradient_eq [T2Space M] [SigmaCompactSpace M]
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hX : IsAdaptedPseudoGradient f X) :
     ∃ g : ContMDiffRiemannianMetric 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x),

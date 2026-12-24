@@ -23,98 +23,108 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The critical Hessian on a manifold
 
-The Hessian of a real function `f` at a critical point `x` of a manifold is a symmetric bilinear
-form on the tangent space `TangentSpace I x`. Here it is defined as the second derivative of the
-coordinate expression of `f` in the preferred extended chart at `x`; the tangent space at `x` is
-the model vector space, so this is a continuous bilinear map on `TangentSpace I x`.
+The Hessian of a real function $`f` at a critical point $`x` of a manifold is a symmetric bilinear
+form on the tangent space $`T_x M`. Here it is defined as the second derivative of the
+coordinate expression of $`f` in the preferred extended chart at $`x`; the tangent space at $`x` is
+the model vector space, so this is a continuous bilinear map on $`T_x M`.
 
 Away from critical points this second derivative depends on the chart (on a Riemannian manifold,
 on the connection), because the second-order chain rule carries a first-order term. At a critical
 point that term vanishes. The central result of this file is that, on a boundaryless manifold,
-the critical Hessian of a `C²` function is then the pull-back of the Hessian computed in *any*
-chart of the `C²` maximal atlas along the manifold derivative of that chart. In particular
+the critical Hessian of a $`C^2` function is then the pull-back of the Hessian computed in _any_
+chart of the $`C^2` maximal atlas along the manifold derivative of that chart. In particular
 nondegeneracy and the Morse index of a critical point may be computed in any such chart, and the
 Morse index is the negative index of inertia of the critical Hessian.
 
 ## Main declarations
 
-* `TauCeti.criticalHessian`: the Hessian at a point, as a bilinear form on its tangent space.
-* `TauCeti.criticalHessian_apply_eq_fderiv_fderiv` and `TauCeti.fderiv_fderiv_comp_chartAt_symm`:
-  the critical Hessian evaluated in the preferred chart via model-space casts (and on a manifold
-  modelled on a real normed space).
-* `TauCeti.criticalHessian_apply_eq_of_mem_maximalAtlas`: at a critical point the critical Hessian
-  is the Hessian in an arbitrary chart of the maximal atlas, composed with the chart derivative.
-* `TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`: at a critical
-  point the critical Hessian is the Hessian of the coordinate expression in a partial
+* {forward}`TauCeti.criticalHessian`: the Hessian at a point, as a bilinear form on its tangent
+  space.
+* {forward}`TauCeti.criticalHessian_apply_eq_fderiv_fderiv` and
+  {forward}`TauCeti.fderiv_fderiv_comp_chartAt_symm`: the critical Hessian evaluated in the
+  preferred chart via model-space casts (and on a manifold modelled on a real normed space).
+* {forward}`TauCeti.criticalHessian_apply_eq_of_mem_maximalAtlas`: at a critical point the critical
+  Hessian is the Hessian in an arbitrary chart of the maximal atlas, composed with the chart
+  derivative.
+* {forward}`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph`: at a
+  critical point the critical Hessian is the Hessian of the coordinate expression in a partial
   diffeomorphism onto a normed space, such as a Darboux chart, composed with its derivative.
-* `TauCeti.criticalHessian_apply_self_eq_hessianQuadraticForm_comp_symm` and
-  `TauCeti.manifoldMorseIndex_eq_morseIndex_comp_symm`: at a critical point the critical Hessian,
-  evaluated on a tangent vector, and the Morse index are those of the coordinate expression in such
-  a partial diffeomorphism.
-* `TauCeti.ker_criticalHessian_eq_comap_of_mem_maximalAtlas` and
-  `TauCeti.finrank_ker_criticalHessian_eq_of_mem_maximalAtlas`: at a critical point the kernel of
-  the critical Hessian is the preimage, under the chart derivative, of the kernel of the Hessian in
-  any chart, so the two kernels have the same dimension.
-* `ContMDiffAt.eventually_lt_of_criticalHessian_pos`: a positive-definite critical Hessian
-  gives a strict local minimum for a `C²` function at an interior critical point of a
+* {forward}`TauCeti.criticalHessian_apply_self_eq_hessianQuadraticForm_comp_symm` and
+  {forward}`TauCeti.manifoldMorseIndex_eq_morseIndex_comp_symm`: at a critical point the critical
+  Hessian, evaluated on a tangent vector, and the Morse index are those of the coordinate expression
+  in such a partial diffeomorphism.
+* {forward}`TauCeti.ker_criticalHessian_eq_comap_of_mem_maximalAtlas` and
+  {forward}`TauCeti.finrank_ker_criticalHessian_eq_of_mem_maximalAtlas`: at a critical point the
+  kernel of the critical Hessian is the preimage, under the chart derivative, of the kernel of the
+  Hessian in any chart, so the two kernels have the same dimension.
+* {forward}`ContMDiffAt.eventually_lt_of_criticalHessian_pos`: a positive-definite critical Hessian
+  gives a strict local minimum for a $`C^2` function at an interior critical point of a
   finite-dimensional manifold.
-* `ContMDiffAt.criticalHessian_self_nonneg_of_isLocalMin` and
-  `ContMDiffAt.criticalHessian_self_nonpos_of_isLocalMax`: the necessary sign tests at an interior
-  local extremum, without a metric or finite-dimensionality assumption.
-* `IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax`: at a
-  nondegenerate interior local maximum the Morse index is the dimension.
-* `TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`: a Morse function on a
-  compact boundaryless manifold with a single critical point of index `dim M` has a strict maximum
+* {forward}`ContMDiffAt.criticalHessian_self_nonneg_of_isLocalMin` and
+  {forward}`ContMDiffAt.criticalHessian_self_nonpos_of_isLocalMax`: the necessary sign tests at an
+  interior local extremum, without a metric or finite-dimensionality assumption.
+* {forward (full := TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax)}`IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax`:
+  at a nondegenerate interior local maximum the Morse index is the dimension.
+* {forward}`TauCeti.IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank`: a Morse function on a
+  compact boundaryless manifold with a single critical point of index $`\dim M` has a strict maximum
   there.
-* `TauCeti.criticalHessian_apply_swap`: the critical Hessian of a `C²` function is symmetric.
-* `TauCeti.criticalHessian_apply_eq_mvfderiv`: at a critical point, differentiating `df(Y)`
-  computes the Hessian against the value of the vector field `Y`.
-* `TauCeti.mvfderiv_mvfderiv_extend_eq_criticalHessian`: at any interior point, differentiating
-  `df(W)` along `v`, for `W` the vector field with constant coordinates `w` in the preferred chart,
-  computes the Hessian `criticalHessian I f x v w`.
-* `TauCeti.criticalHessian_mfderiv_apply_eq_zero`: the critical Hessian vanishes on directions
-  tangent to a family of critical points.
-* `TauCeti.criticalHessian_comp_apply`: the second-order chain rule at a critical point, for a
-  `C²` map between boundaryless manifolds. `TauCeti.toQuadraticMap_toBilinForm_criticalHessian_comp`
-  states it as an equality of quadratic forms precomposed with `dφ`.
-* `TauCeti.criticalHessian_comp_snd_apply`: the critical Hessian of `(x, v) ↦ q v` on `M × V` is the
-  second derivative of `q` on the second components.
-  Its kernel is described by `TauCeti.criticalHessian_comp_snd_apply_eq_zero_iff`.
-* `TauCeti.criticalHessian_mfderiv_eq_zero` and `TauCeti.range_mfderiv_le_radical_criticalHessian`:
-  tangent vectors to a family of critical points lie in the kernel of the critical Hessian, which is
-  the radical of its quadratic form (`TauCeti.radical_toQuadraticMap_toBilinForm_criticalHessian`).
-* `TauCeti.isManifoldNondegenerateCriticalPoint_iff_criticalHessian`: an intrinsic
+* {forward}`TauCeti.criticalHessian_apply_swap`: the critical Hessian of a $`C^2` function is
+  symmetric.
+* {forward}`TauCeti.criticalHessian_apply_eq_mvfderiv`: at a critical point, differentiating
+  $`\operatorname{df}(Y)` computes the Hessian against the value of the vector field $`Y`.
+* {forward}`TauCeti.mvfderiv_mvfderiv_extend_eq_criticalHessian`: at any interior point,
+  differentiating $`\operatorname{df}(W)` along $`v`, for $`W` the vector field with constant
+  coordinates $`w` in the preferred chart, computes the Hessian
+  $`\operatorname{criticalHessian}(I, f, x, v, w)`.
+* {forward}`TauCeti.criticalHessian_mfderiv_apply_eq_zero`: the critical Hessian vanishes on
+  directions tangent to a family of critical points.
+* {forward}`TauCeti.criticalHessian_comp_apply`: the second-order chain rule at a critical point,
+  for a $`C^2` map between boundaryless manifolds.
+  {forward}`TauCeti.toQuadraticMap_toBilinForm_criticalHessian_comp` states it as an equality of
+  quadratic forms precomposed with $`d\varphi`.
+* {forward}`TauCeti.criticalHessian_comp_snd_apply`: the critical Hessian of $`(x, v) \mapsto q v`
+  on $`M \times V` is the second derivative of $`q` on the second components. Its kernel is
+  described by {forward}`TauCeti.criticalHessian_comp_snd_apply_eq_zero_iff`.
+* {forward}`TauCeti.criticalHessian_mfderiv_eq_zero` and
+  {forward}`TauCeti.range_mfderiv_le_radical_criticalHessian`: tangent vectors to a family of
+  critical points lie in the kernel of the critical Hessian, which is the radical of its quadratic
+  form ({forward}`TauCeti.radical_toQuadraticMap_toBilinForm_criticalHessian`).
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_iff_criticalHessian`: an intrinsic
   characterization of nondegenerate critical points.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_iff_of_mem_maximalAtlas` and
-  `TauCeti.manifoldMorseIndex_eq_morseIndex_of_mem_maximalAtlas`: nondegeneracy and the Morse index
-  in an arbitrary chart.
-* `TauCeti.eventually_manifoldMorseIndex_le`: the Morse index is lower semicontinuous on the
-  critical set, read off from `TauCeti.eventually_morseIndex_le` in the preferred chart.
-* `TauCeti.isMorseOn_iff_of_mem_maximalAtlas`: being Morse on a subset of a chart source, read in
-  that chart.
-* `TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_zero_iff` and
-  `TauCeti.manifoldMorseIndex_eq_finrank_iff`: definiteness
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_iff_of_mem_maximalAtlas` and
+  {forward}`TauCeti.manifoldMorseIndex_eq_morseIndex_of_mem_maximalAtlas`: nondegeneracy and the
+  Morse index in an arbitrary chart.
+* {forward}`TauCeti.eventually_manifoldMorseIndex_le`: the Morse index is lower semicontinuous on
+  the critical set, read off from {name}`TauCeti.eventually_morseIndex_le` in the preferred chart.
+* {forward}`TauCeti.isMorseOn_iff_of_mem_maximalAtlas`: being Morse on a subset of a chart source,
+  read in that chart.
+* {forward}`TauCeti.IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_zero_iff` and
+  {forward}`TauCeti.manifoldMorseIndex_eq_finrank_iff`: definiteness
   tests for the extreme indices.
-* `Module.Basis.criticalHessianMatrix`: the Gram matrix of the critical Hessian in a
+* {forward}`Module.Basis.criticalHessianMatrix`: the Gram matrix of the critical Hessian in a
   tangent-space basis, with determinant, inertia, and definiteness comparisons
-  (`Module.Basis.criticalHessianMatrix_posDef_iff` and
-  `Module.Basis.neg_criticalHessianMatrix_posDef_iff`).
-* `TauCeti.exists_negDef_subspace_finrank_eq_manifoldMorseIndex`: the Morse
+  ({forward}`Module.Basis.criticalHessianMatrix_posDef_iff` and
+  {forward}`Module.Basis.neg_criticalHessianMatrix_posDef_iff`).
+* {forward}`TauCeti.exists_negDef_subspace_finrank_eq_manifoldMorseIndex`: the Morse
   index is attained by a negative-definite tangent subspace.
-* `TauCeti.exists_posDef_subspace_finrank_eq_manifoldMorseIndex_neg`: the Morse index of `-f` is
-  attained by a positive-definite tangent subspace.
+* {forward}`TauCeti.exists_posDef_subspace_finrank_eq_manifoldMorseIndex_neg`: the Morse index of
+  $`-f` is attained by a positive-definite tangent subspace.
 
 ## References
 
 * The strict minimum test is adapted from Giada Franz's formalization in
-  `riccardobrasca/ColdingMinicozziTheory`,
-  `ForTauCeti/Geometry/Manifold/Riemannian/Hessian/SecondDerivativeTest.lean`.
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §2.
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+  [riccardobrasca/ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory),
+  the file ForTauCeti/Geometry/Manifold/Riemannian/Hessian/SecondDerivativeTest.lean of that
+  repository.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §2.
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 1.
 -/
 
@@ -130,15 +140,15 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {f g : M → ℝ} {x : M}
 
-/-- The **critical Hessian** of a real function `f` at a point `x` of a manifold: the second
-derivative at `extChartAt I x x` of the coordinate expression of `f` in the preferred extended
-chart, as a bilinear form on the tangent space at `x`.
+/-- The *critical Hessian* of a real function {lean}`f` at a point {lean}`x` of a manifold: the
+second derivative at {lean}`extChartAt I x x` of the coordinate expression of {lean}`f` in the
+preferred extended chart, as a bilinear form on the tangent space at {lean}`x`.
 
-Like `TauCeti.manifoldMorseIndex`, the definition makes sense at every point and carries no
-regularity hypotheses. At a critical point of a `C²` function on a manifold without boundary it is
-intrinsic: `TauCeti.criticalHessian_apply_eq_of_mem_maximalAtlas` computes it in an arbitrary chart
-there. At a noncritical point it depends on the preferred chart, and on a manifold with boundary
-or corners it may also depend on the chart inverse outside `range I`. -/
+Like {name}`TauCeti.manifoldMorseIndex`, the definition makes sense at every point and carries no
+regularity hypotheses. At a critical point of a $`C^2` function on a manifold without boundary it is
+intrinsic: {forward}`TauCeti.criticalHessian_apply_eq_of_mem_maximalAtlas` computes it in an
+arbitrary chart there. At a noncritical point it depends on the preferred chart, and on a manifold
+with boundary or corners it may also depend on the chart inverse outside {lean}`range I`. -/
 def criticalHessian (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   fderiv ℝ (fderiv ℝ (f ∘ (extChartAt I x).symm)) (extChartAt I x x)
@@ -158,8 +168,8 @@ theorem criticalHessian_apply_eq_fderiv_fderiv (v w : TangentSpace I x) :
   -- `tangentSpaceCastModel I x` is the identity on the model space `E`.
   rfl
 
-/-- **The strict second derivative test at an interior point.** On a finite-dimensional
-manifold, a function which is `C²` at an interior critical point with positive-definite critical
+/-- *The strict second derivative test at an interior point.* On a finite-dimensional
+manifold, a function which is $`C^2` at an interior critical point with positive-definite critical
 Hessian has a strict local minimum there. No Riemannian metric is required. -/
 theorem _root_.ContMDiffAt.eventually_lt_of_criticalHessian_pos [FiniteDimensional ℝ E]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hx : I.IsInteriorPoint x)
@@ -244,7 +254,7 @@ theorem criticalHessian_const (c : ℝ) : criticalHessian I (fun _ : M ↦ c) x 
   -- The two sides differ only in reading the model space `E` as `TangentSpace I x`.
   exact h
 
-/-- Scaling the function scales the critical Hessian. No regularity of `f` is needed. -/
+/-- Scaling the function scales the critical Hessian. No regularity of {lean}`f` is needed. -/
 @[simp]
 theorem criticalHessian_const_smul (c : ℝ) :
     criticalHessian I (c • f) x = c • criticalHessian I f x := by
@@ -262,8 +272,8 @@ theorem criticalHessian_add_const (c : ℝ) :
     funext fun _ ↦ fderiv_add_const (f := f ∘ (extChartAt I x).symm) c
   rw [criticalHessian_def, criticalHessian_def, hfd]
 
-/-- **The critical Hessian is additive** on functions whose coordinate expressions in the preferred
-chart at `x` are `C²` at the chart image of `x`. -/
+/-- *The critical Hessian is additive* on functions whose coordinate expressions in the preferred
+chart at {lean}`x` are $`C^2` at the chart image of {lean}`x`. -/
 theorem criticalHessian_add (hf : ContDiffAt ℝ 2 (f ∘ (extChartAt I x).symm) (extChartAt I x x))
     (hg : ContDiffAt ℝ 2 (g ∘ (extChartAt I x).symm) (extChartAt I x x)) :
     criticalHessian I (f + g) x = criticalHessian I f x + criticalHessian I g x := by
@@ -274,7 +284,7 @@ theorem criticalHessian_add (hf : ContDiffAt ℝ 2 (f ∘ (extChartAt I x).symm)
   -- The two sides differ only in reading the model space `E` as `TangentSpace I x`.
   rfl
 
-/-- At an interior local minimum of a `C¹` function, the critical Hessian is nonnegative
+/-- At an interior local minimum of a $`C^1` function, the critical Hessian is nonnegative
 on the diagonal. No metric, finite dimensionality, or global smooth atlas is required. -/
 theorem _root_.ContMDiffAt.criticalHessian_self_nonneg_of_isLocalMin
     (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) (hx : I.IsInteriorPoint x) (hmin : IsLocalMin f x)
@@ -283,7 +293,7 @@ theorem _root_.ContMDiffAt.criticalHessian_self_nonneg_of_isLocalMin
   exact hf.hessianQuadraticForm_comp_extChartAt_symm_nonneg hx hmin
     (tangentSpaceCastModel I x v)
 
-/-- At an interior local maximum of a `C¹` function, the critical Hessian is nonpositive
+/-- At an interior local maximum of a $`C^1` function, the critical Hessian is nonpositive
 on the diagonal. No metric, finite dimensionality, or global smooth atlas is required. -/
 theorem _root_.ContMDiffAt.criticalHessian_self_nonpos_of_isLocalMax
     (hf : ContMDiffAt I 𝓘(ℝ) 1 f x) (hx : I.IsInteriorPoint x) (hmax : IsLocalMax f x)
@@ -292,10 +302,10 @@ theorem _root_.ContMDiffAt.criticalHessian_self_nonpos_of_isLocalMax
     hf.neg.criticalHessian_self_nonneg_of_isLocalMin hx hmax.neg v
   simpa only [criticalHessian_neg, neg_apply, neg_nonneg] using h
 
-/-- **At a nondegenerate interior local maximum the Morse index is the dimension.** At a
-nondegenerate critical point `x` of a `C¹` function `f` which is an interior local maximum, the
-Morse index of `f` is the dimension of the model space: `-f` has a local minimum there, so its
-index vanishes, and the two indices add to the dimension. -/
+/-- *At a nondegenerate interior local maximum the Morse index is the dimension.* At a nondegenerate
+critical point {lean}`x` of a $`C^1` function {lean}`f` which is an interior local maximum, the
+Morse index of {lean}`f` is the dimension of the model space: $`-f` has a local minimum there, so
+its index vanishes, and the two indices add to the dimension. -/
 theorem IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_isLocalMax
     (h : IsManifoldNondegenerateCriticalPoint I f x) (hf : ContMDiffAt I 𝓘(ℝ) 1 f x)
     (hx : I.IsInteriorPoint x) (hmax : IsLocalMax f x) :
@@ -304,10 +314,10 @@ theorem IsManifoldNondegenerateCriticalPoint.manifoldMorseIndex_eq_finrank_of_is
   have := h.manifoldMorseIndex_neg_add_manifoldMorseIndex_eq_finrank
   omega
 
-/-- **A Morse function with a single critical point of top index has a strict maximum there.** Let
-`f` be a Morse function on a compact manifold with a boundaryless model, and `b` a point such that
-every critical point of index `dim M` is `b`. Then `f x < f b` for every `x ≠ b`: a global maximum
-is a nondegenerate local maximum, so its index is `dim M`. -/
+/-- *A Morse function with a single critical point of top index has a strict maximum there.* Let
+{lean}`f` be a Morse function on a compact manifold with a boundaryless model, and {lean}`b` a point
+such that every critical point of index $`\dim M` is {lean}`b`. Then {lean}`f x < f b` for every
+$`x \ne b`: a global maximum is a nondegenerate local maximum, so its index is $`\dim M`. -/
 theorem IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank [I.Boundaryless] [CompactSpace M]
     {b : M} (hf : IsMorse I f)
     (huniq : ∀ x : criticalPoints I f, manifoldMorseIndex I f x = Module.finrank ℝ E → (x : M) = b)
@@ -326,7 +336,7 @@ theorem IsMorse.apply_lt_of_forall_manifoldMorseIndex_eq_finrank [I.Boundaryless
   have hb : ∀ z, f z ≤ f b := hmax (fun z ↦ hm (mem_univ z)) ▸ fun z ↦ hm (mem_univ z)
   exact (hb x).lt_of_ne fun h ↦ hx (hmax fun z ↦ h ▸ hb z)
 
-/-- The Morse index of `-f` is the positive inertia index of the critical Hessian of `f`. -/
+/-- The Morse index of $`-f` is the positive inertia index of the critical Hessian of {lean}`f`. -/
 theorem manifoldMorseIndex_neg_eq_sigPos_criticalHessian :
     manifoldMorseIndex I (-f) x = sigPos (criticalHessian I f x).toBilinForm.toQuadraticMap := by
   have hneg : (-criticalHessian I f x).toBilinForm = -(criticalHessian I f x).toBilinForm := by
@@ -381,7 +391,7 @@ section Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The matrix of the critical Hessian of `f` in a basis of the tangent space. -/
+/-- The matrix of the critical Hessian of {lean}`f` in a basis of the tangent space. -/
 noncomputable def _root_.Module.Basis.criticalHessianMatrix
     (b : Module.Basis ι ℝ (TangentSpace I x)) (f : M → ℝ) : Matrix ι ι ℝ :=
   (criticalHessian I f x).toBilinForm.toMatrix b
@@ -474,7 +484,7 @@ theorem exists_negDef_subspace_finrank_eq_manifoldMorseIndex :
   exact QuadraticForm.exists_submodule_finrank_eq_sigNeg_and_negDef _
 
 /-- A tangent subspace on which the critical Hessian is positive definite has dimension at most
-the Morse index of `-f`. -/
+the Morse index of $`-f`. -/
 theorem finrank_le_manifoldMorseIndex_neg_of_posDef_criticalHessian
     {W : Submodule ℝ (TangentSpace I x)}
     (hW : ((criticalHessian I f x).toBilinForm.toQuadraticMap.restrict W).PosDef) :
@@ -483,7 +493,7 @@ theorem finrank_le_manifoldMorseIndex_neg_of_posDef_criticalHessian
   exact le_sigPos_of_posDef _ hW
 
 omit [FiniteDimensional ℝ E] in
-/-- There is a positive-definite tangent subspace whose dimension is the Morse index of `-f`. -/
+/-- There is a positive-definite tangent subspace whose dimension is the Morse index of $`-f`. -/
 theorem exists_posDef_subspace_finrank_eq_manifoldMorseIndex_neg :
     ∃ W : Submodule ℝ (TangentSpace I x),
       Module.finrank ℝ W = manifoldMorseIndex I (-f) x ∧
@@ -508,7 +518,7 @@ theorem finrank_add_manifoldMorseIndex_le_of_posDef_criticalHessian
 omit [FiniteDimensional ℝ E] in
 /-- At a nondegenerate critical point there is a positive-definite tangent subspace of dimension
 the dimension of the manifold minus the Morse index. For a space that is not finite, the dimension
-is `0` by convention and the index is `0`. -/
+is $`0` by convention and the index is $`0`. -/
 theorem IsManifoldNondegenerateCriticalPoint.exists_posDef_subspace_finrank_add_index_eq
     (h : IsManifoldNondegenerateCriticalPoint I f x) :
     ∃ W : Submodule ℝ (TangentSpace I x),
@@ -549,8 +559,8 @@ section Prod
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The critical Hessian of `q ∘ Prod.snd` at a point `(x, y)` is the second derivative of `q` at
-`y` on the second components. -/
+/-- The critical Hessian of {lean}`q ∘ Prod.snd` at a point $`(x, y)` is the second derivative of
+{lean}`q` at {lean}`y` on the second components. -/
 theorem criticalHessian_comp_snd_apply {q : V → ℝ} {y : V} (hq : ContDiffAt ℝ 2 q y) (x : M)
     (v w : TangentSpace (I.prod 𝓘(ℝ, V)) (x, y)) :
     criticalHessian (I.prod 𝓘(ℝ, V)) (q ∘ Prod.snd) (x, y) v w =
@@ -575,8 +585,9 @@ theorem criticalHessian_comp_snd_apply {q : V → ℝ} {y : V} (hq : ContDiffAt 
   exact (congrArg (fderiv ℝ (fderiv ℝ q) y v.2 w.2 + ·) (map_zero (fderiv ℝ q y))).trans
     (add_zero _)
 
-/-- A tangent vector at `(x, y)` lies in the kernel of the critical Hessian of `q ∘ Prod.snd`
-exactly when its second component lies in the kernel of the second derivative of `q` at `y`. -/
+/-- A tangent vector at $`(x, y)` lies in the kernel of the critical Hessian of {lean}`q ∘ Prod.snd`
+exactly when its second component lies in the kernel of the second derivative of {lean}`q` at
+{lean}`y`. -/
 theorem criticalHessian_comp_snd_apply_eq_zero_iff {q : V → ℝ} {y : V} (hq : ContDiffAt ℝ 2 q y)
     (x : M) (v : TangentSpace (I.prod 𝓘(ℝ, V)) (x, y)) :
     criticalHessian (I.prod 𝓘(ℝ, V)) (q ∘ Prod.snd) (x, y) v = 0 ↔
@@ -587,9 +598,10 @@ theorem criticalHessian_comp_snd_apply_eq_zero_iff {q : V → ℝ} {y : V} (hq :
 
 end Prod
 
-/-- At every interior point, critical or not, differentiating `df(W)` along `v`, where
-`W = FiberBundle.extend E w` is the vector field with constant coordinates `w` in the preferred
-chart at `x`, gives `criticalHessian I f x v w`. -/
+/-- At every interior point, critical or not, differentiating $`\operatorname{df}(W)` along
+{lean}`v`, where $`W` is the vector field {lean}`FiberBundle.extend E w` with constant
+coordinates {lean}`w` in the preferred chart at {lean}`x`, gives
+{lean}`criticalHessian I f x v w`. -/
 theorem mvfderiv_mvfderiv_extend_eq_criticalHessian [IsManifold I 1 M]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hx : I.IsInteriorPoint x) (v w : TangentSpace I x) :
     mvfderiv I (fun y ↦ mvfderiv I f y (FiberBundle.extend E w y)) x v =
@@ -611,16 +623,17 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- The critical Hessian of a function which is `C²` at `x` is symmetric. -/
+/-- The critical Hessian of a function which is $`C^2` at {lean}`x` is symmetric. -/
 theorem criticalHessian_apply_swap (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (v w : TangentSpace I x) :
     criticalHessian I f x v w = criticalHessian I f x w v :=
   hf.contDiffAt_comp_extChartAt_symm.isSymmSndFDerivAt (by simp) v w
 
-/-- The bilinear form of the critical Hessian of a function which is `C²` at `x` is symmetric. -/
+/-- The bilinear form of the critical Hessian of a function which is $`C^2` at {lean}`x` is
+symmetric. -/
 theorem isSymm_toBilinForm_criticalHessian (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     (criticalHessian I f x).toBilinForm.IsSymm :=
   ContinuousLinearMap.isSymm_toBilinForm_iff.mpr (criticalHessian_apply_swap hf)
-/-- The radical of the quadratic form of the critical Hessian of a `C²` function is the kernel of
+/-- The radical of the quadratic form of the critical Hessian of a $`C^2` function is the kernel of
 the critical Hessian: by symmetry, a tangent vector is orthogonal to every vector exactly when it
 is a null vector orthogonal to every vector. -/
 theorem radical_toQuadraticMap_toBilinForm_criticalHessian (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
@@ -634,7 +647,7 @@ theorem radical_toQuadraticMap_toBilinForm_criticalHessian (hf : ContMDiffAt I �
     zero_apply]
 
 /-- A nondegenerate critical point on a boundaryless manifold is a point where the function is
-`C²`, its differential vanishes, and its critical Hessian is invertible. -/
+$`C^2`, its differential vanishes, and its critical Hessian is invertible. -/
 theorem isManifoldNondegenerateCriticalPoint_iff_criticalHessian :
     IsManifoldNondegenerateCriticalPoint I f x ↔
       ContMDiffAt I 𝓘(ℝ) 2 f x ∧ mvfderiv I f x = 0 ∧ (criticalHessian I f x).IsInvertible := by
@@ -649,9 +662,9 @@ theorem isManifoldNondegenerateCriticalPoint_iff_criticalHessian :
   · refine ⟨hsmooth.1 hf, ?_, hinv⟩
     rwa [← TauCeti.mvfderiv_eq_fderiv_comp_extChartAt_symm]
 
-/-- On a finite-dimensional boundaryless manifold, a critical point of a function which is `C²`
-there is nondegenerate as soon as its critical Hessian is nondegenerate: the only tangent vector `a`
-with `Hess f(x)(a, b) = 0` for every `b` is `a = 0`. -/
+/-- On a finite-dimensional boundaryless manifold, a critical point of a function which is $`C^2`
+there is nondegenerate as soon as its critical Hessian is nondegenerate: the only tangent vector
+$`a` with $`\operatorname{Hess} f(x)(a, b) = 0` for every $`b` is $`a = 0`. -/
 theorem IsManifoldNondegenerateCriticalPoint.of_nondegenerate_criticalHessian
     [FiniteDimensional ℝ E] (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hcrit : x ∈ criticalPoints I f)
     (h : ∀ a, (∀ b, criticalHessian I f x a b = 0) → a = 0) :
@@ -664,7 +677,7 @@ section Matrix
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The matrix of the critical Hessian of a `C²` function is symmetric. -/
+/-- The matrix of the critical Hessian of a $`C^2` function is symmetric. -/
 theorem _root_.Module.Basis.criticalHessianMatrix_isSymm
     (b : Module.Basis ι ℝ (TangentSpace I x))
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) : (b.criticalHessianMatrix f).IsSymm := by
@@ -672,7 +685,7 @@ theorem _root_.Module.Basis.criticalHessianMatrix_isSymm
     (criticalHessian I f x).toBilinForm.isSymm_toMatrix_iff_isSymm b]
   exact ⟨criticalHessian_apply_swap hf⟩
 
-/-- The matrix of the critical Hessian of a `C²` function is positive definite exactly when the
+/-- The matrix of the critical Hessian of a $`C^2` function is positive definite exactly when the
 critical Hessian is positive definite. -/
 theorem _root_.Module.Basis.criticalHessianMatrix_posDef_iff
     (b : Module.Basis ι ℝ (TangentSpace I x))
@@ -687,8 +700,8 @@ theorem _root_.Module.Basis.criticalHessianMatrix_posDef_iff
     rwa [b.criticalHessian_eq_dotProduct_criticalHessianMatrix_mulVec, ← b.equivFun_apply,
       b.equivFun.apply_symm_apply] at hpos
 
-/-- The negated matrix of the critical Hessian of a `C²` function is positive definite exactly when
-the critical Hessian is negative definite. -/
+/-- The negated matrix of the critical Hessian of a $`C^2` function is positive definite exactly
+when the critical Hessian is negative definite. -/
 theorem _root_.Module.Basis.neg_criticalHessianMatrix_posDef_iff
     (b : Module.Basis ι ℝ (TangentSpace I x))
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
@@ -697,7 +710,7 @@ theorem _root_.Module.Basis.neg_criticalHessianMatrix_posDef_iff
   rw [← b.criticalHessianMatrix_neg, b.criticalHessianMatrix_posDef_iff hf']
   simp only [criticalHessian_neg, neg_apply, neg_pos]
 
-/-- In a tangent-space basis, nondegeneracy of a critical point is equivalent to `C²` regularity,
+/-- In a tangent-space basis, nondegeneracy of a critical point is equivalent to $`C^2` regularity,
 vanishing differential, and a nonzero determinant of the critical Hessian matrix. -/
 theorem _root_.Module.Basis.isManifoldNondegenerateCriticalPoint_iff_det_criticalHessianMatrix
     (b : Module.Basis ι ℝ (TangentSpace I x)) :
@@ -708,9 +721,9 @@ theorem _root_.Module.Basis.isManifoldNondegenerateCriticalPoint_iff_det_critica
 
 end Matrix
 
-/-- At a critical point, differentiating `df(Y)` in a tangent direction computes the critical
-Hessian against `Y x`. The derivative of the vector field contributes nothing because `df = 0`.
-In particular this expression depends only on the value of `Y` at the point. -/
+/-- At a critical point, differentiating $`\operatorname{df}(Y)` in a tangent direction computes the
+critical Hessian against {lean}`Y x`. The derivative of the vector field contributes nothing because
+$`df = 0`. In particular this expression depends only on the value of {lean}`Y` at the point. -/
 theorem criticalHessian_apply_eq_mvfderiv [IsManifold I 2 M]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hcrit : mvfderiv I f x = 0)
     {Y : (y : M) → TangentSpace I y}
@@ -745,9 +758,10 @@ section Tangent
 variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace S] [ChartedSpace H' S] [IsManifold I 2 M]
 
-/-- **The critical Hessian vanishes along the critical set.** If a map `γ`, differentiable at `s`,
-sends every point near `s` to a critical point of a function `f` which is `C²` at `γ s`, then the
-critical Hessian of `f` at `γ s` vanishes on the image of the derivative of `γ`. -/
+/-- *The critical Hessian vanishes along the critical set.* If a map {lean}`γ`, differentiable at
+{lean}`s`, sends every point near {lean}`s` to a critical point of a function {lean}`f` which is
+$`C^2` at {lean}`γ s`, then the critical Hessian of {lean}`f` at {lean}`γ s` vanishes on the image
+of the derivative of {lean}`γ`. -/
 theorem criticalHessian_mfderiv_apply_eq_zero {γ : S → M} {s : S}
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f (γ s)) (hγ : MDifferentiableAt J I γ s)
     (hcrit : ∀ᶠ t in 𝓝 s, γ t ∈ criticalPoints I f) (u : TangentSpace J s)
@@ -769,7 +783,7 @@ theorem criticalHessian_mfderiv_apply_eq_zero {γ : S → M} {s : S}
       simp only [comp_apply, mem_criticalPoints.mp ht, zero_apply]
   rw [hH, ← mvfderiv_comp_apply s hφ hγ, hzero.mvfderiv_eq, mvfderiv_const, zero_apply]
 
-/-- **The critical Hessian vanishes along the critical set**, in the second argument. -/
+/-- *The critical Hessian vanishes along the critical set*, in the second argument. -/
 theorem criticalHessian_apply_mfderiv_eq_zero {γ : S → M} {s : S}
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f (γ s)) (hγ : MDifferentiableAt J I γ s)
     (hcrit : ∀ᶠ t in 𝓝 s, γ t ∈ criticalPoints I f) (u : TangentSpace J s)
@@ -785,9 +799,10 @@ variable {F G S : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   {J : ModelWithCorners ℝ F G} [TopologicalSpace S] [ChartedSpace G S] [IsManifold I 1 M]
   {i : S → M} {s : S}
 
-/-- **The critical Hessian vanishes along a family of critical points.** If a differentiable map
-`i` sends every point near `s` to a critical point of a function `f` which is `C²` at `i s`, then
-every tangent vector to `i` at `s` lies in the kernel of the critical Hessian at `i s`. -/
+/-- *The critical Hessian vanishes along a family of critical points.* If a differentiable map
+{lean}`i` sends every point near {lean}`s` to a critical point of a function {lean}`f` which is
+$`C^2` at {lean}`i s`, then every tangent vector to {lean}`i` at {lean}`s` lies in the kernel of the
+critical Hessian at {lean}`i s`. -/
 theorem criticalHessian_mfderiv_eq_zero (hf : ContMDiffAt I 𝓘(ℝ) 2 f (i s))
     (hi : MDifferentiableAt J I i s) (hcrit : ∀ᶠ t in 𝓝 s, i t ∈ criticalPoints I f)
     (u : TangentSpace J s) : criticalHessian I f (i s) (mfderiv J I i s u) = 0 := by
@@ -835,12 +850,13 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless] [TopologicalSpace M'] [ChartedSpace H' M']
   {φ : M' → M} {y : M'}
 
-/-- **The second-order chain rule at a critical point.** If `x = φ y` is a critical point of a
-function `f` which is `C²` there, and `φ` is `C²` at `y`, then the critical Hessian of `f ∘ φ` at
-`y` is the critical Hessian of `f` at `x` evaluated on the images of the tangent vectors under the
-derivative of `φ`. The first-order term of the chain rule vanishes because `df = 0` at `x`. No
-condition is put on the derivative of `φ`, which may fail to be injective or surjective. Naming
-the image point `x` lets the result be stated where `φ y` is only propositionally equal to it. -/
+/-- *The second-order chain rule at a critical point.* If {lean}`x = φ y` is a critical point of a
+function {lean}`f` which is $`C^2` there, and {lean}`φ` is $`C^2` at {lean}`y`, then the critical
+Hessian of $`f \circ \varphi` at {lean}`y` is the critical Hessian of {lean}`f` at {lean}`x`
+evaluated on the images of the tangent vectors under the derivative of {lean}`φ`. The first-order
+term of the chain rule vanishes because $`df = 0` at {lean}`x`. No condition is put on the
+derivative of {lean}`φ`, which may fail to be injective or surjective. Naming the image point
+{lean}`x` lets the result be stated where {lean}`φ y` is only propositionally equal to it. -/
 theorem criticalHessian_comp_apply {x : M} (hφx : φ y = x) (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hφ : ContMDiffAt I' I 2 φ y) (hcrit : x ∈ criticalPoints I f) (u w : TangentSpace I' y) :
     criticalHessian I' (f ∘ φ) y u w =
@@ -864,10 +880,10 @@ theorem criticalHessian_comp_apply {x : M} (hφx : φ y = x) (hf : ContMDiffAt I
   -- `writtenInExtChartAt` is by definition `φ` read in the extended charts at `y` and `φ y`.
   rfl
 
-/-- **The second-order chain rule as quadratic forms.** If `φ y` is a critical point of a
-function `f` which is `C²` there, and `φ` is `C²` at `y`, then the quadratic form of the critical
-Hessian of `f ∘ φ` at `y` is that of `f` at `φ y` precomposed with `dφ_y`. No condition is put on
-`dφ_y`. -/
+/-- *The second-order chain rule as quadratic forms.* If {lean}`φ y` is a critical point of a
+function {lean}`f` which is $`C^2` there, and {lean}`φ` is $`C^2` at {lean}`y`, then the quadratic
+form of the critical Hessian of $`f \circ \varphi` at {lean}`y` is that of {lean}`f` at {lean}`φ y`
+precomposed with $`d\varphi_y`. No condition is put on $`d\varphi_y`. -/
 theorem toQuadraticMap_toBilinForm_criticalHessian_comp (hf : ContMDiffAt I 𝓘(ℝ) 2 f (φ y))
     (hφ : ContMDiffAt I' I 2 φ y) (hcrit : φ y ∈ criticalPoints I f) :
     (criticalHessian I' (f ∘ φ) y).toBilinForm.toQuadraticMap =
@@ -882,10 +898,11 @@ section PartialDiffeomorph
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : WithTop ℕ∞}
 
-/-- **The critical Hessian read through a partial diffeomorphism onto a normed space.** If `f` is
-`C²` and critical at a point `x` of the source of a `C²` partial diffeomorphism `κ` onto a normed
-space `F`, the quadratic form of the critical Hessian of `f` at `x` is the Hessian quadratic form
-of the coordinate expression `f ∘ κ⁻¹` at `κ x`, precomposed with `dκ_x`. -/
+/-- *The critical Hessian read through a partial diffeomorphism onto a normed space.* If {lean}`f`
+is $`C^2` and critical at a point {lean}`x` of the source of a $`C^2` partial diffeomorphism
+{lean}`κ` onto a normed space {lean}`F`, the quadratic form of the critical Hessian of {lean}`f` at
+{lean}`x` is the Hessian quadratic form of the coordinate expression $`f \circ \kappa^{-1}` at
+{lean}`κ x`, precomposed with $`d\kappa_x`. -/
 theorem toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph
     {κ : PartialDiffeomorph I 𝓘(ℝ, F) M F n} (hn : 2 ≤ n) (hx : x ∈ κ.source)
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hfx : mvfderiv I f x = 0) :
@@ -910,10 +927,11 @@ theorem toQuadraticMap_toBilinForm_criticalHessian_eq_comp_partialDiffeomorph
   -- definition, but through different instance paths, so no rewriting lemma matches them.
   rfl
 
-/-- **The critical Hessian evaluated through a partial diffeomorphism.** If `f` is `C²` and
-critical at a point `x` of the source of a `C²` partial diffeomorphism `κ` onto a normed space `F`,
-the critical Hessian of `f` at `x` evaluated twice on `v` is the Hessian quadratic form of the
-coordinate expression `f ∘ κ⁻¹` at `κ x` evaluated on `dκ_x v`. -/
+/-- *The critical Hessian evaluated through a partial diffeomorphism.* If {lean}`f` is $`C^2` and
+critical at a point {lean}`x` of the source of a $`C^2` partial diffeomorphism {lean}`κ` onto a
+normed space {lean}`F`, the critical Hessian of {lean}`f` at {lean}`x` evaluated twice on {lean}`v`
+is the Hessian quadratic form of the coordinate expression $`f \circ \kappa^{-1}` at {lean}`κ x`
+evaluated on $`d\kappa_x(v)`. -/
 theorem criticalHessian_apply_self_eq_hessianQuadraticForm_comp_symm
     {κ : PartialDiffeomorph I 𝓘(ℝ, F) M F n} (hn : 2 ≤ n) (hx : x ∈ κ.source)
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hfx : mvfderiv I f x = 0) (v : TangentSpace I x) :
@@ -925,9 +943,10 @@ theorem criticalHessian_apply_self_eq_hessianQuadraticForm_comp_symm
   rw [mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply κ x v, NormedSpace.fromTangentSpace_apply]
   exact h₁.trans (QuadraticMap.comp_apply _ _ _)
 
-/-- **The Morse index through a partial diffeomorphism.** If `f` is `C²` and critical at a point
-`x` of the source of a `C²` partial diffeomorphism `κ` onto a normed space `F`, the Morse index of
-`f` at `x` is the Morse index of the coordinate expression `f ∘ κ⁻¹` at `κ x`. -/
+/-- *The Morse index through a partial diffeomorphism.* If {lean}`f` is $`C^2` and critical at a
+point {lean}`x` of the source of a $`C^2` partial diffeomorphism {lean}`κ` onto a normed space
+{lean}`F`, the Morse index of {lean}`f` at {lean}`x` is the Morse index of the coordinate expression
+$`f \circ \kappa^{-1}` at {lean}`κ x`. -/
 theorem manifoldMorseIndex_eq_morseIndex_comp_symm [FiniteDimensional ℝ E]
     {κ : PartialDiffeomorph I 𝓘(ℝ, F) M F n} (hn : 2 ≤ n) (hx : x ∈ κ.source)
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) (hfx : mvfderiv I f x = 0) :
@@ -947,10 +966,11 @@ variable {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 2
   (hx : x ∈ e.source)
 include he hx
 
-/-- The transition from the preferred chart at `x` to a chart `e` of the maximal atlas is `C²` at
-the chart image of `x`, with the invertible manifold derivative of `e` as its derivative there,
-and every preferred coordinate expression factors through it near that point. The coordinate
-expression in `e` of a function which is `C²` at `x` is `C²` at the image of that point. -/
+/-- The transition from the preferred chart at {lean}`x` to a chart {lean}`e` of the maximal atlas
+is $`C^2` at the chart image of {lean}`x`, with the invertible manifold derivative of {lean}`e` as
+its derivative there, and every preferred coordinate expression factors through it near that point.
+The coordinate expression in {lean}`e` of a function which is $`C^2` at {lean}`x` is $`C^2` at the
+image of that point. -/
 private theorem exists_transition :
     ∃ φ : E → E, φ (extChartAt I x x) = e.extend I x ∧ ContDiffAt ℝ 2 φ (extChartAt I x x) ∧
       fderiv ℝ φ (extChartAt I x x) = mvfderiv I (e.extend I) x ∧
@@ -969,10 +989,10 @@ private theorem exists_transition :
   rw [comp_assoc]
   exact (extend_symm_comp_extend_comp_extChartAt_symm_eventuallyEq hx).fun_comp f |>.symm
 
-/-- **The critical Hessian in an arbitrary chart.** At a critical point of a `C²` function on a
-boundaryless manifold, the critical Hessian is the Hessian of the coordinate expression in any
-chart `e` of the `C²` maximal atlas, evaluated on the images of the tangent vectors under the
-derivative of `e`. In particular it does not depend on the choice of chart. -/
+/-- *The critical Hessian in an arbitrary chart.* At a critical point of a $`C^2` function on a
+boundaryless manifold, the critical Hessian is the Hessian of the coordinate expression in any chart
+{lean}`e` of the $`C^2` maximal atlas, evaluated on the images of the tangent vectors under the
+derivative of {lean}`e`. In particular it does not depend on the choice of chart. -/
 theorem criticalHessian_apply_eq_of_mem_maximalAtlas (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) (v w : TangentSpace I x) :
     criticalHessian I f x v w =
@@ -985,9 +1005,9 @@ theorem criticalHessian_apply_eq_of_mem_maximalAtlas (hf : ContMDiffAt I 𝓘(�
   rw [← (hfg f).fderiv.fderiv_eq, hDφ, hφx] at key
   exact key
 
-/-- At a critical point of a `C²` function on a boundaryless manifold, the derivative of a chart `e`
-of the `C²` maximal atlas is an isometry from the critical Hessian to the Hessian of the coordinate
-expression in `e`. -/
+/-- At a critical point of a $`C^2` function on a boundaryless manifold, the derivative of a chart
+{lean}`e` of the $`C^2` maximal atlas is an isometry from the critical Hessian to the Hessian of the
+coordinate expression in {lean}`e`. -/
 private theorem exists_isometryEquiv_criticalHessian (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) :
     ∃ ι : (criticalHessian I f x).toBilinForm.IsometryEquiv
@@ -1003,10 +1023,10 @@ private theorem exists_isometryEquiv_criticalHessian (hf : ContMDiffAt I 𝓘(�
   rw [← hD]
   exact (D.toLinearMap_toContinuousLinearMap).symm
 
-/-- **The kernel of the critical Hessian in an arbitrary chart.** At a critical point of a `C²`
+/-- *The kernel of the critical Hessian in an arbitrary chart.* At a critical point of a $`C^2`
 function on a boundaryless manifold, a tangent vector lies in the kernel of the critical Hessian
-exactly when its image under the derivative of a chart `e` of the `C²` maximal atlas lies in the
-kernel of the Hessian of the coordinate expression in `e`. -/
+exactly when its image under the derivative of a chart {lean}`e` of the $`C^2` maximal atlas lies in
+the kernel of the Hessian of the coordinate expression in {lean}`e`. -/
 theorem ker_criticalHessian_eq_comap_of_mem_maximalAtlas (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) :
     (criticalHessian I f x).ker =
@@ -1017,10 +1037,10 @@ theorem ker_criticalHessian_eq_comap_of_mem_maximalAtlas (hf : ContMDiffAt I �
     ← hι]
   exact (Submodule.comap_map_eq_of_injective ι.toLinearEquiv.injective _).symm
 
-/-- **The dimension of the kernel of the critical Hessian in an arbitrary chart.** At a critical
-point of a `C²` function on a boundaryless manifold, the kernel of the critical Hessian has the
-dimension of the kernel of the Hessian of the coordinate expression in any chart `e` of the `C²`
-maximal atlas. -/
+/-- *The dimension of the kernel of the critical Hessian in an arbitrary chart.* At a critical point
+of a $`C^2` function on a boundaryless manifold, the kernel of the critical Hessian has the
+dimension of the kernel of the Hessian of the coordinate expression in any chart {lean}`e` of the
+$`C^2` maximal atlas. -/
 theorem finrank_ker_criticalHessian_eq_of_mem_maximalAtlas (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) :
     Module.finrank ℝ (criticalHessian I f x).ker =
@@ -1029,9 +1049,10 @@ theorem finrank_ker_criticalHessian_eq_of_mem_maximalAtlas (hf : ContMDiffAt I �
   rw [← ContinuousLinearMap.ker_toBilinForm, ← ContinuousLinearMap.ker_toBilinForm, ← ι.map_ker,
     LinearEquiv.finrank_map_eq]
 
-/-- **Nondegeneracy in an arbitrary chart.** On a boundaryless manifold, `x` is a nondegenerate
-critical point of `f` exactly when the coordinate expression of `f` in any chart `e` of the `C²`
-maximal atlas has a nondegenerate critical point at the image of `x`. -/
+/-- *Nondegeneracy in an arbitrary chart.* On a boundaryless manifold, {lean}`x` is a nondegenerate
+critical point of {lean}`f` exactly when the coordinate expression of {lean}`f` in any chart
+{lean}`e` of the $`C^2` maximal atlas has a nondegenerate critical point at the image of {lean}`x`.
+-/
 theorem isManifoldNondegenerateCriticalPoint_iff_of_mem_maximalAtlas :
     IsManifoldNondegenerateCriticalPoint I f x ↔
       IsNondegenerateCriticalPoint (f ∘ (e.extend I).symm) (e.extend I x) := by
@@ -1045,7 +1066,7 @@ theorem isManifoldNondegenerateCriticalPoint_iff_of_mem_maximalAtlas :
 
 omit hx in
 /-- A nondegenerate critical point of the coordinate expression in the target of a chart of the
-`C²` maximal atlas gives a nondegenerate critical point at its inverse image. -/
+$`C^2` maximal atlas gives a nondegenerate critical point at its inverse image. -/
 theorem isManifoldNondegenerateCriticalPoint_symm_of_mem_maximalAtlas
     {v : E} (hv : v ∈ (e.extend I).target)
     (h : IsNondegenerateCriticalPoint (f ∘ (e.extend I).symm) v) :
@@ -1055,9 +1076,9 @@ theorem isManifoldNondegenerateCriticalPoint_symm_of_mem_maximalAtlas
   apply (isManifoldNondegenerateCriticalPoint_iff_of_mem_maximalAtlas he hs).mpr
   simpa only [(e.extend I).right_inv hv] using h
 
-/-- **The Morse index in an arbitrary chart.** At a critical point of a `C²` function on a
+/-- *The Morse index in an arbitrary chart.* At a critical point of a $`C^2` function on a
 boundaryless manifold, the Morse index is the Morse index of the coordinate expression in any chart
-`e` of the `C²` maximal atlas. -/
+{lean}`e` of the $`C^2` maximal atlas. -/
 theorem manifoldMorseIndex_eq_morseIndex_of_mem_maximalAtlas (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) :
     manifoldMorseIndex I f x = morseIndex (f ∘ (e.extend I).symm) (e.extend I x) := by
@@ -1081,10 +1102,10 @@ theorem manifoldMorseIndex_symm_eq_morseIndex_of_mem_maximalAtlas
     (mem_criticalPoints.1 hnd.mem_criticalPoints), (e.extend I).right_inv hv]
 
 omit hx in
-/-- **Morse in a chart.** On a boundaryless manifold, a function `f` smooth at every point of a
-subset `s` of the source of a chart `e` of the `C²` maximal atlas is Morse on `s` exactly when its
-coordinate expression `f ∘ (e.extend I).symm` has only nondegenerate critical points on
-`e.extend I '' s`. -/
+/-- *Morse in a chart.* On a boundaryless manifold, a function {lean}`f` smooth at every point of a
+subset {lean}`s` of the source of a chart {lean}`e` of the $`C^2` maximal atlas is Morse on
+{lean}`s` exactly when its coordinate expression {lean}`f ∘ (e.extend I).symm` has only
+nondegenerate critical points on {lean}`e.extend I '' s`. -/
 theorem isMorseOn_iff_of_mem_maximalAtlas {s : Set M} (hf : ∀ x ∈ s, ContMDiffAt I 𝓘(ℝ) ∞ f x)
     (hs : s ⊆ e.source) :
     IsMorseOn I f s ↔
@@ -1104,11 +1125,12 @@ theorem isMorseOn_iff_of_mem_maximalAtlas {s : Set M} (hf : ∀ x ∈ s, ContMDi
 
 end Chart
 
-/-- **The critical Hessian in the tangent coordinates of a chart.** Let `x` be a critical point
-of a `C²` function `f` in the source of the preferred chart at `x₀`. On the tangent vectors at `x`
-whose coordinates in the canonical tangent-bundle trivialization at `x₀` are `a` and `b`, the
-critical Hessian is the second derivative at `x` of the coordinate expression of `f` in the
-preferred extended chart at `x₀`, applied to `a` and `b`. -/
+/-- *The critical Hessian in the tangent coordinates of a chart.* Let {lean}`x` be a critical point
+of a $`C^2` function {lean}`f` in the source of the preferred chart at {lean}`x₀`. On the tangent
+vectors at {lean}`x` whose coordinates in the canonical tangent-bundle trivialization at {lean}`x₀`
+are {lean}`a` and {lean}`b`, the critical Hessian is the second derivative at {lean}`x` of the
+coordinate expression of {lean}`f` in the preferred extended chart at {lean}`x₀`, applied to
+{lean}`a` and {lean}`b`. -/
 theorem criticalHessian_trivializationAt_symm_apply [IsManifold I 2 M] {x₀ : M}
     (hx : x ∈ (chartAt H x₀).source) (hf : ContMDiffAt I 𝓘(ℝ) 2 f x)
     (hcrit : mvfderiv I f x = 0) (a b : E) :
@@ -1127,9 +1149,10 @@ theorem criticalHessian_trivializationAt_symm_apply [IsManifold I 2 M] {x₀ : M
   rw [criticalHessian_apply_eq_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x₀) hx hf
     hcrit, ← extChartAt, hcoord, hcoord]
 
-/-- **The Morse index is lower semicontinuous on the critical set.** On a boundaryless manifold,
-if `f` is `C²` at `x`, then at every critical point of `f` near `x` the Morse index is at least
-the Morse index at `x`. The point `x` need not be critical, nor nondegenerate. -/
+/-- *The Morse index is lower semicontinuous on the critical set.* On a boundaryless manifold, if
+{lean}`f` is $`C^2` at {lean}`x`, then at every critical point of {lean}`f` near {lean}`x` the Morse
+index is at least the Morse index at {lean}`x`. The point {lean}`x` need not be critical, nor
+nondegenerate. -/
 theorem eventually_manifoldMorseIndex_le [IsManifold I 2 M]
     (hf : ContMDiffAt I 𝓘(ℝ) 2 f x) :
     ∀ᶠ y in 𝓝 x, y ∈ criticalPoints I f → manifoldMorseIndex I f x ≤ manifoldMorseIndex I f y := by

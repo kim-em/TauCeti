@@ -10,40 +10,46 @@ public import TauCeti.Geometry.Manifold.Morse.Hessian
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Critical points of functions restricted to the unit sphere
 
-Let `F : E → ℝ` be a function on a real inner product space of dimension `n + 1`, and let
-`f = F ∘ (↑)` be its restriction to the unit sphere `Sⁿ`. The tangent space of `Sⁿ` at `p`, read
-in `E` through the differential `ι` of the inclusion, is the hyperplane `pᗮ`
-(`range_mvfderiv_subtypeVal`). This file gives the method of Lagrange multipliers for `f`.
+Let $`F : E \to \mathbb{R}` be a function on a real inner product space of dimension $`n + 1`, and
+let $`f = F \circ \iota` be its restriction to the unit sphere $`S^n`. The tangent space of $`S^n`
+at $`p`, read in $`E` through the differential $`\iota` of the inclusion, is the hyperplane
+$`p^\perp` ({name}`range_mvfderiv_subtypeVal`). This file gives the method of Lagrange multipliers
+for $`f`.
 
-* **Critical points.** `p` is a critical point of `f` exactly when the derivative of `F` at `p`
-  vanishes on `pᗮ` (`TauCeti.mem_criticalPoints_comp_coe_sphere_iff`). If that derivative is the
-  inner product with a vector `g`, for instance the gradient of `F`, this says that `g` is a
-  multiple of `p` (`TauCeti.mem_criticalPoints_comp_coe_sphere_iff_mem_span`); the factor is the
-  Lagrange multiplier `μ = DF(p) p`.
-* **The Hessian.** At a critical point `p` of `f`, with `F` twice continuously differentiable at
-  `p`, the critical Hessian of `f` is the second derivative of `F` corrected by the Lagrange
+* *Critical points.* $`p` is a critical point of $`f` exactly when the derivative of $`F` at $`p`
+  vanishes on $`p^\perp` ({forward}`TauCeti.mem_criticalPoints_comp_coe_sphere_iff`). If that
+  derivative is the inner product with a vector $`g`, for instance the gradient of $`F`, this says
+  that $`g` is a multiple of $`p`
+  ({forward}`TauCeti.mem_criticalPoints_comp_coe_sphere_iff_mem_span`); the factor is the Lagrange
+  multiplier $`\mu = DF(p)(p)`.
+* *The Hessian.* At a critical point $`p` of $`f`, with $`F` twice continuously differentiable at
+  $`p`, the critical Hessian of $`f` is the second derivative of $`F` corrected by the Lagrange
   multiplier:
-  `Hess f(p)(v, w) = D²F(p)(ι v, ι w) - μ ⟪ι v, ι w⟫`
-  (`TauCeti.criticalHessian_comp_coe_sphere_apply`).
+  $`\operatorname{Hess} f(p)(v, w) = D^2F(p)(\iota(v), \iota(w)) - \mu \langle \iota(v), \iota(w) \rangle`
+  ({forward}`TauCeti.criticalHessian_comp_coe_sphere_apply`).
 
-The Hessian formula is proved without computing the second derivative of a chart of the sphere.
-The function `G = F - (μ / 2) (‖·‖² - 1)` agrees with `F` on the sphere, and its derivative at `p`
-vanishes, because the derivative of `F` there is `μ ⟪p, ·⟫`. So `p` is a critical point of `G` on
-`E`, and the second-order chain rule at a critical point (`TauCeti.criticalHessian_comp_apply`)
-computes the critical Hessian of `G ∘ (↑) = f` from the second derivative of `G`, which is
-`D²F(p) - μ ⟪·, ·⟫`.
+The Hessian formula is proved without computing the second derivative of a chart of the sphere. The
+function $`G = F - (\mu / 2) (\|\cdot\|^2 - 1)` agrees with $`F` on the sphere, and its derivative
+at $`p` vanishes, because the derivative of $`F` there is $`\mu \langle p, \cdot \rangle`. So $`p`
+is a critical point of $`G` on $`E`, and the second-order chain rule at a critical point
+({name}`TauCeti.criticalHessian_comp_apply`) computes the critical Hessian of
+$`G \circ (\uparrow) = f` from the second derivative of $`G`, which is
+$`D^2F(p) - \mu \langle \cdot, \cdot \rangle`.
 
 These formulas give the nondegeneracy and the Morse index of the critical points of functions on
-the sphere which are restrictions of explicit functions on `E`, such as quadratic forms or
+the sphere which are restrictions of explicit functions on $`E`, such as quadratic forms or
 polynomials in the coordinates.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §6 (the Hessian of a function restricted to a submanifold at a critical point).
 -/
 
@@ -57,9 +63,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {F : E → ℝ} {p : sphere (0 : E) 1}
 
-/-- **Critical points on the sphere.** A point `p` of the sphere is a critical point of the
-restriction of `F` exactly when the derivative of `F` at `p` vanishes on the tangent hyperplane
-`pᗮ`. -/
+/-- *Critical points on the sphere.* A point {lean}`p` of the sphere is a critical point of the
+restriction of {lean}`F` exactly when the derivative of {lean}`F` at {lean}`p` vanishes on the
+tangent hyperplane $`p^\perp`. -/
 theorem mem_criticalPoints_comp_coe_sphere_iff (hF : DifferentiableAt ℝ F p) :
     p ∈ criticalPoints (𝓡 n) (F ∘ ((↑) : sphere (0 : E) 1 → E)) ↔
       ∀ w ∈ (ℝ ∙ (p : E))ᗮ, fderiv ℝ F p w = 0 := by
@@ -78,9 +84,9 @@ theorem mem_criticalPoints_comp_coe_sphere_iff (hF : DifferentiableAt ℝ F p) :
     ext u
     exact h _ ⟨u, rfl⟩
 
-/-- **Lagrange multipliers on the sphere.** If the derivative of `F` at a point `p` of the sphere is
-the inner product with `g`, then `p` is a critical point of the restriction of `F` exactly when `g`
-is a multiple of `p`. -/
+/-- *Lagrange multipliers on the sphere.* If the derivative of {lean}`F` at a point {lean}`p` of the
+sphere is the inner product with {lean}`g`, then {lean}`p` is a critical point of the restriction of
+{lean}`F` exactly when {lean}`g` is a multiple of {lean}`p`. -/
 theorem mem_criticalPoints_comp_coe_sphere_iff_mem_span {g : E}
     (hF : HasFDerivAt F (innerSL ℝ g) (p : E)) :
     p ∈ criticalPoints (𝓡 n) (F ∘ ((↑) : sphere (0 : E) 1 → E)) ↔ g ∈ ℝ ∙ (p : E) := by
@@ -89,8 +95,8 @@ theorem mem_criticalPoints_comp_coe_sphere_iff_mem_span {g : E}
     ← Submodule.orthogonal_orthogonal (ℝ ∙ (p : E)), Submodule.mem_orthogonal']
   simp
 
-/-- At a critical point `p` of the restriction of `F` to the sphere, the derivative of `F` is the
-Lagrange multiplier `DF(p) p` times the inner product with `p`. -/
+/-- At a critical point {lean}`p` of the restriction of {lean}`F` to the sphere, the derivative of
+{lean}`F` is the Lagrange multiplier $`DF(p)(p)` times the inner product with {lean}`p`. -/
 theorem fderiv_apply_eq_mul_inner_of_mem_criticalPoints_comp_coe_sphere
     (hF : DifferentiableAt ℝ F p)
     (hcrit : p ∈ criticalPoints (𝓡 n) (F ∘ ((↑) : sphere (0 : E) 1 → E))) (w : E) :
@@ -104,10 +110,10 @@ theorem fderiv_apply_eq_mul_inner_of_mem_criticalPoints_comp_coe_sphere
   rw [map_sub, map_smul, smul_eq_mul, sub_eq_zero] at h
   rw [h, mul_comm]
 
-/-- **The Hessian on the sphere.** At a critical point `p` of the restriction `f` of `F` to the
-sphere, with `F` twice continuously differentiable at `p`, the critical Hessian of `f` is
-`D²F(p)(ι v, ι w) - μ ⟪ι v, ι w⟫`, where `ι` is the differential of the inclusion and
-`μ = DF(p) p` is the Lagrange multiplier. -/
+/-- *The Hessian on the sphere.* At a critical point {lean}`p` of the restriction $`f` of {lean}`F`
+to the sphere, with {lean}`F` twice continuously differentiable at {lean}`p`, the critical Hessian
+of $`f` is $`D^2F(p)(\iota(v), \iota(w)) - \mu \langle \iota(v), \iota(w) \rangle`, where $`\iota`
+is the differential of the inclusion and $`\mu = DF(p)(p)` is the Lagrange multiplier. -/
 theorem criticalHessian_comp_coe_sphere_apply (hF : ContDiffAt ℝ 2 F p)
     (hcrit : p ∈ criticalPoints (𝓡 n) (F ∘ ((↑) : sphere (0 : E) 1 → E)))
     (v w : TangentSpace (𝓡 n) p) :

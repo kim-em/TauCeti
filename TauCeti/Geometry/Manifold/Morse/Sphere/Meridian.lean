@@ -18,106 +18,115 @@ import TauCeti.Topology.Order.IntermediateValue
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import TauCeti.Geometry.Manifold.Morse.Trajectory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient trajectories of functions of the height run along meridians
 
-Let `h` be the height function on the unit sphere `Sⁿ` in the direction of a unit vector `v`
-(`TauCeti.sphereHeight`), `φ : ℝ → ℝ` a `C²` function and `f = φ ∘ h`. The critical set of `f`
-consists of the two poles and the latitudes `h = c` at the critical points `c` of `φ`
-(`TauCeti.criticalPoints_comp_sphereHeight`); when `φ'' (c) ≠ 0` such a latitude is a Morse–Bott
-critical submanifold (`TauCeti.Geometry.Manifold.Morse.Sphere.Bott`). This file follows the
-negative gradient trajectories of `f` for a Riemannian metric on the sphere that is invariant under
-the reflections in the hyperplanes containing `v`, such as the round metric, for which every
-linear isometry acts by Riemannian isometries (`LinearIsometryEquiv.unitSphereRiemannianIsometry`).
+Let $`h` be the height function on the unit sphere $`S^n` in the direction of a unit vector $`v`
+({name}`TauCeti.sphereHeight`), $`\varphi : \mathbb{R} \to \mathbb{R}` a $`C^2` function and
+$`f = \varphi \circ h`. The critical set of $`f` consists of the two poles and the latitudes
+$`h = c` at the critical points $`c` of $`\varphi`
+({name}`TauCeti.criticalPoints_comp_sphereHeight`); when $`\varphi'' (c) \ne 0` such a latitude is a
+Morse–Bott critical submanifold ({module}`TauCeti.Geometry.Manifold.Morse.Sphere.Bott`). This file
+follows the negative gradient trajectories of $`f` for a Riemannian metric on the sphere that is
+invariant under the reflections in the hyperplanes containing $`v`, such as the round metric, for
+which every linear isometry acts by Riemannian isometries
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic")}`LinearIsometryEquiv.unitSphereRiemannianIsometry`).
 
-* **Trajectories stay in a meridian plane.** For every vector `u ⊥ v`, the reflection `r_u` in
-  the hyperplane `u^⊥` is an isometry fixing `f`, so it carries trajectories to trajectories.
-  If `u` is also orthogonal to a point `x` of a trajectory, `r_u` fixes `x` and hence the whole
-  trajectory (`TauCeti.IsLocalRiemannianIsometry.apply_eq_of_isMIntegralCurve_neg_mgradient`).
-  Hence every point of the trajectory through `x` lies in the plane spanned by `v` and `x`
-  (`IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight`).
-* **Trajectories run along meridians.** If `x` is not critical, the trajectory never reaches a
-  critical point, in particular not a pole, so it stays on the open half great circle from `v`
-  to `-v` through `x`. On it a point is determined by its height `c`: it is
-  `c v + √(1 - c²) w` for the unit vector `w` in the direction of `x - h(x) v`
-  (`IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight`).
-* **Trajectories run between consecutive critical levels.** Suppose that `h(x)` lies in an
-  interval `(c₁, c₂) ⊆ [-1, 1]` on which `φ' < 0`, and that `c₂` is a critical point of `φ` or
-  `c₂ = 1`. Along the trajectory `f` decreases, so `h` increases, and the trajectory converges as
-  `t → ∞` to the point `c₂ v + √(1 - c₂²) w` of the critical level `h = c₂` on its meridian
-  (`IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`). It is
-  trapped in the compact arc of the meridian between the levels `c₁` and `c₂`, which contains only
-  two critical points, so `TauCeti.IsMIntegralCurveOn.exists_tendsto_neg_mgradient` applies. The
-  case `φ' > 0` follows by reversing `v`, and the limits as `t → -∞` by reversing time, which
-  turns `f` into `-f`.
+* *Trajectories stay in a meridian plane.* For every vector $`u \bot v`, the reflection $`r_u` in
+  the hyperplane $`u^\perp` is an isometry fixing $`f`, so it carries trajectories to trajectories.
+  If $`u` is also orthogonal to a point $`x` of a trajectory, $`r_u` fixes $`x` and hence the whole
+  trajectory ({name}`TauCeti.IsLocalRiemannianIsometry.apply_eq_of_isMIntegralCurve_neg_mgradient`).
+  Hence every point of the trajectory through $`x` lies in the plane spanned by $`v` and $`x`
+  ({forward}`IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight`).
+* *Trajectories run along meridians.* If $`x` is not critical, the trajectory never reaches a
+  critical point, in particular not a pole, so it stays on the open half great circle from $`v`
+  to $`-v` through $`x`. On it a point is determined by its height $`c`: it is
+  $`c v + \sqrt{1 - c^2} w` for the unit vector $`w` in the direction of $`x - h(x) v`
+  ({forward}`IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight`).
+* *Trajectories run between consecutive critical levels.* Suppose that $`h(x)` lies in an interval
+  $`(c_1, c_2) \subseteq [-1, 1]` on which $`\varphi' < 0`, and that $`c_2` is a critical point of
+  $`\varphi` or $`c_2 = 1`. Along the trajectory $`f` decreases, so $`h` increases, and the
+  trajectory converges as $`t \to \infty` to the point $`c_2 v + \sqrt{1 - c_2^2} w` of the critical
+  level $`h = c_2` on its meridian
+  ({forward}`IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`). It is
+  trapped in the compact arc of the meridian between the levels $`c_1` and $`c_2`, which contains
+  only two critical points, so
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.Trajectory")}`TauCeti.IsMIntegralCurveOn.exists_tendsto_neg_mgradient`
+  applies. The case $`\varphi' > 0` follows by reversing $`v`, and the limits as $`t \to -\infty` by
+  reversing time, which turns $`f` into $`-f`.
 
-So the endpoints of the trajectory through a point `y` of a regular level `h = c`, with
-`c₁ < c < c₂` between consecutive critical levels, are its images under the radial maps
-`y ↦ cᵢ v + √(1 - cᵢ²) (y - c v) / √(1 - c²)` along the meridians. This is spelled out for the
-two standard test functions of Morse–Bott complexes on the sphere, whose critical sets are
-described in `TauCeti.Geometry.Manifold.Morse.Sphere.Bott`.
+So the endpoints of the trajectory through a point $`y` of a regular level $`h = c`, with
+$`c_1 < c < c_2` between consecutive critical levels, are its images under the radial maps
+$`y \mapsto c_i v + \sqrt{1 - c_i^2} (y - c v) / \sqrt{1 - c^2}` along the meridians. This is
+spelled out for the two standard test functions of Morse–Bott complexes on the sphere, whose
+critical sets are described in {module}`TauCeti.Geometry.Manifold.Morse.Sphere.Bott`.
 
-* **Two caps, `f = h²`.** The trajectory through a point of the open northern hemisphere comes
+* *Two caps, $`f = h^2`.* The trajectory through a point of the open northern hemisphere comes
   from the north pole and converges to the point of the equator on its meridian, and
   symmetrically in the southern hemisphere.
-* **Four critical levels, `f = b h - h³`.** With `a = √(b / 3)`, the trajectories run from the
-  south pole to the latitude `h = -a`, from the latitude `h = a` to the latitude `h = -a`, and
-  from the latitude `h = a` to the north pole, each along its meridian.
+* *Four critical levels, $`f = b h - h^3`.* With $`a = \sqrt{b / 3}`, the trajectories run from the
+  south pole to the latitude $`h = -a`, from the latitude $`h = a` to the latitude $`h = -a`, and
+  from the latitude $`h = a` to the north pole, each along its meridian.
 
-**Trajectory spaces.** Let `Φ` be a flow whose orbits are the negative gradient trajectories of
-`φ ∘ h`, such as the global flow `TauCeti.globalFlow` of `-grad (φ ∘ h)` on the compact sphere.
-A critical level consists of rest points, so no orbit crosses it (`Flow.apply_flow_lt_of_lt`), and
-a band `c₁ < h < c₂` between two critical levels is invariant
-(`TauCeti.isInvariant_preimage_sphereHeight_Ioo`). If `φ'` does not vanish inside the band, its
-points are exactly those whose orbits run from one of its boundary levels to the other, and the
-space of these orbits, the quotient of the band by time translation (`Flow.orbitRelOn`), is
-homeomorphic to the unit sphere `Sⁿ⁻¹` of `(ℝ ∙ v)ᗮ` through the directions of the meridians. An
-orbit runs between the points of the two boundary levels in the direction of its meridian, so each
-endpoint map is this homeomorphism followed by the latitude map onto the boundary level: a
-homeomorphism onto a critical latitude, and the constant map to a pole. For `h²` the spaces of
-trajectories from either pole to the equator are therefore identified with the equator by their
-endpoint maps.
+*Trajectory spaces.* Let $`\Phi` be a flow whose orbits are the negative gradient trajectories of
+$`\varphi \circ h`, such as the global flow
+{name (scope := "TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow")}`TauCeti.globalFlow` of
+$`-\operatorname{grad}(\varphi \circ h)` on the compact sphere. A critical level consists of rest
+points, so no orbit crosses it ({name}`Flow.apply_flow_lt_of_lt`), and a band $`c_1 < h < c_2`
+between two critical levels is invariant ({forward}`TauCeti.isInvariant_preimage_sphereHeight_Ioo`).
+If $`\varphi'` does not vanish inside the band, its points are exactly those whose orbits run from
+one of its boundary levels to the other, and the space of these orbits, the quotient of the band by
+time translation ({name}`Flow.orbitRelOn`), is homeomorphic to the unit sphere $`S^{n-1}` of
+$`(\mathbb{R} v)^\perp` through the directions of the meridians. An orbit runs between the points of
+the two boundary levels in the direction of its meridian, so each endpoint map is this homeomorphism
+followed by the latitude map onto the boundary level: a homeomorphism onto a critical latitude, and
+the constant map to a pole. For $`h^2` the spaces of trajectories from either pole to the equator
+are therefore identified with the equator by their endpoint maps.
 
 ## Main results
 
-* `IsMIntegralCurve.apply_eq_of_neg_mgradient_sphereHeight`,
-  `IsMIntegralCurve.strictAnti_sphereHeight_comp_of_neg_mgradient_sphereHeight`: a gradient
+* {forward}`IsMIntegralCurve.apply_eq_of_neg_mgradient_sphereHeight`,
+  {forward}`IsMIntegralCurve.strictAnti_sphereHeight_comp_of_neg_mgradient_sphereHeight`: a gradient
   trajectory of the height through a pole is constant, and the height strictly decreases along
   any other one.
-* `IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight`: a trajectory stays in
-  the plane spanned by `v` and any of its points.
-* `IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight`: a trajectory through a regular
-  point stays on the open meridian arc through it.
-* `IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`,
-  `IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_pos`,
-  `IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`,
-  `IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_pos`: the limits of a
-  trajectory between consecutive critical levels.
-* `IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_pos`,
-  `IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_neg`: the trajectories of
-  `h²` run from a pole to the equator.
-* `IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_lt_neg_sqrt`,
-  `IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_mem_Ioo`,
-  `IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_sqrt_lt`: the
-  trajectories of `b h - h³` in its three regular bands.
-* `TauCeti.isInvariant_preimage_sphereHeight_Ioo`: a band between two critical levels is invariant.
-* `TauCeti.biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_neg`,
-  `TauCeti.biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_pos`:
+* {forward}`IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight`: a trajectory
+  stays in the plane spanned by $`v` and any of its points.
+* {forward}`IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight`: a trajectory through a
+  regular point stays on the open meridian arc through it.
+* {forward}`IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`,
+  {forward}`IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_pos`,
+  {forward}`IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_neg`,
+  {forward}`IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_pos`: the
+  limits of a trajectory between consecutive critical levels.
+* {forward}`IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_pos`,
+  {forward}`IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_neg`: the trajectories
+  of $`h^2` run from a pole to the equator.
+* {forward}`IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_lt_neg_sqrt`,
+  {forward}`IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_mem_Ioo`,
+  {forward}`IsMIntegralCurve.tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_sqrt_lt`:
+  the trajectories of $`b h - h^3` in its three regular bands.
+* {forward}`TauCeti.isInvariant_preimage_sphereHeight_Ioo`: a band between two critical levels is
+  invariant.
+* {forward}`TauCeti.biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_neg`,
+  {forward}`TauCeti.biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_pos`:
   the trajectories from one boundary level of a band to the other fill the band.
-* `TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`,
-  `TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_pos`: the space
-  of these trajectories is the sphere `Sⁿ⁻¹`, with endpoints along the meridians.
-* `TauCeti.unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_zero_one_sq`,
-  `TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_zero_one_sq` and their
-  southern counterparts: the trajectories of `h²` from a pole to the equator, and the endpoint map
-  identifying their space with the equator.
+* {forward}`TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`,
+  {forward}`TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_pos`:
+  the space of these trajectories is the sphere $`S^{n-1}`, with endpoints along the meridians.
+* {forward}`TauCeti.unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_zero_one_sq`,
+  {forward}`TauCeti.exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_zero_one_sq` and
+  their southern counterparts: the trajectories of $`h^2` from a pole to the equator, and the
+  endpoint map identifying their space with the equator.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6.2 (Morse–Bott trajectory spaces and their endpoint maps).
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
 -/
 
 public section
@@ -136,9 +145,10 @@ section Plane
 
 variable {v x y : sphere (0 : E) 1}
 
-/-- A point `y` of the sphere in the plane spanned by `v` and `x` is `h y • v + b • w`, where
-`w = x - h x • v` is orthogonal to `v` with `‖w‖² = 1 - h(x)²`; then `⟪y, w⟫ = b (1 - h(x)²)` and
-`h(y)² + b² (1 - h(x)²) = 1`. -/
+/-- A point {lean}`y` of the sphere in the plane spanned by {lean}`v` and {lean}`x` is
+$`h y \cdot v + b \cdot w`, where $`w = x - h x \cdot v` is orthogonal to {lean}`v` with
+$`\|w\|^2 = 1 - h(x)^2`; then $`\langle y, w \rangle = b (1 - h(x)^2)` and
+$`h(y)^2 + b^2 (1 - h(x)^2) = 1`. -/
 private theorem exists_eq_of_mem_span_pair (hy : (y : E) ∈ span ℝ {(v : E), (x : E)}) :
     ∃ b : ℝ, (y : E) = sphereHeight v y • (v : E) + b • ((x : E) - sphereHeight v x • (v : E)) ∧
       ⟪(y : E), (x : E) - sphereHeight v x • (v : E)⟫ = b * (1 - sphereHeight v x ^ 2) ∧
@@ -165,9 +175,10 @@ private theorem exists_eq_of_mem_span_pair (hy : (y : E) ∈ span ℝ {(v : E), 
   · rw [hyv]
     linear_combination hyy
 
-/-- A point `y` of the sphere in the plane spanned by `v` and a point `x` other than the poles, on
-the side of `x` (`⟪y, x - h x • v⟫ ≥ 0`), is the point `c v + √(1 - c²) w` of height `c = h y` on
-the meridian through `x`, where `w = (x - h x • v) / √(1 - h(x)²)` is a unit vector. -/
+/-- A point {lean}`y` of the sphere in the plane spanned by {lean}`v` and a point {lean}`x` other
+than the poles, on the side of {lean}`x` ($`\langle y, x - h(x) \cdot v \rangle \ge 0`), is the
+point $`c v + \sqrt{1 - c^2} w` of height $`c = h(y)` on the meridian through {lean}`x`, where
+$`w = (x - h(x) \cdot v) / \sqrt{1 - h(x)^2}` is a unit vector. -/
 private theorem coe_eq_of_mem_span_pair (hx : sphereHeight v x ^ 2 < 1)
     (hy : (y : E) ∈ span ℝ {(v : E), (x : E)})
     (hyw : 0 ≤ ⟪(y : E), (x : E) - sphereHeight v x • (v : E)⟫) :
@@ -185,8 +196,8 @@ private theorem coe_eq_of_mem_span_pair (hx : sphereHeight v x ^ 2 < 1)
   rw [hcoeff]
   exact hy'
 
-/-- A point `y` of the sphere in the plane spanned by `v` and a point `x` other than the poles,
-with `⟪y, x - h x • v⟫ = 0`, is a pole. -/
+/-- A point {lean}`y` of the sphere in the plane spanned by {lean}`v` and a point {lean}`x` other
+than the poles, with $`\langle y, x - h(x) \cdot v \rangle = 0`, is a pole. -/
 private theorem sphereHeight_sq_eq_one_of_mem_span_pair (hx : sphereHeight v x ^ 2 < 1)
     (hy : (y : E) ∈ span ℝ {(v : E), (x : E)})
     (hyw : ⟪(y : E), (x : E) - sphereHeight v x • (v : E)⟫ = 0) : sphereHeight v y ^ 2 = 1 := by
@@ -201,7 +212,7 @@ private theorem sphereHeight_sq_eq_one_of_mem_span_pair (hx : sphereHeight v x ^
 
 end Plane
 
-/-- A point which is not a critical point of `φ ∘ h` is not a pole. -/
+/-- A point which is not a critical point of $`\varphi \circ h` is not a pole. -/
 private theorem sphereHeight_sq_lt_one_of_notMem_criticalPoints {φ : ℝ → ℝ} {v y : sphere (0 : E) 1}
     (hφ : Differentiable ℝ φ) (hy : y ∉ criticalPoints (𝓡 n) (φ ∘ sphereHeight v)) :
     sphereHeight v y ^ 2 < 1 := by
@@ -213,8 +224,8 @@ private theorem sphereHeight_sq_lt_one_of_notMem_criticalPoints {φ : ℝ → �
   have h₄ := lt_of_le_of_ne (neg_one_le_sphereHeight v y) h₂.symm
   nlinarith
 
-/-- In a band `c₁ ≤ h ≤ c₂` inside `[-1, 1]` on whose interior `φ'` does not vanish, the critical
-points of `φ ∘ h` lie on the two boundary levels. -/
+/-- In a band $`c_1 \le h \le c_2` inside $`[-1, 1]` on whose interior $`\varphi'` does not vanish,
+the critical points of $`\varphi \circ h` lie on the two boundary levels. -/
 private theorem sphereHeight_eq_or_eq_of_mem_criticalPoints {φ : ℝ → ℝ} {v y : sphere (0 : E) 1}
     {c₁ c₂ : ℝ} (hφ : Differentiable ℝ φ) (hc₁ : -1 ≤ c₁) (hc₂ : c₂ ≤ 1)
     (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ c ≠ 0)
@@ -231,7 +242,8 @@ private theorem sphereHeight_eq_or_eq_of_mem_criticalPoints {φ : ℝ → ℝ} {
   · rw [mem_singleton_iff.1 hy, sphereHeight_neg_self] at hyI'
     linarith [hyI'.1]
 
-/-- A point of a level `h = c` with `c = ±1` or `φ'(c) = 0` is a critical point of `φ ∘ h`. -/
+/-- A point of a level $`h = c` with $`c = \pm1` or $`\varphi'(c) = 0` is a critical point of
+$`\varphi \circ h`. -/
 private theorem mem_criticalPoints_of_sphereHeight_eq {φ : ℝ → ℝ} {v y : sphere (0 : E) 1}
     {c : ℝ} (hφ : Differentiable ℝ φ) (hc : c = 1 ∨ c = -1 ∨ deriv φ c = 0)
     (hy : sphereHeight v y = c) : y ∈ criticalPoints (𝓡 n) (φ ∘ sphereHeight v) := by
@@ -241,8 +253,8 @@ private theorem mem_criticalPoints_of_sphereHeight_eq {φ : ℝ → ℝ} {v y : 
   · exact Or.inr (Or.inr (sphereHeight_eq_neg_one_iff.1 hy))
   · exact Or.inl (by simpa only [mem_preimage, mem_ofPred_eq, hy] using hc)
 
-/-- A point strictly inside a band on whose interior `φ'` does not vanish is not a critical point
-of `φ ∘ h`. -/
+/-- A point strictly inside a band on whose interior $`\varphi'` does not vanish is not a critical
+point of $`\varphi \circ h`. -/
 private theorem notMem_criticalPoints_of_sphereHeight_mem_Ioo {φ : ℝ → ℝ}
     {v y : sphere (0 : E) 1} {c₁ c₂ : ℝ} (hφ : Differentiable ℝ φ) (hc₁ : -1 ≤ c₁) (hc₂ : c₂ ≤ 1)
     (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ c ≠ 0) (hy : sphereHeight v y ∈ Ioo c₁ c₂) :
@@ -252,14 +264,16 @@ private theorem notMem_criticalPoints_of_sphereHeight_mem_Ioo {φ : ℝ → ℝ}
   · exact hy.1.ne' h
   · exact hy.2.ne h
 
-/-- If `φ' < 0` on `(c₁, c₂)`, then `φ` is smaller at every point of `(c₁, c₂)` than at `c₁`. -/
+/-- If $`\varphi' < 0` on $`(c_1, c_2)`, then {lean}`φ` is smaller at every point of $`(c_1, c_2)`
+than at {lean}`c₁`. -/
 private theorem apply_lt_apply_left_of_deriv_neg {φ : ℝ → ℝ} {c₁ c₂ y : ℝ} (hφ : Continuous φ)
     (hy : y ∈ Ioo c₁ c₂) (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ c < 0) : φ y < φ c₁ :=
   strictAntiOn_of_deriv_neg (convex_Icc c₁ c₂) hφ.continuousOn
     (by simpa only [interior_Icc] using hderiv) ⟨le_rfl, (hy.1.trans hy.2).le⟩
     (Ioo_subset_Icc_self hy) hy.1
 
-/-- The closed arc between the levels `c₁` and `c₂` of the meridian from `v` to `-v` through `x`. -/
+/-- The closed arc between the levels {lean}`c₁` and {lean}`c₂` of the meridian from {lean}`v` to
+$`-v` through {lean}`x`. -/
 private def meridianArc (v x : sphere (0 : E) 1) (c₁ c₂ : ℝ) : Set (sphere (0 : E) 1) :=
   {y | (y : E) ∈ span ℝ {(v : E), (x : E)} ∧
     0 ≤ ⟪(y : E), (x : E) - sphereHeight v x • (v : E)⟫ ∧ sphereHeight v y ∈ Icc c₁ c₂}
@@ -277,8 +291,8 @@ private theorem isCompact_meridianArc [FiniteDimensional ℝ E] (v x : sphere (0
       exact (innerSL ℝ (v : E)).continuous.comp continuous_subtypeVal)
   exact (h₁.inter (h₂.inter h₃)).isCompact
 
-/-- In a band on whose interior `φ'` does not vanish, the meridian arc contains at most two
-critical points of `φ ∘ h`, one on each boundary level. -/
+/-- In a band on whose interior $`\varphi'` does not vanish, the meridian arc contains at most two
+critical points of $`\varphi \circ h`, one on each boundary level. -/
 private theorem finite_criticalPoints_inter_meridianArc {φ : ℝ → ℝ} {v x : sphere (0 : E) 1}
     {c₁ c₂ : ℝ} (hx : sphereHeight v x ^ 2 < 1) (hφ : Differentiable ℝ φ) (hc₁ : -1 ≤ c₁)
     (hc₂ : c₂ ≤ 1) (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ c ≠ 0) :
@@ -302,9 +316,10 @@ variable [RiemannianBundle (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y
     (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)]
   {v : sphere (0 : E) 1} {φ : ℝ → ℝ} {γ : ℝ → sphere (0 : E) 1} {c₁ c₂ : ℝ}
 
-/-- **Gradient trajectories of a function of the height stay in a meridian plane.** If the metric
-is invariant under the reflections in the hyperplanes containing `v`, every point of a negative
-gradient trajectory of `φ ∘ h` lies in the plane spanned by `v` and any other point of it. -/
+/-- *Gradient trajectories of a function of the height stay in a meridian plane.* If the metric is
+invariant under the reflections in the hyperplanes containing {lean}`v`, every point of a negative
+gradient trajectory of $`\varphi \circ h` lies in the plane spanned by {lean}`v` and any other point
+of it. -/
 theorem _root_.IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -333,14 +348,15 @@ theorem _root_.IsMIntegralCurve.coe_mem_span_pair_of_neg_mgradient_comp_sphereHe
 
 omit [IsContMDiffRiemannianBundle (𝓡 n) 1 (EuclideanSpace ℝ (Fin n))
   (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)] in
-/-- The function `φ ∘ h` does not increase along its negative gradient trajectories. -/
+/-- The function $`\varphi \circ h` does not increase along its negative gradient trajectories. -/
 private theorem antitone_comp_of_isMIntegralCurve
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v))) (hφ : ContDiff ℝ 2 φ) :
     Antitone ((φ ∘ sphereHeight v) ∘ γ) :=
   hγ.antitone_comp_neg_mgradient
     ((hφ.comp_contMDiff (contMDiff_sphereHeight v)).mdifferentiable two_ne_zero)
 
-/-- A gradient trajectory of `φ ∘ h` through a regular point never reaches a critical point. -/
+/-- A gradient trajectory of $`\varphi \circ h` through a regular point never reaches a critical
+point. -/
 private theorem notMem_criticalPoints_of_isMIntegralCurve
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v))) (hφ : ContDiff ℝ 2 φ)
     (h0 : γ 0 ∉ criticalPoints (𝓡 n) (φ ∘ sphereHeight v)) (t : ℝ) :
@@ -348,16 +364,16 @@ private theorem notMem_criticalPoints_of_isMIntegralCurve
   rwa [hγ.apply_eq_of_mem_criticalPoints_neg_mgradient
     (hφ.comp_contMDiff (contMDiff_sphereHeight v)) ht 0]
 
-/-- **A gradient trajectory of the height through a pole is constant.** If a negative gradient
-trajectory of the height `h` passes through `v` or `-v`, it stays there. -/
+/-- *A gradient trajectory of the height through a pole is constant.* If a negative gradient
+trajectory of the height {lean}`h` passes through {lean}`v` or $`-v`, it stays there. -/
 theorem _root_.IsMIntegralCurve.apply_eq_of_neg_mgradient_sphereHeight
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (sphereHeight v))) {t₀ : ℝ}
     (h : γ t₀ = v ∨ γ t₀ = -v) (t : ℝ) : γ t = γ t₀ :=
   hγ.apply_eq_of_mem_criticalPoints_neg_mgradient (contMDiff_sphereHeight v)
     (mem_criticalPoints.2 ((mvfderiv_sphereHeight_eq_zero_iff v _).2 h)) t
 
-/-- **The height strictly decreases along a gradient trajectory off the poles.** If a negative
-gradient trajectory of the height `h` starts at a point with `-1 < h < 1`, then `h` is strictly
+/-- *The height strictly decreases along a gradient trajectory off the poles.* If a negative
+gradient trajectory of the height $`h` starts at a point with $`-1 < h < 1`, then $`h` is strictly
 decreasing along it. -/
 theorem _root_.IsMIntegralCurve.strictAnti_sphereHeight_comp_of_neg_mgradient_sphereHeight
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (sphereHeight v)))
@@ -366,8 +382,8 @@ theorem _root_.IsMIntegralCurve.strictAnti_sphereHeight_comp_of_neg_mgradient_sp
     not_or.2 (sphereHeight_mem_Ioo_iff.1 h₀)
       ((mvfderiv_sphereHeight_eq_zero_iff v _).1 (mem_criticalPoints.1 h))
 
-/-- A gradient trajectory of `φ ∘ h` through a regular point `x` stays on the side of `x` of the
-line through the poles: `⟪γ t, x - h x • v⟫ > 0`. -/
+/-- A gradient trajectory of $`\varphi \circ h` through a regular point $`x` stays on the side of
+$`x` of the line through the poles: $`\langle \gamma(t), x - h(x) \cdot v \rangle > 0`. -/
 private theorem inner_pos_of_isMIntegralCurve
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -390,11 +406,11 @@ private theorem inner_pos_of_isMIntegralCurve
     simp only [comp_apply, inner_sub_right, real_inner_smul_right, hxx, ← sphereHeight_apply]
     linarith
 
-/-- **Gradient trajectories of a function of the height run along meridians.** If the metric is
-invariant under the reflections in the hyperplanes containing `v`, the negative gradient trajectory
-of `φ ∘ h` through a regular point `x` stays on the open meridian arc through `x`: its point at
-time `t` is `c v + √(1 - c²) w` with `c = h (γ t)`, where `w` is the unit vector in the direction
-of `x - h(x) v`. -/
+/-- *Gradient trajectories of a function of the height run along meridians.* If the metric is
+invariant under the reflections in the hyperplanes containing {lean}`v`, the negative gradient
+trajectory of $`\varphi \circ h` through a regular point $`x` stays on the open meridian arc through
+$`x`: its point at time {lean}`t` is $`c v + \sqrt{1 - c^2} w` with $`c = h(\gamma(t))`, where $`w`
+is the unit vector in the direction of $`x - h(x) v`. -/
 theorem _root_.IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -407,9 +423,10 @@ theorem _root_.IsMIntegralCurve.coe_eq_of_neg_mgradient_comp_sphereHeight
     (hγ.coe_mem_span_pair_of_neg_mgradient_comp_sphereHeight hsymm hφ 0 t)
     (inner_pos_of_isMIntegralCurve hγ hsymm hφ h0 t).le
 
-/-- Forward in time, a gradient trajectory of `φ ∘ h` starting in a band `(c₁, c₂)` on which
-`φ' < 0`, whose upper level `c₂` is critical, stays in that band: the height cannot drop to `c₁`,
-where `φ ∘ h` is larger than at time `0`, and it cannot reach the critical level `c₂`. -/
+/-- Forward in time, a gradient trajectory of $`\varphi \circ h` starting in a band $`(c_1, c_2)` on
+which $`\varphi' < 0`, whose upper level {lean}`c₂` is critical, stays in that band: the height
+cannot drop to {lean}`c₁`, where $`\varphi \circ h` is larger than at time $`0`, and it cannot reach
+the critical level {lean}`c₂`. -/
 private theorem sphereHeight_mem_Ioo_of_isMIntegralCurve
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v))) (hφ : ContDiff ℝ 2 φ)
     (hc₁ : -1 ≤ c₁) (hc₂ : c₂ ≤ 1) (h₀ : sphereHeight v (γ 0) ∈ Ioo c₁ c₂)
@@ -436,12 +453,13 @@ private theorem sphereHeight_mem_Ioo_of_isMIntegralCurve
       (Or.inr fun s _ hs ↦ notMem_criticalPoints_of_isMIntegralCurve hγ hφ hx s (hcrit₂ _ hs))
       (mem_Ici.2 le_rfl) h₀.2 t ht
 
-/-- **The forward limit of a gradient trajectory of a function of the height.** Let the metric be
-invariant under the reflections in the hyperplanes containing `v`, let `-1 ≤ c₁ < c₂ ≤ 1` with
-`φ' < 0` on `(c₁, c₂)`, and let `c₂` be a critical point of `φ` or `1`. The negative gradient
-trajectory of `φ ∘ h` through a point `x` with `c₁ < h(x) < c₂` converges as `t → ∞` to the point
-`c₂ v + √(1 - c₂²) w` of the critical level `h = c₂` on the meridian through `x`, where `w` is the
-unit vector in the direction of `x - h(x) v`. -/
+/-- *The forward limit of a gradient trajectory of a function of the height.* Let the metric be
+invariant under the reflections in the hyperplanes containing {lean}`v`, let
+$`-1 \le c_1 < c_2 \le 1` with $`\varphi' < 0` on $`(c_1, c_2)`, and let {lean}`c₂` be a critical
+point of {lean}`φ` or $`1`. The negative gradient trajectory of $`\varphi \circ h` through a point
+$`x` with $`c_1 < h(x) < c_2` converges as $`t \to \infty` to the point
+$`c_2 v + \sqrt{1 - c_2^2} w` of the critical level $`h = c_2` on the meridian through $`x`, where
+$`w` is the unit vector in the direction of $`x - h(x) v`. -/
 theorem _root_.IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_neg
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -480,12 +498,13 @@ theorem _root_.IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight
   rw [coe_eq_of_mem_span_pair hx2 hpK.1 hpK.2.1, hp] at hlim'
   exact hlim'
 
-/-- **The forward limit of a gradient trajectory of a function of the height, increasing case.**
-Let the metric be invariant under the reflections in the hyperplanes containing `v`, let
-`-1 ≤ c₁ < c₂ ≤ 1` with `φ' > 0` on `(c₁, c₂)`, and let `c₁` be a critical point of `φ` or `-1`.
-The negative gradient trajectory of `φ ∘ h` through a point `x` with `c₁ < h(x) < c₂` converges as
-`t → ∞` to the point `c₁ v + √(1 - c₁²) w` of the critical level `h = c₁` on the meridian through
-`x`, where `w` is the unit vector in the direction of `x - h(x) v`. -/
+/-- *The forward limit of a gradient trajectory of a function of the height, increasing case.* Let
+the metric be invariant under the reflections in the hyperplanes containing {lean}`v`, let
+$`-1 \le c_1 < c_2 \le 1` with $`\varphi' > 0` on $`(c_1, c_2)`, and let {lean}`c₁` be a critical
+point of {lean}`φ` or $`-1`. The negative gradient trajectory of $`\varphi \circ h` through a point
+$`x` with $`c_1 < h(x) < c_2` converges as $`t \to \infty` to the point
+$`c_1 v + \sqrt{1 - c_1^2} w` of the critical level $`h = c_1` on the meridian through $`x`, where
+$`w` is the unit vector in the direction of $`x - h(x) v`. -/
 theorem _root_.IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight_of_deriv_pos
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -516,17 +535,19 @@ theorem _root_.IsMIntegralCurve.tendsto_atTop_of_neg_mgradient_comp_sphereHeight
 
 omit [IsContMDiffRiemannianBundle (𝓡 n) 1 (EuclideanSpace ℝ (Fin n))
   (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)] in
-/-- Reversing time turns a negative gradient trajectory of `φ ∘ h` into one of `(-φ) ∘ h`. -/
+/-- Reversing time turns a negative gradient trajectory of $`\varphi \circ h` into one of
+$`(-\varphi) \circ h`. -/
 private theorem isMIntegralCurve_comp_neg
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v))) :
     IsMIntegralCurve (fun t ↦ γ (-t)) (-mgradient (𝓡 n) ((-φ) ∘ sphereHeight v)) := by
   rw [Pi.neg_comp]
   exact hγ.comp_neg_neg_mgradient
 
-/-- **The backward limit of a gradient trajectory of a function of the height.** Under the
-hypotheses of the decreasing case, but with `c₁` a critical point of `φ` or `-1`, the negative
-gradient trajectory of `φ ∘ h` through `x` with `c₁ < h(x) < c₂` converges as `t → -∞` to the point
-`c₁ v + √(1 - c₁²) w` of the level `h = c₁` on the meridian through `x`. -/
+/-- *The backward limit of a gradient trajectory of a function of the height.* Under the hypotheses
+of the decreasing case, but with {lean}`c₁` a critical point of {lean}`φ` or $`-1`, the negative
+gradient trajectory of $`\varphi \circ h` through $`x` with $`c_1 < h(x) < c_2` converges as
+$`t \to -\infty` to the point $`c_1 v + \sqrt{1 - c_1^2} w` of the level $`h = c_1` on the meridian
+through $`x`. -/
 theorem _root_.IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_neg
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -547,10 +568,11 @@ theorem _root_.IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight
   simp only [neg_zero] at key
   exact tendsto_comp_neg_atTop_iff.1 key
 
-/-- **The backward limit of a gradient trajectory of a function of the height, increasing case.**
-Under the hypotheses of the increasing case, but with `c₂` a critical point of `φ` or `1`, the
-negative gradient trajectory of `φ ∘ h` through `x` with `c₁ < h(x) < c₂` converges as `t → -∞` to
-the point `c₂ v + √(1 - c₂²) w` of the level `h = c₂` on the meridian through `x`. -/
+/-- *The backward limit of a gradient trajectory of a function of the height, increasing case.*
+Under the hypotheses of the increasing case, but with {lean}`c₂` a critical point of {lean}`φ` or
+$`1`, the negative gradient trajectory of $`\varphi \circ h` through $`x` with $`c_1 < h(x) < c_2`
+converges as $`t \to -\infty` to the point $`c_2 v + \sqrt{1 - c_2^2} w` of the level $`h = c_2` on
+the meridian through $`x`. -/
 theorem _root_.IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight_of_deriv_pos
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -570,13 +592,13 @@ theorem _root_.IsMIntegralCurve.tendsto_atBot_of_neg_mgradient_comp_sphereHeight
   simp only [neg_zero] at key
   exact tendsto_comp_neg_atTop_iff.1 key
 
-/-! ### Two caps: the function `h²` -/
+/-! ### Two caps: the function $`h^2` -/
 
-/-- **The trajectories of `h²` in the northern hemisphere run from the north pole to the
-equator.** For a metric invariant under the reflections in the hyperplanes containing `v`, the
-negative gradient trajectory of `h²` through a point `x` with `0 < h(x) < 1` converges to `v` as
-`t → -∞`, and as `t → ∞` to the point `(x - h(x) v) / √(1 - h(x)²)` of the equator on the meridian
-through `x`. -/
+/-- *The trajectories of $`h^2` in the northern hemisphere run from the north pole to the equator.*
+For a metric invariant under the reflections in the hyperplanes containing {lean}`v`, the negative
+gradient trajectory of $`h^2` through a point $`x` with $`0 < h(x) < 1` converges to {lean}`v` as
+$`t \to -\infty`, and as $`t \to \infty` to the point $`(x - h(x) v) / \sqrt{1 - h(x)^2}` of the
+equator on the meridian through $`x`. -/
 theorem _root_.IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_pos
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -595,11 +617,11 @@ theorem _root_.IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of
       (by norm_num) le_rfl ⟨h₀, h₁⟩ hderiv (Or.inr (by simp)) using 2
     simp
 
-/-- **The trajectories of `h²` in the southern hemisphere run from the south pole to the
-equator.** For a metric invariant under the reflections in the hyperplanes containing `v`, the
-negative gradient trajectory of `h²` through a point `x` with `-1 < h(x) < 0` converges to `-v` as
-`t → -∞`, and as `t → ∞` to the point `(x - h(x) v) / √(1 - h(x)²)` of the equator on the meridian
-through `x`. -/
+/-- *The trajectories of $`h^2` in the southern hemisphere run from the south pole to the equator.*
+For a metric invariant under the reflections in the hyperplanes containing {lean}`v`, the negative
+gradient trajectory of $`h^2` through a point $`x` with $`-1 < h(x) < 0` converges to $`-v` as
+$`t \to -\infty`, and as $`t \to \infty` to the point $`(x - h(x) v) / \sqrt{1 - h(x)^2}` of the
+equator on the meridian through $`x`. -/
 theorem _root_.IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of_neg
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -620,7 +642,7 @@ theorem _root_.IsMIntegralCurve.tendsto_of_neg_mgradient_sq_comp_sphereHeight_of
 
 end TauCeti
 
-/-! ### Four critical levels: the function `b h - h³` -/
+/-! ### Four critical levels: the function $`b h - h^3` -/
 
 namespace IsMIntegralCurve
 
@@ -632,12 +654,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
     (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)]
   {v : sphere (0 : E) 1} {γ : ℝ → sphere (0 : E) 1} {b : ℝ}
 
-/-- **The trajectories of `b h - h³` below the lower critical latitude run from the south pole to
-it.** For `0 ≤ b` put `a = √(b / 3)`. For a metric invariant under the reflections in the
-hyperplanes containing `v`, the negative gradient trajectory of `b h - h³` through a point `x` with
-`-1 < h(x) < -a` converges to `-v` as `t → -∞`, and as `t → ∞` to the point
-`-a v + √(1 - a²) w` of the latitude `h = -a` on the meridian through `x`, where `w` is the unit
-vector in the direction of `x - h(x) v`. -/
+/-- *The trajectories of $`b h - h^3` below the lower critical latitude run from the south pole to
+it.* For $`0 \le b` put $`a = \sqrt{b / 3}`. For a metric invariant under the reflections in the
+hyperplanes containing {lean}`v`, the negative gradient trajectory of $`b h - h^3` through a point
+$`x` with $`-1 < h(x) < -a` converges to $`-v` as $`t \to -\infty`, and as $`t \to \infty` to the
+point $`-a v + \sqrt{1 - a^2} w` of the latitude $`h = -a` on the meridian through $`x`, where $`w`
+is the unit vector in the direction of $`x - h(x) v`. -/
 theorem tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_lt_neg_sqrt
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -660,12 +682,13 @@ theorem tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_lt_neg_s
       (Or.inr (deriv_mul_sub_pow_three_neg_sqrt_eq_zero hb)) using 4
     rw [neg_sq, ha]
 
-/-- **The trajectories of `b h - h³` between the critical latitudes run from the upper to the
-lower one.** For `b ≤ 3` put `a = √(b / 3)`. For a metric invariant under the reflections in the
-hyperplanes containing `v`, the negative gradient trajectory of `b h - h³` through a point `x` with
-`-a < h(x) < a` converges as `t → -∞` to the point `a v + √(1 - a²) w` of the latitude `h = a`,
-and as `t → ∞` to the point `-a v + √(1 - a²) w` of the latitude `h = -a`, both on the meridian
-through `x`, where `w` is the unit vector in the direction of `x - h(x) v`. -/
+/-- *The trajectories of $`b h - h^3` between the critical latitudes run from the upper to the lower
+one.* For $`b \le 3` put $`a = \sqrt{b / 3}`. For a metric invariant under the reflections in the
+hyperplanes containing {lean}`v`, the negative gradient trajectory of $`b h - h^3` through a point
+$`x` with $`-a < h(x) < a` converges as $`t \to -\infty` to the point $`a v + \sqrt{1 - a^2} w` of
+the latitude $`h = a`, and as $`t \to \infty` to the point $`-a v + \sqrt{1 - a^2} w` of the
+latitude $`h = -a`, both on the meridian through $`x`, where $`w` is the unit vector in the
+direction of $`x - h(x) v`. -/
 theorem tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_mem_Ioo
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -694,12 +717,12 @@ theorem tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_mem_Ioo
       (Or.inr (deriv_mul_sub_pow_three_neg_sqrt_eq_zero hb₀)) using 4
     rw [neg_sq, ha]
 
-/-- **The trajectories of `b h - h³` above the upper critical latitude run from it to the north
-pole.** For `0 ≤ b` put `a = √(b / 3)`. For a metric invariant under the reflections in the
-hyperplanes containing `v`, the negative gradient trajectory of `b h - h³` through a point `x` with
-`a < h(x) < 1` converges as `t → -∞` to the point `a v + √(1 - a²) w` of the latitude `h = a` on
-the meridian through `x`, where `w` is the unit vector in the direction of `x - h(x) v`, and to `v`
-as `t → ∞`. -/
+/-- *The trajectories of $`b h - h^3` above the upper critical latitude run from it to the north
+pole.* For $`0 \le b` put $`a = \sqrt{b / 3}`. For a metric invariant under the reflections in the
+hyperplanes containing {lean}`v`, the negative gradient trajectory of $`b h - h^3` through a point
+$`x` with $`a < h(x) < 1` converges as $`t \to -\infty` to the point $`a v + \sqrt{1 - a^2} w` of
+the latitude $`h = a` on the meridian through $`x`, where $`w` is the unit vector in the direction
+of $`x - h(x) v`, and to {lean}`v` as $`t \to \infty`. -/
 theorem tendsto_of_neg_mgradient_mul_sub_pow_three_comp_sphereHeight_of_sqrt_lt
     (hγ : IsMIntegralCurve γ (-mgradient (𝓡 n) ((fun t : ℝ ↦ b * t - t ^ 3) ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -734,8 +757,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
     (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)]
   {v : sphere (0 : E) 1} {φ : ℝ → ℝ} {c c₁ c₂ : ℝ} {Φ : Flow ℝ (sphere (0 : E) 1)}
 
-/-- The points of a critical level `h = c` of `φ ∘ h`, where `c = ±1` or `φ'(c) = 0`, are fixed by
-a flow whose orbits are the negative gradient trajectories of `φ ∘ h`. -/
+/-- The points of a critical level $`h = c` of $`\varphi \circ h`, where $`c = \pm1` or
+$`\varphi'(c) = 0`, are fixed by a flow whose orbits are the negative gradient trajectories of
+$`\varphi \circ h`. -/
 theorem flow_apply_eq_of_sphereHeight_eq
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hφ : ContDiff ℝ 2 φ) (hc : c = 1 ∨ c = -1 ∨ deriv φ c = 0) (y : sphere (0 : E) 1)
@@ -749,21 +773,21 @@ theorem flow_apply_eq_of_sphereHeight_eq
     (contMDiff_neg_mgradient_one (hφ.comp_contMDiff (contMDiff_sphereHeight v))).contMDiffAt hz t
   rwa [Φ.map_zero_apply] at h
 
-/-- The points of the lower critical level `h = c₁` of a band are fixed by the flow. -/
+/-- The points of the lower critical level $`h = c_1` of a band are fixed by the flow. -/
 private theorem flow_apply_eq_of_sphereHeight_eq_left
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hφ : ContDiff ℝ 2 φ) (hcrit₁ : c₁ = -1 ∨ deriv φ c₁ = 0) :
     ∀ y, sphereHeight v y = c₁ → ∀ t, Φ t y = y :=
   flow_apply_eq_of_sphereHeight_eq hΦ hφ (hcrit₁.elim (fun h ↦ .inr (.inl h)) fun h ↦ .inr (.inr h))
 
-/-- The points of the upper critical level `h = c₂` of a band are fixed by the flow. -/
+/-- The points of the upper critical level $`h = c_2` of a band are fixed by the flow. -/
 private theorem flow_apply_eq_of_sphereHeight_eq_right
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hφ : ContDiff ℝ 2 φ) (hcrit₂ : c₂ = 1 ∨ deriv φ c₂ = 0) :
     ∀ y, sphereHeight v y = c₂ → ∀ t, Φ t y = y :=
   flow_apply_eq_of_sphereHeight_eq hΦ hφ (hcrit₂.elim .inl fun h ↦ .inr (.inr h))
 
-/-- An orbit converging, forwards or backwards, to a point above a critical level `h = c₁` starts
+/-- An orbit converging, forwards or backwards, to a point above a critical level $`h = c_1` starts
 above that level: an orbit starting at or below it stays there. -/
 theorem lt_sphereHeight_of_tendsto
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
@@ -775,7 +799,7 @@ theorem lt_sphereHeight_of_tendsto
     (Flow.apply_flow_le_of_le hcont (flow_apply_eq_of_sphereHeight_eq_left hΦ hφ hcrit₁)
       hle)).not_gt hp
 
-/-- An orbit converging, forwards or backwards, to a point below a critical level `h = c₂` starts
+/-- An orbit converging, forwards or backwards, to a point below a critical level $`h = c_2` starts
 below that level: an orbit starting at or above it stays there. -/
 theorem sphereHeight_lt_of_tendsto
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
@@ -787,7 +811,7 @@ theorem sphereHeight_lt_of_tendsto
     (Flow.le_apply_flow_of_le hcont (flow_apply_eq_of_sphereHeight_eq_right hΦ hφ hcrit₂)
       hle)).not_gt hp
 
-/-- **A band between two critical levels of a function of the height is invariant** under a flow
+/-- *A band between two critical levels of a function of the height is invariant* under a flow
 whose orbits are the negative gradient trajectories of the function: no trajectory crosses a
 critical level, which consists of rest points. -/
 theorem isInvariant_preimage_sphereHeight_Ioo
@@ -799,8 +823,8 @@ theorem isInvariant_preimage_sphereHeight_Ioo
     (flow_apply_eq_of_sphereHeight_eq_left hΦ hφ hcrit₁)
     (flow_apply_eq_of_sphereHeight_eq_right hΦ hφ hcrit₂)
 
-/-- Along an orbit in a band between two critical levels, on whose interior `φ'` does not vanish,
-`φ ∘ h` strictly decreases. -/
+/-- Along an orbit in a band between two critical levels, on whose interior $`\varphi'` does not
+vanish, $`\varphi \circ h` strictly decreases. -/
 private theorem strictAnti_comp_flow
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hφ : ContDiff ℝ 2 φ) (hc₁ : -1 ≤ c₁) (hc₂ : c₂ ≤ 1)
@@ -819,7 +843,8 @@ private theorem strictAnti_comp_flow
   rw [Pi.neg_apply, mvfderiv_apply_neg_mgradient, neg_lt_zero]
   positivity
 
-/-- Points of the sphere converging to `c v + k (x - h(x) v)` have heights converging to `c`. -/
+/-- Points of the sphere converging to $`c v + k (x - h(x) v)` have heights converging to {lean}`c`.
+-/
 private theorem tendsto_sphereHeight_of_tendsto_coe {f : ℝ → sphere (0 : E) 1} {l : Filter ℝ}
     {x : sphere (0 : E) 1} {c k : ℝ}
     (hf : Tendsto (fun t ↦ (f t : E)) l
@@ -831,8 +856,8 @@ private theorem tendsto_sphereHeight_of_tendsto_coe {f : ℝ → sphere (0 : E) 
     RCLike.conj_to_real, mul_one, sub_self, mul_zero, add_zero] at h
   exact h
 
-/-- Every orbit in a band on which `φ' < 0` crosses every level of the band: its height tends to
-`c₁` backwards and to `c₂` forwards. -/
+/-- Every orbit in a band on which $`\varphi' < 0` crosses every level of the band: its height tends
+to {lean}`c₁` backwards and to {lean}`c₂` forwards. -/
 private theorem exists_sphereHeight_flow_eq_of_deriv_neg
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -854,8 +879,8 @@ private theorem exists_sphereHeight_flow_eq_of_deriv_neg
     (continuous_sphereHeight v).comp (Φ.continuous_eval_const x)
   exact intermediate_value_univ a b hcx ⟨ha.le, hb.le⟩
 
-/-- The orbits in a band on which `φ' < 0` correspond to their points on a level `h = m` of the
-band, a copy of the unit sphere of `(ℝ ∙ v)ᗮ`. -/
+/-- The orbits in a band on which $`\varphi' < 0` correspond to their points on a level $`h = m` of
+the band, a copy of the unit sphere of $`(\mathbb{R} v)^\perp`. -/
 private theorem exists_homeomorph_quotient_orbitRelOn_of_deriv_neg
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -894,14 +919,16 @@ private theorem exists_homeomorph_quotient_orbitRelOn_of_deriv_neg
     Homeomorph.trans_apply, Homeomorph.apply_symm_apply, Homeomorph.setCongr_apply,
     Flow.coe_orbitQuotientHomeomorphLevelSlice_mk]
 
-/-- **The trajectory space across a band of a function of the height is a sphere.** Let the metric
-be invariant under the reflections in the hyperplanes containing `v`, and let `Φ` be a flow whose
-orbits are the negative gradient trajectories of `φ ∘ h`. Let `-1 ≤ c₁ < c₂ ≤ 1` with `φ' < 0` on
-`(c₁, c₂)`, where each `cᵢ` is a critical point of `φ` or a pole height `∓1`. Then the space of
-orbits in the band `c₁ < h < c₂`, the quotient of the band by time translation, is homeomorphic
-to the unit sphere `Sⁿ⁻¹` of `(ℝ ∙ v)ᗮ` by a map `Ψ` sending the orbit of `x` to the direction `u`
-of its meridian, `x = √(1 - h(x)²) u + h(x) v`. The orbit of `x` comes from the point of direction
-`u` on the level `h = c₁` and converges to the point of direction `u` on the level `h = c₂`. -/
+/-- *The trajectory space across a band of a function of the height is a sphere.* Let the metric be
+invariant under the reflections in the hyperplanes containing {lean}`v`, and let {lean}`Φ` be a flow
+whose orbits are the negative gradient trajectories of $`\varphi \circ h`. Let
+$`-1 \le c_1 < c_2 \le 1` with $`\varphi' < 0` on $`(c_1, c_2)`, where each $`c_i` is a critical
+point of {lean}`φ` or a pole height $`\mp1`. Then the space of orbits in the band $`c_1 < h < c_2`,
+the quotient of the band by time translation, is homeomorphic to the unit sphere $`S^{n-1}` of
+$`(\mathbb{R} v)^\perp` by a map $`\Psi` sending the orbit of $`x` to the direction $`u` of its
+meridian, $`x = \sqrt{1 - h(x)^2} u + h(x) v`. The orbit of $`x` comes from the point of direction
+$`u` on the level $`h = c_1` and converges to the point of direction $`u` on the level $`h = c_2`.
+-/
 theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -959,15 +986,16 @@ theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv
 
 omit [IsContMDiffRiemannianBundle (𝓡 n) 1 (EuclideanSpace ℝ (Fin n))
   (fun y : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) y)] in
-/-- Reversing time turns a flow along `-grad (φ ∘ h)` into a flow along `-grad ((-φ) ∘ h)`. -/
+/-- Reversing time turns a flow along $`-\operatorname{grad}(\varphi \circ h)` into a flow along
+$`-\operatorname{grad}((-\varphi) \circ h)`. -/
 theorem isMIntegralCurve_reverse_neg_mgradient_comp_sphereHeight
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (x : sphere (0 : E) 1) :
     IsMIntegralCurve (fun t ↦ Φ.reverse t x) (-mgradient (𝓡 n) ((-φ) ∘ sphereHeight v)) := by
   simpa only [Flow.reverse_apply] using isMIntegralCurve_comp_neg (hΦ x)
 
-/-- A band on which `φ' > 0`, between critical levels of `φ`, is a band on which `(-φ)' < 0`,
-between critical levels of `-φ`. -/
+/-- A band on which $`\varphi' > 0`, between critical levels of {lean}`φ`, is a band on which
+$`(-\varphi)' < 0`, between critical levels of $`-\varphi`. -/
 theorem deriv_neg_band_of_deriv_pos (hderiv : ∀ c ∈ Ioo c₁ c₂, 0 < deriv φ c)
     (hcrit₁ : c₁ = -1 ∨ deriv φ c₁ = 0) (hcrit₂ : c₂ = 1 ∨ deriv φ c₂ = 0) :
     (∀ c ∈ Ioo c₁ c₂, deriv (-φ) c < 0) ∧ (c₁ = -1 ∨ deriv (-φ) c₁ = 0) ∧
@@ -976,8 +1004,8 @@ theorem deriv_neg_band_of_deriv_pos (hderiv : ∀ c ∈ Ioo c₁ c₂, 0 < deriv
     hcrit₁.imp_right fun h ↦ by rw [deriv.neg, h, neg_zero],
     hcrit₂.imp_right fun h ↦ by rw [deriv.neg, h, neg_zero]⟩
 
-/-- A band on which `φ' < 0`, between critical levels of `φ`, is a band on which `(-φ)' > 0`,
-between critical levels of `-φ`. -/
+/-- A band on which $`\varphi' < 0`, between critical levels of {lean}`φ`, is a band on which
+$`(-\varphi)' > 0`, between critical levels of $`-\varphi`. -/
 theorem deriv_pos_band_of_deriv_neg (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ c < 0)
     (hcrit₁ : c₁ = -1 ∨ deriv φ c₁ = 0) (hcrit₂ : c₂ = 1 ∨ deriv φ c₂ = 0) :
     (∀ c ∈ Ioo c₁ c₂, 0 < deriv (-φ) c) ∧ (c₁ = -1 ∨ deriv (-φ) c₁ = 0) ∧
@@ -986,11 +1014,11 @@ theorem deriv_pos_band_of_deriv_neg (hderiv : ∀ c ∈ Ioo c₁ c₂, deriv φ 
     hcrit₁.imp_right fun h ↦ by rw [deriv.neg, h, neg_zero],
     hcrit₂.imp_right fun h ↦ by rw [deriv.neg, h, neg_zero]⟩
 
-/-- **The trajectory space across a band of a function of the height, increasing case.** Under the
-hypotheses of `exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`, but
-with `φ' > 0` on `(c₁, c₂)`, the orbits run the other way: the orbit of `x` comes from the point of
-direction `u` on the level `h = c₂` and converges to the point of direction `u` on the level
-`h = c₁`. -/
+/-- *The trajectory space across a band of a function of the height, increasing case.* Under the
+hypotheses of {name}`exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`,
+but with $`\varphi' > 0` on $`(c_1, c_2)`, the orbits run the other way: the orbit of $`x` comes
+from the point of direction $`u` on the level $`h = c_2` and converges to the point of direction
+$`u` on the level $`h = c_1`. -/
 theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_pos
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -1018,10 +1046,10 @@ theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv
   · simpa only [Flow.reverse_apply, neg_neg, comp_def] using
       (hΨ x).2.1.comp tendsto_neg_atTop_atBot
 
-/-- **The trajectories across a band of a function of the height.** Under the hypotheses of
-`exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`, the points whose
-orbits come from the level `h = c₁` and converge to the level `h = c₂` are exactly the points of
-the band `c₁ < h < c₂`. -/
+/-- *The trajectories across a band of a function of the height.* Under the hypotheses of
+{name}`exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_neg`, the points
+whose orbits come from the level $`h = c_1` and converge to the level $`h = c_2` are exactly the
+points of the band $`c_1 < h < c_2`. -/
 theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_neg
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -1045,10 +1073,10 @@ theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo
     exact ⟨⟨_, sphereHeight_latitude_of_mem v _ ⟨hc₁, hc₁₂.le.trans hc₂⟩, hb⟩,
       ⟨_, sphereHeight_latitude_of_mem v _ ⟨hc₁.trans hc₁₂.le, hc₂⟩, ht⟩⟩
 
-/-- **The trajectories across a band of a function of the height, increasing case.** Under the
-hypotheses of `exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_pos`, the
-points whose orbits come from the level `h = c₂` and converge to the level `h = c₁` are exactly the
-points of the band `c₁ < h < c₂`. -/
+/-- *The trajectories across a band of a function of the height, increasing case.* Under the
+hypotheses of {name}`exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_of_deriv_pos`,
+the points whose orbits come from the level $`h = c_2` and converge to the level $`h = c_1` are
+exactly the points of the band $`c_1 < h < c_2`. -/
 theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_of_deriv_pos
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x) (-mgradient (𝓡 n) (φ ∘ sphereHeight v)))
     (hsymm : ∀ u : E, ⟪u, (v : E)⟫ = 0 →
@@ -1065,28 +1093,29 @@ theorem biUnion_unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo
   simp only [Flow.unstableSet_reverse, Flow.stableSet_reverse] at h
   rwa [inter_comm]
 
-/-! ### Two caps: the trajectory spaces of `h²` -/
+/-! ### Two caps: the trajectory spaces of $`h^2` -/
 
-/-- The northern band `0 < h < 1` of `h²` lies between the critical level `h = 0` and the north
-pole, and `t ↦ t²` increases on it. -/
+/-- The northern band $`0 < h < 1` of $`h^2` lies between the critical level $`h = 0` and the north
+pole, and $`t \mapsto t^2` increases on it. -/
 theorem deriv_sq_band_zero_one :
     (∀ c ∈ Ioo (0 : ℝ) 1, 0 < deriv (fun t : ℝ ↦ t ^ 2) c) ∧
       ((0 : ℝ) = -1 ∨ deriv (fun t : ℝ ↦ t ^ 2) 0 = 0) ∧
       ((1 : ℝ) = 1 ∨ deriv (fun t : ℝ ↦ t ^ 2) 1 = 0) :=
   ⟨fun c hc ↦ by simpa using mul_pos two_pos hc.1, .inr (by simp), .inl rfl⟩
 
-/-- The southern band `-1 < h < 0` of `h²` lies between the south pole and the critical level
-`h = 0`, and `t ↦ t²` decreases on it. -/
+/-- The southern band $`-1 < h < 0` of $`h^2` lies between the south pole and the critical level
+$`h = 0`, and $`t \mapsto t^2` decreases on it. -/
 theorem deriv_sq_band_neg_one_zero :
     (∀ c ∈ Ioo (-1 : ℝ) 0, deriv (fun t : ℝ ↦ t ^ 2) c < 0) ∧
       ((-1 : ℝ) = -1 ∨ deriv (fun t : ℝ ↦ t ^ 2) (-1) = 0) ∧
       ((0 : ℝ) = 1 ∨ deriv (fun t : ℝ ↦ t ^ 2) 0 = 0) :=
   ⟨fun c hc ↦ by simpa using mul_neg_of_pos_of_neg two_pos hc.2, .inl rfl, .inr (by simp)⟩
 
-/-- **The trajectories of `h²` from the north pole to the equator.** For a metric invariant under
-the reflections in the hyperplanes containing `v` and a flow `Φ` along `-grad h²`, the points whose
-orbits come from the north pole `v` and converge to the equator `h = 0` are exactly the points of
-the open northern hemisphere other than the pole. -/
+/-- *The trajectories of $`h^2` from the north pole to the equator.* For a metric invariant under
+the reflections in the hyperplanes containing {lean}`v` and a flow {lean}`Φ` along
+$`-\operatorname{grad}(h^2)`, the points whose orbits come from the north pole {lean}`v` and
+converge to the equator $`h = 0` are exactly the points of the open northern hemisphere other than
+the pole. -/
 theorem unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_zero_one_sq
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x)
       (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))
@@ -1100,10 +1129,10 @@ theorem unstableSet_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_zero_on
   rwa [show sphereHeight v ⁻¹' {1} = {v} from ext fun _ ↦ sphereHeight_eq_one_iff,
     biUnion_singleton] at h
 
-/-- **The trajectories of `h²` from the south pole to the equator.** For a metric invariant under
-the reflections in the hyperplanes containing `v` and a flow `Φ` along `-grad h²`, the points whose
-orbits come from the south pole `-v` and converge to the equator `h = 0` are exactly the points of
-the open southern hemisphere other than the pole. -/
+/-- *The trajectories of $`h^2` from the south pole to the equator.* For a metric invariant under
+the reflections in the hyperplanes containing {lean}`v` and a flow {lean}`Φ` along
+$`-\operatorname{grad}(h^2)`, the points whose orbits come from the south pole $`-v` and converge to
+the equator $`h = 0` are exactly the points of the open southern hemisphere other than the pole. -/
 theorem unstableSet_neg_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_neg_one_zero_sq
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x)
       (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))
@@ -1117,10 +1146,11 @@ theorem unstableSet_neg_inter_biUnion_stableSet_eq_preimage_sphereHeight_Ioo_neg
   rwa [show sphereHeight v ⁻¹' {-1} = {-v} from ext fun _ ↦ sphereHeight_eq_neg_one_iff,
     biUnion_singleton] at h
 
-/-- **The endpoint map of the trajectories of `h²` from the north pole is a homeomorphism onto the
-equator.** For a metric invariant under the reflections in the hyperplanes containing `v` and a flow
-`Φ` along `-grad h²`, the orbits in the open northern hemisphere come from the north pole, and
-their limit points on the equator identify the space of these orbits with the equator. -/
+/-- *The endpoint map of the trajectories of $`h^2` from the north pole is a homeomorphism onto the
+equator.* For a metric invariant under the reflections in the hyperplanes containing {lean}`v` and a
+flow {lean}`Φ` along $`-\operatorname{grad}(h^2)`, the orbits in the open northern hemisphere come
+from the north pole, and their limit points on the equator identify the space of these orbits with
+the equator. -/
 theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_zero_one_sq
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x)
       (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))
@@ -1138,10 +1168,11 @@ theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_zero_one
   · simpa only [latitude_of_one_le v _ le_rfl] using (hΨ x).2.1
   · simpa only [Homeomorph.trans_apply, coe_latitudeHomeomorphParallel_apply] using (hΨ x).2.2
 
-/-- **The endpoint map of the trajectories of `h²` from the south pole is a homeomorphism onto the
-equator.** For a metric invariant under the reflections in the hyperplanes containing `v` and a flow
-`Φ` along `-grad h²`, the orbits in the open southern hemisphere come from the south pole, and
-their limit points on the equator identify the space of these orbits with the equator. -/
+/-- *The endpoint map of the trajectories of $`h^2` from the south pole is a homeomorphism onto the
+equator.* For a metric invariant under the reflections in the hyperplanes containing {lean}`v` and a
+flow {lean}`Φ` along $`-\operatorname{grad}(h^2)`, the orbits in the open southern hemisphere come
+from the south pole, and their limit points on the equator identify the space of these orbits with
+the equator. -/
 theorem exists_homeomorph_quotient_orbitRelOn_preimage_sphereHeight_Ioo_neg_one_zero_sq
     (hΦ : ∀ x, IsMIntegralCurve (fun t ↦ Φ t x)
       (-mgradient (𝓡 n) ((fun t : ℝ ↦ t ^ 2) ∘ sphereHeight v)))

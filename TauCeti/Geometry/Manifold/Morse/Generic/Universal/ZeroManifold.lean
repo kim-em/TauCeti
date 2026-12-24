@@ -11,77 +11,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.SmoothZero
 import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Banach
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal zero manifold of the universal differential
 
-Let `M` be a Hausdorff manifold without boundary modelled on a finite-dimensional real space `E`,
-covered by finitely many compact chart pieces, and let `k ≥ 2`. Give the `C^k` functions on `M`
-the norm of that finite atlas (`ContMDiffMap.finiteAtlasNormedAddCommGroup`), so that they form a
-Banach space `C^k(M, ℝ)`. The **universal zero set**
+Let $`M` be a Hausdorff manifold without boundary modelled on a finite-dimensional real space $`E`,
+covered by finitely many compact chart pieces, and let $`k \ge 2`. Give the $`C^k` functions on $`M`
+the norm of that finite atlas ({name}`ContMDiffMap.finiteAtlasNormedAddCommGroup`), so that they
+form a Banach space $`C^k(M, \mathbb{R})`. The *universal zero set*
 
-`Z = {(x, f) ∈ M × C^k(M, ℝ) | df_x = 0}`
+$`Z = \{(x, f) \in M \times C^k(M, \mathbb{R}) \mid df_x = 0\}`
 
-of the universal differential `S(x, f) = df_x` (`TauCeti.universalDifferential`) collects the
-critical points of all `C^k` functions at once. This file shows that `Z` is a `C^(k - 1)` Banach
-manifold and compares the derivative of its projection `π(x, f) = f` to the space of functions
+of the universal differential $`S(x, f) = df_x` ({name}`TauCeti.universalDifferential`) collects the
+critical points of all $`C^k` functions at once. This file shows that $`Z` is a $`C^{k - 1}` Banach
+manifold and compares the derivative of its projection $`\pi(x, f) = f` to the space of functions
 with the parameter projection of the universal linearization.
 
-**The zero manifold.** At a zero `(x, f)` the linearization of `S` is
-`L(v, h) = Hess_x f (v) + dh_x` (`TauCeti.sectionLinearization_universalDifferential_apply`). It is
-onto, already on the function directions, and its kernel is complemented, since its target
-`T*_x M` is finite-dimensional. The kernel is infinite-dimensional, so `S` is not Fredholm, but
-all these kernels are isomorphic to `C^k(M, ℝ)` itself. Indeed `h ↦ dh_x` has the continuous linear
-right inverse `ξ ↦ β ξ` given by bump functions (`ContMDiffMap.mvfderivCLM_comp_bumpCovectorCLM`),
-so `ker L ≃ T_x M × ker (h ↦ dh_x)`
-(`ContinuousLinearMap.kerCoprodEquivOfRightInverse`) and
-`C^k(M, ℝ) ≃ T*_x M × ker (h ↦ dh_x)` (`ContinuousLinearEquiv.equivOfRightInverse`), while `T_x M`
-and `T*_x M` have the same finite dimension
-(`TauCeti.nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM`). The atlas of
-regular zeros of sections with complemented kernels,
-`TauCeti.exists_isManifold_sectionZero_of_contMDiff_of_closedComplemented`, applied with the model
-`C^k(M, ℝ)`, then makes `Z` a `C^(k - 1)` manifold modelled on `C^k(M, ℝ)`, embedded in
-`M × C^k(M, ℝ)` by a `C^(k - 1)` immersion whose tangent image at `(x, f)` is `ker L`
-(`TauCeti.exists_isManifold_sectionZero_universalDifferential`). Here `M × C^k(M, ℝ)` carries the
-product charts with values in `E × C^k(M, ℝ)` (`TauCeti.chartedSpaceProd`), for the model
-`𝓘(ℝ, E × C^k(M, ℝ))` that the atlas theorem uses.
+*The zero manifold.* At a zero $`(x, f)` the linearization of $`S` is
+$`L(v, h) = \operatorname{Hess}_x f(v) + dh_x`
+({name}`TauCeti.sectionLinearization_universalDifferential_apply`). It is onto, already on the
+function directions, and its kernel is complemented, since its target $`T^*_x M` is
+finite-dimensional. The kernel is infinite-dimensional, so $`S` is not Fredholm, but all these
+kernels are isomorphic to $`C^k(M, \mathbb{R})` itself. Indeed $`h \mapsto dh_x` has the continuous
+linear right inverse $`\xi \mapsto \beta \xi` given by bump functions
+({name}`ContMDiffMap.mvfderivCLM_comp_bumpCovectorCLM`), so
+$`\ker L \simeq T_x M \times \ker (h \mapsto dh_x)`
+({name}`ContinuousLinearMap.kerCoprodEquivOfRightInverse`) and
+$`C^k(M, \mathbb{R}) \simeq T^*_x M \times \ker (h \mapsto dh_x)`
+({name}`ContinuousLinearEquiv.equivOfRightInverse`), while $`T_x M` and $`T^*_x M` have the same
+finite dimension
+({forward}`TauCeti.nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM`). The
+atlas of regular zeros of sections with complemented kernels,
+{name}`TauCeti.exists_isManifold_sectionZero_of_contMDiff_of_closedComplemented`, applied with the
+model $`C^k(M, \mathbb{R})`, then makes $`Z` a $`C^{k - 1}` manifold modelled on
+$`C^k(M, \mathbb{R})`, embedded in $`M \times C^k(M, \mathbb{R})` by a $`C^{k - 1}` immersion whose
+tangent image at $`(x, f)` is $`\ker L`
+({forward}`TauCeti.exists_isManifold_sectionZero_universalDifferential`). Here
+$`M \times C^k(M, \mathbb{R})` carries the product charts with values in
+$`E \times C^k(M, \mathbb{R})` ({name}`TauCeti.chartedSpaceProd`), for the model
+$`\mathcal{I}(\mathbb{R}, E \times C^k(M, \mathbb{R}))` that the atlas theorem uses.
 
-**The parameter projection.** For any charted-space structure on `Z` modelled on `C^k(M, ℝ)` whose
-inclusion has injective derivative at `(x, f)` with image `ker L`, as for the manifold structure
-above, the derivative of the projection `π(x, f) = f` at `(x, f)` is the parameter projection of the
-universal linearization,
-`ContinuousLinearMap.parameterProj (Hess_x f) (h ↦ dh_x)`, read through a continuous linear
-isomorphism of the model `C^k(M, ℝ)` with `ker L`
-(`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`). Hence it is Fredholm of
-index zero (`TauCeti.isFredholm_mfderiv_snd_universalDifferential`,
-`TauCeti.index_mfderiv_snd_universalDifferential`), and it is onto exactly when `x` is a
-nondegenerate critical point of `f`
-(`TauCeti.surjective_mfderiv_snd_universalDifferential_iff`). So the regular values of `π` are
-exactly the `C^k` functions all of whose critical points are nondegenerate, the residual set of
-`TauCeti.mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`.
+*The parameter projection.* For any charted-space structure on $`Z` modelled on
+$`C^k(M, \mathbb{R})` whose inclusion has injective derivative at $`(x, f)` with image $`\ker L`, as
+for the manifold structure above, the derivative of the projection $`\pi(x, f) = f` at $`(x, f)` is
+the parameter projection of the universal linearization,
+$`\operatorname{parameterProj}(\operatorname{Hess}_x f, h \mapsto dh_x)`, read through a continuous
+linear isomorphism of the model $`C^k(M, \mathbb{R})` with $`\ker L`
+({forward}`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`). Hence it is
+Fredholm of index zero ({forward}`TauCeti.isFredholm_mfderiv_snd_universalDifferential`,
+{forward}`TauCeti.index_mfderiv_snd_universalDifferential`), and it is onto exactly when $`x` is a
+nondegenerate critical point of $`f`
+({forward}`TauCeti.surjective_mfderiv_snd_universalDifferential_iff`). So the regular values of
+$`\pi` are exactly the $`C^k` functions all of whose critical points are nondegenerate, the residual
+set of
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Universal.Residual")}`TauCeti.mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`.
 
 ## Main results
 
-* `TauCeti.nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM`: every kernel of
-  the universal linearization is isomorphic to `C^k(M, ℝ)`.
-* `TauCeti.exists_isManifold_sectionZero_universalDifferential`: the universal zero set is a
-  `C^(k - 1)` manifold modelled on `C^k(M, ℝ)`, immersed in `M × C^k(M, ℝ)` with tangent image the
-  kernel of the universal linearization, and its projection to `C^k(M, ℝ)` is `C^(k - 1)`.
-* `TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`: the derivative of the
-  projection is the parameter projection, up to an isomorphism of its source.
-* `TauCeti.isFredholm_mfderiv_snd_universalDifferential`,
-  `TauCeti.index_mfderiv_snd_universalDifferential`: the projection is Fredholm of index zero.
-* `TauCeti.surjective_mfderiv_snd_universalDifferential_iff`: its derivative at `(x, f)` is onto
-  exactly when `x` is a nondegenerate critical point of `f`.
+* {forward}`TauCeti.nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM`: every
+  kernel of the universal linearization is isomorphic to $`C^k(M, \mathbb{R})`.
+* {forward}`TauCeti.exists_isManifold_sectionZero_universalDifferential`: the universal zero set is
+  a $`C^{k - 1}` manifold modelled on $`C^k(M, \mathbb{R})`, immersed in
+  $`M \times C^k(M, \mathbb{R})` with tangent image the kernel of the universal linearization, and
+  its projection to $`C^k(M, \mathbb{R})` is $`C^{k - 1}`.
+* {forward}`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`: the derivative
+  of the projection is the parameter projection, up to an isomorphism of its source.
+* {forward}`TauCeti.isFredholm_mfderiv_snd_universalDifferential`,
+  {forward}`TauCeti.index_mfderiv_snd_universalDifferential`: the projection is Fredholm of index
+  zero.
+* {forward}`TauCeti.surjective_mfderiv_snd_universalDifferential_iff`: its derivative at $`(x, f)`
+  is onto exactly when $`x` is a nondegenerate critical point of $`f`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix A.3 (the universal moduli space and the Fredholm projection
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix A.3 (the universal moduli space and the Fredholm projection
   to the parameter space, proof of Theorem A.3.6).
-* S. Lang, *Fundamentals of Differential Geometry*, Graduate Texts in Mathematics 191, Springer,
+* S. Lang, _Fundamentals of Differential Geometry_, Graduate Texts in Mathematics 191, Springer,
   1999, Chapter II, §2 (submanifolds cut out by maps with surjective derivative and split kernel).
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
   §1 (genericity of Morse functions).
 -/
 
@@ -104,8 +115,9 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 attribute [local instance] chartedSpaceProd
 
 include hK in
-/-- For the product charts of `M × C^k(M, ℝ)` with values in `E × C^k(M, ℝ)`, the linearization of
-the universal differential at `(x, f)` is `(v, h) ↦ Hess_x f (v) + dh_x`. -/
+/-- For the product charts of $`M \times C^k(M, \mathbb{R})` with values in
+$`E \times C^k(M, \mathbb{R})`, the linearization of the universal differential at $`(x, f)` is
+$`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x`. -/
 private theorem sectionLinearization_universalDifferential_eq_coprod (hk : 2 ≤ k)
     (z : M × C^k⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
@@ -126,11 +138,13 @@ private theorem sectionLinearization_universalDifferential_eq_coprod (hk : 2 ≤
 variable [T2Space M]
 
 include hK in
-/-- **The kernels of the universal linearization all model `C^k(M, ℝ)`.** For `k ≥ 1`, every
-`x : M` and every `C^k` function `f`, the kernel of `(v, h) ↦ Hess_x f (v) + dh_x` is
-isomorphic to `C^k(M, ℝ)`. Bump functions give a continuous linear right inverse of
-`h ↦ dh_x`, so the kernel is `T_x M × ker (h ↦ dh_x)` and `C^k(M, ℝ)` is
-`T*_x M × ker (h ↦ dh_x)`, while `T_x M` and `T*_x M` have the same finite dimension. -/
+/-- *The kernels of the universal linearization all model $`C^k(M, \mathbb{R})`.* For $`k \ge 1`,
+every $`x : M` and every $`C^k` function {lean}`f`, the kernel of
+$`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x` is isomorphic to $`C^k(M, \mathbb{R})`. Bump
+functions give a continuous linear right inverse of $`h \mapsto dh_x`, so the kernel is
+$`T_x M \times \ker (h \mapsto dh_x)` and $`C^k(M, \mathbb{R})` is
+$`T^*_x M \times \ker (h \mapsto dh_x)`, while $`T_x M` and $`T^*_x M` have the same finite
+dimension. -/
 theorem nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM (hk : 1 ≤ k)
     (x : M) (f : C^k⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
@@ -151,12 +165,13 @@ theorem nonempty_continuousLinearEquiv_ker_criticalHessian_coprod_mvfderivCLM (h
       (ContinuousLinearEquiv.equivOfRightInverse _ _ (fun ξ ↦ congrArg (· ξ) hσ)).symm)⟩
 
 include hK in
-/-- **The universal zero manifold.** For `k ≥ 2`, the zero set `{(x, f) | df_x = 0}` of the
-universal differential on `M × C^k(M, ℝ)` is a `C^(k - 1)` manifold modelled on the Banach space
-`C^k(M, ℝ)` of `C^k` functions with a finite-atlas norm. Its inclusion into `M × C^k(M, ℝ)`, with
-the product charts, is a `C^(k - 1)` immersion whose tangent image at `(x, f)` is the kernel of the
-universal linearization `(v, h) ↦ Hess_x f (v) + dh_x`, and its projection `(x, f) ↦ f` to
-`C^k(M, ℝ)` is `C^(k - 1)`. -/
+/-- *The universal zero manifold.* For $`k \ge 2`, the zero set $`\{(x, f) \mid df_x = 0\}` of the
+universal differential on $`M \times C^k(M, \mathbb{R})` is a $`C^{k - 1}` manifold modelled on the
+Banach space $`C^k(M, \mathbb{R})` of $`C^k` functions with a finite-atlas norm. Its inclusion into
+$`M \times C^k(M, \mathbb{R})`, with the product charts, is a $`C^{k - 1}` immersion whose tangent
+image at $`(x, f)` is the kernel of the universal linearization
+$`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x`, and its projection $`(x, f) \mapsto f` to
+$`C^k(M, \mathbb{R})` is $`C^{k - 1}`. -/
 theorem exists_isManifold_sectionZero_universalDifferential (hk : 2 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK
@@ -209,14 +224,15 @@ theorem exists_isManifold_sectionZero_universalDifferential (hk : 2 ≤ k) :
 
 omit [T2Space M] in
 include hK in
-/-- **The projection of the universal zero manifold is the parameter projection.** For `k ≥ 1`,
-let the universal zero set `{(x, f) | df_x = 0}` carry a charted-space structure modelled on
-`C^k(M, ℝ)`, and let `(x, f)` be a point at which the derivative of its inclusion into
-`M × C^k(M, ℝ)` is injective with range the kernel of the universal linearization, as holds at every
-point for the manifold structure of `TauCeti.exists_isManifold_sectionZero_universalDifferential`.
-Then the derivative at `(x, f)` of the projection `(x, f) ↦ f` is the parameter projection of
-`(v, h) ↦ Hess_x f (v) + dh_x`, composed with a continuous linear isomorphism of the model onto
-the kernel of that map. -/
+/-- *The projection of the universal zero manifold is the parameter projection.* For $`k \ge 1`, let
+the universal zero set $`\{(x, f) \mid df_x = 0\}` carry a charted-space structure modelled on
+$`C^k(M, \mathbb{R})`, and let $`(x, f)` be a point at which the derivative of its inclusion into
+$`M \times C^k(M, \mathbb{R})` is injective with range the kernel of the universal linearization, as
+holds at every point for the manifold structure of
+{name}`TauCeti.exists_isManifold_sectionZero_universalDifferential`. Then the derivative at
+$`(x, f)` of the projection $`(x, f) \mapsto f` is the parameter projection of
+$`(v, h) \mapsto \operatorname{Hess}_x f(v) + dh_x`, composed with a continuous linear isomorphism
+of the model onto the kernel of that map. -/
 theorem exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential (hk : 1 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK
@@ -285,10 +301,10 @@ theorem exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential (hk : 1 �
 
 omit [T2Space M] in
 include hK in
-/-- **The projection of the universal zero manifold is Fredholm.** At any point of the universal
-zero set where its inclusion has injective derivative with range the kernel of the universal
-linearization, as in `TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`, the
-derivative of the projection `(x, f) ↦ f` is a Fredholm operator. -/
+/-- *The projection of the universal zero manifold is Fredholm.* At any point of the universal zero
+set where its inclusion has injective derivative with range the kernel of the universal
+linearization, as in {name}`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`,
+the derivative of the projection $`(x, f) \mapsto f` is a Fredholm operator. -/
 theorem isFredholm_mfderiv_snd_universalDifferential (hk : 1 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK
@@ -317,11 +333,10 @@ theorem isFredholm_mfderiv_snd_universalDifferential (hk : 1 ≤ k) :
     _ _ (ContinuousLinearMap.isFredholm_of_finiteDimensional _))
 
 include hK in
-/-- **The projection of the universal zero manifold has index zero.** At any point of the
-universal zero set where its inclusion has injective derivative with range the kernel of the
-universal linearization, as in
-`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`, the derivative of the
-projection `(x, f) ↦ f` has Fredholm index zero. -/
+/-- *The projection of the universal zero manifold has index zero.* At any point of the universal
+zero set where its inclusion has injective derivative with range the kernel of the universal
+linearization, as in {name}`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`,
+the derivative of the projection $`(x, f) \mapsto f` has Fredholm index zero. -/
 theorem index_mfderiv_snd_universalDifferential (hk : 1 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK
@@ -349,14 +364,14 @@ theorem index_mfderiv_snd_universalDifferential (hk : 1 ≤ k) :
     (index_parameterProj_criticalHessian_mvfderivCLM _ _ _)
 
 include hK in
-/-- **The regular points of the projection are the nondegenerate critical points.** At any point
-`(x, f)` of the universal zero set where its inclusion has injective derivative with range the
+/-- *The regular points of the projection are the nondegenerate critical points.* At any point
+$`(x, f)` of the universal zero set where its inclusion has injective derivative with range the
 kernel of the universal linearization, as in
-`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`, the derivative of the
-projection `(x, f) ↦ f` at `(x, f)` is onto exactly when `x` is a nondegenerate critical point of
-`f`. So for the manifold structure of `TauCeti.exists_isManifold_sectionZero_universalDifferential`,
-a `C^k` function is a regular value of the projection exactly when all of its critical points are
-nondegenerate. -/
+{name}`TauCeti.exists_mfderiv_snd_eq_parameterProj_comp_universalDifferential`, the derivative of
+the projection $`(x, f) \mapsto f` at $`(x, f)` is onto exactly when $`x` is a nondegenerate
+critical point of $`f`. So for the manifold structure of
+{name}`TauCeti.exists_isManifold_sectionZero_universalDifferential`, a $`C^k` function is a regular
+value of the projection exactly when all of its critical points are nondegenerate. -/
 theorem surjective_mfderiv_snd_universalDifferential_iff (hk : 2 ≤ k) :
     letI := ContMDiffMap.finiteAtlasNormedAddCommGroup (F := ℝ) k hK
     letI := ContMDiffMap.finiteAtlasNormedSpace (F := ℝ) k hK

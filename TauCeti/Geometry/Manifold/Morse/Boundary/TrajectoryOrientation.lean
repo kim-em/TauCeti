@@ -8,101 +8,113 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Sign
 public import TauCeti.LinearAlgebra.Orientation.ShortExact
 import TauCeti.Analysis.Normed.Module.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientations of the spaces of Morse trajectories
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and `p ≠ q` critical points with `ind p = k + 1 + ind q`. The
-trajectories from `p` to `q` cross each regular level `f = c` between `f q` and `f p` once, so the
-space `𝓜(p, q)` of unparametrized trajectories is the level slice `W^u(p) ∩ W^s(q) ∩ {f = c}`,
-a manifold of dimension `k`. Once the unstable manifolds of the critical points are oriented,
-these spaces are oriented by the convention
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and $`p \ne q` critical points with
+$`\operatorname{ind}(p) = k + 1 + \operatorname{ind}(q)`. The trajectories from $`p` to $`q` cross
+each regular level $`f = c` between $`f(q)` and $`f(p)` once, so the space $`\mathcal{M}(p, q)` of
+unparametrized trajectories is the level slice $`W^u(p) \cap W^s(q) \cap \{f = c\}`, a manifold of
+dimension $`k`. Once the unstable manifolds of the critical points are oriented, these spaces are
+oriented by the convention
 
-`T W^u(p) = T 𝓜(p, q) ⊕ ℝ (-X) ⊕ T W^u(q)`,
+$`T W^u(p) = T \mathcal{M}(p, q) \oplus \mathbb{R} (-X) \oplus T W^u(q)`,
 
 with the trajectory space first, then the negative-flow direction, then the unstable manifold of
-`q` standing for the normal space of `W^s(q)`. These are the factors, in the same order, against
-which `TauCeti.IsAdaptedPseudoGradient.trajectorySign` signs the rigid trajectories counted by the
-integral Morse differential. This file constructs the orientation for every `k`, which is what the
-compactified spaces of trajectories of dimension one need, so that their oriented boundaries can be
-compared with the signed counts of broken trajectories in the proof that the integral Morse
+$`q` standing for the normal space of $`W^s(q)`. These are the factors, in the same order, against
+which {name}`TauCeti.IsAdaptedPseudoGradient.trajectorySign` signs the rigid trajectories counted by
+the integral Morse differential. This file constructs the orientation for every $`k`, which is what
+the compactified spaces of trajectories of dimension one need, so that their oriented boundaries can
+be compared with the signed counts of broken trajectories in the proof that the integral Morse
 boundary squares to zero.
 
-Fix Morse charts `φp` at `p` and `φq` at `q` in which `X` is linear, and orientations `op` and
-`oq` of their spaces `Vp` and `Vq` of coordinates of negative weight. At a point `y` of
-`W^u(p) ∩ W^s(q)` the comparison map `C : Vp → ℝ × Vq`
-(`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`) reads the vector `Fp v` of the unstable
-frame of `W^u(p)` through the differential of `f` and the normal coordinates of `W^s(q)`. Under the
-Morse–Smale condition:
+Fix Morse charts $`\varphi_p` at $`p` and $`\varphi_q` at $`q` in which $`X` is linear, and
+orientations $`\operatorname{op}` and $`\operatorname{oq}` of their spaces $`V_p` and $`V_q` of
+coordinates of negative weight. At a point $`y` of $`W^u(p) \cap W^s(q)` the comparison map
+$`C : V_p \to \mathbb{R} \times V_q` ({name}`TauCeti.IsAdaptedPseudoGradient.trajectoryComparison`)
+reads the vector $`F_p(v)` of the unstable frame of $`W^u(p)` through the differential of $`f` and
+the normal coordinates of $`W^s(q)`. Under the Morse–Smale condition:
 
-* `C` is onto (`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`): the normal
-  coordinates of `W^s(q)` are onto along `W^u(p)` by transversality, and the velocity `X y`, which
-  is tangent to both manifolds, adds the direction of `ℝ`, since `df_y (X y) < 0`;
-* its kernel is the tangent space of the level slice through `y`, read through the unstable frame
-  (`TauCeti.IsAdaptedPseudoGradient.mem_ker_trajectoryComparison_iff`): the vectors tangent to
-  `W^u(p) ∩ W^s(q)` on which `df_y` vanishes. It has dimension `k`
-  (`TauCeti.IsAdaptedPseudoGradient.finrank_ker_trajectoryComparison`).
+* $`C` is onto ({name}`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`): the normal
+  coordinates of $`W^s(q)` are onto along $`W^u(p)` by transversality, and the velocity $`X(y)`,
+  which is tangent to both manifolds, adds the direction of $`\mathbb{R}`, since $`df_y(X(y)) < 0`;
+* its kernel is the tangent space of the level slice through $`y`, read through the unstable frame
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.mem_ker_trajectoryComparison_iff`): the vectors tangent
+  to $`W^u(p) \cap W^s(q)` on which $`df_y` vanishes. It has dimension $`k`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.finrank_ker_trajectoryComparison`).
 
-So `0 → ker C → Vp → ℝ × Vq → 0` is a short exact sequence, and `op` together with the standard
-orientation of `ℝ` followed by `oq` induces an orientation of `ker C`, subspace first
-(`Orientation.shortExactLeft`). This is the **orientation of the space of trajectories** at `y`
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`). Concretely, a basis of `ker C` is
-positive exactly when it is followed to an `op`-positive basis of `Vp` by a lift along `C` of
-`(1, 0)`, a positive multiple of a frame vector of the negative-flow direction, and by lifts of
-the vectors `(0, eⱼ)` of an `oq`-positive basis `e` of `Vq`
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_eq_orientation_iff`).
+So $`0 \to \ker C \to V_p \to \mathbb{R} \times V_q \to 0` is a short exact sequence, and
+$`\operatorname{op}` together with the standard orientation of $`\mathbb{R}` followed by
+$`\operatorname{oq}` induces an orientation of $`\ker C`, subspace first
+({name}`Orientation.shortExactLeft`). This is the *orientation of the space of trajectories* at $`y`
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`). Concretely, a basis of
+$`\ker C` is positive exactly when it is followed to an $`\operatorname{op}`-positive basis of
+$`V_p` by a lift along $`C` of $`(1, 0)`, a positive multiple of a frame vector of the negative-flow
+direction, and by lifts of the vectors $`(0, e_j)` of an $`\operatorname{oq}`-positive basis $`e` of
+$`V_q` ({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_eq_orientation_iff`).
 
-The orientation reverses when either of `op` and `oq` does
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_left`,
-`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_right`), and it does not depend on
-the Morse charts: changing them and transporting `op` and `oq` along the changes of negative
-coordinates transports the orientation along the induced isomorphism of the kernels
-(`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_map_negativeChange`).
+The orientation reverses when either of $`\operatorname{op}` and $`\operatorname{oq}` does
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_left`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_right`), and it does not
+depend on the Morse charts: changing them and transporting $`\operatorname{op}` and
+$`\operatorname{oq}` along the changes of negative coordinates transports the orientation along the
+induced isomorphism of the kernels
+({forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_map_negativeChange`).
 
-The comparison map depends continuously on the point of `W^u(p) ∩ W^s(q)`
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_trajectoryComparison`), so the orientation is
-locally constant there: read on bases of the kernels converging to a basis of the kernel at `y₀`,
-the orientations at the points near `y₀` are the orientation at `y₀`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_trajectorySpaceOrientation_eq_iff`). Carried to a
-fixed space `F` by continuous linear maps `A_y : Vp → F` that restrict to isomorphisms of the
-kernels onto `F`, it is a locally constant orientation of `F`
-(`TauCeti.IsAdaptedPseudoGradient.eventually_map_trajectorySpaceOrientation_eq`). This is what
-makes the pointwise orientations an orientation of the spaces of trajectories.
+The comparison map depends continuously on the point of $`W^u(p) \cap W^s(q)`
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_trajectoryComparison`), so the
+orientation is locally constant there: read on bases of the kernels converging to a basis of the
+kernel at $`y_0`, the orientations at the points near $`y_0` are the orientation at $`y_0`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_trajectorySpaceOrientation_eq_iff`). Carried
+to a fixed space $`F` by continuous linear maps $`A_y : V_p \to F` that restrict to isomorphisms of
+the kernels onto $`F`, it is a locally constant orientation of $`F`
+({forward}`TauCeti.IsAdaptedPseudoGradient.eventually_map_trajectorySpaceOrientation_eq`). This is
+what makes the pointwise orientations an orientation of the spaces of trajectories.
 
 ## Main definitions
 
-* `TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`: the orientation of the space of
-  trajectories from `p` to `q` at a point of one of them.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`: the orientation of the
+  space of trajectories from $`p` to $`q` at a point of one of them.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `mem_ker_trajectoryComparison_iff`: the kernel of the comparison map is the tangent space of the
-  level slice.
-* `finrank_ker_add_one_add_of_surjective`: a surjection `Vp → ℝ × Vq` has a kernel of dimension
-  `ind p - 1 - ind q`.
-* `finrank_ker_trajectoryComparison_add`, `finrank_ker_trajectoryComparison`: where it is onto,
-  its kernel has dimension `ind p - ind q - 1`.
-* `shortExact_trajectorySpaceOrientation`, `trajectorySpaceOrientation_eq_iff`: the orientation is
-  the unique one inducing `op` with the subspace first.
-* `trajectorySpaceOrientation_eq_orientation_iff`: its positive bases.
-* `trajectorySpaceOrientation_neg_left`, `trajectorySpaceOrientation_neg_right`: reversing an
-  orientation of an unstable manifold reverses it.
-* `eventually_trajectorySpaceOrientation_eq_iff`: the orientation is locally constant along
-  `W^u(p) ∩ W^s(q)`.
-* `eventually_map_trajectorySpaceOrientation_eq`: the orientation, read through a continuous
-  family of maps, is locally constant.
-* `map_ker_trajectoryComparison_negativeChange`,
-  `trajectorySpaceOrientation_map_negativeChange`: it does not depend on the Morse charts.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.mem_ker_trajectoryComparison_iff)}`mem_ker_trajectoryComparison_iff`:
+  the kernel of the comparison map is the tangent space of the level slice.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_add_one_add_of_surjective)}`finrank_ker_add_one_add_of_surjective`:
+  a surjection $`V_p \to \mathbb{R} \times V_q` has a kernel of dimension
+  $`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_trajectoryComparison_add)}`finrank_ker_trajectoryComparison_add`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.finrank_ker_trajectoryComparison)}`finrank_ker_trajectoryComparison`:
+  where it is onto, its kernel has dimension $`\operatorname{ind}(p) - \operatorname{ind}(q) - 1`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.shortExact_trajectorySpaceOrientation)}`shortExact_trajectorySpaceOrientation`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_eq_iff)}`trajectorySpaceOrientation_eq_iff`:
+  the orientation is the unique one inducing $`\operatorname{op}` with the subspace first.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_eq_orientation_iff)}`trajectorySpaceOrientation_eq_orientation_iff`:
+  its positive bases.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_left)}`trajectorySpaceOrientation_neg_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_neg_right)}`trajectorySpaceOrientation_neg_right`:
+  reversing an orientation of an unstable manifold reverses it.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_trajectorySpaceOrientation_eq_iff)}`eventually_trajectorySpaceOrientation_eq_iff`:
+  the orientation is locally constant along $`W^u(p) \cap W^s(q)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.eventually_map_trajectorySpaceOrientation_eq)}`eventually_map_trajectorySpaceOrientation_eq`:
+  the orientation, read through a continuous family of maps, is locally constant.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.map_ker_trajectoryComparison_negativeChange)}`map_ker_trajectoryComparison_negativeChange`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation_map_negativeChange)}`trajectorySpaceOrientation_map_negativeChange`:
+  it does not depend on the Morse charts.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds and of the
   spaces of trajectories).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (orientations of the spaces of trajectories).
 -/
 
@@ -135,12 +147,12 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φq.weight i * φq.coord (φq.toChart y) i))
 include hφp hφq
 
-/-- **The kernel of the comparison map is the tangent space of the level slice.** Under the
-Morse–Smale condition, at a point `y` of `W^u(p) ∩ W^s(q)`, the comparison map vanishes on `v`
-exactly when the vector `Fp v` of the unstable frame is tangent to `W^u(p) ∩ W^s(q)` and lies in
-the kernel of the differential of `f`, that is, when it is tangent to the slice of
-`W^u(p) ∩ W^s(q)` by the level of `y`, which is a copy of the space of trajectories from `p` to
-`q`. -/
+/-- *The kernel of the comparison map is the tangent space of the level slice.* Under the
+Morse–Smale condition, at a point {lean}`y` of $`W^u(p) \cap W^s(q)`, the comparison map vanishes on
+{lean}`v` exactly when the vector $`F_p(v)` of the unstable frame is tangent to
+$`W^u(p) \cap W^s(q)` and lies in the kernel of the differential of {lean}`f`, that is, when it is
+tangent to the slice of $`W^u(p) \cap W^s(q)` by the level of {lean}`y`, which is a copy of the
+space of trajectories from {lean}`p` to {lean}`q`. -/
 theorem mem_ker_trajectoryComparison_iff (hMS : hX.IsMorseSmale) (hf : IsMorse 𝓘(ℝ, E) f) {y : M}
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) (v : {i // φp.weight i < 0} → ℝ) :
     v ∈ LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap ↔
@@ -160,9 +172,10 @@ theorem mem_ker_trajectoryComparison_iff (hMS : hX.IsMorseSmale) (hf : IsMorse �
 end Comparison
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [CompactSpace M] [T2Space M] in
-/-- **The dimension of the kernel of a surjection onto `ℝ × Vq`.** A linear map from the unstable
-directions `Vp` of a Morse chart at `p` onto `ℝ` times those `Vq` of a Morse chart at `q` has a
-kernel of dimension `ind p - 1 - ind q`. -/
+/-- *The dimension of the kernel of a surjection onto $`\mathbb{R} \times V_q`.* A linear map from
+the unstable directions $`V_p` of a Morse chart at {lean}`p` onto $`\mathbb{R}` times those $`V_q`
+of a Morse chart at {lean}`q` has a kernel of dimension
+$`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)`. -/
 theorem finrank_ker_add_one_add_of_surjective
     {G : ({i // φp.weight i < 0} → ℝ) →L[ℝ] ℝ × ({i // φq.weight i < 0} → ℝ)}
     (hG : Surjective G) :
@@ -173,19 +186,21 @@ theorem finrank_ker_add_one_add_of_surjective
     φp.finrank_negativeWeight_fun] at h
   omega
 
-/-- **The dimension of the kernel of the comparison map.** Where the comparison map is onto, as at
+/-- *The dimension of the kernel of the comparison map.* Where the comparison map is onto, as at
 every point of a trajectory between distinct critical points under the Morse–Smale condition
-(`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`), its kernel, the tangent space
-of the space of trajectories, has dimension `ind p - 1 - ind q`. -/
+({name}`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`), its kernel, the tangent
+space of the space of trajectories, has dimension
+$`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)`. -/
 theorem finrank_ker_trajectoryComparison_add {y : M}
     (hC : Surjective (hX.trajectoryComparison φp φq y)) :
     Module.finrank ℝ (LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap) +
       (1 + manifoldMorseIndex 𝓘(ℝ, E) f q) = manifoldMorseIndex 𝓘(ℝ, E) f p :=
   finrank_ker_add_one_add_of_surjective hC
 
-/-- **The dimension of the space of trajectories.** Where the comparison map is onto, its kernel
-has dimension `k` when `ind p = k + (1 + ind q)`. This is the dimension at which
-`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation` orients the kernel. -/
+/-- *The dimension of the space of trajectories.* Where the comparison map is onto, its kernel has
+dimension {lean}`k` when $`\operatorname{ind}(p) = k + (1 + \operatorname{ind}(q))`. This is the
+dimension at which {forward}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation` orients the
+kernel. -/
 theorem finrank_ker_trajectoryComparison {y : M} {k : ℕ}
     (hC : Surjective (hX.trajectoryComparison φp φq y))
     (hk : manifoldMorseIndex 𝓘(ℝ, E) f p = k + (1 + manifoldMorseIndex 𝓘(ℝ, E) f q)) :
@@ -201,13 +216,14 @@ variable {y : M} {k : ℕ}
 
 variable (hX φp φq)
 
-/-- The **orientation of the space of trajectories** from `p` to `q` at one of its points `y`:
-the orientation of the kernel of the comparison map `C : Vp → ℝ × Vq` induced, subspace first, by
-the orientation `op` of `Vp` and the standard orientation of `ℝ` followed by the orientation `oq`
-of `Vq`. This is the convention `T W^u(p) = T 𝓜(p, q) ⊕ ℝ (-X) ⊕ T W^u(q)`. It is defined when
-`C` is onto, which holds at every point of `W^u(p) ∩ W^s(q)` for a Morse–Smale pseudo-gradient
-(`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`), and `k` is the dimension
-`ind p - 1 - ind q` of the space of trajectories. -/
+/-- The *orientation of the space of trajectories* from {lean}`p` to {lean}`q` at one of its points
+{lean}`y`: the orientation of the kernel of the comparison map $`C : V_p \to \mathbb{R} \times V_q`
+induced, subspace first, by the orientation {lean}`op` of $`V_p` and the standard orientation of
+$`\mathbb{R}` followed by the orientation {lean}`oq` of $`V_q`. This is the convention
+$`T W^u(p) = T \mathcal{M}(p, q) \oplus \mathbb{R} (-X) \oplus T W^u(q)`. It is defined when $`C` is
+onto, which holds at every point of $`W^u(p) \cap W^s(q)` for a Morse–Smale pseudo-gradient
+({name}`TauCeti.IsAdaptedPseudoGradient.surjective_trajectoryComparison`), and {lean}`k` is the
+dimension $`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)` of the space of trajectories. -/
 noncomputable def trajectorySpaceOrientation
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f q)))
@@ -221,7 +237,7 @@ noncomputable def trajectorySpaceOrientation
     ((Module.Basis.singleton (Fin 1) ℝ).orientation.prod oq (Module.finrank_self ℝ)
       φq.finrank_negativeWeight_fun)
 
-/-- The defining formula of `TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`. -/
+/-- The defining formula of {name}`TauCeti.IsAdaptedPseudoGradient.trajectorySpaceOrientation`. -/
 theorem trajectorySpaceOrientation_def
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f q)))
@@ -243,8 +259,8 @@ variable
   {oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f q))}
   {hk : manifoldMorseIndex 𝓘(ℝ, E) f p = k + (1 + manifoldMorseIndex 𝓘(ℝ, E) f q)}
 
-/-- The orientation of the space of trajectories, followed by the standard orientation of `ℝ` and
-by `oq`, induces `op` on `Vp`. -/
+/-- The orientation of the space of trajectories, followed by the standard orientation of
+$`\mathbb{R}` and by {lean}`oq`, induces {lean}`op` on $`V_p`. -/
 @[simp]
 theorem shortExact_trajectorySpaceOrientation
     (hC : Surjective (hX.trajectoryComparison φp φq y))
@@ -260,9 +276,9 @@ theorem shortExact_trajectorySpaceOrientation
       Orientation.reindex ℝ _ (finCongr hk) op :=
   Orientation.shortExact_shortExactLeft _ _ _ _ _ _ _
 
-/-- **The characterization of the orientation of the space of trajectories**: it is the unique
-orientation of the kernel of the comparison map which, followed by the standard orientation of `ℝ`
-and by `oq`, induces `op`. -/
+/-- *The characterization of the orientation of the space of trajectories*: it is the unique
+orientation of the kernel of the comparison map which, followed by the standard orientation of
+$`\mathbb{R}` and by {lean}`oq`, induces {lean}`op`. -/
 theorem trajectorySpaceOrientation_eq_iff (hC : Surjective (hX.trajectoryComparison φp φq y))
     (ha : Module.finrank ℝ (LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap) = k)
     (hc : Module.finrank ℝ (ℝ × ({i // φq.weight i < 0} → ℝ)) =
@@ -277,12 +293,12 @@ theorem trajectorySpaceOrientation_eq_iff (hC : Surjective (hX.trajectoryCompari
         Orientation.reindex ℝ _ (finCongr hk) op :=
   Orientation.shortExactLeft_eq_iff _ _ _ _ _ _ _ _
 
-/-- **The positive bases of the space of trajectories.** Let `b` be a basis of the kernel of the
-comparison map `C`, `e` a basis of `ℝ × Vq` whose orientation is the standard orientation of `ℝ`
-followed by `oq`, for instance `(1, 0)` followed by the vectors `(0, eⱼ)` of an `oq`-positive basis
-of `Vq`, and `B` a basis of `Vp` made of `b` followed by lifts along `C` of the vectors of `e`. Then
-`b` is positive for the orientation of the space of trajectories exactly when `B` is positive for
-`op`. -/
+/-- *The positive bases of the space of trajectories.* Let {lean}`b` be a basis of the kernel of the
+comparison map $`C`, {lean}`e` a basis of $`\mathbb{R} \times V_q` whose orientation is the standard
+orientation of $`\mathbb{R}` followed by {lean}`oq`, for instance $`(1, 0)` followed by the vectors
+$`(0, e_j)` of an {lean}`oq`-positive basis of $`V_q`, and {lean}`B` a basis of $`V_p` made of
+{lean}`b` followed by lifts along $`C` of the vectors of {lean}`e`. Then {lean}`b` is positive for
+the orientation of the space of trajectories exactly when {lean}`B` is positive for {lean}`op`. -/
 theorem trajectorySpaceOrientation_eq_orientation_iff
     (hC : Surjective (hX.trajectoryComparison φp φq y))
     (b : Module.Basis (Fin k) ℝ (LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap))
@@ -300,8 +316,8 @@ theorem trajectorySpaceOrientation_eq_orientation_iff
       φq.finrank_prod_negativeWeight_fun, ← he,
     Orientation.shortExact_basis_orientation _ _ _ _ _ b e B hB₁ hB₂]
 
-/-- **Reversing the orientation at the source reverses the orientation of the space of
-trajectories.** -/
+/-- *Reversing the orientation at the source reverses the orientation of the space of
+trajectories.* -/
 @[simp]
 theorem trajectorySpaceOrientation_neg_left (hC : Surjective (hX.trajectoryComparison φp φq y)) :
     hX.trajectorySpaceOrientation φp φq (-op) oq hk y hC =
@@ -309,8 +325,8 @@ theorem trajectorySpaceOrientation_neg_left (hC : Surjective (hX.trajectoryCompa
   rw [trajectorySpaceOrientation_def, trajectorySpaceOrientation_def, Orientation.reindex_neg,
     Orientation.shortExactLeft_neg_left]
 
-/-- **Reversing the orientation at the target reverses the orientation of the space of
-trajectories.** -/
+/-- *Reversing the orientation at the target reverses the orientation of the space of
+trajectories.* -/
 @[simp]
 theorem trajectorySpaceOrientation_neg_right (hC : Surjective (hX.trajectoryComparison φp φq y)) :
     hX.trajectorySpaceOrientation φp φq op (-oq) hk y hC =
@@ -326,14 +342,15 @@ variable (hφp : ∀ y ∈ φp.toChart.source,
       fun i ↦ -(φq.weight i * φq.coord (φq.toChart y) i))
 include hφp hφq
 
-/-- **The orientation of the space of trajectories is locally constant.** Let `y₀` be a point of
-`W^u(p) ∩ W^s(q)` at which the comparison map is onto, `b₀` a basis of its kernel, and `v y`
-families of vectors of `Vp` tending to `b₀` as `y` tends to `y₀` in `W^u(p) ∩ W^s(q)`. Then at the
-points `y` of `W^u(p) ∩ W^s(q)` near `y₀`, a basis of the kernel of the comparison map at `y` made
-of the vectors `v y` is positive for the orientation of the space of trajectories at `y` exactly
-when `b₀` is positive for the orientation at `y₀`. The comparison maps are continuous
-(`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_trajectoryComparison`), so this is the local
-constancy of the orientations of the kernels of a continuous family of surjections. -/
+/-- *The orientation of the space of trajectories is locally constant.* Let {lean}`y₀` be a point of
+$`W^u(p) \cap W^s(q)` at which the comparison map is onto, {lean}`b₀` a basis of its kernel, and
+$`v(y)` families of vectors of $`V_p` tending to {lean}`b₀` as $`y` tends to {lean}`y₀` in
+$`W^u(p) \cap W^s(q)`. Then at the points $`y` of $`W^u(p) \cap W^s(q)` near {lean}`y₀`, a basis of
+the kernel of the comparison map at $`y` made of the vectors $`v(y)` is positive for the orientation
+of the space of trajectories at $`y` exactly when {lean}`b₀` is positive for the orientation at
+{lean}`y₀`. The comparison maps are continuous
+({name}`TauCeti.IsAdaptedPseudoGradient.continuousWithinAt_trajectoryComparison`), so this is the
+local constancy of the orientations of the kernels of a continuous family of surjections. -/
 theorem eventually_trajectorySpaceOrientation_eq_iff
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))
     (oq : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f q)))
@@ -360,8 +377,9 @@ theorem eventually_trajectorySpaceOrientation_eq_iff
   exact hy hC (finrank_ker_trajectoryComparison hC hk) b hb
 
 omit hφp hφq in
-/-- Where a linear map `A` restricted to the kernel of a surjection `C : Vp → ℝ × Vq` is an
-isomorphism `G` onto `F`, the map `(A, C) : Vp → F × (ℝ × Vq)` is injective. -/
+/-- Where a linear map {lean}`A` restricted to the kernel of a surjection
+$`C : V_p \to \mathbb{R} \times V_q` is an isomorphism {lean}`G` onto {lean}`F`, the map
+$`(A, C) : V_p \to F \times (\mathbb{R} \times V_q)` is injective. -/
 private theorem injective_prod_trajectoryComparison {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (A : ({i // φp.weight i < 0} → ℝ) →L[ℝ] F)
     (G : LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap ≃ₗ[ℝ] F)
@@ -374,9 +392,10 @@ private theorem injective_prod_trajectoryComparison {F : Type*} [NormedAddCommGr
   simpa using h0
 
 omit hφp hφq in
-/-- Where a linear map `A : Vp → F` restricts to an isomorphism `G` from the kernel of the
-comparison map `C : Vp → ℝ × Vq` onto a space `F` of dimension `ind p - 1 - ind q`, the map
-`(A, C) : Vp → F × (ℝ × Vq)` is an isomorphism. -/
+/-- Where a linear map $`A : V_p \to F` restricts to an isomorphism {lean}`G` from the kernel of the
+comparison map $`C : V_p \to \mathbb{R} \times V_q` onto a space {lean}`F` of dimension
+$`\operatorname{ind}(p) - 1 - \operatorname{ind}(q)`, the map
+$`(A, C) : V_p \to F \times (\mathbb{R} \times V_q)` is an isomorphism. -/
 private theorem exists_continuousLinearEquiv_prod_trajectoryComparison {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (hF : Module.finrank ℝ F = k)
@@ -394,8 +413,8 @@ private theorem exists_continuousLinearEquiv_prod_trajectoryComparison {F : Type
     hdim).toContinuousLinearEquiv, rfl⟩
 
 omit hφp hφq in
-/-- In the situation of `exists_continuousLinearEquiv_prod_trajectoryComparison`, the inverse of
-`(A, C)` sends `(w, 0)` to the vector `G⁻¹ w` of the kernel. -/
+/-- In the situation of {name}`exists_continuousLinearEquiv_prod_trajectoryComparison`, the inverse
+of $`(A, C)` sends $`(w, 0)` to the vector $`G^{-1} w` of the kernel. -/
 private theorem inverse_prod_trajectoryComparison_apply {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (hF : Module.finrank ℝ F = k)
@@ -412,12 +431,13 @@ private theorem inverse_prod_trajectoryComparison_apply {F : Type*}
   rw [← ContinuousLinearEquiv.coe_coe e, he, ContinuousLinearMap.prod_apply, h0, ← hG,
     LinearEquiv.apply_symm_apply]
 
-/-- **The orientation of the space of trajectories, read through a continuous family of maps, is
-locally constant.** Let `A y : Vp → F` be continuous linear maps depending continuously on the
-point `y` of `W^u(p) ∩ W^s(q)`, and suppose that at `y₀` the map `A y₀` restricts to an
-isomorphism `G₀` from the kernel of the comparison map onto `F`. Then at every point `y` near `y₀`
-at which `A y` restricts to an isomorphism `G` of the kernel onto `F`, the orientation of the space
-of trajectories at `y`, carried to `F` by `G`, is the one at `y₀` carried to `F` by `G₀`. -/
+/-- *The orientation of the space of trajectories, read through a continuous family of maps, is
+locally constant.* Let $`A(y) : V_p \to F` be continuous linear maps depending continuously on the
+point $`y` of $`W^u(p) \cap W^s(q)`, and suppose that at {lean}`y₀` the map {lean}`A y₀` restricts
+to an isomorphism {lean}`G₀` from the kernel of the comparison map onto {lean}`F`. Then at every
+point $`y` near {lean}`y₀` at which $`A(y)` restricts to an isomorphism $`G` of the kernel onto
+{lean}`F`, the orientation of the space of trajectories at $`y`, carried to {lean}`F` by $`G`, is
+the one at {lean}`y₀` carried to {lean}`F` by {lean}`G₀`. -/
 theorem eventually_map_trajectorySpaceOrientation_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] (hF : Module.finrank ℝ F = k)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))
@@ -495,9 +515,10 @@ variable {φp' : MorseChart E f p} {φq' : MorseChart E f q} {y : M} {k : ℕ}
       fun i ↦ -(φq'.weight i * φq'.coord (φq'.toChart y) i))
 include hφp hφp' hφq hφq'
 
-/-- **The kernel of the comparison map in other Morse charts.** At a point of `W^u(p) ∩ W^s(q)`,
-the change of negative coordinates at `p` carries the kernel of the comparison map in the charts
-`φp`, `φq` onto the kernel of the comparison map in the charts `φp'`, `φq'`. -/
+/-- *The kernel of the comparison map in other Morse charts.* At a point of $`W^u(p) \cap W^s(q)`,
+the change of negative coordinates at {lean}`p` carries the kernel of the comparison map in the
+charts {lean}`φp`, {lean}`φq` onto the kernel of the comparison map in the charts {lean}`φp'`,
+{lean}`φq'`. -/
 theorem map_ker_trajectoryComparison_negativeChange (hf : IsMorse 𝓘(ℝ, E) f)
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q) :
     (LinearMap.ker (hX.trajectoryComparison φp φq y).toLinearMap).map
@@ -511,11 +532,11 @@ theorem map_ker_trajectoryComparison_negativeChange (hf : IsMorse 𝓘(ℝ, E) f
     trajectoryComparison_negativeChange hφp hφp' hφq hφq' hf hy,
     LinearEquiv.map_eq_zero_iff, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero]
 
-/-- **The orientation of the space of trajectories does not depend on the Morse charts.** At a
-point of `W^u(p) ∩ W^s(q)`, replacing the Morse charts `φp` and `φq` by `φp'` and `φq'` and
-transporting `op` and `oq` along the changes of negative coordinates transports the orientation of
-the space of trajectories along the isomorphism of the kernels of the comparison maps induced by
-the change of negative coordinates at `p`. -/
+/-- *The orientation of the space of trajectories does not depend on the Morse charts.* At a point
+of $`W^u(p) \cap W^s(q)`, replacing the Morse charts {lean}`φp` and {lean}`φq` by {lean}`φp'` and
+{lean}`φq'` and transporting {lean}`op` and {lean}`oq` along the changes of negative coordinates
+transports the orientation of the space of trajectories along the isomorphism of the kernels of the
+comparison maps induced by the change of negative coordinates at {lean}`p`. -/
 theorem trajectorySpaceOrientation_map_negativeChange (hf : IsMorse 𝓘(ℝ, E) f)
     (hy : y ∈ hX.flow.unstableSet p ∩ hX.flow.stableSet q)
     (op : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f p)))

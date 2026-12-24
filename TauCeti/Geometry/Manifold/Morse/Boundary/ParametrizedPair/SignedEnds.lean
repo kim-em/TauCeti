@@ -11,78 +11,88 @@ import TauCeti.Data.Set.Card
 import TauCeti.Geometry.Manifold.Boundary.EndpointCoordinate
 import TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair.OrientingCoordinates
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented ends of the one-dimensional parametrized intersections
 
-Let `f₀` and `f₁` be Morse functions on a compact boundaryless manifold `M`, with Morse–Smale
-pseudo-gradients `X₀` and `X₁` adapted to them and orientation data `𝔬₀`, `𝔬₁` orienting their
-unstable manifolds, and `Φ : ℝ → M → M` a smooth Morse–Smale family of maps with smooth inverses
-and transverse edges, as for the transition maps of a family of continuations. For critical points
-`p` of `f₀` and `q` of `f₁` of the same index, the parametrized intersection `P` from `p` to `q`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is one-dimensional, and its
-compactification (`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair`) has four kinds of
-endpoints: the configurations broken at the source and at the target, and the points over the
-edges `λ = 0` and `λ = 1`. The integral digon homotopy `K` counts the rigid parametrized
-intersections with signs, and by
-`IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff` the identity
-`∂₁ ∘ K + K ∘ ∂₀ = G` comes down to the signed counts of the broken configurations. This file
-computes them: their sum is the signed count of the points over the edge `λ = 0` minus that over
-the edge `λ = 1`
-(`IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`), so
-`K` satisfies `∂₁ ∘ K + K ∘ ∂₀ = E₀ - E₁` for the signed edge maps `E₀` and `E₁`
-(`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`, in the same
-namespace).
+Let $`f_0` and $`f_1` be Morse functions on a compact boundaryless manifold $`M`, with Morse–Smale
+pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data $`\mathfrak{o}_0`,
+$`\mathfrak{o}_1` orienting their unstable manifolds, and $`\Phi : \mathbb{R} \to M \to M` a smooth
+Morse–Smale family of maps with smooth inverses and transverse edges, as for the transition maps of
+a family of continuations. For critical points $`p` of $`f_0` and $`q` of $`f_1` of the same index,
+the parametrized intersection $`P` from $`p` to $`q`
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedPairSlice`) is one-dimensional, and its
+compactification ({module}`TauCeti.Geometry.Manifold.Morse.Boundary.ParametrizedPair`) has four
+kinds of endpoints: the configurations broken at the source and at the target, and the points over
+the edges $`\lambda = 0` and $`\lambda = 1`. The integral digon homotopy $`K` counts the rigid
+parametrized intersections with signs, and by
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff)}`IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_iff`
+the identity $`\partial_1 \circ K + K \circ \partial_0 = G` comes down to the signed counts of the
+broken configurations. This file computes them: their sum is the signed count of the points over the
+edge $`\lambda = 0` minus that over the edge $`\lambda = 1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub)}`IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`),
+so $`K` satisfies $`\partial_1 \circ K + K \circ \partial_0 = E_0 - E_1` for the signed edge maps
+$`E_0` and $`E_1`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub)}`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`,
+in the same namespace).
 
 The edge points are signed by the restriction of the comparison map to the unstable directions
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeSign`), and their signed counts
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeCoeff`) are the coefficients of `E₀` and `E₁`
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeMap`). Comparing `E₀` and `E₁` with the integral
-continuation maps along `Φ 0` and `Φ 1` (`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`)
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeSign`), and their signed counts
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeCoeff`) are the coefficients of $`E_0` and
+$`E_1` ({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedEdgeMap`). Comparing $`E_0` and $`E_1`
+with the integral continuation maps along $`\Phi 0` and $`\Phi 1`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic")}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap`)
 is not done here.
 
-**The count.** The compactification is oriented by local coordinates extending the orientation of
-`P` (`IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`), pulled back to the records, and
-at each endpoint the coordinate has a local maximum or minimum according to its sign:
+*The count.* The compactification is oriented by local coordinates extending the orientation of $`P`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.exists_isOrientingCoordinates)}`IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`),
+pulled back to the records, and at each endpoint the coordinate has a local maximum or minimum
+according to its sign:
 
-* at a configuration broken at the source, of sign `ε`, the crossing times `σ` of the level of the
-  record along the `X₀`-orbits tend to `-∞`, and `-ε σ` orders `P` like the orientation
-  (`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedSourceBroken`): the coordinate
-  `-ε exp σ` has a local maximum when `ε = 1`;
-* at a configuration broken at the target, of sign `ε`, the crossing times `τ` along the
-  `X₁`-orbits tend to `+∞`, and `ε τ` orders `P` like the orientation
-  (`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedTargetBroken`): the coordinate
-  `-ε exp (-τ)` has a local maximum when `ε = 1`;
-* at a point over an edge, of sign `ε`, the orientation orders `P` like `ε λ`
-  (`IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`): the coordinate of the point has a
-  local minimum over `λ = 0` and a local maximum over `λ = 1` when `ε = 1`, and the other way round
-  when `ε = -1`.
+* at a configuration broken at the source, of sign $`\varepsilon`, the crossing times $`\sigma` of
+  the level of the record along the $`X_0`-orbits tend to $`-\infty`, and $`-\varepsilon \sigma`
+  orders $`P` like the orientation
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedSourceBroken)}`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedSourceBroken`):
+  the coordinate $`-\varepsilon \exp \sigma` has a local maximum when $`\varepsilon = 1`;
+* at a configuration broken at the target, of sign $`\varepsilon`, the crossing times $`\tau` along
+  the $`X_1`-orbits tend to $`+\infty`, and $`\varepsilon \tau` orders $`P` like the orientation
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedTargetBroken)}`eventually_lt_iff_mul_levelCrossingTime_sub_pos_of_parametrizedTargetBroken`):
+  the coordinate $`-\varepsilon \exp (-\tau)` has a local maximum when $`\varepsilon = 1`;
+* at a point over an edge, of sign $`\varepsilon`, the orientation orders $`P` like
+  $`\varepsilon \lambda`
+  ({name (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt)}`IsParametrizedMorseSmalePair.eventually_lt_iff_mul_fst_lt`):
+  the coordinate of the point has a local minimum over $`\lambda = 0` and a local maximum over
+  $`\lambda = 1` when $`\varepsilon = 1`, and the other way round when $`\varepsilon = -1`.
 
 The local maxima and minima of a compact space oriented by coordinates are equally many
-(`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`), which
-is the identity.
+({name}`TauCeti.ncard_setOf_isLocalMax_eq_ncard_setOf_isLocalMin_of_forall_exists_homeomorph_Ico`),
+which is the identity.
 
 This is the parametrized counterpart of
-`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`, with the points over the edges as
-two extra kinds of ends, and follows its construction and proof.
+{module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Pair.SignedChainMap`, with the points
+over the edges as two extra kinds of ends, and follows its construction and proof.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair`:
 
-* `finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`: the signed counts of the broken
-  configurations add up to the difference of the signed counts of the edge points.
-* `signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`: the integral digon
-  homotopy satisfies `∂₁ ∘ K + K ∘ ∂₀ = E₀ - E₁`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub)}`finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`:
+  the signed counts of the broken configurations add up to the difference of the signed counts of
+  the edge points.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsParametrizedMorseSmalePair.signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub)}`signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub`:
+  the integral digon homotopy satisfies $`\partial_1 \circ K + K \circ \partial_0 = E_0 - E_1`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations and the signed count of the ends of the
   one-dimensional moduli spaces) and §4.2 (homotopic continuations give chain homotopic maps).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 6 (invariance of Morse homology by continuation).
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the boundary points of a compact oriented one-manifold have signs adding up to zero).
 -/
 
@@ -122,22 +132,22 @@ variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGra
 
 variable (hX₀ hX₁ Φ) in
 /-- The compactified one-dimensional parametrized intersection: the closure of the records
-(`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord`) of its points. -/
+({name}`TauCeti.IsAdaptedPseudoGradient.parametrizedRecord`) of its points. -/
 private noncomputable abbrev parametrizedRecordClosure (p q : M) (c₀ c₁ : ℝ) :
     Set (M × (ℝ × M) × M) :=
   closure (hX₀.parametrizedRecord hX₁ Φ c₀ c₁ '' hX₀.parametrizedPairSlice hX₁ Φ p q)
 
 variable (hX₀ hX₁ Φ) in
-/-- The records which are not ends: those of the points `(λ, y)` of the parametrized intersection
-with `0 < λ < 1`. -/
+/-- The records which are not ends: those of the points $`(\lambda, y)` of the parametrized
+intersection with $`0 < \lambda < 1`. -/
 private abbrev interiorRecords (p q : M) (c₀ c₁ : ℝ) :
     Set (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁) :=
   {w | (w : M × (ℝ × M) × M).2.1 ∈ hX₀.parametrizedPairSlice hX₁ Φ p q ∧
     (w : M × (ℝ × M) × M).2.1.1 ∈ Ioo 0 1}
 
 variable (hX₀ hX₁ Φ) in
-/-- Functions `G z` on `ℝ × M` increasing along the orientation of the parametrized intersection
-from `p` to `q` at each of its points `z`. -/
+/-- Functions $`G(z)` on $`\mathbb{R} \times M` increasing along the orientation of the parametrized
+intersection from {lean}`p` to {lean}`q` at each of its points $`z`. -/
 private abbrev IsIncreasingAlong (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁)
     (p : criticalPoints 𝓘(ℝ, E) f₀) (q : criticalPoints 𝓘(ℝ, E) f₁)
     (hk : 1 + manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 1 + manifoldMorseIndex 𝓘(ℝ, E) f₁ q)
@@ -153,11 +163,11 @@ private abbrev IsIncreasingAlong (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁
           ((ContinuousLinearMap.id ℝ ℝ).prodMap (hX₀.unstableFrame (𝔬₀.chart p) z.2)) (b 0)
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The local models of the compactified parametrized intersection.** It is compact; the records
-of the ends have half-open charts sending `0` to them, the other points have neighbourhoods
-homeomorphic to open subsets of `ℝ`, and the ends are finitely many. A point which is not an end is
-the record of a point `(λ, y)` of the parametrized intersection with `0 < λ < 1`, and near every
-point, the other points are not ends. -/
+/-- *The local models of the compactified parametrized intersection.* It is compact; the records of
+the ends have half-open charts sending $`0` to them, the other points have neighbourhoods
+homeomorphic to open subsets of $`\mathbb{R}`, and the ends are finitely many. A point which is not
+an end is the record of a point $`(\lambda, y)` of the parametrized intersection with
+$`0 < \lambda < 1`, and near every point, the other points are not ends. -/
 private theorem parametrizedRecordClosure_localModels :
     CompactSpace (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁) ∧
     (∀ x ∈ ((↑) ⁻¹' hX₀.parametrizedEndRecords hX₁ Φ p q c₀ c₁ :
@@ -206,7 +216,7 @@ private theorem parametrizedRecordClosure_localModels :
     mem_codiscrete_iff_forall_mem_nhdsNE.1 hfin.compl_mem_codiscrete⟩
 
 include h h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The records of points of the parametrized intersection in the compactification.** The
+/-- *The records of points of the parametrized intersection in the compactification.* The
 records whose middle component lies in the parametrized intersection form an open set, on which a
 record is the record of its middle component, and the other records are those of broken
 configurations. -/
@@ -244,9 +254,9 @@ private theorem parametrizedRecords_facts :
 
 variable (hX₀ hX₁ Φ) in
 /-- Coordinates of the compactified parametrized intersection near the records of points with
-`0 < λ < 1`, read through functions `G z` of the middle components: for each such record `z`, the
-function `w ↦ G z.2.1 w.2.1` is continuous and injective on an open neighbourhood `Uref z` of `z`
-made of such records. -/
+$`0 < \lambda < 1`, read through functions $`G(z)` of the middle components: for each such record
+$`z`, the function $`w \mapsto G(z_{2,1})(w_{2,1})` is continuous and injective on an open
+neighbourhood $`\operatorname{Uref}(z)` of $`z` made of such records. -/
 private abbrev IsRecordCoordinates (p q : M) (c₀ c₁ : ℝ) (G : ℝ × M → ℝ × M → ℝ)
     (Uref : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
       Set (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁)) : Prop :=
@@ -258,22 +268,24 @@ private abbrev IsRecordCoordinates (p q : M) (c₀ c₁ : ℝ) (G : ℝ × M →
       G (z : M × (ℝ × M) × M).2.1 (w : M × (ℝ × M) × M).2.1) (Uref z)
 
 include h h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- The records of points `(λ, y)` with `0 < λ < 1` form an open set. -/
+/-- The records of points $`(\lambda, y)` with $`0 < \lambda < 1` form an open set. -/
 private theorem isOpen_interiorRecords : IsOpen (interiorRecords hX₀ hX₁ Φ p q c₀ c₁) :=
   (parametrizedRecords_facts h h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁).1.inter
     (isOpen_Ioo.preimage (by fun_prop))
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **A coordinate at a broken end of the compactified parametrized intersection.** Let `G z` be
+/-- *A coordinate at a broken end of the compactified parametrized intersection.* Let $`G(z)` be
 functions whose pullbacks are coordinates of the records near the records of points with
-`0 < λ < 1`, and `x` the record of a broken configuration. Let `κ` be a function on `ℝ × M` with
-`s κ → -∞` along the middle components of the records tending to `x`, for a sign `s`, and such that,
-for a sign `ε`, near the middle component `w.2.1` of every record `w` close to `x`, `κ` is
-continuous along the parametrized intersection and `ε κ` orders it as `G w.2.1` does. Then `x` has
-a coordinate `ψ`, continuous and injective near it, ordering the records near every other nearby
-record `z` as `G z.2.1` does, with a local minimum at `x` if `ε s = 1` and a local maximum if
-`ε s = -1`. This is `TauCeti.exists_orientingCoordinate_of_tendsto_comp_atBot` for the records,
-with the half-open chart at `x` and the separation of the ends from the local models. -/
+$`0 < \lambda < 1`, and {lean}`x` the record of a broken configuration. Let {lean}`κ` be a function
+on $`\mathbb{R} \times M` with $`s \kappa \to -\infty` along the middle components of the records
+tending to {lean}`x`, for a sign {lean}`s`, and such that, for a sign {lean}`ε`, near the middle
+component $`w_{2,1}` of every record $`w` close to {lean}`x`, {lean}`κ` is continuous along the
+parametrized intersection and $`\varepsilon \kappa` orders it as $`G(w_{2,1})` does. Then {lean}`x`
+has a coordinate $`\psi`, continuous and injective near it, ordering the records near every other
+nearby record $`z` as $`G(z_{2,1})` does, with a local minimum at {lean}`x` if $`\varepsilon s = 1`
+and a local maximum if $`\varepsilon s = -1`. This is
+{name}`TauCeti.exists_orientingCoordinate_of_tendsto_comp_atBot` for the records, with the half-open
+chart at {lean}`x` and the separation of the ends from the local models. -/
 private theorem exists_coordinate_of_tendsto_atBot {G : ℝ × M → ℝ × M → ℝ}
     {Uref : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
       Set (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁)}
@@ -312,18 +324,19 @@ private theorem exists_coordinate_of_tendsto_atBot {G : ℝ × M → ℝ × M �
     hlim hκ
 
 variable (hX₀ hX₁ Φ p q c₀ c₁) in
-/-- The function `w ↦ G z w.2.1` on the compactified parametrized intersection. -/
+/-- The function $`w \mapsto G(z)(w_{2,1})` on the compactified parametrized intersection. -/
 private abbrev edgeCoordinate (G : ℝ × M → ℝ × M → ℝ) (z : ℝ × M) :
     parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ → ℝ :=
   fun w ↦ G z (w : M × (ℝ × M) × M).2.1
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The coordinate at an edge end.** Let `G z` be functions increasing along the orientation of
-the parametrized intersection at each of its points `z`, and `x` the record of a point `z` over an
-edge, of sign `ε` at fixed parameter. Then `w ↦ G z w.2.1` has a local minimum at `x` when `z` lies
-over `λ = 0` and `ε = 1`, or over `λ = 1` and `ε = -1`, and a local maximum in the other two
-cases: near `z` it orders the parametrized intersection like `ε λ`, and the nearby records lie over
-`0 < λ < 1`. -/
+/-- *The coordinate at an edge end.* Let {lean}`G z` be functions increasing along the orientation
+of the parametrized intersection at each of its points {lean}`z`, and {lean}`x` the record of a
+point {lean}`z` over an edge, of sign $`\varepsilon` at fixed parameter. Then
+$`w \mapsto G(z)(w_{2,1})` has a local minimum at {lean}`x` when {lean}`z` lies over $`\lambda = 0`
+and $`\varepsilon = 1`, or over $`\lambda = 1` and $`\varepsilon = -1`, and a local maximum in the
+other two cases: near {lean}`z` it orders the parametrized intersection like $`\varepsilon \lambda`,
+and the nearby records lie over $`0 < \lambda < 1`. -/
 private theorem isLocalMin_isLocalMax_of_edge {G : ℝ × M → ℝ × M → ℝ}
     (hG : IsIncreasingAlong hX₀ hX₁ Φ 𝔬₀ 𝔬₁ p q (congrArg (1 + ·) hind) G)
     {x : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁} {z : ℝ × M}
@@ -387,9 +400,10 @@ private theorem isLocalMin_isLocalMax_of_edge {G : ℝ × M → ℝ × M → ℝ
 
 variable (hX₀ hX₁ Φ) in
 /-- Coordinates of the compactified parametrized intersection near the records of all points of the
-parametrized intersection, read through functions `G z` of the middle components: for each such
-record `z`, the function `w ↦ G z.2.1 w.2.1` is continuous and injective on an open neighbourhood
-`Uref z` of `z`, and any two of them order the records alike near a common point. -/
+parametrized intersection, read through functions $`G(z)` of the middle components: for each such
+record $`z`, the function $`w \mapsto G(z_{2,1})(w_{2,1})` is continuous and injective on an open
+neighbourhood $`\operatorname{Uref}(z)` of $`z`, and any two of them order the records alike near a
+common point. -/
 private abbrev IsPulledBackCoordinates (p q : M) (c₀ c₁ : ℝ) (G : ℝ × M → ℝ × M → ℝ)
     (Uref : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
       Set (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁)) : Prop :=
@@ -409,12 +423,12 @@ private abbrev IsPulledBackCoordinates (p q : M) (c₀ c₁ : ℝ) (G : ℝ × M
           G (z : M × (ℝ × M) × M).2.1 (w : M × (ℝ × M) × M).2.1)
 
 variable (hX₀ hX₁ Φ c₀ c₁) in
-/-- The extremum conditions on a coordinate `ψ` at an end `x` of the compactified parametrized
-intersection: at the record of a configuration broken at the source or at the target, `ψ` has a
-local maximum when its sign is `1` and a local minimum when it is `-1`; at the record of a point
-over the edge `λ = 0` it has a local minimum when its sign at fixed parameter is `1` and a local
-maximum when it is `-1`, and at the record of a point over the edge `λ = 1`, the other way
-round. -/
+/-- The extremum conditions on a coordinate {lean}`ψ` at an end {lean}`x` of the compactified
+parametrized intersection: at the record of a configuration broken at the source or at the target,
+{lean}`ψ` has a local maximum when its sign is $`1` and a local minimum when it is $`-1`; at the
+record of a point over the edge $`\lambda = 0` it has a local minimum when its sign at fixed
+parameter is $`1` and a local maximum when it is $`-1`, and at the record of a point over the edge
+$`\lambda = 1`, the other way round. -/
 private abbrev IsEndExtremum (x : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁)
     (ψ : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ → ℝ) : Prop :=
   (∀ c ∈ morseSourceBrokenDegreeOneSet f₁ (hX₀.parametrizedPairSlice hX₁ Φ) hX₀ p q,
@@ -453,10 +467,11 @@ private theorem parametrizedRecord_notMem_brokenRecords {l : ℝ} (hl : l = 0 �
     (mem_image_of_mem _ (mem_parametrizedPairSlice_of_edge hl hy))
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The coordinate at a configuration broken at the source.** The crossing times `σ` of the level
-`c₀` along the orbits of `X₀` tend to `-∞` there, and `-ε σ` orders the records like `G`, `ε` being
-the sign of the configuration: the coordinate `-ε exp σ` has a local maximum when `ε = 1` and a
-local minimum when `ε = -1`. -/
+/-- *The coordinate at a configuration broken at the source.* The crossing times $`\sigma` of the
+level {lean}`c₀` along the orbits of {lean}`X₀` tend to $`-\infty` there, and $`-\varepsilon \sigma`
+orders the records like {lean}`G`, $`\varepsilon` being the sign of the configuration: the
+coordinate $`-\varepsilon \exp \sigma` has a local maximum when $`\varepsilon = 1` and a local
+minimum when $`\varepsilon = -1`. -/
 private theorem exists_coordinate_of_mem_parametrizedSourceBrokenRecords
     {G : ℝ × M → ℝ × M → ℝ}
     (hG : IsIncreasingAlong hX₀ hX₁ Φ 𝔬₀ 𝔬₁ p q (congrArg (1 + ·) hind) G)
@@ -498,10 +513,11 @@ private theorem exists_coordinate_of_mem_parametrizedSourceBrokenRecords
   · exact (parametrizedRecord_notMem_brokenRecords (.inr rfl) hy (hyx ▸ Or.inl hxs)).elim
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The coordinate at a configuration broken at the target.** The crossing times `τ` of the
-level `c₁` along the orbits of `X₁` tend to `∞` there, and `ε τ` orders the records like `G`, `ε`
-being the sign of the configuration: the coordinate `-ε exp (-τ)` has a local maximum when `ε = 1`
-and a local minimum when `ε = -1`. -/
+/-- *The coordinate at a configuration broken at the target.* The crossing times $`\tau` of the
+level {lean}`c₁` along the orbits of {lean}`X₁` tend to $`\infty` there, and $`\varepsilon \tau`
+orders the records like {lean}`G`, $`\varepsilon` being the sign of the configuration: the
+coordinate $`-\varepsilon \exp (-\tau)` has a local maximum when $`\varepsilon = 1` and a local
+minimum when $`\varepsilon = -1`. -/
 private theorem exists_coordinate_of_mem_parametrizedTargetBrokenRecords
     {G : ℝ × M → ℝ × M → ℝ}
     (hG : IsIncreasingAlong hX₀ hX₁ Φ 𝔬₀ 𝔬₁ p q (congrArg (1 + ·) hind) G)
@@ -545,9 +561,9 @@ private theorem exists_coordinate_of_mem_parametrizedTargetBrokenRecords
   · exact (parametrizedRecord_notMem_brokenRecords (.inr rfl) hy (hyx ▸ Or.inr hxt)).elim
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The coordinate at a point over an edge.** It is the coordinate `w ↦ G z w.2.1` pulled back
-from the parametrized intersection, restricted to a neighbourhood containing no other end; it has
-the extremum required by `isLocalMin_isLocalMax_of_edge`. -/
+/-- *The coordinate at a point over an edge.* It is the coordinate $`w \mapsto G(z)(w_{2,1})` pulled
+back from the parametrized intersection, restricted to a neighbourhood containing no other end; it
+has the extremum required by {name}`isLocalMin_isLocalMax_of_edge`. -/
 private theorem exists_coordinate_of_edge {G : ℝ × M → ℝ × M → ℝ}
     (hG : IsIncreasingAlong hX₀ hX₁ Φ 𝔬₀ 𝔬₁ p q (congrArg (1 + ·) hind) G)
     {Uref : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
@@ -600,9 +616,9 @@ private theorem exists_coordinate_of_edge {G : ℝ × M → ℝ × M → ℝ}
     exact hext.2 rfl
 
 include h h₀ h₁ hf₀ hf₁ hΦ hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **Coordinates of the records.** The orienting coordinates of the parametrized intersection
-(`IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`), extended by `0` off it, are
-functions `G z` increasing along the orientation at each point `z` of the parametrized
+/-- *Coordinates of the records.* The orienting coordinates of the parametrized intersection
+({name}`IsParametrizedMorseSmalePair.exists_isOrientingCoordinates`), extended by $`0` off it, are
+functions $`G(z)` increasing along the orientation at each point $`z` of the parametrized
 intersection, and their pullbacks are coordinates of the records near the records of its points. -/
 private theorem exists_recordCoordinates :
     ∃ (G : ℝ × M → ℝ × M → ℝ) (Uref : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
@@ -632,10 +648,11 @@ private theorem exists_recordCoordinates :
     exact ⟨hUo, hUm, hUc, hUi⟩
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The compactified parametrized intersection is oriented.** The closure of the records of the
+/-- *The compactified parametrized intersection is oriented.* The closure of the records of the
 points of the parametrized intersection is oriented by coordinates
-(`TauCeti.IsOrientingCoordinates`) extending the orientation of the parametrized intersection given
-by `𝔬₀` and `𝔬₁`, whose coordinates at the ends have the extrema of `IsEndExtremum`. -/
+({name}`TauCeti.IsOrientingCoordinates`) extending the orientation of the parametrized intersection
+given by {lean}`𝔬₀` and {lean}`𝔬₁`, whose coordinates at the ends have the extrema of
+{name}`IsEndExtremum`. -/
 private theorem exists_isOrientingCoordinates_parametrizedRecordClosure :
     ∃ (U : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ →
         Set (parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁))
@@ -696,8 +713,8 @@ private theorem exists_isOrientingCoordinates_parametrizedRecordClosure :
         hc₁ hgap₁ hG hUref hz (.inr hz₁) hzx
   exact ⟨V, ψ, h₁, h₂, h₃, h₄, h₅, fun _ ↦ h₆⟩
 
-/-- The records of the points of an edge `λ = l` are the records of the pairs `(l, y)` with
-`y ∈ W^u_{X₀}(p) ∩ (Φ l)⁻¹ (W^s_{X₁}(q))`. -/
+/-- The records of the points of an edge $`\lambda = l` are the records of the pairs $`(l, y)` with
+$`y \in W^u_{X_0}(p) \cap (\Phi l)^{-1} (W^s_{X_1}(q))`. -/
 private theorem image_parametrizedRecord_edge {l : ℝ} (hl : l = 0 ∨ l = 1) :
     hX₀.parametrizedRecord hX₁ Φ c₀ c₁ ''
         {z | z ∈ hX₀.parametrizedPairSlice hX₁ Φ p q ∧ z.1 = l} =
@@ -735,11 +752,11 @@ private theorem finite_ends :
   exact fun y _ y' _ hyy' ↦ congrArg Prod.snd (hX₀.injective_parametrizedRecord hX₁ Φ c₀ c₁ hyy')
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **Counting the ends by kind.** For a predicate `P` on the compactified parametrized
+/-- *Counting the ends by kind.* For a predicate {lean}`P` on the compactified parametrized
 intersection agreeing at the record of each configuration broken at the source, broken at the
-target, or point over the edge `λ = 0` or `λ = 1`, with predicates `Ps`, `Pt`, `P₀` and `P₁` of
-the configurations and points, the ends satisfying `P` are as many as the configurations and
-points satisfying these predicates. -/
+target, or point over the edge $`\lambda = 0` or $`\lambda = 1`, with predicates {lean}`Ps`,
+{lean}`Pt`, {lean}`P₀` and {lean}`P₁` of the configurations and points, the ends satisfying
+{lean}`P` are as many as the configurations and points satisfying these predicates. -/
 private theorem ncard_sep_ends {P : parametrizedRecordClosure hX₀ hX₁ Φ p q c₀ c₁ → Prop}
     {Ps : criticalPoints 𝓘(ℝ, E) f₀ × M × (ℝ × M) → Prop}
     {Pt : criticalPoints 𝓘(ℝ, E) f₁ × (ℝ × M) × M → Prop} {P₀ P₁ : M → Prop}
@@ -824,10 +841,10 @@ private theorem ncard_sep_ends {P : parametrizedRecordClosure hX₀ hX₁ Φ p q
         image_parametrizedRecord_edge (.inl rfl), image_parametrizedRecord_edge (.inr rfl)]
 
 include h h₀ h₁ hf₀ hf₁ hΦ hΨ hΨΦ hΦΨ hedge hind hc₀ hgap₀ hc₁ hgap₁ in
-/-- **The oriented count of the ends.** The ends where the orientation of the compactified
+/-- *The oriented count of the ends.* The ends where the orientation of the compactified
 parametrized intersection points out (the configurations broken at the source or at the target of
-sign `1`, the points over `λ = 0` of sign `-1` and over `λ = 1` of sign `1`) are as many as those
-where it points in. -/
+sign $`1`, the points over $`\lambda = 0` of sign $`-1` and over $`\lambda = 1` of sign $`1`) are as
+many as those where it points in. -/
 private theorem ncard_add_ncard_eq_ncard_add_ncard :
     {c ∈ morseSourceBrokenDegreeOneSet f₁ (hX₀.parametrizedPairSlice hX₁ Φ) hX₀ p q |
           hX₀.sourceBrokenDegreeOneSign 𝔬₀ (hX₀.parametrizedPairDegreeOneSign hX₁ 𝔬₀ 𝔬₁ Φ) p q c =
@@ -905,17 +922,19 @@ end Ends
 variable {hX₀ : IsAdaptedPseudoGradient f₀ X₀} {hX₁ : IsAdaptedPseudoGradient f₁ X₁}
   {Φ Ψ : ℝ → M → M}
 
-/-- **The ends of the one-dimensional parametrized intersections cancel with signs.** Let
-`(X₀, X₁)` be Morse–Smale pseudo-gradients adapted to Morse functions `f₀` and `f₁` on a compact
-boundaryless manifold, with orientation data `𝔬₀` and `𝔬₁`, and `Φ` a Morse–Smale family with
-`(λ, y) ↦ Φ λ y` smooth, whose maps `Φ λ` have inverses `Ψ λ` with `(λ, w) ↦ Ψ λ w` smooth, and
-whose pairs on the edges `λ = 0` and `λ = 1` are transverse. Between any critical point `p` of `f₀`
-and any critical point `q` of `f₁`, the signs of the configurations broken at the target and at the
-source, which the integral digon homotopy counts, add up to the signed count of the points of
-`W^u_{X₀}(p) ∩ (Φ 0)⁻¹ (W^s_{X₁}(q))` minus that of the points of
-`W^u_{X₀}(p) ∩ (Φ 1)⁻¹ (W^s_{X₁}(q))`. When `ind p = ind q` these are the endpoints of the
-compactified one-dimensional parametrized intersection from `p` to `q`, oriented by `𝔬₀` and `𝔬₁`,
-and the outgoing endpoints are as many as the incoming ones. -/
+/-- *The ends of the one-dimensional parametrized intersections cancel with signs.* Let
+$`(X_0, X_1)` be Morse–Smale pseudo-gradients adapted to Morse functions {lean}`f₀` and {lean}`f₁`
+on a compact boundaryless manifold, with orientation data {lean}`𝔬₀` and {lean}`𝔬₁`, and {lean}`Φ` a
+Morse–Smale family with $`(\lambda, y) \mapsto \Phi(\lambda)(y)` smooth, whose maps $`\Phi(\lambda)`
+have inverses $`\Psi(\lambda)` with $`(\lambda, w) \mapsto \Psi(\lambda)(w)` smooth, and whose pairs
+on the edges $`\lambda = 0` and $`\lambda = 1` are transverse. Between any critical point {lean}`p`
+of {lean}`f₀` and any critical point {lean}`q` of {lean}`f₁`, the signs of the configurations broken
+at the target and at the source, which the integral digon homotopy counts, add up to the signed
+count of the points of $`W^u_{X_0}(p) \cap (\Phi 0)^{-1} (W^s_{X_1}(q))` minus that of the points of
+$`W^u_{X_0}(p) \cap (\Phi 1)^{-1} (W^s_{X_1}(q))`. When
+$`\operatorname{ind}(p) = \operatorname{ind}(q)` these are the endpoints of the compactified
+one-dimensional parametrized intersection from {lean}`p` to {lean}`q`, oriented by {lean}`𝔬₀` and
+{lean}`𝔬₁`, and the outgoing endpoints are as many as the incoming ones. -/
 theorem finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)
@@ -964,11 +983,11 @@ theorem finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub
     finsum_mem_eq_ncard_sub_ncard hf1 (hεe 1 (.inr rfl))]
   omega
 
-/-- **The boundary identity of the integral digon homotopy.** Under the hypotheses of
-`IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`, the
-signed degree-one map `K` of the rigid parametrized intersections, with coefficients in any ring
-`R`, satisfies `∂₁ ∘ K + K ∘ ∂₀ = E₀ - E₁`, where `E₀` and `E₁` are the signed edge maps of the
-edges `λ = 0` and `λ = 1`. -/
+/-- *The boundary identity of the integral digon homotopy.* Under the hypotheses of
+{name}`IsParametrizedMorseSmalePair.finsum_mem_brokenDegreeOneSign_eq_parametrizedEdgeCoeff_sub`,
+the signed degree-one map $`K` of the rigid parametrized intersections, with coefficients in any
+ring {lean}`R`, satisfies $`\partial_1 \circ K + K \circ \partial_0 = E_0 - E_1`, where $`E_0` and
+$`E_1` are the signed edge maps of the edges $`\lambda = 0` and $`\lambda = 1`. -/
 theorem signedMorseBoundary_comp_signedDegreeOneMap_add_eq_parametrizedEdgeMap_sub
     (h : IsParametrizedMorseSmalePair hX₀ hX₁ Φ) (h₀ : hX₀.IsMorseSmale) (h₁ : hX₁.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁)

@@ -8,40 +8,46 @@ module
 public import TauCeti.Geometry.Manifold.Morse.DG.Circle.Fibration
 public import TauCeti.Geometry.Manifold.Morse.DG.SpectralSequence
 public import TauCeti.Topology.CWComplex.Classical.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index spectral sequence of the height function of the circle
 
-Let `X` be a pseudo-gradient adapted to the height function `circleCos` of the circle
-`S¹ = ℝ ⧸ 2πℤ`, with its maximum at `0` and its minimum at `π`, and let `θ` be a self-map of the
-circle homotopic to the identity relative to `0` that sends both critical points to `0`. For
-twisting and cell chain systems `S` and `Γ` as in the fibration theorem for the circle
-(`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_circleCos`), the
-path-loop hypothesis of the Morse Brown model holds
-(`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_circleCos`). This file adds
-the comparison of spectral sequences: for every map `p : Z → S¹`, the index spectral sequence of
-the DG Morse complex with coefficients in the chains on the fibre of the Moore-path replacement of
-`p` is the Serre spectral sequence of `Z' → S¹` for the two-cell decomposition of the circle, from
-the first page on (`isIso_serreSpectralSequenceMap_morseBrownModel_circleCos`).
+Let $`X` be a pseudo-gradient adapted to the height function
+{forward_lean (ns := TauCeti.IsAdaptedPseudoGradient)}`circleCos` of the circle
+$`S^1 = \mathbb{R} / 2\pi\mathbb{Z}`, with its maximum at $`0` and its minimum at $`\pi`, and let
+$`\theta` be a self-map of the circle homotopic to the identity relative to $`0` that sends both
+critical points to $`0`. For twisting and cell chain systems $`S` and $`\Gamma` as in the fibration
+theorem for the circle
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_circleCos)}`exists_coefficientDifferential_eq_and_morseFibrationComparison_add_eq_circleCos`),
+the path-loop hypothesis of the Morse Brown model holds
+({name (full := TauCeti.IsAdaptedPseudoGradient.exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_circleCos)}`exists_rowFiniteTwistedDifferential_eq_and_linearCombination_add_eq_circleCos`).
+This file adds the comparison of spectral sequences: for every map $`p : Z \to S^1`, the index
+spectral sequence of the DG Morse complex with coefficients in the chains on the fibre of the
+Moore-path replacement of $`p` is the Serre spectral sequence of $`Z' \to S^1` for the two-cell
+decomposition of the circle, from the first page on
+({forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel_circleCos)}`isIso_serreSpectralSequenceMap_morseBrownModel_circleCos`).
 
-The cosine has a single minimum, of index `0`, and its only other critical point, the maximum,
-has index `1`; the two-cell decomposition of the circle (`TauCeti.addCircleCWComplex`) has the
-point `0` as its `0`-skeleton (`TauCeti.skeletonLT_addCircleCWComplex_one`) and everything as its
-`1`-skeleton (`TauCeti.skeletonLT_addCircleCWComplex_two`). These are the hypotheses of the
-comparison for Morse functions with a single minimum and all other critical points of one index
-(`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`), here in index
-`1`; the spheres of dimension at least two are
-`TauCeti.Geometry.Manifold.Morse.DG.Sphere.SpectralSequence`.
+The cosine has a single minimum, of index $`0`, and its only other critical point, the maximum, has
+index $`1`; the two-cell decomposition of the circle ({name}`TauCeti.addCircleCWComplex`) has the
+point $`0` as its $`0`-skeleton ({name}`TauCeti.skeletonLT_addCircleCWComplex_one`) and everything
+as its $`1`-skeleton ({name}`TauCeti.skeletonLT_addCircleCWComplex_two`). These are the hypotheses
+of the comparison for Morse functions with a single minimum and all other critical points of one
+index ({name}`TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel`), here
+in index $`1`; the spheres of dimension at least two are
+{module -checked}`TauCeti.Geometry.Manifold.Morse.DG.Sphere.SpectralSequence`.
 
 The declarations named without namespace above are in the namespace
-`TauCeti.IsAdaptedPseudoGradient`.
+{name}`TauCeti.IsAdaptedPseudoGradient`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `isIso_serreSpectralSequenceMap_morseBrownModel_circleCos`: the index spectral sequence of the
-  DG Morse complex of the circle is the Serre spectral sequence.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.isIso_serreSpectralSequenceMap_morseBrownModel_circleCos)}`isIso_serreSpectralSequenceMap_morseBrownModel_circleCos`:
+  the index spectral sequence of the DG Morse complex of the circle is the Serre spectral sequence.
 
 ## References
 
@@ -82,17 +88,17 @@ variable {X : (x : AddCircle (2 * π)) → TangentSpace 𝓘(ℝ) x}
   (hΓ : IsUnit (NormalizedCubicalChain.augment _ R (Γ.chain circleCosMinCrit 0)))
 
 include hθ' hS₁ hS₂ hmin hmax hr hΓ in
-/-- **The index spectral sequence of the DG Morse complex of the circle is the Serre spectral
-sequence** (Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral
-sequences, for `B = S¹`). Let `θ` be homotopic to the identity relative to `0` and send the
-critical points of the cosine to `0`, let `S` give the two trajectories from the maximum to the
-minimum opposite unit coefficients, let the minimum have index `0` and the maximum index `1`, and
-let the chain of the Latour cell of the minimum have unit augmentation. Give the circle its two-cell
-decomposition, with Moore paths `τ` from `0` to the centres of its cells. Then for every map
-`p : Z → S¹` the fibration comparison induces an isomorphism from the index spectral sequence of
-the DG Morse complex with coefficients in the chains on the fibre `F'_0` of the Moore-path
-replacement of `p` to the Serre spectral sequence on cubical chains of `Z' → S¹`, on every page
-from the first one on. -/
+/-- *The index spectral sequence of the DG Morse complex of the circle is the Serre spectral
+sequence* (Barraud, Damian, Humilière and Oancea, Theorem 7.2.1, the comparison of spectral
+sequences, for $`B = S^1`). Let {lean}`θ` be homotopic to the identity relative to $`0` and send the
+critical points of the cosine to $`0`, let {lean}`S` give the two trajectories from the maximum to
+the minimum opposite unit coefficients, let the minimum have index $`0` and the maximum index $`1`,
+and let the chain of the Latour cell of the minimum have unit augmentation. Give the circle its
+two-cell decomposition, with Moore paths {lean}`τ` from $`0` to the centres of its cells. Then for
+every map $`p : Z \to S^1` the fibration comparison induces an isomorphism from the index spectral
+sequence of the DG Morse complex with coefficients in the chains on the fibre $`F'_0` of the
+Moore-path replacement of {lean}`p` to the Serre spectral sequence on cubical chains of
+$`Z' \to S^1`, on every page from the first one on. -/
 theorem isIso_serreSpectralSequenceMap_morseBrownModel_circleCos
     (τ : letI := addCircleCWComplex (2 * π)
       ∀ (n : ℕ) (j : cell (univ : Set (AddCircle (2 * π))) n),

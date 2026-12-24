@@ -8,41 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
 public import TauCeti.Geometry.Manifold.Morse.CriticalPoints.Band
 public import TauCeti.Geometry.Manifold.Morse.Deformation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collar of a regular level in its sublevel
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M` and `c` a
-regular value of `f` below which some band `f⁻¹[a, c]`, `a < c`, is compact. Then the level
-`f⁻¹(c)` is collared in the sublevel `{f ≤ c}` (`TauCeti.isCollared_levelInclusion`): there is an
-open embedding of `f⁻¹(c) × [0, 1)` into `{f ≤ c}` restricting to the inclusion
-`TauCeti.levelInclusion` on `f⁻¹(c) × {0}`. Together with the open sublevel `{f < c}`, which is
-the complement of the level in `{f ≤ c}` (`TauCeti.range_inclusion_eq_compl_range_levelInclusion`),
-this exhibits `{f ≤ c}` as a space whose interior `{f < c}` is open in `M` and whose boundary
-`f⁻¹(c)` is collared. A compact such sublevel, such as the closure of a domain `{F < c}` in a
-cotangent bundle bounded by a regular level `F⁻¹(c)`, is then in the form in which Lefschetz
-duality and the shriek maps built from it apply (`TauCeti.HomologicalOrientation.shriekIntoRel`).
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M` and $`c` a
+regular value of $`f` below which some band $`f^{-1}[a, c]`, $`a < c`, is compact. Then the level
+$`f^{-1}(c)` is collared in the sublevel $`\{f \le c\}`
+({forward}`TauCeti.isCollared_levelInclusion`): there is an open embedding of
+$`f^{-1}(c) \times [0, 1)` into $`\{f \le c\}` restricting to the inclusion
+{name}`TauCeti.levelInclusion` on $`f^{-1}(c) \times \{0\}`. Together with the open sublevel
+$`\{f < c\}`, which is the complement of the level in $`\{f \le c\}`
+({name}`TauCeti.range_inclusion_eq_compl_range_levelInclusion`), this exhibits $`\{f \le c\}` as a
+space whose interior $`\{f < c\}` is open in $`M` and whose boundary $`f^{-1}(c)` is collared. A
+compact such sublevel, such as the closure of a domain $`\{F < c\}` in a cotangent bundle bounded by
+a regular level $`F^{-1}(c)`, is then in the form in which Lefschetz duality and the shriek maps
+built from it apply
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Shriek.Lefschetz")}`TauCeti.HomologicalOrientation.shriekIntoRel`).
 
-The collar is the flow of a vector field `X` with `df(X) = -1` near the band below `c`
-(`TauCeti.exists_flow_apply_eq_sub`). The topological statement, for any flow lowering `f` at unit
-speed through the band `a ≤ f ≤ b`, is `Flow.isCollared_levelInclusion_of_apply_eq_sub`. A compact
-band ending at a regular value ends with a compact band `f⁻¹[a', c]` free of critical points
-(`TauCeti.exists_mem_Ico_isCompact_forall_mfderiv_ne_zero`), which gives the smooth statement: the
-point `(y, s)` goes to the image of `y` after time `s (c - a')`.
+The collar is the flow of a vector field $`X` with $`\operatorname{df}(X) = -1` near the band below
+$`c` ({name}`TauCeti.exists_flow_apply_eq_sub`). The topological statement, for any flow lowering
+$`f` at unit speed through the band $`a \le f \le b`, is
+{forward}`Flow.isCollared_levelInclusion_of_apply_eq_sub`. A compact band ending at a regular value
+ends with a compact band $`f^{-1}[a', c]` free of critical points
+({name}`TauCeti.exists_mem_Ico_isCompact_forall_mfderiv_ne_zero`), which gives the smooth statement:
+the point $`(y, s)` goes to the image of $`y` after time $`s(c - a')`.
 
 ## Main results
 
-* `Flow.isCollared_levelInclusion_of_apply_eq_sub`: for a flow lowering `f` at unit speed through
-  the band `a ≤ f ≤ b`, the level `f⁻¹(b)` is collared in `{f ≤ b}`.
-* `TauCeti.isCollared_levelInclusion`: a regular level with a compact band below it is collared in
-  its sublevel; `TauCeti.isCollared_levelInclusion_of_compactSpace` is the case of a compact
-  sublevel.
+* {forward}`Flow.isCollared_levelInclusion_of_apply_eq_sub`: for a flow lowering $`f` at unit speed
+  through the band $`a \le f \le b`, the level $`f^{-1}(b)` is collared in $`\{f \le b\}`.
+* {forward}`TauCeti.isCollared_levelInclusion`: a regular level with a compact band below it is
+  collared in its sublevel; {forward}`TauCeti.isCollared_levelInclusion_of_compactSpace` is the case
+  of a compact sublevel.
 
 ## References
 
-* J. Milnor, *Lectures on the h-cobordism theorem*, Princeton University Press, 1965,
+* J. Milnor, _Lectures on the h-cobordism theorem_, Princeton University Press, 1965,
   Theorem 3.4, for the product structure of a band without critical points.
-* J. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Theorem 9.25, for collars.
+* J. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Theorem 9.25, for collars.
 -/
 
 public section
@@ -54,11 +61,11 @@ namespace Flow
 
 variable {X : Type*} [TopologicalSpace X] {f : X → ℝ} {a b : ℝ} (φ : Flow ℝ X)
 
-/-- **The upper level of a band traversed at unit speed is collared in its sublevel.** Let `φ` be
-a flow along whose lines `f` never increases in positive time, which lowers `f` at unit speed
-through the band `a ≤ f ≤ b`, `a < b`, and drops it strictly below `a` along the flow line of every
-point of the level `f⁻¹(a)`, as in `Flow.bandHomeomorph`. Then the level `f⁻¹(b)` is collared
-in the sublevel `{f ≤ b}`. -/
+/-- *The upper level of a band traversed at unit speed is collared in its sublevel.* Let {lean}`φ`
+be a flow along whose lines {lean}`f` never increases in positive time, which lowers {lean}`f` at
+unit speed through the band $`a \le f \le b`, $`a < b`, and drops it strictly below {lean}`a` along
+the flow line of every point of the level $`f^{-1}(a)`, as in {name}`Flow.bandHomeomorph`. Then the
+level $`f^{-1}(b)` is collared in the sublevel $`\{f \le b\}`. -/
 theorem isCollared_levelInclusion_of_apply_eq_sub (hf : Continuous f) (hab : a < b)
     (hanti : ∀ x, AntitoneOn (fun t ↦ f (φ t x)) (Ici 0))
     (hφf : ∀ x t, 0 ≤ t → a ≤ f x - t → f x ≤ b → f (φ t x) = f x - t)
@@ -121,9 +128,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [I.Boundaryless]
   [IsManifold I ∞ M] {f : M → ℝ} {a c : ℝ}
 
-/-- **A regular level is collared in its sublevel.** If `f` is smooth, `c` is a regular value of
-`f` and the band `f⁻¹[a, c]` below it, `a < c`, is compact, then the level `f⁻¹(c)` is collared
-in the sublevel `{f ≤ c}`. -/
+/-- *A regular level is collared in its sublevel.* If {lean}`f` is smooth, {lean}`c` is a regular
+value of {lean}`f` and the band $`f^{-1}[a, c]` below it, $`a < c`, is compact, then the level
+$`f^{-1}(c)` is collared in the sublevel $`\{f \le c\}`. -/
 theorem isCollared_levelInclusion (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hac : a < c)
     (hcompact : IsCompact (f ⁻¹' Icc a c)) (hc : IsRegularValue I 𝓘(ℝ) f c) :
     IsCollared (levelInclusion f c) := by
@@ -134,9 +141,9 @@ theorem isCollared_levelInclusion (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hac : a < 
     (fun x ↦ (hanti x).antitoneOn _) hφf fun x t hx ht ↦
       (hlt x t hx.ge (hx.trans_le ha'c.le) ht).trans_eq hx
 
-/-- **A regular level is collared in its compact sublevel.** If `f` is smooth, `c` is a regular
-value of `f` and the sublevel `{f ≤ c}` is compact, then the level `f⁻¹(c)` is collared in
-`{f ≤ c}`. -/
+/-- *A regular level is collared in its compact sublevel.* If {lean}`f` is smooth, {lean}`c` is a
+regular value of {lean}`f` and the sublevel $`\{f \le c\}` is compact, then the level $`f^{-1}(c)`
+is collared in $`\{f \le c\}`. -/
 theorem isCollared_levelInclusion_of_compactSpace [CompactSpace {x | f x ≤ c}]
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hc : IsRegularValue I 𝓘(ℝ) f c) :
     IsCollared (levelInclusion f c) :=

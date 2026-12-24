@@ -9,85 +9,100 @@ public import TauCeti.Geometry.Manifold.Morse.Boundary.Pair.Sign
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Prod.Integral
 public import TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed pair counts of a product manifold
 
-Let `M` and `N` be compact boundaryless manifolds. On `M`, let `f₀` and `f₁` be Morse functions
-with pseudo-gradients `X₀` and `X₁` adapted to them and orientation data `𝔬₀` and `𝔬₁`; on `N`,
-likewise `g₀`, `g₁`, `Y₀`, `Y₁`, `𝔬₀'` and `𝔬₁'`. On `M × N` the separated sums
-`fᵢ ∘ Prod.fst + gᵢ ∘ Prod.snd` carry the product fields `(Xᵢ, Yᵢ)`
-(`TauCeti.IsAdaptedPseudoGradient.prod`) and the product orientation data
-(`TauCeti.MorseOrientation.prod`), which orient the unstable manifold of `(p₁, p₂)` by that of
-`p₁` followed by that of `p₂`. This file computes the signed pair counts
-(`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff`) of the pair of product fields from those of
-the two pairs `(X₀, X₁)` and `(Y₀, Y₁)`. The integral continuation maps are signed pair maps
-(`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`), so this is the
-product formula for the chain maps comparing two Morse data on a product.
+Let $`M` and $`N` be compact boundaryless manifolds. On $`M`, let $`f_0` and $`f_1` be Morse
+functions with pseudo-gradients $`X_0` and $`X_1` adapted to them and orientation data
+$`\mathfrak{o}_0` and $`\mathfrak{o}_1`; on $`N`, likewise $`g_0`, $`g_1`, $`Y_0`, $`Y_1`,
+$`\mathfrak{o}_0'` and $`\mathfrak{o}_1'`. On $`M \times N` the separated sums
+$`f_i \circ \operatorname{fst} + g_i \circ \operatorname{snd}` carry the product fields
+$`(X_i, Y_i)` ({name}`TauCeti.IsAdaptedPseudoGradient.prod`) and the product orientation data
+({name}`TauCeti.MorseOrientation.prod`), which orient the unstable manifold of $`(p_1, p_2)` by that
+of $`p_1` followed by that of $`p_2`. This file computes the signed pair counts
+({name}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff`) of the pair of product fields from those
+of the two pairs $`(X_0, X_1)` and $`(Y_0, Y_1)`. The integral continuation maps are signed pair
+maps
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Boundary.Continuation.Signed.Basic")}`TauCeti.IsAdaptedPseudoGradient.signedContinuationMap_eq_comp_signedPairMap`),
+so this is the product formula for the chain maps comparing two Morse data on a product.
 
-**Intersections.** The unstable and stable manifolds of a product field are the products of those
-of the factors (`TauCeti.IsAdaptedPseudoGradient.unstableSet_prod`), so
+*Intersections.* The unstable and stable manifolds of a product field are the products of those
+of the factors ({name}`TauCeti.IsAdaptedPseudoGradient.unstableSet_prod`), so
 
-`W^u(p₁, p₂) ∩ W^s(q₁, q₂) = (W^u(p₁) ∩ W^s(q₁)) × (W^u(p₂) ∩ W^s(q₂))`
+$`W^u(p_1, p_2) \cap W^s(q_1, q_2) = (W^u(p_1) \cap W^s(q_1)) \times (W^u(p_2) \cap W^s(q_2))`
 
-(`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_prod`), and the product of two
+({name}`TauCeti.IsAdaptedPseudoGradient.unstableSet_inter_stableSet_prod`), and the product of two
 Morse–Smale pairs is a Morse–Smale pair
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.prod`); both are proved in
-`TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod`.
+({name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmalePair.prod`); both are proved in
+{module}`TauCeti.Geometry.Manifold.Morse.Stable.Pair.Prod`.
 
-**Signs.** The unstable frames and the normal coordinates of the product are the products of
-those of the factors (`TauCeti.Geometry.Manifold.Morse.Stable.Prod`), so at a point `(y₁, y₂)` of
+*Signs.* The unstable frames and the normal coordinates of the product are the products of those of
+the factors ({module}`TauCeti.Geometry.Manifold.Morse.Stable.Prod`), so at a point $`(y_1, y_2)` of
 the intersection the comparison map of the product is the product of the comparison maps
-`C₁ : V(p₁) → V(q₁)` and `C₂ : V(p₂) → V(q₂)` of the factors
-(`TauCeti.IsAdaptedPseudoGradient.pairComparison_prod`). Unlike the Y-shaped flow lines of the
-Morse diagonal (`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`), no coordinates change
-places: the product orientation `op₁ × op₂` at the source goes to `oq₁ × oq₂` at the target factor
-by factor, and there is no Koszul sign. The sign of `(y₁, y₂)` is
+$`C_1 : V(p_1) \to V(q_1)` and $`C_2 : V(p_2) \to V(q_2)` of the factors
+({forward}`TauCeti.IsAdaptedPseudoGradient.pairComparison_prod`). Unlike the Y-shaped flow lines of
+the Morse diagonal ({module -checked}`TauCeti.Geometry.Manifold.Morse.Boundary.Diagonal.Prod`), no
+coordinates change places: the product orientation $`op_1 \times op_2` at the source goes to
+$`oq_1 \times oq_2` at the target factor by factor, and there is no Koszul sign. The sign of
+$`(y_1, y_2)` is
 
-`ε(y₁, y₂) = ε(y₁) ε(y₂)`
+$`\varepsilon(y_1, y_2) = \varepsilon(y_1) \varepsilon(y_2)`
 
-(`TauCeti.IsAdaptedPseudoGradient.pairSign_prod`), and the signed counts and the coefficients of
-the signed pair maps satisfy the same formula
-(`TauCeti.IsAdaptedPseudoGradient.signedPairCount_prod`,
-`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_prod`). When the indices of one factor differ,
-`ind p₁ ≠ ind q₁`, while `ind (p₁, p₂) = ind (q₁, q₂)`, the comparison map of that factor is not an
-isomorphism for reasons of dimension
-(`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_eq_of_bijective_pairComparison`), so the
-coefficient of the product vanishes, as the formula says. No transversality is assumed: the
-formulas hold for the counts of `TauCeti.IsAdaptedPseudoGradient.signedPairCount` as defined.
+({forward}`TauCeti.IsAdaptedPseudoGradient.pairSign_prod`), and the signed counts and the
+coefficients of the signed pair maps satisfy the same formula
+({forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCount_prod`,
+{forward}`TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_prod`). When the indices of one factor
+differ, $`\operatorname{ind}(p_1) \ne \operatorname{ind}(q_1)`, while
+$`\operatorname{ind}(p_1, p_2) = \operatorname{ind}(q_1, q_2)`, the comparison map of that factor is
+not an isomorphism for reasons of dimension
+({name}`TauCeti.IsAdaptedPseudoGradient.manifoldMorseIndex_eq_of_bijective_pairComparison`), so the
+coefficient of the product vanishes, as the formula says. No transversality is assumed: the formulas
+hold for the counts of {name}`TauCeti.IsAdaptedPseudoGradient.signedPairCount` as defined.
 
-**The signed pair map of a product.** Under the identification of the Morse chains of a separated
-sum with the tensor product of the chains of the summands (`TauCeti.morseChainProdEquiv`), the
+*The signed pair map of a product.* Under the identification of the Morse chains of a separated sum
+with the tensor product of the chains of the summands ({name}`TauCeti.morseChainProdEquiv`), the
 signed pair map of the product is the tensor product of the signed pair maps of the factors, over
 every commutative ring
-(`TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedPairMap`): on chains,
-`P (c ⊗ d) = P₁ c ⊗ P₂ d`. In particular, when one factor keeps a single Morse–Smale
-pseudo-gradient, the signed pair map of the product is the identity on that factor tensored with
-the signed pair map of the other
-(`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left` and
-`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right`, in the namespace
-`TauCeti.IsAdaptedPseudoGradient`). This compares, for instance, the separated sums
-`f ∘ Prod.fst + g₀ ∘ Prod.snd` and `f ∘ Prod.fst + g₁ ∘ Prod.snd` through a comparison of `g₀` with
-`g₁` alone.
+({forward}`TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedPairMap`): on chains,
+$`P (c \otimes d) = P_1 c \otimes P_2 d`. In particular, when one factor keeps a single Morse–Smale
+pseudo-gradient, the signed pair map of the product is the identity on that factor tensored with the
+signed pair map of the other
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left)}`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left`
+and
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right)}`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). This compares, for instance, the
+separated sums $`f \circ \operatorname{fst} + g_0 \circ \operatorname{snd}` and
+$`f \circ \operatorname{fst} + g_1 \circ \operatorname{snd}` through a
+comparison of $`g_0` with $`g_1` alone.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `pairComparison_prod`, `bijective_pairComparison_prod_iff`: the comparison maps of a product.
-* `pairSign_prod`, `signedPairCount_prod`: the signs and signed counts of a product.
-* `signedPairCoeff_prod`: the coefficients of the signed pair map of a product.
-* `morseChainProdEquiv_comp_signedPairMap`, `signedPairMap_morseChainProdEquiv_symm_tmul`: the
-  signed pair map of a product is the tensor product of the signed pair maps of the factors.
-* `IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left`,
-  `IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right`: a factor with a single
-  Morse–Smale pseudo-gradient contributes the identity.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.pairComparison_prod)}`pairComparison_prod`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.bijective_pairComparison_prod_iff)}`bijective_pairComparison_prod_iff`:
+  the comparison maps of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.pairSign_prod)}`pairSign_prod`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairCount_prod)}`signedPairCount_prod`:
+  the signs and signed counts of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairCoeff_prod)}`signedPairCoeff_prod`:
+  the coefficients of the signed pair map of a product.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseChainProdEquiv_comp_signedPairMap)}`morseChainProdEquiv_comp_signedPairMap`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.signedPairMap_morseChainProdEquiv_symm_tmul)}`signedPairMap_morseChainProdEquiv_symm_tmul`:
+  the signed pair map of a product is the tensor product of the signed pair maps of the factors.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left)}`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right)}`IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right`:
+  a factor with a single Morse–Smale pseudo-gradient contributes the identity.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §3, Exercise 2 (the Morse complex of a product) and §4.1
-  (continuation maps and their coefficients over `ℤ`).
+  (continuation maps and their coefficients over $`\mathbb{Z}`).
 -/
 
 public section
@@ -130,10 +145,10 @@ variable {p₁ q₁ : M} {p₂ q₂ : N} {φp : MorseChart E f₀ p₁} {φq : M
     fun i ↦ -(ψq.weight i * ψq.coord (ψq.toChart z) i))
 include hφp hφq hψp hψq
 
-/-- **The comparison map of a product.** At a point `(y₁, y₂)` of
-`(W^u(p₁) ∩ W^s(q₁)) × (W^u(p₂) ∩ W^s(q₂))`, the comparison map of the product charts sends the pair
-`(a, b)` of coordinates of negative weight to the pair of the comparisons of `a` along `M` and of
-`b` along `N`. -/
+/-- *The comparison map of a product.* At a point $`(y_1, y_2)` of
+$`(W^u(p_1) \cap W^s(q_1)) \times (W^u(p_2) \cap W^s(q_2))`, the comparison map of the product
+charts sends the pair $`(a, b)` of coordinates of negative weight to the pair of the comparisons of
+{lean}`a` along {lean}`M` and of {lean}`b` along {lean}`N`. -/
 theorem pairComparison_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀) {y₁ : M}
     {y₂ : N} (hy₁ : y₁ ∈ hX₀.flow.unstableSet p₁ ∩ hX₁.flow.stableSet q₁)
     (hy₂ : y₂ ∈ hY₀.flow.unstableSet p₂ ∩ hY₁.flow.stableSet q₂) (a : {i // φp.weight i < 0} → ℝ)
@@ -154,7 +169,7 @@ theorem pairComparison_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse
   rw [prodNegativeEquiv_stableNormal_prod hφq hψq hy₁.2 hy₂.2, LinearEquiv.apply_symm_apply,
     pairComparison_apply, pairComparison_apply]
 
-/-- **The comparison map of a product is an isomorphism exactly when those of the factors are.** -/
+/-- *The comparison map of a product is an isomorphism exactly when those of the factors are.* -/
 theorem bijective_pairComparison_prod_iff (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀)
     {y₁ : M} {y₂ : N} (hy₁ : y₁ ∈ hX₀.flow.unstableSet p₁ ∩ hX₁.flow.stableSet q₁)
     (hy₂ : y₂ ∈ hY₀.flow.unstableSet p₂ ∩ hY₁.flow.stableSet q₂) :
@@ -171,11 +186,11 @@ theorem bijective_pairComparison_prod_iff (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (h
   rw [h, (φq.prodNegativeEquiv ψq).symm.bijective.of_comp_iff',
     Bijective.of_comp_iff _ (φp.prodNegativeEquiv ψp).bijective, Prod.map_bijective]
 
-/-- **The signs of a product.** At a point `(y₁, y₂)` of
-`(W^u(p₁) ∩ W^s(q₁)) × (W^u(p₂) ∩ W^s(q₂))`, for the product orientations at the source and at the
-target, the sign is the product of the signs of `y₁` and of `y₂`: the comparison map of the product
-is the product of the comparison maps of the factors, which carries a product orientation to the
-product of the transported orientations. -/
+/-- *The signs of a product.* At a point $`(y_1, y_2)` of
+$`(W^u(p_1) \cap W^s(q_1)) \times (W^u(p_2) \cap W^s(q_2))`, for the product orientations at the
+source and at the target, the sign is the product of the signs of {lean}`y₁` and of {lean}`y₂`: the
+comparison map of the product is the product of the comparison maps of the factors, which carries a
+product orientation to the product of the transported orientations. -/
 theorem pairSign_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀) {y₁ : M} {y₂ : N}
     (hy₁ : y₁ ∈ hX₀.flow.unstableSet p₁ ∩ hX₁.flow.stableSet q₁)
     (hy₂ : y₂ ∈ hY₀.flow.unstableSet p₂ ∩ hY₁.flow.stableSet q₂)
@@ -226,10 +241,10 @@ theorem pairSign_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(
     Orientation.reindex_finCongr_reindex_finCongr, smul_smul, map_mul]
   exact congrArg (· • _) (mul_comm _ _)
 
-/-- **The signed counts of a product.** For the product orientations at the source and at the
+/-- *The signed counts of a product.* For the product orientations at the source and at the
 target, the signed count of a product of pairs is the product of the signed counts of the factors.
 No finiteness is assumed: when a factor has infinitely many points of nonzero sign, both sides are
-`0`. -/
+$`0`. -/
 theorem signedPairCount_prod (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hg₀ : IsMorse 𝓘(ℝ, E') g₀)
     (op₁ : Orientation ℝ ({i // φp.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₀ p₁)))
     (oq₁ : Orientation ℝ ({i // φq.weight i < 0} → ℝ) (Fin (manifoldMorseIndex 𝓘(ℝ, E) f₁ q₁)))
@@ -309,10 +324,10 @@ private theorem signedPairCoeff_prod_eq_zero (p₁ : criticalPoints 𝓘(ℝ, E)
   exact ⟨manifoldMorseIndex_eq_of_bijective_pairComparison hb₁,
     manifoldMorseIndex_eq_of_bijective_pairComparison hb₂⟩
 
-/-- **The coefficients of the signed pair map of a product.** For the product orientation data,
-the coefficient of `(q₁, q₂)` in the image of `(p₁, p₂)` under the signed pair map of the product
-fields is the product of the coefficients of `q₁` in the image of `p₁` and of `q₂` in the image of
-`p₂`. -/
+/-- *The coefficients of the signed pair map of a product.* For the product orientation data, the
+coefficient of $`(q_1, q_2)` in the image of $`(p_1, p_2)` under the signed pair map of the product
+fields is the product of the coefficients of {lean}`q₁` in the image of {lean}`p₁` and of {lean}`q₂`
+in the image of {lean}`p₂`. -/
 theorem signedPairCoeff_prod (p₁ : criticalPoints 𝓘(ℝ, E) f₀) (q₁ : criticalPoints 𝓘(ℝ, E) f₁)
     (p₂ : criticalPoints 𝓘(ℝ, E') g₀) (q₂ : criticalPoints 𝓘(ℝ, E') g₁) :
     (hX₀.prod hY₀).signedPairCoeff (hX₁.prod hY₁)
@@ -349,11 +364,11 @@ theorem signedPairCoeff_prod (p₁ : criticalPoints 𝓘(ℝ, E) f₀) (q₁ : c
 
 variable (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hg₁ : IsMorse 𝓘(ℝ, E') g₁) (R : Type*) [CommRing R]
 
-/-- **The signed pair map of a product is the tensor product of the signed pair maps.** For the
-product orientation data and any commutative ring `R`, under the identifications of the Morse
+/-- *The signed pair map of a product is the tensor product of the signed pair maps.* For the
+product orientation data and any commutative ring {lean}`R`, under the identifications of the Morse
 chains of the separated sums with the tensor products of the chains of the summands, the signed
-pair map of the product fields is `P₁ ⊗ P₂`, the tensor product of the signed pair maps of
-`(X₀, X₁)` and of `(Y₀, Y₁)`. -/
+pair map of the product fields is $`P_1 \otimes P_2`, the tensor product of the signed pair maps of
+$`(X_0, X_1)` and of $`(Y_0, Y_1)`. -/
 theorem morseChainProdEquiv_comp_signedPairMap :
     (morseChainProdEquiv f₁ g₁ R hX₁.mdifferentiable hY₁.mdifferentiable).toLinearMap ∘ₗ
         (hX₀.prod hY₀).signedPairMap (hX₁.prod hY₁)
@@ -373,9 +388,9 @@ theorem morseChainProdEquiv_comp_signedPairMap :
   rw [signedPairMap_single_apply, signedPairMap_single_apply, one_mul, one_mul, one_mul,
     signedPairCoeff_prod hX₀ hX₁ hY₀ hY₁ hf₀ hg₀, Int.cast_mul]
 
-/-- **The signed pair map of a product on a cross product of chains.** For the product orientation
-data and any commutative ring `R`, the signed pair map of the product fields sends the chain
-corresponding to `c ⊗ d` to the chain corresponding to `P₁ c ⊗ P₂ d`. -/
+/-- *The signed pair map of a product on a cross product of chains.* For the product orientation
+data and any commutative ring {lean}`R`, the signed pair map of the product fields sends the chain
+corresponding to $`c \otimes d` to the chain corresponding to $`P_1 c \otimes P_2 d`. -/
 theorem signedPairMap_morseChainProdEquiv_symm_tmul (c : criticalPoints 𝓘(ℝ, E) f₀ →₀ R)
     (d : criticalPoints 𝓘(ℝ, E') g₀ →₀ R) :
     (hX₀.prod hY₀).signedPairMap (hX₁.prod hY₁)
@@ -400,11 +415,11 @@ variable {f : M → ℝ} {g : N → ℝ} {X : (z : M) → TangentSpace 𝓘(ℝ,
   {Y : (z : N) → TangentSpace 𝓘(ℝ, E') z} {hX : IsAdaptedPseudoGradient f X}
   {hY : IsAdaptedPseudoGradient g Y} (R : Type*) [CommRing R]
 
-/-- **A first factor with a single Morse–Smale pseudo-gradient contributes the identity.** For a
-Morse–Smale pseudo-gradient `X` with orientation data `𝔬`, the signed pair map of the product
-fields `(X, Y₀)` and `(X, Y₁)`, for the product orientation data, is `1 ⊗ P` under the
-identifications of the Morse chains with tensor products, where `P` is the signed pair map of
-`(Y₀, Y₁)`. -/
+/-- *A first factor with a single Morse–Smale pseudo-gradient contributes the identity.* For a
+Morse–Smale pseudo-gradient {lean}`X` with orientation data {lean}`𝔬`, the signed pair map of the
+product fields $`(X, Y_0)` and $`(X, Y_1)`, for the product orientation data, is $`1 \otimes P`
+under the identifications of the Morse chains with tensor products, where $`P` is the signed pair
+map of $`(Y_0, Y_1)`. -/
 theorem IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left (h : hX.IsMorseSmale)
     (hf : IsMorse 𝓘(ℝ, E) f) (hg₀ : IsMorse 𝓘(ℝ, E') g₀) (hg₁ : IsMorse 𝓘(ℝ, E') g₁)
     (𝔬 : MorseOrientation f X) (𝔬₀' : MorseOrientation g₀ Y₀) (𝔬₁' : MorseOrientation g₁ Y₁) :
@@ -418,11 +433,11 @@ theorem IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_left (h : 
   rw [morseChainProdEquiv_comp_signedPairMap hX hX hY₀ hY₁ hf hg₀ 𝔬 𝔬 𝔬₀' 𝔬₁' hf hg₁,
     h.signedPairMap_self hf, LinearMap.lTensor_def]
 
-/-- **A second factor with a single Morse–Smale pseudo-gradient contributes the identity.** For a
-Morse–Smale pseudo-gradient `Y` with orientation data `𝔬'`, the signed pair map of the product
-fields `(X₀, Y)` and `(X₁, Y)`, for the product orientation data, is `P ⊗ 1` under the
-identifications of the Morse chains with tensor products, where `P` is the signed pair map of
-`(X₀, X₁)`. -/
+/-- *A second factor with a single Morse–Smale pseudo-gradient contributes the identity.* For a
+Morse–Smale pseudo-gradient {lean}`Y` with orientation data {lean}`𝔬'`, the signed pair map of the
+product fields $`(X_0, Y)` and $`(X_1, Y)`, for the product orientation data, is $`P \otimes 1`
+under the identifications of the Morse chains with tensor products, where $`P` is the signed pair
+map of $`(X_0, X_1)`. -/
 theorem IsMorseSmale.morseChainProdEquiv_comp_signedPairMap_prod_self_right (h : hY.IsMorseSmale)
     (hf₀ : IsMorse 𝓘(ℝ, E) f₀) (hf₁ : IsMorse 𝓘(ℝ, E) f₁) (hg : IsMorse 𝓘(ℝ, E') g)
     (𝔬₀ : MorseOrientation f₀ X₀) (𝔬₁ : MorseOrientation f₁ X₁) (𝔬' : MorseOrientation g Y) :

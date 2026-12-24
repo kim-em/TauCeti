@@ -14,19 +14,24 @@ import Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts
 import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic
 import Mathlib.Topology.Category.TopCat.Limits.Products
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Handle attachment across a critical level as a pushout
 
-Let `f` be a smooth function on a boundaryless manifold of dimension `n`, and let `c` be a value
-whose band `f⁻¹[c - ε, c + ε]` is compact and whose critical points in that band are the centres
-of normal-form charts `ψ i` of index `k i`. Milnor's handle attachment theorem
-(`TauCeti.exists_diffeomorph_sublevel_eq_union_handles`) carries the upper sublevel
-`M_{c+ε} = {f ≤ c + ε}` by a diffeomorphism of `M` onto the lower sublevel `M_{c-ε}` together with
-one handle in each chart, meeting `M_{c-ε}` in its attaching region.
+Let $`f` be a smooth function on a boundaryless manifold of dimension $`n`, and let $`c` be a value
+whose band $`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and whose critical points in that
+band are the centres of normal-form charts $`\psi i` of index $`k i`. Milnor's handle attachment
+theorem ({name}`TauCeti.exists_diffeomorph_sublevel_eq_union_handles`) carries the upper sublevel
+$`M_{c+\varepsilon} = \{f \le c + \varepsilon\}` by a diffeomorphism of $`M` onto the lower sublevel
+$`M_{c-\varepsilon}` together with one handle in each chart, meeting $`M_{c-\varepsilon}` in its
+attaching region.
 
 This file repackages that union as the topological handle adjunction. With the closed unit discs
-`𝔻 m = TopCat.disk m` and their boundary spheres `∂𝔻 m`, the square
+$`\mathbb{D} m =` {name}`TopCat.disk` $`m` and their boundary spheres $`\partial\mathbb{D} m`, the
+square
 
 ```
 ∐ᵢ ∂𝔻 (k i) × 𝔻 (n - k i) ──α──> M_{c-ε}
@@ -35,66 +40,74 @@ This file repackages that union as the topological handle adjunction. With the c
 ∐ᵢ 𝔻 (k i) × 𝔻 (n - k i)  ──χ──> M_{c+ε}
 ```
 
-is a pushout in `TopCat`, so `M_{c+ε}` is homeomorphic to `M_{c-ε} ∪_α ⨆ᵢ 𝔻 (k i) × 𝔻 (n - k i)`.
-The attaching maps `α i` are closed embeddings with pairwise disjoint images in the level
-`f⁻¹(c - ε)`. The square also respects the regular boundary `f⁻¹(c + ε)` of `M_{c+ε}`: it consists
-of the tops `𝔻 (k i) × ∂𝔻 (n - k i)` of the handles and of the points of `f⁻¹(c - ε)` off the
-attaching regions.
+is a pushout in {name}`TopCat`, so $`M_{c+\varepsilon}` is homeomorphic to
+$`M_{c-\varepsilon} \cup_\alpha \bigsqcup_i \mathbb{D}(k i) \times \mathbb{D}(n - k i)`. The
+attaching maps $`\alpha i` are closed embeddings with pairwise disjoint images in the level
+$`f^{-1}(c - \varepsilon)`. The square also respects the regular boundary $`f^{-1}(c + \varepsilon)`
+of $`M_{c+\varepsilon}`: it consists of the tops
+$`\mathbb{D}(k i) \times \partial\mathbb{D}(n - k i)` of the handles and of the points of
+$`f^{-1}(c - \varepsilon)` off the attaching regions.
 
-The pushout property comes from the closed cover of `M_{c-ε} ∪ ⋃ᵢ Hᵢ` by the lower sublevel and
-the compact handles `Hᵢ` (`CategoryTheory.IsPushout.of_isClosedEmbedding`). Each handle is a
-product of closed balls in the coordinates `{j | j < k i}` and `{j | k i ≤ j}` of its chart; these
-are reindexed to the standard discs by relabelling the coordinates
-(`LinearIsometryEquiv.closedBallHomeomorphDisk`).
+The pushout property comes from the closed cover of $`M_{c-\varepsilon} \cup \bigcup_i H_i` by the
+lower sublevel and the compact handles $`H_i`
+({name}`CategoryTheory.IsPushout.of_isClosedEmbedding`). Each handle is a product of closed balls in
+the coordinates $`\{j \mid j < k i\}` and $`\{j \mid k i \le j\}` of its chart; these are reindexed
+to the standard discs by relabelling the coordinates
+({name}`LinearIsometryEquiv.closedBallHomeomorphDisk`).
 
-At a critical point of index `0`, such as a local minimum, the attaching region `∂𝔻 0 × 𝔻 n` of
-the handle is empty, so the handle is glued to nothing. If every critical point on the level has
-index `0`, the pushout is therefore a disjoint union: `M_{c+ε}` is homeomorphic to `M_{c-ε}` with
-one disc `𝔻 n` added for each critical point on the level, as a new connected component.
+At a critical point of index $`0`, such as a local minimum, the attaching region
+$`\partial\mathbb{D} 0 \times \mathbb{D} n` of the handle is empty, so the handle is glued to
+nothing. If every critical point on the level has index $`0`, the pushout is therefore a disjoint
+union: $`M_{c+\varepsilon}` is homeomorphic to $`M_{c-\varepsilon}` with one disc $`\mathbb{D} n`
+added for each critical point on the level, as a new connected component.
 
 The handle attachment recovers Milnor's cell attachment theorem. The core of the handle
-`𝔻 (k i) × 𝔻 (n - k i)` is the disc `𝔻 (k i) × {0}`, which meets the attaching region in the core
-sphere `∂𝔻 (k i) × {0}`, and a handle attachment deformation retracts onto the attachment of its
-cores (`CategoryTheory.IsPushout.exists_coreAttachment_deformation`). So `M_{c+ε}` is homotopy
-equivalent, relative to the image of `M_{c-ε}`, to `M_{c-ε}` with one cell of dimension `k i`
-attached along each core sphere `s ↦ α i (s, 0)`. These attaching spheres are embedded in the level
-`f⁻¹(c - ε)`, pairwise disjoint, and each extends to the embedding `α i` of
-`∂𝔻 (k i) × 𝔻 (n - k i)` into that level. The core sphere `s ↦ α i (s, 0)` is the attaching map
-`s ↦ ψ i⁻¹(√ε • (s, 0))` of the cell of the chart `ψ i`
-(`OpenPartialHomeomorph.morseAttachingMap`): the handle homeomorphism divides the chart coordinates
-of the core by `√ε`. So the cores are attached exactly as in Milnor's cell attachment
-`TauCeti.morseCellAttachment` of the charts, and the handle attachment recovers it up to homotopy
-equivalence relative to the lower sublevel.
+$`\mathbb{D}(k i) \times \mathbb{D}(n - k i)` is the disc $`\mathbb{D}(k i) \times \{0\}`, which
+meets the attaching region in the core sphere $`\partial\mathbb{D}(k i) \times \{0\}`, and a handle
+attachment deformation retracts onto the attachment of its cores
+({name}`CategoryTheory.IsPushout.exists_coreAttachment_deformation`). So $`M_{c+\varepsilon}` is
+homotopy equivalent, relative to the image of $`M_{c-\varepsilon}`, to $`M_{c-\varepsilon}` with one
+cell of dimension $`k i` attached along each core sphere $`s \mapsto \alpha i (s, 0)`. These
+attaching spheres are embedded in the level $`f^{-1}(c - \varepsilon)`, pairwise disjoint, and each
+extends to the embedding $`\alpha i` of $`\partial\mathbb{D}(k i) \times \mathbb{D}(n - k i)` into
+that level. The core sphere $`s \mapsto \alpha i (s, 0)` is the attaching map
+$`s \mapsto \psi i^{-1}(\sqrt{\varepsilon} \cdot (s, 0))` of the cell of the chart $`\psi i`
+({name}`OpenPartialHomeomorph.morseAttachingMap`): the handle homeomorphism divides the chart
+coordinates of the core by $`\sqrt{\varepsilon}`. So the cores are attached exactly as in Milnor's
+cell attachment {name}`TauCeti.morseCellAttachment` of the charts, and the handle attachment
+recovers it up to homotopy equivalence relative to the lower sublevel.
 
 ## Main results
 
-* `TauCeti.exists_isPushout_sublevel_handles`: for normal-form charts with disjoint sources around
-  the critical points of a compact band `f⁻¹[c - ε, c + ε]`, the upper sublevel is the lower one
-  with the handles `𝔻 (k i) × 𝔻 (n - k i)` attached, as a pushout in `TopCat`, along attaching
-  maps which restrict on the core spheres to the attaching maps of the cells of the charts.
-* `TauCeti.IsMorse.exists_isPushout_sublevel_handles`: **Milnor's handle attachment theorem** in
-  pushout form, for a Morse function with a compact band around a critical value, with one handle
-  of index `λ` at each critical point of index `λ` on the level.
-* `TauCeti.IsMorse.exists_homeomorph_pushout_handles`: the same theorem with the named handles
-  `TauCeti.TopCat.handle`: `M_{c+ε}` is homeomorphic to the pushout of one closed embedding of the
-  disjoint union of the attaching regions into the level `f⁻¹(c - ε)` and of the inclusion
-  `TauCeti.TopCat.attachingRegionIncl` of the attaching regions into the handles.
-* `TauCeti.IsMorse.exists_isPushout_sublevel_handle`: the theorem at a level with a single critical
-  point, with a single handle attached.
-* `TauCeti.IsMorse.exists_homeomorph_sublevel_sum_of_manifoldMorseIndex_eq_zero`: at a level whose
-  critical points all have index `0`, crossing the level adds one disc `𝔻 n` for each of them as a
-  new component.
-* `TauCeti.IsMorse.exists_coreAttachment_sublevel_deformation`: **Milnor's cell attachment theorem**
-  read off the handle attachment: the cores of the handles are attached along the attaching maps
-  of normalized Morse charts, and `M_{c+ε}` deformation retracts onto the image of `M_{c-ε}` with
-  the cores attached, the image of the comparison map from the Morse cell attachment
-  `TauCeti.morseCellAttachment` of the charts.
+* {forward}`TauCeti.exists_isPushout_sublevel_handles`: for normal-form charts with disjoint sources
+  around the critical points of a compact band $`f^{-1}[c - \varepsilon, c + \varepsilon]`, the
+  upper sublevel is the lower one with the handles $`\mathbb{D}(k i) \times \mathbb{D}(n - k i)`
+  attached, as a pushout in {name}`TopCat`, along attaching maps which restrict on the core spheres
+  to the attaching maps of the cells of the charts.
+* {forward}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`: *Milnor's handle attachment theorem*
+  in pushout form, for a Morse function with a compact band around a critical value, with one handle
+  of index $`\lambda` at each critical point of index $`\lambda` on the level.
+* {forward}`TauCeti.IsMorse.exists_homeomorph_pushout_handles`: the same theorem with the named
+  handles {name}`TauCeti.TopCat.handle`: $`M_{c+\varepsilon}` is homeomorphic to the pushout of one
+  closed embedding of the disjoint union of the attaching regions into the level
+  $`f^{-1}(c - \varepsilon)` and of the inclusion {name}`TauCeti.TopCat.attachingRegionIncl` of the
+  attaching regions into the handles.
+* {forward}`TauCeti.IsMorse.exists_isPushout_sublevel_handle`: the theorem at a level with a single
+  critical point, with a single handle attached.
+* {forward}`TauCeti.IsMorse.exists_homeomorph_sublevel_sum_of_manifoldMorseIndex_eq_zero`: at a
+  level whose critical points all have index $`0`, crossing the level adds one disc $`\mathbb{D} n`
+  for each of them as a new component.
+* {forward}`TauCeti.IsMorse.exists_coreAttachment_sublevel_deformation`: *Milnor's cell attachment
+  theorem* read off the handle attachment: the cores of the handles are attached along the attaching
+  maps of normalized Morse charts, and $`M_{c+\varepsilon}` deformation retracts onto the image of
+  $`M_{c-\varepsilon}` with the cores attached, the image of the comparison map from the Morse cell
+  attachment {name}`TauCeti.morseCellAttachment` of the charts.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.2 and Remark 3.3.
-* L. Nicolaescu, *An Invitation to Morse Theory*, 2nd ed., Universitext, Springer, 2011,
+* L. Nicolaescu, _An Invitation to Morse Theory_, 2nd ed., Universitext, Springer, 2011,
   Theorem 2.2.3 and Remark 2.2.5 (the handle attachment as a pushout of the attaching regions).
 -/
 
@@ -115,10 +128,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {ι : Type u} {n : ℕ} {f : M → ℝ} {c ε : ℝ}
 
-/-- The pushout form of a handle attachment, from the handles `H i` with their homeomorphisms
-`e i` to `𝔻 (k i) × 𝔻 (n - k i)` and a homeomorphism `Φ` of `M` carrying `{f ≤ c + ε}` onto
-`{f ≤ c - ε} ∪ ⋃ᵢ H i`. The attaching map of `H i` is the inverse of `e i` on the attaching region
-`∂𝔻 (k i) × 𝔻 (n - k i)`. -/
+/-- The pushout form of a handle attachment, from the handles $`H i` with their homeomorphisms
+$`e i` to $`\mathbb{D}(k i) \times \mathbb{D}(n - k i)` and a homeomorphism {lean}`Φ` of {lean}`M`
+carrying $`\{f \le c + \varepsilon\}` onto $`\{f \le c - \varepsilon\} \cup \bigcup_i H i`. The
+attaching map of $`H i` is the inverse of $`e i` on the attaching region
+$`\partial\mathbb{D}(k i) \times \mathbb{D}(n - k i)`. -/
 private theorem isPushout_of_handles [Finite ι] [T2Space M] (hfc : Continuous f) (k : ι → ℕ)
     (Φ : M ≃ₜ M) (H : ι → Set M)
     (e : ∀ i, H i ≃ₜ TopCat.disk.{u} (k i) × TopCat.disk.{u} (n - k i))
@@ -249,21 +263,25 @@ private theorem isPushout_of_handles [Finite ι] [T2Space M] (hfc : Continuous f
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Handle attachment in disjoint Morse charts, as a pushout** (Milnor, Remark 3.3). Let `f` be
-smooth, and let `ψ i` be charts of `M` with pairwise disjoint sources, each containing the closed
-ball of radius `√(2ε)` about `0` in its target, in which
-`f = c - Σ_{j < k i} yⱼ² + Σ_{j ≥ k i} yⱼ²` with `k i ≤ n`. Suppose the band `f⁻¹[c - ε, c + ε]`
-is compact and its critical points lie in the chart sources. Write `M_a = {f ≤ a}`.
+/-- *Handle attachment in disjoint Morse charts, as a pushout* (Milnor, Remark 3.3). Let {lean}`f`
+be smooth, and let $`\psi i` be charts of {lean}`M` with pairwise disjoint sources, each containing
+the closed ball of radius $`\sqrt{2\varepsilon}` about $`0` in its target, in which
+$`f = c - \Sigma_{j < k i} y_j^2 + \Sigma_{j \ge k i} y_j^2` with $`k i \le n`. Suppose the band
+$`f^{-1}[c - \varepsilon, c + \varepsilon]` is compact and its critical points lie in the chart
+sources. Write $`M_a = \{f \le a\}`.
 
-Then `M_{c+ε}` is obtained from `M_{c-ε}` by attaching one handle `𝔻 (k i) × 𝔻 (n - k i)` for each
-chart: there are attaching maps `α i : ∂𝔻 (k i) × 𝔻 (n - k i) → M_{c-ε}`, maps
-`χ i : 𝔻 (k i) × 𝔻 (n - k i) → M_{c+ε}` and `j : M_{c-ε} → M_{c+ε}` forming a pushout square in
-`TopCat`. The attaching maps are closed embeddings with pairwise disjoint images in the level
-`f⁻¹(c - ε)`. The level `f⁻¹(c + ε)` consists of the images of the tops
-`𝔻 (k i) × ∂𝔻 (n - k i)` of the handles and of the points of `f⁻¹(c - ε)` off the attaching
-regions. On the core sphere `∂𝔻 (k i) × {0}`, the attaching map `α i` is the attaching map
-`s ↦ ψ i⁻¹(√ε • (s, 0))` of the cell of the chart `ψ i`
-(`OpenPartialHomeomorph.morseAttachingMap`). -/
+Then $`M_{c+\varepsilon}` is obtained from $`M_{c-\varepsilon}` by attaching one handle
+$`\mathbb{D}(k i) \times \mathbb{D}(n - k i)` for each chart: there are attaching maps
+$`\alpha i : \partial\mathbb{D}(k i) \times \mathbb{D}(n - k i) \to M_{c-\varepsilon}`, maps
+$`\chi i : \mathbb{D}(k i) \times \mathbb{D}(n - k i) \to M_{c+\varepsilon}` and
+$`j : M_{c-\varepsilon} \to M_{c+\varepsilon}` forming a pushout square in {name}`TopCat`. The
+attaching maps are closed embeddings with pairwise disjoint images in the level
+$`f^{-1}(c - \varepsilon)`. The level $`f^{-1}(c + \varepsilon)` consists of the images of the tops
+$`\mathbb{D}(k i) \times \partial\mathbb{D}(n - k i)` of the handles and of the points of
+$`f^{-1}(c - \varepsilon)` off the attaching regions. On the core sphere
+$`\partial\mathbb{D}(k i) \times \{0\}`, the attaching map $`\alpha i` is the attaching map
+$`s \mapsto \psi i^{-1}(\sqrt{\varepsilon} \cdot (s, 0))` of the cell of the chart $`\psi i`
+({name}`OpenPartialHomeomorph.morseAttachingMap`). -/
 theorem exists_isPushout_sublevel_handles [Finite ι] (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (ψ : ι → PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) M (EuclideanSpace ℝ (Fin n)) ∞)
     (hψ : Pairwise (Disjoint on fun i ↦ (ψ i).source)) (k : ι → ℕ) (hk : ∀ i, k i ≤ n)
@@ -315,17 +333,22 @@ theorem exists_isPushout_sublevel_handles [Finite ι] (hfs : ContMDiff I 𝓘(�
     TauCeti.TopCat.coe_diskBoundaryInclusion_apply_down, R, LinearIsometryEquiv.symm_symm,
     EuclideanSpace.sumComplEquivProd_symm_finCastLEEquiv]
 
-/-- **Milnor's handle attachment theorem, as a pushout** (Milnor, Remark 3.3). Let `f` be a Morse
-function on a Hausdorff manifold of dimension `m` whose band `f⁻¹[c - δ, c + δ]` is compact, for
-some `0 < δ`, and write `M_a = {f ≤ a}` and `λ p` for the Morse index of `f` at a critical point
-`p`. Then for some width `0 < ε ≤ δ`, the sublevel `M_{c+ε}` is obtained from `M_{c-ε}` by
-attaching one handle `𝔻 (λ p) × 𝔻 (m - λ p)` at each critical point `p` on the level `f⁻¹(c)`: there
-are attaching maps `α p : ∂𝔻 (λ p) × 𝔻 (m - λ p) → M_{c-ε}`, maps
-`χ p : 𝔻 (λ p) × 𝔻 (m - λ p) → M_{c+ε}` and `j : M_{c-ε} → M_{c+ε}` forming a pushout square in
-`TopCat`. The attaching maps are closed embeddings with pairwise disjoint images in the level
-`f⁻¹(c - ε)`, and the level `f⁻¹(c + ε)` consists of the images of the tops
-`𝔻 (λ p) × ∂𝔻 (m - λ p)` of the handles and of the points of `f⁻¹(c - ε)` off the attaching
-regions. Indices `0` and `m` are included. -/
+/-- *Milnor's handle attachment theorem, as a pushout* (Milnor, Remark 3.3). Let {lean}`f` be a
+Morse function on a Hausdorff manifold of dimension $`m` whose band
+$`f^{-1}[c - \delta, c + \delta]` is compact, for some $`0 < \delta`, and write $`M_a = \{f \le a\}`
+and $`\lambda p` for the Morse index of {lean}`f` at a critical point $`p`. Then for some width
+$`0 < \varepsilon \le \delta`, the sublevel $`M_{c+\varepsilon}` is obtained from
+$`M_{c-\varepsilon}` by attaching one handle
+$`\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p)` at each critical point $`p` on the level
+$`f^{-1}(c)`: there are attaching maps
+$`\alpha p : \partial\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p) \to M_{c-\varepsilon}`,
+maps $`\chi p : \mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p) \to M_{c+\varepsilon}` and
+$`j : M_{c-\varepsilon} \to M_{c+\varepsilon}` forming a pushout square in {name}`TopCat`. The
+attaching maps are closed embeddings with pairwise disjoint images in the level
+$`f^{-1}(c - \varepsilon)`, and the level $`f^{-1}(c + \varepsilon)` consists of the images of the
+tops $`\mathbb{D}(\lambda p) \times \partial\mathbb{D}(m - \lambda p)` of the handles and of the
+points of $`f^{-1}(c - \varepsilon)` off the attaching regions. Indices $`0` and $`m` are included.
+-/
 theorem IsMorse.exists_isPushout_sublevel_handles (hf : IsMorse I f) {δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε ≤ δ ∧
@@ -354,15 +377,17 @@ theorem IsMorse.exists_isPushout_sublevel_handles (hf : IsMorse I f) {δ : ℝ} 
       (fun _ ↦ manifoldMorseIndex_le_finrank) hε hball hψf hband hcrit
   exact ⟨ε, hε, hεδ, α, χ, j, hP, hemb, hdisj, hlev, htop, hbot⟩
 
-/-- **Milnor's handle attachment theorem, as a homeomorphism with a pushout** (Milnor, Theorem 3.2
-and Remark 3.3; Nicolaescu, Theorem 2.2.3 and Remark 2.2.5). Let `f` be a Morse function on a
-Hausdorff manifold of dimension `m` whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`,
-and write `M_a = {f ≤ a}` and `λ p` for the Morse index of `f` at a critical point `p`. Then for
-some width `0 < ε ≤ δ` there is a closed embedding `φ` of the disjoint union, over the critical
-points `p` on the level `f⁻¹(c)`, of the attaching regions `∂𝔻 (λ p) × 𝔻 (m - λ p)` into
-`M_{c-ε}`, with image in the level `f⁻¹(c - ε)`, such that `M_{c+ε}` is homeomorphic to the
-pushout in `TopCat` of `φ` and of the inclusion `TauCeti.TopCat.attachingRegionIncl` of the
-attaching regions into the handles `𝔻 (λ p) × 𝔻 (m - λ p)`. Indices `0` and `m` are included. -/
+/-- *Milnor's handle attachment theorem, as a homeomorphism with a pushout* (Milnor, Theorem 3.2 and
+Remark 3.3; Nicolaescu, Theorem 2.2.3 and Remark 2.2.5). Let {lean}`f` be a Morse function on a
+Hausdorff manifold of dimension $`m` whose band $`f^{-1}[c - \delta, c + \delta]` is compact, for
+some $`0 < \delta`, and write $`M_a = \{f \le a\}` and $`\lambda p` for the Morse index of {lean}`f`
+at a critical point $`p`. Then for some width $`0 < \varepsilon \le \delta` there is a closed
+embedding $`\varphi` of the disjoint union, over the critical points $`p` on the level $`f^{-1}(c)`,
+of the attaching regions $`\partial\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p)` into
+$`M_{c-\varepsilon}`, with image in the level $`f^{-1}(c - \varepsilon)`, such that
+$`M_{c+\varepsilon}` is homeomorphic to the pushout in {name}`TopCat` of $`\varphi` and of the
+inclusion {name}`TauCeti.TopCat.attachingRegionIncl` of the attaching regions into the handles
+$`\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p)`. Indices $`0` and $`m` are included. -/
 theorem IsMorse.exists_homeomorph_pushout_handles (hf : IsMorse I f) {δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, 0 < ε ∧ ε ≤ δ ∧
@@ -390,14 +415,16 @@ theorem IsMorse.exists_homeomorph_pushout_handles (hf : IsMorse I f) {δ : ℝ} 
     ContinuousMap.isClosedEmbedding_sigma hemb hdisj (locallyFinite_of_finite _),
     fun ⟨p, s⟩ ↦ hlev p s, ⟨TopCat.homeoOfIso hP'.isoPushout⟩⟩
 
-/-- **Milnor's handle attachment theorem at a level with one critical point** (Milnor, Theorem 3.2).
-If the only critical point of the Morse function `f` on the level `f⁻¹(c)` is `p`, of index `k` and
-coindex `l = m - k`, then the coproducts of `TauCeti.IsMorse.exists_isPushout_sublevel_handles`
-have the single summand `p`: for some width `0 < ε ≤ δ`, the sublevel `M_{c+ε}` is the pushout of
-`M_{c-ε}` and the one handle `𝔻 k × 𝔻 l` along a closed embedding
-`α : ∂𝔻 k × 𝔻 l → M_{c-ε}` into the level `f⁻¹(c - ε)`. The level `f⁻¹(c + ε)` consists of the
-image of the top `𝔻 k × ∂𝔻 l` of the handle and of the points of `f⁻¹(c - ε)` off the attaching
-region. -/
+/-- *Milnor's handle attachment theorem at a level with one critical point* (Milnor, Theorem 3.2).
+If the only critical point of the Morse function {lean}`f` on the level $`f^{-1}(c)` is {lean}`p`,
+of index {lean}`k` and coindex $`l = m - k`, then the coproducts of
+{name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles` have the single summand {lean}`p`: for
+some width $`0 < \varepsilon \le \delta`, the sublevel $`M_{c+\varepsilon}` is the pushout of
+$`M_{c-\varepsilon}` and the one handle $`\mathbb{D} k \times \mathbb{D} l` along a closed embedding
+$`\alpha : \partial\mathbb{D} k \times \mathbb{D} l \to M_{c-\varepsilon}` into the level
+$`f^{-1}(c - \varepsilon)`. The level $`f^{-1}(c + \varepsilon)` consists of the image of the top
+$`\mathbb{D} k \times \partial\mathbb{D} l` of the handle and of the points of
+$`f^{-1}(c - \varepsilon)` off the attaching region. -/
 theorem IsMorse.exists_isPushout_sublevel_handle (hf : IsMorse I f) {δ : ℝ} (hδ : 0 < δ)
     (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) {p : M}
     (hp : criticalPoints I f ∩ f ⁻¹' {c} = {p}) {k l : ℕ} (hk : manifoldMorseIndex I f p = k)
@@ -424,14 +451,15 @@ theorem IsMorse.exists_isPushout_sublevel_handle (hf : IsMorse I f) {δ : ℝ} (
     fun x hx ↦ hj x fun q ↦ Subsingleton.elim q default ▸ hx⟩
   all_goals rw [← Iso.inv_comp_eq]; simp
 
-/-- **Handles of index `0` add components** (Milnor, Theorem 3.2). Let `f` be a Morse function on
-a Hausdorff manifold of dimension `m` whose band `f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`,
-and suppose that every critical point of `f` on the level `f⁻¹(c)` has index `0`, as at a level of
-local minima. The handle `𝔻 0 × 𝔻 m` at such a point has the empty attaching region `∂𝔻 0 × 𝔻 m`,
-so the handle attachment of `TauCeti.IsMorse.exists_isPushout_sublevel_handles` glues nothing: for
-some width `0 < ε ≤ δ`, the sublevel `{f ≤ c + ε}` is homeomorphic to the disjoint union of
-`{f ≤ c - ε}` and one disc `𝔻 m` for each critical point on the level. Each disc is a new connected
-component of the sublevel. -/
+/-- *Handles of index $`0` add components* (Milnor, Theorem 3.2). Let {lean}`f` be a Morse function
+on a Hausdorff manifold of dimension $`m` whose band $`f^{-1}[c - \delta, c + \delta]` is compact,
+for some $`0 < \delta`, and suppose that every critical point of {lean}`f` on the level $`f^{-1}(c)`
+has index $`0`, as at a level of local minima. The handle $`\mathbb{D} 0 \times \mathbb{D} m` at
+such a point has the empty attaching region $`\partial\mathbb{D} 0 \times \mathbb{D} m`, so the
+handle attachment of {name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles` glues nothing: for
+some width $`0 < \varepsilon \le \delta`, the sublevel $`\{f \le c + \varepsilon\}` is homeomorphic
+to the disjoint union of $`\{f \le c - \varepsilon\}` and one disc $`\mathbb{D} m` for each critical
+point on the level. Each disc is a new connected component of the sublevel. -/
 theorem IsMorse.exists_homeomorph_sublevel_sum_of_manifoldMorseIndex_eq_zero (hf : IsMorse I f)
     {δ : ℝ} (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ)))
     (h0 : ∀ p ∈ criticalPoints I f ∩ f ⁻¹' {c}, manifoldMorseIndex I f p = 0) :
@@ -469,29 +497,34 @@ theorem IsMorse.exists_homeomorph_sublevel_sum_of_manifoldMorseIndex_eq_zero (hf
     ((IsHomeomorph.sigmaMap bijective_id fun p : ↥(criticalPoints I f ∩ f ⁻¹' {c}) ↦
       (hD (h0 p p.property)).isHomeomorph).homeomorph _).trans (Homeomorph.sigmaEquivProd _ _)
 
-/-- **Milnor's cell attachment theorem, from the handle attachment** (Milnor, Theorem 3.2 and
-Remark 3.3). Let `f` be a Morse function on a Hausdorff manifold of dimension `m` whose band
-`f⁻¹[c - δ, c + δ]` is compact, for some `0 < δ`, and write `M_a = {f ≤ a}` and `λ p` for the
-Morse index of `f` at a critical point `p`. Then for some width `0 < ε ≤ δ` there are normalized
-Morse charts `ψ p` at the critical points `p` on the level `f⁻¹(c)`, with pairwise disjoint sources,
-`ψ p p = 0`, the closed ball of radius `√ε` in their targets, and in which
-`f = c - Σ_{i < λ p} yᵢ² + Σ_{i ≥ λ p} yᵢ²`, and a handle pushout square of
-`α p : ∂𝔻 (λ p) × 𝔻 (m - λ p) → M_{c-ε}`, `χ p : 𝔻 (λ p) × 𝔻 (m - λ p) → M_{c+ε}` and
-`j : M_{c-ε} → M_{c+ε}` with all the properties of
-`TauCeti.IsMorse.exists_isPushout_sublevel_handles`; moreover `j` is a closed embedding.
+/-- *Milnor's cell attachment theorem, from the handle attachment* (Milnor, Theorem 3.2 and Remark
+3.3). Let {lean}`f` be a Morse function on a Hausdorff manifold of dimension $`m` whose band
+$`f^{-1}[c - \delta, c + \delta]` is compact, for some $`0 < \delta`, and write $`M_a = \{f \le a\}`
+and $`\lambda p` for the Morse index of {lean}`f` at a critical point $`p`. Then for some width
+$`0 < \varepsilon \le \delta` there are normalized Morse charts $`\psi p` at the critical points
+$`p` on the level $`f^{-1}(c)`, with pairwise disjoint sources, $`\psi p p = 0`, the closed ball of
+radius $`\sqrt{\varepsilon}` in their targets, and in which
+$`f = c - \Sigma_{i < \lambda p} y_i^2 + \Sigma_{i \ge \lambda p} y_i^2`, and a handle pushout
+square of
+$`\alpha p : \partial\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p) \to M_{c-\varepsilon}`,
+$`\chi p : \mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p) \to M_{c+\varepsilon}` and
+$`j : M_{c-\varepsilon} \to M_{c+\varepsilon}` with all the properties of
+{name}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`; moreover $`j` is a closed embedding.
 
-On the core sphere `∂𝔻 (λ p) × {0}`, the attaching map `α p` is the attaching map
-`s ↦ ψ p⁻¹(√ε • (s, 0))` of the cell of the chart `ψ p`
-(`OpenPartialHomeomorph.morseAttachingMap`). So the cores of the handles are attached as in Milnor's
-cell attachment `TauCeti.morseCellAttachment`, the lower sublevel with one cell `𝔻 (λ p)` attached
-along the attaching map of each chart. The comparison map `Φ` from `TauCeti.morseCellAttachment` to
-`M_{c+ε}` restricts to `j` on `M_{c-ε}` and sends the `p`-th cell onto the core `x ↦ χ p (x, 0)`
-of the `p`-th handle, so its image is the image of `j` together with the handle cores. It has a
-left inverse `g` such that `Φ ∘ g` is homotopic to the identity of `M_{c+ε}` relative to that
-image. So `M_{c+ε}` is homotopy equivalent, relative to the image of `M_{c-ε}` under `j`, to the
-Morse cell attachment of the charts `ψ p`, whose attaching spheres are pairwise disjoint and
-embedded in the level `f⁻¹(c - ε)`, each with the neighbourhood `α p (∂𝔻 (λ p) × 𝔻 (m - λ p))` in
-that level. Indices `0` and `m` are included. -/
+On the core sphere $`\partial\mathbb{D}(\lambda p) \times \{0\}`, the attaching map $`\alpha p` is
+the attaching map $`s \mapsto \psi p^{-1}(\sqrt{\varepsilon} \cdot (s, 0))` of the cell of the chart
+$`\psi p` ({name}`OpenPartialHomeomorph.morseAttachingMap`). So the cores of the handles are
+attached as in Milnor's cell attachment {name}`TauCeti.morseCellAttachment`, the lower sublevel with
+one cell $`\mathbb{D}(\lambda p)` attached along the attaching map of each chart. The comparison map
+$`\Phi` from {name}`TauCeti.morseCellAttachment` to $`M_{c+\varepsilon}` restricts to $`j` on
+$`M_{c-\varepsilon}` and sends the $`p`-th cell onto the core $`x \mapsto \chi p (x, 0)` of the
+$`p`-th handle, so its image is the image of $`j` together with the handle cores. It has a left
+inverse $`g` such that $`\Phi \circ g` is homotopic to the identity of $`M_{c+\varepsilon}` relative
+to that image. So $`M_{c+\varepsilon}` is homotopy equivalent, relative to the image of
+$`M_{c-\varepsilon}` under $`j`, to the Morse cell attachment of the charts $`\psi p`, whose
+attaching spheres are pairwise disjoint and embedded in the level $`f^{-1}(c - \varepsilon)`, each
+with the neighbourhood $`\alpha p(\partial\mathbb{D}(\lambda p) \times \mathbb{D}(m - \lambda p))`
+in that level. Indices $`0` and $`m` are included. -/
 theorem IsMorse.exists_coreAttachment_sublevel_deformation (hf : IsMorse I f) {δ : ℝ}
     (hδ : 0 < δ) (hcompact : IsCompact (f ⁻¹' Icc (c - δ) (c + δ))) :
     ∃ ε, ∃ hε : 0 < ε, ε ≤ δ ∧

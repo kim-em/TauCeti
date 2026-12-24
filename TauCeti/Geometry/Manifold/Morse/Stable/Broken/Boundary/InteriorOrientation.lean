@@ -10,66 +10,73 @@ public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Smoot
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.TrajectorySpace
 public import TauCeti.Geometry.Manifold.Morse.Stable.LevelSlice.Orientation
 public import TauCeti.Order.Interval.Set.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homological orientations of the unbroken trajectories in every index difference
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a Morse–Smale
-pseudo-gradient adapted to `f`, and record broken trajectories on the levels of a family `c`. For
-distinct critical points `x` and `y`, the unbroken trajectories of the space `L(x, y)` of broken
-trajectories (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) form the complement
-`L(x, y) ∖ ∂L(x, y)` of its boundary
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`). Integral representing chain
-systems of the trajectory spaces take homological orientations of these complements as input
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_boundaryOrientation`).
-This file constructs such orientations in every index difference at least two, from orientations
-of the unstable manifolds. The other inputs of that theorem are not proved here: that these
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a Morse–Smale
+pseudo-gradient adapted to $`f`, and record broken trajectories on the levels of a family $`c`. For
+distinct critical points $`x` and $`y`, the unbroken trajectories of the space $`L(x, y)` of broken
+trajectories ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) form the
+complement $`L(x, y) \setminus \partial L(x, y)` of its boundary
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`). Integral representing
+chain systems of the trajectory spaces take homological orientations of these complements as input
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.Representing")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isRepresenting_of_boundaryOrientation`).
+This file constructs such orientations in every index difference at least two, from orientations of
+the unstable manifolds. The other inputs of that theorem are not proved here: that these
 orientations satisfy relation (5.11) of Barraud, Damian, Humilière and Oancea on the faces of the
-boundary, and that in index difference at least three the boundary `∂L(x, y)` is a manifold of
-dimension `ind x - ind y - 2` collared in `L(x, y)` (in index difference two it is discrete and
-collared).
+boundary, and that in index difference at least three the boundary $`\partial L(x, y)` is a manifold
+of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y) - 2` collared in $`L(x, y)` (in index
+difference two it is discrete and collared).
 
-* **The unbroken trajectories are a level slice.** The complement `L(x, y) ∖ ∂L(x, y)` is the set
-  of records of the unbroken trajectories from `x` to `y`
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComplHomeomorph`). For a level `c i`
-  strictly between `f y` and `f x`, reading off the point of a record on that level is then a
-  homeomorphism from `L(x, y) ∖ ∂L(x, y)` onto the level slice `W^u(x) ∩ W^s(y) ∩ {f = c i}`
-  (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceLevelHomeomorph`).
-* **The orientation.** Orientations of the unstable manifolds of `x` and `y`, given in Morse
-  charts in which `X` is linear, orient that level slice, with the manifold structure of a family
-  of linear-slice charts, by the convention `T W^u(x) = T S ⊕ ℝ (-X) ⊕ T W^u(y)`
-  (`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`). When the slice has positive dimension
-  `n + 1`, this smooth orientation is a homological orientation of the slice
-  (`TauCeti.Manifold.Orientation.toHomologicalOrientation`), and its pullback along the
-  homeomorphism above is a homological orientation of `L(x, y) ∖ ∂L(x, y)` in degree `n + 1`
-  (`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation`), for any manifold
-  structure on `L(x, y) ∖ ∂L(x, y)` with the same model as the slice charts. At each unbroken
-  trajectory it is the local orientation of the oriented slice at the point of the trajectory on
-  the level `c i` (in the namespace `TauCeti.IsAdaptedPseudoGradient`,
-  `localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply`), and it reverses when the
-  orientation of either unstable manifold does.
+* *The unbroken trajectories are a level slice.* The complement
+  $`L(x, y) \setminus \partial L(x, y)` is the set of records of the unbroken trajectories from $`x`
+  to $`y` ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceComplHomeomorph`). For a
+  level $`c(i)` strictly between $`f(y)` and $`f(x)`, reading off the point of a record on that
+  level is then a homeomorphism from $`L(x, y) \setminus \partial L(x, y)` onto the level slice
+  $`W^u(x) \cap W^s(y) \cap \{f = c(i)\}`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceLevelHomeomorph`).
+* *The orientation.* Orientations of the unstable manifolds of $`x` and $`y`, given in Morse charts
+  in which $`X` is linear, orient that level slice, with the manifold structure of a family of
+  linear-slice charts, by the convention $`T W^u(x) = T S \oplus \mathbb{R} (-X) \oplus T W^u(y)`
+  ({name}`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`). When the slice has positive
+  dimension $`n + 1`, this smooth orientation is a homological orientation of the slice
+  ({name}`TauCeti.Manifold.Orientation.toHomologicalOrientation`), and its pullback along the
+  homeomorphism above is a homological orientation of $`L(x, y) \setminus \partial L(x, y)` in
+  degree $`n + 1`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation`), for any
+  manifold structure on $`L(x, y) \setminus \partial L(x, y)` with the same model as the slice
+  charts. At each unbroken trajectory it is the local orientation of the oriented slice at the point
+  of the trajectory on the level $`c(i)` (in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply)}`localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply`),
+  and it reverses when the orientation of either unstable manifold does.
 
-These are the orientations of the trajectory spaces of Barraud, Damian, Humilière and Oancea
-(§5.2), read in integral local homology. In index difference one the trajectory space is discrete,
-and the rigid trajectories are oriented by their signs
-(`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation`).
+These are the orientations of the trajectory spaces of Barraud, Damian, Humilière and Oancea (§5.2),
+read in integral local homology. In index difference one the trajectory space is discrete, and the
+rigid trajectories are oriented by their signs
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Stable.Broken.RigidOrientation")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.rigidTrajectoryOrientation`).
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `morseTrajectoryHomologicalOrientation`: the homological orientation of the unbroken trajectories
-  of `L(x, y)` given by orientations of the unstable manifolds of `x` and `y`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation)}`morseTrajectoryHomologicalOrientation`:
+  the homological orientation of the unbroken trajectories of $`L(x, y)` given by orientations of
+  the unstable manifolds of $`x` and $`y`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply`: the local orientation at an
-  unbroken trajectory is that of the oriented level slice at its point on the level.
-* `morseTrajectoryHomologicalOrientation_neg_left`,
-  `morseTrajectoryHomologicalOrientation_neg_right`: reversing the orientation of an unstable
-  manifold reverses the orientation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply)}`localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply`:
+  the local orientation at an unbroken trajectory is that of the oriented level slice at its point
+  on the level.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation_neg_left)}`morseTrajectoryHomologicalOrientation_neg_left`,
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation_neg_right)}`morseTrajectoryHomologicalOrientation_neg_right`:
+  reversing the orientation of an unstable manifold reverses the orientation.
 
 ## References
 
@@ -124,15 +131,17 @@ variable {F : Type u} {N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Fi
   {n : ℕ} (hF : finrank ℝ F = n + 1)
   [ChartedSpace F ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ]
 
-/-- **The orientation of the unbroken trajectories of `L(x, y)`.** Given orientations `ox` and `oy`
-of the unstable manifolds of `x` and `y` in Morse charts in which `X` is linear, the level slice
-`S = W^u(x) ∩ W^s(y) ∩ {f = c i}`, with the manifold structure of a family of linear-slice charts
-`e` modelled on a space `F` of dimension `n + 1 = ind x - ind y - 1`, is oriented by the convention
-`T W^u(x) = T S ⊕ ℝ (-X) ⊕ T W^u(y)` (`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`).
-This is its homological orientation
-(`TauCeti.Manifold.Orientation.toHomologicalOrientation`), pulled back to the unbroken trajectories
-of the trajectory space `L(x, y)` along the homeomorphism reading off their points on the level
-`c i` (`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceLevelHomeomorph`). -/
+/-- *The orientation of the unbroken trajectories of $`L(x, y)`.* Given orientations {lean}`ox` and
+{lean}`oy` of the unstable manifolds of {lean}`x` and {lean}`y` in Morse charts in which {lean}`X`
+is linear, the level slice $`S = W^u(x) \cap W^s(y) \cap \{f = c(i)\}`, with the manifold structure
+of a family of linear-slice charts {lean}`e` modelled on a space {lean}`F` of dimension
+$`n + 1 = \operatorname{ind}(x) - \operatorname{ind}(y) - 1`, is oriented by the convention
+$`T W^u(x) = T S \oplus \mathbb{R} (-X) \oplus T W^u(y)`
+({name}`TauCeti.IsAdaptedPseudoGradient.levelSliceOrientation`). This is its homological orientation
+({name}`TauCeti.Manifold.Orientation.toHomologicalOrientation`), pulled back to the unbroken
+trajectories of the trajectory space $`L(x, y)` along the homeomorphism reading off their points on
+the level {lean}`c i`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceLevelHomeomorph`). -/
 noncomputable def morseTrajectoryHomologicalOrientation :
     HomologicalOrientation ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ F (n + 1) :=
   letI := linearSliceChartedSpace e he hcover
@@ -141,10 +150,11 @@ noncomputable def morseTrajectoryHomologicalOrientation :
     oy).reindex (finCongr hF)).toHomologicalOrientation hF).comap
       (hX.morseBrokenTrajectorySpaceLevelHomeomorph i).isOpenEmbedding
 
-/-- **The local orientation at an unbroken trajectory.** Carried to the level slice along the
-homeomorphism reading off points on the level `c i`, the local orientation of
-`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation` at an unbroken trajectory
-`w` is the local orientation of the oriented level slice at the point of `w` on that level. -/
+/-- *The local orientation at an unbroken trajectory.* Carried to the level slice along the
+homeomorphism reading off points on the level {lean}`c i`, the local orientation of
+{name}`TauCeti.IsAdaptedPseudoGradient.morseTrajectoryHomologicalOrientation` at an unbroken
+trajectory {lean}`w` is the local orientation of the oriented level slice at the point of {lean}`w`
+on that level. -/
 @[simp]
 theorem localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply
     (w : ↥(hX.morseBrokenTrajectorySpaceBoundary c x y)ᶜ) :
@@ -164,16 +174,16 @@ theorem localOrientationEquiv_morseTrajectoryHomologicalOrientation_apply
     HomologicalOrientation.localOrientationEquiv_comap_apply,
     Manifold.Orientation.toHomologicalOrientation_apply]
 
-/-- Reversing the orientation of the unstable manifold of `x` reverses the orientation of the
-unbroken trajectories of `L(x, y)`. -/
+/-- Reversing the orientation of the unstable manifold of {lean}`x` reverses the orientation of the
+unbroken trajectories of $`L(x, y)`. -/
 @[simp]
 theorem morseTrajectoryHomologicalOrientation_neg_left :
     morseTrajectoryHomologicalOrientation hφx hφy e he hcover hs hi hMS hf hk (-ox) oy hF =
       -morseTrajectoryHomologicalOrientation hφx hφy e he hcover hs hi hMS hf hk ox oy hF := by
   simp [morseTrajectoryHomologicalOrientation]
 
-/-- Reversing the orientation of the unstable manifold of `y` reverses the orientation of the
-unbroken trajectories of `L(x, y)`. -/
+/-- Reversing the orientation of the unstable manifold of {lean}`y` reverses the orientation of the
+unbroken trajectories of $`L(x, y)`. -/
 @[simp]
 theorem morseTrajectoryHomologicalOrientation_neg_right :
     morseTrajectoryHomologicalOrientation hφx hφy e he hcover hs hi hMS hf hk ox (-oy) hF =

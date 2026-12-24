@@ -6,43 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Morse.PseudoGradient.Local.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits that lose little height stay close to where they start
 
-Let `f` be a Morse function on a compact boundaryless manifold and `X` a pseudo-gradient field
-adapted to `f`. Along an orbit of `X` the value of `f` decreases, and this file shows that an orbit
-starting near a point `m` cannot travel far from `m` without losing a definite amount of height.
+Let $`f` be a Morse function on a compact boundaryless manifold and $`X` a pseudo-gradient field
+adapted to $`f`. Along an orbit of $`X` the value of $`f` decreases, and this file shows that an
+orbit starting near a point $`m` cannot travel far from $`m` without losing a definite amount of
+height.
 
-* **Near a regular point** `m`, an orbit starting close to `m` and losing height at most `ε` stays
-  in a prescribed neighbourhood of `m`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_sub_le`). Indeed the orbit
-  of every point close to `m` loses height at least `ε` within a short time, during which it does
-  not leave the neighbourhood.
-* **Near a critical point** `q`, an orbit starting close to `q` stays in a prescribed neighbourhood
-  of `q` for as long as it remains above the level of `q`
-  (`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_le`), and, backwards in
-  time, for as long as it remains below that level
-  (`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_neg_mem_of_le`). In a Morse chart
-  in which `X` is linear, the coordinates of negative weight grow along the orbit; once one of them
-  is large compared with the starting point, the quadratic normal form, and so `f`, is below
-  `f q` (`TauCeti.IsAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`).
+* *Near a regular point* $`m`, an orbit starting close to $`m` and losing height at most
+  $`\varepsilon` stays in a prescribed neighbourhood of $`m`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_sub_le`). Indeed the
+  orbit of every point close to $`m` loses height at least $`\varepsilon` within a short time,
+  during which it does not leave the neighbourhood.
+* *Near a critical point* $`q`, an orbit starting close to $`q` stays in a prescribed neighbourhood
+  of $`q` for as long as it remains above the level of $`q`
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_le`), and, backwards
+  in time, for as long as it remains below that level
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_neg_mem_of_le`). In a Morse
+  chart in which $`X` is linear, the coordinates of negative weight grow along the orbit; once one
+  of them is large compared with the starting point, the quadratic normal form, and so $`f`, is
+  below $`f(q)` ({name}`TauCeti.IsAdaptedPseudoGradient.apply_flow_lt_of_le_exp_mul`).
 
 These are the local estimates behind the continuity of the parametrization of broken trajectories
-by the values of `f`.
+by the values of $`f`.
 
 ## Main results
 
-* `TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_sub_le`: near a regular
-  point, an orbit losing little height stays close.
-* `TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_le`: near a critical point,
-  an orbit staying above its level stays close.
-* `TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_neg_mem_of_le`: the same backwards
-  in time, below the level.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_sub_le`: near a
+  regular point, an orbit losing little height stays close.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_mem_of_le`: near a critical
+  point, an orbit staying above its level stays close.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.exists_mem_nhds_forall_flow_neg_mem_of_le`: the same
+  backwards in time, below the level.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1 and Chapter 3.
 -/
 
@@ -62,10 +66,10 @@ namespace IsAdaptedPseudoGradient
 
 variable (hX : IsAdaptedPseudoGradient f X)
 
-/-- **Near a regular point, an orbit losing little height stays close.** For a regular point `m`
-of `f` and a neighbourhood `U` of `m`, there are a neighbourhood `V` of `m` and `ε > 0` such that
-the orbit of every point `y` of `V` lies in `U` at every time `t ≥ 0` at which it has lost height
-at most `ε`. -/
+/-- *Near a regular point, an orbit losing little height stays close.* For a regular point {lean}`m`
+of {lean}`f` and a neighbourhood {lean}`U` of {lean}`m`, there are a neighbourhood $`V` of {lean}`m`
+and $`\varepsilon > 0` such that the orbit of every point $`y` of $`V` lies in {lean}`U` at every
+time $`t \ge 0` at which it has lost height at most $`\varepsilon`. -/
 theorem exists_mem_nhds_forall_flow_mem_of_sub_le {m : M}
     (hm : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f m ≠ 0) {U : Set M} (hU : U ∈ 𝓝 m) :
     ∃ V ∈ 𝓝 m, ∃ ε > 0, ∀ y ∈ V, ∀ t, 0 ≤ t → f y - f (hX.flow t y) ≤ ε →
@@ -111,9 +115,9 @@ variable {q : M} (φ : MorseChart E f q)
   (hyR : ‖φ.coord (φ.toChart y)‖ < R / (4 * (Module.finrank ℝ E + 1)))
 include hφ hRT hy hyR
 
-/-- Starting with coordinates small compared with `R`, an orbit of a pseudo-gradient that is linear
-in the Morse chart `φ` is, at every time `t ≥ 0` at which it is still above the level of `q`, the
-linear orbit, and its coordinates have size less than `R`. -/
+/-- Starting with coordinates small compared with {lean}`R`, an orbit of a pseudo-gradient that is
+linear in the Morse chart {lean}`φ` is, at every time $`t \ge 0` at which it is still above the
+level of {lean}`q`, the linear orbit, and its coordinates have size less than {lean}`R`. -/
 private theorem flow_eq_linearFlow_of_le {t : ℝ} (ht : 0 ≤ t) (hlev : f q ≤ f (hX.flow t y)) :
     ‖φ.linearFlow t (φ.coord (φ.toChart y))‖ < R ∧
       hX.flow t y = φ.toChart.symm (φ.coord.symm (φ.linearFlow t (φ.coord (φ.toChart y)))) := by
@@ -127,10 +131,10 @@ private theorem flow_eq_linearFlow_of_le {t : ℝ} (ht : 0 ≤ t) (hlev : f q �
 
 end Chart
 
-/-- **Near a critical point, an orbit staying above its level stays close.** For a critical point
-`q` of `f` and a neighbourhood `U` of `q`, there is a neighbourhood `V` of `q` such that the orbit
-of every point `y` of `V` lies in `U` at every time `t ≥ 0` at which it is still at height at least
-`f q`. -/
+/-- *Near a critical point, an orbit staying above its level stays close.* For a critical point
+{lean}`q` of {lean}`f` and a neighbourhood {lean}`U` of {lean}`q`, there is a neighbourhood $`V` of
+{lean}`q` such that the orbit of every point $`y` of $`V` lies in {lean}`U` at every time $`t \ge 0`
+at which it is still at height at least {lean}`f q`. -/
 theorem exists_mem_nhds_forall_flow_mem_of_le {q : M} (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0)
     {U : Set M} (hU : U ∈ 𝓝 q) :
     ∃ V ∈ 𝓝 q, ∀ y ∈ V, ∀ t, 0 ≤ t → f q ≤ f (hX.flow t y) → hX.flow t y ∈ U := by
@@ -158,10 +162,10 @@ theorem exists_mem_nhds_forall_flow_mem_of_le {q : M} (hq : mfderiv 𝓘(ℝ, E)
   rw [hflow]
   exact hρU (mem_ball_zero_iff.2 (hnorm.trans_le (min_le_right _ _)))
 
-/-- **Near a critical point, an orbit staying below its level stays close backwards in time.** For
-a critical point `q` of `f` and a neighbourhood `U` of `q`, there is a neighbourhood `V` of `q` such
-that the orbit of every point `y` of `V` lies in `U` at every time `-t ≤ 0` at which it is still at
-height at most `f q`. -/
+/-- *Near a critical point, an orbit staying below its level stays close backwards in time.* For a
+critical point {lean}`q` of {lean}`f` and a neighbourhood {lean}`U` of {lean}`q`, there is a
+neighbourhood $`V` of {lean}`q` such that the orbit of every point $`y` of $`V` lies in {lean}`U` at
+every time $`-t \le 0` at which it is still at height at most {lean}`f q`. -/
 theorem exists_mem_nhds_forall_flow_neg_mem_of_le (hf : IsMorse 𝓘(ℝ, E) f) {q : M}
     (hq : mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f q = 0) {U : Set M} (hU : U ∈ 𝓝 q) :
     ∃ V ∈ 𝓝 q, ∀ y ∈ V, ∀ t, 0 ≤ t → f (hX.flow (-t) y) ≤ f q → hX.flow (-t) y ∈ U := by

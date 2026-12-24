@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.Morse.Boundary.Diffeomorph
 public import TauCeti.Geometry.Manifold.Morse.Boundary.FundamentalChain
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of orientation data pulled back along a diffeomorphism
 
-Let `σ : M → M'` be a diffeomorphism between compact boundaryless manifolds, `f` and `f'` Morse
-functions with `f' ∘ σ = f`, and `X`, `X'` pseudo-gradients adapted to `f` and `f'` which `σ`
-intertwines. Orientation data `𝔬'` for `(f', X')` pull back to orientation data for `(f, X)`
-(`TauCeti.MorseOrientation.pullback`). This file compares the signs of the integral Morse complex
-for the two:
+Let $`\sigma : M \to M'` be a diffeomorphism between compact boundaryless manifolds, $`f` and $`f'`
+Morse functions with $`f' \circ \sigma = f`, and $`X`, $`X'` pseudo-gradients adapted to $`f` and
+$`f'` which $`\sigma` intertwines. Orientation data $`\mathfrak{o}'` for $`(f', X')` pull back to
+orientation data for $`(f, X)` ({name}`TauCeti.MorseOrientation.pullback`). This file compares the
+signs of the integral Morse complex for the two:
 
-* the augmentation signs agree (`TauCeti.MorseOrientation.augmentationSign_pullback`), so the
-  bijection of critical points induced by `σ` intertwines the augmentations
-  (`TauCeti.MorseOrientation.signedMorseAugmentation_comp_domLCongr`);
-* the fundamental signs agree when `σ` preserves the orientations of the manifolds
-  (`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_pullback`): the derivative of `σ` carries the
-  unstable frames of the pullback to those of `X'`.
+* the augmentation signs agree ({forward}`TauCeti.MorseOrientation.augmentationSign_pullback`), so
+  the bijection of critical points induced by $`\sigma` intertwines the augmentations
+  ({forward}`TauCeti.MorseOrientation.signedMorseAugmentation_comp_domLCongr`);
+* the fundamental signs agree when $`\sigma` preserves the orientations of the manifolds
+  ({forward}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_pullback`): the derivative of $`\sigma`
+  carries the unstable frames of the pullback to those of $`X'`.
 
 ## Main results
 
-* `TauCeti.MorseOrientation.augmentationSign_pullback`: augmentation signs pull back.
-* `TauCeti.MorseOrientation.signedMorseAugmentation_comp_domLCongr`: the augmentations are natural
-  under diffeomorphisms.
-* `TauCeti.IsAdaptedPseudoGradient.fundamentalSign_pullback`: fundamental signs pull back along
-  orientation-preserving diffeomorphisms.
+* {forward}`TauCeti.MorseOrientation.augmentationSign_pullback`: augmentation signs pull back.
+* {forward}`TauCeti.MorseOrientation.signedMorseAugmentation_comp_domLCongr`: the augmentations are
+  natural under diffeomorphisms.
+* {forward}`TauCeti.IsAdaptedPseudoGradient.fundamentalSign_pullback`: fundamental signs pull back
+  along orientation-preserving diffeomorphisms.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §2.3 (orientations of the descending manifolds).
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 4 (the Morse complex with integer coefficients).
 -/
 
@@ -61,8 +64,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] [IsManifold 𝓘(ℝ, E) ∞ M']
   [CompactSpace M'] [T2Space M'] in
-/-- **Augmentation signs pull back.** The augmentation sign of the orientation data pulled back
-along `σ` at a critical point `p` is the augmentation sign of `𝔬'` at `σ p`. -/
+/-- *Augmentation signs pull back.* The augmentation sign of the orientation data pulled back along
+{lean}`σ` at a critical point {lean}`p` is the augmentation sign of {lean}`𝔬'` at {lean}`σ p`. -/
 @[simp]
 theorem MorseOrientation.augmentationSign_pullback (p : criticalPoints 𝓘(ℝ, E) f) :
     (𝔬'.pullback hf hσX).augmentationSign p =
@@ -86,9 +89,9 @@ theorem MorseOrientation.augmentationSign_pullback (p : criticalPoints 𝓘(ℝ,
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] [IsManifold 𝓘(ℝ, E) ∞ M']
   [CompactSpace M'] [T2Space M'] in
-/-- **The augmentations are natural**: the bijection between the critical points of `f` and of
-`f'` induced by `σ` intertwines the augmentation of the pulled-back orientation data with that of
-`𝔬'`, over every ring of coefficients. -/
+/-- *The augmentations are natural*: the bijection between the critical points of {lean}`f` and of
+{lean}`f'` induced by {lean}`σ` intertwines the augmentation of the pulled-back orientation data
+with that of {lean}`𝔬'`, over every ring of coefficients. -/
 theorem MorseOrientation.signedMorseAugmentation_comp_domLCongr (R : Type*) [Ring R] :
     𝔬'.signedMorseAugmentation R ∘ₗ
         (Finsupp.domLCongr (criticalPointsEquivOfComp hf)).toLinearMap =
@@ -98,11 +101,12 @@ theorem MorseOrientation.signedMorseAugmentation_comp_domLCongr (R : Type*) [Rin
 
 variable {hX : IsAdaptedPseudoGradient f X} {hX' : IsAdaptedPseudoGradient f' X'}
 
-/-- **Fundamental signs pull back along orientation-preserving diffeomorphisms.** If `σ` carries the
-orientation `oM` of `M` to the orientation `oM'` of `M'` at a critical point `p` of `f`, the
-fundamental sign of the orientation data pulled back along `σ` at `p`, for `oM`, is the fundamental
-sign of `𝔬'` at `σ p`, for `oM'`: the derivative of `σ` at `p` carries the unstable frame of the
-pullback at `p` to the unstable frame of `X'` at `σ p`. -/
+/-- *Fundamental signs pull back along orientation-preserving diffeomorphisms.* If {lean}`σ` carries
+the orientation {lean}`oM` of {lean}`M` to the orientation {lean}`oM'` of {lean}`M'` at a critical
+point {lean}`p` of {lean}`f`, the fundamental sign of the orientation data pulled back along
+{lean}`σ` at {lean}`p`, for {lean}`oM`, is the fundamental sign of {lean}`𝔬'` at {lean}`σ p`, for
+{lean}`oM'`: the derivative of {lean}`σ` at {lean}`p` carries the unstable frame of the pullback at
+{lean}`p` to the unstable frame of {lean}`X'` at {lean}`σ p`. -/
 theorem IsAdaptedPseudoGradient.fundamentalSign_pullback (hf' : IsMorse 𝓘(ℝ, E) f')
     (oM : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
     (oM' : Manifold.Orientation 𝓘(ℝ, E) M' (Fin (finrank ℝ E))) {p : criticalPoints 𝓘(ℝ, E) f}

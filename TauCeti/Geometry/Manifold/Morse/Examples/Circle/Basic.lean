@@ -13,55 +13,64 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Algebra.AddCircle
 import TauCeti.Analysis.Calculus.Morse.OneDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morse and non-Morse functions on the circle
 
-On the circle `S¹ = AddCircle (2π)`, explicit trigonometric functions test the two halves of the
-genericity of Morse functions: the Morse functions are dense, but not every function is Morse; and
-they are open in the `C²` topology, but not in the `C¹` topology.
+On the circle $`S^1 =` {lean}`AddCircle (2 * Real.pi)`, explicit trigonometric functions test the
+two halves of the genericity of Morse functions: the Morse functions are dense, but not every
+function is Morse; and they are open in the $`C^2` topology, but not in the $`C^1` topology.
 
-* **A degenerate function approximated by Morse functions.** For `ε : ℝ` let
-  `f_ε(θ) = cos³ θ + ε cos θ` (`TauCeti.circleCubicCos`). Its derivative is
-  `f_ε'(θ) = -sin θ (3 cos² θ + ε)` and its second derivative
-  `f_ε''(θ) = cos θ (6 sin² θ - 3 cos² θ - ε)`. For `ε = 0` the points `θ = ±π/2`, where
-  `cos θ = 0`, are critical with `f_0'' = 0`, so `f_0` is not Morse
-  (`TauCeti.mem_criticalPoints_circleCubicCos_zero_and_not_isManifoldNondegenerateCriticalPoint`).
-  In fact `f_ε` is Morse exactly when `ε ≠ 0` and `ε ≠ -3` (`TauCeti.isMorse_circleCubicCos_iff`);
-  at `ε = -3` the point `θ = 0` degenerates. So `f_ε` is Morse for every small `ε ≠ 0`
-  (`TauCeti.eventually_isMorse_circleCubicCos`), while the family depends continuously on `ε` in
-  the `C^∞` topology (`TauCeti.continuous_circleCubicCos`): the degenerate function `f_0` is a
-  limit of Morse functions.
-* **Openness in `C²`.** The cosine `θ ↦ cos θ` (`TauCeti.circleCos`) is Morse
-  (`TauCeti.isMorse_circleCos`), so by the openness theorem
-  `TauCeti.eventually_forall_isManifoldNondegenerateCriticalPoint` every function `C²`-close to it
-  has only nondegenerate critical points
-  (`TauCeti.eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint`). Explicitly,
-  this holds for `cos + h` as soon as `h'² + h''² < 1` everywhere
-  (`TauCeti.isManifoldNondegenerateCriticalPoint_circleCos_add_lift`): at a critical point
-  `sin θ = h'(θ)`, and `cos θ = h''(θ)` would force `1 = h'² + h''²`.
-* **Failure of openness in `C¹`.** The functions
-  `g_N(θ) = cos θ + (1 - cos (N θ)) / N²` (`TauCeti.circleCosRipple`) satisfy
-  `|g_N - cos| ≤ 2 / N²` and `|g_N' - cos'| ≤ 1 / N`, so they tend to the cosine in the `C¹`
-  topology (`TauCeti.tendsto_circleCosRipple`). But `g_N'(0) = 0` and
-  `g_N''(0) = -1 + 1 = 0`, so each `g_N`, `N ≠ 0`, has a degenerate critical point at `0`
-  (`TauCeti.zero_mem_criticalPoints_circleCosRipple_and_not_isManifoldNondegenerateCriticalPoint`).
-  Hence no `C¹` neighbourhood of the cosine consists of functions with only nondegenerate critical
-  points (`TauCeti.not_eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint`):
-  openness of the Morse condition needs the `C^k` topology with `k ≥ 2`.
+* *A degenerate function approximated by Morse functions.* For $`\varepsilon : \mathbb{R}` let
+  $`f_{\varepsilon}(\theta) = \cos^3 \theta + \varepsilon \cos \theta`
+  ({forward}`TauCeti.circleCubicCos`). Its derivative is
+  $`f_{\varepsilon}'(\theta) = -\sin(\theta, 3 \cos^2 \theta + \varepsilon)` and its second
+  derivative
+  $`f_{\varepsilon}''(\theta) = \cos(\theta, 6 \sin^2 \theta - 3 \cos^2 \theta - \varepsilon)`. For
+  $`\varepsilon = 0` the points $`\theta = \pm\pi/2`, where $`\cos \theta = 0`, are critical with
+  $`f_0'' = 0`, so $`f_0` is not Morse
+  ({forward}`TauCeti.mem_criticalPoints_circleCubicCos_zero_and_not_isManifoldNondegenerateCriticalPoint`).
+  In fact $`f_{\varepsilon}` is Morse exactly when $`\varepsilon \ne 0` and $`\varepsilon \ne -3`
+  ({forward}`TauCeti.isMorse_circleCubicCos_iff`); at $`\varepsilon = -3` the point $`\theta = 0`
+  degenerates. So $`f_{\varepsilon}` is Morse for every small $`\varepsilon \ne 0`
+  ({forward}`TauCeti.eventually_isMorse_circleCubicCos`), while the family depends continuously on
+  $`\varepsilon` in the $`C^{\infty}` topology ({forward}`TauCeti.continuous_circleCubicCos`): the
+  degenerate function $`f_0` is a limit of Morse functions.
+* *Openness in $`C^2`.* The cosine $`\theta \mapsto \cos \theta` ({forward}`TauCeti.circleCos`) is
+  Morse ({forward}`TauCeti.isMorse_circleCos`), so by the openness theorem
+  {name}`TauCeti.eventually_forall_isManifoldNondegenerateCriticalPoint` every function $`C^2`-close
+  to it has only nondegenerate critical points
+  ({forward}`TauCeti.eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint`).
+  Explicitly, this holds for $`\cos + h` as soon as $`h'^2 + h''^2 < 1` everywhere
+  ({forward}`TauCeti.isManifoldNondegenerateCriticalPoint_circleCos_add_lift`): at a critical point
+  $`\sin \theta = h'(\theta)`, and $`\cos \theta = h''(\theta)` would force $`1 = h'^2 + h''^2`.
+* *Failure of openness in $`C^1`.* The functions
+  $`g_N(\theta) = \cos \theta + (1 - \cos(N(\theta))) / N^2` ({forward}`TauCeti.circleCosRipple`)
+  satisfy $`|g_N - \cos| \le 2 / N^2` and $`|g_N' - \cos'| \le 1 / N`, so they tend to the cosine in
+  the $`C^1` topology ({forward}`TauCeti.tendsto_circleCosRipple`). But $`g_N'(0) = 0` and
+  $`g_N''(0) = -1 + 1 = 0`, so each $`g_N`, $`N \ne 0`, has a degenerate critical point at $`0`
+  ({forward}`TauCeti.zero_mem_criticalPoints_circleCosRipple_and_not_isManifoldNondegenerateCriticalPoint`).
+  Hence no $`C^1` neighbourhood of the cosine consists of functions with only nondegenerate critical
+  points
+  ({forward}`TauCeti.not_eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint`):
+  openness of the Morse condition needs the $`C^k` topology with $`k \ge 2`.
 
-The cosine itself is the height function of the circle. Its critical points are its maximum `0`
-and its minimum `π` (`TauCeti.mem_criticalPoints_circleCos_iff`), labelled as critical points by
-`TauCeti.circleCosMaxCrit` and `TauCeti.circleCosMinCrit`, of Morse indices `1` and `0`
-(`TauCeti.manifoldMorseIndex_circleCos_zero`, `TauCeti.manifoldMorseIndex_circleCos_pi`), and
-a point at which it takes the value `a ∈ [-1, 1]` is `± arccos a`
-(`TauCeti.eq_or_eq_neg_arccos_of_circleCos_eq`). Its differential at the class of `t` is
-multiplication by `-sin t` (`TauCeti.mvfderiv_circleCos_coe`).
+The cosine itself is the height function of the circle. Its critical points are its maximum $`0` and
+its minimum $`\pi` ({forward}`TauCeti.mem_criticalPoints_circleCos_iff`), labelled as critical
+points by {forward}`TauCeti.circleCosMaxCrit` and {forward}`TauCeti.circleCosMinCrit`, of Morse
+indices $`1` and $`0` ({forward}`TauCeti.manifoldMorseIndex_circleCos_zero`,
+{forward}`TauCeti.manifoldMorseIndex_circleCos_pi`), and a point at which it takes the value
+$`a \in [-1, 1]` is $`\pm \operatorname{arccos}(a)`
+({forward}`TauCeti.eq_or_eq_neg_arccos_of_circleCos_eq`). Its differential at the class of $`t` is
+multiplication by $`-\sin t` ({forward}`TauCeti.mvfderiv_circleCos_coe`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
-  Chapter 6, §1, where Morse functions are shown to form a dense open set in `C^r` for `r ≥ 2`.
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
+  Chapter 6, §1, where Morse functions are shown to form a dense open set in $`C^r` for $`r \ge 2`.
 -/
 
 public section
@@ -75,7 +84,7 @@ local instance morseExamplesCircleTwoPiPos : Fact (0 < 2 * π) := ⟨two_pi_pos�
 
 /-! ### The cosine -/
 
-/-- The cosine `θ ↦ cos θ` on the circle `AddCircle (2π)`. -/
+/-- The cosine $`\theta \mapsto \cos \theta` on the circle {lean}`AddCircle (2 * π)`. -/
 noncomputable def circleCos : AddCircle (2 * π) → ℝ :=
   cos_periodic.lift
 
@@ -87,7 +96,7 @@ theorem circleCos_coe (θ : ℝ) : circleCos θ = cos θ :=
 theorem contMDiff_circleCos {n : ℕ∞ω} : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n circleCos :=
   cos_periodic.contMDiff_lift contDiff_cos
 
-/-- **The cosine is a Morse function on the circle**, with critical points `0` and `π`. -/
+/-- *The cosine is a Morse function on the circle*, with critical points $`0` and $`\pi`. -/
 theorem isMorse_circleCos : IsMorse 𝓘(ℝ) circleCos := by
   rw [circleCos, cos_periodic.isMorse_lift_iff contDiff_cos]
   intro θ hθ
@@ -98,39 +107,40 @@ theorem isMorse_circleCos : IsMorse 𝓘(ℝ) circleCos := by
 
 /-! ### Values, level sets and critical points of the cosine -/
 
-/-- A point of the circle at which the cosine takes the value `a ∈ [-1, 1]` is `± arccos a`. -/
+/-- A point of the circle at which the cosine takes the value $`a \in [-1, 1]` is
+$`\pm \operatorname{arccos}(a)`. -/
 theorem eq_or_eq_neg_arccos_of_circleCos_eq {x : AddCircle (2 * π)} {a : ℝ}
     (hx : circleCos x = a) (ha₁ : -1 ≤ a) (ha₂ : a ≤ 1) :
     x = (Real.arccos a : ℝ) ∨ x = (-Real.arccos a : ℝ) :=
   Real.Angle.cos_eq_real_cos_iff_eq_or_eq_neg.1 (hx.trans (Real.cos_arccos ha₁ ha₂).symm)
 
-/-- The cosine takes its maximum `1` at `0`. -/
+/-- The cosine takes its maximum $`1` at $`0`. -/
 @[simp]
 theorem circleCos_zero : circleCos 0 = 1 :=
   Real.Angle.cos_zero
 
-/-- The cosine takes its minimum `-1` at `π`. -/
+/-- The cosine takes its minimum $`-1` at $`\pi`. -/
 theorem circleCos_pi : circleCos ((π : ℝ) : AddCircle (2 * π)) = -1 :=
   Real.Angle.cos_coe_pi
 
-/-- The cosine on the circle is at least `-1`. -/
+/-- The cosine on the circle is at least $`-1`. -/
 theorem neg_one_le_circleCos (x : AddCircle (2 * π)) : -1 ≤ circleCos x := by
   induction x using QuotientAddGroup.induction_on with
   | H t => rw [circleCos_coe]; exact neg_one_le_cos t
 
-/-- The cosine on the circle is at most `1`. -/
+/-- The cosine on the circle is at most $`1`. -/
 theorem circleCos_le_one (x : AddCircle (2 * π)) : circleCos x ≤ 1 := by
   induction x using QuotientAddGroup.induction_on with
   | H t => rw [circleCos_coe]; exact cos_le_one t
 
-/-- The cosine on the circle takes its maximum `1` only at `0`. -/
+/-- The cosine on the circle takes its maximum $`1` only at $`0`. -/
 @[simp]
 theorem circleCos_eq_one_iff {x : AddCircle (2 * π)} : circleCos x = 1 ↔ x = 0 := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ hx ▸ circleCos_zero⟩
   rcases eq_or_eq_neg_arccos_of_circleCos_eq hx (by norm_num) le_rfl with h | h <;>
     simpa [arccos_one] using h
 
-/-- The cosine on the circle takes its minimum `-1` only at `π`. -/
+/-- The cosine on the circle takes its minimum $`-1` only at $`\pi`. -/
 @[simp]
 theorem circleCos_eq_neg_one_iff {x : AddCircle (2 * π)} : circleCos x = -1 ↔ x = (π : ℝ) := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ hx ▸ circleCos_pi⟩
@@ -141,7 +151,8 @@ theorem circleCos_eq_neg_one_iff {x : AddCircle (2 * π)} : circleCos x = -1 ↔
     congr 1
     ring
 
-/-- **The critical points of the cosine on the circle** are its maximum `0` and its minimum `π`. -/
+/-- *The critical points of the cosine on the circle* are its maximum $`0` and its minimum $`\pi`.
+-/
 theorem mem_criticalPoints_circleCos_iff {x : AddCircle (2 * π)} :
     x ∈ criticalPoints 𝓘(ℝ) circleCos ↔ x = 0 ∨ x = (π : ℝ) := by
   have hlift : circleCos = Real.cos_periodic.lift := funext fun x ↦ by
@@ -167,28 +178,29 @@ theorem mem_criticalPoints_circleCos_iff {x : AddCircle (2 * π)} :
       rw [show φ = ((2 * k + 1 : ℤ) : ℝ) * π by push_cast; rw [zsmul_eq_mul] at hk; linarith,
         Real.sin_int_mul_pi]
 
-/-- The points of the circle at which the differential of the cosine vanishes are `0` and `π`. -/
+/-- The points of the circle at which the differential of the cosine vanishes are $`0` and $`\pi`.
+-/
 theorem mfderiv_circleCos_eq_zero_iff {x : AddCircle (2 * π)} :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) circleCos x = 0 ↔ x = 0 ∨ x = (π : ℝ) :=
   mem_criticalPoints_iff_mfderiv_eq_zero.symm.trans mem_criticalPoints_circleCos_iff
 
-/-- The differential of the cosine vanishes at its maximum `0`. -/
+/-- The differential of the cosine vanishes at its maximum $`0`. -/
 @[simp]
 theorem mfderiv_circleCos_zero : mfderiv 𝓘(ℝ) 𝓘(ℝ) circleCos 0 = 0 :=
   mem_criticalPoints_iff_mfderiv_eq_zero.1 (mem_criticalPoints_circleCos_iff.2 (.inl rfl))
 
-/-- The differential of the cosine vanishes at its minimum `π`. -/
+/-- The differential of the cosine vanishes at its minimum $`\pi`. -/
 @[simp]
 theorem mfderiv_circleCos_pi : mfderiv 𝓘(ℝ) 𝓘(ℝ) circleCos ((π : ℝ)) = 0 :=
   mem_criticalPoints_iff_mfderiv_eq_zero.1 (mem_criticalPoints_circleCos_iff.2 (.inr rfl))
 
 -- The bodies are exposed so that objects indexed by these critical points, such as spaces of
 -- trajectories between them, are by definition those of the points `0` and `π` of the circle.
-/-- The maximum `0` of the cosine, as a critical point. -/
+/-- The maximum $`0` of the cosine, as a critical point. -/
 @[expose] noncomputable def circleCosMaxCrit : criticalPoints 𝓘(ℝ) circleCos :=
   ⟨0, mem_criticalPoints_circleCos_iff.2 (.inl rfl)⟩
 
-/-- The minimum `π` of the cosine, as a critical point. -/
+/-- The minimum $`\pi` of the cosine, as a critical point. -/
 @[expose] noncomputable def circleCosMinCrit : criticalPoints 𝓘(ℝ) circleCos :=
   ⟨(π : ℝ), mem_criticalPoints_circleCos_iff.2 (.inr rfl)⟩
 
@@ -213,28 +225,29 @@ theorem eq_circleCosMaxCrit_or_eq_circleCosMinCrit (x : criticalPoints 𝓘(ℝ)
 theorem circleCosMaxCrit_ne_circleCosMinCrit : circleCosMaxCrit ≠ circleCosMinCrit :=
   fun h ↦ Real.Angle.pi_ne_zero (congrArg Subtype.val h).symm
 
-/-- A function on the critical points of the cosine takes its value at the maximum `0` at every
-critical point other than the minimum `π`. -/
+/-- A function on the critical points of the cosine takes its value at the maximum $`0` at every
+critical point other than the minimum $`\pi`. -/
 theorem apply_eq_of_ne_circleCosMinCrit {α : Type*} {f : criticalPoints 𝓘(ℝ) circleCos → α}
     {a : α} (hmax : f circleCosMaxCrit = a) {x : criticalPoints 𝓘(ℝ) circleCos}
     (hx : x ≠ circleCosMinCrit) : f x = a :=
   (congrArg f ((eq_circleCosMaxCrit_or_eq_circleCosMinCrit x).resolve_right hx)).trans hmax
 
-/-- The minimum `π` of the cosine is its least value on the circle. -/
+/-- The minimum $`\pi` of the cosine is its least value on the circle. -/
 theorem circleCos_circleCosMinCrit_le (x : AddCircle (2 * π)) :
     circleCos circleCosMinCrit ≤ circleCos x := by
   rw [coe_circleCosMinCrit, circleCos_pi]
   exact neg_one_le_circleCos x
 
-/-- **The differential of the cosine on the circle.** At the class of `t`, the tangent line of the
-circle being read as `ℝ` through the local real lifts, it is multiplication by `-sin t`. -/
+/-- *The differential of the cosine on the circle.* At the class of {lean}`t`, the tangent line of
+the circle being read as $`\mathbb{R}` through the local real lifts, it is multiplication by
+$`-\sin t`. -/
 theorem mvfderiv_circleCos_coe (t : ℝ) :
     mvfderiv 𝓘(ℝ) circleCos (t : AddCircle (2 * π)) = (1 : ℝ →L[ℝ] ℝ).smulRight (-sin t) :=
   AddCircle.mvfderiv_eq_smulRight_of_hasDerivAt <| by
     simpa only [Function.comp_def, circleCos_coe] using hasDerivAt_cos t
 
-/-- The Morse index of the cosine at a point is the Morse index of `cos` at the image of the point
-in its preferred chart, near which the cosine reads as `cos`. -/
+/-- The Morse index of the cosine at a point is the Morse index of {name}`cos` at the image of the
+point in its preferred chart, near which the cosine reads as {name}`cos`. -/
 private theorem manifoldMorseIndex_circleCos_eq (x : AddCircle (2 * π)) :
     manifoldMorseIndex 𝓘(ℝ) circleCos x = morseIndex cos (extChartAt 𝓘(ℝ) x x) := by
   refine (manifoldMorseIndex_def ..).trans (morseIndex_congr_of_eventuallyEq ?_)
@@ -249,7 +262,7 @@ private theorem cos_extChartAt_self (x : AddCircle (2 * π)) :
     cos (extChartAt 𝓘(ℝ) x x) = circleCos x := by
   rw [← circleCos_coe, AddCircle.coe_extChartAt_self]
 
-/-- **The maximum `0` of the cosine has Morse index `1`.** -/
+/-- *The maximum $`0` of the cosine has Morse index $`1`.* -/
 @[simp]
 theorem manifoldMorseIndex_circleCos_zero : manifoldMorseIndex 𝓘(ℝ) circleCos 0 = 1 := by
   rw [manifoldMorseIndex_circleCos_eq]
@@ -257,7 +270,7 @@ theorem manifoldMorseIndex_circleCos_zero : manifoldMorseIndex 𝓘(ℝ) circleC
   rw [iteratedDeriv_two_cos, cos_extChartAt_self, circleCos_zero]
   norm_num
 
-/-- **The minimum `π` of the cosine has Morse index `0`**, as every interior local minimum. -/
+/-- *The minimum $`\pi` of the cosine has Morse index $`0`*, as every interior local minimum. -/
 @[simp]
 theorem manifoldMorseIndex_circleCos_pi :
     manifoldMorseIndex 𝓘(ℝ) circleCos ((π : ℝ) : AddCircle (2 * π)) = 0 :=
@@ -275,9 +288,9 @@ theorem manifoldMorseIndex_circleCosMaxCrit_eq_add_one :
 
 /-! ### Stability of the cosine -/
 
-/-- **Explicit `C²` stability of the cosine.** If `h` is a `2π`-periodic `C²` function with
-`h'(θ)² + h''(θ)² < 1` for every `θ`, then every critical point of `cos + h` on the circle is
-nondegenerate. -/
+/-- *Explicit $`C^2` stability of the cosine.* If {lean}`h` is a $`2\pi`-periodic $`C^2` function
+with $`h'(\theta)^2 + h''(\theta)^2 < 1` for every $`\theta`, then every critical point of
+$`\cos + h` on the circle is nondegenerate. -/
 theorem isManifoldNondegenerateCriticalPoint_circleCos_add_lift {h : ℝ → ℝ}
     (hh : Periodic h (2 * π)) (h₂ : ContDiff ℝ 2 h)
     (hb : ∀ θ, deriv h θ ^ 2 + iteratedDeriv 2 h θ ^ 2 < 1) {x : AddCircle (2 * π)}
@@ -308,8 +321,8 @@ theorem isManifoldNondegenerateCriticalPoint_circleCos_add_lift {h : ℝ → ℝ
   rw [h₁, hcos₂, sin_sq_add_cos_sq] at this
   exact lt_irrefl _ this
 
-/-- **Openness of the Morse condition near the cosine in `C^n`, `n ≥ 2`.** Every `C^n` function
-close enough to the cosine in the weak Whitney `C^n` topology has only nondegenerate critical
+/-- *Openness of the Morse condition near the cosine in $`C^n`, $`n \ge 2`.* Every $`C^n` function
+close enough to the cosine in the weak Whitney $`C^n` topology has only nondegenerate critical
 points. -/
 theorem eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint {n : ℕ∞ω}
     (hn : 2 ≤ n) :
@@ -319,13 +332,14 @@ theorem eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint {n
   simpa using eventually_forall_isManifoldNondegenerateCriticalPoint
     (f := ⟨circleCos, contMDiff_circleCos⟩) hn isCompact_univ h
 
-/-! ### The cubic family `cos³ θ + ε cos θ` -/
+/-! ### The cubic family $`\cos^3 \theta + \varepsilon \cos \theta` -/
 
 private theorem periodic_cubicCos (ε : ℝ) :
     Periodic (fun θ ↦ cos θ ^ 3 + ε * cos θ) (2 * π) :=
   fun θ ↦ by simp only [cos_add_two_pi]
 
-/-- The function `θ ↦ cos³ θ + ε cos θ` on the circle `AddCircle (2π)`. -/
+/-- The function $`\theta \mapsto \cos^3 \theta + \varepsilon \cos \theta` on the circle
+{lean}`AddCircle (2 * π)`. -/
 noncomputable def circleCubicCos (ε : ℝ) : AddCircle (2 * π) → ℝ :=
   (periodic_cubicCos ε).lift
 
@@ -340,7 +354,8 @@ private theorem contDiff_cubicCos (ε : ℝ) {n : ℕ∞ω} :
     ContDiff ℝ n fun θ ↦ cos θ ^ 3 + ε * cos θ :=
   (contDiff_cos.pow 3).add (contDiff_const.mul contDiff_cos)
 
-/-- The functions `θ ↦ cos³ θ + ε cos θ` on the circle are analytic. -/
+/-- The functions $`\theta \mapsto \cos^3 \theta + \varepsilon \cos \theta` on the circle are
+analytic. -/
 theorem contMDiff_circleCubicCos (ε : ℝ) {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ) n (circleCubicCos ε) :=
   (circleCubicCos_eq ε) ▸ (periodic_cubicCos ε).contMDiff_lift (contDiff_cubicCos ε)
@@ -363,25 +378,25 @@ private theorem iteratedDeriv_two_cubicCos (ε θ : ℝ) :
   norm_num
   ring
 
-/-- The class of `θ` is a critical point of `cos³ + ε cos` exactly when
-`sin θ (3 cos² θ + ε) = 0`. -/
+/-- The class of {lean}`θ` is a critical point of $`\cos^3 + \varepsilon \cos` exactly when
+$`\sin(\theta, 3 \cos^2 \theta + \varepsilon) = 0`. -/
 theorem coe_mem_criticalPoints_circleCubicCos_iff (ε θ : ℝ) :
     (θ : AddCircle (2 * π)) ∈ criticalPoints 𝓘(ℝ) (circleCubicCos ε) ↔
       sin θ * (3 * cos θ ^ 2 + ε) = 0 := by
   rw [circleCubicCos_eq, (periodic_cubicCos ε).coe_mem_criticalPoints_lift_iff, deriv_cubicCos,
     neg_eq_zero]
 
-/-- The class of `θ` is a nondegenerate critical point of `cos³ + ε cos` exactly when
-`sin θ (3 cos² θ + ε) = 0` and the second derivative `cos θ (6 sin² θ - 3 cos² θ - ε)` does not
-vanish. -/
+/-- The class of {lean}`θ` is a nondegenerate critical point of $`\cos^3 + \varepsilon \cos` exactly
+when $`\sin(\theta, 3 \cos^2 \theta + \varepsilon) = 0` and the second derivative
+$`\cos(\theta, 6 \sin^2 \theta - 3 \cos^2 \theta - \varepsilon)` does not vanish. -/
 theorem isManifoldNondegenerateCriticalPoint_circleCubicCos_coe_iff (ε θ : ℝ) :
     IsManifoldNondegenerateCriticalPoint 𝓘(ℝ) (circleCubicCos ε) (θ : AddCircle (2 * π)) ↔
       sin θ * (3 * cos θ ^ 2 + ε) = 0 ∧ cos θ * (6 * sin θ ^ 2 - 3 * cos θ ^ 2 - ε) ≠ 0 := by
   rw [circleCubicCos_eq, (periodic_cubicCos ε).isManifoldNondegenerateCriticalPoint_lift_coe_iff
     (contDiff_cubicCos ε).contDiffAt, deriv_cubicCos, neg_eq_zero, iteratedDeriv_two_cubicCos]
 
-/-- **`cos³` is not a Morse function on the circle.** The points `θ` with `cos θ = 0`, namely
-`θ = ±π/2`, are degenerate critical points of `θ ↦ cos³ θ`. -/
+/-- *$`\cos^3` is not a Morse function on the circle.* The points {lean}`θ` with {lean}`cos θ = 0`,
+namely $`\theta = \pm\pi/2`, are degenerate critical points of $`\theta \mapsto \cos^3 \theta`. -/
 theorem mem_criticalPoints_circleCubicCos_zero_and_not_isManifoldNondegenerateCriticalPoint
     {θ : ℝ} (hθ : cos θ = 0) :
     (θ : AddCircle (2 * π)) ∈ criticalPoints 𝓘(ℝ) (circleCubicCos 0) ∧
@@ -390,8 +405,9 @@ theorem mem_criticalPoints_circleCubicCos_zero_and_not_isManifoldNondegenerateCr
     isManifoldNondegenerateCriticalPoint_circleCubicCos_coe_iff]
   simp [hθ]
 
-/-- **The Morse functions of the cubic family.** The function `θ ↦ cos³ θ + ε cos θ` on the circle
-is a Morse function exactly when `ε ≠ 0` and `ε ≠ -3`. -/
+/-- *The Morse functions of the cubic family.* The function
+$`\theta \mapsto \cos^3 \theta + \varepsilon \cos \theta` on the circle is a Morse function exactly
+when $`\varepsilon \ne 0` and $`\varepsilon \ne -3`. -/
 theorem isMorse_circleCubicCos_iff {ε : ℝ} :
     IsMorse 𝓘(ℝ) (circleCubicCos ε) ↔ ε ≠ 0 ∧ ε ≠ -3 := by
   rw [circleCubicCos_eq, (periodic_cubicCos ε).isMorse_lift_iff (contDiff_cubicCos ε),
@@ -414,8 +430,8 @@ theorem isMorse_circleCubicCos_iff {ε : ℝ} :
       · exact h₀ (by rw [hc₀] at hε; linarith)
       · exact h₃ (by linarith)
 
-/-- The function `θ ↦ cos³ θ + ε cos θ` on the circle is a Morse function for every small
-`ε ≠ 0`. -/
+/-- The function $`\theta \mapsto \cos^3 \theta + \varepsilon \cos \theta` on the circle is a Morse
+function for every small $`\varepsilon \ne 0`. -/
 theorem eventually_isMorse_circleCubicCos :
     ∀ᶠ ε in 𝓝[≠] (0 : ℝ), IsMorse 𝓘(ℝ) (circleCubicCos ε) := by
   filter_upwards [self_mem_nhdsWithin,
@@ -423,9 +439,10 @@ theorem eventually_isMorse_circleCubicCos :
     with ε h₀ h₃
   exact isMorse_circleCubicCos_iff.2 ⟨h₀, h₃⟩
 
-/-- **The cubic family is continuous in `C^∞`.** The functions `θ ↦ cos³ θ + ε cos θ` depend
-continuously on `ε` in the weak Whitney `C^∞` topology. In particular the degenerate function
-`cos³` is the limit of the Morse functions `cos³ + ε cos`, `ε → 0`. -/
+/-- *The cubic family is continuous in $`C^{\infty}`.* The functions
+$`\theta \mapsto \cos^3 \theta + \varepsilon \cos \theta` depend continuously on $`\varepsilon` in
+the weak Whitney $`C^{\infty}` topology. In particular the degenerate function $`\cos^3` is the
+limit of the Morse functions $`\cos^3 + \varepsilon \cos`, $`\varepsilon \to 0`. -/
 theorem continuous_circleCubicCos :
     Continuous (Y := C^∞⟮𝓘(ℝ), AddCircle (2 * π); 𝓘(ℝ), ℝ⟯) fun ε : ℝ ↦
       ⟨circleCubicCos ε, contMDiff_circleCubicCos ε⟩ := by
@@ -443,15 +460,16 @@ theorem continuous_circleCubicCos :
     Real.norm_eq_abs]
   exact mul_le_of_le_one_right (abs_nonneg _) (abs_iteratedDeriv_cos_le_one m θ)
 
-/-! ### A `C¹`-small perturbation of the cosine with a degenerate critical point -/
+/-! ### A $`C^1`-small perturbation of the cosine with a degenerate critical point -/
 
 private theorem periodic_cosRipple (N : ℕ) :
     Periodic (fun θ ↦ cos θ + (1 - cos (N * θ)) / N ^ 2) (2 * π) := fun θ ↦ by
   simp only [cos_add_two_pi, mul_add, cos_add_nat_mul_two_pi]
 
-/-- The function `θ ↦ cos θ + (1 - cos (N θ)) / N²` on the circle `AddCircle (2π)`. For `N ≠ 0`,
-it differs from the cosine by at most `2 / N²`, and its derivative from that of the cosine by at
-most `1 / N`, but its second derivative at `0` vanishes. -/
+/-- The function $`\theta \mapsto \cos \theta + (1 - \cos(N\theta)) / N^2` on the circle
+{lean}`AddCircle (2 * π)`. For $`N \ne 0`, it differs from the cosine by at most $`2 / N^2`, and its
+derivative from that of the cosine by at most $`1 / N`, but its second derivative at $`0` vanishes.
+-/
 noncomputable def circleCosRipple (N : ℕ) : AddCircle (2 * π) → ℝ :=
   (periodic_cosRipple N).lift
 
@@ -468,7 +486,8 @@ private theorem contDiff_cosRipple (N : ℕ) {n : ℕ∞ω} :
   contDiff_cos.add
     ((contDiff_const.sub (contDiff_cos.comp (contDiff_const.mul contDiff_id))).div_const _)
 
-/-- The functions `θ ↦ cos θ + (1 - cos (N θ)) / N²` on the circle are analytic. -/
+/-- The functions $`\theta \mapsto \cos \theta + (1 - \cos(N\theta)) / N^2` on the circle are
+analytic. -/
 theorem contMDiff_circleCosRipple (N : ℕ) {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ) n (circleCosRipple N) :=
   (circleCosRipple_eq N) ▸ (periodic_cosRipple N).contMDiff_lift (contDiff_cosRipple N)
@@ -494,8 +513,8 @@ private theorem iteratedDeriv_two_cosRipple (N : ℕ) (θ : ℝ) :
     using 1
   ring
 
-/-- **A degenerate critical point `C¹`-close to the cosine.** For `N ≠ 0`, the point `0` is a
-degenerate critical point of `θ ↦ cos θ + (1 - cos (N θ)) / N²`. -/
+/-- *A degenerate critical point $`C^1`-close to the cosine.* For $`N \ne 0`, the point $`0` is a
+degenerate critical point of $`\theta \mapsto \cos \theta + (1 - \cos(N\theta)) / N^2`. -/
 theorem zero_mem_criticalPoints_circleCosRipple_and_not_isManifoldNondegenerateCriticalPoint
     {N : ℕ} (hN : N ≠ 0) :
     (0 : AddCircle (2 * π)) ∈ criticalPoints 𝓘(ℝ) (circleCosRipple N) ∧
@@ -507,9 +526,9 @@ theorem zero_mem_criticalPoints_circleCosRipple_and_not_isManifoldNondegenerateC
       (contDiff_cosRipple N).contDiffAt, deriv_cosRipple, iteratedDeriv_two_cosRipple]
   simp [hN']
 
-/-- **The perturbations converge to the cosine in `C¹`.** The functions
-`θ ↦ cos θ + (1 - cos (N θ)) / N²` tend to the cosine in the weak Whitney `C¹` topology as
-`N → ∞`. -/
+/-- *The perturbations converge to the cosine in $`C^1`.* The functions
+$`\theta \mapsto \cos \theta + (1 - \cos(N\theta)) / N^2` tend to the cosine in the weak Whitney
+$`C^1` topology as $`N \to \infty`. -/
 theorem tendsto_circleCosRipple :
     Tendsto (β := C^1⟮𝓘(ℝ), AddCircle (2 * π); 𝓘(ℝ), ℝ⟯)
       (fun N : ℕ ↦ ⟨circleCosRipple N, contMDiff_circleCosRipple N⟩)
@@ -542,8 +561,8 @@ theorem tendsto_circleCosRipple :
     have h₁ := abs_sin_le_one (N * θ)
     nlinarith
 
-/-- **The Morse condition is not open in `C¹`.** Every neighbourhood of the cosine in the weak
-Whitney `C¹` topology contains a function with a degenerate critical point. -/
+/-- *The Morse condition is not open in $`C^1`.* Every neighbourhood of the cosine in the weak
+Whitney $`C^1` topology contains a function with a degenerate critical point. -/
 theorem not_eventually_nhds_circleCos_forall_isManifoldNondegenerateCriticalPoint :
     ¬ ∀ᶠ g : C^1⟮𝓘(ℝ), AddCircle (2 * π); 𝓘(ℝ), ℝ⟯ in 𝓝 ⟨circleCos, contMDiff_circleCos⟩,
       ∀ x ∈ criticalPoints 𝓘(ℝ) g, IsManifoldNondegenerateCriticalPoint 𝓘(ℝ) g x := by

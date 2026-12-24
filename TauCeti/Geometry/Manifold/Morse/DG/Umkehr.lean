@@ -7,50 +7,60 @@ module
 
 public import TauCeti.Geometry.Manifold.Morse.DG.Identity
 public import TauCeti.Geometry.Manifold.Morse.DG.Opposite.Poincare.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Umkehr map of DG Morse complexes
 
-Let `φ : M → M'` be a continuous map between compact boundaryless manifolds of dimensions `n` and
-`n'`, `f₀` and `f₁` Morse functions on `M` and `M'` with Morse–Smale adapted pseudo-gradients, and
-`S₀`, `S₁` twisting chain systems on their trajectory spaces. Barraud, Damian, Humilière and Oancea
-define the Umkehr (shriek) map of DG Morse homology as the conjugate of the cochain pullback by
-Poincaré duality,
+Let $`\varphi : M \to M'` be a continuous map between compact boundaryless manifolds of dimensions
+$`n` and $`n'`, $`f_0` and $`f_1` Morse functions on $`M` and $`M'` with Morse–Smale adapted
+pseudo-gradients, and $`S_0`, $`S_1` twisting chain systems on their trajectory spaces. Barraud,
+Damian, Humilière and Oancea define the Umkehr (shriek) map of DG Morse homology as the conjugate of
+the cochain pullback by Poincaré duality,
 
-`φ_! = D_M⁻¹ ∘ φ^* ∘ D_{M'} : H_k(M'; 𝓕) → H_{k + n - n'}(M; φ^* 𝓕)`.
+$`\varphi_! = D_M^{-1} \circ \varphi^* \circ D_{M'} : H_k(M'; \mathcal{F}) \to H_{k + n - n'}(M; \varphi^* \mathcal{F})`.
 
 This file constructs it at the chain level. The chain-level Poincaré duality
-(`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies the DG Morse complex of
-`-f₁` of the backward chain system `negMorseTwistingChainSystem S₁` with the DG Morse cochain
-complex of `f₁`, shifted by `n'`, and likewise for `f₀` with the shift `n`. Between them sits the
-cochain pullback `φ^* : C^*(f₁; 𝓕) → C^*(f₀; g^* 𝓕)`
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`). The composite is the **DG Morse
-Umkehr map**
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorsePoincareDualityIso`) identifies the DG Morse complex
+of $`-f_1` of the backward chain system $`\operatorname{negMorseTwistingChainSystem}(S_1)` with the
+DG Morse cochain complex of $`f_1`, shifted by $`n'`, and likewise for $`f_0` with the shift $`n`.
+Between them sits the cochain pullback
+$`\varphi^* : C^*(f_1; \mathcal{F}) \to C^*(f_0; g^* \mathcal{F})`
+({name}`TauCeti.IsAdaptedPseudoGradient.dgMorseCochainPullbackHom`). The composite is the *DG Morse
+Umkehr map*
 
-`φ_! : C(-f₁; 𝓕) ⟶ C(-f₀; g^* 𝓕)⟦n' - n⟧`
+$`\varphi_! : C(-f_1; \mathcal{F}) \longrightarrow C(-f_0; g^* \mathcal{F})[n' - n]`
 
-(`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`). With the cohomological indexing of
-`CochainComplex`, degree `k` goes to degree `k + n' - n`; since DG Morse homology in degree `j` is
-the cohomology in degree `-j`, this is the degree shift `j ↦ j + n - n'` of the Umkehr map. On the
-underlying families it sends `a` to `x ↦ ± Σ_z a z · νᵀ z x`, the right action of the entries of
-the cochain continuation cocycle, with the sign `(-1)^(n' k + n (k + n' - n))` of the two dualities
-(`twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply`). Over a ring in which `2 = 0`, such
-as `𝔽₂`, the sign disappears.
+({forward}`TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom`). With the cohomological
+indexing of {name}`CochainComplex`, degree $`k` goes to degree $`k + n' - n`; since DG Morse
+homology in degree $`j` is the cohomology in degree $`-j`, this is the degree shift
+$`j \mapsto j + n - n'` of the Umkehr map. On the underlying families it sends $`a` to
+$`x \mapsto \pm \Sigma_z a z \cdot \nu^T z x`, the right action of the entries of the cochain
+continuation cocycle, with the sign $`(-1)^{n' k + n (k + n' - n)}` of the two dualities
+({forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply)}`twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply`).
+Over a ring in which $`2 = 0`, such as $`\mathbb{F}_2`, the sign disappears.
 
 The Umkehr map inherits the properties of the cochain pullback:
 
-* it is natural in the DG local system (`dgMorseComplexUmkehrHom_naturality`);
-* two continuation chain systems along `φ`, joined by a parametrized chain system, give chain
-  homotopic Umkehr maps (`dgMorseComplexUmkehrHomHomotopy`), hence the same map on DG Morse homology
-  (`homologyMap_dgMorseComplexUmkehrHom_eq`);
-* along the identity of `M`, for a continuation chain system whose diagonal chains have unit
-  augmentation, it is a quasi-isomorphism (`IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`): in
-  DG Morse homology `id_!` is an isomorphism. That it is the identity map is a stronger statement,
-  proved in `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id`
+* it is natural in the DG local system
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom_naturality)}`dgMorseComplexUmkehrHom_naturality`);
+* two continuation chain systems along $`\varphi`, joined by a parametrized chain system, give chain
+  homotopic Umkehr maps
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHomHomotopy)}`dgMorseComplexUmkehrHomHomotopy`),
+  hence the same map on DG Morse homology
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexUmkehrHom_eq)}`homologyMap_dgMorseComplexUmkehrHom_eq`);
+* along the identity of $`M`, for a continuation chain system whose diagonal chains have unit
+  augmentation, it is a quasi-isomorphism
+  ({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id)}`IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`):
+  in DG Morse homology $`\operatorname{id}_!` is an isomorphism. That it is the identity map is a
+  stronger statement, proved in
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.DG.Umkehr.Identity")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexUmkehrHom_id`
   under the hypotheses of the identity law of direct maps,
-  `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id`: the
-  coefficient ring has `1` as its only unit, as `ZMod 2` does; the continuation chain system
-  represents fundamental classes of the continuation spaces; and the DG Morse complex with
+  {name (scope := "TauCeti.Geometry.Manifold.Morse.DG.DirectMap.Functoriality")}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.homologyMap_dgMorseComplexDirectMap_id`:
+  the coefficient ring has $`1` as its only unit, as {lean}`ZMod 2` does; the continuation chain
+  system represents fundamental classes of the continuation spaces; and the DG Morse complex with
   coefficients in the loop chains is a Brown model, through a cell chain system on the Latour cells
   representing classes fundamental at the minima.
 
@@ -60,23 +70,26 @@ in which the chain-level Poincaré duality is stated.
 
 ## Main definitions
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `dgMorseComplexUmkehrHom`: the Umkehr map `φ_! = D_M⁻¹ ∘ φ^* ∘ D_{M'}` of DG Morse complexes.
-* `dgMorseComplexUmkehrHomHomotopy`: the chain homotopy between the Umkehr maps of two continuation
-  chain systems joined by a parametrized chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom)}`dgMorseComplexUmkehrHom`:
+  the Umkehr map $`\varphi_! = D_M^{-1} \circ \varphi^* \circ D_{M'}` of DG Morse complexes.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHomHomotopy)}`dgMorseComplexUmkehrHomHomotopy`:
+  the chain homotopy between the Umkehr maps of two continuation chain systems joined by a
+  parametrized chain system.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply`: the Umkehr map on the underlying
-  families.
-* `dgMorseComplexUmkehrHom_naturality`: the Umkehr map is natural in the coefficients.
-* `homologyMap_dgMorseComplexUmkehrHom_eq`: the Umkehr map on DG Morse homology does not depend on
-  the continuation chain system.
-* `IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`: the Umkehr map along the identity is a
-  quasi-isomorphism.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply)}`twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply`:
+  the Umkehr map on the underlying families.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.dgMorseComplexUmkehrHom_naturality)}`dgMorseComplexUmkehrHom_naturality`:
+  the Umkehr map is natural in the coefficients.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.homologyMap_dgMorseComplexUmkehrHom_eq)}`homologyMap_dgMorseComplexUmkehrHom_eq`:
+  the Umkehr map on DG Morse homology does not depend on the continuation chain system.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id)}`IsMorseSmale.quasiIso_dgMorseComplexUmkehrHom_id`:
+  the Umkehr map along the identity is a quasi-isomorphism.
 
 ## References
 
@@ -136,13 +149,14 @@ variable {R : Type v} [CommRing R] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)]
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y z : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
 
-/-- **The Umkehr map of DG Morse complexes** along `φ : M → M'`, for manifolds of dimensions `n`
-and `n'`: the composite `D_M⁻¹ ∘ φ^* ∘ D_{M'}` of the chain-level Poincaré duality of `M'`
-(`dgMorsePoincareDualityIso`), the cochain pullback along `φ` shifted by `n'`
-(`dgMorseCochainPullbackHom`), and the inverse of the chain-level Poincaré duality of `M`, shifted
-by `n' - n`. It runs from the DG Morse complex of `-f₁` of `negMorseTwistingChainSystem S₁` with
-coefficients in `𝓕` to the DG Morse complex of `-f₀` of `negMorseTwistingChainSystem S₀` with
-coefficients in the pullback `g^* 𝓕`, shifted by `n' - n`. -/
+/-- *The Umkehr map of DG Morse complexes* along $`\varphi : M \to M'`, for manifolds of dimensions
+$`n` and $`n'`: the composite $`D_M^{-1} \circ \varphi^* \circ D_{M'}` of the chain-level Poincaré
+duality of {lean}`M'` ({name}`dgMorsePoincareDualityIso`), the cochain pullback along {lean}`φ`
+shifted by $`n'` ({name}`dgMorseCochainPullbackHom`), and the inverse of the chain-level Poincaré
+duality of {lean}`M`, shifted by $`n' - n`. It runs from the DG Morse complex of $`-f_1` of
+$`\operatorname{negMorseTwistingChainSystem}(S_1)` with coefficients in {lean}`𝓕` to the DG Morse
+complex of $`-f_0` of $`\operatorname{negMorseTwistingChainSystem}(S_0)` with coefficients in the
+pullback $`g^* \mathcal{F}`, shifted by $`n' - n`. -/
 noncomputable def dgMorseComplexUmkehrHom (𝓕 : DGLocalSystem Y y₀ R) :
     (hX₁.neg hf₁).dgMorseComplex hf₁.neg
         (fun x y ↦ (Ioo_neg_apply_subset_closure_range_neg hdense₁
@@ -167,8 +181,9 @@ noncomputable def dgMorseComplexUmkehrHom (𝓕 : DGLocalSystem Y y₀ R) :
     (hX₀.dgMorsePoincareDualityIso hf₀ hdense₀ hθ₀ hc₀ S₀
       ((DGLocalSystem.pullback R g hg).obj 𝓕)).inv⟦(Module.finrank ℝ E' : ℤ) - Module.finrank ℝ E⟧'
 
-/-- The Umkehr map is the composite of the chain-level Poincaré duality of `M'`, the shifted cochain
-pullback along `φ`, and the shifted inverse of the chain-level Poincaré duality of `M`. -/
+/-- The Umkehr map is the composite of the chain-level Poincaré duality of {lean}`M'`, the shifted
+cochain pullback along {lean}`φ`, and the shifted inverse of the chain-level Poincaré duality of
+{lean}`M`. -/
 theorem dgMorseComplexUmkehrHom_def (𝓕 : DGLocalSystem Y y₀ R) :
     hX₀.dgMorseComplexUmkehrHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H Tm T
         𝓕 =
@@ -183,12 +198,13 @@ theorem dgMorseComplexUmkehrHom_def (𝓕 : DGLocalSystem Y y₀ R) :
             Module.finrank ℝ E⟧' :=
   (rfl)
 
-/-- **The Umkehr map on the underlying families.** In degree `k`, the Umkehr map sends a family `a`
-on the critical points of `-f₁` to the family on the critical points of `-f₀`, in degree
-`k + n' - n`, whose value at `x` is `Σ_z a z · νᵀ z x`, the right action of the entries of the
-cochain continuation cocycle `νᵀ` (`morseDirectCochainCocycle`) read in the pulled-back
-coefficients, times the sign `(-1)^(n' k) (-1)^(n (k + n' - n))` of the two Poincaré dualities.
-The critical points of `-f₀` and `-f₁` are those of `f₀` and `f₁`. -/
+/-- *The Umkehr map on the underlying families.* In degree {lean}`k`, the Umkehr map sends a family
+{lean}`a` on the critical points of $`-f_1` to the family on the critical points of $`-f_0`, in
+degree $`k + n' - n`, whose value at $`x` is $`\Sigma_z a z \cdot \nu^T z x`, the right action of
+the entries of the cochain continuation cocycle $`\nu^T` ({name}`morseDirectCochainCocycle`) read in
+the pulled-back coefficients, times the sign $`(-1)^{n' k} (-1)^{n (k + n' - n)}` of the two
+Poincaré dualities. The critical points of $`-f_0` and $`-f_1` are those of {lean}`f₀` and
+{lean}`f₁`. -/
 theorem twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply (𝓕 : DGLocalSystem Y y₀ R)
     (k : ℤ)
     (a : ((hX₁.neg hf₁).dgMorseComplex hf₁.neg
@@ -223,10 +239,11 @@ theorem twistedCochainComplexXEquiv_dgMorseComplexUmkehrHom_f_apply (𝓕 : DGLo
   simp only [Function.comp_apply, Pi.smul_apply, Units.smul_def, mul_smul, smul_comm _
     ((((Module.finrank ℝ E' : ℤ) * k).negOnePow : ℤˣ) : ℤ), ← Finset.smul_sum, map_zsmul]
 
-/-- **The Umkehr map is natural in the coefficients**: for a morphism `ψ : 𝓕 ⟶ 𝓖` of DG local
-systems on `(Y, y₀)`, the Umkehr map commutes with the morphism of DG Morse complexes of `-f₁`
-induced by `ψ` on the source and with the shifted morphism of DG Morse complexes of `-f₀` induced by
-its pullback `g^* ψ` on the target. -/
+/-- *The Umkehr map is natural in the coefficients*: for a morphism
+$`\psi : \mathcal{F} \longrightarrow \mathcal{G}` of DG local systems on $`(Y, y_0)`, the Umkehr map
+commutes with the morphism of DG Morse complexes of $`-f_1` induced by {lean}`ψ` on the source and
+with the shifted morphism of DG Morse complexes of $`-f_0` induced by its pullback $`g^* \psi` on
+the target. -/
 @[reassoc]
 theorem dgMorseComplexUmkehrHom_naturality {𝓕 𝓖 : DGLocalSystem Y y₀ R} (ψ : 𝓕 ⟶ 𝓖) :
     ((hX₁.neg hf₁).dgMorseComplexFunctor hf₁.neg
@@ -287,11 +304,12 @@ variable {T} {T' : ContinuationChainSystem
     (fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
       hX₀.morseParametrizedSpaceIncl (φ.comp ContinuousMap.snd) hX₁ hf₁ c₀ c₁ 1 x y) T T')
 
-/-- **The Umkehr map along `φ` does not depend on the continuation chain system, up to chain
-homotopy.** Two continuation chain systems `T` and `T'` along `φ`, joined by a parametrized chain
-system `η` on the constant homotopy at `φ`, give chain homotopic Umkehr maps: the chain homotopy
-between their cochain pullbacks (`dgMorseCochainPullbackHomHomotopy`), shifted by `n'` and
-conjugated by the two Poincaré dualities. -/
+/-- *The Umkehr map along {lean}`φ` does not depend on the continuation chain system, up to chain
+homotopy.* Two continuation chain systems {lean}`T` and {lean}`T'` along {lean}`φ`, joined by a
+parametrized chain system {lean}`η` on the constant homotopy at {lean}`φ`, give chain homotopic
+Umkehr maps: the chain homotopy between their cochain pullbacks
+({name}`dgMorseCochainPullbackHomHomotopy`), shifted by $`n'` and conjugated by the two Poincaré
+dualities. -/
 noncomputable def dgMorseComplexUmkehrHomHomotopy (𝓕 : DGLocalSystem Y y₀ R) :
     Homotopy
       (hX₀.dgMorseComplexUmkehrHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H
@@ -309,9 +327,9 @@ noncomputable def dgMorseComplexUmkehrHomHomotopy (𝓕 : DGLocalSystem Y y₀ R
     (hX₁.dgMorsePoincareDualityIso hf₁ hdense₁ hθ hc₁ S₁ 𝓕).hom
 
 include η in
-/-- **The Umkehr map along `φ` on DG Morse homology does not depend on the continuation chain
-system**: two continuation chain systems along `φ`, joined by a parametrized chain system on the
-constant homotopy at `φ`, induce the same map in every degree. -/
+/-- *The Umkehr map along {lean}`φ` on DG Morse homology does not depend on the continuation chain
+system*: two continuation chain systems along {lean}`φ`, joined by a parametrized chain system on
+the constant homotopy at {lean}`φ`, induce the same map in every degree. -/
 theorem homologyMap_dgMorseComplexUmkehrHom_eq (𝓕 : DGLocalSystem Y y₀ R) (k : ℤ) :
     HomologicalComplex.homologyMap
         (hX₀.dgMorseComplexUmkehrHom φ hX₁ h₀ h₁ hf₀ hf₁ hc₀ hc₁ hdense₀ hdense₁ hθ₀ hθφ hθ g hg H
@@ -358,11 +376,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (Tm : S₀.MarkedHomotopy
     (hX.length_morseLevelPath_comp_inclusion_morseBrokenTrajectorySpaceComp hf hdense₀ hc₀))
 
-/-- **The Umkehr map along the identity is a quasi-isomorphism.** For a continuation chain system
-`T` on the continuation spaces along the identity of `M` whose diagonal chains have unit
-augmentation, the Umkehr map `id_!` of DG Morse complexes, for any based map `g` and homotopy `H`
-from `g ∘ θ₀` to `θ` comparing the collapse maps, is a quasi-isomorphism for every DG local system
-`𝓕` on `(Y, y₀)`: in DG Morse homology, `id_!` is an isomorphism. -/
+/-- *The Umkehr map along the identity is a quasi-isomorphism.* For a continuation chain system
+{lean}`T` on the continuation spaces along the identity of {lean}`M` whose diagonal chains have unit
+augmentation, the Umkehr map $`\operatorname{id}_!` of DG Morse complexes, for any based map
+{lean}`g` and homotopy {lean}`H` from $`g \circ \theta_0` to {lean}`θ` comparing the collapse maps,
+is a quasi-isomorphism for every DG local system {lean}`𝓕` on $`(Y, y_0)`: in DG Morse homology,
+$`\operatorname{id}_!` is an isomorphism.
+-/
 theorem quasiIso_dgMorseComplexUmkehrHom_id
     (hT : ∀ p, IsUnit (NormalizedCubicalChain.augment _ R (T.chain p p 0)))
     (𝓕 : DGLocalSystem Y y₀ R) :

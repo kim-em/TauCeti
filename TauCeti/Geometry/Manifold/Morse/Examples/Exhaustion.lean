@@ -11,48 +11,55 @@ import TauCeti.Geometry.Manifold.Morse.Examples.QuadraticWell
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import TauCeti.Topology.Maps.Proper.Metric
 import TauCeti.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of proper exhaustions and proper Morse functions
 
-A proper Morse function bounded below is produced by approximating a smooth proper exhaustion
-within distance `1` (`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`,
-`TauCeti.exists_isMorse_isProperMap_bddBelow`), and the exhaustion itself can be controlled by a
-prescribed compact exhaustion (`CompactExhaustion.exists_contMDiffMap_isProperMap`). This file
-tests these statements on `ℝ`, on an empty manifold and on the discrete manifold `ℕ`.
+A proper Morse function bounded below is produced by approximating a smooth proper exhaustion within
+distance $`1`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Strong")}`ContMDiffMap.exists_isMorse_isProperMap_mem_ball`,
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Strong")}`TauCeti.exists_isMorse_isProperMap_bddBelow`),
+and the exhaustion itself can be controlled by a prescribed compact exhaustion
+({name}`CompactExhaustion.exists_contMDiffMap_isProperMap`). This file tests these statements on
+$`\mathbb{R}`, on an empty manifold and on the discrete manifold $`\mathbb{N}`.
 
-* **A controlled exhaustion.** For the compact exhaustion of `ℝ` by the intervals `[-n, n]`, the
-  closed balls of natural radius about `0` (`CompactExhaustion.closedBall`), a point `x` first
-  enters at the index `⌈|x|⌉₊` (`CompactExhaustion.find_closedBall`). So there is a smooth proper
-  function `g` with `g x ≥ ⌈|x|⌉₊ ≥ 0` whose sublevel `{g ≤ n}` lies in `[-n, n]`
-  (`TauCeti.exists_contMDiffMap_isProperMap_natCeil_abs_le`).
-* **A bounded function is no exhaustion.** The sublevel `{arctan ≤ 2}` is all of `ℝ`
-  (`TauCeti.setOf_arctan_le_two`), so `arctan` is not proper (`TauCeti.not_isProperMap_arctan`).
-  In general a proper map into a proper metric space has bounded range exactly when its source is
-  compact (`IsProperMap.isBounded_range_iff_compactSpace`).
+* *A controlled exhaustion.* For the compact exhaustion of $`\mathbb{R}` by the intervals
+  $`[-n, n]`, the closed balls of natural radius about $`0` ({name}`CompactExhaustion.closedBall`),
+  a point $`x` first enters at the index $`\lceil|x|\rceil_+`
+  ({name}`CompactExhaustion.find_closedBall`). So there is a smooth proper function $`g` with
+  $`g x \ge \lceil|x|\rceil_+ \ge 0` whose sublevel $`\{g \le n\}` lies in $`[-n, n]`
+  ({forward}`TauCeti.exists_contMDiffMap_isProperMap_natCeil_abs_le`).
+* *A bounded function is no exhaustion.* The sublevel $`\{\arctan \le 2\}` is all of $`\mathbb{R}`
+  ({forward}`TauCeti.setOf_arctan_le_two`), so {name (full := Real.arctan)}`arctan` is not proper
+  ({forward}`TauCeti.not_isProperMap_arctan`). In general a proper map into a proper metric space
+  has bounded range exactly when its source is compact
+  ({name}`IsProperMap.isBounded_range_iff_compactSpace`).
 
-* **A proper Morse function bounded below, and its perturbations.** The function `x ↦ x²` on `ℝ`
-  is Morse (`TauCeti.isMorse_sq_real`), proper (`TauCeti.isProperMap_pow`) and bounded below by
-  `0`. A continuous function within distance less than `1` of it is again proper
-  (`IsProperMap.of_dist_le`) and bounded below by `-1`. An unbounded perturbation can destroy
-  this: adding `-x²` gives the constant `0`, which is not proper on the noncompact space `ℝ`
-  (`isProperMap_const_iff`).
-* **The empty manifold.** On an empty manifold the unique function is Morse
-  (`TauCeti.isMorse_of_isEmpty`), proper, as a continuous map from a compact space
-  (`Continuous.isProperMap`), and bounded below.
-* **A countable discrete manifold.** With the charts of `ChartedSpace.ofDiscreteTopology` over the
-  zero-dimensional model `Fin 0 → ℝ`, every function on `ℕ` is Morse
-  (`TauCeti.isMorse_of_subsingleton`), every point is a critical point
-  (`TauCeti.criticalPoints_eq_univ_of_subsingleton`) and every Morse index is `0`
-  (`TauCeti.manifoldMorseIndex_eq_zero_of_subsingleton`). The function `n ↦ n` is proper, being a
-  closed embedding (`Nat.isClosedEmbedding_coe_real`), while a constant function is not, since `ℕ`
-  is not compact (`isProperMap_const_iff`).
+* *A proper Morse function bounded below, and its perturbations.* The function $`x \mapsto x^2` on
+  $`\mathbb{R}` is Morse ({name}`TauCeti.isMorse_sq_real`), proper ({name}`TauCeti.isProperMap_pow`)
+  and bounded below by $`0`. A continuous function within distance less than $`1` of it is again
+  proper ({name}`IsProperMap.of_dist_le`) and bounded below by $`-1`. An unbounded perturbation can
+  destroy this: adding $`-x^2` gives the constant $`0`, which is not proper on the noncompact space
+  $`\mathbb{R}` ({name}`isProperMap_const_iff`).
+* *The empty manifold.* On an empty manifold the unique function is Morse
+  ({name}`TauCeti.isMorse_of_isEmpty`), proper, as a continuous map from a compact space
+  ({name}`Continuous.isProperMap`), and bounded below.
+* *A countable discrete manifold.* With the charts of {name}`ChartedSpace.ofDiscreteTopology` over
+  the zero-dimensional model {lean}`Fin 0 → ℝ`, every function on $`\mathbb{N}` is Morse
+  ({name}`TauCeti.isMorse_of_subsingleton`), every point is a critical point
+  ({name}`TauCeti.criticalPoints_eq_univ_of_subsingleton`) and every Morse index is $`0`
+  ({name}`TauCeti.manifoldMorseIndex_eq_zero_of_subsingleton`). The function $`n \mapsto n` is
+  proper, being a closed embedding ({name}`Nat.isClosedEmbedding_coe_real`), while a constant
+  function is not, since $`\mathbb{N}` is not compact ({name}`isProperMap_const_iff`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer, 2013, Proposition 2.28
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer, 2013, Proposition 2.28
   (smooth exhaustion functions).
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §6, Corollary 6.8, for the existence of a Morse function with compact sublevels.
 -/
 
@@ -65,10 +72,11 @@ namespace TauCeti
 
 /-! ### A controlled exhaustion of the real line -/
 
-/-- **A controlled exhaustion of the real line.** There is a smooth proper function `g` on `ℝ`
-with `g x ≥ ⌈|x|⌉₊` for every `x`, so that its sublevel `{g ≤ n}` at a natural height `n` lies in
-`[-n, n]`. It is the exhaustion controlled by the compact exhaustion of `ℝ` by the intervals
-`[-n, n]`, which `x` first enters at the index `⌈|x|⌉₊`. -/
+/-- *A controlled exhaustion of the real line.* There is a smooth proper function $`g` on
+$`\mathbb{R}` with $`g x \ge \lceil|x|\rceil_+` for every $`x`, so that its sublevel $`\{g \le n\}`
+at a natural height $`n` lies in $`[-n, n]`. It is the exhaustion controlled by the compact
+exhaustion of $`\mathbb{R}` by the intervals $`[-n, n]`, which $`x` first enters at the index
+$`\lceil|x|\rceil_+`. -/
 theorem exists_contMDiffMap_isProperMap_natCeil_abs_le :
     ∃ g : C^∞⟮𝓘(ℝ), ℝ; 𝓘(ℝ), ℝ⟯, IsProperMap g ∧ (∀ x, (⌈|x|⌉₊ : ℝ) ≤ g x) ∧
       ∀ n : ℕ, {x | g x ≤ n} ⊆ Icc (-n : ℝ) n := by
@@ -81,11 +89,11 @@ theorem exists_contMDiffMap_isProperMap_natCeil_abs_le :
 
 /-! ### A bounded function is no exhaustion -/
 
-/-- The sublevel `{arctan ≤ 2}` is all of `ℝ`, since `arctan < π / 2 < 2`. -/
+/-- The sublevel $`\{\arctan \le 2\}` is all of $`\mathbb{R}`, since $`\arctan < \pi / 2 < 2`. -/
 theorem setOf_arctan_le_two : {x : ℝ | arctan x ≤ 2} = univ :=
   eq_univ_of_forall fun x ↦ (arctan_lt_pi_div_two x).le.trans (by linarith [pi_le_four])
 
-/-- The bounded function `arctan` is not proper on `ℝ`. -/
+/-- The bounded function {name}`arctan` is not proper on $`\mathbb{R}`. -/
 theorem not_isProperMap_arctan : ¬ IsProperMap arctan := fun h ↦
   not_compactSpace_iff.2 inferInstance
     (h.isBounded_range_iff_compactSpace.1 (range_arctan ▸ Metric.isBounded_Ioo _ _))

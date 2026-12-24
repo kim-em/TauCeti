@@ -10,67 +10,78 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Represent
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Cubical
 public import TauCeti.Geometry.Manifold.Morse.DG.Continuation
 public import TauCeti.Geometry.Manifold.Morse.Stable.Continuation.Rigid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation of the continuation cocycle at the critical points of index zero
 
-Let `f₀` and `f₁` be Morse functions on compact boundaryless manifolds `M` and `M'`, with
-Morse–Smale adapted pseudo-gradients `X₀` and `X₁`, and let `φ : M → M'` be a Morse–Smale map for
-`(X₀, X₁)`. A continuation chain system `T` on the continuation spaces `N(x, y)` along `φ` gives
-the continuation cocycle `ν` along `φ` between the Barraud–Cornea cocycles
-(`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), with entries in the chains
-`C_*(Ω_{y₀} Y)` on the Moore loops at `y₀`. This file computes the augmentation of its entries
-leaving a critical point of index `0`, the degree-zero part of the direct map `φ_*`.
+Let $`f_0` and $`f_1` be Morse functions on compact boundaryless manifolds $`M` and $`M'`, with
+Morse–Smale adapted pseudo-gradients $`X_0` and $`X_1`, and let $`\varphi : M \to M'` be a
+Morse–Smale map for $`(X_0, X_1)`. A continuation chain system $`T` on the continuation spaces
+$`N(x, y)` along $`\varphi` gives the continuation cocycle $`\nu` along $`\varphi` between the
+Barraud–Cornea cocycles ({name}`TauCeti.IsAdaptedPseudoGradient.morseContinuationCocycle`), with
+entries in the chains $`C_*(\Omega_{y_0} Y)` on the Moore loops at $`y_0`. This file computes the
+augmentation of its entries leaving a critical point of index $`0`, the degree-zero part of the
+direct map $`\varphi_*`.
 
-The augmentation of an entry is that of the chain of `T` it evaluates
-(`TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_morseContinuationCocycle_ν`), since pushing
-chains forward preserves their augmentation. Let `p` be a critical point of index `0` of `f₀`.
-Its unstable manifold is `{p}`, so the continuation space `N(p, r)` has at most one point, and it
-has one exactly when `φ p` lies in the stable manifold of `r` for `X₁`; this happens for exactly
-one critical point `r₀` of `f₁` (in the namespace
-`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`,
-`existsUnique_nonempty_morseContinuationSpace_of_manifoldMorseIndex_eq_zero`). So the chains
-`T(p, r)` with `r ≠ r₀` vanish, and a sum `∑ r, ε(T(p, r)) c r` reduces to its term at `r₀`
-(`IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet`), while a fundamental chain of the
-point `N(p, r₀)` has unit augmentation
-(`IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting`, and for the entry of the cocycle
-`IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν`). Hence, for a
-continuation chain system representing fundamental classes of the continuation spaces relative to
-their boundaries, the augmentations of the entries leaving `p` add up to a unit
-(`IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν`), to `1` when `1`
-is the only unit of the coefficients, as over `ZMod 2`, and then each entry has augmentation `1`
-at `r₀` and `0` elsewhere
-(`IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite`).
+The augmentation of an entry is that of the chain of $`T` it evaluates
+({forward}`TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_morseContinuationCocycle_ν`), since
+pushing chains forward preserves their augmentation. Let $`p` be a critical point of index $`0` of
+$`f_0`. Its unstable manifold is $`\{p\}`, so the continuation space $`N(p, r)` has at most one
+point, and it has one exactly when $`\varphi p` lies in the stable manifold of $`r` for $`X_1`; this
+happens for exactly one critical point $`r_0` of $`f_1` (in the namespace
+{name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap`,
+{name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.existsUnique_nonempty_morseContinuationSpace_of_manifoldMorseIndex_eq_zero)}`existsUnique_nonempty_morseContinuationSpace_of_manifoldMorseIndex_eq_zero`).
+So the chains $`T(p, r)` with $`r \ne r_0` vanish, and a sum $`\sum_r \varepsilon(T(p, r))\, c(r)`
+reduces to its term at $`r_0`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet)}`IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet`),
+while a fundamental chain of the point $`N(p, r_0)` has unit augmentation
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting)}`IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting`,
+and for the entry of the cocycle
+{forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν)}`IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν`).
+Hence, for a continuation chain system representing fundamental classes of the continuation spaces
+relative to their boundaries, the augmentations of the entries leaving $`p` add up to a unit
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν)}`IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν`),
+to $`1` when $`1` is the only unit of the coefficients, as over {lean}`ZMod 2`, and then each entry
+has augmentation $`1` at $`r_0` and $`0` elsewhere
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite)}`IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite`).
 
 A continuation cocycle between Brown models lifts a based map as soon as it satisfies the
-degree-zero condition `ε(g(x)) = ε(g'(ν x))` at the generators `x` of index `0`
-(`TauCeti.BrownModel.exists_homotopy_of_augmentation_eq`). For the evaluated Latour cells `g` and
-`g'` of the critical points, when the cells of the critical points of index `0`, which are points,
-carry chains of augmentation one, the right-hand side at `p` is the sum
-`∑ r, ε(ν(p, r))` computed here, since the cells of positive dimension have augmentation zero.
-Classically, the continuation map along `φ` sends a minimum `p` to a unit multiple of the minimum
-`r₀` whose basin of attraction contains `φ p`, to `r₀` itself over `ZMod 2`.
+degree-zero condition $`\varepsilon(g(x)) = \varepsilon(g'(\nu x))` at the generators $`x` of index
+$`0`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.DirectMap.Augmentation")}`TauCeti.BrownModel.exists_homotopy_of_augmentation_eq`).
+For the evaluated Latour cells $`g` and $`g'` of the critical points, when the cells of the critical
+points of index $`0`, which are points, carry chains of augmentation one, the right-hand side at
+$`p` is the sum $`\sum_r \varepsilon(\nu(p, r))` computed here, since the cells of positive
+dimension have augmentation zero. Classically, the continuation map along $`\varphi` sends a minimum
+$`p` to a unit multiple of the minimum $`r_0` whose basin of attraction contains $`\varphi p`, to
+$`r_0` itself over {lean}`ZMod 2`.
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient`:
 
-* `loopChainAugmentation_morseContinuationCocycle_ν`: the augmentation of an entry of the
-  continuation cocycle is the augmentation of the chain of `T` it evaluates.
-* `IsMorseSmaleMap.isUnit_augment_of_isFundamentalClassRel`: from a critical point of index `0`, a
-  chain representing a fundamental class of a nonempty continuation space has unit augmentation.
-* `IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting` and
-  `IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν`: so the chain of a
-  continuation chain system representing such a class, and the entry of the continuation cocycle
-  at such a pair, are units after augmentation.
-* `IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet`: from a critical point `p` of
-  index `0`, only the chain to the critical point whose stable manifold contains `φ p` contributes
-  to a sum `∑ r, ε(T(p, r)) c r`.
-* `IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν`: the augmentations
-  of the entries leaving a critical point of index `0` add up to a unit.
-* `IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite`: when `1` is the only
-  unit, the augmentation of the entry from a critical point `p` of index `0` to `r` is `1` if the
-  stable manifold of `r` contains `φ p`, and `0` otherwise.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.loopChainAugmentation_morseContinuationCocycle_ν)}`loopChainAugmentation_morseContinuationCocycle_ν`:
+  the augmentation of an entry of the continuation cocycle is the augmentation of the chain of $`T`
+  it evaluates.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_augment_of_isFundamentalClassRel)}`IsMorseSmaleMap.isUnit_augment_of_isFundamentalClassRel`:
+  from a critical point of index $`0`, a chain representing a fundamental class of a nonempty
+  continuation space has unit augmentation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting)}`IsMorseSmaleMap.isUnit_augment_chain_of_isRepresenting`
+  and
+  {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν)}`IsMorseSmaleMap.isUnit_loopChainAugmentation_morseContinuationCocycle_ν`:
+  so the chain of a continuation chain system representing such a class, and the entry of the
+  continuation cocycle at such a pair, are units after augmentation.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet)}`IsMorseSmaleMap.sum_augment_chain_mul_eq_of_mem_stableSet`:
+  from a critical point $`p` of index $`0`, only the chain to the critical point whose stable
+  manifold contains $`\varphi p` contributes to a sum $`\sum_r \varepsilon(T(p, r))\, c(r)`.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν)}`IsMorseSmaleMap.isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν`:
+  the augmentations of the entries leaving a critical point of index $`0` add up to a unit.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite)}`IsMorseSmaleMap.loopChainAugmentation_morseContinuationCocycle_ν_eq_ite`:
+  when $`1` is the only unit, the augmentation of the entry from a critical point $`p` of index $`0`
+  to $`r` is $`1` if the stable manifold of $`r` contains $`\varphi p`, and $`0` otherwise.
 
 ## References
 
@@ -126,8 +137,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       hX₀.morseContinuationSpaceTargetComp φ hX₁ hf₁ hc₁ x y z) S₀ S₁)
   (ψ : C(M, Y)) (hφ : ∀ x, θ (φ x) = ψ x)
 
-/-- **The augmentation of an entry of the continuation cocycle** is the augmentation of the
-`0`-dimensional part of the chain of the continuation chain system it evaluates: pushing chains
+/-- *The augmentation of an entry of the continuation cocycle* is the augmentation of the
+$`0`-dimensional part of the chain of the continuation chain system it evaluates: pushing chains
 forward into the Moore loops preserves their augmentation. -/
 theorem loopChainAugmentation_morseContinuationCocycle_ν (x : criticalPoints 𝓘(ℝ, E) f₀)
     (y : criticalPoints 𝓘(ℝ, E') f₁) :
@@ -145,11 +156,12 @@ variable (h : IsMorseSmaleMap hX₀ hX₁ φ)
 include h h₀ h₁ hf₀
 
 omit [Countable ι] [Fintype (criticalPoints 𝓘(ℝ, E) f₀)] [Fintype (criticalPoints 𝓘(ℝ, E') f₁)] in
-/-- **A fundamental chain of a continuation space from a critical point of index `0` has unit
-augmentation.** Let `p` be a critical point of index `0` of `f₀` and `r` a critical point of `f₁`
-whose stable manifold for `X₁` contains `φ p`, so that the continuation space `N(p, r)` along `φ`
-is a single point. A chain `a` representing a fundamental class of `N(p, r)` relative to its
-boundary, with coefficients in `k`, has a `0`-dimensional part of unit augmentation. -/
+/-- *A fundamental chain of a continuation space from a critical point of index $`0` has unit
+augmentation.* Let {lean}`p` be a critical point of index $`0` of {lean}`f₀` and {lean}`r` a
+critical point of {lean}`f₁` whose stable manifold for {lean}`X₁` contains {lean}`φ p`, so that the
+continuation space $`N(p, r)` along {lean}`φ` is a single point. A chain {lean}`a` representing a
+fundamental class of $`N(p, r)` relative to its boundary, with coefficients in {lean}`k`, has a
+$`0`-dimensional part of unit augmentation. -/
 theorem isUnit_augment_of_isFundamentalClassRel {k : Type u} [CommRing k]
     {p : criticalPoints 𝓘(ℝ, E) f₀} {r : criticalPoints 𝓘(ℝ, E') f₁}
     (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 0) (hpr : φ p ∈ hX₁.flow.stableSet r)
@@ -181,11 +193,12 @@ variable {μ : ∀ (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints �
     ((manifoldMorseIndex 𝓘(ℝ, E) f₀ x : ℤ) - manifoldMorseIndex 𝓘(ℝ, E') f₁ y).toNat}
 
 omit [Countable ι] in
-/-- **The chain of the continuation chain system at the end of the trajectory of a minimum has unit
-augmentation.** Let `T` represent classes `μ` of the continuation spaces relative to their
-boundaries, `p` a critical point of index `0` of `f₀` and `r` a critical point of `f₁` whose
-stable manifold for `X₁` contains `φ p`. If `μ p r` is a fundamental class of the point `N(p, r)`,
-the `0`-dimensional part of the chain `T(p, r)` has unit augmentation. -/
+/-- *The chain of the continuation chain system at the end of the trajectory of a minimum has unit
+augmentation.* Let {lean}`T` represent classes {lean}`μ` of the continuation spaces relative to
+their boundaries, {lean}`p` a critical point of index $`0` of {lean}`f₀` and {lean}`r` a critical
+point of {lean}`f₁` whose stable manifold for {lean}`X₁` contains {lean}`φ p`. If {lean}`μ p r` is a
+fundamental class of the point $`N(p, r)`, the $`0`-dimensional part of the chain $`T(p, r)` has
+unit augmentation. -/
 theorem isUnit_augment_chain_of_isRepresenting
     (hT : T.IsRepresenting
       (N := fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
@@ -203,10 +216,11 @@ theorem isUnit_augment_chain_of_isRepresenting
     ((ContinuationChainSystem.isRepresenting_iff _ _).1 hT p r (by exact_mod_cast hr))
 
 omit [Countable ι] in
-/-- **Only the end of the trajectory of a minimum contributes.** Let `p` be a critical point of
-index `0` of `f₀` and `r₀` the critical point of `f₁` whose stable manifold for `X₁` contains
-`φ p`. Every other continuation space `N(p, r)` is empty, so its chain vanishes, and for any
-coefficients `c r` the sum `∑ r, ε(T(p, r)) c r` reduces to its term at `r₀`. -/
+/-- *Only the end of the trajectory of a minimum contributes.* Let {lean}`p` be a critical point of
+index $`0` of {lean}`f₀` and {lean}`r₀` the critical point of {lean}`f₁` whose stable manifold for
+{lean}`X₁` contains {lean}`φ p`. Every other continuation space $`N(p, r)` is empty, so its chain
+vanishes, and for any coefficients $`c(r)` the sum $`\sum_r \varepsilon(T(p, r))\, c(r)` reduces to
+its term at {lean}`r₀`. -/
 theorem sum_augment_chain_mul_eq_of_mem_stableSet {p : criticalPoints 𝓘(ℝ, E) f₀}
     {r₀ : criticalPoints 𝓘(ℝ, E') f₁} (hp : manifoldMorseIndex 𝓘(ℝ, E) f₀ p = 0)
     (hpr₀ : φ p ∈ hX₁.flow.stableSet r₀) (c : criticalPoints 𝓘(ℝ, E') f₁ → R) :
@@ -224,11 +238,12 @@ theorem sum_augment_chain_mul_eq_of_mem_stableSet {p : criticalPoints 𝓘(ℝ, 
   rw [Subsingleton.elim (T.chain p r) 0]
   simp
 
-/-- **The entry of the continuation cocycle at the end of the trajectory of a minimum is a unit
-after augmentation.** Let `T` represent classes `μ` of the continuation spaces relative to their
-boundaries, `p` a critical point of index `0` of `f₀` and `r` a critical point of `f₁` whose
-stable manifold for `X₁` contains `φ p`. If `μ p r` is a fundamental class of the point `N(p, r)`,
-the augmentation of the entry of the continuation cocycle from `p` to `r` is a unit. -/
+/-- *The entry of the continuation cocycle at the end of the trajectory of a minimum is a unit after
+augmentation.* Let {lean}`T` represent classes {lean}`μ` of the continuation spaces relative to
+their boundaries, {lean}`p` a critical point of index $`0` of {lean}`f₀` and {lean}`r` a critical
+point of {lean}`f₁` whose stable manifold for {lean}`X₁` contains {lean}`φ p`. If {lean}`μ p r` is a
+fundamental class of the point $`N(p, r)`, the augmentation of the entry of the continuation cocycle
+from {lean}`p` to {lean}`r` is a unit. -/
 theorem isUnit_loopChainAugmentation_morseContinuationCocycle_ν
     (hT : T.IsRepresenting
       (N := fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
@@ -243,11 +258,12 @@ theorem isUnit_loopChainAugmentation_morseContinuationCocycle_ν
   rw [loopChainAugmentation_morseContinuationCocycle_ν]
   exact h.isUnit_augment_chain_of_isRepresenting h₀ h₁ hf₀ hc₀ hc₁ T hT hp hpr hμ
 
-/-- **The augmentations of the entries leaving a minimum add up to a unit.** Let `T` represent
-fundamental classes `μ` of the continuation spaces relative to their boundaries, and `p` a
-critical point of index `0` of `f₀`. The entries of the continuation cocycle from `p` vanish except
-at the critical point `r₀` of `f₁` whose stable manifold contains `φ p`, where the augmentation is
-a unit, so the augmentations of the entries from `p` add up to a unit. -/
+/-- *The augmentations of the entries leaving a minimum add up to a unit.* Let {lean}`T` represent
+fundamental classes {lean}`μ` of the continuation spaces relative to their boundaries, and {lean}`p`
+a critical point of index $`0` of {lean}`f₀`. The entries of the continuation cocycle from {lean}`p`
+vanish except at the critical point $`r_0` of {lean}`f₁` whose stable manifold contains {lean}`φ p`,
+where the augmentation is a unit, so the augmentations of the entries from {lean}`p` add up to a
+unit. -/
 theorem isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν
     (hT : T.IsRepresenting
       (N := fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦
@@ -273,13 +289,14 @@ theorem isUnit_sum_loopChainAugmentation_morseContinuationCocycle_ν
     (hμ p r₀ (by exact_mod_cast hr))
 
 open Classical in
-/-- **The augmentation of an entry leaving a minimum** when `1` is the only unit of the
-coefficients, as over `ZMod 2`. Let `T` represent classes `μ` of the continuation spaces relative to
-their boundaries, `p` a critical point of index `0` of `f₀` and `r` a critical point of `f₁` with
-`μ p r` a fundamental class. The augmentation of the entry of the continuation cocycle along `φ`
-from `p` to `r` is `1` when the stable manifold of `r` for `X₁` contains `φ p`, and `0` otherwise:
-in degree zero the continuation map along `φ` sends the minimum `p` to the minimum whose basin of
-attraction contains `φ p`. -/
+/-- *The augmentation of an entry leaving a minimum* when $`1` is the only unit of the coefficients,
+as over {lean}`ZMod 2`. Let {lean}`T` represent classes {lean}`μ` of the continuation spaces
+relative to their boundaries, {lean}`p` a critical point of index $`0` of {lean}`f₀` and {lean}`r` a
+critical point of {lean}`f₁` with {lean}`μ p r` a fundamental class. The augmentation of the entry
+of the continuation cocycle along {lean}`φ` from {lean}`p` to {lean}`r` is $`1` when the stable
+manifold of {lean}`r` for {lean}`X₁` contains {lean}`φ p`, and $`0` otherwise: in degree zero the
+continuation map along {lean}`φ` sends the minimum {lean}`p` to the minimum whose basin of
+attraction contains {lean}`φ p`. -/
 theorem loopChainAugmentation_morseContinuationCocycle_ν_eq_ite [Subsingleton Rˣ]
     (hT : T.IsRepresenting
       (N := fun (x : criticalPoints 𝓘(ℝ, E) f₀) (y : criticalPoints 𝓘(ℝ, E') f₁) ↦

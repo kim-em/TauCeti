@@ -11,58 +11,67 @@ public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Boundary.Basic
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Collar
 public import TauCeti.Geometry.Manifold.Morse.Stable.Broken.Slice
 import TauCeti.Geometry.Manifold.Morse.Boundary.SignedDifferential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary orientation of the index-two trajectory spaces
 
-Let `f` be a Morse function on a compact boundaryless manifold `M`, `X` a pseudo-gradient adapted
-to `f` satisfying the Morse–Smale condition, `𝔬 : TauCeti.MorseOrientation f X` orientations of the
-unstable manifolds, and `p`, `r` critical points with `ind p = ind r + 2`. Record the broken
-trajectories from `p` to `r` on countably many levels `c i` that avoid the critical values and are
-dense between any two of them. The space `L(p, r)` of these records
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is a compact space whose unbroken
-trajectories form a one-manifold, and whose boundary `∂L(p, r)`
-(`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) is collared and consists of
-the concatenations `u · v` of rigid trajectories `u` from `p` to `q` and `v` from `q` to `r`, at
-the critical points `q` with `ind p = ind q + 1 = ind r + 2`.
+Let $`f` be a Morse function on a compact boundaryless manifold $`M`, $`X` a pseudo-gradient adapted
+to $`f` satisfying the Morse–Smale condition, $`\mathfrak{o}` of type
+{name}`TauCeti.MorseOrientation` for $`f` and $`X`, giving orientations of the unstable manifolds,
+and $`p`, $`r` critical points with $`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`. Record the
+broken trajectories from $`p` to $`r` on countably many levels $`c(i)` that avoid the critical
+values and are dense between any two of them. The space $`L(p, r)` of these records
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpace`) is a compact space whose
+unbroken trajectories form a one-manifold, and whose boundary $`\partial L(p, r)`
+({name}`TauCeti.IsAdaptedPseudoGradient.morseBrokenTrajectorySpaceBoundary`) is collared and
+consists of the concatenations $`u \cdot v` of rigid trajectories $`u` from $`p` to $`q` and $`v`
+from $`q` to $`r`, at the critical points $`q` with
+$`\operatorname{ind}(p) = \operatorname{ind}(q) + 1 = \operatorname{ind}(r) + 2`.
 
 This file orients the unbroken trajectories so that the boundary orientation
-(`TauCeti.HomologicalOrientation.boundary`), for which the fundamental class of `∂L(p, r)` is the
-boundary of the relative fundamental class of `(L(p, r), ∂L(p, r))`, is given by the signs of the
-broken trajectories: at `u · v` it is `ε(u) ε(v)` times the class of the point, where `ε(u)` and
-`ε(v)` are the signs of the two rigid trajectories for `𝔬`
-(`IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`, in
-the namespace `TauCeti.IsAdaptedPseudoGradient`). Up to the global sign `(-1) ^ (ind p - ind q)`,
-which is `-1` here, this is the relation (5.11) of Barraud, Damian, Humilière and Oancea between
-the boundary orientation of a face and the product orientation of the two factors in index
-difference two, the hypothesis under which integral fundamental chains relative to the boundary
-assemble into a representing chain system
-(`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`).
+({name}`TauCeti.HomologicalOrientation.boundary`), for which the fundamental class of
+$`\partial L(p, r)` is the boundary of the relative fundamental class of
+$`(L(p, r), \partial L(p, r))`, is given by the signs of the broken trajectories: at $`u \cdot v` it
+is $`\varepsilon(u) \varepsilon(v)` times the class of the point, where $`\varepsilon(u)` and
+$`\varepsilon(v)` are the signs of the two rigid trajectories for $`\mathfrak{o}`
+({forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul)}`IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`,
+in the namespace {name}`TauCeti.IsAdaptedPseudoGradient`). Up to the global sign
+$`(-1)^{\operatorname{ind}(p) - \operatorname{ind}(q)}`, which is $`-1` here, this is the relation
+(5.11) of Barraud, Damian, Humilière and Oancea between the boundary orientation of a face and the
+product orientation of the two factors in index difference two, the hypothesis under which integral
+fundamental chains relative to the boundary assemble into a representing chain system
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.OrientedChainSystem")}`TauCeti.TwistingChainSystem.exists_isRepresenting_of_boundaryOrientation`).
 
 ## Proof
 
-Reading the records on two levels `c j₁ > c j₂` of the family, separating the critical values
-strictly between `f r` and `f p` from `f r` and `f p`, identifies `L(p, r)` with the compactified
-space of trajectory pairs (`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`), and
-`u · v` with the pair of the level points of the middle-level points of `u` and `v`. That space is
-oriented by coordinates extending the orientation of the level slice given by `𝔬`, with a local
-minimum at the broken pairs of sign `1` and a local maximum at those of sign `-1`
-(`IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs`, by which the integral
-Morse boundary squares to zero). Pulled back to `L(p, r)` and then to its unbroken trajectories,
-the coordinates give a homological orientation
-(`TauCeti.IsOrientingCoordinates.homologicalOrientation`), whose boundary orientation is the class
-of the point at an incoming end and minus that class at an outgoing end (in the namespace
-`TauCeti.IsOrientingCoordinates`,
-`coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin` and
-`coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`).
+Reading the records on two levels $`c j_1 > c j_2` of the family, separating the critical values
+strictly between $`f(r)` and $`f(p)` from $`f(r)` and $`f(p)`, identifies $`L(p, r)` with the
+compactified space of trajectory pairs
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs)}`IsMorseSmale.exists_homeomorph_closure_morseTrajectoryPairs`),
+and $`u \cdot v` with the pair of the level points of the middle-level points of $`u` and $`v`. That
+space is oriented by coordinates extending the orientation of the level slice given by
+$`\mathfrak{o}`, with a local minimum at the broken pairs of sign $`1` and a local maximum at those
+of sign $`-1`
+({name (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs)}`IsMorseSmale.exists_isOrientingCoordinates_closure_morseTrajectoryPairs`,
+by which the integral Morse boundary squares to zero). Pulled back to $`L(p, r)` and then to its
+unbroken trajectories, the coordinates give a homological orientation
+({name}`TauCeti.IsOrientingCoordinates.homologicalOrientation`), whose boundary orientation is the
+class of the point at an incoming end and minus that class at an outgoing end (in the namespace
+{name}`TauCeti.IsOrientingCoordinates`,
+{name (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin)}`coe_boundary_homologicalOrientation_apply_eq_localHomologyPointClass_of_isLocalMin`
+and
+{name (full := TauCeti.IsOrientingCoordinates.coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax)}`coe_boundary_homologicalOrientation_apply_eq_neg_localHomologyPointClass_of_isLocalMax`).
 
 ## Main results
 
-In the namespace `TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
+In the namespace {name}`TauCeti.IsAdaptedPseudoGradient.IsMorseSmale`:
 
-* `exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`: the unbroken
-  index-two trajectories carry an orientation whose boundary orientation at a broken trajectory is
-  its sign times the class of the point.
+* {forward (full := TauCeti.IsAdaptedPseudoGradient.IsMorseSmale.exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul)}`exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul`:
+  the unbroken index-two trajectories carry an orientation whose boundary orientation at a broken
+  trajectory is its sign times the class of the point.
 
 ## References
 
@@ -100,9 +109,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [Countable ι] in
 include h hf hdense in
-/-- Read on a level above the break `q`, the concatenation `u · v` of trajectories of index
-difference one is the level point of the middle-level point of `u`; read on a level below `q`, it is
-the level point of the middle-level point of `v`. -/
+/-- Read on a level above the break {lean}`q`, the concatenation $`u \cdot v` of trajectories of
+index difference one is the level point of the middle-level point of {lean}`u`; read on a level
+below {lean}`q`, it is the level point of the middle-level point of {lean}`v`. -/
 private lemma morseBrokenTrajectorySpaceComp_apply_eq_levelPoint {q : criticalPoints 𝓘(ℝ, E) f}
     (hpq : manifoldMorseIndex 𝓘(ℝ, E) f p = manifoldMorseIndex 𝓘(ℝ, E) f q + 1)
     (hqr : manifoldMorseIndex 𝓘(ℝ, E) f q = manifoldMorseIndex 𝓘(ℝ, E) f r + 1)
@@ -123,13 +132,14 @@ private lemma morseBrokenTrajectorySpaceComp_apply_eq_levelPoint {q : criticalPo
     Equiv.apply_symm_apply]
   simp only [domRestrict_apply]
 
-/-- **The boundary orientation of an index-two trajectory space is given by the signs of the
-broken trajectories.** Under the Morse–Smale condition, let `p` and `r` be critical points with
-`ind p = ind r + 2`, and `L(p, r)` the space of broken trajectories from `p` to `r`, recorded on
-countably many levels avoiding the critical values and dense between them. Its unbroken
-trajectories, a one-manifold, carry an orientation whose boundary orientation at the concatenation
-`u · v` of rigid trajectories `u` from `p` to `q` and `v` from `q` to `r` is the sign of the broken
-trajectory `u · v` for the orientations `𝔬` of the unstable manifolds, the product `ε(u) ε(v)` of
+/-- *The boundary orientation of an index-two trajectory space is given by the signs of the broken
+trajectories.* Under the Morse–Smale condition, let {lean}`p` and {lean}`r` be critical points with
+$`\operatorname{ind}(p) = \operatorname{ind}(r) + 2`, and $`L(p, r)` the space of broken
+trajectories from {lean}`p` to {lean}`r`, recorded on countably many levels avoiding the critical
+values and dense between them. Its unbroken trajectories, a one-manifold, carry an orientation whose
+boundary orientation at the concatenation $`u \cdot v` of rigid trajectories $`u` from {lean}`p` to
+$`q` and $`v` from $`q` to {lean}`r` is the sign of the broken trajectory $`u \cdot v` for the
+orientations {lean}`𝔬` of the unstable manifolds, the product $`\varepsilon(u) \varepsilon(v)` of
 the signs of its two components, times the class of the point. -/
 theorem exists_homologicalOrientation_coe_boundary_apply_eq_brokenTrajectorySign_smul :
     haveI := h.compactSpace_morseBrokenTrajectorySpace hf hc p r

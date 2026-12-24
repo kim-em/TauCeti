@@ -9,57 +9,60 @@ public import TauCeti.Geometry.Manifold.Morse.Generic.Universal.Differential
 import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Banach
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genericity of Morse functions by the Sard–Smale theorem
 
-Let `M` be a compact manifold modelled on a finite-dimensional real space `E`, and let `k ≥ 2`.
-Give the `C^k` functions on `M` the norm of a finite chart atlas, so that they form a Banach
-space. The universal differential `S(x, h) = dh_x` (`TauCeti.universalDifferential`) is then a
-`C^(k - 1)` section of the cotangent bundle along `M × C^k(M, ℝ) → M`.
+Let $`M` be a compact manifold modelled on a finite-dimensional real space $`E`, and let $`k \ge 2`.
+Give the $`C^k` functions on $`M` the norm of a finite chart atlas, so that they form a Banach
+space. The universal differential $`S(x, h) = dh_x` ({name}`TauCeti.universalDifferential`) is then
+a $`C^{k - 1}` section of the cotangent bundle along $`M \times C^k(M, \mathbb{R}) \to M`.
 
-This file perturbs a fixed `C^k` function `f` along a continuous linear family
-`T : Λ →L[ℝ] C^k(M, ℝ)` on a separable Banach space `Λ`, and pulls `S` back to the section
-`(x, l) ↦ d(f + T l)_x` along `M × Λ → M`. If the differentials of the functions `T l` at each
-point `x` realize every covector at `x`, this section is transverse to the zero section, already in
-the parameter directions. For a fixed parameter its linearization in the point maps `T_x M` to
-`T*_x M`, so it is Fredholm of index zero, and Smale's threshold `k - 1 > max (0, 0)` holds exactly
-when `k ≥ 2`. Parametric transversality for Fredholm sections
-(`TauCeti.mem_residual_setOf_isRegularSectionParameter`) then shows that the regular parameters form
-a residual set, and a parameter `l` is regular exactly when all critical points of `f + T l` are
-nondegenerate (`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
+This file perturbs a fixed $`C^k` function $`f` along a continuous linear family $`T` from
+$`\Lambda` to $`C^k(M, \mathbb{R})` on a separable Banach space $`\Lambda`, and pulls $`S` back to
+the section $`(x, l) \mapsto d(f + T l)_x` along $`M \times \Lambda \to M`. If the differentials of
+the functions $`T(l)` at each point $`x` realize every covector at $`x`, this section is transverse
+to the zero section, already in the parameter directions. For a fixed parameter its linearization in
+the point maps $`T_x M` to $`T^*_x M`, so it is Fredholm of index zero, and Smale's threshold
+$`k - 1 > \max (0, 0)` holds exactly when $`k \ge 2`. Parametric transversality for Fredholm
+sections ({name}`TauCeti.mem_residual_setOf_isRegularSectionParameter`) then shows that the regular
+parameters form a residual set, and a parameter $`l` is regular exactly when all critical points of
+$`f + T(l)` are nondegenerate ({name}`TauCeti.isRegularSectionParameter_universalDifferential_iff`).
 
-Two families are of interest. The identity of the Banach space of `C^k` functions realizes every
-covector by `ContMDiffMap.surjective_mvfderivCLM`; for it the theorem says that the `C^k` functions
-with only nondegenerate critical points form a residual set, which also follows from the openness
-theorem
-`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint` and the
-density theorem
-`TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`. Finitely
-many functions whose differentials span every cotangent space give the other: for a residual set
-of coefficients `a`, the function `f + ∑ i, a i • g i` has only nondegenerate critical points. This
-is the manifold form of the linear perturbations of
-`TauCeti.dense_setOfPred_hasNondegenerateCriticalPointsOn_sub`, and it is not a consequence of
-genericity in the space of all `C^k` functions.
+Two families are of interest. The identity of the Banach space of $`C^k` functions realizes every
+covector by {name}`ContMDiffMap.surjective_mvfderivCLM`; for it the theorem says that the $`C^k`
+functions with only nondegenerate critical points form a residual set, which also follows from the
+openness theorem
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Persistence")}`TauCeti.isOpen_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`
+and the density theorem
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Generic.Basic")}`TauCeti.dense_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint`.
+Finitely many functions whose differentials span every cotangent space give the other: for a
+residual set of coefficients $`a`, the function $`f + \sum_i a(i) \cdot g(i)` has only nondegenerate
+critical points. This is the manifold form of the linear perturbations of
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Generic")}`TauCeti.dense_setOfPred_hasNondegenerateCriticalPointsOn_sub`,
+and it is not a consequence of genericity in the space of all $`C^k` functions.
 
 ## Main results
 
-* `mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add`: for a
-  continuous linear family `T` of `C^k` functions, `k ≥ 2`, whose differentials realize every
-  covector, `f + T l` has only nondegenerate critical points for a residual set of `l`.
-* `mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add_sum`: the
-  same for the finite linear family `a ↦ ∑ i, a i • g i`, when the differentials of the `g i`
-  span every cotangent space.
+* {forward (full := TauCeti.mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add)}`mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add`:
+  for a continuous linear family $`T` of $`C^k` functions, $`k \ge 2`, whose differentials realize
+  every covector, $`f + T(l)` has only nondegenerate critical points for a residual set of $`l`.
+* {forward (full := TauCeti.mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add_sum)}`mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add_sum`:
+  the same for the finite linear family $`a \mapsto \sum_i a(i) \cdot g(i)`, when the differentials
+  of the $`g(i)` span every cotangent space.
 
 ## References
 
-* S. Smale, *An infinite dimensional version of Sard's theorem*, Amer. J. Math. 87 (1965),
+* S. Smale, _An infinite dimensional version of Sard's theorem_, Amer. J. Math. 87 (1965),
   861--866.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications **52**, 2012, Appendix A.3 (universal sections and their regular parameters).
-* M. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications *52*, 2012, Appendix A.3 (universal sections and their regular parameters).
+* M. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976, Chapter 6,
   §1 (genericity of Morse functions).
-* V. Guillemin and A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 1, §7
+* V. Guillemin and A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 1, §7
   (Morse functions from linear perturbations).
 -/
 
@@ -73,11 +76,11 @@ namespace TauCeti
 variable {E M Λ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace M] [ChartedSpace E M] [CompactSpace M] {k : ℕ}
 
-/-- **Morse functions along a family of perturbations, by Sard–Smale.** On a compact manifold
-modelled on a finite-dimensional space, let `k ≥ 2`, let `f` be a `C^k`
-function, and let `T` be a continuous linear map from a separable Banach space `Λ` to the `C^k`
-functions whose differentials at each point `x` realize every covector at `x`. Then for a residual
-set of parameters `l`, all critical points of `f + T l` are nondegenerate. -/
+/-- *Morse functions along a family of perturbations, by Sard–Smale.* On a compact manifold modelled
+on a finite-dimensional space, let $`k \ge 2`, let {lean}`f` be a $`C^k` function, and let {lean}`T`
+be a continuous linear map from a separable Banach space {lean}`Λ` to the $`C^k` functions whose
+differentials at each point $`x` realize every covector at $`x`. Then for a residual set of
+parameters $`l`, all critical points of $`f + T(l)` are nondegenerate. -/
 theorem mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add
     [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [CompleteSpace Λ] [SecondCountableTopology Λ]
     [IsManifold 𝓘(ℝ, E) k M] (hk : 2 ≤ k) (f : C^k⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯)
@@ -138,11 +141,12 @@ theorem mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCrit
       ContinuousLinearMap.dual_finrank_eq (𝕜 := ℝ) (E := E), sub_self]
     exact_mod_cast Nat.le_sub_of_add_le hk
 
-/-- **Morse functions along a finite linear family, by Sard–Smale.** On a compact manifold
-modelled on a finite-dimensional space, let `k ≥ 2`, let `f` be a `C^k` function, and let `g` be
-finitely many `C^k` functions whose differentials span the cotangent space at every point. Then
-for a residual set of coefficients `a`, all critical points of `f + ∑ i, a i • g i` are
-nondegenerate. -/
+/-- *Morse functions along a finite linear family, by Sard–Smale.* On a compact manifold modelled on
+a finite-dimensional space, let $`k \ge 2`, let {lean}`f` be a $`C^k` function, and let {lean}`g` be
+finitely many $`C^k` functions whose differentials span the cotangent space at every point. Then for
+a residual set of coefficients $`a`, all critical points of $`f + \sum_i a(i) \cdot g(i)` are
+nondegenerate.
+-/
 theorem mem_residual_setOf_forall_mem_criticalPoints_isManifoldNondegenerateCriticalPoint_add_sum
     {ι : Type*} [Fintype ι] [IsManifold 𝓘(ℝ, E) k M] (hk : 2 ≤ k)
     (f : C^k⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯) (g : ι → C^k⟮𝓘(ℝ, E), M; 𝓘(ℝ), ℝ⟯)

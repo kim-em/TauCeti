@@ -11,51 +11,55 @@ public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Analysis.Calculus.Morse.Cerf.Fold
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Birth–death points of a family on a manifold are folds
 
-Let `f t : M → ℝ` be a one-parameter family of functions on a boundaryless finite-dimensional
-manifold, jointly `C³`, and let `x` be a degenerate critical point of `f t` at which the family has
-only birth–death degeneracies (`TauCeti.HasManifoldBirthDeathCriticalPointsOn`): the family is
-transverse there, and the third derivative does not vanish along the kernel of the Hessian. This
-file proves that a pair of critical points of **adjacent Morse indices** is born or dies at `x`,
-as in Cerf's local model `y³ / 3 - s y`
-(`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`):
-inside any neighbourhood of `x` there is a neighbourhood `U` of `x` such that
+Let $`f t : M \to \mathbb{R}` be a one-parameter family of functions on a boundaryless
+finite-dimensional manifold, jointly $`C^3`, and let $`x` be a degenerate critical point of $`f(t)`
+at which the family has only birth–death degeneracies
+({name}`TauCeti.HasManifoldBirthDeathCriticalPointsOn`): the family is transverse there, and the
+third derivative does not vanish along the kernel of the Hessian. This file proves that a pair of
+critical points of *adjacent Morse indices* is born or dies at $`x`, as in Cerf's local model
+$`y^3 / 3 - s y`
+({forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`):
+inside any neighbourhood of $`x` there is a neighbourhood $`U` of $`x` such that
 
-* `x` is the only critical point of `f t` in `U`;
-* on one side of `t`, for parameters `s` close to `t`, the function `f s` has no critical point in
-  `U`;
-* on the other side, the critical points of `f s` in `U` are two nondegenerate critical points, of
-  Morse indices `k + 1` and `k`, where `k` is the Morse index of `f t` at `x`.
+* $`x` is the only critical point of $`f(t)` in $`U`;
+* on one side of $`t`, for parameters $`s` close to $`t`, the function $`f(s)` has no critical point
+  in $`U`;
+* on the other side, the critical points of $`f(s)` in $`U` are two nondegenerate critical points,
+  of Morse indices $`k + 1` and $`k`, where $`k` is the Morse index of $`f(t)` at $`x`.
 
-A birth occurs when the pair exists for `s > t` and a death when it exists for `s < t`. Which one
-occurs is decided by the sign of `D³(f t)_x (v, v, v) · ∂ₜ (d(f t)_x) v` for a kernel vector `v` of
-the Hessian, read in a chart. The adjacent indices are what the cancellation of the two critical
-points against each other in the Morse complex, at a birth or a death in a generic one-parameter
-family, requires.
+A birth occurs when the pair exists for $`s > t` and a death when it exists for $`s < t`. Which one
+occurs is decided by the sign of $`D^3(f(t))_x(v, v, v) \cdot \partial_t (d(f(t))_x)(v)` for a
+kernel vector $`v` of the Hessian, read in a chart. The adjacent indices are what the cancellation
+of the two critical points against each other in the Morse complex, at a birth or a death in a
+generic one-parameter family, requires.
 
 The statement is read off its Euclidean counterparts
-`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg` and
-`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos` in the preferred chart at `x`.
-Since those give the neighbourhood inside any prescribed neighbourhood of the image of `x`, it can
-be taken inside the target of the chart, where criticality, nondegeneracy and the Morse index of
-the critical points of `f s` may all be read in the chart
-(`TauCeti.criticalPoints_inter_extChartAt_source_inter_preimage`,
-`TauCeti.isManifoldNondegenerateCriticalPoint_symm_of_mem_maximalAtlas` and
-`TauCeti.manifoldMorseIndex_symm_eq_morseIndex_of_mem_maximalAtlas`).
+{name}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_neg` and
+{name}`TauCeti.exists_mem_nhds_setOf_fderiv_eq_zero_eq_pair_of_mul_pos` in the preferred chart at
+$`x`. Since those give the neighbourhood inside any prescribed neighbourhood of the image of $`x`,
+it can be taken inside the target of the chart, where criticality, nondegeneracy and the Morse index
+of the critical points of $`f(s)` may all be read in the chart
+({name}`TauCeti.criticalPoints_inter_extChartAt_source_inter_preimage`,
+{name}`TauCeti.isManifoldNondegenerateCriticalPoint_symm_of_mem_maximalAtlas` and
+{name}`TauCeti.manifoldMorseIndex_symm_eq_morseIndex_of_mem_maximalAtlas`).
 
 ## Main results
 
-* `TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`:
-  at a degenerate critical point of a family with only birth–death degeneracies, a pair of
-  critical points of adjacent Morse indices is born or dies.
+* {forward}`TauCeti.HasManifoldBirthDeathCriticalPointsOn.exists_mem_nhds_criticalPoints_inter_eq_pair`:
+  at a degenerate critical point of a family with only birth–death degeneracies, a pair of critical
+  points of adjacent Morse indices is born or dies.
 
 ## References
 
 * J. Cerf, *La stratification naturelle des espaces de fonctions différentiables réelles et le
-  théorème de la pseudo-isotopie*, Publ. Math. IHÉS **39** (1970), 5–173, Chapter III.
+  théorème de la pseudo-isotopie*, Publ. Math. IHÉS *39* (1970), 5–173, Chapter III.
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §4 (generic one-parameter families and bifurcations).
 -/
@@ -72,13 +76,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H M] [IsManifold I 3 M] {f : ℝ → M → ℝ} {t : ℝ} {x : M}
 
 omit [FiniteDimensional ℝ E] in
-/-- **Transferring a fold from the preferred chart.** Let `l₁` and `l₂` be filters on the
-parameter line, and suppose that the family read in the extended chart `φ` at `x` has, inside every
-neighbourhood of `φ x`, a neighbourhood `U` of `φ x` in which `φ x` is the only critical point of
-its member at `t`, in which its members have no critical point eventually along `l₁`, and in which
-eventually along `l₂` their critical points are two nondegenerate critical points of Morse indices
-`k + 1` and `k`, with `k` the Morse index at `φ x`. Then the same holds for `f` near `x`, inside
-any neighbourhood `V` of `x`. -/
+/-- *Transferring a fold from the preferred chart.* Let {lean}`l₁` and {lean}`l₂` be filters on the
+parameter line, and suppose that the family read in the extended chart $`\varphi` at {lean}`x` has,
+inside every neighbourhood of $`\varphi x`, a neighbourhood $`U` of $`\varphi x` in which
+$`\varphi x` is the only critical point of its member at {lean}`t`, in which its members have no
+critical point eventually along {lean}`l₁`, and in which eventually along {lean}`l₂` their critical
+points are two nondegenerate critical points of Morse indices $`k + 1` and $`k`, with $`k` the Morse
+index at $`\varphi x`. Then the same holds for {lean}`f` near {lean}`x`, inside any neighbourhood
+{lean}`V` of {lean}`x`. -/
 private theorem exists_mem_nhds_criticalPoints_inter_eq_pair_of_extChartAt {l₁ l₂ : Filter ℝ}
     (hE : ∀ W ∈ 𝓝 (extChartAt I x x), ∃ U ∈ 𝓝 (extChartAt I x x), U ⊆ W ∧
       {y ∈ U | fderiv ℝ (f t ∘ (extChartAt I x).symm) y = 0} = {extChartAt I x x} ∧
@@ -131,17 +136,17 @@ private theorem exists_mem_nhds_criticalPoints_inter_eq_pair_of_extChartAt {l₁
 
 namespace HasManifoldBirthDeathCriticalPointsOn
 
-/-- **A pair of critical points of adjacent indices is born or dies at a birth–death point.** Let
-`f t` be a family of functions on a boundaryless finite-dimensional manifold, jointly `C³` at
-`(t, x)`, where `x` is a degenerate critical point of `f t` at which the family has only
-birth–death degeneracies, and let `k` be the Morse index of `f t` at `x`. Then inside any
-neighbourhood `V` of `x` there is a neighbourhood `U` of `x` in which `x` is the only critical
-point of `f t`, and
+/-- *A pair of critical points of adjacent indices is born or dies at a birth–death point.* Let
+{lean}`f t` be a family of functions on a boundaryless finite-dimensional manifold, jointly $`C^3`
+at $`(t, x)`, where {lean}`x` is a degenerate critical point of {lean}`f t` at which the family has
+only birth–death degeneracies, and let $`k` be the Morse index of {lean}`f t` at {lean}`x`. Then
+inside any neighbourhood {lean}`V` of {lean}`x` there is a neighbourhood $`U` of {lean}`x` in which
+{lean}`x` is the only critical point of {lean}`f t`, and
 
-* either `f s` has no critical point in `U` for `s < t` close to `t`, while for `s > t` close to
-  `t` its critical points in `U` are two nondegenerate critical points, of Morse indices `k + 1`
-  and `k` (a birth);
-* or the same holds with the two sides of `t` exchanged (a death). -/
+* either $`f(s)` has no critical point in $`U` for $`s < t` close to {lean}`t`, while for $`s > t`
+  close to {lean}`t` its critical points in $`U` are two nondegenerate critical points, of Morse
+  indices $`k + 1` and $`k` (a birth);
+* or the same holds with the two sides of {lean}`t` exchanged (a death). -/
 theorem exists_mem_nhds_criticalPoints_inter_eq_pair
     (h : HasManifoldBirthDeathCriticalPointsOn I f {(t, x)})
     (hf : ContMDiffAt (𝓘(ℝ).prod I) 𝓘(ℝ) 3 (uncurry f) (t, x))
